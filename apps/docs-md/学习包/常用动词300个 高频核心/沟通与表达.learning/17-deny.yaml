@@ -1,0 +1,369 @@
+learning:
+  exercises:
+    pipeline:
+      - key: deny-the-accusation
+        kind: chunk
+        type: chunk_substitution
+        title: 说否认指控
+        chunk: deny the accusation
+        chunkMeaning: 否认指控
+        direction: zh_to_en
+        items:
+          - zh: 他在发布会上坚决否认了这项指控。
+            answer: He firmly denied the accusation at the press conference.
+            hint: firmly；at the press conference
+          - zh: 律师建议当事人不要急着否认指控。
+            answer: The lawyer advised the client not to rush to deny the accusation.
+            hint: not to rush
+          - zh: 面对媒体，她一再否认指控却拿不出反证。
+            answer: Facing the media, she denied the accusation again and again without proof.
+            hint: again and again；without proof
+      - key: deny-taking-the-money
+        kind: chunk
+        type: chunk_substitution
+        title: 说否认拿了钱
+        chunk: deny taking the money
+        chunkMeaning: 否认拿钱
+        direction: zh_to_en
+        items:
+          - zh: 账户记录显示转账，但他否认拿了钱。
+            answer: The account records show a transfer, but he denies taking the money.
+            hint: account records show
+          - zh: 两名被告都否认拿了客户的押金。
+            answer: Both defendants deny taking the client's deposit.
+            hint: both defendants；deposit
+          - zh: 警方问他时，他反复否认拿了公款。
+            answer: When police questioned him, he repeatedly denied taking public funds.
+            hint: When police questioned him；public funds
+      - key: deny-that-he-had-lied
+        kind: chunk
+        type: chunk_substitution
+        title: 说否认自己撒过谎
+        chunk: deny that he had lied
+        chunkMeaning: 否认曾说谎
+        direction: zh_to_en
+        items:
+          - zh: 邮件摆在我面前，他还是否认自己撒过谎。
+            answer: With the email in front of me, he still denied that he had lied.
+            hint: With the email in front of me；still
+          - zh: 证词矛盾，他却坚持否认自己撒过谎。
+            answer: His testimony was inconsistent, but he insisted he denied that he had lied.
+            hint: His testimony was inconsistent；insisted
+          - zh: 录音放出后，他仍矢口否认自己撒过谎。
+            answer: Even after the recording came out, he still denied that he had lied.
+            hint: Even after the recording came out；still
+      - key: deny-him-access
+        kind: chunk
+        type: chunk_substitution
+        title: 说不准他进入
+        chunk: deny him access
+        chunkMeaning: 拒绝他进入
+        direction: zh_to_en
+        items:
+          - zh: 保安以名单为由拒绝他进入大楼。
+            answer: Security denied him access to the building on the grounds of the list.
+            hint: Security；to the building
+          - zh: 系统会自动拒绝未授权用户进入档案区。
+            answer: The system will automatically deny him access to the archive area if he's unauthorized.
+            hint: automatically；archive area
+          - zh: 法院裁定不得允许他进入受害人家属的活动区。
+            answer: The court ruled to deny him access to the victims' family area.
+            hint: The court ruled；victims' family area
+      - key: cannot-be-denied
+        kind: chunk
+        type: chunk_substitution
+        title: 说这一点无可否认
+        chunk: cannot be denied
+        chunkMeaning: 不可否认
+        direction: zh_to_en
+        items:
+          - zh: 他在这方面的才华不可否认。
+            answer: His talent in this area cannot be denied.
+            hint: His talent；in this area
+          - zh: 气候变暖的影响已不可否认。
+            answer: The impact of climate change cannot be denied anymore.
+            hint: climate change；anymore
+          - zh: 公平地说，她的贡献不可否认。
+            answer: To be fair, her contribution cannot be denied.
+            hint: To be fair；contribution
+      - key: strongly-deny
+        kind: chunk
+        type: chunk_substitution
+        title: 说坚决否认
+        chunk: strongly deny
+        chunkMeaning: 强烈否认
+        direction: zh_to_en
+        items:
+          - zh: 公司强烈否认参与洗钱。
+            answer: The company strongly denies involvement in money laundering.
+            hint: involvement in money laundering
+          - zh: 发言人强烈否认报道中的指控。
+            answer: The spokesperson strongly denies the allegations in the report.
+            hint: allegations in the report
+          - zh: 他强烈否认与那次泄密有关。
+            answer: He strongly denies any link to that leak.
+            hint: any link to that leak
+      - key: repeatedly-deny
+        kind: chunk
+        type: chunk_substitution
+        title: 说一再否认
+        chunk: repeatedly deny
+        chunkMeaning: 反复否认
+        direction: zh_to_en
+        items:
+          - zh: 尽管证据增加，他仍一再否认牵涉其中。
+            answer: Even as evidence piled up, he repeatedly denied any involvement.
+            hint: Even as evidence piled up；involvement
+          - zh: 反对党一再否认会与支持者发生冲突。
+            answer: The opposition repeatedly denied clashing with supporters.
+            hint: clashing with supporters
+          - zh: 官员在听证会上一再否认收到过警告。
+            answer: The official repeatedly denied receiving warnings at the hearing.
+            hint: at the hearing；receiving warnings
+      - key: deny-responsibility
+        kind: chunk
+        type: chunk_substitution
+        title: 说推卸责任
+        chunk: deny responsibility
+        chunkMeaning: 否认负有责任
+        direction: zh_to_en
+        items:
+          - zh: 承包商试图否认对倒塌事故的责任。
+            answer: The contractor tried to deny responsibility for the collapse.
+            hint: tried to；for the collapse
+          - zh: 他不会轻易否认对员工安全负有的责任。
+            answer: He won't easily deny responsibility for employees' safety.
+            hint: employees' safety
+          - zh: 董事会公开声明否认对此决策的责任。
+            answer: The board issued a public statement denying responsibility for the decision.
+            hint: issued a public statement；for the decision
+      - key: deny-access-to-file
+        kind: chunk
+        type: chunk_substitution
+        title: 说拒绝接触文件
+        chunk: deny access to the file
+        chunkMeaning: 拒绝访问该文件
+        direction: zh_to_en
+        items:
+          - zh: 管理员以保密为由拒绝我们访问该文件。
+            answer: The admin denied us access to the file for confidentiality reasons.
+            hint: for confidentiality reasons
+          - zh: 系统会拒绝外部 IP 访问该文件。
+            answer: The system will deny access to the file from outside IPs.
+            hint: from outside IPs
+          - zh: 判决生效前，法院拒绝律师访问该文件。
+            answer: Before the ruling took effect, the court denied lawyers access to the file.
+            hint: Before the ruling took effect
+      - key: theres-no-denying
+        kind: chunk
+        type: chunk_substitution
+        title: 说这事儿没法否认
+        chunk: there's no denying
+        chunkMeaning: 无可否认
+        direction: zh_to_en
+        items:
+          - zh: 无可否认，这次改革动真格了。
+            answer: There's no denying that this reform is serious this time.
+            hint: this reform is serious
+          - zh: 无可否认，产品比去年好用多了。
+            answer: There's no denying the product is much easier to use than last year.
+            hint: much easier to use；than last year
+          - zh: 市场寒冬中，无可否认很多人都在熬。
+            answer: In a cold market, there's no denying many people are struggling.
+            hint: In a cold market；struggling
+      - key: deny-outcome-listen
+        kind: chunk
+        type: chunk_substitution
+        title: 听懂对方在否认什么
+        chunk: deny
+        chunkMeaning: 否认；拒绝
+        direction: en_to_zh
+        items:
+          - en: The minister strongly denied rumors of a cabinet reshuffle.
+            answer: 部长坚决否认内阁改组的传闻。
+            hint: rumors of a cabinet reshuffle
+          - en: Users were denied access to the file after the breach.
+            answer: 泄露发生后，用户无法再访问该文件。
+            hint: after the breach
+          - en: There's no denying that prices have gone up.
+            answer: 物价上涨这一点无可否认。
+            hint: prices have gone up
+      - key: deny-state
+        type: vocab_sentence_building
+        title: 说否认指控和封锁权限
+        vocabWord: deny
+        vocabMeaning: 否认；拒绝给予
+        direction: zh_to_en
+        patterns:
+          - chunk: deny that
+            items:
+              - zh: 她否认事先知道计划会变动。
+                answer: She denies that she knew about the plan change in advance.
+                hint: in advance；plan change
+              - zh: 政府否认对贫民区供水不足。
+                answer: The government denies that poor areas lack enough water supply.
+                hint: lack enough water supply
+          - chunk: deny doing
+            items:
+              - zh: 他否认删改了会议纪要。
+                answer: He denies altering the meeting minutes.
+                hint: altering the meeting minutes
+              - zh: 他们否认曾答应加价接单。
+                answer: They deny ever promising to take the order at a higher price.
+                hint: at a higher price
+          - chunk: deny access
+            items:
+              - zh: 防火墙会拒绝可疑设备访问内网。
+                answer: The firewall denies suspicious devices access to the intranet.
+                hint: suspicious devices；intranet
+              - zh: 别因为一次失误就永远拒绝新人接触核心数据。
+                answer: Don't deny new staff access to core data forever over one mistake.
+                hint: core data；over one mistake
+      - key: deny-noun-other
+        type: pattern_drill
+        title: 否认别的事
+        pattern: deny [the charge/claim]
+        patternMeaning: 否认……
+        direction: zh_to_en
+        items:
+          - zh: 球队否认了弃赛的传闻。
+            answer: The team denied the rumor of forfeiting the match.
+            hint: forfeiting the match
+          - zh: 厂商否认产品质量投诉属实。
+            answer: The manufacturer denies that the quality complaints are valid.
+            hint: quality complaints are valid
+          - zh: 当事人否认了保险合同里的关键条款。
+            answer: The party denies the key clause in the insurance contract.
+            hint: key clause；insurance contract
+      - key: deny-that-other
+        type: pattern_drill
+        title: 用宾语从句否认
+        pattern: deny that [clause]
+        patternMeaning: 否认……
+        direction: zh_to_en
+        items:
+          - zh: 她否认自己事先拿到了考题。
+            answer: She denies that she got the exam questions beforehand.
+            hint: got the exam questions beforehand
+          - zh: 公司否认裁员与工会谈判失败有关。
+            answer: The company denies that the layoffs are linked to failed union talks.
+            hint: linked to failed union talks
+          - zh: 被告否认当晚出现在案发现场。
+            answer: The defendant denies that he was at the crime scene that night.
+            hint: at the crime scene that night
+      - key: deny-doing-other
+        type: pattern_drill
+        title: 否认做过别的事
+        pattern: deny [doing]
+        patternMeaning: 否认做过某事
+        direction: zh_to_en
+        items:
+          - zh: 他否认辱骂过客服人员。
+            answer: He denies insulting customer service staff.
+            hint: insulting customer service staff
+          - zh: 候选人否认接受外国资助。
+            answer: The candidate denies accepting foreign funding.
+            hint: accepting foreign funding
+          - zh: 报社否认故意误导读者。
+            answer: The newspaper denies deliberately misleading readers.
+            hint: deliberately misleading readers
+      - key: deny-access-other
+        type: pattern_drill
+        title: 拒绝别人接触别处
+        pattern: deny [someone] access (to)
+        patternMeaning: 拒绝某人进入/访问
+        direction: zh_to_en
+        items:
+          - zh: 俱乐部拒绝访客进入会员区。
+            answer: The club denies visitors access to the members' area.
+            hint: visitors；members' area
+          - zh: 政策变更后，旧版客户端被拒连服务器。
+            answer: After the policy change, legacy clients are denied access to the server.
+            hint: legacy clients；the server
+          - zh: 安保人员拒绝未登记车辆进入园区。
+            answer: Security denies unregistered vehicles access to the campus.
+            hint: unregistered vehicles；campus
+      - key: no-denying-other
+        type: pattern_drill
+        title: 强调别的事实不可否认
+        pattern: there's no denying [that]
+        patternMeaning: 无可否认……
+        direction: zh_to_en
+        items:
+          - zh: 不可否认，远程办公改变了通勤习惯。
+            answer: There's no denying that remote work has changed commuting habits.
+            hint: remote work；commuting habits
+          - zh: 不可否认，这次失误代价很大。
+            answer: There's no denying the mistake was costly this time.
+            hint: was costly this time
+          - zh: 公司重组后，不可否认效率确实上来了。
+            answer: After the restructuring, there's no denying efficiency really improved.
+            hint: After the restructuring；efficiency really improved
+      - key: deny-responsibility-other
+        type: pattern_drill
+        title: 在别的场合否认责任
+        pattern: deny responsibility (for)
+        patternMeaning: 否认对……负责
+        direction: zh_to_en
+        items:
+          - zh: 平台方否认对用户上传内容负责。
+            answer: The platform denies responsibility for user-uploaded content.
+            hint: user-uploaded content
+          - zh: 分包商否认对延期交付负责。
+            answer: The subcontractor denies responsibility for the delayed delivery.
+            hint: delayed delivery
+          - zh: 学校不愿否认对校园霸凌防治负有责任。
+            answer: The school is reluctant to deny responsibility for preventing bullying.
+            hint: preventing bullying
+      - key: deny-accusation-build
+        type: sentence_decomposition
+        title: 把否认指控说完整
+        sourceKind: chunk
+        sourceText: deny the accusation
+        fullSentence: At the hearing, he strongly denied the accusation and demanded a public apology.
+        fullSentenceZh: 听证会上，他强烈否认了指控，并要求公开道歉。
+        levels:
+          - level: 1
+            label: 核心句
+            en: He denied the accusation.
+            zh: 他否认了指控。
+            highlight: ''
+            hint: 先说他否认指控
+          - level: 2
+            label: 加强度
+            en: He strongly denied the accusation.
+            zh: 他强烈否认了指控。
+            highlight: strongly
+            hint: 加上强烈
+          - level: 3
+            label: 完整句
+            en: At the hearing, he strongly denied the accusation and demanded a public apology.
+            zh: 听证会上，他强烈否认了指控，并要求公开道歉。
+            highlight: demanded a public apology
+            hint: 加听证场景并补上要求公开道歉
+      - key: deny-access-build
+        type: sentence_decomposition
+        title: 把拒绝访问文件说完整
+        sourceKind: chunk
+        sourceText: deny access to the file
+        fullSentence: For security reasons, IT denied access to the file until the audit was finished.
+        fullSentenceZh: 出于安全考虑，信息技术部门在审计完成前拒绝访问该文件。
+        levels:
+          - level: 1
+            label: 核心句
+            en: IT denied access to the file.
+            zh: 信息技术部门拒绝访问该文件。
+            highlight: ''
+            hint: 先说拒绝访问文件
+          - level: 2
+            label: 加时间条件
+            en: IT denied access to the file until the audit was finished.
+            zh: 信息技术部门在审计完成前拒绝访问该文件。
+            highlight: until the audit was finished
+            hint: 加上直到审计完成
+          - level: 3
+            label: 完整句
+            en: For security reasons, IT denied access to the file until the audit was finished.
+            zh: 出于安全考虑，信息技术部门在审计完成前拒绝访问该文件。
+            highlight: For security reasons
+            hint: 补上出于安全考虑

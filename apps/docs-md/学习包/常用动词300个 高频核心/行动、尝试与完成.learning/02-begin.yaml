@@ -1,0 +1,386 @@
+learning:
+  exercises:
+    pipeline:
+      - key: begin-with-short-review
+        kind: chunk
+        type: chunk_substitution
+        title: 说开场先简短回顾
+        chunk: begins with a short review
+        chunkMeaning: 以简短回顾开场
+        direction: zh_to_en
+        items:
+          - zh: 每周例会都以五分钟回顾开场。
+            answer: The weekly stand-up begins with a short review.
+            hint: The weekly stand-up
+          - zh: 培训第一天总先用小测验 warm-up。
+            answer: Day one of training begins with a short review quiz.
+            hint: review quiz
+          - zh: 她的演讲习惯用一页时间线开场。
+            answer: Her talks begin with a short review on one slide.
+            hint: on one slide
+      - key: begin-by-defining
+        kind: chunk
+        type: chunk_substitution
+        title: 说先界定问题
+        chunk: Begin by defining the problem
+        chunkMeaning: 先从界定问题入手
+        direction: zh_to_en
+        items:
+          - zh: 写方案时，先写清楚要解决什么问题。
+            answer: When you draft a plan, begin by defining the problem.
+            hint: When you draft a plan
+          - zh: 工作坊第一步：团队一起圈定痛点。
+            answer: Step one in the workshop is to begin by defining the problem together.
+            hint: together
+          - zh: 别急着出点子，先界定用户到底卡在哪。
+            answer: Don't rush ideas—begin by defining the problem users face.
+            hint: users face
+      - key: began-working-may
+        kind: chunk
+        type: chunk_substitution
+        title: 说五月起在那上班
+        chunk: began working there in May
+        chunkMeaning: 五月起在那里工作
+        direction: zh_to_en
+        items:
+          - zh: 他五月起在那家诊所上班。
+            answer: He began working there in May.
+            hint: He began working there in May
+          - zh: 实习生五月正式入职远程协作。
+            answer: The intern began working there in May on a remote setup.
+            hint: on a remote setup
+          - zh: 我五月起在那栋楼做现场支持。
+            answer: I began working there in May doing on-site support.
+            hint: on-site support
+      - key: began-to-understand
+        kind: chunk
+        type: chunk_substitution
+        title: 说开始听懂他的意思
+        chunk: began to understand what he meant
+        chunkMeaning: 开始明白他指什么
+        direction: zh_to_en
+        items:
+          - zh: 看完例子我才慢慢听懂老师在说什么。
+            answer: After the examples, I began to understand what he meant.
+            hint: After the examples
+          - zh: 听第二遍录音，她开始懂导师的暗示了。
+            answer: On the second recording, she began to understand what he meant.
+            hint: On the second recording
+          - zh: 同事画图解释后，客户才 GET 到风险点。
+            answer: Once a colleague sketched it out, the client began to understand what he meant.
+            hint: sketched it out
+      - key: began-to-realize
+        kind: chunk
+        type: chunk_substitution
+        title: 说开始意识到有多难
+        chunk: began to realize how difficult it was
+        chunkMeaning: 开始意识到难度
+        direction: zh_to_en
+        items:
+          - zh: 亲手带娃一周后，她才意识到这事多累。
+            answer: After a week of hands-on childcare, she began to realize how difficult it was.
+            hint: hands-on childcare
+          - zh: 跑完第一个马拉松，他才知道三十公里后有多虐。
+            answer: After his first marathon, he began to realize how difficult it was.
+            hint: his first marathon
+          - zh: 亲自对账后，老板才明白财务缺口有多大。
+            answer: Once he checked the books himself, the owner began to realize how difficult it was.
+            hint: checked the books
+      - key: begin-with-basics-again
+        kind: chunk
+        type: chunk_substitution
+        title: 说又从基础讲起
+        chunk: begin with the basics
+        chunkMeaning: 从基础开始
+        direction: zh_to_en
+        items:
+          - zh: 换教材后，下周课要从音标重讲。
+            answer: With the new textbook, next week's class will begin with the basics.
+            hint: next week's class
+          - zh: 新组员入职，培训先从账号权限讲起。
+            answer: For new hires, onboarding will begin with the basics of access.
+            hint: onboarding
+          - zh: 维修课怕大家忘光，第一节又从安全规范开始。
+            answer: The repair course began with the basics of safety again on day one.
+            hint: of safety
+      - key: begin-to-take-shape
+        kind: chunk
+        type: chunk_substitution
+        title: 说方案开始成形
+        chunk: began to take shape after our second meeting
+        chunkMeaning: 第二次会后开始成形
+        direction: zh_to_en
+        items:
+          - zh: 品牌和菜单在第二次碰头后才有模样。
+            answer: The brand and menu began to take shape after our second meeting.
+            hint: The brand and menu
+          - zh: 折纸雕塑在二次草稿后才像成品。
+            answer: The paper sculpture began to take shape after our second meeting.
+            hint: The paper sculpture
+          - zh: 招聘流程在第二轮对齐后总算清晰了。
+            answer: The hiring process began to take shape after our second meeting.
+            hint: The hiring process
+      - key: begin-with-question
+        kind: chunk
+        type: chunk_substitution
+        title: 说用问题开场
+        chunk: began with a question for the audience
+        chunkMeaning: 先向听众抛问题
+        direction: zh_to_en
+        items:
+          - zh: 主持人在年度大会上先问大家去年最大的收获。
+            answer: At the annual conference, the host began with a question for the audience about last year's wins.
+            hint: about last year's wins
+          - zh: 思政课老师用「公平是什么」开场。
+            answer: The civics teacher began with a question for the audience—"What is fairness?"
+            hint: What is fairness
+          - zh: 产品发布会先让观众举手：谁用过旧版？
+            answer: The launch began with a question for the audience—who had used the old version?
+            hint: who had used the old version
+      - key: had-to-begin-again
+        kind: chunk
+        type: chunk_substitution
+        title: 说不得不重新开始
+        chunk: had to begin again
+        chunkMeaning: 只好再来一遍
+        direction: zh_to_en
+        items:
+          - zh: 软件崩溃，整段混音得重做。
+            answer: The software crashed, so we had to begin again.
+            hint: The software crashed
+          - zh: 考官说节奏全乱，演奏要从头拉。
+            answer: The examiner said the tempo was off, so the piece had to begin again.
+            hint: the tempo was off
+          - zh: 签证材料不齐，申请只能重新走流程。
+            answer: Documents were incomplete, so the visa application had to begin again.
+            hint: visa application
+      - key: begin-using-actively
+        kind: chunk
+        type: chunk_substitution
+        title: 说开始主动用英语
+        chunk: begin using the language actively
+        chunkMeaning: 开始主动运用这门语言
+        direction: zh_to_en
+        items:
+          - zh: 交换项目要求你开始主动说法语。
+            answer: The exchange program asks you to begin using the language actively.
+            hint: The exchange program
+          - zh: 读完语法后，他下定决心主动开口练德语。
+            answer: After the grammar unit, he decided to begin using the language actively.
+            hint: decided
+          - zh: 老师希望你们课上就用日语讨论，而不是只记笔记。
+            answer: The teacher wants you to begin using the language actively in class, not just take notes.
+            hint: in class
+      - key: begins-complex-examples
+        kind: chunk
+        type: chunk_substitution
+        title: 说由简入繁
+        chunk: begins with simple examples and gradually becomes more complex
+        chunkMeaning: 由简例渐进到更难
+        direction: zh_to_en
+        items:
+          - zh: 这本算法书从简单例子讲起，后面越来越难。
+            answer: The algorithms book begins with simple examples and gradually becomes more complex.
+            hint: The algorithms book
+          - zh: 健身课程先教基础动作，强度慢慢加上去。
+            answer: The fitness class begins with simple examples and gradually becomes more complex in intensity.
+            hint: in intensity
+          - zh: 绘画网课从线条练起，最后才上大场景。
+            answer: The drawing course begins with simple examples and gradually becomes more complex.
+            hint: The drawing course
+      - key: begin-listen
+        kind: chunk
+        type: chunk_substitution
+        title: 听懂对方说 begin
+        chunk: begin
+        chunkMeaning: 开始
+        direction: en_to_zh
+        items:
+          - en: Begin by defining the problem before you suggest any features.
+            answer: 提功能之前先把问题界定清楚。
+            hint: before you suggest any features
+          - en: I began to understand what he meant only after seeing the numbers.
+            answer: 看完数据我才开始明白他的意思。
+            hint: after seeing the numbers
+          - en: The outline began to take shape after the second workshop.
+            answer: 第二场工作坊后，大纲才开始成形。
+            hint: the second workshop
+      - key: begin-state
+        type: vocab_sentence_building
+        title: 说开始做、意识到与以……开场
+        vocabWord: begin
+        vocabMeaning: 开始
+        direction: zh_to_en
+        patterns:
+          - chunk: begin to
+            items:
+              - zh: 放学后孩子们开始写作业。
+                answer: The kids begin to do homework after school.
+                hint: after school
+              - zh: 天暖了，芽开始冒出来。
+                answer: As it warms up, buds begin to appear.
+                hint: buds；appear
+          - chunk: begin with
+            items:
+              - zh: 行程先从市区博物馆走起。
+                answer: The itinerary begins with the downtown museum.
+                hint: the downtown museum
+              - zh: 菜谱第一步从处理蔬菜开始。
+                answer: The recipe begins with preparing the vegetables.
+                hint: preparing the vegetables
+          - chunk: begin again
+            items:
+              - zh: 一键重置后游戏从零开始。
+                answer: After a reset, the game makes you begin again.
+                hint: After a reset
+              - zh: 失败后你可以在关卡里直接重来。
+                answer: After you fail, you can begin again right on the level.
+                hint: right on the level
+      - key: began-to-other
+        type: pattern_drill
+        title: 说开始做别的事
+        pattern: 'I began to [do].'
+        patternMeaning: 我开始……
+        direction: zh_to_en
+        items:
+          - zh: 住院后他开始留意饮食。
+            answer: After the hospital stay, he began to watch his diet.
+            hint: watch his diet
+          - zh: 天气转凉，院子里鸟开始聚堆。
+            answer: As it cooled, birds began to gather in the yard.
+            hint: gather in the yard
+          - zh: 听完讲座，她打算开始记阅读笔记。
+            answer: After the lecture, she began to keep reading notes.
+            hint: keep reading notes
+      - key: begin-with-other
+        type: pattern_drill
+        title: 说从别的话题起步
+        pattern: begin with [something]
+        patternMeaning: 以……开始
+        direction: zh_to_en
+        items:
+          - zh: 播客每集先播三十秒预告。
+            answer: Each episode begins with a thirty-second trailer.
+            hint: thirty-second trailer
+          - zh: 婚礼司仪从新人相识故事讲起。
+            answer: The emcee begins with how the couple met.
+            hint: how the couple met
+          - zh: 数学课今天从一道趣味题热身。
+            answer: Today's math class begins with a brain teaser.
+            hint: brain teaser
+      - key: begin-by-other
+        type: pattern_drill
+        title: 说用别的动作先开场
+        pattern: begin by [doing]
+        patternMeaning: 先通过……开始
+        direction: zh_to_en
+        items:
+          - zh: 调研报告先画用户旅程图再写结论。
+            answer: Begin by mapping the user journey before you write conclusions in the report.
+            hint: mapping the user journey
+          - zh: 急救培训先让学员检查现场安全。
+            answer: In first-aid training, begin by checking scene safety.
+            hint: checking scene safety
+          - zh: 早晨写作 ritual 先冥想三分钟。
+            answer: My morning writing ritual begins by meditating for three minutes.
+            hint: meditating for three minutes
+      - key: begin-doing-other
+        type: pattern_drill
+        title: 说开始做别的活动
+        pattern: 'I began [doing].'
+        patternMeaning: 我开始做……
+        direction: zh_to_en
+        items:
+          - zh: 毕业那年他开始兼职教吉他。
+            answer: The year he graduated, he began teaching guitar on the side.
+            hint: teaching guitar
+          - zh: 亚麻过敏确诊后我开始自己烤面包。
+            answer: After the flax allergy diagnosis, I began baking my own bread.
+            hint: baking my own bread
+          - zh: 远程办公后她开始下午散步开会。
+            answer: After going remote, she began taking walking meetings in the afternoon.
+            hint: taking walking meetings
+      - key: begin-realize-other
+        type: pattern_drill
+        title: 说在别的事上开始醒悟
+        pattern: begin to realize [clause]
+        patternMeaning: 开始意识到
+        direction: zh_to_en
+        items:
+          - zh: 带新人一个月后，他才意识到管理多耗神。
+            answer: After a month of coaching rookies, he began to realize how draining management was.
+            hint: how draining management was
+          - zh: 复盘丢单后，销售开始意识到话术要改。
+            answer: After reviewing lost deals, sales began to realize the script needed fixing.
+            hint: the script needed fixing
+          - zh: 独居半年后她渐渐意识到需要社交。
+            answer: Half a year living alone, she began to realize she needed more social life.
+            hint: more social life
+      - key: begin-take-shape-other
+        type: pattern_drill
+        title: 说别的事物开始成形
+        pattern: begin to take shape
+        patternMeaning: 开始成形
+        direction: zh_to_en
+        items:
+          - zh: 众筹破十万后，短剧剧本开始有雏形。
+            answer: Once crowdfunding passed a hundred thousand, the short-film script began to take shape.
+            hint: the short-film script
+          - zh: 社员试种三轮后，有机菜园总算像样了。
+            answer: After three planting rounds, the organic plot began to take shape.
+            hint: the organic plot
+          - zh: 联合实验室分工落定后，论文框架才露出来。
+            answer: After roles were set in the joint lab, the paper outline began to take shape.
+            hint: the paper outline
+      - key: begin-by-build
+        type: sentence_decomposition
+        title: 把先界定问题说完整
+        sourceKind: chunk
+        sourceText: Begin by defining the problem
+        fullSentence: Begin by defining the problem clearly, or your team will keep building features nobody asked for.
+        fullSentenceZh: 先把问题界定清楚，否则团队会一直做没人要的功能。
+        levels:
+          - level: 1
+            label: 核心句
+            en: Begin by defining the problem.
+            zh: 先从界定问题开始。
+            highlight: ''
+            hint: 先说界定问题
+          - level: 2
+            label: 加要求
+            en: Begin by defining the problem clearly.
+            zh: 先把问题清楚界定好。
+            highlight: clearly
+            hint: 补上清楚
+          - level: 3
+            label: 完整句
+            en: Begin by defining the problem clearly, or your team will keep building features nobody asked for.
+            zh: 先把问题界定清楚，否则团队会一直做没人要的功能。
+            highlight: or your team will keep building features nobody asked for
+            hint: 补上否则的后果
+      - key: begin-question-build
+        type: sentence_decomposition
+        title: 把用问题开场说完整
+        sourceKind: chunk
+        sourceText: began with a question for the audience
+        fullSentence: She began with a question for the audience about trust, then shared a story from her first job.
+        fullSentenceZh: 她先向听众抛出信任的问题，接着讲了第一份工作的故事。
+        levels:
+          - level: 1
+            label: 核心句
+            en: She began with a question for the audience.
+            zh: 她先向听众提了一个问题。
+            highlight: ''
+            hint: 先说向听众提问
+          - level: 2
+            label: 加话题
+            en: She began with a question for the audience about trust.
+            zh: 她先向听众抛出关于信任的问题。
+            highlight: about trust
+            hint: 加上关于信任
+          - level: 3
+            label: 完整句
+            en: She began with a question for the audience about trust, then shared a story from her first job.
+            zh: 她先向听众抛出信任的问题，接着讲了第一份工作的故事。
+            highlight: then shared a story from her first job
+            hint: 补上然后讲故事

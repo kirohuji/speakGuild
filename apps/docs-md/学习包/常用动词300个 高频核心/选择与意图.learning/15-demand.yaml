@@ -1,0 +1,402 @@
+learning:
+  exercises:
+    pipeline:
+      - key: demanded-explanation
+        kind: chunk
+        type: chunk_substitution
+        title: 说要求给出解释
+        chunk: demanded an explanation
+        chunkMeaning: 要求说明原因
+        direction: zh_to_en
+        items:
+          - zh: 客户要求给出解释。
+            answer: The client demanded an explanation.
+            hint: The client demanded
+          - zh: 记者向发言人追问解释。
+            answer: Reporters demanded an explanation from the spokesperson.
+            hint: from the spokesperson
+          - zh: 她愤怒地要求对方立刻解释。
+            answer: Angrily, she demanded an explanation on the spot.
+            hint: Angrily；on the spot
+      - key: demanded-that-he-leave
+        kind: chunk
+        type: chunk_substitution
+        title: 说要求他离开
+        chunk: demanded that he leave
+        chunkMeaning: 强烈要求他走
+        direction: zh_to_en
+        items:
+          - zh: 房东要求他搬走。
+            answer: The landlord demanded that he leave.
+            hint: The landlord demanded
+          - zh: 人群高呼，要求他立即离开。
+            answer: The crowd demanded that he leave immediately.
+            hint: demanded that he leave；immediately
+          - zh: 董事会决议要求他辞去职务。
+            answer: The board demanded that he leave his post.
+            hint: leave his post
+      - key: demanded-speak-manager
+        kind: chunk
+        type: chunk_substitution
+        title: 说坚持要和经理谈
+        chunk: demanded to speak to the manager
+        chunkMeaning: 要求与经理对话
+        direction: zh_to_en
+        items:
+          - zh: 她坚持要和经理谈。
+            answer: She demanded to speak to the manager.
+            hint: She demanded to speak
+          - zh: 不满意服务，顾客要求见经理。
+            answer: Unhappy with the service, the customer demanded to speak to the manager.
+            hint: Unhappy with the service
+          - zh: 谈判代表坚持要和对方经理面谈。
+            answer: The negotiator demanded to speak to the manager on the other side.
+            hint: on the other side
+      - key: demanded-full-refund
+        kind: chunk
+        type: chunk_substitution
+        title: 说要求全额退款
+        chunk: demanded a full refund
+        chunkMeaning: 要求退全款
+        direction: zh_to_en
+        items:
+          - zh: 买家要求全额退款。
+            answer: The buyer demanded a full refund.
+            hint: The buyer demanded
+          - zh: 航班取消后，乘客集体要求全额退款。
+            answer: After the flight was canceled, passengers demanded a full refund.
+            hint: After the flight was canceled
+          - zh: 她认为被骗，遂要求全额退款并道歉。
+            answer: Feeling cheated, she demanded a full refund and an apology.
+            hint: Feeling cheated；an apology
+      - key: demands-immediate-attention
+        kind: chunk
+        type: chunk_substitution
+        title: 说亟待立即处理
+        chunk: demands immediate attention
+        chunkMeaning: 迫切需要立即关注
+        direction: zh_to_en
+        items:
+          - zh: 人道危机亟待立即关注。
+            answer: The humanitarian crisis demands immediate attention.
+            hint: The humanitarian crisis demands
+          - zh: 这种不平等亟待立即解决。
+            answer: This inequality demands immediate attention.
+            hint: This inequality demands
+          - zh: 领袖们表示气候问题亟待立即行动。
+            answer: Leaders said climate change demands immediate attention.
+            hint: Leaders said；climate change
+      - key: demand-perfection-everyone
+        kind: chunk
+        type: chunk_substitution
+        title: 说对人人要求完美
+        chunk: demand perfection from everyone
+        chunkMeaning: 向所有人苛求完美
+        direction: zh_to_en
+        items:
+          - zh: 别对人人要求完美。
+            answer: Don't demand perfection from everyone.
+            hint: Don't demand perfection
+          - zh: 这位导演对人人要求完美。
+            answer: This director demands perfection from everyone.
+            hint: This director demands
+          - zh: 高标准团队容易对人人要求完美。
+            answer: High-standard teams tend to demand perfection from everyone.
+            hint: High-standard teams tend to
+      - key: demanded-immediate-answer
+        kind: chunk
+        type: chunk_substitution
+        title: 说要求立刻答复
+        chunk: demanded an immediate answer
+        chunkMeaning: 要求马上回答
+        direction: zh_to_en
+        items:
+          - zh: 记者要求立即答复。
+            answer: The journalist demanded an immediate answer.
+            hint: The journalist demanded
+          - zh: 老板在走廊里要求她马上答复。
+            answer: In the hallway, the boss demanded an immediate answer from her.
+            hint: In the hallway；from her
+          - zh: 谈判桌上，对方要求当场答复。
+            answer: At the table, the other side demanded an immediate answer.
+            hint: At the table；the other side
+      - key: demanded-better-conditions
+        kind: chunk
+        type: chunk_substitution
+        title: 说要求改善条件
+        chunk: demanded better conditions
+        chunkMeaning: 要求更好待遇/条件
+        direction: zh_to_en
+        items:
+          - zh: 工人要求改善工作条件。
+            answer: Workers demanded better conditions.
+            hint: Workers demanded
+          - zh: 租户联合起来要求更好的居住条件。
+            answer: Tenants united and demanded better conditions.
+            hint: Tenants united
+          - zh: 罢工者不仅加薪，还要求改善条件。
+            answer: Strikers demanded better conditions, not just higher pay.
+            hint: not just higher pay
+      - key: demands-high-fitness
+        kind: chunk
+        type: chunk_substitution
+        title: 说对体能要求很高
+        chunk: demands a high level of fitness
+        chunkMeaning: 对体能要求很高
+        direction: zh_to_en
+        items:
+          - zh: 这项运动对体能要求很高。
+            answer: This sport demands a high level of fitness.
+            hint: This sport demands
+          - zh: 消防员职位对体能要求很高。
+            answer: Firefighting demands a high level of fitness.
+            hint: Firefighting demands
+          - zh: 高原徒步对体能要求极高。
+            answer: High-altitude hiking demands a high level of fitness.
+            hint: High-altitude hiking
+      - key: demands-concentration
+        kind: chunk
+        type: chunk_substitution
+        title: 说需要高度专注
+        chunk: demands concentration
+        chunkMeaning: 需要集中注意力
+        direction: zh_to_en
+        items:
+          - zh: 外科手术需要高度专注。
+            answer: Surgery demands concentration.
+            hint: Surgery demands
+          - zh: 做定积分题目很耗神，需要专注。
+            answer: Integral problems demand concentration.
+            hint: Integral problems demand
+          - zh: 同声传译对专注度要求极高。
+            answer: Simultaneous interpreting demands concentration.
+            hint: Simultaneous interpreting
+      - key: demand-listen
+        kind: chunk
+        type: chunk_substitution
+        title: 听懂强烈要求和坚持
+        chunk: demand
+        chunkMeaning: 强烈要求；需要（事物）
+        direction: en_to_zh
+        items:
+          - en: She demanded a full refund after the product failed on day one.
+            answer: 产品第一天就坏了，她要求全额退款。
+            hint: on day one
+          - en: The union demanded better conditions for night-shift workers.
+            answer: 工会要求改善夜班工人的工作条件。
+            hint: night-shift workers
+          - en: 'Where''s the manager? — I demanded to speak to the manager.'
+            answer: 经理呢？我坚持要和经理谈。
+            hint: speak to the manager
+      - key: demand-that-listen
+        kind: chunk
+        type: chunk_substitution
+        title: 听懂 demand that 句式
+        chunk: demand that
+        chunkMeaning: 强烈要求……（虚拟语气）
+        direction: en_to_zh
+        items:
+          - en: Protesters demanded that he leave the stage at once.
+            answer: 抗议者要求他立刻下台。
+            hint: leave the stage at once
+          - en: The board demanded that records be kept for ten years.
+            answer: 董事会要求记录保存十年。
+            hint: be kept for ten years
+          - en: Customers demanded that the company offer an explanation.
+            answer: 客户要求公司作出解释。
+            hint: offer an explanation
+      - key: demand-state
+        type: vocab_sentence_building
+        title: 分清向人索取和事物需要
+        vocabWord: demand
+        vocabMeaning: 强烈要求；使需要（难度等）
+        direction: zh_to_en
+        patterns:
+          - chunk: demand a refund
+            items:
+              - zh: 服务太差，我要求退款。
+                answer: The service was awful—I demand a refund.
+                hint: The service was awful
+              - zh: 她书面要求全额退款。
+                answer: She demanded a full refund in writing.
+                hint: in writing
+          - chunk: demand that
+            items:
+              - zh: 家长要求学校加强安保。
+                answer: Parents demanded that the school strengthen security.
+                hint: strengthen security
+              - zh: 选民要求议员公开财务。
+                answer: Voters demanded that lawmakers disclose their finances.
+                hint: disclose their finances
+          - chunk: demand attention
+            items:
+              - zh: 儿童健康问题亟需关注。
+                answer: Children's health issues demand immediate attention.
+                hint: Children's health issues
+              - zh: 这样的技能需要全神贯注。
+                answer: A skill like this demands concentration.
+                hint: A skill like this
+      - key: demand-noun-other
+        type: pattern_drill
+        title: 强烈要求别的东西
+        pattern: demand [noun]
+        patternMeaning: 强烈要求某物
+        direction: zh_to_en
+        items:
+          - zh: 示威者要求正义。
+            answer: Protesters demanded justice.
+            hint: Protesters demanded
+          - zh: 股东要求更高分红。
+            answer: Shareholders demanded higher dividends.
+            hint: higher dividends
+          - zh: 她当场要求对方给一个明确答复。
+            answer: She demanded a clear answer on the spot.
+            hint: a clear answer on the spot
+      - key: demand-that-other
+        type: pattern_drill
+        title: 强烈要求别的行动
+        pattern: demand that [clause]
+        patternMeaning: 强烈要求……
+        direction: zh_to_en
+        items:
+          - zh: 环保组织要求政府减排。
+            answer: Green groups demanded that the government cut emissions.
+            hint: cut emissions
+          - zh: 居民要求开发商停工。
+            answer: Residents demanded that the developer halt construction.
+            hint: halt construction
+          - zh: 编辑要求作者重写导语。
+            answer: The editor demanded that the author rewrite the lead.
+            hint: rewrite the lead
+      - key: demand-to-other
+        type: pattern_drill
+        title: 坚持要求做别的事
+        pattern: demand to [do]
+        patternMeaning: 坚持要求做
+        direction: zh_to_en
+        items:
+          - zh: 他坚持要和律师单独谈。
+            answer: He demanded to speak to his lawyer alone.
+            hint: speak to his lawyer alone
+          - zh: 病人要求马上见医生。
+            answer: The patient demanded to see a doctor immediately.
+            hint: see a doctor immediately
+          - zh: 代表团坚持要参观工厂。
+            answer: The delegation demanded to tour the factory.
+            hint: tour the factory
+      - key: demand-from-other
+        type: pattern_drill
+        title: 向某人索取别的要求
+        pattern: demand [something] from [someone]
+        patternMeaning: 向某人强求
+        direction: zh_to_en
+        items:
+          - zh: 别对孩子苛求满分。
+            answer: Don't demand perfect scores from kids.
+            hint: perfect scores from kids
+          - zh: 管理层向员工要求过度加班。
+            answer: Management demands too much overtime from employees.
+            hint: too much overtime
+          - zh: 合同向供应商要求更高质保。
+            answer: The contract demands higher quality guarantees from suppliers.
+            hint: higher quality guarantees
+      - key: demand-attention-other
+        type: pattern_drill
+        title: 说别的事亟需关注或专注
+        pattern: demand attention / concentration
+        patternMeaning: 亟需关注；需要专注
+        direction: zh_to_en
+        items:
+          - zh: 失联航班事件亟需国际关注。
+            answer: The missing flight demands immediate international attention.
+            hint: immediate international attention
+          - zh: 下围棋下到中盘需要高度专注。
+            answer: Mid-game Go demands concentration.
+            hint: Mid-game Go
+          - zh: 老旧小区改造亟待政府关注。
+            answer: Old neighborhood renewal demands attention from the government.
+            hint: from the government
+      - key: demand-level-other
+        type: pattern_drill
+        title: 说对别的方面要求高
+        pattern: demand a high level of [noun]
+        patternMeaning: 对……要求高
+        direction: zh_to_en
+        items:
+          - zh: 这个 CERT 岗位要求很高的安全意识。
+            answer: This CERT role demands a high level of security awareness.
+            hint: security awareness
+          - zh: 古典芭蕾对柔韧性要求很高。
+            answer: Classical ballet demands a high level of flexibility.
+            hint: flexibility
+          - zh: 外交措辞对分寸感要求极高。
+            answer: Diplomatic wording demands a high level of tact.
+            hint: tact
+      - key: demand-conditions-other
+        type: pattern_drill
+        title: 要求别的改善或答复
+        pattern: demand better conditions / an answer
+        patternMeaning: 要求更好条件；要求答复
+        direction: zh_to_en
+        items:
+          - zh: 护士工会要求改善轮班制度。
+            answer: The nurses' union demanded better conditions in shift scheduling.
+            hint: shift scheduling
+          - zh: 选民邮寄联名信，要求州长答复。
+            answer: Voters mailed a petition demanding an answer from the governor.
+            hint: from the governor
+          - zh: 租户要求房东修缮并改善居住条件。
+            answer: Tenants demanded better conditions and repairs from the landlord.
+            hint: and repairs from the landlord
+      - key: demand-refund-build
+        type: sentence_decomposition
+        title: 把要求全额退款说完整
+        sourceKind: chunk
+        sourceText: demanded a full refund
+        fullSentence: After the course was canceled twice, she demanded a full refund and a written apology.
+        fullSentenceZh: 课程两度取消后，她要求全额退款并书面道歉。
+        levels:
+          - level: 1
+            label: 核心句
+            en: She demanded a full refund.
+            zh: 她要求全额退款。
+            highlight: ''
+            hint: 先说她要求全额退款
+          - level: 2
+            label: 加背景
+            en: After the course was canceled, she demanded a full refund.
+            zh: 课程取消后，她要求全额退款。
+            highlight: After the course was canceled
+            hint: 加上课程取消后
+          - level: 3
+            label: 完整句
+            en: After the course was canceled twice, she demanded a full refund and a written apology.
+            zh: 课程两度取消后，她要求全额退款并书面道歉。
+            highlight: a written apology
+            hint: 补上两度取消和书面道歉
+      - key: demand-manager-build
+        type: sentence_decomposition
+        title: 把坚持见经理说完整
+        sourceKind: chunk
+        sourceText: demanded to speak to the manager
+        fullSentence: Unhappy with the delay, she demanded to speak to the manager before accepting any voucher.
+        fullSentenceZh: 对延误不满，她在接受任何代金券之前坚持要和经理谈。
+        levels:
+          - level: 1
+            label: 核心句
+            en: She demanded to speak to the manager.
+            zh: 她坚持要和经理谈。
+            highlight: ''
+            hint: 先说她坚持见经理
+          - level: 2
+            label: 加原因
+            en: Unhappy with the delay, she demanded to speak to the manager.
+            zh: 对延误不满，她坚持要和经理谈。
+            highlight: Unhappy with the delay
+            hint: 加上对延误不满
+          - level: 3
+            label: 完整句
+            en: Unhappy with the delay, she demanded to speak to the manager before accepting any voucher.
+            zh: 对延误不满，她在接受任何代金券之前坚持要和经理谈。
+            highlight: before accepting any voucher
+            hint: 补上在接受代金券之前

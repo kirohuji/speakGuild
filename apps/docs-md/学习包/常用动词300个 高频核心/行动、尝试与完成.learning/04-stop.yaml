@@ -1,0 +1,386 @@
+learning:
+  exercises:
+    pipeline:
+      - key: stopped-talking
+        kind: chunk
+        type: chunk_substitution
+        title: 说不再说话了
+        chunk: stopped talking
+        chunkMeaning: 停止说话
+        direction: zh_to_en
+        items:
+          - zh: 老师进门后全班一下子安静了。
+            answer: When the teacher walked in, the class stopped talking.
+            hint: When the teacher walked in
+          - zh: 争论太凶，主持人叫停讨论。
+            answer: The argument got too heated, so the host stopped talking everyone down.
+            hint: everyone down
+          - zh: 宝宝睡着后，爸妈压低声音不再聊。
+            answer: After the baby fell asleep, the parents stopped talking.
+            hint: After the baby fell asleep
+      - key: stopped-to-rest
+        kind: chunk
+        type: chunk_substitution
+        title: 说停下来歇一下
+        chunk: stopped to rest
+        chunkMeaning: 停下来休息
+        direction: zh_to_en
+        items:
+          - zh: 爬山到陡坡处，我们停下来喘口气。
+            answer: At the steep part of the hike, we stopped to rest.
+            hint: At the steep part
+          - zh: 快递员爬到五楼，半路停了一下歇脚。
+            answer: The courier climbed to the fifth floor and stopped to rest halfway.
+            hint: halfway
+          - zh: 漫长的排队里，她倚墙停了一会。
+            answer: In the long queue, she leaned on the wall and stopped to rest.
+            hint: leaned on the wall
+      - key: stop-her-from-trying
+        kind: chunk
+        type: chunk_substitution
+        title: 说别拦着她尝试
+        chunk: stop her from trying
+        chunkMeaning: 阻止她去尝试
+        direction: zh_to_en
+        items:
+          - zh: 别因为一次失败就不让她再试。
+            answer: Don't let one failure stop her from trying.
+            hint: one failure
+          - zh: 医生建议休息，可并不影响她继续报名参赛。
+            answer: The doctor said rest, but that shouldn't stop her from trying to compete.
+            hint: to compete
+          - zh: 资金紧也别浇灭她开工作室的念头。
+            answer: Tight funding shouldn't stop her from trying to open a studio.
+            hint: to open a studio
+      - key: stopped-at-cafe
+        kind: chunk
+        type: chunk_substitution
+        title: 说半路在咖啡馆停了一下
+        chunk: stopped at a café on the way home
+        chunkMeaning: 回家路上在咖啡馆停了一下
+        direction: zh_to_en
+        items:
+          - zh: 加班太晚，他回家路上去了趟咖啡馆。
+            answer: Working late, he stopped at a café on the way home.
+            hint: Working late
+          - zh: 下雨天我们一起在半路咖啡馆烘干衣服。
+            answer: In the rain, we stopped at a café on the way home to dry off.
+            hint: to dry off
+          - zh: 孩子闹着吃冰淇淋，回家途中我们拐进咖啡馆。
+            answer: The kid wanted ice cream, so we stopped at a café on the way home.
+            hint: wanted ice cream
+      - key: stopped-working
+        kind: chunk
+        type: chunk_substitution
+        title: 说机器不转了
+        chunk: stopped working
+        chunkMeaning: 停止运转／不工作了
+        direction: zh_to_en
+        items:
+          - zh: 空调突然停工，屋里一下子闷热。
+            answer: The AC stopped working, and the room got stuffy fast.
+            hint: got stuffy fast
+          - zh: 电梯卡在二楼，完全不动了。
+            answer: The elevator stopped working on the second floor.
+            hint: on the second floor
+          - zh: 旧打印机又罢工，只能去文印店。
+            answer: The old printer stopped working again, so we had to use the print shop.
+            hint: the print shop
+      - key: stop-trying-once
+        kind: chunk
+        type: chunk_substitution
+        title: 说别试一次就放弃
+        chunk: stop trying after one failure
+        chunkMeaning: 一次失败就停止尝试
+        direction: zh_to_en
+        items:
+          - zh: 口试挂了一次，别就此不学口语。
+            answer: Don't stop trying after one failure on the oral exam.
+            hint: on the oral exam
+          - zh: 烘焙翻车一回就扔方子，太可惜了。
+            answer: You shouldn't stop trying after one failure with the recipe.
+            hint: with the recipe
+          - zh: 创业者常提醒自己别首战失利就收场。
+            answer: Founders often remind themselves not to stop trying after one failure.
+            hint: remind themselves
+      - key: stop-immediately-pain
+        kind: chunk
+        type: chunk_substitution
+        title: 说疼就立刻停
+        chunk: Stop immediately if you feel pain
+        chunkMeaning: 感到疼痛马上停止
+        direction: zh_to_en
+        items:
+          - zh: 健身时关节疼要马上停。
+            answer: Stop immediately if you feel pain in your joints during a workout.
+            hint: in your joints
+          - zh: 拉伸时刺痛就别硬撑。
+            answer: Stop immediately if you feel pain while stretching.
+            hint: while stretching
+          - zh: 跑步膝盖异样立刻收步。
+            answer: Stop immediately if you feel pain in your knee while running.
+            hint: in your knee
+      - key: never-stop-learning
+        kind: chunk
+        type: chunk_substitution
+        title: 说学习不能停
+        chunk: never really stop learning
+        chunkMeaning: 学习从未真正停止
+        direction: zh_to_en
+        items:
+          - zh: 转行后我才发现人其实一辈子都在学。
+            answer: After changing careers, I realized we never really stop learning.
+            hint: changing careers
+          - zh: 爷爷退休仍每天看书，真是一辈子在学。
+            answer: Grandpa still reads every day in retirement—we never really stop learning.
+            hint: in retirement
+          - zh: 技术迭代快，工程师得终身更新知识。
+            answer: Tech moves fast, so engineers never really stop learning.
+            hint: engineers
+      - key: stopped-halfway
+        kind: chunk
+        type: chunk_substitution
+        title: 说做到一半停了
+        chunk: stopped halfway through the task
+        chunkMeaning: 任务做到一半就停了
+        direction: zh_to_en
+        items:
+          - zh: 停电让他报告写到一半就搁笔。
+            answer: The blackout made him stop halfway through the task on the report.
+            hint: on the report
+          - zh: 她突然身体不适，家务做到一半停了。
+            answer: She felt sick and stopped halfway through the task of cleaning.
+            hint: of cleaning
+          - zh: 预算砍掉，公共设施翻新半途停工。
+            answer: Budget cuts meant the facility upgrade stopped halfway through the task.
+            hint: the facility upgrade
+      - key: stopped-memorizing-rules
+        kind: chunk
+        type: chunk_substitution
+        title: 说不再死背语法
+        chunk: stopped trying to memorize every rule
+        chunkMeaning: 不再试图背每一条规则
+        direction: zh_to_en
+        items:
+          - zh: 换输出课后，我不再死磕每条语法。
+            answer: After the output-focused class, I stopped trying to memorize every rule.
+            hint: output-focused class
+          - zh: 他发现交流顺了，就放下死记时态表。
+            answer: Once conversations flowed, he stopped trying to memorize every rule.
+            hint: conversations flowed
+          - zh: 老师劝学生别再把语法书当口语答案。
+            answer: The teacher told students to stop trying to memorize every rule for speaking.
+            hint: for speaking
+      - key: stop-rethink-approach
+        kind: chunk
+        type: chunk_substitution
+        title: 说停下重新想策略
+        chunk: stop and rethink the whole approach
+        chunkMeaning: 停下来全盘重思做法
+        direction: zh_to_en
+        items:
+          - zh: 转化率低迷时，我们得停一下换思路。
+            answer: When conversion stalled, we had to stop and rethink the whole approach.
+            hint: conversion stalled
+          - zh: 听众反馈听不懂，主持人决定整场调整结构。
+            answer: Listeners were lost, so the host had to stop and rethink the whole approach.
+            hint: Listeners were lost
+          - zh: 试验第三次仍失败，团队被迫停盘复盘。
+            answer: After a third failed trial, the team had to stop and rethink the whole approach.
+            hint: third failed trial
+      - key: stop-listen
+        kind: chunk
+        type: chunk_substitution
+        title: 听懂对方说 stop
+        chunk: stop
+        chunkMeaning: 停止
+        direction: en_to_zh
+        items:
+          - en: Stop immediately if you feel pain in your shoulder.
+            answer: 肩膀疼就立刻停。
+            hint: in your shoulder
+          - en: We stopped to check the map before going any further.
+            answer: 再往前走之前我们停下来看了看地图。
+            hint: check the map
+          - en: Don't stop trying after one failure—the coach said that too.
+            answer: 别试一次失败就放弃——教练也这么说的。
+            hint: the coach
+      - key: stop-state
+        type: vocab_sentence_building
+        title: 说停下做、停下去做与别半途而废
+        vocabWord: stop
+        vocabMeaning: 停止
+        direction: zh_to_en
+        patterns:
+          - chunk: 'stop [doing]'
+            items:
+              - zh: 邻居投诉后，他夜里不再弹琴了。
+                answer: After complaints, he stopped playing piano at night.
+                hint: playing piano at night
+              - zh: 血糖高，她戒了下午奶茶。
+                answer: With high blood sugar, she stopped having milk tea in the afternoon.
+                hint: having milk tea
+          - chunk: stop to
+            items:
+              - zh: 骑了十公里，我们在湖边停下车拍照。
+                answer: After ten kilometers, we stopped to take photos by the lake.
+                hint: take photos by the lake
+              - zh: 赶会前他停下车给猫喂水。
+                answer: Before the fair, he stopped to give the cat water.
+                hint: give the cat water
+          - chunk: never stop learning
+            items:
+              - zh: 转行当老师后，她更觉得要终身学习。
+                answer: After becoming a teacher, she feels we never stop learning.
+                hint: becoming a teacher
+              - zh: 博物馆义工说导览一遍学一点新东西。
+                answer: Museum guides say you never stop learning with each tour.
+                hint: with each tour
+      - key: stopped-doing-other
+        type: pattern_drill
+        title: 说不再做别的事
+        pattern: 'I stopped [doing].'
+        patternMeaning: 我停止做……
+        direction: zh_to_en
+        items:
+          - zh: 确诊乳糖不耐后，我不再空腹喝牛奶。
+            answer: After the lactose diagnosis, I stopped drinking milk on an empty stomach.
+            hint: drinking milk
+          - zh: 失眠改善后，他夜里不刷短视频了。
+            answer: Once sleep improved, he stopped scrolling short videos at night.
+            hint: scrolling short videos
+          - zh: 项目黄了，团队不再周末加班。
+            answer: After the project died, the team stopped working weekends.
+            hint: working weekends
+      - key: stop-to-other
+        type: pattern_drill
+        title: 说停下来去做别的事
+        pattern: 'I stopped to [do].'
+        patternMeaning: 我停下来去……
+        direction: zh_to_en
+        items:
+          - zh: 骑车看见路边野猫，我停下来喂了点猫粮。
+            answer: I saw a stray by the road and stopped to feed it some kibble.
+            hint: feed it some kibble
+          - zh: 写邮件中途，她停下来给客户回电话。
+            answer: Mid-email, she stopped to call the client back.
+            hint: call the client back
+          - zh: 赶路时看见晚霞，我们停下车拍了几张。
+            answer: We were rushing but stopped to snap a few sunset shots.
+            hint: snap a few sunset shots
+      - key: stop-from-other
+        type: pattern_drill
+        title: 说别的事拦不住谁
+        pattern: stop [someone] from [doing]
+        patternMeaning: 阻止某人做……
+        direction: zh_to_en
+        items:
+          - zh: 签证拒签没挡住他再递材料。
+            answer: The visa denial didn't stop him from reapplying with new documents.
+            hint: reapplying
+          - zh: 暴雨没拦住跑者冲过终点。
+            answer: The downpour didn't stop runners from crossing the finish line.
+            hint: crossing the finish line
+          - zh: 经费削减也阻止不了学生办科技展。
+            answer: Budget cuts didn't stop students from running the science fair.
+            hint: running the science fair
+      - key: stop-working-other
+        type: pattern_drill
+        title: 说别的东西突然不转了
+        pattern: stop working
+        patternMeaning: 停止运转
+        direction: zh_to_en
+        items:
+          - zh: 雷雨一过，小区门禁又全挂了。
+            answer: After the thunderstorm, the neighborhood gates stopped working again.
+            hint: the neighborhood gates
+          - zh: 电脑风扇一停，机箱烫得吓人。
+            answer: When the fan stopped working, the case got frighteningly hot.
+            hint: the fan
+          - zh: 旧房车暖气半夜罢工，冻得够呛。
+            answer: The RV heater stopped working at midnight and we froze.
+            hint: at midnight
+      - key: stop-immediately-other
+        type: pattern_drill
+        title: 说在别的情况下立刻停
+        pattern: stop immediately
+        patternMeaning: 立即停止
+        direction: zh_to_en
+        items:
+          - zh: 闻到煤气味要马上停火撤离。
+            answer: If you smell gas, stop immediately and leave.
+            hint: smell gas
+          - zh: 实验液体变色异常，助手被要求立刻停手。
+            answer: When the liquid turned the wrong color, the assistant was told to stop immediately.
+            hint: turned the wrong color
+          - zh: 滑雪看到前方断层警示，必须马上刹车。
+            answer: Seeing a crevasse warning ahead, skiers must stop immediately.
+            hint: a crevasse warning
+      - key: stop-halfway-other
+        type: pattern_drill
+        title: 说别的事做到一半就停
+        pattern: stop halfway through [something]
+        patternMeaning: 做到一半就停止
+        direction: zh_to_en
+        items:
+          - zh: 配音员感冒，动画第二季录到一半搁下了。
+            answer: The voice actor got sick and they stopped halfway through season two.
+            hint: season two
+          - zh: 封路导致马拉松跑到二十公里就腰斩。
+            answer: Road closures made the marathon stop halfway through at twenty kilometers.
+            hint: at twenty kilometers
+          - zh: 翻译合同没结清，书译到第七章停了。
+            answer: An unpaid contract meant the book translation stopped halfway through chapter seven.
+            hint: chapter seven
+      - key: stop-to-build
+        type: sentence_decomposition
+        title: 把停下来去做说完整
+        sourceKind: chunk
+        sourceText: stopped to rest
+        fullSentence: We were almost at the pass, but we stopped to rest because one hiker's ankle was swelling.
+        fullSentenceZh: 快到垭口了，可有个队友脚踝肿了，我们只好停下来歇一下。
+        levels:
+          - level: 1
+            label: 核心句
+            en: We stopped to rest.
+            zh: 我们停下来休息。
+            highlight: ''
+            hint: 先说停下来休息
+          - level: 2
+            label: 加位置
+            en: Near the pass, we stopped to rest.
+            zh: 快到垭口时我们停下来休息。
+            highlight: Near the pass
+            hint: 补上快到垭口
+          - level: 3
+            label: 完整句
+            en: We were almost at the pass, but we stopped to rest because one hiker's ankle was swelling.
+            zh: 快到垭口了，可有个队友脚踝肿了，我们只好停下来歇一下。
+            highlight: because one hiker's ankle was swelling
+            hint: 补上脚踝肿了
+      - key: stop-rethink-build
+        type: sentence_decomposition
+        title: 把停下换思路说完整
+        sourceKind: chunk
+        sourceText: stop and rethink the whole approach
+        fullSentence: Sales stalled, so we stopped and rethink the whole approach before burning more ad budget.
+        fullSentenceZh: 销量停滞了，在烧更多广告费之前我们停下来全盘重想策略。
+        levels:
+          - level: 1
+            label: 核心句
+            en: We stopped and rethink the whole approach.
+            zh: 我们停下来重新想整个做法。
+            highlight: ''
+            hint: 先说停下重想策略
+          - level: 2
+            label: 加原因
+            en: Sales stalled, so we stopped and rethink the whole approach.
+            zh: 销量停滞了，所以我们停下来重想整个做法。
+            highlight: Sales stalled
+            hint: 补上销量停滞
+          - level: 3
+            label: 完整句
+            en: Sales stalled, so we stopped and rethink the whole approach before burning more ad budget.
+            zh: 销量停滞了，在烧更多广告费之前我们停下来全盘重想策略。
+            highlight: before burning more ad budget
+            hint: 补上在烧更多广告费之前

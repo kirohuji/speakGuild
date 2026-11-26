@@ -1,0 +1,369 @@
+learning:
+  exercises:
+    pipeline:
+      - key: achieve-her-goal
+        kind: chunk
+        type: chunk_substitution
+        title: 说达成她的目标
+        chunk: achieved her goal
+        chunkMeaning: 达成她的目标
+        direction: zh_to_en
+        items:
+          - zh: 她今年终于实现了自己的目标。
+            answer: She achieved her goal this year.
+            hint: this year
+          - zh: 坚持训练半年后，他终于达成了当初定的目标。
+            answer: After six months of training, he finally achieved his goal.
+            hint: After six months
+          - zh: 团队超额完成 KPI，也算达成共同目标。
+            answer: The team beat the KPIs, so they achieved their shared goal.
+            hint: shared goal
+      - key: achieve-better-results
+        kind: chunk
+        type: chunk_substitution
+        title: 说获得更好结果
+        chunk: achieve better results
+        chunkMeaning: 获得更好结果
+        direction: zh_to_en
+        items:
+          - zh: 简化流程也许能带来更好结果。
+            answer: A simpler approach may achieve better results.
+            hint: A simpler approach
+          - zh: 这次改动比我们预想的效果更好。
+            answer: We achieved better results this time than we expected.
+            hint: than we expected
+          - zh: 换麦克风位置后，录音质量明显提升。
+            answer: Moving the mic closer achieved better results in the recording.
+            hint: Moving the mic closer
+      - key: achieve-long-term-goals
+        kind: chunk
+        type: chunk_substitution
+        title: 说实现长期目标
+        chunk: achieve long-term goals
+        chunkMeaning: 实现长期目标
+        direction: zh_to_en
+        items:
+          - zh: 持之以恒有助于实现长期目标。
+            answer: Consistency helps you achieve long-term goals.
+            hint: Consistency helps you
+          - zh: 她把钱存进养老金账户，意在长远打算。
+            answer: She saves into her pension to achieve long-term goals.
+            hint: pension
+          - zh: 短期刺激换不来可持续增长。
+            answer: Short-term tricks won't achieve long-term goals.
+            hint: won't
+      - key: achieve-fluency
+        kind: chunk
+        type: chunk_substitution
+        title: 说达到流利水平
+        chunk: achieve fluency
+        chunkMeaning: 达到流利
+        direction: zh_to_en
+        items:
+          - zh: 仅靠背语法没法快速做到流利口语。
+            answer: You can't achieve fluency just by understanding grammar.
+            hint: just by understanding grammar
+          - zh: 要在另一门语言里达到流利，需要时间。
+            answer: It takes time to achieve fluency in another language.
+            hint: in another language
+          - zh: 沉浸式营期帮她三个月内口语明显流利了。
+            answer: The immersion camp helped her achieve fluency within three months.
+            hint: immersion camp
+      - key: hard-to-achieve
+        kind: chunk
+        type: chunk_substitution
+        title: 说难以实现
+        chunk: hard to achieve
+        chunkMeaning: 难以实现
+        direction: zh_to_en
+        items:
+          - zh: 真正的流利很难在几个月内做到。
+            answer: Real fluency is hard to achieve in a few months.
+            hint: in a few months
+          - zh: 完美平衡在真实项目里往往难觅。
+            answer: A perfect balance is hard to achieve in real projects.
+            hint: real projects
+          - zh: 无噪声的录音棚级音质在客厅很难复制。
+            answer: Studio-level silence is hard to achieve in a living room.
+            hint: living room
+      - key: achieve-desired-effect
+        kind: chunk
+        type: chunk_substitution
+        title: 说达到预期效果
+        chunk: achieve the desired effect
+        chunkMeaning: 达到预期效果
+        direction: zh_to_en
+        items:
+          - zh: 灯光师调整后，舞台达到了想要的效果。
+            answer: After the lighting tweak, the stage achieved the desired effect.
+            hint: lighting tweak
+          - zh: 这剂药膏似乎达到了医生预期的疗效。
+            answer: The ointment seems to have achieved the desired effect.
+            hint: seems to have
+          - zh: 动画节奏一改，紧张感马上出来了。
+            answer: Changing the animation timing achieved the desired effect instantly.
+            hint: animation timing
+      - key: achieve-its-target
+        kind: chunk
+        type: chunk_substitution
+        title: 说达成指标
+        chunk: achieved its target
+        chunkMeaning: 达成目标值
+        direction: zh_to_en
+        items:
+          - zh: 分公司今年完成了总部定的销售指标。
+            answer: The branch achieved its target this year.
+            hint: branch
+          - zh: 减排项目提前两个月达成年限目标。
+            answer: The emissions project achieved its target two months early.
+            hint: two months early
+          - zh: 基金换手率超过预期，却没实现收益目标。
+            answer: Turnover beat forecasts, but the fund still didn't achieve its target.
+            hint: didn't
+      - key: success-takes-time
+        kind: chunk
+        type: chunk_substitution
+        title: 说成功需要时间达成
+        chunk: success takes time to achieve
+        chunkMeaning: 成功需时日方可达成
+        direction: zh_to_en
+        items:
+          - zh: 成就要靠时间慢慢积累。
+            answer: Success takes time to achieve.
+            hint: Success takes time
+          - zh: 创始人跟投资人强调：别指望一夜暴富。
+            answer: The founder told investors success takes time to achieve.
+            hint: told investors
+          - zh: 这门手艺不是三天能炼成的。
+            answer: Mastery isn't instant—success takes time to achieve.
+            hint: Mastery isn't instant
+      - key: achieve-perfect-balance
+        kind: chunk
+        type: chunk_substitution
+        title: 说难以达到完美平衡
+        chunk: "it's difficult to achieve a perfect balance"
+        chunkMeaning: 难达完美平衡
+        direction: zh_to_en
+        items:
+          - zh: 要在价格和品质间完美平衡很难。
+            answer: It's difficult to achieve a perfect balance between price and quality.
+            hint: between price and quality
+          - zh: 工作与育儿的理想平衡可遇不可求。
+            answer: It's difficult to achieve a perfect balance between work and parenting.
+            hint: work and parenting
+          - zh: 设计团队承认音效与画面很难兼得。
+            answer: The design team admits it's difficult to achieve a perfect balance between sound and visuals.
+            hint: admits
+      - key: achieve-results-time
+        kind: chunk
+        type: chunk_substitution
+        title: 说改法带来更好成效
+        chunk: achieved much better results after changing the approach
+        chunkMeaning: 换思路后成果大增
+        direction: zh_to_en
+        items:
+          - zh: 他们换了教学方法，效果明显变好。
+            answer: They achieved much better results after changing the approach.
+            hint: changing the approach
+          - zh: 换供应商后，交付准时率大幅上升。
+            answer: The company achieved much better results after changing suppliers.
+            hint: changing suppliers
+          - zh: 调整定价策略后，复购率提升了。
+            answer: We achieved much better results after changing the pricing strategy.
+            hint: pricing strategy
+      - key: achieve-listen
+        kind: chunk
+        type: chunk_substitution
+        title: 听懂对方的达成
+        chunk: achieve
+        chunkMeaning: 达成；实现
+        direction: en_to_zh
+        items:
+          - en: Consistency helps you achieve long-term goals without burning out.
+            answer: 持之以恒有助于实现长期目标又不易筋疲力尽。
+            hint: without burning out
+          - en: Real fluency is hard to achieve if you never speak outside class.
+            answer: 若从不在课外开口，真正的流利很难做到。
+            hint: outside class
+          - en: The campaign achieved its target two weeks ahead of schedule.
+            answer: 这场活动提前两周完成了指标。
+            hint: ahead of schedule
+      - key: achieve-state
+        type: vocab_sentence_building
+        title: 说实现目标、效果更好与流利
+        vocabWord: achieve
+        vocabMeaning: 达成；实现
+        direction: zh_to_en
+        patterns:
+          - chunk: achieve long-term goals
+            items:
+              - zh: 定投是为了慢慢实现财务自由这类长期目标。
+                answer: Regular investing helps you achieve long-term goals like financial independence.
+                hint: financial independence
+              - zh: 双语教育若要见效，家长得坚持好几年。
+                answer: Bilingual education takes years before families achieve long-term goals.
+                hint: takes years
+          - chunk: achieve better results
+            items:
+              - zh: 把会议改短，协作往往能更见成效。
+                answer: Shorter meetings often achieve better results for collaboration.
+                hint: Shorter meetings
+              - zh: A/B 测试帮团队选出了转化率更高的方案。
+                answer: A/B tests helped the team achieve better results on conversion.
+                hint: conversion
+          - chunk: achieve fluency
+            items:
+              - zh: 每天开口十分钟，比周末突击更有助于流利。
+                answer: Ten minutes of speaking daily helps you achieve fluency faster than weekend cramming.
+                hint: Ten minutes
+              - zh: 海外交换一学期，她想在那边把口语练流利。
+                answer: On her exchange semester, she hopes to achieve fluency abroad.
+                hint: exchange semester
+      - key: achieve-goal-other
+        type: pattern_drill
+        title: 说实现别的目标
+        pattern: achieve a goal
+        patternMeaning: 达成目标
+        direction: zh_to_en
+        items:
+          - zh: 他戒烟满一年，算完成个人目标。
+            answer: He achieved his goal of quitting smoking for a year.
+            hint: quitting smoking
+          - zh: 乐队终于办成了梦寐以求的巡演。
+            answer: The band achieved its goal of a dream tour.
+            hint: dream tour
+          - zh: 科研小组把样本成功率提到了八成。
+            answer: The lab team achieved its goal of an eighty-percent success rate.
+            hint: success rate
+      - key: achieve-result-other
+        type: pattern_drill
+        title: 说在别处取得成果
+        pattern: achieve better results
+        patternMeaning: 获得更好结果
+        direction: zh_to_en
+        items:
+          - zh: 精简幻灯片让观众反馈更积极。
+            answer: Slimmer slides achieved better results in audience feedback.
+            hint: audience feedback
+          - zh: 改派班次后，投诉率降了一半。
+            answer: Rescheduling shifts achieved better results on complaint rates.
+            hint: complaint rates
+          - zh: 用本地服务器，亚太区延迟明显改善。
+            answer: Local servers achieved better results for latency in Asia-Pacific.
+            hint: Asia-Pacific
+      - key: achieve-target-other
+        type: pattern_drill
+        title: 说达成别的指标
+        pattern: achieve a target
+        patternMeaning: 完成指标
+        direction: zh_to_en
+        items:
+          - zh: 马拉松训练营帮多数人跑进四小时。
+            answer: The marathon clinic helped most runners achieve their target times.
+            hint: target times
+          - zh: 节能改造后，楼宇提前达标。
+            answer: After retrofitting, the building achieved its energy target early.
+            hint: energy target
+          - zh: 筹款晚会使善款超过既定数目。
+            answer: The gala achieved its fundraising target with room to spare.
+            hint: fundraising target
+      - key: hard-achieve-other
+        type: pattern_drill
+        title: 说别的事难以做到
+        pattern: hard to achieve
+        patternMeaning: 难以实现
+        direction: zh_to_en
+        items:
+          - zh: 零客诉在餐饮旺季几乎不可能。
+            answer: Zero complaints are hard to achieve during peak dining season.
+            hint: peak dining season
+          - zh: 完全对称的庭院布局很难施工到位。
+            answer: Perfect symmetry is hard to achieve in courtyard landscaping.
+            hint: courtyard landscaping
+          - zh: 全天候无人值守仍难以在山区基站实现。
+            answer: Fully unattended sites are hard to achieve on mountain base stations.
+            hint: mountain base stations
+      - key: achieve-fluency-other
+        type: pattern_drill
+        title: 说在别的语言里求流利
+        pattern: achieve fluency
+        patternMeaning: 达到流利
+        direction: zh_to_en
+        items:
+          - zh: 她在法国呆了一年，法语已经接近流利。
+            answer: After a year in France, she nearly achieved fluency in French.
+            hint: in French
+          - zh: 播客跟读计划帮不少学员口语上了一个台阶。
+            answer: The podcast shadowing plan helped learners achieve fluency faster.
+            hint: shadowing plan
+          - zh: 没有输出练习，很难在商务场合流利表达。
+            answer: Without output practice, it's tough to achieve fluency in meetings.
+            hint: in meetings
+      - key: achieve-effect-other
+        type: pattern_drill
+        title: 说在别处达到想要效果
+        pattern: achieve the desired effect
+        patternMeaning: 达到预期效果
+        direction: zh_to_en
+        items:
+          - zh: 加深阴影后，海报层次更分明了。
+            answer: Darker shadows achieved the desired effect on the poster.
+            hint: on the poster
+          - zh: 加了一点混响，人声温暖了许多。
+            answer: A touch of reverb achieved the desired effect on the vocals.
+            hint: on the vocals
+          - zh: 放慢片头字幕，悬念感立刻上来了。
+            answer: Slowing the title crawl achieved the desired effect for suspense.
+            hint: title crawl
+      - key: achieve-goal-build
+        type: sentence_decomposition
+        title: 把实现目标说完整
+        sourceKind: chunk
+        sourceText: achieved her goal
+        fullSentence: After months of setbacks, she achieved her goal of publishing the novel before she turned thirty.
+        fullSentenceZh: 经历数月挫折后，她在三十岁前实现了出版小说的目标。
+        levels:
+          - level: 1
+            label: 核心句
+            en: She achieved her goal.
+            zh: 她实现了自己的目标。
+            highlight: ''
+            hint: 先说实现目标
+          - level: 2
+            label: 加内容
+            en: She achieved her goal of publishing a novel.
+            zh: 她实现了出版小说的目标。
+            highlight: of publishing a novel
+            hint: 加上出版小说
+          - level: 3
+            label: 完整句
+            en: After months of setbacks, she achieved her goal of publishing the novel before she turned thirty.
+            zh: 经历数月挫折后，她在三十岁前实现了出版小说的目标。
+            highlight: After months of setbacks
+            hint: 补上历经挫折、三十岁前
+      - key: achieve-fluency-build
+        type: sentence_decomposition
+        title: 把达到流利说完整
+        sourceKind: chunk
+        sourceText: achieve fluency
+        fullSentence: It takes years of daily output practice to achieve fluency in a language you only study part-time.
+        fullSentenceZh: 兼职学一门语言，要靠多年日常输出练习才可能达到流利。
+        levels:
+          - level: 1
+            label: 核心句
+            en: It takes time to achieve fluency.
+            zh: 达到流利需要时间。
+            highlight: ''
+            hint: 先说需要时间
+          - level: 2
+            label: 加语言
+            en: It takes time to achieve fluency in another language.
+            zh: 在另一门语言里达到流利需要时间。
+            highlight: in another language
+            hint: 加上另一门语言
+          - level: 3
+            label: 完整句
+            en: It takes years of daily output practice to achieve fluency in a language you only study part-time.
+            zh: 兼职学一门语言，要靠多年日常输出练习才可能达到流利。
+            highlight: years of daily output practice
+            hint: 补上多年日常输出、兼职学习

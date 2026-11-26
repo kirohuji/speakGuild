@@ -1,0 +1,386 @@
+learning:
+  exercises:
+    pipeline:
+      - key: repair-the-damage
+        kind: chunk
+        type: chunk_substitution
+        title: 说修复受损（偏久、偏重）
+        chunk: repair the damage
+        chunkMeaning: 修复损坏（常指实物或后果）
+        direction: zh_to_en
+        items:
+          - zh: 修复损坏花了好几个月。
+            answer: It took months to repair the damage.
+            hint: It took months
+          - zh: 洪水过后，村里整年都在补路修房。
+            answer: After the flood, the village spent a year repairing the damage.
+            hint: After the flood
+          - zh: 名誉受损，可比修墙难多了。
+            answer: Fixing a reputation is harder than repairing physical damage.
+            hint: physical damage
+      - key: repair-a-leak
+        kind: chunk
+        type: chunk_substitution
+        title: 说修补漏水点
+        chunk: repair a leak
+        chunkMeaning: 修补渗漏（实物维修）
+        direction: zh_to_en
+        items:
+          - zh: 修补漏水花了一个小时。
+            answer: It took an hour to repair the leak.
+            hint: It took an hour
+          - zh: 师傅昨天把厨房水管漏点补好了。
+            answer: The plumber repaired the leak in the kitchen pipe yesterday.
+            hint: kitchen pipe
+          - zh: 阁楼还在渗水，得先找漏点再修。
+            answer: The attic is still damp—we need to find the leak before we repair it.
+            hint: find the leak
+      - key: repair-a-relationship
+        kind: chunk
+        type: chunk_substitution
+        title: 说修复关系
+        chunk: repair a relationship
+        chunkMeaning: 修复人际关系（抽象，仍用 repair）
+        direction: zh_to_en
+        items:
+          - zh: 他们努力修复彼此的关系。
+            answer: They worked hard to repair their relationship.
+            hint: worked hard to
+          - zh: 一场误会之后，同事用了半年重建信任。
+            answer: After a misunderstanding, the colleagues spent half a year repairing their relationship.
+            hint: misunderstanding
+          - zh: 道歉只是开始，修复关系要时间。
+            answer: An apology is only a start—repairing a relationship takes time.
+            hint: takes time
+      - key: repair-broken-hinge
+        kind: chunk
+        type: chunk_substitution
+        title: 说修好坏掉的铰链
+        chunk: repair a broken hinge
+        chunkMeaning: 修理坏掉的铰链（典型实物 repair）
+        direction: zh_to_en
+        items:
+          - zh: 你能修好这个柜子坏掉的铰链吗？
+            answer: Can you repair the broken hinge on this cupboard?
+            hint: on this cupboard
+          - zh: 柜门又掉了，铰链得换。
+            answer: The door fell off again—we need to repair the broken hinge.
+            hint: fell off again
+          - zh: 他网购了合页自己装。
+            answer: He ordered new hinges and repaired the broken hinge himself.
+            hint: new hinges
+      - key: repair-under-warranty
+        kind: chunk
+        type: chunk_substitution
+        title: 说保修期内送修
+        chunk: repair under warranty
+        chunkMeaning: 在保修范围内维修
+        direction: zh_to_en
+        items:
+          - zh: 店家在保修期内修好了笔记本。
+            answer: The shop repaired the laptop under warranty.
+            hint: The shop repaired
+          - zh: 风扇异响，还在保，直接送官方。
+            answer: The fan rattles—repair it under warranty at the official service centre.
+            hint: official service centre
+          - zh: 过保就只能自费修了。
+            answer: Once the warranty ends, you pay to repair it yourself.
+            hint: pay to repair
+      - key: repair-at-own-expense
+        kind: chunk
+        type: chunk_substitution
+        title: 说自费维修
+        chunk: repair at your own expense
+        chunkMeaning: 自己掏钱修
+        direction: zh_to_en
+        items:
+          - zh: 业主同意自费修好围栏。
+            answer: The owner agreed to repair the fence at his own expense.
+            hint: at his own expense
+          - zh: 人为损坏不算保内，得自己掏钱。
+            answer: Damage from misuse isn't covered—you repair it at your own expense.
+            hint: isn't covered
+          - zh: 租户把门锁弄坏了，按规定自费换。
+            answer: The tenant broke the lock and must repair it at her own expense.
+            hint: broke the lock
+      - key: repair-it-yourself
+        kind: chunk
+        type: chunk_substitution
+        title: 说自己动手修
+        chunk: repair it yourself
+        chunkMeaning: 自行维修
+        direction: zh_to_en
+        items:
+          - zh: 你能自己修吗？
+            answer: Can you repair it yourself?
+            hint: Can you repair it yourself
+          - zh: 教程很清楚，我自己换了电池。
+            answer: The guide was clear, so I repaired it myself.
+            hint: I repaired it myself
+          - zh: 精密零件别硬撬，还是送修吧。
+            answer: Don't force delicate parts—better not repair it yourself.
+            hint: delicate parts
+      - key: repair-the-road
+        kind: chunk
+        type: chunk_substitution
+        title: 说风暴后修路
+        chunk: repaired the road after the storm
+        chunkMeaning: 灾后修复道路
+        direction: zh_to_en
+        items:
+          - zh: 暴风雨后他们修路补坑。
+            answer: They repaired the road after the storm.
+            hint: They repaired the road
+          - zh: 施工队通宵铺沥青。
+            answer: The crew repaired the road after the storm by laying asphalt overnight.
+            hint: laying asphalt
+          - zh: 主路封了一个月才通车。
+            answer: The main road was closed for a month while they repaired it after the storm.
+            hint: was closed for a month
+      - key: equipment-needs-repair
+        kind: chunk
+        type: chunk_substitution
+        title: 说设备需要送修
+        chunk: The equipment needs to be repaired
+        chunkMeaning: 设备需要维修（较正式说法）
+        direction: zh_to_en
+        items:
+          - zh: 设备得送修。
+            answer: The equipment needs to be repaired.
+            hint: needs to be repaired
+          - zh: 检测仪偏差超标，必须返厂。
+            answer: The tester is out of spec—the equipment needs to be repaired at the factory.
+            hint: out of spec
+          - zh: 保险公司要求先鉴定再修。
+            answer: The insurer wants an assessment before the equipment is repaired.
+            hint: before the equipment is repaired
+      - key: too-damaged-to-repair
+        kind: chunk
+        type: chunk_substitution
+        title: 说损坏严重无法修
+        chunk: too badly damaged to repair
+        chunkMeaning: 破损太重修不了
+        direction: zh_to_en
+        items:
+          - zh: 机器损毁太厉害，修不了。
+            answer: The machine is too badly damaged to repair.
+            hint: too badly damaged to repair
+          - zh: 主板泡了水，师傅说没意义修。
+            answer: The board was soaked—the mechanic said it's too badly damaged to repair.
+            hint: was soaked
+          - zh: 有些软件 bug 能马上 fix，机身弯了就得整件换。
+            answer: Some software bugs you fix fast; if the frame is bent, it's too badly damaged to repair.
+            hint: frame is bent
+      - key: fixed-quickly-repair-longer
+        kind: chunk
+        type: chunk_substitution
+        title: 对比 fix 快修与 repair 大修
+        chunk: Some problems can be fixed quickly, while physical damage may take much longer to repair.
+        chunkMeaning: 有些问题能快改，实物损坏却要慢慢修
+        direction: zh_to_en
+        items:
+          - zh: 软件问题常常能马上改，实体损坏却要修很久。
+            answer: Some problems can be fixed quickly, while physical damage may take much longer to repair.
+            hint: fixed quickly；much longer to repair
+          - zh: 删错配置能立刻回滚，屋顶破洞得等工匠。
+            answer: A wrong config can be fixed quickly; a hole in the roof takes much longer to repair.
+            hint: wrong config；hole in the roof
+          - zh: 客户要懂：快捷键能 fix 流程，裂缝得专业 repair。
+            answer: Clients should know a workflow can be fixed quickly, but a crack may take much longer to repair.
+            hint: workflow；a crack
+      - key: repair-listen
+        kind: chunk
+        type: chunk_substitution
+        title: 听懂对方说实物维修
+        chunk: repair
+        chunkMeaning: 修复（偏正式／实体）
+        direction: en_to_zh
+        items:
+          - en: The shop repaired the laptop under warranty.
+            answer: 店家在保修期内修好了笔记本。
+            hint: under warranty
+          - en: They worked hard to repair their relationship.
+            answer: 他们努力修复彼此的关系。
+            hint: their relationship
+          - en: The road is being repaired.
+            answer: 这条路正在维修。
+            hint: is being repaired
+      - key: repair-state
+        type: vocab_sentence_building
+        title: 说修设备、补漏和修关系
+        vocabWord: repair
+        vocabMeaning: 修复（实物损坏或关系）
+        direction: zh_to_en
+        patterns:
+          - chunk: repair equipment
+            items:
+              - zh: 起重设备该返厂大修了。
+                answer: The lifting equipment needs to be repaired.
+                hint: lifting equipment
+              - zh: 他们定期检修生产线上的机器。
+                answer: They repair equipment on the production line regularly.
+                hint: production line
+          - chunk: repair a leak
+            items:
+              - zh: 卫生间的漏点终于补上了。
+                answer: They finally repaired the leak in the bathroom.
+                hint: in the bathroom
+              - zh: 屋顶漏水，得先关总阀再修。
+                answer: The roof is leaking—shut the main valve before you repair the leak.
+                hint: main valve
+          - chunk: repair a relationship
+            items:
+              - zh: 坦诚谈过一次后，父女关系和缓了。
+                answer: After an honest talk, they began repairing their relationship.
+                hint: honest talk
+              - zh: 团队冲突后，领导安排了一对一沟通。
+                answer: After team conflict, the lead helped repair relationships one by one.
+                hint: one by one
+      - key: repair-damage-pattern
+        type: pattern_drill
+        title: 用 repair damage 说修复后果
+        pattern: repair [damage]
+        patternMeaning: 修复受损
+        direction: zh_to_en
+        items:
+          - zh: 风暴毁坏了码头，工人整季都在补。
+            answer: The storm wrecked the pier—workers spent the season repairing the damage.
+            hint: wrecked the pier
+          - zh: 数据被删后，他们尽力恢复记录。
+            answer: After the data was wiped, they did their best to repair the damage to the records.
+            hint: to the records
+          - zh: 这场公关危机伤害了品牌，需要时间弥补。
+            answer: The PR crisis hurt the brand—it will take time to repair the damage.
+            hint: the brand
+      - key: repair-equipment-pattern
+        type: pattern_drill
+        title: 用 repair equipment 说修机器
+        pattern: repair [equipment]
+        patternMeaning: 修理设备
+        direction: zh_to_en
+        items:
+          - zh: 技工修好了印刷机。
+            answer: The technician repaired the press.
+            hint: the press
+          - zh: 这台仪器每年都要校准维修。
+            answer: This instrument is repaired and calibrated every year.
+            hint: calibrated
+          - zh: 他们没法当场修烤炉，只能订件。
+            answer: They couldn't repair the oven on site—they had to order parts.
+            hint: order parts
+      - key: be-repaired-pattern
+        type: pattern_drill
+        title: 用 be repaired 说正在被修
+        pattern: '[something] is being repaired'
+        patternMeaning: 某物正在维修中
+        direction: zh_to_en
+        items:
+          - zh: 电梯还在修，请走楼梯。
+            answer: The lift is being repaired—please use the stairs.
+            hint: use the stairs
+          - zh: 我的表在店里，大概周五好。
+            answer: My watch is being repaired at the shop—it should be ready Friday.
+            hint: ready Friday
+          - zh: 桥梁半幅通行，另一侧在施工。
+            answer: The bridge is being repaired, so only one lane is open.
+            hint: one lane is open
+      - key: repair-yourself-pattern
+        type: pattern_drill
+        title: 用 repair yourself 说自己修
+        pattern: repair [something] yourself
+        patternMeaning: 自己动手维修
+        direction: zh_to_en
+        items:
+          - zh: 他换了履带，自己修好了割草机。
+            answer: He repaired the mower himself after changing the track.
+            hint: changing the track
+          - zh: 密封圈不贵，你可以自己换。
+            answer: The seal is cheap—you can repair the tap yourself.
+            hint: the tap
+          - zh: 高压部件别自己捣鼓。
+            answer: Don't repair the high-voltage unit yourself.
+            hint: high-voltage unit
+      - key: repair-warranty-pattern
+        type: pattern_drill
+        title: 用 under warranty 说保内维修
+        pattern: repair [something] under warranty
+        patternMeaning: 保修期内修理
+        direction: zh_to_en
+        items:
+          - zh: 手机屏幕免费换了，还在保。
+            answer: They repaired the phone screen under warranty for free.
+            hint: for free
+          - zh: 电机烧毁，厂家保内换新。
+            answer: The motor burned out—the maker repaired it under warranty with a replacement.
+            hint: with a replacement
+          - zh: 发票丢了就难走保内流程。
+            answer: Without the receipt, it's hard to repair it under warranty.
+            hint: Without the receipt
+      - key: repair-expense-pattern
+        type: pattern_drill
+        title: 用 at own expense 说自费修
+        pattern: repair [something] at your own expense
+        patternMeaning: 自费维修
+        direction: zh_to_en
+        items:
+          - zh: 窗户被球砸破，住户自费换玻璃。
+            answer: A ball broke the window—the resident repaired it at her own expense.
+            hint: broke the window
+          - zh: 条款写明人为损坏自理。
+            answer: The terms say you repair accidental damage at your own expense.
+            hint: accidental damage
+          - zh: 他自费修好了祖传挂钟。
+            answer: He repaired the family clock at his own expense.
+            hint: family clock
+      - key: repair-leak-build
+        type: sentence_decomposition
+        title: 把修漏水说完整
+        sourceKind: chunk
+        sourceText: repair a leak
+        fullSentence: It took an hour to repair the leak because we had to shut off the main valve first.
+        fullSentenceZh: 修漏水花了一个小时，因为我们得先关掉总阀。
+        levels:
+          - level: 1
+            label: 核心句
+            en: We repaired the leak.
+            zh: 我们修好了漏水。
+            highlight: ''
+            hint: 先说修好了漏水
+          - level: 2
+            label: 加耗时
+            en: It took an hour to repair the leak.
+            zh: 修漏水花了一个小时。
+            highlight: It took an hour
+            hint: 补上花了一小时
+          - level: 3
+            label: 完整句
+            en: It took an hour to repair the leak because we had to shut off the main valve first.
+            zh: 修漏水花了一个小时，因为我们得先关掉总阀。
+            highlight: shut off the main valve first
+            hint: 补先得关总阀
+      - key: repair-relationship-build
+        type: sentence_decomposition
+        title: 把修复关系说完整
+        sourceKind: chunk
+        sourceText: repair a relationship
+        fullSentence: They worked hard to repair their relationship after months of silence.
+        fullSentenceZh: 冷战数月后，他们努力修复彼此的关系。
+        levels:
+          - level: 1
+            label: 核心句
+            en: They worked to repair their relationship.
+            zh: 他们努力修复关系。
+            highlight: ''
+            hint: 先说努力修复关系
+          - level: 2
+            label: 加强程度
+            en: They worked hard to repair their relationship.
+            zh: 他们努力修复彼此的关系。
+            highlight: worked hard
+            hint: 补上努力工作
+          - level: 3
+            label: 完整句
+            en: They worked hard to repair their relationship after months of silence.
+            zh: 冷战数月后，他们努力修复彼此的关系。
+            highlight: after months of silence
+            hint: 补上数月冷战

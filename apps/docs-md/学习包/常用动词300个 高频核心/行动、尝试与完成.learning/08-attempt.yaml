@@ -1,0 +1,369 @@
+learning:
+  exercises:
+    pipeline:
+      - key: attempt-to-open-door
+        kind: chunk
+        type: chunk_substitution
+        title: 说试着打开门
+        chunk: attempted to open the door
+        chunkMeaning: 试着打开门
+        direction: zh_to_en
+        items:
+          - zh: 我试着开门，但锁住了。
+            answer: I attempted to open the door, but it was locked.
+            hint: but it was locked
+          - zh: 保安先试着开侧门，再去找钥匙。
+            answer: The guard attempted to open the side door first before looking for keys.
+            hint: the side door
+          - zh: 孩子使劲推门，怎么也打不开。
+            answer: The kid attempted to open the door again and again, without success.
+            hint: again and again
+      - key: attempt-the-climb-alone
+        kind: chunk
+        type: chunk_substitution
+        title: 说独自尝试攀登
+        chunk: attempt the climb alone
+        chunkMeaning: 独自尝试攀登
+        direction: zh_to_en
+        items:
+          - zh: 他不该独自尝试攀登那座峰。
+            answer: He shouldn't attempt the climb alone.
+            hint: shouldn't
+          - zh: 向导走了，他们还是决定两人一起试爬。
+            answer: After the guide left, they decided not to attempt the climb alone.
+            hint: not to attempt
+          - zh: 纪录片里那位登山者第一次独自挑战这条线。
+            answer: In the documentary, the climber attempted the climb alone for the first time.
+            hint: for the first time
+      - key: attempt-difficult-task
+        kind: chunk
+        type: chunk_substitution
+        title: 说尝试困难任务
+        chunk: attempt a difficult task
+        chunkMeaning: 尝试一项困难任务
+        direction: zh_to_en
+        items:
+          - zh: 她只用基础工具就尝试了一次难修。
+            answer: She attempted a difficult repair with only basic tools.
+            hint: a difficult repair
+          - zh: 班级被要求尝试一项跨学科课题。
+            answer: The class was asked to attempt a difficult task across subjects.
+            hint: across subjects
+          - zh: 新手别一上来就挑战最难的关卡。
+            answer: Beginners shouldn't attempt a difficult task right at the start.
+            hint: right at the start
+      - key: attempt-to-solve
+        kind: chunk
+        type: chunk_substitution
+        title: 说尝试解决问题
+        chunk: attempt to solve
+        chunkMeaning: 尝试解决
+        direction: zh_to_en
+        items:
+          - zh: 工程师试图手动排查故障。
+            answer: The engineer attempted to solve the issue manually.
+            hint: manually
+          - zh: 我们试过用旧版脚本修，但没用。
+            answer: We attempted to solve it with an older script, but it didn't work.
+            hint: older script
+          - zh: 小组今晚要试着把争议点厘清。
+            answer: The team will attempt to solve the sticking points tonight.
+            hint: sticking points
+      - key: attempt-to-escape
+        kind: chunk
+        type: chunk_substitution
+        title: 说试图逃脱
+        chunk: attempted to escape
+        chunkMeaning: 试图逃跑
+        direction: zh_to_en
+        items:
+          - zh: 两名囚犯夜里企图越狱。
+            answer: Two prisoners attempted to escape at night.
+            hint: at night
+          - zh: 兔子被网缠住，仍在挣扎想逃。
+            answer: The rabbit was caught in the net but still attempted to escape.
+            hint: was caught in the net
+          - zh: 火灾时有人想从窗户爬出去。
+            answer: During the fire, someone attempted to escape through a window.
+            hint: through a window
+      - key: attempt-the-climb
+        kind: chunk
+        type: chunk_substitution
+        title: 说尝试攀登
+        chunk: attempt the climb
+        chunkMeaning: 尝试攀登
+        direction: zh_to_en
+        items:
+          - zh: 他们清晨五点开始试爬北坡。
+            answer: They attempted the climb on the north face at five in the morning.
+            hint: north face
+          - zh: 天气转坏，队长取消了当天的攀登尝试。
+            answer: When the weather turned, the leader called off the attempt to climb that day.
+            hint: called off
+          - zh: 这支队伍第三次挑战这条线路。
+            answer: The team attempted the climb on that route for the third time.
+            hint: for the third time
+      - key: never-attempt-alone
+        kind: chunk
+        type: chunk_substitution
+        title: 说千万别独自尝试
+        chunk: never attempt this jump alone
+        chunkMeaning: 千万别独自尝试这一跳
+        direction: zh_to_en
+        items:
+          - zh: 跳伞教练说：这一跳绝不能一个人做。
+            answer: The instructor said, "Never attempt this jump alone."
+            hint: instructor said
+          - zh: 告示上写着：切勿单独修复高压线路。
+            answer: The sign says never attempt this repair alone.
+            hint: this repair alone
+          - zh: 那条雪道陡，有经验的人也拒绝单飞。
+            answer: The run is steep—even veterans refuse to attempt it alone.
+            hint: even veterans
+      - key: attempt-puzzle-without-clues
+        kind: chunk
+        type: chunk_substitution
+        title: 说不看提示就试谜题
+        chunk: attempted the puzzle without looking at the clues
+        chunkMeaning: 没看线索就尝试解谜
+        direction: zh_to_en
+        items:
+          - zh: 她不看提示就硬啃那道数独。
+            answer: She attempted the puzzle without looking at the clues.
+            hint: without looking at the clues
+          - zh: 孩子们抢着盲猜密室机关。
+            answer: The kids attempted the puzzle without looking at the hints on the wall.
+            hint: hints on the wall
+          - zh: 他骄傲地说自己全程没翻开参考答案。
+            answer: He boasted that he attempted the puzzle without looking at the answer key.
+            hint: answer key
+      - key: first-attempt-to-reach
+        kind: chunk
+        type: chunk_substitution
+        title: 说最初尝试抵达
+        chunk: first attempted to reach the village by road
+        chunkMeaning: 起初尝试走公路进村
+        direction: zh_to_en
+        items:
+          - zh: 救援队先尝试开车进村。
+            answer: The rescue team first attempted to reach the village by road.
+            hint: rescue team
+          - zh: 他们一开始打算走主线，后来改直升机。
+            answer: They first attempted to reach the camp by road, then switched to a helicopter.
+            hint: switched to a helicopter
+          - zh: 补给车队年初曾试图经山路送达。
+            answer: Early this year, the convoy first attempted to reach the town by road.
+            hint: convoy
+      - key: attempt-to-solve-manually
+        kind: chunk
+        type: chunk_substitution
+        title: 说手动尝试解决
+        chunk: attempted to solve the issue manually
+        chunkMeaning: 试图手动解决问题
+        direction: zh_to_en
+        items:
+          - zh: IT 先手动处理，再决定是否回滚。
+            answer: IT attempted to solve the issue manually before deciding whether to roll back.
+            hint: roll back
+          - zh: 我没开自动修复，亲自改配置试了一遍。
+            answer: I turned off auto-fix and attempted to solve the issue manually.
+            hint: turned off auto-fix
+          - zh: 值班同事连夜手工清队列。
+            answer: The on-call colleague attempted to solve the backlog manually overnight.
+            hint: backlog
+      - key: attempt-listen
+        kind: chunk
+        type: chunk_substitution
+        title: 听懂对方的尝试
+        chunk: attempt
+        chunkMeaning: 尝试
+        direction: en_to_zh
+        items:
+          - en: She attempted to solve the issue manually, but the error kept coming back.
+            answer: 她试图手动解决问题，但错误不断复发。
+            hint: kept coming back
+          - en: Never attempt this jump alone—the landing zone is too narrow.
+            answer: 千万别独自尝试这一跳——落点太窄。
+            hint: landing zone
+          - en: They first attempted to reach the village by road before calling for air support.
+            answer: 他们先尝试走公路进村，之后才请求空中支援。
+            hint: air support
+      - key: attempt-state
+        type: vocab_sentence_building
+        title: 说尝试做、尝试某事与困难任务
+        vocabWord: attempt
+        vocabMeaning: 尝试
+        direction: zh_to_en
+        patterns:
+          - chunk: attempt to
+            items:
+              - zh: 我打算再试一次联系客户。
+                answer: I'll attempt to contact the client again.
+                hint: contact the client
+              - zh: 志愿者试图在暴雨前疏散居民。
+                answer: Volunteers attempt to evacuate residents before the storm hits.
+                hint: evacuate residents
+          - chunk: attempt the climb
+            items:
+              - zh: 业余队明年春天将试攀主峰。
+                answer: The amateur team will attempt the climb on the main peak next spring.
+                hint: main peak
+              - zh: 他因伤未能完成攀登尝试。
+                answer: He couldn't finish after he attempted the climb with an injured knee.
+                hint: injured knee
+          - chunk: attempt a difficult task
+            items:
+              - zh: 实习生被鼓励挑战一次跨部门项目。
+                answer: Interns are encouraged to attempt a difficult task across departments.
+                hint: across departments
+              - zh: 请勿在无人监护时尝试高风险实验。
+                answer: Don't attempt a difficult task without supervision.
+                hint: without supervision
+      - key: attempt-to-other
+        type: pattern_drill
+        title: 说尝试做别的事
+        pattern: "I attempted to [do]."
+        patternMeaning: 我试图……
+        direction: zh_to_en
+        items:
+          - zh: 我试着在截止日期前提交稿件。
+            answer: I attempted to submit the draft before the deadline.
+            hint: submit the draft
+          - zh: 她努力在会议上保持冷静。
+            answer: She attempted to stay calm during the meeting.
+            hint: stay calm
+          - zh: 我们试图说服房东延期收租。
+            answer: We attempted to convince the landlord to delay the rent.
+            hint: delay the rent
+      - key: attempt-something-other
+        type: pattern_drill
+        title: 说尝试别的挑战
+        pattern: attempt [something]
+        patternMeaning: 尝试某事
+        direction: zh_to_en
+        items:
+          - zh: 游泳选手明年将挑战开放水域赛。
+            answer: The swimmer will attempt the open-water race next year.
+            hint: open-water race
+          - zh: 乐队决定试录一版现场版。
+            answer: The band attempted a live recording in one take.
+            hint: in one take
+          - zh: 厨师首次尝试无麸质菜单。
+            answer: The chef attempted a gluten-free menu for the first time.
+            hint: gluten-free menu
+      - key: attempt-difficult-other
+        type: pattern_drill
+        title: 说在别处挑战难任务
+        pattern: attempt a difficult task
+        patternMeaning: 尝试困难任务
+        direction: zh_to_en
+        items:
+          - zh: 机器人队要完成水下布线才算过关。
+            answer: The robotics team must attempt a difficult wiring task underwater.
+            hint: underwater
+          - zh: 辩论社每周布置一道难题给学生。
+            answer: The debate club asks students to attempt a difficult task each week.
+            hint: each week
+          - zh: 别在疲惫时处理精细焊接。
+            answer: Don't attempt a difficult task like fine soldering when you're tired.
+            hint: fine soldering
+      - key: never-attempt-other
+        type: pattern_drill
+        title: 说别的安全警示
+        pattern: never attempt [something] alone
+        patternMeaning: 切勿独自尝试
+        direction: zh_to_en
+        items:
+          - zh: 岩馆规定：高级线不得单人爬。
+            answer: The gym rules say never attempt advanced routes alone.
+            hint: advanced routes
+          - zh: 说明书提醒：别单人拆装蓄电池。
+            answer: The manual warns never attempt battery removal alone.
+            hint: battery removal
+          - zh: 教练反复强调：别独自下水测试流速。
+            answer: The coach repeats, "Never attempt current tests in the water alone."
+            hint: current tests
+      - key: first-attempt-other
+        type: pattern_drill
+        title: 说首先尝试别的路径
+        pattern: first attempt to [do]
+        patternMeaning: 首先尝试
+        direction: zh_to_en
+        items:
+          - zh: 谈判方先试图通过电话沟通。
+            answer: The negotiators first attempted to talk by phone.
+            hint: by phone
+          - zh: 搜救队起初打算步行搜索。
+            answer: Search teams first attempted to reach survivors on foot.
+            hint: on foot
+          - zh: 开发者先手动复现，再写自动化测试。
+            answer: Developers first attempted to reproduce the bug manually.
+            hint: reproduce the bug
+      - key: attempt-to-solve-other
+        type: pattern_drill
+        title: 说尝试用别的方法解决
+        pattern: attempt to solve [something]
+        patternMeaning: 试图解决……
+        direction: zh_to_en
+        items:
+          - zh: 警方试图厘清资金流向。
+            answer: Police attempted to solve the money-trail puzzle.
+            hint: money-trail puzzle
+          - zh: 社区试图化解邻里噪音纠纷。
+            answer: The community attempted to solve the noise dispute between neighbors.
+            hint: noise dispute
+          - zh: 选手试图在限时下完残局。
+            answer: Players attempted to solve the endgame under time pressure.
+            hint: under time pressure
+      - key: attempt-to-build
+        type: sentence_decomposition
+        title: 把试图做说完整
+        sourceKind: chunk
+        sourceText: attempted to solve the issue manually
+        fullSentence: When the dashboard froze, I attempted to solve the issue manually before calling the vendor hotline.
+        fullSentenceZh: 仪表盘卡死时，我先手动排查，才打厂商热线。
+        levels:
+          - level: 1
+            label: 核心句
+            en: I attempted to solve the issue manually.
+            zh: 我试图手动解决问题。
+            highlight: ''
+            hint: 先说手动解决
+          - level: 2
+            label: 加情境
+            en: When the dashboard froze, I attempted to solve the issue manually.
+            zh: 仪表盘卡死时，我试图手动解决问题。
+            highlight: When the dashboard froze
+            hint: 加上仪表盘卡死
+          - level: 3
+            label: 完整句
+            en: When the dashboard froze, I attempted to solve the issue manually before calling the vendor hotline.
+            zh: 仪表盘卡死时，我先手动排查，才打厂商热线。
+            highlight: before calling the vendor hotline
+            hint: 补上才打热线
+      - key: never-attempt-build
+        type: sentence_decomposition
+        title: 把切勿独自尝试说完整
+        sourceKind: chunk
+        sourceText: never attempt this jump alone
+        fullSentence: The instructor pointed at the cliff and said, "Never attempt this jump alone—not even if the wind looks calm."
+        fullSentenceZh: 教练指着悬崖说：「这一跳绝不能一个人做——风看起来再平静也不行。」
+        levels:
+          - level: 1
+            label: 核心句
+            en: Never attempt this jump alone.
+            zh: 千万别独自尝试这一跳。
+            highlight: ''
+            hint: 先说切勿独自跳
+          - level: 2
+            label: 加引语
+            en: The instructor said, "Never attempt this jump alone."
+            zh: 教练说：「千万别独自尝试这一跳。」
+            highlight: The instructor said
+            hint: 加上教练说
+          - level: 3
+            label: 完整句
+            en: The instructor pointed at the cliff and said, "Never attempt this jump alone—not even if the wind looks calm."
+            zh: 教练指着悬崖说：「这一跳绝不能一个人做——风看起来再平静也不行。」
+            highlight: not even if the wind looks calm
+            hint: 补上风再平静也不行

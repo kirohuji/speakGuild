@@ -1,0 +1,369 @@
+learning:
+  exercises:
+    pipeline:
+      - key: argue-with-you
+        kind: chunk
+        type: chunk_substitution
+        title: 说跟你争论
+        chunk: argue with you
+        chunkMeaning: 跟你争辩
+        direction: zh_to_en
+        items:
+          - zh: 我不想再跟你为这事吵了。
+            answer: I don't want to argue with you about this anymore.
+            hint: about this anymore
+          - zh: 她总爱为鸡毛蒜皮的小事跟你吵。
+            answer: She loves to argue with you over little things.
+            hint: over little things
+          - zh: 孩子们又在后座为谁放音乐跟你吵。
+            answer: The kids are arguing with you in the back seat over the music again.
+            hint: in the back seat；over the music
+      - key: argue-about-money
+        kind: chunk
+        type: chunk_substitution
+        title: 说为钱争吵
+        chunk: argue about money
+        chunkMeaning: 为钱争论
+        direction: zh_to_en
+        items:
+          - zh: 夫妻最怕半夜为钱吵架。
+            answer: Couples dread arguing about money late at night.
+            hint: Couples dread；late at night
+          - zh: 董事会竟然花半小时为差旅费吵架。
+            answer: The board spent half an hour arguing about money on travel expenses.
+            hint: travel expenses
+          - zh: 室友因为水电分摊又为钱吵起来。
+            answer: The roommates started arguing about money over the utility split again.
+            hint: utility split；again
+      - key: argue-policy-ineffective
+        kind: chunk
+        type: chunk_substitution
+        title: 说主张政策无效
+        chunk: argue that the policy is ineffective
+        chunkMeaning: 辩称该政策无效
+        direction: zh_to_en
+        items:
+          - zh: 反对者在听证会上主张这项政策无效。
+            answer: Opponents argued that the policy is ineffective at the hearing.
+            hint: at the hearing；Opponents
+          - zh: 经济学家在专栏里主张现行政策无效。
+            answer: Economists argued that the policy is ineffective in their column.
+            hint: in their column
+          - zh: 活动人士坚持主张住房政策对穷人无效。
+            answer: Activists kept arguing that the housing policy is ineffective for the poor.
+            hint: housing policy；for the poor
+      - key: argue-for-more-investment
+        kind: chunk
+        type: chunk_substitution
+        title: 说主张加大投资
+        chunk: argue for more investment
+        chunkMeaning: 主张增加投资
+        direction: zh_to_en
+        items:
+          - zh: 市长在预算辩论中主张加大对公交的投资。
+            answer: The mayor argued for more investment in public transit during the budget debate.
+            hint: in public transit；budget debate
+          - zh: 科学家呼吁政府主张增加科研投资。
+            answer: Scientists urged the government to argue for more investment in research.
+            hint: in research
+          - zh: 工会代表主张加大对职业培训的投资。
+            answer: The union rep argued for more investment in vocational training.
+            hint: vocational training
+      - key: argue-against-proposal
+        kind: chunk
+        type: chunk_substitution
+        title: 说反对这项提案
+        chunk: argue against the proposal
+        chunkMeaning: 反对该提案
+        direction: zh_to_en
+        items:
+          - zh: 三位委员在表决前反对这项提案。
+            answer: Three members argued against the proposal before the vote.
+            hint: before the vote
+          - zh: 环保团体公开反对这项采矿提案。
+            answer: Green groups publicly argued against the mining proposal.
+            hint: mining proposal；publicly
+          - zh: 她在社群里发帖反对这项收费提案。
+            answer: She posted in the community arguing against the fee proposal.
+            hint: fee proposal
+      - key: argue-strongly-for
+        kind: chunk
+        type: chunk_substitution
+        title: 说强烈主张
+        chunk: argue strongly for
+        chunkMeaning: 强烈主张
+        direction: zh_to_en
+        items:
+          - zh: 辩护律师强烈主张当事人无罪。
+            answer: The defense lawyer argued strongly for the client's innocence.
+            hint: the client's innocence
+          - zh: 她在董事会上强烈主张提前上市。
+            answer: At the board meeting, she argued strongly for an earlier IPO.
+            hint: an earlier IPO
+          - zh: 活动家强烈主张将最低工资写入宪法。
+            answer: Activists argued strongly for putting a minimum wage in the constitution.
+            hint: putting a minimum wage
+      - key: argue-back
+        kind: chunk
+        type: chunk_substitution
+        title: 说顶嘴反驳
+        chunk: argue back
+        chunkMeaning: 回嘴；反驳
+        direction: zh_to_en
+        items:
+          - zh: 青少年总爱跟父母顶嘴。
+            answer: Teenagers love to argue back with their parents.
+            hint: with their parents
+          - zh: 别顶嘴，先听完教练布置。
+            answer: Don't argue back—listen to the coach's instructions first.
+            hint: listen to the coach's instructions
+          - zh: 他忍不住跟上司顶嘴，当场被叫停。
+            answer: He couldn't help arguing back at his boss and was cut off on the spot.
+            hint: on the spot；couldn't help
+      - key: argue-endlessly
+        kind: chunk
+        type: chunk_substitution
+        title: 说没完没了地吵
+        chunk: argue endlessly
+        chunkMeaning: 无休止争论
+        direction: zh_to_en
+        items:
+          - zh: 他们为遗产没完没了地吵。
+            answer: They argue endlessly over the inheritance.
+            hint: over the inheritance
+          - zh: 网上网友为梗图出处没完没了地吵。
+            answer: Netizens argue endlessly online about where the meme came from.
+            hint: where the meme came from
+          - zh: 别为小事没完没了地吵，会伤感情。
+            answer: Don't argue endlessly over petty things—it hurts the relationship.
+            hint: petty things；hurts the relationship
+      - key: argue-convincingly
+        kind: chunk
+        type: chunk_substitution
+        title: 说有说服力地论证
+        chunk: argue convincingly
+        chunkMeaning: 令人信服地主张
+        direction: zh_to_en
+        items:
+          - zh: 她在答辩中有说服力地论证了研究价值。
+            answer: She argued convincingly for the value of the research in her defense.
+            hint: in her defense；value of the research
+          - zh: 律师在结案陈词中有说服力地论证了正当防卫。
+            answer: The lawyer argued convincingly for self-defense in the closing statement.
+            hint: self-defense；closing statement
+          - zh: 专栏作者有说服力地论证了为何应推迟加息。
+            answer: The columnist argued convincingly for delaying the rate hike.
+            hint: delaying the rate hike
+      - key: argue-your-case
+        kind: chunk
+        type: chunk_substitution
+        title: 说陈述己方理由
+        chunk: argue your case
+        chunkMeaning: 陈述你的理由；为自己辩白
+        direction: zh_to_en
+        items:
+          - zh: 给委员会五分钟，让你陈述自己的理由。
+            answer: The committee gave you five minutes to argue your case.
+            hint: five minutes
+          - zh: 你可以在听证会上陈述自己的理由。
+            answer: You can argue your case at the hearing.
+            hint: at the hearing
+          - zh: 她冷静而有条理地陈述了自己的理由。
+            answer: She argued her case calmly and clearly.
+            hint: calmly and clearly
+      - key: argue-outcome-listen
+        kind: chunk
+        type: chunk_substitution
+        title: 听懂对方的争辩
+        chunk: argue
+        chunkMeaning: 争论；主张
+        direction: en_to_zh
+        items:
+          - en: They argue about money every time bills arrive.
+            answer: 账单一到他们就为钱吵。
+            hint: every time bills arrive
+          - en: She argued that the policy is ineffective and costly.
+            answer: 她主张这项政策既无效又费钱。
+            hint: ineffective and costly
+          - en: The lawyer argued strongly for a lighter sentence.
+            answer: 律师强烈主张从轻量刑。
+            hint: a lighter sentence
+      - key: argue-state
+        type: vocab_sentence_building
+        title: 说争吵、主张和辩白
+        vocabWord: argue
+        vocabMeaning: 争论；论证
+        direction: zh_to_en
+        patterns:
+          - chunk: argue with
+            items:
+              - zh: 别跟收银员为找零吵架。
+                answer: Don't argue with the cashier over change.
+                hint: over change
+              - zh: 他和邻居经常为谁停车吵架。
+                answer: He often argues with the neighbor over parking.
+                hint: over parking
+          - chunk: argue that
+            items:
+              - zh: 专家主张人工智能会重塑就业市场。
+                answer: Experts argue that AI will reshape the job market.
+                hint: reshape the job market
+              - zh: 她主张改革来得太迟了。
+                answer: She argues that reform has come too late.
+                hint: come too late
+          - chunk: argue for/against
+            items:
+              - zh: 议员主张扩大医疗保险覆盖。
+                answer: The lawmaker argues for expanding health insurance coverage.
+                hint: expanding health insurance coverage
+              - zh: 市民团体反对修建新高速。
+                answer: A civic group argues against building the new highway.
+                hint: building the new highway
+      - key: argue-with-other
+        type: pattern_drill
+        title: 跟别人争论别的事
+        pattern: argue with [someone] (about/over)
+        patternMeaning: 与某人争论……
+        direction: zh_to_en
+        items:
+          - zh: 兄妹俩为谁能用电脑吵起来了。
+            answer: The siblings started arguing with each other over who gets the computer.
+            hint: who gets the computer
+          - zh: 别跟海关人员为行李检查吵架。
+            answer: Don't argue with customs officers about the baggage inspection.
+            hint: baggage inspection
+          - zh: 学生在社交媒体上跟老师争论作业评分。
+            answer: Students argue with the teacher on social media about grading.
+            hint: about grading
+      - key: argue-about-other
+        type: pattern_drill
+        title: 为别的话题争吵
+        pattern: argue about [topic]
+        patternMeaning: 为……争论
+        direction: zh_to_en
+        items:
+          - zh: 球队更衣室里大家又为战术吵架。
+            answer: In the locker room, everyone argued about tactics again.
+            hint: tactics again
+          - zh: 家族群里又为孩子教育路线吵翻天。
+            answer: The family chat blew up arguing about the kids' education again.
+            hint: kids' education
+          - zh: 议员为预算优先级吵了整夜。
+            answer: Lawmakers argued about budget priorities all night.
+            hint: budget priorities；all night
+      - key: argue-that-other
+        type: pattern_drill
+        title: 主张别的观点
+        pattern: argue that [clause]
+        patternMeaning: 主张/认为……
+        direction: zh_to_en
+        items:
+          - zh: 批评者主张明星不该代言高风险产品。
+            answer: Critics argue that celebrities shouldn't endorse high-risk products.
+            hint: high-risk products
+          - zh: 报告主张学校应加大阅读课投入。
+            answer: The report argues that schools should invest more in reading classes.
+            hint: invest more in reading classes
+          - zh: 她主张选举结果受到了外国干预影响。
+            answer: She argues that foreign interference swayed the election results.
+            hint: foreign interference；election results
+      - key: argue-for-against-other
+        type: pattern_drill
+        title: 支持或反对别的主张
+        pattern: argue for/against [noun]
+        patternMeaning: 支持/反对……
+        direction: zh_to_en
+        items:
+          - zh: 工会主张提高加班费率。
+            answer: The union argues for higher overtime rates.
+            hint: higher overtime rates
+          - zh: 选民团体反对延长现任官员任期。
+            answer: Voter groups argue against extending incumbents' terms.
+            hint: extending incumbents' terms
+          - zh: 她在听证会上主张暂停新规六个月。
+            answer: At the hearing, she argued for pausing the new rules for six months.
+            hint: pausing the new rules
+      - key: argue-adverb-other
+        type: pattern_drill
+        title: 用方式副词说争辩
+        pattern: argue [adverb]
+        patternMeaning: ……地争辩/论证
+        direction: zh_to_en
+        items:
+          - zh: 他轻声却坚定地为自己辩护。
+            answer: He argued softly but firmly for himself.
+            hint: softly but firmly
+          - zh: 同行在期刊上公开激烈地争论研究结论。
+            answer: Peers argued heatedly in the journal over the findings.
+            hint: heatedly；over the findings
+          - zh: 两个孩子笨拙地为自己抢玩具辩解。
+            answer: The two kids awkwardly argued over who got the toy.
+            hint: who got the toy
+      - key: argue-case-other
+        type: pattern_drill
+        title: 在别的场合陈述理由
+        pattern: argue your case
+        patternMeaning: 陈述理由；辩白
+        direction: zh_to_en
+        items:
+          - zh: 申诉时，你要有条理地陈述理由。
+            answer: In an appeal, you need to argue your case in an organized way.
+            hint: In an appeal；organized way
+          - zh: 创业者向投资人陈述项目理由只有十分钟。
+            answer: Founders get ten minutes to argue their case to investors.
+            hint: to investors
+          - zh: 她努力向调查组陈述自己无罪的依据。
+            answer: She tried hard to argue her case to the investigation team.
+            hint: to the investigation team
+      - key: argue-with-you-build
+        type: sentence_decomposition
+        title: 把跟你争论说完整
+        sourceKind: chunk
+        sourceText: argue with you
+        fullSentence: I don't want to argue with you about money again when we should be planning the trip.
+        fullSentenceZh: 我们该规划旅行了，我不想再跟你为钱吵。
+        levels:
+          - level: 1
+            label: 核心句
+            en: I don't want to argue with you.
+            zh: 我不想再跟你吵。
+            highlight: ''
+            hint: 先说不想再跟你吵
+          - level: 2
+            label: 加话题
+            en: I don't want to argue with you about money again.
+            zh: 我不想再跟你为钱吵。
+            highlight: about money again
+            hint: 加上为钱
+          - level: 3
+            label: 完整句
+            en: I don't want to argue with you about money again when we should be planning the trip.
+            zh: 我们该规划旅行了，我不想再跟你为钱吵。
+            highlight: when we should be planning the trip
+            hint: 加本该规划旅行的背景
+      - key: argue-policy-build
+        type: sentence_decomposition
+        title: 把主张政策无效说完整
+        sourceKind: chunk
+        sourceText: argue that the policy is ineffective
+        fullSentence: At the forum, she argued that the policy is ineffective and urged lawmakers to rewrite it.
+        fullSentenceZh: 论坛上，她主张这项政策无效，并敦促立法者重写。
+        levels:
+          - level: 1
+            label: 核心句
+            en: She argued that the policy is ineffective.
+            zh: 她主张这项政策无效。
+            highlight: ''
+            hint: 先说她主张政策无效
+          - level: 2
+            label: 加场合
+            en: At the forum, she argued that the policy is ineffective.
+            zh: 论坛上，她主张这项政策无效。
+            highlight: At the forum
+            hint: 加上在论坛上
+          - level: 3
+            label: 完整句
+            en: At the forum, she argued that the policy is ineffective and urged lawmakers to rewrite it.
+            zh: 论坛上，她主张这项政策无效，并敦促立法者重写。
+            highlight: urged lawmakers to rewrite it
+            hint: 补上敦促立法者重写

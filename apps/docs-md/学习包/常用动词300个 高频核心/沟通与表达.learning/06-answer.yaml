@@ -1,0 +1,385 @@
+learning:
+  exercises:
+    pipeline:
+      - key: answer-this-question
+        kind: chunk
+        type: chunk_substitution
+        title: 说回答这个问题
+        chunk: answer this question
+        chunkMeaning: 回答这个问题
+        direction: zh_to_en
+        items:
+          - zh: 你能回答这个问题吗？
+            answer: Can you answer this question?
+            hint: Can you
+          - zh: 他拒绝回答这个问题。
+            answer: He refused to answer this question.
+            hint: refused to
+          - zh: 请先认真回答这个问题。
+            answer: Please answer this question carefully first.
+            hint: carefully first
+      - key: answer-me
+        kind: chunk
+        type: chunk_substitution
+        title: 说回答我
+        chunk: answer me
+        chunkMeaning: 回答我
+        direction: zh_to_en
+        items:
+          - zh: 你为什么不回答我？
+            answer: Why don't you answer me?
+            hint: Why don't you
+          - zh: 她一直没有回答我。
+            answer: She never answered me.
+            hint: never
+          - zh: 看着我，回答我。
+            answer: Look at me and answer me.
+            hint: Look at me and
+      - key: answer-the-phone
+        kind: chunk
+        type: chunk_substitution
+        title: 说接电话
+        chunk: answer the phone
+        chunkMeaning: 接电话
+        direction: zh_to_en
+        items:
+          - zh: 我去接电话。
+            answer: I'll answer the phone.
+            hint: I'll
+          - zh: 开会时别接电话。
+            answer: Don't answer the phone during the meeting.
+            hint: during the meeting
+          - zh: 当时没人接电话。
+            answer: No one answered the phone at that time.
+            hint: No one；at that time
+      - key: answer-that-she-did-not-know
+        kind: chunk
+        type: chunk_substitution
+        title: 说回答说她不知道
+        chunk: answer that she did not know
+        chunkMeaning: 回答说她不知道
+        direction: zh_to_en
+        items:
+          - zh: 她回答说她不知道。
+            answer: She answered that she did not know.
+            hint: She answered
+          - zh: 他只能回答说他不知道细节。
+            answer: He could only answer that he did not know the details.
+            hint: could only；the details
+          - zh: 记者问她时，她回答说她不知道答案。
+            answer: When the reporter asked, she answered that she did not know the answer.
+            hint: When the reporter asked；the answer
+      - key: answer-correctly
+        kind: chunk
+        type: chunk_substitution
+        title: 说答对
+        chunk: answer correctly
+        chunkMeaning: 正确回答
+        direction: zh_to_en
+        items:
+          - zh: 希望大家都答对了。
+            answer: I hope everyone answered correctly.
+            hint: I hope everyone
+          - zh: 她这道题答对了。
+            answer: She answered this question correctly.
+            hint: this question
+          - zh: 如果你答对了，就能过关。
+            answer: If you answer correctly, you can pass.
+            hint: If you；can pass
+      - key: answer-honestly
+        kind: chunk
+        type: chunk_substitution
+        title: 说如实回答
+        chunk: answer honestly
+        chunkMeaning: 诚实回答
+        direction: zh_to_en
+        items:
+          - zh: 请如实回答。
+            answer: Please answer honestly.
+            hint: Please
+          - zh: 他发誓会如实回答。
+            answer: He promised to answer honestly.
+            hint: promised to
+          - zh: 孩子们通常会更如实回答。
+            answer: Children usually answer more honestly.
+            hint: usually；more
+      - key: answer-immediately
+        kind: chunk
+        type: chunk_substitution
+        title: 说马上回答
+        chunk: answer immediately
+        chunkMeaning: 立刻回答
+        direction: zh_to_en
+        items:
+          - zh: 他马上回了消息。
+            answer: He answered immediately.
+            hint: He
+          - zh: 这类问题你最好马上回答。
+            answer: You'd better answer questions like this immediately.
+            hint: You'd better；questions like this
+          - zh: 她没能立刻回复邮件。
+            answer: She couldn't answer the email immediately.
+            hint: couldn't；the email
+      - key: answer-the-door
+        kind: chunk
+        type: chunk_substitution
+        title: 说去开门
+        chunk: answer the door
+        chunkMeaning: 应声开门
+        direction: zh_to_en
+        items:
+          - zh: 我去开门。
+            answer: I'll answer the door.
+            hint: I'll
+          - zh: 听见门铃时，她跑去开门。
+            answer: When she heard the doorbell, she ran to answer the door.
+            hint: When she heard；ran to
+          - zh: 半夜别随便开门。
+            answer: Don't answer the door in the middle of the night.
+            hint: in the middle of the night
+      - key: answer-his-message
+        kind: chunk
+        type: chunk_substitution
+        title: 说回复他的消息
+        chunk: answer his message
+        chunkMeaning: 回复他的消息
+        direction: zh_to_en
+        items:
+          - zh: 我还没回复他的消息。
+            answer: I haven't answered his message yet.
+            hint: haven't；yet
+          - zh: 她夜里回复了他的消息。
+            answer: She answered his message late at night.
+            hint: late at night
+          - zh: 你能帮我回复他的消息吗？
+            answer: Can you answer his message for me?
+            hint: for me
+      - key: answer-listen
+        kind: chunk
+        type: chunk_substitution
+        title: 听懂对方说回答或回复
+        chunk: answer
+        chunkMeaning: 回答；回复
+        direction: en_to_zh
+        items:
+          - en: I need a little more time to answer that.
+            answer: 我需要再多一点时间才能回答那个问题。
+            hint: a little more time；that
+          - en: She didn't answer my text until this morning.
+            answer: 她直到今天早上才回我短信。
+            hint: didn't answer；until this morning
+          - en: He answered every question they asked.
+            answer: 他们问的每个问题他都回答了。
+            hint: every question；they asked
+      - key: answer-phone-listen
+        kind: chunk
+        type: chunk_substitution
+        title: 听懂对方说接电话或开门
+        chunk: answer the phone / answer the door
+        chunkMeaning: 接电话；开门
+        direction: en_to_zh
+        items:
+          - en: Can you answer the phone? I'm cooking.
+            answer: 你能接一下电话吗？我正在做饭。
+            hint: I'm cooking
+          - en: Someone's at the door—go answer it.
+            answer: 有人在门口——去开一下门。
+            hint: Someone's at the door
+          - en: I was in the shower and couldn't answer the door.
+            answer: 我当时在洗澡，没法开门。
+            hint: in the shower；couldn't
+      - key: answer-state
+        type: vocab_sentence_building
+        title: 说回答和回复
+        vocabWord: answer
+        vocabMeaning: 回答；回应
+        direction: zh_to_en
+        patterns:
+          - chunk: answer the question
+            items:
+              - zh: 请直接回答这个问题。
+                answer: Please answer the question directly.
+                hint: directly
+              - zh: 他犹豫了一下才回答。
+                answer: He hesitated before he answered the question.
+                hint: hesitated before
+          - chunk: answer honestly
+            items:
+              - zh: 我希望你对我如实回答。
+                answer: I want you to answer me honestly.
+                hint: I want you to
+              - zh: 面试时要尽量如实回答。
+                answer: Try to answer honestly in the interview.
+                hint: Try to；in the interview
+          - chunk: answer immediately
+            items:
+              - zh: 紧急事情请马上回复。
+                answer: Please answer immediately if it's urgent.
+                hint: if it's urgent
+              - zh: 她习惯一看到消息就回。
+                answer: She usually answers immediately when she sees a message.
+                hint: when she sees a message
+      - key: answer-question-other
+        type: pattern_drill
+        title: 说回答别的问题
+        pattern: answer [question]
+        patternMeaning: 回答问题
+        direction: zh_to_en
+        items:
+          - zh: 老师点名让他回答下一个问题。
+            answer: The teacher called on him to answer the next question.
+            hint: called on him；the next question
+          - zh: 你不必回答所有问题。
+            answer: You don't have to answer every question.
+            hint: don't have to；every question
+          - zh: 她用一种很聪明的方式回答了难题。
+            answer: She answered the hard question in a very clever way.
+            hint: in a very clever way
+      - key: answer-that-other
+        type: pattern_drill
+        title: 说回答带从句
+        pattern: answer that [clause]
+        patternMeaning: 回答说……
+        direction: zh_to_en
+        items:
+          - zh: 他回答说他会迟到。
+            answer: He answered that he would be late.
+            hint: would be late
+          - zh: 他们回答说计划没变。
+            answer: They answered that the plan hadn't changed.
+            hint: hadn't changed
+          - zh: 她只是淡淡地回答说自己没事。
+            answer: She simply answered that she was fine.
+            hint: simply；was fine
+      - key: answer-adverb-other
+        type: pattern_drill
+        title: 说用别的方式回答
+        pattern: answer [adverb]
+        patternMeaning: ……地回答
+        direction: zh_to_en
+        items:
+          - zh: 他简洁地做了回答。
+            answer: He answered briefly.
+            hint: briefly
+          - zh: 孩子大声回答，整个教室都听见了。
+            answer: The child answered loudly, and the whole class heard.
+            hint: loudly；the whole class
+          - zh: 她礼貌地回答了批评。
+            answer: She answered the criticism politely.
+            hint: the criticism；politely
+      - key: answer-message-other
+        type: pattern_drill
+        title: 说回复别的消息
+        pattern: answer [message/email]
+        patternMeaning: 回复
+        direction: zh_to_en
+        items:
+          - zh: 我稍后会回复这封邮件。
+            answer: I'll answer this email later.
+            hint: later
+          - zh: 你有空时帮我回一下他的邮件。
+            answer: Answer his email for me when you're free.
+            hint: when you're free
+          - zh: 她从来不回陌生人的消息。
+            answer: She never answers messages from strangers.
+            hint: from strangers
+      - key: answer-call-other
+        type: pattern_drill
+        title: 说接别的电话
+        pattern: answer the phone
+        patternMeaning: 接电话
+        direction: zh_to_en
+        items:
+          - zh: 电话响了好几次才有人接。
+            answer: The phone rang several times before someone answered.
+            hint: several times；before someone
+          - zh: 周末她通常不接工作电话。
+            answer: She usually doesn't answer work calls on weekends.
+            hint: work calls；on weekends
+          - zh: 我正要接，电话就挂了。
+            answer: I was about to answer the phone when it stopped ringing.
+            hint: was about to；stopped ringing
+      - key: answer-door-other
+        type: pattern_drill
+        title: 说应门别的情况
+        pattern: answer the door
+        patternMeaning: 开门
+        direction: zh_to_en
+        items:
+          - zh: 爷爷习惯自己开门收快递。
+            answer: Grandpa usually answers the door for deliveries himself.
+            hint: for deliveries；himself
+          - zh: 家里只有她，所以总是她开门。
+            answer: She's the only one home, so she always answers the door.
+            hint: the only one home；always
+          - zh: 别给不认识的人开门。
+            answer: Don't answer the door to strangers.
+            hint: to strangers
+      - key: answer-refuse-other
+        type: pattern_drill
+        title: 说拒绝回答
+        pattern: refuse to answer
+        patternMeaning: 拒绝回答
+        direction: zh_to_en
+        items:
+          - zh: 律师建议他不要回答那个问题。
+            answer: His lawyer advised him not to answer that question.
+            hint: advised him；that question
+          - zh: 她拒绝回答关于薪资的问题。
+            answer: She refused to answer questions about her salary.
+            hint: questions about her salary
+          - zh: 记者追问，但他还是拒绝回答。
+            answer: The reporter kept asking, but he still refused to answer.
+            hint: kept asking；still
+      - key: answer-question-build
+        type: sentence_decomposition
+        title: 把回答问题说完整
+        sourceKind: chunk
+        sourceText: answer this question
+        fullSentence: Can you answer this question before we move on to the next topic?
+        fullSentenceZh: 进入下一个话题之前，你能回答这个问题吗？
+        levels:
+          - level: 1
+            label: 核心句
+            en: Can you answer this question?
+            zh: 你能回答这个问题吗？
+            highlight: ''
+            hint: 先问能不能回答这个问题
+          - level: 2
+            label: 加时间前提
+            en: Can you answer this question before we move on?
+            zh: 我们继续之前，你能回答这个问题吗？
+            highlight: before we move on
+            hint: 补上在我们继续之前
+          - level: 3
+            label: 完整句
+            en: Can you answer this question before we move on to the next topic?
+            zh: 进入下一个话题之前，你能回答这个问题吗？
+            highlight: to the next topic
+            hint: 具体成下一个话题
+      - key: answer-honestly-build
+        type: sentence_decomposition
+        title: 把如实回答说完整
+        sourceKind: chunk
+        sourceText: answer honestly
+        fullSentence: Please answer honestly, even if the truth might upset someone.
+        fullSentenceZh: 请如实回答，即使真相可能会让某人不快。
+        levels:
+          - level: 1
+            label: 核心句
+            en: Please answer honestly.
+            zh: 请如实回答。
+            highlight: ''
+            hint: 先请对方如实回答
+          - level: 2
+            label: 加让步
+            en: Please answer honestly, even if it's hard.
+            zh: 请如实回答，即使很难。
+            highlight: even if it's hard
+            hint: 补上即使很难
+          - level: 3
+            label: 完整句
+            en: Please answer honestly, even if the truth might upset someone.
+            zh: 请如实回答，即使真相可能会让某人不快。
+            highlight: the truth might upset someone
+            hint: 把难处具体成真相可能让人不快

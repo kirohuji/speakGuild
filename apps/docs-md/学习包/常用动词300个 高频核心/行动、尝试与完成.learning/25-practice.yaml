@@ -1,0 +1,386 @@
+learning:
+  exercises:
+    pipeline:
+      - key: practice-english-every-day
+        kind: chunk
+        type: chunk_substitution
+        title: 说每天练英语
+        chunk: practice English every day
+        chunkMeaning: 每天坚持练英语
+        direction: zh_to_en
+        items:
+          - zh: 我每天练英语。
+            answer: I practice English every day.
+            hint: I practice English every day
+          - zh: 哪怕只有十分钟，他也坚持开口。
+            answer: He practices English every day, even if it's only for ten minutes.
+            hint: even if it's only for ten minutes
+          - zh: 上班通勤时她听播客练听力。
+            answer: On her commute, she practices English every day with podcasts.
+            hint: with podcasts
+      - key: practice-explaining
+        kind: chunk
+        type: chunk_substitution
+        title: 说练习用自己的话解释
+        chunk: practice explaining the idea in your own words
+        chunkMeaning: 练着用自己的话说明想法
+        direction: zh_to_en
+        items:
+          - zh: 练习用自己的话解释这个想法。
+            answer: Practice explaining the idea in your own words.
+            hint: Practice explaining the idea
+          - zh: 阅读小组要求成员复述章节要点。
+            answer: The reading club asks members to practice explaining the idea in their own words.
+            hint: reading club
+          - zh: 别背定义，试着自己讲一遍机制。
+            answer: Don't memorise the definition—practice explaining the idea in your own words.
+            hint: Don't memorise
+      - key: practice-speaking-with-friend
+        kind: chunk
+        type: chunk_substitution
+        title: 说跟朋友练口语
+        chunk: practice speaking with a friend
+        chunkMeaning: 和朋友练着说
+        direction: zh_to_en
+        items:
+          - zh: 我和朋友练习口语。
+            answer: I practice speaking with a friend.
+            hint: I practice speaking with a friend
+          - zh: 她每周约语伴视频聊半小时。
+            answer: She practices speaking with a friend on video calls each week.
+            hint: video calls
+          - zh: 宿舍熄灯后他们压低声音练对话。
+            answer: After lights-out, they practice speaking with a friend in whispers.
+            hint: in whispers
+      - key: practice-regularly
+        kind: chunk
+        type: chunk_substitution
+        title: 说要规律练习
+        chunk: practice regularly
+        chunkMeaning: 定期／持续练习
+        direction: zh_to_en
+        items:
+          - zh: 你需要规律练习。
+            answer: You need to practice regularly.
+            hint: You need to practice regularly
+          - zh: 钢琴老师强调慢练比突击强。
+            answer: The piano teacher says you must practice regularly, not cram once.
+            hint: not cram once
+          - zh: 运动员休赛期也保持训练节奏。
+            answer: Athletes practice regularly even in the off-season.
+            hint: off-season
+      - key: practice-on-your-own
+        kind: chunk
+        type: chunk_substitution
+        title: 说上课前自己练
+        chunk: practice on your own
+        chunkMeaning: 独自练习
+        direction: zh_to_en
+        items:
+          - zh: 上课前你可以自己练习。
+            answer: You can practice on your own before the lesson.
+            hint: before the lesson
+          - zh: 排练前演员们在后台默念台词。
+            answer: Actors practice on their own backstage before the rehearsal.
+            hint: backstage
+          - zh: 外教不在时，他用录音自评发音。
+            answer: When the tutor is away, he practices on his own with recordings.
+            hint: with recordings
+      - key: practice-speaking-more
+        kind: chunk
+        type: chunk_substitution
+        title: 说要多练口语
+        chunk: practice speaking
+        chunkMeaning: 练习说（英语）
+        direction: zh_to_en
+        items:
+          - zh: 我需要多练口语。
+            answer: I need to practice speaking more.
+            hint: practice speaking more
+          - zh: 课上时间不够，她课后找角落跟读。
+            answer: Class time is short, so she practices speaking in a quiet corner after class.
+            hint: after class
+          - zh: 目标是少依赖翻译，多说完整句。
+            answer: The goal is to practice speaking without translating every line.
+            hint: without translating
+      - key: practice-until-natural
+        kind: chunk
+        type: chunk_substitution
+        title: 说练到句子顺口
+        chunk: practice until the sentence feels natural
+        chunkMeaning: 一直练到句子感觉自然
+        direction: zh_to_en
+        items:
+          - zh: 一直练到这个句子感觉自然。
+            answer: Practice until the sentence feels natural.
+            hint: Practice until the sentence feels natural
+          - zh: 新句型他对着镜子重复二十遍。
+            answer: He repeats the new pattern in the mirror until the sentence feels natural.
+            hint: in the mirror
+          - zh: 副歌难念，歌手分段慢速跟伴奏。
+            answer: The chorus is tricky—the singer practices until the sentence feels natural with the track.
+            hint: with the track
+      - key: practice-out-loud
+        kind: chunk
+        type: chunk_substitution
+        title: 说出声练对话
+        chunk: practice out loud
+        chunkMeaning: 大声练习
+        direction: zh_to_en
+        items:
+          - zh: 试着出声练习这段对话。
+            answer: Try practicing the dialogue out loud.
+            hint: Try practicing the dialogue out loud
+          - zh: 默读不够，演讲稿她边走边念。
+            answer: Silent reading isn't enough—she practices the speech out loud while walking.
+            hint: while walking
+          - zh: 室友睡了，他只能对着枕头小声练。
+            answer: His roommate was asleep, so he practiced out loud into a pillow.
+            hint: into a pillow
+      - key: practice-longer-sentences
+        kind: chunk
+        type: chunk_substitution
+        title: 说练习输出更长句子
+        chunk: practice producing longer sentences without translating from Chinese first
+        chunkMeaning: 练着不先翻译就说长句
+        direction: zh_to_en
+        items:
+          - zh: 我得练习不经中文翻译就说更长句子。
+            answer: I need to practice producing longer sentences without translating from Chinese first.
+            hint: without translating from Chinese first
+          - zh: 写作课要求用英语构思，不许心中默念中文。
+            answer: The writing class wants us to practice producing longer sentences without translating from Chinese first.
+            hint: writing class
+          - zh: 流利不在于词汇量，而在于敢串联信息。
+            answer: Fluency isn't word count—practice producing longer sentences without translating from Chinese first.
+            hint: Fluency isn't word count
+      - key: practice-with-friend-twice
+        kind: chunk
+        type: chunk_substitution
+        title: 说一周两次跟伙伴练
+        chunk: practice with a friend twice a week
+        chunkMeaning: 每周两次与朋友对练
+        direction: zh_to_en
+        items:
+          - zh: 我每周跟朋友练两次。
+            answer: I practice with a friend twice a week.
+            hint: twice a week
+          - zh: 他们周二周四饭后视频互问。
+            answer: They practice with a friend twice a week after dinner on Tuesdays and Thursdays.
+            hint: Tuesdays and Thursdays
+          - zh: 忙季也尽量保持每周两练的节奏。
+            answer: Even in busy season, she keeps practicing with a friend twice a week.
+            hint: busy season
+      - key: practice-for-concert
+        kind: chunk
+        type: chunk_substitution
+        title: 说为演出排练
+        chunk: practicing for a concert
+        chunkMeaning: 为音乐会排练
+        direction: zh_to_en
+        items:
+          - zh: 乐队正在为一场演出排练。
+            answer: The band is practicing for a concert.
+            hint: The band is practicing for a concert
+          - zh: 独唱者每天下午在琴房走台。
+            answer: The soloist is practicing for a concert every afternoon in the studio.
+            hint: in the studio
+          - zh: 下周是主场演出，他们今晚加练到十点。
+            answer: With the main show next week, they're practicing for a concert until ten tonight.
+            hint: until ten tonight
+      - key: practice-listen
+        kind: chunk
+        type: chunk_substitution
+        title: 听懂对方说怎么练
+        chunk: practice
+        chunkMeaning: 练习
+        direction: en_to_zh
+        items:
+          - en: Practice until the sentence feels natural.
+            answer: 一直练到这个句子感觉自然。
+            hint: feels natural
+          - en: I practice with a friend twice a week.
+            answer: 我每周跟朋友练两次。
+            hint: twice a week
+          - en: The more you practice using the same structure in different situations, the easier it becomes to use naturally.
+            answer: 越是多在不同情境里练同一结构，用起来就越自然。
+            hint: different situations
+      - key: practice-state
+        type: vocab_sentence_building
+        title: 说每天练、独自练和出声练
+        vocabWord: practice
+        vocabMeaning: 练习（动词）
+        direction: zh_to_en
+        patterns:
+          - chunk: practice every day
+            items:
+              - zh: 她每天练发音，哪怕只有五分钟。
+                answer: She practices pronunciation every day, even for five minutes.
+                hint: pronunciation
+              - zh: 团队养成每日站会前练电梯演讲的习惯。
+                answer: The team practices a one-minute pitch every day before stand-up.
+                hint: one-minute pitch
+          - chunk: practice on your own
+            items:
+              - zh: 报告前一天他自己模拟答辩。
+                answer: The day before the defence, he practiced on his own with flash cards.
+                hint: flash cards
+              - zh: 教练不在时，队员自己跑战术。
+                answer: When the coach is away, players practice on their own.
+                hint: run drills
+          - chunk: practice doing
+            items:
+              - zh: 多练回答「为什么选你」。
+                answer: Practice answering why they should pick you.
+                hint: why they should pick you
+              - zh: 面试前练着用 STAR 讲项目。
+                answer: Before interviews, practice describing projects with STAR.
+                hint: STAR
+      - key: practice-noun-pattern
+        type: pattern_drill
+        title: 用 practice + 名词说练某项技能
+        pattern: practice [something]
+        patternMeaning: 练习某技能或科目
+        direction: zh_to_en
+        items:
+          - zh: 她每天练小提琴三十分钟。
+            answer: She practices the violin for thirty minutes a day.
+            hint: the violin
+          - zh: 医学生练抽血手法。
+            answer: Medical students practice drawing blood.
+            hint: drawing blood
+          - zh: 我写代码前会练打字速度。
+            answer: Before coding, I practice typing speed.
+            hint: typing speed
+      - key: practice-doing-pattern
+        type: pattern_drill
+        title: 用 practice doing 说练某个动作
+        pattern: practice [doing]
+        patternMeaning: 练习做某事
+        direction: zh_to_en
+        items:
+          - zh: 多练用英语总结新闻。
+            answer: Practice summarising the news in English.
+            hint: summarising the news
+          - zh: 演讲中他练着放慢语速。
+            answer: For the talk, he practices speaking more slowly.
+            hint: more slowly
+          - zh: 孩子练着不带「嗯」开口。
+            answer: The child practices starting sentences without "um".
+            hint: without "um"
+      - key: practice-with-pattern
+        type: pattern_drill
+        title: 用 practice with 说跟谁练
+        pattern: practice with [someone]
+        patternMeaning: 与某人一起练习
+        direction: zh_to_en
+        items:
+          - zh: 他和室友练辩论。
+            answer: He practices debating with his roommate.
+            hint: debating
+          - zh: 新员工跟导师角色扮演客服场景。
+            answer: New hires practice customer calls with a mentor.
+            hint: customer calls
+          - zh: 想找线上语伴一起练。
+            answer: I want to practice with a partner online.
+            hint: a partner online
+      - key: practice-for-pattern
+        type: pattern_drill
+        title: 用 practice for 说为某事排练
+        pattern: practice for [something]
+        patternMeaning: 为……而练习
+        direction: zh_to_en
+        items:
+          - zh: 运动员为奥运周期加练。
+            answer: Athletes practice for the Olympic cycle with extra sessions.
+            hint: extra sessions
+          - zh:  choir 为圣诞献唱排练。
+            answer: The choir is practicing for the Christmas service.
+            hint: Christmas service
+          - zh: 实习生前夜还在练答辩幻灯。
+            answer: The intern practiced for the presentation the night before.
+            hint: the night before
+      - key: practice-until-pattern
+        type: pattern_drill
+        title: 用 practice until 说练到某程度
+        pattern: practice until [clause]
+        patternMeaning: 一直练到……
+        direction: zh_to_en
+        items:
+          - zh: 练到会背那段独白。
+            answer: Practice until you can recite the monologue.
+            hint: recite the monologue
+          - zh: 她练到节拍器一百二也不乱。
+            answer: She practiced until she could keep time at 120 bpm.
+            hint: 120 bpm
+          - zh: 练到能不看稿回答追问。
+            answer: Practice until you can handle follow-up questions without notes.
+            hint: follow-up questions
+      - key: practice-out-loud-pattern
+        type: pattern_drill
+        title: 用 practice out loud 强调开口练
+        pattern: practice [something] out loud
+        patternMeaning: 大声练习
+        direction: zh_to_en
+        items:
+          - zh: 把新词汇大声读三遍。
+            answer: Practice the new words out loud three times.
+            hint: three times
+          - zh: 法官候选人练着朗读开场陈词。
+            answer: The candidate practices the opening statement out loud.
+            hint: opening statement
+          - zh: 别只在心里默念，张嘴说。
+            answer: Don't only rehearse in your head—practice the lines out loud.
+            hint: rehearse in your head
+      - key: practice-english-build
+        type: sentence_decomposition
+        title: 把每天练英语说完整
+        sourceKind: chunk
+        sourceText: practice English every day
+        fullSentence: I practice English every day, even if it's only for ten minutes before breakfast.
+        fullSentenceZh: 我每天练英语，就算早饭前只有十分钟也会开口。
+        levels:
+          - level: 1
+            label: 核心句
+            en: I practice English every day.
+            zh: 我每天练英语。
+            highlight: ''
+            hint: 先说每天练英语
+          - level: 2
+            label: 加让步
+            en: I practice English every day, even for ten minutes.
+            zh: 我每天练英语，哪怕只有十分钟。
+            highlight: even for ten minutes
+            hint: 补上哪怕十分钟
+          - level: 3
+            label: 完整句
+            en: I practice English every day, even if it's only for ten minutes before breakfast.
+            zh: 我每天练英语，就算早饭前只有十分钟也会开口。
+            highlight: before breakfast
+            hint: 补上早饭前
+      - key: practice-speaking-build
+        type: sentence_decomposition
+        title: 把跟朋友练口语说完整
+        sourceKind: chunk
+        sourceText: practice speaking with a friend
+        fullSentence: I practice speaking with a friend twice a week so I don't rely on translation in meetings.
+        fullSentenceZh: 我每周跟朋友练两次口语，这样在会议上就不用老想着翻译了。
+        levels:
+          - level: 1
+            label: 核心句
+            en: I practice speaking with a friend.
+            zh: 我跟朋友练口语。
+            highlight: ''
+            hint: 先说跟朋友练口语
+          - level: 2
+            label: 加频率
+            en: I practice speaking with a friend twice a week.
+            zh: 我每周跟朋友练两次口语。
+            highlight: twice a week
+            hint: 补上每周两次
+          - level: 3
+            label: 完整句
+            en: I practice speaking with a friend twice a week so I don't rely on translation in meetings.
+            zh: 我每周跟朋友练两次口语，这样在会议上就不用老想着翻译了。
+            highlight: so I don't rely on translation in meetings
+            hint: 补上开会少依赖翻译

@@ -1,0 +1,385 @@
+learning:
+  exercises:
+    pipeline:
+      - key: create-content
+        kind: chunk
+        type: chunk_substitution
+        title: 说创作内容
+        chunk: create content
+        chunkMeaning: 创作内容
+        direction: zh_to_en
+        items:
+          - zh: 她为平台创作教育内容。
+            answer: She creates educational content for the platform.
+            hint: She creates；for the platform
+          - zh: 团队每周都要创作新内容。
+            answer: The team has to create new content every week.
+            hint: every week
+          - zh: 你想创作哪类内容？
+            answer: What kind of content do you want to create?
+            hint: What kind of
+      - key: create-jobs
+        kind: chunk
+        type: chunk_substitution
+        title: 说创造就业
+        chunk: create jobs
+        chunkMeaning: 创造就业岗位
+        direction: zh_to_en
+        items:
+          - zh: 这家工厂创造了数百个岗位。
+            answer: The factory created hundreds of jobs.
+            hint: hundreds of jobs
+          - zh: 新政策有望创造更多就业机会。
+            answer: The new policy could create more jobs.
+            hint: could create more
+          - zh: 小企也能为当地创造岗位。
+            answer: Small businesses can create jobs locally too.
+            hint: locally too
+      - key: create-demand
+        kind: chunk
+        type: chunk_substitution
+        title: 说拉动需求
+        chunk: create demand
+        chunkMeaning: 创造市场需求
+        direction: zh_to_en
+        items:
+          - zh: 好产品能创造需求。
+            answer: Good products can create demand.
+            hint: Good products can
+          - zh: 广告未必能长期创造需求。
+            answer: Ads may not create demand in the long run.
+            hint: in the long run
+          - zh: 创新设计往往能创造新的需求。
+            answer: Innovative design often creates new demand.
+            hint: often creates new
+      - key: create-pressure
+        kind: chunk
+        type: chunk_substitution
+        title: 说带来压力
+        chunk: create pressure
+        chunkMeaning: 造成压力
+        direction: zh_to_en
+        items:
+          - zh: 截止日期制造了不必要的压力。
+            answer: The deadline created unnecessary pressure.
+            hint: unnecessary pressure
+          - zh: 别用比较给孩子制造压力。
+            answer: Don't create pressure on kids through comparison.
+            hint: through comparison
+          - zh: 公开直播有时会给演讲者带来压力。
+            answer: Live streaming can create pressure for speakers.
+            hint: for speakers
+      - key: created-a-new-tool
+        kind: chunk
+        type: chunk_substitution
+        title: 说做出了新工具
+        chunk: created a new tool
+        chunkMeaning: 开发新工具
+        direction: zh_to_en
+        items:
+          - zh: 他们去年做了一个新工具。
+            answer: They created a new tool last year.
+            hint: last year
+          - zh: 我们需要先做一个新工具来测试想法。
+            answer: We need to create a new tool to test the idea first.
+            hint: to test the idea
+          - zh: 你能不能用周末做个小工具？
+            answer: Can you create a small tool over the weekend?
+            hint: over the weekend
+      - key: created-a-difficult-situation
+        kind: chunk
+        type: chunk_substitution
+        title: 说弄成棘手局面
+        chunk: this created a difficult situation
+        chunkMeaning: 造成困难局面
+        direction: zh_to_en
+        items:
+          - zh: 这制造了一个很棘手的局面。
+            answer: This created a difficult situation.
+            hint: This created
+          - zh: 误报给团队制造了困难局面。
+            answer: The false alarm created a difficult situation for the team.
+            hint: false alarm；for the team
+          - zh: 撤资一下子把大家逼进困难处境。
+            answer: The pullback of funding created a difficult situation overnight.
+            hint: overnight
+      - key: creates-educational-content
+        kind: chunk
+        type: chunk_substitution
+        title: 说产出教育内容
+        chunk: creates educational content
+        chunkMeaning: 制作教育类内容
+        direction: zh_to_en
+        items:
+          - zh: 频道每周发布教育内容。
+            answer: The channel creates educational content every week.
+            hint: every week
+          - zh: 谁负责为公司创作教育内容？
+            answer: Who creates educational content for the company?
+            hint: Who creates
+          - zh: 他们想专注创作适合初学者的教育内容。
+            answer: They want to focus on creating educational content for beginners.
+            hint: focus on creating；for beginners
+      - key: created-a-prototype-from-scratch
+        kind: chunk
+        type: chunk_substitution
+        title: 说从零做原型
+        chunk: created a prototype from scratch
+        chunkMeaning: 从零做出原型
+        direction: zh_to_en
+        items:
+          - zh: 我们用有限资源从零做了原型。
+            answer: We created a prototype from scratch with limited resources.
+            hint: with limited resources
+          - zh: 实习生两周就从零做出可演示原型。
+            answer: The intern created a demo prototype from scratch in two weeks.
+            hint: in two weeks
+          - zh: 别等完美计划，先做原型再说。
+            answer: Don't wait for a perfect plan—create a prototype from scratch first.
+            hint: Don't wait
+      - key: good-questions-create-conversations
+        kind: chunk
+        type: chunk_substitution
+        title: 说好问题促深聊
+        chunk: good questions can create better conversations
+        chunkMeaning: 好问题带来更好对话
+        direction: zh_to_en
+        items:
+          - zh: 好问题往往能促成更深交流。
+            answer: Good questions can create better conversations.
+            hint: Good questions can
+          - zh: 课上老师用好问题引导讨论。
+            answer: In class, the teacher uses good questions to create better conversations.
+            hint: uses good questions
+          - zh: 采访里，追问能打开更有深度的对话。
+            answer: In interviews, follow-ups can create better conversations.
+            hint: follow-ups can
+      - key: create-simple-prototype
+        kind: chunk
+        type: chunk_substitution
+        title: 说做简易原型验想法
+        chunk: created a simple prototype to test the idea
+        chunkMeaning: 做简单原型验证想法
+        direction: zh_to_en
+        items:
+          - zh: 他们做了一个简单原型来验证想法。
+            answer: They created a simple prototype to test the idea.
+            hint: to test the idea
+          - zh: 先做个粗糙原型，再决定是否投入。
+            answer: Create a simple prototype first to test the idea before investing.
+            hint: before investing
+          - zh: 我们没预算，只能做最小原型试水。
+            answer: With no budget, we can only create a simple prototype to test the idea.
+            hint: With no budget
+      - key: create-listen
+        kind: chunk
+        type: chunk_substitution
+        title: 听懂 create 相关说法
+        chunk: create
+        chunkMeaning: 创造；造成
+        direction: en_to_zh
+        items:
+          - en: The update created another problem for users.
+            answer: 这次更新又给用户制造了新问题。
+            hint: another problem
+          - en: She creates educational videos twice a week.
+            answer: 她每周发两次教育视频。
+            hint: twice a week
+          - en: Good design can create real value for customers.
+            answer: 好设计能为客户创造真实价值。
+            hint: real value
+      - key: create-state
+        type: vocab_sentence_building
+        title: 说清楚创造了什么、造成了什么
+        vocabWord: create
+        vocabMeaning: 创造；造成
+        direction: zh_to_en
+        patterns:
+          - chunk: create content
+            items:
+              - zh: 我主要创作口语练习内容。
+                answer: I mainly create speaking-practice content.
+                hint: speaking-practice
+              - zh: 平台禁止搬运，必须原创内容。
+                answer: The platform requires you to create original content, not reposts.
+                hint: original content
+          - chunk: create jobs
+            items:
+              - zh: 扩建厂房能创造本地就业。
+                answer: Expanding the plant could create local jobs.
+                hint: Expanding the plant
+              - zh: 政府希望绿色产业多创造岗位。
+                answer: The government hopes green industries will create more jobs.
+                hint: green industries
+          - chunk: create demand
+            items:
+              - zh: 限量发售常常能制造抢购需求。
+                answer: Limited releases often create demand.
+                hint: Limited releases
+              - zh: 免费试用有助于培养需求。
+                answer: A free trial can help create demand for the paid version.
+                hint: paid version
+      - key: create-noun-other
+        type: pattern_drill
+        title: 说创造别的事物
+        pattern: create [noun]
+        patternMeaning: 创造某物
+        direction: zh_to_en
+        items:
+          - zh: 我们需要营造安全的讨论空间。
+            answer: We need to create a safe space for discussion.
+            hint: safe space
+          - zh: 改动创造了新的学习机会。
+            answer: The change created new learning opportunities.
+            hint: new learning opportunities
+          - zh: 别凭空制造对立情绪。
+            answer: Don't create hostility out of nowhere.
+            hint: out of nowhere
+      - key: create-opportunity-other
+        type: pattern_drill
+        title: 说创造机会
+        pattern: create an opportunity
+        patternMeaning: 创造机会
+        direction: zh_to_en
+        items:
+          - zh: 失败也创造了反思的机会。
+            answer: The failure created an opportunity to reflect.
+            hint: to reflect
+          - zh: 远程办公为员工创造了灵活工作的机会。
+            answer: Remote work created an opportunity for flexible schedules.
+            hint: flexible schedules
+          - zh: 这次合作能为双方创造双赢机会。
+            answer: This partnership can create a win-win opportunity for both sides.
+            hint: win-win
+      - key: create-problem-other
+        type: pattern_drill
+        title: 说造成问题
+        pattern: create a problem
+        patternMeaning: 造成问题
+        direction: zh_to_en
+        items:
+          - zh: 数据不同步会给客服造成问题。
+            answer: Out-of-sync data creates problems for customer service.
+            hint: Out-of-sync data
+          - zh: 仓促上线可能制造更多 bug。
+            answer: Rushing the launch could create more problems.
+            hint: Rushing the launch
+          - zh: 别因为情绪在群里制造矛盾。
+            answer: Don't create problems in the group chat out of anger.
+            hint: out of anger
+      - key: create-from-scratch-other
+        type: pattern_drill
+        title: 说从零做出别的东西
+        pattern: create something from scratch
+        patternMeaning: 从零搭建
+        direction: zh_to_en
+        items:
+          - zh: 她从零建了自己的作品集网站。
+            answer: She created her portfolio site from scratch.
+            hint: portfolio site
+          - zh: 团队用开源库从零搭了内部看板。
+            answer: The team created an internal dashboard from scratch using open-source libraries.
+            hint: internal dashboard
+          - zh: 没模板也能从零做出课程大纲。
+            answer: You can still create a course outline from scratch without a template.
+            hint: course outline
+      - key: create-value-other
+        type: pattern_drill
+        title: 说创造价值
+        pattern: create value
+        patternMeaning: 创造价值
+        direction: zh_to_en
+        items:
+          - zh: 产品必须为客户创造可感知的价值。
+            answer: The product has to create tangible value for customers.
+            hint: tangible value
+          - zh: 这次更新没给用户创造明显价值。
+            answer: This update didn't create clear value for users.
+            hint: clear value
+          - zh: 协作工具应帮团队创造时间价值。
+            answer: Collaboration tools should create time value for teams.
+            hint: time value
+      - key: create-pressure-other
+        type: pattern_drill
+        title: 说在别的事情上施压
+        pattern: create pressure
+        patternMeaning: 施加压力
+        direction: zh_to_en
+        items:
+          - zh: 排行榜容易给新人制造压力。
+            answer: Leaderboards can create pressure on newcomers.
+            hint: on newcomers
+          - zh: 别用沉默给同事制造压力。
+            answer: Don't create pressure on colleagues by going silent.
+            hint: by going silent
+          - zh: 预算紧缩给采购团队带来更大压力。
+            answer: Budget cuts create more pressure on the procurement team.
+            hint: Budget cuts
+      - key: create-situation-other
+        type: pattern_drill
+        title: 说造成别的局面
+        pattern: create a situation
+        patternMeaning: 形成某种局面
+        direction: zh_to_en
+        items:
+          - zh: 延迟答复制造了尴尬气氛。
+            answer: The delayed reply created an awkward situation.
+            hint: awkward situation
+          - zh: 混用账号会制造安全风险。
+            answer: Sharing accounts creates a risky situation.
+            hint: risky situation
+          - zh: 他们需要避免制造法律纠纷局面。
+            answer: They need to avoid creating a legal situation.
+            hint: legal situation
+      - key: create-prototype-build
+        type: sentence_decomposition
+        title: 把从零做原型说完整
+        sourceKind: chunk
+        sourceText: created a prototype from scratch
+        fullSentence: We created a prototype from scratch so we could test the idea before the board meeting.
+        fullSentenceZh: 我们从零做了原型，好在董事会上会前就能验证想法。
+        levels:
+          - level: 1
+            label: 核心句
+            en: We created a prototype from scratch.
+            zh: 我们从零做了原型。
+            highlight: ''
+            hint: 先说我从零做了原型
+          - level: 2
+            label: 加目的
+            en: We created a prototype from scratch to test the idea.
+            zh: 我们从零做了原型来验证想法。
+            highlight: to test the idea
+            hint: 加上来验证想法
+          - level: 3
+            label: 完整句
+            en: We created a prototype from scratch so we could test the idea before the board meeting.
+            zh: 我们从零做了原型，好在董事会上会前就能验证想法。
+            highlight: before the board meeting
+            hint: 补上在董事会开会前
+      - key: create-content-build
+        type: sentence_decomposition
+        title: 把创作内容说完整
+        sourceKind: chunk
+        sourceText: create content
+        fullSentence: She creates educational content every week because her students ask for more speaking practice.
+        fullSentenceZh: 她每周创作教育内容，因为学生要求更多口语练习。
+        levels:
+          - level: 1
+            label: 核心句
+            en: She creates educational content every week.
+            zh: 她每周创作教育内容。
+            highlight: ''
+            hint: 先说她每周创作教育内容
+          - level: 2
+            label: 加原因
+            en: She creates educational content every week because students need practice.
+            zh: 她每周创作教育内容，因为学生需要练习。
+            highlight: because students need practice
+            hint: 加上因为学生需要练习
+          - level: 3
+            label: 完整句
+            en: She creates educational content every week because her students ask for more speaking practice.
+            zh: 她每周创作教育内容，因为学生要求更多口语练习。
+            highlight: speaking practice
+            hint: 把练习具体成口语练习

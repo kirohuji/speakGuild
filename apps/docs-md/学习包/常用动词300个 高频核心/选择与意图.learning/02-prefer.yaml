@@ -1,0 +1,386 @@
+learning:
+  exercises:
+    pipeline:
+      - key: prefer-tea-to-coffee
+        kind: chunk
+        type: chunk_substitution
+        title: 说比起咖啡更喜欢茶
+        chunk: prefer tea to coffee
+        chunkMeaning: 比起咖啡更喜欢茶
+        direction: zh_to_en
+        items:
+          - zh: 比起咖啡我更喜欢茶。
+            answer: I prefer tea to coffee.
+            hint: I prefer；to
+          - zh: 早会时她往往选茶而不是咖啡。
+            answer: At morning meetings she usually prefers tea to coffee.
+            hint: At morning meetings
+          - zh: 如果只能二选一，我宁可喝茶也不喝咖啡。
+            answer: If I must pick one, I prefer tea to coffee.
+            hint: If I must pick one
+      - key: prefer-working-alone
+        kind: chunk
+        type: chunk_substitution
+        title: 说更喜欢独自工作
+        chunk: prefer working alone
+        chunkMeaning: 更喜欢单独做事
+        direction: zh_to_en
+        items:
+          - zh: 我更喜欢一个人干活。
+            answer: I prefer working alone.
+            hint: working alone
+          - zh: 写代码时他往往更喜欢独自完成。
+            answer: When coding, he usually prefers working alone.
+            hint: When coding
+          - zh: 性格内向的同事可能更享受独立完成任务。
+            answer: Introverted colleagues may prefer working alone on tasks.
+            hint: Introverted colleagues
+      - key: prefer-keep-things-simple
+        kind: chunk
+        type: chunk_substitution
+        title: 说倾向保持简单
+        chunk: prefer to keep things simple
+        chunkMeaning: 更愿意事情简单些
+        direction: zh_to_en
+        items:
+          - zh: 我倾向于把事情搞简单些。
+            answer: I prefer to keep things simple.
+            hint: prefer to
+          - zh: 设计方案时，我们更愿意流程清晰、步骤少。
+            answer: When we design solutions, we prefer to keep things simple.
+            hint: When we design solutions
+          - zh: 客户反馈说菜单别太复杂，他们希望点餐简单明了。
+            answer: Customers said the menu felt too complex—they prefer to keep things simple.
+            hint: too complex
+      - key: prefer-wait-longer
+        kind: chunk
+        type: chunk_substitution
+        title: 说这次更希望多等会儿
+        chunk: I'd prefer to wait a little longer
+        chunkMeaning: 我更想再等一会儿
+        direction: zh_to_en
+        items:
+          - zh: 这次我更想再等一会儿。
+            answer: I'd prefer to wait a little longer this time.
+            hint: this time
+          - zh: 结果没出来前，我宁可多等等也不急着下结论。
+            answer: Until the results are out, I'd prefer to wait a little longer rather than rush to conclusions.
+            hint: rather than rush
+          - zh: 面试负责人说，如果方便，她更愿再等几天看后续候选人。
+            answer: The hiring lead said she'd prefer to wait a little longer if possible to see more candidates.
+            hint: more candidates
+      - key: prefer-you-tell-directly
+        kind: chunk
+        type: chunk_substitution
+        title: 说希望你当面直说
+        chunk: I'd prefer you to tell me directly
+        chunkMeaning: 我希望你直接告诉我
+        direction: zh_to_en
+        items:
+          - zh: 我希望你当面直接跟我说。
+            answer: I'd prefer you to tell me directly.
+            hint: I'd prefer you to
+          - zh: 有坏消息也别绕弯子，我宁可你直说。
+            answer: Even if it's bad news, I'd prefer you to tell me directly.
+            hint: bad news
+          - zh: 别再托别人传话了，我更希望你本人告诉我。
+            answer: Stop passing messages through others—I'd prefer you to tell me directly.
+            hint: passing messages
+      - key: personally-prefer-first-version
+        kind: chunk
+        type: chunk_substitution
+        title: 说个人更中意第一版
+        chunk: personally prefer the first version
+        chunkMeaning: 我本人更喜欢第一版
+        direction: zh_to_en
+        items:
+          - zh: 我个人更倾向第一版方案。
+            answer: I personally prefer the first version.
+            hint: personally prefer
+          - zh: 审美因人而异，不过设计总监本人更偏爱初稿。
+            answer: Taste varies, but the design director personally prefers the first version.
+            hint: design director
+          - zh: 两版我都看了，就我个人而言更喜欢第一版。
+            answer: I've seen both, and I personally prefer the first version.
+            hint: I've seen both
+      - key: strongly-prefer-simpler-layout
+        kind: chunk
+        type: chunk_substitution
+        title: 说明显偏爱简洁排版
+        chunk: strongly prefer the simpler layout
+        chunkMeaning: 强烈偏好简洁版式
+        direction: zh_to_en
+        items:
+          - zh: 大多数用户明显更喜欢简洁版式。
+            answer: Most users strongly prefer the simpler layout.
+            hint: Most users
+          - zh: 测试数据显示，受访者压倒性地倾向简化后的界面。
+            answer: The test data shows respondents strongly prefer the simpler layout.
+            hint: test data
+          - zh: 年轻人尤其喜欢清爽布局，他们强烈偏好简单的页面结构。
+            answer: Younger users especially like clean layouts—they strongly prefer the simpler layout.
+            hint: clean layouts
+      - key: prefer-not-discuss-now
+        kind: chunk
+        type: chunk_substitution
+        title: 说现在不想谈这个
+        chunk: prefer not to discuss it now
+        chunkMeaning: 更愿意此刻不讨论
+        direction: zh_to_en
+        items:
+          - zh: 我现在不太想聊这事。
+            answer: I'd prefer not to discuss it now.
+            hint: I'd prefer not to
+          - zh: 合同还没签，双方都表示暂不公开谈判细节。
+            answer: With no contract signed yet, both sides prefer not to discuss it now.
+            hint: no contract signed
+          - zh: 她心情还不好，我理解和解的话题先搁一搁。
+            answer: She's still upset, so I understand why she'd prefer not to discuss it now.
+            hint: still upset
+      - key: prefer-walking-to-driving
+        kind: chunk
+        type: chunk_substitution
+        title: 说比起开车更喜欢走路
+        chunk: prefer walking to driving
+        chunkMeaning: 比起开车更喜欢步行
+        direction: zh_to_en
+        items:
+          - zh: 短距离我更喜欢走路而不是开车。
+            answer: For short trips I prefer walking to driving.
+            hint: For short trips
+          - zh: 市中心停车难，他多半选择步行出门。
+            answer: Parking downtown is hard, so he usually prefers walking to driving.
+            hint: Parking downtown
+          - zh: 天气不错时，我们全家往往更愿意走一走。
+            answer: When the weather is nice, our family prefers walking to driving.
+            hint: When the weather is nice
+      - key: prefer-call-rather-than-text
+        kind: chunk
+        type: chunk_substitution
+        title: 说宁愿打电话也不发长短信
+        chunk: prefer to call rather than text
+        chunkMeaning: 宁愿通话也不愿发信息
+        direction: zh_to_en
+        items:
+          - zh: 事关紧急我更愿意打电话，不发长消息。
+            answer: For urgent matters I prefer to call rather than text.
+            hint: For urgent matters
+          - zh: 解释复杂情况时，她总说语音比打字清楚。
+            answer: When explaining tricky issues, she prefers to call rather than text.
+            hint: tricky issues
+          - zh: 老人用不惯手机输入，通常更想直接拨电话。
+            answer: Older relatives struggle with typing, so they prefer to call rather than text.
+            hint: struggle with typing
+      - key: prefer-a-to-b-listen
+        kind: chunk
+        type: chunk_substitution
+        title: 听懂对方比较偏好
+        chunk: prefer A to B
+        chunkMeaning: 比起 B 更喜欢 A
+        direction: en_to_zh
+        items:
+          - en: I prefer email to phone calls for routine updates.
+            answer: 日常更新我更喜欢用邮件而不是打电话。
+            hint: routine updates
+          - en: She prefers mornings to evenings for creative work.
+            answer: 做创意活她更喜欢上午而不是晚上。
+            hint: creative work
+          - en: Many readers prefer paper books to e-readers.
+            answer: 不少读者比起电子书更喜欢纸质书。
+            hint: paper books
+      - key: prefer-to-listen
+        kind: chunk
+        type: chunk_substitution
+        title: 听懂对方更愿意做某事
+        chunk: prefer to
+        chunkMeaning: 更愿意……
+        direction: en_to_zh
+        items:
+          - en: We prefer to handle customer issues in person.
+            answer: 我们更愿意当面处理客户问题。
+            hint: in person
+          - en: He prefers to save his comments for the meeting.
+            answer: 他更愿意把意见留到会上再说。
+            hint: for the meeting
+          - en: I'd prefer to meet next Tuesday if that works for you.
+            answer: 要是你方便，我更想下周二见面。
+            hint: next Tuesday
+      - key: prefer-state
+        type: vocab_sentence_building
+        title: 说个人偏好与比较
+        vocabWord: prefer
+        vocabMeaning: 更喜欢；宁愿
+        direction: zh_to_en
+        patterns:
+          - chunk: prefer A to B
+            items:
+              - zh: 夏天我比起果汁更喜欢冰水。
+                answer: In summer I prefer iced water to juice.
+                hint: iced water
+              - zh: 团队比起视频会议更习惯面对面讨论。
+                answer: The team prefers face-to-face talks to video meetings.
+                hint: face-to-face talks
+          - chunk: prefer to
+            items:
+              - zh: 出差时我习惯提前订票，不临时买。
+                answer: When I travel for work I prefer to book tickets early.
+                hint: book tickets early
+              - zh: 她更愿意把难题留到第二天清醒的头脑再处理。
+                answer: She prefers to handle tough problems the next day with a clear head.
+                hint: clear head
+          - chunk: would prefer
+            items:
+              - zh: 这次我更希望线上开会。
+                answer: I'd prefer to have this meeting online.
+                hint: have this meeting online
+              - zh: 希望我们下次能提前把议程发给大家。
+                answer: I'd prefer that we share the agenda ahead of time next time.
+                hint: share the agenda
+      - key: prefer-doing-other
+        type: pattern_drill
+        title: 说更喜欢做别的事
+        pattern: prefer [doing]
+        patternMeaning: 更喜欢做某事
+        direction: zh_to_en
+        items:
+          - zh: 他更喜欢在家做饭而不是外卖。
+            answer: He prefers cooking at home to ordering takeout.
+            hint: cooking at home
+          - zh: 很多程序员更喜欢晚上写代码。
+            answer: Many developers prefer coding in the evening.
+            hint: coding in the evening
+          - zh: 旅行者往往更喜欢坐火车看风景。
+            answer: Travelers often prefer taking the train to enjoy the scenery.
+            hint: enjoy the scenery
+      - key: prefer-a-to-b-other
+        type: pattern_drill
+        title: 说在别的事上比较偏好
+        pattern: prefer A to B
+        patternMeaning: 比起 B 更喜欢 A
+        direction: zh_to_en
+        items:
+          - zh: 她比起大型聚会更喜欢小范围聊天。
+            answer: She prefers small gatherings to big parties.
+            hint: small gatherings
+          - zh: 投资者现在往往偏好债券胜过高风险股票。
+            answer: Investors now often prefer bonds to high-risk stocks.
+            hint: high-risk stocks
+          - zh: 比起甜辣酱，我更喜欢原味蘸料。
+            answer: I prefer plain dipping sauce to the sweet-spicy one.
+            hint: plain dipping sauce
+      - key: personally-prefer-other
+        type: pattern_drill
+        title: 说个人在别处的偏好
+        pattern: personally prefer
+        patternMeaning: 个人更喜欢
+        direction: zh_to_en
+        items:
+          - zh: 就我个人而言，周末我更想待在家里。
+            answer: Personally, I prefer staying home on weekends.
+            hint: staying home
+          - zh: 口味这事很主观，厨师本人偏爱少盐版本。
+            answer: Taste is subjective—the chef personally prefers the low-salt version.
+            hint: low-salt version
+          - zh: 两座城市我都住过，我私心更喜欢海边那座。
+            answer: I've lived in both cities, and I personally prefer the coastal one.
+            hint: coastal one
+      - key: strongly-prefer-other
+        type: pattern_drill
+        title: 说明显偏好别的事物
+        pattern: strongly prefer
+        patternMeaning: 明显更偏好
+        direction: zh_to_en
+        items:
+          - zh: 调查结果表明，员工强烈倾向弹性办公。
+            answer: The survey shows employees strongly prefer flexible work.
+            hint: flexible work
+          - zh: 儿童试听两条广告语后，明显偏爱节奏快的那条。
+            answer: After hearing two ads, kids strongly prefer the faster-paced one.
+            hint: faster-paced one
+          - zh: 老客户压倒性地更喜欢保留人工客服入口。
+            answer: Long-time customers strongly prefer keeping a human support line.
+            hint: human support line
+      - key: prefer-not-to-other
+        type: pattern_drill
+        title: 说更愿意不做别的事
+        pattern: prefer not to [do]
+        patternMeaning: 更愿意不做
+        direction: zh_to_en
+        items:
+          - zh: 涉及到家人隐私，她更愿意不谈细节。
+            answer: When family privacy is involved, she prefers not to go into details.
+            hint: go into details
+          - zh: 没有律师在场时，被告宁可不回答问题。
+            answer: Without a lawyer present, the defendant prefers not to answer questions.
+            hint: answer questions
+          - zh: 团队宁愿暂不公布收入数字。
+            answer: The team prefers not to release revenue figures for now.
+            hint: revenue figures
+      - key: prefer-rather-than-other
+        type: pattern_drill
+        title: 说宁愿做 A 也不做 B
+        pattern: prefer to [do] rather than [do]
+        patternMeaning: 宁愿……也不……
+        direction: zh_to_en
+        items:
+          - zh: 处理纠纷时，经理宁愿当面谈也不靠邮件扯皮。
+            answer: When handling disputes, the manager prefers to meet in person rather than argue over email.
+            hint: meet in person
+          - zh: 学生宁可步行上学，也不想挤公交。
+            answer: The student prefers to walk to school rather than squeeze onto the bus.
+            hint: squeeze onto the bus
+          - zh: 有疑虑时，我宁可多问一句，也不匆忙签字。
+            answer: When in doubt, I prefer to ask one more question rather than sign in a hurry.
+            hint: sign in a hurry
+      - key: prefer-tea-build
+        type: sentence_decomposition
+        title: 把茶与咖啡的偏好说完整
+        sourceKind: chunk
+        sourceText: prefer tea to coffee
+        fullSentence: After lunch I prefer tea to coffee because it keeps me alert without the jitters.
+        fullSentenceZh: 午饭后我比起咖啡更喜欢茶，既提神又不会因为咖啡心慌。
+        levels:
+          - level: 1
+            label: 核心句
+            en: I prefer tea to coffee.
+            zh: 比起咖啡我更喜欢茶。
+            highlight: ''
+            hint: 先说我更喜欢茶而不是咖啡
+          - level: 2
+            label: 加时间
+            en: After lunch I prefer tea to coffee.
+            zh: 午饭后比起咖啡我更喜欢茶。
+            highlight: After lunch
+            hint: 补上午饭后
+          - level: 3
+            label: 完整句
+            en: After lunch I prefer tea to coffee because it keeps me alert without the jitters.
+            zh: 午饭后我比起咖啡更喜欢茶，既提神又不会因为咖啡心慌。
+            highlight: because it keeps me alert without the jitters
+            hint: 补上因为茶提神又不心慌
+      - key: prefer-wait-build
+        type: sentence_decomposition
+        title: 把想多等会儿说完整
+        sourceKind: chunk
+        sourceText: I'd prefer to wait a little longer
+        fullSentence: I'd prefer to wait a little longer until the final test results come back.
+        fullSentenceZh: 我更想再等一会儿，等最终检测结果出来再说。
+        levels:
+          - level: 1
+            label: 核心句
+            en: I'd prefer to wait a little longer.
+            zh: 我更想再等一会儿。
+            highlight: ''
+            hint: 先说我更想多等等
+          - level: 2
+            label: 加原因方向
+            en: I'd prefer to wait a little longer for the results.
+            zh: 我更想为等结果多等等。
+            highlight: for the results
+            hint: 补上为等结果
+          - level: 3
+            label: 完整句
+            en: I'd prefer to wait a little longer until the final test results come back.
+            zh: 我更想再等一会儿，等最终检测结果出来再说。
+            highlight: until the final test results come back
+            hint: 补上直到最终检测结果出来

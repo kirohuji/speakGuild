@@ -1,0 +1,352 @@
+learning:
+  exercises:
+    pipeline:
+      - key: claim-that-he-was-there
+        kind: chunk
+        type: chunk_substitution
+        title: 说声称他当时在场
+        chunk: claim that he was there
+        chunkMeaning: 声称他当时在
+        direction: zh_to_en
+        items:
+          - zh: 证人声称他当晚在酒吧，但监控没拍到他。
+            answer: The witness claimed that he was there at the bar that night, but cameras never caught him.
+            hint: at the bar that night；never caught him
+          - zh: 嫌疑人坚称案发时自己在办公室。
+            answer: The suspect claimed that he was there in the office when the crime happened.
+            hint: when the crime happened；in the office
+          - zh: 没有票根，他无法声称他当时在场。
+            answer: Without a ticket stub, he can't claim that he was there.
+            hint: Without a ticket stub
+      - key: claim-to-know-him
+        kind: chunk
+        type: chunk_substitution
+        title: 说自称认识他
+        chunk: claim to know him
+        chunkMeaning: 声称认识他
+        direction: zh_to_en
+        items:
+          - zh: 陌生来电自称认识我老板。
+            answer: A stranger on the phone claimed to know my boss.
+            hint: A stranger on the phone
+          - zh: 她不愿自称认识那位政客。
+            answer: She didn't want to claim to know the politician.
+            hint: the politician
+          - zh: 记者发现这名助手自称认识所有评委。
+            answer: Reporters found the aide claimed to know every judge.
+            hint: every judge
+      - key: claim-to-have-seen-accident
+        kind: chunk
+        type: chunk_substitution
+        title: 说声称目睹事故
+        chunk: claim to have seen the accident
+        chunkMeaning: 声称目睹事故
+        direction: zh_to_en
+        items:
+          - zh: 两名路人声称目睹了车祸全过程。
+            answer: Two passersby claimed to have seen the accident from start to finish.
+            hint: from start to finish
+          - zh: 她无法可信地声称自己目睹了事故。
+            answer: She couldn't credibly claim to have seen the accident.
+            hint: couldn't credibly
+          - zh: 警方请任何声称目睹事故的人联系他们。
+            answer: Police asked anyone who claimed to have seen the accident to contact them.
+            hint: to contact them
+      - key: claim-ownership-of-land
+        kind: chunk
+        type: chunk_substitution
+        title: 说宣称土地所有权
+        chunk: claim ownership of the land
+        chunkMeaning: 宣称拥有土地
+        direction: zh_to_en
+        items:
+          - zh: 两个家族都宣称对那片土地拥有所有权。
+            answer: Both families claim ownership of the land.
+            hint: Both families
+          - zh: 部落依据条约宣称对沿岸土地拥有所有权。
+            answer: The tribe claims ownership of the land along the coast under the treaty.
+            hint: along the coast；under the treaty
+          - zh: 法院将裁定谁有权宣称对该地块的所有权。
+            answer: The court will decide who may claim ownership of the plot.
+            hint: the plot
+      - key: be-claimed-to-be-faster
+        kind: chunk
+        type: chunk_substitution
+        title: 说号称更快
+        chunk: be claimed to be faster
+        chunkMeaning: 据称更快
+        direction: zh_to_en
+        items:
+          - zh: 新款芯片号称比上一代快三成。
+            answer: The new chip is claimed to be faster than the previous generation by thirty percent.
+            hint: than the previous generation；thirty percent
+          - zh: 这款浏览器号称启动更快，但实测一般。
+            answer: This browser is claimed to be faster to launch, but tests were average.
+            hint: to launch；tests were average
+          - zh: 广告里列车号称比开车更快，却没给数据。
+            answer: In the ad, the train is claimed to be faster than driving, with no data given.
+            hint: than driving；no data given
+      - key: falsely-claim
+        kind: chunk
+        type: chunk_substitution
+        title: 说虚假声称
+        chunk: falsely claim
+        chunkMeaning: 不实宣称
+        direction: zh_to_en
+        items:
+          - zh: 销售被控虚假声称产品能治愈癌症。
+            answer: The salesman was charged with falsely claiming the product could cure cancer.
+            hint: could cure cancer
+          - zh: 别在简历上虚假声称拥有博士学位。
+            answer: Don't falsely claim a PhD on your résumé.
+            hint: a PhD；résumé
+          - zh: 公司因虚假声称节能减排遭罚款。
+            answer: The firm was fined for falsely claiming it cut emissions.
+            hint: cut emissions
+      - key: claim-responsibility-for-attack
+        kind: chunk
+        type: chunk_substitution
+        title: 说宣称对袭击负责
+        chunk: claim responsibility for the attack
+        chunkMeaning: 宣称对袭击负责
+        direction: zh_to_en
+        items:
+          - zh: 极端组织在网络视频中宣称对袭击负责。
+            answer: The extremist group claimed responsibility for the attack in an online video.
+            hint: in an online video
+          - zh: 没有任何团体正式宣称对袭击负责。
+            answer: No group officially claimed responsibility for the attack.
+            hint: officially
+          - zh: 情报部门研判哪个派系会宣称对袭击负责。
+            answer: Intelligence assessed which faction would claim responsibility for the attack.
+            hint: which faction would
+      - key: claim-a-refund
+        kind: chunk
+        type: chunk_substitution
+        title: 说申请退款
+        chunk: claim a refund
+        chunkMeaning: 要求退款
+        direction: zh_to_en
+        items:
+          - zh: 机票因天气取消，你可以申请退款。
+            answer: If the flight is canceled for weather, you can claim a refund.
+            hint: canceled for weather
+          - zh: 顾客因收到次品申请退款。
+            answer: The customer claimed a refund after receiving a defective item.
+            hint: defective item
+          - zh: 网站写明七天内可申请退款。
+            answer: The site states you can claim a refund within seven days.
+            hint: within seven days
+      - key: claim-travel-expenses
+        kind: chunk
+        type: chunk_substitution
+        title: 说报销差旅费
+        chunk: claim travel expenses
+        chunkMeaning: 申报差旅费用
+        direction: zh_to_en
+        items:
+          - zh: 员工出差后凭发票报销差旅费。
+            answer: Staff claim travel expenses with receipts after a business trip.
+            hint: with receipts；business trip
+          - zh: 她忘了在月底前报销差旅费。
+            answer: She forgot to claim travel expenses before month-end.
+            hint: before month-end
+          - zh: 公司政策允许实习生报销必要的差旅费。
+            answer: Company policy lets interns claim necessary travel expenses.
+            hint: necessary；interns
+      - key: claim-outcome-listen
+        kind: chunk
+        type: chunk_substitution
+        title: 听懂对方的声称
+        chunk: claim
+        chunkMeaning: 声称；索取
+        direction: en_to_zh
+        items:
+          - en: He falsely claimed he had a medical license.
+            answer: 他虚假声称自己有行医执照。
+            hint: medical license
+          - en: Passengers can claim a refund if the train is late by an hour.
+            answer: 列车晚点一小时以上，乘客可申请退款。
+            hint: late by an hour
+          - en: The group claimed responsibility for the attack online.
+            answer: 该组织在网上宣称对袭击负责。
+            hint: online
+      - key: claim-state
+        type: vocab_sentence_building
+        title: 说声称、索取和申报
+        vocabWord: claim
+        vocabMeaning: 声称；索要
+        direction: zh_to_en
+        patterns:
+          - chunk: claim that
+            items:
+              - zh: 制造商声称新产品更安全。
+                answer: The manufacturer claims that the new product is safer.
+                hint: the new product is safer
+              - zh: 她声称会议记录被篡改了。
+                answer: She claims that the meeting minutes were tampered with.
+                hint: were tampered with
+          - chunk: claim to
+            items:
+              - zh: 他自称懂五种编程语言。
+                answer: He claims to know five programming languages.
+                hint: five programming languages
+              - zh: 导游自称在古镇住了二十年。
+                answer: The guide claims to have lived in the old town for twenty years.
+                hint: for twenty years
+          - chunk: claim a refund
+            items:
+              - zh: 订单缺货，顾客有权申请退款。
+                answer: If the order is out of stock, customers can claim a refund.
+                hint: out of stock
+              - zh: 请在收银台申请退款并保留小票。
+                answer: Please claim a refund at the counter and keep the receipt.
+                hint: at the counter；keep the receipt
+      - key: claim-that-other
+        type: pattern_drill
+        title: 声称别的情况
+        pattern: claim that [clause]
+        patternMeaning: 声称……
+        direction: zh_to_en
+        items:
+          - zh: 反对党声称选举存在舞弊。
+            answer: The opposition claims that the election was rigged.
+            hint: was rigged
+          - zh: 广告声称这款面霜能淡化皱纹。
+            answer: The ad claims that this cream can fade wrinkles.
+            hint: fade wrinkles
+          - zh: 住户声称楼道照明长期损坏。
+            answer: Residents claim that hallway lighting has been broken for months.
+            hint: for months
+      - key: claim-to-other
+        type: pattern_drill
+        title: 自称做过或具备什么
+        pattern: claim to [verb]
+        patternMeaning: 自称……
+        direction: zh_to_en
+        items:
+          - zh: 应聘者可自称精通项目管理。
+            answer: Applicants may claim to be skilled at project management.
+            hint: skilled at project management
+          - zh: 他自称曾在特种部队服役。
+            answer: He claims to have served in special forces.
+            hint: special forces
+          - zh: 网红自称能在两周内教会吉他入门。
+            answer: The influencer claims to teach guitar basics in two weeks.
+            hint: guitar basics；in two weeks
+      - key: claim-ownership-other
+        type: pattern_drill
+        title: 宣称对别的东西拥有权
+        pattern: claim ownership of [noun]
+        patternMeaning: 宣称拥有……
+        direction: zh_to_en
+        items:
+          - zh: 初创公司宣称对算法专利拥有所有权。
+            answer: The startup claims ownership of the algorithm patent.
+            hint: algorithm patent
+          - zh: 邻居争议谁有权宣称对围墙的土地所有权。
+            answer: Neighbors dispute who can claim ownership of the land by the fence.
+            hint: by the fence
+          - zh: 博物馆不愿宣称对那些文物的所有权。
+            answer: The museum is reluctant to claim ownership of those artifacts.
+            hint: those artifacts
+      - key: claim-refund-expense-other
+        type: pattern_drill
+        title: 索取退款或报销别的费用
+        pattern: claim [a refund/expenses]
+        patternMeaning: 申请退款/报销
+        direction: zh_to_en
+        items:
+          - zh: 医保拒绝为她报销这笔手术费。
+            answer: Insurance refused to let her claim the surgery expenses.
+            hint: surgery expenses
+          - zh: 旅客因行李丢失申请额外赔偿。
+            answer: Travelers claimed extra compensation after lost luggage.
+            hint: extra compensation；lost luggage
+          - zh: 志愿者可申请报销交通和餐费。
+            answer: Volunteers may claim travel and meal expenses.
+            hint: travel and meal expenses
+      - key: falsely-claim-other
+        type: pattern_drill
+        title: 在别的方面虚假声称
+        pattern: falsely claim [that/to]
+        patternMeaning: 虚假声称……
+        direction: zh_to_en
+        items:
+          - zh: 商家虚假声称所有成分天然有机。
+            answer: The vendor falsely claims all ingredients are natural and organic.
+            hint: natural and organic
+          - zh: 他被控虚假自称受过专业培训。
+            answer: He was accused of falsely claiming to have professional training.
+            hint: professional training
+          - zh: 选举期间虚假声称对手收受贿赂属违法。
+            answer: During the election, falsely claiming a rival took bribes is illegal.
+            hint: took bribes
+      - key: claim-responsibility-other
+        type: pattern_drill
+        title: 宣称对别的事件负责
+        pattern: claim responsibility for [event]
+        patternMeaning: 宣称对……负责
+        direction: zh_to_en
+        items:
+          - zh: 黑客组织宣称对数据泄露负责。
+            answer: A hacker group claimed responsibility for the data breach.
+            hint: data breach
+          - zh: 没人迅速宣称对爆炸事件负责。
+            answer: Nobody quickly claimed responsibility for the blast.
+            hint: the blast
+          - zh: 植物检疫部门不宣称对进口水果被扣负责。
+            answer: Quarantine officials do not claim responsibility for the seized fruit imports.
+            hint: seized fruit imports
+      - key: claim-that-build
+        type: sentence_decomposition
+        title: 把声称在场说完整
+        sourceKind: chunk
+        sourceText: claim that he was there
+        fullSentence: Without evidence, he still claimed that he was there and asked for an alibi review.
+        fullSentenceZh: 没有证据，他仍声称自己当时在，并要求复核不在场证明。
+        levels:
+          - level: 1
+            label: 核心句
+            en: He claimed that he was there.
+            zh: 他声称自己当时在。
+            highlight: ''
+            hint: 先说他声称当时在
+          - level: 2
+            label: 加转折
+            en: Without evidence, he still claimed that he was there.
+            zh: 没有证据，他仍声称自己当时在。
+            highlight: Without evidence；still
+            hint: 加上没有证据仍坚持
+          - level: 3
+            label: 完整句
+            en: Without evidence, he still claimed that he was there and asked for an alibi review.
+            zh: 没有证据，他仍声称自己当时在，并要求复核不在场证明。
+            highlight: asked for an alibi review
+            hint: 补上要求复核不在场证明
+      - key: claim-refund-build
+        type: sentence_decomposition
+        title: 把申请退款说完整
+        sourceKind: chunk
+        sourceText: claim a refund
+        fullSentence: If the event is canceled, ticket holders can claim a refund within fourteen days online.
+        fullSentenceZh: 活动取消的话，购票者可在十四天内线上申请退款。
+        levels:
+          - level: 1
+            label: 核心句
+            en: Ticket holders can claim a refund.
+            zh: 购票者可以申请退款。
+            highlight: ''
+            hint: 先说购票者可申请退款
+          - level: 2
+            label: 加条件
+            en: If the event is canceled, ticket holders can claim a refund.
+            zh: 活动取消的话，购票者可以申请退款。
+            highlight: If the event is canceled
+            hint: 加上活动取消条件
+          - level: 3
+            label: 完整句
+            en: If the event is canceled, ticket holders can claim a refund within fourteen days online.
+            zh: 活动取消的话，购票者可在十四天内线上申请退款。
+            highlight: within fourteen days online
+            hint: 补上十四天内线上办理

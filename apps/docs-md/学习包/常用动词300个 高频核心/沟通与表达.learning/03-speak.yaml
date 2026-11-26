@@ -1,0 +1,402 @@
+learning:
+  exercises:
+    pipeline:
+      - key: speak-english
+        kind: chunk
+        type: chunk_substitution
+        title: 说英语
+        chunk: speak English
+        chunkMeaning: 说英语
+        direction: zh_to_en
+        items:
+          - zh: 我会说一点英语。
+            answer: I can speak a little English.
+            hint: can；a little
+          - zh: 在这个城市说英语很方便。
+            answer: It's convenient to speak English in this city.
+            hint: It's convenient
+          - zh: 她在美国工作，英语说得很流利。
+            answer: She works in the US and speaks English fluently.
+            hint: fluently
+      - key: speak-to-you-for-a-minute
+        kind: chunk
+        type: chunk_substitution
+        title: 跟你说一会儿
+        chunk: speak to you for a minute
+        chunkMeaning: 跟你谈一分钟
+        direction: zh_to_en
+        items:
+          - zh: 我能跟你谈一分钟吗？
+            answer: Can I speak to you for a minute?
+            hint: Can I
+          - zh: 经理想跟你私下聊一会儿。
+            answer: The manager wants to speak to you for a minute in private.
+            hint: wants to；in private
+          - zh: 他打断会议，说要先跟你说几句。
+            answer: He interrupted the meeting, saying he needed to speak to you for a minute first.
+            hint: interrupted；first
+      - key: speak-with-my-manager
+        kind: chunk
+        type: chunk_substitution
+        title: 跟经理谈
+        chunk: speak with my manager
+        chunkMeaning: 与经理沟通
+        direction: zh_to_en
+        items:
+          - zh: 我得先跟经理谈一下。
+            answer: I need to speak with my manager first.
+            hint: need to；first
+          - zh: 你有空跟我的经理聊聊吗？
+            answer: Do you have time to speak with my manager?
+            hint: Do you have time
+          - zh: 昨天我已经跟经理谈过了。
+            answer: I already spoke with my manager yesterday.
+            hint: already spoke；yesterday
+      - key: speak-about-her-experience
+        kind: chunk
+        type: chunk_substitution
+        title: 讲她的经历
+        chunk: speak about her experience
+        chunkMeaning: 谈到她的经历
+        direction: zh_to_en
+        items:
+          - zh: 她愿意分享自己的经历。
+            answer: She's willing to speak about her experience.
+            hint: She's willing to
+          - zh: 采访里她详细谈了自己的职场经历。
+            answer: In the interview she spoke in detail about her experience at work.
+            hint: in detail；at work
+          - zh: 主持人请她讲讲留学经历。
+            answer: The host asked her to speak about her experience studying abroad.
+            hint: asked her to；studying abroad
+      - key: speak-at-the-conference
+        kind: chunk
+        type: chunk_substitution
+        title: 在大会上发言
+        chunk: speak at the conference
+        chunkMeaning: 在会上演讲
+        direction: zh_to_en
+        items:
+          - zh: 他要在大会上发言。
+            answer: He's going to speak at the conference.
+            hint: He's going to
+          - zh: 她是今年唯一在大会上发言的女工程师。
+            answer: She's the only female engineer to speak at the conference this year.
+            hint: the only；this year
+          - zh: 我紧张，不太敢在大会上讲话。
+            answer: I'm nervous and not quite ready to speak at the conference.
+            hint: not quite ready
+      - key: speak-clearly
+        kind: chunk
+        type: chunk_substitution
+        title: 说清楚
+        chunk: speak clearly
+        chunkMeaning: 说话清晰
+        direction: zh_to_en
+        items:
+          - zh: 请把话说清楚一点。
+            answer: Please speak clearly.
+            hint: Please
+          - zh: 麦克风不好时更要清楚地说。
+            answer: When the mic is bad, you need to speak even more clearly.
+            hint: When the mic is bad；even more
+          - zh: 老师要求学生回答问题时要口齿清楚。
+            answer: The teacher asks students to speak clearly when they answer questions.
+            hint: asks students to
+      - key: speak-slowly
+        kind: chunk
+        type: chunk_substitution
+        title: 说慢一点
+        chunk: speak slowly
+        chunkMeaning: 放慢语速
+        direction: zh_to_en
+        items:
+          - zh: 你能说慢一点吗？
+            answer: Can you speak slowly?
+            hint: Can you
+          - zh: 跟长辈说话时他故意放慢语速。
+            answer: He speaks slowly on purpose when talking to older relatives.
+            hint: on purpose；older relatives
+          - zh: 新手用外语时最好慢点说。
+            answer: Beginners had better speak slowly in a foreign language.
+            hint: had better；foreign language
+      - key: speak-up
+        kind: chunk
+        type: chunk_substitution
+        title: 大声说/勇敢发声
+        chunk: speak up
+        chunkMeaning: 大声点；大胆说
+        direction: zh_to_en
+        items:
+          - zh: 后面听不见，请大声一点。
+            answer: We can't hear you in the back—please speak up.
+            hint: can't hear you；please
+          - zh: 有意见就要大胆说出来。
+            answer: If you have an opinion, speak up.
+            hint: If you have an opinion
+          - zh: 会议上她终于鼓起勇气发言了。
+            answer: She finally spoke up at the meeting.
+            hint: finally；at the meeting
+      - key: speak-for-everyone
+        kind: chunk
+        type: chunk_substitution
+        title: 代表大家发言
+        chunk: speak for everyone
+        chunkMeaning: 代表众人说话
+        direction: zh_to_en
+        items:
+          - zh: 我不能代表所有人发言。
+            answer: I can't speak for everyone.
+            hint: can't
+          - zh: 班长常被请出来代表同学们说话。
+            answer: The class monitor is often asked to speak for everyone in the class.
+            hint: class monitor；in the class
+          - zh: 这几句话只能代表我个人，不代表团队。
+            answer: These remarks only speak for me, not for everyone on the team.
+            hint: only speak for me；on the team
+      - key: generally-speaking
+        kind: chunk
+        type: chunk_substitution
+        title: 一般来说
+        chunk: generally speaking
+        chunkMeaning: 总体而言
+        direction: zh_to_en
+        items:
+          - zh: 一般来说，这个价格算合理。
+            answer: Generally speaking, the price is reasonable.
+            hint: the price is reasonable
+          - zh: 一般来说，夏天这里更潮湿。
+            answer: Generally speaking, it's more humid here in summer.
+            hint: more humid；in summer
+          - zh: 一般来说，先实习再转正更稳妥。
+            answer: Generally speaking, it's safer to intern before becoming full-time.
+            hint: safer；before becoming full-time
+      - key: speak-english-listen
+        kind: chunk
+        type: chunk_substitution
+        title: 听懂对方说英语
+        chunk: speak English
+        chunkMeaning: 说英语
+        direction: en_to_zh
+        items:
+          - en: Do you speak English, or should I find a translator?
+            answer: 你会说英语吗，还是我得找翻译？
+            hint: or should I；translator
+          - en: She speaks English with a slight accent.
+            answer: 她说英语带一点口音。
+            hint: slight accent
+          - en: 'I''m trying to speak English every day.'
+            answer: 我每天都在努力说英语。
+            hint: trying to；every day
+      - key: speak-up-listen
+        kind: chunk
+        type: chunk_substitution
+        title: 听懂对方让你大声说
+        chunk: speak up
+        chunkMeaning: 大声点；说出来
+        direction: en_to_zh
+        items:
+          - en: 'If something feels wrong, speak up.'
+            answer: 如果觉得不对，就要说出来。
+            hint: feels wrong
+          - en: 'Could you speak up? The line is noisy.'
+            answer: 你能大声点吗？电话线很吵。
+            hint: the line is noisy
+          - en: He rarely speaks up in team meetings.
+            answer: 他在团队会议上很少发言。
+            hint: rarely；team meetings
+      - key: speak-state
+        type: vocab_sentence_building
+        title: 说开口方式和场合
+        vocabWord: speak
+        vocabMeaning: 说；讲（较正式）
+        direction: zh_to_en
+        patterns:
+          - chunk: speak to / with
+            items:
+              - zh: 我想跟人事谈一下薪资。
+                answer: I want to speak with HR about my pay.
+                hint: HR；my pay
+              - zh: 你能跟客户说清楚条款吗？
+                answer: Can you speak to the client about the terms clearly?
+                hint: the client；the terms
+          - chunk: speak clearly / slowly
+            items:
+              - zh: 上台前记得放慢语速。
+                answer: Remember to speak slowly before going on stage.
+                hint: before going on stage
+              - zh: 电话沟通时要尽量说清楚。
+                answer: Try to speak clearly on phone calls.
+                hint: phone calls
+          - chunk: generally speaking
+            items:
+              - zh: 一般来说，周末票更贵。
+                answer: Generally speaking, tickets cost more on weekends.
+                hint: cost more；weekends
+              - zh: 一般来说，这种投资波动更大。
+                answer: Generally speaking, this kind of investment is more volatile.
+                hint: more volatile
+      - key: speak-to-with-other
+        type: pattern_drill
+        title: 跟别人谈别的事
+        pattern: speak to / with [someone]
+        patternMeaning: 与某人交谈
+        direction: zh_to_en
+        items:
+          - zh: 我得跟房东谈谈涨租的事。
+            answer: I need to speak with the landlord about the rent increase.
+            hint: landlord；rent increase
+          - zh: 辅导员找学生谈职业规划。
+            answer: The counselor speaks with students about career plans.
+            hint: counselor；career plans
+          - zh: 你能跟技术支持说一下这个 bug 吗？
+            answer: Can you speak to tech support about this bug?
+            hint: tech support；this bug
+      - key: speak-about-other
+        type: pattern_drill
+        title: 谈别的话题
+        pattern: speak about [topic]
+        patternMeaning: 谈到
+        direction: zh_to_en
+        items:
+          - zh: 报告会重点谈市场趋势。
+            answer: The report will mainly speak about market trends.
+            hint: mainly；market trends
+          - zh: 他不愿多谈自己的私事。
+            answer: He doesn't want to speak much about his private life.
+            hint: doesn't want to；private life
+          - zh: 嘉宾将谈谈人工智能对教育的影响。
+            answer: The guest will speak about the impact of AI on education.
+            hint: impact of A I
+      - key: speak-at-other
+        type: pattern_drill
+        title: 在别的场合发言
+        pattern: speak at [event]
+        patternMeaning: 在……上发言
+        direction: zh_to_en
+        items:
+          - zh: 她将在毕业典礼上致辞。
+            answer: She will speak at the graduation ceremony.
+            hint: graduation ceremony
+          - zh: 我从来没在这么多人面前演讲过。
+            answer: I've never spoken at an event with so many people before.
+            hint: never spoken；so many people
+          - zh: 请于下周在用户大会上分享案例。
+            answer: Please speak at next week's user conference and share the case study.
+            hint: user conference；case study
+      - key: speak-clearly-slowly-other
+        type: pattern_drill
+        title: 用别的语速说清楚
+        pattern: speak clearly / slowly
+        patternMeaning: 清晰；慢速
+        direction: zh_to_en
+        items:
+          - zh: 给外国客人指路时要慢点说。
+            answer: Speak slowly when giving directions to foreign guests.
+            hint: giving directions
+          - zh: 录课时要口齿清楚，方便回放。
+            answer: Speak clearly when recording lessons so playback is easy.
+            hint: recording lessons；playback
+          - zh: 紧张时我会不自觉地越说越快。
+            answer: When I'm nervous, I speak faster without meaning to instead of slowly.
+            hint: without meaning to；instead of slowly
+      - key: speak-up-other
+        type: pattern_drill
+        title: 在别的场合大胆说
+        pattern: speak up
+        patternMeaning: 发声
+        direction: zh_to_en
+        items:
+          - zh: 目击者都应该挺身而出作证。
+            answer: Witnesses should speak up and testify.
+            hint: should；testify
+          - zh: 课堂讨论时别害羞，踊跃发言。
+            answer: Don't be shy in class discussions—speak up.
+            hint: class discussions
+          - zh: 年轻人也该为社区议题发声。
+            answer: Young people should speak up on community issues too.
+            hint: community issues
+      - key: speak-for-other
+        type: pattern_drill
+        title: 代表别的人或群体
+        pattern: speak for [someone / group]
+        patternMeaning: 代表……说话
+        direction: zh_to_en
+        items:
+          - zh: 这句话不能代表整个部门。
+            answer: This sentence doesn't speak for the whole department.
+            hint: whole department
+          - zh: 律师代表当事人出席听证会。
+            answer: The lawyer spoke for the client at the hearing.
+            hint: at the hearing
+          - zh: 民意调查未必能代表所有选民。
+            answer: Polls may not speak for every voter.
+            hint: may not；every voter
+      - key: generally-speaking-other
+        type: pattern_drill
+        title: 在别的总结里用一般来说
+        pattern: generally speaking
+        patternMeaning: 一般而言
+        direction: zh_to_en
+        items:
+          - zh: 一般来说，远程工作更省通勤时间。
+            answer: Generally speaking, remote work saves more commuting time.
+            hint: remote work；commuting time
+          - zh: 一般来说，这个型号更耐用。
+            answer: Generally speaking, this model lasts longer.
+            hint: lasts longer
+          - zh: 一般来说，早点订机票更便宜。
+            answer: Generally speaking, booking flights earlier is cheaper.
+            hint: booking flights earlier
+      - key: speak-minute-build
+        type: sentence_decomposition
+        title: 把跟你谈一分钟说完整
+        sourceKind: chunk
+        sourceText: speak to you for a minute
+        fullSentence: Can I speak to you for a minute after the meeting about your proposal?
+        fullSentenceZh: 开完会后我能跟你谈一分钟，说说你的方案吗？
+        levels:
+          - level: 1
+            label: 核心句
+            en: Can I speak to you for a minute?
+            zh: 我能跟你谈一分钟吗？
+            highlight: ''
+            hint: 先问能不能谈一分钟
+          - level: 2
+            label: 加时间
+            en: Can I speak to you for a minute after the meeting?
+            zh: 开完会后我能跟你谈一分钟吗？
+            highlight: after the meeting
+            hint: 补上开完会后
+          - level: 3
+            label: 完整句
+            en: Can I speak to you for a minute after the meeting about your proposal?
+            zh: 开完会后我能跟你谈一分钟，说说你的方案吗？
+            highlight: about your proposal
+            hint: 补上谈谈你的方案
+      - key: speak-conference-build
+        type: sentence_decomposition
+        title: 把在大会上发言说完整
+        sourceKind: chunk
+        sourceText: speak at the conference
+        fullSentence: She was invited to speak at the conference and share her research findings.
+        fullSentenceZh: 她受邀在大会上发言，分享她的研究成果。
+        levels:
+          - level: 1
+            label: 核心句
+            en: She was invited to speak at the conference.
+            zh: 她受邀在大会上发言。
+            highlight: ''
+            hint: 先说她受邀在大会上发言
+          - level: 2
+            label: 加做什么
+            en: She was invited to speak at the conference and share something.
+            zh: 她受邀在大会上发言并分享一些东西。
+            highlight: and share something
+            hint: 补上并分享一些东西
+          - level: 3
+            label: 完整句
+            en: She was invited to speak at the conference and share her research findings.
+            zh: 她受邀在大会上发言，分享她的研究成果。
+            highlight: her research findings
+            hint: 把分享的内容说成研究成果

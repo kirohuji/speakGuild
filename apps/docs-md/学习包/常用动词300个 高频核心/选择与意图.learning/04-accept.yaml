@@ -1,0 +1,386 @@
+learning:
+  exercises:
+    pipeline:
+      - key: accept-the-offer
+        kind: chunk
+        type: chunk_substitution
+        title: 说接受报价或录用
+        chunk: accept the offer
+        chunkMeaning: 接受 offer
+        direction: zh_to_en
+        items:
+          - zh: 她接受了这份工作。
+            answer: She accepted the offer.
+            hint: accepted
+          - zh: 谈判结束后，他终于点头接了对方的条件。
+            answer: After the talks, he finally accepted the offer.
+            hint: After the talks
+          - zh: 若薪水满意，你大可以当场接下这份 offer。
+            answer: If the pay works for you, you can accept the offer on the spot.
+            hint: on the spot
+      - key: accept-things-changed
+        kind: chunk
+        type: chunk_substitution
+        title: 说接受局面变了
+        chunk: accept that things have changed
+        chunkMeaning: 承认情况已不同
+        direction: zh_to_en
+        items:
+          - zh: 你得接受现实已经变了。
+            answer: You have to accept that things have changed.
+            hint: You have to
+          - zh: 团队迟早要承认行业规则不再和以前一样。
+            answer: The team will have to accept that things have changed sooner or later.
+            hint: sooner or later
+          - zh: 父母慢慢接受了孩子不会按原计划回国。
+            answer: His parents gradually accepted that things have changed about his return plans.
+            hint: return plans
+      - key: accept-responsibility-mistake
+        kind: chunk
+        type: chunk_substitution
+        title: 说为错误担责
+        chunk: accept responsibility for the mistake
+        chunkMeaning: 为失误承担责任
+        direction: zh_to_en
+        items:
+          - zh: 他为这次错误承担了责任。
+            answer: He accepted responsibility for the mistake.
+            hint: accepted responsibility
+          - zh: 发布会后，CEO 公开为数据泄露致歉并担责。
+            answer: After the press conference, the CEO accepted responsibility for the mistake publicly.
+            hint: publicly
+          - zh: 若真是我们操作失误，经理应主动认错担责。
+            answer: If it was our error, the manager should accept responsibility for the mistake.
+            hint: our error
+      - key: accept-him-as-team
+        kind: chunk
+        type: chunk_substitution
+        title: 说接纳他为团队成员
+        chunk: accept him as part of the team
+        chunkMeaning: 把他视作团队一员
+        direction: zh_to_en
+        items:
+          - zh: 他们接纳他为团队一员。
+            answer: They accepted him as part of the team.
+            hint: as part of the team
+          - zh: 新人需要通过试用期，同事才真正把他当自己人。
+            answer: The newcomer had to pass probation before colleagues accepted him as part of the team.
+            hint: pass probation
+          - zh: 外籍教练终于被列入核心阵容。
+            answer: The foreign coach was finally accepted as part of the team.
+            hint: foreign coach
+      - key: accepted-into-program
+        kind: chunk
+        type: chunk_substitution
+        title: 说被录取进项目
+        chunk: accepted into the program
+        chunkMeaning: 被项目录取
+        direction: zh_to_en
+        items:
+          - zh: 她被这个项目录取了。
+            answer: She was accepted into the program.
+            hint: was accepted into
+          - zh: 通知信说他正式入选研究生交换计划。
+            answer: The letter said he was accepted into the program officially.
+            hint: officially
+          - zh: 竞争很激烈，只有少数申请者能进孵化营。
+            answer: Competition was tough—only a few applicants were accepted into the program.
+            hint: Competition was tough
+      - key: gladly-accept-invitation
+        kind: chunk
+        type: chunk_substitution
+        title: 说欣然接受邀请
+        chunk: gladly accept the invitation
+        chunkMeaning: 愉快地答应邀请
+        direction: zh_to_en
+        items:
+          - zh: 我愉快地接受邀请。
+            answer: I gladly accepted the invitation.
+            hint: gladly accepted
+          - zh: 收到婚礼请柬后，他们一口答应出席。
+            answer: After receiving the wedding invite, they gladly accepted the invitation.
+            hint: wedding invite
+          - zh: 董事欣然赴邀，答应在年会发表演讲。
+            answer: The director gladly accepted the invitation to speak at the annual meeting.
+            hint: annual meeting
+      - key: fully-accept-wrong
+        kind: chunk
+        type: chunk_substitution
+        title: 说完全承认我错了
+        chunk: fully accept that I was wrong
+        chunkMeaning: 彻底承认自己有错
+        direction: zh_to_en
+        items:
+          - zh: 我完全承认自己错了。
+            answer: I fully accept that I was wrong.
+            hint: I fully accept
+          - zh: 对照证据后，他终于完全认错。
+            answer: After reviewing the evidence, he fully accepted that he was wrong.
+            hint: reviewing the evidence
+          - zh: 与其嘴硬，不如坦诚说我确实判断失误。
+            answer: Instead of being stubborn, just fully accept that you were wrong.
+            hint: Instead of being stubborn
+      - key: accept-an-apology
+        kind: chunk
+        type: chunk_substitution
+        title: 说接受道歉
+        chunk: accept an apology
+        chunkMeaning: 接受致歉
+        direction: zh_to_en
+        items:
+          - zh: 她接受了他的道歉。
+            answer: She accepted his apology.
+            hint: his apology
+          - zh: 经理表示愿意接受道歉，但希望看到具体改进。
+            answer: The manager said he would accept an apology but wanted concrete changes.
+            hint: concrete changes
+          - zh: 有时候原谅意味着接受对方的歉意并继续前行。
+            answer: Sometimes forgiveness means you accept an apology and move on.
+            hint: move on
+      - key: accept-reality
+        kind: chunk
+        type: chunk_substitution
+        title: 说接受现实
+        chunk: accept reality
+        chunkMeaning: 正视现实
+        direction: zh_to_en
+        items:
+          - zh: 到头来他不得不接受现实。
+            answer: In the end, he had to accept reality.
+            hint: In the end
+          - zh: 治疗失败后，家人慢慢学会面对现实。
+            answer: After treatment failed, the family slowly learned to accept reality.
+            hint: treatment failed
+          - zh: 如果你想走出来，第一步就是接受现状。
+            answer: If you want to move forward, the first step is to accept reality.
+            hint: move forward
+      - key: widely-accepted-idea
+        kind: chunk
+        type: chunk_substitution
+        title: 说这是公认的看法
+        chunk: widely accepted idea
+        chunkMeaning: 被广泛接受的观点
+        direction: zh_to_en
+        items:
+          - zh: 这是一个被广泛接受的观点。
+            answer: It is a widely accepted idea.
+            hint: widely accepted
+          - zh: 在学界，气候变化由人类活动导致已是主流共识。
+            answer: In academia, human-caused climate change is a widely accepted idea.
+            hint: human-caused climate change
+          - zh: 低脂肪饮食有益健康曾是普遍看法，如今仍有争议。
+            answer: Low-fat diets being healthy used to be a widely accepted idea, though it's debated now.
+            hint: though it's debated
+      - key: accept-that-listen
+        kind: chunk
+        type: chunk_substitution
+        title: 听懂对方承认事实
+        chunk: accept that
+        chunkMeaning: 接受……；承认……
+        direction: en_to_zh
+        items:
+          - en: We finally accepted that the launch date was unrealistic.
+            answer: 我们终于承认原定上线日期不现实。
+            hint: launch date
+          - en: She couldn't accept that her friend had moved abroad.
+            answer: 她一时难以接受朋友已经出国了。
+            hint: moved abroad
+          - en: Investors are starting to accept that growth will slow this year.
+            answer: 投资者开始接受今年增长会放缓。
+            hint: growth will slow
+      - key: accept-noun-listen
+        kind: chunk
+        type: chunk_substitution
+        title: 听懂对方接受某物
+        chunk: accept
+        chunkMeaning: 接受
+        direction: en_to_zh
+        items:
+          - en: He accepted the revised contract without further negotiation.
+            answer: 他没再谈判就接受了修订后的合同。
+            hint: revised contract
+          - en: The university accepted her application last week.
+            answer: 大学上周录取了她的申请。
+            hint: application last week
+          - en: I can't accept this kind of behavior in the workplace.
+            answer: 我不能接受职场上这种行为。
+            hint: this kind of behavior
+      - key: accept-state
+        type: vocab_sentence_building
+        title: 说接受提议与承认事实
+        vocabWord: accept
+        vocabMeaning: 接受；承认
+        direction: zh_to_en
+        patterns:
+          - chunk: accept [noun]
+            items:
+              - zh: 我们需要在周五前接受或拒绝报价。
+                answer: We need to accept or decline the offer by Friday.
+                hint: decline the offer
+              - zh: 学校决定接受他的转学申请。
+                answer: The school decided to accept his transfer application.
+                hint: transfer application
+          - chunk: accept that
+            items:
+              - zh: 团队必须承认预算已经用完了。
+                answer: The team must accept that the budget has run out.
+                hint: budget has run out
+              - zh: 我慢慢接受他不会回来了。
+                answer: I'm slowly accepting that he isn't coming back.
+                hint: isn't coming back
+          - chunk: accept responsibility
+            items:
+              - zh: 负责人应为延误公开担责。
+                answer: The person in charge should publicly accept responsibility for the delay.
+                hint: publicly
+              - zh: 她愿意为误导向客户致歉并负责。
+                answer: She is willing to accept responsibility for misleading customers.
+                hint: misleading customers
+      - key: accept-noun-other
+        type: pattern_drill
+        title: 说接受别的东西
+        pattern: accept [noun]
+        patternMeaning: 接受某物
+        direction: zh_to_en
+        items:
+          - zh: 药店不接受过期处方。
+            answer: The pharmacy does not accept expired prescriptions.
+            hint: expired prescriptions
+          - zh: 组委会决定接受她的退赛申请。
+            answer: The organizing committee decided to accept her withdrawal request.
+            hint: withdrawal request
+          - zh: 我们只接受通过官方渠道提交的简历。
+            answer: We only accept resumes submitted through the official channel.
+            hint: official channel
+      - key: accept-that-other
+        type: pattern_drill
+        title: 说承认别的事实
+        pattern: accept that [clause]
+        patternMeaning: 承认……
+        direction: zh_to_en
+        items:
+          - zh: 市政迟早要承认公共交通承载力不足。
+            answer: The city will have to accept that public transit capacity is insufficient.
+            hint: capacity is insufficient
+          - zh: 他最终承认两人理念不再一致。
+            answer: He finally accepted that they no longer shared the same vision.
+            hint: same vision
+          - zh: 社区居民逐渐接受房价不会再跌回十年前。
+            answer: Residents are gradually accepting that home prices won't return to ten years ago.
+            hint: ten years ago
+      - key: accept-responsibility-other
+        type: pattern_drill
+        title: 说为别的事担责
+        pattern: accept responsibility
+        patternMeaning: 承担责任
+        direction: zh_to_en
+        items:
+          - zh: 厂商应为缺陷产品负责。
+            answer: The manufacturer should accept responsibility for defective products.
+            hint: defective products
+          - zh: 队长愿意为失利承担主要责任。
+            answer: The captain is willing to accept primary responsibility for the defeat.
+            hint: primary responsibility
+          - zh: 政府承诺为救援延误担责并赔偿。
+            answer: The government promised to accept responsibility for the rescue delay and compensate victims.
+            hint: compensate victims
+      - key: gladly-accept-other
+        type: pattern_drill
+        title: 说欣然接受别的事物
+        pattern: gladly accept
+        patternMeaning: 欣然接受
+        direction: zh_to_en
+        items:
+          - zh: 志愿者欣然接下额外班次。
+            answer: Volunteers gladly accepted the extra shift.
+            hint: extra shift
+          - zh: 学生们高兴答应了暑期实习机会。
+            answer: The students gladly accepted the summer internship opportunity.
+            hint: summer internship
+          - zh: 她乐意接受社区授予的荣誉头衔。
+            answer: She gladly accepted the honorary title from the community.
+            hint: honorary title
+      - key: be-accepted-into-other
+        type: pattern_drill
+        title: 说被别处录取或接纳
+        pattern: be accepted into
+        patternMeaning: 被录取／进入
+        direction: zh_to_en
+        items:
+          - zh: 他被法学院录取了。
+            answer: He was accepted into law school.
+            hint: law school
+          - zh: 只有五名艺术家入围驻地创作计划。
+            answer: Only five artists were accepted into the residency program.
+            hint: residency program
+          - zh: 双胞胎姐妹同年被名牌大学录取。
+            answer: The twin sisters were both accepted into prestigious universities the same year.
+            hint: prestigious universities
+      - key: widely-accepted-other
+        type: pattern_drill
+        title: 说别处被普遍认可
+        pattern: widely accepted
+        patternMeaning: 被广泛接受
+        direction: zh_to_en
+        items:
+          - zh: 疫苗有效性在医学界已是共识。
+            answer: Vaccine effectiveness is a widely accepted fact in medicine.
+            hint: widely accepted fact
+          - zh: 适度运动有益身心是大众认同的观念。
+            answer: Moderate exercise being good for body and mind is a widely accepted idea.
+            hint: moderate exercise
+          - zh: 该理论虽遭质疑，但在教科书中仍被当作主流说法。
+            answer: Though challenged, the theory remains a widely accepted idea in textbooks.
+            hint: though challenged
+      - key: accept-offer-build
+        type: sentence_decomposition
+        title: 把接受 offer 说完整
+        sourceKind: chunk
+        sourceText: accept the offer
+        fullSentence: After thinking it over, she accepted the offer and will join the team next month.
+        fullSentenceZh: 想通之后她接受了录用，下个月入职团队。
+        levels:
+          - level: 1
+            label: 核心句
+            en: She accepted the offer.
+            zh: 她接受了这份 offer。
+            highlight: ''
+            hint: 先说她接受了 offer
+          - level: 2
+            label: 加考虑过程
+            en: After thinking it over, she accepted the offer.
+            zh: 考虑过后，她接受了 offer。
+            highlight: After thinking it over
+            hint: 补上考虑之后
+          - level: 3
+            label: 完整句
+            en: After thinking it over, she accepted the offer and will join the team next month.
+            zh: 想通之后她接受了录用，下个月入职团队。
+            highlight: will join the team next month
+            hint: 补上并下月加入团队
+      - key: accept-responsibility-build
+        type: sentence_decomposition
+        title: 把承担责任说完整
+        sourceKind: chunk
+        sourceText: accept responsibility for the mistake
+        fullSentence: He accepted responsibility for the mistake and promised to fix the process.
+        fullSentenceZh: 他为失误承担了责任，并承诺改进流程。
+        levels:
+          - level: 1
+            label: 核心句
+            en: He accepted responsibility for the mistake.
+            zh: 他为这次错误承担了责任。
+            highlight: ''
+            hint: 先说他为错误担责
+          - level: 2
+            label: 加公开态度
+            en: He publicly accepted responsibility for the mistake.
+            zh: 他公开为这次错误担责。
+            highlight: publicly
+            hint: 补上公开
+          - level: 3
+            label: 完整句
+            en: He accepted responsibility for the mistake and promised to fix the process.
+            zh: 他为失误承担了责任，并承诺改进流程。
+            highlight: promised to fix the process
+            hint: 补上并承诺改进流程

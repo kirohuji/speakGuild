@@ -1,0 +1,386 @@
+learning:
+  exercises:
+    pipeline:
+      - key: refuse-the-offer
+        kind: chunk
+        type: chunk_substitution
+        title: 说拒绝录用或报价
+        chunk: refuse the offer
+        chunkMeaning: 拒绝 offer
+        direction: zh_to_en
+        items:
+          - zh: 他拒绝了这份工作。
+            answer: He refused the offer.
+            hint: refused
+          - zh: 谈薪资谈不拢，她最后还是没接对方的条件。
+            answer: Salary talks broke down, so she refused the offer in the end.
+            hint: Salary talks broke down
+          - zh: 如果不认同公司文化，你完全可以拒绝这份邀请。
+            answer: If you don't fit the culture, you can refuse the offer.
+            hint: don't fit the culture
+      - key: refuse-to-answer
+        kind: chunk
+        type: chunk_substitution
+        title: 说拒绝回答问题
+        chunk: refuse to answer
+        chunkMeaning: 拒绝作答
+        direction: zh_to_en
+        items:
+          - zh: 她拒绝回答问题。
+            answer: She refused to answer.
+            hint: refused to
+          - zh: 律师示意当事人对相关指控保持沉默。
+            answer: The lawyer signaled the client to refuse to answer questions about the allegations.
+            hint: allegations
+          - zh: 面对镜头，他只摇头，一句也不答。
+            answer: On camera he just shook his head and refused to answer.
+            hint: shook his head
+      - key: refuse-him-entry
+        kind: chunk
+        type: chunk_substitution
+        title: 说拒绝让他进入
+        chunk: refuse him entry
+        chunkMeaning: 不准他入内
+        direction: zh_to_en
+        items:
+          - zh: 保安拒绝让他进门。
+            answer: Security refused him entry.
+            hint: Security
+          - zh: 没带证件的记者被工作人员拦在门外。
+            answer: Reporters without badges were refused entry by staff.
+            hint: without badges
+          - zh: 活动已满员，只好把后来的观众挡在外面。
+            answer: The event was full, so they had to refuse latecomers entry.
+            hint: latecomers
+      - key: refuse-permission-film
+        kind: chunk
+        type: chunk_substitution
+        title: 说拒绝拍摄许可
+        chunk: refuse permission to film
+        chunkMeaning: 不准拍摄
+        direction: zh_to_en
+        items:
+          - zh: 大楼业主拒绝发放拍摄许可。
+            answer: The building owner refused permission to film.
+            hint: building owner
+          - zh: 博物馆以保护藏品为由，不肯让剧组入内拍摄。
+            answer: The museum refused permission to film inside to protect the collection.
+            hint: protect the collection
+          - zh: 机场安检通常不会批准在禁区随意录像。
+            answer: Airport security usually refuses permission to film in restricted areas.
+            hint: restricted areas
+      - key: flatly-refuse-cooperate
+        kind: chunk
+        type: chunk_substitution
+        title: 说断然拒绝合作
+        chunk: flatly refuse to cooperate
+        chunkMeaning: 断然不肯配合
+        direction: zh_to_en
+        items:
+          - zh: 他断然拒绝合作。
+            answer: He flatly refused to cooperate.
+            hint: flatly refused
+          - zh: 被告律师要求检方交资料，对方一口回绝。
+            answer: The defense asked for documents, and the prosecution flatly refused to cooperate.
+            hint: prosecution
+          - zh: 只要觉得程序不公，工会就可能强硬抵制配合。
+            answer: If the process feels unfair, the union may flatly refuse to cooperate.
+            hint: process feels unfair
+      - key: politely-refuse-invitation
+        kind: chunk
+        type: chunk_substitution
+        title: 说礼貌回绝邀请
+        chunk: politely refuse the invitation
+        chunkMeaning: 有礼貌地谢绝邀请
+        direction: zh_to_en
+        items:
+          - zh: 她礼貌地谢绝了邀请。
+            answer: She politely refused the invitation.
+            hint: politely refused
+          - zh: 行程冲突，他只得委婉推掉晚宴邀约。
+            answer: Because of a scheduling conflict, he politely refused the invitation to the dinner.
+            hint: scheduling conflict
+          - zh: 感谢盛情，但身体不适，只好客气地无法赴约。
+            answer: Thanks for the kindness, but she politely refused the invitation due to poor health.
+            hint: poor health
+      - key: simply-refuse-listen
+        kind: chunk
+        type: chunk_substitution
+        title: 说就是不肯听
+        chunk: simply refuse to listen
+        chunkMeaning: 压根不听
+        direction: zh_to_en
+        items:
+          - zh: 他就是不听劝告。
+            answer: He simply refuses to listen.
+            hint: simply refuses
+          - zh: 青春期孩子有时对家长意见充耳不闻。
+            answer: Teenagers sometimes simply refuse to listen to their parents.
+            hint: Teenagers
+          - zh: 管理者若固执己见，再开会也听不进反馈。
+            answer: If a manager is stubborn, they may simply refuse to listen in meetings.
+            hint: stubborn
+      - key: refuse-access-building
+        kind: chunk
+        type: chunk_substitution
+        title: 说拒绝进入大楼
+        chunk: refuse access to the building
+        chunkMeaning: 不准进入建筑
+        direction: zh_to_en
+        items:
+          - zh: 他们拒绝让人进楼。
+            answer: They refused access to the building.
+            hint: refused access
+          - zh: 维修期间，物业暂时禁止租户上楼。
+            answer: During repairs, property management refused tenants access to the building.
+            hint: During repairs
+          - zh: 没有工牌的外包人员一律不得入内。
+            answer: Contractors without badges are refused access to the building.
+            hint: without badges
+      - key: refuse-treatment
+        kind: chunk
+        type: chunk_substitution
+        title: 说拒绝接受治疗
+        chunk: refuse treatment
+        chunkMeaning: 拒绝医疗
+        direction: zh_to_en
+        items:
+          - zh: 病人拒绝接受治疗。
+            answer: The patient refused treatment.
+            hint: The patient
+          - zh: 得知副作用后，他决定放弃化疗方案。
+            answer: After learning the side effects, he refused treatment.
+            hint: side effects
+          - zh: 如果神志清醒，患者有权拒接任何医疗程序。
+            answer: If mentally competent, a patient may refuse treatment for any procedure.
+            hint: mentally competent
+      - key: refuse-request-more-time
+        kind: chunk
+        type: chunk_substitution
+        title: 说拒了延期请求
+        chunk: refuse a request for more time
+        chunkMeaning: 拒绝多给时间
+        direction: zh_to_en
+        items:
+          - zh: 我不得不拒绝她延期的请求。
+            answer: I had to refuse her request for more time.
+            hint: had to
+          - zh: 股东大会否决了管理层希望推迟公布的申请。
+            answer: The shareholders' meeting refused the management's request for more time.
+            hint: shareholders' meeting
+          - zh: 教练没答应队员想多休息一天的要求。
+            answer: The coach refused the players' request for more time to rest.
+            hint: time to rest
+      - key: refuse-to-listen
+        kind: chunk
+        type: chunk_substitution
+        title: 听懂对方不肯做某事
+        chunk: refuse to
+        chunkMeaning: 拒绝做……
+        direction: en_to_zh
+        items:
+          - en: The company refused to comment on the rumors.
+            answer: 公司拒绝就谣言置评。
+            hint: comment on the rumors
+          - en: He refused to sign until the clause was changed.
+            answer: 条款不改，他就不签字。
+            hint: until the clause was changed
+          - en: They refused to lower the price despite our offer.
+            answer: 尽管我们出价，他们仍不肯降价。
+            hint: lower the price
+      - key: refuse-noun-listen
+        kind: chunk
+        type: chunk_substitution
+        title: 听懂对方拒绝某物
+        chunk: refuse
+        chunkMeaning: 拒绝
+        direction: en_to_zh
+        items:
+          - en: She refused the gift because she felt it was too expensive.
+            answer: 她觉得礼物太贵，所以没收。
+            hint: too expensive
+          - en: The bank refused my loan application last week.
+            answer: 银行上周拒了我的贷款申请。
+            hint: loan application
+          - en: Airlines can refuse boarding if your ID doesn't match.
+            answer: 证件不符时，航空公司可以拒绝登机。
+            hint: ID doesn't match
+      - key: refuse-state
+        type: vocab_sentence_building
+        title: 说拒绝提议与不肯配合
+        vocabWord: refuse
+        vocabMeaning: 拒绝；不肯
+        direction: zh_to_en
+        patterns:
+          - chunk: refuse to
+            items:
+              - zh: 供应商拒绝交付有缺陷的零件。
+                answer: The supplier refused to deliver defective parts.
+                hint: defective parts
+              - zh: 他宁肯辞职也不肯作假账。
+                answer: He refused to cook the books and quit instead.
+                hint: cook the books
+          - chunk: refuse [noun]
+            items:
+              - zh: 餐厅可以拒绝提供含酒精饮品给未成年人。
+                answer: Restaurants can refuse alcoholic drinks to minors.
+                hint: alcoholic drinks
+              - zh: 她婉拒了记者的采访邀请。
+                answer: She refused the reporter's interview request.
+                hint: interview request
+          - chunk: refuse access
+            items:
+              - zh: 服务器会拒绝未授权 IP 登录。
+                answer: The server will refuse access from unauthorized IP addresses.
+                hint: unauthorized IP
+              - zh: 博物馆可拒绝对闪光灯拍照者入内。
+                answer: The museum can refuse access to visitors who use flash photography.
+                hint: flash photography
+      - key: refuse-noun-other
+        type: pattern_drill
+        title: 说拒绝别的东西
+        pattern: refuse [noun]
+        patternMeaning: 拒绝某物
+        direction: zh_to_en
+        items:
+          - zh: 快递员有权拒收包装破损的包裹。
+            answer: Couriers can refuse packages with damaged packaging.
+            hint: damaged packaging
+          - zh: 校方拒绝了他的请假条，因为手续不全。
+            answer: The school refused his leave form because the paperwork was incomplete.
+            hint: paperwork was incomplete
+          - zh: 组委会不接受迟交的参赛作品。
+            answer: The organizing committee refuses late entries.
+            hint: late entries
+      - key: refuse-to-other
+        type: pattern_drill
+        title: 说拒绝做别的事
+        pattern: refuse to [do]
+        patternMeaning: 拒绝做
+        direction: zh_to_en
+        items:
+          - zh: 证人拒绝在庭上作证。
+            answer: The witness refused to testify in court.
+            hint: testify in court
+          - zh: 员工可以拒绝加班超过法定上限。
+            answer: Employees can refuse to work overtime beyond the legal limit.
+            hint: legal limit
+          - zh: 她不肯删除有损同事声誉的帖子。
+            answer: She refused to delete the post that harmed her colleague's reputation.
+            hint: harmed her colleague's reputation
+      - key: flatly-refuse-other
+        type: pattern_drill
+        title: 说在别的事上断然拒绝
+        pattern: flatly refuse
+        patternMeaning: 断然拒绝
+        direction: zh_to_en
+        items:
+          - zh: 董事会一口否决了收购提案。
+            answer: The board flatly refused the acquisition proposal.
+            hint: acquisition proposal
+          - zh: 他断然拒绝交出密码。
+            answer: He flatly refused to hand over the password.
+            hint: hand over the password
+          - zh: 政府强硬回绝外国媒体采访申请。
+            answer: The government flatly refused interview requests from foreign media.
+            hint: foreign media
+      - key: politely-refuse-other
+        type: pattern_drill
+        title: 说别处礼貌回绝
+        pattern: politely refuse
+        patternMeaning: 礼貌拒绝
+        direction: zh_to_en
+        items:
+          - zh: 他客气地推掉了升职调岗的机会。
+            answer: He politely refused the promotion transfer opportunity.
+            hint: promotion transfer
+          - zh: 她委婉谢绝了同学帮忙写作业的提议。
+            answer: She politely refused her classmate's offer to do her homework.
+            hint: do her homework
+          - zh: 志愿者礼貌地告诉捐赠者库房已满无法再收书。
+            answer: Volunteers politely refused more book donations because storage was full.
+            hint: storage was full
+      - key: refuse-access-other
+        type: pattern_drill
+        title: 说拒绝进入别处
+        pattern: refuse access
+        patternMeaning: 拒绝进入／访问
+        direction: zh_to_en
+        items:
+          - zh: 平台会拒绝恶意爬虫抓取数据。
+            answer: The platform refuses access to malicious crawlers scraping data.
+            hint: malicious crawlers
+          - zh: 小区门禁系统可拒绝未登记访客入内。
+            answer: The community gate system can refuse access to unregistered visitors.
+            hint: unregistered visitors
+          - zh: 实验室对未培训人员一律禁入。
+            answer: The lab refuses access to anyone without safety training.
+            hint: safety training
+      - key: refuse-request-other
+        type: pattern_drill
+        title: 说驳回别的请求
+        pattern: refuse a request
+        patternMeaning: 拒绝请求
+        direction: zh_to_en
+        items:
+          - zh: IT 部门拒绝开通越权账号的申请。
+            answer: IT refused the request for unauthorized account access.
+            hint: unauthorized account access
+          - zh: 法官驳回了被告延迟审判的请求。
+            answer: The judge refused the defendant's request to delay the trial.
+            hint: delay the trial
+          - zh: 房东没答应租客提前退租的要求。
+            answer: The landlord refused the tenant's request to terminate the lease early.
+            hint: terminate the lease early
+      - key: refuse-offer-build
+        type: sentence_decomposition
+        title: 把拒绝 offer 说完整
+        sourceKind: chunk
+        sourceText: refuse the offer
+        fullSentence: He refused the offer because the role required relocating abroad.
+        fullSentenceZh: 这个岗位要外派，所以他拒绝了录用。
+        levels:
+          - level: 1
+            label: 核心句
+            en: He refused the offer.
+            zh: 他拒绝了这份工作。
+            highlight: ''
+            hint: 先说他拒绝 offer
+          - level: 2
+            label: 加简单原因
+            en: He refused the offer because of the location.
+            zh: 因为地点不合适，他拒绝了 offer。
+            highlight: because of the location
+            hint: 补上因为地点
+          - level: 3
+            label: 完整句
+            en: He refused the offer because the role required relocating abroad.
+            zh: 这个岗位要外派，所以他拒绝了录用。
+            highlight: relocating abroad
+            hint: 补上因为要外派
+      - key: refuse-answer-build
+        type: sentence_decomposition
+        title: 把拒绝回答说完整
+        sourceKind: chunk
+        sourceText: refuse to answer
+        fullSentence: She refused to answer reporters' questions about the investigation.
+        fullSentenceZh: 关于调查，她拒绝回答记者提问。
+        levels:
+          - level: 1
+            label: 核心句
+            en: She refused to answer.
+            zh: 她拒绝回答。
+            highlight: ''
+            hint: 先说她拒绝回答
+          - level: 2
+            label: 加对象
+            en: She refused to answer reporters' questions.
+            zh: 她拒绝回答记者的问题。
+            highlight: reporters' questions
+            hint: 补上记者的问题
+          - level: 3
+            label: 完整句
+            en: She refused to answer reporters' questions about the investigation.
+            zh: 关于调查，她拒绝回答记者提问。
+            highlight: about the investigation
+            hint: 补上关于调查

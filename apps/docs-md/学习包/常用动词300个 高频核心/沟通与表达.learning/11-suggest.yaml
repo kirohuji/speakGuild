@@ -1,0 +1,385 @@
+learning:
+  exercises:
+    pipeline:
+      - key: suggest-another-approach
+        kind: chunk
+        type: chunk_substitution
+        title: 说建议换个做法
+        chunk: suggest another approach
+        chunkMeaning: 建议另一种做法
+        direction: zh_to_en
+        items:
+          - zh: 我建议咱们换个思路试试。
+            answer: I suggest another approach.
+            hint: I suggest
+          - zh: 评审会上他提了个不同的做法。
+            answer: At the review, he suggested another approach.
+            hint: At the review；suggested
+          - zh: 既然老办法不行，何不换个方向？
+            answer: Since the old way isn't working, why not suggest another approach?
+            hint: Since the old way；why not
+      - key: suggest-waiting-a-little-longer
+        kind: chunk
+        type: chunk_substitution
+        title: 说建议再等一会儿
+        chunk: suggest waiting a little longer
+        chunkMeaning: 建议多等一会儿
+        direction: zh_to_en
+        items:
+          - zh: 我建议再等一会儿看看结果。
+            answer: I suggest waiting a little longer to see the result.
+            hint: to see the result
+          - zh: 医生建议大家再观察几天。
+            answer: The doctor suggested waiting a little longer.
+            hint: The doctor suggested
+          - zh: 别急着决定，不妨多等一会儿。
+            answer: Don't rush—I suggest waiting a little longer.
+            hint: Don't rush；I suggest
+      - key: suggest-that-we-leave-early
+        kind: chunk
+        type: chunk_substitution
+        title: 说建议早点走
+        chunk: suggest that we leave early
+        chunkMeaning: 建议我们早点离开
+        direction: zh_to_en
+        items:
+          - zh: 她建议我们早点走，避开高峰。
+            answer: She suggested that we leave early to avoid the rush.
+            hint: to avoid the rush
+          - zh: 我建议咱们今天早点撤。
+            answer: I suggest that we leave early today.
+            hint: I suggest that；today
+          - zh: 主持人建议观众提前离场以免堵车。
+            answer: The host suggested that we leave early to miss the traffic.
+            hint: The host；miss the traffic
+      - key: suggest-something-to-you
+        kind: chunk
+        type: chunk_substitution
+        title: 说想给你提个建议
+        chunk: suggest something to you
+        chunkMeaning: 向你想建议
+        direction: zh_to_en
+        items:
+          - zh: 我能给你提个建议吗？
+            answer: Can I suggest something to you?
+            hint: Can I
+          - zh: 老师想给每位学生一点建议。
+            answer: The teacher wants to suggest something to each student.
+            hint: wants to；each student
+          - zh: 他私下跟我提了条路子。
+            answer: He suggested something to me in private.
+            hint: in private
+      - key: strongly-suggest
+        kind: chunk
+        type: chunk_substitution
+        title: 说强烈建议
+        chunk: strongly suggest
+        chunkMeaning: 强烈建议
+        direction: zh_to_en
+        items:
+          - zh: 我强烈建议你备份数据。
+            answer: I strongly suggest that you back up your data.
+            hint: that you back up
+          - zh: 说明书强烈建议空腹服用。
+            answer: The label strongly suggests taking it on an empty stomach.
+            hint: taking it on an empty stomach
+          - zh: 我们强烈建议提前预约。
+            answer: We strongly suggest booking in advance.
+            hint: We strongly suggest；booking in advance
+      - key: suggest-an-alternative
+        kind: chunk
+        type: chunk_substitution
+        title: 说提出替代方案
+        chunk: suggest an alternative
+        chunkMeaning: 建议替代办法
+        direction: zh_to_en
+        items:
+          - zh: 设计师提了个替代方案。
+            answer: The designer suggested an alternative.
+            hint: The designer suggested
+          - zh: 如果主航线取消，我们可以建议别的路线。
+            answer: If the main route is cancelled, we can suggest an alternative.
+            hint: If the main route；we can
+          - zh: 请为这笔预算再建议一个选项。
+            answer: Please suggest an alternative for this budget.
+            hint: Please；for this budget
+      - key: suggest-a-solution
+        kind: chunk
+        type: chunk_substitution
+        title: 说提出解决办法
+        chunk: suggest a solution
+        chunkMeaning: 提出解决方案
+        direction: zh_to_en
+        items:
+          - zh: 你能为这个问题提个解决办法吗？
+            answer: Can you suggest a solution to this problem?
+            hint: to this problem
+          - zh: 专家组连夜提出了解决方案。
+            answer: The panel stayed up late and suggested a solution.
+            hint: stayed up late
+          - zh: 到目前为止还没人想出可行方案。
+            answer: So far nobody has suggested a solution that works.
+            hint: So far；that works
+      - key: evidence-suggests
+        kind: chunk
+        type: chunk_substitution
+        title: 说证据表明
+        chunk: evidence suggests
+        chunkMeaning: 证据表明
+        direction: zh_to_en
+        items:
+          - zh: 现有证据表明结论基本可靠。
+            answer: The evidence suggests the conclusion is basically sound.
+            hint: the conclusion；basically sound
+          - zh: 越来越多证据表明气候在变暖。
+            answer: Growing evidence suggests the climate is warming.
+            hint: Growing evidence；is warming
+          - zh: 初步证据表明这不是偶然事件。
+            answer: Early evidence suggests this wasn't a one-off.
+            hint: Early evidence；wasn't a one-off
+      - key: nothing-to-suggest
+        kind: chunk
+        type: chunk_substitution
+        title: 说没什么迹象
+        chunk: nothing to suggest
+        chunkMeaning: 没有迹象表明
+        direction: zh_to_en
+        items:
+          - zh: 目前没有任何迹象表明他们会撤资。
+            answer: There's nothing to suggest they'll pull out.
+            hint: There's nothing to suggest
+          - zh: 档案里看不出他有前科。
+            answer: The file shows nothing to suggest a prior record.
+            hint: The file shows
+          - zh: 她的语气听不出要辞职的意思。
+            answer: Her tone held nothing to suggest she was quitting.
+            hint: Her tone held
+      - key: suggest-listen
+        kind: chunk
+        type: chunk_substitution
+        title: 听懂对方的建议
+        chunk: suggest
+        chunkMeaning: 建议；提议
+        direction: en_to_zh
+        items:
+          - en: I suggest we take a short break before the next session.
+            answer: 我建议下一节开始前先休息一下。
+            hint: take a short break；before the next session
+          - en: The report suggests cutting costs in the marketing department.
+            answer: 报告建议削减市场部的开支。
+            hint: cutting costs；marketing department
+          - en: What do you suggest we do about the delay?
+            answer: 关于延误，你有什么建议？
+            hint: What do you suggest；about the delay
+      - key: suggest-that-listen
+        kind: chunk
+        type: chunk_substitution
+        title: 听懂对方建议怎么做
+        chunk: suggested that
+        chunkMeaning: 建议……
+        direction: en_to_zh
+        items:
+          - en: She suggested that we book the room today.
+            answer: 她建议我们今天就把房间订下来。
+            hint: book the room；today
+          - en: They suggested that he talk to HR first.
+            answer: 他们建议他先去找人事谈。
+            hint: talk to HR；first
+          - en: The coach suggested that everyone arrive ten minutes early.
+            answer: 教练建议大家提前十分钟到。
+            hint: arrive ten minutes early
+      - key: suggest-state
+        type: vocab_sentence_building
+        title: 说提议和换方案
+        vocabWord: suggest
+        vocabMeaning: 建议；表明
+        direction: zh_to_en
+        patterns:
+          - chunk: I suggest
+            items:
+              - zh: 我建议今晚先别定方案。
+                answer: I suggest we don't finalize the plan tonight.
+                hint: we don't finalize
+              - zh: 我建议你跟他当面谈一次。
+                answer: I suggest you talk to him in person once.
+                hint: in person once
+          - chunk: suggest that
+            items:
+              - zh: 医生建议他减少加班。
+                answer: The doctor suggested that he cut back on overtime.
+                hint: cut back on overtime
+              - zh: 工会建议双方再协商一周。
+                answer: The union suggested that both sides negotiate for another week.
+                hint: both sides；another week
+          - chunk: suggest doing
+            items:
+              - zh: 她建议先试一个小规模版本。
+                answer: She suggested trying a small-scale version first.
+                hint: trying a small-scale version
+              - zh: 网上很多人建议提前值机。
+                answer: Many people online suggest checking in early.
+                hint: checking in early
+      - key: suggest-noun-other
+        type: pattern_drill
+        title: 建议别的方案或物品
+        pattern: suggest [noun]
+        patternMeaning: 建议某方案
+        direction: zh_to_en
+        items:
+          - zh: 同事提了个更快的流程。
+            answer: A colleague suggested a faster process.
+            hint: A colleague；a faster process
+          - zh: 能否建议一家靠谱的酒店？
+            answer: Could you suggest a reliable hotel?
+            hint: Could you；a reliable hotel
+          - zh: 教授建议几种阅读顺序。
+            answer: The professor suggested several reading orders.
+            hint: several reading orders
+      - key: suggest-doing-other
+        type: pattern_drill
+        title: 建议做别的事
+        pattern: suggest [doing]
+        patternMeaning: 建议做某事
+        direction: zh_to_en
+        items:
+          - zh: 保安建议走侧门进出。
+            answer: Security suggested using the side entrance.
+            hint: using the side entrance
+          - zh: 导游建议下午再上山，早上雾太大。
+            answer: The guide suggested climbing in the afternoon because the morning fog was too thick.
+            hint: climbing in the afternoon；fog was too thick
+          - zh: 朋友建议我换个邮箱注册。
+            answer: My friend suggested signing up with a different email.
+            hint: signing up with a different email
+      - key: suggest-that-other
+        type: pattern_drill
+        title: 在别的事上提建议
+        pattern: suggest that [clause]
+        patternMeaning: 建议……
+        direction: zh_to_en
+        items:
+          - zh: 律师建议客户不要当场签字。
+            answer: The lawyer suggested that the client not sign on the spot.
+            hint: not sign on the spot
+          - zh: 董事会建议明年扩大海外业务。
+            answer: The board suggested that the company expand overseas next year.
+            hint: expand overseas；next year
+          - zh: 邻居建议我们周末少开派对。
+            answer: The neighbors suggested that we keep parties quieter on weekends.
+            hint: keep parties quieter
+      - key: suggest-to-other
+        type: pattern_drill
+        title: 给别人提别的建议
+        pattern: suggest [something] to [someone]
+        patternMeaning: 向某人建议
+        direction: zh_to_en
+        items:
+          - zh: 我想给新同事推荐几本入门书。
+            answer: I'd like to suggest a few starter books to the new colleague.
+            hint: a few starter books
+          - zh: 中介给客户提了两种贷款方案。
+            answer: The agent suggested two loan options to the client.
+            hint: two loan options
+          - zh: 导师向我们建议了一个研究方向。
+            answer: The mentor suggested a research direction to us.
+            hint: a research direction to us
+      - key: strongly-suggest-other
+        type: pattern_drill
+        title: 在别的事情上强烈建议
+        pattern: strongly suggest
+        patternMeaning: 强烈建议
+        direction: zh_to_en
+        items:
+          - zh: 体检报告强烈建议戒烟。
+            answer: The check-up report strongly suggests quitting smoking.
+            hint: quitting smoking
+          - zh: 我局强烈建议旅客购旅游保险。
+            answer: Our office strongly suggests that travelers buy insurance.
+            hint: that travelers buy insurance
+          - zh: 品牌方强烈建议按说明用量服用。
+            answer: The brand strongly suggests following the dose on the label.
+            hint: following the dose
+      - key: evidence-suggests-other
+        type: pattern_drill
+        title: 说别的证据表明什么
+        pattern: evidence suggests
+        patternMeaning: 证据表明
+        direction: zh_to_en
+        items:
+          - zh: 最新数据暗示需求在回升。
+            answer: The latest data suggests demand is picking up.
+            hint: demand is picking up
+          - zh: 现场物证表明有人匆忙离开。
+            answer: Forensic evidence suggests someone left in a hurry.
+            hint: left in a hurry
+          - zh: 历史记录显示这种模式反复出现。
+            answer: The records suggest this pattern keeps repeating.
+            hint: keeps repeating
+      - key: nothing-to-suggest-other
+        type: pattern_drill
+        title: 说别处没有异常迹象
+        pattern: nothing to suggest
+        patternMeaning: 没有迹象
+        direction: zh_to_en
+        items:
+          - zh: 安全检查没发现任何违规迹象。
+            answer: The safety check found nothing to suggest a violation.
+            hint: found nothing to suggest
+          - zh: 他的表情看不出心虚。
+            answer: His face showed nothing to suggest guilt.
+            hint: showed nothing to suggest
+          - zh: 通话记录显示他并不知情。
+            answer: The call logs held nothing to suggest he knew about it.
+            hint: he knew about it
+      - key: suggest-approach-build
+        type: sentence_decomposition
+        title: 把换做法的建议说完整
+        sourceKind: chunk
+        sourceText: suggest another approach
+        fullSentence: Given the deadline, I suggest another approach that uses fewer outside vendors.
+        fullSentenceZh: 考虑到截止日期，我建议换一种做法，减少外包供应商。
+        levels:
+          - level: 1
+            label: 核心句
+            en: I suggest another approach.
+            zh: 我建议换一种做法。
+            highlight: ''
+            hint: 先说我建议换做法
+          - level: 2
+            label: 加背景
+            en: Given the deadline, I suggest another approach.
+            zh: 考虑到截止日期，我建议换一种做法。
+            highlight: Given the deadline
+            hint: 加上考虑到截止日期
+          - level: 3
+            label: 完整句
+            en: Given the deadline, I suggest another approach that uses fewer outside vendors.
+            zh: 考虑到截止日期，我建议换一种做法，减少外包供应商。
+            highlight: that uses fewer outside vendors
+            hint: 补充这条路线少用外包
+      - key: suggest-wait-build
+        type: sentence_decomposition
+        title: 把建议再等说完整
+        sourceKind: chunk
+        sourceText: suggest waiting a little longer
+        fullSentence: The nurse suggested waiting a little longer before we repeat the blood test.
+        fullSentenceZh: 护士建议我们再等一会儿，然后再做一次抽血。
+        levels:
+          - level: 1
+            label: 核心句
+            en: She suggested waiting a little longer.
+            zh: 她建议再等一会儿。
+            highlight: ''
+            hint: 先说她建议再等一会儿
+          - level: 2
+            label: 加动作前
+            en: She suggested waiting a little longer before the test.
+            zh: 她建议在检查前再等一会儿。
+            highlight: before the test
+            hint: 加上在检查前
+          - level: 3
+            label: 完整句
+            en: The nurse suggested waiting a little longer before we repeat the blood test.
+            zh: 护士建议我们再等一会儿，然后再做一次抽血。
+            highlight: repeat the blood test
+            hint: 把检查说成再抽一次血

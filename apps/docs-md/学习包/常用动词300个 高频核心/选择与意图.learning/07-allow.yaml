@@ -1,0 +1,402 @@
+learning:
+  exercises:
+    pipeline:
+      - key: allow-us-to-leave-early
+        kind: chunk
+        type: chunk_substitution
+        title: 说允许我们提早离开
+        chunk: allow us to leave early
+        chunkMeaning: 允许我们早走
+        direction: zh_to_en
+        items:
+          - zh: 经理允许我们提早离开。
+            answer: The manager allowed us to leave early.
+            hint: The manager；allowed
+          - zh: 你能允许我们提早离开吗？
+            answer: Can you allow us to leave early?
+            hint: Can you
+          - zh: 天气恶劣时，学校会允许学生提早离开。
+            answer: In bad weather, the school allows students to leave early.
+            hint: In bad weather；students
+      - key: allowed-to-park-here
+        kind: chunk
+        type: chunk_substitution
+        title: 说可以在这里停车
+        chunk: allowed to park here
+        chunkMeaning: 获准在此停车
+        direction: zh_to_en
+        items:
+          - zh: 访客可以在这里停车。
+            answer: Visitors are allowed to park here.
+            hint: Visitors are；are allowed to
+          - zh: 我们不被允许在这里停车。
+            answer: We aren't allowed to park here.
+            hint: aren't allowed to
+          - zh: 你是被允许在这里停车的吗？
+            answer: Are you allowed to park here?
+            hint: Are you allowed to
+      - key: allow-access-to-folder
+        kind: chunk
+        type: chunk_substitution
+        title: 说允许访问文件夹
+        chunk: allow access to the folder
+        chunkMeaning: 允许访问文件夹
+        direction: zh_to_en
+        items:
+          - zh: 管理员允许我们访问那个文件夹。
+            answer: The admin allowed us access to the folder.
+            hint: allowed us access；the folder
+          - zh: 请允许我访问共享文件夹。
+            answer: Please allow me access to the shared folder.
+            hint: Please allow me；shared
+          - zh: 系统不允许普通员工访问机密文件夹。
+            answer: The system doesn't allow regular staff access to confidential folders.
+            hint: doesn't allow；confidential
+      - key: doesnt-allow-smoking
+        kind: chunk
+        type: chunk_substitution
+        title: 说这里不允许吸烟
+        chunk: doesn't allow smoking
+        chunkMeaning: 不允许吸烟
+        direction: zh_to_en
+        items:
+          - zh: 这栋楼不允许吸烟。
+            answer: This building doesn't allow smoking.
+            hint: This building
+          - zh: 餐厅不允许室内吸烟。
+            answer: The restaurant doesn't allow smoking indoors.
+            hint: indoors
+          - zh: 公司政策不允许在工位吸烟。
+            answer: Company policy doesn't allow smoking at your desk.
+            hint: Company policy；at your desk
+      - key: allow-for-delays
+        kind: chunk
+        type: chunk_substitution
+        title: 说要把延误算进去
+        chunk: allow for delays
+        chunkMeaning: 预留延误余地
+        direction: zh_to_en
+        items:
+          - zh: 行程里要留时间，把可能的延误算进去。
+            answer: Leave time in the schedule to allow for delays.
+            hint: Leave time；schedule
+          - zh: 工程师把测试延误都算进去了。
+            answer: The engineers allowed for delays in testing.
+            hint: allowed for；in testing
+          - zh: 别排得太满，得把交通延误算进去。
+            answer: Don't pack the day too tight—allow for traffic delays.
+            hint: Don't pack too tight；traffic
+      - key: allow-enough-time-for-testing
+        kind: chunk
+        type: chunk_substitution
+        title: 说留出足够测试时间
+        chunk: allow enough time for testing
+        chunkMeaning: 留出测试时间
+        direction: zh_to_en
+        items:
+          - zh: 请留出足够时间做测试。
+            answer: Please allow enough time for testing.
+            hint: Please allow enough time
+          - zh: 项目经理没留出足够测试时间。
+            answer: The project manager didn't allow enough time for testing.
+            hint: didn't allow
+          - zh: 我们得给新功能留出足够测试时间。
+            answer: We need to allow enough time for testing the new feature.
+            hint: need to；the new feature
+      - key: doesnt-allow-that
+        kind: chunk
+        type: chunk_substitution
+        title: 说这样不行
+        chunk: doesn't allow that
+        chunkMeaning: 不允许那样
+        direction: zh_to_en
+        items:
+          - zh: 规定不允许那样做。
+            answer: The rules don't allow that.
+            hint: The rules
+          - zh: 软件不允许那样导出数据。
+            answer: The software doesn't allow that way of exporting data.
+            hint: that way of exporting
+          - zh: 老板明确说不允许那样对待客户。
+            answer: The boss made it clear that he doesn't allow that treatment of customers.
+            hint: made it clear；treatment of customers
+      - key: allows-some-flexibility
+        kind: chunk
+        type: chunk_substitution
+        title: 说有一定灵活空间
+        chunk: allows some flexibility
+        chunkMeaning: 允许一定弹性
+        direction: zh_to_en
+        items:
+          - zh: 新制度允许一定灵活度。
+            answer: The new policy allows some flexibility.
+            hint: new policy
+          - zh: 远程安排让员工有一定灵活空间。
+            answer: Remote work allows employees some flexibility.
+            hint: Remote work；employees
+          - zh: 合同条款允许双方在时间上有些弹性。
+            answer: The contract allows some flexibility on timing for both sides.
+            hint: on timing；both sides
+      - key: allow-yourself-enough-time
+        kind: chunk
+        type: chunk_substitution
+        title: 说给自己留够时间
+        chunk: allow yourself enough time
+        chunkMeaning: 给自己足够时间
+        direction: zh_to_en
+        items:
+          - zh: 给自己留够时间准备面试。
+            answer: Allow yourself enough time to prepare for the interview.
+            hint: Allow yourself；to prepare
+          - zh: 别赶，给自己留够时间想清楚。
+            answer: Don't rush—allow yourself enough time to think it through.
+            hint: Don't rush；think it through
+          - zh: 出差前记得给自己留够打包时间。
+            answer: Remember to allow yourself enough time to pack before the trip.
+            hint: Remember to；before the trip
+      - key: allow-room-for-changes
+        kind: chunk
+        type: chunk_substitution
+        title: 说给调整留余地
+        chunk: allow room for changes
+        chunkMeaning: 留出修改空间
+        direction: zh_to_en
+        items:
+          - zh: 初稿要给后续修改留余地。
+            answer: The first draft should allow room for changes.
+            hint: first draft；should
+          - zh: 预算计划要为突发情况留调整空间。
+            answer: The budget plan must allow room for changes when things come up.
+            hint: must；when things come up
+          - zh: 别定死流程，得给团队留点改动余地。
+            answer: Don't lock the process down—allow room for changes for the team.
+            hint: Don't lock down；for the team
+      - key: allow-someone-to-listen
+        kind: chunk
+        type: chunk_substitution
+        title: 听懂允许某人做某事
+        chunk: allow someone to
+        chunkMeaning: 允许某人做
+        direction: en_to_zh
+        items:
+          - en: The manager allowed us to leave early after the meeting.
+            answer: 开完会后，经理允许我们提早离开。
+            hint: after the meeting
+          - en: The school doesn't allow students to use phones in class.
+            answer: 学校不允许学生在课堂上用手机。
+            hint: in class
+          - en: Can you allow me to work from home tomorrow?
+            answer: 你能允许我明天在家办公吗？
+            hint: work from home；tomorrow
+      - key: be-allowed-to-listen
+        kind: chunk
+        type: chunk_substitution
+        title: 听懂获准或不准做
+        chunk: be allowed to
+        chunkMeaning: 被允许做
+        direction: en_to_zh
+        items:
+          - en: Guests are allowed to park here on weekends.
+            answer: 周末访客可以在这里停车。
+            hint: on weekends
+          - en: We're not allowed to share this file externally.
+            answer: 我们不被允许把这份文件对外分享。
+            hint: share；externally
+          - en: Are children allowed to join the discussion?
+            answer: 孩子可以参加讨论吗？
+            hint: join the discussion
+      - key: allow-state
+        type: vocab_sentence_building
+        title: 分清允许别人做和自己获准做
+        vocabWord: allow
+        vocabMeaning: 允许
+        direction: zh_to_en
+        patterns:
+          - chunk: allow someone to
+            items:
+              - zh: 请允许我解释一下来龙去脉。
+                answer: Please allow me to explain what happened.
+                hint: Please allow me；what happened
+              - zh: 法律不允许公司随意收集数据。
+                answer: The law doesn't allow companies to collect data freely.
+                hint: doesn't allow companies
+          - chunk: be allowed to
+            items:
+              - zh: 实习生不被允许单独见客户。
+                answer: Interns aren't allowed to meet clients alone.
+                hint: Interns；alone
+              - zh: 员工获准每周在家办公两天。
+                answer: Employees are allowed to work from home twice a week.
+                hint: twice a week
+          - chunk: allow for
+            items:
+              - zh: 报价要把税费和运费都算进去。
+                answer: The quote should allow for tax and shipping.
+                hint: should；tax and shipping
+              - zh: 计划太紧，没给休息留余地。
+                answer: The plan is too tight—it doesn't allow for breaks.
+                hint: too tight；breaks
+      - key: allow-to-do-other
+        type: pattern_drill
+        title: 说允许别人做别的事
+        pattern: allow [someone] to [do]
+        patternMeaning: 允许某人做
+        direction: zh_to_en
+        items:
+          - zh: 父母终于允许她独自去旅行。
+            answer: Her parents finally allowed her to travel alone.
+            hint: finally；travel alone
+          - zh: 软件不允许用户导出原始文件。
+            answer: The app doesn't allow users to export the raw file.
+            hint: doesn't allow users
+          - zh: 能否允许团队试用新工具一周？
+            answer: Can we allow the team to try the new tool for a week?
+            hint: for a week
+      - key: be-allowed-to-other
+        type: pattern_drill
+        title: 说自己获准做别的事
+        pattern: be allowed to [do]
+        patternMeaning: 获准做
+        direction: zh_to_en
+        items:
+          - zh: 参观者不准触摸展品。
+            answer: Visitors aren't allowed to touch the exhibits.
+            hint: touch the exhibits
+          - zh: 你被允许在会前改幻灯片吗？
+            answer: Are you allowed to edit the slides before the meeting?
+            hint: edit the slides
+          - zh: 只有经理被允许批准这笔支出。
+            answer: Only managers are allowed to approve this expense.
+            hint: Only managers；approve
+      - key: allow-activity-other
+        type: pattern_drill
+        title: 说允不允许某种活动
+        pattern: allow [doing]
+        patternMeaning: 允许某种行为
+        direction: zh_to_en
+        items:
+          - zh: 图书馆不允许大声讲话。
+            answer: The library doesn't allow loud talking.
+            hint: loud talking
+          - zh: 小区不允许遛狗不牵绳。
+            answer: The neighborhood doesn't allow walking dogs without a leash.
+            hint: without a leash
+          - zh: 平台允许创作者设置付费内容。
+            answer: The platform allows creators to set paid content.
+            hint: allows creators
+      - key: allow-for-other
+        type: pattern_drill
+        title: 说把别的情况算进去
+        pattern: allow for [something]
+        patternMeaning: 预留余地
+        direction: zh_to_en
+        items:
+          - zh: 路线规划要把修路延误算进去。
+            answer: Route planning should allow for roadwork delays.
+            hint: roadwork delays
+          - zh: 模型没把季节性波动算进去。
+            answer: The model didn't allow for seasonal swings.
+            hint: seasonal swings
+          - zh: 预算要为汇率变动留余地。
+            answer: The budget must allow for exchange-rate changes.
+            hint: exchange-rate changes
+      - key: allow-access-other
+        type: pattern_drill
+        title: 说允许访问别的东西
+        pattern: allow access
+        patternMeaning: 允许访问
+        direction: zh_to_en
+        items:
+          - zh: 请允许技术组访问测试环境。
+            answer: Please allow the tech team access to the staging environment.
+            hint: tech team；staging environment
+          - zh: 防火墙不允许外部访问内网数据库。
+            answer: The firewall doesn't allow external access to the intranet database.
+            hint: external；intranet database
+          - zh: 客户获准访问培训视频库。
+            answer: Clients are allowed access to the training video library.
+            hint: allowed access；video library
+      - key: allow-flexibility-other
+        type: pattern_drill
+        title: 说在别处留弹性
+        pattern: allow flexibility / room
+        patternMeaning: 留弹性或余地
+        direction: zh_to_en
+        items:
+          - zh: 混合办公制度给排班留了弹性。
+            answer: The hybrid policy allows flexibility in scheduling.
+            hint: hybrid policy；scheduling
+          - zh: 设计规范要给本地化留改动余地。
+            answer: Design guidelines should allow room for localization changes.
+            hint: localization changes
+          - zh: 谈判条款允许双方在交付日上协商。
+            answer: The deal allows flexibility on delivery dates for both sides.
+            hint: delivery dates
+      - key: allow-yourself-other
+        type: pattern_drill
+        title: 说给自己别的安排
+        pattern: allow yourself [something]
+        patternMeaning: 给自己留足
+        direction: zh_to_en
+        items:
+          - zh: 考试前给自己留够睡眠时间。
+            answer: Allow yourself enough sleep before the exam.
+            hint: enough sleep
+          - zh: 别对自己太苛刻，允许自己犯错。
+            answer: Don't be too hard on yourself—allow yourself to make mistakes.
+            hint: be too hard；make mistakes
+          - zh: 假期里允许自己彻底放空几天。
+            answer: On vacation, allow yourself a few days to truly unwind.
+            hint: truly unwind
+      - key: allow-early-build
+        type: sentence_decomposition
+        title: 把允许早走说完整
+        sourceKind: chunk
+        sourceText: allow us to leave early
+        fullSentence: The manager allowed us to leave early because the client call was cancelled.
+        fullSentenceZh: 客户电话取消了，经理允许我们提早离开。
+        levels:
+          - level: 1
+            label: 核心句
+            en: The manager allowed us to leave early.
+            zh: 经理允许我们提早离开。
+            highlight: ''
+            hint: 先说经理允许我们早走
+          - level: 2
+            label: 加原因
+            en: The manager allowed us to leave early because the call was cancelled.
+            zh: 电话取消了，经理允许我们提早离开。
+            highlight: because the call was cancelled
+            hint: 补上因为电话取消
+          - level: 3
+            label: 完整句
+            en: The manager allowed us to leave early because the client call was cancelled.
+            zh: 客户电话取消了，经理允许我们提早离开。
+            highlight: client call
+            hint: 把电话说成客户电话
+      - key: allowed-park-build
+        type: sentence_decomposition
+        title: 把获准停车说完整
+        sourceKind: chunk
+        sourceText: allowed to park here
+        fullSentence: Employees with badges are allowed to park here after six p.m.
+        fullSentenceZh: 晚上六点后，持证员工可以在这里停车。
+        levels:
+          - level: 1
+            label: 核心句
+            en: We are allowed to park here.
+            zh: 我们可以在这里停车。
+            highlight: ''
+            hint: 先说我们可以在这里停车
+          - level: 2
+            label: 加谁可以
+            en: Employees are allowed to park here.
+            zh: 员工可以在这里停车。
+            highlight: Employees
+            hint: 补上员工
+          - level: 3
+            label: 完整句
+            en: Employees with badges are allowed to park here after six p.m.
+            zh: 晚上六点后，持证员工可以在这里停车。
+            highlight: after six p.m.
+            hint: 补上时间和持证要求

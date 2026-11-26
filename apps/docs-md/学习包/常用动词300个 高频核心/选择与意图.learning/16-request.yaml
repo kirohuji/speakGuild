@@ -1,0 +1,418 @@
+learning:
+  exercises:
+    pipeline:
+      - key: request-a-refund
+        kind: chunk
+        type: chunk_substitution
+        title: 说申请退款
+        chunk: request a refund
+        chunkMeaning: 请求退款
+        direction: zh_to_en
+        items:
+          - zh: 我想申请全额退款。
+            answer: I'd like to request a refund in full.
+            hint: I'd like to；in full
+          - zh: 客户因延迟发货要求退款。
+            answer: The customer requested a refund because of the late shipment.
+            hint: because of；late shipment
+          - zh: 政策允许你在三十天内申请退款。
+            answer: The policy lets you request a refund within thirty days.
+            hint: within thirty days
+      - key: request-more-information
+        kind: chunk
+        type: chunk_substitution
+        title: 说索要更多信息
+        chunk: requested more information
+        chunkMeaning: 请求更多信息
+        direction: zh_to_en
+        items:
+          - zh: 审核部门向我们索取了更多资料。
+            answer: The review team requested more information from us.
+            hint: The review team；from us
+          - zh: 律师已书面要求对方补充信息。
+            answer: The lawyer has requested more information in writing.
+            hint: in writing
+          - zh: 开户时银行可能会要求你提供更多证明。
+            answer: When you open an account, the bank may request more information.
+            hint: open an account；may
+      - key: request-that-visitors-sign-in
+        kind: chunk
+        type: chunk_substitution
+        title: 说要求访客登记
+        chunk: request that visitors sign in
+        chunkMeaning: 要求访客签到
+        direction: zh_to_en
+        items:
+          - zh: 新规定要求所有访客在前台登记。
+            answer: The new rule requests that visitors sign in at reception.
+            hint: The new rule；at reception
+          - zh: 保安请我们书面提出访客须登记的要求。
+            answer: Security asked us to request that visitors sign in in writing.
+            hint: Security；in writing
+          - zh: 指南要求参观者在进入实验室前签到。
+            answer: The guide requests that visitors sign in before entering the lab.
+            hint: before entering the lab
+      - key: request-permission-first
+        kind: chunk
+        type: chunk_substitution
+        title: 说先征得我同意
+        chunk: request permission first
+        chunkMeaning: 先请求许可
+        direction: zh_to_en
+        items:
+          - zh: 拍照前请先征得工作人员同意。
+            answer: Please request permission first before taking photos.
+            hint: Please；before taking photos
+          - zh: 孩子被告知借用东西要先问一声。
+            answer: The kids were told to request permission first before borrowing things.
+            hint: were told to；borrowing things
+          - zh: 使用会议室前你得先申请批准。
+            answer: You need to request permission first before using the meeting room.
+            hint: You need to；meeting room
+      - key: request-sign-in-reception
+        kind: chunk
+        type: chunk_substitution
+        title: 说被要求在前台登记
+        chunk: requested to sign in at reception
+        chunkMeaning: 被要求在前台签到
+        direction: zh_to_en
+        items:
+          - zh: 访客一到就被请去前台登记。
+            answer: Visitors are requested to sign in at reception as soon as they arrive.
+            hint: as soon as they arrive
+          - zh: 邮件里写明抵达后须在前台签到。
+            answer: The email says guests are requested to sign in at reception on arrival.
+            hint: The email；on arrival
+          - zh: 保安把我们拦下，要求先去前台登记。
+            answer: Security stopped us and requested that we sign in at reception first.
+            hint: stopped us；first
+      - key: formally-request-investigation
+        kind: chunk
+        type: chunk_substitution
+        title: 说正式要求调查
+        chunk: formally requested an investigation
+        chunkMeaning: 正式请求展开调查
+        direction: zh_to_en
+        items:
+          - zh: 工会已正式要求对事故展开调查。
+            answer: The union has formally requested an investigation into the accident.
+            hint: into the accident
+          - zh: 议员们联名正式提请调查资金使用。
+            answer: Lawmakers jointly formally requested an investigation into the spending.
+            hint: jointly；into the spending
+          - zh: 家长代表向校方正式提出调查霸凌事件。
+            answer: Parent reps formally requested an investigation into bullying at the school.
+            hint: Parent reps；bullying
+      - key: request-access-folder
+        kind: chunk
+        type: chunk_substitution
+        title: 说申请访问文件夹
+        chunk: request access to the folder
+        chunkMeaning: 请求访问该文件夹
+        direction: zh_to_en
+        items:
+          - zh: 请 IT 帮我申请这个共享文件夹的权限。
+            answer: Please ask IT to request access to the folder for me.
+            hint: ask IT；for me
+          - zh: 新人入职当天就会申请项目资料夹权限。
+            answer: On day one, new hires request access to the folder for project files.
+            hint: new hires；project files
+          - zh: 没有授权就无法向系统申请打开该目录。
+            answer: Without approval, you can't request access to the folder in the system.
+            hint: Without approval；in the system
+      - key: request-assistance
+        kind: chunk
+        type: chunk_substitution
+        title: 说请求协助
+        chunk: request assistance
+        chunkMeaning: 请求帮助
+        direction: zh_to_en
+        items:
+          - zh: 如遇紧急情况，请立即请求援助。
+            answer: In an emergency, please request assistance immediately.
+            hint: In an emergency；immediately
+          - zh: 旅客通过应用向工作人员请求协助。
+            answer: Travelers request assistance from staff through the app.
+            hint: through the app；from staff
+          - zh: 她发邮件向财务团队请求协助对账。
+            answer: She emailed to request assistance from the finance team with reconciliation.
+            hint: emailed；with reconciliation
+      - key: request-copy-receipt
+        kind: chunk
+        type: chunk_substitution
+        title: 说索要收据复印件
+        chunk: requested a copy of the receipt
+        chunkMeaning: 索取收据副本
+        direction: zh_to_en
+        items:
+          - zh: 报税时我向店家索要了收据复印件。
+            answer: For taxes, I requested a copy of the receipt from the store.
+            hint: For taxes；from the store
+          - zh: 会计要求我们补上每笔开支的收据扫描件。
+            answer: Accounting requested a copy of the receipt for each expense.
+            hint: Accounting；each expense
+          - zh: 客户打电话来要一张电子收据副本。
+            answer: The client called and requested a copy of the receipt by email.
+            hint: called；by email
+      - key: request-meeting-manager
+        kind: chunk
+        type: chunk_substitution
+        title: 说申请与经理会面
+        chunk: requested a meeting with the manager
+        chunkMeaning: 请求与经理见面
+        direction: zh_to_en
+        items:
+          - zh: 员工正式申请与经理谈加薪。
+            answer: The employee requested a meeting with the manager about a raise.
+            hint: about a raise
+          - zh: 供应商邮件里请求与采购经理会谈。
+            answer: In the email, the supplier requested a meeting with the manager in procurement.
+            hint: supplier；in procurement
+          - zh: 他上周已向区域经理申请当面沟通。
+            answer: Last week he requested a meeting with the manager for the region.
+            hint: Last week；for the region
+      - key: request-that-listen
+        kind: chunk
+        type: chunk_substitution
+        title: 听懂对方在正式提出要求
+        chunk: request that
+        chunkMeaning: 要求……
+        direction: en_to_zh
+        items:
+          - en: The contract requests that all changes be approved in advance.
+            answer: 合同要求所有变更须事先批准。
+            hint: approved in advance
+          - en: She requested that he return the keys by Friday.
+            answer: 她要求他在周五前归还钥匙。
+            hint: return the keys；by Friday
+          - en: Guidelines request that staff report any safety issue immediately.
+            answer: 指南要求员工发现安全隐患须立即上报。
+            hint: safety issue；immediately
+      - key: request-permission-listen
+        kind: chunk
+        type: chunk_substitution
+        title: 听懂对方在说先申请许可
+        chunk: request permission
+        chunkMeaning: 请求许可
+        direction: en_to_zh
+        items:
+          - en: You'll need to request permission before publishing the data.
+            answer: 发布数据前你需要先申请许可。
+            hint: publishing the data
+          - en: He requested permission to leave the site early.
+            answer: 他申请提前离开现场。
+            hint: leave the site early
+          - en: Students must request permission to use the equipment after hours.
+            answer: 学生课后使用设备必须事先申请批准。
+            hint: after hours；equipment
+      - key: request-state
+        type: vocab_sentence_building
+        title: 说礼貌地提出请求
+        vocabWord: request
+        vocabMeaning: 请求；要求（较正式）
+        direction: zh_to_en
+        patterns:
+          - chunk: request a
+            items:
+              - zh: 我们能申请延期付款吗？
+                answer: Can we request an extension on payment?
+                hint: an extension；payment
+              - zh: 她向老板申请了一次一对一谈话。
+                answer: She requested a one-on-one talk with her boss.
+                hint: one-on-one talk
+          - chunk: request that
+            items:
+              - zh: 协议要求双方书面确认变更。
+                answer: The agreement requests that both sides confirm changes in writing.
+                hint: both sides；in writing
+              - zh: 校方要求学生按时提交作业。
+                answer: The school requests that students submit homework on time.
+                hint: submit homework；on time
+          - chunk: formally request
+            items:
+              - zh: 我们已正式要求公开相关文件。
+                answer: We have formally requested disclosure of the documents.
+                hint: disclosure；documents
+              - zh: 他们正式提请重新计票。
+                answer: They formally requested a recount.
+                hint: a recount
+      - key: request-noun-other
+        type: pattern_drill
+        title: 说请求别的具体事物
+        pattern: request [noun]
+        patternMeaning: 请求某物
+        direction: zh_to_en
+        items:
+          - zh: 访客可申请临时门禁卡。
+            answer: Visitors may request a temporary access card.
+            hint: temporary access card
+          - zh: 她向人事部申请了病假证明的复印件。
+            answer: She requested a copy of her medical leave certificate from HR.
+            hint: medical leave certificate；HR
+          - zh: 团队向总部申请了额外预算。
+            answer: The team requested extra budget from headquarters.
+            hint: extra budget；headquarters
+      - key: request-information-other
+        type: pattern_drill
+        title: 说索要别的资料
+        pattern: request information
+        patternMeaning: 请求信息
+        direction: zh_to_en
+        items:
+          - zh: 记者向警方索取更多细节。
+            answer: Reporters requested more information from the police.
+            hint: Reporters；from the police
+          - zh: 注册时平台可能会要求你补充资料。
+            answer: During sign-up, the platform may request more information.
+            hint: During sign-up；may
+          - zh: 审计方书面要求披露关联交易。
+            answer: Auditors formally requested information about related-party deals.
+            hint: Auditors；related-party deals
+      - key: request-that-other
+        type: pattern_drill
+        title: 说对别的事提出正式要求
+        pattern: request that [clause]
+        patternMeaning: 要求……
+        direction: zh_to_en
+        items:
+          - zh: 规定要求员工每年参加安全培训。
+            answer: The policy requests that staff attend safety training every year.
+            hint: safety training；every year
+          - zh: 她写信要求会议记录尽快公开。
+            answer: She wrote to request that the minutes be published soon.
+            hint: the minutes；published soon
+          - zh: 客户合同要求缺陷须在七日内修复。
+            answer: The client contract requests that defects be fixed within seven days.
+            hint: defects；within seven days
+      - key: request-permission-other
+        type: pattern_drill
+        title: 说为别的事申请许可
+        pattern: request permission
+        patternMeaning: 请求许可
+        direction: zh_to_en
+        items:
+          - zh: 无人机飞行前须向空管申请许可。
+            answer: You must request permission from air control before flying a drone.
+            hint: air control；flying a drone
+          - zh: 他想周末加班，已向主管申请批准。
+            answer: He wants to work overtime this weekend and has requested permission from his supervisor.
+            hint: work overtime；supervisor
+          - zh: 学生借用实验室设备要先填表申请。
+            answer: Students need to request permission before borrowing lab equipment.
+            hint: borrowing lab equipment
+      - key: requested-to-other
+        type: pattern_drill
+        title: 说被要求做别的事
+        pattern: be requested to [do]
+        patternMeaning: 被要求做
+        direction: zh_to_en
+        items:
+          - zh: 证人被法庭要求出庭作证。
+            answer: Witnesses were requested to appear in court.
+            hint: appear in court
+          - zh: 志愿者被请协助引导来宾入场。
+            answer: Volunteers were requested to help guide guests inside.
+            hint: guide guests inside
+          - zh: 所有参会者被要求会前完成问卷。
+            answer: All attendees were requested to complete the survey before the meeting.
+            hint: complete the survey；before the meeting
+      - key: request-access-other
+        type: pattern_drill
+        title: 说申请别的访问权限
+        pattern: request access
+        patternMeaning: 请求访问权限
+        direction: zh_to_en
+        items:
+          - zh: 新员工会申请内部 wiki 的只读权限。
+            answer: New hires request access to the internal wiki in read-only mode.
+            hint: internal wiki；read-only mode
+          - zh: 研究员向伦理委员会申请患者数据访问权。
+            answer: Researchers request access to patient data from the ethics board.
+            hint: ethics board；patient data
+          - zh: 外包团队需要申请生产环境的临时账号。
+            answer: The vendor team needs to request access to the production environment.
+            hint: vendor team；production environment
+      - key: request-meeting-other
+        type: pattern_drill
+        title: 说申请别的会面
+        pattern: request a meeting
+        patternMeaning: 请求会面
+        direction: zh_to_en
+        items:
+          - zh: 投资者要求与创始人面谈季度业绩。
+            answer: Investors requested a meeting with the founder about quarterly results.
+            hint: quarterly results；founder
+          - zh: 她通过助理申请与法务总监碰头。
+            answer: She requested a meeting with the legal director through her assistant.
+            hint: legal director；through her assistant
+          - zh: 社区代表申请与市长讨论交通方案。
+            answer: Community reps requested a meeting with the mayor on transit plans.
+            hint: Community reps；transit plans
+      - key: request-assistance-other
+        type: pattern_drill
+        title: 说在别的情况下请求协助
+        pattern: request assistance
+        patternMeaning: 请求协助
+        direction: zh_to_en
+        items:
+          - zh: 迷失的徒步者用卫星电话请求救援。
+            answer: The lost hiker used a satellite phone to request assistance.
+            hint: satellite phone；lost hiker
+          - zh: 海外员工可向领事馆请求领事协助。
+            answer: Staff abroad can request assistance from the consulate.
+            hint: consulate；Staff abroad
+          - zh: 医院广播请医护立即到急诊支援。
+            answer: The hospital broadcast requested assistance from staff in the ER.
+            hint: broadcast；in the ER
+      - key: request-refund-build
+        type: sentence_decomposition
+        title: 把申请退款说完整
+        sourceKind: chunk
+        sourceText: request a refund
+        fullSentence: I requested a full refund because the product arrived damaged and unusable.
+        fullSentenceZh: 产品送来就坏了没法用，我申请了全额退款。
+        levels:
+          - level: 1
+            label: 核心句
+            en: I requested a refund.
+            zh: 我申请了退款。
+            highlight: ''
+            hint: 先说我申请了退款
+          - level: 2
+            label: 加全额
+            en: I requested a full refund.
+            zh: 我申请了全额退款。
+            highlight: full
+            hint: 补上全额
+          - level: 3
+            label: 完整句
+            en: I requested a full refund because the product arrived damaged and unusable.
+            zh: 产品送来就坏了没法用，我申请了全额退款。
+            highlight: because the product arrived damaged and unusable
+            hint: 补上因为到货损坏无法使用
+      - key: request-access-build
+        type: sentence_decomposition
+        title: 把申请文件夹权限说完整
+        sourceKind: chunk
+        sourceText: request access to the folder
+        fullSentence: Please request access to the folder before Friday so we can review the draft together.
+        fullSentenceZh: 请在周五前申请该文件夹权限，这样我们能一起审草稿。
+        levels:
+          - level: 1
+            label: 核心句
+            en: Please request access to the folder.
+            zh: 请申请该文件夹的访问权限。
+            highlight: ''
+            hint: 先说请申请文件夹权限
+          - level: 2
+            label: 加截止时间
+            en: Please request access to the folder before Friday.
+            zh: 请在周五前申请该文件夹权限。
+            highlight: before Friday
+            hint: 补上周五前
+          - level: 3
+            label: 完整句
+            en: Please request access to the folder before Friday so we can review the draft together.
+            zh: 请在周五前申请该文件夹权限，这样我们能一起审草稿。
+            highlight: so we can review the draft together
+            hint: 补上以便一起审草稿

@@ -1,0 +1,386 @@
+learning:
+  exercises:
+    pipeline:
+      - key: check-your-answer
+        kind: chunk
+        type: chunk_substitution
+        title: 说检查答案
+        chunk: check your answer
+        chunkMeaning: 核对一下答案
+        direction: zh_to_en
+        items:
+          - zh: 检查一下你的答案。
+            answer: Check your answer.
+            hint: Check your answer
+          - zh: 交卷前让学生自查一遍。
+            answer: Let students check their answers before handing in the papers.
+            hint: before handing in
+          - zh: 口算也要复核，别嫌麻烦。
+            answer: Even mental math deserves a moment to check your answer.
+            hint: mental math
+      - key: check-door-locked
+        kind: chunk
+        type: chunk_substitution
+        title: 说确认门锁好了
+        chunk: check that the door is locked
+        chunkMeaning: 确认门已上锁
+        direction: zh_to_en
+        items:
+          - zh: 确认门已经锁好。
+            answer: Check that the door is locked.
+            hint: Check that the door is locked
+          - zh: 睡前他总再拉一下门把手。
+            answer: Before bed, he always checks that the door is locked.
+            hint: Before bed
+          - zh: 保安让店员打烊后再查一遍门窗。
+            answer: Security asked staff to check that the door is locked after closing.
+            hint: after closing
+      - key: check-if-available
+        kind: chunk
+        type: chunk_substitution
+        title: 说查一下有没有空
+        chunk: I'll check if he's available
+        chunkMeaning: 我去看看他有没有空
+        direction: zh_to_en
+        items:
+          - zh: 我查一下他有没有空。
+            answer: I'll check if he's available.
+            hint: I'll check if
+          - zh: 秘书说稍等，她去对一下经理日程。
+            answer: The assistant said to wait—she'll check if he's available.
+            hint: the manager's schedule
+          - zh: 线上填表前先问问客服能不能约当天。
+            answer: Before you book online, I'll check if same-day slots are available.
+            hint: same-day slots
+      - key: check-for-errors
+        kind: chunk
+        type: chunk_substitution
+        title: 说保存前查错
+        chunk: check for errors before saving
+        chunkMeaning: 保存前检查错误
+        direction: zh_to_en
+        items:
+          - zh: 保存前检查是否有错误。
+            answer: Check for errors before saving.
+            hint: Check for errors before saving
+          - zh: 写作软件会在上传前扫语法。
+            answer: The editor checks for errors before saving to the cloud.
+            hint: to the cloud
+          - zh: 表格公式太多，先跑一遍再存档。
+            answer: There are many formulas—check for errors before saving the file.
+            hint: the file
+      - key: check-with-manager
+        kind: chunk
+        type: chunk_substitution
+        title: 说跟经理确认
+        chunk: let me check with my manager
+        chunkMeaning: 我跟经理确认一下
+        direction: zh_to_en
+        items:
+          - zh: 我跟经理确认一下。
+            answer: Let me check with my manager.
+            hint: Let me check with my manager
+          - zh: 折扣能不能再低点？我得先请示。
+            answer: Can the discount go lower? Let me check with my manager.
+            hint: Can the discount
+          - zh: 客户改合同条款，销售说要内部对齐。
+            answer: The client changed the terms—let me check with my manager first.
+            hint: changed the terms
+      - key: double-check-date
+        kind: chunk
+        type: chunk_substitution
+        title: 说再核对日期
+        chunk: double-check
+        chunkMeaning: 再确认一次
+        direction: zh_to_en
+        items:
+          - zh: 让我再确认一下日期。
+            answer: Let me double-check the date.
+            hint: Let me double-check the date
+          - zh: 签证起飞日易写错，她已经核了两遍。
+            answer: Flight dates on visas are easy to mistype—she double-checked the date twice.
+            hint: mistype
+          - zh: 会议改期了，请你再对一下日历邀请。
+            answer: The meeting moved—please double-check the calendar invite.
+            hint: calendar invite
+      - key: check-carefully
+        kind: chunk
+        type: chunk_substitution
+        title: 说仔细检查
+        chunk: check carefully
+        chunkMeaning: 仔细检查
+        direction: zh_to_en
+        items:
+          - zh: 仔细检查这份文档。
+            answer: Check the document carefully.
+            hint: Check the document carefully
+          - zh: 质检员逐行审合同条款。
+            answer: The inspector checks the contract carefully line by line.
+            hint: line by line
+          - zh: 发言稿涉及数字，演讲者再三核对。
+            answer: The speech has figures—the speaker checks it carefully again and again.
+            hint: again and again
+      - key: check-again
+        kind: chunk
+        type: chunk_substitution
+        title: 说再查一遍
+        chunk: check again
+        chunkMeaning: 再检查一次
+        direction: zh_to_en
+        items:
+          - zh: 我又检查了一遍，一切正常。
+            answer: I checked again, but everything looked fine.
+            hint: everything looked fine
+          - zh: 链接还是打不开，工程师让它再跑一遍测试。
+            answer: The link still fails, so the engineer asked us to check again.
+            hint: still fails
+          - zh: 病人退烧了，护士两小时后再量体温。
+            answer: The fever dropped—the nurse will check again in two hours.
+            hint: in two hours
+      - key: check-your-work
+        kind: chunk
+        type: chunk_substitution
+        title: 说提交前自查
+        chunk: check your work
+        chunkMeaning: 检查自己做的东西
+        direction: zh_to_en
+        items:
+          - zh: 提交前一定要检查作业。
+            answer: Always check your work before submitting it.
+            hint: before submitting it
+          - zh: 老师要求学生互相批改前先自查。
+            answer: The teacher wants students to check their work before peer review.
+            hint: peer review
+          - zh: 设计师导出前会用清单过一遍。
+            answer: The designer uses a checklist to check her work before export.
+            hint: checklist
+      - key: check-sentence-before-send
+        kind: chunk
+        type: chunk_substitution
+        title: 说发消息前看一眼
+        chunk: I always check my sentence once before sending it
+        chunkMeaning: 发送前总把句子过一遍
+        direction: zh_to_en
+        items:
+          - zh: 发消息前我总会把句子检查一遍。
+            answer: I always check my sentence once before sending it.
+            hint: once before sending it
+          - zh: 学英语后，她养成发英文邮件前默读的习惯。
+            answer: Since learning English, she always checks her sentence once before sending it.
+            hint: Since learning English
+          - zh: 群里冲动回复前，先停三秒读一遍。
+            answer: Before replying in the group chat, always check your sentence once before sending it.
+            hint: group chat
+      - key: check-whether-uploaded
+        kind: chunk
+        type: chunk_substitution
+        title: 说查文件是否传成功
+        chunk: check whether the file was uploaded correctly
+        chunkMeaning: 核对文件是否正确上传
+        direction: zh_to_en
+        items:
+          - zh: 我看看文件有没有上传成功。
+            answer: Let me check whether the file was uploaded correctly.
+            hint: Let me check whether
+          - zh: 提交大作业后，学生被要求回网站确认。
+            answer: After submitting the project, students must check whether the file was uploaded correctly.
+            hint: After submitting
+          - zh: 网速不稳，上传条卡在百分之九十九。
+            answer: The connection is shaky—check whether the file was uploaded correctly before you close the tab.
+            hint: close the tab
+      - key: check-listen
+        kind: chunk
+        type: chunk_substitution
+        title: 听懂对方说核对
+        chunk: check
+        chunkMeaning: 检查；确认
+        direction: en_to_zh
+        items:
+          - en: Check that the door is locked.
+            answer: 确认门锁好了。
+            hint: the door is locked
+          - en: Let me double-check the date.
+            answer: 让我再确认一下日期。
+            hint: double-check
+          - en: Always check your work before submitting it.
+            answer: 提交前一定要检查作业。
+            hint: before submitting
+      - key: check-state
+        type: vocab_sentence_building
+        title: 说查答案、查错和请示确认
+        vocabWord: check
+        vocabMeaning: 检查；核实
+        direction: zh_to_en
+        patterns:
+          - chunk: check that
+            items:
+              - zh: 出门前确认窗户都关严了。
+                answer: Check that all the windows are closed before you leave.
+                hint: all the windows
+              - zh: 发版前确认环境变量一致。
+                answer: Check that the environment variables match before release.
+                hint: environment variables
+          - chunk: check for
+            items:
+              - zh: 装箱前查一下有没有缺零件。
+                answer: Check for missing parts before packing.
+                hint: missing parts
+              - zh: 面试前查查简历里有没有错别字。
+                answer: Check for typos in your CV before the interview.
+                hint: typos
+          - chunk: check with someone
+            items:
+              - zh: 我先跟法务确认一下措辞。
+                answer: Let me check with legal about the wording.
+                hint: about the wording
+              - zh: 改行程得跟旅行社核对。
+                answer: Check with the travel agent before you change the itinerary.
+                hint: change the itinerary
+      - key: check-noun-pattern
+        type: pattern_drill
+        title: 用 check + 名词说检查不同对象
+        pattern: check [something]
+        patternMeaning: 检查某物
+        direction: zh_to_en
+        items:
+          - zh: 登机前看看护照有效期。
+            answer: Check your passport expiry date before boarding.
+            hint: passport expiry
+          - zh: 护士进来量了血压。
+            answer: The nurse came in to check my blood pressure.
+            hint: blood pressure
+          - zh: 快递员核对签收人姓名。
+            answer: The courier checks the recipient's name on delivery.
+            hint: recipient's name
+      - key: check-that-pattern
+        type: pattern_drill
+        title: 用 check that 说确认预期状态
+        pattern: check that [clause]
+        patternMeaning: 确认……（预期应为真）
+        direction: zh_to_en
+        items:
+          - zh: 确认备份已经跑完。
+            answer: Check that the backup has finished.
+            hint: the backup
+          - zh: 关灯前看看炉子关了没。
+            answer: Check that the stove is off before you turn out the lights.
+            hint: the stove is off
+          - zh: 经理让新人确认客户收到邮件。
+            answer: The manager asked the newcomer to check that the client got the email.
+            hint: got the email
+      - key: check-if-whether-pattern
+        type: pattern_drill
+        title: 用 check if/whether 查明是否
+        pattern: check if/whether [clause]
+        patternMeaning: 查一下是否……
+        direction: zh_to_en
+        items:
+          - zh: 我看看票还有没有余量。
+            answer: I'll check whether tickets are still available.
+            hint: still available
+          - zh: 能不能退款得先问平台。
+            answer: Check if the platform allows refunds first.
+            hint: allows refunds
+          - zh: 她打电话问图书馆有没有那本参考书。
+            answer: She called to check if the library has that reference book.
+            hint: reference book
+      - key: check-for-pattern
+        type: pattern_drill
+        title: 用 check for 说查找有无某物
+        pattern: check for [something]
+        patternMeaning: 检查是否存在……
+        direction: zh_to_en
+        items:
+          - zh: 更新前先查病毒。
+            answer: Check for viruses before you update.
+            hint: viruses
+          - zh: 病历里要核对过敏史。
+            answer: Check for allergies in the medical record.
+            hint: allergies
+          - zh: 审计员在账目里找异常流水。
+            answer: Auditors check for unusual transactions in the accounts.
+            hint: unusual transactions
+      - key: check-with-pattern
+        type: pattern_drill
+        title: 用 check with 说向谁核实
+        pattern: check with [someone]
+        patternMeaning: 跟某人确认
+        direction: zh_to_en
+        items:
+          - zh: 换班前先跟同事说一声。
+            answer: Check with your colleague before swapping shifts.
+            hint: swapping shifts
+          - zh: 能否加座得问前台。
+            answer: Check with reception if we can add another seat.
+            hint: add another seat
+          - zh: 报价以财务批复为准，销售说要内部问。
+            answer: Pricing needs finance approval—check with them first.
+            hint: finance approval
+      - key: double-check-pattern
+        type: pattern_drill
+        title: 用 double-check 强调再核对
+        pattern: double-check [something]
+        patternMeaning: 再确认某事
+        direction: zh_to_en
+        items:
+          - zh: 转账前请再核对账号。
+            answer: Double-check the account number before you transfer.
+            hint: account number
+          - zh: 药剂师贴标签前复核剂量。
+            answer: The pharmacist double-checks the dose before labelling.
+            hint: the dose
+          - zh: 发布新闻稿前，编辑再看一遍人名。
+            answer: Editors double-check names before the press release goes out.
+            hint: press release
+      - key: check-answer-build
+        type: sentence_decomposition
+        title: 把检查答案说完整
+        sourceKind: chunk
+        sourceText: Check your answer
+        fullSentence: Check your answer again if the result doesn't match the example on the board.
+        fullSentenceZh: 如果结果和黑板上的例题不一致，请再检查一遍答案。
+        levels:
+          - level: 1
+            label: 核心句
+            en: Check your answer.
+            zh: 检查你的答案。
+            highlight: ''
+            hint: 先说检查答案
+          - level: 2
+            label: 加条件
+            en: If the result looks wrong, check your answer.
+            zh: 如果结果不对，请检查答案。
+            highlight: If the result looks wrong
+            hint: 补上如果结果不对
+          - level: 3
+            label: 完整句
+            en: Check your answer again if the result doesn't match the example on the board.
+            zh: 如果结果和黑板上的例题不一致，请再检查一遍答案。
+            highlight: doesn't match the example on the board
+            hint: 补上与例题不一致
+      - key: check-work-build
+        type: sentence_decomposition
+        title: 把提交前自查说完整
+        sourceKind: chunk
+        sourceText: check your work
+        fullSentence: Always check your work before submitting it, especially when you're tired.
+        fullSentenceZh: 提交前一定要检查作业，累了的时候更要如此。
+        levels:
+          - level: 1
+            label: 核心句
+            en: Check your work before submitting it.
+            zh: 提交前检查作业。
+            highlight: ''
+            hint: 先说提交前检查
+          - level: 2
+            label: 加 always
+            en: Always check your work before submitting it.
+            zh: 提交前一定要检查作业。
+            highlight: Always
+            hint: 补上一定要
+          - level: 3
+            label: 完整句
+            en: Always check your work before submitting it, especially when you're tired.
+            zh: 提交前一定要检查作业，累了的时候更要如此。
+            highlight: especially when you're tired
+            hint: 补上尤其累了的时候

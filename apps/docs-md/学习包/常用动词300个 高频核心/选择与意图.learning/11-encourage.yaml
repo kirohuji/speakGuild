@@ -1,0 +1,402 @@
+learning:
+  exercises:
+    pipeline:
+      - key: encourage-users-feedback
+        kind: chunk
+        type: chunk_substitution
+        title: 说鼓励用户反馈
+        chunk: encourage users to give feedback
+        chunkMeaning: 鼓励用户给出反馈
+        direction: zh_to_en
+        items:
+          - zh: 我们鼓励用户积极反馈。
+            answer: We encourage users to give feedback.
+            hint: We encourage users
+          - zh: 这个设计就是要鼓励用户提意见。
+            answer: This design is meant to encourage users to give feedback.
+            hint: This design is meant to
+          - zh: 经理一再鼓励用户直言不讳。
+            answer: The manager keeps encouraging users to give feedback.
+            hint: keeps encouraging
+      - key: strongly-encourage-try
+        kind: chunk
+        type: chunk_substitution
+        title: 说强烈鼓励试试
+        chunk: strongly encourage you to try
+        chunkMeaning: 强烈鼓励你试一试
+        direction: zh_to_en
+        items:
+          - zh: 我强烈鼓励你试一试。
+            answer: I strongly encourage you to try.
+            hint: I strongly encourage you
+          - zh: 老师强烈鼓励学生大胆尝试。
+            answer: The teacher strongly encourages students to try.
+            hint: strongly encourages students
+          - zh: 简历写得不错，我真心鼓励你投这份实习。
+            answer: Your résumé looks good—I strongly encourage you to try for this internship.
+            hint: Your résumé looks good
+      - key: encouraged-ask-questions
+        kind: chunk
+        type: chunk_substitution
+        title: 说被鼓励提问
+        chunk: encouraged to ask questions
+        chunkMeaning: 被鼓励提问
+        direction: zh_to_en
+        items:
+          - zh: 新员工被鼓励多提问。
+            answer: New hires are encouraged to ask questions.
+            hint: New hires are encouraged
+          - zh: 课堂上我一直被鼓励提问。
+            answer: In class I was always encouraged to ask questions.
+            hint: I was always
+          - zh: 别怕显得无知，这里鼓励大家提问。
+            answer: Don't worry about looking ignorant—everyone's encouraged to ask questions here.
+            hint: everyone's encouraged
+      - key: actively-encourages-experimentation
+        kind: chunk
+        type: chunk_substitution
+        title: 说积极鼓励尝试
+        chunk: actively encourages experimentation
+        chunkMeaning: 积极鼓励实验、试错
+        direction: zh_to_en
+        items:
+          - zh: 公司文化积极鼓励试错。
+            answer: The company culture actively encourages experimentation.
+            hint: The company culture
+          - zh: 这门课积极鼓励学生动手实验。
+            answer: This course actively encourages experimentation among students.
+            hint: among students
+          - zh: 好的团队领导会积极鼓励成员大胆尝试。
+            answer: Good team leads actively encourage experimentation.
+            hint: Good team leads
+      - key: encourage-discussion
+        kind: chunk
+        type: chunk_substitution
+        title: 说鼓励讨论
+        chunk: encourage discussion
+        chunkMeaning: 鼓励讨论
+        direction: zh_to_en
+        items:
+          - zh: 主持人鼓励大家讨论。
+            answer: The facilitator encourages discussion.
+            hint: The facilitator
+          - zh: 规则就是鼓励开放讨论。
+            answer: The rules are there to encourage discussion.
+            hint: The rules are there to
+          - zh: 别急着下结论，先鼓励彼此讨论一下。
+            answer: Don't rush to a conclusion—encourage discussion first.
+            hint: Don't rush to a conclusion
+      - key: encourage-participation
+        kind: chunk
+        type: chunk_substitution
+        title: 说鼓励参与
+        chunk: encourage participation
+        chunkMeaning: 鼓励参与
+        direction: zh_to_en
+        items:
+          - zh: 活动设计就是为了鼓励参与。
+            answer: The event is designed to encourage participation.
+            hint: is designed to
+          - zh: 老师用各种方式鼓励课堂参与。
+            answer: The teacher uses different ways to encourage participation.
+            hint: uses different ways to
+          - zh: 小额奖励有助于鼓励参与。
+            answer: Small rewards help encourage participation.
+            hint: Small rewards help
+      - key: encourages-independence
+        kind: chunk
+        type: chunk_substitution
+        title: 说鼓励独立
+        chunk: encourages independence
+        chunkMeaning: 鼓励独立性
+        direction: zh_to_en
+        items:
+          - zh: 好的育儿方式鼓励独立性。
+            answer: Good parenting encourages independence.
+            hint: Good parenting
+          - zh: 这个项目鼓励学生独立思考。
+            answer: This project encourages independence in students.
+            hint: in students
+          - zh: 远程办公若管理得当，能鼓励员工的独立性。
+            answer: Remote work, when managed well, encourages independence.
+            hint: when managed well
+      - key: policy-encourages-saving
+        kind: chunk
+        type: chunk_substitution
+        title: 说政策鼓励储蓄
+        chunk: policy encourages saving
+        chunkMeaning: 政策鼓励存钱/节约
+        direction: zh_to_en
+        items:
+          - zh: 新政策鼓励民众储蓄。
+            answer: The new policy encourages saving.
+            hint: The new policy
+          - zh: 税收优惠实质上鼓励储蓄。
+            answer: The tax break effectively encourages saving.
+            hint: The tax break effectively
+          - zh: 公司公积金制度鼓励员工储蓄。
+            answer: The company pension scheme encourages saving.
+            hint: The company pension scheme
+      - key: encourage-growth
+        kind: chunk
+        type: chunk_substitution
+        title: 说鼓励成长
+        chunk: encourage growth
+        chunkMeaning: 鼓励增长；促进成长
+        direction: zh_to_en
+        items:
+          - zh: 投资教育就是鼓励长期成长。
+            answer: Investing in education encourages growth in the long run.
+            hint: in the long run
+          - zh: 减税有时能鼓励经济增长。
+            answer: Tax cuts can sometimes encourage growth.
+            hint: Tax cuts can sometimes
+          - zh: 导师的职责之一是鼓励个人成长。
+            answer: One of a mentor's roles is to encourage growth.
+            hint: One of a mentor's roles
+      - key: always-encourages-me
+        kind: chunk
+        type: chunk_substitution
+        title: 说他一直鼓励我
+        chunk: always encourages me
+        chunkMeaning: 总是鼓励我
+        direction: zh_to_en
+        items:
+          - zh: 她一直很鼓励我。
+            answer: She always encourages me.
+            hint: She always
+          - zh: 老板总是鼓励我提出新想法。
+            answer: My boss always encourages me to bring up new ideas.
+            hint: to bring up new ideas
+          - zh: 有个始终鼓励你的伙伴很难得。
+            answer: It's rare to have a partner who always encourages you.
+            hint: It's rare；always encourages you
+      - key: encourage-listen
+        kind: chunk
+        type: chunk_substitution
+        title: 听懂鼓励和劝告
+        chunk: encourage someone to
+        chunkMeaning: 鼓励某人做……
+        direction: en_to_zh
+        items:
+          - en: We encourage users to give feedback after each session.
+            answer: 我们鼓励用户在每次课程后给出反馈。
+            hint: after each session
+          - en: You're strongly encouraged to try the demo before buying.
+            answer: 我们强烈鼓励你在购买前先试用演示版。
+            hint: before buying
+          - en: New members are encouraged to ask questions at any time.
+            answer: 新成员随时都可以提问。
+            hint: at any time
+      - key: encourage-pattern-listen
+        kind: chunk
+        type: chunk_substitution
+        title: 听懂政策或文化层面的鼓励
+        chunk: encourage
+        chunkMeaning: 鼓励（促进某种行为）
+        direction: en_to_zh
+        items:
+          - en: The policy encourages saving for retirement.
+            answer: 这项政策鼓励为退休储蓄。
+            hint: for retirement
+          - en: The workshop actively encourages discussion among teams.
+            answer: 这个工作坊积极鼓励团队之间讨论。
+            hint: among teams
+          - en: Good managers encourage growth, not just short-term wins.
+            answer: 好经理鼓励成长，而不只是短期成绩。
+            hint: not just short-term wins
+      - key: encourage-state
+        type: vocab_sentence_building
+        title: 分清鼓励别人和被鼓励
+        vocabWord: encourage
+        vocabMeaning: 鼓励；促进
+        direction: zh_to_en
+        patterns:
+          - chunk: encourage someone to
+            items:
+              - zh: 我鼓励你下周再来一次。
+                answer: I encourage you to come back next week.
+                hint: come back next week
+              - zh: 公司鼓励员工分享经验。
+                answer: The company encourages staff to share their experience.
+                hint: share their experience
+          - chunk: be encouraged to
+            items:
+              - zh: 访客被鼓励提前预约。
+                answer: Visitors are encouraged to book in advance.
+                hint: book in advance
+              - zh: 学生被鼓励参加课外活动。
+                answer: Students are encouraged to join extracurricular activities.
+                hint: join extracurricular activities
+          - chunk: encourage discussion
+            items:
+              - zh: 会议一开始就应该鼓励讨论。
+                answer: You should encourage discussion right at the start of the meeting.
+                hint: right at the start of the meeting
+              - zh: 开放式办公室布局有助于鼓励交流。
+                answer: An open office layout helps encourage discussion.
+                hint: An open office layout helps
+      - key: encourage-someone-to-other
+        type: pattern_drill
+        title: 鼓励别人做别的事
+        pattern: encourage [someone] to [do]
+        patternMeaning: 鼓励某人做某事
+        direction: zh_to_en
+        items:
+          - zh: 父母应该鼓励孩子读书。
+            answer: Parents should encourage children to read.
+            hint: Parents should；children to read
+          - zh: 我们鼓励客户尽早下单。
+            answer: We encourage customers to order early.
+            hint: customers to order early
+          - zh: 别批评，多鼓励他去试一下。
+            answer: Don't criticize—encourage him to give it a try.
+            hint: Don't criticize；give it a try
+      - key: encouraged-to-other
+        type: pattern_drill
+        title: 说被鼓励做别的事
+        pattern: be encouraged to [do]
+        patternMeaning: 被鼓励做
+        direction: zh_to_en
+        items:
+          - zh: 员工被鼓励提出改进建议。
+            answer: Employees are encouraged to suggest improvements.
+            hint: suggest improvements
+          - zh: 我当时被鼓励多练口语。
+            answer: I was encouraged to practice speaking more.
+            hint: practice speaking more
+          - zh: 志愿者被鼓励带上自己的笔记本。
+            answer: Volunteers are encouraged to bring their own laptops.
+            hint: bring their own laptops
+      - key: strongly-encourage-other
+        type: pattern_drill
+        title: 强烈鼓励别的事
+        pattern: strongly encourage [someone] to [do]
+        patternMeaning: 强烈鼓励
+        direction: zh_to_en
+        items:
+          - zh: 医生强烈建议他戒烟。（强烈鼓励他戒）
+            answer: The doctor strongly encourages him to quit smoking.
+            hint: quit smoking
+          - zh: 我们强烈鼓励你阅读细则。
+            answer: We strongly encourage you to read the fine print.
+            hint: read the fine print
+          - zh: 校方强烈鼓励新生参加迎新活动。
+            answer: The school strongly encourages freshmen to join orientation events.
+            hint: freshmen；orientation events
+      - key: actively-encourage-other
+        type: pattern_drill
+        title: 积极鼓励别的事
+        pattern: actively encourage [noun/doing]
+        patternMeaning: 积极鼓励
+        direction: zh_to_en
+        items:
+          - zh: 这座城市积极鼓励绿色出行。
+            answer: The city actively encourages green commuting.
+            hint: green commuting
+          - zh: 编辑部积极鼓励多元观点。
+            answer: The editorial team actively encourages diverse viewpoints.
+            hint: diverse viewpoints
+          - zh: 实验室积极鼓励跨学科合作。
+            answer: The lab actively encourages cross-disciplinary collaboration.
+            hint: cross-disciplinary collaboration
+      - key: encourage-doing-other
+        type: pattern_drill
+        title: 说鼓励某种行为
+        pattern: encourage [doing]
+        patternMeaning: 鼓励某种做法
+        direction: zh_to_en
+        items:
+          - zh: 低利率鼓励借贷和消费。
+            answer: Low interest rates encourage borrowing and spending.
+            hint: borrowing and spending
+          - zh: 透明制度鼓励诚实申报。
+            answer: Transparent rules encourage honest reporting.
+            hint: honest reporting
+          - zh: 弹性工时鼓励员工合理安排时间。
+            answer: Flexible hours encourage managing time wisely.
+            hint: managing time wisely
+      - key: encourage-growth-other
+        type: pattern_drill
+        title: 说鼓励别的成长或增长
+        pattern: encourage growth / independence
+        patternMeaning: 鼓励成长；鼓励独立
+        direction: zh_to_en
+        items:
+          - zh: 外资有时能鼓励本地产业升级。
+            answer: Foreign investment can sometimes encourage growth in local industry.
+            hint: local industry
+          - zh: 夏令营鼓励孩子独立生活。
+            answer: Summer camp encourages independence in kids.
+            hint: in kids
+          - zh: 阅读广泛有助于鼓励思维成长。
+            answer: Wide reading helps encourage intellectual growth.
+            hint: intellectual growth
+      - key: encourage-participation-other
+        type: pattern_drill
+        title: 用别的方式鼓励参与
+        pattern: encourage participation / discussion
+        patternMeaning: 鼓励参与；鼓励讨论
+        direction: zh_to_en
+        items:
+          - zh: 匿名投票有助于鼓励参与。
+            answer: Anonymous polls help encourage participation.
+            hint: Anonymous polls help
+          - zh: 圆桌形式更能鼓励讨论。
+            answer: A round-table format better encourages discussion.
+            hint: A round-table format
+          - zh: 降低门槛可以鼓励更多人参与。
+            answer: Lowering the barrier can encourage participation.
+            hint: Lowering the barrier
+      - key: encourage-feedback-build
+        type: sentence_decomposition
+        title: 把鼓励用户反馈说完整
+        sourceKind: chunk
+        sourceText: encourage users to give feedback
+        fullSentence: We encourage users to give feedback so we can improve the product faster.
+        fullSentenceZh: 我们鼓励用户反馈，这样才能更快改进产品。
+        levels:
+          - level: 1
+            label: 核心句
+            en: We encourage users to give feedback.
+            zh: 我们鼓励用户反馈。
+            highlight: ''
+            hint: 先说鼓励用户反馈
+          - level: 2
+            label: 加目的
+            en: We encourage users to give feedback so we can improve.
+            zh: 我们鼓励用户反馈，这样我们才能改进。
+            highlight: so we can improve
+            hint: 加上这样我们才能改进
+          - level: 3
+            label: 完整句
+            en: We encourage users to give feedback so we can improve the product faster.
+            zh: 我们鼓励用户反馈，这样才能更快改进产品。
+            highlight: the product faster
+            hint: 把改进说具体成产品、更快
+      - key: encourage-try-build
+        type: sentence_decomposition
+        title: 把强烈鼓励尝试说完整
+        sourceKind: chunk
+        sourceText: strongly encourage you to try
+        fullSentence: I strongly encourage you to try, even if you're not sure you'll succeed.
+        fullSentenceZh: 我强烈鼓励你试一试，哪怕你不确定能成功。
+        levels:
+          - level: 1
+            label: 核心句
+            en: I strongly encourage you to try.
+            zh: 我强烈鼓励你试一试。
+            highlight: ''
+            hint: 先说我强烈鼓励你试
+          - level: 2
+            label: 加让步
+            en: I strongly encourage you to try, even if it's hard.
+            zh: 我强烈鼓励你试一试，哪怕很难。
+            highlight: even if it's hard
+            hint: 加上哪怕很难
+          - level: 3
+            label: 完整句
+            en: I strongly encourage you to try, even if you're not sure you'll succeed.
+            zh: 我强烈鼓励你试一试，哪怕你不确定能成功。
+            highlight: you're not sure you'll succeed
+            hint: 把难具体成不确定能否成功

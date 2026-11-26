@@ -1,0 +1,1530 @@
+learning:
+  vocabulary:
+    - start
+    - start over
+    - start again
+    - start small
+    - get started
+    - start out
+    - begin
+    - begin again
+    - begin to realize
+    - begin with the basics
+    - begin to take shape
+    - begin with a question
+    - continue
+    - continue working
+    - continue to grow
+    - continue as planned
+    - continue for years
+    - continue where we left off
+    - stop
+    - stop working
+    - stop trying
+    - stop immediately
+    - never stop learning
+    - stop halfway
+    - finish
+    - finish work
+    - finish reading
+    - finish early
+    - finish on time
+    - finish off
+    - complete
+    - successfully complete
+    - complete the setup
+    - complete on time
+    - complete a course
+    - complete the final step
+    - manage
+    - barely manage
+    - finally manage
+    - manage well
+    - manage your time
+    - manage expectations
+    - attempt
+    - attempt a difficult task
+    - attempt to solve
+    - attempt to escape
+    - attempt the climb
+    - achieve
+    - achieve the desired effect
+    - achieve long-term goals
+    - achieve better results
+    - hard to achieve
+    - achieve fluency
+    - succeed
+    - eventually succeed
+    - succeed in life
+    - succeed against the odds
+    - be likely to succeed
+    - fail
+    - completely fail
+    - fail badly
+    - fail to understand
+    - fail to meet
+    - improve
+    - greatly improve
+    - gradually improve
+    - improve efficiency
+    - improve quality
+    - improve your chances
+    - develop
+    - gradually develop
+    - develop skills
+    - develop a habit
+    - develop a system
+    - further develop
+    - build
+    - build confidence
+    - build a habit
+    - build a system
+    - build trust
+    - build on experience
+    - create
+    - create content
+    - create jobs
+    - create demand
+    - create pressure
+    - produce
+    - mass-produce
+    - produce electricity
+    - produce enough
+    - produce consistently
+    - produce high-quality work
+    - prepare
+    - carefully prepare
+    - prepare in advance
+    - well prepared
+    - prepare yourself
+    - prepare a meal
+    - organize
+    - well organized
+    - organize your thoughts
+    - organize files
+    - organize a meeting
+    - organize into groups
+    - solve
+    - completely solve
+    - solve quickly
+    - solve a case
+    - be hard to solve
+    - handle
+    - handle well
+    - handle carefully
+    - handle stress
+    - handle responsibility
+    - too much to handle
+    - deal
+    - deal with it
+    - hard to deal with
+    - deal effectively with
+    - deal the cards
+    - fix
+    - fix immediately
+    - fix a date
+    - fix a mistake
+    - fix things
+    - repair
+    - repair a relationship
+    - repair a leak
+    - repair at your own expense
+    - repair a broken hinge
+    - repair under warranty
+    - check
+    - double-check
+    - check carefully
+    - check again
+    - check your work
+    - practice
+    - practice every day
+    - practice on your own
+    - practice speaking
+    - practice until
+    - practice out loud
+  chunks:
+    - started learning English seriously last year
+    - started to rain
+    - started a new project
+    - start with the basics
+    - start from scratch
+    - start again from the beginning
+    - start small
+    - get started
+    - started out as a small experiment
+    - began working there in May
+    - began to understand what he meant
+    - begins with a short review
+    - begin by defining the problem
+    - began the meeting at nine
+    - begin again
+    - began to realize how difficult it was
+    - begin with the basics
+    - began to take shape after our second meeting
+    - began with a question for the audience
+    - continued working
+    - continue to rise
+    - continue with the next topic
+    - continued the discussion
+    - continued until midnight
+    - continued working despite being tired
+    - continues to grow
+    - will continue as planned
+    - continued for years
+    - let’s continue where we left off yesterday
+    - stopped talking
+    - stopped to rest
+    - stop her from trying
+    - stop the machine
+    - stopped at a café on the way home
+    - stopped working
+    - stop trying after one failure
+    - stop immediately if you feel pain
+    - never really stop learning
+    - stopped halfway through the task
+    - finished the report
+    - finished reading the book
+    - finish with one final example
+    - finished by thanking everyone
+    - are you finished
+    - what time do you finish work
+    - 'haven''t finished reading it yet'
+    - finished early today
+    - finish on time
+    - finish off the last section
+    - completed the task yesterday
+    - completed the project on time
+    - complete this form
+    - verify your email to complete the process
+    - was completed in June
+    - successfully completed the course
+    - follow the instructions to complete the setup
+    - was completed on time
+    - completed the course last month
+    - complete the final step to activate your account
+    - managed to finish on time
+    - manage everything yourself
+    - manages a team of ten people
+    - manage without a car
+    - manage on that salary
+    - barely managed to catch the train
+    - finally managed to fix it
+    - 'she''s managing very well'
+    - manage your time better
+    - manage expectations carefully
+    - attempted to open the door
+    - attempt the climb alone
+    - first attempted to reach the village by road
+    - attempted the puzzle without looking at the clues
+    - attempted a difficult repair with only basic tools
+    - attempted to solve the issue manually
+    - attempted to escape
+    - attempted the climb early in the morning
+    - never attempt this jump alone
+    - achieved her goal
+    - achieved better results this time
+    - success takes time to achieve
+    - achieved its target
+    - 'it''s difficult to achieve a perfect balance'
+    - consistency helps you achieve long-term goals
+    - a simpler approach may achieve better results
+    - real fluency is hard to achieve quickly
+    - takes time to achieve fluency in another language
+    - succeeded in solving the problem
+    - succeeded in business
+    - succeeded as a writer
+    - succeeded at what he tried to do
+    - people define succeeding in life differently
+    - succeeded against the odds
+    - succeeded him as director
+    - is more likely to succeed with local support
+    - failed to notice the mistake
+    - failed the exam
+    - failed at running his first business
+    - never fails to surprise me
+    - completely failed
+    - failed to understand the main point
+    - felt I’d failed the people who trusted me
+    - improve the design
+    - my English has improved
+    - she’s improved at explaining things clearly
+    - your fluency will gradually improve
+    - automation can improve efficiency
+    - improve the quality of the output
+    - need time to develop the skill
+    - is developing a new product
+    - develop the idea further
+    - developed into a full product
+    - a problem developed overnight
+    - confidence develops gradually
+    - practice helps develop speaking skills
+    - 'we''re developing a new system'
+    - built a new system
+    - built the app from scratch
+    - build up confidence
+    - built the feature into the app
+    - regular practice builds confidence
+    - takes time to build a habit
+    - build a better system
+    - trust takes time to build
+    - each project builds on what we learned before
+    - created a new tool
+    - this created a difficult situation
+    - creates educational content
+    - created hundreds of jobs
+    - good products can create demand
+    - created a prototype from scratch
+    - were unable to produce evidence
+    - produces educational videos
+    - consistently produces high-quality work
+    - prepared the documents
+    - 'we''re preparing for the launch'
+    - prepare to leave
+    - prepares students for real conversations
+    - be prepared to make mistakes
+    - carefully prepared her presentation
+    - prepare in advance
+    - was well prepared for the interview
+    - prepare yourself for a long process
+    - prepared a simple meal for everyone
+    - organize my notes
+    - organized the meeting
+    - organize the files by date
+    - organize myself better
+    - give me a moment to organize my thoughts
+    - spent the morning organizing files
+    - organize a meeting for next week
+    - solve the problem
+    - solve this puzzle
+    - students learn to solve equations
+    - solve this quickly
+    - handle this problem
+    - handled the situation well
+    - handles pressure well
+    - 'I''ll handle this task'
+    - handle it yourself
+    - handled that very well
+    - handle the equipment carefully
+    - everyone handles stress differently
+    - 'she''s ready to handle more responsibility'
+    - deal with this problem
+    - deal with customers every day
+    - knows how to deal with pressure
+    - 'we''ll deal with it when it happens'
+    - deal in second-hand books
+    - 'we''ll deal with it later'
+    - deal effectively with complaints
+    - I’ll deal directly with the client
+    - shuffled the cards and dealt them
+    - fix the problem
+    - fix my computer
+    - fixed the error in the code
+    - get my phone fixed
+    - fixed the shelf to the wall
+    - fix this immediately
+    - have you fixed a date for the meeting
+    - fix a few mistakes
+    - 'we''ll find a way to fix things'
+    - took months to repair the damage
+    - repair it yourself
+    - worked hard to repair their relationship
+    - took an hour to repair the leak
+    - repair the broken hinge on this cupboard
+    - check your answer
+    - check that the door is locked
+    - 'I''ll check if he''s available'
+    - check for errors before saving
+    - let me check with my manager
+    - let me double-check the date
+    - check the document carefully
+    - always check your work before submitting it
+    - checked in at the hotel at three
+    - practice English every day
+    - practice explaining the idea in your own words
+    - practice speaking with a friend
+    - practice regularly
+    - can practice on your own before the lesson
+    - practice speaking more
+    - practice until the sentence feels natural
+    - try practicing the dialogue out loud
+    - start using English more actively
+    - is often just getting started
+    - started with a simple idea
+    - 'began to notice patterns that I hadn''t seen before'
+    - begins with simple examples and gradually becomes more complex
+    - begin using the language actively
+    - continue improving my English through regular output
+    - continued to grow after the first release
+    - stopped trying to memorize every rule
+    - stopped to check the map before going any further
+    - stop and rethink the whole approach
+    - finish this section before taking a break
+    - took me three days to finish reading the book
+    - starting is important
+    - complete all the required steps
+    - completed the registration in less than five minutes
+    - finally managed to explain the idea clearly
+    - even with very little time
+    - know how
+    - nobody had attempted that route in winter before
+    - 'can''t achieve fluency by understanding grammar alone'
+    - achieved much better results after changing the approach
+    - small improvements can eventually lead to something much
+    - need to succeed every time to make progress
+    - after several failed attempts
+    - people are more likely to succeed when they
+    - improved the sound quality by moving the microphone closer
+    - develop fluency through repeated exposure and use
+    - build confidence by doing difficult things repeatedly
+    - built the first version with very limited resources
+    - good questions can create better conversations
+    - created a simple prototype to test the idea
+    - usually prepare a few key points
+    - 'can''t prepare for every possible problem'
+    - were preparing to leave when the phone rang
+    - organized the volunteers into three teams
+    - understand the cause
+    - 'learning more rules won''t automatically solve an output problem'
+    - can handle the technical part
+    - handled the conversation much better than I expected
+    - learn a lot by dealing with real problems
+    - deal with one issue at a time
+    - fixed the bug
+    - restarting the app usually fixes the problem
+    - get my bike fixed before Monday
+    - repaired the road after the storm
+    - some problems can be fixed quickly
+    - always check my sentence once before sending it
+    - let me check whether the file was uploaded correctly
+    - practice with a friend twice a week
+    - start over
+    - start again
+    - start out
+    - begin to realize
+    - begin to take shape
+    - begin with a question
+    - continue working
+    - continue to grow
+    - continue as planned
+    - continue for years
+    - continue where we left off
+    - stop working
+    - stop trying
+    - stop immediately
+    - never stop learning
+    - stop halfway
+    - finish work
+    - finish reading
+    - finish early
+    - finish off
+    - successfully complete
+    - complete the setup
+    - complete on time
+    - complete a course
+    - complete the final step
+    - barely manage
+    - finally manage
+    - manage well
+    - manage your time
+    - manage expectations
+    - attempt a difficult task
+    - attempt to solve
+    - attempt to escape
+    - attempt the climb
+    - achieve the desired effect
+    - achieve long-term goals
+    - achieve better results
+    - hard to achieve
+    - achieve fluency
+    - eventually succeed
+    - succeed in life
+    - succeed against the odds
+    - be likely to succeed
+    - completely fail
+    - fail badly
+    - fail to understand
+    - fail to meet
+    - greatly improve
+    - gradually improve
+    - improve efficiency
+    - improve quality
+    - improve your chances
+    - gradually develop
+    - develop skills
+    - develop a habit
+    - develop a system
+    - further develop
+    - build confidence
+    - build a habit
+    - build a system
+    - build trust
+    - build on experience
+    - create content
+    - create jobs
+    - create demand
+    - create pressure
+    - produce electricity
+    - produce enough
+    - produce consistently
+    - produce high-quality work
+    - carefully prepare
+    - well prepared
+    - prepare yourself
+    - prepare a meal
+    - well organized
+    - organize your thoughts
+    - organize files
+    - organize a meeting
+    - organize into groups
+    - completely solve
+    - solve quickly
+    - solve a case
+    - be hard to solve
+    - handle well
+    - handle carefully
+    - handle stress
+    - handle responsibility
+    - too much to handle
+    - deal with it
+    - hard to deal with
+    - deal effectively with
+    - deal the cards
+    - fix immediately
+    - fix a date
+    - fix a mistake
+    - fix things
+    - repair a relationship
+    - repair a leak
+    - repair at your own expense
+    - repair a broken hinge
+    - repair under warranty
+    - check carefully
+    - check again
+    - check your work
+    - practice every day
+    - practice on your own
+    - practice speaking
+    - practice until
+    - practice out loud
+  patterns:
+    - I started [doing].
+    - I began to [do].
+    - I continued [doing].
+    - I stopped [doing].
+    - I stopped to [do].
+    - I finished [doing].
+    - I managed to [do].
+    - I attempted to [do].
+    - I succeeded in [doing].
+    - I failed to [do].
+    - I improved [something] by [doing].
+    - I built [something] from scratch.
+    - I prepared for [something].
+    - I organized [something] by [criterion].
+    - I dealt with [something].
+    - I checked whether [clause].
+    - I practice [doing].
+  chunk_models:
+    - structure: start doing
+      meaning: 开始做某事
+      examples:
+        - started learning English seriously last year
+    - structure: start to do
+      meaning: 开始做某事
+      examples:
+        - started to rain
+    - structure: start + noun
+      meaning: 启动某事
+      examples:
+        - started a new project
+    - structure: start with + noun
+      meaning: 从……开始
+      examples:
+        - start with the basics
+    - structure: start from + point
+      meaning: 从某个点开始
+      examples:
+        - start from scratch
+    - structure: start over
+      meaning: 重新开始
+      examples:
+        - made a mistake, so I had to start over
+    - structure: start again
+      meaning: 再次开始
+      examples:
+        - start again from the beginning
+    - structure: start small
+      meaning: 从小规模开始
+      examples:
+        - start small
+    - structure: get started
+      meaning: 开始行动
+      examples:
+        - get started
+    - structure: start out
+      meaning: 起初；开始时
+      examples:
+        - started out as a small experiment
+    - structure: begin doing
+      meaning: 开始做
+      examples:
+        - began working there in May
+    - structure: begin to do
+      meaning: 开始出现某动作
+      examples:
+        - began to understand what he meant
+    - structure: begin with
+      meaning: 从……开始
+      examples:
+        - begins with a short review
+    - structure: begin by doing
+      meaning: 先通过做……开始
+      examples:
+        - begin by defining the problem
+    - structure: begin something
+      meaning: 开始某件事
+      examples:
+        - began the meeting at nine
+    - structure: begin again
+      meaning: 重新开始
+      examples:
+        - begin again
+    - structure: begin to realize
+      meaning: 开始意识到
+      examples:
+        - began to realize how difficult it was
+    - structure: begin with the basics
+      meaning: 从基础开始
+      examples:
+        - begin with the basics
+    - structure: begin to take shape
+      meaning: 开始成形
+      examples:
+        - began to take shape after our second meeting
+    - structure: begin with a question
+      meaning: 以一个问题开场
+      examples:
+        - began with a question for the audience
+    - structure: continue doing
+      meaning: 继续做
+      examples:
+        - continued working
+    - structure: continue to do
+      meaning: 继续做
+      examples:
+        - continue to rise
+    - structure: continue with + noun
+      meaning: 继续进行某事
+      examples:
+        - continue with the next topic
+    - structure: continue something
+      meaning: 继续某个过程
+      examples:
+        - continued the discussion
+    - structure: continue until
+      meaning: 一直持续到
+      examples:
+        - continued until midnight
+    - structure: continue working
+      meaning: 继续工作
+      examples:
+        - continued working despite being tired
+    - structure: continue to grow
+      meaning: 持续增长
+      examples:
+        - continues to grow
+    - structure: continue as planned
+      meaning: 按计划继续
+      examples:
+        - will continue as planned
+    - structure: continue for years
+      meaning: 持续多年
+      examples:
+        - continued for years
+    - structure: continue where we left off
+      meaning: 从上次停下的地方继续
+      examples:
+        - let’s continue where we left off yesterday
+    - structure: stop doing
+      meaning: 停止做某事
+      examples:
+        - stopped talking
+    - structure: stop to do
+      meaning: 停下来去做另一件事
+      examples:
+        - stopped to rest
+    - structure: stop someone from doing
+      meaning: 阻止某人做
+      examples:
+        - stop her from trying
+    - structure: stop + noun
+      meaning: 停止某物
+      examples:
+        - stop the machine
+    - structure: stop at + place
+      meaning: 在某处停下或停留
+      examples:
+        - stopped at a café on the way home
+    - structure: stop working
+      meaning: 停止工作／设备停止运行
+      examples:
+        - stopped working
+    - structure: stop trying
+      meaning: 停止尝试
+      examples:
+        - stop trying after one failure
+    - structure: stop immediately
+      meaning: 立即停止
+      examples:
+        - stop immediately if you feel pain
+    - structure: never stop learning
+      meaning: 永远持续学习
+      examples:
+        - never really stop learning
+    - structure: stop halfway
+      meaning: 中途停止
+      examples:
+        - stopped halfway through the task
+    - structure: finish + noun
+      meaning: 完成某事
+      examples:
+        - finished the report
+    - structure: finish doing
+      meaning: 做完某事
+      examples:
+        - finished reading the book
+    - structure: finish with
+      meaning: 以……结束
+      examples:
+        - finish with one final example
+    - structure: finish by doing
+      meaning: 最后通过做……结束
+      examples:
+        - finished by thanking everyone
+    - structure: be finished
+      meaning: 完成；结束
+      examples:
+        - are you finished
+    - structure: finish work
+      meaning: 完成工作 / 下班
+      examples:
+        - what time do you finish work
+    - structure: finish reading
+      meaning: 读完
+      examples:
+        - 'haven''t finished reading it yet'
+    - structure: finish early
+      meaning: 提前完成
+      examples:
+        - finished early today
+    - structure: finish on time
+      meaning: 按时完成
+      examples:
+        - finish on time
+    - structure: finish off
+      meaning: 完成最后部分；吃完
+      examples:
+        - finish off the last section
+    - structure: complete a task
+      meaning: 完成任务
+      examples:
+        - completed the task yesterday
+    - structure: complete a project
+      meaning: 完成项目
+      examples:
+        - completed the project on time
+    - structure: complete a form
+      meaning: 填完表格
+      examples:
+        - complete this form
+    - structure: complete the process
+      meaning: 完成流程
+      examples:
+        - verify your email to complete the process
+    - structure: be completed
+      meaning: 被完成
+      examples:
+        - was completed in June
+    - structure: successfully complete
+      meaning: 成功完成
+      examples:
+        - successfully completed the course
+    - structure: complete the setup
+      meaning: 完成设置
+      examples:
+        - follow the instructions to complete the setup
+    - structure: complete on time
+      meaning: 按时完成
+      examples:
+        - was completed on time
+    - structure: complete a course
+      meaning: 完成课程
+      examples:
+        - completed the course last month
+    - structure: complete the final step
+      meaning: 完成最后一步
+      examples:
+        - complete the final step to activate your account
+    - structure: manage to do
+      meaning: 设法成功做到
+      examples:
+        - managed to finish on time
+    - structure: manage something
+      meaning: 管理 / 应付
+      examples:
+        - manage everything yourself
+    - structure: manage a team
+      meaning: 管理团队
+      examples:
+        - manages a team of ten people
+    - structure: manage without
+      meaning: 没有……也能应付
+      examples:
+        - manage without a car
+    - structure: manage on + amount
+      meaning: 靠某笔钱应付生活
+      examples:
+        - manage on that salary
+    - structure: barely manage
+      meaning: 勉强做到
+      examples:
+        - barely managed to catch the train
+    - structure: finally manage
+      meaning: 最终做到
+      examples:
+        - finally managed to fix it
+    - structure: manage well
+      meaning: 应付得很好
+      examples:
+        - 'she''s managing very well'
+    - structure: manage your time
+      meaning: 管理时间
+      examples:
+        - manage your time better
+    - structure: manage expectations
+      meaning: 管理预期
+      examples:
+        - manage expectations carefully
+    - structure: attempt to do
+      meaning: 尝试做某事
+      examples:
+        - attempted to open the door
+    - structure: attempt something
+      meaning: 尝试某事
+      examples:
+        - attempt the climb alone
+    - structure: be attempted
+      meaning: 被尝试
+      examples:
+        - the rescue was attempted twice before the weather improved
+    - structure: first attempt to do
+      meaning: 最初尝试做某事
+      examples:
+        - first attempted to reach the village by road
+    - structure: attempt something without doing
+      meaning: 尝试做某事，同时避开另一种做法
+      examples:
+        - attempted the puzzle without looking at the clues
+    - structure: attempt a difficult task
+      meaning: 尝试一项困难任务
+      examples:
+        - attempted a difficult repair with only basic tools
+    - structure: attempt to solve
+      meaning: 尝试解决
+      examples:
+        - attempted to solve the issue manually
+    - structure: attempt to escape
+      meaning: 试图逃跑
+      examples:
+        - attempted to escape
+    - structure: attempt the climb
+      meaning: 尝试攀登
+      examples:
+        - attempted the climb early in the morning
+    - structure: never attempt something alone
+      meaning: 千万别独自尝试某事
+      examples:
+        - never attempt this jump alone
+    - structure: achieve a goal
+      meaning: 达成目标
+      examples:
+        - achieved her goal
+    - structure: achieve a result
+      meaning: 达成结果
+      examples:
+        - achieved better results this time
+    - structure: achieve success
+      meaning: 获得成功
+      examples:
+        - success takes time to achieve
+    - structure: achieve a target
+      meaning: 达成指标
+      examples:
+        - achieved its target
+    - structure: achieve balance
+      meaning: 达到平衡
+      examples:
+        - 'it''s difficult to achieve a perfect balance'
+    - structure: achieve the desired effect
+      meaning: 达到预期效果
+      examples:
+        - the lighting achieved the desired effect
+    - structure: achieve long-term goals
+      meaning: 实现长期目标
+      examples:
+        - consistency helps you achieve long-term goals
+    - structure: achieve better results
+      meaning: 获得更好结果
+      examples:
+        - a simpler approach may achieve better results
+    - structure: hard to achieve
+      meaning: 难以实现
+      examples:
+        - real fluency is hard to achieve quickly
+    - structure: achieve fluency
+      meaning: 达到流利水平
+      examples:
+        - takes time to achieve fluency in another language
+    - structure: succeed in doing
+      meaning: 成功做到
+      examples:
+        - succeeded in solving the problem
+    - structure: succeed in something
+      meaning: 在某方面成功
+      examples:
+        - succeeded in business
+    - structure: succeed as + role
+      meaning: 在某个角色或职业上取得成功
+      examples:
+        - succeeded as a writer
+    - structure: succeed at something
+      meaning: 在某方面做得成功
+      examples:
+        - succeeded at what he tried to do
+    - structure: finally succeed
+      meaning: 最终成功
+      examples:
+        - after several attempts, they finally succeeded
+    - structure: eventually succeed
+      meaning: 最终成功
+      examples:
+        - if you keep trying, you may eventually succeed
+    - structure: succeed in life
+      meaning: 人生成功
+      examples:
+        - people define succeeding in life differently
+    - structure: succeed against the odds
+      meaning: 克服困难成功
+      examples:
+        - succeeded against the odds
+    - structure: succeed someone as...
+      meaning: 继任某人的职位
+      examples:
+        - succeeded him as director
+    - structure: be likely to succeed
+      meaning: 有可能成功
+      examples:
+        - is more likely to succeed with local support
+    - structure: fail to do
+      meaning: 没能做成
+      examples:
+        - failed to notice the mistake
+    - structure: fail an exam
+      meaning: 考试不及格
+      examples:
+        - failed the exam
+    - structure: fail at + activity
+      meaning: 在某项活动中失败
+      examples:
+        - failed at running his first business
+    - structure: something fails
+      meaning: 某物失效
+      examples:
+        - the system failed unexpectedly
+    - structure: never fail to do
+      meaning: 总能……
+      examples:
+        - never fails to surprise me
+    - structure: completely fail
+      meaning: 完全失败
+      examples:
+        - completely failed
+    - structure: fail badly
+      meaning: 惨败
+      examples:
+        - the first version failed badly
+    - structure: fail to understand
+      meaning: 没能理解
+      examples:
+        - failed to understand the main point
+    - structure: fail to meet
+      meaning: 未达到标准
+      examples:
+        - the product failed to meet expectations
+    - structure: fail someone
+      meaning: 辜负某人
+      examples:
+        - felt I’d failed the people who trusted me
+    - structure: improve something
+      meaning: 改进某物
+      examples:
+        - improve the design
+    - structure: something improves
+      meaning: 某物改善
+      examples:
+        - my English has improved
+    - structure: improve at + noun / V-ing
+      meaning: 在某项活动上有进步
+      examples:
+        - she’s improved at explaining things clearly
+    - structure: improve on something
+      meaning: 在原基础上改进
+      examples:
+        - the second version improves on the first
+    - structure: continue to improve
+      meaning: 持续改善
+      examples:
+        - the system continues to improve
+    - structure: greatly improve
+      meaning: 大幅改善
+      examples:
+        - the update greatly improved performance
+    - structure: gradually improve
+      meaning: 逐渐改善
+      examples:
+        - your fluency will gradually improve
+    - structure: improve efficiency
+      meaning: 提高效率
+      examples:
+        - automation can improve efficiency
+    - structure: improve quality
+      meaning: 提升质量
+      examples:
+        - improve the quality of the output
+    - structure: improve your chances
+      meaning: 提高成功的可能性
+      examples:
+        - preparing a few examples can improve your chances
+    - structure: develop a skill
+      meaning: 发展技能
+      examples:
+        - need time to develop the skill
+    - structure: develop a product
+      meaning: 开发产品
+      examples:
+        - is developing a new product
+    - structure: develop an idea
+      meaning: 发展想法
+      examples:
+        - develop the idea further
+    - structure: develop into
+      meaning: 发展成
+      examples:
+        - developed into a full product
+    - structure: something develops
+      meaning: 某事逐渐形成
+      examples:
+        - a problem developed overnight
+    - structure: gradually develop
+      meaning: 逐步发展
+      examples:
+        - confidence develops gradually
+    - structure: develop skills
+      meaning: 培养技能
+      examples:
+        - practice helps develop speaking skills
+    - structure: develop a habit
+      meaning: 养成习惯
+      examples:
+        - 'I''ve developed a habit of reviewing every evening'
+    - structure: develop a system
+      meaning: 开发系统
+      examples:
+        - 'we''re developing a new system'
+    - structure: further develop
+      meaning: 进一步发展
+      examples:
+        - the idea needs to be further developed
+    - structure: build + noun
+      meaning: 建造、建立
+      examples:
+        - built a new system
+    - structure: build something from scratch
+      meaning: 从零建立
+      examples:
+        - built the app from scratch
+    - structure: build on something
+      meaning: 在……基础上继续发展
+      examples:
+        - the new version builds on the original idea
+    - structure: build up + noun
+      meaning: 逐渐积累
+      examples:
+        - build up confidence
+    - structure: build something into something
+      meaning: 把某功能加入整体
+      examples:
+        - built the feature into the app
+    - structure: build confidence
+      meaning: 建立信心
+      examples:
+        - regular practice builds confidence
+    - structure: build a habit
+      meaning: 建立习惯
+      examples:
+        - takes time to build a habit
+    - structure: build a system
+      meaning: 建立系统
+      examples:
+        - build a better system
+    - structure: build trust
+      meaning: 建立信任
+      examples:
+        - trust takes time to build
+    - structure: build on experience
+      meaning: 在经验基础上发展
+      examples:
+        - each project builds on what we learned before
+    - structure: create + noun
+      meaning: 创造、产生
+      examples:
+        - created a new tool
+    - structure: create an opportunity
+      meaning: 创造机会
+      examples:
+        - the change created new opportunities
+    - structure: create a problem
+      meaning: 造成问题
+      examples:
+        - the update created another problem
+    - structure: create value
+      meaning: 创造价值
+      examples:
+        - the product needs to create real value
+    - structure: create a situation
+      meaning: 形成局面
+      examples:
+        - this created a difficult situation
+    - structure: create content
+      meaning: 创作内容
+      examples:
+        - creates educational content
+    - structure: create jobs
+      meaning: 创造就业岗位
+      examples:
+        - created hundreds of jobs
+    - structure: create demand
+      meaning: 创造需求
+      examples:
+        - good products can create demand
+    - structure: create pressure
+      meaning: 造成压力
+      examples:
+        - the deadline created unnecessary pressure
+    - structure: create something from scratch
+      meaning: 从零做出某物
+      examples:
+        - created a prototype from scratch
+    - structure: produce + noun
+      meaning: 生产、制造某物
+      examples:
+        - the factory produces medical equipment
+    - structure: produce results
+      meaning: 产生结果
+      examples:
+        - the change produced better results
+    - structure: produce evidence
+      meaning: 提供证据
+      examples:
+        - were unable to produce evidence
+    - structure: produce an effect
+      meaning: 产生影响
+      examples:
+        - the treatment produced little effect
+    - structure: produce content
+      meaning: 制作内容
+      examples:
+        - produces educational videos
+    - structure: mass-produce
+      meaning: 大规模生产
+      examples:
+        - the device can be mass-produced cheaply
+    - structure: produce electricity
+      meaning: 发电
+      examples:
+        - the panels produce electricity during the day
+    - structure: produce enough
+      meaning: 产出足够数量
+      examples:
+        - 'the system can''t produce enough power'
+    - structure: produce consistently
+      meaning: 稳定产出
+      examples:
+        - the model produces good results consistently
+    - structure: produce high-quality work
+      meaning: 产出高质量的作品
+      examples:
+        - consistently produces high-quality work
+    - structure: prepare something
+      meaning: 准备某物
+      examples:
+        - prepared the documents
+    - structure: prepare for something
+      meaning: 为某事做准备
+      examples:
+        - 'we''re preparing for the launch'
+    - structure: prepare to do
+      meaning: 准备做某事
+      examples:
+        - prepare to leave
+    - structure: prepare someone for
+      meaning: 让某人为……做好准备
+      examples:
+        - prepares students for real conversations
+    - structure: be prepared to do
+      meaning: 做好准备做
+      examples:
+        - be prepared to make mistakes
+    - structure: carefully prepare
+      meaning: 仔细准备
+      examples:
+        - carefully prepared her presentation
+    - structure: prepare in advance
+      meaning: 提前准备
+      examples:
+        - prepare in advance
+    - structure: well prepared
+      meaning: 准备充分
+      examples:
+        - was well prepared for the interview
+    - structure: prepare yourself
+      meaning: 做好心理准备
+      examples:
+        - prepare yourself for a long process
+    - structure: prepare a meal
+      meaning: 准备一顿饭
+      examples:
+        - prepared a simple meal for everyone
+    - structure: organize + noun
+      meaning: 整理、组织
+      examples:
+        - organize my notes
+    - structure: organize an event
+      meaning: 组织活动
+      examples:
+        - organized the meeting
+    - structure: organize information
+      meaning: 整理信息
+      examples:
+        - the table helps organize the information
+    - structure: organize something by + criterion
+      meaning: 按某标准整理
+      examples:
+        - organize the files by date
+    - structure: organize yourself
+      meaning: 安排好自己
+      examples:
+        - organize myself better
+    - structure: well organized
+      meaning: 组织良好
+      examples:
+        - the document is well organized
+    - structure: organize your thoughts
+      meaning: 整理思路
+      examples:
+        - give me a moment to organize my thoughts
+    - structure: organize files
+      meaning: 整理文件
+      examples:
+        - spent the morning organizing files
+    - structure: organize a meeting
+      meaning: 组织会议
+      examples:
+        - organize a meeting for next week
+    - structure: organize into groups
+      meaning: 分组整理
+      examples:
+        - the examples are organized into five groups
+    - structure: solve a problem
+      meaning: 解决问题
+      examples:
+        - solve the problem
+    - structure: solve an issue
+      meaning: 解决问题
+      examples:
+        - the update solved the issue
+    - structure: solve a puzzle
+      meaning: 解谜
+      examples:
+        - solve this puzzle
+    - structure: solve an equation
+      meaning: 解方程
+      examples:
+        - students learn to solve equations
+    - structure: solve a mystery
+      meaning: 解开谜团
+      examples:
+        - the detective solved the mystery
+    - structure: completely solve
+      meaning: 彻底解决
+      examples:
+        - 'the update didn''t completely solve the problem'
+    - structure: solve quickly
+      meaning: 快速解决
+      examples:
+        - solve this quickly
+    - structure: solve a case
+      meaning: 侦破案件
+      examples:
+        - the detective solved the case after finding
+    - structure: solve a problem by doing
+      meaning: 通过某个办法解决问题
+      examples:
+        - solved the problem by changing how the
+    - structure: be hard to solve
+      meaning: 难以解决
+      examples:
+        - the problem was hard to solve with the
+    - structure: handle a problem
+      meaning: 处理问题
+      examples:
+        - handle this problem
+    - structure: handle a situation
+      meaning: 应对局面
+      examples:
+        - handled the situation well
+    - structure: handle pressure
+      meaning: 应对压力
+      examples:
+        - handles pressure well
+    - structure: handle a task
+      meaning: 负责处理任务
+      examples:
+        - 'I''ll handle this task'
+    - structure: handle something yourself
+      meaning: 自己处理
+      examples:
+        - handle it yourself
+    - structure: handle well
+      meaning: 处理得好
+      examples:
+        - handled that very well
+    - structure: handle carefully
+      meaning: 小心处理
+      examples:
+        - handle the equipment carefully
+    - structure: handle stress
+      meaning: 应对压力
+      examples:
+        - everyone handles stress differently
+    - structure: handle responsibility
+      meaning: 承担责任
+      examples:
+        - 'she''s ready to handle more responsibility'
+    - structure: too much to handle
+      meaning: 难以应付
+      examples:
+        - the workload became too much to handle
+    - structure: deal with a problem
+      meaning: 处理问题
+      examples:
+        - deal with this problem
+    - structure: deal with someone
+      meaning: 和某人打交道
+      examples:
+        - deal with customers every day
+    - structure: deal with pressure
+      meaning: 应对压力
+      examples:
+        - knows how to deal with pressure
+    - structure: deal with a situation
+      meaning: 处理情况
+      examples:
+        - 'we''ll deal with it when it happens'
+    - structure: deal in something
+      meaning: 经营某类商品
+      examples:
+        - deal in second-hand books
+    - structure: deal with it
+      meaning: 处理它；接受现实
+      examples:
+        - 'we''ll deal with it later'
+    - structure: hard to deal with
+      meaning: 难处理
+      examples:
+        - the problem is difficult to deal with
+    - structure: deal effectively with
+      meaning: 有效处理
+      examples:
+        - deal effectively with complaints
+    - structure: deal directly with someone
+      meaning: 直接与某人打交道
+      examples:
+        - I’ll deal directly with the client
+    - structure: deal the cards
+      meaning: 发牌
+      examples:
+        - shuffled the cards and dealt them
+    - structure: fix a problem
+      meaning: 解决问题
+      examples:
+        - fix the problem
+    - structure: fix a bug
+      meaning: 修复 bug
+      examples:
+        - the update fixed the bug
+    - structure: fix something
+      meaning: 修理某物
+      examples:
+        - fix my computer
+    - structure: fix an error
+      meaning: 修正错误
+      examples:
+        - fixed the error in the code
+    - structure: get something fixed
+      meaning: 找人修好
+      examples:
+        - get my phone fixed
+    - structure: fix something to something
+      meaning: 把某物固定到另一物上
+      examples:
+        - fixed the shelf to the wall
+    - structure: fix immediately
+      meaning: 立即修复
+      examples:
+        - fix this immediately
+    - structure: fix a date
+      meaning: 定下日期
+      examples:
+        - have you fixed a date for the meeting
+    - structure: fix a mistake
+      meaning: 修正错误
+      examples:
+        - fix a few mistakes
+    - structure: fix things
+      meaning: 把事情解决好
+      examples:
+        - 'we''ll find a way to fix things'
+    - structure: repair a car
+      meaning: 修车
+      examples:
+        - the mechanic repaired the car
+    - structure: repair equipment
+      meaning: 修理设备
+      examples:
+        - the equipment needs to be repaired
+    - structure: repair damage
+      meaning: 修复损坏
+      examples:
+        - took months to repair the damage
+    - structure: be repaired
+      meaning: 被修复
+      examples:
+        - the road is being repaired
+    - structure: repair something yourself
+      meaning: 自己修
+      examples:
+        - repair it yourself
+    - structure: repair a relationship
+      meaning: 修复关系
+      examples:
+        - worked hard to repair their relationship
+    - structure: repair a leak
+      meaning: 修补漏点
+      examples:
+        - took an hour to repair the leak
+    - structure: repair at your own expense
+      meaning: 自费维修
+      examples:
+        - the owner agreed to repair the fence at
+    - structure: repair a broken hinge
+      meaning: 修好坏掉的铰链
+      examples:
+        - repair the broken hinge on this cupboard
+    - structure: repair under warranty
+      meaning: 保修期内维修
+      examples:
+        - the shop repaired the laptop under warranty
+    - structure: check + noun
+      meaning: 检查某物
+      examples:
+        - check your answer
+    - structure: check that...
+      meaning: 确认……
+      examples:
+        - check that the door is locked
+    - structure: check if/whether
+      meaning: 检查是否
+      examples:
+        - 'I''ll check if he''s available'
+    - structure: check for something
+      meaning: 检查有没有
+      examples:
+        - check for errors before saving
+    - structure: check with someone
+      meaning: 和某人确认
+      examples:
+        - let me check with my manager
+    - structure: double-check
+      meaning: 再确认一次
+      examples:
+        - let me double-check the date
+    - structure: check carefully
+      meaning: 仔细检查
+      examples:
+        - check the document carefully
+    - structure: check again
+      meaning: 再检查
+      examples:
+        - checked again, but everything looked fine
+    - structure: check your work
+      meaning: 检查自己的工作
+      examples:
+        - always check your work before submitting it
+    - structure: check in at + place
+      meaning: 在某处登记
+      examples:
+        - checked in at the hotel at three
+    - structure: practice + noun
+      meaning: 练习某项技能
+      examples:
+        - practice English every day
+    - structure: practice doing
+      meaning: 练习做某事
+      examples:
+        - practice explaining the idea in your own words
+    - structure: practice with someone
+      meaning: 和某人一起练习
+      examples:
+        - practice speaking with a friend
+    - structure: practice regularly
+      meaning: 定期练习
+      examples:
+        - practice regularly
+    - structure: practice for something
+      meaning: 为某事练习
+      examples:
+        - the band is practicing for a concert
+    - structure: practice every day
+      meaning: 每天练习
+      examples:
+        - practice every day, even if it’s only
+    - structure: practice on your own
+      meaning: 独自练习
+      examples:
+        - can practice on your own before the lesson
+    - structure: practice speaking
+      meaning: 练习口语
+      examples:
+        - practice speaking more
+    - structure: practice until
+      meaning: 一直练到……
+      examples:
+        - practice until the sentence feels natural
+    - structure: practice out loud
+      meaning: 出声练习
+      examples:
+        - try practicing the dialogue out loud
+  exercises:
+    enabled: true
+    pipeline: []

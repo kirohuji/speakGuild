@@ -1,0 +1,386 @@
+learning:
+  exercises:
+    pipeline:
+      - key: describe-the-man
+        kind: chunk
+        type: chunk_substitution
+        title: 说描述那个男人
+        chunk: describe the man
+        chunkMeaning: 描述那名男子
+        direction: zh_to_en
+        items:
+          - zh: 你能描述一下那个男人吗？
+            answer: Can you describe the man?
+            hint: Can you
+          - zh: 证人试图描述嫌疑犯。
+            answer: The witness tried to describe the man.
+            hint: The witness tried
+          - zh: 她没法准确描述那个人长什么样。
+            answer: She couldn't describe the man clearly.
+            hint: couldn't；clearly
+      - key: describe-what-happened
+        kind: chunk
+        type: chunk_substitution
+        title: 说描述发生了什么
+        chunk: describe what happened
+        chunkMeaning: 描述发生了什么
+        direction: zh_to_en
+        items:
+          - zh: 请描述一下发生了什么。
+            answer: Please describe what happened.
+            hint: Please
+          - zh: 他按时间顺序描述了整件事。
+            answer: He described what happened in order.
+            hint: in order
+          - zh: 孩子们争相描述刚才的游戏。
+            answer: The kids competed to describe what happened in the game.
+            hint: competed to；in the game
+      - key: describe-how-the-accident-happened
+        kind: chunk
+        type: chunk_substitution
+        title: 说描述事故如何发生
+        chunk: describe how the accident happened
+        chunkMeaning: 描述事故经过
+        direction: zh_to_en
+        items:
+          - zh: 司机描述了事故是怎么发生的。
+            answer: The driver described how the accident happened.
+            hint: The driver
+          - zh: 报告详细写了事故如何发生。
+            answer: The report describes how the accident happened in detail.
+            hint: in detail
+          - zh: 警察请她描述事故经过。
+            answer: The police asked her to describe how the accident happened.
+            hint: asked her to
+      - key: describe-the-experience-as-frightening
+        kind: chunk
+        type: chunk_substitution
+        title: 说把经历形容为可怕
+        chunk: describe the experience as frightening
+        chunkMeaning: 把这经历说成可怕
+        direction: zh_to_en
+        items:
+          - zh: 她把那次经历形容为非常可怕。
+            answer: She described the experience as frightening.
+            hint: She described
+          - zh: 许多人都把这趟旅行形容为惊险。
+            answer: Many people described the trip as frightening.
+            hint: the trip
+          - zh: 他在日记里把那晚形容为令人害怕。
+            answer: In his diary he described that night as frightening.
+            hint: In his diary；that night
+      - key: be-described-as-peaceful
+        kind: chunk
+        type: chunk_substitution
+        title: 说被形容为宁静
+        chunk: be described as peaceful
+        chunkMeaning: 被描述为宁静
+        direction: zh_to_en
+        items:
+          - zh: 这个小镇常被形容为宁静祥和。
+            answer: This town is often described as peaceful.
+            hint: is often
+          - zh: 那片海滩被形容为特别安静。
+            answer: That beach is described as peaceful.
+            hint: That beach
+          - zh: 村子在游记里被写成宁静之地。
+            answer: The village is described as peaceful in travel essays.
+            hint: in travel essays
+      - key: accurately-describe
+        kind: chunk
+        type: chunk_substitution
+        title: 说准确描述
+        chunk: accurately describe
+        chunkMeaning: 准确描绘
+        direction: zh_to_en
+        items:
+          - zh: 很难准确描述那种颜色。
+            answer: It's hard to accurately describe that color.
+            hint: It's hard to；that color
+          - zh: 她准确描述了嫌疑人的穿着。
+            answer: She accurately described what the suspect was wearing.
+            hint: what the suspect was wearing
+          - zh: 请尽量准确描述现场情况。
+            answer: Please try to accurately describe the scene.
+            hint: try to；the scene
+      - key: briefly-describe
+        kind: chunk
+        type: chunk_substitution
+        title: 说简要描述
+        chunk: briefly describe
+        chunkMeaning: 简要说明
+        direction: zh_to_en
+        items:
+          - zh: 我先简单介绍一下项目。
+            answer: Let me briefly describe the project.
+            hint: Let me
+          - zh: 她简要描述了自己的背景。
+            answer: She briefly described her background.
+            hint: her background
+          - zh: 幻灯片上请用一两句话概括。
+            answer: Briefly describe it in one or two sentences on the slide.
+            hint: one or two sentences；on the slide
+      - key: describe-in-detail
+        kind: chunk
+        type: chunk_substitution
+        title: 说详细描述
+        chunk: describe in detail
+        chunkMeaning: 细说
+        direction: zh_to_en
+        items:
+          - zh: 证人详细描述了经过。
+            answer: The witness described the incident in detail.
+            hint: the incident
+          - zh: 书里详细描写了那个城市。
+            answer: The book describes the city in detail.
+            hint: The book
+          - zh: 请详细描述你看到的每一步。
+            answer: Please describe in detail every step you saw.
+            hint: every step you saw
+      - key: best-described-as
+        kind: chunk
+        type: chunk_substitution
+        title: 说最恰当的形容
+        chunk: best described as
+        chunkMeaning: 最好形容为
+        direction: zh_to_en
+        items:
+          - zh: 这部电影最好说成是一部成长片。
+            answer: This film is best described as a coming-of-age story.
+            hint: a coming-of-age story
+          - zh: 他的风格最好形容为简约。
+            answer: His style is best described as minimalist.
+            hint: minimalist
+          - zh: 那段时期最好说成充满变革。
+            answer: That period is best described as full of change.
+            hint: full of change
+      - key: difficult-to-describe
+        kind: chunk
+        type: chunk_substitution
+        title: 说难以描述
+        chunk: difficult to describe
+        chunkMeaning: 很难形容
+        direction: zh_to_en
+        items:
+          - zh: 那种味道很难形容。
+            answer: That taste is difficult to describe.
+            hint: That taste is
+          - zh: 喜悦有时难以用语言表达。
+            answer: Joy is sometimes difficult to describe in words.
+            hint: in words
+          - zh: 全景的美很难描述清楚。
+            answer: The beauty of the view is difficult to describe.
+            hint: the beauty of the view
+      - key: describe-listen
+        kind: chunk
+        type: chunk_substitution
+        title: 听懂对方在描述
+        chunk: describe
+        chunkMeaning: 描述；形容
+        direction: en_to_zh
+        items:
+          - en: She described her hometown as quiet and friendly.
+            answer: 她把家乡形容为安静又友好。
+            hint: quiet and friendly
+          - en: How would you describe your first week here?
+            answer: 你会怎么形容在这里的第一周？
+            hint: your first week here
+          - en: He couldn't describe the person very well.
+            answer: 他没能把那个人描述得很清楚。
+            hint: couldn't；very well
+      - key: describe-as-listen
+        kind: chunk
+        type: chunk_substitution
+        title: 听懂对方说形容成什么
+        chunk: describe as
+        chunkMeaning: 形容为
+        direction: en_to_zh
+        items:
+          - en: The meal was described as the best they'd ever had.
+            answer: 这顿饭被说成是他们吃过最好的一顿。
+            hint: the best they'd ever had
+          - en: Critics describe the novel as groundbreaking.
+            answer: 评论家把这小说称为开创性的。
+            hint: groundbreaking
+          - en: He described the meeting as a waste of time.
+            answer: 他把那次会议说成是浪费时间。
+            hint: a waste of time
+      - key: describe-state
+        type: vocab_sentence_building
+        title: 说描述和形容
+        vocabWord: describe
+        vocabMeaning: 描述；形容
+        direction: zh_to_en
+        patterns:
+          - chunk: describe what happened
+            items:
+              - zh: 新闻试图还原事情经过。
+                answer: The news tries to describe what happened.
+                hint: The news tries
+              - zh: 请按你记得的描述当时情形。
+                answer: Please describe what happened as you remember it.
+                hint: as you remember it
+          - chunk: describe in detail
+            items:
+              - zh: 医生会详细说明症状。
+                answer: The doctor will describe the symptoms in detail.
+                hint: the symptoms
+              - zh: 她愿意详细描述那次旅行。
+                answer: She's willing to describe the trip in detail.
+                hint: the trip
+          - chunk: describe as
+            items:
+              - zh: 同事把新老板形容为很开明。
+                answer: Colleagues describe the new boss as open-minded.
+                hint: open-minded
+              - zh: 他把失败形容为一次学习机会。
+                answer: He describes failure as a chance to learn.
+                hint: a chance to learn
+      - key: describe-person-other
+        type: pattern_drill
+        title: 说描述别的人
+        pattern: describe [someone]
+        patternMeaning: 描述某人
+        direction: zh_to_en
+        items:
+          - zh: 警察请目击者描述嫌疑人。
+            answer: Police asked the witness to describe the suspect.
+            hint: the witness；the suspect
+          - zh: 她能生动地描述那位老师。
+            answer: She can describe that teacher vividly.
+            hint: vividly
+          - zh: 你怎么向他父母描述他的表现？
+            answer: How did you describe his performance to his parents?
+            hint: his performance；his parents
+      - key: describe-what-other
+        type: pattern_drill
+        title: 说描述别的事
+        pattern: describe what [clause]
+        patternMeaning: 描述……情况
+        direction: zh_to_en
+        items:
+          - zh: 她描述了当时大家怎么反应。
+            answer: She described what everyone did at that moment.
+            hint: at that moment
+          - zh: 报告描述市场发生了什么变化。
+            answer: The report describes what changed in the market.
+            hint: changed in the market
+          - zh: 回忆时，他很难描述自己看到了什么。
+            answer: In hindsight, he found it hard to describe what he saw.
+            hint: In hindsight；what he saw
+      - key: describe-how-other
+        type: pattern_drill
+        title: 说描述别的方式
+        pattern: describe how [clause]
+        patternMeaning: 描述如何
+        direction: zh_to_en
+        items:
+          - zh: 他描述团队如何完成项目。
+            answer: He described how the team finished the project.
+            hint: finished the project
+          - zh: 文章描述这种鸟如何筑巢。
+            answer: The article describes how these birds build nests.
+            hint: build nests
+          - zh: 她描述自己如何度过那一夜。
+            answer: She described how she got through that night.
+            hint: got through that night
+      - key: describe-as-other
+        type: pattern_drill
+        title: 说形容成别的样子
+        pattern: describe [something] as [adjective]
+        patternMeaning: 把……说成
+        direction: zh_to_en
+        items:
+          - zh: 游客把湖景形容为梦幻。
+            answer: Tourists describe the lake view as dreamlike.
+            hint: the lake view；dreamlike
+          - zh: 他把这段友谊形容为珍贵。
+            answer: He describes this friendship as precious.
+            hint: precious
+          - zh: 媒体把那场比赛形容为历史性的。
+            answer: The media describe that game as historic.
+            hint: historic
+      - key: briefly-describe-other
+        type: pattern_drill
+        title: 说简要介绍别的内容
+        pattern: briefly describe
+        patternMeaning: 简要描述
+        direction: zh_to_en
+        items:
+          - zh: 开场时先简要介绍议程。
+            answer: Briefly describe the agenda at the opening.
+            hint: the agenda；at the opening
+          - zh: 他简要描述了三年的工作经历。
+            answer: He briefly described three years of work experience.
+            hint: three years of work experience
+          - zh: 简历里用几句话概括职责即可。
+            answer: Briefly describe your duties in a few lines on the résumé.
+            hint: your duties；a few lines
+      - key: difficult-describe-other
+        type: pattern_drill
+        title: 说别的感觉难形容
+        pattern: difficult to describe
+        patternMeaning: 难以描述
+        direction: zh_to_en
+        items:
+          - zh: 家乡的气味让人很难说清。
+            answer: The smell of home is difficult to describe.
+            hint: The smell of home
+          - zh: 那种紧张情绪很难用语言形容。
+            answer: That nervous feeling is difficult to describe in words.
+            hint: in words
+          - zh: 寂静有时比噪音更难描述。
+            answer: Silence is sometimes more difficult to describe than noise.
+            hint: than noise
+      - key: describe-happened-build
+        type: sentence_decomposition
+        title: 把描述经过说完整
+        sourceKind: chunk
+        sourceText: describe what happened
+        fullSentence: Please describe what happened from the moment you entered the building until you called for help.
+        fullSentenceZh: 请从你进楼到呼救为止，描述一下发生了什么。
+        levels:
+          - level: 1
+            label: 核心句
+            en: Please describe what happened.
+            zh: 请描述一下发生了什么。
+            highlight: ''
+            hint: 先请对方描述发生了什么
+          - level: 2
+            label: 加时间范围
+            en: Please describe what happened from the moment you entered the building.
+            zh: 请从你进楼起描述发生了什么。
+            highlight: from the moment you entered the building
+            hint: 补上从进楼那一刻起
+          - level: 3
+            label: 完整句
+            en: Please describe what happened from the moment you entered the building until you called for help.
+            zh: 请从你进楼到呼救为止，描述一下发生了什么。
+            highlight: until you called for help
+            hint: 补上直到呼救为止
+      - key: describe-as-build
+        type: sentence_decomposition
+        title: 把形容成什么说完整
+        sourceKind: chunk
+        sourceText: best described as
+        fullSentence: Her latest book is best described as a mix of memoir and travel writing.
+        fullSentenceZh: 她最新的一本书，最好说成回忆录与游记的混合。
+        levels:
+          - level: 1
+            label: 核心句
+            en: Her latest book is best described as a memoir.
+            zh: 她最新的书最好说成一本回忆录。
+            highlight: ''
+            hint: 先说最好说成回忆录
+          - level: 2
+            label: 加一点类型
+            en: Her latest book is best described as a mix of genres.
+            zh: 她最新的书最好说成多种体裁的混合。
+            highlight: a mix of genres
+            hint: 补上是体裁混合
+          - level: 3
+            label: 完整句
+            en: Her latest book is best described as a mix of memoir and travel writing.
+            zh: 她最新的一本书，最好说成回忆录与游记的混合。
+            highlight: memoir and travel writing
+            hint: 具体成回忆录和游记

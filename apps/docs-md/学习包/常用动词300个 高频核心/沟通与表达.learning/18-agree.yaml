@@ -1,0 +1,369 @@
+learning:
+  exercises:
+    pipeline:
+      - key: agree-with-you
+        kind: chunk
+        type: chunk_substitution
+        title: 说同意你的看法
+        chunk: agree with you
+        chunkMeaning: 同意你
+        direction: zh_to_en
+        items:
+          - zh: 大体上我同意你的判断。
+            answer: Overall, I agree with you on that.
+            hint: Overall；on that
+          - zh: 这次我完全同意你的做法。
+            answer: This time I completely agree with you.
+            hint: completely；This time
+          - zh: 听完细节后，专家们都同意你的结论。
+            answer: After hearing the details, the experts all agree with you.
+            hint: After hearing the details；the experts
+      - key: agree-with-that-idea
+        kind: chunk
+        type: chunk_substitution
+        title: 说赞成那个想法
+        chunk: agree with that idea
+        chunkMeaning: 赞同那个主意
+        direction: zh_to_en
+        items:
+          - zh: 董事会里没几个人赞成那个想法。
+            answer: Few people on the board agree with that idea.
+            hint: Few people on the board
+          - zh: 起初她反对，后来却赞成那个想法了。
+            answer: She opposed it at first, then came to agree with that idea.
+            hint: at first；came to
+          - zh: 如果你也赞成那个想法，我们就推进吧。
+            answer: If you agree with that idea too, let's move forward.
+            hint: If；let's move forward
+      - key: agree-on-a-date
+        kind: chunk
+        type: chunk_substitution
+        title: 说定好日期
+        chunk: agree on a date
+        chunkMeaning: 商定日期
+        direction: zh_to_en
+        items:
+          - zh: 我们还在商量婚礼日期，还没定下来。
+            answer: We're still talking and haven't agreed on a date for the wedding yet.
+            hint: for the wedding yet
+          - zh: 双方终于就听证会日期达成一致。
+            answer: Both sides finally agreed on a date for the hearing.
+            hint: for the hearing
+          - zh: 项目经理建议周五前必须定下发布日期。
+            answer: The project manager says we must agree on a date by Friday.
+            hint: by Friday；release
+      - key: agree-to-the-terms
+        kind: chunk
+        type: chunk_substitution
+        title: 说接受条款
+        chunk: agree to the terms
+        chunkMeaning: 同意条款
+        direction: zh_to_en
+        items:
+          - zh: 租户仔细阅读后同意了租赁条款。
+            answer: The tenant read carefully and agreed to the terms of the lease.
+            hint: of the lease
+          - zh: 没有律师在场，我不会贸然同意条款。
+            answer: Without a lawyer, I won't rashly agree to the terms.
+            hint: Without a lawyer；rashly
+          - zh: 工会代表拒绝在未修改前同意条款。
+            answer: The union rep refused to agree to the terms before changes were made.
+            hint: before changes were made
+      - key: agree-to-help
+        kind: chunk
+        type: chunk_substitution
+        title: 说答应帮忙
+        chunk: agree to help
+        chunkMeaning: 同意帮忙
+        direction: zh_to_en
+        items:
+          - zh: 他犹豫了一会儿，还是答应帮忙搬家。
+            answer: He hesitated for a moment, then agreed to help with the move.
+            hint: hesitated for a moment；with the move
+          - zh: 好几名志愿者答应帮忙留守通宵。
+            answer: Several volunteers agreed to help stay overnight.
+            hint: stay overnight
+          - zh: 老板没立刻答应帮忙，说要先看看档期。
+            answer: The boss didn't agree to help right away and said he'd check his schedule.
+            hint: right away；check his schedule
+      - key: completely-agree
+        kind: chunk
+        type: chunk_substitution
+        title: 说完全同意
+        chunk: completely agree
+        chunkMeaning: 完全赞同
+        direction: zh_to_en
+        items:
+          - zh: 我丝毫不怀疑，完全同意你的担忧。
+            answer: I don't doubt it—I completely agree with your concerns.
+            hint: your concerns
+          - zh: 委员会成员几乎完全同意这份评估。
+            answer: Committee members almost completely agree with this assessment.
+            hint: this assessment
+          - zh: 听完提案，客户表示完全同意推进试点。
+            answer: After the pitch, the client said they completely agree to run the pilot.
+            hint: run the pilot
+      - key: partly-agree
+        kind: chunk
+        type: chunk_substitution
+        title: 说部分同意
+        chunk: partly agree
+        chunkMeaning: 部分同意
+        direction: zh_to_en
+        items:
+          - zh: 我部分同意你的分析，但数据还得再核。
+            answer: I partly agree with your analysis, but the data still needs checking.
+            hint: but the data still needs checking
+          - zh: 委员们部分同意预算削减，却反对砍教育开支。
+            answer: Members partly agree on budget cuts but oppose slashing education spending.
+            hint: oppose slashing education spending
+          - zh: 他只说部分同意和解方案里的赔偿数额。
+            answer: He said he only partly agrees with the compensation figure in the settlement.
+            hint: compensation figure；settlement
+      - key: agree-to-disagree
+        kind: chunk
+        type: chunk_substitution
+        title: 说求同存异
+        chunk: agree to disagree
+        chunkMeaning: 保留分歧；求同存异
+        direction: zh_to_en
+        items:
+          - zh: 争论无果后，他们决定求同存异。
+            answer: After getting nowhere in the argument, they agreed to disagree.
+            hint: After getting nowhere
+          - zh: 朋友之间也可以求同存异，不必争辩到底。
+            answer: Friends can agree to disagree without arguing to the end.
+            hint: without arguing to the end
+          - zh: 会议上双方最后同意在利率问题上各持己见。
+            answer: At the meeting, both sides finally agreed to disagree on interest rates.
+            hint: on interest rates
+      - key: generally-agree
+        kind: chunk
+        type: chunk_substitution
+        title: 说大体赞同
+        chunk: generally agree
+        chunkMeaning: 总体上同意
+        direction: zh_to_en
+        items:
+          - zh: 我大体同意报告的方向，但细节要改。
+            answer: I generally agree with the direction of the report, but details need work.
+            hint: direction of the report；details need work
+          - zh: 议员们大体同意救济方案，仍有分歧点。
+            answer: Lawmakers generally agree on the relief plan, though sticking points remain.
+            hint: sticking points remain
+          - zh: 学生们大体同意延长图书馆开放时间。
+            answer: Students generally agree on extending library hours.
+            hint: extending library hours
+      - key: mutually-agree
+        kind: chunk
+        type: chunk_substitution
+        title: 说双方一致同意
+        chunk: mutually agree
+        chunkMeaning: 双方一致同意
+        direction: zh_to_en
+        items:
+          - zh: 买卖双方一致同意延迟交割。
+            answer: Buyer and seller mutually agreed to delay closing.
+            hint: delay closing
+          - zh: 劳资双方一致同意重启谈判。
+            answer: Labor and management mutually agreed to restart talks.
+            hint: restart talks
+          - zh: 离婚协议是双方一致同意后签署的。
+            answer: The divorce settlement was signed after both sides mutually agreed.
+            hint: after both sides
+      - key: agree-outcome-listen
+        kind: chunk
+        type: chunk_substitution
+        title: 听懂对方是否达成一致
+        chunk: agree
+        chunkMeaning: 同意；一致
+        direction: en_to_zh
+        items:
+          - en: Do you agree with the new policy on remote work?
+            answer: 你同意新的远程办公政策吗？
+            hint: new policy on remote work
+          - en: We couldn't agree on a date for the interview.
+            answer: 我们没能就面试日期达成一致。
+            hint: for the interview
+          - en: They agreed to disagree and moved on to the next topic.
+            answer: 他们决定求同存异，接着讨论下一议题。
+            hint: moved on to the next topic
+      - key: agree-state
+        type: vocab_sentence_building
+        title: 说赞同、接受和达成一致
+        vocabWord: agree
+        vocabMeaning: 同意；意见一致
+        direction: zh_to_en
+        patterns:
+          - chunk: agree with
+            items:
+              - zh: 我不完全赞同这个配色方案。
+                answer: I don't entirely agree with this color scheme.
+                hint: this color scheme
+              - zh: 很多同事赞同她对风险的提醒。
+                answer: Many colleagues agree with her warning about the risks.
+                hint: warning about the risks
+          - chunk: agree on
+            items:
+              - zh: 我们需要就优先级达成一致。
+                answer: We need to agree on priorities.
+                hint: priorities
+              - zh: 团队还没就负责人人选谈拢。
+                answer: The team hasn't agreed on who will lead yet.
+                hint: who will lead
+          - chunk: agree to
+            items:
+              - zh: 房东同意把租期延长一年。
+                answer: The landlord agreed to extend the lease by a year.
+                hint: extend the lease by a year
+              - zh: 她不肯同意在周末加班。
+                answer: She wouldn't agree to working overtime on weekends.
+                hint: working overtime on weekends
+      - key: agree-with-other
+        type: pattern_drill
+        title: 赞同别人或别的主张
+        pattern: agree with [someone/something]
+        patternMeaning: 同意……
+        direction: zh_to_en
+        items:
+          - zh: 我赞同导师对论文结构的建议。
+            answer: I agree with my advisor's suggestions on the thesis structure.
+            hint: thesis structure
+          - zh: 投资人并不赞同首席执行官的乐观预测。
+            answer: Investors don't agree with the CEO's rosy forecast.
+            hint: rosy forecast
+          - zh: 家长普遍赞同学校加强心理健康教育。
+            answer: Parents generally agree with the school's push for mental health education.
+            hint: mental health education
+      - key: agree-on-other
+        type: pattern_drill
+        title: 就别的事达成一致
+        pattern: agree on [noun]
+        patternMeaning: 就……达成一致
+        direction: zh_to_en
+        items:
+          - zh: 两国终于就停火条件达成协议。
+            answer: The two countries finally agreed on ceasefire terms.
+            hint: ceasefire terms
+          - zh: 室友们还就保洁分工没谈拢。
+            answer: Roommates still haven't agreed on cleaning duties.
+            hint: cleaning duties
+          - zh: 陪审团很快就对罪名认定取得一致。
+            answer: The jury quickly agreed on the verdict.
+            hint: the verdict
+      - key: agree-to-other
+        type: pattern_drill
+        title: 答应做别的事
+        pattern: agree to [noun/doing]
+        patternMeaning: 同意……
+        direction: zh_to_en
+        items:
+          - zh: 她同意在证人保护计划下作证。
+            answer: She agreed to testify under witness protection.
+            hint: testify under witness protection
+          - zh: 小国不愿同意单方面裁军。
+            answer: The small state wouldn't agree to unilateral disarmament.
+            hint: unilateral disarmament
+          - zh: 俱乐部同意把票价上涨幅度控制在百分之五以内。
+            answer: The club agreed to cap ticket price hikes at five percent.
+            hint: cap ticket price hikes
+      - key: agree-clause-other
+        type: pattern_drill
+        title: 用从句表达共识
+        pattern: agree that [clause]
+        patternMeaning: 同意……
+        direction: zh_to_en
+        items:
+          - zh: 与会者一致同意预算必须削减。
+            answer: Attendees agreed that the budget had to be cut.
+            hint: the budget had to be cut
+          - zh: 多数评委同意她表现得最好。
+            answer: Most judges agreed that she performed best.
+            hint: performed best
+          - zh: 我们同意现状维持下去对谁都没好处。
+            answer: We agreed that keeping things as they are helps no one.
+            hint: helps no one
+      - key: agree-disagree-other
+        type: pattern_drill
+        title: 在分歧里求同存异
+        pattern: agree to disagree (on)
+        patternMeaning: 在……上求同存异
+        direction: zh_to_en
+        items:
+          - zh: 两党在移民问题上决定各退一步。
+            answer: The two parties agreed to disagree on immigration.
+            hint: on immigration
+          - zh: 兄妹俩对遗产分配各执己见后选择不再争辩。
+            answer: After clashing over the inheritance, the siblings agreed to disagree.
+            hint: clashing over the inheritance
+          - zh: 教练和队长在战术上求同存异，但目标一致。
+            answer: The coach and captain agreed to disagree on tactics but shared the same goal.
+            hint: on tactics；shared the same goal
+      - key: mutually-agree-other
+        type: pattern_drill
+        title: 双方一致同意别的事
+        pattern: mutually agree (to/on)
+        patternMeaning: 双方一致……
+        direction: zh_to_en
+        items:
+          - zh: 邻居一致同意共用篱笆维修费用。
+            answer: Neighbors mutually agreed to share fence repair costs.
+            hint: share fence repair costs
+          - zh: 合伙人一致同意暂时冻结分红。
+            answer: Partners mutually agreed to freeze dividends for now.
+            hint: freeze dividends for now
+          - zh: 两国一致同意建立热线防止误判。
+            answer: Both countries mutually agreed to set up a hotline to prevent miscalculation.
+            hint: hotline；prevent miscalculation
+      - key: agree-with-you-build
+        type: sentence_decomposition
+        title: 把同意你说完整
+        sourceKind: chunk
+        sourceText: agree with you
+        fullSentence: After reading your report, I completely agree with you and will back the plan.
+        fullSentenceZh: 看完你的报告后，我完全同意你的看法，并会支持这项计划。
+        levels:
+          - level: 1
+            label: 核心句
+            en: I agree with you.
+            zh: 我同意你的看法。
+            highlight: ''
+            hint: 先说我同意你
+          - level: 2
+            label: 加强度
+            en: I completely agree with you.
+            zh: 我完全同意你的看法。
+            highlight: completely
+            hint: 加上完全
+          - level: 3
+            label: 完整句
+            en: After reading your report, I completely agree with you and will back the plan.
+            zh: 看完你的报告后，我完全同意你的看法，并会支持这项计划。
+            highlight: will back the plan
+            hint: 加背景并补上会支持计划
+      - key: agree-on-date-build
+        type: sentence_decomposition
+        title: 把商定日期说完整
+        sourceKind: chunk
+        sourceText: agree on a date
+        fullSentence: After three calls, we finally agreed on a date and sent calendar invites to everyone.
+        fullSentenceZh: 打了三通电话后，我们总算定下了日期，并给所有人发了日历邀请。
+        levels:
+          - level: 1
+            label: 核心句
+            en: We agreed on a date.
+            zh: 我们定下了日期。
+            highlight: ''
+            hint: 先说定下日期
+          - level: 2
+            label: 加过程
+            en: After three calls, we finally agreed on a date.
+            zh: 打了三通电话后，我们总算定下了日期。
+            highlight: After three calls；finally
+            hint: 加上打了三通电话后
+          - level: 3
+            label: 完整句
+            en: After three calls, we finally agreed on a date and sent calendar invites to everyone.
+            zh: 打了三通电话后，我们总算定下了日期，并给所有人发了日历邀请。
+            highlight: sent calendar invites
+            hint: 补上给所有人发日历邀请

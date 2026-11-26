@@ -1,0 +1,386 @@
+learning:
+  exercises:
+    pipeline:
+      - key: fix-the-problem
+        kind: chunk
+        type: chunk_substitution
+        title: 说把问题解决掉
+        chunk: fix the problem
+        chunkMeaning: 解决问题（偏日常、偏快）
+        direction: zh_to_en
+        items:
+          - zh: 我们得把问题解决掉。
+            answer: We need to fix the problem.
+            hint: We need to
+          - zh: 重启后问题就消失了，但根因还得修。
+            answer: The issue cleared after a restart, but we still need to fix the problem.
+            hint: after a restart
+          - zh: 别绕圈了，先修眼前这个 bug。
+            answer: Stop circling—fix the problem first.
+            hint: Stop circling
+      - key: fix-the-bug
+        kind: chunk
+        type: chunk_substitution
+        title: 说修掉程序故障
+        chunk: fixed the bug
+        chunkMeaning: 修好了这个 bug
+        direction: zh_to_en
+        items:
+          - zh: 补丁修好了这个 bug。
+            answer: The patch fixed the bug.
+            hint: The patch
+          - zh: 我今早把它修好了，但还没弄清原因。
+            answer: I fixed the bug this morning, but I still don't know what caused it.
+            hint: what caused it
+          - zh: 你把登录故障修好了吗？
+            answer: Did you manage to fix the bug in the login flow?
+            hint: login flow
+      - key: fix-immediately
+        kind: chunk
+        type: chunk_substitution
+        title: 说要马上修
+        chunk: fix immediately
+        chunkMeaning: 立即修复
+        direction: zh_to_en
+        items:
+          - zh: 这事得马上处理。
+            answer: We need to fix this immediately.
+            hint: fix this immediately
+          - zh: 客户要求今晚前修好支付接口。
+            answer: The client wants us to fix the payment API immediately.
+            hint: payment API
+          - zh: 发现安全漏洞后，团队立刻打补丁。
+            answer: After spotting the security hole, the team fixed it immediately.
+            hint: security hole
+      - key: fix-a-mistake
+        kind: chunk
+        type: chunk_substitution
+        title: 说改正几处错误
+        chunk: fix a mistake
+        chunkMeaning: 修正错误（文稿、数据等）
+        direction: zh_to_en
+        items:
+          - zh: 我得改几个拼写错误。
+            answer: I need to fix a few spelling mistakes.
+            hint: a few spelling mistakes
+          - zh: 发邮件前她先把数字改对了。
+            answer: She fixed a mistake in the figures before sending the email.
+            hint: in the figures
+          - zh: 口误很快能改，架构性错误就难了。
+            answer: You can fix a slip of the tongue quickly—not a design flaw.
+            hint: slip of the tongue
+      - key: fix-things
+        kind: chunk
+        type: chunk_substitution
+        title: 说把局面收拾好
+        chunk: fix things
+        chunkMeaning: 把事情理顺、处理好
+        direction: zh_to_en
+        items:
+          - zh: 我们会想办法把局面收拾好。
+            answer: We'll find a way to fix things.
+            hint: We'll find a way to
+          - zh: 吵完架后他花了一周修复关系。
+            answer: After the argument, he spent a week trying to fix things with her.
+            hint: with her
+          - zh: 先道歉，再谈怎么补救。
+            answer: Apologise first, then talk about how to fix things.
+            hint: Apologise first
+      - key: fix-a-date
+        kind: chunk
+        type: chunk_substitution
+        title: 说定下会议日期
+        chunk: fix a date
+        chunkMeaning: 敲定日期（fix 的固定搭配）
+        direction: zh_to_en
+        items:
+          - zh: 你们定好评审会日期了吗？
+            answer: Have you fixed a date for the review meeting?
+            hint: for the review meeting
+          - zh: 我们下周五定稿截止日。
+            answer: We've fixed a date for the final draft—next Friday.
+            hint: final draft
+          - zh: 还没定下见面日子，先别订机票。
+            answer: We haven't fixed a date yet, so don't book flights.
+            hint: haven't fixed a date
+      - key: get-something-fixed
+        kind: chunk
+        type: chunk_substitution
+        title: 说找人把东西修好
+        chunk: get my phone fixed
+        chunkMeaning: 把手机拿去修／请人修好
+        direction: zh_to_en
+        items:
+          - zh: 我得找人把手机修好。
+            answer: I need to get my phone fixed.
+            hint: I need to get
+          - zh: 周一前得把自行车修好。
+            answer: I need to get my bike fixed before Monday.
+            hint: before Monday
+          - zh: 屏幕碎了，只能送官方店修。
+            answer: The screen cracked—I have to get it fixed at an authorised shop.
+            hint: authorised shop
+      - key: fix-error-in-code
+        kind: chunk
+        type: chunk_substitution
+        title: 说改掉代码里的错误
+        chunk: fixed the error in the code
+        chunkMeaning: 修复了代码中的错误
+        direction: zh_to_en
+        items:
+          - zh: 我修好了代码里的那个错误。
+            answer: I fixed the error in the code.
+            hint: I fixed the error
+          - zh: 她查出空指针后才改对。
+            answer: She fixed the error in the code after finding the null pointer.
+            hint: null pointer
+          - zh: 实习生提交前又改了一处笔误。
+            answer: The intern fixed an error in the code before committing.
+            hint: before committing
+      - key: restart-fixes-problem
+        kind: chunk
+        type: chunk_substitution
+        title: 说重启往往能好
+        chunk: restarting the app usually fixes the problem
+        chunkMeaning: 重启应用常常就能解决
+        direction: zh_to_en
+        items:
+          - zh: 重启应用往往就好了。
+            answer: Restarting the app usually fixes the problem.
+            hint: Restarting the app usually
+          - zh: IT 说先重启，再查日志。
+            answer: IT said restarting the app usually fixes the problem, then check the logs.
+            hint: then check the logs
+          - zh: 不是硬件坏，重启缓存就清了。
+            answer: It's not hardware—restarting the app usually fixes the problem.
+            hint: It's not hardware
+      - key: finally-managed-fix
+        kind: chunk
+        type: chunk_substitution
+        title: 说终于修好了
+        chunk: finally managed to fix it
+        chunkMeaning: 总算把它弄好了
+        direction: zh_to_en
+        items:
+          - zh: 我终于把它修好了。
+            answer: I finally managed to fix it.
+            hint: I finally managed to
+          - zh: 试了三次补丁，昨晚总算修好登录。
+            answer: After three patches, we finally managed to fix the login yesterday.
+            hint: the login
+          - zh: 数据对不上，她熬到半夜才改完公式。
+            answer: The numbers didn't match—she finally managed to fix it after midnight.
+            hint: after midnight
+      - key: fix-shelf-to-wall
+        kind: chunk
+        type: chunk_substitution
+        title: 说把架子钉在墙上
+        chunk: fixed the shelf to the wall
+        chunkMeaning: 把架子固定到墙上（fix = 固定）
+        direction: zh_to_en
+        items:
+          - zh: 我们把搁板固定在墙上了。
+            answer: We fixed the shelf to the wall.
+            hint: We fixed the shelf
+          - zh: 自己动手装书架那天，他用膨胀螺栓。
+            answer: When he built the bookcase, he fixed the shelf to the wall with expansion bolts.
+            hint: expansion bolts
+          - zh: 别晃，还没钉牢呢。
+            answer: Don't lean on it—we haven't fixed the shelf to the wall yet.
+            hint: haven't fixed
+      - key: fix-listen
+        kind: chunk
+        type: chunk_substitution
+        title: 听懂对方说怎么修
+        chunk: fix
+        chunkMeaning: 修理；纠正；固定
+        direction: en_to_zh
+        items:
+          - en: Restarting the app usually fixes the problem.
+            answer: 重启应用往往就能解决问题。
+            hint: usually fixes the problem
+          - en: I fixed the bug, but I still don't know what caused it.
+            answer: 我修好了 bug，但还是不知道原因。
+            hint: what caused it
+          - en: Have you fixed a date for the meeting?
+            answer: 你们定下会议日期了吗？
+            hint: fixed a date
+      - key: fix-state
+        type: vocab_sentence_building
+        title: 说修故障、改错和请人修
+        vocabWord: fix
+        vocabMeaning: 修理；纠正；敲定
+        direction: zh_to_en
+        patterns:
+          - chunk: fix a problem
+            items:
+              - zh: 先把支付问题修好。
+                answer: Fix the payment problem first.
+                hint: payment problem
+              - zh: 他们连夜修好了断线故障。
+                answer: They fixed the outage problem overnight.
+                hint: outage problem
+          - chunk: get something fixed
+            items:
+              - zh: 我得把笔记本屏幕修一下。
+                answer: I need to get my laptop screen fixed.
+                hint: laptop screen
+              - zh: 车闸不灵，得去店里修。
+                answer: The brakes are weak—I need to get the car fixed.
+                hint: the car
+          - chunk: fix a mistake
+            items:
+              - zh: 请把摘要里的年份改对。
+                answer: Please fix the mistake in the year in the abstract.
+                hint: in the abstract
+              - zh: 报表发出去前他改了三处错。
+                answer: He fixed three mistakes before the report went out.
+                hint: before the report went out
+      - key: fix-problem-pattern
+        type: pattern_drill
+        title: 用 fix 说解决不同问题
+        pattern: fix [something]
+        patternMeaning: 修好／纠正某事物
+        direction: zh_to_en
+        items:
+          - zh: 你能修我的电脑吗？
+            answer: Can you fix my computer?
+            hint: my computer
+          - zh: 更新修好了闪退。
+            answer: The update fixed the crash.
+            hint: the crash
+          - zh: 我们必须修好转账限额显示。
+            answer: We must fix how the transfer limit is displayed.
+            hint: transfer limit
+      - key: fix-bug-pattern
+        type: pattern_drill
+        title: 用 fix a bug 说修程序错误
+        pattern: fix a bug
+        patternMeaning: 修复程序错误
+        direction: zh_to_en
+        items:
+          - zh: 他一下午都在修一个内存泄漏。
+            answer: He spent the afternoon fixing a bug—a memory leak.
+            hint: memory leak
+          - zh: 这次发版主要修搜索 bug。
+            answer: This release mainly fixes a bug in search.
+            hint: in search
+          - zh: 她修了导致白屏的 bug。
+            answer: She fixed a bug that caused a blank screen.
+            hint: blank screen
+      - key: get-fixed-pattern
+        type: pattern_drill
+        title: 用 get something fixed 说请人修
+        pattern: get [something] fixed
+        patternMeaning: 把某物拿去修好
+        direction: zh_to_en
+        items:
+          - zh: 我想把旧相机修好继续用。
+            answer: I want to get my old camera fixed and keep using it.
+            hint: old camera
+          - zh: 漏水了，得赶紧找师傅修管道。
+            answer: It's leaking—we need to get the pipe fixed quickly.
+            hint: the pipe
+          - zh: 他们周末去把天窗修好。
+            answer: They're getting the sunroof fixed this weekend.
+            hint: sunroof
+      - key: fix-immediately-pattern
+        type: pattern_drill
+        title: 用 fix immediately 强调紧迫
+        pattern: fix [something] immediately
+        patternMeaning: 立刻修复
+        direction: zh_to_en
+        items:
+          - zh: 请马上修这个权限漏洞。
+            answer: Please fix this permission flaw immediately.
+            hint: permission flaw
+          - zh: 发现错价后运营立刻改价。
+            answer: After the wrong price appeared, ops fixed it immediately.
+            hint: wrong price
+          - zh: 客服要求当场改掉误导文案。
+            answer: Support asked us to fix the misleading copy immediately.
+            hint: misleading copy
+      - key: fix-date-pattern
+        type: pattern_drill
+        title: 用 fix a date 说敲定日子
+        pattern: fix a date for [something]
+        patternMeaning: 为某事定日期
+        direction: zh_to_en
+        items:
+          - zh: 我们定了签约日。
+            answer: We fixed a date for signing the contract.
+            hint: signing the contract
+          - zh: 还没定下路演时间。
+            answer: We haven't fixed a date for the roadshow yet.
+            hint: roadshow
+          - zh: 他们把婚礼定在十月。
+            answer: They fixed a date for the wedding in October.
+            hint: in October
+      - key: fix-things-pattern
+        type: pattern_drill
+        title: 用 fix things 说理顺局面
+        pattern: fix things
+        patternMeaning: 把状况收拾好
+        direction: zh_to_en
+        items:
+          - zh: 他请假去处理家事。
+            answer: He took leave to fix things at home.
+            hint: at home
+          - zh: 经理介入后团队关系缓和了。
+            answer: After the manager stepped in, they managed to fix things.
+            hint: stepped in
+          - zh: 预算搞砸了，得想招补救。
+            answer: The budget is a mess—we have to fix things fast.
+            hint: The budget is a mess
+      - key: fix-bug-build
+        type: sentence_decomposition
+        title: 把修 bug 还说不清原因说完整
+        sourceKind: chunk
+        sourceText: I fixed the bug
+        fullSentence: I fixed the bug this morning, but I still don't know what caused it.
+        fullSentenceZh: 我今天上午修好了 bug，但还是不知道是什么原因造成的。
+        levels:
+          - level: 1
+            label: 核心句
+            en: I fixed the bug.
+            zh: 我修好了 bug。
+            highlight: ''
+            hint: 先说修好了 bug
+          - level: 2
+            label: 加时间
+            en: I fixed the bug this morning.
+            zh: 我今天上午修好了 bug。
+            highlight: this morning
+            hint: 补上今天上午
+          - level: 3
+            label: 完整句
+            en: I fixed the bug this morning, but I still don't know what caused it.
+            zh: 我今天上午修好了 bug，但还是不知道是什么原因造成的。
+            highlight: but I still don't know what caused it
+            hint: 补上还不知道原因
+      - key: get-phone-fixed-build
+        type: sentence_decomposition
+        title: 把请人修手机说完整
+        sourceKind: chunk
+        sourceText: get my phone fixed
+        fullSentence: I need to get my phone fixed before the trip, or I won't have navigation.
+        fullSentenceZh: 出发前得把手机修好，不然没法导航。
+        levels:
+          - level: 1
+            label: 核心句
+            en: I need to get my phone fixed.
+            zh: 我得把手机修好。
+            highlight: ''
+            hint: 先说要把手机修好
+          - level: 2
+            label: 加时间
+            en: I need to get my phone fixed before the trip.
+            zh: 出发前得把手机修好。
+            highlight: before the trip
+            hint: 补上出发前
+          - level: 3
+            label: 完整句
+            en: I need to get my phone fixed before the trip, or I won't have navigation.
+            zh: 出发前得把手机修好，不然没法导航。
+            highlight: or I won't have navigation
+            hint: 补上不然没法导航

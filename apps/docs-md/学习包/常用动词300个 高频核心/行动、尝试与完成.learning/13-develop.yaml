@@ -1,0 +1,386 @@
+learning:
+  exercises:
+    pipeline:
+      - key: need-time-develop-skill
+        kind: chunk
+        type: chunk_substitution
+        title: 说技能需要时间培养
+        chunk: need time to develop the skill
+        chunkMeaning: 技能需要时间去养成
+        direction: zh_to_en
+        items:
+          - zh: 这项技能不是一朝一夕能学会的。
+            answer: You need time to develop the skill.
+            hint: You need time
+          - zh: 经理提醒新人：耐心练就稳定输出。
+            answer: The manager told recruits they need time to develop the skill.
+            hint: told recruits
+          - zh: 电子琴老师安排半年打基础。
+            answer: The piano teacher scheduled half a year to develop the skill.
+            hint: half a year
+      - key: developing-new-product
+        kind: chunk
+        type: chunk_substitution
+        title: 说正在开发新产品
+        chunk: is developing a new product
+        chunkMeaning: 在研发新产品
+        direction: zh_to_en
+        items:
+          - zh: 公司正在开发一款可穿戴设备。
+            answer: The company is developing a new product.
+            hint: The company is
+          - zh: 实验室里那组人在做下一代传感器。
+            answer: The lab team is developing a new product.
+            hint: lab team
+          - zh: 据说他们悄悄做了一款 AI 写作助手。
+            answer: They are developing a new product in stealth.
+            hint: in stealth
+      - key: develop-idea-further
+        kind: chunk
+        type: chunk_substitution
+        title: 说进一步发展想法
+        chunk: need to develop the idea further
+        chunkMeaning: 需把点子深化
+        direction: zh_to_en
+        items:
+          - zh: 这创意不错，但还得再打磨。
+            answer: We need to develop the idea further.
+            hint: We need to
+          - zh: 教授让学生把开题写细一点。
+            answer: The professor asked them to develop the idea further.
+            hint: The professor asked
+          - zh: 首轮反馈回来，团队决定扩写方案。
+            answer: After round-one feedback, the team chose to develop the idea further.
+            hint: round-one feedback
+      - key: developed-into-product
+        kind: chunk
+        type: chunk_substitution
+        title: 说发展成完整产品
+        chunk: developed into a full product
+        chunkMeaning: 发展成正式产品
+        direction: zh_to_en
+        items:
+          - zh: 原型后来做成了正式上线的 App。
+            answer: The prototype developed into a full product.
+            hint: The prototype
+          - zh: 校园社团小工具三年变 SaaS。
+            answer: A campus club tool developed into a full product.
+            hint: campus club tool
+          - zh: 插件试用水位高，遂独立成产品线。
+            answer: The plugin developed into a full product after strong trials.
+            hint: after strong trials
+      - key: problem-developed-overnight
+        kind: chunk
+        type: chunk_substitution
+        title: 说问题一夜出现
+        chunk: a problem developed overnight
+        chunkMeaning: 问题一夜之间产生
+        direction: zh_to_en
+        items:
+          - zh: 漏水一夜之间变成了大麻烦。
+            answer: A problem developed overnight with the leak.
+            hint: with the leak
+          - zh: 服务器告警，故障是半夜冒出来的。
+            answer: A problem developed overnight on the servers.
+            hint: on the servers
+          - zh: 口罩短缺问题在封锁后迅速恶化。
+            answer: A supply problem developed overnight after the lockdown.
+            hint: after the lockdown
+      - key: confidence-develops-gradually
+        kind: chunk
+        type: chunk_substitution
+        title: 说信心慢慢建立
+        chunk: confidence develops gradually
+        chunkMeaning: 信心逐渐建立
+        direction: zh_to_en
+        items:
+          - zh: 信心不是一下子来的，要靠积累。
+            answer: Confidence develops gradually.
+            hint: Confidence develops gradually
+          - zh: 公开演讲课上，老师强调耐心。
+            answer: In speech class, the teacher said confidence develops gradually.
+            hint: speech class
+          - zh: 攀岩者说高度恐惧要一次次克服。
+            answer: Climbers say confidence develops gradually on hard routes.
+            hint: on hard routes
+      - key: develop-speaking-skills
+        kind: chunk
+        type: chunk_substitution
+        title: 说培养口语技能
+        chunk: practice helps develop speaking skills
+        chunkMeaning: 练习有助于练出口语
+        direction: zh_to_en
+        items:
+          - zh: 多练有助于培养开口能力。
+            answer: Practice helps develop speaking skills.
+            hint: Practice helps
+          - zh: 每周语伴见面，让口语越说越顺。
+            answer: Weekly language partners help develop speaking skills.
+            hint: language partners
+          - zh: 影子跟读对发音和节奏都有帮助。
+            answer: Shadowing helps develop speaking skills over time.
+            hint: Shadowing
+      - key: develop-a-habit
+        kind: chunk
+        type: chunk_substitution
+        title: 说养成习惯
+        chunk: "I've developed a habit of reviewing every evening"
+        chunkMeaning: 养成了每晚复盘的习惯
+        direction: zh_to_en
+        items:
+          - zh: 我养成了每晚复盘的习惯。
+            answer: I've developed a habit of reviewing every evening.
+            hint: reviewing every evening
+          - zh: 她如今会自动记录每日步数。
+            answer: She's developed a habit of logging her steps daily.
+            hint: logging her steps
+          - zh: 孩子上学后养成了睡前读书。
+            answer: Since school started, he's developed a habit of reading before bed.
+            hint: reading before bed
+      - key: develop-new-system
+        kind: chunk
+        type: chunk_substitution
+        title: 说在开发新系统
+        chunk: "we're developing a new system"
+        chunkMeaning: 我们在建新系统
+        direction: zh_to_en
+        items:
+          - zh: 我们正在开发一套新的工单系统。
+            answer: We're developing a new system.
+            hint: We're developing
+          - zh: IT 下个月会上权限管理平台。
+            answer: IT is developing a new system for access control.
+            hint: for access control
+          - zh: 物流部用低代码搭跟踪面板。
+            answer: Logistics is developing a new system with low-code tools.
+            hint: low-code tools
+      - key: further-develop
+        kind: chunk
+        type: chunk_substitution
+        title: 说需进一步发展
+        chunk: the idea needs to be further developed
+        chunkMeaning: 想法尚需深化
+        direction: zh_to_en
+        items:
+          - zh: 这套商业模式还要继续打磨。
+            answer: The idea needs to be further developed.
+            hint: The idea needs
+          - zh: 编委会把稿件退回要求扩写论证。
+            answer: The board sent the draft back—it needs to be further developed.
+            hint: sent the draft back
+          - zh: 专利律师说技术细节要写足。
+            answer: The patent attorney said the tech section needs to be further developed.
+            hint: tech section
+      - key: develop-fluency-exposure
+        kind: chunk
+        type: chunk_substitution
+        title: 说靠反复接触培养流利
+        chunk: develop fluency through repeated exposure and use
+        chunkMeaning: 靠反复接触与使用培养流利
+        direction: zh_to_en
+        items:
+          - zh: 流利要靠反复接触和使用才能养成。
+            answer: You develop fluency through repeated exposure and use.
+            hint: repeated exposure and use
+          - zh: 沉浸式营地让孩子在生活里不断开口。
+            answer: The camp helps kids develop fluency through repeated exposure and use.
+            hint: helps kids
+          - zh: 读新闻、听播客都算输入，但输出不能少。
+            answer: Reading and podcasts help, but you develop fluency through repeated exposure and use in speech.
+            hint: in speech
+      - key: develop-listen
+        kind: chunk
+        type: chunk_substitution
+        title: 听懂对方的发展
+        chunk: develop
+        chunkMeaning: 发展；培养
+        direction: en_to_zh
+        items:
+          - en: Confidence develops gradually when you keep showing up, even on bad days.
+            answer: 就算状态差也坚持露面，信心会慢慢建立起来。
+            hint: even on bad days
+          - en: The lab is developing a new product, but details are still under wraps.
+            answer: 实验室在开发新产品，细节仍保密。
+            hint: under wraps
+          - en: Practice helps develop speaking skills, but only if you actually speak aloud.
+            answer: 练习有助于培养口语，但前提是你得真的大声说。
+            hint: speak aloud
+      - key: develop-state
+        type: vocab_sentence_building
+        title: 说培养技能、养成习惯与建系统
+        vocabWord: develop
+        vocabMeaning: 发展；培养
+        direction: zh_to_en
+        patterns:
+          - chunk: develop skills
+            items:
+              - zh: 暑期项目帮学生培养调研与写作能力。
+                answer: The summer program helps students develop skills in research and writing.
+                hint: research and writing
+              - zh: 换岗到客户成功岗，她得迅速培养沟通技能。
+                answer: On the CS role, she must develop skills in client communication fast.
+                hint: client communication
+          - chunk: develop a habit
+            items:
+              - zh: 设提醒能帮你在早起后养成拉伸习惯。
+                answer: Reminders can help you develop a habit of stretching after you wake up.
+                hint: stretching
+              - zh: 团队用共担午餐来养成分享反馈的习惯。
+                answer: Shared lunches help the team develop a habit of giving feedback.
+                hint: giving feedback
+          - chunk: develop a system
+            items:
+              - zh: 他们在开发一套自动归档的发票系统。
+                answer: They're developing a system to archive invoices automatically.
+                hint: archive invoices
+              - zh: 志愿者想建一个派发物资的流程。
+                answer: Volunteers want to develop a system for distributing supplies.
+                hint: distributing supplies
+      - key: develop-skill-other
+        type: pattern_drill
+        title: 说培养别的技能
+        pattern: develop a skill
+        patternMeaning: 培养一项技能
+        direction: zh_to_en
+        items:
+          - zh: 学徒要花三年培养钣金手艺。
+            answer: Apprentices need three years to develop a skill in panel beating.
+            hint: panel beating
+          - zh: 线上课帮她培养数据可视化能力。
+            answer: The online course helped her develop a skill in data visualization.
+            hint: data visualization
+          - zh: 乐队排练培养了她听音准的耳朵。
+            answer: Rehearsals helped her develop a skill for pitch.
+            hint: for pitch
+      - key: develop-into-other
+        type: pattern_drill
+        title: 说发展成别的事物
+        pattern: develop into [noun]
+        patternMeaning: 发展成
+        direction: zh_to_en
+        items:
+          - zh: 课后讨论慢慢发展成读书会。
+            answer: After-class chats developed into a book club.
+            hint: book club
+          - zh: 小坑积水，最后变成蚊子滋生地。
+            answer: The puddle developed into a mosquito breeding spot.
+            hint: mosquito breeding spot
+          - zh: 副业接单最后做成了设计工作室。
+            answer: Side gigs developed into a design studio.
+            hint: design studio
+      - key: gradually-develop-other
+        type: pattern_drill
+        title: 说别的东西逐步成形
+        pattern: gradually develop
+        patternMeaning: 逐步发展
+        direction: zh_to_en
+        items:
+          - zh: 老员工对新人耐心是慢慢养成的。
+            answer: Patience with new hires gradually develops over years.
+            hint: over years
+          - zh: 湿地生态要几年才恢复稳定。
+            answer: The wetland ecosystem gradually develops stability after floods.
+            hint: after floods
+          - zh: 品牌调性在一次次 Campaign 中确立。
+            answer: Brand voice gradually develops across campaigns.
+            hint: across campaigns
+      - key: develop-habit-other
+        type: pattern_drill
+        title: 说养成别的习惯
+        pattern: develop a habit
+        patternMeaning: 养成习惯
+        direction: zh_to_en
+        items:
+          - zh: 步行通勤让他养成了听新闻的习惯。
+            answer: Walking to work helped him develop a habit of listening to news.
+            hint: listening to news
+          - zh: 共享日历帮她养成提前五分钟入会。
+            answer: Shared calendars helped her develop a habit of joining five minutes early.
+            hint: five minutes early
+          - zh: 开饭前先拍照，游客养成了记录美食。
+            answer: Tourists develop a habit of photographing food before eating.
+            hint: photographing food
+      - key: further-develop-other
+        type: pattern_drill
+        title: 说在别处继续深化
+        pattern: further develop [something]
+        patternMeaning: 进一步发展
+        direction: zh_to_en
+        items:
+          - zh: 编剧被要求把第三幕冲突再加强。
+            answer: Writers were asked to further develop the act-three conflict.
+            hint: act-three conflict
+          - zh: 研究者准备拓展初步数据到更多样本。
+            answer: Researchers plan to further develop the pilot data with more samples.
+            hint: pilot data
+          - zh: 律师意见：许可条款需扩写责任段。
+            answer: Counsel advised us to further develop the liability section.
+            hint: liability section
+      - key: develop-system-other
+        type: pattern_drill
+        title: 说建立别的系统
+        pattern: develop a system
+        patternMeaning: 开发系统
+        direction: zh_to_en
+        items:
+          - zh: 护士长在开发病房床位可视化面板。
+            answer: The head nurse is developing a system to visualize bed availability.
+            hint: bed availability
+          - zh: 海事局想建一套搜救协调平台。
+            answer: The maritime agency wants to develop a system for rescue coordination.
+            hint: rescue coordination
+          - zh: 农户联盟搭共享农机预约系统。
+            answer: Farmers are developing a system to book shared equipment.
+            hint: shared equipment
+      - key: develop-habit-build
+        type: sentence_decomposition
+        title: 把养成习惯说完整
+        sourceKind: chunk
+        sourceText: "I've developed a habit of reviewing every evening"
+        fullSentence: "Since I started the new role, I've developed a habit of reviewing every evening so I don't carry loose ends into the next day."
+        fullSentenceZh: 接手新岗位后，我养成了每晚复盘的习惯，免得把烂尾带到第二天。
+        levels:
+          - level: 1
+            label: 核心句
+            en: I've developed a habit of reviewing every evening.
+            zh: 我养成了每晚复盘的习惯。
+            highlight: ''
+            hint: 先说每晚复盘习惯
+          - level: 2
+            label: 加目的
+            en: I've developed a habit of reviewing every evening so I don't carry loose ends.
+            zh: 我养成了每晚复盘的习惯，免得带着烂尾。
+            highlight: so I don't carry loose ends
+            hint: 加上免得带着烂尾
+          - level: 3
+            label: 完整句
+            en: "Since I started the new role, I've developed a habit of reviewing every evening so I don't carry loose ends into the next day."
+            zh: 接手新岗位后，我养成了每晚复盘的习惯，免得把烂尾带到第二天。
+            highlight: Since I started the new role
+            hint: 补上接手新岗位后
+      - key: develop-product-build
+        type: sentence_decomposition
+        title: 把开发产品说完整
+        sourceKind: chunk
+        sourceText: is developing a new product
+        fullSentence: While keeping the current app stable, the startup is developing a new product aimed at offline classrooms.
+        fullSentenceZh: 在稳住现有 App 的同时，这家创业公司在做面向线下教室的新产品。
+        levels:
+          - level: 1
+            label: 核心句
+            en: The startup is developing a new product.
+            zh: 这家创业公司正在开发新产品。
+            highlight: ''
+            hint: 先说在做新产品
+          - level: 2
+            label: 加背景
+            en: While keeping the current app stable, the startup is developing a new product.
+            zh: 在稳住现有 App 的同时，他们在开发新产品。
+            highlight: While keeping the current app stable
+            hint: 加上稳住现有 App
+          - level: 3
+            label: 完整句
+            en: While keeping the current app stable, the startup is developing a new product aimed at offline classrooms.
+            zh: 在稳住现有 App 的同时，这家创业公司在做面向线下教室的新产品。
+            highlight: aimed at offline classrooms
+            hint: 补上面向线下教室

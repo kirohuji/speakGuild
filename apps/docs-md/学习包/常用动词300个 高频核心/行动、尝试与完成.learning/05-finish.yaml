@@ -1,0 +1,386 @@
+learning:
+  exercises:
+    pipeline:
+      - key: finished-the-report
+        kind: chunk
+        type: chunk_substitution
+        title: 说报告写完了
+        chunk: finished the report
+        chunkMeaning: 完成了报告
+        direction: zh_to_en
+        items:
+          - zh: 她周五下班前把季度报告交上去了。
+            answer: She finished the report before leaving on Friday.
+            hint: before leaving on Friday
+          - zh: 熬夜到凌晨，他终于把报告写完了。
+            answer: He stayed up until midnight and finished the report.
+            hint: stayed up until midnight
+          - zh: 助理核对两遍数据后才敢定稿。
+            answer: The assistant finished the report only after checking the numbers twice.
+            hint: checking the numbers twice
+      - key: finished-reading-book
+        kind: chunk
+        type: chunk_substitution
+        title: 说书读完了
+        chunk: finished reading the book
+        chunkMeaning: 读完了这本书
+        direction: zh_to_en
+        items:
+          - zh: 我通勤三周才把这本小说啃完。
+            answer: It took me three weeks of commuting to finish reading the book.
+            hint: three weeks of commuting
+          - zh: 读书会昨晚有人已经读完全书了。
+            answer: Someone in the book club finished reading the book last night.
+            hint: last night
+          - zh: 孩子暑假结束前终于读完了指定书目。
+            answer: Before summer ended, the kid finished reading the book on the list.
+            hint: on the list
+      - key: finish-with-example
+        kind: chunk
+        type: chunk_substitution
+        title: 说用一个例子收尾
+        chunk: finish with one final example
+        chunkMeaning: 最后举一个例子结束
+        direction: zh_to_en
+        items:
+          - zh: 讲师想用一个反例结束今天的课。
+            answer: The lecturer wants to finish with one final example today.
+            hint: today
+          - zh: 写作课常以现场改稿示范收束。
+            answer: The writing class likes to finish with one final example of live editing.
+            hint: live editing
+          - zh: 演示别拖堂，用一个客户案例结尾就行。
+            answer: Don't run over—just finish with one final example from a client story.
+            hint: client story
+      - key: finished-by-thanking
+        kind: chunk
+        type: chunk_substitution
+        title: 说以致谢结束
+        chunk: finished by thanking everyone
+        chunkMeaning: 最后感谢大家收尾
+        direction: zh_to_en
+        items:
+          - zh: 年会主持最后向全场致谢收场。
+            answer: The host finished by thanking everyone at the gala.
+            hint: at the gala
+          - zh: 获奖感言以感谢团队家人收尾。
+            answer: The acceptance speech finished by thanking everyone on the team and at home.
+            hint: on the team and at home
+          - zh: 婚礼致辞新人鞠躬谢客结束。
+            answer: The couple finished by thanking everyone at the wedding toast.
+            hint: at the wedding toast
+      - key: are-you-finished
+        kind: chunk
+        type: chunk_substitution
+        title: 问做完了没
+        chunk: are you finished
+        chunkMeaning: 你完成了吗
+        direction: zh_to_en
+        items:
+          - zh: 妈在厨房喊：你作业写完了吗？
+            answer: Mom called from the kitchen—"Are you finished with your homework?"
+            hint: with your homework
+          - zh: 面试官看了看表，问你答完了没有。
+            answer: The interviewer glanced at the clock—"Are you finished?"
+            hint: glanced at the clock
+          - zh: 装修师傅铺完砖问：这边结束了吗？
+            answer: After laying the tiles, the worker asked, "Are you finished on this side?"—meaning his side.
+            hint: laying the tiles
+      - key: finish-work-time
+        kind: chunk
+        type: chunk_substitution
+        title: 问几点下班
+        chunk: what time do you finish work
+        chunkMeaning: 你几点下班
+        direction: zh_to_en
+        items:
+          - zh: 同事问你平时几点离开办公室。
+            answer: A coworker asked what time you finish work.
+            hint: A coworker asked
+          - zh: 保姆想对齐家长几点到家。
+            answer: The nanny needs to know what time you finish work.
+            hint: the nanny
+          - zh: 拼车群里常问：你下班几点方便接人？
+            answer: In the carpool chat they ask what time you finish work.
+            hint: carpool chat
+      - key: havent-finished-reading
+        kind: chunk
+        type: chunk_substitution
+        title: 说还没读完
+        chunk: 'haven''t finished reading it yet'
+        chunkMeaning: 还没读完
+        direction: zh_to_en
+        items:
+          - zh: 书单太长，这本我至今没读完。
+            answer: The reading list is long—I haven't finished reading it yet.
+            hint: The reading list is long
+          - zh: 他借口说资料还没看完，会议先跳过他发言。
+            answer: He said he hasn't finished reading it yet, so they skipped his turn.
+            hint: skipped his turn
+          - zh: 借书三十天到期，她还是没啃完。
+            answer: The library loan was due, but she still hasn't finished reading it yet.
+            hint: library loan
+      - key: finished-early-today
+        kind: chunk
+        type: chunk_substitution
+        title: 说今天提前干完
+        chunk: finished early today
+        chunkMeaning: 今天提早完成
+        direction: zh_to_en
+        items:
+          - zh: 审批顺，我今天四点就收工了。
+            answer: Approvals went smoothly, so I finished early today.
+            hint: Approvals went smoothly
+          - zh: 班组提前完成流水线目标，提早下班。
+            answer: The shift hit the target and finished early today.
+            hint: hit the target
+          - zh: 考试题目少，她今天提前交卷离场。
+            answer: The exam was short, so she finished early today.
+            hint: The exam was short
+      - key: need-finish-on-time
+        kind: chunk
+        type: chunk_substitution
+        title: 说得按时做完
+        chunk: need to finish on time
+        chunkMeaning: 需要按时完成
+        direction: zh_to_en
+        items:
+          - zh: 转播前我们必须准时完工。
+            answer: We need to finish on time before the live broadcast.
+            hint: before the live broadcast
+          - zh: 合同写死交付日，分包得卡点交差。
+            answer: The contract sets the date—the subcontractor needs to finish on time.
+            hint: sets the date
+          - zh: 婚礼彩排拖不得，花艺师得按表完工。
+            answer: The rehearsal can't slip, so florists need to finish on time.
+            hint: florists
+      - key: finish-off-section
+        kind: chunk
+        type: chunk_substitution
+        title: 说收尾最后一段
+        chunk: finish off the last section
+        chunkMeaning: 完成最后一部分
+        direction: zh_to_en
+        items:
+          - zh: 晚上我想把论文章节最后一块写完。
+            answer: Tonight I want to finish off the last section of the thesis.
+            hint: of the thesis
+          - zh: 剪辑师加班想把第三期最后一段剪完。
+            answer: The editor stayed late to finish off the last section of episode three.
+            hint: episode three
+          - zh: 午饭前先啃完教程剩余小节。
+            answer: Before lunch I'll finish off the last section of the tutorial.
+            hint: the tutorial
+      - key: finish-section-break
+        kind: chunk
+        type: chunk_substitution
+        title: 说做完这段再休息
+        chunk: want to finish this section before taking a break
+        chunkMeaning: 想先做完本节再休息
+        direction: zh_to_en
+        items:
+          - zh: 我想先把这章习题做完再喝水。
+            answer: I want to finish this section before taking a break for water.
+            hint: for water
+          - zh: 程序员常说要 merge 完当前分支再歇。
+            answer: Devs often say they want to finish this section before taking a break—to merge the branch.
+            hint: to merge the branch
+          - zh: 翻译想先整段润色完再眯十分钟。
+            answer: The translator wants to finish this section before taking a break.
+            hint: The translator wants
+      - key: finish-listen
+        kind: chunk
+        type: chunk_substitution
+        title: 听懂对方说 finish
+        chunk: finish
+        chunkMeaning: 完成
+        direction: en_to_zh
+        items:
+          - en: I haven't finished reading it yet—the last chapter is dense.
+            answer: 我还没读完——最后一章太密了。
+            hint: the last chapter is dense
+          - en: We need to finish on time or the venue will charge overtime.
+            answer: 我们得按时做完，不然场地要收超时费。
+            hint: charge overtime
+          - en: She finished by thanking everyone who stayed for the Q&A.
+            answer: 她最后感谢了所有留下来提问的人。
+            hint: who stayed for the Q&A
+      - key: finish-state
+        type: vocab_sentence_building
+        title: 说做完事、按时收工与收尾
+        vocabWord: finish
+        vocabMeaning: 完成；结束
+        direction: zh_to_en
+        patterns:
+          - chunk: finish work
+            items:
+              - zh: 冬天天黑早，建筑工四点就下班。
+                answer: In winter it gets dark early, so builders finish work at four.
+                hint: at four
+              - zh: 你一般周五几点能离开工位？
+                answer: What time do you usually finish work on Fridays?
+                hint: on Fridays
+          - chunk: finish on time
+            items:
+              - zh: 上映日不能拖，剧组必须按期杀青。
+                answer: The release can't slip—the crew must finish on time.
+                hint: the crew
+              - zh: 物流延误也不能影响我们按期交货。
+                answer: Delays in logistics still mean we need to finish on time.
+                hint: Delays in logistics
+          - chunk: finish off
+            items:
+              - zh: 把剩菜吃完别浪费。
+                answer: Finish off the leftovers—don't waste them.
+                hint: the leftovers
+              - zh: 睡前我想把邮件队列清空。
+                answer: Before bed I want to finish off the email queue.
+                hint: the email queue
+      - key: finished-doing-other
+        type: pattern_drill
+        title: 说做完别的事
+        pattern: 'I finished [doing].'
+        patternMeaning: 我做完了……
+        direction: zh_to_en
+        items:
+          - zh: 周末我终于把车库整理完了。
+            answer: Over the weekend I finally finished organizing the garage.
+            hint: organizing the garage
+          - zh: 答辩前她通宵改完了幻灯片。
+            answer: Before the defense she finished revising the slides overnight.
+            hint: revising the slides
+          - zh: 雨停后邻居把草坪剪完了。
+            answer: After the rain stopped, the neighbor finished mowing the lawn.
+            hint: mowing the lawn
+      - key: finish-with-other
+        type: pattern_drill
+        title: 说用别的内容结尾
+        pattern: finish with [something]
+        patternMeaning: 以……结束
+        direction: zh_to_en
+        items:
+          - zh: 年度总结想用数据图表收尾。
+            answer: The year-end review will finish with charts and numbers.
+            hint: charts and numbers
+          - zh: 乐队安可前常来一段慢歌。
+            answer: Before the encore the band often finishes with a slow song.
+            hint: a slow song
+          - zh: 游记最后一页想放一张合影。
+            answer: The travelogue will finish with a group photo on the last page.
+            hint: a group photo
+      - key: finish-by-other
+        type: pattern_drill
+        title: 说用别的动作收尾
+        pattern: finish by [doing]
+        patternMeaning: 最后通过……结束
+        direction: zh_to_en
+        items:
+          - zh: 工作坊以小组展示成果结束。
+            answer: The workshop finishes by having each group present results.
+            hint: present results
+          - zh: 纪录片以当事人采访作结。
+            answer: The documentary finishes by interviewing the people involved.
+            hint: interviewing the people involved
+          - zh: 马拉松可以以集体拉伸放松收尾。
+            answer: The marathon event can finish by guiding everyone through a cool-down stretch.
+            hint: cool-down stretch
+      - key: finish-on-time-other
+        type: pattern_drill
+        title: 说在别的事上按时完成
+        pattern: finish [something] on time
+        patternMeaning: 按时完成某事
+        direction: zh_to_en
+        items:
+          - zh: 策展必须赶在开展日前布展完毕。
+            answer: The curators must finish the installation on time before opening day.
+            hint: the installation
+          - zh: 烘焙班学员要在铃响前出烤箱。
+            answer: Students must finish their bakes on time before the timer rings.
+            hint: their bakes
+          - zh: 护士得在交接班前写完交班记录。
+            answer: Nurses need to finish handover notes on time before shift change.
+            hint: handover notes
+      - key: finish-early-other
+        type: pattern_drill
+        title: 说别的事提前搞定
+        pattern: finish [something] early
+        patternMeaning: 提前完成
+        direction: zh_to_en
+        items:
+          - zh: 预算审核顺，项目比计划早两周收尾。
+            answer: Budget reviews went smoothly, so we finished the project early by two weeks.
+            hint: by two weeks
+          - zh: 她复习充分，笔试提前交卷离开。
+            answer: She was well prepared and finished the written test early.
+            hint: the written test
+          - zh: 协作顺，装修队比合同日提早完工。
+            answer: With smooth coordination, the crew finished the renovation early.
+            hint: the renovation
+      - key: finish-off-other
+        type: pattern_drill
+        title: 说把别的尾巴扫干净
+        pattern: finish off [something]
+        patternMeaning: 完成最后部分；吃完
+        direction: zh_to_en
+        items:
+          - zh: 客人走后他们俩把晚宴剩菜吃光。
+            answer: After guests left, they finished off the dinner leftovers.
+            hint: the dinner leftovers
+          - zh: 发工资前会计要把凭证装订完。
+            answer: Before payroll the accountant needs to finish off the voucher binding.
+            hint: voucher binding
+          - zh: 赛季末球队想连胜收官。
+            answer: At the end of the season the team wants to finish off the run with wins.
+            hint: the run with wins
+      - key: finish-reading-build
+        type: sentence_decomposition
+        title: 把读完书说完整
+        sourceKind: chunk
+        sourceText: finished reading the book
+        fullSentence: It took me three days to finish reading the book because I only read on the train.
+        fullSentenceZh: 我花了三天读完这本书，因为我只在地铁上看。
+        levels:
+          - level: 1
+            label: 核心句
+            en: I finished reading the book.
+            zh: 我读完了这本书。
+            highlight: ''
+            hint: 先说读完书
+          - level: 2
+            label: 加耗时
+            en: It took me three days to finish reading the book.
+            zh: 我花了三天读完这本书。
+            highlight: three days
+            hint: 补上花了三天
+          - level: 3
+            label: 完整句
+            en: It took me three days to finish reading the book because I only read on the train.
+            zh: 我花了三天读完这本书，因为我只在地铁上看。
+            highlight: because I only read on the train
+            hint: 补上只在地铁上看
+      - key: finish-on-time-build
+        type: sentence_decomposition
+        title: 把按时做完说完整
+        sourceKind: chunk
+        sourceText: need to finish on time
+        fullSentence: We need to finish on time, or the client will pull the launch slot.
+        fullSentenceZh: 我们得按时做完，否则客户会撤掉发布档期。
+        levels:
+          - level: 1
+            label: 核心句
+            en: We need to finish on time.
+            zh: 我们需要按时完成。
+            highlight: ''
+            hint: 先说需要按时完成
+          - level: 2
+            label: 加项目
+            en: We need to finish the migration on time.
+            zh: 我们需要按时完成迁移。
+            highlight: the migration
+            hint: 加上迁移
+          - level: 3
+            label: 完整句
+            en: We need to finish on time, or the client will pull the launch slot.
+            zh: 我们得按时做完，否则客户会撤掉发布档期。
+            highlight: or the client will pull the launch slot
+            hint: 补上否则客户撤档期

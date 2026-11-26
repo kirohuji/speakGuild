@@ -1,0 +1,385 @@
+learning:
+  exercises:
+    pipeline:
+      - key: solve-the-problem
+        kind: chunk
+        type: chunk_substitution
+        title: 说解决问题
+        chunk: solve the problem
+        chunkMeaning: 处理问题
+        direction: zh_to_en
+        items:
+          - zh: 我们必须解决这个问题。
+            answer: We must solve the problem.
+            hint: We must
+          - zh: 他们换了流程才解决问题。
+            answer: They solved the problem by changing the process.
+            hint: by changing the process
+          - zh: 单靠加规则解决不了问题。
+            answer: Adding more rules alone won't solve the problem.
+            hint: won't solve
+      - key: completely-solve
+        kind: chunk
+        type: chunk_substitution
+        title: 说彻底解决
+        chunk: completely solve
+        chunkMeaning: 完全解决
+        direction: zh_to_en
+        items:
+          - zh: 补丁没有完全解决问题。
+            answer: The patch didn't completely solve the problem.
+            hint: didn't completely solve
+          - zh: 我们希望一次性彻底解决。
+            answer: We want to completely solve it in one go.
+            hint: in one go
+          - zh: 培训本身解决不了沟通问题。
+            answer: Training alone can't completely solve communication issues.
+            hint: communication issues
+      - key: solve-quickly
+        kind: chunk
+        type: chunk_substitution
+        title: 说快速解决
+        chunk: solve quickly
+        chunkMeaning: 尽快处理
+        direction: zh_to_en
+        items:
+          - zh: 请尽快处理这个工单。
+            answer: Please solve this ticket quickly.
+            hint: this ticket quickly
+          - zh: 值班工程师得迅速解决故障。
+            answer: On-call engineers have to solve incidents quickly.
+            hint: incidents quickly
+          - zh: 客户希望问题当天解决。
+            answer: The client wants the issue solved quickly the same day.
+            hint: the same day
+      - key: solve-a-case
+        kind: chunk
+        type: chunk_substitution
+        title: 说破案
+        chunk: solve a case
+        chunkMeaning: 侦破案件
+        direction: zh_to_en
+        items:
+          - zh: 侦探上周破了案。
+            answer: The detective solved the case last week.
+            hint: last week
+          - zh: 没有目击证言很难破案。
+            answer: It's hard to solve a case without witness statements.
+            hint: witness statements
+          - zh: 小队靠 DNA 匹配破了案。
+            answer: The squad solved the case with a DNA match.
+            hint: DNA match
+      - key: be-hard-to-solve
+        kind: chunk
+        type: chunk_substitution
+        title: 说很难解决
+        chunk: be hard to solve
+        chunkMeaning: 难以解决
+        direction: zh_to_en
+        items:
+          - zh: 老系统的问题很难解决。
+            answer: Problems with the legacy system are hard to solve.
+            hint: legacy system
+          - zh: 在缺数据时，输出问题很难解决。
+            answer: With little data, the output problem is hard to solve.
+            hint: With little data
+          - zh: 这类纠纷往往很难真正解决。
+            answer: Disputes like this are often hard to solve for good.
+            hint: for good
+      - key: solve-this-puzzle
+        kind: chunk
+        type: chunk_substitution
+        title: 说解开谜题
+        chunk: solve this puzzle
+        chunkMeaning: 解谜
+        direction: zh_to_en
+        items:
+          - zh: 你能解开这个谜题吗？
+            answer: Can you solve this puzzle?
+            hint: Can you
+          - zh: 孩子们花了一小时解谜。
+            answer: The kids spent an hour solving this puzzle.
+            hint: spent an hour
+          - zh: 没有提示就很难解开谜题。
+            answer: Without hints, it's tough to solve this puzzle.
+            hint: Without hints
+      - key: students-solve-equations
+        kind: chunk
+        type: chunk_substitution
+        title: 说学生会解方程
+        chunk: students learn to solve equations
+        chunkMeaning: 学习解方程式
+        direction: zh_to_en
+        items:
+          - zh: 学生要学会解方程。
+            answer: Students learn to solve equations.
+            hint: Students learn to
+          - zh: 高年级课堂会训练解更复杂方程。
+            answer: Upper grades teach students to solve harder equations.
+            hint: harder equations
+          - zh: 应用题里反复练解方程。
+            answer: Word problems give students practice solving equations.
+            hint: Word problems
+      - key: solve-problem-by-changing
+        kind: chunk
+        type: chunk_substitution
+        title: 说靠改方法解决
+        chunk: solved the problem by changing how the
+        chunkMeaning: 通过改变做法解决问题
+        direction: zh_to_en
+        items:
+          - zh: 我们靠调整流程解决了问题。
+            answer: We solved the problem by changing how the workflow runs.
+            hint: by changing how
+          - zh: 团队靠改反馈节奏解决了拖延。
+            answer: The team solved the delay by changing how feedback was given.
+            hint: how feedback was given
+          - zh: 老师通过改变提问方式解决了冷场。
+            answer: The teacher solved the awkward silence by changing how she asked questions.
+            hint: how she asked questions
+      - key: learning-rules-wont-solve
+        kind: chunk
+        type: chunk_substitution
+        title: 说多背规则也解决不了输出
+        chunk: learning more rules won't automatically solve an output problem
+        chunkMeaning: 学更多规则未必解决输出困难
+        direction: zh_to_en
+        items:
+          - zh: 再多记规则也自动解决不了口语输出问题。
+            answer: Learning more rules won't automatically solve an output problem.
+            hint: won't automatically solve
+          - zh: 单靠刷题语法无法解决真实交流缺口。
+            answer: Drilling grammar alone won't automatically solve an output problem.
+            hint: Drilling grammar alone
+          - zh: 背书不能自动解决表达卡顿。
+            answer: Memorizing lists won't automatically solve an output problem.
+            hint: Memorizing lists
+      - key: understand-the-cause
+        kind: chunk
+        type: chunk_substitution
+        title: 说先找原因再解决
+        chunk: understand the cause
+        chunkMeaning: 弄清原因
+        direction: zh_to_en
+        items:
+          - zh: 先弄清原因，再谈解决方案。
+            answer: Understand the cause before you talk about solutions.
+            hint: before you talk about solutions
+          - zh: 没弄清原因就补丁只会反复出问题。
+            answer: Without understanding the cause, patches will fail again.
+            hint: patches will fail
+          - zh: 会诊的目的就是弄清病因。
+            answer: The consult is meant to understand the cause.
+            hint: The consult is meant
+      - key: solve-listen
+        kind: chunk
+        type: chunk_substitution
+        title: 听懂 solve 相关说法
+        chunk: solve
+        chunkMeaning: 解决
+        direction: en_to_zh
+        items:
+          - en: The update solved the issue, but another one appeared.
+            answer: 更新解决了那个问题，但又冒出一个新的。
+            hint: but another one
+          - en: Students learn to solve equations step by step.
+            answer: 学生逐步学习解方程。
+            hint: step by step
+          - en: Some problems are hard to solve without the right data.
+            answer: 没有合适的数据，有些问题很难解决。
+            hint: without the right data
+      - key: solve-state
+        type: vocab_sentence_building
+        title: 说清楚解决什么问题、怎么解决
+        vocabWord: solve
+        vocabMeaning: 解决
+        direction: zh_to_en
+        patterns:
+          - chunk: completely solve
+            items:
+              - zh: 迁移旧数据后才能算彻底解决。
+                answer: We can completely solve it only after migrating legacy data.
+                hint: migrating legacy data
+              - zh: 道歉没彻底修复信任。
+                answer: An apology didn't completely solve the trust issue.
+                hint: trust issue
+          - chunk: solve quickly
+            items:
+              - zh: 先快速堵住漏洞再优化。
+                answer: Solve the leak quickly first, then optimize.
+                hint: Solve the leak
+              - zh: 客服承诺两小时内解决。
+                answer: Support promised to solve it quickly within two hours.
+                hint: within two hours
+          - chunk: be hard to solve
+            items:
+              - zh: 多方利益纠缠使议题难解。
+                answer: Competing interests make the issue hard to solve.
+                hint: Competing interests
+              - zh: 没有复现步骤，bug 很难解决。
+                answer: Without repro steps, the bug is hard to solve.
+                hint: repro steps
+      - key: solve-problem-other
+        type: pattern_drill
+        title: 说解决别的问题
+        pattern: solve a problem
+        patternMeaning: 解决问题
+        direction: zh_to_en
+        items:
+          - zh: 新接口解决了同步延迟。
+            answer: The new API solved the sync delay problem.
+            hint: sync delay
+          - zh: 面对面谈一次能解决误会。
+            answer: One face-to-face talk can solve the misunderstanding.
+            hint: misunderstanding
+          - zh: 预算削减后很难解决人手问题。
+            answer: After budget cuts, it's hard to solve staffing problems.
+            hint: staffing problems
+      - key: solve-issue-other
+        type: pattern_drill
+        title: 说处理别的事端
+        pattern: solve an issue
+        patternMeaning: 解决问题
+        direction: zh_to_en
+        items:
+          - zh: 热修复解决了登录异常。
+            answer: The hotfix solved the login issue.
+            hint: login issue
+          - zh: 调解员帮我们解决了租约纠纷。
+            answer: The mediator solved the lease issue for us.
+            hint: lease issue
+          - zh: 更换供应商可能解决质量投诉。
+            answer: Switching suppliers might solve the quality issue.
+            hint: quality issue
+      - key: solve-puzzle-other
+        type: pattern_drill
+        title: 说解开别的谜题
+        pattern: solve a puzzle
+        patternMeaning: 解谜
+        direction: zh_to_en
+        items:
+          - zh: 外媒花数周解开选举谜团。
+            answer: Outlets spent weeks solving the election puzzle.
+            hint: election puzzle
+          - zh: 读者在评论区合力解谜。
+            answer: Readers solved the plot puzzle together in the comments.
+            hint: plot puzzle
+          - zh: 孩子靠地图提示解开寻宝谜题。
+            answer: The kid solved the treasure puzzle using map clues.
+            hint: map clues
+      - key: solve-equation-other
+        type: pattern_drill
+        title: 说解别的方程
+        pattern: solve an equation
+        patternMeaning: 解方程
+        direction: zh_to_en
+        items:
+          - zh: 计算器能快速解二次方程。
+            answer: A calculator can solve quadratic equations quickly.
+            hint: quadratic equations
+          - zh: 先化简再解方程更省力。
+            answer: Simplify first, then solve the equation.
+            hint: Simplify first
+          - zh: 小组合作解不等式方程组。
+            answer: Groups solved the system of inequalities together.
+            hint: system of inequalities
+      - key: solve-mystery-other
+        type: pattern_drill
+        title: 说揭开别的谜团
+        pattern: solve a mystery
+        patternMeaning: 揭开谜团
+        direction: zh_to_en
+        items:
+          - zh: 纪录片试图揭开失踪谜团。
+            answer: The documentary tries to solve the disappearance mystery.
+            hint: disappearance mystery
+          - zh: 科学史家解开了失传导体的谜。
+            answer: Historians solved the mystery of the lost manuscript.
+            hint: lost manuscript
+          - zh: 传感器日志帮工程师解开了间歇故障之谜。
+            answer: Sensor logs helped engineers solve the intermittent fault mystery.
+            hint: intermittent fault
+      - key: solve-by-doing-other
+        type: pattern_drill
+        title: 说通过做法解决问题
+        pattern: solve a problem by doing
+        patternMeaning: 通过……解决
+        direction: zh_to_en
+        items:
+          - zh: 我们通过缩短反馈环解决了拖延。
+            answer: We solved the delay problem by shortening the feedback loop.
+            hint: shortening the feedback loop
+          - zh: 设计师靠增加对比度解决了可读性问题。
+            answer: The designer solved the readability problem by increasing contrast.
+            hint: increasing contrast
+          - zh: 多练输出才能解决卡顿。
+            answer: You solve the hesitation problem by practicing output more.
+            hint: practicing output more
+      - key: hard-to-solve-other
+        type: pattern_drill
+        title: 说别的问题难解
+        pattern: be hard to solve
+        patternMeaning: 难以解决
+        direction: zh_to_en
+        items:
+          - zh: 跨时区协作问题很难彻底解决。
+            answer: Cross-time-zone collaboration is hard to solve completely.
+            hint: Cross-time-zone
+          - zh: 在噪音环境下，识别问题难解。
+            answer: Recognition issues are hard to solve in noisy rooms.
+            hint: in noisy rooms
+          - zh: 没有政治意愿，气候难题难解。
+            answer: Climate challenges are hard to solve without political will.
+            hint: political will
+      - key: solve-problem-build
+        type: sentence_decomposition
+        title: 把解决问题说完整
+        sourceKind: chunk
+        sourceText: solve the problem
+        fullSentence: We solved the problem by changing how feedback was collected, not by adding more rules.
+        fullSentenceZh: 我们通过改变反馈收集方式解决了问题，而不是再加规则。
+        levels:
+          - level: 1
+            label: 核心句
+            en: We solved the problem.
+            zh: 我们解决了问题。
+            highlight: ''
+            hint: 先说我们解决了问题
+          - level: 2
+            label: 加方法
+            en: We solved the problem by changing how feedback was collected.
+            zh: 我们通过改变反馈收集方式解决了问题。
+            highlight: by changing how feedback was collected
+            hint: 加上通过改变反馈收集方式
+          - level: 3
+            label: 完整句
+            en: We solved the problem by changing how feedback was collected, not by adding more rules.
+            zh: 我们通过改变反馈收集方式解决了问题，而不是再加规则。
+            highlight: not by adding more rules
+            hint: 补上而不是再加规则
+      - key: solve-case-build
+        type: sentence_decomposition
+        title: 把破案说完整
+        sourceKind: chunk
+        sourceText: solve a case
+        fullSentence: The detective solved the case after finding a receipt that placed the suspect at the scene.
+        fullSentenceZh: 侦探在找到一张把嫌犯与现场联系起来的收据后破了案。
+        levels:
+          - level: 1
+            label: 核心句
+            en: The detective solved the case.
+            zh: 侦探破了案。
+            highlight: ''
+            hint: 先说侦探破案
+          - level: 2
+            label: 加线索
+            en: The detective solved the case after finding a receipt.
+            zh: 侦探在找到一张收据后破了案。
+            highlight: after finding a receipt
+            hint: 加上在找到收据后
+          - level: 3
+            label: 完整句
+            en: The detective solved the case after finding a receipt that placed the suspect at the scene.
+            zh: 侦探在找到一张把嫌犯与现场联系起来的收据后破了案。
+            highlight: placed the suspect at the scene
+            hint: 补上把嫌犯与现场联系起来

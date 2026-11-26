@@ -1,0 +1,369 @@
+learning:
+  exercises:
+    pipeline:
+      - key: fail-to-notice
+        kind: chunk
+        type: chunk_substitution
+        title: 说没能注意到
+        chunk: failed to notice the mistake
+        chunkMeaning: 没注意到错误
+        direction: zh_to_en
+        items:
+          - zh: 我漏看了表格里的笔误。
+            answer: I failed to notice the mistake in the form.
+            hint: in the form
+          - zh: 审核员没发现页码错位。
+            answer: The reviewer failed to notice the page-number error.
+            hint: page-number error
+          - zh: 截止日期写在脚注，很多人没看见。
+            answer: Many people failed to notice the deadline hidden in a footnote.
+            hint: hidden in a footnote
+      - key: fail-to-understand
+        kind: chunk
+        type: chunk_substitution
+        title: 说没能理解要点
+        chunk: failed to understand the main point
+        chunkMeaning: 没抓住重点
+        direction: zh_to_en
+        items:
+          - zh: 我没能理解演讲的核心论点。
+            answer: I failed to understand the main point of the talk.
+            hint: of the talk
+          - zh: 学生没听懂老师强调的评分标准。
+            answer: Students failed to understand the main point about grading.
+            hint: about grading
+          - zh: 译文太拗口，读者抓不住作者意思。
+            answer: The awkward translation made readers fail to understand the main point.
+            hint: awkward translation
+      - key: fail-to-meet
+        kind: chunk
+        type: chunk_substitution
+        title: 说未达预期
+        chunk: failed to meet expectations
+        chunkMeaning: 未达期望
+        direction: zh_to_en
+        items:
+          - zh: 初代产品在口碑上没能达到预期。
+            answer: The first version failed to meet expectations.
+            hint: first version
+          - zh: 季度营收不及分析师预估。
+            answer: Quarterly revenue failed to meet expectations.
+            hint: Quarterly revenue
+          - zh: 候选人在终面表现平平，让 HR 失望。
+            answer: The candidate failed to meet expectations in the final interview.
+            hint: final interview
+      - key: completely-fail
+        kind: chunk
+        type: chunk_substitution
+        title: 说彻底失败
+        chunk: completely failed
+        chunkMeaning: 完全失败
+        direction: zh_to_en
+        items:
+          - zh: 那次路演彻底砸了。
+            answer: The roadshow completely failed.
+            hint: roadshow
+          - zh: 试点城市用户零增长，项目夭折。
+            answer: With zero user growth, the pilot completely failed.
+            hint: zero user growth
+          - zh: 他把承诺说得很满，结果一项没兑现。
+            answer: He overpromised and completely failed.
+            hint: overpromised
+      - key: fail-badly
+        kind: chunk
+        type: chunk_substitution
+        title: 说惨败
+        chunk: failed badly
+        chunkMeaning: 输得很惨
+        direction: zh_to_en
+        items:
+          - zh: 第一版产品在市场上惨败。
+            answer: The first version failed badly on the market.
+            hint: on the market
+          - zh: 友谊赛我们零比五落败。
+            answer: We failed badly in the friendly match, losing five-nil.
+            hint: five-nil
+          - zh: 改版上线当天崩溃，口碑崩盘。
+            answer: The relaunch failed badly when the app crashed on day one.
+            hint: crashed on day one
+      - key: fail-exam
+        kind: chunk
+        type: chunk_substitution
+        title: 说考试不及格
+        chunk: failed the exam
+        chunkMeaning: 考试没过
+        direction: zh_to_en
+        items:
+          - zh: 他法律资格考试没通过。
+            answer: He failed the bar exam.
+            hint: bar exam
+          - zh: 补考两次，她还是没过驾照路考。
+            answer: After two retakes, she still failed the driving test.
+            hint: driving test
+          - zh: 全班就两人挂科，他很懊恼。
+            answer: Only two students failed the exam, and he was one of them.
+            hint: one of them
+      - key: fail-at-business
+        kind: chunk
+        type: chunk_substitution
+        title: 说初次创业失败
+        chunk: failed at running his first business
+        chunkMeaning: 第一次做生意失败
+        direction: zh_to_en
+        items:
+          - zh: 他第一次创业以失败告终。
+            answer: He failed at running his first business.
+            hint: first business
+          - zh: 婚纱店开半年就关门，她吸取教训再创业。
+            answer: She failed at running her first business when the bridal shop closed.
+            hint: bridal shop
+          - zh: 不少创始人首家公司撑不过三年。
+            answer: Many founders fail at running their first business within three years.
+            hint: within three years
+      - key: never-fails-to-surprise
+        kind: chunk
+        type: chunk_substitution
+        title: 说总能带来惊喜
+        chunk: never fails to surprise me
+        chunkMeaning: 总让我惊喜
+        direction: zh_to_en
+        items:
+          - zh: 这部动画片每次看都有新梗，从不让人失望。
+            answer: This cartoon never fails to surprise me.
+            hint: This cartoon
+          - zh: 姥姥的手艺年年翻新，家人都叹服。
+            answer: Grandma's cooking never fails to surprise me.
+            hint: Grandma's cooking
+          - zh: 这座小城每逢节日都有花样，游客赞不绝口。
+            answer: The town never fails to surprise me during festivals.
+            hint: during festivals
+      - key: fail-someone
+        kind: chunk
+        type: chunk_substitution
+        title: 说辜负信任自己的人
+        chunk: "felt I'd failed the people who trusted me"
+        chunkMeaning: 觉得辜负了信任我的人
+        direction: zh_to_en
+        items:
+          - zh: 我觉得辜负了信任我的人。
+            answer: I felt I'd failed the people who trusted me.
+            hint: who trusted me
+          - zh: 项目黄了，他对团队满怀愧疚。
+            answer: When the project collapsed, he felt he'd failed the people who trusted him.
+            hint: project collapsed
+          - zh: 撤稿后，作者向读者道歉，自觉失信。
+            answer: After the retraction, the author felt he'd failed the people who trusted him.
+            hint: After the retraction
+      - key: after-failed-attempts
+        kind: chunk
+        type: chunk_substitution
+        title: 说几次失败后
+        chunk: after several failed attempts
+        chunkMeaning: 数次失败后
+        direction: zh_to_en
+        items:
+          - zh: 几次尝试都失败后，他们换了策略。
+            answer: After several failed attempts, they changed strategy.
+            hint: changed strategy
+          - zh: 连线老断，实验在第五次才成功。
+            answer: The line kept dropping; after several failed attempts, the experiment worked.
+            hint: the experiment worked
+          - zh: 开锁匠试了好多把钥匙才打开门。
+            answer: After several failed attempts, the locksmith opened the door.
+            hint: locksmith
+      - key: fail-listen
+        kind: chunk
+        type: chunk_substitution
+        title: 听懂对方的失败
+        chunk: fail
+        chunkMeaning: 失败；未能
+        direction: en_to_zh
+        items:
+          - en: I failed to understand the main point because the slides jumped too fast.
+            answer: 幻灯片跳得太快，我没抓住演讲要点。
+            hint: slides jumped too fast
+          - en: The product failed to meet expectations after the price hike.
+            answer: 涨价之后，产品没能达到大家的预期。
+            hint: price hike
+          - en: After several failed attempts, the team finally managed to deploy the fix.
+            answer: 几次失败后，团队总算把补丁部署上去了。
+            hint: deploy the fix
+      - key: fail-state
+        type: vocab_sentence_building
+        title: 说未能做到、考试挂科与惨败
+        vocabWord: fail
+        vocabMeaning: 失败；未能
+        direction: zh_to_en
+        patterns:
+          - chunk: fail to
+            items:
+              - zh: 邮件系统故障，我没能按时回复客户。
+                answer: The mail server went down, so I failed to reply to the client on time.
+                hint: mail server
+              - zh: 雾太大，飞行员未能按计划降落。
+                answer: In thick fog, the pilot failed to land on schedule.
+                hint: thick fog
+          - chunk: fail badly
+            items:
+              - zh: 新口味试吃会反响很差，产品出师不利。
+                answer: The new flavor failed badly at the tasting event.
+                hint: tasting event
+              - zh: 辩论队首轮就被刷下，输得毫无招架之力。
+                answer: The debate team failed badly in the opening round.
+                hint: opening round
+          - chunk: fail to meet
+            items:
+              - zh: 第四季度出货未达董事会定的目标。
+                answer: Q4 shipments failed to meet the board's target.
+                hint: board's target
+              - zh: 续费活动参与率低，没达到 KPI。
+                answer: The renewal campaign failed to meet its KPI.
+                hint: renewal campaign
+      - key: fail-to-other
+        type: pattern_drill
+        title: 说没能做成别的事
+        pattern: "I failed to [do]."
+        patternMeaning: 我未能……
+        direction: zh_to_en
+        items:
+          - zh: 闹钟没响，我没能赶上晨会。
+            answer: I failed to make the morning stand-up.
+            hint: morning stand-up
+          - zh: 她没能说服房东降租。
+            answer: She failed to convince the landlord to lower the rent.
+            hint: lower the rent
+          - zh: 我们没能在暴雨前把帐篷固定好。
+            answer: We failed to secure the tent before the storm.
+            hint: secure the tent
+      - key: fail-at-other
+        type: pattern_drill
+        title: 说在别的活动上失败
+        pattern: fail at [activity]
+        patternMeaning: 在……上失败
+        direction: zh_to_en
+        items:
+          - zh: 他在第一次半程马拉松中抽筋退赛。
+            answer: He failed at his first half marathon when he cramped up.
+            hint: cramped up
+          - zh: 她在烘焙比赛里烤糊了蛋糕。
+            answer: She failed at the baking contest when the cake burned.
+            hint: baking contest
+          - zh: 不少人在戒糖第一个月就破功。
+            answer: Many people fail at quitting sugar in the first month.
+            hint: quitting sugar
+      - key: fail-exam-other
+        type: pattern_drill
+        title: 说别的考试没过
+        pattern: fail an exam
+        patternMeaning: 考试不及格
+        direction: zh_to_en
+        items:
+          - zh: 听力拖了后腿，她口译证没过。
+            answer: Weak listening made her fail the interpreter exam.
+            hint: interpreter exam
+          - zh: 三个人因作弊被判该科不及格。
+            answer: Three students failed the course exam for cheating.
+            hint: for cheating
+          - zh: 升级考试落榜，他准备来年再战。
+            answer: He failed the promotion exam and plans to retry next year.
+            hint: promotion exam
+      - key: fail-meet-other
+        type: pattern_drill
+        title: 说别的方面未达标准
+        pattern: fail to meet [standard]
+        patternMeaning: 未达到……
+        direction: zh_to_en
+        items:
+          - zh: 碳排放指标今年又超标了。
+            answer: This year we failed to meet the carbon cap again.
+            hint: carbon cap
+          - zh: 新楼隔音测试没过关。
+            answer: The new building failed to meet the noise standard.
+            hint: noise standard
+          - zh: 代工良品率低于合同要求。
+            answer: The factory failed to meet the contract yield rate.
+            hint: yield rate
+      - key: completely-fail-other
+        type: pattern_drill
+        title: 说别的事彻底失败
+        pattern: completely fail
+        patternMeaning: 彻底失败
+        direction: zh_to_en
+        items:
+          - zh: 跨界联名周边滞销，品牌自嘲「翻车」。
+            answer: The crossover merch completely failed to sell.
+            hint: crossover merch
+          - zh: 机器人演示当众摔倒，直播尴尬收场。
+            answer: The robot demo completely failed on livestream.
+            hint: on livestream
+          - zh: 雨天户外婚礼仪式泡汤。
+            answer: The outdoor ceremony completely failed in the rain.
+            hint: in the rain
+      - key: never-fail-other
+        type: pattern_drill
+        title: 说别的事总不会让人失望
+        pattern: never fail to [do]
+        patternMeaning: 总能……
+        direction: zh_to_en
+        items:
+          - zh: 这条沿海公路的日落从没让人失望。
+            answer: Sunsets on this coastal road never fail to amaze me.
+            hint: amaze me
+          - zh: 老教授的期末答疑总会点亮学生思路。
+            answer: The professor's review sessions never fail to inspire students.
+            hint: review sessions
+          - zh: 每年烟花秀都能把夜空染成画布。
+            answer: The fireworks never fail to paint the night sky.
+            hint: paint the night sky
+      - key: fail-to-build
+        type: sentence_decomposition
+        title: 把未能做到说完整
+        sourceKind: chunk
+        sourceText: failed to understand the main point
+        fullSentence: I failed to understand the main point because the speaker jumped between three topics without a clear thread.
+        fullSentenceZh: 主讲人在三个话题间乱跳、没有主线，我没听懂重点。
+        levels:
+          - level: 1
+            label: 核心句
+            en: I failed to understand the main point.
+            zh: 我没能理解要点。
+            highlight: ''
+            hint: 先说没懂要点
+          - level: 2
+            label: 加原因
+            en: I failed to understand the main point because the speaker jumped between topics.
+            zh: 主讲人话题乱跳，我没听懂要点。
+            highlight: jumped between topics
+            hint: 加上话题乱跳
+          - level: 3
+            label: 完整句
+            en: I failed to understand the main point because the speaker jumped between three topics without a clear thread.
+            zh: 主讲人在三个话题间乱跳、没有主线，我没听懂重点。
+            highlight: three topics without a clear thread
+            hint: 补上三个话题、没有主线
+      - key: fail-meet-build
+        type: sentence_decomposition
+        title: 把未达预期说完整
+        sourceKind: chunk
+        sourceText: failed to meet expectations
+        fullSentence: The update failed to meet expectations because users still could not export their data after the patch.
+        fullSentenceZh: 补丁上线后用户仍无法导出数据，这次更新没能达到大家的预期。
+        levels:
+          - level: 1
+            label: 核心句
+            en: The update failed to meet expectations.
+            zh: 这次更新未达预期。
+            highlight: ''
+            hint: 先说未达预期
+          - level: 2
+            label: 加主语
+            en: After the patch, the update failed to meet expectations.
+            zh: 补丁之后，这次更新未达预期。
+            highlight: After the patch
+            hint: 加上补丁之后
+          - level: 3
+            label: 完整句
+            en: The update failed to meet expectations because users still could not export their data after the patch.
+            zh: 补丁上线后用户仍无法导出数据，这次更新没能达到大家的预期。
+            highlight: could not export their data
+            hint: 补上仍无法导出数据

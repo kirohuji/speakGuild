@@ -1,0 +1,369 @@
+learning:
+  exercises:
+    pipeline:
+      - key: need-improve-design
+        kind: chunk
+        type: chunk_substitution
+        title: 说需要改进设计
+        chunk: need to improve the design
+        chunkMeaning: 需要改进设计
+        direction: zh_to_en
+        items:
+          - zh: 我们得把界面设计再打磨一下。
+            answer: We need to improve the design.
+            hint: We need to
+          - zh: 客户反馈之后，团队决定重做视觉。
+            answer: After client feedback, the team decided to improve the design.
+            hint: After client feedback
+          - zh: 竞品上线后，我们意识到设计必须升级。
+            answer: Once the rival launched, we knew we had to improve the design.
+            hint: Once the rival launched
+      - key: english-has-improved
+        kind: chunk
+        type: chunk_substitution
+        title: 说英语有进步
+        chunk: my English has improved
+        chunkMeaning: 我的英语进步了
+        direction: zh_to_en
+        items:
+          - zh: 我的英语比以前好多了。
+            answer: My English has improved.
+            hint: My English has improved
+          - zh: 坚持每日输出半年，她的口语明显见长。
+            answer: After six months of daily output, her English has improved.
+            hint: daily output
+          - zh: 交换项目回来，同事都说我英语好了不少。
+            answer: After the exchange, coworkers say my English has improved.
+            hint: After the exchange
+      - key: improved-at-explaining
+        kind: chunk
+        type: chunk_substitution
+        title: 说解释更清楚了
+        chunk: "she's improved at explaining things clearly"
+        chunkMeaning: 她解释事情更清楚了
+        direction: zh_to_en
+        items:
+          - zh: 她如今能把复杂概念讲得很清楚。
+            answer: She's improved at explaining things clearly.
+            hint: explaining things clearly
+          - zh: 新老师比上学期更会引导学生提问。
+            answer: The new teacher has improved at explaining things clearly.
+            hint: has improved at
+          - zh: 练了答辩技巧后，主管汇报条理多了。
+            answer: After practicing pitches, the manager has improved at explaining things clearly.
+            hint: After practicing pitches
+      - key: gradually-improve
+        kind: chunk
+        type: chunk_substitution
+        title: 说逐渐改善
+        chunk: your fluency will gradually improve
+        chunkMeaning: 流利度会逐渐提高
+        direction: zh_to_en
+        items:
+          - zh: 你的流利度会慢慢上来。
+            answer: Your fluency will gradually improve.
+            hint: Your fluency will
+          - zh: 只要保持练习，发音会一点点变好。
+            answer: With steady practice, your pronunciation will gradually improve.
+            hint: pronunciation
+          - zh: 教练说耐力要循序渐进地提升。
+            answer: The coach said your stamina will gradually improve.
+            hint: stamina
+      - key: improve-efficiency
+        kind: chunk
+        type: chunk_substitution
+        title: 说提高效率
+        chunk: automation can improve efficiency
+        chunkMeaning: 自动化能提高效率
+        direction: zh_to_en
+        items:
+          - zh: 自动化有助于提高效率。
+            answer: Automation can improve efficiency.
+            hint: Automation can
+          - zh: 新排班系统让夜班交接快了一半。
+            answer: The new scheduling system can improve efficiency on night shifts.
+            hint: night shifts
+          - zh: 合并账号后，客服处理重复工单更省时。
+            answer: Merging accounts helped improve efficiency for support tickets.
+            hint: support tickets
+      - key: improve-quality
+        kind: chunk
+        type: chunk_substitution
+        title: 说提升质量
+        chunk: need to improve the quality of the output
+        chunkMeaning: 需要提高产出质量
+        direction: zh_to_en
+        items:
+          - zh: 我们必须提高成品的质量。
+            answer: We need to improve the quality of the output.
+            hint: quality of the output
+          - zh: 录音师换了话筒，音质立刻改善。
+            answer: The engineer improved the quality of the output by swapping mics.
+            hint: by swapping mics
+          - zh: 质检不过关，厂长要求整条线整改。
+            answer: After QC failed, the plant manager ordered us to improve the quality of the output.
+            hint: plant manager
+      - key: improve-your-chances
+        kind: chunk
+        type: chunk_substitution
+        title: 说提高成功几率
+        chunk: improve your chances
+        chunkMeaning: 提高成功可能性
+        direction: zh_to_en
+        items:
+          - zh: 提前准备几个例子能提高你的胜算。
+            answer: Preparing a few examples can improve your chances.
+            hint: Preparing a few examples
+          - zh: 多投两家公司，不妨试试内推。
+            answer: Applying through referrals can improve your chances with two firms.
+            hint: through referrals
+          - zh: 面试前模拟问答有助于拿 offer。
+            answer: Mock interviews before the talk can improve your chances.
+            hint: Mock interviews
+      - key: greatly-improve
+        kind: chunk
+        type: chunk_substitution
+        title: 说大幅改善
+        chunk: greatly improved performance
+        chunkMeaning: 性能大幅提升
+        direction: zh_to_en
+        items:
+          - zh: 这次更新让性能大幅提升。
+            answer: The update greatly improved performance.
+            hint: The update
+          - zh: 换固态硬盘后，开机速度飞跃。
+            answer: Switching to an SSD greatly improved performance.
+            hint: Switching to an SSD
+          - zh: 优化查询后，报表几秒钟就能刷出。
+            answer: Optimizing queries greatly improved performance on reports.
+            hint: Optimizing queries
+      - key: improve-sound-quality
+        kind: chunk
+        type: chunk_substitution
+        title: 说改善录音音质
+        chunk: improved the sound quality by moving the microphone closer
+        chunkMeaning: 靠挪近麦克风改善音质
+        direction: zh_to_en
+        items:
+          - zh: 把麦克风挪近后，录音干净多了。
+            answer: We improved the sound quality by moving the microphone closer.
+            hint: moving the microphone closer
+          - zh: 加个防喷罩，啸叫问题缓解不少。
+            answer: Adding a pop filter improved the sound quality noticeably.
+            hint: pop filter
+          - zh: 调低空调风速，背景噪声小了一圈。
+            answer: Turning down the AC improved the sound quality in the room.
+            hint: Turning down the AC
+      - key: completely-fail-improve
+        kind: chunk
+        type: chunk_substitution
+        title: 说小幅改进能累积
+        chunk: small improvements can eventually lead to something much
+        chunkMeaning: 小改进终能积累成大变化
+        direction: zh_to_en
+        items:
+          - zh: 小改进最终会汇成巨大进步。
+            answer: Small improvements can eventually lead to something much bigger.
+            hint: something much bigger
+          - zh: 每天多背五个词，一年下来词汇量翻倍。
+            answer: Small improvements in vocabulary can eventually lead to something much more fluent.
+            hint: vocabulary
+          - zh: 微调握拍角度，几周内发球稳定许多。
+            answer: Small improvements in your grip can eventually lead to something much more consistent.
+            hint: your grip
+      - key: improve-listen
+        kind: chunk
+        type: chunk_substitution
+        title: 听懂对方的改进
+        chunk: improve
+        chunkMeaning: 改进；提高
+        direction: en_to_zh
+        items:
+          - en: Your fluency will gradually improve if you keep speaking every day.
+            answer: 若坚持每天开口，你的流利度会逐渐提高。
+            hint: keep speaking every day
+          - en: We need to improve the quality of the output before the demo.
+            answer: 演示前我们得把产出质量提上去。
+            hint: before the demo
+          - en: Preparing examples in advance can improve your chances in interviews.
+            answer: 提前准备例子能提高你面试成功的可能性。
+            hint: in interviews
+      - key: improve-state
+        type: vocab_sentence_building
+        title: 说改进某事、逐渐变好与提效
+        vocabWord: improve
+        vocabMeaning: 改进；提高
+        direction: zh_to_en
+        patterns:
+          - chunk: improve [something]
+            items:
+              - zh: 我们要改进 onboarding 流程减少流失。
+                answer: We need to improve the onboarding flow to cut churn.
+                hint: onboarding flow
+              - zh: 编辑建议她改进段落的逻辑衔接。
+                answer: The editor asked her to improve the transitions in the draft.
+                hint: transitions
+          - chunk: gradually improve
+            items:
+              - zh: 睡眠规律后，焦虑会慢慢减轻。
+                answer: With a sleep routine, anxiety may gradually improve.
+                hint: sleep routine
+              - zh: 班组安全纪录一季比一季好。
+                answer: Safety records on the line gradually improve each quarter.
+                hint: each quarter
+          - chunk: improve efficiency
+            items:
+              - zh: 把审批缩成两级能明显提升效率。
+                answer: Cutting approvals to two steps can improve efficiency.
+                hint: two steps
+              - zh: 用模板写周报能节省经理时间。
+                answer: Weekly report templates improve efficiency for managers.
+                hint: for managers
+      - key: improve-something-other
+        type: pattern_drill
+        title: 说改进别的事物
+        pattern: "I improved [something] by [doing]."
+        patternMeaning: 我通过……改进了……
+        direction: zh_to_en
+        items:
+          - zh: 我把故事结构改顺了，靠重新排章节。
+            answer: I improved the story structure by reordering the chapters.
+            hint: reordering the chapters
+          - zh: 她通过临摹名家，把素描明暗练好了。
+            answer: She improved her shading by copying master sketches.
+            hint: copying master sketches
+          - zh: 我们靠合并仓库减少了冲突。
+            answer: We improved merge times by consolidating repos.
+            hint: consolidating repos
+      - key: improve-at-other
+        type: pattern_drill
+        title: 说在别处更有进步
+        pattern: improve at [noun/doing]
+        patternMeaning: 在……上进步
+        direction: zh_to_en
+        items:
+          - zh: 他这学期在课堂讨论上大胆多了。
+            answer: He's improved at speaking up in class discussions.
+            hint: speaking up
+          - zh: 孩子练琴三个月，节奏稳了许多。
+            answer: After three months, she's improved at keeping tempo.
+            hint: keeping tempo
+          - zh: 转行做销售后，她领单能力突飞猛进。
+            answer: Since switching to sales, she's improved at closing deals.
+            hint: closing deals
+      - key: improve-quality-other
+        type: pattern_drill
+        title: 说提升别的质量
+        pattern: improve quality
+        patternMeaning: 提升质量
+        direction: zh_to_en
+        items:
+          - zh: 农场改滴灌后，草莓个头更均匀。
+            answer: Drip irrigation helped improve quality on the strawberries.
+            hint: Drip irrigation
+          - zh: 医院更新设备是为了提高影像清晰度。
+            answer: The hospital upgraded gear to improve quality in imaging.
+            hint: in imaging
+          - zh: 品控加了一道红外扫描，次品率降了。
+            answer: An extra infrared scan improved quality on the line.
+            hint: infrared scan
+      - key: improve-efficiency-other
+        type: pattern_drill
+        title: 说在别的环节提效
+        pattern: improve efficiency
+        patternMeaning: 提高效率
+        direction: zh_to_en
+        items:
+          - zh: 把会议默认改成二十五分钟能省不少时间。
+            answer: Defaulting meetings to twenty-five minutes can improve efficiency.
+            hint: twenty-five minutes
+          - zh: 自动填表让入职手续快了一倍。
+            answer: Auto-filled forms improve efficiency during onboarding.
+            hint: during onboarding
+          - zh: 共享组件库减少了重复造轮子。
+            answer: A shared component library improves efficiency across teams.
+            hint: across teams
+      - key: gradually-improve-other
+        type: pattern_drill
+        title: 说别的事慢慢变好
+        pattern: gradually improve
+        patternMeaning: 逐渐改善
+        direction: zh_to_en
+        items:
+          - zh: 膝盖康复要几个月才会完全好转。
+            answer: The knee will gradually improve over several months.
+            hint: over several months
+          - zh: 新土壤透气性好了，盆栽会慢慢恢复。
+            answer: With better soil, the plant will gradually improve.
+            hint: better soil
+          - zh: 信任破裂后，关系只能一点一点修补。
+            answer: Trust will gradually improve only with steady honesty.
+            hint: steady honesty
+      - key: improve-chances-other
+        type: pattern_drill
+        title: 说在别处提高胜算
+        pattern: improve your chances
+        patternMeaning: 提高机会
+        direction: zh_to_en
+        items:
+          - zh: 提前做背景调查能提高谈薪筹码。
+            answer: Researching salaries early can improve your chances in negotiation.
+            hint: in negotiation
+          - zh: 附带小样往往能提高中标率。
+            answer: Sending samples often improves your chances of winning bids.
+            hint: winning bids
+          - zh: 把作品集做成网页比 PDF 更易被搜到。
+            answer: A web portfolio can improve your chances with recruiters.
+            hint: with recruiters
+      - key: improve-by-build
+        type: sentence_decomposition
+        title: 把通过做法改进说完整
+        sourceKind: chunk
+        sourceText: improved the sound quality by moving the microphone closer
+        fullSentence: Before rerecording the podcast, I improved the sound quality by moving the microphone closer and lowering the gain.
+        fullSentenceZh: 重录播客前，我把麦克风挪近并压低增益，音质好多了。
+        levels:
+          - level: 1
+            label: 核心句
+            en: I improved the sound quality by moving the microphone closer.
+            zh: 我靠把麦克风挪近来改善音质。
+            highlight: ''
+            hint: 先说挪近麦克风
+          - level: 2
+            label: 加动作
+            en: I improved the sound quality by moving the microphone closer and lowering the gain.
+            zh: 我靠挪近麦克风并压低增益来改善音质。
+            highlight: lowering the gain
+            hint: 加上压低增益
+          - level: 3
+            label: 完整句
+            en: Before rerecording the podcast, I improved the sound quality by moving the microphone closer and lowering the gain.
+            zh: 重录播客前，我把麦克风挪近并压低增益，音质好多了。
+            highlight: Before rerecording the podcast
+            hint: 补上重录播客前
+      - key: improve-english-build
+        type: sentence_decomposition
+        title: 把英语进步说完整
+        sourceKind: chunk
+        sourceText: my English has improved
+        fullSentence: After six months of speaking English every morning, my English has improved enough that I can run stand-ups without switching to Chinese.
+        fullSentenceZh: 每天早上用英语说半年后，我的英语好到能全程英文站会而不切回中文。
+        levels:
+          - level: 1
+            label: 核心句
+            en: My English has improved.
+            zh: 我的英语进步了。
+            highlight: ''
+            hint: 先说英语进步
+          - level: 2
+            label: 加原因
+            en: After six months of daily speaking, my English has improved.
+            zh: 坚持开口半年后，我的英语进步了。
+            highlight: After six months of daily speaking
+            hint: 加上坚持开口半年
+          - level: 3
+            label: 完整句
+            en: After six months of speaking English every morning, my English has improved enough that I can run stand-ups without switching to Chinese.
+            zh: 每天早上用英语说半年后，我的英语好到能全程英文站会而不切回中文。
+            highlight: without switching to Chinese
+            hint: 补上全程英文站会

@@ -1,0 +1,402 @@
+learning:
+  exercises:
+    pipeline:
+      - key: permit-users-to-make-change
+        kind: chunk
+        type: chunk_substitution
+        title: 说允许用户改一次
+        chunk: permit users to make one change
+        chunkMeaning: 允许用户改一次
+        direction: zh_to_en
+        items:
+          - zh: 系统只允许用户修改一次。
+            answer: The system only permits users to make one change.
+            hint: only；one change
+          - zh: 条款允许用户在截止日期前改一次订单。
+            answer: The terms permit users to make one change to the order before the deadline.
+            hint: before the deadline；to the order
+          - zh: 管理员能否允许这批用户多改一次？
+            answer: Can the admin permit these users to make one more change?
+            hint: one more change
+      - key: photography-not-permitted
+        kind: chunk
+        type: chunk_substitution
+        title: 说禁止拍照
+        chunk: photography is not permitted
+        chunkMeaning: 不准摄影
+        direction: zh_to_en
+        items:
+          - zh: 展馆内禁止拍照。
+            answer: Photography is not permitted in the gallery.
+            hint: in the gallery
+          - zh: 演出期间禁止观众拍照。
+            answer: Photography is not permitted during the performance.
+            hint: during the performance
+          - zh: 法庭明确标示：禁止摄影。
+            answer: 'The courtroom is clearly marked: photography is not permitted.'
+            hint: clearly marked
+      - key: not-permitted-to-enter
+        kind: chunk
+        type: chunk_substitution
+        title: 说不得进入
+        chunk: not permitted to enter
+        chunkMeaning: 禁止进入
+        direction: zh_to_en
+        items:
+          - zh: 未登记访客不得进入实验室。
+            answer: Unregistered visitors are not permitted to enter the lab.
+            hint: Unregistered visitors；the lab
+          - zh: 员工证过期后不得进入机房。
+            answer: You're not permitted to enter the server room after your badge expires.
+            hint: after your badge expires；server room
+          - zh: 儿童不得单独进入施工区。
+            answer: Children are not permitted to enter the construction zone alone.
+            hint: construction zone；alone
+      - key: if-circumstances-permit
+        kind: chunk
+        type: chunk_substitution
+        title: 说条件允许的话
+        chunk: if circumstances permit
+        chunkMeaning: 情况允许时
+        direction: zh_to_en
+        items:
+          - zh: 条件允许的话，我们下周加一场培训。
+            answer: If circumstances permit, we'll add another training session next week.
+            hint: we'll add；next week
+          - zh: 条件允许的话，我会亲自到场。
+            answer: I'll be there in person if circumstances permit.
+            hint: in person
+          - zh: 条件允许的话，团队会延长试运行一周。
+            answer: If circumstances permit, the team will extend the pilot by one week.
+            hint: extend the pilot
+      - key: weather-permitting
+        kind: chunk
+        type: chunk_substitution
+        title: 说天气允许的话
+        chunk: weather permitting
+        chunkMeaning: 天气好的话
+        direction: zh_to_en
+        items:
+          - zh: 天气好的话，婚礼在户外举行。
+            answer: The wedding will be outdoors, weather permitting.
+            hint: outdoors
+          - zh: 天气允许的话，我们周六去徒步。
+            answer: We'll go hiking on Saturday, weather permitting.
+            hint: go hiking；on Saturday
+          - zh: 试飞定在周五，天气允许就行。
+            answer: The test flight is set for Friday, weather permitting.
+            hint: test flight
+      - key: legally-permitted-activity
+        kind: chunk
+        type: chunk_substitution
+        title: 说法律允许的活动
+        chunk: legally permitted activity
+        chunkMeaning: 合法许可活动
+        direction: zh_to_en
+        items:
+          - zh: 这是在法律允许范围内的活动。
+            answer: This is a legally permitted activity.
+            hint: This is
+          - zh: 只有经过登记才是法律允许的营活动。
+            answer: Only registered events count as legally permitted activity.
+            hint: Only registered；count as
+          - zh: 律师确认这种数据共享属于法律允许的行为。
+            answer: The lawyer confirmed this data sharing is legally permitted activity.
+            hint: confirmed；data sharing
+      - key: outside-food-not-permitted
+        kind: chunk
+        type: chunk_substitution
+        title: 说不许自带食物
+        chunk: outside food not permitted
+        chunkMeaning: 禁止外食
+        direction: zh_to_en
+        items:
+          - zh: 影院内禁止自带食物。
+            answer: Outside food is not permitted in the cinema.
+            hint: in the cinema
+          - zh: 场馆告示写明：外食不得带入。
+            answer: The venue sign says outside food is not permitted.
+            hint: venue sign
+          - zh: 游乐园不允许游客自带食物进园区。
+            answer: The theme park doesn't permit visitors to bring outside food into the park.
+            hint: bring；into the park
+      - key: permit-access-to-building
+        kind: chunk
+        type: chunk_substitution
+        title: 说准许进入大楼
+        chunk: permit access to the building
+        chunkMeaning: 允许进入大楼
+        direction: zh_to_en
+        items:
+          - zh: 安保只准许持证人员进入大楼。
+            answer: Security only permits access to the building for badge holders.
+            hint: only；badge holders
+          - zh: 新政策允许供应商在工作日进入大楼。
+            answer: The new policy permits suppliers access to the building on weekdays.
+            hint: on weekdays；suppliers
+          - zh: 火灾演练期间不得准许游客进入大楼。
+            answer: Don't permit visitor access to the building during the fire drill.
+            hint: during the fire drill
+      - key: only-staff-permitted-entry
+        kind: chunk
+        type: chunk_substitution
+        title: 说仅员工可进
+        chunk: only staff permitted entry
+        chunkMeaning: 仅员工准入
+        direction: zh_to_en
+        items:
+          - zh: 标牌写着：仅员工可进入。
+            answer: The sign says only staff are permitted entry.
+            hint: The sign says
+          - zh: 盘后交易区仅交易员获准进入。
+            answer: Only traders are permitted entry to the after-hours trading floor.
+            hint: after-hours trading floor
+          - zh: 夜间只有值班员工被允许进入仓库。
+            answer: At night, only on-duty staff are permitted entry to the warehouse.
+            hint: on-duty；warehouse
+      - key: permit-commercial-use
+        kind: chunk
+        type: chunk_substitution
+        title: 说允许商用
+        chunk: permit commercial use
+        chunkMeaning: 允许商业使用
+        direction: zh_to_en
+        items:
+          - zh: 这份许可允许商业使用图片。
+            answer: This license permits commercial use of the images.
+            hint: license；of the images
+          - zh: 开源协议不允许未注明的商业使用。
+            answer: The open-source license doesn't permit commercial use without attribution.
+            hint: without attribution
+          - zh: 作者书面允许我商业使用这段配乐。
+            answer: The author permitted commercial use of this soundtrack in writing.
+            hint: in writing；soundtrack
+      - key: permit-someone-to-listen
+        kind: chunk
+        type: chunk_substitution
+        title: 听懂正式允许某人做
+        chunk: permit someone to
+        chunkMeaning: 准许某人做
+        direction: en_to_zh
+        items:
+          - en: The system permits users to make one change before payment.
+            answer: 付款前，系统允许用户修改一次。
+            hint: before payment
+          - en: The city doesn't permit trucks to enter the old town at night.
+            answer: 该市不允许卡车夜间进入老城区。
+            hint: at night；old town
+          - en: Does the license permit you to share the file with clients?
+            answer: 这份许可允许你把文件分享给客户吗？
+            hint: share with clients
+      - key: be-permitted-to-listen
+        kind: chunk
+        type: chunk_substitution
+        title: 听懂获准或禁止做
+        chunk: be permitted to
+        chunkMeaning: 获准做
+        direction: en_to_zh
+        items:
+          - en: Visitors are not permitted to enter the lab without a guide.
+            answer: 没有向导，访客不得进入实验室。
+            hint: without a guide
+          - en: Staff are permitted to work remotely twice a week.
+            answer: 员工获准每周远程办公两天。
+            hint: twice a week；remotely
+          - en: Are we permitted to record this session for training?
+            answer: 我们获准录下本场培训吗？
+            hint: record；for training
+      - key: permit-state
+        type: vocab_sentence_building
+        title: 区分 permit 与 be permitted to
+        vocabWord: permit
+        vocabMeaning: 准许（较正式）
+        direction: zh_to_en
+        patterns:
+          - chunk: permit someone to
+            items:
+              - zh: 规章准许员工提前下班一次。
+                answer: The rules permit employees to leave early once.
+                hint: leave early once
+              - zh: 学校不准许学生在考场用手机。
+                answer: The school doesn't permit students to use phones in exams.
+                hint: in exams
+          - chunk: be permitted to
+            items:
+              - zh: 持证人员获准进入管制区域。
+                answer: Badge holders are permitted to enter restricted areas.
+                hint: restricted areas
+              - zh: 我们未被准许对外发布草案。
+                answer: We aren't permitted to release the draft publicly.
+                hint: release the draft
+          - chunk: not permitted
+            items:
+              - zh: 展厅内禁止拍照。
+                answer: Photography is not permitted in the exhibition hall.
+                hint: exhibition hall
+              - zh: 外食不得带入剧场。
+                answer: Outside food is not permitted in the theater.
+                hint: in the theater
+      - key: permit-to-do-other
+        type: pattern_drill
+        title: 说准许别人做别的事
+        pattern: permit [someone] to [do]
+        patternMeaning: 准许做
+        direction: zh_to_en
+        items:
+          - zh: 合同准许买方延期付款两周。
+            answer: The contract permits the buyer to delay payment for two weeks.
+            hint: delay payment
+          - zh: 大学不准许研究生缺席答辩。
+            answer: The university doesn't permit grad students to miss the defense.
+            hint: miss the defense
+          - zh: 防火墙规则准许运维临时开放端口。
+            answer: Firewall rules permit ops to open a port temporarily.
+            hint: open a port temporarily
+      - key: be-permitted-to-other
+        type: pattern_drill
+        title: 说自己获准做别的事
+        pattern: be permitted to [do]
+        patternMeaning: 获准做
+        direction: zh_to_en
+        items:
+          - zh: 导游获准带团进入修复中的教堂。
+            answer: Guides are permitted to take groups into the church under restoration.
+            hint: under restoration
+          - zh: 游客不被准许攀爬古迹外墙。
+            answer: Tourists aren't permitted to climb the monument's outer wall.
+            hint: outer wall
+          - zh: 志愿者获准在活动期间派发资料。
+            answer: Volunteers are permitted to hand out materials during the event.
+            hint: hand out materials
+      - key: not-permitted-other
+        type: pattern_drill
+        title: 说别的不被允许
+        pattern: '[something] is not permitted'
+        patternMeaning: 不允许
+        direction: zh_to_en
+        items:
+          - zh: 泳池边禁止跑步。
+            answer: Running is not permitted poolside.
+            hint: poolside
+          - zh: 会议上不允许录音。
+            answer: Recording is not permitted at the meeting.
+            hint: at the meeting
+          - zh: 校园内禁止无人机飞行。
+            answer: Drone flights are not permitted on campus.
+            hint: on campus
+      - key: circumstances-permit-other
+        type: pattern_drill
+        title: 说别的条件允许时
+        pattern: if circumstances permit
+        patternMeaning: 条件允许
+        direction: zh_to_en
+        items:
+          - zh: 条件允许的话，我们会追加捐赠。
+            answer: If circumstances permit, we'll make an additional donation.
+            hint: additional donation
+          - zh: 条件允许的话，代表团多留一天。
+            answer: The delegation will stay one more day if circumstances permit.
+            hint: stay one more day
+          - zh: 条件允许的话，施工可提前完工。
+            answer: If circumstances permit, construction can finish ahead of schedule.
+            hint: ahead of schedule
+      - key: weather-permitting-other
+        type: pattern_drill
+        title: 说别的天气允许安排
+        pattern: weather permitting
+        patternMeaning: 天气允许
+        direction: zh_to_en
+        items:
+          - zh: 天气好的话，发布会改到露台。
+            answer: The launch will move to the terrace, weather permitting.
+            hint: move to the terrace
+          - zh: 天气允许的话，孩子们去操场体育课。
+            answer: The kids will have PE on the field, weather permitting.
+            hint: PE on the field
+          - zh: 天气好的话，今晚加场露天电影。
+            answer: We'll add an outdoor movie tonight, weather permitting.
+            hint: outdoor movie
+      - key: permit-access-other
+        type: pattern_drill
+        title: 说准许访问别处
+        pattern: permit access
+        patternMeaning: 准许进入或访问
+        direction: zh_to_en
+        items:
+          - zh: 新密钥准许团队访问备份服务器。
+            answer: The new key permits the team access to the backup server.
+            hint: backup server
+          - zh: 政策不准许承包商访问生产数据库。
+            answer: Policy doesn't permit contractors access to the production database.
+            hint: contractors；production database
+          - zh: 机场临时准许媒体进入隔离区拍摄。
+            answer: The airport temporarily permitted media access to the quarantine zone for filming.
+            hint: quarantine zone
+      - key: commercial-use-other
+        type: pattern_drill
+        title: 说别的商用许可
+        pattern: permit commercial use
+        patternMeaning: 允许商用
+        direction: zh_to_en
+        items:
+          - zh: 字体授权允许在广告中商业使用。
+            answer: The font license permits commercial use in ads.
+            hint: in ads
+          - zh: 平台不允许未购买席位的商业使用。
+            answer: The platform doesn't permit commercial use without purchased seats.
+            hint: without purchased seats
+          - zh: 摄影师书面准许杂志商业使用照片。
+            answer: The photographer permitted the magazine commercial use of the photos in writing.
+            hint: in writing
+      - key: permit-change-build
+        type: sentence_decomposition
+        title: 把准许改一次说完整
+        sourceKind: chunk
+        sourceText: permit users to make one change
+        fullSentence: The system permits users to make one change before the invoice is finalized.
+        fullSentenceZh: 发票定稿前，系统允许用户修改一次。
+        levels:
+          - level: 1
+            label: 核心句
+            en: The system permits users to make one change.
+            zh: 系统允许用户修改一次。
+            highlight: ''
+            hint: 先说系统允许改一次
+          - level: 2
+            label: 加时间条件
+            en: The system permits users to make one change before payment.
+            zh: 付款前，系统允许用户修改一次。
+            highlight: before payment
+            hint: 补上付款前
+          - level: 3
+            label: 完整句
+            en: The system permits users to make one change before the invoice is finalized.
+            zh: 发票定稿前，系统允许用户修改一次。
+            highlight: before the invoice is finalized
+            hint: 把付款前具体成发票定稿前
+      - key: not-permitted-enter-build
+        type: sentence_decomposition
+        title: 把不得进入说完整
+        sourceKind: chunk
+        sourceText: not permitted to enter
+        fullSentence: Unauthorized contractors are not permitted to enter the site without a safety briefing.
+        fullSentenceZh: 未授权承包商未经安全说明不得进入工地。
+        levels:
+          - level: 1
+            label: 核心句
+            en: They are not permitted to enter.
+            zh: 他们不得进入。
+            highlight: ''
+            hint: 先说不得进入
+          - level: 2
+            label: 加地点
+            en: They are not permitted to enter the site.
+            zh: 他们不得进入工地。
+            highlight: the site
+            hint: 补上工地
+          - level: 3
+            label: 完整句
+            en: Unauthorized contractors are not permitted to enter the site without a safety briefing.
+            zh: 未授权承包商未经安全说明不得进入工地。
+            highlight: without a safety briefing
+            hint: 补上未授权和未培训条件

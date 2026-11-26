@@ -1,0 +1,418 @@
+learning:
+  exercises:
+    pipeline:
+      - key: prevent-him-from-leaving
+        kind: chunk
+        type: chunk_substitution
+        title: 说阻止他离开
+        chunk: prevent him from leaving
+        chunkMeaning: 阻止他走
+        direction: zh_to_en
+        items:
+          - zh: 保安阻止了他离开大楼。
+            answer: Security prevented him from leaving the building.
+            hint: Security；the building
+          - zh: 什么也阻止不了他离开这座城市。
+            answer: Nothing could prevent him from leaving the city.
+            hint: Nothing could
+          - zh: 医生劝家属别过早阻止病人出院。
+            answer: The doctor urged the family not to prevent him from leaving the hospital too soon.
+            hint: not to；too soon
+      - key: prevent-this-happening-again
+        kind: chunk
+        type: chunk_substitution
+        title: 说防止再发生
+        chunk: prevent this from happening again
+        chunkMeaning: 防止重演
+        direction: zh_to_en
+        items:
+          - zh: 我们得防止这种事再次发生。
+            answer: We need to prevent this from happening again.
+            hint: need to；again
+          - zh: 新流程就是为了防止问题再次发生。
+            answer: The new process is designed to prevent this from happening again.
+            hint: is designed to
+          - zh: 你能保证防止类似错误再次发生吗？
+            answer: Can you guarantee we prevent this from happening again?
+            hint: guarantee
+      - key: prevent-unauthorized-access
+        kind: chunk
+        type: chunk_substitution
+        title: 说阻止未授权访问
+        chunk: prevent unauthorized access
+        chunkMeaning: 防未授权访问
+        direction: zh_to_en
+        items:
+          - zh: 防火墙用于阻止未授权访问。
+            answer: The firewall is used to prevent unauthorized access.
+            hint: firewall
+          - zh: 双重验证能阻止未授权访问账户。
+            answer: Two-factor auth can prevent unauthorized access to accounts.
+            hint: Two-factor auth
+          - zh: 我们必须阻止外部人员未授权访问服务器。
+            answer: We must prevent outsiders from gaining unauthorized access to servers.
+            hint: outsiders；gaining
+      - key: prevent-accidents
+        kind: chunk
+        type: chunk_substitution
+        title: 说防止事故
+        chunk: prevent accidents
+        chunkMeaning: 预防事故
+        direction: zh_to_en
+        items:
+          - zh: 安全培训有助于防止事故。
+            answer: Safety training helps prevent accidents.
+            hint: Safety training
+          - zh: 限速标志用来防止交通事故。
+            answer: Speed signs are there to prevent accidents.
+            hint: Speed signs
+          - zh: 规范操作流程能防止工地事故。
+            answer: Standard operating procedures prevent accidents on site.
+            hint: on site
+      - key: prevent-damage
+        kind: chunk
+        type: chunk_substitution
+        title: 说防止损坏
+        chunk: prevent damage
+        chunkMeaning: 防止损坏
+        direction: zh_to_en
+        items:
+          - zh: 软垫可防止设备摔坏。
+            answer: Padding can prevent damage to the device.
+            hint: Padding；to the device
+          - zh: 及时关机有助于防止硬盘损坏。
+            answer: Shutting down promptly helps prevent damage to the hard drive.
+            hint: Shutting down promptly
+          - zh: 包装不当会导致无法防止运输损坏。
+            answer: Poor packaging fails to prevent shipping damage.
+            hint: Poor packaging；shipping
+      - key: help-prevent-data-loss
+        kind: chunk
+        type: chunk_substitution
+        title: 说有助于防止数据丢失
+        chunk: help prevent data loss
+        chunkMeaning: 帮助防数据丢失
+        direction: zh_to_en
+        items:
+          - zh: 自动备份有助于防止数据丢失。
+            answer: Automated backups help prevent data loss.
+            hint: Automated backups
+          - zh: 版本历史有助于防止误删导致的数据丢失。
+            answer: Version history helps prevent data loss from accidental deletes.
+            hint: accidental deletes
+          - zh: 多点冗余能帮助防止灾难性数据丢失。
+            answer: Multi-site redundancy can help prevent catastrophic data loss.
+            hint: Multi-site redundancy
+      - key: effectively-prevent-duplication
+        kind: chunk
+        type: chunk_substitution
+        title: 说有效防止重复
+        chunk: effectively prevent duplication
+        chunkMeaning: 有效防止重复
+        direction: zh_to_en
+        items:
+          - zh: 唯一约束能有效防止重复提交。
+            answer: Unique constraints effectively prevent duplication of submissions.
+            hint: Unique constraints；submissions
+          - zh: 去重规则可有效防止重复扣费。
+            answer: Deduplication rules effectively prevent duplicate charges.
+            hint: duplicate charges
+          - zh: 哈希校验能有效防止重复导入同一份文件。
+            answer: Hash checks effectively prevent importing the same file twice.
+            hint: importing；twice
+      - key: prevent-further-damage
+        kind: chunk
+        type: chunk_substitution
+        title: 说防止损害扩大
+        chunk: prevent further damage
+        chunkMeaning: 防止进一步损害
+        direction: zh_to_en
+        items:
+          - zh: 立刻止血是为了防止伤害扩大。
+            answer: Stopping the bleed immediately is to prevent further damage.
+            hint: Stopping the bleed
+          - zh: 隔离故障节点可防止进一步损害系统。
+            answer: Isolating the faulty node can prevent further damage to the system.
+            hint: Isolating；faulty node
+          - zh: 律师建议先发函以防止声誉进一步受损。
+            answer: The lawyer advised sending a letter first to prevent further damage to our reputation.
+            hint: to our reputation
+      - key: prevent-you-from-trying
+        kind: chunk
+        type: chunk_substitution
+        title: 说别让人不敢尝试
+        chunk: prevent you from trying
+        chunkMeaning: 阻止你尝试
+        direction: zh_to_en
+        items:
+          - zh: 别怕失败，别让恐惧阻止你尝试。
+            answer: Don't let fear prevent you from trying.
+            hint: Don't let fear
+          - zh: 苛刻的评价会阻止年轻人尝试新事物。
+            answer: Harsh reviews can prevent young people from trying new things.
+            hint: young people；new things
+          - zh: 预算紧张不该阻止你尝试小规模试点。
+            answer: A tight budget shouldn't prevent you from trying a small pilot.
+            hint: tight budget；small pilot
+      - key: prevent-recurrence
+        kind: chunk
+        type: chunk_substitution
+        title: 说防止再次发生
+        chunk: prevent a recurrence
+        chunkMeaning: 防止再现
+        direction: zh_to_en
+        items:
+          - zh: 我们会更新政策以防止再次发生。
+            answer: We'll update the policy to prevent a recurrence.
+            hint: update the policy
+          - zh: 根本原因在于没人采取措施防止再次发生。
+            answer: The root cause was that no one acted to prevent a recurrence.
+            hint: root cause
+          - zh: 复盘记录必须说明如何防止再次发生。
+            answer: The postmortem must explain how to prevent a recurrence.
+            hint: postmortem
+      - key: prevent-from-doing-listen
+        kind: chunk
+        type: chunk_substitution
+        title: 听懂阻止某人做某事
+        chunk: prevent someone from doing
+        chunkMeaning: 阻止某人做
+        direction: en_to_zh
+        items:
+          - en: The guard prevented him from leaving without a pass.
+            answer: 保安没让凭条就阻止他离开。
+            hint: without a pass
+          - en: Nothing could prevent her from pursuing her dream.
+            answer: 什么也阻止不了她追逐梦想。
+            hint: pursuing her dream
+          - en: The new rule prevents managers from approving expenses alone.
+            answer: 新规定阻止经理单独批准报销。
+            hint: approving expenses alone
+      - key: prevent-from-happening-listen
+        kind: chunk
+        type: chunk_substitution
+        title: 听懂防止某事发生
+        chunk: prevent something from happening
+        chunkMeaning: 防止发生
+        direction: en_to_zh
+        items:
+          - en: We added checks to prevent this from happening again.
+            answer: 我们加了校验，防止这种事再次发生。
+            hint: added checks
+          - en: Early warnings help prevent disasters from happening.
+            answer: 预警有助于防止灾害发生。
+            hint: Early warnings
+          - en: The patch prevents the bug from happening in production.
+            answer: 这个补丁防止该漏洞在生产环境再现。
+            hint: in production
+      - key: prevent-state
+        type: vocab_sentence_building
+        title: 分清阻止人与防止事发
+        vocabWord: prevent
+        vocabMeaning: 阻止；防止
+        direction: zh_to_en
+        patterns:
+          - chunk: prevent someone from doing
+            items:
+              - zh: 恶劣天气阻止航班起飞。
+                answer: Bad weather prevented flights from taking off.
+                hint: flights；taking off
+              - zh: 别用太多规矩阻止孩子探索。
+                answer: Don't use too many rules to prevent kids from exploring.
+                hint: too many rules
+          - chunk: prevent something from happening
+            items:
+              - zh: 及时打补丁可防止漏洞被利用。
+                answer: Timely patches prevent vulnerabilities from being exploited.
+                hint: vulnerabilities；being exploited
+              - zh: 演练有助于防止混乱再次发生。
+                answer: Drills help prevent chaos from happening again.
+                hint: chaos
+          - chunk: help prevent
+            items:
+              - zh: 限流有助于防止服务被压垮。
+                answer: Rate limiting helps prevent the service from being overloaded.
+                hint: rate limiting；overloaded
+              - zh: 教育宣传有助于防止诈骗蔓延。
+                answer: Awareness campaigns help prevent scams from spreading.
+                hint: scams；spreading
+      - key: prevent-from-other
+        type: pattern_drill
+        title: 说阻止别人做别的事
+        pattern: prevent [someone] from [doing]
+        patternMeaning: 阻止某人做
+        direction: zh_to_en
+        items:
+          - zh: 签证问题阻止他参加峰会。
+            answer: Visa issues prevented him from attending the summit.
+            hint: Visa issues；attending
+          - zh: 噪音法规阻止施工方夜间作业。
+            answer: Noise regulations prevent the crew from working at night.
+            hint: at night
+          - zh: 别让小挫折阻止你继续申请。
+            answer: Don't let small setbacks prevent you from continuing to apply.
+            hint: small setbacks
+      - key: prevent-happening-other
+        type: pattern_drill
+        title: 说防止别的事发生
+        pattern: prevent [something] from [happening]
+        patternMeaning: 防止发生
+        direction: zh_to_en
+        items:
+          - zh: 关阀可防止气体泄漏发生。
+            answer: Closing the valve prevents gas leaks from happening.
+            hint: gas leaks
+          - zh: 加密可防止敏感信息泄露后被轻易读出。
+            answer: Encryption prevents sensitive data from being read if it leaks.
+            hint: sensitive data
+          - zh: 定期演练可防止恐慌在危机中蔓延。
+            answer: Regular drills prevent panic from spreading during a crisis.
+            hint: during a crisis
+      - key: prevent-noun-other
+        type: pattern_drill
+        title: 说防止别的问题
+        pattern: prevent [noun]
+        patternMeaning: 防止某事
+        direction: zh_to_en
+        items:
+          - zh: 疫苗用于防止严重感染。
+            answer: Vaccines are used to prevent severe infections.
+            hint: severe infections
+          - zh: 合理作息有助于防止倦怠。
+            answer: A healthy routine helps prevent burnout.
+            hint: burnout
+          - zh: 门禁系统可防止未授权进入。
+            answer: Access control can prevent unauthorized entry.
+            hint: unauthorized entry
+      - key: help-prevent-other
+        type: pattern_drill
+        title: 说帮助防止别的情况
+        pattern: help prevent
+        patternMeaning: 帮助预防
+        direction: zh_to_en
+        items:
+          - zh: 冷静沟通有助于防止误会升级。
+            answer: Calm communication helps prevent misunderstandings from escalating.
+            hint: misunderstandings
+          - zh: 预检清单有助于防止手术疏漏。
+            answer: Pre-op checklists help prevent surgical oversights.
+            hint: Pre-op checklists
+          - zh: 开源审计有助于防止后门长期潜伏。
+            answer: Open-source audits help prevent backdoors from lingering.
+            hint: backdoors
+      - key: effectively-prevent-other
+        type: pattern_drill
+        title: 说有效防止别的问题
+        pattern: effectively prevent
+        patternMeaning: 有效预防
+        direction: zh_to_en
+        items:
+          - zh: 幂等接口能有效防止重复下单。
+            answer: Idempotent APIs effectively prevent duplicate orders.
+            hint: Idempotent APIs
+          - zh: 分段审批可有效防止资金挪用。
+            answer: Staged approval effectively prevents misuse of funds.
+            hint: misuse of funds
+          - zh: 物理隔离可有效防止交叉污染。
+            answer: Physical isolation effectively prevents cross-contamination.
+            hint: cross-contamination
+      - key: prevent-further-other
+        type: pattern_drill
+        title: 说防止别的损害扩大
+        pattern: prevent further [noun]
+        patternMeaning: 防止进一步…
+        direction: zh_to_en
+        items:
+          - zh: 封井是为了防止进一步漏油。
+            answer: Capping the well is to prevent further oil spills.
+            hint: oil spills
+          - zh: 立即道歉可防止舆论进一步发酵。
+            answer: A prompt apology can prevent further backlash.
+            hint: backlash
+          - zh: 暂停交易可防止市场进一步动荡。
+            answer: Halting trading can prevent further market turmoil.
+            hint: market turmoil
+      - key: prevent-access-other
+        type: pattern_drill
+        title: 说阻止别的访问行为
+        pattern: prevent unauthorized access
+        patternMeaning: 阻止未授权访问
+        direction: zh_to_en
+        items:
+          - zh: IP 白名单阻止未授权访问内网工具。
+            answer: IP allowlists prevent unauthorized access to internal tools.
+            hint: IP allowlists
+          - zh: 短期令牌有助于防止未授权访问 API。
+            answer: Short-lived tokens help prevent unauthorized API access.
+            hint: Short-lived tokens
+          - zh: 离职当天应撤销权限以防未授权访问。
+            answer: Permissions should be revoked on offboarding day to prevent unauthorized access.
+            hint: on offboarding day
+      - key: prevent-recurrence-other
+        type: pattern_drill
+        title: 说防止别的问题再现
+        pattern: prevent a recurrence
+        patternMeaning: 防止再现
+        direction: zh_to_en
+        items:
+          - zh: 加装传感器是为防止故障再现。
+            answer: Extra sensors were added to prevent a recurrence of the failure.
+            hint: recurrence of the failure
+          - zh: 更换供应商可防止质量问题再现。
+            answer: Switching vendors can prevent a recurrence of quality issues.
+            hint: quality issues
+          - zh: 公开报告有助于防止类似丑闻再现。
+            answer: A public report helps prevent a recurrence of similar scandals.
+            hint: similar scandals
+      - key: prevent-leaving-build
+        type: sentence_decomposition
+        title: 把阻止离开说完整
+        sourceKind: chunk
+        sourceText: prevent him from leaving
+        fullSentence: Security prevented him from leaving until the police arrived.
+        fullSentenceZh: 警察到达前，保安一直阻止他离开。
+        levels:
+          - level: 1
+            label: 核心句
+            en: Security prevented him from leaving.
+            zh: 保安阻止了他离开。
+            highlight: ''
+            hint: 先说保安阻止他离开
+          - level: 2
+            label: 加地点
+            en: Security prevented him from leaving the building.
+            zh: 保安阻止他离开大楼。
+            highlight: the building
+            hint: 补上大楼
+          - level: 3
+            label: 完整句
+            en: Security prevented him from leaving until the police arrived.
+            zh: 警察到达前，保安一直阻止他离开。
+            highlight: until the police arrived
+            hint: 补上直到警察到
+      - key: prevent-happening-build
+        type: sentence_decomposition
+        title: 把防止再发生说完整
+        sourceKind: chunk
+        sourceText: prevent this from happening again
+        fullSentence: We updated monitoring to prevent this from happening again after the outage.
+        fullSentenceZh: 故障之后，我们升级了监控，防止此事再次发生。
+        levels:
+          - level: 1
+            label: 核心句
+            en: We need to prevent this from happening again.
+            zh: 我们得防止此事再次发生。
+            highlight: ''
+            hint: 先得防止再发生
+          - level: 2
+            label: 加做法
+            en: We updated monitoring to prevent this from happening again.
+            zh: 我们更新监控，以防止此事再发生。
+            highlight: updated monitoring
+            hint: 补上更新监控
+          - level: 3
+            label: 完整句
+            en: We updated monitoring to prevent this from happening again after the outage.
+            zh: 故障之后，我们升级了监控，防止此事再次发生。
+            highlight: after the outage
+            hint: 点明发生在故障之后

@@ -1,0 +1,402 @@
+learning:
+  exercises:
+    pipeline:
+      - key: complain-about-work
+        kind: chunk
+        type: chunk_substitution
+        title: 说抱怨工作
+        chunk: complain about work
+        chunkMeaning: 抱怨工作
+        direction: zh_to_en
+        items:
+          - zh: 他下班回家总抱怨工作累。
+            answer: He always complains about work when he gets home.
+            hint: always；when he gets home
+          - zh: 别光抱怨工作，想想怎么改进。
+            answer: Don't just complain about work—think about how to improve it.
+            hint: Don't just；how to improve
+          - zh: 同事很少在我面前抱怨工作。
+            answer: Colleagues rarely complain about work in front of me.
+            hint: rarely；in front of me
+      - key: complain-to-the-manager
+        kind: chunk
+        type: chunk_substitution
+        title: 说向经理投诉
+        chunk: complain to the manager
+        chunkMeaning: 向经理抱怨
+        direction: zh_to_en
+        items:
+          - zh: 她决定向经理反映加班问题。
+            answer: She decided to complain to the manager about overtime.
+            hint: decided to；about overtime
+          - zh: 如有异议，请直接向经理投诉。
+            answer: If you disagree, complain to the manager directly.
+            hint: If you disagree；directly
+          - zh: 几位员工已向经理投诉排班不公。
+            answer: Several employees have complained to the manager about unfair shifts.
+            hint: have complained；unfair shifts
+      - key: complain-hotel-noise
+        kind: chunk
+        type: chunk_substitution
+        title: 说向酒店投诉噪音
+        chunk: complain to the hotel about the noise
+        chunkMeaning: 向酒店投诉噪音
+        direction: zh_to_en
+        items:
+          - zh: 我们连夜向酒店投诉施工噪音。
+            answer: We complained to the hotel about the noise from construction overnight.
+            hint: from construction；overnight
+          - zh: 客人打电话向酒店抱怨隔壁太吵。
+            answer: The guest called to complain to the hotel about the noise next door.
+            hint: called to；next door
+          - zh: 若噪音持续，请向酒店正式投诉。
+            answer: If the noise continues, complain to the hotel about the noise in writing.
+            hint: If the noise continues；in writing
+      - key: complain-room-too-small
+        kind: chunk
+        type: chunk_substitution
+        title: 说抱怨房间太小
+        chunk: complain that the room was too small
+        chunkMeaning: 抱怨房间太小
+        direction: zh_to_en
+        items:
+          - zh: 他抱怨说订到的房间太小。
+            answer: He complained that the room was too small.
+            hint: He complained that
+          - zh: 顾客在评价里抱怨房间太小放不下行李。
+            answer: In the review the customer complained that the room was too small for their luggage.
+            hint: In the review；for their luggage
+          - zh: 旅行社收到投诉，称房间比宣传的小。
+            answer: The agency got complaints that the room was too small compared with the photos.
+            hint: compared with the photos
+      - key: complain-of-headache
+        kind: chunk
+        type: chunk_substitution
+        title: 说头疼要诉苦
+        chunk: complain of a headache
+        chunkMeaning: 诉说头痛
+        direction: zh_to_en
+        items:
+          - zh: 孩子今早一直喊头疼。
+            answer: The child has been complaining of a headache since this morning.
+            hint: has been complaining；since this morning
+          - zh: 她向医生诉苦说偏头痛又犯了。
+            answer: She complained to the doctor of a headache from migraines.
+            hint: to the doctor；from migraines
+          - zh: 别一不舒服就夸大诉苦。
+            answer: Don't complain of a headache every time you feel slightly unwell.
+            hint: every time；slightly unwell
+      - key: constantly-complain
+        kind: chunk
+        type: chunk_substitution
+        title: 说老是抱怨
+        chunk: constantly complain
+        chunkMeaning: 不停地抱怨
+        direction: zh_to_en
+        items:
+          - zh: 他总爱抱怨天气和交通。
+            answer: He constantly complains about the weather and traffic.
+            hint: about the weather and traffic
+          - zh: 别整天抱怨，做点有用的。
+            answer: Stop constantly complaining and do something useful.
+            hint: Stop；do something useful
+          - zh: 她以前老抱怨工资，现在换了工作。
+            answer: She used to constantly complain about pay, but she changed jobs.
+            hint: used to；changed jobs
+      - key: complain-bitterly
+        kind: chunk
+        type: chunk_substitution
+        title: 说愤然抱怨
+        chunk: complain bitterly
+        chunkMeaning: 痛苦地/愤懑地抱怨
+        direction: zh_to_en
+        items:
+          - zh: 失业者痛诉福利太少。
+            answer: The unemployed bitterly complained about the low benefits.
+            hint: bitterly complained；low benefits
+          - zh: 球迷惨败后愤然抱怨裁判。
+            answer: Fans complained bitterly about the referee after the crushing loss.
+            hint: after the crushing loss
+          - zh: 她一边哭一边诉苦说自己被误解。
+            answer: She complained bitterly through tears that she had been misunderstood.
+            hint: through tears；been misunderstood
+      - key: complain-formally
+        kind: chunk
+        type: chunk_substitution
+        title: 说正式投诉
+        chunk: complain formally
+        chunkMeaning: 正式投诉
+        direction: zh_to_en
+        items:
+          - zh: 消费者有权正式投诉欺诈。
+            answer: Consumers have the right to complain formally about fraud.
+            hint: have the right to；about fraud
+          - zh: 如需正式投诉，请填这份表格。
+            answer: To complain formally, please fill out this form.
+            hint: To complain formally；fill out this form
+          - zh: 他们已向监管机构正式申诉。
+            answer: They have complained formally to the regulator.
+            hint: have complained；to the regulator
+      - key: complain-of-pain
+        kind: chunk
+        type: chunk_substitution
+        title: 说诉说疼痛
+        chunk: complain of pain
+        chunkMeaning: 诉说疼痛
+        direction: zh_to_en
+        items:
+          - zh: 老人常向护工诉说腰背疼。
+            answer: The elderly man often complains of pain in his back to the caregiver.
+            hint: often；in his back
+          - zh: 运动员赛后诉称肌肉剧痛。
+            answer: After the match the athlete complained of pain in his muscles.
+            hint: After the match；in his muscles
+          - zh: 若持续疼痛，请就医并说明症状。
+            answer: If pain persists, see a doctor and complain of pain clearly.
+            hint: persists；see a doctor
+      - key: nothing-to-complain-about
+        kind: chunk
+        type: chunk_substitution
+        title: 说没什么可抱怨
+        chunk: nothing to complain about
+        chunkMeaning: 没什么可抱怨的
+        direction: zh_to_en
+        items:
+          - zh: 总的来说，这次旅行没什么可挑剔的。
+            answer: Overall, there was nothing to complain about on this trip.
+            hint: Overall；on this trip
+          - zh: 服务很快，价格公道，没毛病。
+            answer: The service was fast and prices fair—nothing to complain about.
+            hint: fast and prices fair
+          - zh: 他说新工作虽忙，但还算满意。
+            answer: He said the new job was busy but there was nothing to complain about.
+            hint: was busy but
+      - key: complain-about-listen
+        kind: chunk
+        type: chunk_substitution
+        title: 听懂对方在吐槽
+        chunk: complain about
+        chunkMeaning: 抱怨……
+        direction: en_to_zh
+        items:
+          - en: People complain about the food, but portions are generous.
+            answer: 有人吐槽饭菜，但分量很足。
+            hint: portions are generous
+          - en: She complained about the lack of feedback from her manager.
+            answer: 她抱怨经理很少给反馈。
+            hint: lack of feedback
+          - en: Don't complain about small things during the demo.
+            answer: 演示过程中别为小问题抱怨。
+            hint: during the demo
+      - key: complain-that-listen
+        kind: chunk
+        type: chunk_substitution
+        title: 听懂对方抱怨的具体内容
+        chunk: complained that
+        chunkMeaning: 抱怨说……
+        direction: en_to_zh
+        items:
+          - en: Tenants complained that the heating was unreliable.
+            answer: 租户抱怨供暖不稳定。
+            hint: heating was unreliable
+          - en: He complained that no one listened to his ideas.
+            answer: 他抱怨没人听他的想法。
+            hint: no one listened
+          - en: Riders complained that buses were often late.
+            answer: 乘客抱怨公交车经常晚点。
+            hint: often late
+      - key: complain-state
+        type: vocab_sentence_building
+        title: 说抱怨与投诉
+        vocabWord: complain
+        vocabMeaning: 抱怨；投诉
+        direction: zh_to_en
+        patterns:
+          - chunk: complain to
+            items:
+              - zh: 应向主管部门投诉违规收费。
+                answer: You should complain to the authority about illegal fees.
+                hint: illegal fees
+              - zh: 她向平台客服投诉假货。
+                answer: She complained to customer service on the platform about fake goods.
+                hint: fake goods
+          - chunk: complain about
+            items:
+              - zh: 邻居经常抱怨噪音。
+                answer: Neighbors often complain about noise.
+                hint: often
+              - zh: 别老抱怨天气，带伞就行。
+                answer: Stop complaining about the weather—just bring an umbrella.
+                hint: Stop complaining；bring an umbrella
+          - chunk: complain of
+            items:
+              - zh: 病人诉称胸口闷痛。
+                answer: The patient complained of tight chest pain.
+                hint: tight chest pain
+              - zh: 有些孩子装病喊肚子疼。
+                answer: Some kids complain of stomach aches to skip class.
+                hint: to skip class
+      - key: complain-about-other
+        type: pattern_drill
+        title: 抱怨别的事
+        pattern: complain about [something]
+        patternMeaning: 抱怨某事
+        direction: zh_to_en
+        items:
+          - zh: 市民抱怨公共交通票价上涨。
+            answer: Citizens complain about rising public transport fares.
+            hint: rising public transport fares
+          - zh: 玩家在社区抱怨这次平衡性调整。
+            answer: Players complain about the balance update in the community forum.
+            hint: balance update
+          - zh: 家长抱怨作业太多占用周末。
+            answer: Parents complain about too much homework on weekends.
+            hint: too much homework；on weekends
+      - key: complain-to-other
+        type: pattern_drill
+        title: 向别的人投诉
+        pattern: complain to [someone]
+        patternMeaning: 向某人投诉
+        direction: zh_to_en
+        items:
+          - zh: 旅客向空乘投诉空调太冷。
+            answer: The passenger complained to the flight attendant about the cold AC.
+            hint: flight attendant；cold AC
+          - zh: 租户向房东投诉漏水未修。
+            answer: Tenants complained to the landlord about an unrepaired leak.
+            hint: unrepaired leak
+          - zh: 客户向销售总监投诉服务态度。
+            answer: The client complained to the sales director about poor service.
+            hint: sales director；poor service
+      - key: complain-that-other
+        type: pattern_drill
+        title: 用从句抱怨别的情况
+        pattern: complain that [clause]
+        patternMeaning: 抱怨说……
+        direction: zh_to_en
+        items:
+          - zh: 员工抱怨加班费没按时发。
+            answer: Staff complained that overtime pay wasn't issued on time.
+            hint: overtime pay；on time
+          - zh: 审稿人抱怨论文结构混乱。
+            answer: Reviewers complained that the paper was poorly organized.
+            hint: poorly organized
+          - zh: 观众抱怨结尾太仓促。
+            answer: Audiences complained that the ending felt rushed.
+            hint: felt rushed
+      - key: complain-of-other
+        type: pattern_drill
+        title: 诉说别的症状
+        pattern: complain of [symptom]
+        patternMeaning: 诉说（病痛等）
+        direction: zh_to_en
+        items:
+          - zh: 就诊者诉称持续失眠。
+            answer: The patient complained of persistent insomnia.
+            hint: persistent insomnia
+          - zh: 工人诉称手腕反复酸痛。
+            answer: The worker complained of recurring wrist soreness.
+            hint: recurring wrist soreness
+          - zh: 孩子发烧并诉称喉咙痛。
+            answer: The child had a fever and complained of a sore throat.
+            hint: had a fever
+      - key: constantly-bitterly-other
+        type: pattern_drill
+        title: 不停地或激烈地抱怨
+        pattern: constantly complain / complain bitterly
+        patternMeaning: 不断抱怨；愤然抱怨
+        direction: zh_to_en
+        items:
+          - zh: 评论区里总有人不停抱怨定价。
+            answer: Someone in the comments constantly complains about pricing.
+            hint: in the comments；pricing
+          - zh: 败选后他公开痛诉选举不公。
+            answer: After losing the election he complained bitterly about unfair voting.
+            hint: After losing；unfair voting
+          - zh: 别因为小事就没完没了地抱怨。
+            answer: Don't constantly complain over small stuff.
+            hint: over small stuff
+      - key: complain-formally-other
+        type: pattern_drill
+        title: 在别的事上正式投诉
+        pattern: complain formally
+        patternMeaning: 正式投诉
+        direction: zh_to_en
+        items:
+          - zh: 员工向工会正式投诉解雇程序。
+            answer: Employees complained formally to the union about the firing process.
+            hint: firing process
+          - zh: 租户已正式投诉押金不退。
+            answer: Tenants have formally complained about the deposit not being returned.
+            hint: deposit not being returned
+          - zh: 如需升级，请走正式投诉渠道。
+            answer: To escalate, complain formally through the official channel.
+            hint: official channel
+      - key: nothing-complain-other
+        type: pattern_drill
+        title: 说别的经历没什么好抱怨
+        pattern: nothing to complain about
+        patternMeaning: 无可抱怨
+        direction: zh_to_en
+        items:
+          - zh: 酒店旧了点，但干净，算满意。
+            answer: The hotel is a bit old but clean—nothing to complain about.
+            hint: a bit old but clean
+          - zh: 实习很累，但学到很多，值得。
+            answer: The internship was tiring but I learned a lot—nothing to complain about.
+            hint: learned a lot
+          - zh: 配餐简单，不过管饱，没话说。
+            answer: The meals were simple but filling—nothing to complain about.
+            hint: simple but filling
+      - key: complain-hotel-build
+        type: sentence_decomposition
+        title: 把向酒店投诉噪音说完整
+        sourceKind: chunk
+        sourceText: complain to the hotel about the noise
+        fullSentence: We had to complain to the hotel about the noise because construction started at six every morning.
+        fullSentenceZh: 施工每天早上六点就开始，我们只好向酒店投诉噪音。
+        levels:
+          - level: 1
+            label: 核心句
+            en: We complained to the hotel about the noise.
+            zh: 我们向酒店投诉了噪音。
+            highlight: ''
+            hint: 先说向酒店投诉噪音
+          - level: 2
+            label: 加原因
+            en: We complained to the hotel about the noise because construction started early.
+            zh: 因施工很早开始，我们向酒店投诉噪音。
+            highlight: because construction started early
+            hint: 补上因为施工很早开始
+          - level: 3
+            label: 完整句
+            en: We had to complain to the hotel about the noise because construction started at six every morning.
+            zh: 施工每天早上六点就开始，我们只好向酒店投诉噪音。
+            highlight: at six every morning
+            hint: 把很早具体说成每天早上六点
+      - key: complain-manager-build
+        type: sentence_decomposition
+        title: 把向经理投诉说完整
+        sourceKind: chunk
+        sourceText: complain to the manager
+        fullSentence: She chose to complain to the manager in private before talking to HR about the unfair bonus.
+        fullSentenceZh: 在找人事谈奖金不公之前，她选择先私下向经理投诉。
+        levels:
+          - level: 1
+            label: 核心句
+            en: She complained to the manager.
+            zh: 她向经理投诉了。
+            highlight: ''
+            hint: 先说她向经理投诉
+          - level: 2
+            label: 加方式
+            en: She complained to the manager in private.
+            zh: 她私下向经理投诉。
+            highlight: in private
+            hint: 补上私下
+          - level: 3
+            label: 完整句
+            en: She chose to complain to the manager in private before talking to HR about the unfair bonus.
+            zh: 在找人事谈奖金不公之前，她选择先私下向经理投诉。
+            highlight: before talking to HR
+            hint: 补上在找人事之前

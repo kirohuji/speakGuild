@@ -1,0 +1,418 @@
+learning:
+  exercises:
+    pipeline:
+      - key: tell-me-the-truth
+        kind: chunk
+        type: chunk_substitution
+        title: 说告诉我实话
+        chunk: tell me the truth
+        chunkMeaning: 告诉我实话
+        direction: zh_to_en
+        items:
+          - zh: 告诉我实话。
+            answer: Tell me the truth.
+            hint: Tell me
+          - zh: 你愿意告诉我实话吗？
+            answer: Are you willing to tell me the truth?
+            hint: Are you willing to
+          - zh: 他还是不肯跟我说实话。
+            answer: He still won't tell me the truth.
+            hint: still won't
+      - key: tell-me-that-she-was-leaving
+        kind: chunk
+        type: chunk_substitution
+        title: 转述说她要走
+        chunk: tell me that she was leaving
+        chunkMeaning: 告诉我她要走了
+        direction: zh_to_en
+        items:
+          - zh: 他告诉我她要走了。
+            answer: He told me that she was leaving.
+            hint: He told me that
+          - zh: 没人跟我说她那天就要离开。
+            answer: Nobody told me that she was leaving that day.
+            hint: Nobody；that day
+          - zh: 她昨天才跟我说她要走了。
+            answer: She only told me yesterday that she was leaving.
+            hint: only told me yesterday
+      - key: tell-me-to-wait-outside
+        kind: chunk
+        type: chunk_substitution
+        title: 说让我在外面等
+        chunk: tell me to wait outside
+        chunkMeaning: 叫我到外面等
+        direction: zh_to_en
+        items:
+          - zh: 他叫我到外面等。
+            answer: He told me to wait outside.
+            hint: told me to
+          - zh: 前台让我在大厅外面等。
+            answer: The receptionist told me to wait outside the lobby.
+            hint: receptionist；the lobby
+          - zh: 他们没让我去里面，只让我在外面等着。
+            answer: They didn't let me go in—they just told me to wait outside.
+            hint: didn't let me go in；just
+      - key: tell-you-about-it-later
+        kind: chunk
+        type: chunk_substitution
+        title: 说晚点再跟你说
+        chunk: tell you about it later
+        chunkMeaning: 晚点再告诉你
+        direction: zh_to_en
+        items:
+          - zh: 我晚点再跟你说这件事。
+            answer: I'll tell you about it later.
+            hint: I'll；later
+          - zh: 等她冷静了，我再慢慢跟你说。
+            answer: After she calms down, I'll tell you about it later.
+            hint: After she calms down
+          - zh: 现在不方便讲，我下班再告诉你。
+            answer: It's not convenient now—I'll tell you about it later after work.
+            hint: It's not convenient；after work
+      - key: tell-me-how-this-works
+        kind: chunk
+        type: chunk_substitution
+        title: 说给我讲讲怎么用
+        chunk: tell me how this works
+        chunkMeaning: 告诉我这怎么用
+        direction: zh_to_en
+        items:
+          - zh: 给我讲讲这个怎么用。
+            answer: Tell me how this works.
+            hint: how this works
+          - zh: 你能用简单的话告诉我这个系统怎么运作吗？
+            answer: Can you tell me in simple terms how this works?
+            hint: in simple terms
+          - zh: 新同事请老员工给他演示了一下怎么操作。
+            answer: The new colleague asked an old hand to tell him how this works.
+            hint: asked an old hand
+      - key: tell-the-truth
+        kind: chunk
+        type: chunk_substitution
+        title: 说实话
+        chunk: tell the truth
+        chunkMeaning: 说实话
+        direction: zh_to_en
+        items:
+          - zh: 说实话吧，别再瞒了。
+            answer: Tell the truth—stop hiding it.
+            hint: stop hiding it
+          - zh: 警察要求他如实交代。
+            answer: The police asked him to tell the truth.
+            hint: The police asked him to
+          - zh: 小朋友有时不敢说真话。
+            answer: Kids sometimes dare not tell the truth.
+            hint: sometimes dare not
+      - key: tell-a-lie
+        kind: chunk
+        type: chunk_substitution
+        title: 说谎
+        chunk: tell a lie
+        chunkMeaning: 撒谎
+        direction: zh_to_en
+        items:
+          - zh: 他不愿意撒谎。
+            answer: He doesn't want to tell a lie.
+            hint: doesn't want to
+          - zh: 为小事撒谎不值得。
+            answer: It's not worth telling a lie over something small.
+            hint: It's not worth；something small
+          - zh: 她小时候曾对妈妈撒过一次谎。
+            answer: She once told a lie to her mom when she was little.
+            hint: once；when she was little
+      - key: tell-a-funny-story
+        kind: chunk
+        type: chunk_substitution
+        title: 讲个好笑的故事
+        chunk: tell a funny story
+        chunkMeaning: 讲趣事
+        direction: zh_to_en
+        items:
+          - zh: 爷爷总爱给我们讲好笑的故事。
+            answer: Grandpa always likes to tell us a funny story.
+            hint: always likes to tell us
+          - zh: 聚会时她讲了一个特别好笑的故事。
+            answer: At the party she told a funny story that was especially good.
+            hint: At the party；especially good
+          - zh: 你能讲个趣事活跃一下气氛吗？
+            answer: Can you tell a funny story to lighten the mood?
+            hint: lighten the mood
+      - key: tell-the-difference
+        kind: chunk
+        type: chunk_substitution
+        title: 分辨出差别
+        chunk: tell the difference
+        chunkMeaning: 分辨区别
+        direction: zh_to_en
+        items:
+          - zh: 我分不清这两款有什么区别。
+            answer: I can't tell the difference between these two models.
+            hint: can't；between these two models
+          - zh: 外行很难看出真假差别。
+            answer: Outsiders find it hard to tell the difference between real and fake.
+            hint: Outsiders；real and fake
+          - zh: 练久了，你就能听出口音差别。
+            answer: With enough practice, you'll tell the difference in accents.
+            hint: With enough practice；accents
+      - key: you-can-tell
+        kind: chunk
+        type: chunk_substitution
+        title: 说看得出来
+        chunk: you can tell
+        chunkMeaning: 看得出来
+        direction: zh_to_en
+        items:
+          - zh: 看得出来他累了。
+            answer: You can tell he's tired.
+            hint: he's tired
+          - zh: 从她表情看得出来她很紧张。
+            answer: You can tell from her face that she's nervous.
+            hint: from her face；nervous
+          - zh: 不用问，谁都能看出他们不合。
+            answer: You can tell without asking that they don't get along.
+            hint: without asking；don't get along
+      - key: tell-truth-listen
+        kind: chunk
+        type: chunk_substitution
+        title: 听懂对方要你说实话
+        chunk: tell me the truth
+        chunkMeaning: 告诉我实话
+        direction: en_to_zh
+        items:
+          - en: Just tell me the truth and we can fix this.
+            answer: 你只要跟我说实话，我们就能解决这事。
+            hint: Just tell me；we can fix this
+          - en: 'I wish you had told me the truth earlier.'
+            answer: 我真希望你早点跟我说实话。
+            hint: wish you had；earlier
+          - en: Tell me the truth—did you delete the file?
+            answer: 跟我说实话——你是不是删了那个文件？
+            hint: did you delete
+      - key: tell-that-listen
+        kind: chunk
+        type: chunk_substitution
+        title: 听懂对方转述的话
+        chunk: told me that
+        chunkMeaning: 告诉我……
+        direction: en_to_zh
+        items:
+          - en: She told me that the flight was delayed again.
+            answer: 她告诉我航班又延误了。
+            hint: the flight；delayed again
+          - en: He told me that I didn't need to worry.
+            answer: 他告诉我不用担心。
+            hint: didn't need to worry
+          - en: They told me that the office would close early today.
+            answer: 他们告诉我今天办公室会提早关门。
+            hint: would close early
+      - key: tell-state
+        type: vocab_sentence_building
+        title: 说告诉和辨别
+        vocabWord: tell
+        vocabMeaning: 告诉；分辨
+        direction: zh_to_en
+        patterns:
+          - chunk: tell me
+            items:
+              - zh: 告诉我你的想法。
+                answer: Tell me what you think.
+                hint: what you think
+              - zh: 谁也没跟我说会改时间。
+                answer: Nobody told me the time would change.
+                hint: the time would change
+          - chunk: tell the truth
+            items:
+              - zh: 对孩子也要尽量说实话。
+                answer: Try to tell the truth to kids too.
+                hint: Try to
+              - zh: 他发誓从此只说真话。
+                answer: He swore he would only tell the truth from now on.
+                hint: swore；from now on
+          - chunk: tell the difference
+            items:
+              - zh: 这两个颜色太像，我分不清。
+                answer: These two colors are too similar—I can't tell the difference.
+                hint: too similar
+              - zh: 专家一眼就能看出品质差别。
+                answer: An expert can tell the difference in quality at a glance.
+                hint: at a glance
+      - key: tell-me-other
+        type: pattern_drill
+        title: 让我做别的事
+        pattern: tell me to [do]
+        patternMeaning: 叫我……
+        direction: zh_to_en
+        items:
+          - zh: 老板叫我先整理好资料。
+            answer: The boss told me to organize the materials first.
+            hint: organize the materials
+          - zh: 医生让我多休息，别熬夜。
+            answer: The doctor told me to rest more and stop staying up late.
+            hint: rest more；staying up late
+          - zh: 她妈叫她回家吃晚饭。
+            answer: Her mom told her to come home for dinner.
+            hint: come home for dinner
+      - key: tell-about-other
+        type: pattern_drill
+        title: 讲别的事给你听
+        pattern: tell [someone] about [something]
+        patternMeaning: 告诉某人关于……
+        direction: zh_to_en
+        items:
+          - zh: 他跟我讲了他在国外的生活。
+            answer: He told me about his life abroad.
+            hint: his life abroad
+          - zh: 记得跟孩子说说学校的安全规定。
+            answer: Remember to tell your child about the school safety rules.
+            hint: Remember to；safety rules
+          - zh: 我还没跟团队说这个变动。
+            answer: I haven't told the team about this change yet.
+            hint: haven't；this change yet
+      - key: tell-how-other
+        type: pattern_drill
+        title: 讲别的东西怎么用
+        pattern: tell me how [something] works
+        patternMeaning: 告诉我……怎么运作
+        direction: zh_to_en
+        items:
+          - zh: 给我解释一下这个按钮是干什么的。
+            answer: Tell me how this button works.
+            hint: this button
+          - zh: 客户想知道退款流程怎么走。
+            answer: The client wants you to tell them how the refund process works.
+            hint: refund process
+          - zh: 说明书没写清楚，我只好去问客服。
+            answer: The manual wasn't clear, so I had to ask support to tell me how it works.
+            hint: had to ask support
+      - key: tell-truth-lie-other
+        type: pattern_drill
+        title: 在别的事上说实话或撒谎
+        pattern: tell the truth / tell a lie
+        patternMeaning: 说实话；撒谎
+        direction: zh_to_en
+        items:
+          - zh: 证人发誓只说真话。
+            answer: The witness swore to tell the truth only.
+            hint: swore to
+          - zh: 他为保全面子撒了个小谎。
+            answer: He told a small lie to save face.
+            hint: to save face
+          - zh: 迟早你得对伴侣说实话。
+            answer: Sooner or later you have to tell your partner the truth.
+            hint: Sooner or later；your partner
+      - key: tell-story-other
+        type: pattern_drill
+        title: 讲别的故事
+        pattern: tell a [story]
+        patternMeaning: 讲故事
+        direction: zh_to_en
+        items:
+          - zh: 睡前爸爸给孩子讲了个童话。
+            answer: Before bed, Dad told the kids a fairy tale.
+            hint: Before bed；fairy tale
+          - zh: 她用亲身经历讲了一个很鼓舞人的故事。
+            answer: She told an inspiring story from her own experience.
+            hint: inspiring；her own experience
+          - zh: 主持人又讲了一则冷笑话。
+            answer: The host told another corny joke.
+            hint: another corny joke
+      - key: tell-difference-other
+        type: pattern_drill
+        title: 分辨别的差别
+        pattern: tell the difference (between)
+        patternMeaning: 分辨区别
+        direction: zh_to_en
+        items:
+          - zh: 新手很难分辨这两种面料。
+            answer: Beginners find it hard to tell the difference between these two fabrics.
+            hint: Beginners；these two fabrics
+          - zh: 这家店的真假货我一眼就能分开。
+            answer: I can tell the difference between real and fake goods in this shop at a glance.
+            hint: real and fake goods
+          - zh: 声音开太小，我听不出左右声道差别。
+            answer: The volume is too low for me to tell the difference between the left and right channels.
+            hint: too low；left and right channels
+      - key: you-can-tell-other
+        type: pattern_drill
+        title: 在别的情况下看得出来
+        pattern: you can tell (that / from)
+        patternMeaning: 看得出来
+        direction: zh_to_en
+        items:
+          - zh: 从数据看得出来市场在回暖。
+            answer: You can tell from the data that the market is picking up.
+            hint: the data；picking up
+          - zh: 不用测也知道这鞋不合脚。
+            answer: You can tell these shoes don't fit without even trying them on.
+            hint: don't fit；trying them on
+          - zh: 谁都能看出他刚哭过。
+            answer: Anyone can tell he just cried.
+            hint: Anyone；just cried
+      - key: tell-later-other
+        type: pattern_drill
+        title: 改天再讲别的事
+        pattern: tell [someone] about it later
+        patternMeaning: 晚点再说
+        direction: zh_to_en
+        items:
+          - zh: 电话里说不清，见面我再跟你细说。
+            answer: It's hard to explain on the phone—I'll tell you about it later when we meet.
+            hint: hard to explain；when we meet
+          - zh: 等结果出来，我会第一时间告诉你。
+            answer: Once the results are out, I'll tell you about it right away.
+            hint: Once the results；right away
+          - zh: 现在乘客多，下车我再跟你讲怎么回事。
+            answer: There are too many passengers now—I'll tell you about it later after we get off.
+            hint: too many passengers；after we get off
+      - key: tell-wait-build
+        type: sentence_decomposition
+        title: 把叫我等在外面说完整
+        sourceKind: chunk
+        sourceText: tell me to wait outside
+        fullSentence: The nurse told me to wait outside until the doctor was ready.
+        fullSentenceZh: 护士叫我到外面等，直到医生准备好。
+        levels:
+          - level: 1
+            label: 核心句
+            en: The nurse told me to wait outside.
+            zh: 护士叫我到外面等。
+            highlight: ''
+            hint: 先说护士叫我到外面等
+          - level: 2
+            label: 加时间条件
+            en: The nurse told me to wait outside until the doctor was ready.
+            zh: 护士叫我到外面等，直到医生准备好。
+            highlight: until the doctor was ready
+            hint: 补上直到医生准备好
+          - level: 3
+            label: 完整句
+            en: The nurse told me to wait outside in the hallway until the doctor was ready.
+            zh: 护士叫我到走廊外面等，直到医生准备好。
+            highlight: in the hallway
+            hint: 把等的地点说成走廊外
+      - key: tell-truth-build
+        type: sentence_decomposition
+        title: 把告诉我实话说完整
+        sourceKind: chunk
+        sourceText: tell me the truth
+        fullSentence: Please tell me the truth about what happened last night.
+        fullSentenceZh: 请把昨晚发生的事如实告诉我。
+        levels:
+          - level: 1
+            label: 核心句
+            en: Please tell me the truth.
+            zh: 请告诉我实话。
+            highlight: ''
+            hint: 先说请告诉我实话
+          - level: 2
+            label: 加关于什么
+            en: Please tell me the truth about what happened.
+            zh: 请把发生的事如实告诉我。
+            highlight: about what happened
+            hint: 补上关于发生的事
+          - level: 3
+            label: 完整句
+            en: Please tell me the truth about what happened last night.
+            zh: 请把昨晚发生的事如实告诉我。
+            highlight: last night
+            hint: 把时间说成昨晚

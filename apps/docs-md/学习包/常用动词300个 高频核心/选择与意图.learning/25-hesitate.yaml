@@ -1,0 +1,386 @@
+learning:
+  exercises:
+    pipeline:
+      - key: hesitated-to-answer
+        kind: chunk
+        type: chunk_substitution
+        title: 说犹豫要不要回答
+        chunk: hesitated to answer
+        chunkMeaning: 迟疑着没立刻答
+        direction: zh_to_en
+        items:
+          - zh: 他犹豫了一下才回答。
+            answer: He hesitated to answer.
+            hint: He hesitated to answer
+          - zh: 记者追问时，发言人迟疑了几秒。
+            answer: When reporters pressed, the spokesperson hesitated to answer.
+            hint: When reporters pressed
+          - zh: 孩子怕被骂，开口前总在愣。
+            answer: Afraid of scolding, the kid hesitates to answer.
+            hint: Afraid of scolding
+      - key: hesitated-before-opening
+        kind: chunk
+        type: chunk_substitution
+        title: 说开门前犹豫
+        chunk: hesitated before opening the door
+        chunkMeaning: 拉门把手前停了一下
+        direction: zh_to_en
+        items:
+          - zh: 她开门前犹豫了一下。
+            answer: She hesitated before opening the door.
+            hint: She hesitated before opening
+          - zh: 深夜听见敲门，他手放在门把上却不动了。
+            answer: Hearing knocks at night, he hesitated before opening the door.
+            hint: Hearing knocks at night
+          - zh: 演员候场时，总在帷幕后深呼吸。
+            answer: Backstage, the actor hesitated before opening the door to the stage.
+            hint: to the stage
+      - key: dont-hesitate-to-ask
+        kind: chunk
+        type: chunk_substitution
+        title: 说尽管提问
+        chunk: don't hesitate to ask questions
+        chunkMeaning: 有问题尽管问
+        direction: zh_to_en
+        items:
+          - zh: 有不懂的尽管提问。
+            answer: Don't hesitate to ask questions.
+            hint: Don't hesitate to ask questions
+          - zh: 培训开场白里，讲师总会强调这句。
+            answer: In the opening, trainers say, "Don't hesitate to ask questions."
+            hint: In the opening
+          - zh: 迎新邮件写清楚：别客气，随便问。
+            answer: The welcome email says don't hesitate to ask questions if anything's unclear.
+            hint: if anything's unclear
+      - key: dont-hesitate-contact
+        kind: chunk
+        type: chunk_substitution
+        title: 说有问题随时联系
+        chunk: don't hesitate to ask
+        chunkMeaning: 有需要尽管开口问
+        direction: zh_to_en
+        items:
+          - zh: 需要帮助时请随时问我。
+            answer: Don't hesitate to ask if you need help.
+            hint: Don't hesitate to ask；if you need help
+          - zh: 客服签名档常用：尽管来电咨询。
+            answer: Support signatures often say, "Don't hesitate to ask."
+            hint: Support signatures
+          - zh: 导师拍肩：卡住了就发消息，别憋着。
+            answer: The mentor said, "Don't hesitate to ask when you're stuck."
+            hint: when you're stuck
+      - key: hesitated-over-accept
+        kind: chunk
+        type: chunk_substitution
+        title: 说接单还是拒单间犹豫
+        chunk: hesitated over whether to accept
+        chunkMeaning: 接不接受拿不定主意
+        direction: zh_to_en
+        items:
+          - zh: 他对要不要接受犹豫不决。
+            answer: He hesitated over whether to accept.
+            hint: He hesitated over whether to accept
+          - zh: 报价太低，她在邮件前删了又写。
+            answer: The quote was low—she hesitated over whether to accept.
+            hint: The quote was low
+          - zh: 合伙人会议里，两个人都沉默了很久。
+            answer: In the partner call, both hesitated over whether to accept the term sheet.
+            hint: the term sheet
+      - key: hesitated-for-moment
+        kind: chunk
+        type: chunk_substitution
+        title: 说愣了一下
+        chunk: hesitated for a moment
+        chunkMeaning: 犹豫了片刻
+        direction: zh_to_en
+        items:
+          - zh: 她愣了一下才继续。
+            answer: She hesitated for a moment.
+            hint: She hesitated for a moment
+          - zh: 听到奖金数额，他明显顿了顿。
+            answer: Hearing the bonus figure, he hesitated for a moment.
+            hint: Hearing the bonus figure
+          - zh: 话筒塞过来时，嘉宾怔了一秒。
+            answer: When the mic was handed over, the guest hesitated for a moment.
+            hint: When the mic was handed over
+      - key: hesitated-briefly-replying
+        kind: chunk
+        type: chunk_substitution
+        title: 说回复前短暂停顿
+        chunk: hesitated briefly before replying
+        chunkMeaning: 打字／开口前稍停
+        direction: zh_to_en
+        items:
+          - zh: 她回复前犹豫了一下。
+            answer: She hesitated briefly before replying.
+            hint: She hesitated briefly before replying
+          - zh: 看到敏感问题，他光标闪了很久。
+            answer: Facing the sensitive question, he hesitated briefly before replying.
+            hint: Facing the sensitive question
+          - zh: 语音里你能听出她在组织措辞。
+            answer: On the voice note, you hear her hesitate briefly before replying.
+            hint: On the voice note
+      - key: never-hesitates-speak-mind
+        kind: chunk
+        type: chunk_substitution
+        title: 说他从不忌讳直言
+        chunk: never hesitates to speak his mind
+        chunkMeaning: 有话直说，不犹豫
+        direction: zh_to_en
+        items:
+          - zh: 他从不忌讳说出想法。
+            answer: He never hesitates to speak his mind.
+            hint: He never hesitates to speak his mind
+          - zh: 财务总监会上总是第一个挑漏洞。
+            answer: In meetings, the CFO never hesitates to speak his mind.
+            hint: the CFO
+          - zh: 团队需要这种敢拍桌提意见的人。
+            answer: Teams need someone who never hesitates to speak his mind.
+            hint: Teams need someone who
+      - key: hesitated-at-first
+        kind: chunk
+        type: chunk_substitution
+        title: 说一开始有些犹豫
+        chunk: hesitated at first
+        chunkMeaning: 起初迟疑
+        direction: zh_to_en
+        items:
+          - zh: 他一开始有点犹豫。
+            answer: He hesitated at first.
+            hint: He hesitated at first
+          - zh: 学骑车的小孩起初不敢蹬。
+            answer: Learning to ride, the child hesitated at first.
+            hint: Learning to ride
+          - zh: 投资人初见项目也愣了，后来就投了。
+            answer: Investors hesitated at first, then wrote the check.
+            hint: then wrote the check
+      - key: hesitated-before-deciding
+        kind: chunk
+        type: chunk_substitution
+        title: 做决定前迟疑
+        chunk: hesitated before deciding
+        chunkMeaning: 下定前先犹疑
+        direction: zh_to_en
+        items:
+          - zh: 她决定前犹豫了很久。
+            answer: She hesitated before deciding.
+            hint: She hesitated before deciding
+          - zh: 换工作这事，他权衡了好几周。
+            answer: On changing jobs, he hesitated before deciding.
+            hint: On changing jobs
+          - zh: 法官宣读前，整个法庭鸦雀无声。
+            answer: Before the verdict, everyone felt she'd hesitated before deciding.
+            hint: Before the verdict
+      - key: hesitated-few-seconds
+        kind: chunk
+        type: chunk_substitution
+        title: 说犹豫了几秒钟
+        chunk: hesitated for a few seconds
+        chunkMeaning: 卡壳了几秒
+        direction: zh_to_en
+        items:
+          - zh: 他犹豫了几秒才点头。
+            answer: He hesitated for a few seconds.
+            hint: He hesitated for a few seconds
+          - zh: 直播倒计时里，主持人口型停了停。
+            answer: During the countdown, the host hesitated for a few seconds.
+            hint: During the countdown
+          - zh: 电梯门要关时，她伸手又缩回。
+            answer: As the elevator doors shut, she hesitated for a few seconds.
+            hint: As the elevator doors shut
+      - key: hesitate-listen
+        kind: chunk
+        type: chunk_substitution
+        title: 听懂犹豫还是鼓励开口
+        chunk: hesitate
+        chunkMeaning: 犹豫；别客气
+        direction: en_to_zh
+        items:
+          - en: Don't hesitate to ask questions during the Q&A.
+            answer: 问答环节有问题尽管问。
+            hint: during the Q&A
+          - en: She hesitated before answering the personal question.
+            answer: 私人问题让她回答前犹豫了一下。
+            hint: the personal question
+          - en: He never hesitates to speak his mind in team meetings.
+            answer: 团队会上他从不忌讳直说。
+            hint: in team meetings
+      - key: hesitate-state
+        type: vocab_sentence_building
+        title: 说犹豫做与尽管来问
+        vocabWord: hesitate
+        vocabMeaning: 犹豫
+        direction: zh_to_en
+        patterns:
+          - chunk: don't hesitate to ask
+            items:
+              - zh: 有疑义请尽管提问。
+                answer: Don't hesitate to ask if anything is unclear.
+                hint: if anything is unclear
+              - zh: 遇到问题随时找我，别客气。
+                answer: If you hit a problem, don't hesitate to ask me.
+                hint: hit a problem
+          - chunk: hesitate to
+            items:
+              - zh: 她不太敢拒绝额外加班。
+                answer: She hesitates to refuse extra shifts.
+                hint: refuse extra shifts
+              - zh: 新手常常不敢当众发言。
+                answer: Beginners often hesitate to speak up in public.
+                hint: speak up in public
+          - chunk: hesitate before
+            items:
+              - zh: 签大额支票前他总会停一下。
+                answer: He always hesitates before signing large checks.
+                hint: signing large checks
+              - zh: 提交前再犹豫一秒也好。
+                answer: It's fine to hesitate before hitting submit.
+                hint: hitting submit
+      - key: hesitate-to-other
+        type: pattern_drill
+        title: 犹豫做别的事
+        pattern: hesitate to [verb]
+        patternMeaning: 迟疑着不……
+        direction: zh_to_en
+        items:
+          - zh: 别犹豫，直接拒绝不合理的要求。
+            answer: Don't hesitate to refuse unreasonable demands.
+            hint: refuse unreasonable demands
+          - zh: 经理迟迟不敢裁掉低效项目。
+            answer: The manager hesitates to kill underperforming projects.
+            hint: kill underperforming projects
+          - zh: 公益组织不敢公开账本，怕质疑。
+            answer: The charity hesitates to publish its books.
+            hint: publish its books
+      - key: dont-hesitate-other
+        type: pattern_drill
+        title: 鼓励在别的事上尽管开口
+        pattern: don't hesitate to [verb]
+        patternMeaning: 尽管……
+        direction: zh_to_en
+        items:
+          - zh: 身体不舒服别硬撑，尽管请病假。
+            answer: If you're unwell, don't hesitate to call in sick.
+            hint: call in sick
+          - zh: 发现安全隐患请立刻上报。
+            answer: Don't hesitate to report safety risks immediately.
+            hint: report safety risks
+          - zh: 对服务不满意请投诉，我们会跟进。
+            answer: Don't hesitate to complain—we'll follow up.
+            hint: we'll follow up
+      - key: hesitate-before-other
+        type: pattern_drill
+        title: 做别的事之前犹豫
+        pattern: hesitate before [doing]
+        patternMeaning: ……之前犹豫
+        direction: zh_to_en
+        items:
+          - zh: 发长邮件前她总要再读一遍。
+            answer: She hesitates before sending long emails.
+            hint: sending long emails
+          - zh: 孩子跳水前总在池边磨蹭。
+            answer: The kid hesitates before jumping into the pool.
+            hint: jumping into the pool
+          - zh: 谈判代表签字前会看随行律师一眼。
+            answer: Negotiators hesitate before signing and glance at counsel.
+            hint: glance at counsel
+      - key: hesitate-over-other
+        type: pattern_drill
+        title: 在别的选择上犹疑
+        pattern: hesitate over [something / whether]
+        patternMeaning: 对……拿不定主意
+        direction: zh_to_en
+        items:
+          - zh: 他在两份 offer 之间犹豫再三。
+            answer: He hesitated over which offer to take.
+            hint: which offer to take
+          - zh: 委员们对是否弹劾表决迟疑良久。
+            answer: The committee hesitated over whether to impeach.
+            hint: whether to impeach
+          - zh: 顾客在颜色上纠结，店员耐心等待。
+            answer: The shopper hesitated over the color while staff waited.
+            hint: while staff waited
+      - key: never-hesitate-other
+        type: pattern_drill
+        title: 在别的事上毫不犹豫
+        pattern: never hesitate to [verb]
+        patternMeaning: 从不犹豫做
+        direction: zh_to_en
+        items:
+          - zh: 好老师从不吝啬表扬进步的学生。
+            answer: Good teachers never hesitate to praise progress.
+            hint: praise progress
+          - zh: 急救培训强调：需要时就按喇叭。
+            answer: First-aid class says never hesitate to honk if you need help.
+            hint: honk if you need help
+          - zh: 她投诉噪音从不手软。
+            answer: She never hesitates to complain about noise.
+            hint: complain about noise
+      - key: hesitated-moment-other
+        type: pattern_drill
+        title: 对别的事短暂犹豫
+        pattern: hesitate for a moment / a few seconds
+        patternMeaning: 停顿片刻
+        direction: zh_to_en
+        items:
+          - zh: 听到名字，他怔了半秒才伸手。
+            answer: Hearing the name, he hesitated for a moment before shaking hands.
+            hint: before shaking hands
+          - zh: 降噪耳机里音乐一停，她就愣了两秒。
+            answer: When the music cut out, she hesitated for a few seconds.
+            hint: When the music cut out
+          - zh: 裁判吹哨后，球员集体顿了一下。
+            answer: After the whistle, players hesitated for a moment.
+            hint: After the whistle
+      - key: hesitate-ask-build
+        type: sentence_decomposition
+        title: 把尽管提问说完整
+        sourceKind: chunk
+        sourceText: don't hesitate to ask questions
+        fullSentence: Don't hesitate to ask questions in class—there are no silly ones, and I mean it.
+        fullSentenceZh: 课堂上尽管提问——没有愚蠢的问题，我是认真的。
+        levels:
+          - level: 1
+            label: 核心句
+            en: Don't hesitate to ask questions.
+            zh: 有问题尽管问。
+            highlight: ''
+            hint: 先说尽管提问
+          - level: 2
+            label: 加场合
+            en: Don't hesitate to ask questions in class.
+            zh: 上课时尽管提问。
+            highlight: in class
+            hint: 加上在课堂上
+          - level: 3
+            label: 完整句
+            en: Don't hesitate to ask questions in class—there are no silly ones, and I mean it.
+            zh: 课堂上尽管提问——没有愚蠢的问题，我是认真的。
+            highlight: there are no silly ones
+            hint: 强调没有愚蠢的问题
+      - key: hesitate-answer-build
+        type: sentence_decomposition
+        title: 把犹豫才回答说完整
+        sourceKind: chunk
+        sourceText: hesitated to answer
+        fullSentence: He hesitated to answer until the lawyer whispered, "You can decline to comment."
+        fullSentenceZh: 律师低声说可以「不予置评」之前，他一直迟疑着没答。
+        levels:
+          - level: 1
+            label: 核心句
+            en: He hesitated to answer.
+            zh: 他犹豫着没立刻回答。
+            highlight: ''
+            hint: 先说犹豫回答
+          - level: 2
+            label: 加原因暗示
+            en: He hesitated to answer when the question turned personal.
+            zh: 问题一涉及私事，他就迟疑不答。
+            highlight: when the question turned personal
+            hint: 加上问题变私人
+          - level: 3
+            label: 完整句
+            en: He hesitated to answer until the lawyer whispered, "You can decline to comment."
+            zh: 律师低声说可以「不予置评」之前，他一直迟疑着没答。
+            highlight: decline to comment
+            hint: 补上律师提示可不答

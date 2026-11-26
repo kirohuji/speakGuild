@@ -1,0 +1,385 @@
+learning:
+  exercises:
+    pipeline:
+      - key: announce-the-result
+        kind: chunk
+        type: chunk_substitution
+        title: 说公布结果
+        chunk: announce the result
+        chunkMeaning: 宣布结果
+        direction: zh_to_en
+        items:
+          - zh: 主持人将于今晚公布结果。
+            answer: The host will announce the result tonight.
+            hint: will；tonight
+          - zh: 评委刚刚宣布了比赛结果。
+            answer: The judges have just announced the result.
+            hint: have just
+          - zh: 我们可以现在宣布结果吗？
+            answer: Can we announce the result now?
+            hint: Can we；now
+      - key: announce-that-would-expand
+        kind: chunk
+        type: chunk_substitution
+        title: 说宣布将要扩张
+        chunk: announce that it would expand
+        chunkMeaning: 宣布将要扩张
+        direction: zh_to_en
+        items:
+          - zh: 公司去年宣布将要扩大海外业务。
+            answer: The company announced last year that it would expand overseas.
+            hint: announced last year；overseas
+          - zh: 市政府宣布扩建地铁线路。
+            answer: The city announced that it would expand the subway lines.
+            hint: The city；subway lines
+          - zh: 零售巨头对外表示将扩大门店网络。
+            answer: The retailer announced that it would expand its store network.
+            hint: its store network
+      - key: announce-plans-new-office
+        kind: chunk
+        type: chunk_substitution
+        title: 说公布开新办公室计划
+        chunk: announce plans to open a new office
+        chunkMeaning: 宣布开设新办公室的计划
+        direction: zh_to_en
+        items:
+          - zh: 他们在发布会上公布了开设新分部的计划。
+            answer: They announced plans to open a new office at the launch event.
+            hint: at the launch event
+          - zh: 总部宣布明年将在上海开设新办公室。
+            answer: Headquarters announced plans to open a new office in Shanghai next year.
+            hint: in Shanghai；next year
+          - zh: 创业团队刚宣布打算在柏林设新点。
+            answer: The startup just announced plans to open a new office in Berlin.
+            hint: just；in Berlin
+      - key: announce-decision-to-team
+        kind: chunk
+        type: chunk_substitution
+        title: 说向团队宣布决定
+        chunk: announce the decision to the team
+        chunkMeaning: 向团队宣布决定
+        direction: zh_to_en
+        items:
+          - zh: 经理周一向团队宣布了裁员决定。
+            answer: The manager announced the decision to the team on Monday.
+            hint: on Monday
+          - zh: CEO 将在全员会上向团队公布战略决定。
+            answer: The CEO will announce the decision to the team at the all-hands meeting.
+            hint: at the all-hands meeting
+          - zh: 她犹豫后还是把取消项目的决定告诉了团队。
+            answer: After hesitating, she announced the decision to cancel the project to the team.
+            hint: to cancel the project
+      - key: officially-announce
+        kind: chunk
+        type: chunk_substitution
+        title: 说正式发布
+        chunk: officially announce
+        chunkMeaning: 正式宣布
+        direction: zh_to_en
+        items:
+          - zh: 双方将于周五正式发布合作消息。
+            answer: Both sides will officially announce the partnership on Friday.
+            hint: both sides；on Friday
+          - zh: 王室已正式宣布订婚。
+            answer: The palace has officially announced the engagement.
+            hint: The palace；engagement
+          - zh: 学校尚未正式公布开学日期。
+            answer: The school has not officially announced the start date yet.
+            hint: has not；start date
+      - key: publicly-announce
+        kind: chunk
+        type: chunk_substitution
+        title: 说对外公开宣布
+        chunk: publicly announce
+        chunkMeaning: 公开宣布
+        direction: zh_to_en
+        items:
+          - zh: 候选人公开宣布参加大选。
+            answer: The candidate publicly announced a run for office.
+            hint: a run for office
+          - zh: 他们选择在记者会上公开宣布裁员。
+            answer: They chose to publicly announce the layoffs at the press conference.
+            hint: at the press conference
+          - zh: 厂商很少公开宣布未上市产品。
+            answer: Manufacturers rarely publicly announce unreleased products.
+            hint: rarely；unreleased products
+      - key: announce-results
+        kind: chunk
+        type: chunk_substitution
+        title: 说公布各项结果
+        chunk: announce results
+        chunkMeaning: 宣布结果
+        direction: zh_to_en
+        items:
+          - zh: 选举委员会将于午夜公布计票结果。
+            answer: The election commission will announce results at midnight.
+            hint: election commission；at midnight
+          - zh: 学校已经公布了考试成绩。
+            answer: The school has announced results for the exams.
+            hint: for the exams
+          - zh: 何时宣布初赛结果？
+            answer: When will you announce results for the preliminary round?
+            hint: preliminary round
+      - key: announce-the-launch
+        kind: chunk
+        type: chunk_substitution
+        title: 说宣布产品上线
+        chunk: announce the launch
+        chunkMeaning: 宣布发布/上线
+        direction: zh_to_en
+        items:
+          - zh: 我们下周将宣布新版本上线。
+            answer: We will announce the launch of the new version next week.
+            hint: of the new version；next week
+          - zh: 苹果在秋季活动上宣布新品发布。
+            answer: Apple announced the launch of new products at the fall event.
+            hint: at the fall event
+          - zh: 创始人亲自宣布平台正式上线。
+            answer: The founder personally announced the launch of the platform.
+            hint: personally；of the platform
+      - key: announce-your-resignation
+        kind: chunk
+        type: chunk_substitution
+        title: 说宣布辞职
+        chunk: announce your resignation
+        chunkMeaning: 宣布你的辞职
+        direction: zh_to_en
+        items:
+          - zh: 她计划在周五宣布辞职。
+            answer: She plans to announce her resignation on Friday.
+            hint: plans to；on Friday
+          - zh: 部长突然宣布辞职，震惊议会。
+            answer: The minister suddenly announced his resignation, shocking parliament.
+            hint: suddenly；shocking parliament
+          - zh: 你应该先跟老板面谈，再宣布辞职。
+            answer: You should meet your boss first, then announce your resignation.
+            hint: meet your boss first；then
+      - key: announce-result-listen
+        kind: chunk
+        type: chunk_substitution
+        title: 听懂对方在公布结果
+        chunk: announce the result
+        chunkMeaning: 宣布结果
+        direction: en_to_zh
+        items:
+          - en: They will announce the result live at nine o'clock.
+            answer: 他们九点将现场公布结果。
+            hint: live；at nine o'clock
+          - en: The jury announced the result after three days of deliberation.
+            answer: 陪审团商议三天后宣布了结果。
+            hint: three days of deliberation
+          - en: We're not ready to announce the result yet.
+            answer: 我们还没准备好公布结果。
+            hint: not ready yet
+      - key: announce-that-listen
+        kind: chunk
+        type: chunk_substitution
+        title: 听懂正式宣布的内容
+        chunk: announced that
+        chunkMeaning: 宣布……
+        direction: en_to_zh
+        items:
+          - en: The CEO announced that prices would rise in April.
+            answer: CEO 宣布价格四月起将上涨。
+            hint: prices would rise；in April
+          - en: The airline announced that flights would resume tomorrow.
+            answer: 航空公司宣布航班明天恢复。
+            hint: flights would resume；tomorrow
+          - en: The school announced that classes would move online.
+            answer: 学校宣布课程将改为线上。
+            hint: move online
+      - key: announce-state
+        type: vocab_sentence_building
+        title: 说宣布与发布
+        vocabWord: announce
+        vocabMeaning: 宣布
+        direction: zh_to_en
+        patterns:
+          - chunk: announce the launch
+            items:
+              - zh: 团队将在下周宣布产品上线。
+                answer: The team will announce the launch next week.
+                hint: next week
+              - zh: 他们推迟了发布会的宣布时间。
+                answer: They postponed when they would announce the launch.
+                hint: postponed when
+          - chunk: officially announce
+            items:
+              - zh: 议会正式通过并公布了法案。
+                answer: Parliament officially announced the passage of the bill.
+                hint: passage of the bill
+              - zh: 双方尚未正式宣布休战。
+                answer: Both sides have not officially announced a ceasefire yet.
+                hint: ceasefire yet
+          - chunk: announce plans
+            items:
+              - zh: 市长宣布了城市更新计划。
+                answer: The mayor announced plans for urban renewal.
+                hint: for urban renewal
+              - zh: 公司宣布削减成本的计划。
+                answer: The company announced plans to cut costs.
+                hint: to cut costs
+      - key: announce-noun-other
+        type: pattern_drill
+        title: 宣布别的事项
+        pattern: announce [noun]
+        patternMeaning: 宣布某事
+        direction: zh_to_en
+        items:
+          - zh: 组委会宣布了赛程变更。
+            answer: The organizing committee announced a schedule change.
+            hint: schedule change
+          - zh: 医院宣布了新的就诊流程。
+            answer: The hospital announced a new patient flow.
+            hint: new patient flow
+          - zh: 俱乐部宣布票房纪录被打破。
+            answer: The club announced a box office record.
+            hint: box office record
+      - key: announce-that-other
+        type: pattern_drill
+        title: 用从句宣布别的事
+        pattern: announce that [clause]
+        patternMeaning: 宣布……
+        direction: zh_to_en
+        items:
+          - zh: 央行宣布利率保持不变。
+            answer: The central bank announced that rates would stay unchanged.
+            hint: rates would stay unchanged
+          - zh: 主办方宣布活动因天气延期。
+            answer: The organizer announced that the event was postponed due to weather.
+            hint: postponed due to weather
+          - zh: 校长宣布下学期将增设课程。
+            answer: The principal announced that new courses would be added next term.
+            hint: new courses；next term
+      - key: announce-plans-other
+        type: pattern_drill
+        title: 宣布别的计划
+        pattern: announce plans to [verb]
+        patternMeaning: 宣布计划做某事
+        direction: zh_to_en
+        items:
+          - zh: 车企宣布计划明年停产老车型。
+            answer: The automaker announced plans to discontinue the old model next year.
+            hint: discontinue；next year
+          - zh: 大学宣布扩建图书馆的计划。
+            answer: The university announced plans to expand the library.
+            hint: to expand the library
+          - zh: 基金会宣布资助乡村学校的计划。
+            answer: The foundation announced plans to fund rural schools.
+            hint: to fund rural schools
+      - key: announce-to-team-other
+        type: pattern_drill
+        title: 向别的对象宣布决定
+        pattern: announce [something] to [someone]
+        patternMeaning: 向某人宣布
+        direction: zh_to_en
+        items:
+          - zh: 董事向股东宣布了分红方案。
+            answer: The board announced the dividend plan to shareholders.
+            hint: dividend plan；shareholders
+          - zh: 教练向队员宣布了首发名单。
+            answer: The coach announced the starting lineup to the players.
+            hint: starting lineup
+          - zh: 人事向新员工宣布了入职安排。
+            answer: HR announced the onboarding schedule to new hires.
+            hint: onboarding schedule；new hires
+      - key: officially-publicly-other
+        type: pattern_drill
+        title: 正式或公开宣布别的事
+        pattern: officially announce / publicly announce
+        patternMeaning: 正式宣布；公开宣布
+        direction: zh_to_en
+        items:
+          - zh: 政府正式公布经济复苏数据解读。
+            answer: The government officially announced its reading of the recovery data.
+            hint: reading of the recovery data
+          - zh: 明星夫妇公开宣布怀上二胎。
+            answer: The celebrity couple publicly announced they were expecting a second child.
+            hint: expecting a second child
+          - zh: 组委会未公开宣布取消环节的具体原因。
+            answer: The committee did not publicly announce why the segment was canceled.
+            hint: why the segment was canceled
+      - key: announce-results-launch-other
+        type: pattern_drill
+        title: 公布结果或上线
+        pattern: announce results / announce the launch
+        patternMeaning: 宣布结果；宣布上线
+        direction: zh_to_en
+        items:
+          - zh: 主办方将在闭幕式上公布比赛结果。
+            answer: The organizer will announce results at the closing ceremony.
+            hint: closing ceremony
+          - zh: 工作室凌晨宣布游戏全球上线。
+            answer: The studio announced the launch of the game globally at midnight.
+            hint: globally at midnight
+          - zh: 评委会分批公布了各组别结果。
+            answer: The jury announced results for each category in batches.
+            hint: in batches；each category
+      - key: announce-resignation-other
+        type: pattern_drill
+        title: 宣布别的离职消息
+        pattern: announce your resignation
+        patternMeaning: 宣布辞职
+        direction: zh_to_en
+        items:
+          - zh: 老将赛季中段宣布退役。
+            answer: The veteran announced his resignation from playing mid-season.
+            hint: from playing；mid-season
+          - zh: 她通过内部邮件宣布辞职。
+            answer: She announced her resignation through an internal email.
+            hint: through an internal email
+          - zh: 董事长安然宣布卸任。
+            answer: The chair calmly announced his resignation.
+            hint: calmly
+      - key: announce-launch-build
+        type: sentence_decomposition
+        title: 把宣布上线说完整
+        sourceKind: chunk
+        sourceText: announce the launch
+        fullSentence: We will announce the launch of our mobile app once the final tests pass on all devices.
+        fullSentenceZh: 等全部设备终测通过后，我们将宣布手机应用正式上线。
+        levels:
+          - level: 1
+            label: 核心句
+            en: We will announce the launch of our mobile app.
+            zh: 我们将宣布手机应用上线。
+            highlight: ''
+            hint: 先说将宣布应用上线
+          - level: 2
+            label: 加条件
+            en: We will announce the launch once the final tests pass.
+            zh: 终测通过后我们将宣布上线。
+            highlight: once the final tests pass
+            hint: 补上终测通过之后
+          - level: 3
+            label: 完整句
+            en: We will announce the launch of our mobile app once the final tests pass on all devices.
+            zh: 等全部设备终测通过后，我们将宣布手机应用正式上线。
+            highlight: on all devices
+            hint: 补上在全部设备上
+      - key: announce-plans-office-build
+        type: sentence_decomposition
+        title: 把宣布开新办公室说完整
+        sourceKind: chunk
+        sourceText: announce plans to open a new office
+        fullSentence: The firm announced plans to open a new office in Singapore to serve clients across Southeast Asia.
+        fullSentenceZh: 公司为服务东南亚客户，宣布计划在新加坡开设新办公室。
+        levels:
+          - level: 1
+            label: 核心句
+            en: The firm announced plans to open a new office in Singapore.
+            zh: 公司宣布计划在新加坡开设新办公室。
+            highlight: ''
+            hint: 先说宣布在新加坡开新办公室
+          - level: 2
+            label: 加目的
+            en: The firm announced plans to open a new office to serve more clients.
+            zh: 公司宣布开新办公室以服务更多客户。
+            highlight: to serve more clients
+            hint: 补上以服务更多客户
+          - level: 3
+            label: 完整句
+            en: The firm announced plans to open a new office in Singapore to serve clients across Southeast Asia.
+            zh: 公司为服务东南亚客户，宣布计划在新加坡开设新办公室。
+            highlight: across Southeast Asia
+            hint: 把客户范围说成东南亚

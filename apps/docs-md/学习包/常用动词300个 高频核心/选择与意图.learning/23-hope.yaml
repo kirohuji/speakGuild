@@ -1,0 +1,386 @@
+learning:
+  exercises:
+    pipeline:
+      - key: hope-to-finish-soon
+        kind: chunk
+        type: chunk_substitution
+        title: 说希望尽快完成
+        chunk: hope to finish soon
+        chunkMeaning: 盼望不久能做完
+        direction: zh_to_en
+        items:
+          - zh: 我希望尽快做完。
+            answer: I hope to finish soon.
+            hint: I hope to finish soon
+          - zh: 团队都盼着早点收尾。
+            answer: The team hopes to finish soon.
+            hint: The team hopes to
+          - zh: 客户催得紧，我们只能希望尽快交付。
+            answer: With the client pushing, we hope to finish soon.
+            hint: With the client pushing
+      - key: hope-everything-goes-well
+        kind: chunk
+        type: chunk_substitution
+        title: 说希望一切顺利
+        chunk: hope that everything goes well
+        chunkMeaning: 但愿诸事顺遂
+        direction: zh_to_en
+        items:
+          - zh: 我希望一切顺利。
+            answer: I hope that everything goes well.
+            hint: I hope that everything goes well
+          - zh: 出发前妈妈只希望一路平安。
+            answer: Before leaving, Mom just hopes that everything goes well.
+            hint: Before leaving；Mom just hopes
+          - zh: 入职第一天，同事都说希望你顺利。
+            answer: On day one, coworkers said they hope that everything goes well for you.
+            hint: for you
+      - key: hoping-for-good-weather
+        kind: chunk
+        type: chunk_substitution
+        title: 说盼着好天气
+        chunk: hoping for good weather
+        chunkMeaning: 期待晴好天气
+        direction: zh_to_en
+        items:
+          - zh: 我们在盼着好天气办户外礼。
+            answer: We're hoping for good weather for the outdoor ceremony.
+            hint: We're hoping for good weather
+          - zh: 露营队只能祈祷别下雨。
+            answer: The campers are hoping for good weather.
+            hint: The campers are
+          - zh: 农户一整季都在等一个干燥的收割周。
+            answer: Farmers spent the season hoping for good weather at harvest.
+            hint: at harvest
+      - key: i-hope-so
+        kind: chunk
+        type: chunk_substitution
+        title: 说希望如此
+        chunk: I hope so
+        chunkMeaning: 但愿是这样
+        direction: zh_to_en
+        items:
+          - zh: 明天会放晴吗？—希望如此。
+            answer: Will it clear up tomorrow?—I hope so.
+            hint: Will it clear up tomorrow
+          - zh: 他们说会给加薪，我盼着呢。
+            answer: They said there might be a raise—I hope so.
+            hint: there might be a raise
+          - zh: 票还能退吧？—但愿可以。
+            answer: Can we still refund the tickets?—I hope so.
+            hint: Can we still refund
+      - key: i-hope-not
+        kind: chunk
+        type: chunk_substitution
+        title: 说希望不要
+        chunk: I hope not
+        chunkMeaning: 但愿不是／别这样
+        direction: zh_to_en
+        items:
+          - zh: 他不会又迟到吧？—希望别。
+            answer: He isn't late again, is he?—I hope not.
+            hint: isn't late again
+          - zh: 听说可能要裁员，谁都怕沾上。
+            answer: Rumors say layoffs are coming—personally, I hope not.
+            hint: Rumors say layoffs
+          - zh: 你会不会把密码忘了？—肯定不会，希望不会。
+            answer: Did you forget the password?—No, and I hope not.
+            hint: Did you forget the password
+      - key: hope-so-not-dialogue
+        kind: chunk
+        type: chunk_substitution
+        title: 用希望如此／希望不要接话
+        chunk: hope so / hope not
+        chunkMeaning: 但愿是／但愿别
+        direction: zh_to_en
+        items:
+          - zh: 面试过了吧？—希望如此！
+            answer: Did you pass the interview?—I hope so!
+            hint: Did you pass the interview
+          - zh: 航班不会取消吧？—希望别取消。
+            answer: They won't cancel the flight, will they?—I hope not.
+            hint: won't cancel the flight
+          - zh: 补丁今晚能上线？—但愿能。
+            answer: Can the patch go live tonight?—I hope so.
+            hint: go live tonight
+      - key: really-hope-it-works
+        kind: chunk
+        type: chunk_substitution
+        title: 说真希望这招管用
+        chunk: really hope it works
+        chunkMeaning: 衷心盼着奏效
+        direction: zh_to_en
+        items:
+          - zh: 我真希望这办法有用。
+            answer: I really hope it works.
+            hint: I really hope it works
+          - zh: 研发团队夜以继日，就盼着方案能成。
+            answer: The R&D team pulled nights—they really hope it works.
+            hint: pulled nights
+          - zh: 偏方没科学依据，可病人仍祈祷有效。
+            answer: The remedy lacks proof, but patients really hope it works.
+            hint: lacks proof
+      - key: still-hope-solution
+        kind: chunk
+        type: chunk_substitution
+        title: 说仍希望找到办法
+        chunk: still hope we can find a solution
+        chunkMeaning: 依旧盼能找到出路
+        direction: zh_to_en
+        items:
+          - zh: 我仍然希望我们能找到解决办法。
+            answer: I still hope we can find a solution.
+            hint: I still hope we can find
+          - zh: 谈判僵住了，双方却都还没放弃希望。
+            answer: Talks are stuck, but both sides still hope we can find a solution.
+            hint: both sides still hope
+          - zh: 证据不多，律师却仍盼着翻盘。
+            answer: Evidence is thin, yet the lawyer still hopes we can find a solution.
+            hint: Evidence is thin
+      - key: hope-for-the-best
+        kind: chunk
+        type: chunk_substitution
+        title: 说往好处想
+        chunk: hope for the best
+        chunkMeaning: 抱最好打算
+        direction: zh_to_en
+        items:
+          - zh: 只能往好处想了。
+            answer: We can only hope for the best.
+            hint: We can only hope for the best
+          - zh: 手术进去前，家属互相打气。
+            answer: Before surgery, the family hoped for the best.
+            hint: Before surgery
+          - zh: 方案不完美，但大伙儿先乐观面对。
+            answer: The plan isn't perfect—let's hope for the best.
+            hint: The plan isn't perfect
+      - key: hope-hear-from-you
+        kind: chunk
+        type: chunk_substitution
+        title: 说盼早日收到来信
+        chunk: hope to hear from you soon
+        chunkMeaning: 希望尽快有你的消息
+        direction: zh_to_en
+        items:
+          - zh: 盼尽早收到你的回复。
+            answer: Hope to hear from you soon.
+            hint: Hope to hear from you soon
+          - zh: 邮件结尾写上期待回音，显得更诚恳。
+            answer: End the email with "Hope to hear from you soon."
+            hint: End the email with
+          - zh: 求职信标配一句：望早日联系。
+            answer: Cover letters often say they hope to hear from you soon.
+            hint: Cover letters often say
+      - key: can-only-hope-train
+        kind: chunk
+        type: chunk_substitution
+        title: 说只能指望火车准点
+        chunk: can only hope the train is on time
+        chunkMeaning: 无可奈何，只盼火车不误点
+        direction: zh_to_en
+        items:
+          - zh: 路上堵死了，只能指望火车准点。
+            answer: Traffic is awful—we can only hope the train is on time.
+            hint: Traffic is awful
+          - zh: 闹钟没响，我只能祈祷城际别误点。
+            answer: I overslept; I can only hope the train is on time.
+            hint: I overslept
+          - zh: 暴雪预警下，旅客别无他法，只能许愿准点发车。
+            answer: Under the blizzard alert, travelers can only hope the train is on time.
+            hint: Under the blizzard alert
+      - key: hope-listen
+        kind: chunk
+        type: chunk_substitution
+        title: 听懂对方的希望
+        chunk: hope
+        chunkMeaning: 希望
+        direction: en_to_zh
+        items:
+          - en: I hope so, but I'm not sure.
+            answer: 我希望是这样，但我不敢确定。
+            hint: but I'm not sure
+          - en: I hope not—we've already booked the hall.
+            answer: 希望不要——厅都订好了。
+            hint: we've already booked the hall
+          - en: We still hope we can find a solution before Friday.
+            answer: 我们仍希望能在周五前找到解决办法。
+            hint: before Friday
+      - key: hope-state
+        type: vocab_sentence_building
+        title: 说希望做、hope so 与 hope not
+        vocabWord: hope
+        vocabMeaning: 希望
+        direction: zh_to_en
+        patterns:
+          - chunk: hope to
+            items:
+              - zh: 我希望能亲自到场。
+                answer: I hope to be there in person.
+                hint: in person
+              - zh: 他们希望年底前扭亏。
+                answer: They hope to break even by year-end.
+                hint: break even；by year-end
+          - chunk: I hope so
+            items:
+              - zh: 新区会通地铁吗？—但愿会。
+                answer: Will the new district get a metro line?—I hope so.
+                hint: metro line
+              - zh: 优惠券还能用吧？—希望还能。
+                answer: Is the coupon still valid?—I hope so.
+                hint: still valid
+          - chunk: I hope not
+            items:
+              - zh: 不会又延期吧？—希望别。
+                answer: It won't slip again, will it?—I hope not.
+                hint: slip again
+              - zh: 你不是说票卖光了吧？—千万别。
+                answer: You didn't mean tickets are sold out?—I hope not.
+                hint: sold out
+      - key: hope-to-other
+        type: pattern_drill
+        title: 希望自己能做别的事
+        pattern: hope to [verb]
+        patternMeaning: 希望……
+        direction: zh_to_en
+        items:
+          - zh: 她希望明年能出国交流。
+            answer: She hopes to study abroad next year.
+            hint: study abroad
+          - zh: 我们常希望别人能按我们的节奏走。
+            answer: We often hope to set the pace for others.
+            hint: set the pace
+          - zh: 团队希望本周内拿到签字。
+            answer: The team hopes to get signatures this week.
+            hint: get signatures
+      - key: hope-that-other
+        type: pattern_drill
+        title: 希望出现别的情况
+        pattern: hope that [clause]
+        patternMeaning: 希望……
+        direction: zh_to_en
+        items:
+          - zh: 我希望他们别在会上吵起来。
+            answer: I hope that they don't argue in the meeting.
+            hint: don't argue in the meeting
+          - zh: 公司希望本季利润回升。
+            answer: The company hopes that profits will recover this quarter.
+            hint: profits will recover
+          - zh: 父母只希望孩子平安长大。
+            answer: Parents hope that their kids grow up safe.
+            hint: grow up safe
+      - key: hope-for-other
+        type: pattern_drill
+        title: 盼着别的结果
+        pattern: hope for [noun]
+        patternMeaning: 期待……
+        direction: zh_to_en
+        items:
+          - zh: 球迷只能期待下赛季了。
+            answer: Fans can only hope for next season.
+            hint: next season
+          - zh: 投资人盼的是稳定现金流，不是故事。
+            answer: Investors hope for steady cash flow, not stories.
+            hint: steady cash flow
+          - zh: 别奢求奇迹，踏实准备复试就行。
+            answer: Don't hope for miracles—prepare for the retest.
+            hint: prepare for the retest
+      - key: hope-so-not-other
+        type: pattern_drill
+        title: 用 hope so / hope not 回应别的话题
+        pattern: I hope so / I hope not
+        patternMeaning: 但愿是／但愿不是
+        direction: zh_to_en
+        items:
+          - zh: 新规定下月实施？—但愿是。
+            answer: Does the rule take effect next month?—I hope so.
+            hint: take effect next month
+          - zh: 你不会把钥匙交给房东吧？—希望没有。
+            answer: You didn't hand the keys to the landlord already?—I hope not.
+            hint: hand the keys
+          - zh: 他还记得约会时间？—应该记得吧，但愿。
+            answer: Does he still remember the date?—I hope so.
+            hint: remember the date
+      - key: hope-best-other
+        type: pattern_drill
+        title: 在别的事上往好处想
+        pattern: hope for the best
+        patternMeaning: 抱最好打算
+        direction: zh_to_en
+        items:
+          - zh: 检测没结果前，只能乐观等。
+            answer: Before results arrive, we hope for the best.
+            hint: Before results arrive
+          - zh: 合同有漏洞，法务仍要体面收场。
+            answer: The contract has gaps, but legal hopes for the best outcome.
+            hint: the best outcome
+          - zh: 列车停运了，旅客只能先往好了想。
+            answer: Trains stopped—passengers hope for the best for now.
+            hint: for now
+      - key: still-hope-other
+        type: pattern_drill
+        title: 仍希望对别的事抱希望
+        pattern: still hope [clause]
+        patternMeaning: 仍然希望
+        direction: zh_to_en
+        items:
+          - zh: 证据不利，家属仍盼无罪判决。
+            answer: Evidence hurts, but the family still hopes he's acquitted.
+            hint: he's acquitted
+          - zh: 资金告急，创始人仍盼下一轮融资。
+            answer: Cash is tight, yet founders still hope investors return.
+            hint: investors return
+          - zh: 离截稿只剩一天，作者仍盼着按时交稿。
+            answer: With one day left, the author still hopes to meet the deadline.
+            hint: meet the deadline
+      - key: hope-so-build
+        type: sentence_decomposition
+        title: 把希望如此说完整
+        sourceKind: chunk
+        sourceText: I hope so
+        fullSentence: The host asked if seats were still available, and I said, "I hope so—I already told my friends."
+        fullSentenceZh: 主持人问还有没有座位，我说：「希望还有——我都跟朋友说好了。」
+        levels:
+          - level: 1
+            label: 核心句
+            en: I hope so.
+            zh: 我希望是这样。
+            highlight: ''
+            hint: 先说希望如此
+          - level: 2
+            label: 加问话
+            en: Are there still seats? I hope so.
+            zh: 还有座位吗？希望有。
+            highlight: Are there still seats
+            hint: 加上还有座位吗
+          - level: 3
+            label: 完整句
+            en: The host asked if seats were still available, and I said, "I hope so—I already told my friends."
+            zh: 主持人问还有没有座位，我说：「希望还有——我都跟朋友说好了。」
+            highlight: I already told my friends
+            hint: 补上已跟朋友说了
+      - key: hope-not-build
+        type: sentence_decomposition
+        title: 把希望不要说完整
+        sourceKind: chunk
+        sourceText: I hope not
+        fullSentence: If the flight is canceled, I hope not—we've got a wedding to catch tomorrow.
+        fullSentenceZh: 航班要是取消就糟了，但愿别——明天还得赶婚礼。
+        levels:
+          - level: 1
+            label: 核心句
+            en: I hope not.
+            zh: 希望不要。
+            highlight: ''
+            hint: 先说希望不要
+          - level: 2
+            label: 加情境
+            en: If the flight is canceled, I hope not.
+            zh: 航班要是取消，我希望别。
+            highlight: If the flight is canceled
+            hint: 加上要是航班取消
+          - level: 3
+            label: 完整句
+            en: If the flight is canceled, I hope not—we've got a wedding to catch tomorrow.
+            zh: 航班要是取消就糟了，但愿别——明天还得赶婚礼。
+            highlight: a wedding to catch tomorrow
+            hint: 补上明天要赶婚礼

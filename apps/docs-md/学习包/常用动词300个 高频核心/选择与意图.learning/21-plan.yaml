@@ -1,0 +1,385 @@
+learning:
+  exercises:
+    pipeline:
+      - key: plan-to-finish-this-week
+        kind: chunk
+        type: chunk_substitution
+        title: 说计划这周完成
+        chunk: plan to finish this week
+        chunkMeaning: 计划本周做完
+        direction: zh_to_en
+        items:
+          - zh: 我们计划这周收尾。
+            answer: We plan to finish this week.
+            hint: We plan to
+          - zh: 你计划这周能做完吗？
+            answer: Do you plan to finish this week?
+            hint: Do you plan to
+          - zh: 除非再卡审批，我们仍计划这周交付。
+            answer: Unless approval stalls again, we still plan to finish this week.
+            hint: Unless approval stalls again
+      - key: planning-a-trip
+        kind: chunk
+        type: chunk_substitution
+        title: 说在规划旅行
+        chunk: planning a trip
+        chunkMeaning: 筹划出行
+        direction: zh_to_en
+        items:
+          - zh: 我们正在规划春节旅行。
+            answer: We're planning a trip for the Spring Festival.
+            hint: We're planning
+          - zh: 她花了一整个周末规划旅行。
+            answer: She spent the whole weekend planning a trip.
+            hint: spent the whole weekend
+          - zh: 朋友圈天天晒攻略，说明大家在认真规划出游。
+            answer: Travel tips everywhere mean people are seriously planning a trip.
+            hint: seriously
+      - key: plan-for-delays
+        kind: chunk
+        type: chunk_substitution
+        title: 说为延误做打算
+        chunk: plan for delays
+        chunkMeaning: 预留延误余地
+        direction: zh_to_en
+        items:
+          - zh: 赶飞机要替延误留时间。
+            answer: When flying, plan for delays.
+            hint: When flying
+          - zh: 项目经理让我们为可能的延误做准备。
+            answer: The PM asked us to plan for delays.
+            hint: asked us to
+          - zh: 路线得把堵车算进去。
+            answer: You need to plan for delays on the road.
+            hint: on the road
+      - key: plan-on-staying
+        kind: chunk
+        type: chunk_substitution
+        title: 说打算多待几天
+        chunk: plan on staying a few days
+        chunkMeaning: 打算停留数日
+        direction: zh_to_en
+        items:
+          - zh: 我们打算在那边多待几天。
+            answer: We plan on staying a few days.
+            hint: We plan on staying
+          - zh: 她原计划多留几天见老朋友。
+            answer: She planned on staying a few days to see old friends.
+            hint: planned on staying；to see old friends
+          - zh: 如果你打算多待，得提前改机票。
+            answer: If you plan on staying a few days, change your ticket early.
+            hint: change your ticket early
+      - key: planning-to-move
+        kind: chunk
+        type: chunk_substitution
+        title: 说计划明年搬家
+        chunk: planning to move next year
+        chunkMeaning: 打算明年搬迁
+        direction: zh_to_en
+        items:
+          - zh: 他们计划明年搬去上海。
+            answer: They're planning to move next year.
+            hint: They're planning to move
+          - zh: 我们一直在想明年要不要搬家。
+            answer: We've been planning to move next year for a while.
+            hint: We've been planning to move
+          - zh: 孩子转学定了，我们才正式计划明年搬家。
+            answer: Once school transfer was set, we started planning to move next year.
+            hint: Once school transfer was set
+      - key: carefully-planned-project
+        kind: chunk
+        type: chunk_substitution
+        title: 说精心规划的项目
+        chunk: carefully planned project
+        chunkMeaning: 周密策划的项目
+        direction: zh_to_en
+        items:
+          - zh: 这是个精心规划的项目。
+            answer: This is a carefully planned project.
+            hint: This is a
+          - zh: 投资人看中团队多年精心规划的路线。
+            answer: Investors liked the team's carefully planned project roadmap.
+            hint: roadmap
+          - zh: 没有精心规划，这类工程很容易超支。
+            answer: Without a carefully planned project, costs spiral easily.
+            hint: costs spiral easily
+      - key: plan-ahead
+        kind: chunk
+        type: chunk_substitution
+        title: 说要提前规划
+        chunk: plan ahead
+        chunkMeaning: 事先打算
+        direction: zh_to_en
+        items:
+          - zh: 假期出行一定要提前规划。
+            answer: For holiday travel, plan ahead.
+            hint: For holiday travel
+          - zh: 她习惯把下周日程提前安排好。
+            answer: She likes to plan ahead for the week.
+            hint: for the week
+          - zh: 如果不提前规划，赶上旺季会很难订房。
+            answer: If you don't plan ahead, rooms are hard to book in peak season.
+            hint: peak season
+      - key: planned-in-advance
+        kind: chunk
+        type: chunk_substitution
+        title: 说行程提前安排好
+        chunk: planned the trip in advance
+        chunkMeaning: 提前把出行计划定好
+        direction: zh_to_en
+        items:
+          - zh: 我们提前把行程都安排好了。
+            answer: We planned the trip in advance.
+            hint: We planned the trip
+          - zh: 邀请函上写清楚：务必提前规划行程。
+            answer: The invite says you should plan the trip in advance.
+            hint: you should plan
+          - zh: 她每次出国都提前数月把路线定下来。
+            answer: She always planned the trip in advance months before flying.
+            hint: months before flying
+      - key: plan-around-schedule
+        kind: chunk
+        type: chunk_substitution
+        title: 说围绕工作安排行程
+        chunk: plan around her work schedule
+        chunkMeaning: 按她的工作日历来排
+        direction: zh_to_en
+        items:
+          - zh: 聚会得围绕她的值班表来排。
+            answer: We need to plan around her work schedule.
+            hint: We need to plan around
+          - zh: 旅行社按客户加班节奏来设计路线。
+            answer: The agency plans around her work schedule when booking tours.
+            hint: when booking tours
+          - zh: 带娃旅行只能迁就爸妈的班次。
+            answer: Family trips mean planning around her work schedule.
+            hint: Family trips mean
+      - key: plan-your-next-move
+        kind: chunk
+        type: chunk_substitution
+        title: 说想好下一步
+        chunk: plan your next move
+        chunkMeaning: 规划下一步行动
+        direction: zh_to_en
+        items:
+          - zh: 辞职前先想好下一步怎么走。
+            answer: Before you quit, plan your next move.
+            hint: Before you quit
+          - zh: 棋盘下到中局，选手开始盘算下一手。
+            answer: In the middlegame, players plan their next move carefully.
+            hint: plan their next move
+          - zh: 融资失败后，创始人连夜推敲下一步战略。
+            answer: After funding failed, the founder stayed up planning the next move.
+            hint: planning the next move
+      - key: plan-listen
+        kind: chunk
+        type: chunk_substitution
+        title: 听懂对方的计划
+        chunk: plan
+        chunkMeaning: 计划；打算
+        direction: en_to_zh
+        items:
+          - en: We plan to launch the feature in March.
+            answer: 我们计划三月上线这个功能。
+            hint: launch the feature；in March
+          - en: They're planning a trip to Japan next month.
+            answer: 他们打算下月去日本旅行。
+            hint: next month
+          - en: I didn't plan for delays this bad.
+            answer: 我没料到延误会这么严重。
+            hint: this bad
+      - key: plan-state
+        type: vocab_sentence_building
+        title: 说打算、提前安排和围绕限制规划
+        vocabWord: plan
+        vocabMeaning: 计划；打算
+        direction: zh_to_en
+        patterns:
+          - chunk: plan to
+            items:
+              - zh: 我们打算月底提交初稿。
+                answer: We plan to submit the first draft by the end of the month.
+                hint: submit the first draft；by the end of the month
+              - zh: 你今年还计划考雅思吗？
+                answer: Do you still plan to take IELTS this year?
+                hint: still；take IELTS
+          - chunk: plan for
+            items:
+              - zh: 预算里要为突发维修留钱。
+                answer: The budget should plan for emergency repairs.
+                hint: emergency repairs
+              - zh: 婚礼策划得把下雨天算进去。
+                answer: Wedding planners plan for rain.
+                hint: Wedding planners
+          - chunk: plan ahead
+            items:
+              - zh: 买菜前先看冰箱，免得浪费。
+                answer: Check the fridge before you shop—plan ahead.
+                hint: Check the fridge
+              - zh: 想保级就得提前凑够航段。
+                answer: To keep status, plan ahead on flight segments.
+                hint: flight segments
+      - key: plan-to-other
+        type: pattern_drill
+        title: 计划自己做别的事
+        pattern: plan to [verb]
+        patternMeaning: 打算……
+        direction: zh_to_en
+        items:
+          - zh: 公司计划明年开两家新店。
+            answer: The company plans to open two new stores next year.
+            hint: open two new stores
+          - zh: 我原本打算今晚健身，但加班了。
+            answer: I planned to work out tonight, but I got stuck late.
+            hint: work out tonight；got stuck late
+          - zh: 他们没打算公开这次谈判细节。
+            answer: They don't plan to disclose the negotiation details.
+            hint: disclose；negotiation details
+      - key: plan-for-other
+        type: pattern_drill
+        title: 为别的情况留余地
+        pattern: plan for [noun]
+        patternMeaning: 为……做准备
+        direction: zh_to_en
+        items:
+          - zh: 野营要为降温备好睡袋。
+            answer: When camping, plan for colder nights.
+            hint: colder nights
+          - zh: 发布会得考虑记者提问会拖很久。
+            answer: Plan for long Q&A sessions at the launch.
+            hint: long Q&A sessions
+          - zh: 新产品上线要为服务器峰值留容量。
+            answer: Plan for traffic spikes when the product goes live.
+            hint: traffic spikes
+      - key: plan-on-other
+        type: pattern_drill
+        title: 打算做别的事
+        pattern: plan on [doing]
+        patternMeaning: 打算……
+        direction: zh_to_en
+        items:
+          - zh: 我们没打算在海外长期驻扎。
+            answer: We aren't planning on staying overseas long term.
+            hint: long term
+          - zh: 他打算婚后继续读博。
+            answer: He plans on continuing his PhD after marriage.
+            hint: continuing his PhD
+          - zh: 主办方本打算户外办，结果下雨了。
+            answer: They planned on hosting outdoors, but it rained.
+            hint: hosting outdoors
+      - key: plan-ahead-other
+        type: pattern_drill
+        title: 提前规划别的事
+        pattern: plan ahead
+        patternMeaning: 提前打算
+        direction: zh_to_en
+        items:
+          - zh: 备孕夫妻会提前规划产检路线。
+            answer: Couples trying to conceive plan ahead for prenatal visits.
+            hint: prenatal visits
+          - zh: 双十一前电商得提前备仓。
+            answer: E-commerce teams plan ahead before Singles' Day.
+            hint: Singles' Day
+          - zh: 没提前规划，临时包车贵一倍。
+            answer: Without planning ahead, last-minute cars cost twice as much.
+            hint: last-minute cars
+      - key: plan-in-advance-other
+        type: pattern_drill
+        title: 把别的事提前安排好
+        pattern: plan [something] in advance
+        patternMeaning: 事先安排好
+        direction: zh_to_en
+        items:
+          - zh: 热门餐厅最好提前几周订位。
+            answer: Book hot restaurants by planning the meal in advance.
+            hint: Book hot restaurants
+          - zh: 律师建议提前把遗嘱草案写好。
+            answer: Lawyers suggest planning the will in advance.
+            hint: the will
+          - zh: 跨国会议时区得提前对齐。
+            answer: Plan time zones in advance for global calls.
+            hint: global calls
+      - key: plan-around-other
+        type: pattern_drill
+        title: 围绕别的限制来排
+        pattern: plan around [constraint]
+        patternMeaning: 迁就……来安排
+        direction: zh_to_en
+        items:
+          - zh: 排练得迁就主演拍戏档期。
+            answer: Rehearsals plan around the lead's filming schedule.
+            hint: filming schedule
+          - zh: 装修要避开邻居的午睡时间。
+            answer: Renovation noise should plan around nap times.
+            hint: nap times
+          - zh: 团建日期只能绕着季度财报走。
+            answer: We plan around the earnings calendar for team outings.
+            hint: earnings calendar
+      - key: carefully-plan-other
+        type: pattern_drill
+        title: 仔细规划别的事
+        pattern: carefully plan [something]
+        patternMeaning: 周密策划
+        direction: zh_to_en
+        items:
+          - zh: 并购团队数月推敲整合方案。
+            answer: M&A teams carefully plan the integration for months.
+            hint: the integration
+          - zh: 导演为每场戏逐镜排走位。
+            answer: The director carefully plans each scene's blocking.
+            hint: each scene's blocking
+          - zh: 没仔细规划迁移，数据会丢。
+            answer: Without carefully planning the migration, you lose data.
+            hint: the migration
+      - key: plan-finish-build
+        type: sentence_decomposition
+        title: 把计划本周完成说完整
+        sourceKind: chunk
+        sourceText: plan to finish this week
+        fullSentence: We plan to finish this week if QA clears the last two bugs by Wednesday.
+        fullSentenceZh: 只要周三前 QA 清掉最后两个 bug，我们就计划这周收尾。
+        levels:
+          - level: 1
+            label: 核心句
+            en: We plan to finish this week.
+            zh: 我们计划这周完成。
+            highlight: ''
+            hint: 先说计划这周完成
+          - level: 2
+            label: 加条件
+            en: We plan to finish this week if QA is fast.
+            zh: 只要 QA 够快，我们计划这周完成。
+            highlight: if QA is fast
+            hint: 加上只要 QA 够快
+          - level: 3
+            label: 完整句
+            en: We plan to finish this week if QA clears the last two bugs by Wednesday.
+            zh: 只要周三前 QA 清掉最后两个 bug，我们就计划这周收尾。
+            highlight: clears the last two bugs by Wednesday
+            hint: 具体成清掉最后两个 bug
+      - key: plan-ahead-build
+        type: sentence_decomposition
+        title: 把提前规划出行说完整
+        sourceKind: chunk
+        sourceText: plan ahead
+        fullSentence: Plan ahead for the holiday rush so you can book trains before prices jump.
+        fullSentenceZh: 春运要提前打算，才能在涨价前抢到车票。
+        levels:
+          - level: 1
+            label: 核心句
+            en: Plan ahead for the holiday rush.
+            zh: 旺季出行要提前打算。
+            highlight: ''
+            hint: 先说旺季要提前打算
+          - level: 2
+            label: 加目的
+            en: Plan ahead so you can book trains early.
+            zh: 要提前规划，才能早点订票。
+            highlight: so you can book trains early
+            hint: 加上才能早点订票
+          - level: 3
+            label: 完整句
+            en: Plan ahead for the holiday rush so you can book trains before prices jump.
+            zh: 春运要提前打算，才能在涨价前抢到车票。
+            highlight: before prices jump
+            hint: 补上在涨价前抢到票

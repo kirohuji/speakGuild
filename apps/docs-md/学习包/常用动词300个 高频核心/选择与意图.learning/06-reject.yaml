@@ -1,0 +1,418 @@
+learning:
+  exercises:
+    pipeline:
+      - key: reject-the-proposal
+        kind: chunk
+        type: chunk_substitution
+        title: 说否决这项提案
+        chunk: reject the proposal
+        chunkMeaning: 否决提案
+        direction: zh_to_en
+        items:
+          - zh: 委员会昨天否决了这项提案。
+            answer: The committee rejected the proposal yesterday.
+            hint: The committee；yesterday
+          - zh: 我们还没做好否决提案的准备。
+            answer: We're not ready to reject the proposal yet.
+            hint: not ready to；yet
+          - zh: 你凭什么否决这项提案？
+            answer: Why did you reject the proposal?
+            hint: Why did you
+      - key: reject-the-job-offer
+        kind: chunk
+        type: chunk_substitution
+        title: 说拒绝了工作机会
+        chunk: reject the job offer
+        chunkMeaning: 拒绝工作邀约
+        direction: zh_to_en
+        items:
+          - zh: 她拒绝了那份工作机会。
+            answer: She rejected the job offer.
+            hint: rejected
+          - zh: 他后悔当初拒绝了工作机会。
+            answer: He regrets rejecting the job offer.
+            hint: regrets；rejecting
+          - zh: 如果薪水不变，我可能会拒绝这份工作机会。
+            answer: I might reject the job offer if the salary doesn't change.
+            hint: might；if the salary
+      - key: reject-the-idea-too-quickly
+        kind: chunk
+        type: chunk_substitution
+        title: 说别太快否定想法
+        chunk: reject the idea too quickly
+        chunkMeaning: 过快否定想法
+        direction: zh_to_en
+        items:
+          - zh: 别太快否定这个想法。
+            answer: Don't reject the idea too quickly.
+            hint: Don't；too quickly
+          - zh: 他们当初就是太快否定了这个想法。
+            answer: They rejected the idea too quickly back then.
+            hint: back then
+          - zh: 我担心我们会太快否定好主意。
+            answer: I'm worried we'll reject good ideas too quickly.
+            hint: I'm worried；good ideas
+      - key: reject-the-claim
+        kind: chunk
+        type: chunk_substitution
+        title: 说驳回这项主张
+        chunk: reject the claim
+        chunkMeaning: 驳回主张
+        direction: zh_to_en
+        items:
+          - zh: 法庭驳回了他的主张。
+            answer: The court rejected the claim.
+            hint: The court
+          - zh: 保险公司驳回了索赔主张。
+            answer: The insurance company rejected the claim.
+            hint: insurance company
+          - zh: 评委们一致驳回了这项主张。
+            answer: The judges unanimously rejected the claim.
+            hint: unanimously
+      - key: application-was-rejected
+        kind: chunk
+        type: chunk_substitution
+        title: 说申请被拒了
+        chunk: application was rejected
+        chunkMeaning: 申请被拒绝
+        direction: zh_to_en
+        items:
+          - zh: 我的申请被拒了。
+            answer: My application was rejected.
+            hint: My application
+          - zh: 他的签证申请被拒了两次。
+            answer: His visa application was rejected twice.
+            hint: visa；twice
+          - zh: 如果材料不全，申请就会被拒。
+            answer: If the documents are incomplete, the application will be rejected.
+            hint: If the documents；will be rejected
+      - key: completely-reject-that-argument
+        kind: chunk
+        type: chunk_substitution
+        title: 说完全不认同那个论点
+        chunk: completely reject that argument
+        chunkMeaning: 完全否定论点
+        direction: zh_to_en
+        items:
+          - zh: 我完全不认同那个论点。
+            answer: I completely reject that argument.
+            hint: completely
+          - zh: 专家组完全否定了那个论点。
+            answer: The expert panel completely rejected that argument.
+            hint: expert panel
+          - zh: 读者没理由完全否定那个论点。
+            answer: Readers have no reason to completely reject that argument.
+            hint: have no reason to
+      - key: firmly-reject-the-proposal
+        kind: chunk
+        type: chunk_substitution
+        title: 说坚决否决提案
+        chunk: firmly reject the proposal
+        chunkMeaning: 坚决否决
+        direction: zh_to_en
+        items:
+          - zh: 董事会坚决否决了这项提案。
+            answer: The board firmly rejected the proposal.
+            hint: The board；firmly
+          - zh: 地方政府坚决否决了扩建提案。
+            answer: The local government firmly rejected the expansion proposal.
+            hint: local government；expansion
+          - zh: 我们必须坚决否决不负责任的提案。
+            answer: We must firmly reject irresponsible proposals.
+            hint: must；irresponsible
+      - key: reject-an-application
+        kind: chunk
+        type: chunk_substitution
+        title: 说驳回申请
+        chunk: reject an application
+        chunkMeaning: 驳回申请
+        direction: zh_to_en
+        items:
+          - zh: 人事部有权驳回不合格申请。
+            answer: HR has the right to reject an unqualified application.
+            hint: HR；unqualified
+          - zh: 他们因预算原因驳回了申请。
+            answer: They rejected an application because of budget constraints.
+            hint: because of；budget constraints
+          - zh: 别轻易驳回同学的交换申请。
+            answer: Don't reject a classmate's exchange application lightly.
+            hint: Don't；lightly
+      - key: reject-the-possibility
+        kind: chunk
+        type: chunk_substitution
+        title: 说排除这种可能
+        chunk: reject the possibility
+        chunkMeaning: 排除可能性
+        direction: zh_to_en
+        items:
+          - zh: 我们不能现在就排除这种可能。
+            answer: We can't reject the possibility right now.
+            hint: can't；right now
+          - zh: 报告并未排除人为失误的可能。
+            answer: The report did not reject the possibility of human error.
+            hint: did not；human error
+          - zh: 科学家谨慎地排除了几种不可能。
+            answer: Scientists carefully rejected several impossible possibilities.
+            hint: carefully；several
+      - key: reject-a-hypothesis
+        kind: chunk
+        type: chunk_substitution
+        title: 说否定假设
+        chunk: reject a hypothesis
+        chunkMeaning: 否定假设
+        direction: zh_to_en
+        items:
+          - zh: 实验数据足以否定这个假设。
+            answer: The experimental data is enough to reject a hypothesis like this.
+            hint: experimental data；like this
+          - zh: 他们终于否定了原先那个假设。
+            answer: They finally rejected the original hypothesis.
+            hint: finally；original
+          - zh: 新证据迫使我们否定旧假设。
+            answer: New evidence forced us to reject the old hypothesis.
+            hint: New evidence；forced us
+      - key: reject-noun-listen
+        kind: chunk
+        type: chunk_substitution
+        title: 听懂对方说否决了什么
+        chunk: reject
+        chunkMeaning: 否决；驳回
+        direction: en_to_zh
+        items:
+          - en: The board rejected the proposal at yesterday's meeting.
+            answer: 董事会在昨天的会议上否决了这项提案。
+            hint: at yesterday's meeting
+          - en: She rejected the job offer without giving a reason.
+            answer: 她没有说明理由就拒绝了那份工作机会。
+            hint: without giving a reason
+          - en: Don't reject the idea before you hear all the details.
+            answer: 听完所有细节之前，别太快否定这个想法。
+            hint: before you hear；all the details
+      - key: be-rejected-listen
+        kind: chunk
+        type: chunk_substitution
+        title: 听懂申请或机会被拒
+        chunk: was rejected
+        chunkMeaning: 被拒绝
+        direction: en_to_zh
+        items:
+          - en: My application was rejected last week.
+            answer: 我的申请上周被拒了。
+            hint: last week
+          - en: His paper was rejected by the journal.
+            answer: 他的论文被期刊拒了。
+            hint: by the journal
+          - en: The claim was rejected on technical grounds.
+            answer: 这项主张因技术理由被驳回了。
+            hint: on technical grounds
+      - key: reject-state
+        type: vocab_sentence_building
+        title: 说清楚否决什么、驳什么
+        vocabWord: reject
+        vocabMeaning: 否决；驳回
+        direction: zh_to_en
+        patterns:
+          - chunk: reject the proposal
+            items:
+              - zh: 我们暂时不会否决这项提案。
+                answer: We won't reject the proposal for now.
+                hint: for now
+              - zh: 谁有权否决这项提案？
+                answer: Who has the authority to reject the proposal?
+                hint: authority
+          - chunk: reject the claim
+            items:
+              - zh: 法官驳回了原告的主张。
+                answer: The judge rejected the plaintiff's claim.
+                hint: plaintiff's
+              - zh: 别没查证就驳回别人的主张。
+                answer: Don't reject someone's claim without checking.
+                hint: without checking
+          - chunk: be rejected
+            items:
+              - zh: 如果格式不对，稿件会被拒。
+                answer: The manuscript will be rejected if the format is wrong.
+                hint: manuscript；format
+              - zh: 他的退款申请又被拒了。
+                answer: His refund request was rejected again.
+                hint: refund request；again
+      - key: reject-proposal-other
+        type: pattern_drill
+        title: 说否决别的提案
+        pattern: reject [noun]
+        patternMeaning: 否决某物
+        direction: zh_to_en
+        items:
+          - zh: 选民否决了这项法案。
+            answer: Voters rejected the bill.
+            hint: Voters；the bill
+          - zh: 客户否决了最新设计方案。
+            answer: The client rejected the latest design plan.
+            hint: latest design plan
+          - zh: 别因为情绪就否决合理建议。
+            answer: Don't reject reasonable suggestions out of emotion.
+            hint: out of emotion
+      - key: reject-offer-other
+        type: pattern_drill
+        title: 说拒绝别的机会
+        pattern: reject an offer
+        patternMeaning: 拒绝机会
+        direction: zh_to_en
+        items:
+          - zh: 他婉拒了投资要约。
+            answer: He rejected the investment offer.
+            hint: investment
+          - zh: 她拒绝了合作邀请。
+            answer: She rejected the partnership invitation.
+            hint: partnership invitation
+          - zh: 团队一致拒绝了低价收购要约。
+            answer: The team unanimously rejected the low buyout offer.
+            hint: unanimously；buyout
+      - key: reject-idea-other
+        type: pattern_drill
+        title: 说否定别的想法
+        pattern: reject an idea
+        patternMeaning: 否定观点
+        direction: zh_to_en
+        items:
+          - zh: 老师并没否定你的思路，只是要你补充证据。
+            answer: The teacher didn't reject your idea—just asked for more evidence.
+            hint: didn't reject；more evidence
+          - zh: 别急着否定同事的想法。
+            answer: Don't reject a colleague's idea too quickly.
+            hint: colleague's；too quickly
+          - zh: 评审否定了过于冒险的方案。
+            answer: The reviewers rejected the overly risky plan.
+            hint: reviewers；overly risky
+      - key: reject-claim-other
+        type: pattern_drill
+        title: 说驳回别的主张
+        pattern: reject a claim
+        patternMeaning: 驳回主张
+        direction: zh_to_en
+        items:
+          - zh: 仲裁庭驳回了违约索赔。
+            answer: The arbitration panel rejected the breach-of-contract claim.
+            hint: arbitration panel；breach-of-contract
+          - zh: 专家否定了毫无依据的说法。
+            answer: Experts rejected claims with no evidence.
+            hint: with no evidence
+          - zh: 媒体不应随便驳回受害者的诉求。
+            answer: The media shouldn't casually reject victims' claims.
+            hint: casually；victims'
+      - key: completely-reject-other
+        type: pattern_drill
+        title: 说完全否定别的说法
+        pattern: completely reject
+        patternMeaning: 完全否定
+        direction: zh_to_en
+        items:
+          - zh: 我完全否定这种双重标准。
+            answer: I completely reject this double standard.
+            hint: double standard
+          - zh: 调查并未完全否定他的解释。
+            answer: The investigation did not completely reject his explanation.
+            hint: did not；his explanation
+          - zh: 读者有权完全否定偏激言论。
+            answer: Readers have every right to completely reject extreme rhetoric.
+            hint: every right；extreme rhetoric
+      - key: firmly-reject-other
+        type: pattern_drill
+        title: 说坚决否决别的事
+        pattern: firmly reject
+        patternMeaning: 坚决否决
+        direction: zh_to_en
+        items:
+          - zh: 工会坚决否决了裁员方案。
+            answer: The union firmly rejected the layoff plan.
+            hint: union；layoff plan
+          - zh: 城市议会坚决否决了违规开发项目。
+            answer: The city council firmly rejected the illegal development project.
+            hint: city council；illegal development
+          - zh: 我们必须坚决否决歧视性条款。
+            answer: We must firmly reject discriminatory clauses.
+            hint: must；discriminatory clauses
+      - key: reject-application-other
+        type: pattern_drill
+        title: 说驳回别的申请
+        pattern: reject an application
+        patternMeaning: 驳回申请
+        direction: zh_to_en
+        items:
+          - zh: 银行因信用记录驳回了贷款申请。
+            answer: The bank rejected the loan application because of credit history.
+            hint: loan application；credit history
+          - zh: 招生办驳回了迟交的申请。
+            answer: Admissions rejected the late application.
+            hint: Admissions；late
+          - zh: 别因为偏见就驳回优秀申请。
+            answer: Don't reject strong applications because of bias.
+            hint: strong applications；bias
+      - key: reject-possibility-other
+        type: pattern_drill
+        title: 说排除别的可能
+        pattern: reject the possibility
+        patternMeaning: 排除可能
+        direction: zh_to_en
+        items:
+          - zh: 调查还没排除内部泄密的可能。
+            answer: The investigation hasn't rejected the possibility of an inside leak.
+            hint: inside leak
+          - zh: 过早排除外援的可能并不明智。
+            answer: It's unwise to reject the possibility of outside help too early.
+            hint: It's unwise；outside help
+          - zh: 数据并未排除季节性因素的影响。
+            answer: The data did not reject the possibility of seasonal factors.
+            hint: seasonal factors
+      - key: reject-proposal-build
+        type: sentence_decomposition
+        title: 把否决提案说完整
+        sourceKind: chunk
+        sourceText: reject the proposal
+        fullSentence: The board rejected the proposal because the budget was unrealistic.
+        fullSentenceZh: 董事会否决了这项提案，因为预算不现实。
+        levels:
+          - level: 1
+            label: 核心句
+            en: The board rejected the proposal.
+            zh: 董事会否决了这项提案。
+            highlight: ''
+            hint: 先说董事会否决提案
+          - level: 2
+            label: 加原因开头
+            en: The board rejected the proposal because the budget was wrong.
+            zh: 董事会否决了这项提案，因为预算有问题。
+            highlight: because the budget was wrong
+            hint: 补上因为预算有问题
+          - level: 3
+            label: 完整句
+            en: The board rejected the proposal because the budget was unrealistic.
+            zh: 董事会否决了这项提案，因为预算不现实。
+            highlight: unrealistic
+            hint: 把有问题说成不现实
+      - key: reject-argument-build
+        type: sentence_decomposition
+        title: 把否定论点说完整
+        sourceKind: chunk
+        sourceText: completely reject that argument
+        fullSentence: I completely reject that argument because it ignores the latest research.
+        fullSentenceZh: 我完全否定那个论点，因为它忽略了最新研究。
+        levels:
+          - level: 1
+            label: 核心句
+            en: I completely reject that argument.
+            zh: 我完全否定那个论点。
+            highlight: ''
+            hint: 先说我完全否定那个论点
+          - level: 2
+            label: 加原因
+            en: I completely reject that argument because it ignores research.
+            zh: 我完全否定那个论点，因为它忽略了研究。
+            highlight: because it ignores research
+            hint: 补上因为它忽略了研究
+          - level: 3
+            label: 完整句
+            en: I completely reject that argument because it ignores the latest research.
+            zh: 我完全否定那个论点，因为它忽略了最新研究。
+            highlight: the latest research
+            hint: 把研究具体成最新的
