@@ -1,0 +1,43 @@
+learning:
+  exercises:
+    pipeline:
+      - key: return-this
+        kind: chunk
+        type: chunk_substitution
+        title: Can I return this：这双鞋、夹克、没有收据
+        chunk: Can I return this?
+        chunkMeaning: 这个可以退吗？
+        direction: zh_to_en
+        items:
+          - zh: 这个可以退吗？
+            answer: Can I return this?
+            hint: return 是退货
+          - zh: 这双鞋可以退吗？
+            answer: Can I return these shoes?
+            hint: these shoes 是这双鞋
+          - zh: 她可以退这件夹克吗？
+            answer: Can she return the jacket?
+            hint: 换成 she
+          - zh: 没有收据可以退吗？
+            answer: Can I return this without a receipt?
+            hint: without a receipt 是没有收据
+          - zh: 这件夹克可以退吗？太小了。
+            answer: Can I return this jacket? It's too small.
+            hint: too small 是原因
+      - key: return-this-listen
+        kind: chunk
+        type: chunk_substitution
+        title: 听懂退货
+        chunk: Can I return this?
+        chunkMeaning: 这个可以退吗？
+        direction: en_to_zh
+        items:
+          - en: Can I return these?
+            answer: 这些可以退吗？
+            hint: these 是这些
+          - en: You can't return this without a receipt.
+            answer: 没有收据不能退。
+            hint: can't return 是不能退
+          - en: 'A: Can I return this? B: Do you have the receipt?'
+            answer: A：这个可以退吗？B：你有收据吗？
+            hint: 店员会先要收据

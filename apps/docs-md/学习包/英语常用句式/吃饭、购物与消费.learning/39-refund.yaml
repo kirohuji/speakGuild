@@ -1,0 +1,43 @@
+learning:
+  exercises:
+    pipeline:
+      - key: refund
+        kind: chunk
+        type: chunk_substitution
+        title: Can I get a refund：夹克、她、没有收据
+        chunk: Can I get a refund?
+        chunkMeaning: 可以退款吗？
+        direction: zh_to_en
+        items:
+          - zh: 可以退款吗？
+            answer: Can I get a refund?
+            hint: refund 是把钱退回来
+          - zh: 这件夹克可以退款吗？
+            answer: Can I get a refund for this jacket?
+            hint: for 后面是哪一件
+          - zh: 她可以退款吗？
+            answer: Can she get a refund?
+            hint: 换成 she
+          - zh: 我不想换货。可以退款吗？
+            answer: I don't want to exchange it. Can I get a refund?
+            hint: 先拒绝换货
+          - zh: 没有收据可以退款吗？
+            answer: Can I get a refund if I don't have the receipt?
+            hint: if 说明没有收据
+      - key: refund-listen
+        kind: chunk
+        type: chunk_substitution
+        title: 听懂退款
+        chunk: Can I get a refund?
+        chunkMeaning: 可以退款吗？
+        direction: en_to_zh
+        items:
+          - en: Can I get a refund?
+            answer: 可以退款吗？
+            hint: get a refund 是拿到退款
+          - en: You can get a refund within seven days.
+            answer: 七天内可以退款。
+            hint: within seven days 是七天内
+          - en: 'A: Can I get a refund? B: Do you have the receipt?'
+            answer: A：可以退款吗？B：你有收据吗？
+            hint: 店员先确认收据

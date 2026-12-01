@@ -1,0 +1,41 @@
+learning:
+  exercises:
+    pipeline:
+      - key: turn-right
+        type: pattern_drill
+        title: Turn right：拐角、银行、十字路口和过去时
+        pattern: Turn right at [place].
+        patternMeaning: 在……右转。
+        direction: zh_to_en
+        items:
+          - zh: 在拐角处右转。
+            answer: Turn right at the corner.
+            hint: right 是右
+          - zh: 在银行那里右转。
+            answer: Turn right at the bank.
+            hint: at the bank 是在银行那里
+          - zh: 不要左转，在十字路口右转。
+            answer: Don't turn left. Turn right at the intersection.
+            hint: intersection 是十字路口
+          - zh: 他在书店那里右转了吗？
+            answer: Did he turn right at the bookstore?
+            hint: 已经发生的用 Did he
+          - zh: 过了红绿灯以后右转。
+            answer: Turn right after the traffic light.
+            hint: after 表示过了以后
+      - key: turn-right-listen
+        type: pattern_drill
+        title: 听懂右转
+        pattern: Turn right at [place].
+        patternMeaning: 在……右转。
+        direction: en_to_zh
+        items:
+          - en: Turn right at the bank.
+            answer: 在银行那里右转。
+            hint: bank 是银行
+          - en: Don't turn right at the station.
+            answer: 别在车站右转。
+            hint: Don't 表示不要
+          - en: 'A: What do I do after that? B: Turn right at the bank.'
+            answer: A：然后呢？B：在银行那里右转。
+            hint: after that 是那之后

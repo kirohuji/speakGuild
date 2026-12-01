@@ -1,0 +1,67 @@
+learning:
+  exercises:
+    pipeline:
+      - key: working-on
+        type: pattern_drill
+        title: I'm working on：新项目、报告、演示、幻灯片
+        pattern: I'm working on [something].
+        patternMeaning: 我正在做……
+        direction: zh_to_en
+        items:
+          - zh: 我正在做一个新项目。
+            answer: I'm working on a new project.
+            hint: work on 是正在着手做
+          - zh: 我现在正在处理这份报告。
+            answer: I'm working on the report right now.
+            hint: right now 是现在
+          - zh: 她正在做演示文稿。
+            answer: She's working on the presentation.
+            hint: 换成 she
+          - zh: 报告还在进行中。我正在做。
+            answer: The report is still in progress. I'm working on it.
+            hint: in progress 是进行中
+          - zh: 你在做什么？我正在准备明天的演示。
+            answer: 'A: What are you doing? B: I''m working on tomorrow''s presentation.'
+            hint: tomorrow's presentation 是明天的演示
+      - key: working-on-listen
+        type: pattern_drill
+        title: 听懂 I'm working on
+        pattern: I'm working on [something].
+        patternMeaning: 我正在做……
+        direction: en_to_zh
+        items:
+          - en: He's working on a new project.
+            answer: 他正在做一个新项目。
+            hint: 换成 he
+          - en: I haven't started the document yet. I'm working on the slides.
+            answer: 文档我还没开始。我正在做幻灯片。
+            hint: not started yet 是还没开始
+          - en: 'A: What are you working on right now? B: I''m working on the presentation.'
+            answer: A：你现在在做什么？B：我正在做演示文稿。
+            hint: the presentation 是演示文稿
+      - key: working-on-expand
+        type: sentence_decomposition
+        title: 从在做报告扩到现在，再说卡在最后
+        sourceKind: pattern
+        sourceText: I'm working on [something].
+        fullSentence: I'm working on the report right now, but I'm stuck on the last part.
+        fullSentenceZh: 我现在正在做报告，不过卡在最后一部分了。
+        levels:
+          - level: 1
+            label: 先说在做什么
+            en: I'm working on the report.
+            zh: 我正在做报告。
+            hint: 用 I'm working on the report
+            highlight: ''
+          - level: 2
+            label: 加上现在
+            en: I'm working on the report right now.
+            zh: 我现在正在做报告。
+            hint: right now 放在句尾
+            highlight: right now
+          - level: 3
+            label: 说出卡在哪里
+            en: I'm working on the report right now, but I'm stuck on the last part.
+            zh: 我现在正在做报告，不过卡在最后一部分了。
+            hint: but I'm stuck 转成困难
+            highlight: but I'm stuck on the last part

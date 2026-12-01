@@ -1,0 +1,43 @@
+learning:
+  exercises:
+    pipeline:
+      - key: been-so-long
+        kind: chunk
+        type: chunk_substitution
+        title: It's been so long：太久了、感觉像几年、没那么久
+        chunk: It's been so long.
+        chunkMeaning: 真的已经很久了。
+        direction: zh_to_en
+        items:
+          - zh: 真的已经很久了。
+            answer: It's been so long.
+            hint: so long 强调很久
+          - zh: 太久没见了！你最近怎么样？
+            answer: It's been so long! How have you been?
+            hint: 感叹号加强语气
+          - zh: 感觉像几年没见了。
+            answer: It feels like it's been so long.
+            hint: feels like 是感觉像
+          - zh: 没那么久。去年还见过。
+            answer: It hasn't been so long. We met last year.
+            hint: hasn't been so long 是否定
+          - zh: 真的已经很久了。我最近挺好的。
+            answer: 'A: It''s been so long. B: I''ve been pretty good.'
+            hint: I've been pretty good 是回应近况
+      - key: been-so-long-listen
+        kind: chunk
+        type: chunk_substitution
+        title: 听懂已经很久了
+        chunk: It's been so long.
+        chunkMeaning: 真的已经很久了。
+        direction: en_to_zh
+        items:
+          - en: It's been so long.
+            answer: 真的已经很久了。
+            hint: so long 比 a while 更久
+          - en: It's been so long since our last trip.
+            answer: 距离我们上次旅行已经很久了。
+            hint: since our last trip 是从上次旅行
+          - en: 'A: It''s been so long! B: I know. How have you been?'
+            answer: A：真的已经很久了！B：我知道。你最近怎么样？
+            hint: I know 是认同

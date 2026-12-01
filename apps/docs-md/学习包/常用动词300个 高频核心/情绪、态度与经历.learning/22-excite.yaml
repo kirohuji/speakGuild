@@ -1,0 +1,386 @@
+learning:
+  exercises:
+    pipeline:
+      - key: idea-really-excites-me
+        kind: chunk
+        type: chunk_substitution
+        title: 说想法真让人兴奋
+        chunk: idea really excites me
+        chunkMeaning: 这个主意让我很激动
+        direction: zh_to_en
+        items:
+          - zh: 这个主意真让我兴奋。
+            answer: This idea really excites me.
+            hint: This idea really excites me
+          - zh: 远程协作的提案一亮相，产品就两眼放光。
+            answer: When the remote-work pitch appeared, she said this idea really excites me.
+            hint: she said this idea really excites me
+          - zh: 听见用 AI 批改口语，学生群里瞬间刷屏。
+            answer: Hearing about AI oral feedback, many students posted that this idea really excites me.
+            hint: many students posted that
+      - key: excited-about-project
+        kind: chunk
+        type: chunk_substitution
+        title: 说对项目很期待
+        chunk: I'm excited about the project
+        chunkMeaning: 我对这个项目很期待
+        direction: zh_to_en
+        items:
+          - zh: 我对这个项目很兴奋。
+            answer: I'm excited about the project.
+            hint: I'm excited about the project
+          - zh: 立项会后，大家都甩开膀子干。
+            answer: After kickoff, everyone's excited about the project.
+            hint: everyone's excited about
+          - zh: 实习生拿到首单，逢人就说有盼头。
+            answer: With her first deal, she's excited about the project.
+            hint: With her first deal
+      - key: excited-to-try-it
+        kind: chunk
+        type: chunk_substitution
+        title: 说很想试试
+        chunk: I'm excited to try it
+        chunkMeaning: 我很想试试看
+        direction: zh_to_en
+        items:
+          - zh: 我很想试试。
+            answer: I'm excited to try it.
+            hint: I'm excited to try it
+          - zh: 新版 App 上线，老用户排队下载。
+            answer: The new app dropped—I'm excited to try it, users said.
+            hint: The new app dropped
+          - zh: 教练演示新战术，队员摩拳擦掌。
+            answer: After the coach demoed the play, the players are excited to try it.
+            hint: After the coach demoed the play
+      - key: excited-by-possibilities
+        kind: chunk
+        type: chunk_substitution
+        title: 说被各种可能点燃
+        chunk: was excited by the possibilities
+        chunkMeaning: 因种种可能而激动
+        direction: zh_to_en
+        items:
+          - zh: 她被种种可能点燃了热情。
+            answer: She was excited by the possibilities.
+            hint: was excited by the possibilities
+          - zh: 奖学金可以出国交换，他整夜没睡。
+            answer: He was excited by the possibilities of studying abroad.
+            hint: of studying abroad
+          - zh: 城市更新方案太多亮点，委员议论纷纷。
+            answer: Council members were excited by the possibilities in the renewal plan.
+            hint: in the renewal plan
+      - key: really-excited-about-this
+        kind: chunk
+        type: chunk_substitution
+        title: 说对这事特别激动
+        chunk: I'm really excited about this
+        chunkMeaning: 我对此特别兴奋
+        direction: zh_to_en
+        items:
+          - zh: 我对此特别激动。
+            answer: I'm really excited about this.
+            hint: I'm really excited about this
+          - zh: 收到录取信，他在视频里又蹦又跳。
+            answer: Holding the offer letter, he said I'm really excited about this.
+            hint: Holding the offer letter
+          - zh: 乐队敲定首发单曲，主唱连发三条动态。
+            answer: With the lead single locked, she posted I'm really excited about this.
+            hint: With the lead single locked
+      - key: genuinely-excited
+        kind: chunk
+        type: chunk_substitution
+        title: 说听起来真心期待
+        chunk: sounded genuinely excited
+        chunkMeaning: 听上去是真兴奋
+        direction: zh_to_en
+        items:
+          - zh: 她听起来是真的兴奋。
+            answer: She sounded genuinely excited.
+            hint: sounded genuinely excited
+          - zh: 电话里孩子尖叫，奶奶笑说这是真高兴。
+            answer: On the call, the kid screamed—Grandma said she sounded genuinely excited.
+            hint: On the call
+          - zh: 主持人念中奖名单，得主语气发颤。
+            answer: When the host read his name, he sounded genuinely excited.
+            hint: When the host read his name
+      - key: excited-to-see-next
+        kind: chunk
+        type: chunk_substitution
+        title: 说很期待看接下来
+        chunk: I'm excited to see what happens next
+        chunkMeaning: 很期待看接下来会怎样
+        direction: zh_to_en
+        items:
+          - zh: 我很期待看接下来会怎样。
+            answer: I'm excited to see what happens next.
+            hint: I'm excited to see what happens next
+          - zh: 大结局卡悬念，观众齐刷字幕。
+            answer: The cliffhanger left fans excited to see what happens next.
+            hint: left fans excited to see
+          - zh: 实验还在跑数据，研究员天天守屏幕。
+            answer: With data still coming, they're excited to see what happens next.
+            hint: With data still coming
+      - key: get-too-excited-yet
+        kind: chunk
+        type: chunk_substitution
+        title: 说先别高兴太早
+        chunk: don't get too excited yet
+        chunkMeaning: 先别太激动
+        direction: zh_to_en
+        items:
+          - zh: 先别高兴太早。
+            answer: Don't get too excited yet.
+            hint: Don't get too excited yet
+          - zh: 只是意向书，律师提醒客户冷静。
+            answer: It's only a letter of intent—don't get too excited yet, the lawyer said.
+            hint: It's only a letter of intent
+          - zh: 预报还有反复，主持人按下欢呼的观众。
+            answer: The forecast may change—don't get too excited yet.
+            hint: The forecast may change
+      - key: exciting-idea
+        kind: chunk
+        type: chunk_substitution
+        title: 说点子令人振奋
+        chunk: it's an exciting idea
+        chunkMeaning: 这是个令人兴奋的想法
+        direction: zh_to_en
+        items:
+          - zh: 这是个令人兴奋的主意。
+            answer: It's an exciting idea.
+            hint: It's an exciting idea
+          - zh: 用游戏教语法，评委频频点头。
+            answer: Teaching grammar through games—it's an exciting idea, judges agreed.
+            hint: Teaching grammar through games
+          - zh: 夜间骑行市集，年轻人排队提案。
+            answer: A night cycling market—it's an exciting idea, the council heard.
+            hint: A night cycling market
+      - key: excited-finally-see-working
+        kind: chunk
+        type: chunk_substitution
+        title: 说终于看到项目跑通
+        chunk: was excited to finally see the project working
+        chunkMeaning: 终于见到项目运转而兴奋
+        direction: zh_to_en
+        items:
+          - zh: 她终于见到项目跑起来，特别激动。
+            answer: She was excited to finally see the project working.
+            hint: was excited to finally see the project working
+          - zh: 原型机第一次亮屏，工程师击掌。
+            answer: When the prototype booted, they were excited to finally see the project working.
+            hint: When the prototype booted
+          - zh: 堆栈打通那晚，全员加班庆祝。
+            answer: After the stack connected, we were excited to finally see the project working.
+            hint: After the stack connected
+      - key: new-ideas-excite-me-more
+        kind: chunk
+        type: chunk_substitution
+        title: 说新点子更能点燃我
+        chunk: new ideas excite me more when I can use them
+        chunkMeaning: 能马上用上的新点子更让我兴奋
+        direction: zh_to_en
+        items:
+          - zh: 能立刻用上的新点子更让我兴奋。
+            answer: New ideas excite me more when I can use them right away.
+            hint: New ideas excite me more when I can use them
+          - zh: 学以致用，他才觉得课堂值回票价。
+            answer: New ideas excite me more when I can use them in real work, he said.
+            hint: in real work
+          - zh: 她嫌空谈架构，偏爱能当晚练的小技巧。
+            answer: New ideas excite me more when I can use them the same evening.
+            hint: the same evening
+      - key: excite-listen
+        kind: chunk
+        type: chunk_substitution
+        title: 听懂 excited 怎么说
+        chunk: excited
+        chunkMeaning: 兴奋的
+        direction: en_to_zh
+        items:
+          - en: I'm really excited about this, even though we still have a lot to fix.
+            answer: 我对此特别激动，尽管还有不少要改的。
+            hint: even though we still have a lot to fix
+          - en: She sounded genuinely excited when she heard the news.
+            answer: 听到消息时，她听上去是真高兴。
+            hint: when she heard the news
+          - en: Don't get too excited yet—the deal isn't signed.
+            answer: 先别太激动——协议还没签。
+            hint: the deal isn't signed
+      - key: excite-state
+        type: vocab_sentence_building
+        title: 说 excited 几种常见搭配
+        vocabWord: excite
+        vocabMeaning: 使兴奋；激动
+        direction: zh_to_en
+        patterns:
+          - chunk: be excited about
+            items:
+              - zh: 她对巡演官宣兴奋不已。
+                answer: She's excited about the tour announcement.
+                hint: excited about the tour announcement
+              - zh: 我们对春季发布会满怀期待。
+                answer: We're excited about the spring launch event.
+                hint: excited about the spring launch event
+          - chunk: be excited to
+            items:
+              - zh: 听说你要来，我很期待见面。
+                answer: I'm excited to meet you when you arrive.
+                hint: excited to meet you
+              - zh: 孩子们盼着自己做饭给爸妈吃。
+                answer: The kids are excited to cook dinner for their parents.
+                hint: excited to cook dinner
+          - chunk: get excited
+            items:
+              - zh: 比分追平，全场都嗨起来了。
+                answer: The crowd got excited when the score tied.
+                hint: got excited when the score tied
+              - zh: 他一提露营我就来劲。
+                answer: I get excited whenever he mentions camping.
+                hint: get excited whenever
+      - key: excite-someone-other
+        type: pattern_drill
+        title: 说某事让人兴奋
+        pattern: excite someone
+        patternMeaning: 让某人激动
+        direction: zh_to_en
+        items:
+          - zh: 兼职机会让学生群炸锅。
+            answer: The part-time gig excited the whole class.
+            hint: excited the whole class
+          - zh: 院士到场让会场气氛升温。
+            answer: The academician's visit excited everyone in the hall.
+            hint: excited everyone in the hall
+          - zh: 预告片一出，科幻迷彻夜讨论。
+            answer: The trailer excited sci-fi fans overnight.
+            hint: excited sci-fi fans overnight
+      - key: excited-about-other
+        type: pattern_drill
+        title: 说对别的事激动
+        pattern: be excited about [something]
+        patternMeaning: 对……感到兴奋
+        direction: zh_to_en
+        items:
+          - zh: 同事对新办公室格局很满意。
+            answer: Coworkers are excited about the new office layout.
+            hint: excited about the new office layout
+          - zh: 女儿对小学义卖活动叽叽喳喳。
+            answer: My daughter is excited about the school fair.
+            hint: excited about the school fair
+          - zh: 投资人盯紧新能源赛道。
+            answer: Investors are excited about the green-energy sector.
+            hint: excited about the green-energy sector
+      - key: excited-to-do-other
+        type: pattern_drill
+        title: 说很期待做别的事
+        pattern: be excited to [verb]
+        patternMeaning: 很期待去做
+        direction: zh_to_en
+        items:
+          - zh: 志愿者盼着教孩子游泳。
+            answer: Volunteers are excited to teach kids how to swim.
+            hint: excited to teach kids how to swim
+          - zh: 我们等不及要向董事会汇报。
+            answer: We're excited to present to the board next week.
+            hint: excited to present to the board
+          - zh: 他盼着第一次独自坐飞机。
+            answer: He's excited to fly alone for the first time.
+            hint: excited to fly alone
+      - key: excited-by-other
+        type: pattern_drill
+        title: 说被别的事点燃
+        pattern: be excited by [something]
+        patternMeaning: 被……激起兴奋
+        direction: zh_to_en
+        items:
+          - zh: 年轻人被跨界联名吸引。
+            answer: Young shoppers were excited by the brand crossover.
+            hint: were excited by the brand crossover
+          - zh: 他被演讲里的案例带着走。
+            answer: He was excited by the examples in the talk.
+            hint: was excited by the examples
+          - zh: 居民对社区花园方案赞不绝口。
+            answer: Residents were excited by the community garden plan.
+            hint: were excited by the community garden plan
+      - key: really-genuinely-excited-other
+        type: pattern_drill
+        title: 说真心或特别激动
+        pattern: be really / genuinely excited
+        patternMeaning: 非常／真心兴奋
+        direction: zh_to_en
+        items:
+          - zh: 宣布订婚时她眉眼都在笑。
+            answer: She was genuinely excited when they announced the engagement.
+            hint: was genuinely excited
+          - zh: 粉丝听到回归日期笑出泪。
+            answer: Fans were really excited about the comeback date.
+            hint: were really excited about the comeback date
+          - zh: 小外甥见到恐龙展纯属真欢喜。
+            answer: My nephew was genuinely excited at the dinosaur exhibit.
+            hint: was genuinely excited at
+      - key: exciting-idea-other
+        type: pattern_drill
+        title: 说别的点子令人振奋
+        pattern: an exciting idea
+        patternMeaning: 令人兴奋的想法
+        direction: zh_to_en
+        items:
+          - zh: 共享厨房进写字楼，听起来很带劲。
+            answer: Bringing shared kitchens into offices is an exciting idea.
+            hint: is an exciting idea
+          - zh: 用播客练听力？不少老师觉得新鲜。
+            answer: Using podcasts for listening drills is an exciting idea.
+            hint: is an exciting idea
+          - zh: 把废弃站台改成书店，社区热议。
+            answer: Turning abandoned platforms into bookstores is an exciting idea.
+            hint: is an exciting idea
+      - key: excited-about-build
+        type: sentence_decomposition
+        title: 把对项目期待说完整
+        sourceKind: chunk
+        sourceText: I'm excited about the project
+        fullSentence: We've hit plenty of bugs, but I'm excited about the project because the team keeps improving.
+        fullSentenceZh: 毛病不少，但我对这个项目仍很期待，因为团队一直在改。
+        levels:
+          - level: 1
+            label: 核心句
+            en: I'm excited about the project.
+            zh: 我对这个项目很期待。
+            highlight: ''
+            hint: 先对项目期待
+          - level: 2
+            label: 加转折
+            en: We've hit plenty of bugs, but I'm excited about the project.
+            zh: 出了不少毛病，但我对这个项目还是激动。
+            highlight: We've hit plenty of bugs
+            hint: 加上毛病不少
+          - level: 3
+            label: 完整句
+            en: We've hit plenty of bugs, but I'm excited about the project because the team keeps improving.
+            zh: 毛病不少，但我对这个项目仍很期待，因为团队一直在改。
+            highlight: because the team keeps improving
+            hint: 补上团队在进步
+      - key: excited-see-build
+        type: sentence_decomposition
+        title: 把期待接下来说完整
+        sourceKind: chunk
+        sourceText: I'm excited to see what happens next
+        fullSentence: The season ends on a cliffhanger, and I'm excited to see what happens next even if I have to wait a year.
+        fullSentenceZh: 本季卡在悬念上，就算要等一年，我也很想看接下来会怎样。
+        levels:
+          - level: 1
+            label: 核心句
+            en: I'm excited to see what happens next.
+            zh: 我很期待看接下来会怎样。
+            highlight: ''
+            hint: 先期待接下来
+          - level: 2
+            label: 加上文
+            en: The season ends on a cliffhanger, and I'm excited to see what happens next.
+            zh: 季终留悬念，我很想看接下来。
+            highlight: The season ends on a cliffhanger
+            hint: 加上季终悬念
+          - level: 3
+            label: 完整句
+            en: The season ends on a cliffhanger, and I'm excited to see what happens next even if I have to wait a year.
+            zh: 本季卡在悬念上，就算要等一年，我也很想看接下来会怎样。
+            highlight: even if I have to wait a year
+            hint: 补上哪怕要等一年

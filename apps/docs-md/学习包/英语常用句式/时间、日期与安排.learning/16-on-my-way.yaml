@@ -1,0 +1,43 @@
+learning:
+  exercises:
+    pipeline:
+      - key: on-my-way
+        kind: chunk
+        type: chunk_substitution
+        title: I'm on my way：现在、她、还没出发
+        chunk: I'm on my way.
+        chunkMeaning: 我已经在路上了。
+        direction: zh_to_en
+        items:
+          - zh: 我已经在路上了。
+            answer: I'm on my way.
+            hint: 已经出发了
+          - zh: 我现在已经出发了。
+            answer: I'm on my way now.
+            hint: now 强调是现在
+          - zh: 她已经在去那边的路上了。
+            answer: She's on her way there.
+            hint: on her way there 是往那边去
+          - zh: 我还没出发。我十分钟后走。
+            answer: I'm not on my way yet. I'll leave in ten minutes.
+            hint: not yet 是还没有
+          - zh: 你出发了吗？嗯，已经在路上了。
+            answer: 'A: Have you left yet? B: Yeah, I''m on my way.'
+            hint: Have you left yet 是出发了吗
+      - key: on-my-way-listen
+        kind: chunk
+        type: chunk_substitution
+        title: 听懂已经在路上
+        chunk: I'm on my way.
+        chunkMeaning: 我已经在路上了。
+        direction: en_to_zh
+        items:
+          - en: I'm on my way there.
+            answer: 我正在往那边去。
+            hint: there 是约好的地方
+          - en: They're on their way.
+            answer: 他们已经在路上了。
+            hint: their 配 they
+          - en: 'A: Have you left yet? B: Yeah, I''m on my way now.'
+            answer: A：你出发了吗？B：嗯，我现在已经出发了。
+            hint: now 是现在

@@ -1,0 +1,43 @@
+learning:
+  exercises:
+    pipeline:
+      - key: have-more-time
+        kind: chunk
+        type: chunk_substitution
+        title: Can I have more time：再一天、她、今天截止
+        chunk: Can I have more time?
+        chunkMeaning: 可以再给我一些时间吗？
+        direction: zh_to_en
+        items:
+          - zh: 可以再给我一些时间吗？
+            answer: Can I have more time?
+            hint: 直接向对方要时间
+          - zh: 可以再给我一天吗？
+            answer: Can I have another day?
+            hint: another day 是再一天
+          - zh: 她可以再要一些时间吗？
+            answer: Can she have more time?
+            hint: 换成 she
+          - zh: 今天做不完。可以再给我一天吗？
+            answer: I can't finish it today. Can I have another day?
+            hint: 先说做不完，再要一天
+          - zh: 这个今天截止。我知道，可以再给我一点时间吗？
+            answer: 'A: This is due today. B: I know. Can I have a little more time?'
+            hint: a little more time 是一点时间
+      - key: have-more-time-listen
+        kind: chunk
+        type: chunk_substitution
+        title: 听懂再要时间
+        chunk: Can I have more time?
+        chunkMeaning: 可以再给我一些时间吗？
+        direction: en_to_zh
+        items:
+          - en: Can I have two more days?
+            answer: 可以再给我两天吗？
+            hint: two more days 是再两天
+          - en: Can he have another day?
+            answer: 他可以再要一天吗？
+            hint: 换成 he
+          - en: 'A: This is due today. B: Can I have more time?'
+            answer: A：这个今天截止。B：可以再给我一些时间吗？
+            hint: due today 是今天截止

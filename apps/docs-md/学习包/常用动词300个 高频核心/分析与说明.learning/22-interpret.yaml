@@ -1,0 +1,385 @@
+learning:
+  exercises:
+    pipeline:
+      - key: how-interpret-result
+        kind: chunk
+        type: chunk_substitution
+        title: 说如何解读结果
+        chunk: How do you interpret the result
+        chunkMeaning: 你怎么看这个结果
+        direction: zh_to_en
+        items:
+          - zh: 你怎么解读这个结果？
+            answer: How do you interpret the result?
+            hint: How do you interpret the result
+          - zh: 导师要学员说明如何理解实验结论。
+            answer: The mentor asked students how they interpret the result.
+            hint: how they interpret
+          - zh: 别急着下结论，先想想如何解读数字。
+            answer: Before you decide, consider how you interpret the result.
+            hint: Before you decide
+      - key: interpreted-as-disagreement
+        kind: chunk
+        type: chunk_substitution
+        title: 说把沉默当成反对
+        chunk: interpreted his silence as disagreement
+        chunkMeaning: 把他的沉默理解成不同意
+        direction: zh_to_en
+        items:
+          - zh: 她把他的沉默理解为不同意。
+            answer: She interpreted his silence as disagreement.
+            hint: interpreted his silence as disagreement
+          - zh: 同事把他的沉默当成拒绝签字。
+            answer: Coworkers interpreted his silence as refusal to sign.
+            hint: as refusal to sign
+          - zh: 别把他的停顿一律理解为反对。
+            answer: Do not always interpret his silence as disagreement.
+            hint: Do not always interpret
+      - key: interpreted-as-criticism
+        kind: chunk
+        type: chunk_substitution
+        title: 说可能被当成批评
+        chunk: comment could be interpreted as criticism
+        chunkMeaning: 这话可能被听成批评
+        direction: zh_to_en
+        items:
+          - zh: 这条评论可能被理解为批评。
+            answer: The comment could be interpreted as criticism.
+            hint: could be interpreted as criticism
+          - zh: 玩笑话在社交语境里也可能被当成讽刺。
+            answer: A joke could be interpreted as criticism in that context.
+            hint: in that context
+          - zh: 措辞Soft一点，免得被听成指责。
+            answer: Soften the wording so it is not interpreted as criticism.
+            hint: Soften the wording
+      - key: interpret-results-carefully
+        kind: chunk
+        type: chunk_substitution
+        title: 说谨慎解读结果
+        chunk: interpret the results carefully
+        chunkMeaning: 谨慎地解读结果
+        direction: zh_to_en
+        items:
+          - zh: 请谨慎解读这些结果。
+            answer: Interpret the results carefully.
+            hint: Interpret the results carefully
+          - zh: 统计师提醒团队要慎重看显著性。
+            answer: The statistician told the team to interpret the results carefully.
+            hint: told the team
+          - zh: 样本偏小时更应该谨慎解读结果。
+            answer: With a small sample, you should interpret the results carefully.
+            hint: With a small sample
+      - key: context-helps-interpret
+        kind: chunk
+        type: chunk_substitution
+        title: 说语境帮助理解
+        chunk: context helps us interpret meaning
+        chunkMeaning: 语境帮我们把握意思
+        direction: zh_to_en
+        items:
+          - zh: 语境能帮助我们理解含义。
+            answer: Context helps us interpret meaning.
+            hint: Context helps us interpret meaning
+          - zh: 前后句能帮我们正确读懂语气。
+            answer: Surrounding sentences help us interpret meaning correctly.
+            hint: Surrounding sentences
+          - zh: 没有场景，很难解读这个词的真意。
+            answer: Without context, it is hard to interpret the word's meaning.
+            hint: the word's meaning
+      - key: correctly-interpret-sentence
+        kind: chunk
+        type: chunk_substitution
+        title: 说正确理解句子
+        chunk: context helps us correctly interpret the sentence
+        chunkMeaning: 语境帮我们正确读懂句子
+        direction: zh_to_en
+        items:
+          - zh: 语境能帮助我们正确理解这句话。
+            answer: Context helps us correctly interpret the sentence.
+            hint: correctly interpret the sentence
+          - zh: 例句有助于学生正确解读结构。
+            answer: Examples help learners correctly interpret the sentence.
+            hint: Examples help learners
+          - zh: 标点和重音也能帮忙正确理解句意。
+            answer: Punctuation and stress help us correctly interpret the sentence.
+            hint: Punctuation and stress
+      - key: data-interpreted-carefully
+        kind: chunk
+        type: chunk_substitution
+        title: 说数据应谨慎解读
+        chunk: data should be interpreted carefully
+        chunkMeaning: 数据要慎重解读
+        direction: zh_to_en
+        items:
+          - zh: 这些数据应谨慎解读。
+            answer: The data should be interpreted carefully.
+            hint: should be interpreted carefully
+          - zh: 开口敏感信息时，更得慎重解读调查数据。
+            answer: With sensitive topics, survey data should be interpreted carefully.
+            hint: sensitive topics
+          - zh: 伦理委员会要求所有指标都要慎重看待。
+            answer: The ethics board requires that all metrics be interpreted carefully.
+            hint: all metrics
+      - key: widely-interpreted-as
+        kind: chunk
+        type: chunk_substitution
+        title: 说被广泛理解为
+        chunk: move was widely interpreted as a change in strategy
+        chunkMeaning: 这一动作被普遍视为战略转变
+        direction: zh_to_en
+        items:
+          - zh: 这一举措被广泛理解为战略调整。
+            answer: The move was widely interpreted as a change in strategy.
+            hint: widely interpreted as a change in strategy
+          - zh: 裁员公告被市场当成转向信号。
+            answer: The layoff notice was widely interpreted as a shift in direction.
+            hint: as a shift in direction
+          - zh: 外媒把他的辞职解读为对内政不满。
+            answer: Foreign media widely interpreted his resignation as dissatisfaction with domestic policy.
+            hint: dissatisfaction with domestic policy
+      - key: misinterpreted-what-she-meant
+        kind: chunk
+        type: chunk_substitution
+        title: 说误解了她的意思
+        chunk: think you misinterpreted what she meant
+        chunkMeaning: 我想你误会她的本意了
+        direction: zh_to_en
+        items:
+          - zh: 我想你误解了她的意思。
+            answer: I think you misinterpreted what she meant.
+            hint: misinterpreted what she meant
+          - zh: 邮件语气生硬，别误读成命令。
+            answer: The email sounds blunt—you may have misinterpreted what she meant.
+            hint: you may have misinterpreted
+          - zh: 他澄清自己并非拒绝，只是大家听岔了。
+            answer: He clarified that people misinterpreted what he meant.
+            hint: people misinterpreted
+      - key: interpreted-for-delegation
+        kind: chunk
+        type: chunk_substitution
+        title: 说为代表团做口译
+        chunk: interpreted for the visiting delegation
+        chunkMeaning: 为来访代表团做传译
+        direction: zh_to_en
+        items:
+          - zh: 她为来访代表团做了口译。
+            answer: She interpreted for the visiting delegation.
+            hint: interpreted for the visiting delegation
+          - zh: 志愿者在整个论坛期间为嘉宾传译。
+            answer: Volunteers interpreted for the visiting delegation throughout the forum.
+            hint: throughout the forum
+          - zh: 他第一次在国际会议上做交替传译。
+            answer: It was his first time interpreting for the visiting delegation at an international conference.
+            hint: at an international conference
+      - key: interpret-listen
+        kind: chunk
+        type: chunk_substitution
+        title: 听懂解读与误解
+        chunk: interpret
+        chunkMeaning: 解读；口译
+        direction: en_to_zh
+        items:
+          - en: How do you interpret the result without more context?
+            answer: 没有更多语境，你怎么解读这个结果？
+            hint: without more context
+          - en: His pause was widely interpreted as doubt.
+            answer: 他的停顿被广泛理解成心存疑虑。
+            hint: as doubt
+          - en: I think we misinterpreted the tone of her message.
+            answer: 我觉得我们误解了她信息的语气。
+            hint: tone of her message
+      - key: interpret-state
+        type: vocab_sentence_building
+        title: 说理解含义、理解为与谨慎解读
+        vocabWord: interpret
+        vocabMeaning: 理解；解读；口译
+        direction: zh_to_en
+        patterns:
+          - chunk: interpret as
+            items:
+              - zh: 别把犹豫理解成拒绝。
+                answer: Do not interpret hesitation as refusal.
+                hint: hesitation as refusal
+              - zh: 媒体把他的话理解成挑衅。
+                answer: Media interpreted his remarks as provocation.
+                hint: as provocation
+          - chunk: interpret carefully
+            items:
+              - zh: 小样本时要谨慎解读趋势。
+                answer: Interpret trends carefully when samples are small.
+                hint: when samples are small
+              - zh: 委员会要求谨慎解读基因检测结果。
+                answer: The committee asked us to interpret genetic test data carefully.
+                hint: genetic test data
+          - chunk: widely interpreted as
+            items:
+              - zh: 新政策被广泛理解为收紧监管。
+                answer: The new policy was widely interpreted as tighter regulation.
+                hint: tighter regulation
+              - zh: 合并案被市场视为行业整合信号。
+                answer: The merger was widely interpreted as a sign of industry consolidation.
+                hint: industry consolidation
+      - key: interpret-as-other
+        type: pattern_drill
+        title: 说把别的事理解成别的意思
+        pattern: interpret [something] as [something]
+        patternMeaning: 把A理解为B
+        direction: zh_to_en
+        items:
+          - zh: 别把友情理解成纵容。
+            answer: Do not interpret friendship as indulgence.
+            hint: as indulgence
+          - zh: 她把迟到理解成不尊重。
+            answer: She interpreted lateness as disrespect.
+            hint: lateness as disrespect
+          - zh: 审计员把缺口理解成记账错误。
+            answer: The auditor interpreted the gap as a bookkeeping error.
+            hint: bookkeeping error
+      - key: interpret-results-other
+        type: pattern_drill
+        title: 说解读别的结果
+        pattern: interpret [results/data]
+        patternMeaning: 解读结果／数据
+        direction: zh_to_en
+        items:
+          - zh: 我们如何解读这份民调？
+            answer: How do we interpret these poll results?
+            hint: poll results
+          - zh: 医生要慎重解读化验单。
+            answer: Doctors must interpret lab results carefully.
+            hint: lab results
+          - zh: 他教新人如何看A/B测试数据。
+            answer: He teaches newcomers how to interpret A/B test data.
+            hint: A/B test data
+      - key: interpret-meaning-other
+        type: pattern_drill
+        title: 说理解别的含义
+        pattern: interpret meaning
+        patternMeaning: 理解意义
+        direction: zh_to_en
+        items:
+          - zh: 古诗要靠典故才能理解寓意。
+            answer: You need allusions to interpret the poem's meaning.
+            hint: the poem's meaning
+          - zh: 字幕能帮她理解对白含义。
+            answer: Subtitles help her interpret the dialogue's meaning.
+            hint: the dialogue's meaning
+          - zh: 法律条文必须结合案例理解。
+            answer: Statutes must be read to interpret their meaning in case law.
+            hint: in case law
+      - key: misinterpret-other
+        type: pattern_drill
+        title: 说误解别的内容
+        pattern: misinterpret [something]
+        patternMeaning: 误解
+        direction: zh_to_en
+        items:
+          - zh: 很多人误解了这份免责声明。
+            answer: Many people misinterpreted the disclaimer.
+            hint: the disclaimer
+          - zh: 别把客气理解成承诺。
+            answer: Do not misinterpret politeness as a promise.
+            hint: as a promise
+          - zh: 观众误读了结尾的象征意义。
+            answer: Viewers misinterpreted the symbolism in the ending.
+            hint: symbolism in the ending
+      - key: widely-interpreted-other
+        type: pattern_drill
+        title: 说别的事被普遍这样理解
+        pattern: widely interpreted as
+        patternMeaning: 被广泛理解为
+        direction: zh_to_en
+        items:
+          - zh: 暂停招生被广泛理解为缩编。
+            answer: The enrollment pause was widely interpreted as downsizing.
+            hint: as downsizing
+          - zh: 他的道歉被解读为承认失误。
+            answer: His apology was widely interpreted as an admission of error.
+            hint: admission of error
+          - zh: 降息被视作经济走弱的信号。
+            answer: The rate cut was widely interpreted as a sign of weakness.
+            hint: a sign of weakness
+      - key: interpret-for-other
+        type: pattern_drill
+        title: 说为别人做口译
+        pattern: interpret for [someone]
+        patternMeaning: 为……口译
+        direction: zh_to_en
+        items:
+          - zh: 她为来访医生做了口译。
+            answer: She interpreted for the visiting doctors.
+            hint: visiting doctors
+          - zh: 实习译员在谈判中为双方传译。
+            answer: The trainee interpreted for both sides during the talks.
+            hint: both sides
+          - zh: 他义务为社区老人就医时传译。
+            answer: He volunteers to interpret for elderly residents at clinics.
+            hint: at clinics
+      - key: difficult-interpret-other
+        type: pattern_drill
+        title: 说难以解读别的信息
+        pattern: difficult to interpret
+        patternMeaning: 难以解读
+        direction: zh_to_en
+        items:
+          - zh: 没有对照组时结果很难解读。
+            answer: Without a control group, the result is difficult to interpret.
+            hint: Without a control group
+          - zh: 模糊指标让趋势难以读懂。
+            answer: Vague metrics make the trend difficult to interpret.
+            hint: Vague metrics
+          - zh: 零散文档若没有元数据便难下结论。
+            answer: Scattered documents are difficult to interpret without metadata.
+            hint: without metadata
+      - key: interpret-result-build
+        type: sentence_decomposition
+        title: 把如何解读结果说完整
+        sourceKind: chunk
+        sourceText: How do you interpret the result
+        fullSentence: How do you interpret the result when the headline number looks positive but the confidence interval is wide?
+        fullSentenceZh: 当头号数字看起来不错、但置信区间很宽时，你怎么解读这个结果？
+        levels:
+          - level: 1
+            label: 核心句
+            en: How do you interpret the result?
+            zh: 你怎么解读这个结果？
+            highlight: ''
+            hint: 先说如何解读结果
+          - level: 2
+            label: 加条件
+            en: How do you interpret the result when the number is small?
+            zh: 数字很小时你怎么解读结果？
+            highlight: when the number is small
+            hint: 补上数字很小时
+          - level: 3
+            label: 完整句
+            en: How do you interpret the result when the headline number looks positive but the confidence interval is wide?
+            zh: 当头号数字看起来不错、但置信区间很宽时，你怎么解读这个结果？
+            highlight: confidence interval is wide
+            hint: 补上置信区间很宽
+      - key: interpret-as-build
+        type: sentence_decomposition
+        title: 把理解为某种意思说完整
+        sourceKind: chunk
+        sourceText: interpreted his silence as disagreement
+        fullSentence: In the meeting she interpreted his silence as disagreement, even though he later said he was only thinking.
+        fullSentenceZh: 会上她把他的沉默当成反对，尽管他后来说自己只是在思考。
+        levels:
+          - level: 1
+            label: 核心句
+            en: She interpreted his silence as disagreement.
+            zh: 她把他的沉默理解为不同意。
+            highlight: ''
+            hint: 先说沉默当成反对
+          - level: 2
+            label: 加场合
+            en: In the meeting she interpreted his silence as disagreement.
+            zh: 会上她把他的沉默理解为不同意。
+            highlight: In the meeting
+            hint: 补上会里
+          - level: 3
+            label: 完整句
+            en: In the meeting she interpreted his silence as disagreement, even though he later said he was only thinking.
+            zh: 会上她把他的沉默当成反对，尽管他后来说自己只是在思考。
+            highlight: he was only thinking
+            hint: 补上他只是在思考

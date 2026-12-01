@@ -1,0 +1,386 @@
+learning:
+  exercises:
+    pipeline:
+      - key: installed-software-yesterday
+        kind: chunk
+        type: chunk_substitution
+        title: 说昨天装了软件
+        chunk: installed the software yesterday
+        chunkMeaning: 昨天安装了软件
+        direction: zh_to_en
+        items:
+          - zh: 我昨天下班前把设计工具装好了。
+            answer: I installed the software yesterday.
+            hint: I installed the software yesterday
+          - zh: 机房同事昨晚批量部署了新杀毒程序。
+            answer: Colleagues installed the software yesterday on lab PCs.
+            hint: on lab PCs
+          - zh: 实习生报障，其实他只是没装客户端。
+            answer: The intern never installed the software yesterday as asked.
+            hint: as asked
+      - key: technician-installed-router
+        kind: chunk
+        type: chunk_substitution
+        title: 说技术员装了新路由
+        chunk: technician installed the new router
+        chunkMeaning: 技术员安装了新路由器
+        direction: zh_to_en
+        items:
+          - zh: 外线师傅上午把新路由装好了。
+            answer: The technician installed the new router this morning.
+            hint: The technician installed the new router
+          - zh: 断网三天后，运营商派人来换设备。
+            answer: After three days offline, a technician installed the new router.
+            hint: After three days offline
+          - zh: 验收单上写着昨天已装机并通电测试。
+            answer: The form shows the technician installed the new router yesterday.
+            hint: yesterday
+      - key: install-app-on-phone
+        kind: chunk
+        type: chunk_substitution
+        title: 说在手机上装应用
+        chunk: install the app on your phone
+        chunkMeaning: 在手机上安装该应用
+        direction: zh_to_en
+        items:
+          - zh: 请先在手机里装好这款 App。
+            answer: Install the app on your phone first.
+            hint: Install the app on your phone
+          - zh: 博物馆导览要求观众扫码安装小程序。
+            answer: The museum asks visitors to install the app on your phone.
+            hint: asks visitors to
+          - zh: 培训开始前讲师让大家装打卡软件。
+            answer: Before training, the coach told us to install the app on your phone.
+            hint: told us to
+      - key: update-already-installed
+        kind: chunk
+        type: chunk_substitution
+        title: 说更新已经装好
+        chunk: update has already been installed
+        chunkMeaning: 更新已安装完毕
+        direction: zh_to_en
+        items:
+          - zh: 补丁昨晚自动下完，现在已生效。
+            answer: The update has already been installed.
+            hint: The update has already been installed
+          - zh: 重启后系统提示安全包到位了。
+            answer: After reboot, it said the update has already been installed.
+            hint: After reboot
+          - zh: 值班工程师确认产线终端无需再手动打补丁。
+            answer: On-call confirmed the update has already been installed on the line.
+            hint: on the line
+      - key: install-from-official-site
+        kind: chunk
+        type: chunk_substitution
+        title: 说从官网安装
+        chunk: install it from the official website
+        chunkMeaning: 从官方网站安装
+        direction: zh_to_en
+        items:
+          - zh: 别用第三方镜像，去官网下安装包。
+            answer: Install it from the official website, not a mirror.
+            hint: Install it from the official website
+          - zh: 安全培训反复强调只信任厂商站点。
+            answer: Security training says to install it from the official website only.
+            hint: only
+          - zh: 家长在群里提醒孩子别点陌生下载链接。
+            answer: Parents told kids to install it from the official website if needed.
+            hint: if needed
+      - key: driver-properly-installed
+        kind: chunk
+        type: chunk_substitution
+        title: 说驱动要装对
+        chunk: driver is properly installed
+        chunkMeaning: 驱动已正确安装
+        direction: zh_to_en
+        items:
+          - zh: 打印前确认显卡驱动装对了。
+            answer: Make sure the driver is properly installed before printing.
+            hint: the driver is properly installed
+          - zh: 诊断工具显示声卡驱动状态正常。
+            answer: Diagnostics report the driver is properly installed.
+            hint: Diagnostics report
+          - zh: 工单备注要求现场复测驱动签名。
+            answer: The ticket checks that the driver is properly installed on site.
+            hint: on site
+      - key: install-manually
+        kind: chunk
+        type: chunk_substitution
+        title: 说需要手动安装
+        chunk: need to install it manually
+        chunkMeaning: 需要手动安装
+        direction: zh_to_en
+        items:
+          - zh: 商店版装不了，只能自己下安装器。
+            answer: You may need to install it manually from the installer.
+            hint: install it manually
+          - zh: 离线环境里没有自动推送，得靠 U 盘。
+            answer: In the air-gapped lab, we need to install it manually.
+            hint: air-gapped lab
+          - zh: 文档最后一页写了手动部署步骤。
+            answer: The manual says you may need to install it manually.
+            hint: The manual says
+      - key: device-installed-update-overnight
+        kind: chunk
+        type: chunk_substitution
+        title: 说设备夜里自动更新
+        chunk: device installed the update overnight
+        chunkMeaning: 设备在夜间安装了更新
+        direction: zh_to_en
+        items:
+          - zh: 平板半夜自己下了固件。
+            answer: The device installed the update overnight.
+            hint: The device installed the update overnight
+          - zh: 早上发现电视已升到新系统。
+            answer: This morning we saw the device installed the update overnight.
+            hint: This morning we saw
+          - zh: 用户抱怨闹钟变了，其实是自动更新。
+            answer: Users blamed alarms, but the device installed the update overnight.
+            hint: but the device
+      - key: install-from-scratch
+        kind: chunk
+        type: chunk_substitution
+        title: 说从零开始安装
+        chunk: install the system from scratch
+        chunkMeaning: 从头安装整套系统
+        direction: zh_to_en
+        items:
+          - zh: 硬盘坏了，只能整机重装系统。
+            answer: With the disk dead, we must install the system from scratch.
+            hint: install the system from scratch
+          - zh: 新实验室空机进场，IT 规划裸机部署。
+            answer: New lab machines will install the system from scratch.
+            hint: New lab machines
+          - zh: 灾难恢复手册要求按清单逐台装。
+            answer: The DR playbook says to install the system from scratch on each node.
+            hint: on each node
+      - key: comes-pre-installed
+        kind: chunk
+        type: chunk_substitution
+        title: 说出厂预装
+        chunk: comes pre-installed on the phone
+        chunkMeaning: 手机上预装了该应用
+        direction: zh_to_en
+        items:
+          - zh: 这款钱包应用新机里就有。
+            answer: The wallet app comes pre-installed on the phone.
+            hint: comes pre-installed on the phone
+          - zh: 买家吐槽预装太多卸不掉。
+            answer: Buyers complain bloatware comes pre-installed on the phone.
+            hint: bloatware
+          - zh: 说明书写明翻译工具为出厂自带。
+            answer: The guide notes the translator comes pre-installed on the phone.
+            hint: The guide notes
+      - key: installed-not-configured-yet
+        kind: chunk
+        type: chunk_substitution
+        title: 说装了还没配置
+        chunk: installed the latest version but haven't configured it yet
+        chunkMeaning: 已装最新版但尚未配置
+        direction: zh_to_en
+        items:
+          - zh: 新版装上了，参数还没调。
+            answer: We installed the latest version but haven't configured it yet.
+            hint: installed the latest version but haven't configured it yet
+          - zh: 周末加班只完成部署，周一再配策略。
+            answer: Over the weekend we installed the latest version but haven't configured it yet.
+            hint: Over the weekend
+          - zh: 客户签字验收前，集成商诚实交代进度。
+            answer: Before sign-off, the vendor admitted they installed the latest version but haven't configured it yet.
+            hint: the vendor admitted
+      - key: install-listen
+        kind: chunk
+        type: chunk_substitution
+        title: 听懂对方的安装
+        chunk: install
+        chunkMeaning: 安装
+        direction: en_to_zh
+        items:
+          - en: Install the app on your phone before the field trip.
+            answer: 实地考察前请先在手机上装好这款 App。
+            hint: before the field trip
+          - en: Make sure the driver is properly installed or the printer will fail.
+            answer: 务必把驱动装对，不然打印机会失败。
+            hint: or the printer will fail
+          - en: We installed the latest version but haven't configured it yet.
+            answer: 我们已装最新版，但还没配置。
+            hint: haven't configured it yet
+      - key: install-state
+        type: vocab_sentence_building
+        title: 说正确安装、手动装与预装
+        vocabWord: install
+        vocabMeaning: 安装
+        direction: zh_to_en
+        patterns:
+          - chunk: properly install
+            items:
+              - zh: 冷库监控要求探头必须按规范装牢。
+                answer: Cold-storage rules require you to properly install each sensor.
+                hint: each sensor
+              - zh: 比赛用的计时芯片要由裁判亲自装。
+                answer: Officials must properly install timing chips before races.
+                hint: before races
+          - chunk: install manually
+            items:
+              - zh: 内网没商店，插件只能拷进去手工装。
+                answer: Without a store, we manually install plugins from USB.
+                hint: from USB
+              - zh: 老师示范如何把字体包手动部署到 Mac。
+                answer: The teacher showed how to manually install font packs on Mac.
+                hint: font packs
+          - chunk: install an update
+            items:
+              - zh: 夜巡前平板会自动装安全补丁。
+                answer: Tablets install an update before night patrols.
+                hint: before night patrols
+              - zh: 用户关掉 Wi-Fi 就会错过凌晨推送。
+                answer: If Wi-Fi is off, the phone won't install an update overnight.
+                hint: overnight
+      - key: install-on-other
+        type: pattern_drill
+        title: 说装到别的设备上
+        pattern: install [something] on [device]
+        patternMeaning: 把……安装到……上
+        direction: zh_to_en
+        items:
+          - zh: 程序员把调试工具装进测试平板。
+            answer: Devs install debug tools on test tablets.
+            hint: test tablets
+          - zh: 食堂在收银机上装新点餐系统。
+            answer: Catering installs the ordering system on registers.
+            hint: registers
+          - zh: 乐队把节拍器 App 装进监听耳机。
+            answer: The band installs a metronome app on in-ear monitors.
+            hint: in-ear monitors
+      - key: install-from-other
+        type: pattern_drill
+        title: 说从别处获取安装包
+        pattern: install from [source]
+        patternMeaning: 从……安装
+        direction: zh_to_en
+        items:
+          - zh: 科研组习惯从内部镜像站拉容器。
+            answer: The lab installs from an internal mirror registry.
+            hint: mirror registry
+          - zh: 学生用校园网缓存装大型 IDE。
+            answer: Students install from the campus cache server.
+            hint: cache server
+          - zh: 断网船上只能从随船光盘装导航软件。
+            answer: The crew installs from shipboard discs when offline.
+            hint: shipboard discs
+      - key: properly-install-other
+        type: pattern_drill
+        title: 说在别处要装妥当
+        pattern: properly install
+        patternMeaning: 正确安装
+        direction: zh_to_en
+        items:
+          - zh: 游乐园要求安全带扣必须按扭矩装好。
+            answer: Parks must properly install harness buckles to spec torque.
+            hint: to spec torque
+          - zh: 牙医诊所新购的消毒锅要持证人员装。
+            answer: Clinics need licensed staff to properly install autoclaves.
+            hint: autoclaves
+          - zh: 屋面光伏支架需通过第三方验收才通电。
+            answer: Installers must properly install racks before energizing arrays.
+            hint: before energizing
+      - key: install-manually-other
+        type: pattern_drill
+        title: 说在别的环境手工部署
+        pattern: install manually
+        patternMeaning: 手动安装
+        direction: zh_to_en
+        items:
+          - zh: 监狱机房无外网，补丁靠光盘手装。
+            answer: Prison IT install manually patches from discs.
+            hint: from discs
+          - zh: 老系统不支持在线商店，管理员逐台装库。
+            answer: Admins install manually libraries on legacy hosts.
+            hint: legacy hosts
+          - zh: 船厂调试阶段 PLC 程序经常手刷进去。
+            answer: Shipyard teams install manually PLC programs during sea trials.
+            hint: during sea trials
+      - key: install-update-other
+        type: pattern_drill
+        title: 说在别的设备上装更新
+        pattern: install an update
+        patternMeaning: 安装更新
+        direction: zh_to_en
+        items:
+          - zh: 公交刷卡机每晚自动装票价补丁。
+            answer: Fare gates install an update every night.
+            hint: every night
+          - zh: 助听器厂商推送固件要用户确认才装。
+            answer: Hearing aids install an update only after you approve.
+            hint: after you approve
+          - zh: 卫星地面站窗口短，只能抓紧装星历更新。
+            answer: Ground stations install an update during brief downlink windows.
+            hint: downlink windows
+      - key: install-scratch-other
+        type: pattern_drill
+        title: 说在别的场景从零部署
+        pattern: install from scratch
+        patternMeaning: 从头安装
+        direction: zh_to_en
+        items:
+          - zh: 勒索软件加密后，学校决定重装全校机房。
+            answer: After ransomware, the school will install from scratch in every lab.
+            hint: in every lab
+          - zh: 新舰下水前信息战组要裸装作战系统。
+            answer: IW teams install from scratch combat systems before commissioning.
+            hint: before commissioning
+          - zh: 创业团队租空办公室，第一周忙着装全套栈。
+            answer: The startup will install from scratch their stack in week one.
+            hint: in week one
+      - key: install-software-build
+        type: sentence_decomposition
+        title: 把安装软件说完整
+        sourceKind: chunk
+        sourceText: installed the software yesterday
+        fullSentence: I installed the software yesterday after IT sent the license key, so today's workshop can start on time.
+        fullSentenceZh: IT 发来许可密钥后我昨天装好软件，今天的工坊才能准时开课。
+        levels:
+          - level: 1
+            label: 核心句
+            en: I installed the software yesterday.
+            zh: 我昨天安装了软件。
+            highlight: ''
+            hint: 先说昨天安装
+          - level: 2
+            label: 加条件
+            en: After IT sent the key, I installed the software yesterday.
+            zh: IT 发来密钥后，我昨天装好了软件。
+            highlight: After IT sent the key
+            hint: 加上发来密钥后
+          - level: 3
+            label: 完整句
+            en: I installed the software yesterday after IT sent the license key, so today's workshop can start on time.
+            zh: IT 发来许可密钥后我昨天装好软件，今天的工坊才能准时开课。
+            highlight: so today's workshop can start on time
+            hint: 补上工坊准时开课
+      - key: install-scratch-build
+        type: sentence_decomposition
+        title: 把从头安装说完整
+        sourceKind: chunk
+        sourceText: install the system from scratch
+        fullSentence: Once the ransomware wiped the cluster, we had to install the system from scratch and restore backups from tape.
+        fullSentenceZh: 勒索软件清空集群后，我们只好从头装系统并从磁带恢复备份。
+        levels:
+          - level: 1
+            label: 核心句
+            en: We had to install the system from scratch.
+            zh: 我们得从头安装系统。
+            highlight: ''
+            hint: 先说从头安装
+          - level: 2
+            label: 加原因
+            en: After ransomware hit, we had to install the system from scratch.
+            zh: 遭勒索后，我们得从头装系统。
+            highlight: After ransomware hit
+            hint: 加上遭勒索后
+          - level: 3
+            label: 完整句
+            en: Once the ransomware wiped the cluster, we had to install the system from scratch and restore backups from tape.
+            zh: 勒索软件清空集群后，我们只好从头装系统并从磁带恢复备份。
+            highlight: restore backups from tape
+            hint: 补上从磁带恢复

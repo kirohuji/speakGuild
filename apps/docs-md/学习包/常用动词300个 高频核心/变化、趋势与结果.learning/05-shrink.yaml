@@ -1,0 +1,386 @@
+learning:
+  exercises:
+    pipeline:
+      - key: market-is-shrinking
+        kind: chunk
+        type: chunk_substitution
+        title: 说市场在萎缩
+        chunk: market is shrinking
+        chunkMeaning: 市场正在缩小
+        direction: zh_to_en
+        items:
+          - zh: 市场在萎缩。
+            answer: The market is shrinking.
+            hint: is shrinking
+          - zh: 地方茶楼生意一年不如一年，整条街都在缩。
+            answer: Tea shops are quieter—the whole market is shrinking.
+            hint: Tea shops
+          - zh: 功能机售后配件难找，说明这块盘子还在变小。
+            answer: Spare parts are hard to find because that market is shrinking.
+            hint: spare parts
+      - key: wash-shrank-sweater
+        kind: chunk
+        type: chunk_substitution
+        title: 说毛衣洗缩水了
+        chunk: wash shrank my sweater
+        chunkMeaning: 洗涤让毛衣缩水
+        direction: zh_to_en
+        items:
+          - zh: 这次洗涤把我的毛衣缩小了。
+            answer: The wash shrank my sweater.
+            hint: shrank my sweater
+          - zh: 不该用热水，结果羊毛衫短了一截。
+            answer: Hot water was a mistake—the wash shrank my sweater.
+            hint: Hot water
+          - zh: 烘干机开太强，卫衣袖口才到手腕了。
+            answer: The dryer was too hot, and the wash shrank my sweater.
+            hint: dryer
+      - key: team-shrank-from-to
+        kind: chunk
+        type: chunk_substitution
+        title: 说团队从二十人缩到十二人
+        chunk: team shrank from twenty people to twelve
+        chunkMeaning: 团队从二十减到十二
+        direction: zh_to_en
+        items:
+          - zh: 团队从二十人缩小到了十二人。
+            answer: The team shrank from twenty people to twelve.
+            hint: from twenty people to twelve
+          - zh: 融资失败后裁员，研发从二十掉到了十二。
+            answer: After the round failed, R&D shrank from twenty people to twelve.
+            hint: After the round failed
+          - zh: 项目收尾，驻场同事从二十减到十二人在岗。
+            answer: As the project wound down, onsite staff shrank from twenty people to twelve.
+            hint: wound down
+      - key: economy-shrank-by
+        kind: chunk
+        type: chunk_substitution
+        title: 说经济萎缩了百分之二
+        chunk: economy shrank by 2%
+        chunkMeaning: 经济缩水百分之二
+        direction: zh_to_en
+        items:
+          - zh: 经济萎缩了百分之二。
+            answer: The economy shrank by 2%.
+            hint: shrank by 2%
+          - zh: 疫情当季 GDP 环比少了两个点。
+            answer: During the outbreak quarter, the economy shrank by 2%.
+            hint: outbreak quarter
+          - zh: 出口疲软拖累了全年数据，总量同比缩了百分之二。
+            answer: Weak exports left the economy shrinking by 2% year on year.
+            hint: Weak exports
+      - key: jeans-may-shrink
+        kind: chunk
+        type: chunk_substitution
+        title: 说牛仔裤可能会缩水
+        chunk: these jeans may shrink in the wash
+        chunkMeaning: 这条裤子洗后或缩水
+        direction: zh_to_en
+        items:
+          - zh: 这条牛仔裤洗后可能会缩水。
+            answer: These jeans may shrink in the wash.
+            hint: may shrink in the wash
+          - zh: 水洗标写了首次单独洗，怕缩码。
+            answer: The label says wash alone first—these jeans may shrink in the wash.
+            hint: wash alone first
+          - zh: 纯棉没预缩处理，下水就得小心长度。
+            answer: They're untreated cotton, so these jeans may shrink in the wash.
+            hint: untreated cotton
+      - key: gap-gradually-shrank
+        kind: chunk
+        type: chunk_substitution
+        title: 说差距逐渐缩小
+        chunk: gap gradually shrank
+        chunkMeaning: 差距慢慢变小
+        direction: zh_to_en
+        items:
+          - zh: 差距逐渐缩小了。
+            answer: The gap gradually shrank.
+            hint: gradually shrank
+          - zh: 跟练三个月后，他和母语者的语速差没那么吓人了。
+            answer: After three months of drills, the gap gradually shrank.
+            hint: three months
+          - zh: 多练听力，分数曲线终于开始靠拢学霸。
+            answer: More listening practice meant the score gap gradually shrank.
+            hint: score gap
+      - key: shrink-as-demand-fell
+        kind: chunk
+        type: chunk_substitution
+        title: 说需求跌市场就萎缩
+        chunk: market shrank as demand fell
+        chunkMeaning: 随需求下滑市场收缩
+        direction: zh_to_en
+        items:
+          - zh: 需求下降，市场随之萎缩。
+            answer: The market shrank as demand fell.
+            hint: as demand fell
+          - zh: 补贴一停，共享单车果子就烂了一地，盘子也小了。
+            answer: When subsidies stopped, the market shrank as demand fell.
+            hint: subsidies stopped
+          - zh: 房地产降温后，装修单量往下走，整条链都在缩。
+            answer: Housing cooled, so the renovation market shrank as demand fell.
+            hint: Housing cooled
+      - key: shrink-the-gap
+        kind: chunk
+        type: chunk_substitution
+        title: 说缩小差距
+        chunk: change helped shrink the gap
+        chunkMeaning: 改动有助于缩小差距
+        direction: zh_to_en
+        items:
+          - zh: 这次改动帮助缩小了差距。
+            answer: The change helped shrink the gap.
+            hint: helped shrink the gap
+          - zh: 分层教学让后进生跟上了，分差小了一截。
+            answer: Tiered lessons helped shrink the gap between students.
+            hint: Tiered lessons
+          - zh: 加开夜班公交后，郊区通勤时间跟市中心更接近了。
+            answer: Night buses helped shrink the gap in commute times.
+            hint: commute times
+      - key: space-shrank-dramatically
+        kind: chunk
+        type: chunk_substitution
+        title: 说可用空间急剧缩小
+        chunk: available space shrank dramatically
+        chunkMeaning: 可用空间骤减
+        direction: zh_to_en
+        items:
+          - zh: 可用空间急剧缩小。
+            answer: Available space shrank dramatically.
+            hint: shrank dramatically
+          - zh: 服务器磁盘告警以后，可写空间一夜见底。
+            answer: After disk alerts, available space shrank dramatically.
+            hint: disk alerts
+          - zh: 柜台改布局多摆了两台机，顾客走动区一下就紧了。
+            answer: Rearranging the counter meant available space shrank dramatically for customers.
+            hint: Rearranging the counter
+      - key: shrink-back-dog
+        kind: chunk
+        type: chunk_substitution
+        title: 说因狗靠近而退缩
+        chunk: shrank back when the dog approached
+        chunkMeaning: 狗靠近时往后缩
+        direction: zh_to_en
+        items:
+          - zh: 狗靠近时他往后缩了一下。
+            answer: He shrank back when the dog approached.
+            hint: shrank back
+          - zh: 小孩怕大金毛，狗一拖绳靠近就躲到爸爸身后。
+            answer: The child shrank back when the dog approached on a leash.
+            hint: on a leash
+          - zh: 其实狗很乖，她只是本能地往后让了一步。
+            answer: The dog was friendly, but she still shrank back when it approached.
+            hint: still shrank back
+      - key: shrink-file-without-quality
+        kind: chunk
+        type: chunk_substitution
+        title: 说压缩文件不明显损画质
+        chunk: managed to shrink the file without noticeably reducing
+        chunkMeaning: 把文件变小而肉眼画质差不太多
+        direction: zh_to_en
+        items:
+          - zh: 我们设法缩小了文件，画质几乎没肉眼可见的损失。
+            answer: We managed to shrink the file without noticeably reducing quality.
+            hint: without noticeably reducing quality
+          - zh: 压缩算法调优后，包体小了一半，画面还跟原来差不多。
+            answer: After tuning compression, we shrank the file without noticeably reducing clarity.
+            hint: tuning compression
+          - zh: 导出 H.265 以后，片长不变，体积却能压下去。
+            answer: Exporting H.265 let us shrink the file without noticeably reducing detail.
+            hint: H.265
+      - key: shrink-listen
+        kind: chunk
+        type: chunk_substitution
+        title: 听懂 shrink 相关表达
+        chunk: shrink
+        chunkMeaning: 缩小；萎缩；退缩
+        direction: en_to_zh
+        items:
+          - en: These jeans may shrink in the wash if you use hot water.
+            answer: 用热水洗的话，这条牛仔裤可能会缩水。
+            hint: hot water
+          - en: The market shrank as demand fell, but quality brands held on.
+            answer: 需求下滑时市场在萎缩，但优质品牌撑住了。
+            hint: quality brands held on
+          - en: He shrank back when the dog approached, even though it was on a leash.
+            answer: 狗牵绳靠近时他还是往后缩了一下。
+            hint: on a leash
+      - key: shrink-state
+        type: vocab_sentence_building
+        title: 说 shrink by、shrink from、shrink the gap
+        vocabWord: shrink
+        vocabMeaning: 缩小；萎缩
+        direction: zh_to_en
+        patterns:
+          - chunk: shrink by
+            items:
+              - zh: 利润同比缩了三个点。
+                answer: Profit shrank by three points year on year.
+                hint: three points
+              - zh: 湖泊面积十年少了五分之一。
+                answer: The lake shrank by one-fifth over ten years.
+                hint: over ten years
+          - chunk: shrink from ... to
+            items:
+              - zh: 部门从八人裁到五人。
+                answer: The department shrank from eight people to five.
+                hint: The department
+              - zh: 预算从两百万压到一百二十万。
+                answer: The budget shrank from two million to 1.2 million.
+                hint: The budget
+          - chunk: shrink the gap
+            items:
+              - zh: 加练听力能拉近和满分的距离。
+                answer: Extra listening practice helps shrink the gap to a perfect score.
+                hint: perfect score
+              - zh: 共同目标有助于缩小团队分歧。
+                answer: Shared goals help shrink the gap between teams.
+                hint: between teams
+      - key: shrank-by-other
+        type: pattern_drill
+        title: 说别的事物萎缩了多少
+        pattern: "[Something] shrank by [amount]."
+        patternMeaning: 某物缩小了……
+        direction: zh_to_en
+        items:
+          - zh: 冰川面积一个世纪缩了百分之三十。
+            answer: The glacier shrank by 30% over a century.
+            hint: over a century
+          - zh: 现金流环比少了百分之六。
+            answer: Cash flow shrank by 6% month on month.
+            hint: month on month
+          - zh: 线下客流比去年同期跌了一成半。
+            answer: Foot traffic shrank by 15% compared with last year.
+            hint: Foot traffic
+      - key: shrank-from-other
+        type: pattern_drill
+        title: 说从某规模缩到另一规模
+        pattern: shrank from [amount] to [amount]
+        patternMeaning: 从……缩至……
+        direction: zh_to_en
+        items:
+          - zh: 刊物版面从六版缩到了四版。
+            answer: The paper shrank from six pages to four.
+            hint: The paper
+          - zh: 业余乐队从十二人剩了七人。
+            answer: The band shrank from twelve members to seven.
+            hint: The band
+          - zh: 可耕地从五百亩变成三百亩。
+            answer: Arable land shrank from 500 mu to 300.
+            hint: Arable land
+      - key: shrink-in-wash-other
+        type: pattern_drill
+        title: 说别的衣物可能缩水
+        pattern: may shrink in the wash
+        patternMeaning: 洗后或缩水
+        direction: zh_to_en
+        items:
+          - zh: 这条围巾初次下水可能会缩。
+            answer: This scarf may shrink in the wash the first time.
+            hint: the first time
+          - zh: 纯棉床单高温洗就危险。
+            answer: Cotton sheets may shrink in the wash at high heat.
+            hint: at high heat
+          - zh: 运动袜买大一号更保险。
+            answer: Athletic socks may shrink in the wash, so size up.
+            hint: size up
+      - key: gradually-shrink-other
+        type: pattern_drill
+        title: 说逐渐缩小
+        pattern: gradually shrink
+        patternMeaning: 逐渐萎缩或变小
+        direction: zh_to_en
+        items:
+          - zh: 冰川前沿每年都慢慢后退。
+            answer: The glacier front gradually shrinks each year.
+            hint: glacier front
+          - zh: 不维护的老客户名单会越变越短。
+            answer: An unmaintained client list gradually shrinks.
+            hint: client list
+          - zh: 两个版本的差异会随着迭代慢慢消失。
+            answer: Differences between the two builds gradually shrink with each release.
+            hint: each release
+      - key: shrink-as-other
+        type: pattern_drill
+        title: 说随某因素而萎缩
+        pattern: shrank as
+        patternMeaning: 随着……而缩小
+        direction: zh_to_en
+        items:
+          - zh: 地铁通了以后，长途大巴市场就小了。
+            answer: Intercity buses shrank as the metro expanded.
+            hint: metro expanded
+          - zh: 孩子长大后，童装柜面跟着缩。
+            answer: Kids' sections shrank as children outgrew sizes.
+            hint: outgrew sizes
+          - zh: 远程办公普及，市中心写字楼需求往下走。
+            answer: Downtown office demand shrank as remote work spread.
+            hint: remote work spread
+      - key: shrink-back-other
+        type: pattern_drill
+        title: 说在别的情况下退缩
+        pattern: shrink back
+        patternMeaning: 畏缩后退
+        direction: zh_to_en
+        items:
+          - zh: 听到巨响，小猫蹭地退到沙发底下。
+            answer: The kitten shrank back under the sofa at the bang.
+            hint: at the bang
+          - zh: 被当众批评时，他下意识往后躲了半步。
+            answer: When criticized in public, he shrank back half a step.
+            hint: criticized in public
+          - zh: 闪电一亮，观众集体往椅背靠了靠。
+            answer: At the flash of lightning, the crowd shrank back in their seats.
+            hint: flash of lightning
+      - key: shrank-by-build
+        type: sentence_decomposition
+        title: 把 shrank by 说完整
+        sourceKind: chunk
+        sourceText: economy shrank by 2%
+        fullSentence: Exports weakened all year, and the economy shrank by 2%, forcing the government to announce a stimulus package.
+        fullSentenceZh: 全年出口疲软，经济缩了百分之二，政府不得不推出刺激方案。
+        levels:
+          - level: 1
+            label: 核心句
+            en: The economy shrank by 2%.
+            zh: 经济萎缩了百分之二。
+            highlight: ''
+            hint: 先说缩百分之二
+          - level: 2
+            label: 加原因
+            en: Exports weakened all year, and the economy shrank by 2%.
+            zh: 全年出口疲软，经济萎缩了百分之二。
+            highlight: Exports weakened
+            hint: 加上出口疲软
+          - level: 3
+            label: 完整句
+            en: Exports weakened all year, and the economy shrank by 2%, forcing the government to announce a stimulus package.
+            zh: 全年出口疲软，经济缩了百分之二，政府不得不推出刺激方案。
+            highlight: stimulus package
+            hint: 补上刺激方案
+      - key: shrink-gap-build
+        type: sentence_decomposition
+        title: 把缩小差距说完整
+        sourceKind: chunk
+        sourceText: change helped shrink the gap
+        fullSentence: The new tutoring format helped shrink the gap between students, so fewer kids needed summer catch-up classes.
+        fullSentenceZh: 新辅导形式缩小了学生间的差距，需要暑期补课的孩子更少了。
+        levels:
+          - level: 1
+            label: 核心句
+            en: The change helped shrink the gap.
+            zh: 改动帮助缩小了差距。
+            highlight: ''
+            hint: 先说缩小差距
+          - level: 2
+            label: 加对象
+            en: The new format helped shrink the gap between students.
+            zh: 新形式帮助缩小了学生间的差距。
+            highlight: between students
+            hint: 加上学生之间
+          - level: 3
+            label: 完整句
+            en: The new tutoring format helped shrink the gap between students, so fewer kids needed summer catch-up classes.
+            zh: 新辅导形式缩小了学生间的差距，需要暑期补课的孩子更少了。
+            highlight: summer catch-up classes
+            hint: 补上暑期补课少了

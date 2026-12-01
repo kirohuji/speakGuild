@@ -1,0 +1,58 @@
+learning:
+  vocabulary:
+    - busy
+    - tired
+    - weekend
+    - trip
+    - interview
+    - project
+    - job
+    - school
+    - work
+    - lately
+    - usual
+    - pretty
+    - exciting
+    - interesting
+    - day
+    - sleep
+  chunks:
+    - How are you?
+    - How's it going?
+    - How have you been?
+    - Long time no see.
+    - It's been a while.
+    - It's been so long.
+    - Nice to meet you.
+    - Nice to see you.
+    - Good to see you again.
+    - What have you been up to?
+    - How about you?
+    - Pretty good.
+    - Not bad.
+    - I'm okay.
+    - Can't complain.
+    - Nothing much.
+    - Nothing special.
+    - Just the usual.
+    - Same as usual.
+    - Not really.
+    - Just a little tired.
+    - Hi.
+    - Hello.
+    - Hey.
+  patterns:
+    - Nice to meet [someone].
+    - Nice / Good to see [someone].
+    - Anything [adjective]?
+    - How was your [noun]?
+    - How's [noun] going?
+    - Have you been [adjective] lately?
+    - Have you been [V-ing] lately?
+    - Pretty [adjective].
+    - I'm pretty [adjective].
+    - I've been [adjective] lately.
+    - I've been [V-ing] lately.
+  exercises:
+    enabled: true
+    pipeline: []

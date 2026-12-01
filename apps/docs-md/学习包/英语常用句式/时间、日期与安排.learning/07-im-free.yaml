@@ -1,0 +1,41 @@
+learning:
+  exercises:
+    pipeline:
+      - key: im-free
+        type: pattern_drill
+        title: I'm free：六点后、明天上午、她、晚上
+        pattern: I'm free [time].
+        patternMeaning: 我……有空。
+        direction: zh_to_en
+        items:
+          - zh: 我六点以后有空。
+            answer: I'm free after six.
+            hint: after six 是六点以后
+          - zh: 我明天上午有空。
+            answer: I'm free tomorrow morning.
+            hint: tomorrow morning 是明天上午
+          - zh: 她这个周末有空。
+            answer: She's free this weekend.
+            hint: 换成 she
+          - zh: 我今晚没空。我明天下午有空。
+            answer: I'm not free tonight. I'm free tomorrow afternoon.
+            hint: not free 是没空
+          - zh: 你周五有空吗？晚上有空。
+            answer: 'A: Are you free on Friday? B: I''m free in the evening.'
+            hint: in the evening 是晚上
+      - key: im-free-listen
+        type: pattern_drill
+        title: 听懂 I'm free
+        pattern: I'm free [time].
+        patternMeaning: 我……有空。
+        direction: en_to_zh
+        items:
+          - en: I'm available tomorrow morning.
+            answer: 我明天上午有空。
+            hint: available 比 free 稍正式
+          - en: We're free after work.
+            answer: 我们下班后有空。
+            hint: 换成 we
+          - en: 'A: Are you free this afternoon? B: I''m free after three.'
+            answer: A：你今天下午有空吗？B：三点以后有空。
+            hint: this afternoon 是今天下午

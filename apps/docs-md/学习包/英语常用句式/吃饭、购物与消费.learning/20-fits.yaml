@@ -1,0 +1,41 @@
+learning:
+  exercises:
+    pipeline:
+      - key: fits
+        type: pattern_drill
+        title: It fits：很合身、完美、不合身
+        pattern: It fits [adverb].
+        patternMeaning: 这个穿起来……
+        direction: zh_to_en
+        items:
+          - zh: 这个穿起来很合身。
+            answer: It fits really well.
+            hint: really well 是很合身
+          - zh: 它们非常合身。
+            answer: They fit perfectly.
+            hint: 复数用 They fit
+          - zh: 不合身，太紧了。
+            answer: It doesn't fit. It's too tight.
+            hint: doesn't fit 是不合身
+          - zh: 合身吗？挺合身的。
+            answer: Does it fit? It fits well.
+            hint: Does it fit 是在问
+          - zh: 夹克合身，鞋不合身。
+            answer: The jacket fits, but the shoes don't.
+            hint: but 对比两件
+      - key: fits-listen
+        type: pattern_drill
+        title: 听懂合不合身
+        pattern: It fits [adverb].
+        patternMeaning: 这个穿起来……
+        direction: en_to_zh
+        items:
+          - en: It fits perfectly.
+            answer: 这个非常合身。
+            hint: perfectly 是非常合适
+          - en: These shoes don't fit well.
+            answer: 这双鞋不太合脚。
+            hint: don't fit well 是不太合适
+          - en: 'A: How does it fit? B: Pretty well, actually.'
+            answer: A：穿起来怎么样？B：其实挺合身的。
+            hint: Pretty well 是挺好

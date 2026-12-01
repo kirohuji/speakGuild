@@ -1,0 +1,41 @@
+learning:
+  exercises:
+    pipeline:
+      - key: more-time-to
+        type: pattern_drill
+        title: I need more time to：做完、考虑、她查数字
+        pattern: I need more time to [verb phrase].
+        patternMeaning: 我还需要一些时间来……
+        direction: zh_to_en
+        items:
+          - zh: 我还需要一些时间把这个做完。
+            answer: I need more time to finish this.
+            hint: to 后面用动词原形
+          - zh: 我还需要一些时间考虑一下。
+            answer: I need more time to think about it.
+            hint: think about it 是考虑一下
+          - zh: 她还需要时间再查一下数字。
+            answer: She needs more time to check the numbers.
+            hint: 换成 she
+          - zh: 开始不用再要时间。把报告做完还需要时间。
+            answer: I don't need more time to start it. I need more time to finish the report.
+            hint: start 和 finish 对上两头
+          - zh: 你中午前能做完吗？我还需要一点时间。
+            answer: 'A: Can you finish this by noon? B: I need a little more time.'
+            hint: a little 把时间说少一点
+      - key: more-time-to-listen
+        type: pattern_drill
+        title: 听懂还需要时间做什么
+        pattern: I need more time to [verb phrase].
+        patternMeaning: 我还需要一些时间来……
+        direction: en_to_zh
+        items:
+          - en: I need more time to review the file.
+            answer: 我还需要一些时间审这个文件。
+            hint: review the file 是审文件
+          - en: I need a little more time to finish this section.
+            answer: 我还需要一点时间把这一部分做完。
+            hint: this section 是这一部分
+          - en: 'A: Can you finish this by noon? B: I need more time to finish the last section.'
+            answer: A：你中午前能做完吗？B：我还需要时间把最后一部分做完。
+            hint: the last section 是最后一部分

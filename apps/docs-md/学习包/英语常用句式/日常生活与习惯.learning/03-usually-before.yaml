@@ -1,0 +1,41 @@
+learning:
+  exercises:
+    pipeline:
+      - key: usually-before
+        type: pattern_drill
+        title: I usually ... before：洗澡、刷牙、穿衣、查邮件
+        pattern: I usually [verb phrase] before [noun / V-ing].
+        patternMeaning: 我通常在……之前……
+        direction: zh_to_en
+        items:
+          - zh: 我通常睡前洗个澡。
+            answer: I usually take a shower before bed.
+            hint: before bed 是睡前
+          - zh: 我通常睡前刷牙。
+            answer: I usually brush my teeth before bed.
+            hint: brush my teeth 是刷牙
+          - zh: 她通常吃早餐前穿好衣服。
+            answer: She usually gets dressed before breakfast.
+            hint: get dressed 是穿好衣服
+          - zh: 我出门前不看手机。我通常出门前检查钥匙。
+            answer: I don't check my phone before going out. I usually check my keys before going out.
+            hint: before going out 是出门前
+          - zh: 你先看手机吗？不，我通常吃早餐前先穿好衣服。
+            answer: 'A: Do you check your phone first? B: No. I usually get dressed before breakfast.'
+            hint: first 是先
+      - key: usually-before-listen
+        type: pattern_drill
+        title: 听懂在……之前
+        pattern: I usually [verb phrase] before [noun / V-ing].
+        patternMeaning: 我通常在……之前……
+        direction: en_to_zh
+        items:
+          - en: I usually check my email before bed.
+            answer: 我通常睡前检查邮件。
+            hint: before bed 是睡前
+          - en: I usually brush my teeth before going to bed.
+            answer: 我通常睡觉前刷牙。
+            hint: before going to bed 是睡觉前
+          - en: 'A: What do you do before bed? B: I usually take a shower before bed.'
+            answer: A：你睡前做什么？B：我通常睡前洗个澡。
+            hint: take a shower 是洗澡

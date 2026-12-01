@@ -1,0 +1,41 @@
+learning:
+  exercises:
+    pipeline:
+      - key: why-dont-we
+        type: pattern_drill
+        title: Why don't we：出去吃、明天去、换地方、周日
+        pattern: Why don't we [verb phrase]?
+        patternMeaning: 要不我们……吧？
+        direction: zh_to_en
+        items:
+          - zh: 要不我们出去吃吧？
+            answer: Why don't we eat outside?
+            hint: eat outside 是出去吃
+          - zh: 要不我们明天去吧？
+            answer: Why don't we go tomorrow?
+            hint: go tomorrow 是明天去
+          - zh: 要不我们改成周日吧？
+            answer: Why don't we go Sunday instead?
+            hint: instead 是改成另一个时间
+          - zh: 今晚别去了。要不我们明天去吧？
+            answer: Let's not go tonight. Why don't we go tomorrow?
+            hint: Let's not 先排除今晚
+          - zh: 这里太挤了。要不我们换个地方吧？
+            answer: 'A: It''s too crowded here. B: Why don''t we go somewhere else?'
+            hint: somewhere else 是换个地方
+      - key: why-dont-we-listen
+        type: pattern_drill
+        title: 听懂 Why don't we
+        pattern: Why don't we [verb phrase]?
+        patternMeaning: 要不我们……吧？
+        direction: en_to_zh
+        items:
+          - en: Why don't we get coffee first?
+            answer: 要不我们先喝杯咖啡？
+            hint: first 是先
+          - en: Why don't we try a new restaurant?
+            answer: 要不我们试一家新餐厅？
+            hint: try a new restaurant 是试新餐厅
+          - en: 'A: It''s too crowded here. B: Why don''t we go somewhere else?'
+            answer: A：这里太挤了。B：要不我们换个地方吧？
+            hint: too crowded 是太挤

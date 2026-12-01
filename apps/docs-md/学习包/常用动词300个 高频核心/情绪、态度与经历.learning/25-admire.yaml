@@ -1,0 +1,386 @@
+learning:
+  exercises:
+    pipeline:
+      - key: really-admire-her
+        kind: chunk
+        type: chunk_substitution
+        title: 说很钦佩她
+        chunk: I really admire her
+        chunkMeaning: 我真的很钦佩她
+        direction: zh_to_en
+        items:
+          - zh: 我真的很佩服她。
+            answer: I really admire her.
+            hint: I really admire her
+          - zh: 实习复盘会上，导师点名夸组长。
+            answer: In the review, the mentor said I really admire her leadership.
+            hint: I really admire her leadership
+          - zh: 同事辞职送行卡上写满敬意。
+            answer: On the farewell card, they wrote I really admire her.
+            hint: On the farewell card
+      - key: deeply-admire-independence
+        kind: chunk
+        type: chunk_substitution
+        title: 说敬佩她的独立
+        chunk: deeply admire her independence
+        chunkMeaning: 深深敬佩她的独立
+        direction: zh_to_en
+        items:
+          - zh: 我深深敬佩她的独立。
+            answer: I deeply admire her independence.
+            hint: I deeply admire her independence
+          - zh: 传记读者留言最常出现这句。
+            answer: Reader comments often say they deeply admire her independence.
+            hint: they deeply admire her independence
+          - zh: 访谈里主持问她偶像，她先报这位前辈。
+            answer: When asked about role models, she said she deeply admires her independence.
+            hint: she deeply admires her independence
+      - key: greatly-admire-what-done
+        kind: chunk
+        type: chunk_substitution
+        title: 说十分欣赏你所做
+        chunk: greatly admire what you've done
+        chunkMeaning: 十分钦佩你所做的一切
+        direction: zh_to_en
+        items:
+          - zh: 我非常钦佩你所做的一切。
+            answer: I greatly admire what you've done.
+            hint: I greatly admire what you've done
+          - zh: 颁奖词里搭档握紧奖杯说出心里话。
+            answer: In the speech, her partner said I greatly admire what you've done.
+            hint: In the speech
+          - zh: 志愿者数年如一日，受益人写信致谢。
+            answer: The beneficiary wrote I greatly admire what you've done for our town.
+            hint: for our town
+      - key: admire-him-for-honesty
+        kind: chunk
+        type: chunk_substitution
+        title: 说因诚实而敬佩他
+        chunk: admire him for his honesty
+        chunkMeaning: 钦佩他的诚实
+        direction: zh_to_en
+        items:
+          - zh: 我敬佩他的诚实。
+            answer: I admire him for his honesty.
+            hint: I admire him for his honesty
+          - zh: 犯错后他先公开道歉，员工议论反而敬重。
+            answer: After the mistake, he apologized openly—people admire him for his honesty.
+            hint: people admire him for his honesty
+          - zh: 记者写人物稿，小标题就用这句。
+            answer: The profile ran with a headline about how readers admire him for his honesty.
+            hint: admire him for his honesty
+      - key: admire-his-courage
+        kind: chunk
+        type: chunk_substitution
+        title: 说敬佩他的勇气
+        chunk: admire his courage
+        chunkMeaning: 敬佩他的勇气
+        direction: zh_to_en
+        items:
+          - zh: 我敬佩他的勇气。
+            answer: I admire his courage.
+            hint: I admire his courage
+          - zh: 消防员冲进火场，弹幕刷满致敬。
+            answer: As firefighters rushed in, viewers posted they admire his courage.
+            hint: they admire his courage
+          - zh: 辩手挑战权威数据，裁判点头记录。
+            answer: Challenging the official figures, debaters said they admire his courage.
+            hint: Challenging the official figures
+      - key: admire-for-speaking-up
+        kind: chunk
+        type: chunk_substitution
+        title: 说佩服会上敢发声
+        chunk: admire her for speaking up at the meeting
+        chunkMeaning: 敬佩她在会上发言
+        direction: zh_to_en
+        items:
+          - zh: 我佩服她在会上敢说话。
+            answer: I admire her for speaking up at the meeting.
+            hint: I admire her for speaking up at the meeting
+          - zh: 预算争论冷场，她破局后同事私聊点赞。
+            answer: After she broke the silence on the budget, coworkers said they admire her for speaking up at the meeting.
+            hint: After she broke the silence
+          - zh: 新人提安全隐患，老员工拍肩鼓励。
+            answer: Raising a safety risk, the rookie was told people admire her for speaking up at the meeting.
+            hint: Raising a safety risk
+      - key: admired-from-afar
+        kind: chunk
+        type: chunk_substitution
+        title: 说远远欣赏她
+        chunk: admired her from afar
+        chunkMeaning: 远远欣赏她
+        direction: zh_to_en
+        items:
+          - zh: 我曾远远欣赏她。
+            answer: I admired her from afar.
+            hint: I admired her from afar
+          - zh: 大学暗恋四年，毕业礼上才递明信片。
+            answer: For four years in college, he admired her from afar.
+            hint: For four years in college
+          - zh: 粉丝没要签名，只默默收藏每首歌。
+            answer: The fan never asked for autographs—he admired her from afar.
+            hint: The fan never asked for autographs
+      - key: stopped-to-admire-view
+        kind: chunk
+        type: chunk_substitution
+        title: 说驻足赏景
+        chunk: stopped to admire the view
+        chunkMeaning: 停下来欣赏风景
+        direction: zh_to_en
+        items:
+          - zh: 我们停下来欣赏风景。
+            answer: We stopped to admire the view.
+            hint: We stopped to admire the view
+          - zh: 盘山公路观景台挤满举手机的旅客。
+            answer: At the lookout on the mountain road, hikers stopped to admire the view.
+            hint: At the lookout on the mountain road
+          - zh: 骑行队冲过垭口，集体捏闸拍照。
+            answer: Crossing the pass, the cyclists stopped to admire the view.
+            hint: Crossing the pass
+      - key: admired-for-courage
+        kind: chunk
+        type: chunk_substitution
+        title: 说她因勇气受敬仰
+        chunk: she's admired for her courage
+        chunkMeaning: 她因勇气而受人敬佩
+        direction: zh_to_en
+        items:
+          - zh: 人们敬佩她的勇气。
+            answer: She's admired for her courage.
+            hint: She's admired for her courage
+          - zh: 战地记者回忆录腰封印着这句评价。
+            answer: The war correspondent's memoir blurb says she's admired for her courage.
+            hint: The war correspondent's memoir blurb
+          - zh: 社区表彰名单上，她因救人上榜。
+            answer: On the community honor roll, she's admired for her courage.
+            hint: On the community honor roll
+      - key: admire-calm-under-pressure
+        kind: chunk
+        type: chunk_substitution
+        title: 说佩服压力下仍冷静的人
+        chunk: admire people who can stay calm under pressure
+        chunkMeaning: 敬佩压力下还能冷静的人
+        direction: zh_to_en
+        items:
+          - zh: 我敬佩压力下还能冷静的人。
+            answer: I admire people who can stay calm under pressure.
+            hint: I admire people who can stay calm under pressure
+          - zh: 急诊夜班护士长被同事写在感谢墙上。
+            answer: ER nurses wrote that they admire people who can stay calm under pressure, like their charge nurse.
+            hint: like their charge nurse
+          - zh: 球赛点球大战，解说夸门将心如止水。
+            answer: During the shootout, the commentator said he admires people who can stay calm under pressure.
+            hint: During the shootout
+      - key: admire-work-without-agreeing
+        kind: chunk
+        type: chunk_substitution
+        title: 说欣赏作品不必苟同一切
+        chunk: can admire someone's work without agreeing with everything
+        chunkMeaning: 可以欣赏作品而不必事事认同
+        direction: zh_to_en
+        items:
+          - zh: 你可以欣赏某人的作品而不必事事认同。
+            answer: You can admire someone's work without agreeing with everything.
+            hint: You can admire someone's work without agreeing with everything
+          - zh: 书评强调艺术与立场可分来看。
+            answer: The review argues you can admire someone's work without agreeing with everything.
+            hint: The review argues
+          - zh: 课堂上老师示范如何处理争议作家。
+            answer: In class, the teacher said we can admire someone's work without agreeing with everything.
+            hint: In class, the teacher said
+      - key: admire-listen
+        kind: chunk
+        type: chunk_substitution
+        title: 听懂 admire 怎么说
+        chunk: admire
+        chunkMeaning: 钦佩；欣赏
+        direction: en_to_zh
+        items:
+          - en: I really admire her, even when I disagree with her methods.
+            answer: 我真的很佩服她，即便我不同意她的做法。
+            hint: even when I disagree with her methods
+          - en: He's admired for his courage, not for never making mistakes.
+            answer: 人们敬佩的是他的勇气，不是因为他从不犯错。
+            hint: not for never making mistakes
+          - en: You can admire someone's work without agreeing with everything they say.
+            answer: 你可以欣赏某人的作品，而不必认同他所说的一切。
+            hint: without agreeing with everything they say
+      - key: admire-state
+        type: vocab_sentence_building
+        title: 说 admire 几种常见搭配
+        vocabWord: admire
+        vocabMeaning: 钦佩；欣赏
+        direction: zh_to_en
+        patterns:
+          - chunk: admire someone for
+            items:
+              - zh: 我佩服她坚持练口语的韧劲。
+                answer: I admire her for sticking with daily speaking practice.
+                hint: admire her for sticking with
+              - zh: 学生们敬佩教授清晨仍回邮件。
+                answer: Students admire him for replying to emails at dawn.
+                hint: admire him for replying
+          - chunk: deeply / greatly admire
+            items:
+              - zh: 我们深深敬佩医护的奉献。
+                answer: We deeply admire healthcare workers' dedication.
+                hint: deeply admire healthcare workers' dedication
+              - zh: 投资方十分认可创始团队的执行力。
+                answer: Investors greatly admire the founders' execution.
+                hint: greatly admire the founders' execution
+          - chunk: admire from afar
+            items:
+              - zh: 他远远崇拜那位作家多年。
+                answer: He admired that writer from afar for years.
+                hint: admired that writer from afar
+              - zh: 粉丝只敢台下鼓掌，不敢上前。
+                answer: Fans admired her from afar and never approached.
+                hint: admired her from afar
+      - key: admire-someone-other
+        type: pattern_drill
+        title: 说敬佩别的人
+        pattern: admire [someone]
+        patternMeaning: 钦佩某人
+        direction: zh_to_en
+        items:
+          - zh: 孩子们崇拜支教老师。
+            answer: The kids admire the volunteer teacher.
+            hint: admire the volunteer teacher
+          - zh: 我敬佩那位扳回败局的投手。
+            answer: I admire the pitcher who turned the game around.
+            hint: admire the pitcher who turned the game around
+          - zh: 业主敬佩物业经理暴雨夜抢修。
+            answer: Residents admire the property manager who fixed leaks during the storm.
+            hint: admire the property manager who fixed leaks
+      - key: admire-for-other
+        type: pattern_drill
+        title: 说因别的原因敬佩
+        pattern: admire [someone] for [something]
+        patternMeaning: 因……钦佩
+        direction: zh_to_en
+        items:
+          - zh: 同事佩服她熬夜赶报表却不抱怨。
+            answer: Coworkers admire her for finishing reports overnight without complaining.
+            hint: admire her for finishing reports overnight
+          - zh: 读者敬佩作者敢说地方真相。
+            answer: Readers admire him for telling hard truths about his hometown.
+            hint: admire him for telling hard truths
+          - zh: 市民赞扬志愿者风雨无阻送药。
+            answer: Citizens admire volunteers for delivering medicine in the rain.
+            hint: admire volunteers for delivering medicine
+      - key: admired-for-other
+        type: pattern_drill
+        title: 说别人因某特质受敬仰
+        pattern: be admired for
+        patternMeaning: 因……受敬佩
+        direction: zh_to_en
+        items:
+          - zh: 她因公正裁决深受尊敬。
+            answer: She's admired for her fair rulings.
+            hint: She's admired for her fair rulings
+          - zh: 这位厨师因还原乡土味闻名。
+            answer: The chef is admired for recreating hometown flavors.
+            hint: is admired for recreating hometown flavors
+          - zh: 科学家因开源数据共享受推崇。
+            answer: The scientist is admired for sharing data openly.
+            hint: is admired for sharing data openly
+      - key: admire-something-other
+        type: pattern_drill
+        title: 说欣赏别的事物
+        pattern: admire [something]
+        patternMeaning: 欣赏某物
+        direction: zh_to_en
+        items:
+          - zh: 游客驻足端详古桥雕花。
+            answer: Tourists stopped to admire the carvings on the old bridge.
+            hint: stopped to admire the carvings
+          - zh: 他喜欢凝视镜中倒影的城市灯火。
+            answer: He likes to admire the city lights in the window reflection.
+            hint: likes to admire the city lights
+          - zh: 孩子们围观蝴蝶停在掌心。
+            answer: The children admired the butterfly on her palm.
+            hint: admired the butterfly on her palm
+      - key: deeply-greatly-admire-other
+        type: pattern_drill
+        title: 说深深或非常钦佩
+        pattern: deeply / greatly admire
+        patternMeaning: 深深／非常钦佩
+        direction: zh_to_en
+        items:
+          - zh: 我们深深敬佩匿名捐款人的慷慨。
+            answer: We deeply admire the anonymous donor's generosity.
+            hint: deeply admire the anonymous donor's generosity
+          - zh: 后辈非常敬仰导师的治学态度。
+            answer: Junior scholars greatly admire the mentor's scholarly discipline.
+            hint: greatly admire the mentor's scholarly discipline
+          - zh: 全村深深敬佩守岛夫妇三十载。
+            answer: The village deeply admires the couple who guarded the island for thirty years.
+            hint: deeply admires the couple who guarded the island
+      - key: admire-from-afar-other
+        type: pattern_drill
+        title: 说远远欣赏别人
+        pattern: admire from afar
+        patternMeaning: 远远欣赏
+        direction: zh_to_en
+        items:
+          - zh: 他大学四年的暗恋从未表白。
+            answer: Through college, he admired her from afar and never confessed.
+            hint: admired her from afar and never confessed
+          - zh: 读者只在网上追更，不去签售。
+            answer: Readers admired the author from afar without attending signings.
+            hint: admired the author from afar
+          - zh: 少年远远仰望球星训练。
+            answer: The boy admired the star athlete from afar during practice.
+            hint: admired the star athlete from afar
+      - key: admire-her-build
+        type: sentence_decomposition
+        title: 把钦佩她说完整
+        sourceKind: chunk
+        sourceText: I really admire her
+        fullSentence: We argue all the time, but I really admire her because she never gives up on people.
+        fullSentenceZh: 我们常吵，但我真佩服她，因为她从不放弃任何人。
+        levels:
+          - level: 1
+            label: 核心句
+            en: I really admire her.
+            zh: 我真的很佩服她。
+            highlight: ''
+            hint: 先钦佩她
+          - level: 2
+            label: 加转折
+            en: We argue all the time, but I really admire her.
+            zh: 我们常吵，但我真佩服她。
+            highlight: We argue all the time
+            hint: 加上常吵架
+          - level: 3
+            label: 完整句
+            en: We argue all the time, but I really admire her because she never gives up on people.
+            zh: 我们常吵，但我真佩服她，因为她从不放弃任何人。
+            highlight: because she never gives up on people
+            hint: 补上不放弃他人
+      - key: admire-honesty-build
+        type: sentence_decomposition
+        title: 把因诚实敬佩说完整
+        sourceKind: chunk
+        sourceText: admire him for his honesty
+        fullSentence: The numbers were ugly, but people admire him for his honesty because he explained what went wrong.
+        fullSentenceZh: 数字难看，可大家敬佩他的诚实，因为他把失误讲清楚了。
+        levels:
+          - level: 1
+            label: 核心句
+            en: People admire him for his honesty.
+            zh: 人们敬佩他的诚实。
+            highlight: ''
+            hint: 先因诚实敬佩
+          - level: 2
+            label: 加上文
+            en: The numbers were ugly, but people admire him for his honesty.
+            zh: 数字难看，但大家仍敬佩他的诚实。
+            highlight: The numbers were ugly
+            hint: 加上数字难看
+          - level: 3
+            label: 完整句
+            en: The numbers were ugly, but people admire him for his honesty because he explained what went wrong.
+            zh: 数字难看，可大家敬佩他的诚实，因为他把失误讲清楚了。
+            highlight: because he explained what went wrong
+            hint: 补上讲清失误

@@ -1,0 +1,43 @@
+learning:
+  exercises:
+    pipeline:
+      - key: pay-separately
+        kind: chunk
+        type: chunk_substitution
+        title: pay separately：他们、不能分开、就分开付
+        chunk: Can we pay separately?
+        chunkMeaning: 我们可以分开付款吗？
+        direction: zh_to_en
+        items:
+          - zh: 我们可以分开付款吗？
+            answer: Can we pay separately?
+            hint: separately 是各付各的
+          - zh: 他们可以分开付吗？
+            answer: Can they pay separately?
+            hint: 换成 they
+          - zh: 我们不能分开付。我们一起付。
+            answer: We can't pay separately. We'll pay together.
+            hint: together 是一起
+          - zh: 分开付，谢谢。我们可以分开付吗？
+            answer: Separately, please. Can we pay separately?
+            hint: Separately, please 可以直接回答店员
+          - zh: 可以分开付，不要一起付吗？
+            answer: Can we pay separately, not together?
+            hint: not together 把另一种排除
+      - key: pay-separately-listen
+        kind: chunk
+        type: chunk_substitution
+        title: 听懂分开付款
+        chunk: Can we pay separately?
+        chunkMeaning: 我们可以分开付款吗？
+        direction: en_to_zh
+        items:
+          - en: Can we pay separately?
+            answer: 我们可以分开付款吗？
+            hint: separately 不是分摊成一样的金额
+          - en: They want to pay separately.
+            answer: 他们想分开付。
+            hint: want to 是想
+          - en: 'A: Together or separately? B: Separately, please.'
+            answer: A：一起付还是分开付？B：分开付，谢谢。
+            hint: Together or separately 是店员的问法

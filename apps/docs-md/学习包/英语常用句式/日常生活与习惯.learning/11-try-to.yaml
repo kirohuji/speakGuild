@@ -1,0 +1,67 @@
+learning:
+  exercises:
+    pipeline:
+      - key: try-to
+        type: pattern_drill
+        title: I try to：十一点前睡、每天锻炼、每天读书
+        pattern: I try to [verb phrase].
+        patternMeaning: 我尽量……
+        direction: zh_to_en
+        items:
+          - zh: 我尽量十一点前睡觉。
+            answer: I try to go to bed before eleven.
+            hint: try to 是尽量
+          - zh: 我尽量每天锻炼。
+            answer: I try to exercise every day.
+            hint: every day 是每天
+          - zh: 她尽量每天读一本书。
+            answer: She tries to read a book every day.
+            hint: 换成 she，try 变 tries
+          - zh: 我不总是早睡。我尽量十一点前睡。
+            answer: I don't always sleep early. I try to go to bed before eleven.
+            hint: don't always 是不总是
+          - zh: 你总是很早睡吗？我尽量，但结果还是熬夜。
+            answer: 'A: Do you always sleep early? B: I try to, but I end up staying up late.'
+            hint: I try to 可单独接住
+      - key: try-to-listen
+        type: pattern_drill
+        title: 听懂尽量怎样
+        pattern: I try to [verb phrase].
+        patternMeaning: 我尽量……
+        direction: en_to_zh
+        items:
+          - en: I try to read a book before bed.
+            answer: 我尽量在睡前读书。
+            hint: before bed 是睡前
+          - en: I try to exercise every day.
+            answer: 我尽量每天锻炼。
+            hint: exercise 是锻炼
+          - en: 'A: Do you always sleep early? B: I try to go to bed before eleven.'
+            answer: A：你总是很早睡吗？B：我尽量十一点前睡觉。
+            hint: before eleven 是十一点前
+      - key: try-to-expand
+        type: sentence_decomposition
+        title: 从十一点前睡觉扩到尽量，再说结果还是熬夜
+        sourceKind: pattern
+        sourceText: I try to [verb phrase].
+        fullSentence: I try to go to bed before eleven, but I end up staying up late.
+        fullSentenceZh: 我尽量十一点前睡觉，但结果还是熬夜了。
+        levels:
+          - level: 1
+            label: 先说动作
+            en: I go to bed before eleven.
+            zh: 我十一点前睡觉。
+            hint: 用 I go to bed before eleven
+            highlight: ''
+          - level: 2
+            label: 加上尽量
+            en: I try to go to bed before eleven.
+            zh: 我尽量十一点前睡觉。
+            hint: try to 放在前面
+            highlight: try to
+          - level: 3
+            label: 补上结果
+            en: I try to go to bed before eleven, but I end up staying up late.
+            zh: 我尽量十一点前睡觉，但结果还是熬夜了。
+            hint: end up staying up late
+            highlight: but I end up staying up late

@@ -1,0 +1,41 @@
+learning:
+  exercises:
+    pipeline:
+      - key: what-time-usually
+        type: pattern_drill
+        title: What time do you usually：起床、早餐、睡觉、洗衣服
+        pattern: What time do you usually [verb phrase]?
+        patternMeaning: 你通常几点……？
+        direction: zh_to_en
+        items:
+          - zh: 你通常几点起床？
+            answer: What time do you usually get up?
+            hint: get up 是起床
+          - zh: 你通常几点吃早餐？
+            answer: What time do you usually have breakfast?
+            hint: have breakfast 是吃早餐
+          - zh: 她通常几点睡觉？
+            answer: What time does she usually go to bed?
+            hint: 换成 she，用 does
+          - zh: 你通常几点洗衣服？
+            answer: What time do you usually do the laundry?
+            hint: do the laundry 是洗衣服
+          - zh: 你通常几点睡觉？十一点左右。
+            answer: 'A: What time do you usually go to bed? B: Around eleven.'
+            hint: Around eleven 是十一点左右
+      - key: what-time-usually-listen
+        type: pattern_drill
+        title: 听懂通常几点
+        pattern: What time do you usually [verb phrase]?
+        patternMeaning: 你通常几点……？
+        direction: en_to_zh
+        items:
+          - en: What time do you usually check your email?
+            answer: 你通常几点检查邮件？
+            hint: check your email 是检查邮件
+          - en: What time do they usually get up?
+            answer: 他们通常几点起床？
+            hint: 换成 they
+          - en: 'A: What time do you usually get up? B: Around seven.'
+            answer: A：你通常几点起床？B：七点左右。
+            hint: Around seven 是七点左右

@@ -1,0 +1,386 @@
+learning:
+  exercises:
+    pipeline:
+      - key: relate-rule-to-situation
+        kind: chunk
+        type: chunk_substitution
+        title: 说把规则和情境联系起来
+        chunk: try to relate the rule to a real situation
+        chunkMeaning: 尝试把规则和真实情境关联
+        direction: zh_to_en
+        items:
+          - zh: 试着把这条规则和真实情境联系起来。
+            answer: Try to relate the rule to a real situation.
+            hint: Try to relate the rule to a real situation
+          - zh: 老师让我们把公式套进生活中。
+            answer: The teacher asked us to relate the formula to daily life.
+            hint: relate the formula to daily life
+          - zh: 复习时最好把新词和自己经历挂钩。
+            answer: When you review, try to relate new words to your own experience.
+            hint: relate new words to your own experience
+      - key: issue-relates-to-security
+        kind: chunk
+        type: chunk_substitution
+        title: 说问题关乎数据安全
+        chunk: issue relates to data security
+        chunkMeaning: 问题与数据安全有关
+        direction: zh_to_en
+        items:
+          - zh: 这个问题跟数据安全有关。
+            answer: The issue relates to data security.
+            hint: relates to data security
+          - zh: 投诉多半指向隐私泄露。
+            answer: Most complaints relate to privacy leaks.
+            hint: relate to privacy leaks
+          - zh: 讨论焦点其实是权限设置。
+            answer: The discussion actually relates to access permissions.
+            hint: actually relates to access permissions
+      - key: delay-related-to-weather
+        kind: chunk
+        type: chunk_substitution
+        title: 说延误可能和天气有关
+        chunk: delay may be related to the weather
+        chunkMeaning: 延误可能与天气相关
+        direction: zh_to_en
+        items:
+          - zh: 延误可能和天气有关系。
+            answer: The delay may be related to the weather.
+            hint: may be related to the weather
+          - zh: 信号变差大概跟暴风雨有关。
+            answer: The weak signal may be related to the storm.
+            hint: may be related to the storm
+          - zh: 航班取消八成是雾霾所致。
+            answer: The cancellation is probably related to the smog.
+            hint: probably related to the smog
+      - key: can-relate-to-what-you-say
+        kind: chunk
+        type: chunk_substitution
+        title: 说能理解你说的
+        chunk: can relate to what you're saying
+        chunkMeaning: 能理解你的说法
+        direction: zh_to_en
+        items:
+          - zh: 我能理解你说的。
+            answer: I can relate to what you're saying.
+            hint: I can relate to what you're saying
+          - zh: 很多毕业生对此感同身受。
+            answer: Many graduates can relate to what you're saying.
+            hint: Many graduates can relate
+          - zh: 听完他的故事我完全能共鸣。
+            answer: After hearing his story, I can relate to what he's saying.
+            hint: After hearing his story
+      - key: vocabulary-closely-related
+        kind: chunk
+        type: chunk_substitution
+        title: 说词汇和阅读能力密切相关
+        chunk: vocabulary is closely related to reading ability
+        chunkMeaning: 词汇量与阅读能力密切相关
+        direction: zh_to_en
+        items:
+          - zh: 词汇量和阅读能力密切相关。
+            answer: Vocabulary is closely related to reading ability.
+            hint: is closely related to reading ability
+          - zh: 睡眠质量跟情绪稳定性高度关联。
+            answer: Sleep quality is closely related to emotional stability.
+            hint: is closely related to emotional stability
+          - zh: 训练量和伤病风险紧密相连。
+            answer: Training load is closely related to injury risk.
+            hint: is closely related to injury risk
+      - key: directly-relates-to-point
+        kind: chunk
+        type: chunk_substitution
+        title: 说与上一点直接相关
+        chunk: this directly relates to the previous point
+        chunkMeaning: 这与前一点直接相关
+        direction: zh_to_en
+        items:
+          - zh: 这与上一点直接相关。
+            answer: This directly relates to the previous point.
+            hint: directly relates to the previous point
+          - zh: 预算讨论和今天的议程紧扣。
+            answer: The budget talk directly relates to today's agenda.
+            hint: directly relates to today's agenda
+          - zh: 她的例子直接呼应开头的论点。
+            answer: Her example directly relates to the opening argument.
+            hint: directly relates to the opening argument
+      - key: two-concepts-closely-related
+        kind: chunk
+        type: chunk_substitution
+        title: 说两个概念密切相关
+        chunk: two concepts are closely related
+        chunkMeaning: 两个概念关系密切
+        direction: zh_to_en
+        items:
+          - zh: 这两个概念联系很紧。
+            answer: The two concepts are closely related.
+            hint: are closely related
+          - zh: 因果与相关在统计里常常一起讲。
+            answer: Causation and correlation are closely related.
+            hint: Causation and correlation are closely related
+          - zh: 拖延和完美主义彼此影响很深。
+            answer: Procrastination and perfectionism are closely related.
+            hint: Procrastination and perfectionism are closely related
+      - key: relate-theory-to-practice
+        kind: chunk
+        type: chunk_substitution
+        title: 说理论要联系实践
+        chunk: students need to relate theory to practice
+        chunkMeaning: 学生需把理论与实践结合
+        direction: zh_to_en
+        items:
+          - zh: 学生需要把理论和实践联系起来。
+            answer: Students need to relate theory to practice.
+            hint: need to relate theory to practice
+          - zh: 实习就是为了把课堂所学用上。
+            answer: Internships help students relate theory to practice.
+            hint: help students relate theory to practice
+          - zh: 讲座鼓励大家用案例验证模型。
+            answer: The lecture encourages us to relate theory to practice through cases.
+            hint: relate theory to practice through cases
+      - key: easier-when-you-relate-it
+        kind: chunk
+        type: chunk_substitution
+        title: 说联系经历更好记
+        chunk: becomes easier to remember when you relate it
+        chunkMeaning: 联系经历就更好记
+        direction: zh_to_en
+        items:
+          - zh: 把它和自己的经历联系起来就更好记。
+            answer: It becomes easier to remember when you relate it to your experience.
+            hint: when you relate it to your experience
+          - zh: 把单词跟旅行的场景挂钩，就不容易忘。
+            answer: Vocabulary becomes easier to remember when you relate it to travel scenes.
+            hint: relate it to travel scenes
+          - zh: 若能把语法规则和真实对话对应，复习轻松很多。
+            answer: Grammar becomes easier to remember when you relate it to real conversations.
+            hint: relate it to real conversations
+      - key: related-story-of-journey
+        kind: chunk
+        type: chunk_substitution
+        title: 说讲述了旅途故事
+        chunk: related the story of his journey
+        chunkMeaning: 讲述了他的旅程
+        direction: zh_to_en
+        items:
+          - zh: 他讲述了自己旅途的经历。
+            answer: He related the story of his journey.
+            hint: related the story of his journey
+          - zh: 主持人在台上娓娓道来创业坎坷。
+            answer: The host related the story of her startup struggles.
+            hint: related the story of her startup struggles
+          - zh: 回忆录第一章写了他离乡的那些年。
+            answer: Chapter one relates the story of his years away from home.
+            hint: relates the story of his years away from home
+      - key: can-relate-to-feeling
+        kind: chunk
+        type: chunk_substitution
+        title: 说能共鸣理解的感觉
+        chunk: can relate to the feeling of understanding something
+        chunkMeaning: 能共鸣「终于懂了」的感觉
+        direction: zh_to_en
+        items:
+          - zh: 我能理解那种「突然弄懂了」的感觉。
+            answer: I can relate to the feeling of understanding something.
+            hint: can relate to the feeling of understanding something
+          - zh: 观众对主角逆袭的结局深有体会。
+            answer: The audience can relate to the feeling of finally making it.
+            hint: can relate to the feeling of finally making it
+          - zh: 留学生常能共鸣文化冲击后的恍惚。
+            answer: International students can relate to the feeling of culture shock fading.
+            hint: can relate to the feeling of culture shock fading
+      - key: relate-listen
+        kind: chunk
+        type: chunk_substitution
+        title: 听懂对方说与什么有关
+        chunk: relate to
+        chunkMeaning: 与……有关；理解
+        direction: en_to_zh
+        items:
+          - en: The issue relates to data security.
+            answer: 这个问题跟数据安全有关。
+            hint: data security
+          - en: I can relate to what you're saying.
+            answer: 我能理解你说的。
+            hint: what you're saying
+          - en: This directly relates to the previous point.
+            answer: 这与上一点直接相关。
+            hint: directly relates to the previous point
+      - key: relate-state
+        type: vocab_sentence_building
+        title: 说 relate to 与联系理论实践
+        vocabWord: relate
+        vocabMeaning: 关联；理解
+        direction: zh_to_en
+        patterns:
+          - chunk: relate to
+            items:
+              - zh: 这句评论和主题无关。
+                answer: The comment doesn't relate to the topic.
+                hint: doesn't relate to the topic
+              - zh: 这项政策跟环保密切相关。
+                answer: The policy closely relates to environmental protection.
+                hint: closely relates to environmental protection
+          - chunk: be related to
+            items:
+              - zh: 他的头痛可能跟压力有关。
+                answer: His headaches may be related to stress.
+                hint: may be related to stress
+              - zh: 这两个事件彼此有关联吗？
+                answer: Are the two events related to each other?
+                hint: related to each other
+          - chunk: relate theory to practice
+            items:
+              - zh: 课程要求我们联系实务写报告。
+                answer: The course asks us to relate theory to practice in the report.
+                hint: relate theory to practice
+              - zh: 工程师必须把设计跟现场施工连起来。
+                answer: Engineers must relate theory to practice on site.
+                hint: must relate theory to practice on site
+      - key: relate-to-other
+        type: pattern_drill
+        title: 说别的事与什么有关
+        pattern: How does [something] relate to [something]?
+        patternMeaning: 与……有何关系
+        direction: zh_to_en
+        items:
+          - zh: 利率上调和房价有什么关系？
+            answer: How does the rate hike relate to housing prices?
+            hint: How does the rate hike relate to
+          - zh: 你觉得这条新闻跟我们项目有何关联？
+            answer: How does this news relate to our project?
+            hint: How does this news relate to our project
+          - zh: 老师问：隐喻和字面义怎么联系？
+            answer: The teacher asked how metaphor relates to literal meaning.
+            hint: how metaphor relates to literal meaning
+      - key: relate-something-to-other
+        type: pattern_drill
+        title: 说把别的内容联系起来
+        pattern: relate [something] to [something]
+        patternMeaning: 把A与B联系起来
+        direction: zh_to_en
+        items:
+          - zh: 把这首歌词和你自己的往事联系起来。
+            answer: Relate the lyrics to your own past.
+            hint: Relate the lyrics to your own past
+          - zh: 试着把图表和口头结论对应起来。
+            answer: Try to relate the chart to the verbal conclusion.
+            hint: relate the chart to the verbal conclusion
+          - zh: 能否把客户投诉跟产品更新挂钩？
+            answer: Can you relate customer complaints to the product update?
+            hint: relate customer complaints to the product update
+      - key: closely-related-other
+        type: pattern_drill
+        title: 说别的事物彼此紧密相关
+        pattern: closely related
+        patternMeaning: 密切相关
+        direction: zh_to_en
+        items:
+          - zh: 发音和听力往往是同进同退的。
+            answer: Pronunciation and listening are closely related.
+            hint: are closely related
+          - zh: 通胀与就业率走势互相牵动。
+            answer: Inflation and employment rates are closely related.
+            hint: Inflation and employment rates
+          - zh: 这款芯片的升级和续航改进关系很大。
+            answer: The chip upgrade and battery life gains are closely related.
+            hint: are closely related
+      - key: directly-relate-to-other
+        type: pattern_drill
+        title: 说别的事直接相关
+        pattern: directly relate to
+        patternMeaning: 与……直接相关
+        direction: zh_to_en
+        items:
+          - zh: 新条款直接关乎员工分红。
+            answer: The new clause directly relates to employee bonuses.
+            hint: directly relates to employee bonuses
+          - zh: 字段名必须直接对应报错代码。
+            answer: The field name should directly relate to the error code.
+            hint: should directly relate to the error code
+          - zh: 这条推文与他被调查的事有直接联系。
+            answer: The tweet directly relates to the investigation against him.
+            hint: directly relates to the investigation
+      - key: relate-story-other
+        type: pattern_drill
+        title: 说讲述别的事
+        pattern: relate a story
+        patternMeaning: 讲述故事
+        direction: zh_to_en
+        items:
+          - zh: 奶奶讲过她战时逃难的经历。
+            answer: Grandma related a story about fleeing during the war.
+            hint: related a story about fleeing during the war
+          - zh: 作者在序言里回忆了童年港口。
+            answer: The author relates a story about the harbor of his childhood.
+            hint: relates a story about the harbor
+          - zh: 他当庭陈述案件经过。
+            answer: He related a story about how the case unfolded in court.
+            hint: related a story about how the case unfolded
+      - key: can-relate-other
+        type: pattern_drill
+        title: 说能理解别的情况
+        pattern: can relate to
+        patternMeaning: 能理解；有共鸣
+        direction: zh_to_en
+        items:
+          - zh: 加班到半夜的人最能懂这种累。
+            answer: Anyone working till midnight can relate to that exhaustion.
+            hint: can relate to that exhaustion
+          - zh: 父母常能体会孩子第一次失败的沮丧。
+            answer: Parents can relate to the frustration of a first failure.
+            hint: can relate to the frustration
+          - zh: 旅居者往往对思乡感同身受人。
+            answer: Expats can relate to homesickness easily.
+            hint: can relate to homesickness
+      - key: relate-theory-build
+        type: sentence_decomposition
+        title: 把理论联系实践说完整
+        sourceKind: chunk
+        sourceText: Students need to relate theory to practice.
+        fullSentence: Students need to relate theory to practice, especially when they analyze real cases.
+        fullSentenceZh: 学生尤其要在分析真实案例时把理论和实践联系起来。
+        levels:
+          - level: 1
+            label: 核心句
+            en: Students need to relate theory to practice.
+            zh: 学生需要把理论和实践联系起来。
+            highlight: ''
+            hint: 先说要把理论和实践联系
+          - level: 2
+            label: 加尤其
+            en: Students need to relate theory to practice, especially in analysis.
+            zh: 学生尤其要在分析时把理论和实践联系起来。
+            highlight: especially in analysis
+            hint: 加上尤其在分析时
+          - level: 3
+            label: 完整句
+            en: Students need to relate theory to practice, especially when they analyze real cases.
+            zh: 学生尤其要在分析真实案例时把理论和实践联系起来。
+            highlight: when they analyze real cases
+            hint: 明确是分析真实案例时
+      - key: relate-to-issue-build
+        type: sentence_decomposition
+        title: 把问题与数据安全说完整
+        sourceKind: chunk
+        sourceText: The issue relates to data security.
+        fullSentence: The issue relates to data security, so we should review access logs tonight.
+        fullSentenceZh: 这个问题跟数据安全有关，今晚我们得查访问日志。
+        levels:
+          - level: 1
+            label: 核心句
+            en: The issue relates to data security.
+            zh: 这个问题跟数据安全有关。
+            highlight: ''
+            hint: 先说问题跟数据安全有关
+          - level: 2
+            label: 加所以
+            en: The issue relates to data security, so we should review the logs.
+            zh: 这个问题跟数据安全有关，所以我们得查日志。
+            highlight: so we should review the logs
+            hint: 加上所以我们得查日志
+          - level: 3
+            label: 完整句
+            en: The issue relates to data security, so we should review access logs tonight.
+            zh: 这个问题跟数据安全有关，今晚我们得查访问日志。
+            highlight: access logs tonight
+            hint: 明确是今晚查访问日志

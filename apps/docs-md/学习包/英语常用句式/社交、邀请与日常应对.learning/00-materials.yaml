@@ -1,0 +1,40 @@
+learning:
+  vocabulary:
+    - coffee
+    - lunch
+    - dinner
+    - movie
+    - party
+    - weekend
+    - hiking
+    - restaurant
+    - beach
+    - walk
+    - shopping
+    - pizza
+  chunks:
+    - I'd love to.
+    - Sounds good.
+    - I'm in.
+    - I can't make it.
+    - Maybe next time.
+    - Let me think about it.
+    - I'll let you know.
+    - Either is fine.
+    - It's up to you.
+    - I changed my mind.
+    - Have fun!
+  patterns:
+    - Do you want to [verb phrase]?
+    - Want to [verb phrase]?
+    - Would you like to [verb phrase]?
+    - How about [V-ing phrase]?
+    - Why don't we [verb phrase]?
+    - Are you doing anything [time]?
+    - I'm up for [noun / V-ing phrase].
+    - I'd love to, but [clause].
+    - I'm not really in the mood for [noun / V-ing phrase].
+    - Are we still on for [time]?
+  exercises:
+    enabled: true
+    pipeline: []

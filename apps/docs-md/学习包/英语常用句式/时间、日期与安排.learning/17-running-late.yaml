@@ -1,0 +1,67 @@
+learning:
+  exercises:
+    pipeline:
+      - key: running-late
+        type: pattern_drill
+        title: I'm running late：没说多久、十分钟、他十五分钟
+        pattern: I'm running [duration] late.
+        patternMeaning: 我要晚……
+        direction: zh_to_en
+        items:
+          - zh: 抱歉，我要迟到了。
+            answer: Sorry, I'm running late.
+            hint: 不说具体多久也可以
+          - zh: 我大概要晚十分钟。
+            answer: I'm running about ten minutes late.
+            hint: about ten minutes 放在 late 前面
+          - zh: 他大概要晚十五分钟。
+            answer: He's running about fifteen minutes late.
+            hint: 换成 he
+          - zh: 我没有迟到。我快到了。
+            answer: I'm not running late. I'm almost there.
+            hint: not running late 是没有晚
+          - zh: 你在哪儿？抱歉，我大概要晚十五分钟。
+            answer: 'A: Where are you? B: Sorry, I''m running about fifteen minutes late.'
+            hint: Where are you 是你在哪儿
+      - key: running-late-listen
+        type: pattern_drill
+        title: 听懂要迟到
+        pattern: I'm running [duration] late.
+        patternMeaning: 我要晚……
+        direction: en_to_zh
+        items:
+          - en: I'm running half an hour late.
+            answer: 我要晚半小时。
+            hint: half an hour 是半小时
+          - en: She's running late.
+            answer: 她要迟到了。
+            hint: 没说具体分钟
+          - en: 'A: Where are you? B: Sorry, I''m running about ten minutes late.'
+            answer: A：你在哪儿？B：抱歉，我大概要晚十分钟。
+            hint: ten minutes 是十分钟
+      - key: running-late-expand
+        type: sentence_decomposition
+        title: 从要迟到扩到晚十分钟，再说快到了
+        sourceKind: pattern
+        sourceText: I'm running [duration] late.
+        fullSentence: Sorry, I'm running about ten minutes late. I'm almost there.
+        fullSentenceZh: 抱歉，我大概要晚十分钟。我快到了。
+        levels:
+          - level: 1
+            label: 先说要迟到
+            en: I'm running late.
+            zh: 我要迟到了。
+            hint: 用 I'm running late
+            highlight: ''
+          - level: 2
+            label: 加上多久
+            en: I'm running about ten minutes late.
+            zh: 我大概要晚十分钟。
+            hint: about ten minutes 放在 late 前面
+            highlight: about ten minutes
+          - level: 3
+            label: 补上快到了
+            en: Sorry, I'm running about ten minutes late. I'm almost there.
+            zh: 抱歉，我大概要晚十分钟。我快到了。
+            hint: I'm almost there 是快到了
+            highlight: I'm almost there

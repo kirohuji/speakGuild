@@ -1,0 +1,41 @@
+learning:
+  exercises:
+    pipeline:
+      - key: send-it
+        type: pattern_drill
+        title: I'll send it to you：晚点、今天下午、午饭前、明天
+        pattern: I'll send it to you [time].
+        patternMeaning: 我会在……发给你。
+        direction: zh_to_en
+        items:
+          - zh: 我晚点发给你。
+            answer: I'll send it to you later.
+            hint: later 是晚点
+          - zh: 我今天下午发给你。
+            answer: I'll send it to you this afternoon.
+            hint: this afternoon 是今天下午
+          - zh: 她午饭前发给你。
+            answer: She'll send it to you before lunch.
+            hint: before lunch 是午饭前
+          - zh: 今晚不发。我明天发给你。
+            answer: I won't send it tonight. I'll send it to you tomorrow.
+            hint: won't send 是不发
+          - zh: 你什么时候能把文件发给我？我午饭前发给你。
+            answer: 'A: When can you send me the file? B: I''ll send it to you before lunch.'
+            hint: send me the file 是把文件发给我
+      - key: send-it-listen
+        type: pattern_drill
+        title: 听懂 I'll send it
+        pattern: I'll send it to you [time].
+        patternMeaning: 我会在……发给你。
+        direction: en_to_zh
+        items:
+          - en: I'll send you the final numbers this afternoon.
+            answer: 我今天下午把最终数字发给你。
+            hint: the final numbers 是最终数字
+          - en: He'll send it to you later.
+            answer: 他晚点发给你。
+            hint: 换成 he
+          - en: 'A: When can you send me the file? B: I''ll send it to you this afternoon.'
+            answer: A：你什么时候能把文件发给我？B：我今天下午发给你。
+            hint: this afternoon 是今天下午

@@ -1,0 +1,385 @@
+learning:
+  exercises:
+    pipeline:
+      - key: restrict-access-authorized
+        kind: chunk
+        type: chunk_substitution
+        title: 说访问仅限授权用户
+        chunk: access is restricted to authorized users
+        chunkMeaning: 访问仅限获授权者
+        direction: zh_to_en
+        items:
+          - zh: 访问权限仅限授权用户。
+            answer: Access is restricted to authorized users.
+            hint: Access is restricted to
+          - zh: 涉密档案只对持证研究员开放。
+            answer: For the classified files, access is restricted to licensed researchers.
+            hint: For the classified files
+          - zh: 内网入口标明：未授权账号不得登录。
+            answer: The intranet login page states that access is restricted to authorized users.
+            hint: states that
+      - key: policy-restricts-data
+        kind: chunk
+        type: chunk_substitution
+        title: 说政策限制数据采集
+        chunk: the policy restricts data collection
+        chunkMeaning: 政策限制数据采集
+        direction: zh_to_en
+        items:
+          - zh: 这项政策限制数据采集。
+            answer: The policy restricts data collection.
+            hint: The policy restricts
+          - zh: 新版隐私规章收紧了能收集哪些用户信息。
+            answer: The revised privacy rules restrict data collection more tightly.
+            hint: more tightly
+          - zh: 合规部提醒：现行制度限制数据采集范围。
+            answer: Compliance reminded us that the current policy restricts data collection.
+            hint: Compliance reminded us
+      - key: severely-restrict-performance
+        kind: chunk
+        type: chunk_substitution
+        title: 说严重制约性能
+        chunk: lack of memory severely restricts performance
+        chunkMeaning: 内存不足严重限制性能
+        direction: zh_to_en
+        items:
+          - zh: 内存不足严重限制了性能。
+            answer: Lack of memory severely restricts performance.
+            hint: Lack of memory severely restricts
+          - zh: 带宽瓶颈让整个集群跑不动。
+            answer: A bandwidth bottleneck severely restricts performance.
+            hint: bandwidth bottleneck
+          - zh: 旧显卡让实时渲染几乎不可用。
+            answer: The old GPU severely restricts performance in real-time rendering.
+            hint: in real-time rendering
+      - key: restrict-freedom
+        kind: chunk
+        type: chunk_substitution
+        title: 说规则限制自由
+        chunk: the rule restricts individual freedom
+        chunkMeaning: 规则限制个人自由
+        direction: zh_to_en
+        items:
+          - zh: 这条规则限制了个人自由。
+            answer: The rule restricts individual freedom.
+            hint: The rule restricts
+          - zh: 批评者称宵禁过严，压制基本自由。
+            answer: Critics say the curfew restricts individual freedom too much.
+            hint: too much
+          - zh: 宪法学者质疑该条款是否限制公民自由。
+            answer: Constitutional scholars ask whether the clause restricts individual freedom.
+            hint: whether the clause
+      - key: restrict-usage-commercial
+        kind: chunk
+        type: chunk_substitution
+        title: 说许可限制商用
+        chunk: the license restricts commercial usage
+        chunkMeaning: 许可禁止商业使用
+        direction: zh_to_en
+        items:
+          - zh: 该许可证限制商业使用。
+            answer: The license restricts commercial usage.
+            hint: The license restricts
+          - zh: 字体协议写明不得用于印刷销售。
+            answer: The font agreement restricts commercial usage of the typeface.
+            hint: of the typeface
+          - zh: 开源条款限制企业将代码商业化。
+            answer: The open-source terms restrict commercial usage by companies.
+            hint: by companies
+      - key: restrict-movement
+        kind: chunk
+        type: chunk_substitution
+        title: 说伤势限制活动
+        chunk: the injury restricted his movement
+        chunkMeaning: 受伤使他行动不便
+        direction: zh_to_en
+        items:
+          - zh: 伤势限制了他的活动。
+            answer: The injury restricted his movement.
+            hint: The injury restricted
+          - zh: 踝扭伤后，他好几天只能拄拐。
+            answer: After the sprained ankle, the injury restricted his movement for days.
+            hint: for days
+          - zh: 医生嘱咐：疼痛未消前不要大幅活动。
+            answer: The doctor said pain would restrict his movement until it healed.
+            hint: until it healed
+      - key: restrict-sales-adults
+        kind: chunk
+        type: chunk_substitution
+        title: 说仅限向成年人售卖
+        chunk: the store restricts sales of these products to adults
+        chunkMeaning: 店内此类商品只售成人
+        direction: zh_to_en
+        items:
+          - zh: 这家店把这些产品的销售限制在成年人。
+            answer: The store restricts sales of these products to adults.
+            hint: restricts sales of these products to adults
+          - zh: 法规要求电子烟必须对未成年人禁售。
+            answer: Regulations require stores to restrict sales of e-cigarettes to adults.
+            hint: e-cigarettes
+          - zh: 收银系统会拦截向未满十八岁顾客的酒类结算。
+            answer: The POS system restricts sales of alcohol to adults.
+            hint: alcohol
+      - key: restrict-from-sharing
+        kind: chunk
+        type: chunk_substitution
+        title: 说禁止对外分享数据
+        chunk: the rules restrict companies from sharing the data
+        chunkMeaning: 规章禁止企业外泄数据
+        direction: zh_to_en
+        items:
+          - zh: 规则限制公司分享这些数据。
+            answer: The rules restrict companies from sharing the data.
+            hint: restrict companies from sharing
+          - zh: 合同条款禁止乙方把客户名单转给第三方。
+            answer: The contract restricts the vendor from sharing the data with third parties.
+            hint: with third parties
+          - zh: 联盟协议约束成员不得互换敏感指标。
+            answer: The alliance pact restricts members from sharing the data.
+            hint: alliance pact
+      - key: restricted-to-paid-users
+        kind: chunk
+        type: chunk_substitution
+        title: 说功能仅付费用户可用
+        chunk: the feature is restricted to paid users
+        chunkMeaning: 功能只对付费用户开放
+        direction: zh_to_en
+        items:
+          - zh: 该功能仅限付费用户。
+            answer: The feature is restricted to paid users.
+            hint: is restricted to paid users
+          - zh: 高清导出要订阅后才解锁。
+            answer: HD export is restricted to paid users.
+            hint: HD export
+          - zh: 公告写明：高级报表不对免费账号开放。
+            answer: The notice says advanced reports are restricted to paid users.
+            hint: advanced reports
+      - key: restrict-to-three-attempts
+        kind: chunk
+        type: chunk_substitution
+        title: 说每人仅限三次尝试
+        chunk: users are restricted to three attempts
+        chunkMeaning: 用户最多尝试三次
+        direction: zh_to_en
+        items:
+          - zh: 用户被限制为只能尝试三次。
+            answer: Users are restricted to three attempts.
+            hint: Users are restricted to
+          - zh: 验证码输错三次账户会临时锁定。
+            answer: After three wrong codes, users are restricted to three attempts per hour.
+            hint: per hour
+          - zh: 考试系统规定：每题重做不得超过三次。
+            answer: The exam system says users are restricted to three attempts per question.
+            hint: per question
+      - key: restrict-listen
+        kind: chunk
+        type: chunk_substitution
+        title: 听懂对方说限制
+        chunk: restrict
+        chunkMeaning: 限制
+        direction: en_to_zh
+        items:
+          - en: The new policy restricts how long we can keep user logs.
+            answer: 新政策限制我们能保留用户日志的时长。
+            hint: user logs
+          - en: Access is restricted to staff with active badges.
+            answer: 访问仅限持有有效工牌的员工。
+            hint: active badges
+          - en: Too many rigid rules can restrict natural language production.
+            answer: 过多僵化规则会限制自然的语言表达。
+            hint: natural language production
+      - key: restrict-state
+        type: vocab_sentence_building
+        title: 说限制使用、限制自由与严重限制
+        vocabWord: restrict
+        vocabMeaning: 限制
+        direction: zh_to_en
+        patterns:
+          - chunk: restrict usage
+            items:
+              - zh: 协议限制设备在非授权网络使用。
+                answer: The agreement restricts usage of the device on unauthorized networks.
+                hint: unauthorized networks
+              - zh: 学校政策限制学生课上用手机。
+                answer: School policy restricts usage of phones during class.
+                hint: during class
+          - chunk: restrict freedom
+            items:
+              - zh: 过度审查会限制创作自由。
+                answer: Excessive review restricts freedom of expression.
+                hint: freedom of expression
+              - zh: 考勤打卡过严会限制员工的弹性安排。
+                answer: Strict punch-in rules restrict freedom to arrange hours flexibly.
+                hint: arrange hours flexibly
+          - chunk: severely restrict
+            items:
+              - zh: 短缺严重限制了出口配额。
+                answer: The shortage severely restricts export quotas.
+                hint: export quotas
+              - zh: 预算砍半严重限制了研发投入。
+                answer: Halving the budget severely restricts R&D spending.
+                hint: R&D spending
+      - key: restricts-from-other
+        type: pattern_drill
+        title: 说别的情况限制某人做某事
+        pattern: '[Something] restricts [someone] from [doing].'
+        patternMeaning: ……限制……做……
+        direction: zh_to_en
+        items:
+          - zh: 保密协议限制员工向媒体透露细节。
+            answer: The NDA restricts employees from telling the media details.
+            hint: telling the media
+          - zh: 签证条件限制他在本国以外工作。
+            answer: Visa terms restrict him from working outside the home country.
+            hint: outside the home country
+          - zh: 平台规则限制卖家私下联系买家。
+            answer: Platform rules restrict sellers from contacting buyers privately.
+            hint: contacting buyers privately
+      - key: restricted-to-other
+        type: pattern_drill
+        title: 说仅限于别的对象
+        pattern: be restricted to
+        patternMeaning: 仅限于
+        direction: zh_to_en
+        items:
+          - zh: 讨论仅限委员会成员参加。
+            answer: Discussion is restricted to committee members.
+            hint: committee members
+          - zh: 优惠券仅限周末使用。
+            answer: The coupon is restricted to weekend use.
+            hint: weekend use
+          - zh: 停车位只留给残障人士。
+            answer: Parking is restricted to people with disability permits.
+            hint: disability permits
+      - key: restrict-access-other
+        type: pattern_drill
+        title: 说限制别的渠道的访问
+        pattern: restrict access
+        patternMeaning: 限制访问
+        direction: zh_to_en
+        items:
+          - zh: 防火墙限制外网访问内网数据库。
+            answer: The firewall restricts access to the internal database from outside.
+            hint: from outside
+          - zh: 家长控制限制孩子访问成人内容。
+            answer: Parental controls restrict access to adult content.
+            hint: adult content
+          - zh: 暴雪天公司限制员工非必要外出。
+            answer: During the blizzard, the company restricted access to the site except for essentials.
+            hint: except for essentials
+      - key: restrict-someone-to-other
+        type: pattern_drill
+        title: 说把某人限制在别的范围
+        pattern: restrict someone to
+        patternMeaning: 把某人限制在……
+        direction: zh_to_en
+        items:
+          - zh: 法官把被告活动范围限制在本市内。
+            answer: The judge restricted the defendant to the city limits.
+            hint: city limits
+          - zh: 医嘱要求病人把运动限制在散步强度。
+            answer: Doctors restricted her to light walking for exercise.
+            hint: light walking
+          - zh: 导师让她把选题限制在三个案例内。
+            answer: Her adviser restricted her to three case studies for the paper.
+            hint: three case studies
+      - key: severely-restrict-other
+        type: pattern_drill
+        title: 说严重限制别的事项
+        pattern: severely restrict
+        patternMeaning: 严重限制
+        direction: zh_to_en
+        items:
+          - zh: 干旱严重限制了灌溉用水。
+            answer: The drought severely restricts irrigation water.
+            hint: irrigation water
+          - zh: 制裁严重限制了跨境结算。
+            answer: Sanctions severely restrict cross-border settlement.
+            hint: cross-border settlement
+          - zh: 词汇量不足严重限制你能表达的精度。
+            answer: A limited vocabulary severely restricts how precisely you express ideas.
+            hint: how precisely you express
+      - key: too-many-rules-restrict
+        type: pattern_drill
+        title: 说规则过多会限制表达
+        pattern: rules restrict
+        patternMeaning: 规则限制
+        direction: zh_to_en
+        items:
+          - zh: 过多模板句会限制学生造句。
+            answer: Too many fixed templates restrict how students build sentences.
+            hint: how students build sentences
+          - zh: 现行系统把用户困在固定词库里。
+            answer: The current system restricts users to a fixed set of phrases.
+            hint: a fixed set of phrases
+          - zh: 字数上限有时限制论证展开。
+            answer: Word caps sometimes restrict how far an argument can go.
+            hint: how far an argument can go
+      - key: limited-vocabulary-restrict-expression
+        type: pattern_drill
+        title: 说词汇有限限制表达精度
+        pattern: vocabulary restricts how
+        patternMeaning: 词汇限制表达方式
+        direction: zh_to_en
+        items:
+          - zh: 词量小会限制你能说得多精确。
+            answer: A limited vocabulary restricts how precisely you can express ideas.
+            hint: how precisely you can express
+          - zh: 缺乏术语让论证难以说到点子上。
+            answer: Lacking terms restricts how sharply you can argue a point.
+            hint: how sharply you can argue
+          - zh: 只会几个形容词，描写感受就很单薄。
+            answer: Knowing only a few adjectives restricts how richly you describe feelings.
+            hint: how richly you describe feelings
+      - key: restrict-access-build
+        type: sentence_decomposition
+        title: 把访问受限说完整
+        sourceKind: chunk
+        sourceText: access is restricted to authorized users
+        fullSentence: After the breach, access is restricted to authorized users until the audit is complete.
+        fullSentenceZh: 泄密事件之后，在审计完成前访问仅限授权用户。
+        levels:
+          - level: 1
+            label: 核心句
+            en: Access is restricted to authorized users.
+            zh: 访问仅限授权用户。
+            highlight: ''
+            hint: 先说访问受限
+          - level: 2
+            label: 加原因
+            en: After the breach, access is restricted to authorized users.
+            zh: 泄密之后，访问仅限授权用户。
+            highlight: After the breach
+            hint: 加上泄密之后
+          - level: 3
+            label: 完整句
+            en: After the breach, access is restricted to authorized users until the audit is complete.
+            zh: 泄密事件之后，在审计完成前访问仅限授权用户。
+            highlight: until the audit is complete
+            hint: 补上直到审计完成
+      - key: restrict-from-sharing-build
+        type: sentence_decomposition
+        title: 把禁止分享数据说完整
+        sourceKind: chunk
+        sourceText: the rules restrict companies from sharing the data
+        fullSentence: Under the new treaty, the rules restrict companies from sharing the data across borders without consent.
+        fullSentenceZh: 新条约下，未经同意规章禁止企业跨境分享这些数据。
+        levels:
+          - level: 1
+            label: 核心句
+            en: The rules restrict companies from sharing the data.
+            zh: 规则限制公司分享这些数据。
+            highlight: ''
+            hint: 先说规则限制分享
+          - level: 2
+            label: 加场景
+            en: Under the new treaty, the rules restrict companies from sharing the data.
+            zh: 在新条约下，规则限制公司分享这些数据。
+            highlight: Under the new treaty
+            hint: 加上在新条约下
+          - level: 3
+            label: 完整句
+            en: Under the new treaty, the rules restrict companies from sharing the data across borders without consent.
+            zh: 新条约下，未经同意规章禁止企业跨境分享这些数据。
+            highlight: across borders without consent
+            hint: 补上跨境且须同意

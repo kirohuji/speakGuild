@@ -1,0 +1,386 @@
+learning:
+  exercises:
+    pipeline:
+      - key: didnt-mean-hurt-feelings
+        kind: chunk
+        type: chunk_substitution
+        title: 说并非有意伤感情
+        chunk: didn't mean to hurt your feelings
+        chunkMeaning: 并非有意伤害你的感受
+        direction: zh_to_en
+        items:
+          - zh: 我不是有意伤害你的感情。
+            answer: I didn't mean to hurt your feelings.
+            hint: I didn't mean to hurt your feelings
+          - zh: 吐槽太直白，她赶紧补一句无心伤人。
+            answer: Her comment was blunt, and she said she didn't mean to hurt your feelings.
+            hint: said she didn't mean to
+          - zh: 玩笑开过火了，他一再强调没恶意。
+            answer: The joke went too far—he kept saying he didn't mean to hurt your feelings.
+            hint: went too far
+      - key: deeply-hurt-by-words
+        kind: chunk
+        type: chunk_substitution
+        title: 说被话深深刺痛
+        chunk: was deeply hurt by his words
+        chunkMeaning: 被他话伤得很深
+        direction: zh_to_en
+        items:
+          - zh: 我被他的话深深刺痛了。
+            answer: I was deeply hurt by his words.
+            hint: was deeply hurt by his words
+          - zh: 她在会上被上司当众数落，一整晚都在难过。
+            answer: She was deeply hurt by his words at the meeting.
+            hint: at the meeting
+          - zh: 私信里的嘲讽让他很久都高兴不起来。
+            answer: He was deeply hurt by his words in that private message.
+            hint: in that private message
+      - key: deeply-hurt-by-rejection
+        kind: chunk
+        type: chunk_substitution
+        title: 说被拒伤得很深
+        chunk: was deeply hurt by the rejection
+        chunkMeaning: 因被拒绝而深受伤害
+        direction: zh_to_en
+        items:
+          - zh: 她被拒之后伤得很深。
+            answer: She was deeply hurt by the rejection.
+            hint: was deeply hurt by the rejection
+          - zh: 投稿被退，作者好几周没动笔。
+            answer: The writer was deeply hurt by the rejection of the manuscript.
+            hint: of the manuscript
+          - zh: 面试没过，他表面淡定，心里却久久缓不过来。
+            answer: He acted calm but was deeply hurt by the rejection.
+            hint: acted calm but
+      - key: never-wanted-hurt-you
+        kind: chunk
+        type: chunk_substitution
+        title: 说从不想伤害你
+        chunk: never wanted to hurt you
+        chunkMeaning: 从没想过伤害你
+        direction: zh_to_en
+        items:
+          - zh: 我从没想过要伤害你。
+            answer: I never wanted to hurt you.
+            hint: I never wanted to hurt you
+          - zh: 分手信里，她反复强调没有恶意。
+            answer: In the breakup note, she said she never wanted to hurt you.
+            hint: In the breakup note
+          - zh: 他解释冲突时，先说立场一直是为大家好。
+            answer: Explaining the fight, he said he never wanted to hurt you.
+            hint: Explaining the fight
+      - key: careful-not-hurt-yourself
+        kind: chunk
+        type: chunk_substitution
+        title: 提醒别弄伤自己
+        chunk: be careful not to hurt yourself
+        chunkMeaning: 小心别伤到自己
+        direction: zh_to_en
+        items:
+          - zh: 搬箱子时小心别弄伤自己。
+            answer: Be careful not to hurt yourself when you lift the boxes.
+            hint: Be careful not to hurt yourself
+          - zh: 厨房刀口快，妈妈总叮嘱孩子。
+            answer: Mom always says to be careful not to hurt yourself in the kitchen.
+            hint: in the kitchen
+          - zh: 攀岩前教练强调保护手腕和膝盖。
+            answer: Before climbing, the coach said to be careful not to hurt yourself.
+            hint: Before climbing
+      - key: back-hurts
+        kind: chunk
+        type: chunk_substitution
+        title: 说背疼
+        chunk: back hurts
+        chunkMeaning: 背疼
+        direction: zh_to_en
+        items:
+          - zh: 我背疼。
+            answer: My back hurts.
+            hint: My back hurts
+          - zh: 久坐一天后，他扶腰说活儿干不动。
+            answer: After sitting all day, he said his back hurts.
+            hint: After sitting all day
+          - zh: 搬完家具，夫妻俩都喊腰酸。
+            answer: After moving furniture, they both said their back hurts.
+            hint: After moving furniture
+      - key: nobody-physically-hurt
+        kind: chunk
+        type: chunk_substitution
+        title: 说没人身体受伤
+        chunk: nobody was physically hurt
+        chunkMeaning: 没有人受肉体伤害
+        direction: zh_to_en
+        items:
+          - zh: 事故中没人身体受伤。
+            answer: Nobody was physically hurt in the accident.
+            hint: Nobody was physically hurt
+          - zh: 电梯急停吓人，但厂家称乘客安然。
+            answer: The sudden stop scared riders, but nobody was physically hurt.
+            hint: The sudden stop scared riders
+          - zh: 燃烧弹砸窗，店里只碎玻璃无人伤。
+            answer: A Molotov hit the window, but nobody was physically hurt inside.
+            hint: inside
+      - key: felt-emotionally-hurt
+        kind: chunk
+        type: chunk_substitution
+        title: 说情感受了伤
+        chunk: felt emotionally hurt
+        chunkMeaning: 感到感情上受伤
+        direction: zh_to_en
+        items:
+          - zh: 她感到感情上受了伤害。
+            answer: She felt emotionally hurt.
+            hint: She felt emotionally hurt
+          - zh: 被当众纠正后，新人整晚闷闷不乐。
+            answer: After being corrected in public, he felt emotionally hurt.
+            hint: After being corrected in public
+          - zh: 没人道歉，她只觉得心口堵得慌。
+            answer: With no apology, she felt emotionally hurt for days.
+            hint: for days
+      - key: badly-hurt-in-accident
+        kind: chunk
+        type: chunk_substitution
+        title: 说事故中伤得很重
+        chunk: was badly hurt in the accident
+        chunkMeaning: 在事故中重伤
+        direction: zh_to_en
+        items:
+          - zh: 他在事故中伤得很重。
+            answer: He was badly hurt in the accident.
+            hint: was badly hurt in the accident
+          - zh: 通报只说司机重伤，乘客无碍。
+            answer: The report said the driver was badly hurt in the accident.
+            hint: the driver was
+          - zh: 骑车被撞后，他住院两周。
+            answer: After the bike crash, he was badly hurt in the accident.
+            hint: After the bike crash
+      - key: hurts-to-lose-trust
+        kind: chunk
+        type: chunk_substitution
+        title: 说失去信任很难受
+        chunk: hurts to lose someone you trust
+        chunkMeaning: 失去信任的人很痛苦
+        direction: zh_to_en
+        items:
+          - zh: 失去信任的人让人很难受。
+            answer: It hurts to lose someone you trust.
+            hint: It hurts to lose someone you trust
+          - zh: 闺蜜爽约还撒谎，她写在日记里。
+            answer: Her best friend lied and canceled—she wrote that it hurts to lose someone you trust.
+            hint: she wrote that
+          - zh: 导师剽窃创意后，学生感慨难以释怀。
+            answer: After the advisor stole her idea, she said it hurts to lose someone you trust.
+            hint: After the advisor stole her idea
+      - key: words-hurt-more-than-expected
+        kind: chunk
+        type: chunk_substitution
+        title: 说话比想的更伤人
+        chunk: words hurt more than I expected
+        chunkMeaning: 那些话比预料中更伤人
+        direction: zh_to_en
+        items:
+          - zh: 那些话比我想的还伤人。
+            answer: His words hurt more than I expected.
+            hint: words hurt more than I expected
+          - zh: 她以为能扛住批评，屏幕一暗才发现不行。
+            answer: She thought she could take it, but his words hurt more than she expected.
+            hint: hurt more than she expected
+          - zh: 复盘争执时，他承认气话杀伤力超预期。
+            answer: Looking back, he admitted his words hurt more than I expected.
+            hint: Looking back
+      - key: hurt-listen
+        kind: chunk
+        type: chunk_substitution
+        title: 听懂 hurt 怎么说
+        chunk: hurt
+        chunkMeaning: 伤害；疼
+        direction: en_to_zh
+        items:
+          - en: I didn't mean to hurt your feelings—I was just tired.
+            answer: 我不是有意伤你感情——我只是太累了。
+            hint: I was just tired
+          - en: She was deeply hurt by the rejection, though she didn't show it.
+            answer: 被拒伤她很深，可她没露出来。
+            hint: though she didn't show it
+          - en: It hurts to lose someone you trust, especially when you're far from home.
+            answer: 失去信任的人很难受，尤其是人还在外地的时候。
+            hint: especially when you're far from home
+      - key: hurt-state
+        type: vocab_sentence_building
+        title: 说 hurt 的几种常见说法
+        vocabWord: hurt
+        vocabMeaning: 伤害；疼痛
+        direction: zh_to_en
+        patterns:
+          - chunk: hurt someone's feelings
+            items:
+              - zh: 玩笑别过头，容易伤人感情。
+                answer: Don't let the joke go too far—you might hurt their feelings.
+                hint: might hurt their feelings
+              - zh: 她后悔那句话伤了他。
+                answer: She regretted that her comment hurt his feelings.
+                hint: hurt his feelings
+          - chunk: be hurt by
+            items:
+              - zh: 他被冷淡态度弄得很受伤。
+                answer: He was hurt by how cold they acted.
+                hint: was hurt by how cold
+              - zh: 团队被忽视意见，士气掉得厉害。
+                answer: The team was hurt by being ignored in the meeting.
+                hint: was hurt by being ignored
+          - chunk: it hurts to
+            items:
+              - zh: 想到那段友情，心口还是会疼。
+                answer: It still hurts to think about that friendship.
+                hint: It still hurts to think
+              - zh: 承认错误有时比挨打还难吞。
+                answer: Sometimes it hurts to admit you were wrong.
+                hint: it hurts to admit
+      - key: hurt-feelings-other
+        type: pattern_drill
+        title: 说伤了别人的感情
+        pattern: hurt [someone's] feelings
+        patternMeaning: 伤害某人的感情
+        direction: zh_to_en
+        items:
+          - zh: 他那句「不用你帮忙」刺伤了新人。
+            answer: His line "I don't need your help" hurt her feelings.
+            hint: hurt her feelings
+          - zh: 忘了邀请表弟，她愧疚了一周。
+            answer: She hurt his feelings by forgetting to invite him.
+            hint: by forgetting to invite him
+          - zh: 群发喜帖漏了室友，道歉电话打了三遍。
+            answer: The group invite hurt their feelings because her roommate wasn't on the list.
+            hint: because her roommate wasn't on the list
+      - key: be-hurt-by-other
+        type: pattern_drill
+        title: 说被别的事伤害
+        pattern: be hurt by [something]
+        patternMeaning: 被……所伤
+        direction: zh_to_en
+        items:
+          - zh: 他被流言语气刺到了。
+            answer: He was hurt by the tone of the rumors.
+            hint: was hurt by the tone
+          - zh: 小组把他名字划掉，她难过了很久。
+            answer: She was hurt by being left off the project roster.
+            hint: was hurt by being left off
+          - zh: 客户取消合同让销售整个季度都低落。
+            answer: Sales was hurt by the client canceling the contract.
+            hint: was hurt by the client canceling
+      - key: it-hurts-to-other
+        type: pattern_drill
+        title: 说做某事心里疼
+        pattern: it hurts to [verb]
+        patternMeaning: ……让人难受
+        direction: zh_to_en
+        items:
+          - zh: 看着他远走，每一秒都揪心。
+            answer: It hurts to watch him walk away.
+            hint: It hurts to watch
+          - zh: 打开空了的聊天框，眼眶还是热。
+            answer: It hurts to open a chat that will never reply.
+            hint: a chat that will never reply
+          - zh: 听旧歌时仍会想起分开那天。
+            answer: It hurts to hear that song again.
+            hint: It hurts to hear
+      - key: physically-emotionally-hurt-other
+        type: pattern_drill
+        title: 说身体上或情感上受伤
+        pattern: be physically / emotionally hurt
+        patternMeaning: 身体／情感受伤
+        direction: zh_to_en
+        items:
+          - zh: 摔跤膝上只皮肉伤，心却怕了半个月。
+            answer: She was physically hurt on the knee but emotionally hurt for weeks.
+            hint: physically hurt on the knee；emotionally hurt
+          - zh: 吵闹只吓着孩子，没碰着他。
+            answer: The shouting scared the child but nobody was physically hurt.
+            hint: nobody was physically hurt
+          - zh: 网暴没打人，可她情绪崩溃就医。
+            answer: The online abuse didn't leave her physically hurt, but she felt emotionally hurt.
+            hint: felt emotionally hurt
+      - key: hurt-badly-other
+        type: pattern_drill
+        title: 说伤得很重
+        pattern: hurt badly
+        patternMeaning: 伤势／伤害严重
+        direction: zh_to_en
+        items:
+          - zh: 滑坡里有三名工人重伤。
+            answer: Three workers were hurt badly in the landslide.
+            hint: were hurt badly
+          - zh: 那句「你一无是处」伤他太深。
+            answer: Being told he was useless hurt him badly.
+            hint: hurt him badly
+          - zh: 比赛冲撞后，门将被抬下场。
+            answer: The goalkeeper was hurt badly after the collision.
+            hint: was hurt badly after the collision
+      - key: hurt-yourself-other
+        type: pattern_drill
+        title: 提醒别伤到自己
+        pattern: hurt yourself
+        patternMeaning: 弄伤自己
+        direction: zh_to_en
+        items:
+          - zh: 别用热水袋烫到自己。
+            answer: Don't hurt yourself with the hot water bag.
+            hint: Don't hurt yourself
+          - zh: 他在车库修车，叮嘱儿子别乱碰工具。
+            answer: Fixing the car, he told his son not to hurt himself with the tools.
+            hint: not to hurt himself with the tools
+          - zh: 跳绳过快容易扭脚踝。
+            answer: You might hurt yourself if you jump rope too fast.
+            hint: might hurt yourself if
+      - key: hurt-feelings-build
+        type: sentence_decomposition
+        title: 把无意伤人感情说完整
+        sourceKind: chunk
+        sourceText: didn't mean to hurt your feelings
+        fullSentence: I was blunt in the meeting, but I didn't mean to hurt your feelings—I was just exhausted.
+        fullSentenceZh: 会上我说话直了些，可我不是要伤你感情——我只是累坏了。
+        levels:
+          - level: 1
+            label: 核心句
+            en: I didn't mean to hurt your feelings.
+            zh: 我不是有意伤你感情。
+            highlight: ''
+            hint: 先说并非有意
+          - level: 2
+            label: 加上下文
+            en: I was blunt in the meeting, but I didn't mean to hurt your feelings.
+            zh: 会上我说得直，但并不是要伤你感情。
+            highlight: I was blunt in the meeting
+            hint: 加上会上很直
+          - level: 3
+            label: 完整句
+            en: I was blunt in the meeting, but I didn't mean to hurt your feelings—I was just exhausted.
+            zh: 会上我说话直了些，可我不是要伤你感情——我只是累坏了。
+            highlight: I was just exhausted
+            hint: 补上只是太累
+      - key: deeply-hurt-build
+        type: sentence_decomposition
+        title: 把被话刺痛说完整
+        sourceKind: chunk
+        sourceText: was deeply hurt by his words
+        fullSentence: I tried to laugh it off, but I was deeply hurt by his words and needed time alone.
+        fullSentenceZh: 我想装作没事，可还是被他的话刺得很深，得一个人静静。
+        levels:
+          - level: 1
+            label: 核心句
+            en: I was deeply hurt by his words.
+            zh: 我被他的话深深刺痛。
+            highlight: ''
+            hint: 先被话刺痛
+          - level: 2
+            label: 加反应
+            en: I tried to laugh it off, but I was deeply hurt by his words.
+            zh: 我试着一笑带过，可还是被他的话伤得很深。
+            highlight: I tried to laugh it off
+            hint: 加上想装没事
+          - level: 3
+            label: 完整句
+            en: I tried to laugh it off, but I was deeply hurt by his words and needed time alone.
+            zh: 我想装作没事，可还是被他的话刺得很深，得一个人静静。
+            highlight: needed time alone
+            hint: 补上需要独处

@@ -1,0 +1,41 @@
+learning:
+  exercises:
+    pipeline:
+      - key: feel-like-clause
+        type: pattern_drill
+        title: I feel like + 从句：不对劲、忘了什么、需要安静周末
+        pattern: I feel like [clause].
+        patternMeaning: 我感觉好像……
+        direction: zh_to_en
+        items:
+          - zh: 我感觉哪里不太对。
+            answer: I feel like something's wrong.
+            hint: feel like 后接完整从句
+          - zh: 我感觉我们好像忘了什么。
+            answer: I feel like we're forgetting something.
+            hint: we're forgetting 是我们在忘记
+          - zh: 她感觉有点不对劲。
+            answer: She feels like something's off.
+            hint: off 是不对劲
+          - zh: 不是想出门。我感觉自己需要一个安静的周末。
+            answer: I don't feel like going out. I feel like I need a quiet weekend.
+            hint: 两种 feel like 分开
+          - zh: 一切都好吗？不知道，我感觉有点不对劲。
+            answer: 'A: Is everything okay? B: I don''t know. I feel like something''s off.'
+            hint: I don't know 先说不确定
+      - key: feel-like-clause-listen
+        type: pattern_drill
+        title: 听懂感觉好像
+        pattern: I feel like [clause].
+        patternMeaning: 我感觉好像……
+        direction: en_to_zh
+        items:
+          - en: I feel like something's wrong.
+            answer: 我感觉哪里不太对。
+            hint: something's wrong 是哪里不对
+          - en: I feel like I need a quiet weekend.
+            answer: 我感觉自己需要一个安静点的周末。
+            hint: a quiet weekend 是安静周末
+          - en: 'A: Is everything okay? B: I feel like something''s off.'
+            answer: A：一切都好吗？B：我感觉有点不对劲。
+            hint: something's off 是不对劲

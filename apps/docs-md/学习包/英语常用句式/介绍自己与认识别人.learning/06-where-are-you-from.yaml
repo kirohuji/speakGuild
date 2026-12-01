@@ -1,0 +1,43 @@
+learning:
+  exercises:
+    pipeline:
+      - key: where-from
+        kind: chunk
+        type: chunk_substitution
+        title: 问来自哪里：换人、问家人、和住哪里分开
+        chunk: Where are you from?
+        chunkMeaning: 你来自哪里？
+        direction: zh_to_en
+        items:
+          - zh: 你来自哪里？
+            answer: Where are you from?
+            hint: from 问的是来处，不是现居地
+          - zh: 她来自哪里？
+            answer: Where is she from?
+            hint: 换成她，用 is she
+          - zh: 你的朋友来自哪里？
+            answer: Where is your friend from?
+            hint: 问朋友，from 仍放在句尾
+          - zh: 你来自加拿大吗？那你的家人来自哪里？
+            answer: Are you from Canada? Where is your family from?
+            hint: 先用 Are you from 确认，再问家人
+          - zh: 我知道你住在哪里。你来自哪里？
+            answer: I know where you live. Where are you from?
+            hint: live 是现居地，from 是来处
+      - key: where-from-listen
+        kind: chunk
+        type: chunk_substitution
+        title: 听懂别人问来自哪里
+        chunk: Where are you from?
+        chunkMeaning: 你来自哪里？
+        direction: en_to_zh
+        items:
+          - en: Where are you from?
+            answer: 你来自哪里？
+            hint: from 不是现在住哪里
+          - en: Where is he from?
+            answer: 他来自哪里？
+            hint: he 要用 is
+          - en: 'A: Where are you from? B: I''m from Canada.'
+            answer: A：你来自哪里？B：我来自加拿大。
+            hint: 回答用 I'm from

@@ -1,0 +1,386 @@
+learning:
+  exercises:
+    pipeline:
+      - key: annoyed-with-him
+        kind: chunk
+        type: chunk_substitution
+        title: 说对他有点烦
+        chunk: I'm annoyed with him
+        chunkMeaning: 对他来气
+        direction: zh_to_en
+        items:
+          - zh: 我对他有点烦。
+            answer: I'm annoyed with him.
+            hint: I'm annoyed with him
+          - zh: 他又借车不还，室友在群里发微笑emoji。
+            answer: After he kept the car again, I'm annoyed with him.
+            hint: kept the car
+          - zh: 表姐跟姑姑打电话吐槽外甥迟到成性。
+            answer: On the phone, she said she's annoyed with him about being late.
+            hint: about being late
+      - key: annoyed-by-noise
+        kind: chunk
+        type: chunk_substitution
+        title: 说被噪音烦到
+        chunk: was annoyed by the constant noise
+        chunkMeaning: 没完没了的噪音惹人心烦
+        direction: zh_to_en
+        items:
+          - zh: 我被不停的噪音烦到了。
+            answer: I was annoyed by the constant noise.
+            hint: I was annoyed by the constant noise
+          - zh: 楼上装修第八周，耳塞都救不了。
+            answer: Week eight of drilling—I was annoyed by the constant noise upstairs.
+            hint: upstairs
+          - zh: 护士站在换班簿写备注：夜班机器蜂鸣。
+            answer: On the handover sheet, she was annoyed by the constant noise from monitors.
+            hint: from monitors
+      - key: annoyed-that-didnt-tell
+        kind: chunk
+        type: chunk_substitution
+        title: 说气他早点不说
+        chunk: I'm annoyed that he didn't tell me earlier
+        chunkMeaning: 早知道该说，现在才火大
+        direction: zh_to_en
+        items:
+          - zh: 我很烦他没早点告诉我。
+            answer: I'm annoyed that he didn't tell me earlier.
+            hint: I'm annoyed that he didn't tell me earlier
+          - zh: 婚礼换场地她最后一刻才晓得。
+            answer: She was annoyed that he didn't tell her earlier about the venue change.
+            hint: venue change
+          - zh: 团队在复盘里点名透明不足。
+            answer: In retro, they said they're annoyed that he didn't tell them earlier.
+            hint: In retro
+      - key: sound-annoys-me
+        kind: chunk
+        type: chunk_substitution
+        title: 说那声音让我烦
+        chunk: that sound annoys me
+        chunkMeaning: 那声响听着就上头
+        direction: zh_to_en
+        items:
+          - zh: 那声音让我很烦。
+            answer: That sound annoys me.
+            hint: That sound annoys me
+          - zh: 开放办公区订书机咔咔不绝。
+            answer: In the open office, that sound annoys me—the stapler going nonstop.
+            hint: stapler
+          - zh: 孩子在乐器课抱怨邻座松弦。
+            answer: In class, that sound annoys him when the kid beside him plucks loose strings.
+            hint: plucks loose strings
+      - key: really-annoys-when-people-do
+        kind: chunk
+        type: chunk_substitution
+        title: 说人们那样做真让人烦
+        chunk: it really annoys me when people do that
+        chunkMeaning: 见人这么干就来气
+        direction: zh_to_en
+        items:
+          - zh: 人们那样做真的很烦我。
+            answer: It really annoys me when people do that.
+            hint: It really annoys me when people do that
+          - zh: 电梯里刷短视频外放，她终于开口。
+            answer: Loud reels in the lift—it really annoys her when people do that.
+            hint: Loud reels
+          - zh: 专栏作者写段落标题：别在电影院回微信。
+            answer: Her column says it really annoys her when people do that in cinemas.
+            hint: in cinemas
+      - key: slightly-annoyed
+        kind: chunk
+        type: chunk_substitution
+        title: 说 slightly annoyed
+        chunk: was slightly annoyed
+        chunkMeaning: 有点烦，不至于发火
+        direction: zh_to_en
+        items:
+          - zh: 我有点烦，但还好。
+            answer: I was slightly annoyed.
+            hint: I was slightly annoyed
+          - zh: 朋友迟到十分钟，她笑笑让座。
+            answer: Ten minutes late—I was slightly annoyed, but we laughed it off.
+            hint: laughed it off
+          - zh: 影评写配乐喧宾夺主，轻微扣分。
+            answer: The critic was slightly annoyed by the score overpowering dialogue.
+            hint: overpowering dialogue
+      - key: increasingly-annoyed
+        kind: chunk
+        type: chunk_substitution
+        title: 说越来越烦
+        chunk: became increasingly annoyed
+        chunkMeaning: 火气慢慢上来
+        direction: zh_to_en
+        items:
+          - zh: 我越来越烦。
+            answer: I became increasingly annoyed.
+            hint: I became increasingly annoyed
+          - zh: 客服排队音乐循环同一首歌四十分钟。
+            answer: After forty minutes on hold, she became increasingly annoyed.
+            hint: on hold
+          - zh: 摊主日记写顾客砍价第六轮。
+            answer: By the sixth counter-offer, he became increasingly annoyed.
+            hint: sixth counter-offer
+      - key: annoying-habit-interrupt
+        kind: chunk
+        type: chunk_substitution
+        title: 说打断别人的烦人习惯
+        chunk: has an annoying habit of interrupting people
+        chunkMeaning: 老爱插话，招人嫌
+        direction: zh_to_en
+        items:
+          - zh: 他有打断别人的恼人习惯。
+            answer: He has an annoying habit of interrupting people.
+            hint: He has an annoying habit of interrupting people
+          - zh: 圆桌主持在简报里私下提醒他。
+            answer: In the briefing, they warned he has an annoying habit of interrupting people.
+            hint: In the briefing
+          - zh: 新员工手册反面印着会议室礼仪。
+            answer: The handbook flags that he has an annoying habit of interrupting people.
+            hint: handbook flags
+      - key: find-sound-annoying
+        kind: chunk
+        type: chunk_substitution
+        title: 说觉得那声音很烦
+        chunk: find that sound really annoying
+        chunkMeaning: 主观上觉得那声响刺耳
+        direction: zh_to_en
+        items:
+          - zh: 我觉得那声音真烦。
+            answer: I find that sound really annoying.
+            hint: I find that sound really annoying
+          - zh: 室友啃冰块，她买了降噪耳机。
+            answer: When he crunches ice, I find that sound really annoying.
+            hint: crunches ice
+          - zh: 论坛帖子标题：键盘青轴邻居求助。
+            answer: The post says they find that sound really annoying from blue switches.
+            hint: blue switches
+      - key: get-annoyed
+        kind: chunk
+        type: chunk_substitution
+        title: 说开始烦躁
+        chunk: don't get annoyed
+        chunkMeaning: 别烦躁；别上火
+        direction: zh_to_en
+        items:
+          - zh: 别烦躁。
+            answer: Don't get annoyed.
+            hint: Don't get annoyed
+          - zh: 妈妈送登机口时拍女儿肩膀叮嘱。
+            answer: At the gate, Mom said, "Don't get annoyed if security is slow."
+            hint: if security is slow
+          - zh: 队长赛前对白：判罚难免，心态别崩。
+            answer: The captain told them not to get annoyed at bad calls.
+            hint: at bad calls
+      - key: annoyed-with-myself-forgetting
+        kind: chunk
+        type: chunk_substitution
+        title: 说气自己忘简单事
+        chunk: was annoyed with myself for forgetting something so simple
+        chunkMeaning: 这么简单都能忘，真生自己气
+        direction: zh_to_en
+        items:
+          - zh: 我气自己忘了这么简单的事。
+            answer: I was annoyed with myself for forgetting something so simple.
+            hint: I was annoyed with myself for forgetting something so simple
+          - zh: 护照落在玄关，签证窗口白跑一趟。
+            answer: I left the passport on the hook—I was annoyed with myself for forgetting something so simple.
+            hint: left the passport
+          - zh: 语音备忘里他笑骂自己又把充电器落酒店。
+            answer: In a voice memo, he was annoyed with himself for forgetting something so simple again.
+            hint: charger at the hotel
+      - key: annoy-listen
+        kind: chunk
+        type: chunk_substitution
+        title: 听懂烦躁
+        chunk: annoy
+        chunkMeaning: 使烦恼；惹恼
+        direction: en_to_zh
+        items:
+          - en: I'm annoyed that he didn't tell me earlier, though I know he was trying to protect me from bad news.
+            answer: 我知道他是想瞒坏消息，可没早点告诉我还是很烦。
+            hint: protect me from bad news
+          - en: That sound annoys me more when I'm tired, even if other people can ignore it.
+            answer: 别人能无视，我累的时候那声音格外烦我。
+            hint: when I'm tired
+          - en: He has an annoying habit of interrupting people right when they're making a point.
+            answer: 别人刚说到重点他就插话，这习惯真招人烦。
+            hint: making a point
+      - key: annoy-state
+        type: vocab_sentence_building
+        title: 说让人烦与 be annoyed
+        vocabWord: annoy
+        vocabMeaning: 使烦恼；惹恼
+        direction: zh_to_en
+        patterns:
+          - chunk: annoy someone
+            items:
+              - zh: 弹窗广告让客户关掉页面。
+                answer: Pop-up ads annoy customers into leaving.
+                hint: into leaving
+              - zh: 光环灯晃得同桌眯眼。
+                answer: The halo lamp annoys his deskmate every afternoon.
+                hint: every afternoon
+          - chunk: be annoyed with
+            items:
+              - zh: 她对室友堆碗三天不火也闷。
+                answer: She's annoyed with her roommate over dishes piling up.
+                hint: dishes piling up
+              - zh: 他对延迟回复已不耐烦。
+                answer: He's annoyed with them for slow replies.
+                hint: slow replies
+          - chunk: be annoyed by
+            items:
+              - zh: 读者被剧透标题惹怒。
+                answer: Readers are annoyed by spoiler headlines.
+                hint: spoiler headlines
+              - zh: 乘客被反复换挡颠得心烦。
+                answer: Passengers were annoyed by the bus lurching at lights.
+                hint: bus lurching
+      - key: annoy-someone-other
+        type: pattern_drill
+        title: 别的事惹人烦
+        pattern: annoy [someone]
+        patternMeaning: 惹某人心烦
+        direction: zh_to_en
+        items:
+          - zh: 自动回复让求助者更焦躁。
+            answer: Bot replies annoy people who need a human.
+            hint: need a human
+          - zh: 霓虹招牌闪频让司机分神。
+            answer: Flickering signs annoy drivers at night.
+            hint: at night
+          - zh: 空调直吹让病人哆嗦又烦。
+            answer: The vent pointing at her bed annoys the patient.
+            hint: pointing at her bed
+      - key: be-annoyed-with-other
+        type: pattern_drill
+        title: 对别的人生气烦
+        pattern: be annoyed with [someone]
+        patternMeaning: 对……感到烦
+        direction: zh_to_en
+        items:
+          - zh: 她对导游临时加价很不满。
+            answer: She's annoyed with the guide for the last-minute surcharge.
+            hint: last-minute surcharge
+          - zh: 他对抄袭段落的实习生皱眉。
+            answer: He's annoyed with the intern over lifted paragraphs.
+            hint: lifted paragraphs
+          - zh: 孩子们对彼此抢遥控器来气。
+            answer: The kids are annoyed with each other over the remote.
+            hint: over the remote
+      - key: be-annoyed-by-other
+        type: pattern_drill
+        title: 被别的事烦到
+        pattern: be annoyed by [something]
+        patternMeaning: 被……烦到
+        direction: zh_to_en
+        items:
+          - zh: 研究员被蜂鸣警报整晚折磨。
+            answer: Researchers are annoyed by the beeping alarms all night.
+            hint: beeping alarms
+          - zh: 食客被邻桌自拍灯晃眼。
+            answer: Diners were annoyed by the ring light next table over.
+            hint: ring light
+          - zh: 乘客被车厢烟味呛得心烦。
+            answer: Riders were annoyed by smoke smell in the car.
+            hint: smoke smell
+      - key: be-annoyed-that-other
+        type: pattern_drill
+        title: 因别的事实烦躁
+        pattern: be annoyed that [clause]
+        patternMeaning: 很烦……
+        direction: zh_to_en
+        items:
+          - zh: 她很烦会议又没计时。
+            answer: She's annoyed that meetings still run without a timer.
+            hint: without a timer
+          - zh: 他很烦航班又一次延误没通知。
+            answer: He's annoyed that the flight slipped again without notice.
+            hint: without notice
+          - zh: 他们烦脚本改到开机前夜。
+            answer: They were annoyed that the script changed the night before shoot.
+            hint: night before shoot
+      - key: really-annoy-when-other
+        type: pattern_drill
+        title: 遇到别的情形真烦
+        pattern: It really annoys me when [clause]
+        patternMeaning: ……的时候真烦我
+        direction: zh_to_en
+        items:
+          - zh: 有人在我吃饭时视频连麦真烦我。
+            answer: It really annoys me when people take calls on speaker during lunch.
+            hint: on speaker during lunch
+          - zh: 电梯里喷浓香真烦我。
+            answer: It really annoys me when someone sprays perfume in the lift.
+            hint: sprays perfume
+          - zh: 共享文档被乱改格式真烦我。
+            answer: It really annoys me when people wreck formatting in shared docs.
+            hint: wreck formatting
+      - key: annoying-habit-other
+        type: pattern_drill
+        title: 别的恼人习惯
+        pattern: an annoying habit of [doing]
+        patternMeaning: ……的恼人习惯
+        direction: zh_to_en
+        items:
+          - zh: 他有抢话总结的恼人习惯。
+            answer: He has an annoying habit of summarizing before you finish.
+            hint: before you finish
+          - zh: 猫有凌晨跑酷的恼人习惯。
+            answer: The cat has an annoying habit of zooming at 3 a.m.
+            hint: at 3 a.m.
+          - zh: 同事有在群里连发二十条语音的习惯。
+            answer: My coworker has an annoying habit of dumping voice notes in chat.
+            hint: voice notes in chat
+      - key: annoyed-with-him-build
+        type: sentence_decomposition
+        title: 把对他烦躁说完整
+        sourceKind: chunk
+        sourceText: I'm annoyed with him
+        fullSentence: I'm annoyed with him because he promised to send the contract yesterday and still hasn't, even after I reminded him twice.
+        fullSentenceZh: 他昨天说好发合同，我提醒两次仍没动静，我对他很烦。
+        levels:
+          - level: 1
+            label: 核心句
+            en: I'm annoyed with him.
+            zh: 我对他有点烦。
+            highlight: ''
+            hint: 先说对他烦躁
+          - level: 2
+            label: 加承诺
+            en: I'm annoyed with him because he didn't send the contract.
+            zh: 他没发合同，我对他很烦。
+            highlight: didn't send the contract
+            hint: 加上没发合同
+          - level: 3
+            label: 完整句
+            en: I'm annoyed with him because he promised to send the contract yesterday and still hasn't, even after I reminded him twice.
+            zh: 他昨天说好发合同，我提醒两次仍没动静，我对他很烦。
+            highlight: reminded him twice
+            hint: 补上提醒两次
+      - key: sound-annoys-build
+        type: sentence_decomposition
+        title: 把那声音真烦说完整
+        sourceKind: chunk
+        sourceText: that sound annoys me
+        fullSentence: That sound annoys me when I'm trying to read, especially the metal scrape every time someone adjusts the office chair behind me.
+        fullSentenceZh: 我想看书时那声音特别烦——尤其身后有人每次调办公椅都刮出金属声。
+        levels:
+          - level: 1
+            label: 核心句
+            en: That sound annoys me.
+            zh: 那声音让我很烦。
+            highlight: ''
+            hint: 先说那声音烦
+          - level: 2
+            label: 加场景
+            en: That sound annoys me when I'm trying to read.
+            zh: 我看书时那声音很烦。
+            highlight: when I'm trying to read
+            hint: 加上看书时
+          - level: 3
+            label: 完整句
+            en: That sound annoys me when I'm trying to read, especially the metal scrape every time someone adjusts the office chair behind me.
+            zh: 我想看书时那声音特别烦——尤其身后有人每次调办公椅都刮出金属声。
+            highlight: metal scrape
+            hint: 补上金属刮擦声

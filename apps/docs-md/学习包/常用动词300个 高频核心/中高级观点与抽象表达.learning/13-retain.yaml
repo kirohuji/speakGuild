@@ -1,0 +1,386 @@
+learning:
+  exercises:
+    pipeline:
+      - key: hard-to-retain-unused-info
+        kind: chunk
+        type: chunk_substitution
+        title: 说用不着的难记住
+        chunk: it's difficult to retain information you never use
+        chunkMeaning: 不用的信息很难留住
+        direction: zh_to_en
+        items:
+          - zh: 你从不使用的信息很难记住。
+            answer: It's difficult to retain information you never use.
+            hint: retain information you never use
+          - zh: 背了又忘的术语，大多工作中没碰过。
+            answer: Terms you forget are information you never use—hard to retain.
+            hint: Terms you forget
+          - zh: 教练提醒：只看不说的生词留不久。
+            answer: The coach says it's difficult to retain information you never use in speech.
+            hint: in speech
+      - key: review-helps-retain-knowledge
+        kind: chunk
+        type: chunk_substitution
+        title: 说复习帮巩固知识
+        chunk: regular review helps retain knowledge
+        chunkMeaning: 定期复习有助记住知识
+        direction: zh_to_en
+        items:
+          - zh: 定期复习有助于保留知识。
+            answer: Regular review helps retain knowledge.
+            hint: helps retain knowledge
+          - zh: 间隔重复软件就是靠这点设计。
+            answer: Spaced-repetition apps rely on review to retain knowledge.
+            hint: Spaced-repetition apps
+          - zh: 期末前每天翻笔记总比临时突击强。
+            answer: Daily notes before finals—regular review helps retain knowledge.
+            hint: before finals
+      - key: retained-control-of-project
+        kind: chunk
+        type: chunk_substitution
+        title: 说公司仍掌控项目
+        chunk: the company retained control of the project
+        chunkMeaning: 公司保留项目控制权
+        direction: zh_to_en
+        items:
+          - zh: 公司保留了对项目的控制权。
+            answer: The company retained control of the project.
+            hint: retained control of the project
+          - zh: 合作方注资但技术路线仍我方拍板。
+            answer: With the investor in, the company retained control of the project.
+            hint: With the investor in
+          - zh: 协议写明核心 IP 不对外授权。
+            answer: The deal says the company retained control of the project and core IP.
+            hint: core IP
+      - key: retain-customers
+        kind: chunk
+        type: chunk_substitution
+        title: 说好服务能留住客户
+        chunk: good service helps retain customers
+        chunkMeaning: 好服务有助留住客户
+        direction: zh_to_en
+        items:
+          - zh: 优质服务有助于留住客户。
+            answer: Good service helps retain customers.
+            hint: helps retain customers
+          - zh: 售后响应快，复购率明显上去。
+            answer: Fast after-sales support helps retain customers.
+            hint: Fast after-sales support
+          - zh: 小店记住熟客口味，比打折更黏人。
+            answer: Remembering regulars' tastes helps retain customers for the cafe.
+            hint: for the cafe
+      - key: image-retains-quality
+        kind: chunk
+        type: chunk_substitution
+        title: 说图像仍保持画质
+        chunk: the image retains most of its original quality
+        chunkMeaning: 图像仍保有大部分原画质
+        direction: zh_to_en
+        items:
+          - zh: 这张图片仍保持了大部分原始质量。
+            answer: The image retains most of its original quality.
+            hint: retains most of its original quality
+          - zh: 压缩后放大看，细节还在八成。
+            answer: After compression, the image retains most of its original quality.
+            hint: After compression
+          - zh: 编辑链越长损耗越小，得益于无损中间格式。
+            answer: Thanks to lossless steps, the image retains most of its original quality.
+            hint: Thanks to lossless steps
+      - key: retain-information-better-active
+        kind: chunk
+        type: chunk_substitution
+        title: 说主动用记得更牢
+        chunk: people retain information better when they use it actively
+        chunkMeaning: 主动运用信息记得更好
+        direction: zh_to_en
+        items:
+          - zh: 人们主动运用信息时记得更牢。
+            answer: People retain information better when they use it actively.
+            hint: retain information better when they use it actively
+          - zh: 让学生互教比光听老师讲有效。
+            answer: Teaching peers—people retain information better when they use it actively.
+            hint: Teaching peers
+          - zh: 输出训练比被动刷词表更耐忘。
+            answer: Output practice shows people retain information better when they use it actively.
+            hint: Output practice
+      - key: shorter-version-retains-meaning
+        kind: chunk
+        type: chunk_substitution
+        title: 说简版仍保留原意
+        chunk: the shorter version retains the original meaning
+        chunkMeaning: 缩短版仍保留原意
+        direction: zh_to_en
+        items:
+          - zh: 缩短版本保留了原意。
+            answer: The shorter version retains the original meaning.
+            hint: retains the original meaning
+          - zh: 主编删了两段例子，论点没动。
+            answer: The editor cut examples, but the shorter version retains the original meaning.
+            hint: The editor cut
+          - zh: 幻灯只有三行字，逻辑与全文一致。
+            answer: On three bullets, the shorter version retains the original meaning.
+            hint: On three bullets
+      - key: retain-flexibility
+        kind: chunk
+        type: chunk_substitution
+        title: 说系统仍留有弹性
+        chunk: the system retains enough flexibility
+        chunkMeaning: 系统仍保有足够弹性
+        direction: zh_to_en
+        items:
+          - zh: 该系统保留了足够的灵活性。
+            answer: The system retains enough flexibility.
+            hint: retains enough flexibility
+          - zh: 标准化流程下，团队还能自选工具链。
+            answer: Under standards, the system retains enough flexibility for tool choice.
+            hint: for tool choice
+          - zh: 合同模板固定条款，但留空可议部分。
+            answer: The template retains enough flexibility in negotiable clauses.
+            hint: negotiable clauses
+      - key: retain-staff-flexible-hours
+        kind: chunk
+        type: chunk_substitution
+        title: 说弹性工时助留人
+        chunk: flexible hours helped the company retain staff
+        chunkMeaning: 弹性工时帮公司留住员工
+        direction: zh_to_en
+        items:
+          - zh: 弹性工作时间帮助公司留住了员工。
+            answer: Flexible hours helped the company retain staff.
+            hint: helped the company retain staff
+          - zh: 育儿员工说能调早晚班就不跳槽。
+            answer: Parents said flexible hours helped the company retain staff like them.
+            hint: like them
+          - zh: 离职率下降被HR归因于新排班制度。
+            answer: HR credited flexible hours—they helped the company retain staff.
+            hint: HR credited
+      - key: retain-right-to-appeal
+        kind: chunk
+        type: chunk_substitution
+        title: 说居民保留上诉权
+        chunk: residents retain the right to appeal the decision
+        chunkMeaning: 居民保留上诉该决定的权利
+        direction: zh_to_en
+        items:
+          - zh: 居民保留对该决定上诉的权利。
+            answer: Residents retain the right to appeal the decision.
+            hint: retain the right to appeal
+          - zh: 听证会上法务确认复议窗口仍开着。
+            answer: At the hearing, counsel said residents retain the right to appeal the decision.
+            hint: At the hearing
+          - zh: 公告脚注提醒三十日内可申诉。
+            answer: A footnote warns residents retain the right to appeal the decision within thirty days.
+            hint: within thirty days
+      - key: retain-listen
+        kind: chunk
+        type: chunk_substitution
+        title: 听懂 retain 表留住已有
+        chunk: retain
+        chunkMeaning: 保留；留住
+        direction: en_to_zh
+        items:
+          - en: Repeated use helps you retain vocabulary far better than passive review.
+            answer: 反复使用比被动复习更能帮你留住词汇。
+            hint: passive review
+          - en: The revised version retains the core structure of the original.
+            answer: 修订版保留了原文的核心结构。
+            hint: core structure
+          - en: What matters is not only how much you acquire, but how well you retain it.
+            answer: 重要的不只看学了多少，还看能留住多少。
+            hint: how well you retain
+      - key: retain-state
+        type: vocab_sentence_building
+        title: 说留住员工、保留含义与记得更牢
+        vocabWord: retain
+        vocabMeaning: 保留；留住
+        direction: zh_to_en
+        patterns:
+          - chunk: retain staff
+            items:
+              - zh: 有竞争力的带薪假帮工厂留 skilled 工人。
+                answer: Competitive paid leave helps retain staff in the plant.
+                hint: in the plant
+              - zh: 导师制度让新人愿意多待两年。
+                answer: Mentorship helps retain staff beyond year one.
+                hint: beyond year one
+          - chunk: retain meaning
+            items:
+              - zh: 删举例时摘要仍要保留含义。
+                answer: When cutting examples, summaries must retain meaning.
+                hint: summaries must
+              - zh: 口语转书面别把语气含义弄丢。
+                answer: Turning speech into writing, retain meaning of the tone.
+                hint: of the tone
+          - chunk: retain information better
+            items:
+              - zh: 交替复述段落比默读更能记住。
+                answer: Alternating aloud helps retain information better.
+                hint: Alternating aloud
+              - zh: 把词放进自己的故事里，印象更深。
+                answer: Personal stories help you retain information better.
+                hint: Personal stories
+      - key: helps-retain-other
+        type: pattern_drill
+        title: 说别的方法帮留住某物
+        pattern: '[Something] helps [someone] retain [something].'
+        patternMeaning: ……帮助……留住……
+        direction: zh_to_en
+        items:
+          - zh: 双语字幕帮观众留住台词细节。
+            answer: Bilingual subtitles help viewers retain details of the dialogue.
+            hint: details of the dialogue
+          - zh: 现场草图帮建筑师留住灵感脉络。
+            answer: On-site sketches help architects retain the idea flow.
+            hint: the idea flow
+          - zh: 记账 App 帮用户留住月度消费习惯。
+            answer: The budgeting app helps users retain awareness of monthly habits.
+            hint: awareness of monthly habits
+      - key: retain-vs-acquire-contrast
+        type: pattern_drill
+        title: 说学会后还要能留住
+        pattern: acquire and retain
+        patternMeaning: 获得并保留
+        direction: zh_to_en
+        items:
+          - zh: 课堂上能听懂不算完，得一周后还能用出来。
+            answer: Hearing it in class is acquiring; using it a week later is what you retain.
+            hint: using it a week later
+          - zh: 词背得快不代表长久不忘。
+            answer: You can acquire words quickly but still fail to retain them.
+            hint: fail to retain
+          - zh: 测评应同时看学了多少、留了多少。
+            answer: Tests should measure what you acquire and what you retain.
+            hint: what you retain
+      - key: retain-right-other
+        type: pattern_drill
+        title: 说保留做别事的权利
+        pattern: retain the right to do
+        patternMeaning: 保留做某事的权利
+        direction: zh_to_en
+        items:
+          - zh: 租户仍保留提前退租的合同权利。
+            answer: Tenants retain the right to break the lease early.
+            hint: break the lease early
+          - zh: 作者保留将来改编成剧集的权利。
+            answer: The author retains the right to adapt the work later.
+            hint: adapt the work later
+          - zh: 成员国保留退出共同关税的选择。
+            answer: Members retain the right to leave the common tariff.
+            hint: leave the common tariff
+      - key: retain-meaning-other
+        type: pattern_drill
+        title: 说别的文本保留意义
+        pattern: retain meaning
+        patternMeaning: 保留意义
+        direction: zh_to_en
+        items:
+          - zh: 翻译车是推动保真，不是炫辞藻。
+            answer: Translation rides should retain meaning, not show off words.
+            hint: not show off words
+          - zh: 合并两段后主旨不能糊在一起。
+            answer: Merging paragraphs must retain meaning of each point.
+            hint: of each point
+          - zh: 儿童读简写版，寓言教训不能丢。
+            answer: A children's abridgment should retain meaning of the moral.
+            hint: of the moral
+      - key: retain-customers-other
+        type: pattern_drill
+        title: 说在别行业留住客户
+        pattern: retain customers
+        patternMeaning: 留住客户
+        direction: zh_to_en
+        items:
+          - zh: 健身房靠社群活动降低退会率。
+            answer: The gym retains customers with community events.
+            hint: community events
+          - zh: SaaS 公司用专人成功经理稳住续费。
+            answer: The SaaS firm retains customers via dedicated success managers.
+            hint: success managers
+          - zh: 银行靠透明费率挽留年轻储户。
+            answer: The bank retains customers through transparent fees.
+            hint: transparent fees
+      - key: repeated-use-retain-vocabulary
+        kind: chunk
+        type: chunk_substitution
+        title: 说反复使用更牢记住词
+        chunk: repeated use helps you retain vocabulary far better
+        chunkMeaning: 反复使用有助牢记住词汇
+        direction: zh_to_en
+        items:
+          - zh: 反复使用能帮你把词汇记得牢得多。
+            answer: Repeated use helps you retain vocabulary far better.
+            hint: retain vocabulary far better
+          - zh: 口语圈友发现每周用起来就不易忘。
+            answer: In the speaking club, repeated use helps you retain vocabulary far better.
+            hint: In the speaking club
+          - zh: 课本说光背列表不如写进自己的邮件。
+            answer: The text says repeated use helps you retain vocabulary far better than lists alone.
+            hint: than lists alone
+      - key: retain-core-structure
+        type: pattern_drill
+        title: 说修订版保留核心结构
+        pattern: retain the core structure
+        patternMeaning: 保留核心结构
+        direction: zh_to_en
+        items:
+          - zh: 论文压缩后仍保留核心结构。
+            answer: The shortened paper retains the core structure of the argument.
+            hint: of the argument
+          - zh: 重构前端时后端分层不动。
+            answer: The refactor retains the core structure of the backend layers.
+            hint: backend layers
+          - zh: 合订本删掉支线却保住主线节拍。
+            answer: The omnibus edition retains the core structure of the main plot.
+            hint: main plot
+      - key: retain-knowledge-build
+        type: sentence_decomposition
+        title: 把复习助记忆说完整
+        sourceKind: chunk
+        sourceText: regular review helps retain knowledge
+        fullSentence: Before exams, regular review helps retain knowledge better than cramming the night before.
+        fullSentenceZh: 考前坚持复习比临时抱佛脚更能帮你留住知识。
+        levels:
+          - level: 1
+            label: 核心句
+            en: Regular review helps retain knowledge.
+            zh: 定期复习有助于保留知识。
+            highlight: ''
+            hint: 先说复习助记忆
+          - level: 2
+            label: 加时间
+            en: Before exams, regular review helps retain knowledge.
+            zh: 考试前，定期复习有助于保留知识。
+            highlight: Before exams
+            hint: 加上考试前
+          - level: 3
+            label: 完整句
+            en: Before exams, regular review helps retain knowledge better than cramming the night before.
+            zh: 考前坚持复习比临时抱佛脚更能帮你留住知识。
+            highlight: better than cramming the night before
+            hint: 补上比临时抱佛脚
+      - key: retain-right-build
+        type: sentence_decomposition
+        title: 把保留上诉权说完整
+        sourceKind: chunk
+        sourceText: residents retain the right to appeal the decision
+        fullSentence: Under the charter, residents retain the right to appeal the decision even after construction starts.
+        fullSentenceZh: 章程规定，即便开工后居民仍保留上诉该决定的权利。
+        levels:
+          - level: 1
+            label: 核心句
+            en: Residents retain the right to appeal the decision.
+            zh: 居民保留上诉该决定的权利。
+            highlight: ''
+            hint: 先说保留上诉权
+          - level: 2
+            label: 加依据
+            en: Under the charter, residents retain the right to appeal the decision.
+            zh: 根据章程，居民保留上诉该决定的权利。
+            highlight: Under the charter
+            hint: 加上根据章程
+          - level: 3
+            label: 完整句
+            en: Under the charter, residents retain the right to appeal the decision even after construction starts.
+            zh: 章程规定，即便开工后居民仍保留上诉该决定的权利。
+            highlight: even after construction starts
+            hint: 补上即便开工后

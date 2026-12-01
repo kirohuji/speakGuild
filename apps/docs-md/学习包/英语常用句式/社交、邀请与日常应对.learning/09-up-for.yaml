@@ -1,0 +1,41 @@
+learning:
+  exercises:
+    pipeline:
+      - key: up-for
+        type: pattern_drill
+        title: I'm up for：咖啡、试点新东西、出去、徒步
+        pattern: I'm up for [noun / V-ing phrase].
+        patternMeaning: 我愿意……
+        direction: zh_to_en
+        items:
+          - zh: 我可以去喝咖啡。
+            answer: I'm up for coffee.
+            hint: up for 是愿意做
+          - zh: 我愿意试点新东西。
+            answer: I'm up for trying something new.
+            hint: trying something new 用 V-ing
+          - zh: 她愿意出去。
+            answer: She's up for going out.
+            hint: 换成 she
+          - zh: 我不想逛街。不过我愿意去散步。
+            answer: I'm not up for shopping. But I'm up for going for a walk.
+            hint: not up for 是不愿意
+          - zh: 想去徒步吗？可以啊，我愿意。
+            answer: 'A: Want to go hiking? B: Sure, I''m up for it.'
+            hint: it 指刚说的活动
+      - key: up-for-listen
+        type: pattern_drill
+        title: 听懂 I'm up for
+        pattern: I'm up for [noun / V-ing phrase].
+        patternMeaning: 我愿意……
+        direction: en_to_zh
+        items:
+          - en: I'm up for anything.
+            answer: 我什么都可以。
+            hint: anything 是什么都行
+          - en: He's up for getting a drink.
+            answer: 他愿意去喝一杯。
+            hint: getting a drink 是喝一杯
+          - en: 'A: Want to go hiking? B: Sure, I''m up for it.'
+            answer: A：想去徒步吗？B：可以啊，我愿意。
+            hint: go hiking 是去徒步

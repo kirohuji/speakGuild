@@ -1,0 +1,67 @@
+learning:
+  exercises:
+    pipeline:
+      - key: still-on-for
+        type: pattern_drill
+        title: Are we still on for：今晚、周六、晚饭、周日
+        pattern: Are we still on for [time]?
+        patternMeaning: 我们……的安排还照常吗？
+        direction: zh_to_en
+        items:
+          - zh: 我们今晚的安排还照常吗？
+            answer: Are we still on for tonight?
+            hint: still on 是安排还继续
+          - zh: 我们周六还是照常吗？
+            answer: Are we still on for Saturday?
+            hint: Saturday 是周六
+          - zh: 我们今晚还是照常吃饭吗？
+            answer: Are we still on for dinner tonight?
+            hint: dinner tonight 是今晚吃饭
+          - zh: 周五取消了。周日还照常吗？
+            answer: Friday is off. Are we still on for Sunday?
+            hint: is off 是取消了
+          - zh: 我们今晚还是照常吃饭吗？对，当然。
+            answer: 'A: Are we still on for dinner tonight? B: Yeah, absolutely.'
+            hint: absolutely 是当然
+      - key: still-on-for-listen
+        type: pattern_drill
+        title: 听懂安排还照常吗
+        pattern: Are we still on for [time]?
+        patternMeaning: 我们……的安排还照常吗？
+        direction: en_to_zh
+        items:
+          - en: Are we still on for Sunday?
+            answer: 我们周日的安排还照常吗？
+            hint: Sunday 是周日
+          - en: We're still on for coffee.
+            answer: 我们喝咖啡的安排还照常。
+            hint: 陈述句也可以用 still on
+          - en: 'A: Are we still on for Sunday? B: Yeah, definitely.'
+            answer: A：我们周日的安排还照常吗？B：对，当然。
+            hint: definitely 是当然
+      - key: still-on-for-expand
+        type: sentence_decomposition
+        title: 从确认周日照常扩到改主意，再改成喝咖啡
+        sourceKind: pattern
+        sourceText: Are we still on for [time]?
+        fullSentence: Are we still on for Sunday? Actually, I changed my mind about lunch. I'd rather just get coffee.
+        fullSentenceZh: 我们周日的安排还照常吗？其实我对吃午饭改变主意了，我更想喝杯咖啡。
+        levels:
+          - level: 1
+            label: 先确认还照常
+            en: Are we still on for Sunday?
+            zh: 我们周日的安排还照常吗？
+            hint: 用 Are we still on for Sunday
+            highlight: ''
+          - level: 2
+            label: 再说改主意
+            en: Are we still on for Sunday? Actually, I changed my mind about lunch.
+            zh: 我们周日的安排还照常吗？其实我对吃午饭改变主意了。
+            hint: Actually 引出改变
+            highlight: Actually, I changed my mind about lunch
+          - level: 3
+            label: 说出新决定
+            en: Are we still on for Sunday? Actually, I changed my mind about lunch. I'd rather just get coffee.
+            zh: 我们周日的安排还照常吗？其实我对吃午饭改变主意了，我更想喝杯咖啡。
+            hint: I'd rather 是更想
+            highlight: I'd rather just get coffee

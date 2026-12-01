@@ -1,0 +1,41 @@
+learning:
+  exercises:
+    pipeline:
+      - key: id-like-to-go
+        type: pattern_drill
+        title: I'd like ... to go：咖啡、沙拉、不要堂食
+        pattern: I'd like [something] to go.
+        patternMeaning: 我想要外带的……
+        direction: zh_to_en
+        items:
+          - zh: 我要一杯外带咖啡。
+            answer: I'd like a coffee to go.
+            hint: to go 放在饮品后面
+          - zh: 她要一份外带沙拉。
+            answer: She'd like a salad to go.
+            hint: 换成 she
+          - zh: 我要两个三明治外带，不要堂食。
+            answer: I'd like two sandwiches to go, not for here.
+            hint: not for here 排除堂食
+          - zh: 我们要甜点外带。
+            answer: We'd like the desserts to go.
+            hint: 换成 we
+          - zh: 我要一杯外带拿铁。
+            answer: I'd like a latte to go, please.
+            hint: please 仍放句尾
+      - key: id-like-to-go-listen
+        type: pattern_drill
+        title: 听懂 I'd like ... to go
+        pattern: I'd like [something] to go.
+        patternMeaning: 我想要外带的……
+        direction: en_to_zh
+        items:
+          - en: I'd like this to go.
+            answer: 这个我要外带。
+            hint: this 指已经点的东西
+          - en: He'd like the soup for here, not to go.
+            answer: 汤他要堂食，不要外带。
+            hint: for here, not to go 是反过来
+          - en: 'A: For here or to go? B: I''d like a coffee to go.'
+            answer: A：堂食还是外带？B：我要一杯外带咖啡。
+            hint: 用完整句子回答

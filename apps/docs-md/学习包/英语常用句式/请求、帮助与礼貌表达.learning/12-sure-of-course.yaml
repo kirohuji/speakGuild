@@ -1,0 +1,43 @@
+learning:
+  exercises:
+    pipeline:
+      - key: sure-of-course
+        kind: chunk
+        type: chunk_substitution
+        title: Sure / Of course / No problem：可以、当然、没问题
+        chunk: Sure.
+        chunkMeaning: 可以。
+        direction: zh_to_en
+        items:
+          - zh: 可以。
+            answer: Sure.
+            hint: 轻松接受请求
+          - zh: 可以，没问题。
+            answer: Sure, no problem.
+            hint: Sure 和 no problem 常一起说
+          - zh: 当然，等我一下。
+            answer: Of course. Give me a second.
+            hint: Of course 是当然
+          - zh: 别只说 No。说 Of course。
+            answer: Don't just say yes coldly. Say of course.
+            hint: Of course 更自然
+          - zh: 你能帮我一下吗？可以。
+            answer: 'A: Could you help me? B: Sure.'
+            hint: Sure 回答请求
+      - key: sure-of-course-listen
+        kind: chunk
+        type: chunk_substitution
+        title: 听懂接受请求
+        chunk: Sure.
+        chunkMeaning: 可以。
+        direction: en_to_zh
+        items:
+          - en: Sure, no problem.
+            answer: 可以，没问题。
+            hint: no problem 是没问题
+          - en: Of course. Give me a second.
+            answer: 当然，等我一下。
+            hint: Give me a second 是等我一下
+          - en: 'A: Could you help me? B: Sure.'
+            answer: A：你能帮我一下吗？B：可以。
+            hint: Sure 是可以

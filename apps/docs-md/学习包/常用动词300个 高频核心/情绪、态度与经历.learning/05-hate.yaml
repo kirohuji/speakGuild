@@ -1,0 +1,386 @@
+learning:
+  exercises:
+    pipeline:
+      - key: hate-loud-noises
+        kind: chunk
+        type: chunk_substitution
+        title: 说讨厌巨响
+        chunk: hate loud noises
+        chunkMeaning: 受不了吵闹声
+        direction: zh_to_en
+        items:
+          - zh: 我讨厌巨响。
+            answer: I hate loud noises.
+            hint: I hate loud noises
+          - zh: 施工电钻一响他就关窗走人。
+            answer: When the drill starts, he leaves because he hates loud noises.
+            hint: When the drill starts
+          - zh: 托儿所园里特意避开爆竹活动。
+            answer: The daycare skips firecracker events because kids hate loud noises.
+            hint: firecracker events
+      - key: hate-waiting
+        kind: chunk
+        type: chunk_substitution
+        title: 说讨厌等待
+        chunk: hate waiting
+        chunkMeaning: 极度厌烦干等
+        direction: zh_to_en
+        items:
+          - zh: 我讨厌等待。
+            answer: I hate waiting.
+            hint: I hate waiting
+          - zh: 医院候诊两小时，她在朋友圈里吐槽。
+            answer: After two hours in the clinic, she posted that she hates waiting.
+            hint: two hours in the clinic
+          - zh: 外卖晚到十分钟他都会取消订单。
+            answer: If delivery is ten minutes late, he cancels because he hates waiting.
+            hint: ten minutes late
+      - key: would-hate-lose-work
+        kind: chunk
+        type: chunk_substitution
+        title: 说很怕丢光辛苦成果
+        chunk: "I'd hate to lose all this work"
+        chunkMeaning: 不愿前功尽弃
+        direction: zh_to_en
+        items:
+          - zh: 我很怕这些辛苦全白费。
+            answer: I'd hate to lose all this work.
+            hint: I'd hate to lose all this work
+          - zh: 电脑蓝屏前她正在保存，嘴里念叨这话。
+            answer: Before the crash, she was saving and muttered she'd hate to lose all this work.
+            hint: Before the crash
+          - zh: 团队备份没做好，负责人提醒别撞坏硬盘。
+            answer: Backups weren't ready, so the lead said he'd hate to lose all this work.
+            hint: Backups weren't ready
+      - key: hated-him-lying
+        kind: chunk
+        type: chunk_substitution
+        title: 说因撒谎而恨他
+        chunk: hated him for lying to her
+        chunkMeaning: 因其欺骗而怨恨
+        direction: zh_to_en
+        items:
+          - zh: 她因他对她撒谎而恨他。
+            answer: She hated him for lying to her.
+            hint: She hated him for lying to her
+          - zh: 真相公开后朋友都说能理解她的怒火。
+            answer: After the truth came out, friends said they understood why she hated him for lying to her.
+            hint: After the truth came out
+          - zh: 回忆录里她写那年情感受伤之重。
+            answer: In the memoir she wrote how she hated him for lying to her.
+            hint: In the memoir
+      - key: absolutely-hate-late
+        kind: chunk
+        type: chunk_substitution
+        title: 说极其讨厌迟到
+        chunk: absolutely hate being late
+        chunkMeaning: 万分厌恶误点
+        direction: zh_to_en
+        items:
+          - zh: 我极其讨厌迟到。
+            answer: I absolutely hate being late.
+            hint: I absolutely hate being late
+          - zh: 闹钟设三组他仍提前四十分钟出门。
+            answer: He sets three alarms and still leaves early because he absolutely hates being late.
+            hint: leaves early
+          - zh: 主持人在守则里强调准时是尊重观众。
+            answer: In the rules, the host said she absolutely hates being late.
+            hint: In the rules
+      - key: hate-idea-wasting-time
+        kind: chunk
+        type: chunk_substitution
+        title: 说讨厌浪费时间
+        chunk: hate the idea of wasting time
+        chunkMeaning: 反感虚度光阴
+        direction: zh_to_en
+        items:
+          - zh: 我讨厌浪费时间的想法。
+            answer: I hate the idea of wasting time.
+            hint: I hate the idea of wasting time
+          - zh: 无议程的会议一提议就被她否决。
+            answer: Meetings with no agenda get shot down because she hates the idea of wasting time.
+            hint: Meetings with no agenda
+          - zh: 他把刷短视频叫「精神快餐」，尽量避免。
+            answer: He calls mindless scrolling junk food for the mind and hates the idea of wasting time on it.
+            hint: mindless scrolling
+      - key: hate-plans-change
+        kind: chunk
+        type: chunk_substitution
+        title: 说讨厌计划临阵变卦
+        chunk: hate it when plans change at the last minute
+        chunkMeaning: 最烦临时改计划
+        direction: zh_to_en
+        items:
+          - zh: 我讨厌计划临时变卦。
+            answer: I hate it when plans change at the last minute.
+            hint: I hate it when plans change at the last minute
+          - zh: 机票改签费让他发誓再也不买可退改最少的票。
+            answer: The change fee made him swear he hates it when plans change at the last minute.
+            hint: The change fee
+          - zh: 婚礼前夜场地换厅，新娘当场崩溃不是没原因。
+            answer: When the venue switched halls the night before, the bride showed why she hates it when plans change at the last minute.
+            hint: the night before
+      - key: hate-to-see-upset
+        kind: chunk
+        type: chunk_substitution
+        title: 说不忍看你这么难过
+        chunk: hate to see you so upset
+        chunkMeaning: 不愿见你伤心
+        direction: zh_to_en
+        items:
+          - zh: 我不忍看你这么难过。
+            answer: I hate to see you so upset.
+            hint: I hate to see you so upset
+          - zh: 朋友红着眼，她搂肩轻声安慰。
+            answer: When her friend cried, she hugged her and said she hates to see her so upset.
+            hint: When her friend cried
+          - zh: 父母看到孩子因成绩哭泣都会这么说。
+            answer: Parents often say they hate to see kids so upset over grades.
+            hint: over grades
+      - key: hate-wasting-time-feeling
+        kind: chunk
+        type: chunk_substitution
+        title: 说讨厌浪费时间的感觉
+        chunk: hate feeling like I'm wasting time
+        chunkMeaning: 厌恶虚度感
+        direction: zh_to_en
+        items:
+          - zh: 我讨厌觉得自己在浪费时间。
+            answer: I hate feeling like I'm wasting time on something.
+            hint: feeling like I'm wasting time
+          - zh: 无效会议两小时出来，他饭局上吐槽。
+            answer: After a pointless two-hour meeting, he said he hates feeling like he's wasting time.
+            hint: pointless two-hour meeting
+          - zh: 她学语言最怕练了却用不上。
+            answer: When learning a language, she hates feeling like she's wasting time on drills she can't use.
+            hint: drills she can't use
+      - key: would-hate-same-mistake
+        kind: chunk
+        type: chunk_substitution
+        title: 说很怕再犯同样错
+        chunk: "I'd hate to make the same mistake again"
+        chunkMeaning: 不愿重蹈覆辙
+        direction: zh_to_en
+        items:
+          - zh: 我很怕再犯同样的错。
+            answer: I'd hate to make the same mistake again.
+            hint: I'd hate to make the same mistake again
+          - zh: 上次误删数据库后他每次点确认都手抖。
+            answer: After deleting the database last time, he says he'd hate to make the same mistake again.
+            hint: After deleting the database
+          - zh: 复盘会上她强调双重校验的重要性。
+            answer: In the retro she said she'd hate to make the same mistake again.
+            hint: In the retro
+      - key: hated-treated-opinion
+        kind: chunk
+        type: chunk_substitution
+        title: 说讨厌被当意见不存在
+        chunk: hated being treated as if her opinion didn't matter
+        chunkMeaning: 厌恶自己的声音被无视
+        direction: zh_to_en
+        items:
+          - zh: 她讨厌被当成意见不算数。
+            answer: She hated being treated as if her opinion didn't matter.
+            hint: She hated being treated as if her opinion didn't matter
+          - zh: 会上打断她三次之后，她当场提离职。
+            answer: After being cut off three times, she left because she hated being treated as if her opinion didn't matter.
+            hint: cut off three times
+          - zh: 调查里多位女工程师提到同样的感受。
+            answer: In the survey, several engineers said they hated being treated as if their opinions didn't matter.
+            hint: In the survey
+      - key: hate-listen
+        kind: chunk
+        type: chunk_substitution
+        title: 听懂 hate 相关表达
+        chunk: hate
+        chunkMeaning: 憎恨、极讨厌
+        direction: en_to_zh
+        items:
+          - en: I hate it when plans change at the last minute.
+            answer: 我讨厌计划临时变卦。
+            hint: at the last minute
+          - en: "I'd hate to make the same mistake again."
+            answer: 我很怕再犯同样的错。
+            hint: make the same mistake again
+          - en: I absolutely hate being late for interviews.
+            answer: 我极其讨厌面试迟到。
+            hint: for interviews
+      - key: hate-state
+        type: vocab_sentence_building
+        title: 说 hate doing 与 hate it when
+        vocabWord: hate
+        vocabMeaning: 极其讨厌
+        direction: zh_to_en
+        patterns:
+          - chunk: hate [doing]
+            items:
+              - zh: 我讨厌排长队。
+                answer: I hate waiting in long lines.
+                hint: waiting in long lines
+              - zh: 他讨厌突然被叫上台。
+                answer: He hates being called on stage without warning.
+                hint: without warning
+          - chunk: hate it when
+            items:
+              - zh: 我讨厌邮件已读不回拖好几天。
+                answer: I hate it when people leave messages unread for days.
+                hint: leave messages unread for days
+              - zh: 她讨厌会议没人准时进房间。
+                answer: She hates it when no one joins the meeting room on time.
+                hint: joins the meeting room on time
+          - chunk: "I'd hate to"
+            items:
+              - zh: 我不希望再让你失望。
+                answer: I'd hate to disappoint you again.
+                hint: disappoint you again
+              - zh: 我们不想错过这次合作机会。
+                answer: We'd hate to miss this partnership opportunity.
+                hint: miss this partnership opportunity
+      - key: hate-doing-other
+        type: pattern_drill
+        title: 说讨厌做别的事
+        pattern: hate [doing]
+        patternMeaning: 讨厌……
+        direction: zh_to_en
+        items:
+          - zh: 我讨厌重复解释同一件事。
+            answer: I hate explaining the same thing over and over.
+            hint: over and over
+          - zh: 她讨厌在电话里讨价还价。
+            answer: She hates bargaining over the phone.
+            hint: over the phone
+          - zh: 我们讨厌周末还得回工作邮件。
+            answer: We hate replying to work emails on weekends.
+            hint: on weekends
+      - key: hate-it-when-other
+        type: pattern_drill
+        title: 说讨厌别的情况发生
+        pattern: hate it when [clause]
+        patternMeaning: 讨厌……的时候
+        direction: zh_to_en
+        items:
+          - zh: 我讨厌别人打断我还没说完的话。
+            answer: I hate it when people interrupt before I finish.
+            hint: before I finish
+          - zh: 他讨厌软件更新后快捷键全变了。
+            answer: He hates it when updates change all his keyboard shortcuts.
+            hint: keyboard shortcuts
+          - zh: 她讨厌下雨天叫不到车。
+            answer: She hates it when she can't get a ride in the rain.
+            hint: can't get a ride in the rain
+      - key: would-hate-to-other
+        type: pattern_drill
+        title: 说很不愿意别的事发生
+        pattern: "I'd hate to [do]"
+        patternMeaning: 很不希望……
+        direction: zh_to_en
+        items:
+          - zh: 我不想再耽误你的时间。
+            answer: I'd hate to waste more of your time.
+            hint: waste more of your time
+          - zh: 他不愿在客户面前显得不专业。
+            answer: He'd hate to look unprofessional in front of the client.
+            hint: in front of the client
+          - zh: 我们不想让你们白跑一趟。
+            answer: We'd hate to make you come all this way for nothing.
+            hint: come all this way for nothing
+      - key: absolutely-hate-other
+        type: pattern_drill
+        title: 说极其讨厌别的经历
+        pattern: absolutely hate
+        patternMeaning: 极其讨厌
+        direction: zh_to_en
+        items:
+          - zh: 她极其讨厌当众被批评。
+            answer: She absolutely hates being criticized in public.
+            hint: being criticized in public
+          - zh: 我极其讨厌味道重的香水。
+            answer: I absolutely hate heavy perfume.
+            hint: heavy perfume
+          - zh: 他们极其讨厌没有议程的周会。
+            answer: They absolutely hate weekly meetings with no agenda.
+            hint: weekly meetings with no agenda
+      - key: hate-idea-other
+        type: pattern_drill
+        title: 说反感别的想法
+        pattern: hate the idea of
+        patternMeaning: 讨厌……的想法
+        direction: zh_to_en
+        items:
+          - zh: 她讨厌把周末也排满会议。
+            answer: She hates the idea of filling weekends with meetings.
+            hint: filling weekends with meetings
+          - zh: 我讨厌靠吓唬人逼人加班。
+            answer: I hate the idea of using fear to push overtime.
+            hint: using fear to push overtime
+          - zh: 团队讨厌牺牲质量换速度。
+            answer: The team hates the idea of sacrificing quality for speed.
+            hint: sacrificing quality for speed
+      - key: hate-to-see-other
+        type: pattern_drill
+        title: 说不忍看见别的情况
+        pattern: hate to see
+        patternMeaning: 不愿看到
+        direction: zh_to_en
+        items:
+          - zh: 我不忍看团队斗志被磨没。
+            answer: I hate to see the team lose motivation.
+            hint: lose motivation
+          - zh: 她不忍看小动物受苦。
+            answer: She hates to see animals suffer.
+            hint: animals suffer
+          - zh: 父母不忍看孩子因比较自卑。
+            answer: Parents hate to see kids feel inferior from comparisons.
+            hint: feel inferior from comparisons
+      - key: hate-plans-build
+        type: sentence_decomposition
+        title: 把讨厌临时变卦说完整
+        sourceKind: chunk
+        sourceText: hate it when plans change at the last minute
+        fullSentence: We had train tickets and hotel keys ready, and I hate it when plans change at the last minute, so I triple-checked the weather alert.
+        fullSentenceZh: 车票和酒店钥匙都备好了，我最烦计划临阵变卦，所以我反复确认天气预警。
+        levels:
+          - level: 1
+            label: 核心句
+            en: I hate it when plans change at the last minute.
+            zh: 我讨厌计划临时变卦。
+            highlight: ''
+            hint: 先说讨厌临时变卦
+          - level: 2
+            label: 加准备
+            en: Everything was booked, and I hate it when plans change at the last minute.
+            zh: 都订好了，我却仍讨厌计划临时变卦。
+            highlight: Everything was booked
+            hint: 加上都订好了
+          - level: 3
+            label: 完整句
+            en: We had train tickets and hotel keys ready, and I hate it when plans change at the last minute, so I triple-checked the weather alert.
+            zh: 车票和酒店钥匙都备好了，我最烦计划临阵变卦，所以我反复确认天气预警。
+            highlight: triple-checked the weather alert
+            hint: 补上反复查天气预警
+      - key: would-hate-lose-build
+        type: sentence_decomposition
+        title: 把怕白费努力说完整
+        sourceKind: chunk
+        sourceText: "I'd hate to lose all this work"
+        fullSentence: The draft is three hundred pages in, and I'd hate to lose all this work, so I save copies to three different drives every night.
+        fullSentenceZh: 稿子已经写了三百页，我很怕这些努力全白费，所以每晚存到三个不同的硬盘。
+        levels:
+          - level: 1
+            label: 核心句
+            en: I'd hate to lose all this work.
+            zh: 我很怕这些辛苦全白费。
+            highlight: ''
+            hint: 先说不愿白费努力
+          - level: 2
+            label: 加进度
+            en: After months of writing, I'd hate to lose all this work.
+            zh: 写了好几个月，我不想前功尽弃。
+            highlight: After months of writing
+            hint: 加上写了好几个月
+          - level: 3
+            label: 完整句
+            en: The draft is three hundred pages in, and I'd hate to lose all this work, so I save copies to three different drives every night.
+            zh: 稿子已经写了三百页，我很怕这些努力全白费，所以每晚存到三个不同的硬盘。
+            highlight: save copies to three different drives
+            hint: 补上每晚多盘备份

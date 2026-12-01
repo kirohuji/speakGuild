@@ -1,0 +1,41 @@
+learning:
+  exercises:
+    pipeline:
+      - key: want-to
+        type: pattern_drill
+        title: Want to：午饭、晚点过来、看电影、新餐厅
+        pattern: Want to [verb phrase]?
+        patternMeaning: 要不要……？
+        direction: zh_to_en
+        items:
+          - zh: 要不要一起吃午饭？
+            answer: Want to grab lunch?
+            hint: 这是 Do you want to 的短说法
+          - zh: 晚点要不要来我这儿？
+            answer: Want to come over later?
+            hint: come over 是来我这儿
+          - zh: 要不要去逛街？
+            answer: Want to go shopping?
+            hint: go shopping 是去逛街
+          - zh: 今晚不想出去。要不要在家看电影？
+            answer: I don't want to go out tonight. Want to watch a movie at home?
+            hint: at home 是在家
+          - zh: 今晚要不要看电影？好啊。
+            answer: 'A: Want to watch a movie tonight? B: Yeah, sure.'
+            hint: Yeah, sure 是好啊
+      - key: want-to-listen
+        type: pattern_drill
+        title: 听懂 Want to
+        pattern: Want to [verb phrase]?
+        patternMeaning: 要不要……？
+        direction: en_to_zh
+        items:
+          - en: Want to get a drink after work?
+            answer: 下班后要不要喝一杯？
+            hint: get a drink 是喝一杯
+          - en: Want to try that new restaurant downtown?
+            answer: 要不要试试市中心那家新餐厅？
+            hint: downtown 是市中心
+          - en: 'A: Want to come over later? B: Yeah, sure.'
+            answer: A：晚点要不要来我这儿？B：好啊。
+            hint: come over later 是晚点过来

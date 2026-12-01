@@ -1,0 +1,43 @@
+learning:
+  exercises:
+    pipeline:
+      - key: work-on-next
+        kind: chunk
+        type: chunk_substitution
+        title: What should I work on next：重点、她、做完这个以后
+        chunk: What should I work on next?
+        chunkMeaning: 我接下来应该做什么？
+        direction: zh_to_en
+        items:
+          - zh: 我接下来应该做什么？
+            answer: What should I work on next?
+            hint: next 是接下来
+          - zh: 我接下来应该重点做什么？
+            answer: What should I focus on next?
+            hint: focus on 是把重点放在
+          - zh: 她接下来应该做什么？
+            answer: What should she work on next?
+            hint: 换成 she
+          - zh: 这个做完以后我接下来应该做什么？
+            answer: What should I work on next after this?
+            hint: after this 是这个做完以后
+          - zh: 这一部分我做完了。好。我接下来应该做什么？
+            answer: 'A: I''m done with this part. B: Great. A: What should I work on next?'
+            hint: this part 是这一部分
+      - key: work-on-next-listen
+        kind: chunk
+        type: chunk_substitution
+        title: 听懂问下一步
+        chunk: What should I work on next?
+        chunkMeaning: 我接下来应该做什么？
+        direction: en_to_zh
+        items:
+          - en: What should we work on next?
+            answer: 我们接下来应该做什么？
+            hint: 换成 we
+          - en: What should I focus on after this?
+            answer: 这个之后我应该重点做什么？
+            hint: after this 是这个之后
+          - en: 'A: What should I work on next after this? B: Finish the summary first.'
+            answer: A：这个做完以后我接下来应该做什么？B：先完成总结。
+            hint: the summary 是总结

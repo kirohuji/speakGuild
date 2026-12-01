@@ -1,0 +1,386 @@
+learning:
+  exercises:
+    pipeline:
+      - key: adjust-the-settings
+        kind: chunk
+        type: chunk_substitution
+        title: 说调整设置
+        chunk: adjust the settings
+        chunkMeaning: 调整设置
+        direction: zh_to_en
+        items:
+          - zh: 先试试调整一下设置。
+            answer: Try adjusting the settings first.
+            hint: Try adjusting the settings first
+          - zh: 声音太闷，技术员让我们改几项参数。
+            answer: The sound was muffled, so the tech asked us to adjust the settings.
+            hint: adjust the settings
+          - zh: 发布前经理叮嘱大家核对并调整配置。
+            answer: Before launch, the manager told us to check and adjust the settings.
+            hint: check and adjust
+      - key: adjust-to-new-schedule
+        kind: chunk
+        type: chunk_substitution
+        title: 说适应新作息
+        chunk: adjust to the new schedule
+        chunkMeaning: 适应新时间表
+        direction: zh_to_en
+        items:
+          - zh: 我花了不少时间才适应新班次。
+            answer: It took me time to adjust to the new schedule.
+            hint: It took me time to adjust to
+          - zh: 轮换制上线后，新人都在磨合作息。
+            answer: After the rotation started, newcomers are still adjusting to the new schedule.
+            hint: still adjusting to
+          - zh: 时差没那么快倒过来，她得慢慢适应早起会。
+            answer: Jet lag lingers—she needs weeks to adjust to the new schedule.
+            hint: needs weeks to
+      - key: system-adjusts-based-on
+        kind: chunk
+        type: chunk_substitution
+        title: 说系统随用户行为调整
+        chunk: system adjusts based on user behavior
+        chunkMeaning: 系统根据用户行为自动调整
+        direction: zh_to_en
+        items:
+          - zh: 推荐系统会根据你的点击来调权重。
+            answer: The system adjusts based on user behavior.
+            hint: The system adjusts based on user behavior
+          - zh: 亮度传感器让屏幕跟着环境光变。
+            answer: The display adjusts based on user behavior and ambient light.
+            hint: ambient light
+          - zh: 训练平台越用，题目难度越贴你水平。
+            answer: As you practice, the platform adjusts based on user behavior.
+            hint: As you practice
+      - key: plan-may-need-adjusted
+        kind: chunk
+        type: chunk_substitution
+        title: 说计划可能要改
+        chunk: plan may need to be adjusted
+        chunkMeaning: 计划或许得调整
+        direction: zh_to_en
+        items:
+          - zh: 赶上暴雨，行程可能得改。
+            answer: With the storm coming, the plan may need to be adjusted.
+            hint: the plan may need to be adjusted
+          - zh: 预算砍了五成，路线图肯定要动。
+            answer: After the budget cut, the plan may need to be adjusted again.
+            hint: After the budget cut
+          - zh: 供应商延期，项目经理说排期得重算。
+            answer: The supplier slipped, so the plan may need to be adjusted.
+            hint: The supplier slipped
+      - key: slightly-adjusted-layout
+        kind: chunk
+        type: chunk_substitution
+        title: 说小幅改了版式
+        chunk: slightly adjusted the layout
+        chunkMeaning: 稍微调整了布局
+        direction: zh_to_en
+        items:
+          - zh: 设计师只微调了排版就收工了。
+            answer: The designer slightly adjusted the layout and called it done.
+            hint: slightly adjusted the layout
+          - zh: 用户嫌按钮太远，我们把导航往中间挪了一点。
+            answer: Users wanted buttons closer—we slightly adjusted the layout.
+            hint: we slightly adjusted
+          - zh: 打印预览偏了半厘米，文员挪了边距。
+            answer: The proof was off by half a centimeter, so she slightly adjusted the layout.
+            hint: half a centimeter
+      - key: adjust-our-expectations
+        kind: chunk
+        type: chunk_substitution
+        title: 说调整预期
+        chunk: adjust our expectations
+        chunkMeaning: 调整我们的预期
+        direction: zh_to_en
+        items:
+          - zh: 样品不稳，团队只能降低对首发的期望。
+            answer: With flaky samples, we may need to adjust our expectations for launch.
+            hint: adjust our expectations
+          - zh: 导师提醒毕业生别把第一年薪水想太高。
+            answer: The mentor said grads should adjust their expectations about first-year pay.
+            hint: adjust their expectations
+          - zh: 数据不好看，董事会要求现实一点看待增长。
+            answer: Weak numbers forced the board to adjust our expectations on growth.
+            hint: on growth
+      - key: monitor-and-adjust-accordingly
+        kind: chunk
+        type: chunk_substitution
+        title: 说看结果再相应调整
+        chunk: monitor the results and adjust accordingly
+        chunkMeaning: 观察结果并随之调整
+        direction: zh_to_en
+        items:
+          - zh: 我们先跑两周试点，再看数据怎么调。
+            answer: We'll monitor the results and adjust accordingly after two weeks.
+            hint: We'll monitor the results and adjust accordingly
+          - zh: 化疗方案不能一成不变，医生会随访改剂量。
+            answer: Doctors monitor the results and adjust accordingly each visit.
+            hint: each visit
+          - zh: 营销会决定按转化率每周改出价。
+            answer: Marketing will monitor the results and adjust accordingly on bids.
+            hint: on bids
+      - key: adjusting-to-working-from-home
+        kind: chunk
+        type: chunk_substitution
+        title: 说还在适应在家办公
+        chunk: adjusting to working from home
+        chunkMeaning: 正在适应居家办公
+        direction: zh_to_en
+        items:
+          - zh: 我还在适应在家上班的节奏。
+            answer: I'm still adjusting to working from home.
+            hint: I'm still adjusting to working from home
+          - zh: 同居情侣容易抢带宽，她仍在磨合边界。
+            answer: She is still adjusting to working from home with a partner on calls.
+            hint: with a partner on calls
+          - zh: 退休返聘的同事说隔屏协作比想象难。
+            answer: The returning retiree is adjusting to working from home again.
+            hint: is adjusting to
+      - key: adjust-difficulty-by-performance
+        kind: chunk
+        type: chunk_substitution
+        title: 说按表现调难度
+        chunk: adjust the difficulty based on the user's performance
+        chunkMeaning: 根据用户表现调整难度
+        direction: zh_to_en
+        items:
+          - zh: 课程引擎会按答题情况升降难度。
+            answer: The course engine can adjust the difficulty based on the user's performance.
+            hint: adjust the difficulty based on
+          - zh: 游戏设计师让 BOSS 血条随玩家操作缩放。
+            answer: Designers adjust the difficulty based on the user's performance in raids.
+            hint: in raids
+          - zh: 自适应测验错了就降一级，对了就跳题。
+            answer: Adaptive tests adjust the difficulty based on the user's performance each item.
+            hint: each item
+      - key: flexible-enough-to-adjust
+        kind: chunk
+        type: chunk_substitution
+        title: 说系统要够灵活才能调整
+        chunk: flexible enough to adjust
+        chunkMeaning: 够灵活以便调整
+        direction: zh_to_en
+        items:
+          - zh: 好流程得留余地，方便随时改。
+            answer: Good workflows should be flexible enough to adjust.
+            hint: flexible enough to adjust
+          - zh: 模块化架构让团队能快速改接口。
+            answer: Modular architecture keeps the stack flexible enough to adjust.
+            hint: keeps the stack
+          - zh: 合同条款太死，律师建议加变更通道。
+            answer: The contract wasn't flexible enough to adjust when scope shifted.
+            hint: when scope shifted
+      - key: adjust-volume-here
+        kind: chunk
+        type: chunk_substitution
+        title: 说在这儿调音量
+        chunk: can adjust the volume here
+        chunkMeaning: 可以在这里调音量
+        direction: zh_to_en
+        items:
+          - zh: 你可以在这儿把音量调小点。
+            answer: You can adjust the volume here.
+            hint: You can adjust the volume here
+          - zh: 导览员指了指耳机上的滚轮。
+            answer: The guide said you can adjust the volume here on the dial.
+            hint: on the dial
+          - zh: 视频会议软件把滑块放在左下角。
+            answer: The call app lets you adjust the volume here in the corner.
+            hint: in the corner
+      - key: adjust-listen
+        kind: chunk
+        type: chunk_substitution
+        title: 听懂对方的调整
+        chunk: adjust
+        chunkMeaning: 调整；适应
+        direction: en_to_zh
+        items:
+          - en: Try adjusting the settings first before you call support.
+            answer: 先试试调整设置，再打电话给客服。
+            hint: before you call support
+          - en: I'm still adjusting to working from home, so meetings feel odd.
+            answer: 我还在适应在家办公，所以开会总感觉怪怪的。
+            hint: meetings feel odd
+          - en: We'll monitor the results and adjust accordingly next sprint.
+            answer: 我们会看结果，下个迭代再相应调整。
+            hint: next sprint
+      - key: adjust-state
+        type: vocab_sentence_building
+        title: 说调设置、适应与随之调整
+        vocabWord: adjust
+        vocabMeaning: 调整；适应
+        direction: zh_to_en
+        patterns:
+          - chunk: adjust settings
+            items:
+              - zh: 夜景模式太亮，请读者自己调设置。
+                answer: Night mode is too bright—readers can adjust settings themselves.
+                hint: themselves
+              - zh: 实验室要求进入前调整通风参数。
+                answer: The lab requires you to adjust settings on ventilation before entry.
+                hint: ventilation
+          - chunk: adjust expectations
+            items:
+              - zh: 众筹未达目标，创始人只好调低销量预期。
+                answer: After missing the goal, founders had to adjust expectations on sales.
+                hint: on sales
+              - zh: 旅客得知行李延误，只能接受晚点入住。
+                answer: Travelers adjusted expectations once bags were delayed.
+                hint: once bags were delayed
+          - chunk: adjust accordingly
+            items:
+              - zh: 汇率波动时，财务会同步改报价。
+                answer: When rates move, finance adjusts accordingly on quotes.
+                hint: on quotes
+              - zh: 学生反馈太难，教师下周会降作业量。
+                answer: If feedback says it is too hard, teachers adjust accordingly.
+                hint: If feedback says
+      - key: adjust-something-other
+        type: pattern_drill
+        title: 说调整别的东西
+        pattern: adjust [something]
+        patternMeaning: 调整……
+        direction: zh_to_en
+        items:
+          - zh: 厨师把酱料调咸了一点好下饭的。
+            answer: The chef adjusted the sauce to be a bit saltier.
+            hint: the sauce
+          - zh: 跑者根据心率表放慢了配速。
+            answer: She adjusted her pace after checking her heart rate.
+            hint: her pace
+          - zh: 音响师把低音拧低以免轰头。
+            answer: The engineer adjusted the bass so it would not overwhelm the room.
+            hint: the bass
+      - key: adjust-to-other
+        type: pattern_drill
+        title: 说适应别的情况
+        pattern: adjust to [something]
+        patternMeaning: 适应……
+        direction: zh_to_en
+        items:
+          - zh: 留学生第一个月都在适应食堂口味。
+            answer: Exchange students spend the first month adjusting to cafeteria food.
+            hint: cafeteria food
+          - zh: 手术后他要习惯用左手写字。
+            answer: After surgery, he is adjusting to writing with his left hand.
+            hint: writing with his left hand
+          - zh: 新班长还在适应更大的管理责任。
+            answer: The new monitor is adjusting to heavier leadership duties.
+            hint: leadership duties
+      - key: adjust-based-on-other
+        type: pattern_drill
+        title: 说根据别的信息调整
+        pattern: adjust based on [something]
+        patternMeaning: 根据……调整
+        direction: zh_to_en
+        items:
+          - zh: 航班会根据风向改航线。
+            answer: Flights adjust based on wind patterns.
+            hint: wind patterns
+          - zh: 灌溉系统看土壤湿度来决定喷多久。
+            answer: Irrigation adjusts based on soil moisture readings.
+            hint: soil moisture
+          - zh: 教练按体脂率改饮食计划。
+            answer: The coach adjusts meal plans based on body-fat trends.
+            hint: body-fat trends
+      - key: slightly-adjust-other
+        type: pattern_drill
+        title: 说小幅改动别处
+        pattern: slightly adjust
+        patternMeaning: 稍作调整
+        direction: zh_to_en
+        items:
+          - zh: 主编只改了导语的两个词就签发了。
+            answer: The editor slightly adjusted the lead before signing off.
+            hint: the lead
+          - zh: 机械师把龙门架高度挪了半毫米。
+            answer: The mechanic slightly adjusted the gantry height.
+            hint: gantry height
+          - zh: 配色师把海报主色加深了一档。
+            answer: The colorist slightly adjusted the main tone on the poster.
+            hint: the main tone
+      - key: adjust-expectations-other
+        type: pattern_drill
+        title: 说在别的事上改预期
+        pattern: adjust expectations
+        patternMeaning: 调整预期
+        direction: zh_to_en
+        items:
+          - zh: 育儿群里大家劝新手妈妈别追求完美睡眠。
+            answer: The group told new moms to adjust expectations about sleep.
+            hint: about sleep
+          - zh: 航线缩短后，旅行社改了酒店星级承诺。
+            answer: Shorter routes made the agency adjust expectations on hotels.
+            hint: on hotels
+          - zh: 灾后志愿者被提醒别太指望一夜复原。
+            answer: Volunteers were told to adjust expectations on recovery speed.
+            hint: recovery speed
+      - key: adjust-accordingly-other
+        type: pattern_drill
+        title: 说在别的流程里随之调整
+        pattern: adjust accordingly
+        patternMeaning: 相应调整
+        direction: zh_to_en
+        items:
+          - zh: 关税上调，进口商立刻改了零售价。
+            answer: Importers adjusted accordingly when tariffs rose.
+            hint: when tariffs rose
+          - zh: 缺货通知一来，网店就停卖对应 SKU。
+            answer: The shop adjusts accordingly whenever stock alerts arrive.
+            hint: stock alerts
+          - zh: 降雨预报变了，农户推迟播种密度。
+            answer: Farmers adjusted accordingly after the rain forecast shifted.
+            hint: rain forecast
+      - key: adjust-settings-build
+        type: sentence_decomposition
+        title: 把先调设置说完整
+        sourceKind: chunk
+        sourceText: adjust the settings
+        fullSentence: Before the demo crashed again, I adjusted the settings on the GPU driver and restarted the machine.
+        fullSentenceZh: 演示又崩之前，我改了显卡驱动设置并重启了电脑。
+        levels:
+          - level: 1
+            label: 核心句
+            en: I adjusted the settings.
+            zh: 我调整了设置。
+            highlight: ''
+            hint: 先说调整了设置
+          - level: 2
+            label: 加对象
+            en: I adjusted the settings on the GPU driver.
+            zh: 我调整了显卡驱动的设置。
+            highlight: on the GPU driver
+            hint: 加上显卡驱动
+          - level: 3
+            label: 完整句
+            en: Before the demo crashed again, I adjusted the settings on the GPU driver and restarted the machine.
+            zh: 演示又崩之前，我改了显卡驱动设置并重启了电脑。
+            highlight: Before the demo crashed again
+            hint: 补上演示又崩之前
+      - key: adjust-wfh-build
+        type: sentence_decomposition
+        title: 把适应居家办公说完整
+        sourceKind: chunk
+        sourceText: adjusting to working from home
+        fullSentence: I'm still adjusting to working from home, so I block my calendar when the kids get back from school.
+        fullSentenceZh: 我还在适应在家办公，所以孩子放学回家我就会把日历挡住。
+        levels:
+          - level: 1
+            label: 核心句
+            en: I'm still adjusting to working from home.
+            zh: 我还在适应在家办公。
+            highlight: ''
+            hint: 先说还在适应
+          - level: 2
+            label: 加原因
+            en: I'm still adjusting to working from home, so focus is hard.
+            zh: 我还在适应在家办公，所以很难集中注意力。
+            highlight: focus is hard
+            hint: 加上很难集中注意力
+          - level: 3
+            label: 完整句
+            en: I'm still adjusting to working from home, so I block my calendar when the kids get back from school.
+            zh: 我还在适应在家办公，所以孩子放学回家我就会把日历挡住。
+            highlight: when the kids get back from school
+            hint: 补上孩子放学回家

@@ -1,0 +1,41 @@
+learning:
+  exercises:
+    pipeline:
+      - key: that-sounds
+        type: pattern_drill
+        title: That sounds：很棒、有意思、无聊、期待
+        pattern: That sounds [adjective].
+        patternMeaning: 那听起来……
+        direction: zh_to_en
+        items:
+          - zh: 那听起来很棒。
+            answer: That sounds great.
+            hint: sounds 是听起来
+          - zh: 那听起来很有意思。
+            answer: That sounds interesting.
+            hint: interesting 是有意思
+          - zh: 整个周末都待在家听起来挺无聊的。
+            answer: Staying home all weekend sounds boring.
+            hint: boring 是无聊
+          - zh: 听起来不错。
+            answer: That sounds good.
+            hint: good 是不错
+          - zh: 我下个月要去日本。听起来很让人期待！
+            answer: 'A: I''m going to Japan next month. B: That sounds exciting!'
+            hint: exciting 是让人期待
+      - key: that-sounds-listen
+        type: pattern_drill
+        title: 听懂 That sounds
+        pattern: That sounds [adjective].
+        patternMeaning: 那听起来……
+        direction: en_to_zh
+        items:
+          - en: That sounds good.
+            answer: 听起来不错。
+            hint: good 是不错
+          - en: That actually sounds pretty nice.
+            answer: 这么说其实听起来挺不错的。
+            hint: actually 是其实
+          - en: 'A: I''m going to Japan next month. B: That sounds exciting!'
+            answer: A：我下个月要去日本。B：听起来很让人期待！
+            hint: exciting 是令人兴奋

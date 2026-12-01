@@ -1,0 +1,386 @@
+learning:
+  exercises:
+    pipeline:
+      - key: implemented-the-plan
+        kind: chunk
+        type: chunk_substitution
+        title: 说实施了计划
+        chunk: implemented the plan last month
+        chunkMeaning: 上月把计划落地
+        direction: zh_to_en
+        items:
+          - zh: 我们上个月实施了计划。
+            answer: We implemented the plan last month.
+            hint: last month
+          - zh: 分公司上月起实施了新计划。
+            answer: The branch implemented the plan last month.
+            hint: The branch
+          - zh: 董事会满意团队上月实施的计划。
+            answer: The board is pleased the team implemented the plan last month.
+            hint: is pleased
+      - key: implemented-temporary-solution
+        kind: chunk
+        type: chunk_substitution
+        title: 说落实临时方案
+        chunk: team implemented a temporary solution
+        chunkMeaning: 团队先上临时解法
+        direction: zh_to_en
+        items:
+          - zh: 团队落实了一个临时方案。
+            answer: The team implemented a temporary solution.
+            hint: a temporary solution
+          - zh: 事故后，团队马上实施了临时方案。
+            answer: After the incident, the team implemented a temporary solution.
+            hint: After the incident
+          - zh: 临时方案已实施，长久方案仍在设计。
+            answer: The team implemented a temporary solution while the long-term fix is still being designed.
+            hint: long-term fix
+      - key: implemented-new-feature
+        kind: chunk
+        type: chunk_substitution
+        title: 说上线了的新功能
+        chunk: implemented the new feature yesterday
+        chunkMeaning: 昨天把新功能做出来
+        direction: zh_to_en
+        items:
+          - zh: 我们昨天上线了那个新功能。
+            answer: We implemented the new feature yesterday.
+            hint: yesterday
+          - zh: 后端昨天把新功能做完了。
+            answer: The backend team implemented the new feature yesterday.
+            hint: The backend team
+          - zh: 客户催的新功能昨天终于实施完成。
+            answer: The feature the client asked for was implemented yesterday.
+            hint: the client asked for
+      - key: implemented-new-policy
+        kind: chunk
+        type: chunk_substitution
+        title: 说执行了新政策
+        chunk: company implemented a new policy
+        chunkMeaning: 公司推行新规
+        direction: zh_to_en
+        items:
+          - zh: 公司实施了新政策。
+            answer: The company implemented a new policy.
+            hint: a new policy
+          - zh: 年初起，公司就执行了远程办公新政。
+            answer: Since early this year, the company implemented a new remote-work policy.
+            hint: remote-work policy
+          - zh: HR 负责向全员说明已实施的新政策。
+            answer: HR explains the new policy the company implemented.
+            hint: HR explains
+      - key: change-implemented-gradually
+        kind: chunk
+        type: chunk_substitution
+        title: 说改动将分步实施
+        chunk: change will be implemented gradually
+        chunkMeaning: 变更会逐步推行
+        direction: zh_to_en
+        items:
+          - zh: 这项改动会逐步实施。
+            answer: The change will be implemented gradually.
+            hint: implemented gradually
+          - zh: 领导承诺新规将慢慢落地。
+            answer: Leadership promised the change will be implemented gradually.
+            hint: Leadership promised
+          - zh: 别指望一夜完成——改动会逐步实施。
+            answer: Don't expect it overnight—the change will be implemented gradually.
+            hint: Don't expect it overnight
+      - key: successfully-implemented-change
+        kind: chunk
+        type: chunk_substitution
+        title: 说成功实施了改动
+        chunk: team successfully implemented the change
+        chunkMeaning: 团队顺利落地变更
+        direction: zh_to_en
+        items:
+          - zh: 团队成功实施了那次改动。
+            answer: The team successfully implemented the change.
+            hint: successfully implemented
+          - zh: 在培训支持下，团队成功实施了流程改动。
+            answer: With training support, the team successfully implemented the change.
+            hint: With training support
+          - zh: 复盘确认团队已成功实施安全改动。
+            answer: The review confirmed the team successfully implemented the security change.
+            hint: security change
+      - key: not-fully-implemented
+        kind: chunk
+        type: chunk_substitution
+        title: 说尚未全面实施
+        chunk: system has not been fully implemented yet
+        chunkMeaning: 系统还没整套上线
+        direction: zh_to_en
+        items:
+          - zh: 这套系统还没全面实施。
+            answer: The system has not been fully implemented yet.
+            hint: not been fully implemented yet
+          - zh: 财务模块尚未完整实施。
+            answer: The finance module has not been fully implemented yet.
+            hint: finance module
+          - zh: 客户关心新系统是不是还没全量实施。
+            answer: The client is asking whether the system has not been fully implemented yet.
+            hint: is asking whether
+      - key: implement-changes-next-week
+        kind: chunk
+        type: chunk_substitution
+        title: 说下周实施改动
+        chunk: we'll implement the changes next week
+        chunkMeaning: 下周落实这些修改
+        direction: zh_to_en
+        items:
+          - zh: 我们下周会实施这些改动。
+            answer: We'll implement the changes next week.
+            hint: next week
+          - zh: 测试通过后，我们下周实施改动。
+            answer: After tests pass, we'll implement the changes next week.
+            hint: After tests pass
+          - zh: 给利益相关方发了信：改动下周实施。
+            answer: We emailed stakeholders that we'll implement the changes next week.
+            hint: emailed stakeholders
+      - key: implement-policy-in-stages
+        kind: chunk
+        type: chunk_substitution
+        title: 说分阶段推行政策
+        chunk: we'll implement the new policy in stages
+        chunkMeaning: 新政策分期落地
+        direction: zh_to_en
+        items:
+          - zh: 我们会分阶段实施新政策。
+            answer: We'll implement the new policy in stages.
+            hint: in stages
+          - zh: 法务建议分阶段落实合规政策。
+            answer: Legal advised us to implement the new policy in stages.
+            hint: Legal advised
+          - zh: 先试点再铺开，新政策将分阶段实施。
+            answer: After the pilot, we'll implement the new policy in stages.
+            hint: After the pilot
+      - key: implement-change-across-teams
+        kind: chunk
+        type: chunk_substitution
+        title: 说在各团队落实改动
+        chunk: implemented the change across all teams
+        chunkMeaning: 变更推广到全部团队
+        direction: zh_to_en
+        items:
+          - zh: 我们在各团队落实了这项改动。
+            answer: We implemented the change across all teams.
+            hint: across all teams
+          - zh: 项目经理负责在各团队实施改动。
+            answer: The program manager implemented the change across all teams.
+            hint: program manager
+          - zh: 只有各团队都实施，改动才算真正落地。
+            answer: The change counts only when we implement it across all teams.
+            hint: counts only when
+      - key: implement-listen
+        kind: chunk
+        type: chunk_substitution
+        title: 听懂实施进展
+        chunk: implement
+        chunkMeaning: 实施；落实
+        direction: en_to_zh
+        items:
+          - en: The team successfully implemented the change ahead of schedule.
+            answer: 团队提前成功实施了改动。
+            hint: ahead of schedule
+          - en: The system has not been fully implemented yet in our Asia offices.
+            answer: 我们在亚洲办公室尚未全面实施这套系统。
+            hint: Asia offices
+          - en: We'll implement the new policy in stages starting next quarter.
+            answer: 下季度起我们将分阶段实施新政策。
+            hint: starting next quarter
+      - key: implement-stages-listen
+        kind: chunk
+        type: chunk_substitution
+        title: 听懂分期与跨团队实施
+        chunk: implement in stages
+        chunkMeaning: 分阶段实施
+        direction: en_to_zh
+        items:
+          - en: They implemented the rollout in stages to reduce risk.
+            answer: 他们为降低风险分阶段实施了上线。
+            hint: reduce risk
+          - en: We implemented the change across three teams last sprint.
+            answer: 上个迭代我们在三个团队落实了改动。
+            hint: last sprint
+          - en: Implementing in stages gave staff time to adapt.
+            answer: 分阶段实施让员工有时间适应。
+            hint: time to adapt
+      - key: implement-state
+        type: vocab_sentence_building
+        title: 说实施计划、功能与政策
+        vocabWord: implement
+        vocabMeaning: 实施；落实
+        direction: zh_to_en
+        patterns:
+          - chunk: implement changes
+            items:
+              - zh: 评审通过后才能实施改动。
+                answer: Implement changes only after review approval.
+                hint: review approval
+              - zh: 他们本周末实施安全改动。
+                answer: They're implementing security changes this weekend.
+                hint: this weekend
+          - chunk: successfully implement
+            items:
+              - zh: 试点成功后我们才能说顺利实施。
+                answer: We can say we successfully implemented it only after the pilot succeeds.
+                hint: only after the pilot
+              - zh: 培训让团队顺利实施了新流程。
+                answer: Training helped the team successfully implement the new workflow.
+                hint: new workflow
+          - chunk: fully implement
+            items:
+              - zh: 年底前要全面完成系统实施。
+                answer: Fully implement the system by year-end.
+                hint: by year-end
+              - zh: 亚太区还没完全实施模块。
+                answer: The APAC region hasn't fully implemented the module yet.
+                hint: APAC region
+      - key: implement-plan-other
+        type: pattern_drill
+        title: 说落实别的计划
+        pattern: implement a plan
+        patternMeaning: 实施计划
+        direction: zh_to_en
+        items:
+          - zh: 学校正在落实恢复面授的计划。
+            answer: The school is implementing a plan to return to in-person classes.
+            hint: in-person classes
+          - zh: 城市落实了减排计划。
+            answer: The city implemented an emissions-reduction plan.
+            hint: emissions-reduction
+          - zh: 我们下月实施营销计划。
+            answer: We'll implement the marketing plan next month.
+            hint: marketing plan
+      - key: implement-solution-other
+        type: pattern_drill
+        title: 说落实别的方案
+        pattern: implement a solution
+        patternMeaning: 落实解决方案
+        direction: zh_to_en
+        items:
+          - zh: 工程师实施了缓存方案。
+            answer: The engineer implemented a caching solution.
+            hint: caching solution
+          - zh: 他们先实施最简单的方案。
+            answer: They implemented the simplest solution first.
+            hint: simplest solution first
+          - zh: 顾问帮客户实施整合方案。
+            answer: The consultant helped the client implement an integration solution.
+            hint: integration solution
+      - key: implement-feature-other
+        type: pattern_drill
+        title: 说实现别的功能
+        pattern: implement a feature
+        patternMeaning: 实现功能
+        direction: zh_to_en
+        items:
+          - zh: 移动端本周实现了离线功能。
+            answer: Mobile implemented an offline feature this week.
+            hint: offline feature
+          - zh: 我们正在实现导出功能。
+            answer: We're implementing an export feature.
+            hint: export feature
+          - zh: 客户要求优先实现搜索功能。
+            answer: The client asked us to implement search functionality first.
+            hint: search functionality
+      - key: implement-policy-other
+        type: pattern_drill
+        title: 说执行别的政策
+        pattern: implement a policy
+        patternMeaning: 执行政策
+        direction: zh_to_en
+        items:
+          - zh: 工厂落实了零容忍安全政策。
+            answer: The plant implemented a zero-tolerance safety policy.
+            hint: zero-tolerance safety
+          - zh: IT 正在实施密码轮换政策。
+            answer: IT is implementing a password-rotation policy.
+            hint: password-rotation
+          - zh: 董事会去年实施了分红政策。
+            answer: The board implemented a dividend policy last year.
+            hint: dividend policy
+      - key: implement-gradually-other
+        type: pattern_drill
+        title: 说别的事逐步落地
+        pattern: implement [something] gradually
+        patternMeaning: 逐步实施
+        direction: zh_to_en
+        items:
+          - zh: 他们逐步实施自动化。
+            answer: They're implementing automation gradually.
+            hint: automation
+          - zh: 变革管理建议逐步实施培训。
+            answer: Change management recommends implementing training gradually.
+            hint: training
+          - zh: 新定价将分阶段缓慢实施。
+            answer: The new pricing will be implemented gradually.
+            hint: new pricing
+      - key: implement-across-other
+        type: pattern_drill
+        title: 说在别处推广实施
+        pattern: implement [something] across [scope]
+        patternMeaning: 在……范围内实施
+        direction: zh_to_en
+        items:
+          - zh: 我们在全球办公室实施新标准。
+            answer: We implemented the new standard across global offices.
+            hint: global offices
+          - zh: 他们把工具推广到各事业部。
+            answer: They implemented the tool across business units.
+            hint: business units
+          - zh: 安全补丁要在所有环境实施。
+            answer: Implement the security patch across all environments.
+            hint: all environments
+      - key: implement-change-build
+        type: sentence_decomposition
+        title: 把成功实施改动说完整
+        sourceKind: chunk
+        sourceText: team successfully implemented the change
+        fullSentence: With clear owners and dry runs, the team successfully implemented the change without customer-facing downtime.
+        fullSentenceZh: 明确负责人并演练后，团队在不中断客户服務的情况下成功实施了改动。
+        levels:
+          - level: 1
+            label: 核心句
+            en: The team successfully implemented the change.
+            zh: 团队成功实施了改动。
+            highlight: ''
+            hint: 先说成功实施改动
+          - level: 2
+            label: 加准备
+            en: After dry runs, the team successfully implemented the change.
+            zh: 演练后，团队成功实施了改动。
+            highlight: After dry runs
+            hint: 补上演练后
+          - level: 3
+            label: 完整句
+            en: With clear owners and dry runs, the team successfully implemented the change without customer-facing downtime.
+            zh: 明确负责人并演练后，团队在不中断客户服务的情况下成功实施了改动。
+            highlight: without customer-facing downtime
+            hint: 补上不影响客户
+      - key: implement-stages-build
+        type: sentence_decomposition
+        title: 把分阶段实施政策说完整
+        sourceKind: chunk
+        sourceText: implement the new policy in stages
+        fullSentence: We'll implement the new policy in stages, starting with managers and expanding to all staff by March.
+        fullSentenceZh: 我们将分阶段实施新政策，先覆盖管理者，三月前推广至全体员工。
+        levels:
+          - level: 1
+            label: 核心句
+            en: We'll implement the new policy in stages.
+            zh: 我们将分阶段实施新政策。
+            highlight: ''
+            hint: 先说分阶段实施
+          - level: 2
+            label: 加起点
+            en: We'll implement the new policy in stages, starting with managers.
+            zh: 我们将分阶段实施新政策，先从管理者开始。
+            highlight: starting with managers
+            hint: 补上从管理者开始
+          - level: 3
+            label: 完整句
+            en: We'll implement the new policy in stages, starting with managers and expanding to all staff by March.
+            zh: 我们将分阶段实施新政策，先覆盖管理者，三月前推广至全体员工。
+            highlight: by March
+            hint: 补上三月前全员

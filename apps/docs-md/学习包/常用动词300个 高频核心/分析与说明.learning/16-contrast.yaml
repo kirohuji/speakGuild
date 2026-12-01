@@ -1,0 +1,386 @@
+learning:
+  exercises:
+    pipeline:
+      - key: contrast-example-with-previous
+        kind: chunk
+        type: chunk_substitution
+        title: 说拿本例和上个对比
+        chunk: contrast this example with the previous one
+        chunkMeaning: 将此例与上一例对照
+        direction: zh_to_en
+        items:
+          - zh: 请把这个例子和上一个对比一下。
+            answer: Contrast this example with the previous one.
+            hint: Contrast this example
+          - zh: 老师让我们把本例与上例作对比。
+            answer: The teacher asked us to contrast this example with the previous one.
+            hint: asked us to
+          - zh: 黑板上，学生对比了这两个句子。
+            answer: On the board, the student contrasted this example with the previous one.
+            hint: On the board
+      - key: contrast-sharply-with
+        kind: chunk
+        type: chunk_substitution
+        title: 说与……形成鲜明对照
+        chunk: contrasts sharply with
+        chunkMeaning: 与……反差强烈
+        direction: zh_to_en
+        items:
+          - zh: 安静村庄与繁忙城市形成鲜明对比。
+            answer: The quiet village contrasts sharply with the busy city.
+            hint: quiet village
+          - zh: 新措辞与旧声明形成鲜明对照。
+            answer: The new wording contrasts sharply with the old statement.
+            hint: old statement
+          - zh: 他的冷静和她的愤怒形成鲜明对比。
+            answer: His calm tone contrasts sharply with her anger.
+            hint: calm tone
+      - key: contrast-markedly
+        kind: chunk
+        type: chunk_substitution
+        title: 说差异很明显
+        chunk: their approaches contrast markedly
+        chunkMeaning: 两种方式差别显著
+        direction: zh_to_en
+        items:
+          - zh: 他们的做法差异很明显。
+            answer: Their approaches contrast markedly.
+            hint: Their approaches
+          - zh: 两家公司的策略差别很大。
+            answer: The two companies' strategies contrast markedly.
+            hint: strategies
+          - zh: 阅读报告后，你会发现两种方法差异显著。
+            answer: After reading the reports, you will see that their approaches contrast markedly.
+            hint: After reading the reports
+      - key: contrast-two-versions
+        kind: chunk
+        type: chunk_substitution
+        title: 说对比两个版本
+        chunk: contrasts the two versions of the story
+        chunkMeaning: 对照故事的两个版本
+        direction: zh_to_en
+        items:
+          - zh: 文章对比了故事的两个版本。
+            answer: The article contrasts the two versions of the story.
+            hint: The article
+          - zh: 导演在纪录片里对比了两个版本。
+            answer: The director contrasts the two versions of the story in the documentary.
+            hint: in the documentary
+          - zh: 作业要求对比故事的两个版本。
+            answer: The assignment asks you to contrast the two versions of the story.
+            hint: assignment
+      - key: contrast-past-present
+        kind: chunk
+        type: chunk_substitution
+        title: 说对比过去与现在
+        chunk: contrasts past and present
+        chunkMeaning: 对照过去与当下
+        direction: zh_to_en
+        items:
+          - zh: 展览对比了过去与现在。
+            answer: The exhibition contrasts past and present.
+            hint: The exhibition
+          - zh: 最后一章对比了过去和现在的生活方式。
+            answer: The final chapter contrasts past and present ways of living.
+            hint: ways of living
+          - zh: 策展人希望观众从对比过去与现状中思考。
+            answer: The curator wants visitors to think by contrasting past and present.
+            hint: visitors to think
+      - key: be-contrasted-with
+        kind: chunk
+        type: chunk_substitution
+        title: 说拿新设计与旧的比
+        chunk: new design is contrasted with the old one
+        chunkMeaning: 新设计与旧款对照呈现
+        direction: zh_to_en
+        items:
+          - zh: 幻灯片把新设计和旧款做了对比。
+            answer: The slide deck shows how the new design is contrasted with the old one.
+            hint: slide deck
+          - zh: 报道里新方案被拿来与旧方案对比。
+            answer: In the report, the new design is contrasted with the old one.
+            hint: In the report
+          - zh: 用户测试中，新界面与旧版对照展示。
+            answer: In user testing, the new design is contrasted with the old one.
+            hint: user testing
+      - key: contrast-in-size-style
+        kind: chunk
+        type: chunk_substitution
+        title: 说在大小风格上形成对比
+        chunk: two rooms contrast in size and style
+        chunkMeaning: 两间屋子在大小与风格上迥异
+        direction: zh_to_en
+        items:
+          - zh: 两个房间在大小和风格上对比鲜明。
+            answer: The two rooms contrast in size and style.
+            hint: The two rooms
+          - zh: 展厅里两件作品在规模和风格上形成对照。
+            answer: In the gallery, the two pieces contrast in size and style.
+            hint: the two pieces
+          - zh: 照片里新旧建筑在体量与风格上反差很大。
+            answer: In the photo, the old and new buildings contrast in size and style.
+            hint: old and new buildings
+      - key: contrasting-similar-structures
+        kind: chunk
+        type: chunk_substitution
+        title: 说对比相似结构能看出差别
+        chunk: contrasting similar structures often reveals differences
+        chunkMeaning: 对照相近结构常能显现差异
+        direction: zh_to_en
+        items:
+          - zh: 对比相似结构往往能看出差别。
+            answer: Contrasting similar structures often reveals differences.
+            hint: often reveals differences
+          - zh: 语法课上，对比相似结构帮助发现细微差异。
+            answer: In grammar class, contrasting similar structures often reveals differences.
+            hint: In grammar class
+          - zh: 当你对比相似结构时，差异会更清楚。
+            answer: When you contrast similar structures, it often reveals differences more clearly.
+            hint: more clearly
+      - key: contrast-stopped-sentences
+        kind: chunk
+        type: chunk_substitution
+        title: 说对比两个 stop 句
+        chunk: contrast "I stopped working" with "I stopped to rest"
+        chunkMeaning: 对照两句 stopped 的不同含义
+        direction: zh_to_en
+        items:
+          - zh: 对比一下「I stopped working」和「I stopped to rest」。
+            answer: Contrast "I stopped working" with "I stopped to rest."
+            hint: I stopped working
+          - zh: 讲义请学生对比这两句 stopped。
+            answer: The handout asks students to contrast "I stopped working" with "I stopped to rest."
+            hint: asks students
+          - zh: 只有对比两句，才明白 stopped 的两种意思。
+            answer: Only when you contrast "I stopped working" with "I stopped to rest" do the two meanings become clear.
+            hint: two meanings
+      - key: calm-tone-contrasted-anger
+        kind: chunk
+        type: chunk_substitution
+        title: 说冷静语气与怒火对照
+        chunk: calm tone contrasted with her anger
+        chunkMeaning: 平静语气衬托她的愤怒
+        direction: zh_to_en
+        items:
+          - zh: 他平静的语气与她的愤怒形成对照。
+            answer: His calm tone contrasted with her anger.
+            hint: His calm tone
+          - zh: 录音里冷静措辞跟怒火形成反差。
+            answer: In the recording, the calm wording contrasted with her anger.
+            hint: In the recording
+          - zh: 主持人故意用平静语气与嘉宾怒火对照。
+            answer: The host deliberately used a calm tone that contrasted with her anger.
+            hint: deliberately
+      - key: contrast-listen
+        kind: chunk
+        type: chunk_substitution
+        title: 听懂对比什么
+        chunk: contrast
+        chunkMeaning: 对比
+        direction: en_to_zh
+        items:
+          - en: Contrast this example with the previous one before you answer.
+            answer: 答题前请把本例与上例对比一下。
+            hint: before you answer
+          - en: Their approaches contrast markedly, so we cannot merge the plans yet.
+            answer: 他们的做法差别很大，计划还不能合并。
+            hint: merge the plans
+          - en: The article contrasts the two versions of the story in detail.
+            answer: 文章详细对比了故事的两个版本。
+            hint: in detail
+      - key: contrast-with-listen
+        kind: chunk
+        type: chunk_substitution
+        title: 听懂与什么形成对比
+        chunk: contrast with
+        chunkMeaning: 与……对照
+        direction: en_to_zh
+        items:
+          - en: The quiet village contrasts sharply with the busy city next door.
+            answer: 安静村庄与隔壁喧嚣城市形成鲜明对比。
+            hint: next door
+          - en: Contrast the new policy with what we had last year.
+            answer: 把新政策与去年用的办法对比一下。
+            hint: last year
+          - en: The second example contrasts sharply with the first in tone.
+            answer: 第二个例子在语气上与第一个反差强烈。
+            hint: in tone
+      - key: contrast-state
+        type: vocab_sentence_building
+        title: 说对比例子、版本与过去现在
+        vocabWord: contrast
+        vocabMeaning: 对比
+        direction: zh_to_en
+        patterns:
+          - chunk: contrast this example with the previous one
+            items:
+              - zh: 讲师请我们对比这个例子和上一个。
+                answer: The lecturer asked us to contrast this example with the previous one.
+                hint: lecturer
+              - zh: 你能对比一下这两个例子吗？
+                answer: Can you contrast this example with the previous one?
+                hint: Can you
+          - chunk: contrasts sharply with
+            items:
+              - zh: 室内布置与外观形成鲜明对照。
+                answer: The interior contrasts sharply with the exterior.
+                hint: interior
+              - zh: 慢节奏生活与都会节奏反差强烈。
+                answer: Slow-paced life contrasts sharply with city pace.
+                hint: city pace
+          - chunk: contrasts past and present
+            items:
+              - zh: 纪录片对比了过去和现在。
+                answer: The documentary contrasts past and present.
+                hint: documentary
+              - zh: 博物馆用展品对比过去与当下。
+                answer: The museum contrasts past and present through its exhibits.
+                hint: through its exhibits
+      - key: contrast-with-other
+        type: pattern_drill
+        title: 说把别的事物与别的事物对比
+        pattern: contrast [something] with [something]
+        patternMeaning: 把A与B对比
+        direction: zh_to_en
+        items:
+          - zh: 把计划 A 与计划 B 对比一下。
+            answer: Contrast plan A with plan B.
+            hint: plan A
+          - zh: 论文对比了两种教学方法。
+            answer: The paper contrasts method A with method B.
+            hint: method A
+          - zh: 请对比用户反馈与内部测试数据。
+            answer: Please contrast user feedback with internal test data.
+            hint: internal test data
+      - key: contrasts-with-other
+        type: pattern_drill
+        title: 说某事与某事形成对比
+        pattern: '[something] contrasts with [something]'
+        patternMeaning: 与……形成对比
+        direction: zh_to_en
+        items:
+          - zh: 亮色封面与低调正文形成对比。
+            answer: The bright cover contrasts with the understated body text.
+            hint: understated body text
+          - zh: 他的承诺与现实情况反差很大。
+            answer: His promises contrast sharply with reality.
+            hint: reality
+          - zh: 晚班安静，与白班喧闹截然不同。
+            answer: The night shift contrasts with the noisy day shift.
+            hint: noisy day shift
+      - key: contrast-markedly-other
+        type: pattern_drill
+        title: 说在别的事情上差异显著
+        pattern: contrast markedly
+        patternMeaning: 差异明显
+        direction: zh_to_en
+        items:
+          - zh: 两种定价模型差别显著。
+            answer: The two pricing models contrast markedly.
+            hint: pricing models
+          - zh: 南方口音与北方口音差别很大。
+            answer: Southern accents contrast markedly with northern ones.
+            hint: northern ones
+          - zh: 今年业绩与去年形成强烈反差。
+            answer: This year's results contrast markedly with last year's.
+            hint: last year's
+      - key: contrast-versions-other
+        type: pattern_drill
+        title: 说对比别的版本
+        pattern: contrast the two versions
+        patternMeaning: 对比两个版本
+        direction: zh_to_en
+        items:
+          - zh: 工程师对比了两版接口文档。
+            answer: Engineers contrasted the two versions of the API docs.
+            hint: API docs
+          - zh: 课程对比课文的中英译本。
+            answer: The course contrasts the two versions of the text.
+            hint: of the text
+          - zh: 编辑请作者对比手稿的两个版本。
+            answer: The editor asked the author to contrast the two versions of the manuscript.
+            hint: manuscript
+      - key: contrast-in-other
+        type: pattern_drill
+        title: 说在某方面形成对比
+        pattern: contrast in [aspect]
+        patternMeaning: 在……方面形成对比
+        direction: zh_to_en
+        items:
+          - zh: 两座城市在节奏上形成鲜明对比。
+            answer: The two cities contrast in pace.
+            hint: pace
+          - zh: 候选人在经验与愿景上反差很大。
+            answer: The candidates contrast in experience and vision.
+            hint: experience and vision
+          - zh: 样品在质地和色泽上截然不同。
+            answer: The samples contrast in texture and color.
+            hint: texture and color
+      - key: contrast-past-present-other
+        type: pattern_drill
+        title: 说对比别的过去与现在
+        pattern: contrast past and present
+        patternMeaning: 对比过去和现在
+        direction: zh_to_en
+        items:
+          - zh: 播客对比了过去与现在的学习方式。
+            answer: The podcast contrasts past and present learning habits.
+            hint: learning habits
+          - zh: 图册对比了老城与今日的街景。
+            answer: The album contrasts past and present streetscapes.
+            hint: streetscapes
+          - zh: 课堂作业要对比传统教学与现行做法。
+            answer: The homework asks you to contrast past and present teaching practices.
+            hint: teaching practices
+      - key: contrast-example-build
+        type: sentence_decomposition
+        title: 把对比本例与上例说完整
+        sourceKind: chunk
+        sourceText: contrast this example with the previous one
+        fullSentence: Before the quiz, contrast this example with the previous one and note which verb changes the meaning.
+        fullSentenceZh: 测验前请把本例与上例对比，并记下是哪个动词改变了意思。
+        levels:
+          - level: 1
+            label: 核心句
+            en: Contrast this example with the previous one.
+            zh: 把本例与上例对比一下。
+            highlight: ''
+            hint: 先说对比两个例子
+          - level: 2
+            label: 加时间
+            en: Before the quiz, contrast this example with the previous one.
+            zh: 测验前请对比本例与上例。
+            highlight: Before the quiz
+            hint: 补上测验前
+          - level: 3
+            label: 完整句
+            en: Before the quiz, contrast this example with the previous one and note which verb changes the meaning.
+            zh: 测验前请把本例与上例对比，并记下是哪个动词改变了意思。
+            highlight: which verb changes the meaning
+            hint: 补上记动词
+      - key: contrast-sharply-build
+        type: sentence_decomposition
+        title: 把鲜明对照说完整
+        sourceKind: chunk
+        sourceText: contrasts sharply with
+        fullSentence: On the map, the quiet village contrasts sharply with the busy city, which helps explain why tourists come here.
+        fullSentenceZh: 地图上，宁静村落与喧闹都市形成鲜明对照，这也解释了游客为何来此。
+        levels:
+          - level: 1
+            label: 核心句
+            en: The quiet village contrasts sharply with the busy city.
+            zh: 安静村庄与繁忙城市形成鲜明对比。
+            highlight: ''
+            hint: 先说村庄与城市对比
+          - level: 2
+            label: 加视角
+            en: On the map, the quiet village contrasts sharply with the busy city.
+            zh: 在地图上看，宁静村落与喧嚣都市反差强烈。
+            highlight: On the map
+            hint: 补上上在地图上看
+          - level: 3
+            label: 完整句
+            en: On the map, the quiet village contrasts sharply with the busy city, which helps explain why tourists come here.
+            zh: 地图上，宁静村落与喧闹都市形成鲜明对照，这也解释了游客为何来此。
+            highlight: why tourists come here
+            hint: 补上吸引游客

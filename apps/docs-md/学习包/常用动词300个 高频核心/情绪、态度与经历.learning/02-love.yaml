@@ -1,0 +1,386 @@
+learning:
+  exercises:
+    pipeline:
+      - key: love-my-family
+        kind: chunk
+        type: chunk_substitution
+        title: 说爱我的家人
+        chunk: love my family
+        chunkMeaning: 爱家人
+        direction: zh_to_en
+        items:
+          - zh: 我爱我的家人。
+            answer: I love my family.
+            hint: I love my family
+          - zh: 逢年过节最想做的事就是回家陪他们。
+            answer: What I want most on holidays is to go home because I love my family.
+            hint: on holidays
+          - zh: 他在访谈里坦诚地说家人是他最大的动力。
+            answer: In the interview, he said openly that he loves his family and they keep him going.
+            hint: keep him going
+      - key: love-this-song
+        kind: chunk
+        type: chunk_substitution
+        title: 说超爱这首歌
+        chunk: love this song
+        chunkMeaning: 特别喜欢这首歌
+        direction: zh_to_en
+        items:
+          - zh: 我超爱这首歌。
+            answer: I love this song.
+            hint: I love this song
+          - zh: 副歌一响车里人人跟着唱。
+            answer: When the chorus hits, everyone in the car says they love this song.
+            hint: When the chorus hits
+          - zh: 播放列表里这首歌她从来舍不得删。
+            answer: On her playlist, she never deletes it—she loves this song.
+            hint: she never deletes it
+      - key: love-reading-late
+        kind: chunk
+        type: chunk_substitution
+        title: 说酷爱深夜阅读
+        chunk: love reading late at night
+        chunkMeaning: 喜欢深夜读书
+        direction: zh_to_en
+        items:
+          - zh: 我喜欢深夜读书。
+            answer: I love reading late at night.
+            hint: I love reading late at night
+          - zh: 孩子睡着后，她最享受翻开小说。
+            answer: After the kids are asleep, she loves reading late at night.
+            hint: After the kids are asleep
+          - zh: 宿舍熄灯后他用小手电继续看章节。
+            answer: After lights-out in the dorm, he loves reading late at night with a tiny flashlight.
+            hint: with a tiny flashlight
+      - key: love-to-walk-morning
+        kind: chunk
+        type: chunk_substitution
+        title: 说喜欢清晨在这里走
+        chunk: love to walk here in the morning
+        chunkMeaning: 爱早晨在此散步
+        direction: zh_to_en
+        items:
+          - zh: 我喜欢早上在这里散步。
+            answer: I love to walk here in the morning.
+            hint: I love to walk here in the morning
+          - zh: 湖边人少空气清新，她每天都来。
+            answer: The lake is quiet and the air is fresh, so she loves to walk here in the morning.
+            hint: the air is fresh
+          - zh: 游客常说这步道最适合日出前慢慢走。
+            answer: Visitors often say they love to walk here in the morning before sunrise.
+            hint: before sunrise
+      - key: would-love-to-go
+        kind: chunk
+        type: chunk_substitution
+        title: 说很想和你一起去
+        chunk: "I'd love to go with you"
+        chunkMeaning: 非常愿意同去
+        direction: zh_to_en
+        items:
+          - zh: 我很想和你一起去。
+            answer: I'd love to go with you.
+            hint: I'd love to go with you
+          - zh: 听说你要去展览，她立刻表态想同行。
+            answer: When she heard about the exhibition, she said she'd love to go with you.
+            hint: When she heard about the exhibition
+          - zh: 时间要是允许，我一定乐意结伴。
+            answer: If my schedule allows, I'd love to go with you.
+            hint: If my schedule allows
+      - key: absolutely-love-place
+        kind: chunk
+        type: chunk_substitution
+        title: 说特别喜欢这个地方
+        chunk: absolutely love this place
+        chunkMeaning: 极其喜欢此地
+        direction: zh_to_en
+        items:
+          - zh: 我特别喜欢这个地方。
+            answer: I absolutely love this place.
+            hint: I absolutely love this place
+          - zh: 第一次来咖啡馆就被阳台风景迷住。
+            answer: The first time she walked in, she absolutely loved this place because of the balcony view.
+            hint: because of the balcony view
+          - zh: 常客说这里的氛围让他们每次都想多待会儿。
+            answer: Regulars say they absolutely love this place and always want to stay longer.
+            hint: always want to stay longer
+      - key: love-having-you-around
+        kind: chunk
+        type: chunk_substitution
+        title: 说喜欢有你在身边
+        chunk: love having you around
+        chunkMeaning: 喜欢你在附近
+        direction: zh_to_en
+        items:
+          - zh: 我喜欢有你在身边。
+            answer: I love having you around.
+            hint: I love having you around
+          - zh: 办公室没了你就冷清许多，同事当面这么说。
+            answer: The office feels empty without you—my coworker told me she loves having me around.
+            hint: feels empty without you
+          - zh: 室友搬走后我才意识到多珍惜他的陪伴。
+            answer: After my roommate left, I realized I love having him around.
+            hint: After my roommate left
+      - key: love-idea-remote
+        kind: chunk
+        type: chunk_substitution
+        title: 说喜欢远程办公的想法
+        chunk: love the idea of working remotely
+        chunkMeaning: 很喜欢远程工作的构想
+        direction: zh_to_en
+        items:
+          - zh: 我很喜欢远程办公这个想法。
+            answer: I love the idea of working remotely.
+            hint: I love the idea of working remotely
+          - zh: 通勤太累，不少同事一听灵活办公就兴奋。
+            answer: Commuting is exhausting, so many coworkers love the idea of working remotely.
+            hint: Commuting is exhausting
+          - zh: 她没试过在家上班，但光想想就开心。
+            answer: She hasn't tried it yet, but she loves the idea of working remotely.
+            hint: hasn't tried it yet
+      - key: loved-every-minute-trip
+        kind: chunk
+        type: chunk_substitution
+        title: 说旅途每分钟都享受
+        chunk: loved every minute of the trip
+        chunkMeaning: 全程都喜欢这趟旅行
+        direction: zh_to_en
+        items:
+          - zh: 这趟旅行每分钟我都很喜欢。
+            answer: I loved every minute of the trip.
+            hint: I loved every minute of the trip
+          - zh: 回程飞机上他们还在回味每一站。
+            answer: On the flight home, they said they loved every minute of the trip.
+            hint: On the flight home
+          - zh: 虽然下雨，一家人仍觉得值回票价。
+            answer: Even with the rain, the family loved every minute of the trip.
+            hint: Even with the rain
+      - key: loved-her-deeply
+        kind: chunk
+        type: chunk_substitution
+        title: 说深爱着她
+        chunk: loved her deeply
+        chunkMeaning: 深深地爱着她
+        direction: zh_to_en
+        items:
+          - zh: 他深深地爱着她。
+            answer: He loved her deeply.
+            hint: He loved her deeply
+          - zh: 老友提起往事，说那份感情持续多年。
+            answer: An old friend recalled that he loved her deeply for many years.
+            hint: for many years
+          - zh: 小说里男主在信末承认自己的真心。
+            answer: In the letter, the protagonist admits he loved her deeply.
+            hint: In the letter
+      - key: love-stories-thinking
+        kind: chunk
+        type: chunk_substitution
+        title: 说爱让人回味的故事
+        chunk: love stories that leave me thinking for days
+        chunkMeaning: 喜欢读完后仍会琢磨的故事
+        direction: zh_to_en
+        items:
+          - zh: 我喜欢那种看完还能想好几天的故事。
+            answer: I love stories that leave me thinking for days afterward.
+            hint: leave me thinking for days afterward
+          - zh: 这部短篇她就爱这种余韵长的叙事。
+            answer: With this novella, she loves stories that leave her thinking for days afterward.
+            hint: With this novella
+          - zh: 读书会上大家共识是后劲足的作品最动人。
+            answer: At the book club, everyone agreed they love stories that leave them thinking for days afterward.
+            hint: At the book club
+      - key: love-listen
+        kind: chunk
+        type: chunk_substitution
+        title: 听懂 love 相关表达
+        chunk: love
+        chunkMeaning: 爱、非常喜欢
+        direction: en_to_zh
+        items:
+          - en: I'd love to hear what you think about it.
+            answer: 我很想听听你怎么看。
+            hint: what you think about it
+          - en: She loves working on projects where she can create.
+            answer: 她喜欢做能发挥创造力的项目。
+            hint: where she can create
+          - en: They absolutely love this place and keep coming back.
+            answer: 他们特别喜欢这个地方，一再回来。
+            hint: keep coming back
+      - key: love-state
+        type: vocab_sentence_building
+        title: 说 love doing 与 would love to
+        vocabWord: love
+        vocabMeaning: 爱、非常喜欢
+        direction: zh_to_en
+        patterns:
+          - chunk: love doing
+            items:
+              - zh: 她热爱做能创造的作品。
+                answer: She loves working on projects where she can create.
+                hint: where she can create
+              - zh: 他热爱深夜弹吉他。
+                answer: He loves playing guitar late at night.
+                hint: late at night
+          - chunk: "I'd love to"
+            items:
+              - zh: 我很想听听你的想法。
+                answer: I'd love to hear what you think.
+                hint: what you think
+              - zh: 要是有空，我很乐意一起去看展。
+                answer: If I'm free, I'd love to go to the exhibition with you.
+                hint: go to the exhibition with you
+          - chunk: love the idea of
+            items:
+              - zh: 她喜欢把事做简单的想法。
+                answer: She loves the idea of keeping things simple.
+                hint: keeping things simple
+              - zh: 团队喜欢先试再优化的思路。
+                answer: The team loves the idea of testing before optimizing.
+                hint: testing before optimizing
+      - key: love-to-other
+        type: pattern_drill
+        title: 说自己还很爱做别的事
+        pattern: love to [do]
+        patternMeaning: 很喜欢做……
+        direction: zh_to_en
+        items:
+          - zh: 她爱在雨天的咖啡馆写作。
+            answer: She loves to write in coffee shops on rainy days.
+            hint: on rainy days
+          - zh: 我们爱在晚饭后散步聊一天的事。
+            answer: We love to take a walk after dinner and talk about our day.
+            hint: talk about our day
+          - zh: 孩子爱把周末花在画画上。
+            answer: The kids love to spend weekends drawing.
+            hint: spend weekends drawing
+      - key: love-doing-other
+        type: pattern_drill
+        title: 说酷爱做别的事
+        pattern: love [doing]
+        patternMeaning: 热爱……
+        direction: zh_to_en
+        items:
+          - zh: 他酷爱在现场跟观众互动。
+            answer: He loves interacting with the audience live.
+            hint: interacting with the audience live
+          - zh: 我酷爱把难懂的概念讲清楚。
+            answer: I love making complicated ideas easy to understand.
+            hint: easy to understand
+          - zh: 她酷爱教别人用英语开口说。
+            answer: She loves helping others speak English out loud.
+            hint: speak English out loud
+      - key: would-love-to-other
+        type: pattern_drill
+        title: 在别的事上表达很想
+        pattern: "I'd love to [do]"
+        patternMeaning: 非常愿意……
+        direction: zh_to_en
+        items:
+          - zh: 我很想参加下周的工作坊。
+            answer: I'd love to join the workshop next week.
+            hint: next week
+          - zh: 他很想偶尔远程几天。
+            answer: He'd love to work remotely for a few days.
+            hint: for a few days
+          - zh: 我们很想为你们录制一期播客。
+            answer: We'd love to record a podcast episode for you.
+            hint: record a podcast episode
+      - key: absolutely-love-other
+        type: pattern_drill
+        title: 说极其喜欢别的事物
+        pattern: absolutely love
+        patternMeaning: 特别喜欢
+        direction: zh_to_en
+        items:
+          - zh: 孩子们特别喜欢这个互动游戏。
+            answer: The kids absolutely love this interactive game.
+            hint: interactive game
+          - zh: 我特别喜欢这家店的冷萃。
+            answer: I absolutely love the cold brew at this shop.
+            hint: cold brew
+          - zh: 同事们特别喜欢每月一次的午休分享会。
+            answer: Coworkers absolutely love the monthly lunch share session.
+            hint: lunch share session
+      - key: love-idea-other
+        type: pattern_drill
+        title: 说喜欢别的想法
+        pattern: love the idea of
+        patternMeaning: 很喜欢……的想法
+        direction: zh_to_en
+        items:
+          - zh: 他们喜欢先试小方案再扩展的想法。
+            answer: They love the idea of testing a small version first.
+            hint: testing a small version first
+          - zh: 她喜欢把笔记做成卡片复习的思路。
+            answer: She loves the idea of reviewing with flashcards.
+            hint: reviewing with flashcards
+          - zh: 管理层喜欢逐步放松限制的做法。
+            answer: Management loves the idea of easing restrictions step by step.
+            hint: step by step
+      - key: love-every-minute-other
+        type: pattern_drill
+        title: 说全程享受别的活动
+        pattern: love every minute of
+        patternMeaning: 全程都很喜欢
+        direction: zh_to_en
+        items:
+          - zh: 她全程都喜欢这次培训。
+            answer: She loved every minute of the training.
+            hint: of the training
+          - zh: 我们全程都喜欢那场音乐节。
+            answer: We loved every minute of the music festival.
+            hint: music festival
+          - zh: 志愿者全程都喜欢社区嘉年华。
+            answer: The volunteers loved every minute of the community carnival.
+            hint: community carnival
+      - key: would-love-build
+        type: sentence_decomposition
+        title: 把很想一起做说完整
+        sourceKind: chunk
+        sourceText: "I'd love to go with you"
+        fullSentence: If my schedule clears next weekend, I'd love to go with you and finally see the coast together.
+        fullSentenceZh: 要是下周末能有空，我很想跟你一起去，终于一起看看海边。
+        levels:
+          - level: 1
+            label: 核心句
+            en: I'd love to go with you.
+            zh: 我很想和你一起去。
+            highlight: ''
+            hint: 先说很想同行
+          - level: 2
+            label: 加条件
+            en: If I'm free, I'd love to go with you.
+            zh: 要是有空，我很想和你一起去。
+            highlight: If I'm free
+            hint: 加上要是有空
+          - level: 3
+            label: 完整句
+            en: If my schedule clears next weekend, I'd love to go with you and finally see the coast together.
+            zh: 要是下周末能有空，我很想跟你一起去，终于一起看看海边。
+            highlight: finally see the coast together
+            hint: 补上终于一起看海
+      - key: love-idea-build
+        type: sentence_decomposition
+        title: 把喜欢某个想法说完整
+        sourceKind: chunk
+        sourceText: love the idea of working remotely
+        fullSentence: With the commute wearing me down, I love the idea of working remotely twice a week.
+        fullSentenceZh: 通勤快把我耗尽了，我很喜欢每周两天远程办公这个想法。
+        levels:
+          - level: 1
+            label: 核心句
+            en: I love the idea of working remotely.
+            zh: 我很喜欢远程办公这个想法。
+            highlight: ''
+            hint: 先说喜欢远程的想法
+          - level: 2
+            label: 加原因
+            en: Commuting is tiring, so I love the idea of working remotely.
+            zh: 通勤太累，所以我很喜欢远程办公的想法。
+            highlight: Commuting is tiring
+            hint: 加上通勤太累
+          - level: 3
+            label: 完整句
+            en: With the commute wearing me down, I love the idea of working remotely twice a week.
+            zh: 通勤快把我耗尽了，我很喜欢每周两天远程办公这个想法。
+            highlight: twice a week
+            hint: 补上每周两次

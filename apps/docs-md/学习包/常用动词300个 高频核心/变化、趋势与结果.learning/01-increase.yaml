@@ -1,0 +1,386 @@
+learning:
+  exercises:
+    pipeline:
+      - key: demand-increased-rapidly
+        kind: chunk
+        type: chunk_substitution
+        title: 说需求猛增
+        chunk: demand increased rapidly
+        chunkMeaning: 需求快速上升
+        direction: zh_to_en
+        items:
+          - zh: 需求猛增。
+            answer: Demand increased rapidly.
+            hint: Demand increased rapidly
+          - zh: 新功能上线后，用户需求一下子飙了上去。
+            answer: After the launch, demand increased rapidly.
+            hint: After the launch
+          - zh: 春运期间车票一开售，余票需求就急剧增加。
+            answer: Once tickets went on sale, demand increased rapidly for the holiday rush.
+            hint: holiday rush
+      - key: increase-capacity
+        kind: chunk
+        type: chunk_substitution
+        title: 说扩大容量
+        chunk: increase capacity
+        chunkMeaning: 提高承载能力
+        direction: zh_to_en
+        items:
+          - zh: 我们必须扩大容量。
+            answer: We must increase capacity.
+            hint: We must
+          - zh: 旺季来临前，仓库已加人加班扩充库容。
+            answer: Before peak season, the warehouse worked overtime to increase capacity.
+            hint: Before peak season
+          - zh: 不加机器也能扩容的话，运维会先走这条路。
+            answer: If they can increase capacity without adding machines, ops will try that first.
+            hint: without adding machines
+      - key: sales-increased-from-to
+        kind: chunk
+        type: chunk_substitution
+        title: 说销售额从某数增到某数
+        chunk: sales increased from 100 to 150
+        chunkMeaning: 销量从一百增至一百五十
+        direction: zh_to_en
+        items:
+          - zh: 销售额从一百增到一百五十。
+            answer: Sales increased from 100 to 150.
+            hint: from 100 to 150
+          - zh: 季报显示，门店周销量从一百万涨到一百五十万。
+            answer: The quarterly report shows weekly store sales increased from 1 million to 1.5 million.
+            hint: weekly store sales
+          - zh: 品牌推广后，线上月售从五百单升到了八百单。
+            answer: After branding, monthly online orders increased from 500 to 800.
+            hint: monthly online orders
+      - key: costs-increased-by
+        kind: chunk
+        type: chunk_substitution
+        title: 说成本增加了百分之多少
+        chunk: costs increased by 20%
+        chunkMeaning: 成本涨了百分之二十
+        direction: zh_to_en
+        items:
+          - zh: 成本增加了百分之二十。
+            answer: Costs increased by 20%.
+            hint: Costs increased by
+          - zh: 原料涨价后，生产成本同比提高了百分之十五。
+            answer: After raw material prices rose, production costs increased by 15% year on year.
+            hint: year on year
+          - zh: 电费上调让运营成本一下子多出了一成。
+            answer: Higher electricity rates made operating costs increase by 10%.
+            hint: operating costs
+      - key: usage-increased-significantly
+        kind: chunk
+        type: chunk_substitution
+        title: 说使用量显著上升
+        chunk: usage increased significantly after the update
+        chunkMeaning: 更新后用量明显提高
+        direction: zh_to_en
+        items:
+          - zh: 更新之后，使用量显著增加。
+            answer: Usage increased significantly after the update.
+            hint: after the update
+          - zh: 界面简化后，日活用户的使用频次大幅走高。
+            answer: After the UI was simplified, daily usage increased significantly.
+            hint: daily usage
+          - zh: 开放 API 以后，第三方调用量在两周内猛增。
+            answer: Once the API opened, third-party usage increased significantly within two weeks.
+            hint: within two weeks
+      - key: gradually-increase
+        kind: chunk
+        type: chunk_substitution
+        title: 说逐渐增加
+        chunk: difficulty gradually increases
+        chunkMeaning: 难度逐步加大
+        direction: zh_to_en
+        items:
+          - zh: 难度会逐渐增加。
+            answer: The difficulty gradually increases.
+            hint: gradually increases
+          - zh: 课程关卡越往后，任务难度会慢慢抬升。
+            answer: Later levels mean the difficulty gradually increases.
+            hint: Later levels
+          - zh: 跟练越久，口语输出的训练强度通常会循序渐进地提高。
+            answer: The longer you practice speaking, the workload gradually increases.
+            hint: The longer you practice
+      - key: increase-efficiency
+        kind: chunk
+        type: chunk_substitution
+        title: 说提高效率
+        chunk: automation can increase efficiency
+        chunkMeaning: 自动化有助于提效
+        direction: zh_to_en
+        items:
+          - zh: 自动化可以提高效率。
+            answer: Automation can increase efficiency.
+            hint: Automation can
+          - zh: 把重复填表交给脚本后，财务处理明显更快了。
+            answer: Handing repetitive forms to scripts can increase efficiency in finance.
+            hint: in finance
+          - zh: 合理分工比盲目加班更能提升团队产出效率。
+            answer: Smart division of labor can increase efficiency more than endless overtime.
+            hint: division of labor
+      - key: increase-risk-of
+        kind: chunk
+        type: chunk_substitution
+        title: 说增加某种风险
+        chunk: poor maintenance increases the risk of failure
+        chunkMeaning: 维护不善会加大故障风险
+        direction: zh_to_en
+        items:
+          - zh: 维护不到位会增加故障风险。
+            answer: Poor maintenance increases the risk of failure.
+            hint: Poor maintenance
+          - zh: 长期不备份会显著提高数据丢失的概率。
+            answer: Skipping backups for long periods increases the risk of data loss.
+            hint: data loss
+          - zh: 超速驾驶不仅会罚款，还会抬高事故发生率。
+            answer: Speeding increases the risk of accidents, not just fines.
+            hint: accidents
+      - key: increase-production
+        kind: chunk
+        type: chunk_substitution
+        title: 说提高产量
+        chunk: factory increased production to meet demand
+        chunkMeaning: 工厂增产以满足需求
+        direction: zh_to_en
+        items:
+          - zh: 工厂提高产量以满足需求。
+            answer: The factory increased production to meet demand.
+            hint: to meet demand
+          - zh: 订单爆满，产线连夜加班把日产量翻了一番。
+            answer: Orders piled up, so the line increased production overnight to meet demand.
+            hint: overnight
+          - zh: 为保证节前供货，供应商临时扩充了产能。
+            answer: To guarantee pre-holiday supply, the supplier increased production sharply.
+            hint: pre-holiday supply
+      - key: users-increased-steadily
+        kind: chunk
+        type: chunk_substitution
+        title: 说用户数稳步增长
+        chunk: number of users increased steadily over several months
+        chunkMeaning: 数月间用户数稳定上升
+        direction: zh_to_en
+        items:
+          - zh: 几个月来用户数一直在稳步增加。
+            answer: The number of users increased steadily over several months.
+            hint: increased steadily
+          - zh: 口碑传播见效后，注册用户连续四季度缓步攀升。
+            answer: After word of mouth kicked in, registered users increased steadily over several quarters.
+            hint: several quarters
+          - zh: 内测功能逐步开放，活跃人数一点点涨上来。
+            answer: As beta features rolled out, active users increased steadily over several months.
+            hint: beta features
+      - key: increase-without-server
+        kind: chunk
+        type: chunk_substitution
+        title: 说不加服务器也能扩容
+        chunk: increase capacity without adding another server
+        chunkMeaning: 不增服务器而扩容
+        direction: zh_to_en
+        items:
+          - zh: 可以在不加服务器的情况下扩大容量。
+            answer: We can increase capacity without adding another server.
+            hint: without adding another server
+          - zh: 缓存优化后，团队证明现有集群就够扛双十一流量。
+            answer: After cache tuning, the team could increase capacity without adding another server.
+            hint: cache tuning
+          - zh: 靠横向拆分数据表，他们暂时没再买机器就顶住了峰值。
+            answer: By sharding tables, they increased capacity without adding another server for now.
+            hint: sharding tables
+      - key: increase-listen
+        kind: chunk
+        type: chunk_substitution
+        title: 听懂 increase 相关趋势
+        chunk: increase
+        chunkMeaning: 增加
+        direction: en_to_zh
+        items:
+          - en: Costs increased by 20% after we switched suppliers.
+            answer: 换供应商后，成本增加了百分之二十。
+            hint: switched suppliers
+          - en: Usage increased significantly after the update, but crashes didn't.
+            answer: 更新后使用量明显增加，但崩溃并没有。
+            hint: but crashes didn't
+          - en: The factory increased production to meet demand before the holiday.
+            answer: 节日前工厂提高产量以满足需求。
+            hint: before the holiday
+      - key: increase-state
+        type: vocab_sentence_building
+        title: 说 increase 与 from、by、to
+        vocabWord: increase
+        vocabMeaning: 增加
+        direction: zh_to_en
+        patterns:
+          - chunk: increase by
+            items:
+              - zh: 利润比去年增加了三成。
+                answer: Profits increased by 30% compared with last year.
+                hint: compared with last year
+              - zh: 本月投诉量环比增加了两成。
+                answer: Complaints increased by 20% month on month.
+                hint: month on month
+          - chunk: increase from ... to
+            items:
+              - zh: 日订单从两百涨到了三百五。
+                answer: Daily orders increased from 200 to 350.
+                hint: Daily orders
+              - zh: 转化率从百分之五升到了百分之八。
+                answer: Conversion increased from 5% to 8%.
+                hint: Conversion
+          - chunk: We increased
+            items:
+              - zh: 我们今年把预算提高了一百万。
+                answer: We increased the budget by one million this year.
+                hint: the budget
+              - zh: 经理要求把库存提高到安全线以上。
+                answer: The manager asked us to increase stock above the safety line.
+                hint: safety line
+      - key: increased-by-other
+        type: pattern_drill
+        title: 说别的事物增加了多少
+        pattern: "[Something] increased by [amount]."
+        patternMeaning: 某物增加了……
+        direction: zh_to_en
+        items:
+          - zh: 工资今年涨了百分之八。
+            answer: Wages increased by 8% this year.
+            hint: this year
+          - zh: 住院人数一周内增加了三成。
+            answer: Hospital admissions increased by 30% within a week.
+            hint: within a week
+          - zh: 网速优化后，延迟降低了，但流量费反而多了百分之五。
+            answer: After the speed boost, latency fell, but data charges increased by 5%.
+            hint: data charges
+      - key: increased-from-other
+        type: pattern_drill
+        title: 说从某水平升到另一水平
+        pattern: "[Something] increased from [amount] to [amount]."
+        patternMeaning: 从……增至……
+        direction: zh_to_en
+        items:
+          - zh: 库存从五百件升到了九百件。
+            answer: Stock increased from 500 units to 900.
+            hint: Stock
+          - zh: 心率从每分钟六十次升到了九十次。
+            answer: Heart rate increased from 60 to 90 beats per minute.
+            hint: beats per minute
+          - zh: 会员数从两万涨到了三万二。
+            answer: Membership increased from 20,000 to 32,000.
+            hint: Membership
+      - key: we-increased-to-other
+        type: pattern_drill
+        title: 说我们把某物提高到某水平
+        pattern: We increased [something] to [amount].
+        patternMeaning: 我们把……提高到……
+        direction: zh_to_en
+        items:
+          - zh: 我们把日产量提高到一千台。
+            answer: We increased daily output to 1,000 units.
+            hint: daily output
+          - zh: 校方把奖学金名额增加到五十个。
+            answer: The school increased scholarship slots to fifty.
+            hint: scholarship slots
+          - zh: 运维把缓存上限调到八个 G。
+            answer: Ops increased the cache limit to 8 GB.
+            hint: cache limit
+      - key: number-increased-to-other
+        type: pattern_drill
+        title: 说数量增加到某值
+        pattern: number increased to
+        patternMeaning: 数量增至
+        direction: zh_to_en
+        items:
+          - zh: 报名人数增加到了五百。
+            answer: The number of sign-ups increased to 500.
+            hint: sign-ups
+          - zh: 并发连接数一度增加到两千。
+            answer: Concurrent connections increased to 2,000 at one point.
+            hint: Concurrent connections
+          - zh: 错题数终于降到了零——不，是正确率升了，满分人数增加到了十二。
+            answer: The number of perfect scores increased to twelve.
+            hint: perfect scores
+      - key: increase-significantly-other
+        type: pattern_drill
+        title: 说某方面显著增加
+        pattern: increase significantly
+        patternMeaning: 显著增加
+        direction: zh_to_en
+        items:
+          - zh: 改版后停留时间显著增加。
+            answer: Time on page increased significantly after the redesign.
+            hint: after the redesign
+          - zh: 开放注册后，海外流量显著走高。
+            answer: Overseas traffic increased significantly after open registration.
+            hint: overseas traffic
+          - zh: 加练口语后，我的表达自信明显增强了。
+            answer: My speaking confidence increased significantly after extra practice.
+            hint: extra practice
+      - key: confidence-increased-other
+        type: pattern_drill
+        title: 说信心随练习而增长
+        pattern: confidence increased
+        patternMeaning: 信心增长
+        direction: zh_to_en
+        items:
+          - zh: 用得越多，我对英语的信心就越涨。
+            answer: Confidence increased as I used English more often.
+            hint: as I used English
+          - zh: 几次公开演讲后，他的自信明显上来了。
+            answer: His confidence increased after a few public talks.
+            hint: public talks
+          - zh: 通关后再回头做简单题，你会感觉把握感一下子强了很多。
+            answer: After beating the level, your confidence increases when you redo easy tasks.
+            hint: redo easy tasks
+      - key: increased-by-build
+        type: sentence_decomposition
+        title: 把 increased by 说完整
+        sourceKind: chunk
+        sourceText: costs increased by 20%
+        fullSentence: After we switched suppliers, costs increased by 20%, so finance had to revise the budget.
+        fullSentenceZh: 换了供应商后成本涨了百分之二十，财务只得重编预算。
+        levels:
+          - level: 1
+            label: 核心句
+            en: Costs increased by 20%.
+            zh: 成本增加了百分之二十。
+            highlight: ''
+            hint: 先说涨了多少
+          - level: 2
+            label: 加原因
+            en: After we switched suppliers, costs increased by 20%.
+            zh: 换了供应商后，成本增加了百分之二十。
+            highlight: After we switched suppliers
+            hint: 加上换了供应商
+          - level: 3
+            label: 完整句
+            en: After we switched suppliers, costs increased by 20%, so finance had to revise the budget.
+            zh: 换了供应商后成本涨了百分之二十，财务只得重编预算。
+            highlight: revise the budget
+            hint: 补上所以财务要改预算
+      - key: increase-capacity-build
+        type: sentence_decomposition
+        title: 把扩大容量说完整
+        sourceKind: chunk
+        sourceText: increase capacity
+        fullSentence: To handle the holiday spike, we increased capacity without adding another server by tuning the database.
+        fullSentenceZh: 为扛住节日高峰，我们靠调数据库在不加服务器的情况下扩大了容量。
+        levels:
+          - level: 1
+            label: 核心句
+            en: We increased capacity.
+            zh: 我们扩大了容量。
+            highlight: ''
+            hint: 先说扩容
+          - level: 2
+            label: 加方式
+            en: We increased capacity without adding another server.
+            zh: 我们在不加服务器的情况下扩大了容量。
+            highlight: without adding another server
+            hint: 加上不加服务器
+          - level: 3
+            label: 完整句
+            en: To handle the holiday spike, we increased capacity without adding another server by tuning the database.
+            zh: 为扛住节日高峰，我们靠调数据库在不加服务器的情况下扩大了容量。
+            highlight: tuning the database
+            hint: 补上靠调数据库和节日高峰

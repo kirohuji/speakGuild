@@ -1,0 +1,386 @@
+learning:
+  exercises:
+    pipeline:
+      - key: defend-against-criticism
+        kind: chunk
+        type: chunk_substitution
+        title: 说为她回应批评
+        chunk: defended him against the criticism
+        chunkMeaning: 为他回应批评／为他辩护
+        direction: zh_to_en
+        items:
+          - zh: 她为他回应了这些批评。
+            answer: She defended him against the criticism.
+            hint: She defended him against the criticism
+          - zh: 律师在记者会上替他抵挡质疑。
+            answer: The lawyer defended him against the criticism at the briefing.
+            hint: at the briefing
+          - zh: 同事在群里替他回击恶意揣测。
+            answer: Colleagues defended him against the criticism online.
+            hint: online
+      - key: defend-position-with-evidence
+        kind: chunk
+        type: chunk_substitution
+        title: 说用证据为立场辩护
+        chunk: defend your position with evidence
+        chunkMeaning: 用证据为自己的立场辩护
+        direction: zh_to_en
+        items:
+          - zh: 你需要用证据为自己的立场辩护。
+            answer: You need to defend your position with evidence.
+            hint: defend your position with evidence
+          - zh: 辩论选手被要求用数据护住论点。
+            answer: Debaters must defend their position with evidence.
+            hint: Debaters must
+          - zh: 工程师在评审会上用日志自证方案。
+            answer: The engineer defended his position with evidence from the logs.
+            hint: from the logs
+      - key: defended-decision-publicly
+        kind: chunk
+        type: chunk_substitution
+        title: 说公开为决定辩护
+        chunk: defended the decision publicly
+        chunkMeaning: 公开为这个决定辩护
+        direction: zh_to_en
+        items:
+          - zh: 他公开为这个决定辩护。
+            answer: He defended the decision publicly.
+            hint: He defended the decision publicly
+          - zh: 校长在家长会上为停课决定辩护。
+            answer: The principal defended the decision publicly at the PTA meeting.
+            hint: at the PTA meeting
+          - zh: 首席执行官在股东大会上为裁员辩护。
+            answer: The CEO defended the layoff decision publicly.
+            hint: layoff decision
+      - key: defend-himself
+        kind: chunk
+        type: chunk_substitution
+        title: 说只是想保护自己
+        chunk: was only trying to defend himself
+        chunkMeaning: 只是想保护自己
+        direction: zh_to_en
+        items:
+          - zh: 他只是想保护自己。
+            answer: He was only trying to defend himself.
+            hint: He was only trying to defend himself
+          - zh: 被告称言行只是自卫式辩解。
+            answer: The defendant said he was only trying to defend himself.
+            hint: The defendant said
+          - zh: 发言者强调并非攻击他人，只是自保。
+            answer: The speaker insisted he was only trying to defend himself.
+            hint: The speaker insisted
+      - key: defend-against-attacks
+        kind: chunk
+        type: chunk_substitution
+        title: 说系统设计用于防御攻击
+        chunk: designed to defend against attacks
+        chunkMeaning: 用于防御攻击
+        direction: zh_to_en
+        items:
+          - zh: 这个系统用于防御攻击。
+            answer: The system is designed to defend against attacks.
+            hint: is designed to defend against attacks
+          - zh: 防火墙专为抵御 DDoS 而建。
+            answer: The firewall is designed to defend against attacks at scale.
+            hint: at scale
+          - zh: 新协议意在防中间人攻击。
+            answer: The protocol is designed to defend against attacks on the channel.
+            hint: on the channel
+      - key: strongly-defend-approach
+        kind: chunk
+        type: chunk_substitution
+        title: 说坚决为自己的方法辩护
+        chunk: strongly defended her approach
+        chunkMeaning: 坚决为自己的方法辩护
+        direction: zh_to_en
+        items:
+          - zh: 她坚决为自己的方法辩护。
+            answer: She strongly defended her approach.
+            hint: She strongly defended her approach
+          - zh: 作家在访谈里力挺自己的叙事结构。
+            answer: In the interview, she strongly defended her approach to structure.
+            hint: to structure
+          - zh: 教练赛后仍为自己的轮换策略辩护。
+            answer: After the game, the coach strongly defended his approach.
+            hint: After the game
+      - key: defend-that-claim
+        kind: chunk
+        type: chunk_substitution
+        title: 说能否为这个主张辩护
+        chunk: defend that claim
+        chunkMeaning: 为这个主张辩护
+        direction: zh_to_en
+        items:
+          - zh: 你能为这个主张提供有力辩护吗？
+            answer: Can you defend that claim?
+            hint: Can you defend that claim
+          - zh: 记者要求候选人为减税主张辩护。
+            answer: Reporters asked the candidate to defend that claim on tax cuts.
+            hint: on tax cuts
+          - zh: 法学教授在课堂上挑战学生为该断言辩护。
+            answer: The professor asked students to defend that claim in class.
+            hint: in class
+      - key: defend-their-rights
+        kind: chunk
+        type: chunk_substitution
+        title: 说工会为维护权利而成立
+        chunk: defend their rights
+        chunkMeaning: 维护自己的权利
+        direction: zh_to_en
+        items:
+          - zh: 工人们成立工会来维护自己的权利。
+            answer: The workers formed a union to defend their rights.
+            hint: formed a union to defend their rights
+          - zh: 租户协会为居住权集体维权。
+            answer: Tenants organize to defend their rights.
+            hint: Tenants organize to
+          - zh: 船员通过劳资谈判捍卫休息时间权利。
+            answer: Crew members negotiate to defend their rights to rest hours.
+            hint: rights to rest hours
+      - key: vigorously-defend-decision
+        kind: chunk
+        type: chunk_substitution
+        title: 说坚决为团队决定辩护
+        chunk: vigorously defended the team's decision
+        chunkMeaning: 坚决为团队的决定辩护
+        direction: zh_to_en
+        items:
+          - zh: 她坚决为团队的决定辩护。
+            answer: She vigorously defended the team's decision.
+            hint: She vigorously defended the team's decision
+          - zh: 项目经理在董事会前力挺发布时点。
+            answer: The PM vigorously defended the team's decision on the release date.
+            hint: on the release date
+          - zh: 队长赛后为换人决定据理力争。
+            answer: The captain vigorously defended the team's decision after the match.
+            hint: after the match
+      - key: defend-against-accusation-cheating
+        kind: chunk
+        type: chunk_substitution
+        title: 说回应作弊指控为自己辩护
+        chunk: defend himself against an accusation of cheating
+        chunkMeaning: 为自己辩护以回应作弊指控
+        direction: zh_to_en
+        items:
+          - zh: 他不得不为自己辩护，以回应作弊指控。
+            answer: He had to defend himself against an accusation of cheating.
+            hint: had to defend himself against an accusation of cheating
+          - zh: 选手在听证会上否认舞弊指控。
+            answer: At the hearing, he defended himself against an accusation of cheating.
+            hint: At the hearing
+          - zh: 研究生为抄袭质疑准备书面申辩。
+            answer: The graduate student defended himself against an accusation of cheating on the exam.
+            hint: on the exam
+      - key: defend-claim-with-evidence-output
+        kind: chunk
+        type: chunk_substitution
+        title: 说强主张要能用证据辩护
+        chunk: defend it with evidence
+        chunkMeaning: 用证据为之辩护
+        direction: zh_to_en
+        items:
+          - zh: 如果提出很强的主张，你应该能够用证据为它辩护。
+            answer: If you make a strong claim, you should be able to defend it with evidence.
+            hint: If you make a strong claim
+          - zh: 论文要求每个断言都能用引用支撑。
+            answer: The thesis requires every assertion to be defended with evidence.
+            hint: every assertion
+          - zh: 投资备忘录须为增长预测举证。
+            answer: The memo must defend its growth forecast with evidence.
+            hint: growth forecast
+      - key: defend-listen
+        kind: chunk
+        type: chunk_substitution
+        title: 听懂 defend 的辩护语气
+        chunk: defend
+        chunkMeaning: 辩护／捍卫
+        direction: en_to_zh
+        items:
+          - en: He defended his position even after several assumptions had been challenged.
+            answer: 即使几个假设受到质疑，他仍然坚持为自己的立场辩护。
+            hint: several assumptions had been challenged
+          - en: She defended her colleague against accusations of bias.
+            answer: 有人指责她的同事有偏见，她站出来为同事辩护。
+            hint: accusations of bias
+          - en: She explained the delay, justified the extra expense, and defended the decision at the meeting.
+            answer: 她说明了延误，解释了额外支出合理，并在会上为这项决定辩护。
+            hint: at the meeting
+      - key: defend-state
+        type: vocab_sentence_building
+        title: 说 defend a position、defend yourself 与 defend against
+        vocabWord: defend
+        vocabMeaning: 辩护／捍卫
+        direction: zh_to_en
+        patterns:
+          - chunk: defend a position
+            items:
+              - zh: 你必须用调查数据为暂停招聘辩护。
+                answer: You must defend your position on the hiring freeze with survey data.
+                hint: hiring freeze；survey data
+              - zh: 她在答辩会上为方法论辩护。
+                answer: She defended her position on methodology at the defense.
+                hint: at the defense
+          - chunk: defend yourself
+            items:
+              - zh: 他在舆论场上为自己辩解。
+                answer: He defended himself in the court of public opinion.
+                hint: court of public opinion
+              - zh: 被告在庭上为自己申辩。
+                answer: The defendant defended himself in court.
+                hint: in court
+          - chunk: defend against
+            items:
+              - zh: 团队加固系统以抵御网络攻击。
+                answer: The team hardened the system to defend against cyberattacks.
+                hint: cyberattacks
+              - zh: 疫苗帮助人体抵御重症。
+                answer: Vaccines help the body defend against severe illness.
+                hint: severe illness
+      - key: defend-someone-other
+        type: pattern_drill
+        title: 为别的人辩护
+        pattern: defend [someone]
+        patternMeaning: 为某人辩护
+        direction: zh_to_en
+        items:
+          - zh: 律师为被解雇员工辩护。
+            answer: The lawyer defended the fired employee.
+            hint: fired employee
+          - zh: 同学为被网暴的室友发声。
+            answer: Classmates defended their roommate against online abuse.
+            hint: against online abuse
+          - zh: 主持人为受误解的嘉宾澄清。
+            answer: The host defended the misunderstood guest.
+            hint: misunderstood guest
+      - key: defend-position-other
+        type: pattern_drill
+        title: 为别的立场辩护
+        pattern: defend a position
+        patternMeaning: 为立场辩护
+        direction: zh_to_en
+        items:
+          - zh: 经济学家为暂缓加息立场辩护。
+            answer: Economists defended their position on delaying rate hikes.
+            hint: delaying rate hikes
+          - zh: 设计师为极简界面立场辩护。
+            answer: The designer defended her position on a minimal UI.
+            hint: minimal UI
+          - zh: 医生为保守治疗立场辩护。
+            answer: Doctors defended their position on conservative treatment.
+            hint: conservative treatment
+      - key: defend-decision-other
+        type: pattern_drill
+        title: 为别的决定辩护
+        pattern: defend a decision
+        patternMeaning: 为决定辩护
+        direction: zh_to_en
+        items:
+          - zh: 市长为推迟地铁延伸辩护。
+            answer: The mayor defended the decision to delay the subway extension.
+            hint: subway extension
+          - zh: 主编为撤稿决定辩护。
+            answer: The editor defended the decision to retract the article.
+            hint: to retract the article
+          - zh: 教练为半场换门将辩护。
+            answer: The coach defended the decision to swap goalkeepers at halftime.
+            hint: at halftime
+      - key: defend-against-other
+        type: pattern_drill
+        title: 防御别的威胁
+        pattern: defend against [something]
+        patternMeaning: 防御……
+        direction: zh_to_en
+        items:
+          - zh: 船只为抵御海盗加固甲班。
+            answer: The vessel was reinforced to defend against piracy.
+            hint: piracy
+          - zh: 软件更新用于抵御勒索软件。
+            answer: The patch defends against ransomware.
+            hint: ransomware
+          - zh: 城市绿植有助于抵御热浪。
+            answer: Urban greenery helps defend against heat waves.
+            hint: heat waves
+      - key: strongly-defend-other
+        type: pattern_drill
+        title: 坚决捍卫别的事
+        pattern: strongly defend [something]
+        patternMeaning: 坚决捍卫
+        direction: zh_to_en
+        items:
+          - zh: 编辑坚决捍卫调查报道的独立性。
+            answer: The editor strongly defends the independence of investigative reporting.
+            hint: investigative reporting
+          - zh: 工会坚决捍卫加班补偿条款。
+            answer: The union strongly defends the overtime pay clause.
+            hint: overtime pay clause
+          - zh: 校友坚决捍卫校训原文。
+            answer: Alumni strongly defend the original motto.
+            hint: original motto
+      - key: defend-claim-other
+        type: pattern_drill
+        title: 为别的主张辩护
+        pattern: defend a claim
+        patternMeaning: 为主张辩护
+        direction: zh_to_en
+        items:
+          - zh: 科学家为温室效应主张举证。
+            answer: Scientists defend the claim about greenhouse effects.
+            hint: greenhouse effects
+          - zh: 分析师为利润率预测辩护。
+            answer: Analysts defend the claim on margin forecasts.
+            hint: margin forecasts
+          - zh: 历史学家为年代推断辩护。
+            answer: Historians defend the claim on the timeline.
+            hint: on the timeline
+      - key: defend-position-build
+        type: sentence_decomposition
+        title: 把用证据辩护说完整
+        sourceKind: chunk
+        sourceText: defend your position with evidence
+        fullSentence: When the panel pushed back, she calmly defended her position with evidence from three independent audits.
+        fullSentenceZh: 评委质疑时，她从容地用三次独立审计的证据为自己的立场辩护。
+        levels:
+          - level: 1
+            label: 核心句
+            en: You need to defend your position with evidence.
+            zh: 你需要用证据为立场辩护。
+            highlight: ''
+            hint: 先说要用证据辩护
+          - level: 2
+            label: 加场景
+            en: When the panel pushed back, she defended her position with evidence.
+            zh: 评委质疑时，她用证据为立场辩护。
+            highlight: When the panel pushed back
+            hint: 加上评委质疑时
+          - level: 3
+            label: 完整句
+            en: When the panel pushed back, she calmly defended her position with evidence from three independent audits.
+            zh: 评委质疑时，她从容地用三次独立审计的证据为自己的立场辩护。
+            highlight: from three independent audits
+            hint: 补上三次独立审计
+      - key: defend-colleague-build
+        type: sentence_decomposition
+        title: 把为同事回应偏见指控说完整
+        sourceKind: chunk
+        sourceText: defended her colleague against accusations of bias
+        fullSentence: During the live Q&A, she defended her colleague against accusations of bias and asked the audience to read the full transcript.
+        fullSentenceZh: 直播问答中，她为同事回击偏见指责，并请观众阅读完整文字记录。
+        levels:
+          - level: 1
+            label: 核心句
+            en: She defended her colleague against accusations of bias.
+            zh: 她为同事回应了偏见指责。
+            highlight: ''
+            hint: 先说为同事回应偏见指责
+          - level: 2
+            label: 加场合
+            en: During the live Q&A, she defended her colleague against accusations of bias.
+            zh: 直播问答中，她为同事回应偏见指责。
+            highlight: During the live Q&A
+            hint: 加上在直播问答中
+          - level: 3
+            label: 完整句
+            en: During the live Q&A, she defended her colleague against accusations of bias and asked the audience to read the full transcript.
+            zh: 直播问答中，她为同事回击偏见指责，并请观众阅读完整文字记录。
+            highlight: asked the audience to read the full transcript
+            hint: 补上请观众读全文

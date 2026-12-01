@@ -1,0 +1,386 @@
+learning:
+  exercises:
+    pipeline:
+      - key: really-appreciate-your-help
+        kind: chunk
+        type: chunk_substitution
+        title: 说非常感谢你的帮助
+        chunk: really appreciate your help
+        chunkMeaning: 由衷感谢相助
+        direction: zh_to_en
+        items:
+          - zh: 我真的很感谢你的帮助。
+            answer: I really appreciate your help.
+            hint: really appreciate your help
+          - zh: 雨天伞被偷，同事送我到地铁，感激不尽。
+            answer: After my umbrella was stolen, a colleague walked me to the station—I really appreciate your help.
+            hint: walked me to the station
+          - zh: 客户回信第一句总是先道谢。
+            answer: Clients often open emails with "I really appreciate your help."
+            hint: open emails with
+      - key: appreciate-you-taking-time
+        kind: chunk
+        type: chunk_substitution
+        title: 说感谢你花时间帮忙
+        chunk: appreciate you taking the time to help
+        chunkMeaning: 感激对方费心相助
+        direction: zh_to_en
+        items:
+          - zh: 感谢你花时间帮我。
+            answer: I appreciate you taking the time to help.
+            hint: appreciate you taking the time to help
+          - zh: 导师周末给我改论文，我特别感激。
+            answer: I appreciate you taking the time to help with my draft over the weekend.
+            hint: over the weekend
+          - zh: 志愿者熬夜布置会场，让人动容。
+            answer: We all appreciate you taking the time to help set up the hall.
+            hint: set up the hall
+      - key: appreciate-how-difficult
+        kind: chunk
+        type: chunk_substitution
+        title: 说理解这事有多难
+        chunk: appreciate how difficult this is
+        chunkMeaning: 体谅其中的难处
+        direction: zh_to_en
+        items:
+          - zh: 我理解这有多难。
+            answer: I appreciate how difficult this is.
+            hint: appreciate how difficult this is
+          - zh: 上司表态：知道大家在压力下不易。
+            answer: The manager said she appreciates how difficult this is for everyone.
+            hint: for everyone
+          - zh: 亲友安慰：看得见你独自扛着的重量。
+            answer: Friends say they appreciate how difficult this is for you.
+            hint: for you
+      - key: greatly-appreciated-support
+        kind: chunk
+        type: chunk_substitution
+        title: 说十分感激你的支持
+        chunk: your support is greatly appreciated
+        chunkMeaning: 支持令人万分感谢
+        direction: zh_to_en
+        items:
+          - zh: 十分感谢你的支持。
+            answer: Your support is greatly appreciated.
+            hint: Your support is greatly appreciated
+          - zh: 公告致谢所有志愿者加班清点物资。
+            answer: The notice says volunteers' support is greatly appreciated.
+            hint: volunteers' support
+          - zh: 筹款页脚写着每一位捐助都弥足珍贵。
+            answer: The page footer says every donation is greatly appreciated.
+            hint: every donation
+      - key: appreciate-your-honesty
+        kind: chunk
+        type: chunk_substitution
+        title: 说感谢你的坦诚
+        chunk: really appreciate your honesty
+        chunkMeaning: 真诚令人感激
+        direction: zh_to_en
+        items:
+          - zh: 我真的很感谢你的坦诚。
+            answer: I really appreciate your honesty.
+            hint: really appreciate your honesty
+          - zh: 棘手谈判中对方实话实说让人安心。
+            answer: In a tough talk, I really appreciate your honesty about the risks.
+            hint: about the risks
+          - zh: 医生直言预后，家属虽难受却心存感激。
+            answer: The family really appreciates your honesty about the prognosis.
+            hint: about the prognosis
+      - key: learn-to-appreciate-quiet
+        kind: chunk
+        type: chunk_substitution
+        title: 说更懂得欣赏安静时光
+        chunk: learned to appreciate quiet time more
+        chunkMeaning: 越发珍惜宁静
+        direction: zh_to_en
+        items:
+          - zh: 我越来越懂得欣赏安静的时刻。
+            answer: 'I''ve learned to appreciate quiet time more.'
+            hint: 'I''ve learned to appreciate quiet time more'
+          - zh: 城市人回乡下后才发现晨雾的可贵。
+            answer: After moving back to the village, she learned to appreciate quiet time more.
+            hint: After moving back
+          - zh: 生病卧床让他重新珍惜独处。
+            answer: Bed rest helped him learn to appreciate quiet time more.
+            hint: Bed rest helped him learn
+      - key: appreciate-value-of-time
+        kind: chunk
+        type: chunk_substitution
+        title: 说开始意识到时间的价值
+        chunk: begin to appreciate the value of time
+        chunkMeaning: 醒悟时间可贵
+        direction: zh_to_en
+        items:
+          - zh: 我开始意识到时间的价值。
+            answer: I'm beginning to appreciate the value of time.
+            hint: beginning to appreciate the value of time
+          - zh: 为人父母后方知陪娃的每一分钟都珍贵。
+            answer: New parents begin to appreciate the value of time with their kids.
+            hint: with their kids
+          - zh: 濒临误机让他重新审视行程安排。
+            answer: Almost missing the flight made him appreciate the value of time.
+            hint: Almost missing the flight
+      - key: appreciate-if-reply-friday
+        kind: chunk
+        type: chunk_substitution
+        title: 说若周五前回复将不胜感激
+        chunk: I'd appreciate it if you could reply by Friday
+        chunkMeaning: 盼周五前答复
+        direction: zh_to_en
+        items:
+          - zh: 若能在周五前回复，我将不胜感激。
+            answer: 'I''d appreciate it if you could reply by Friday.'
+            hint: 'I''d appreciate it if you could reply by Friday'
+          - zh: 商务邮件常用这句话催签章。
+            answer: Business emails often say they'd appreciate it if you could reply by Friday.
+            hint: Business emails often say
+          - zh: 采购写明希望供应商本周末前确认。
+            answer: Procurement added that they'd appreciate it if vendors could reply by Friday.
+            hint: vendors could reply by Friday
+      - key: appreciate-you-being-honest
+        kind: chunk
+        type: chunk_substitution
+        title: 说感谢你对我坦诚
+        chunk: appreciate you being honest with me
+        chunkMeaning: 感激如实相告
+        direction: zh_to_en
+        items:
+          - zh: 谢谢你对我坦诚。
+            answer: I appreciate you being honest with me.
+            hint: appreciate you being honest with me
+          - zh: 朋友直言我脾气变差，我反而感激。
+            answer: I appreciate you being honest with me about my mood lately.
+            hint: about my mood lately
+          - zh: 搭档提醒预算算错，避免了尴尬。
+            answer: I appreciate you being honest with me before we presented the numbers.
+            hint: before we presented
+      - key: appreciate-effort-explaining
+        kind: chunk
+        type: chunk_substitution
+        title: 说感谢你费心解释
+        chunk: really appreciate the effort you put into explaining this
+        chunkMeaning: 讲解费力令人感谢
+        direction: zh_to_en
+        items:
+          - zh: 真的很感谢你为解释这件事所花的心思。
+            answer: I really appreciate the effort you put into explaining this.
+            hint: the effort you put into explaining this
+          - zh: 新手听完后说讲师图解清晰。
+            answer: Beginners said they really appreciate the effort you put into explaining this.
+            hint: Beginners said they
+          - zh: 家长群留言感谢老师反复演示实验步骤。
+            answer: Parents wrote that they really appreciate the effort you put into explaining this in class.
+            hint: in class
+      - key: often-appreciate-more-later
+        kind: chunk
+        type: chunk_substitution
+        title: 说事后往往更懂得珍惜
+        chunk: often appreciate something more
+        chunkMeaning: 事后越发珍重
+        direction: zh_to_en
+        items:
+          - zh: 人往往在失去之后才更懂得珍惜。
+            answer: People often appreciate something more after it's gone.
+            hint: after it's gone
+          - zh: 换岗后她才怀念旧组的默契。
+            answer: She often appreciates her old team more now that she's moved on.
+            hint: now that she's moved on
+          - zh: 健康恢复让患者重新珍视行走。
+            answer: After recovery, patients often appreciate simple movement more.
+            hint: simple movement more
+      - key: appreciate-listen
+        kind: chunk
+        type: chunk_substitution
+        title: 听懂感激相关的说法
+        chunk: appreciate
+        chunkMeaning: 感激；欣赏
+        direction: en_to_zh
+        items:
+          - en: I really appreciate your help.
+            answer: 我真的很感谢你的帮助。
+            hint: your help
+          - en: I'd appreciate it if you could reply by Friday.
+            answer: 若能在周五前回复，我将不胜感激。
+            hint: reply by Friday
+          - en: Your support is greatly appreciated.
+            answer: 十分感谢你的支持。
+            hint: greatly appreciated
+      - key: appreciate-state
+        type: vocab_sentence_building
+        title: 说感谢帮助与感谢坦诚
+        vocabWord: appreciate
+        vocabMeaning: 感激
+        direction: zh_to_en
+        patterns:
+          - chunk: really appreciate
+            items:
+              - zh: 真心感谢你今天陪我来医院。
+                answer: I really appreciate you coming to the hospital with me today.
+                hint: coming to the hospital with me
+              - zh: 团队非常感谢你的快速响应。
+                answer: The team really appreciates your quick response.
+                hint: your quick response
+          - chunk: greatly appreciate
+            items:
+              - zh: 您的捐助对我们意义重大。
+                answer: Your donation is greatly appreciated.
+                hint: Your donation
+              - zh: 合作方十分感谢及时反馈。
+                answer: Partners greatly appreciate timely feedback.
+                hint: timely feedback
+          - chunk: I'd appreciate it if
+            items:
+              - zh: 若能提前一天通知改期，感激不尽。
+                answer: 'I''d appreciate it if you could let me know a day ahead about changes.'
+                hint: a day ahead about changes
+              - zh: 麻烦抄送财务，谢谢。
+                answer: 'I''d appreciate it if you could copy finance on the email.'
+                hint: copy finance
+      - key: appreciate-if-other
+        type: pattern_drill
+        title: 在别的事上请对方帮忙
+        pattern: 'I''d appreciate it if you could [do].'
+        patternMeaning: 若……将不胜感激
+        direction: zh_to_en
+        items:
+          - zh: 若能将文件发我邮箱，感激不尽。
+            answer: 'I''d appreciate it if you could send the file to my inbox.'
+            hint: send the file to my inbox
+          - zh: 明天会前请再确认一遍数据。
+            answer: 'I''d appreciate it if you could double-check the figures before tomorrow''s meeting.'
+            hint: double-check the figures
+          - zh: 麻烦让接待知道我会晚到十分钟。
+            answer: 'I''d appreciate it if you could tell reception I''ll be ten minutes late.'
+            hint: ten minutes late
+      - key: appreciate-noun-other
+        type: pattern_drill
+        title: 感谢别的帮助或品质
+        pattern: appreciate + noun
+        patternMeaning: 感激／欣赏
+        direction: zh_to_en
+        items:
+          - zh: 感谢你的耐心讲解。
+            answer: I appreciate your patience in explaining this.
+            hint: your patience
+          - zh: 我们珍视每一位志愿者的付出。
+            answer: We appreciate every volunteer's contribution.
+            hint: every volunteer's contribution
+          - zh: 读者感谢作者保留细微的幽默。
+            answer: Readers appreciate the author's subtle humor.
+            hint: subtle humor
+      - key: appreciate-doing-other
+        type: pattern_drill
+        title: 感谢别人做别的事
+        pattern: appreciate someone doing
+        patternMeaning: 感激某人做某事
+        direction: zh_to_en
+        items:
+          - zh: 感谢你愿意陪我做复查。
+            answer: I appreciate you coming with me to the follow-up.
+            hint: coming with me to the follow-up
+          - zh: 老板感激她主动加班收尾。
+            answer: The boss appreciates her staying late to wrap up.
+            hint: staying late to wrap up
+          - zh: 社区感谢邻居帮忙扫雪。
+            answer: The block appreciates neighbors shoveling snow together.
+            hint: shoveling snow together
+      - key: learn-to-appreciate-other
+        type: pattern_drill
+        title: 在别的事物上学会欣赏
+        pattern: learn to appreciate
+        patternMeaning: 逐渐懂得珍惜
+        direction: zh_to_en
+        items:
+          - zh: 留学后她更懂欣赏本土文化。
+            answer: After studying abroad, she learned to appreciate her own culture more.
+            hint: her own culture more
+          - zh: 失去健康才重视日常饮食。
+            answer: Losing health helped him learn to appreciate home-cooked meals.
+            hint: home-cooked meals
+          - zh: 孩子长大后方知父母唠叨里的爱。
+            answer: Adults often learn to appreciate their parents' advice later.
+            hint: their parents' advice
+      - key: appreciate-how-other
+        type: pattern_drill
+        title: 理解别的处境有多难
+        pattern: appreciate how [adjective] [something] is
+        patternMeaning: 体谅……有多……
+        direction: zh_to_en
+        items:
+          - zh: 我完全理解你兼顾工作与育儿有多累。
+            answer: I appreciate how tiring it is to balance work and parenting.
+            hint: how tiring it is
+          - zh: 老板知道远程协作沟通多费劲。
+            answer: The manager appreciates how tricky remote communication can be.
+            hint: how tricky
+          - zh: 朋友看得见你独自跨境搬家有多折腾。
+            answer: Friends appreciate how stressful moving countries alone can be.
+            hint: how stressful
+      - key: appreciate-value-other
+        type: pattern_drill
+        title: 意识到别的东西的价值
+        pattern: appreciate the value of
+        patternMeaning: 意识到……的价值
+        direction: zh_to_en
+        items:
+          - zh: 经历了断网才懂稳定网络可贵。
+            answer: After an outage, we appreciate the value of a stable connection.
+            hint: a stable connection
+          - zh: 老员工提醒新人珍惜试错机会。
+            answer: Veterans want rookies to appreciate the value of learning from mistakes.
+            hint: learning from mistakes
+          - zh: 公益课让孩子懂得淡水的珍贵。
+            answer: The workshop helps kids appreciate the value of clean water.
+            hint: clean water
+      - key: appreciate-help-build
+        type: sentence_decomposition
+        title: 把非常感谢帮助说完整
+        sourceKind: chunk
+        sourceText: really appreciate your help
+        fullSentence: I really appreciate your help fixing the slide deck before the client walked in.
+        fullSentenceZh: 客户进门前你帮忙改好了幻灯片，我真的很感谢。
+        levels:
+          - level: 1
+            label: 核心句
+            en: I really appreciate your help.
+            zh: 我真的很感谢你的帮助。
+            highlight: ''
+            hint: 先说真的很感谢帮助
+          - level: 2
+            label: 加做了什么
+            en: I really appreciate your help fixing the slides.
+            zh: 我真的很感谢你帮忙改幻灯片。
+            highlight: fixing the slides
+            hint: 加上帮忙改幻灯片
+          - level: 3
+            label: 完整句
+            en: I really appreciate your help fixing the slide deck before the client walked in.
+            zh: 客户进门前你帮忙改好了幻灯片，我真的很感谢。
+            highlight: before the client walked in
+            hint: 补上客户进门前
+      - key: appreciate-reply-build
+        type: sentence_decomposition
+        title: 把盼周五前回复说完整
+        sourceKind: chunk
+        sourceText: I'd appreciate it if you could reply by Friday
+        fullSentence: 'I''d appreciate it if you could reply by Friday so we can lock the venue before the weekend.'
+        fullSentenceZh: 若能在周五前回复，我们好赶在周末前把场地定下来，不胜感激。
+        levels:
+          - level: 1
+            label: 核心句
+            en: 'I''d appreciate it if you could reply by Friday.'
+            zh: 若能在周五前回复，我将不胜感激。
+            highlight: ''
+            hint: 先说盼周五前回复
+          - level: 2
+            label: 加原因
+            en: 'I''d appreciate it if you could reply by Friday so we can plan ahead.'
+            zh: 若周五前回复，我们好提前安排，感激不尽。
+            highlight: so we can plan ahead
+            hint: 加上以便提前安排
+          - level: 3
+            label: 完整句
+            en: 'I''d appreciate it if you could reply by Friday so we can lock the venue before the weekend.'
+            zh: 若能在周五前回复，我们好赶在周末前把场地定下来，不胜感激。
+            highlight: lock the venue before the weekend
+            hint: 补上锁定场地

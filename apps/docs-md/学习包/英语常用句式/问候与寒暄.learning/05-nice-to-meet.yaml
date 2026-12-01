@@ -1,0 +1,41 @@
+learning:
+  exercises:
+    pipeline:
+      - key: nice-to-meet
+        type: pattern_drill
+        title: Nice to meet：认识你、我也是、她
+        pattern: Nice to meet [someone].
+        patternMeaning: 很高兴认识……
+        direction: zh_to_en
+        items:
+          - zh: 很高兴认识你。
+            answer: Nice to meet you.
+            hint: 第一次见面用 meet
+          - zh: 嗨，我叫 Jack，很高兴认识你。
+            answer: Hi, I'm Jack. Nice to meet you.
+            hint: 先自报姓名
+          - zh: 我也很高兴认识你。
+            answer: Nice to meet you too.
+            hint: too 是也
+          - zh: 很高兴认识她。
+            answer: Nice to meet her.
+            hint: 换成 her
+          - zh: 我叫 Emma。很高兴认识你。我也很高兴认识你。
+            answer: 'A: I''m Emma. B: Nice to meet you. A: Nice to meet you too.'
+            hint: 双方都说 nice to meet
+      - key: nice-to-meet-listen
+        type: pattern_drill
+        title: 听懂很高兴认识你
+        pattern: Nice to meet [someone].
+        patternMeaning: 很高兴认识……
+        direction: en_to_zh
+        items:
+          - en: Nice to meet you.
+            answer: 很高兴认识你。
+            hint: meet 是第一次
+          - en: Hi, I'm Emma. Nice to meet you.
+            answer: 嗨，我叫 Emma。很高兴认识你。
+            hint: 自报姓名后接 meet
+          - en: 'A: I''m Emma. B: Nice to meet you too.'
+            answer: A：我叫 Emma。B：我也很高兴认识你。
+            hint: too 是也

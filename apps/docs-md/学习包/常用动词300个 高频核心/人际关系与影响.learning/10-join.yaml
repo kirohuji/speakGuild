@@ -1,0 +1,386 @@
+learning:
+  exercises:
+    pipeline:
+      - key: would-you-like-to-join-us
+        kind: chunk
+        type: chunk_substitution
+        title: 说要不要一起
+        chunk: would you like to join us
+        chunkMeaning: 要不要加入我们
+        direction: zh_to_en
+        items:
+          - zh: 你要不要跟我们一起？
+            answer: Would you like to join us?
+            hint: Would you like to join us
+          - zh: 她问我要不要一起吃午饭。
+            answer: She asked if I would like to join them for lunch.
+            hint: join them for lunch
+          - zh: 欢迎新同事加入我们聊天。
+            answer: New teammates are welcome to join us in the chat.
+            hint: join us in the chat
+      - key: join-us-for-dinner
+        kind: chunk
+        type: chunk_substitution
+        title: 说一起吃晚饭
+        chunk: join us for dinner
+        chunkMeaning: 和我们一起吃晚饭
+        direction: zh_to_en
+        items:
+          - zh: 要不要和我们一起吃晚饭？
+            answer: Would you like to join us for dinner?
+            hint: join us for dinner
+          - zh: 他今晚没法跟我们一起吃。
+            answer: He can't join us for dinner tonight.
+            hint: can't join us for dinner
+          - zh: 师姐邀请学妹周五共进晚餐。
+            answer: Her senior invited her to join them for dinner on Friday.
+            hint: on Friday
+      - key: join-the-team
+        kind: chunk
+        type: chunk_substitution
+        title: 说加入团队
+        chunk: joined the team in March
+        chunkMeaning: 三月加入团队
+        direction: zh_to_en
+        items:
+          - zh: 他三月加入了团队。
+            answer: He joined the team in March.
+            hint: joined the team in March
+          - zh: 她刚加入销售组。
+            answer: She just joined the sales team.
+            hint: joined the sales team
+          - zh: 新人下周正式进项目组。
+            answer: The new hire will join the project team next week.
+            hint: will join the project team
+      - key: join-the-meeting-online
+        kind: chunk
+        type: chunk_substitution
+        title: 说线上参会
+        chunk: I'll join the meeting online
+        chunkMeaning: 线上参加会议
+        direction: zh_to_en
+        items:
+          - zh: 我会线上参加会议。
+            answer: 'I''ll join the meeting online.'
+            hint: 'I''ll join the meeting online'
+          - zh: 他出差在外只能远程接入。
+            answer: He's traveling, so he'll join the meeting online.
+            hint: He's traveling
+          - zh: 请九点前点击进入会议室。
+            answer: Please join the meeting online before nine.
+            hint: before nine
+      - key: join-in-the-discussion
+        kind: chunk
+        type: chunk_substitution
+        title: 说欢迎加入讨论
+        chunk: join in the discussion
+        chunkMeaning: 参与讨论
+        direction: zh_to_en
+        items:
+          - zh: 欢迎加入讨论。
+            answer: Feel free to join in the discussion.
+            hint: Feel free to join in the discussion
+          - zh: 害羞的学生也需要被鼓励开口。
+            answer: Shy students need encouragement to join in the discussion.
+            hint: need encouragement to join in
+          - zh: 主持人请观众扫码留言参与。
+            answer: The host asked viewers to join in the discussion via the QR code.
+            hint: via the QR code
+      - key: join-the-conversation
+        kind: chunk
+        type: chunk_substitution
+        title: 说中途加入对话
+        chunk: joined the conversation halfway through
+        chunkMeaning: 聊到一半才加入
+        direction: zh_to_en
+        items:
+          - zh: 他聊到一半才加入对话。
+            answer: He joined the conversation halfway through.
+            hint: joined the conversation halfway through
+          - zh: 我进门时他们已经在争论了。
+            answer: They were already arguing when I joined the conversation.
+            hint: when I joined the conversation
+          - zh: 新手往往不敢插话。
+            answer: Beginners often find it hard to join a conversation when it's already heated.
+            hint: when it's already heated
+      - key: join-forces-with-charity
+        kind: chunk
+        type: chunk_substitution
+        title: 说和慈善机构联手
+        chunk: joined forces with a local charity
+        chunkMeaning: 与当地慈善组织合作
+        direction: zh_to_en
+        items:
+          - zh: 我们队和当地慈善机构联手了。
+            answer: Our team joined forces with a local charity.
+            hint: joined forces with a local charity
+          - zh: 两校社团联合起来办义卖。
+            answer: The two clubs joined forces to run a charity sale.
+            hint: joined forces to run
+          - zh: 公司准备和非营利组织共同救灾。
+            answer: The company plans to join forces with an NGO on disaster relief.
+            hint: on disaster relief
+      - key: join-together-to-help
+        kind: chunk
+        type: chunk_substitution
+        title: 说联合起来帮忙
+        chunk: several groups joined together to help
+        chunkMeaning: 多股力量合力相助
+        direction: zh_to_en
+        items:
+          - zh: 几个团体联合起来帮忙。
+            answer: Several groups joined together to help.
+            hint: joined together to help
+          - zh: 邻居们自发联合起来清理废墟。
+            answer: Neighbors joined together to clear the rubble.
+            hint: joined together to clear
+          - zh: 各国基金联手支援灾区。
+            answer: Funds from several countries joined together to support the affected area.
+            hint: support the affected area
+      - key: join-company-last-year
+        kind: chunk
+        type: chunk_substitution
+        title: 说去年进公司
+        chunk: joined the company last year
+        chunkMeaning: 去年入职
+        direction: zh_to_en
+        items:
+          - zh: 她去年进了这家公司。
+            answer: She joined the company last year.
+            hint: joined the company last year
+          - zh: 他退学后加入了初创企业。
+            answer: After dropping out, he joined a startup.
+            hint: joined a startup
+          - zh: 大部分实习生七月入职。
+            answer: Most interns join the company in July.
+            hint: join the company in July
+      - key: invited-to-join-project
+        kind: chunk
+        type: chunk_substitution
+        title: 说受邀参与项目
+        chunk: invited me to join the project
+        chunkMeaning: 邀请我加入项目
+        direction: zh_to_en
+        items:
+          - zh: 他们邀请我加入项目。
+            answer: They invited me to join the project.
+            hint: invited me to join the project
+          - zh: 导师劝她参与跨学院课题。
+            answer: Her advisor invited her to join the cross-campus project.
+            hint: cross-campus project
+          - zh: 他委婉拒绝了加入董事会的邀请。
+            answer: He politely declined the invitation to join the board.
+            hint: invitation to join the board
+      - key: hard-to-join-conversation
+        kind: chunk
+        type: chunk_substitution
+        title: 说很难插进谈话
+        chunk: difficult to join a conversation when
+        chunkMeaning: 在某些情况下难加入对话
+        direction: zh_to_en
+        items:
+          - zh: 大家聊得正嗨时很难插话。
+            answer: 'It can be difficult to join a conversation when everyone is talking at once.'
+            hint: when everyone is talking at once
+          - zh: 我不认识任何人，不敢加入他们的讨论。
+            answer: I didn't know anyone, so it was difficult to join their conversation.
+            hint: it was difficult to join
+          - zh: 线上会议里没人开麦就更难参与了。
+            answer: 'It''s even harder to join a conversation when nobody unmutes.'
+            hint: when nobody unmutes
+      - key: join-listen
+        kind: chunk
+        type: chunk_substitution
+        title: 听懂加入相关的说法
+        chunk: join
+        chunkMeaning: 加入
+        direction: en_to_zh
+        items:
+          - en: Would you like to join us for dinner?
+            answer: 要不要跟我们一起吃晚饭？
+            hint: for dinner
+          - en: Feel free to join in the discussion.
+            answer: 欢迎加入讨论。
+            hint: join in the discussion
+          - en: He joined the team in March.
+            answer: 他三月加入了团队。
+            hint: in March
+      - key: join-state
+        type: vocab_sentence_building
+        title: 说加入活动与加入团队
+        vocabWord: join
+        vocabMeaning: 加入
+        direction: zh_to_en
+        patterns:
+          - chunk: join a meeting
+            items:
+              - zh: 我十点准时入会。
+                answer: I'll join the meeting at ten sharp.
+                hint: at ten sharp
+              - zh: 她能远程加入周会吗？
+                answer: Can she join the weekly meeting remotely?
+                hint: remotely
+          - chunk: join the team
+            items:
+              - zh: 欢迎新设计师加入设计组。
+                answer: Welcome—the new designer joined the team today.
+                hint: joined the team today
+              - zh: 他打算秋天加入研究团队。
+                answer: He plans to join the research team in the fall.
+                hint: in the fall
+          - chunk: join in the discussion
+            items:
+              - zh: 有想法就参与讨论。
+                answer: Join in the discussion if you have ideas.
+                hint: if you have ideas
+              - zh: 她听了一会儿才开口。
+                answer: She joined in the discussion after listening for a while.
+                hint: after listening for a while
+      - key: join-for-something-other
+        type: pattern_drill
+        title: 和别人一起参加别的事
+        pattern: Would you like to join [someone] for [something]?
+        patternMeaning: 要不要和……一起……
+        direction: zh_to_en
+        items:
+          - zh: 周末要不要跟我们去爬山？
+            answer: Would you like to join us for a hike this weekend?
+            hint: for a hike
+          - zh: 她想邀请你一起去看展。
+            answer: She'd like you to join her for the exhibition.
+            hint: for the exhibition
+          - zh: 下班后要不要一起喝杯咖啡？
+            answer: Would you like to join me for coffee after work?
+            hint: for coffee after work
+      - key: join-team-other
+        type: pattern_drill
+        title: 加入别的团队或组织
+        pattern: join [a group/team]
+        patternMeaning: 加入团队
+        direction: zh_to_en
+        items:
+          - zh: 他明年可能转会到别的俱乐部。
+            answer: He might join another club next year.
+            hint: join another club
+          - zh: 许多志愿者加入了救援队列。
+            answer: Many volunteers joined the rescue crew.
+            hint: the rescue crew
+          - zh: 她拒绝加入任何政党。
+            answer: She refused to join any political party.
+            hint: refused to join
+      - key: join-meeting-other
+        type: pattern_drill
+        title: 以别的方式参加会议
+        pattern: join a meeting
+        patternMeaning: 参加会议
+        direction: zh_to_en
+        items:
+          - zh: 请提前五分钟进会议室。
+            answer: Please join the meeting five minutes early.
+            hint: five minutes early
+          - zh: 他迟到才匆忙接入视频会。
+            answer: He joined the video meeting in a rush after being late.
+            hint: in a rush
+          - zh: 客户代表无法到场，只能电话接入。
+            answer: The client rep couldn't attend and joined the meeting by phone.
+            hint: by phone
+      - key: join-in-other
+        type: pattern_drill
+        title: 参与别的正在进行的活动
+        pattern: join in
+        patternMeaning: 加入进来
+        direction: zh_to_en
+        items:
+          - zh: 孩子们都加入了合唱。
+            answer: The kids all joined in the singing.
+            hint: joined in the singing
+          - zh: 别光旁观，一起玩吧。
+            answer: Don't just watch—join in the game.
+            hint: join in the game
+          - zh: 她犹豫了几秒才跟着跳起来。
+            answer: She hesitated for a few seconds before joining in the dance.
+            hint: before joining in
+      - key: join-forces-other
+        type: pattern_drill
+        title: 和别的一方联手
+        pattern: join forces with [someone]
+        patternMeaning: 联手
+        direction: zh_to_en
+        items:
+          - zh: 两家实验室决定联合研发。
+            answer: The two labs decided to join forces on research.
+            hint: join forces on research
+          - zh: 社区和学校联手办读书会。
+            answer: The community center joined forces with the school for a reading club.
+            hint: for a reading club
+          - zh: 竞争对手罕见地合作救灾。
+            answer: Rivals joined forces temporarily to deliver aid.
+            hint: joined forces temporarily
+      - key: join-conversation-other
+        type: pattern_drill
+        title: 在别的对话里插话
+        pattern: join a conversation
+        patternMeaning: 加入对话
+        direction: zh_to_en
+        items:
+          - zh: 她礼貌地等对方停顿才开口。
+            answer: She waited for a pause before joining the conversation.
+            hint: before joining the conversation
+          - zh: 我听不懂术语，不敢加入他们的技术讨论。
+            answer: I didn't know the jargon, so I didn't join the technical conversation.
+            hint: the technical conversation
+          - zh: 新人被鼓励在站会上发言。
+            answer: New hires are encouraged to join the stand-up conversation.
+            hint: the stand-up conversation
+      - key: join-us-build
+        type: sentence_decomposition
+        title: 把邀请一起吃晚饭说完整
+        sourceKind: chunk
+        sourceText: join us for dinner
+        fullSentence: If you're free on Friday, would you like to join us for dinner at the new place downtown?
+        fullSentenceZh: 周五有空的话，要不要跟我们去市中心那家新店吃晚饭？
+        levels:
+          - level: 1
+            label: 核心句
+            en: Would you like to join us for dinner?
+            zh: 要不要跟我们一起吃晚饭？
+            highlight: ''
+            hint: 先问要不要一起吃晚饭
+          - level: 2
+            label: 加时间
+            en: If you're free on Friday, would you like to join us for dinner?
+            zh: 周五有空的话，要不要跟我们一起吃晚饭？
+            highlight: If you're free on Friday
+            hint: 加上周五有空
+          - level: 3
+            label: 完整句
+            en: If you're free on Friday, would you like to join us for dinner at the new place downtown?
+            zh: 周五有空的话，要不要跟我们去市中心那家新店吃晚饭？
+            highlight: at the new place downtown
+            hint: 补上在哪吃
+      - key: join-discussion-build
+        type: sentence_decomposition
+        title: 把加入讨论说完整
+        sourceKind: chunk
+        sourceText: join in the discussion
+        fullSentence: After listening for a while, I finally joined in the discussion and shared my view on the budget.
+        fullSentenceZh: 听了一会儿之后，我终于加入讨论，谈了我对预算的看法。
+        levels:
+          - level: 1
+            label: 核心句
+            en: I joined in the discussion.
+            zh: 我加入了讨论。
+            highlight: ''
+            hint: 先说加入讨论
+          - level: 2
+            label: 加听了一会儿
+            en: After listening for a while, I joined in the discussion.
+            zh: 听了一会儿之后，我加入了讨论。
+            highlight: After listening for a while
+            hint: 加上听了一会儿
+          - level: 3
+            label: 完整句
+            en: After listening for a while, I finally joined in the discussion and shared my view on the budget.
+            zh: 听了一会儿之后，我终于加入讨论，谈了我对预算的看法。
+            highlight: shared my view on the budget
+            hint: 补上分享了什么看法

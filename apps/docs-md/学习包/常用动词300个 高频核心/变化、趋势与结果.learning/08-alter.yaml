@@ -1,0 +1,386 @@
+learning:
+  exercises:
+    pipeline:
+      - key: fundamentally-alter-understanding
+        kind: chunk
+        type: chunk_substitution
+        title: 说从根本上改变认识
+        chunk: fundamentally alter our understanding
+        chunkMeaning: 从根本上改变我们的理解
+        direction: zh_to_en
+        items:
+          - zh: 这项发现从根本上改变了我们的认识。
+            answer: The discovery fundamentally altered our understanding.
+            hint: The discovery fundamentally altered
+          - zh: 新数据出来后，学界不得不重写教科书。
+            answer: After the new data, scholars had to let it fundamentally alter our understanding.
+            hint: scholars had to let it
+          - zh: 实地勘测让工程师对地质风险改观极大。
+            answer: Field surveys fundamentally altered our understanding of the site risks.
+            hint: of the site risks
+      - key: alter-behavior
+        kind: chunk
+        type: chunk_substitution
+        title: 说改变行为
+        chunk: feedback can alter behavior
+        chunkMeaning: 反馈能改变行为
+        direction: zh_to_en
+        items:
+          - zh: 及时反馈能改变用户行为。
+            answer: Timely feedback can alter behavior.
+            hint: Timely feedback can
+          - zh: 阳性率公示后，居民戴口罩更积极了。
+            answer: Publishing case rates showed how feedback can alter behavior.
+            hint: Publishing case rates
+          - zh: 教练录像回看，球员动作慢慢调整过来。
+            answer: Video review helped show that feedback can alter behavior on the pitch.
+            hint: on the pitch
+      - key: alter-the-outcome
+        kind: chunk
+        type: chunk_substitution
+        title: 说改变结果
+        chunk: one small decision could alter the outcome
+        chunkMeaning: 一个小决定可能改变结果
+        direction: zh_to_en
+        items:
+          - zh: 一个小决定就可能改写结局。
+            answer: One small decision could alter the outcome.
+            hint: One small decision could
+          - zh: 开庭前换证人，也许整条案子走向就不同了。
+            answer: Swapping a witness before trial—one small decision could alter the outcome.
+            hint: Swapping a witness
+          - zh: 围棋落子差半目，胜负天翻地覆。
+            answer: In Go, placing one stone wrong shows one small decision could alter the outcome.
+            hint: placing one stone wrong
+      - key: alter-the-plan
+        kind: chunk
+        type: chunk_substitution
+        title: 说修改计划
+        chunk: alter the plan
+        chunkMeaning: 修改计划
+        direction: zh_to_en
+        items:
+          - zh: 暴雨预警后，我们只好修改计划。
+            answer: After the storm alert, we had to alter the plan.
+            hint: After the storm alert
+          - zh: 供应商跳票，项目经理连夜改排期。
+            answer: When the vendor bailed, the PM worked overnight to alter the plan.
+            hint: the PM worked overnight
+          - zh: 体检不过跑道，机组只能换备用机场。
+            answer: Failed runway checks forced the crew to alter the plan.
+            hint: Failed runway checks
+      - key: altered-the-way-we-work
+        kind: chunk
+        type: chunk_substitution
+        title: 说改变工作方式
+        chunk: technology has altered the way we work
+        chunkMeaning: 技术改变了我们的工作方式
+        direction: zh_to_en
+        items:
+          - zh: 技术已经改变了我们的工作方式。
+            answer: Technology has altered the way we work.
+            hint: Technology has altered
+          - zh: 远程协作工具普及后，办公室文化都不一样了。
+            answer: Remote tools show how technology has altered the way we work.
+            hint: Remote tools
+          - zh: 自动化评审让很多设计来回改稿更快。
+            answer: Automated reviews are another way technology has altered the way we work.
+            hint: Automated reviews
+      - key: information-altered-opinion
+        kind: chunk
+        type: chunk_substitution
+        title: 说新信息改了看法
+        chunk: new information altered my opinion
+        chunkMeaning: 新信息改变了我的看法
+        direction: zh_to_en
+        items:
+          - zh: 新情报让我改变了主意。
+            answer: New information altered my opinion.
+            hint: New information altered my opinion
+          - zh: 听完当事人录音，陪审员态度软化了。
+            answer: After the recording, new information altered my opinion on the case.
+            hint: on the case
+          - zh: 顾问发了竞品拆解，董事会风向变了。
+            answer: The competitor teardown was new information that altered my opinion.
+            hint: competitor teardown
+      - key: slightly-altered-design
+        kind: chunk
+        type: chunk_substitution
+        title: 说略改设计
+        chunk: slightly altered the design
+        chunkMeaning: 略作修改设计
+        direction: zh_to_en
+        items:
+          - zh: 我们只稍微改动了设计。
+            answer: We slightly altered the design.
+            hint: We slightly altered
+          - zh: 客户嫌棱角太硬，工业设计师圆了倒角。
+            answer: The client hated sharp corners, so we slightly altered the design.
+            hint: sharp corners
+          - zh: 为省钱，外壳色号从磨砂灰调成浅银。
+            answer: To cut costs, we slightly altered the design of the shell color.
+            hint: shell color
+      - key: tailor-altered-jacket
+        kind: chunk
+        type: chunk_substitution
+        title: 说裁缝改了衣服
+        chunk: tailor altered the jacket to fit me
+        chunkMeaning: 裁缝把夹克改到合身
+        direction: zh_to_en
+        items:
+          - zh: 裁缝把夹克改到很合身。
+            answer: The tailor altered the jacket to fit me.
+            hint: The tailor altered
+          - zh: 婚礼前夜，袖口还被收短了一指。
+            answer: The night before the wedding, the tailor altered the jacket to fit me better.
+            hint: better
+          - zh: 二手西装肩线太宽，师傅垫薄垫肩顺下去了。
+            answer: The secondhand suit was boxy; the tailor altered the jacket to fit me.
+            hint: secondhand suit
+      - key: document-has-been-altered
+        kind: chunk
+        type: chunk_substitution
+        title: 说文件被改过
+        chunk: document has been altered
+        chunkMeaning: 文件已被修改
+        direction: zh_to_en
+        items:
+          - zh: 这份文件被人动过手脚。
+            answer: The document has been altered.
+            hint: The document has been altered
+          - zh: 哈希对不上，审计怀疑合同页被换过。
+            answer: The hash mismatch shows the document has been altered.
+            hint: hash mismatch
+          - zh: 笔迹鉴定科确认签名区有覆盖痕迹。
+            answer: Forensics confirmed the document has been altered near the signature.
+            hint: near the signature
+      - key: altered-structure-main-idea
+        kind: chunk
+        type: chunk_substitution
+        title: 说不改主旨只调结构
+        chunk: altered the structure without changing the main idea
+        chunkMeaning: 在不改变主旨的情况下调整结构
+        direction: zh_to_en
+        items:
+          - zh: 她只调整了结构，没有改主旨。
+            answer: She altered the structure without changing the main idea.
+            hint: She altered the structure
+          - zh: 编辑让他把段落顺序重排，观点照旧。
+            answer: The editor wanted him to alter the structure without changing the main idea.
+            hint: The editor wanted
+          - zh: 答辩幻灯只换了章节顺序，核心论点没动。
+            answer: For the defense, we altered the structure without changing the main idea.
+            hint: For the defense
+      - key: gradually-altered-thinking
+        kind: chunk
+        type: chunk_substitution
+        title: 说慢慢改变了想法
+        chunk: experience gradually altered the way he thought about work
+        chunkMeaning: 经历逐渐改变了他对工作的看法
+        direction: zh_to_en
+        items:
+          - zh: 阅历慢慢改变了他对工作的看法。
+            answer: Experience gradually altered the way he thought about work.
+            hint: Experience gradually altered
+          - zh: 三次创业失败后，他不再迷信加班文化。
+            answer: After three failed startups, experience gradually altered the way he thought about work.
+            hint: three failed startups
+          - zh: 驻外三年回国，他对晋升路径评价不同了。
+            answer: Three years abroad meant experience gradually altered the way he thought about work.
+            hint: Three years abroad
+      - key: alter-listen
+        kind: chunk
+        type: chunk_substitution
+        title: 听懂 alter 相关表达
+        chunk: alter
+        chunkMeaning: 改变
+        direction: en_to_zh
+        items:
+          - en: One typo could alter the outcome of the vote.
+            answer: 一个笔误就可能改变投票结果。
+            hint: outcome of the vote
+          - en: The tailor altered the dress so it would fit her shoulders.
+            answer: 裁缝改了裙子，好让她肩膀合身。
+            hint: fit her shoulders
+          - en: New evidence fundamentally altered our understanding of the incident.
+            answer: 新证据从根本上改变了我们对事件的看法。
+            hint: of the incident
+      - key: alter-state
+        type: vocab_sentence_building
+        title: 说改动、根本改变与改行为
+        vocabWord: alter
+        vocabMeaning: 改变
+        direction: zh_to_en
+        patterns:
+          - chunk: alter something
+            items:
+              - zh: 政策微调可能改变市场预期。
+                answer: A small policy tweak could alter market expectations.
+                hint: market expectations
+              - zh: 换一行免责声明就能改合同含义。
+                answer: Changing one disclaimer line could alter the contract meaning.
+                hint: disclaimer line
+          - chunk: fundamentally alter
+            items:
+              - zh: 基因编辑可能从根本上改变作物抗病性。
+                answer: Gene editing could fundamentally alter crop resistance.
+                hint: crop resistance
+              - zh: 战争从根本上改变了边境民众生计。
+                answer: The war fundamentally altered livelihoods along the border.
+                hint: along the border
+          - chunk: alter behavior
+            items:
+              - zh: 电价分时计价意在改变用电习惯。
+                answer: Time-of-use pricing aims to alter behavior around electricity.
+                hint: around electricity
+              - zh: 公开排行榜有时能改变学生刷题方式。
+                answer: Public leaderboards can alter behavior in how students practice.
+                hint: how students practice
+      - key: alter-something-other
+        type: pattern_drill
+        title: 说改变别的事物
+        pattern: alter [something]
+        patternMeaning: 改变……
+        direction: zh_to_en
+        items:
+          - zh: 新规章改变了考勤统计方式。
+            answer: The new rule altered the way attendance is tracked.
+            hint: attendance is tracked
+          - zh: 她把菜谱盐量减半，口味更清爽。
+            answer: She altered the recipe by halving the salt.
+            hint: halving the salt
+          - zh: 翻新只改门窗，没动承重墙。
+            answer: The renovation altered the windows and doors but not the load-bearing walls.
+            hint: load-bearing walls
+      - key: alter-the-way-other
+        type: pattern_drill
+        title: 说改变别的方式
+        pattern: alter the way [clause]
+        patternMeaning: 改变……的方式
+        direction: zh_to_en
+        items:
+          - zh: 流媒体改变了我们看电影的习惯。
+            answer: Streaming altered the way we watch films.
+            hint: we watch films
+          - zh: 健康码曾短暂改变我们进商场的流程。
+            answer: Health codes briefly altered the way we entered malls.
+            hint: entered malls
+          - zh: 大型语言模型正在改变学生写作业的路径。
+            answer: Large language models are altering the way students draft homework.
+            hint: draft homework
+      - key: be-altered-other
+        type: pattern_drill
+        title: 说别处被修改
+        pattern: "[something] has been altered"
+        patternMeaning: ……已被改动
+        direction: zh_to_en
+        items:
+          - zh: 监控录像在关键时刻缺了半分钟。
+            answer: The surveillance footage has been altered at a critical moment.
+            hint: at a critical moment
+          - zh: 化验单数值与原始仪读数不符。
+            answer: The lab report has been altered from the raw instrument readings.
+            hint: raw instrument readings
+          - zh: 这幅版画边缘颜色与馆藏品谱不一致。
+            answer: The print has been altered near the edges compared with the museum reference.
+            hint: museum reference
+      - key: alter-plan-other
+        type: pattern_drill
+        title: 说在别处改计划
+        pattern: alter the plan
+        patternMeaning: 修改计划
+        direction: zh_to_en
+        items:
+          - zh: 签证延误，蜜月行程只得改路线。
+            answer: Visa delays forced us to alter the plan for the honeymoon route.
+            hint: honeymoon route
+          - zh: 主演受伤，剧组连夜改拍摄表。
+            answer: The lead actor's injury made the crew alter the plan overnight.
+            hint: overnight
+          - zh: 潮水抬高，登陆演习时间整体后移。
+            answer: Higher tides made the command alter the plan for the landing drill.
+            hint: landing drill
+      - key: fundamentally-alter-other
+        type: pattern_drill
+        title: 说从根本上改变别的认识
+        pattern: fundamentally alter [something]
+        patternMeaning: 从根本上改变……
+        direction: zh_to_en
+        items:
+          - zh: 量子实验动摇了经典因果观。
+            answer: The quantum test fundamentally altered views on classical causality.
+            hint: classical causality
+          - zh: 公布尸检报告后，公众对事故原因判断变了。
+            answer: Releasing the autopsy fundamentally altered public understanding of the crash.
+            hint: of the crash
+          - zh: 支教一年回来，她对教育公平看法深刻不同。
+            answer: A year teaching in the village fundamentally altered her view on equity in education.
+            hint: equity in education
+      - key: slightly-alter-other
+        type: pattern_drill
+        title: 说在别处略作改动
+        pattern: slightly alter [something]
+        patternMeaning: 略改……
+        direction: zh_to_en
+        items:
+          - zh: 编辑让她把标题语气软一点。
+            answer: The editor asked her to slightly alter the headline tone.
+            hint: headline tone
+          - zh: 把酱汁多收一分钟，稠度刚好。
+            answer: Slightly alter the sauce by reducing it one more minute.
+            hint: one more minute
+          - zh: 舞者把最后一个亮相角度微调了两度。
+            answer: The dancer slightly altered the final pose by two degrees.
+            hint: final pose
+      - key: alter-structure-build
+        type: sentence_decomposition
+        title: 把略改结构说完整
+        sourceKind: chunk
+        sourceText: altered the structure without changing the main idea
+        fullSentence: After peer review, I altered the structure without changing the main idea so the argument would read more clearly.
+        fullSentenceZh: 同行评审后，我在不改动主旨的前提下调整了结构，让论证更好读。
+        levels:
+          - level: 1
+            label: 核心句
+            en: I altered the structure without changing the main idea.
+            zh: 我在不改动主旨的前提下调整了结构。
+            highlight: ''
+            hint: 先说不改主旨只调结构
+          - level: 2
+            label: 加目的
+            en: I altered the structure without changing the main idea so the argument would read more clearly.
+            zh: 我在不改动主旨的前提下调整了结构，让论证更好读。
+            highlight: so the argument would read more clearly
+            hint: 加上让论证更好读
+          - level: 3
+            label: 完整句
+            en: After peer review, I altered the structure without changing the main idea so the argument would read more clearly.
+            zh: 同行评审后，我在不改动主旨的前提下调整了结构，让论证更好读。
+            highlight: After peer review
+            hint: 补上同行评审后
+      - key: alter-opinion-build
+        type: sentence_decomposition
+        title: 把看法被新信息改变说完整
+        sourceKind: chunk
+        sourceText: new information altered my opinion
+        fullSentence: When the whistleblower emailed the logs, new information altered my opinion about whether we should delay the launch.
+        fullSentenceZh: 吹哨人发来日志后，新信息让我对是否延期上线改了看法。
+        levels:
+          - level: 1
+            label: 核心句
+            en: New information altered my opinion.
+            zh: 新信息改变了我的看法。
+            highlight: ''
+            hint: 先说新信息改看法
+          - level: 2
+            label: 加对象
+            en: New information altered my opinion about the launch date.
+            zh: 新信息让我对上线日期改了看法。
+            highlight: about the launch date
+            hint: 加上对上线日期
+          - level: 3
+            label: 完整句
+            en: When the whistleblower emailed the logs, new information altered my opinion about whether we should delay the launch.
+            zh: 吹哨人发来日志后，新信息让我对是否延期上线改了看法。
+            highlight: whether we should delay the launch
+            hint: 补上是否延期上线

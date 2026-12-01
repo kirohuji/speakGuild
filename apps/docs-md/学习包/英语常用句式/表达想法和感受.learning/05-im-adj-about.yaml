@@ -1,0 +1,41 @@
+learning:
+  exercises:
+    pipeline:
+      - key: im-adj-about
+        type: pattern_drill
+        title: I'm ... about：期待旅行、紧张明天、担心面试
+        pattern: I'm [adjective] about [something].
+        patternMeaning: 我对……感到……
+        direction: zh_to_en
+        items:
+          - zh: 我很期待这次旅行。
+            answer: I'm excited about the trip.
+            hint: excited about 是对……期待
+          - zh: 我对明天有点紧张。
+            answer: I'm a little nervous about tomorrow.
+            hint: nervous about 是对……紧张
+          - zh: 她对面试挺紧张的。
+            answer: She's pretty nervous about the interview.
+            hint: interview 是面试
+          - zh: 我不生气。我只是有点担心这件事。
+            answer: I'm not angry. I'm just a little worried about this.
+            hint: worried about 是担心
+          - zh: 你对面试感觉怎么样？我还挺紧张的。
+            answer: 'A: How do you feel about the interview? B: I''m pretty nervous about it.'
+            hint: about it 指面试
+      - key: im-adj-about-listen
+        type: pattern_drill
+        title: 听懂 I'm ... about
+        pattern: I'm [adjective] about [something].
+        patternMeaning: 我对……感到……
+        direction: en_to_zh
+        items:
+          - en: I'm happy about the news.
+            answer: 我对这个消息感到高兴。
+            hint: happy about 是对……高兴
+          - en: I'm confused about this part.
+            answer: 我对这一部分感到困惑。
+            hint: confused about 是困惑
+          - en: 'A: How do you feel about the interview? B: I''m pretty nervous about it.'
+            answer: A：你对面试感觉怎么样？B：我还挺紧张的。
+            hint: pretty nervous 是挺紧张

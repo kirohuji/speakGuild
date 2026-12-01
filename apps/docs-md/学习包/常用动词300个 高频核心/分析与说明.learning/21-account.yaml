@@ -1,0 +1,385 @@
+learning:
+  exercises:
+    pipeline:
+      - key: account-for-difference
+        kind: chunk
+        type: chunk_substitution
+        title: 说如何解释差异
+        chunk: How do you account for the difference
+        chunkMeaning: 你怎么解释这个差别
+        direction: zh_to_en
+        items:
+          - zh: 你怎么解释这个差异？
+            answer: How do you account for the difference?
+            hint: How do you account for the difference
+          - zh: 审稿人追问团队如何解释两组结果的差异。
+            answer: The reviewer asked how the team accounts for the difference.
+            hint: accounts for
+          - zh: 汇报里必须说明如何解释销售与流量的落差。
+            answer: The report must show how we account for the difference between sales and traffic.
+            hint: between sales and traffic
+      - key: accounts-for-percentage
+        kind: chunk
+        type: chunk_substitution
+        title: 说占某个比例
+        chunk: mobile traffic accounts for 70% of all visits
+        chunkMeaning: 移动端流量占访问量的七成
+        direction: zh_to_en
+        items:
+          - zh: 移动端流量占全部访问的 70%。
+            answer: Mobile traffic accounts for 70% of all visits.
+            hint: Mobile traffic accounts for 70%
+          - zh: 去年手机端已占访问量的大头。
+            answer: Last year mobile traffic already accounted for most visits.
+            hint: accounted for most visits
+          - zh: 分析师指出，应用内流量占七成以上。
+            answer: The analyst noted that in-app traffic accounts for over 70% of visits.
+            hint: in-app traffic
+      - key: account-for-whereabouts
+        kind: chunk
+        type: chunk_substitution
+        title: 说说明某人行踪
+        chunk: can anyone account for his whereabouts that evening
+        chunkMeaning: 当晚谁能说清他在哪
+        direction: zh_to_en
+        items:
+          - zh: 当晚谁能说明他的行踪？
+            answer: Can anyone account for his whereabouts that evening?
+            hint: account for his whereabouts
+          - zh: 保安问有没有同事能证明他六点后在公司。
+            answer: Security asked if anyone could account for his whereabouts after six.
+            hint: after six
+          - zh: 侦探需要证人说明嫌疑人那晚去过哪里。
+            answer: The detective needs witnesses to account for his whereabouts that night.
+            hint: witnesses
+      - key: account-for-fact-that
+        kind: chunk
+        type: chunk_substitution
+        title: 说解释某个事实
+        chunk: this may account for the fact that results vary
+        chunkMeaning: 这也许能解释结果为何波动
+        direction: zh_to_en
+        items:
+          - zh: 这也许能解释为什么结果会波动。
+            answer: This may account for the fact that results vary.
+            hint: the fact that results vary
+          - zh: 样本过小或许能解释分数差异很大这一事实。
+            answer: A small sample may account for the fact that scores differ widely.
+            hint: scores differ widely
+          - zh: 她提出新假设，试图解释为何各组反应不一致。
+            answer: She offered a new hypothesis to account for the fact that groups react differently.
+            hint: groups react differently
+      - key: largely-accounts-for
+        kind: chunk
+        type: chunk_substitution
+        title: 说在很大程度上解释
+        chunk: one factor largely accounts for the difference
+        chunkMeaning: 一个因素很大程度上造成差别
+        direction: zh_to_en
+        items:
+          - zh: 一个因素很大程度上解释了这种差异。
+            answer: One factor largely accounts for the difference.
+            hint: One factor largely accounts for
+          - zh: 培训时长基本能解释成绩差距。
+            answer: Training time largely accounts for the gap in scores.
+            hint: the gap in scores
+          - zh: 报告指出年龄差异在很大程度上解释了波动。
+            answer: The report says age largely accounts for the variation.
+            hint: the variation
+      - key: cannot-fully-account-for
+        kind: chunk
+        type: chunk_substitution
+        title: 说无法完全解释
+        chunk: theory cannot fully account for the result
+        chunkMeaning: 理论无法完全说明结果
+        direction: zh_to_en
+        items:
+          - zh: 这项理论无法完全解释实验结果。
+            answer: The theory cannot fully account for the result.
+            hint: cannot fully account for the result
+          - zh: 现有模型还无法完全解释用户流失。
+            answer: The current model cannot fully account for user churn.
+            hint: user churn
+          - zh: 单一路径图不足以完全解释现象。
+            answer: A single diagram cannot fully account for what we observed.
+            hint: what we observed
+      - key: account-for-variation
+        kind: chunk
+        type: chunk_substitution
+        title: 说解释部分差异
+        chunk: age accounts for some of the variation
+        chunkMeaning: 年龄能解释一部分波动
+        direction: zh_to_en
+        items:
+          - zh: 年龄能解释一部分差异。
+            answer: Age accounts for some of the variation.
+            hint: some of the variation
+          - zh: 地区因素解释了数据里不少波动。
+            answer: Region accounts for much of the variation in the data.
+            hint: much of the variation
+          - zh: 我们只控制了能解释部分误差的变量。
+            answer: We only controlled variables that account for some of the variation.
+            hint: variables that
+      - key: account-for-half-of
+        kind: chunk
+        type: chunk_substitution
+        title: 说占一半
+        chunk: rent accounts for half of my monthly spending
+        chunkMeaning: 房租占我月支出的一半
+        direction: zh_to_en
+        items:
+          - zh: 房租占我每月开支的一半。
+            answer: Rent accounts for half of my monthly spending.
+            hint: half of my monthly spending
+          - zh: 人力成本占预算的大约一半。
+            answer: Labor costs account for about half of the budget.
+            hint: about half of the budget
+          - zh: 交通费在差旅账单里占一半还多。
+            answer: Transport accounts for more than half of the trip expenses.
+            hint: more than half
+      - key: factor-alone-cannot-account
+        kind: chunk
+        type: chunk_substitution
+        title: 说单靠一点无法说清全部
+        chunk: this factor alone cannot account for the entire result
+        chunkMeaning: 单凭这一因素解释不了全部结果
+        direction: zh_to_en
+        items:
+          - zh: 单凭这一因素解释不了全部结果。
+            answer: This factor alone cannot account for the entire result.
+            hint: the entire result
+          - zh: 动机本身不足以说明全部行为变化。
+            answer: Motivation alone cannot account for all the behavioral change.
+            hint: all the behavioral change
+          - zh: 别夸大：一项政策单独无法解释全年走势。
+            answer: One policy alone cannot account for the full-year trend.
+            hint: the full-year trend
+      - key: all-items-accounted-for
+        kind: chunk
+        type: chunk_substitution
+        title: 说清点无误
+        chunk: all items have been accounted for
+        chunkMeaning: 各项都已核对清楚
+        direction: zh_to_en
+        items:
+          - zh: 所有物品都已清点无误。
+            answer: All items have been accounted for.
+            hint: All items have been accounted for
+          - zh: 审计结束前，每笔支出都要对得上。
+            answer: Before the audit ends, every expense must be accounted for.
+            hint: must be accounted for
+          - zh: 馆长确认馆藏册数已全部核实。
+            answer: The curator confirmed that all volumes are accounted for.
+            hint: all volumes
+      - key: account-listen
+        kind: chunk
+        type: chunk_substitution
+        title: 听懂解释与占比
+        chunk: account for
+        chunkMeaning: 解释；占（比例）
+        direction: en_to_zh
+        items:
+          - en: How do you account for the jump in error rates?
+            answer: 你怎么解释错误率的飙升？
+            hint: jump in error rates
+          - en: Cloud fees account for nearly half of our monthly bill.
+            answer: 云服务费约占我们月账单的一半。
+            hint: nearly half
+          - en: One bug alone cannot account for every failed login.
+            answer: 单靠一个漏洞解释不了所有登录失败。
+            hint: every failed login
+      - key: account-state
+        type: vocab_sentence_building
+        title: 说解释差异、占比与清点
+        vocabWord: account
+        vocabMeaning: 解释；占比例
+        direction: zh_to_en
+        patterns:
+          - chunk: account for the difference
+            items:
+              - zh: 会上要解释两组数据的差异。
+                answer: In the meeting we need to account for the difference between the two datasets.
+                hint: between the two datasets
+              - zh: 你怎么解释这次迟交率上升？
+                answer: How do you account for the rise in late submissions?
+                hint: late submissions
+          - chunk: largely account for
+            items:
+              - zh: 习惯用法在很大程度上解释了理解误差。
+                answer: Routine phrasing largely accounts for the misunderstanding.
+                hint: the misunderstanding
+              - zh: 语速差异多半能解释听不懂的原因。
+                answer: Speaking pace largely accounts for why listeners get lost.
+                hint: why listeners get lost
+          - chunk: be accounted for
+            items:
+              - zh: 领用的器材都必须登记在册。
+                answer: Every piece of borrowed gear must be accounted for.
+                hint: borrowed gear
+              - zh: 款项一到，财务就会逐笔核实。
+                answer: When funds arrive, finance makes sure each payment is accounted for.
+                hint: each payment
+      - key: account-for-other-gap
+        type: pattern_drill
+        title: 说解释别的落差
+        pattern: account for [difference/gap]
+        patternMeaning: 解释差异
+        direction: zh_to_en
+        items:
+          - zh: 你怎么解释排名突然下滑？
+            answer: How do you account for the sudden drop in ranking?
+            hint: sudden drop in ranking
+          - zh: 论文要说明如何解释控制组与实验组的差距。
+            answer: The paper must account for the gap between the control and test groups.
+            hint: control and test groups
+          - zh: 董事会追问利润率下滑的原因。
+            answer: The board asked how we account for the decline in margins.
+            hint: decline in margins
+      - key: account-for-percentage-other
+        type: pattern_drill
+        title: 说别的比例
+        pattern: '[something] accounts for [%] of'
+        patternMeaning: 占……的百分之几
+        direction: zh_to_en
+        items:
+          - zh: 出口占国内生产的四成。
+            answer: Exports account for 40% of domestic output.
+            hint: domestic output
+          - zh: 学生用户占注册人数的大多数。
+            answer: Students account for the majority of registered users.
+            hint: the majority
+          - zh: 水电费在运营成本里占一大块。
+            answer: Utilities account for a large share of operating costs.
+            hint: operating costs
+      - key: account-for-fact-other
+        type: pattern_drill
+        title: 说解释别的事实
+        pattern: account for the fact that [clause]
+        patternMeaning: 解释……这一事实
+        direction: zh_to_en
+        items:
+          - zh: 这能解释大家为何犹豫不决。
+            answer: This may account for the fact that people hesitate.
+            hint: people hesitate
+          - zh: 文化差异或许解释了误解频繁发生的事实。
+            answer: Cultural gaps may account for the fact that misunderstandings keep happening.
+            hint: misunderstandings keep happening
+          - zh: 缺乏练习也许能解释口语进步慢这一事实。
+            answer: Lack of practice may account for the fact that speaking improves slowly.
+            hint: speaking improves slowly
+      - key: cannot-account-for-other
+        type: pattern_drill
+        title: 说无法解释别的现象
+        pattern: cannot fully account for
+        patternMeaning: 无法完全解释
+        direction: zh_to_en
+        items:
+          - zh: 简单相关无法完全解释因果。
+            answer: Correlation alone cannot fully account for causation.
+            hint: causation
+          - zh: 这份摘要解释不了全文里的矛盾。
+            answer: The summary cannot fully account for the contradictions in the full text.
+            hint: contradictions
+          - zh: 旧框架已无法完全解释新数据。
+            answer: The old framework cannot fully account for the new data.
+            hint: the new data
+      - key: account-for-variation-other
+        type: pattern_drill
+        title: 说解释别的波动
+        pattern: account for [variation]
+        patternMeaning: 解释差异、波动
+        direction: zh_to_en
+        items:
+          - zh: 季节因素解释了销量波动的一部分。
+            answer: Seasonality accounts for part of the sales variation.
+            hint: sales variation
+          - zh: 入睡时间能解释部分精力差异。
+            answer: Bedtime accounts for some of the variation in energy levels.
+            hint: energy levels
+          - zh: 我们只纳入能解释误差的协变量。
+            answer: We only include covariates that account for variation in the error term.
+            hint: error term
+      - key: account-for-half-other
+        type: pattern_drill
+        title: 说别的支出占比
+        pattern: account for half of
+        patternMeaning: 占……的一半
+        direction: zh_to_en
+        items:
+          - zh: 原料占生产成本的一半。
+            answer: Raw materials account for half of production costs.
+            hint: production costs
+          - zh: 通勤时间占了他一天的一半还多。
+            answer: Commuting accounts for more than half of his day.
+            hint: more than half of his day
+          - zh: 学费在家庭开支里占很大一块。
+            answer: Tuition accounts for a large share of household spending.
+            hint: household spending
+      - key: accounted-for-other
+        type: pattern_drill
+        title: 说别的清点与去向
+        pattern: be accounted for
+        patternMeaning: 清点无误；去向查明
+        direction: zh_to_en
+        items:
+          - zh: 撤离前每名伤员都要登记在案。
+            answer: Before evacuation, every patient must be accounted for.
+            hint: every patient
+          - zh: 样品丢失前必须说明每一瓶在哪。
+            answer: Each vial must be accounted for before any go missing.
+            hint: Each vial
+          - zh: 财报要求所有资产都有出处说明。
+            answer: The financial statement requires that all assets are accounted for.
+            hint: all assets
+      - key: account-for-difference-build
+        type: sentence_decomposition
+        title: 把如何解释差异说完整
+        sourceKind: chunk
+        sourceText: How do you account for the difference
+        fullSentence: How do you account for the difference between what users say in surveys and what they actually do in the app?
+        fullSentenceZh: 你怎么解释调查里用户说的话和在应用里实际行为之间的差别？
+        levels:
+          - level: 1
+            label: 核心句
+            en: How do you account for the difference?
+            zh: 你怎么解释这个差异？
+            highlight: ''
+            hint: 先说如何解释差异
+          - level: 2
+            label: 加对象
+            en: How do you account for the difference between the two groups?
+            zh: 你怎么解释两组之间的差异？
+            highlight: between the two groups
+            hint: 补上两组之间
+          - level: 3
+            label: 完整句
+            en: How do you account for the difference between what users say in surveys and what they actually do in the app?
+            zh: 你怎么解释调查里用户说的话和在应用里实际行为之间的差别？
+            highlight: what they actually do in the app
+            hint: 补上言行对比
+      - key: largely-accounts-for-build
+        type: sentence_decomposition
+        title: 把在很大程度上解释说完整
+        sourceKind: chunk
+        sourceText: one factor largely accounts for the difference
+        fullSentence: In our review, one factor largely accounts for the difference—most beginners still rely on translation instead of chunks.
+        fullSentenceZh: 复盘里，一个因素很大程度上解释了差异——多数初学者仍依赖翻译而不是词块。
+        levels:
+          - level: 1
+            label: 核心句
+            en: One factor largely accounts for the difference.
+            zh: 一个因素很大程度上解释了差异。
+            highlight: ''
+            hint: 先说一个因素主导
+          - level: 2
+            label: 加场景
+            en: In our review, one factor largely accounts for the difference.
+            zh: 复盘里，一个因素很大程度上解释了差异。
+            highlight: In our review
+            hint: 补上复盘里
+          - level: 3
+            label: 完整句
+            en: In our review, one factor largely accounts for the difference—most beginners still rely on translation instead of chunks.
+            zh: 复盘里，一个因素很大程度上解释了差异——多数初学者仍依赖翻译而不是词块。
+            highlight: rely on translation instead of chunks
+            hint: 补上仍靠翻译

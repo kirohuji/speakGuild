@@ -1,0 +1,43 @@
+learning:
+  exercises:
+    pipeline:
+      - key: reschedule
+        kind: chunk
+        type: chunk_substitution
+        title: Can we reschedule：抱歉、她、不能改、加班
+        chunk: Can we reschedule?
+        chunkMeaning: 我们可以改期吗？
+        direction: zh_to_en
+        items:
+          - zh: 我们可以改期吗？
+            answer: Can we reschedule?
+            hint: 还没有新时间时用 reschedule
+          - zh: 抱歉，我们可以改个时间吗？
+            answer: Sorry, can we reschedule?
+            hint: Sorry 放在前面
+          - zh: 她可以改期吗？
+            answer: Can she reschedule?
+            hint: 换成 she
+          - zh: 我们改不了期。明天还是可以。
+            answer: We can't reschedule. Tomorrow still works.
+            hint: still works 是原来的时间还可以
+          - zh: 我今晚得加班。没问题，我们可以改时间。
+            answer: 'A: I have to work late tonight. B: No problem. We can reschedule.'
+            hint: work late 是加班
+      - key: reschedule-listen
+        kind: chunk
+        type: chunk_substitution
+        title: 听懂改期
+        chunk: Can we reschedule?
+        chunkMeaning: 我们可以改期吗？
+        direction: en_to_zh
+        items:
+          - en: Can we reschedule for next week?
+            answer: 我们可以改到下周吗？
+            hint: for next week 是改到下周
+          - en: They can't reschedule.
+            answer: 他们改不了期。
+            hint: can't reschedule 是否定
+          - en: 'A: Can we reschedule? B: Sure. How about Friday?'
+            answer: A：我们可以改期吗？B：可以。周五怎么样？
+            hint: Sure 先答应，再给新时间

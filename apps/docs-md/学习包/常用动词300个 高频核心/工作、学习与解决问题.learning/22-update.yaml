@@ -1,0 +1,386 @@
+learning:
+  exercises:
+    pipeline:
+      - key: updated-the-software
+        kind: chunk
+        type: chunk_substitution
+        title: 说更新了软件
+        chunk: updated the software
+        chunkMeaning: 更新了软件
+        direction: zh_to_en
+        items:
+          - zh: 我们昨晚把软件升到新版了。
+            answer: We updated the software last night.
+            hint: We updated the software
+          - zh: IT 发来通知，要求全员更新客户端。
+            answer: IT asked everyone to update the software.
+            hint: update the software
+          - zh: 漏洞披露后，厂家连夜打了补丁。
+            answer: After the disclosure, the vendor updated the software overnight.
+            hint: overnight
+      - key: update-contact-information
+        kind: chunk
+        type: chunk_substitution
+        title: 说更新联系方式
+        chunk: update your contact information
+        chunkMeaning: 更新你的联系信息
+        direction: zh_to_en
+        items:
+          - zh: 换号后记得更新档案里的电话。
+            answer: Update your contact information after you change numbers.
+            hint: Update your contact information
+          - zh: 门户提示毕业生补全邮箱和住址。
+            answer: The portal tells grads to update your contact information.
+            hint: tells grads to
+          - zh: HR 邮件强调离职前务必改紧急联系人。
+            answer: HR reminded staff to update your contact information before leaving.
+            hint: before leaving
+      - key: update-you-on-progress
+        kind: chunk
+        type: chunk_substitution
+        title: 说向你通报进展
+        chunk: update you on the progress
+        chunkMeaning: 向你更新进度
+        direction: zh_to_en
+        items:
+          - zh: 我明早会把最新进展发你。
+            answer: I'll update you on the progress tomorrow morning.
+            hint: I'll update you on the progress
+          - zh: 项目经理承诺每周五同步一次状态。
+            answer: The PM promised to update you on the progress every Friday.
+            hint: every Friday
+          - zh: 调解员要求双方每晚互报谈判进度。
+            answer: The mediator wants each side to update you on the progress nightly.
+            hint: each side to
+      - key: document-updated-regularly
+        kind: chunk
+        type: chunk_substitution
+        title: 说文档定期更新
+        chunk: document is updated regularly
+        chunkMeaning: 文档会定期更新
+        direction: zh_to_en
+        items:
+          - zh: 操作手册每月都会修订。
+            answer: The document is updated regularly each month.
+            hint: The document is updated regularly
+          - zh: 维基页有机器人自动合并勘误。
+            answer: The wiki document is updated regularly by bots.
+            hint: by bots
+          - zh: 合规要求安全策略至少季度复审。
+            answer: Policy documents are updated regularly under compliance rules.
+            hint: Policy documents
+      - key: keep-software-updated
+        kind: chunk
+        type: chunk_substitution
+        title: 说保持软件最新
+        chunk: keep your software updated
+        chunkMeaning: 让软件保持最新
+        direction: zh_to_en
+        items:
+          - zh: 自动更新开着，系统才不容易中招。
+            answer: Keep your software updated to stay safer.
+            hint: Keep your software updated
+          - zh: 讲师叮嘱学生别关浏览器安全补丁。
+            answer: The instructor said to keep your software updated on lab PCs.
+            hint: on lab PCs
+          - zh: 公告栏写了三条：备份、更新、强密码。
+            answer: The notice says keep your software updated and use strong passwords.
+            hint: strong passwords
+      - key: regularly-update-database
+        kind: chunk
+        type: chunk_substitution
+        title: 说定期更新数据库
+        chunk: regularly update the database
+        chunkMeaning: 定期更新数据库
+        direction: zh_to_en
+        items:
+          - zh: 运营每周把库存表同步一次。
+            answer: Ops regularly update the database for stock.
+            hint: regularly update the database
+          - zh: 脚本半夜抓取汇率再写进主库。
+            answer: A job regularly updates the database with FX rates.
+            hint: FX rates
+          - zh: DBA 提醒别把手工改表当常规流程。
+            answer: DBAs want teams to regularly update the database through migrations.
+            hint: through migrations
+      - key: update-task-status
+        kind: chunk
+        type: chunk_substitution
+        title: 说更新任务状态
+        chunk: update the task status
+        chunkMeaning: 更新任务状态
+        direction: zh_to_en
+        items:
+          - zh: 做完一步就在看板上改状态。
+            answer: Update the task status after each step.
+            hint: Update the task status
+          - zh: 组长强调阻塞要及时标红。
+            answer: The lead asks us to update the task status when blocked.
+            hint: when blocked
+          - zh: 自动化流水线会在合并后改工单。
+            answer: The pipeline will update the task status after merge.
+            hint: after merge
+      - key: keep-you-updated
+        kind: chunk
+        type: chunk_substitution
+        title: 说随时告知你
+        chunk: keep you updated
+        chunkMeaning: 持续向你通报
+        direction: zh_to_en
+        items:
+          - zh: 有消息我会第一时间跟你说。
+            answer: I'll keep you updated.
+            hint: I'll keep you updated
+          - zh: 公关承诺记者会期间滚动发稿。
+            answer: PR will keep you updated throughout the briefing.
+            hint: throughout the briefing
+          - zh: 快递 App 用推送让你掌握包裹动态。
+            answer: The app will keep you updated on each scan.
+            hint: on each scan
+      - key: update-to-latest-version
+        kind: chunk
+        type: chunk_substitution
+        title: 说升到最新版
+        chunk: update to the latest version
+        chunkMeaning: 更新到最新版本
+        direction: zh_to_en
+        items:
+          - zh: 登录前先把客户端升到最新版。
+            answer: Update to the latest version before you log in.
+            hint: Update to the latest version
+          - zh: 商店拒绝旧 SDK，开发者被迫升级。
+            answer: The store forced devs to update to the latest version.
+            hint: forced devs to
+          - zh: 公告写明旧版下周停止服务。
+            answer: The notice says users must update to the latest version next week.
+            hint: users must
+      - key: updating-prevents-problems
+        kind: chunk
+        type: chunk_substitution
+        title: 说常更新能防问题
+        chunk: updating software regularly can prevent many avoidable problems
+        chunkMeaning: 定期更新软件能避免很多本可防的问题
+        direction: zh_to_en
+        items:
+          - zh: 勤打补丁能挡掉大量低级漏洞。
+            answer: Updating software regularly can prevent many avoidable problems.
+            hint: Updating software regularly can prevent
+          - zh: 医院信息科用案例说明不更新系统的风险。
+            answer: IT cited cases where updating software regularly can prevent many avoidable problems.
+            hint: cited cases
+          - zh: 家长群里老师劝别关平板自动更新。
+            answer: The teacher said updating software regularly can prevent many avoidable problems on tablets.
+            hint: on tablets
+      - key: update-document-when-process-changes
+        kind: chunk
+        type: chunk_substitution
+        title: 说流程一变就更文档
+        chunk: update the document whenever the process changes
+        chunkMeaning: 流程一改就更新文档
+        direction: zh_to_en
+        items:
+          - zh: SOP 动了就得同步改手册。
+            answer: Update the document whenever the process changes.
+            hint: Update the document whenever
+          - zh: 质量员把这句话贴在白板最上方。
+            answer: QA posted a note to update the document whenever the process changes.
+            hint: QA posted
+          - zh: 审计员发现流程和文件对不上。
+            answer: Auditors found teams failed to update the document whenever the process changes.
+            hint: failed to
+      - key: update-listen
+        kind: chunk
+        type: chunk_substitution
+        title: 听懂对方的更新
+        chunk: update
+        chunkMeaning: 更新
+        direction: en_to_zh
+        items:
+          - en: I'll update you on the progress after the client call.
+            answer: 客户电话打完我会把进展告诉你。
+            hint: after the client call
+          - en: Keep your software updated if you work from public Wi-Fi.
+            answer: 如果用公共 Wi-Fi 办公，请保持软件最新。
+            hint: public Wi-Fi
+          - en: We update the document whenever the process changes.
+            answer: 流程一改我们就会更新文档。
+            hint: whenever the process changes
+      - key: update-state
+        type: vocab_sentence_building
+        title: 说更新信息、进度与状态
+        vocabWord: update
+        vocabMeaning: 更新
+        direction: zh_to_en
+        patterns:
+          - chunk: regularly update
+            items:
+              - zh: 期刊社要求作者定期更新参考文献。
+                answer: The journal asks authors to regularly update references.
+                hint: references
+              - zh: 市政 App 会定时刷新公交线路。
+                answer: The city app regularly updates bus routes.
+                hint: bus routes
+          - chunk: update status
+            items:
+              - zh: 换班护士要在系统里改病人护理状态。
+                answer: Nurses must update status in the chart after handoff.
+                hint: after handoff
+              - zh: 提交报销后记得把单据标成已送审。
+                answer: After filing, update status on the receipt to submitted.
+                hint: to submitted
+          - chunk: keep you updated
+            items:
+              - zh: 施工队承诺塌方后会天天报路况。
+                answer: The crew will keep you updated after the landslide.
+                hint: after the landslide
+              - zh: 律师说一有庭审日期就通知家属。
+                answer: Counsel will keep you updated on trial dates.
+                hint: on trial dates
+      - key: update-something-other
+        type: pattern_drill
+        title: 说更新别的东西
+        pattern: update [something]
+        patternMeaning: 更新……
+        direction: zh_to_en
+        items:
+          - zh: 民宿主人每到旺季就改房价。
+            answer: The host updates prices each peak season.
+            hint: prices
+          - zh: 策展人根据观众反馈改展品说明。
+            answer: The curator updates labels based on visitor feedback.
+            hint: labels
+          - zh: 志愿者把名单里的过时电话换掉。
+            answer: Volunteers update phone numbers on the roster.
+            hint: phone numbers
+      - key: update-someone-on-other
+        type: pattern_drill
+        title: 说向别的人通报情况
+        pattern: update [someone] on [something]
+        patternMeaning: 向某人更新……
+        direction: zh_to_en
+        items:
+          - zh: 护士每小时向家属报体征变化。
+            answer: Nurses update families on vitals every hour.
+            hint: on vitals
+          - zh: 投资经理月度信里写组合变动。
+            answer: The manager updates clients on portfolio shifts monthly.
+            hint: portfolio shifts
+          - zh: 领队用卫星电话向基地报坐标。
+            answer: The guide updates base camp on coordinates by sat phone.
+            hint: coordinates
+      - key: keep-updated-other
+        type: pattern_drill
+        title: 说让别人掌握别的动态
+        pattern: keep [someone] updated
+        patternMeaning: 让某人了解最新情况
+        direction: zh_to_en
+        items:
+          - zh: 班主任答应有争执就告知家长。
+            answer: The homeroom teacher will keep parents updated on conflicts.
+            hint: on conflicts
+          - zh: 研发群机器人会推送部署结果。
+            answer: The bot keeps engineers updated on deploys.
+            hint: on deploys
+          - zh: 救援队用对讲机让指挥部掌握进展。
+            answer: Rescuers keep command updated on search progress.
+            hint: search progress
+      - key: update-to-version-other
+        type: pattern_drill
+        title: 说升到别的版本或组件
+        pattern: update to the latest version
+        patternMeaning: 更新到最新版
+        direction: zh_to_en
+        items:
+          - zh: 固件太旧，技术员劝我们升级到最新版。
+            answer: Techs asked us to update to the latest version of the firmware.
+            hint: of the firmware
+          - zh: 插件停用后，博主只能重装新版。
+            answer: After the plugin died, she had to update to the latest version.
+            hint: she had to
+          - zh: 学校机房统一把渲染器升到新版。
+            answer: The lab will update to the latest version of the renderer.
+            hint: of the renderer
+      - key: regularly-update-other
+        type: pattern_drill
+        title: 说定期改别的记录
+        pattern: regularly update
+        patternMeaning: 定期更新
+        direction: zh_to_en
+        items:
+          - zh: 图书馆员工季度核对索书号。
+            answer: Staff regularly update call numbers each quarter.
+            hint: call numbers
+          - zh: 足球教练每周刷新战术板。
+            answer: The coach regularly updates the tactics board weekly.
+            hint: tactics board
+          - zh: 气象站按时把实况写进档案。
+            answer: The station regularly updates observation logs.
+            hint: observation logs
+      - key: update-when-changes-other
+        type: pattern_drill
+        title: 说别的情况一变就更新
+        pattern: update whenever [something] changes
+        patternMeaning: ……一变就更新
+        direction: zh_to_en
+        items:
+          - zh: 价格策略调整后，价签也得立刻换。
+            answer: Update labels whenever pricing changes.
+            hint: pricing changes
+          - zh: 法规修订后，培训幻灯要同步改。
+            answer: Update slides whenever regulations change.
+            hint: regulations change
+          - zh: 菜单季节换新时，营养表也要重做。
+            answer: Update nutrition sheets whenever the menu changes.
+            hint: the menu changes
+      - key: update-progress-build
+        type: sentence_decomposition
+        title: 把通报进展说完整
+        sourceKind: chunk
+        sourceText: update you on the progress
+        fullSentence: After the site inspection, I'll update you on the progress and share photos of the foundation pour.
+        fullSentenceZh: 现场勘察后，我会把进展和地基浇筑照片一并发给你。
+        levels:
+          - level: 1
+            label: 核心句
+            en: I'll update you on the progress.
+            zh: 我会把进展告诉你。
+            highlight: ''
+            hint: 先说通报进展
+          - level: 2
+            label: 加时间
+            en: After the site inspection, I'll update you on the progress.
+            zh: 现场勘察后，我会把进展告诉你。
+            highlight: After the site inspection
+            hint: 加上现场勘察后
+          - level: 3
+            label: 完整句
+            en: After the site inspection, I'll update you on the progress and share photos of the foundation pour.
+            zh: 现场勘察后，我会把进展和地基浇筑照片一并发给你。
+            highlight: photos of the foundation pour
+            hint: 补上地基浇筑照片
+      - key: keep-updated-build
+        type: sentence_decomposition
+        title: 把持续告知说完整
+        sourceKind: chunk
+        sourceText: keep you updated
+        fullSentence: If the storm shifts toward land, I'll keep you updated by text every hour until the warning ends.
+        fullSentenceZh: 若风暴转向陆地，我会每小时发短信告诉你，直到预警解除。
+        levels:
+          - level: 1
+            label: 核心句
+            en: I'll keep you updated.
+            zh: 我会持续告知你。
+            highlight: ''
+            hint: 先说会持续告知
+          - level: 2
+            label: 加条件
+            en: If the storm shifts, I'll keep you updated.
+            zh: 若风暴转向，我会持续告知你。
+            highlight: If the storm shifts
+            hint: 加上若风暴转向
+          - level: 3
+            label: 完整句
+            en: If the storm shifts toward land, I'll keep you updated by text every hour until the warning ends.
+            zh: 若风暴转向陆地，我会每小时发短信告诉你，直到预警解除。
+            highlight: until the warning ends
+            hint: 补上直到预警解除

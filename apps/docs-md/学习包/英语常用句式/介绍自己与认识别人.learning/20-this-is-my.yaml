@@ -1,0 +1,67 @@
+learning:
+  exercises:
+    pipeline:
+      - key: this-is-my
+        type: pattern_drill
+        title: This is my：朋友、同事、否定和问答
+        pattern: This is my [noun], [someone].
+        patternMeaning: 这是我的……
+        direction: zh_to_en
+        items:
+          - zh: 这是我的朋友 Alex。
+            answer: This is my friend, Alex.
+            hint: 关系用 my friend，名字前加逗号
+          - zh: 这是我的同事 Sarah。
+            answer: This is my coworker, Sarah.
+            hint: 同事用 coworker
+          - zh: Ben，这是我的同事 Lisa。
+            answer: Ben, this is my coworker, Lisa.
+            hint: 先叫 Ben，再介绍同事
+          - zh: 这不是我的老板，这是我的朋友 Maya。
+            answer: This isn't my boss. This is my friend, Maya.
+            hint: 先否定认错的关系
+          - zh: 这是你的老师吗？不，这是我的同事 Lin。
+            answer: Is this your teacher? No, this is my coworker, Lin.
+            hint: 先回答 No，再用 This is my
+      - key: this-is-my-listen
+        type: pattern_drill
+        title: 听懂 This is my
+        pattern: This is my [noun], [someone].
+        patternMeaning: 这是我的……
+        direction: en_to_zh
+        items:
+          - en: This is my friend, Jack.
+            answer: 这是我的朋友 Jack。
+            hint: friend 和名字之间有逗号
+          - en: This is my coworker, Sarah. She's in finance.
+            answer: 这是我的同事 Sarah。她在金融行业。
+            hint: 介绍之后可以补行业
+          - en: This isn't my boss. This is my coworker, Ann.
+            answer: 这不是我的老板。这是我的同事 Ann。
+            hint: isn't my boss 是在纠正
+      - key: introduce-expand
+        type: sentence_decomposition
+        title: 从介绍一个人扩到问他们见过没有
+        sourceKind: pattern
+        sourceText: This is my [noun], [someone].
+        fullSentence: Ben, this is my friend, Emma. Have you met her? Let me introduce you.
+        fullSentenceZh: Ben，这是我的朋友 Emma。你见过她吗？我来介绍一下。
+        levels:
+          - level: 1
+            label: 先介绍是谁
+            en: This is my friend, Emma.
+            zh: 这是我的朋友 Emma。
+            hint: 用 This is my friend 加上名字
+            highlight: ''
+          - level: 2
+            label: 问对方见过没有
+            en: This is my friend, Emma. Have you met her?
+            zh: 这是我的朋友 Emma。你见过她吗？
+            hint: 接着用 Have you met
+            highlight: Have you met her?
+          - level: 3
+            label: 还没见过就介绍
+            en: Ben, this is my friend, Emma. Have you met her? Let me introduce you.
+            zh: Ben，这是我的朋友 Emma。你见过她吗？我来介绍一下。
+            hint: 叫到在场的人，最后用 Let me introduce you
+            highlight: Let me introduce you

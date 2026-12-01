@@ -1,0 +1,386 @@
+learning:
+  exercises:
+    pipeline:
+      - key: didnt-mean-to-upset
+        kind: chunk
+        type: chunk_substitution
+        title: 说不是有意让你难过
+        chunk: didn't mean to upset you
+        chunkMeaning: 没想伤你心
+        direction: zh_to_en
+        items:
+          - zh: 我不是有意让你难过。
+            answer: I didn't mean to upset you.
+            hint: I didn't mean to upset you
+          - zh: 玩笑过火后他追出门道歉。
+            answer: After the joke landed wrong, he said, "I didn't mean to upset you."
+            hint: landed wrong
+          - zh: 语音里她连说三遍，生怕闺蜜拉黑。
+            answer: In the voice note, she whispered she didn't mean to upset her.
+            hint: whispered
+      - key: upset-about-decision
+        kind: chunk
+        type: chunk_substitution
+        title: 说对决定很难过
+        chunk: was upset about the decision
+        chunkMeaning: 这个决定让人心里堵
+        direction: zh_to_en
+        items:
+          - zh: 我对这个决定很难过。
+            answer: I was upset about the decision.
+            hint: I was upset about the decision
+          - zh: 裁员名单有她带过的实习生。
+            answer: When the layoff list dropped, she was upset about the decision.
+            hint: layoff list
+          - zh: 校友群里转发讣告后的沉默。
+            answer: Alumni were upset about the decision to close the campus church.
+            hint: close the campus church
+      - key: upset-with-me
+        kind: chunk
+        type: chunk_substitution
+        title: 说你在生我的气吗
+        chunk: are you upset with me
+        chunkMeaning: 你是不是在怪我
+        direction: zh_to_en
+        items:
+          - zh: 你在生我的气吗？
+            answer: Are you upset with me?
+            hint: Are you upset with me
+          - zh: 一整天她只回「嗯」，他忍不住问出口。
+            answer: After mono-syllable replies all day, he asked, "Are you upset with me?"
+            hint: mono-syllable replies
+          - zh: 孩子攥着断掉的玩具抬头看爸爸。
+            answer: Holding the broken toy, she asked, "Are you upset with me?"
+            hint: broken toy
+      - key: upset-that-nobody-told
+        kind: chunk
+        type: chunk_substitution
+        title: 说难过于没人告诉他
+        chunk: was upset that nobody had told him
+        chunkMeaning: 居然没人跟他说，很难受
+        direction: zh_to_en
+        items:
+          - zh: 他很沮丧没人告诉他。
+            answer: He was upset that nobody had told him.
+            hint: He was upset that nobody had told him
+          - zh: 葬礼散后才从 cousin 晓得祖母走的那天。
+            answer: He was upset that nobody had told him until after the service.
+            hint: until after the service
+          - zh: 工会在公告板贴投诉：紧急疏散未通知夜班。
+            answer: The union said workers were upset that nobody had told them about the evacuation.
+            hint: about the evacuation
+      - key: get-upset-small-thing
+        kind: chunk
+        type: chunk_substitution
+        title: 说为小事难过
+        chunk: don't get upset over something so small
+        chunkMeaning: 别为小事较真
+        direction: zh_to_en
+        items:
+          - zh: 别为这么小的事难过。
+            answer: Don't get upset over something so small.
+            hint: Don't get upset over something so small
+          - zh: 奶奶把打翻的牛奶擦掉，拍拍孙子手背。
+            answer: Grandma said, "Don't get upset over something so small—milk happens."
+            hint: milk happens
+          - zh: 队长把替补放得小黑板前沟通。
+            answer: The captain told the bench not to get upset over something so small.
+            hint: told the bench
+      - key: deeply-upset
+        kind: chunk
+        type: chunk_substitution
+        title: 说 deeply upset
+        chunk: was deeply upset by what happened
+        chunkMeaning: 发生的事让人心碎
+        direction: zh_to_en
+        items:
+          - zh: 发生的事让我非常难过。
+            answer: I was deeply upset by what happened.
+            hint: I was deeply upset by what happened
+          - zh: 校园事件通报当晚宿舍彻夜亮灯。
+            answer: After the campus notice, students were deeply upset by what happened.
+            hint: campus notice
+          - zh: 家属声明只有一句：需要时间消化。
+            answer: The family was deeply upset by what happened and asked for privacy.
+            hint: asked for privacy
+      - key: visibly-upset
+        kind: chunk
+        type: chunk_substitution
+        title: 说 visibly upset
+        chunk: looked visibly upset
+        chunkMeaning: 情绪写在脸上
+        direction: zh_to_en
+        items:
+          - zh: 她情绪明显很不好。
+            answer: She looked visibly upset.
+            hint: She looked visibly upset
+          - zh: 宣布合并那刻镜头扫过她攥紧的笔。
+            answer: When mergers were announced, she looked visibly upset on camera.
+            hint: on camera
+          - zh: 裁判报告显示她听完证词红了眼眶。
+            answer: The report notes she looked visibly upset after the testimony.
+            hint: after the testimony
+      - key: upset-plans-weekend
+        kind: chunk
+        type: chunk_substitution
+        title: 说打乱周末计划
+        chunk: the cancellation upset our plans for the weekend
+        chunkMeaning: 取消搅了周末安排
+        direction: zh_to_en
+        items:
+          - zh: 取消打乱了我们的周末计划。
+            answer: The cancellation upset our plans for the weekend.
+            hint: The cancellation upset our plans for the weekend
+          - zh: 台风预警让露营群一夜改酒店。
+            answer: The storm warning upset our plans for the weekend camping trip.
+            hint: camping trip
+          - zh: 机票改签费比团费还高，她在票圈骂航司。
+            answer: She posted that the cancellation upset their plans for the weekend abroad.
+            hint: abroad
+      - key: upsetting-news
+        kind: chunk
+        type: chunk_substitution
+        title: 说收到难过消息
+        chunk: received some upsetting news
+        chunkMeaning: 听到令人难受的消息
+        direction: zh_to_en
+        items:
+          - zh: 我收到了令人难过的消息。
+            answer: I received some upsetting news.
+            hint: I received some upsetting news
+          - zh: 中午律师电话后她请假离开工位。
+            answer: After the lawyer called, she received some upsetting news and left.
+            hint: lawyer called
+          - zh: 班级群讣告让毕业旅行默哀一分钟。
+            answer: The class chat said they received some upsetting news about their teacher.
+            hint: about their teacher
+      - key: upset-nobody-listened
+        kind: chunk
+        type: chunk_substitution
+        title: 说觉得没人听而难过
+        chunk: was upset because she felt nobody had listened
+        chunkMeaning: 觉得没人听自己，心里委屈
+        direction: zh_to_en
+        items:
+          - zh: 她难过，因为觉得没人听她的。
+            answer: She was upset because she felt nobody had listened.
+            hint: She was upset because she felt nobody had listened
+          - zh: 听证会上她讲完三分钟掌声稀落。
+            answer: After her testimony, she was upset because she felt nobody had listened.
+            hint: After her testimony
+          - zh: 弟子出院后对师父说下次想先被听见。
+            answer: She told her mentor she was upset because she felt nobody had listened in rounds.
+            hint: in rounds
+      - key: comment-upset-him
+        kind: chunk
+        type: chunk_substitution
+        title: 说没想到评论伤他这么深
+        chunk: didn't realize my comment had upset him so much
+        chunkMeaning: 没想到一句话伤他这么重
+        direction: zh_to_en
+        items:
+          - zh: 我没意识到我的评论让他这么难过。
+            answer: I didn't realize my comment had upset him so much.
+            hint: I didn't realize my comment had upset him so much
+          - zh: 直到他退群她才看见那句玩笑的截图。
+            answer: She didn't realize her comment had upset him so much until he left the chat.
+            hint: left the chat
+          - zh: 调解员朗读他写的：那句话在脑海循环一周。
+            answer: In mediation, she admitted she didn't realize her comment had upset him so much.
+            hint: In mediation
+      - key: upset-listen
+        kind: chunk
+        type: chunk_substitution
+        title: 听懂难过不安
+        chunk: upset
+        chunkMeaning: 使难过；心烦
+        direction: en_to_zh
+        items:
+          - en: I didn't mean to upset you—I thought we were just joking about the typo.
+            answer: 我不是想让你难过——我以为我们只是在拿错别字开玩笑。
+            hint: joking about the typo
+          - en: She was upset that nobody had told him before the vote, so he walked out mid-meeting.
+            answer: 投票前没人告诉他，他很沮丧，中途离场。
+            hint: walked out mid-meeting
+          - en: The cancellation upset our plans for the weekend, but we rebooked for next month instead of fighting the airline.
+            answer: 取消搅了我们的周末计划，但我们没跟航司吵，改订了下月。
+            hint: rebooked for next month
+      - key: upset-state
+        type: vocab_sentence_building
+        title: 说让人难过与 be upset
+        vocabWord: upset
+        vocabMeaning: 使难过；心烦
+        direction: zh_to_en
+        patterns:
+          - chunk: upset someone
+            items:
+              - zh: 唐突离职消息震动了整层楼。
+                answer: The abrupt resignation upset the whole floor.
+                hint: abrupt resignation
+              - zh: 删帖让粉丝连夜猜测分手。
+                answer: Deleting the post upset fans overnight.
+                hint: overnight
+          - chunk: be upset about
+            items:
+              - zh: 她对预算削减耿耿于怀。
+                answer: She's upset about the budget cuts.
+                hint: budget cuts
+              - zh: 他对座位调整一直闷闷不乐。
+                answer: He's upset about the seating shuffle.
+                hint: seating shuffle
+          - chunk: be upset with
+            items:
+              - zh: 她对教练冷待替补不满。
+                answer: She's upset with the coach for ignoring the bench.
+                hint: ignoring the bench
+              - zh: 他对弟弟甩锅很生气。
+                answer: He's upset with his brother for blaming him.
+                hint: for blaming him
+      - key: upset-someone-other
+        type: pattern_drill
+        title: 别的事让人难过
+        pattern: upset [someone]
+        patternMeaning: 让某人难过
+        direction: zh_to_en
+        items:
+          - zh: 临时换主演让观众哗然。
+            answer: The last-minute recast upset the audience.
+            hint: last-minute recast
+          - zh: 撤展览让志愿者失落。
+            answer: Pulling the exhibit upset the volunteers.
+            hint: Pulling the exhibit
+          - zh: 删库插曲让客户抓狂。
+            answer: The database wipe upset the clients.
+            hint: database wipe
+      - key: be-upset-about-other
+        type: pattern_drill
+        title: 为别的事难过
+        pattern: be upset about [something]
+        patternMeaning: 为……难过
+        direction: zh_to_en
+        items:
+          - zh: 邻居为砍树案失眠。
+            answer: Neighbors are upset about the tree-cutting permit.
+            hint: tree-cutting permit
+          - zh: 球员为判罚漏吹憋着。
+            answer: Players were upset about the missed foul call.
+            hint: missed foul call
+          - zh: 学生为新校服定价发愁。
+            answer: Students are upset about the new uniform prices.
+            hint: uniform prices
+      - key: be-upset-with-other
+        type: pattern_drill
+        title: 对别的人生气难过
+        pattern: be upset with [someone]
+        patternMeaning: 生……的气；对……难过
+        direction: zh_to_en
+        items:
+          - zh: 她对合伙人隐瞒亏损发火。
+            answer: She's upset with her partner for hiding losses.
+            hint: hiding losses
+          - zh: 他对朋友放鸽子耿耿于怀。
+            answer: He's upset with his friend for bailing on brunch.
+            hint: bailing on brunch
+          - zh: 老师对抄袭者既失望又伤心。
+            answer: The teacher is upset with the student who plagiarized.
+            hint: plagiarized
+      - key: be-upset-that-other
+        type: pattern_drill
+        title: 因别的事实难过
+        pattern: be upset that [clause]
+        patternMeaning: 难过于……
+        direction: zh_to_en
+        items:
+          - zh: 她难过于演出被腰斩。
+            answer: She's upset that the show was cut short.
+            hint: cut short
+          - zh: 他难过于信被无意中碎掉。
+            answer: He's upset that the letter was shredded by mistake.
+            hint: shredded by mistake
+          - zh: 他们难过于名额意外给了外包。
+            answer: They were upset that the slot went to a contractor.
+            hint: went to a contractor
+      - key: get-upset-other
+        type: pattern_drill
+        title: 别的事让人情绪失控
+        pattern: get upset [about/over something]
+        patternMeaning: 为……难过／生气
+        direction: zh_to_en
+        items:
+          - zh: 别为小失误懊恼一整天。
+            answer: Don't get upset over a tiny typo all day.
+            hint: tiny typo
+          - zh: 观众为假唱传闻吵起来。
+            answer: Fans got upset over lip-sync rumors.
+            hint: lip-sync rumors
+          - zh: 孩子为冰淇淋掉地上大哭。
+            answer: The kid got upset over the dropped ice cream.
+            hint: dropped ice cream
+      - key: upset-plans-other
+        type: pattern_drill
+        title: 打乱别人的计划
+        pattern: upset [someone's] plans
+        patternMeaning: 打乱……的计划
+        direction: zh_to_en
+        items:
+          - zh: 暴雪打乱了返程火车计划。
+            answer: The blizzard upset our plans to take the night train back.
+            hint: night train back
+          - zh: 罢工打乱了校庆彩排。
+            answer: The strike upset the alumni rehearsal plans.
+            hint: rehearsal plans
+          - zh: 漏水打乱了房东看房安排。
+            answer: The leak upset the landlord's plans to show the flat.
+            hint: show the flat
+      - key: didnt-mean-upset-build
+        type: sentence_decomposition
+        title: 把不是有意说完整
+        sourceKind: chunk
+        sourceText: didn't mean to upset you
+        fullSentence: I didn't mean to upset you when I laughed at the typo—I thought you saw it too and we were sharing the joke.
+        fullSentenceZh: 我笑那个错别字不是想让你难过——我以为你也看见了，咱俩在共振玩笑。
+        levels:
+          - level: 1
+            label: 核心句
+            en: I didn't mean to upset you.
+            zh: 我不是有意让你难过。
+            highlight: ''
+            hint: 先说不是有意
+          - level: 2
+            label: 加情境
+            en: I didn't mean to upset you when I laughed at the typo.
+            zh: 我笑错别字不是想伤你心。
+            highlight: laughed at the typo
+            hint: 加上笑错别字
+          - level: 3
+            label: 完整句
+            en: I didn't mean to upset you when I laughed at the typo—I thought you saw it too and we were sharing the joke.
+            zh: 我笑那个错别字不是想让你难过——我以为你也看见了，咱俩在共振玩笑。
+            highlight: sharing the joke
+            hint: 补上也看见、共享玩笑
+      - key: deeply-upset-build
+        type: sentence_decomposition
+        title: 把 deeply upset 说完整
+        sourceKind: chunk
+        sourceText: was deeply upset by what happened
+        fullSentence: She was deeply upset by what happened at the hearing, and she asked for a week off before talking to the press.
+        fullSentenceZh: 听证会发生的事让她 deeply upset，她要求休假一周再接受媒体采访。
+        levels:
+          - level: 1
+            label: 核心句
+            en: She was deeply upset by what happened.
+            zh: 发生的事让她非常难过。
+            highlight: ''
+            hint: 先说对发生的事很难过
+          - level: 2
+            label: 加场合
+            en: She was deeply upset by what happened at the hearing.
+            zh: 听证会上发生的事让她非常难过。
+            highlight: at the hearing
+            hint: 加上在听证会上
+          - level: 3
+            label: 完整句
+            en: She was deeply upset by what happened at the hearing, and she asked for a week off before talking to the press.
+            zh: 听证会发生的事让她非常难过，她要求休假一周再接受媒体采访。
+            highlight: asked for a week off
+            hint: 补上休假一周

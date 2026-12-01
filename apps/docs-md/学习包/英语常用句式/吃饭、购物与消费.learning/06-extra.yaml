@@ -1,0 +1,41 @@
+learning:
+  exercises:
+    pipeline:
+      - key: extra
+        type: pattern_drill
+        title: extra：芝士、酱、冰
+        pattern: Can I get extra [something]?
+        patternMeaning: 可以多加……吗？
+        direction: zh_to_en
+        items:
+          - zh: 可以多加点芝士吗？
+            answer: Can I get extra cheese?
+            hint: extra 是在原有基础上多加
+          - zh: 可以多加点酱吗？
+            answer: Can I get extra sauce?
+            hint: 换成 sauce
+          - zh: 她可以多加冰吗？
+            answer: Can she get extra ice?
+            hint: 换成 she
+          - zh: 洋葱不要多加。可以多加芝士吗？
+            answer: No extra onions. Can I get extra cheese instead?
+            hint: instead 表示改要另一个
+          - zh: 还需要别的吗？可以，多加点芝士。
+            answer: Anything else? Yeah, can I get extra cheese?
+            hint: Yeah 先答应，再加 extra
+      - key: extra-listen
+        type: pattern_drill
+        title: 听懂 extra
+        pattern: Can I get extra [something]?
+        patternMeaning: 可以多加……吗？
+        direction: en_to_zh
+        items:
+          - en: Can I get extra ice?
+            answer: 可以多加冰吗？
+            hint: ice 是冰
+          - en: No extra cheese, please.
+            answer: 请不要多加芝士。
+            hint: No extra 是不要多加
+          - en: 'A: Anything else? B: Yeah, can I get extra cheese?'
+            answer: A：还需要别的吗？B：要，可以多加点芝士吗？
+            hint: extra cheese 是多加芝士

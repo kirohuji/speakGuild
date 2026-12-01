@@ -1,0 +1,43 @@
+learning:
+  exercises:
+    pipeline:
+      - key: think-about-it
+        kind: chunk
+        type: chunk_substitution
+        title: I'll think about it：回头来、她、现在不买
+        chunk: I'll think about it.
+        chunkMeaning: 我再考虑一下。
+        direction: zh_to_en
+        items:
+          - zh: 我再考虑一下。
+            answer: I'll think about it.
+            hint: 还没决定购买
+          - zh: 我再考虑一下，回头来。
+            answer: I'll think about it and come back.
+            hint: come back 是回头再来
+          - zh: 她要再考虑一下。
+            answer: She'll think about it.
+            hint: 换成 she
+          - zh: 我还没决定。我再考虑一下。
+            answer: I haven't decided yet. I'll think about it.
+            hint: haven't decided yet 是还没决定
+          - zh: 我现在不买。我再考虑一下。
+            answer: I won't take it now. I'll think about it.
+            hint: won't take it now 是现在不买
+      - key: think-about-it-listen
+        kind: chunk
+        type: chunk_substitution
+        title: 听懂再考虑一下
+        chunk: I'll think about it.
+        chunkMeaning: 我再考虑一下。
+        direction: en_to_zh
+        items:
+          - en: I'll think about it.
+            answer: 我再考虑一下。
+            hint: think about it 是考虑一下
+          - en: We won't decide now. We'll think about it.
+            answer: 我们现在不决定。再考虑一下。
+            hint: won't decide now 是现在不定
+          - en: 'A: It''s on sale today. B: I''ll think about it.'
+            answer: A：今天打折。B：我再考虑一下。
+            hint: 即使打折也可以先不买

@@ -1,0 +1,41 @@
+learning:
+  exercises:
+    pipeline:
+      - key: im-not-sure
+        type: pattern_drill
+        title: I'm not sure：该怎么办、会不会来、单独说
+        pattern: I'm not sure [clause].
+        patternMeaning: 我不确定……
+        direction: zh_to_en
+        items:
+          - zh: 我不确定该怎么办。
+            answer: I'm not sure what to do.
+            hint: what to do 是该怎么办
+          - zh: 我不确定他会不会来。
+            answer: I'm not sure if he's coming.
+            hint: if 引出是否
+          - zh: 她不确定这是不是正确的路。
+            answer: She's not sure if this is the right way.
+            hint: the right way 是正确的路
+          - zh: 我不是完全不懂。我只是不太确定。
+            answer: It's not that I don't know. I'm just not sure.
+            hint: just not sure 是只是不确定
+          - zh: 这是正确的路吗？我不确定。
+            answer: 'A: Is this the right way? B: I''m not sure.'
+            hint: 可单独说 I'm not sure
+      - key: im-not-sure-listen
+        type: pattern_drill
+        title: 听懂 I'm not sure
+        pattern: I'm not sure [clause].
+        patternMeaning: 我不确定……
+        direction: en_to_zh
+        items:
+          - en: I'm not sure.
+            answer: 我不确定。
+            hint: 可单独使用
+          - en: I'm not sure. I feel a little tired lately.
+            answer: 我不太确定，我最近感觉有点累。
+            hint: 接上原因
+          - en: 'A: Is this the right way? B: I''m not sure if this is the right way.'
+            answer: A：这是正确的路吗？B：我不确定这是不是正确的路。
+            hint: if 引出是否

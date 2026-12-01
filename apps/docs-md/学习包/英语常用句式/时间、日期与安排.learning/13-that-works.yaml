@@ -1,0 +1,43 @@
+learning:
+  exercises:
+    pipeline:
+      - key: that-works
+        kind: chunk
+        type: chunk_substitution
+        title: That works for me：周五、四点、不行换六点
+        chunk: That works for me.
+        chunkMeaning: 这个时间我可以。
+        direction: zh_to_en
+        items:
+          - zh: 我可以。
+            answer: That works for me.
+            hint: That 指对方刚说的时间
+          - zh: 周五我可以。
+            answer: Friday works for me.
+            hint: 把具体时间放在 works 前面
+          - zh: 四点我可以。
+            answer: Four works for me.
+            hint: Four 是四点
+          - zh: 这个时间不行。六点怎么样？
+            answer: That doesn't work for me. How about six?
+            hint: doesn't work 是这个时间不行
+          - zh: 七点怎么样？我可以。
+            answer: 'A: How about seven? B: That works for me.'
+            hint: How about seven 是对方的提议
+      - key: that-works-listen
+        kind: chunk
+        type: chunk_substitution
+        title: 听懂这个时间可以
+        chunk: That works for me.
+        chunkMeaning: 这个时间我可以。
+        direction: en_to_zh
+        items:
+          - en: Saturday afternoon works for me.
+            answer: 周六下午我可以。
+            hint: Saturday afternoon 是周六下午
+          - en: That works for her.
+            answer: 她可以。
+            hint: for her 是对她来说
+          - en: 'A: How about three? B: That works for me.'
+            answer: A：三点怎么样？B：我可以。
+            hint: three 是三点

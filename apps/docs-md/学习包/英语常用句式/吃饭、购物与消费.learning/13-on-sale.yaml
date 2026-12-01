@@ -1,0 +1,43 @@
+learning:
+  exercises:
+    pipeline:
+      - key: on-sale
+        kind: chunk
+        type: chunk_substitution
+        title: Is this on sale：夹克、那件、鞋
+        chunk: Is this on sale?
+        chunkMeaning: 这个在打折吗？
+        direction: zh_to_en
+        items:
+          - zh: 这个在打折吗？
+            answer: Is this on sale?
+            hint: on sale 是正在打折
+          - zh: 这件夹克在打折吗？
+            answer: Is the jacket on sale?
+            hint: 把 this 换成 the jacket
+          - zh: 这件不打折。那件打折吗？
+            answer: This one isn't on sale. Is that one on sale?
+            hint: that one 是那件
+          - zh: 这个在打折吗？今天打八折。
+            answer: Is this on sale? Yes, it's 20% off today.
+            hint: 20% off 在这里是打八折
+          - zh: 这双鞋在打折吗？
+            answer: Are these shoes on sale?
+            hint: 复数用 Are
+      - key: on-sale-listen
+        kind: chunk
+        type: chunk_substitution
+        title: 听懂在不在打折
+        chunk: Is this on sale?
+        chunkMeaning: 这个在打折吗？
+        direction: en_to_zh
+        items:
+          - en: Is the jacket on sale today?
+            answer: 这件夹克今天打折吗？
+            hint: today 是今天
+          - en: It isn't on sale.
+            answer: 这个不打折。
+            hint: isn't on sale 是否定
+          - en: 'A: Is this on sale? B: Yes, it''s 20% off today.'
+            answer: A：这个在打折吗？B：是的，今天打八折。
+            hint: 20% off 是打八折

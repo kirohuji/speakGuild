@@ -1,0 +1,386 @@
+learning:
+  exercises:
+    pipeline:
+      - key: reflect-real-behavior
+        kind: chunk
+        type: chunk_substitution
+        title: 说数据映出真用法
+        chunk: results reflect real user behavior
+        chunkMeaning: 结果反映真实用户行为
+        direction: zh_to_en
+        items:
+          - zh: 热力图不是装饰，是用户习惯写真。
+            answer: The results reflect real user behavior.
+            hint: The results reflect
+          - zh: 运营报告开头就写：别拿理想路径自欺。
+            answer: The weekly report says the results reflect real user behavior, not wishful paths.
+            hint: not wishful paths
+          - zh: AB 桶差异其实映出深夜打赏癖好。
+            answer: Between buckets, the results reflect real user behavior on tips at night.
+            hint: on tips at night
+      - key: reflect-changes-in-demand
+        kind: chunk
+        type: chunk_substitution
+        title: 说曲线映需求变化
+        chunk: figures reflect recent changes in demand
+        chunkMeaning: 数字体现近期需求变化
+        direction: zh_to_en
+        items:
+          - zh: 折线起落就是市场胃口在变。
+            answer: The figures reflect recent changes in demand.
+            hint: The figures reflect
+          - zh: 采购盘上周报注明：回暖尚未证实。
+            answer: Procurement noted the figures reflect recent changes in demand across regions.
+            hint: across regions
+          - zh: 淡季促销后，销量条柱终于抬头。
+            answer: After the promo, the figures reflect recent changes in demand for the SKU.
+            hint: for the SKU
+      - key: not-reflect-real-world
+        kind: chunk
+        type: chunk_substitution
+        title: 说测试未映真实表现
+        chunk: test doesn't always reflect real-world performance
+        chunkMeaning: 测试未必反映现实表现
+        direction: zh_to_en
+        items:
+          - zh: 实验室帧率好看，上路常掉链子。
+            answer: The test doesn't always reflect real-world performance.
+            hint: doesn't always reflect
+          - zh: 评审提醒：别拿基准分忽悠客户。
+            answer: Reviewers warned the test doesn't always reflect real-world performance.
+            hint: Reviewers warned
+          - zh: 电池续航同理，温控一高就穿帮。
+            answer: For battery life, the test doesn't always reflect real-world performance in heat.
+            hint: in heat
+      - key: reflected-in-data
+        kind: chunk
+        type: chunk_substitution
+        title: 说改善落到数据里
+        chunk: improvement is reflected in the data
+        chunkMeaning: 进步已体现在数据中
+        direction: zh_to_en
+        items:
+          - zh: 体验改版不是空话，指标已回应。
+            answer: Improvement is reflected in the data.
+            hint: Improvement is reflected in the data
+          - zh: 晨会大屏绿色箭头，老板终于点头。
+            answer: On the dashboard, improvement is reflected in the data from last week.
+            hint: from last week
+          - zh: 学生口语评分曲线说明练习奏效。
+            answer: In the LMS, improvement is reflected in the data for speaking scores.
+            hint: for speaking scores
+      - key: reflect-on-mistakes
+        kind: chunk
+        type: chunk_substitution
+        title: 说复盘己过
+        chunk: reflect on what I could have done differently
+        chunkMeaning: 反思本可换的做法
+        direction: zh_to_en
+        items:
+          - zh: 失败后我常琢磨还能怎么做。
+            answer: I often reflect on what I could have done differently.
+            hint: I often reflect on
+          - zh: 日记最后一栏留给自己检讨。
+            answer: The journal ends with time to reflect on what I could have done differently.
+            hint: time to reflect on
+          - zh: 导师让学员写三段「若重来」。
+            answer: The mentor asked us to reflect on what I could have done differently after the pitch.
+            hint: after the pitch
+      - key: accurately-reflect-ability
+        kind: chunk
+        type: chunk_substitution
+        title: 说分数未映实力
+        chunk: score doesn't accurately reflect his ability
+        chunkMeaning: 分数未准确反映其能力
+        direction: zh_to_en
+        items:
+          - zh: 口试卡壳，纸面分低估了他。
+            answer: The score doesn't accurately reflect his ability.
+            hint: doesn't accurately reflect his ability
+          - zh: 裁判赛后也承认：一次性发挥不代表段位。
+            answer: After the match, officials admitted the score doesn't accurately reflect his ability.
+            hint: Officials admitted
+          - zh: 作品集比绩点更真话。
+            answer: Employers say a transcript score doesn't accurately reflect his ability in design.
+            hint: in design
+      - key: clearly-reflect-change
+        kind: chunk
+        type: chunk_substitution
+        title: 说结果清楚映出转变
+        chunk: results clearly reflect the change
+        chunkMeaning: 结果清楚体现变化
+        direction: zh_to_en
+        items:
+          - zh: 新定价上线后，留存曲线拐得很明显。
+            answer: The results clearly reflect the change.
+            hint: clearly reflect the change
+          - zh: 政策白皮书附图表，就是给议员看证据。
+            answer: Charts in the brief show the results clearly reflect the change.
+            hint: Charts in the brief
+          - zh: 患者随访表呼吸峰流速已回升。
+            answer: In follow-ups, the results clearly reflect the change in lung function.
+            hint: lung function
+      - key: reflect-priorities
+        kind: chunk
+        type: chunk_substitution
+        title: 说预算透 priorities
+        chunk: budget reflects our priorities for the year
+        chunkMeaning: 预算体现年度优先事项
+        direction: zh_to_en
+        items:
+          - zh: 钱花哪儿，心在哪儿。
+            answer: The budget reflects our priorities for the year.
+            hint: The budget reflects our priorities
+          - zh: 教育线加码说明家庭规划取向。
+            answer: Extra education spend shows the budget reflects our priorities for the year.
+            hint: Extra education spend
+          - zh: 董事会上，CFO 用饼图讲取舍。
+            answer: On slides, the budget reflects our priorities for the year in plain ratios.
+            hint: in plain ratios
+      - key: reflect-differences-usage
+        kind: chunk
+        type: chunk_substitution
+        title: 说数字映使用差异
+        chunk: numbers reflect differences in usage
+        chunkMeaning: 数字体现使用差异
+        direction: zh_to_en
+        items:
+          - zh: 分群渗透率暴露习惯鸿沟。
+            answer: The numbers reflect differences in usage.
+            hint: The numbers reflect differences in usage
+          - zh: 安卓端时长高不代表黏性高，要看活跃深度。
+            answer: Platform splits show the numbers reflect differences in usage patterns.
+            hint: usage patterns
+          - zh: 教室座位传感器夜间的红点很说明问题。
+            answer: Overnight heat maps prove the numbers reflect differences in usage.
+            hint: Overnight heat maps
+      - key: reflect-light
+        kind: chunk
+        type: chunk_substitution
+        title: 说白墙反光
+        chunk: white walls reflect light into the room
+        chunkMeaning: 白墙把光反射进室内
+        direction: zh_to_en
+        items:
+          - zh: 刷大白后不必开那么多灯。
+            answer: White walls reflect light into the room.
+            hint: White walls reflect light
+          - zh: 摄影师用泡沫板同理补脸光。
+            answer: Like foam boards, white walls reflect light into the room for shoots.
+            hint: for shoots
+          - zh: 北方户型日照短，配色更要借反射。
+            answer: In dim winters, white walls reflect light into the room all afternoon.
+            hint: all afternoon
+      - key: reflect-deeper-shift
+        kind: chunk
+        type: chunk_substitution
+        title: 说举止映心态转变
+        chunk: change in behavior reflected a deeper shift in attitude
+        chunkMeaning: 行为变化映照态度深层转变
+        direction: zh_to_en
+        items:
+          - zh: 他开始主动汇报，其实是价值观在变。
+            answer: The change in behavior reflected a deeper shift in attitude.
+            hint: reflected a deeper shift in attitude
+          - zh: 人事备注：离职面谈里眼神不一样了。
+            answer: HR wrote that the change in behavior reflected a deeper shift in attitude toward the role.
+            hint: toward the role
+          - zh: 儿子愿意分担家务，说明他真长大了。
+            answer: At home, the change in behavior reflected a deeper shift in attitude about responsibility.
+            hint: about responsibility
+      - key: reflect-listen
+        kind: chunk
+        type: chunk_substitution
+        title: 听懂反映与反思
+        chunk: reflect
+        chunkMeaning: 反映；反思
+        direction: en_to_zh
+        items:
+          - en: Test scores don't always reflect what someone can do in conversation.
+            answer: 考试分数不总能反映一个人在对话里能做到什么。
+            hint: in conversation
+          - en: I took some time to reflect on what went wrong in the launch.
+            answer: 我花点时间反思了发布哪里出了岔子。
+            hint: what went wrong
+          - en: The dipping engagement curve reflects how users reacted to the redesign.
+            answer: 参与度下滑曲线映出了用户对改版的反应。
+            hint: engagement curve
+      - key: reflect-state
+        type: vocab_sentence_building
+        title: 说 reflect 表趋势与反思
+        vocabWord: reflect
+        vocabMeaning: 反映；反思
+        direction: zh_to_en
+        patterns:
+          - chunk: reflect changes
+            items:
+              - zh: 烟感报警频次映出车间改装效果。
+                answer: Alarm frequency reflects changes on the shop floor.
+                hint: on the shop floor
+              - zh: 汇率图表映政策松紧。
+                answer: FX charts reflect changes in policy tone.
+                hint: policy tone
+          - chunk: accurately reflect
+            items:
+              - zh: 抽样太小，票仓不准。
+                answer: A tiny sample can't accurately reflect warehouse stock.
+                hint: warehouse stock
+              - zh: 客户评论比星级更贴近真实体验。
+                answer: Reviews more accurately reflect real trips than stars do.
+                hint: real trips
+          - chunk: reflect on
+            items:
+              - zh: 季度结束我照例写复盘。
+                answer: Each quarter I reflect on what worked.
+                hint: what worked
+              - zh: 别在气头上做决定，先冷静想想。
+                answer: Don't decide in anger—reflect on the trigger first.
+                hint: the trigger
+      - key: reflect-something-other
+        type: pattern_drill
+        title: 说别的指标映出什么
+        pattern: reflect [something]
+        patternMeaning: 反映
+        direction: zh_to_en
+        items:
+          - zh: 门店客流映商圈活力。
+            answer: Foot traffic reflects neighborhood vitality.
+            hint: neighborhood vitality
+          - zh: 退货率映描述是否诚实。
+            answer: Return rates reflect how honest listings are.
+            hint: how honest listings are
+          - zh: 珊瑚白化映海水升温。
+            answer: Bleaching reflects warming seas.
+            hint: warming seas
+      - key: reflect-changes-other
+        type: pattern_drill
+        title: 在别处说映出变化
+        pattern: reflect changes in [something]
+        patternMeaning: 体现……的变化
+        direction: zh_to_en
+        items:
+          - zh: 猎头指数映岗位冷热切换。
+            answer: Headhunter indices reflect changes in hiring appetite.
+            hint: hiring appetite
+          - zh: 卫星图绿带缩映灌溉调度。
+            answer: Satellite belts reflect changes in irrigation schedules.
+            hint: irrigation schedules
+          - zh: 直播间弹幕密度映舆情翻滚。
+            answer: Comment density reflects changes in public mood overnight.
+            hint: public mood
+      - key: clearly-reflect-other
+        type: pattern_drill
+        title: 说别的证据一眼可见
+        pattern: clearly reflect [something]
+        patternMeaning: 清楚体现
+        direction: zh_to_en
+        items:
+          - zh: 半年报毛利线清楚映成本改革。
+            answer: Gross margin lines clearly reflect cost reforms.
+            hint: cost reforms
+          - zh: 孩子作文语气映家庭氛围转暖。
+            answer: Her essay tone clearly reflects a warmer home.
+            hint: warmer home
+          - zh: 路段事故黑点映设计缺陷。
+            answer: Crash clusters clearly reflect design flaws.
+            hint: design flaws
+      - key: reflected-in-other
+        type: pattern_drill
+        title: 说改善落在别处
+        pattern: be reflected in [something]
+        patternMeaning: 体现在
+        direction: zh_to_en
+        items:
+          - zh: 减肥成果先看皮带孔。
+            answer: Progress is reflected in looser belt notches.
+            hint: belt notches
+          - zh: 教程改版映在完课率上。
+            answer: The redesign is reflected in completion rates.
+            hint: completion rates
+          - zh: 精工序列映在公差表。
+            answer: Quality gains are reflected in tighter tolerance sheets.
+            hint: tolerance sheets
+      - key: reflect-on-other
+        type: pattern_drill
+        title: 在别的事上复盘
+        pattern: reflect on [something]
+        patternMeaning: 反思
+        direction: zh_to_en
+        items:
+          - zh: 她旅行归来写长文咀嚼路遇。
+            answer: After the trip, she reflects on every stranger she met.
+            hint: every stranger
+          - zh: 老兵纪念日他沉默许久。
+            answer: On Memorial Day he reflects on friends he lost.
+            hint: friends he lost
+          - zh: 投资失败逼他重审风险偏好。
+            answer: The loss made him reflect on risk appetite.
+            hint: risk appetite
+      - key: reflect-differences-other
+        type: pattern_drill
+        title: 说别的对比被显出
+        pattern: reflect differences in [something]
+        patternMeaning: 体现……差异
+        direction: zh_to_en
+        items:
+          - zh: 科目均分映生源地差距。
+            answer: Subject means reflect differences in feeder schools.
+            hint: feeder schools
+          - zh: 配速散点映训练年限。
+            answer: Pace spreads reflect differences in training years.
+            hint: training years
+          - zh: 冰芯同位素映古气候分层。
+            answer: Isotope layers reflect differences in ancient climates.
+            hint: ancient climates
+      - key: reflect-trend-build
+        type: sentence_decomposition
+        title: 把映趋势说完整
+        sourceKind: chunk
+        sourceText: figures reflect recent changes in demand
+        fullSentence: When leadership asks for proof, show how the figures reflect recent changes in demand after the tariff news broke.
+        fullSentenceZh: 领导要证据时，说明关税消息出来后数字如何映出需求变化。
+        levels:
+          - level: 1
+            label: 核心句
+            en: The figures reflect recent changes in demand.
+            zh: 数字体现近期需求变化。
+            highlight: ''
+            hint: 先说数字映需求变化
+          - level: 2
+            label: 加时间线
+            en: After the tariff news broke, the figures reflect recent changes in demand.
+            zh: 关税消息出来后，数字映需求变化。
+            highlight: After the tariff news broke
+            hint: 补上关税消息之后
+          - level: 3
+            label: 完整句
+            en: When leadership asks for proof, show how the figures reflect recent changes in demand after the tariff news broke.
+            zh: 领导要证据时，说明关税消息后数字如何映出需求变化。
+            highlight: When leadership asks for proof
+            hint: 补上当领导要证据时
+      - key: reflect-on-build
+        type: sentence_decomposition
+        title: 把反思说完整
+        sourceKind: chunk
+        sourceText: reflect on what went wrong
+        fullSentence: After the demo crashed, I stayed late to reflect on what went wrong with our deployment checklist.
+        fullSentenceZh: Demo 崩了后我加班复盘，反思发布清单哪一步失手。
+        levels:
+          - level: 1
+            label: 核心句
+            en: I reflect on what went wrong.
+            zh: 我反思哪里出了问题。
+            highlight: ''
+            hint: 先说我反思何处失手
+          - level: 2
+            label: 加背景
+            en: After the demo crashed, I reflect on what went wrong.
+            zh: Demo 崩了我复盘哪里出问题。
+            highlight: After the demo crashed
+            hint: 补上 demo 崩溃
+          - level: 3
+            label: 完整句
+            en: After the demo crashed, I stayed late to reflect on what went wrong with our deployment checklist.
+            zh: Demo 崩了后我加班复盘发布清单哪一步失手。
+            highlight: with our deployment checklist
+            hint: 补上发布清单

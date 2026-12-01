@@ -1,0 +1,41 @@
+learning:
+  exercises:
+    pipeline:
+      - key: does-time-work
+        type: pattern_drill
+        title: Does [time] work：七点、周五、她、周六
+        pattern: Does [time] work for you?
+        patternMeaning: ……对你方便吗？
+        direction: zh_to_en
+        items:
+          - zh: 七点对你方便吗？
+            answer: Does seven work for you?
+            hint: 七点直接说 seven，不必加 at
+          - zh: 周五对你方便吗？
+            answer: Does Friday work for you?
+            hint: Friday 是周五
+          - zh: 明天下午对她方便吗？
+            answer: Does tomorrow afternoon work for her?
+            hint: 换成 her
+          - zh: 周五我不方便。周六你方便吗？
+            answer: Friday doesn't work for me. Does Saturday work for you?
+            hint: doesn't work 是不方便
+          - zh: 明天下午你方便吗？可以，应该没问题。
+            answer: 'A: Does tomorrow afternoon work for you? B: Yeah, that should be fine.'
+            hint: that should be fine 是应该没问题
+      - key: does-time-work-listen
+        type: pattern_drill
+        title: 听懂这个时间方不方便
+        pattern: Does [time] work for you?
+        patternMeaning: ……对你方便吗？
+        direction: en_to_zh
+        items:
+          - en: Does October 12 work for you?
+            answer: 10 月 12 日对你方便吗？
+            hint: October 12 是 10 月 12 日
+          - en: Three doesn't work for him.
+            answer: 三点对他不方便。
+            hint: Three 是三点
+          - en: 'A: Does three work for you? B: Yeah, that should be fine.'
+            answer: A：三点你方便吗？B：可以，应该没问题。
+            hint: three 这里是三点

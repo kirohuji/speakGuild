@@ -1,0 +1,41 @@
+learning:
+  exercises:
+    pipeline:
+      - key: ill-have
+        type: pattern_drill
+        title: I'll have：已经决定、她不要、我们两杯
+        pattern: I'll have [something].
+        patternMeaning: 我要……
+        direction: zh_to_en
+        items:
+          - zh: 我要牛排。
+            answer: I'll have the steak.
+            hint: 已经决定时用 I'll have
+          - zh: 她要鸡肉三明治。
+            answer: She'll have the chicken sandwich.
+            hint: 换成 she
+          - zh: 我不要沙拉，我要意大利面。
+            answer: I don't want the salad. I'll have the pasta.
+            hint: don't want 先说不要的
+          - zh: 我们要两杯拿铁。
+            answer: We'll have two lattes.
+            hint: 换成 we
+          - zh: 可以，我要鸡肉三明治。
+            answer: Yeah, I'll have the chicken sandwich.
+            hint: Yeah 先答应点餐
+      - key: ill-have-listen
+        type: pattern_drill
+        title: 听懂 I'll have
+        pattern: I'll have [something].
+        patternMeaning: 我要……
+        direction: en_to_zh
+        items:
+          - en: Sounds good. I'll have that.
+            answer: 听起来不错，我要那个。
+            hint: that 指对方刚推荐的
+          - en: He won't have dessert. He'll have a coffee.
+            answer: 他不要甜点。他要一杯咖啡。
+            hint: won't 先拒绝
+          - en: 'A: Are you ready to order? B: Yeah, I''ll have the chicken sandwich.'
+            answer: A：可以点餐了吗？B：可以，我要鸡肉三明治。
+            hint: Yeah 表示可以点了

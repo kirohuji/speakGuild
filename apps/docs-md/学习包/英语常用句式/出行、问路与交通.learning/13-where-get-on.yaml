@@ -1,0 +1,43 @@
+learning:
+  exercises:
+    pipeline:
+      - key: where-get-on
+        kind: chunk
+        type: chunk_substitution
+        title: Where do I get on：公交、火车、别在这边上
+        chunk: Where do I get on?
+        chunkMeaning: 我在哪里上车？
+        direction: zh_to_en
+        items:
+          - zh: 我在哪里上车？
+            answer: Where do I get on?
+            hint: get on 是上车
+          - zh: 我在哪里上这辆公交？
+            answer: Where do I get on the bus?
+            hint: the bus 放在 get on 后面
+          - zh: 她在哪里上火车？
+            answer: Where does she get on the train?
+            hint: she 用 does
+          - zh: 我是在马路对面上车吗？
+            answer: Do I get on across the street?
+            hint: across the street 是马路对面
+          - zh: 别在这边上。在下一站上。
+            answer: Don't get on here. Get on at the next stop.
+            hint: here 是这边，next stop 是下一站
+      - key: where-get-on-listen
+        kind: chunk
+        type: chunk_substitution
+        title: 听懂在哪里上车
+        chunk: Where do I get on?
+        chunkMeaning: 我在哪里上车？
+        direction: en_to_zh
+        items:
+          - en: Where do I get on the train?
+            answer: 我在哪里上火车？
+            hint: the train 是火车
+          - en: Get on at the stop across the street.
+            answer: 在马路对面的车站上车。
+            hint: stop 这里是车站
+          - en: 'A: Where do I get on? B: At the stop across the street.'
+            answer: A：我在哪里上车？B：在马路对面的车站。
+            hint: 回答可以只说地点

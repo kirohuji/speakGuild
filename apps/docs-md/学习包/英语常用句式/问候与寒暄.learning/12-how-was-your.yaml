@@ -1,0 +1,41 @@
+learning:
+  exercises:
+    pipeline:
+      - key: how-was-your
+        type: pattern_drill
+        title: How was your：周末、面试、旅行、今天
+        pattern: How was your [noun]?
+        patternMeaning: 你的……怎么样？
+        direction: zh_to_en
+        items:
+          - zh: 你周末过得怎么样？
+            answer: How was your weekend?
+            hint: was 说明已经结束
+          - zh: 你的面试怎么样？
+            answer: How was your interview?
+            hint: interview 是面试
+          - zh: 你的旅行怎么样？很棒。
+            answer: 'A: How was your trip? B: It was great.'
+            hint: trip 是旅行
+          - zh: 今天过得怎么样？挺累的。
+            answer: How was your day? I'm pretty tired.
+            hint: day 是今天这一天
+          - zh: 对了，你周末过得怎么样？挺好的，我和几个朋友去徒步了。
+            answer: 'A: Oh, how was your weekend? B: Pretty good. I went hiking with some friends.'
+            hint: Oh 是转到新话题
+      - key: how-was-your-listen
+        type: pattern_drill
+        title: 听懂已经结束的经历
+        pattern: How was your [noun]?
+        patternMeaning: 你的……怎么样？
+        direction: en_to_zh
+        items:
+          - en: How was your weekend?
+            answer: 你周末过得怎么样？
+            hint: weekend 是周末
+          - en: How was school today?
+            answer: 今天学校怎么样？
+            hint: school today 是今天学校
+          - en: 'A: How was your trip? B: It was great.'
+            answer: A：你的旅行怎么样？B：很棒。
+            hint: great 是很棒

@@ -1,0 +1,386 @@
+learning:
+  exercises:
+    pipeline:
+      - key: system-underwent-major-changes
+        kind: chunk
+        type: chunk_substitution
+        title: 说系统经历重大变化
+        chunk: system underwent major changes
+        chunkMeaning: 系统经历重大变革
+        direction: zh_to_en
+        items:
+          - zh: 系统经历了重大变化。
+            answer: The system underwent major changes.
+            hint: underwent major changes
+          - zh: 云迁移后，架构从单体拆成微服务。
+            answer: After cloud migration, the system underwent major changes.
+            hint: After cloud migration
+          - zh: 合规整改带来权限模型全面翻新。
+            answer: During compliance retrofit, the system underwent major changes.
+            hint: During compliance retrofit
+      - key: product-undergoing-testing
+        kind: chunk
+        type: chunk_substitution
+        title: 说产品正在测试中
+        chunk: product is undergoing testing
+        chunkMeaning: 产品正在接受测试
+        direction: zh_to_en
+        items:
+          - zh: 产品正在接受测试。
+            answer: The product is undergoing testing.
+            hint: is undergoing testing
+          - zh: 封闭 Beta 已有两千名志愿者在试用。
+            answer: In closed beta, the product is undergoing testing.
+            hint: In closed beta
+          - zh: 药监部门的现场核查让工厂产线停摆自检。
+            answer: Under on-site FDA checks, the product is undergoing testing.
+            hint: Under on-site FDA checks
+      - key: underwent-treatment-months
+        kind: chunk
+        type: chunk_substitution
+        title: 说接受数月治疗
+        chunk: underwent treatment for several months
+        chunkMeaning: 接受数月治疗
+        direction: zh_to_en
+        items:
+          - zh: 他接受了几个月的治疗。
+            answer: He underwent treatment for several months.
+            hint: underwent treatment for several months
+          - zh: 放疗加化疗叠加，疗程贯穿整个春季。
+            answer: With combined radiotherapy and chemo, he underwent treatment for several months.
+            hint: combined radiotherapy and chemo
+          - zh: 复诊记录显示雪融前他一直在康复中心。
+            answer: Records show he underwent treatment for several months before the thaw.
+            hint: before the thaw
+      - key: industry-major-transformation
+        kind: chunk
+        type: chunk_substitution
+        title: 说行业经历大转型
+        chunk: industry has undergone a major transformation
+        chunkMeaning: 行业已经历重大转型
+        direction: zh_to_en
+        items:
+          - zh: 这个行业已经经历了重大转型。
+            answer: The industry has undergone a major transformation.
+            hint: has undergone a major transformation
+          - zh: 流媒体取代 DVD 租售，只花了一个十年。
+            answer: In one decade, the industry has undergone a major transformation.
+            hint: In one decade
+          - zh: 补贴政策转向后，车企全面电动化。
+            answer: After subsidies pivoted, the industry has undergone a major transformation.
+            hint: After subsidies pivoted
+      - key: proposal-undergo-review
+        kind: chunk
+        type: chunk_substitution
+        title: 说提案将接受进一步审议
+        chunk: proposal will undergo further review
+        chunkMeaning: 提案将再次审议
+        direction: zh_to_en
+        items:
+          - zh: 这项提案将接受进一步审议。
+            answer: The proposal will undergo further review.
+            hint: will undergo further review
+          - zh: 预算处打回后，须过法务与安全双签。
+            answer: After finance sent it back, the proposal will undergo further review.
+            hint: After finance sent it back
+          - zh: 市民听证意见汇总完，才进入下一轮审查。
+            answer: Once public comments are compiled, the proposal will undergo further review.
+            hint: Once public comments are compiled
+      - key: platform-significant-changes
+        kind: chunk
+        type: chunk_substitution
+        title: 说平台经历重大变化
+        chunk: platform has undergone significant changes
+        chunkMeaning: 平台已发生重大变化
+        direction: zh_to_en
+        items:
+          - zh: 这个平台已经发生重大变化。
+            answer: The platform has undergone significant changes.
+            hint: has undergone significant changes
+          - zh: 推荐算法改版后，创作者曝光规则全变。
+            answer: After the recommender overhaul, the platform has undergone significant changes.
+            hint: After the recommender overhaul
+          - zh: 隐私法案落地，数据留存策略推倒重来。
+            answer: With the privacy act live, the platform has undergone significant changes.
+            hint: With the privacy act live
+      - key: underwent-extensive-testing
+        kind: chunk
+        type: chunk_substitution
+        title: 说经历大量测试
+        chunk: system underwent extensive testing
+        chunkMeaning: 系统经过充分测试
+        direction: zh_to_en
+        items:
+          - zh: 系统经历了大量测试。
+            answer: The system underwent extensive testing.
+            hint: underwent extensive testing
+          - zh: 上线前跑了十万并发仿真。
+            answer: Before launch, the system underwent extensive testing.
+            hint: Before launch
+          - zh: 红蓝对抗持续六周才签字放行。
+            answer: After six weeks of red-blue drills, the system underwent extensive testing.
+            hint: six weeks of red-blue drills
+      - key: underwent-years-development
+        kind: chunk
+        type: chunk_substitution
+        title: 说经历多年研发
+        chunk: product underwent years of development
+        chunkMeaning: 产品历经多年开发
+        direction: zh_to_en
+        items:
+          - zh: 这款产品经历了多年的研发。
+            answer: The product underwent years of development.
+            hint: underwent years of development
+          - zh: 从车库原型到量产车型，跨度十二年。
+            answer: From garage prototype to mass production, the product underwent years of development.
+            hint: From garage prototype to mass production
+          - zh: 三个代号合并后，才形成如今这一版。
+            answer: After three codenames merged, the product underwent years of development.
+            hint: three codenames merged
+      - key: underwent-surgery-last-year
+        kind: chunk
+        type: chunk_substitution
+        title: 说去年接受手术
+        chunk: underwent surgery last year
+        chunkMeaning: 去年动过手术
+        direction: zh_to_en
+        items:
+          - zh: 他去年接受了手术。
+            answer: He underwent surgery last year.
+            hint: underwent surgery last year
+          - zh: 膝关节置换后，康复训练又花半年。
+            answer: After knee replacement last year, he underwent surgery and then rehab.
+            hint: knee replacement last year
+          - zh: 病历首页清楚写着去年心脏搭桥日期。
+            answer: The chart shows he underwent surgery last year for bypass.
+            hint: for bypass
+      - key: document-several-revisions
+        kind: chunk
+        type: chunk_substitution
+        title: 说文件经历多次修订
+        chunk: document underwent several revisions
+        chunkMeaning: 文件经多轮修订
+        direction: zh_to_en
+        items:
+          - zh: 这份文件经历了多次修订。
+            answer: The document underwent several revisions.
+            hint: underwent several revisions
+          - zh: 法务与业务来回批注了九版。
+            answer: After nine rounds of legal and business comments, the document underwent several revisions.
+            hint: nine rounds of legal and business comments
+          - zh: 国际版译本又另起一轮校对。
+            answer: The international edition underwent several revisions after translation.
+            hint: after translation
+      - key: language-ability-undergoes-change
+        kind: chunk
+        type: chunk_substitution
+        title: 说语言能力随使用渐变
+        chunk: language ability undergoes gradual change through repeated use
+        chunkMeaning: 语言能力因反复使用而渐变
+        direction: zh_to_en
+        items:
+          - zh: 语言能力会因反复使用而逐渐变化。
+            answer: Language ability undergoes gradual change through repeated use.
+            hint: undergoes gradual change through repeated use
+          - zh: 移民社区第二代口语往往更本土。
+            answer: In immigrant communities, language ability undergoes gradual change through repeated use.
+            hint: In immigrant communities
+          - zh: 每日跟读让发音一点点靠近母语者。
+            answer: With daily shadowing, language ability undergoes gradual change through repeated use.
+            hint: With daily shadowing
+      - key: undergo-listen
+        kind: chunk
+        type: chunk_substitution
+        title: 听懂对方说经历、接受
+        chunk: undergo
+        chunkMeaning: 经历；接受
+        direction: en_to_zh
+        items:
+          - en: The system underwent major changes after we migrated to the cloud.
+            answer: 迁移上云后，系统经历了重大变化。
+            hint: migrated to the cloud
+          - en: He underwent treatment for several months before returning to work.
+            answer: 他接受了几个月治疗才重返岗位。
+            hint: before returning to work
+          - en: The product is undergoing testing, so we cannot ship it yet.
+            answer: 产品尚在测试中，还不能发货。
+            hint: cannot ship it yet
+      - key: undergo-state
+        type: vocab_sentence_building
+        title: 说 undergo change 与 treatment
+        vocabWord: undergo
+        vocabMeaning: 经历；接受
+        direction: zh_to_en
+        patterns:
+          - chunk: undergo significant change
+            items:
+              - zh: 市场结构正经历深刻变化。
+                answer: Market structure is undergoing significant change.
+                hint: is undergoing significant change
+              - zh: 课程标准去年经历过一次大修。
+                answer: The curriculum underwent significant change last year.
+                hint: underwent significant change last year
+          - chunk: undergo treatment
+            items:
+              - zh: 患者将接受靶向治疗。
+                answer: The patient will undergo targeted treatment.
+                hint: will undergo targeted treatment
+              - zh: 灼伤面积小，只做了门诊处理。
+                answer: With a minor burn, she underwent outpatient treatment.
+                hint: underwent outpatient treatment
+          - chunk: undergo extensive testing
+            items:
+              - zh: 新疫苗须经历严格临床试验。
+                answer: The new vaccine must undergo extensive testing in trials.
+                hint: must undergo extensive testing
+              - zh: 桥梁通车前经历载荷试验。
+                answer: The bridge underwent extensive testing before opening.
+                hint: underwent extensive testing before opening
+      - key: undergo-change-other
+        type: pattern_drill
+        title: 说别的事物经历变化
+        pattern: undergo change
+        patternMeaning: 经历变化
+        direction: zh_to_en
+        items:
+          - zh: 城市天际线随旧城改造而变。
+            answer: The skyline undergoes change with old-town renewal.
+            hint: undergoes change with old-town renewal
+          - zh: 团队文化在远程办公后悄然转变。
+            answer: Team culture underwent change after going remote.
+            hint: underwent change after going remote
+          - zh: 河流生态在禁渔后缓慢恢复。
+            answer: River ecology undergoes change under fishing bans.
+            hint: undergoes change under fishing bans
+      - key: undergo-testing-other
+        type: pattern_drill
+        title: 说接受别的测试或审核
+        pattern: undergo testing
+        patternMeaning: 接受测试
+        direction: zh_to_en
+        items:
+          - zh: 新药须先过动物实验再上人体。
+            answer: New drugs undergo animal testing before human trials.
+            hint: undergo animal testing before human trials
+          - zh: 飞行员每年接受模拟器考核。
+            answer: Pilots undergo simulator testing each year.
+            hint: undergo simulator testing each year
+          - zh: 教材送审前须过内部可读性检测。
+            answer: Textbooks undergo readability testing before submission.
+            hint: undergo readability testing before submission
+      - key: undergo-treatment-other
+        type: pattern_drill
+        title: 说接受别的治疗或处理
+        pattern: undergo treatment
+        patternMeaning: 接受治疗
+        direction: zh_to_en
+        items:
+          - zh: 地下水污染地块正接受化学氧化处理。
+            answer: Contaminated groundwater undergoes chemical oxidation treatment.
+            hint: undergoes chemical oxidation treatment
+          - zh: 古籍经脱酸处理以延长寿命。
+            answer: Ancient books undergo deacidification treatment.
+            hint: undergo deacidification treatment
+          - zh: 污水厂升级后接受更严排放标准检测。
+            answer: The plant undergoes treatment process upgrades under stricter limits.
+            hint: undergoes treatment process upgrades
+      - key: undergo-development-other
+        type: pattern_drill
+        title: 说经历别的开发阶段
+        pattern: undergo development
+        patternMeaning: 经历开发
+        direction: zh_to_en
+        items:
+          - zh: 海岛旅游区经历十年规划孵化。
+            answer: The island resort underwent development over a decade.
+            hint: underwent development over a decade
+          - zh: 开源库在基金会托管下继续演进。
+            answer: The library undergoes development under foundation stewardship.
+            hint: undergoes development under foundation stewardship
+          - zh: 儿童语言在互动中逐步成熟。
+            answer: Child language undergoes development through interaction.
+            hint: undergoes development through interaction
+      - key: undergo-surgery-other
+        type: pattern_drill
+        title: 说接受别的手术
+        pattern: undergo surgery
+        patternMeaning: 接受手术
+        direction: zh_to_en
+        items:
+          - zh: 白内障患者当天微创手术后出院。
+            answer: Cataract patients undergo minimally invasive surgery and go home the same day.
+            hint: undergo minimally invasive surgery
+          - zh: 运动员为半月板撕裂接受关节镜手术。
+            answer: The athlete underwent surgery for a torn meniscus.
+            hint: underwent surgery for a torn meniscus
+          - zh: 宠物在兽医站接受绝育手术。
+            answer: Pets undergo surgery at the veterinary clinic.
+            hint: undergo surgery at the veterinary clinic
+      - key: undergo-revision-other
+        type: pattern_drill
+        title: 说经历别的修订
+        pattern: undergo revision
+        patternMeaning: 经历修订
+        direction: zh_to_en
+        items:
+          - zh: 宪法条款历经多届议会辩论修订。
+            answer: Constitutional clauses underwent revision across several parliaments.
+            hint: underwent revision across several parliaments
+          - zh: 教材每五年强制复审一次。
+            answer: Textbooks undergo mandatory revision every five years.
+            hint: undergo mandatory revision every five years
+          - zh: 软件的许可证条款将再改版。
+            answer: The software license will undergo revision again.
+            hint: will undergo revision again
+      - key: undergo-further-testing-build
+        type: sentence_decomposition
+        title: 把须进一步测试说完整
+        sourceKind: pattern
+        sourceText: The system needs to undergo further testing before release.
+        fullSentence: The system needs to undergo further testing before release, so we pushed the launch to next quarter.
+        fullSentenceZh: 系统发布前还须进一步测试，所以我们把上线推迟到下个季度。
+        levels:
+          - level: 1
+            label: 核心句
+            en: The system needs to undergo further testing before release.
+            zh: 系统发布前还须进一步测试。
+            highlight: ''
+            hint: 先说须进一步测试
+          - level: 2
+            label: 加所以我们
+            en: The system needs to undergo further testing before release, so we delayed the launch.
+            zh: 系统还须进一步测试，所以我们推迟了上线。
+            highlight: so we delayed the launch
+            hint: 加上所以推迟上线
+          - level: 3
+            label: 完整句
+            en: The system needs to undergo further testing before release, so we pushed the launch to next quarter.
+            zh: 系统发布前还须进一步测试，所以我们把上线推迟到下个季度。
+            highlight: pushed the launch to next quarter
+            hint: 明确推迟到下季度
+      - key: undergo-treatment-build
+        type: sentence_decomposition
+        title: 把接受治疗说完整
+        sourceKind: chunk
+        sourceText: He underwent treatment for several months.
+        fullSentence: He underwent treatment for several months, and only then did his doctor clear him for light duty.
+        fullSentenceZh: 他接受了几个月治疗，医生这才批准他从事轻度工作。
+        levels:
+          - level: 1
+            label: 核心句
+            en: He underwent treatment for several months.
+            zh: 他接受了几个月的治疗。
+            highlight: ''
+            hint: 先说接受治疗数月
+          - level: 2
+            label: 加然后
+            en: He underwent treatment for several months, and then he returned part-time.
+            zh: 他治疗数月，然后兼职复工。
+            highlight: and then he returned part-time
+            hint: 加上然后兼职复工
+          - level: 3
+            label: 完整句
+            en: He underwent treatment for several months, and only then did his doctor clear him for light duty.
+            zh: 他接受了几个月治疗，医生这才批准他从事轻度工作。
+            highlight: clear him for light duty
+            hint: 明确医生批准轻度工作

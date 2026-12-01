@@ -1,0 +1,41 @@
+learning:
+  exercises:
+    pipeline:
+      - key: where-is
+        type: pattern_drill
+        title: Where is：换地点、疑问和先否定
+        pattern: Where is [place]?
+        patternMeaning: ……在哪里？
+        direction: zh_to_en
+        items:
+          - zh: 洗手间在哪里？
+            answer: Where is the restroom?
+            hint: 直接问地点
+          - zh: 地铁站在哪里？
+            answer: Where is the subway station?
+            hint: subway station 是地铁站
+          - zh: 售票处在楼下吗？
+            answer: Is the ticket office downstairs?
+            hint: 改成是否在楼下
+          - zh: 车站不在这边。银行在哪里？
+            answer: The station isn't this way. Where is the bank?
+            hint: 先否定这边，再问银行
+          - zh: 他们在找博物馆。博物馆在哪里？
+            answer: They're looking for the museum. Where is the museum?
+            hint: 重复博物馆，把问题说完整
+      - key: where-is-listen
+        type: pattern_drill
+        title: 听懂别人问地点
+        pattern: Where is [place]?
+        patternMeaning: ……在哪里？
+        direction: en_to_zh
+        items:
+          - en: Where is the ticket office?
+            answer: 售票处在哪里？
+            hint: ticket office 是售票处
+          - en: Where is the hotel entrance?
+            answer: 酒店入口在哪里？
+            hint: entrance 是入口
+          - en: 'A: Where is the subway station? B: It''s downstairs.'
+            answer: A：地铁站在哪里？B：在楼下。
+            hint: downstairs 是楼下

@@ -1,0 +1,383 @@
+learning:
+  exercises:
+    pipeline:
+      - key: measured-the-distance
+        kind: chunk
+        type: chunk_substitution
+        title: 说量过距离
+        chunk: measured the distance
+        chunkMeaning: 测量了距离
+        direction: zh_to_en
+        items:
+          - zh: 马拉松改线，裁判凌晨用轮尺复核公里点。
+            answer: On the marathon reroute, officials measured the distance at dawn with a measuring wheel.
+            hint: measuring wheel
+          - zh: 装修争议，业主拿激光尺量客厅净宽。
+            answer: In the renovation dispute, the owner measured the distance across the living room with a laser.
+            hint: with a laser
+          - zh: 地质勘探队，无人船声呐测峡谷跨度。
+            answer: On the geology crew, they measured the distance across the gorge with drone sonar.
+            hint: drone sonar
+      - key: measure-performance-better
+        kind: chunk
+        type: chunk_substitution
+        title: 说需要更好衡量绩效
+        chunk: need a better way to measure performance
+        chunkMeaning: 需要更好的绩效衡量办法
+        direction: zh_to_en
+        items:
+          - zh: 客服只盯接通率，客户满意度却下滑。
+            answer: With CS chasing answer rate only, we need a better way to measure performance on satisfaction too.
+            hint: on satisfaction
+          - zh: 研发 OKR 堆功能数，线上稳定性没人看。
+            answer: With dev OKRs stacking features, we need a better way to measure performance on stability.
+            hint: on stability
+          - zh: 教师考核唯升学率，素质教育难落地。
+            answer: With teacher evals on admission rate alone, schools need a better way to measure performance on holistic growth.
+            hint: holistic growth
+      - key: measure-progress-tests
+        kind: chunk
+        type: chunk_substitution
+        title: 说测验帮你看进步
+        chunk: test results can help measure progress
+        chunkMeaning: 测试结果有助于衡量进步
+        direction: zh_to_en
+        items:
+          - zh: 雅思小分卡住，模考分数对比让母亲安心。
+            answer: Stuck on IELTS subscores, mock tests show test results can help measure progress for Mom's peace.
+            hint: for Mom's peace
+          - zh: 康复师让病人每周握力计，曲线上涨才加负重。
+            answer: The therapist uses weekly dynamometer grips—test results can help measure progress before adding load.
+            hint: before adding load
+          - zh: 编程 Bootcamp 结业作品 rubric，评审分逐周爬升。
+            answer: On bootcamp capstones, rubric scores show test results can help measure progress week by week.
+            hint: week by week
+      - key: measured-in-gigabytes
+        kind: chunk
+        type: chunk_substitution
+        title: 说内存以 GB 计
+        chunk: memory is measured in gigabytes
+        chunkMeaning: 内存以千兆字节为单位
+        direction: zh_to_en
+        items:
+          - zh: 手机发布会 PPT 总强调 RAM 起步 12G。
+            answer: On phone launch decks, they stress memory is measured in gigabytes—12 GB baseline now.
+            hint: 12 GB baseline
+          - zh: 云主机报价单，客户第一眼找 memory 行。
+            answer: On cloud quotes, buyers first check that memory is measured in gigabytes per tier.
+            hint: per tier
+          - zh: 计算机概论作业，小学生记住 storage vs memory 单位差异。
+            answer: In CS homework, kids learn memory is measured in gigabytes while disks use terabytes.
+            hint: while disks use terabytes
+      - key: measure-against-goals
+        kind: chunk
+        type: chunk_substitution
+        title: 说拿结果对目标
+        chunk: measure our results against clear goals
+        chunkMeaning: 用清晰目标衡量我们的成果
+        direction: zh_to_en
+        items:
+          - zh: 公益透明度，基金会年报必附 KPI 对照表。
+            answer: On charity transparency, annual reports measure our results against clear goals in KPI tables.
+            hint: KPI tables
+          - zh: 销售 VP 季度会，.pipeline 数字对 quota 红黄绿。
+            answer: In sales QBRs, leaders measure our results against clear goals on pipeline vs quota colors.
+            hint: pipeline vs quota
+          - zh: 减肥门诊，医生用体脂率对标当初协定区间。
+            answer: In weight clinics, doctors measure our results against clear goals on body-fat bands agreed upfront.
+            hint: body-fat bands
+      - key: accurately-measure-improvement
+        kind: chunk
+        type: chunk_substitution
+        title: 说进步难精测
+        chunk: 'it''s difficult to accurately measure improvement'
+        chunkMeaning: 很难准确衡量改善幅度
+        direction: zh_to_en
+        items:
+          - zh: 企业文化软实力，HR 承认调研也难量化。
+            answer: On culture soft power, HR admits it's difficult to accurately measure improvement in surveys alone.
+            hint: surveys alone
+          - zh: 自闭症干预个性大，家长群诉苦指标飘。
+            answer: On autism interventions, parent groups say it's difficult to accurately measure improvement when metrics swing.
+            hint: metrics swing
+          - zh: 失眠吃褪黑素，病人日记主观仍占大头。
+            answer: On melatonin for insomnia, patients find it's difficult to accurately measure improvement beyond diaries.
+            hint: beyond diaries
+      - key: measure-effectiveness-change
+        kind: chunk
+        type: chunk_substitution
+        title: 说评估改革效果
+        chunk: measure the effectiveness of the change
+        chunkMeaning: 衡量这次改动的成效
+        direction: zh_to_en
+        items:
+          - zh: 双减后校外培训转素养课，教育局要第三方评估。
+            answer: After double reduction pivots, regulators must measure the effectiveness of the change via third-party evals.
+            hint: third-party evals
+          - zh: 车间换 AGV，工业工程三个月跟踪节拍误差。
+            answer: After shop AGVs, IE must measure the effectiveness of the change on takt error over three months.
+            hint: takt error
+          - zh: 新政补贴新能源车，智库用充电桩增速代理成效。
+            answer: On EV subsidies, think tanks measure the effectiveness of the change via charger growth proxies.
+            hint: charger growth proxies
+      - key: study-measures-impact
+        kind: chunk
+        type: chunk_substitution
+        title: 说研究量政策影响
+        chunk: study measures the impact of the policy
+        chunkMeaning: 研究衡量政策影响
+        direction: zh_to_en
+        items:
+          - zh: 最低工资上调论文，作者用餐饮行业就业 DID。
+            answer: On minimum-wage hikes, the paper's study measures the impact of the policy with restaurant DID.
+            hint: restaurant DID
+          - zh: 限塑令评估，环科院跟踪商超塑料袋销量。
+            answer: On plastic bans, the academy's study measures the impact of the policy on bag sales at supermarkets.
+            hint: bag sales
+          - zh: 远程办公税务试点，财政部盯跨境申报变化。
+            answer: On remote-work tax pilots, the ministry's study measures the impact of the policy on cross-border filings.
+            hint: cross-border filings
+      - key: measured-how-long-steps
+        kind: chunk
+        type: chunk_substitution
+        title: 说量过每步多久
+        chunk: measured how long each step took
+        chunkMeaning: 测算了各步骤耗时
+        direction: zh_to_en
+        items:
+          - zh: 急诊绿色通道复盘，护士长用码表拆 triage 段。
+            answer: On ER green-lane review, the head nurse measured how long each step took with a stopwatch on triage.
+            hint: on triage
+          - zh: UX 可用性测试，观察员记表单从进入到提交秒数。
+            answer: In usability tests, observers measured how long each step took from entry to submit.
+            hint: from entry to submit
+          - zh: 芯片封测产线，工艺工程师对每道烤箱保温计时。
+            answer: On packaging lines, engineers measured how long each step took at every oven soak station.
+            hint: oven soak station
+      - key: room-measures-four-metres
+        kind: chunk
+        type: chunk_substitution
+        title: 说房间宽四米
+        chunk: room measures four metres across
+        chunkMeaning: 房间横向宽四米
+        direction: zh_to_en
+        items:
+          - zh: 违建认定，城管卷尺量自建房东西墙距。
+            answer: On illegal-build checks, officers confirm the room measures four metres across east-west.
+            hint: east-west
+          - zh: 展厅布展，设计师图注写净宽四米放装置。
+            answer: On expo layout, drawings note the room measures four metres across for the installation.
+            hint: for the installation
+          - zh: 民宿标间宣传，详情页强调面宽四米不压抑。
+            answer: On guesthouse listings, copy says the room measures four metres across for openness.
+            hint: for openness
+      - key: measure-response-time
+        kind: chunk
+        type: chunk_substitution
+        title: 说测大改前后响应时间
+        chunk: measure response time before and after every major change
+        chunkMeaning: 每次大改前后都测响应时间
+        direction: zh_to_en
+        items:
+          - zh: SRE 手册写死：发版前后各跑一轮压测 RT。
+            answer: In the SRE playbook, teams measure response time before and after every major change with load RT runs.
+            hint: load RT runs
+          - zh: 核心网切片升级，运营商盯 ping 与拨测双指标。
+            answer: On core-network slice upgrades, carriers measure response time before and after every major change on ping and proactive dial tests.
+            hint: ping
+          - zh: 医保结算接口改造，项目组对比 99 线延迟表。
+            answer: On insurance clearing API rework, the team measures response time before and after every major change on p99 tables.
+            hint: p99 tables
+      - key: measure-listen
+        kind: chunk
+        type: chunk_substitution
+        title: 听懂对方说 measure
+        chunk: measure
+        chunkMeaning: 测量；衡量
+        direction: en_to_zh
+        items:
+          - en: Test results can help measure progress, but they don't capture confidence on stage.
+            answer: 测验能帮你看进步，却量不出舞台上的自信。
+            hint: confidence on stage
+          - en: It's difficult to accurately measure improvement when patients report pain differently each visit.
+            answer: 病人每次主诉疼痛不同，就很难准确衡量好转。
+            hint: pain differently
+          - en: The study measures the impact of the policy on small shops near the highway.
+            answer: 研究衡量政策对公路边小商铺的影响。
+            hint: small shops
+      - key: measure-state
+        type: vocab_sentence_building
+        title: 说量尺寸、对目标和评成效
+        vocabWord: measure
+        vocabMeaning: 测量；衡量
+        direction: zh_to_en
+        patterns:
+          - chunk: measure performance
+            items:
+              - zh: 新经理上任，董事会要季度 ROI 与员工敬满意度并行。
+                answer: For the new manager, the board measures performance on quarterly ROI and engagement together.
+                hint: ROI and engagement
+              - zh: 校队冬训，教练用 timed sprint 与体脂双指标。
+                answer: In winter training, the coach measures performance on timed sprints and body fat.
+                hint: timed sprints
+          - chunk: measure against
+            items:
+              - zh: 开源承诺捐赠比例，社区对照年报核实。
+                answer: On OSS donation pledges, the community measures results against annual reports.
+                hint: annual reports
+              - zh: 碳配额交易，企业排放量要对中标 baseline。
+                answer: On carbon trading, firms measure emissions against auction baselines.
+                hint: auction baselines
+          - chunk: measure impact
+            items:
+              - zh: 乡村振兴直播，商务部试点县看农产品 GMV 与返贫率。
+                answer: On rural live-commerce pilots, ministries measure impact on ag GMV and return-to-poverty rates.
+                hint: ag GMV
+      - key: measure-something-other
+        type: pattern_drill
+        title: 说测量别的物理量
+        pattern: measure [something]
+        patternMeaning: 测量……
+        direction: zh_to_en
+        items:
+          - zh: 品酒师用量筒测余糖 g/L。
+            answer: Sommeliers measure residual sugar in g/L with cylinders.
+            hint: residual sugar
+          - zh: 桥梁索力监测，传感器定期测张力 kN。
+            answer: On cable-stayed bridges, sensors measure tension in kN on schedule.
+            hint: tension in kN
+          - zh: 气象探空仪升空后测各层露点。
+            answer: After radiosonde launch, teams measure dew point at each layer.
+            hint: dew point
+      - key: measure-performance-other
+        type: pattern_drill
+        title: 说衡量别的表现
+        pattern: measure performance
+        patternMeaning: 衡量表现
+        direction: zh_to_en
+        items:
+          - zh: 呼叫中心改评「一次解决率」而不只听速度。
+            answer: Call centers measure performance on first-call resolution, not speed alone.
+            hint: first-call resolution
+          - zh: 花样游泳裁判多维量同步误差与难度完成。
+            answer: In artistic swimming, judges measure performance on sync error and difficulty execution.
+            hint: sync error
+          - zh: 风力发电场运维 KPI 看可利用率与弃风率。
+            answer: On wind farms, ops measures performance on availability and curtailment rates.
+            hint: availability and curtailment
+      - key: measure-progress-other
+        type: pattern_drill
+        title: 说评估别的学习或改进进度
+        pattern: measure progress
+        patternMeaning: 衡量进步
+        direction: zh_to_en
+        items:
+          - zh: 盲人学定向行走，老师用量步误差表记录。
+            answer: In O&M training, teachers measure progress on step-error charts.
+            hint: step-error charts
+          - zh: 企业英语集训，HR 用口语 rubric 月评升级。
+            answer: In corporate English camps, HR measures progress on speaking rubrics monthly.
+            hint: speaking rubrics
+          - zh: 沙漠绿化工程，卫星植被指数季对比。
+            answer: On desert greening, teams measure progress on seasonal NDVI satellite diffs.
+            hint: NDVI
+      - key: measure-against-other
+        type: pattern_drill
+        title: 说拿别的标准来对照
+        pattern: measure [something] against [something]
+        patternMeaning: 依据……衡量……
+        direction: zh_to_en
+        items:
+          - zh: 医院评审，三甲指标对照 JCI 清单扣分。
+            answer: On hospital accreditation, reviewers measure sites against JCI checklists for demerits.
+            hint: JCI checklists
+          - zh: 学生论文查重率对照院系红线百分比。
+            answer: On theses, schools measure similarity rates against department red-line percentages.
+            hint: red-line percentages
+          - zh: 节能改造 ROI 必须对标可研 promised payback。
+            answer: On retrofit ROI, finance measures returns against feasibility promised payback.
+            hint: promised payback
+      - key: accurately-measure-other
+        type: pattern_drill
+        title: 说在别的事上难精测
+        pattern: accurately measure
+        patternMeaning: 准确衡量
+        direction: zh_to_en
+        items:
+          - zh: 街头艺术社会效应，学者承认难量化点赞之外影响。
+            answer: On street art social effects, scholars say it's hard to accurately measure impact beyond likes.
+            hint: beyond likes
+          - zh: 心理咨询信任度，督导提醒别过度依赖量表。
+            answer: On therapy trust, supervisors warn it's hard to accurately measure rapport via scales alone.
+            hint: rapport
+          - zh: 微塑料人体暴露，毒理界坦承检测极限仍高。
+            answer: On microplastic human exposure, toxicologists say it's hard to accurately measure doses at current LOD.
+            hint: current LOD
+      - key: measure-impact-other
+        type: pattern_drill
+        title: 说评估别的影响
+        pattern: measure impact
+        patternMeaning: 衡量影响
+        direction: zh_to_en
+        items:
+          - zh: 关税上调后，智库测中小企业订单取消率。
+            answer: After tariff hikes, think tanks measure impact on SME order cancellation rates.
+            hint: SME order cancellation
+          - zh: 夜游经济政策，文旅局统计 22 点后消费占比。
+            answer: On night-economy policy, bureaus measure impact on post-10 p.m. spend share.
+            hint: post-10 p.m. spend
+          - zh: 算法推荐整改，网信办抽 DAU 时长变化与投诉量。
+            answer: On algo-feed fixes, regulators measure impact on DAU time and complaint volume.
+            hint: DAU time
+      - key: measure-performance-build
+        type: sentence_decomposition
+        title: 把需要更好衡量绩效说完整
+        sourceKind: chunk
+        sourceText: need a better way to measure performance
+        fullSentence: Tickets are closed fast but customers still complain, so we need a better way to measure performance and include follow-up satisfaction calls.
+        fullSentenceZh: 工单关得快客户仍抱怨，所以需要更好的绩效衡量方式，并加上回访满意度电话。
+        levels:
+          - level: 1
+            label: 核心句
+            en: We need a better way to measure performance.
+            zh: 我们需要更好的方式来衡量绩效。
+            highlight: ''
+            hint: 先说需要更好衡量绩效
+          - level: 2
+            label: 加问题
+            en: Tickets are closed fast but customers still complain, so we need a better way to measure performance.
+            zh: 工单关得快但客户仍抱怨，所以我们需要更好的绩效衡量方式。
+            highlight: Tickets are closed fast but customers still complain
+            hint: 补上关得快仍抱怨
+          - level: 3
+            label: 完整句
+            en: Tickets are closed fast but customers still complain, so we need a better way to measure performance and include follow-up satisfaction calls.
+            zh: 工单关得快客户仍抱怨，所以需要更好的绩效衡量方式，并加上回访满意度电话。
+            highlight: include follow-up satisfaction calls
+            hint: 补充回访满意度
+      - key: measure-goals-build
+        type: sentence_decomposition
+        title: 把对照清晰目标说完整
+        sourceKind: chunk
+        sourceText: measure our results against clear goals
+        fullSentence: At the year-end review, we measure our results against clear goals and explain any gap before bonuses are calculated.
+        fullSentenceZh: 年终复盘时，我们对照清晰目标衡量成果，并在算奖金前解释差距。
+        levels:
+          - level: 1
+            label: 核心句
+            en: We measure our results against clear goals.
+            zh: 我们对照明确目标衡量成果。
+            highlight: ''
+            hint: 先说对照目标衡量
+          - level: 2
+            label: 加场合
+            en: At the year-end review, we measure our results against clear goals.
+            zh: 年终复盘时，我们对照明确目标衡量成果。
+            highlight: At the year-end review
+            hint: 补上年终复盘
+          - level: 3
+            label: 完整句
+            en: At the year-end review, we measure our results against clear goals and explain any gap before bonuses are calculated.
+            zh: 年终复盘时，我们对照清晰目标衡量成果，并在算奖金前解释差距。
+            highlight: before bonuses are calculated
+            hint: 补充算奖金前解释差距

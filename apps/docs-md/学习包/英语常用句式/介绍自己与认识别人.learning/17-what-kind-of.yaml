@@ -1,0 +1,41 @@
+learning:
+  exercises:
+    pipeline:
+      - key: what-kind
+        type: pattern_drill
+        title: What kind of：换音乐、电影、烹饪和徒步
+        pattern: What kind of [noun] are you into?
+        patternMeaning: 你喜欢什么类型的……？
+        direction: zh_to_en
+        items:
+          - zh: 你喜欢什么类型的音乐？
+            answer: What kind of music are you into?
+            hint: kind of 后面先接类别
+          - zh: 她喜欢什么类型的电影？
+            answer: What kind of movies is she into?
+            hint: 换成她，is she into
+          - zh: 你喜欢什么样的烹饪？
+            answer: What kind of cooking are you into?
+            hint: cooking 可以放在 kind of 后面
+          - zh: 他们喜欢什么样的徒步？
+            answer: What kind of hiking are they into?
+            hint: 换成他们，are they into
+          - zh: 我知道你在音乐行业工作。你喜欢什么类型的音乐？
+            answer: I know you work in music. What kind of music are you into?
+            hint: 先接到对方的行业，再问哪一类
+      - key: what-kind-listen
+        type: pattern_drill
+        title: 听懂 What kind of ... are you into
+        pattern: What kind of [noun] are you into?
+        patternMeaning: 你喜欢什么类型的……？
+        direction: en_to_zh
+        items:
+          - en: What kind of music are you into?
+            answer: 你喜欢什么类型的音乐？
+            hint: kind of music 是音乐类型
+          - en: What kind of movies is he into?
+            answer: 他喜欢什么类型的电影？
+            hint: he 用 is
+          - en: What kind of food are you into?
+            answer: 你喜欢什么类型的食物？
+            hint: food 是另一类

@@ -1,0 +1,41 @@
+learning:
+  exercises:
+    pipeline:
+      - key: go-over
+        type: pattern_drill
+        title: go over again：再讲一遍、最后一点、第二步
+        pattern: Could you go over [something] again?
+        patternMeaning: 你能再讲一遍……吗？
+        direction: zh_to_en
+        items:
+          - zh: 你能再讲一遍吗？
+            answer: Could you go over that again?
+            hint: that 指刚讲过的内容
+          - zh: 你能再讲一下最后一点吗？
+            answer: Could you go over the last point again?
+            hint: the last point 是最后一点
+          - zh: 他能再讲一下第二步吗？
+            answer: Could he go over the second step again?
+            hint: 换成 he
+          - zh: 第一步不用再讲。你能再讲一下最后一部分吗？
+            answer: You don't need to go over the first step. Could you go over the last part again?
+            hint: the first step 是第一步
+          - zh: 有什么问题吗？你能再讲一下第二步吗？
+            answer: 'A: Any questions? B: Could you go over the second step again?'
+            hint: Any questions 是有什么问题吗
+      - key: go-over-listen
+        type: pattern_drill
+        title: 听懂再讲一遍
+        pattern: Could you go over [something] again?
+        patternMeaning: 你能再讲一遍……吗？
+        direction: en_to_zh
+        items:
+          - en: Could you go over the numbers again?
+            answer: 你能再讲一下这些数字吗？
+            hint: the numbers 是这些数字
+          - en: Could you go over that one more time?
+            answer: 你能再讲一次吗？
+            hint: one more time 就是 again
+          - en: 'A: Any questions? B: Could you go over that again?'
+            answer: A：有什么问题吗？B：你能再讲一遍吗？
+            hint: that again 是再讲刚才的内容

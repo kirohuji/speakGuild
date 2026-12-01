@@ -1,0 +1,43 @@
+learning:
+  exercises:
+    pipeline:
+      - key: cant-make-it
+        kind: chunk
+        type: chunk_substitution
+        title: I can't make it：抱歉、今晚、她周日
+        chunk: I can't make it.
+        chunkMeaning: 我去不了了。
+        direction: zh_to_en
+        items:
+          - zh: 抱歉，我去不了了。
+            answer: Sorry, I can't make it.
+            hint: Sorry 放在前面
+          - zh: 我今晚参加不了了。
+            answer: I can't make it tonight.
+            hint: tonight 放在句尾
+          - zh: 她周日去不了了。
+            answer: She can't make it Sunday.
+            hint: 换成 she
+          - zh: 周五我能去。周日去不了。
+            answer: I can make it Friday. I can't make it Sunday.
+            hint: can 和 can't 对上两个时间
+          - zh: 你今晚还来吗？抱歉，我去不了了。
+            answer: 'A: Are you still coming tonight? B: Sorry, I can''t make it.'
+            hint: still coming 是还来吗
+      - key: cant-make-it-listen
+        kind: chunk
+        type: chunk_substitution
+        title: 听懂 I can't make it
+        chunk: I can't make it.
+        chunkMeaning: 我去不了了。
+        direction: en_to_zh
+        items:
+          - en: I can't make it this weekend.
+            answer: 我这个周末去不了了。
+            hint: this weekend 是这个周末
+          - en: He can't make it either.
+            answer: 他也去不了了。
+            hint: either 是也
+          - en: 'A: Are we still on for Sunday? B: Sorry, something came up. I can''t make it.'
+            answer: A：我们周日的安排还照常吗？B：抱歉，临时有事，我去不了了。
+            hint: something came up 是临时有事

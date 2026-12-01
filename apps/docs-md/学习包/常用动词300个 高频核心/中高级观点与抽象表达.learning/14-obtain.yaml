@@ -1,0 +1,386 @@
+learning:
+  exercises:
+    pipeline:
+      - key: obtain-from-public-records
+        kind: chunk
+        type: chunk_substitution
+        title: 说从公开档案取得信息
+        chunk: I obtained the information from public records
+        chunkMeaning: 我从公开记录取得信息
+        direction: zh_to_en
+        items:
+          - zh: 我从公开记录中获取了这些信息。
+            answer: I obtained the information from public records.
+            hint: obtained the information from public records
+          - zh: 记者翻档案馆证明公司早年股权变动。
+            answer: The reporter obtained the information from public records at the archive.
+            hint: at the archive
+          - zh: 开源情报分析员爱用政府公报交叉验证。
+            answer: The analyst obtained the information from public records online.
+            hint: online
+      - key: obtain-permission-first
+        kind: chunk
+        type: chunk_substitution
+        title: 说先取得许可
+        chunk: obtain permission first
+        chunkMeaning: 须先获得许可
+        direction: zh_to_en
+        items:
+          - zh: 请先获得许可。
+            answer: Obtain permission first.
+            hint: Obtain permission first
+          - zh: 无人机飞行前先向空管申报。
+            answer: For drones, obtain permission first from air traffic control.
+            hint: from air traffic control
+          - zh: 团队手册写在动用户数据前要获批。
+            answer: The playbook says obtain permission first before touching user data.
+            hint: before touching user data
+      - key: similar-results-obtained
+        kind: chunk
+        type: chunk_substitution
+        title: 说后续试验得到相似结果
+        chunk: similar results were obtained in later tests
+        chunkMeaning: 后来测试取得类似结果
+        direction: zh_to_en
+        items:
+          - zh: 后续测试取得了类似的结果。
+            answer: Similar results were obtained in later tests.
+            hint: were obtained in later tests
+          - zh: 复现实验室独立重做，曲线几乎重合。
+            answer: At the replication lab, similar results were obtained in later tests.
+            hint: replication lab
+          - zh: 论文补充材料写明三个样本批次一致。
+            answer: The appendix notes similar results were obtained in later tests across batches.
+            hint: across batches
+      - key: register-to-obtain-access
+        kind: chunk
+        type: chunk_substitution
+        title: 说须注册才能获得访问权
+        chunk: users must register to obtain access
+        chunkMeaning: 用户须注册以获访问权限
+        direction: zh_to_en
+        items:
+          - zh: 用户必须注册才能获得访问权限。
+            answer: Users must register to obtain access.
+            hint: must register to obtain access
+          - zh: 数据库只对实名账号开放查询。
+            answer: For the database, users must register to obtain access.
+            hint: For the database
+          - zh: 试用 API 也要先创建开发者档案。
+            answer: Even trial APIs require users to register to obtain access.
+            hint: Even trial APIs
+      - key: data-obtained-multiple-sources
+        kind: chunk
+        type: chunk_substitution
+        title: 说数据来自多种渠道
+        chunk: the data was obtained from multiple sources
+        chunkMeaning: 数据取自多方来源
+        direction: zh_to_en
+        items:
+          - zh: 这些数据来自多个来源。
+            answer: The data was obtained from multiple sources.
+            hint: obtained from multiple sources
+          - zh: 研报综合问卷、访谈与第三方统计。
+            answer: The report says the data was obtained from multiple sources.
+            hint: The report says
+          - zh: 可视化页脚注明至少三家供应商。
+            answer: The dashboard notes the data was obtained from multiple sources.
+            hint: dashboard notes
+      - key: successfully-obtained-approval
+        kind: chunk
+        type: chunk_substitution
+        title: 说成功获批
+        chunk: we successfully obtained approval
+        chunkMeaning: 我们成功取得批准
+        direction: zh_to_en
+        items:
+          - zh: 我们成功获得了批准。
+            answer: We successfully obtained approval.
+            hint: successfully obtained approval
+          - zh: 苦等三月，伦理委员会终于盖章。
+            answer: After three months, we successfully obtained approval from the ethics board.
+            hint: from the ethics board
+          - zh: 凌晨邮件通知临床试验可以启动。
+            answer: A midnight email says we successfully obtained approval to start the trial.
+            hint: to start the trial
+      - key: investigators-obtained-evidence
+        kind: chunk
+        type: chunk_substitution
+        title: 说调查人员拿到新证据
+        chunk: investigators obtained new evidence
+        chunkMeaning: 调查人员获取了新证据
+        direction: zh_to_en
+        items:
+          - zh: 调查人员获得了新证据。
+            answer: Investigators obtained new evidence.
+            hint: Investigators obtained
+          - zh: 二次搜查在阁楼找到烧毁的账本残页。
+            answer: On a second search, investigators obtained new evidence in the attic.
+            hint: in the attic
+          - zh: 数字取证恢复了被删聊天记录。
+            answer: Forensics work helped investigators obtain new evidence.
+            hint: Forensics work
+      - key: obtain-copy-of-report
+        kind: chunk
+        type: chunk_substitution
+        title: 说能拿到报告副本
+        chunk: you can obtain a copy of the report from the website
+        chunkMeaning: 可在网站获取报告副本
+        direction: zh_to_en
+        items:
+          - zh: 你可以从网站获取报告副本。
+            answer: You can obtain a copy of the report from the website.
+            hint: obtain a copy of the report
+          - zh: 市民服务中心也提供纸质版领取。
+            answer: You can obtain a copy of the report from the website or city hall.
+            hint: or city hall
+          - zh: 注册邮箱后会自动附 PDF。
+            answer: After signup, you can obtain a copy of the report from the website instantly.
+            hint: instantly
+      - key: obtain-informed-consent
+        kind: chunk
+        type: chunk_substitution
+        title: 说须取得知情同意
+        chunk: researchers must obtain informed consent
+        chunkMeaning: 研究者必须取得知情同意
+        direction: zh_to_en
+        items:
+          - zh: 研究人员必须取得知情同意。
+            answer: Researchers must obtain informed consent.
+            hint: must obtain informed consent
+          - zh: 伦理培训强调用母语解释风险再签字。
+            answer: Ethics training says researchers must obtain informed consent in plain language.
+            hint: in plain language
+          - zh: 未成年人参与须经监护人书面同意。
+            answer: For minors, researchers must obtain informed consent from guardians too.
+            hint: from guardians too
+      - key: project-obtained-funding
+        kind: chunk
+        type: chunk_substitution
+        title: 说项目获得额外资金
+        chunk: the project obtained additional funding
+        chunkMeaning: 项目获得追加经费
+        direction: zh_to_en
+        items:
+          - zh: 该项目获得了额外资金。
+            answer: The project obtained additional funding.
+            hint: obtained additional funding
+          - zh: 中期评估过关，基金会决定加码。
+            answer: After review, the project obtained additional funding from the foundation.
+            hint: from the foundation
+          - zh: 地方配套跟中央专项一起到位。
+            answer: With local matching, the project obtained additional funding this spring.
+            hint: this spring
+      - key: obtain-listen
+        kind: chunk
+        type: chunk_substitution
+        title: 听懂 obtain 表正式取得
+        chunk: obtain
+        chunkMeaning: 获得；取得
+        direction: en_to_zh
+        items:
+          - en: We need to obtain more reliable data before drawing a conclusion.
+            answer: 下结论前我们需要取得更可靠的数据。
+            hint: more reliable data
+          - en: Permission must be obtained before the information can be released.
+            answer: 发布信息前必须取得许可。
+            hint: before the information can be released
+          - en: The same result was obtained under different conditions.
+            answer: 在不同条件下得到了相同结果。
+            hint: under different conditions
+      - key: obtain-state
+        type: vocab_sentence_building
+        title: 说取得同意、拿到证据与获得资金
+        vocabWord: obtain
+        vocabMeaning: 获得；取得
+        direction: zh_to_en
+        patterns:
+          - chunk: obtain consent
+            items:
+              - zh: App 收集定位前须弹窗征得同意。
+                answer: The app must obtain consent before tracking location.
+                hint: before tracking location
+              - zh: 访谈录音前记者要口头确认可录。
+                answer: Reporters obtain consent before recording interviews.
+                hint: before recording
+          - chunk: obtain evidence
+            items:
+              - zh: 检察官申请搜查令以取得电子证据。
+                answer: Prosecutors sought a warrant to obtain evidence from servers.
+                hint: from servers
+              - zh: 审计要从供应商那里拿到发货单据。
+                answer: Auditors need to obtain evidence of shipments from vendors.
+                hint: of shipments
+          - chunk: obtain funding
+            items:
+              - zh: 非营利组织靠众筹取得项目经费。
+                answer: The nonprofit obtained funding through a crowdfunding drive.
+                hint: crowdfunding drive
+              - zh: 研究组凭中标通知取得首轮拨款。
+                answer: The lab obtained funding after winning the grant notice.
+                hint: grant notice
+      - key: where-obtain-other
+        type: pattern_drill
+        title: 问去哪儿取得别的东西
+        pattern: Where can [someone] obtain [something]?
+        patternMeaning: 哪里可以取得……
+        direction: zh_to_en
+        items:
+          - zh: 市民在哪儿能领到纸质纳税证明？
+            answer: Where can residents obtain a paper tax certificate?
+            hint: paper tax certificate
+          - zh: 学生哪里可以取得官方成绩单？
+            answer: Where can students obtain an official transcript?
+            hint: official transcript
+          - zh: 开发者从哪获取测试 API 密钥？
+            answer: Where can developers obtain test API keys?
+            hint: test API keys
+      - key: obtain-vs-acquire-contrast
+        type: pattern_drill
+        title: 说许可文件用 obtain，语感靠 acquire
+        pattern: obtain vs acquire
+        patternMeaning: 正式取得 vs 逐渐获得
+        direction: zh_to_en
+        items:
+          - zh: 入境要 obtain 签证，口音却靠 time acquire。
+            answer: You obtain a visa at the embassy but acquire an accent over years.
+            hint: over years
+          - zh: 公司 obtain 许可证后才能开业，商誉却要慢慢 acquire。
+            answer: Firms obtain licenses before opening but acquire reputation slowly.
+            hint: acquire reputation slowly
+          - zh: 你可以 obtain 报告的 PDF，不能一夜 acquire 全套技能。
+            answer: You can obtain the report PDF tonight, not acquire full skills overnight.
+            hint: full skills overnight
+      - key: permission-must-obtained
+        type: pattern_drill
+        title: 说发布前须先获批
+        pattern: permission must be obtained
+        patternMeaning: 必须取得许可
+        direction: zh_to_en
+        items:
+          - zh: 野外采样前须经部落长老书面同意。
+            answer: Permission must be obtained from tribal elders before field sampling.
+            hint: from tribal elders
+          - zh: 转载全文前须取得作者授权。
+            answer: Permission must be obtained from the author before reposting the full text.
+            hint: reposting the full text
+          - zh: 动用卫星图前须向国防部门申请。
+            answer: Permission must be obtained from defense authorities before using satellite imagery.
+            hint: satellite imagery
+      - key: successfully-obtain-other
+        type: pattern_drill
+        title: 说成功取得别的事项
+        pattern: successfully obtain
+        patternMeaning: 成功获得
+        direction: zh_to_en
+        items:
+          - zh: 团队终于拿下出口许可证。
+            answer: The team successfully obtained an export license.
+            hint: export license
+          - zh: 经过三轮补件，我们获批入驻孵化园。
+            answer: After three rounds, we successfully obtained incubator admission.
+            hint: incubator admission
+          - zh: 律师成功取得禁令，止住虚假宣传。
+            answer: Counsel successfully obtained an injunction against false ads.
+            hint: injunction
+      - key: obtain-reliable-data
+        type: pattern_drill
+        title: 说先取得可靠数据再下结论
+        pattern: obtain reliable data
+        patternMeaning: 取得可靠数据
+        direction: zh_to_en
+        items:
+          - zh: 分析师坚持先拿到独立第三方数据。
+            answer: Analysts insist on obtaining reliable data before the call.
+            hint: before the call
+          - zh: 政策建议须建立在可重复实验结果上。
+            answer: Policy memos should obtain reliable data from replicable studies.
+            hint: replicable studies
+          - zh: 记者拒绝发稿，直到拿到原始录音。
+            answer: The reporter delayed until she obtained reliable data—raw audio tapes.
+            hint: raw audio tapes
+      - key: obtain-reliable-data-before-conclusion
+        kind: chunk
+        type: chunk_substitution
+        title: 说下结论前须拿可靠数据
+        chunk: we need to obtain more reliable data before drawing a conclusion
+        chunkMeaning: 下结论前须取得更可靠数据
+        direction: zh_to_en
+        items:
+          - zh: 下结论之前我们需要取得更可靠的数据。
+            answer: We need to obtain more reliable data before drawing a conclusion.
+            hint: obtain more reliable data before drawing a conclusion
+          - zh: 记者拒绝写标题党，除非能拿到独立信源。
+            answer: The reporter won't file the story until we obtain more reliable data before drawing a conclusion.
+            hint: won't file the story
+          - zh: 投委会把决议推迟到审计补样品。
+            answer: The board postponed the vote until we obtain more reliable data before drawing a conclusion.
+            hint: postponed the vote
+      - key: obtain-not-retain-contrast
+        type: pattern_drill
+        title: 说文件可 obtain，记忆靠 retain
+        pattern: obtain a copy / retain a lesson
+        patternMeaning: 取得副本／留住教训
+        direction: zh_to_en
+        items:
+          - zh: 你可以 obtain 会议纪要，但教训要靠团队自己 retain。
+            answer: You can obtain a copy of the minutes, but the team must retain the lesson.
+            hint: must retain the lesson
+          - zh: 学生 obtain 了教材，却没 retain 第一章要点。
+            answer: Students obtained the textbook but failed to retain the key points in chapter one.
+            hint: failed to retain
+          - zh: 先从档案 obtain 证据，再在庭审中 retain 证人注意力。
+            answer: First obtain evidence from archives, then retain jurors' attention at trial.
+            hint: retain jurors' attention
+      - key: obtain-consent-build
+        type: sentence_decomposition
+        title: 把须取得知情同意说完整
+        sourceKind: chunk
+        sourceText: researchers must obtain informed consent
+        fullSentence: Before any blood draw, researchers must obtain informed consent and answer every question in the participant's language.
+        fullSentenceZh: 采血前研究者必须取得知情同意，并用参与者熟悉的语言答疑。
+        levels:
+          - level: 1
+            label: 核心句
+            en: Researchers must obtain informed consent.
+            zh: 研究人员必须取得知情同意。
+            highlight: ''
+            hint: 先说须取得知情同意
+          - level: 2
+            label: 加时间
+            en: Before any procedure, researchers must obtain informed consent.
+            zh: 任何操作前，研究人员必须取得知情同意。
+            highlight: Before any procedure
+            hint: 加上任何操作前
+          - level: 3
+            label: 完整句
+            en: Before any blood draw, researchers must obtain informed consent and answer every question in the participant's language.
+            zh: 采血前研究者必须取得知情同意，并用参与者熟悉的语言答疑。
+            highlight: answer every question in the participant's language
+            hint: 补上用参与者语言答疑
+      - key: obtain-funding-build
+        type: sentence_decomposition
+        title: 把项目获得资金说完整
+        sourceKind: chunk
+        sourceText: the project obtained additional funding
+        fullSentence: After the pilot proved demand, the project obtained additional funding to scale nationwide.
+        fullSentenceZh: 试点验证需求后，项目获得追加经费以全国推广。
+        levels:
+          - level: 1
+            label: 核心句
+            en: The project obtained additional funding.
+            zh: 该项目获得了额外资金。
+            highlight: ''
+            hint: 先说项目获得资金
+          - level: 2
+            label: 加条件
+            en: After the pilot, the project obtained additional funding.
+            zh: 试点之后，项目获得了额外资金。
+            highlight: After the pilot
+            hint: 加上试点之后
+          - level: 3
+            label: 完整句
+            en: After the pilot proved demand, the project obtained additional funding to scale nationwide.
+            zh: 试点验证需求后，项目获得追加经费以全国推广。
+            highlight: to scale nationwide
+            hint: 补上以全国推广

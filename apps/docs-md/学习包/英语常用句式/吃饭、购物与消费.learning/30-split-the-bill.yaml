@@ -1,0 +1,43 @@
+learning:
+  exercises:
+    pipeline:
+      - key: split-the-bill
+        kind: chunk
+        type: chunk_substitution
+        title: split the bill：要不要、三个人、别分
+        chunk: Can we split the bill?
+        chunkMeaning: 我们可以分账吗？
+        direction: zh_to_en
+        items:
+          - zh: 我们可以分账吗？
+            answer: Can we split the bill?
+            hint: split the bill 是把账分开算
+          - zh: 我们要分账吗？
+            answer: Should we split the bill?
+            hint: Should we 是在跟朋友商量
+          - zh: 我们别分账了。
+            answer: Let's not split the bill.
+            hint: Let's not 是提议别这么做
+          - zh: 我们可以三个人分账吗？
+            answer: Can we split the bill three ways?
+            hint: three ways 是分成三份
+          - zh: 我们要分账吗？不用了，我请客。
+            answer: 'A: Should we split the bill? B: No, it''s on me.'
+            hint: No, it's on me 是不用分，我来付
+      - key: split-the-bill-listen
+        kind: chunk
+        type: chunk_substitution
+        title: 听懂分账
+        chunk: Can we split the bill?
+        chunkMeaning: 我们可以分账吗？
+        direction: en_to_zh
+        items:
+          - en: Can we split the bill?
+            answer: 我们可以分账吗？
+            hint: bill 在这里是账单
+          - en: Let's split the bill three ways.
+            answer: 我们三个人分账吧。
+            hint: three ways 是三份
+          - en: 'A: Should we split the bill? B: Sure.'
+            answer: A：我们分账吗？B：好啊。
+            hint: Sure 是同意

@@ -1,0 +1,41 @@
+learning:
+  exercises:
+    pipeline:
+      - key: im-into
+        type: pattern_drill
+        title: I'm into：换兴趣、疑问、否定和特别喜欢
+        pattern: I'm into [noun].
+        patternMeaning: 我对……感兴趣。
+        direction: zh_to_en
+        items:
+          - zh: 我喜欢徒步。
+            answer: I'm into hiking.
+            hint: hiking 直接接在 into 后面
+          - zh: 她特别喜欢电影。
+            answer: She's really into movies.
+            hint: really 放在 into 前面
+          - zh: 你喜欢烹饪吗？
+            answer: Are you into cooking?
+            hint: 疑问句用 Are you into
+          - zh: 我喜欢音乐和徒步，不喜欢烹饪。
+            answer: I'm into music and hiking, not cooking.
+            hint: 两个兴趣用 and，排除用 not
+          - zh: 他喜欢爵士，不喜欢流行乐。
+            answer: He's into jazz, not pop.
+            hint: 换成他，not 后面直接接不喜欢的
+      - key: im-into-listen
+        type: pattern_drill
+        title: 听懂 I'm into
+        pattern: I'm into [noun].
+        patternMeaning: 我对……感兴趣。
+        direction: en_to_zh
+        items:
+          - en: I'm really into photography.
+            answer: 我很喜欢摄影。
+            hint: really into 是特别喜欢
+          - en: We're into cooking and movies.
+            answer: 我们喜欢烹饪和电影。
+            hint: and 连接两个兴趣
+          - en: She isn't into hiking. She's into music.
+            answer: 她不喜欢徒步。她喜欢音乐。
+            hint: isn't into 表示不感兴趣

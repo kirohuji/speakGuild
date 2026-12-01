@@ -1,0 +1,386 @@
+learning:
+  exercises:
+    pipeline:
+      - key: focus-on-main-issue
+        kind: chunk
+        type: chunk_substitution
+        title: 说专注于主要问题
+        chunk: focus on the main issue
+        chunkMeaning: 把精力放在核心问题上
+        direction: zh_to_en
+        items:
+          - zh: 我们得专注于主要问题。
+            answer: We need to focus on the main issue.
+            hint: We need to
+          - zh: 会议请把注意力集中在主要议题上。
+            answer: In the meeting, focus on the main issue.
+            hint: In the meeting
+          - zh: 别被细节拖走，专注主要问题。
+            answer: Do not get lost in details—focus on the main issue.
+            hint: Do not get lost
+      - key: focusing-on-improving-speaking
+        kind: chunk
+        type: chunk_substitution
+        title: 说正在练口语
+        chunk: I'm focusing on improving my speaking
+        chunkMeaning: 眼下主攻口语提升
+        direction: zh_to_en
+        items:
+          - zh: 我正专注于提高口语。
+            answer: I'm focusing on improving my speaking.
+            hint: I'm focusing on
+          - zh: 下半年我打算主攻口语。
+            answer: In the second half of the year, I'm focusing on improving my speaking.
+            hint: second half
+          - zh: 她向老板说明最近在专注练口语。
+            answer: She told her boss she's focusing on improving her speaking.
+            hint: told her boss
+      - key: report-focuses-attention-on-cost
+        kind: chunk
+        type: chunk_substitution
+        title: 说报告把目光放在成本上
+        chunk: report focuses attention on cost
+        chunkMeaning: 报告突出成本议题
+        direction: zh_to_en
+        items:
+          - zh: 报告把注意力集中在成本上。
+            answer: The report focuses attention on cost.
+            hint: The report
+          - zh: 季度复盘将焦点放在成本结构上。
+            answer: The quarterly review focuses attention on cost structure.
+            hint: cost structure
+          - zh: 董事材料着重谈成本管控。
+            answer: Board materials focus attention on cost control.
+            hint: cost control
+      - key: course-focused-practical-use
+        kind: chunk
+        type: chunk_substitution
+        title: 说课程侧重实用
+        chunk: course is focused on practical use
+        chunkMeaning: 课程瞄准实际运用
+        direction: zh_to_en
+        items:
+          - zh: 这门课重点放在实际运用上。
+            answer: The course is focused on practical use.
+            hint: The course
+          - zh: 工作坊专讲实用场景。
+            answer: The workshop is focused on practical use in daily work.
+            hint: daily work
+          - zh: 新大纲更侧重实用而非理论。
+            answer: The new syllabus is focused on practical use rather than theory.
+            hint: rather than theory
+      - key: focus-efforts-on-areas
+        kind: chunk
+        type: chunk_substitution
+        title: 说把精力用在关键处
+        chunk: focus your efforts on the areas that matter most
+        chunkMeaning: 把劲使在最要紧的地方
+        direction: zh_to_en
+        items:
+          - zh: 请把精力放在最重要的领域。
+            answer: Focus your efforts on the areas that matter most.
+            hint: Focus your efforts
+          - zh: 领导让我们把努力集中在关键板块。
+            answer: Leadership asked us to focus our efforts on the areas that matter most.
+            hint: Leadership asked
+          - zh: 冲刺阶段要全力盯住最关键的部分。
+            answer: In the sprint, focus your efforts on the areas that matter most.
+            hint: In the sprint
+      - key: chapter-mainly-focuses-meaning
+        kind: chunk
+        type: chunk_substitution
+        title: 说本章主要讲意义
+        chunk: this chapter mainly focuses on meaning
+        chunkMeaning: 本章主线是意义层面
+        direction: zh_to_en
+        items:
+          - zh: 这一章主要讲意义。
+            answer: This chapter mainly focuses on meaning.
+            hint: This chapter
+          - zh: 教材前半部分主要关注语义。
+            answer: The first half of the book mainly focuses on meaning.
+            hint: first half
+          - zh: 单元二着重讲词汇意义。
+            answer: Unit two mainly focuses on meaning in vocabulary.
+            hint: Unit two
+      - key: teaching-focuses-heavily-accuracy
+        kind: chunk
+        type: chunk_substitution
+        title: 说教学很重视准确
+        chunk: traditional teaching often focuses heavily on accuracy
+        chunkMeaning: 传统教学极重正确性
+        direction: zh_to_en
+        items:
+          - zh: 传统教学往往十分强调准确性。
+            answer: Traditional teaching often focuses heavily on accuracy.
+            hint: Traditional teaching
+          - zh: 老方法过度盯语法正确。
+            answer: Older methods often focus heavily on accuracy above fluency.
+            hint: above fluency
+          - zh: 他抱怨课堂太偏重纠错。
+            answer: He complains that class often focuses heavily on accuracy.
+            hint: complains
+      - key: focus-one-thing-at-time
+        kind: chunk
+        type: chunk_substitution
+        title: 说一次只做一件事
+        chunk: trying to focus on one thing at a time
+        chunkMeaning: 尽量一次专注一事
+        direction: zh_to_en
+        items:
+          - zh: 我正在努力一次只专注一件事。
+            answer: I'm trying to focus on one thing at a time.
+            hint: I'm trying to
+          - zh: 正念练习教我们一次只做一件事。
+            answer: Mindfulness practice teaches you to focus on one thing at a time.
+            hint: Mindfulness practice
+          - zh: 开太多会时，我尽量一次处理一件事。
+            answer: With too many meetings, I try to focus on one thing at a time.
+            hint: too many meetings
+      - key: hard-to-focus-when-tired
+        kind: chunk
+        type: chunk_substitution
+        title: 说累了难集中
+        chunk: find it hard to focus when I'm tired
+        chunkMeaning: 疲惫时难集中注意力
+        direction: zh_to_en
+        items:
+          - zh: 我累了就很难集中注意力。
+            answer: I find it hard to focus when I'm tired.
+            hint: I find it hard
+          - zh: 加班后她承认很难专心。
+            answer: After overtime, she finds it hard to focus when she's tired.
+            hint: After overtime
+          - zh: 孩子们午睡后反而更难集中。
+            answer: Kids find it hard to focus when they're tired after lunch.
+            hint: after lunch
+      - key: focus-camera-on-bird
+        kind: chunk
+        type: chunk_substitution
+        title: 说相机对准小鸟
+        chunk: focused the camera on the bird
+        chunkMeaning: 镜头对准鸟儿
+        direction: zh_to_en
+        items:
+          - zh: 他把相机对准了那只鸟。
+            answer: He focused the camera on the bird.
+            hint: focused the camera
+          - zh: 摄影师迅速把镜头对准飞鸟。
+            answer: The photographer quickly focused the camera on the bird.
+            hint: quickly
+          - zh: 等鸟落枝再对焦。
+            answer: Wait until it lands, then focus the camera on the bird.
+            hint: until it lands
+      - key: focus-listen
+        kind: chunk
+        type: chunk_substitution
+        title: 听懂专注什么
+        chunk: focus on
+        chunkMeaning: 专注于
+        direction: en_to_zh
+        items:
+          - en: Let's focus on the main issue before we debate wording.
+            answer: 争措辞之前，先聚焦主要问题吧。
+            hint: debate wording
+          - en: This chapter mainly focuses on meaning, not labels.
+            answer: 本章主要讲意义，不是贴语法标签。
+            hint: not labels
+          - en: I find it hard to focus when I'm tired, so I take a short walk.
+            answer: 我一累就很难集中，所以会出去走走。
+            hint: short walk
+      - key: focus-heavily-listen
+        kind: chunk
+        type: chunk_substitution
+        title: 听懂高度聚焦
+        chunk: focus heavily on
+        chunkMeaning: 高度关注
+        direction: en_to_zh
+        items:
+          - en: Traditional teaching often focuses heavily on accuracy, which can slow output.
+            answer: 传统教学很看重准确，可能拖慢输出。
+            hint: slow output
+          - en: The report focuses attention on cost, not revenue growth.
+            answer: 报告关注的是成本，不是收入增长。
+            hint: revenue growth
+          - en: We should focus our efforts on the areas that matter most this quarter.
+            answer: 本季度我们应把精力放在最关键的领域。
+            hint: this quarter
+      - key: focus-state
+        type: vocab_sentence_building
+        title: 说 focus on 意义、口语与准确
+        vocabWord: focus
+        vocabMeaning: 集中；专注
+        direction: zh_to_en
+        patterns:
+          - chunk: focus on the main issue
+            items:
+              - zh: 讨论前先聚焦主要问题。
+                answer: Before discussion, focus on the main issue.
+                hint: Before discussion
+              - zh: 采访提纲要求聚焦核心议题。
+                answer: The interview outline asks you to focus on the main issue.
+                hint: interview outline
+          - chunk: I'm focusing on improving my speaking
+            items:
+              - zh: 假期我专注练口语。
+                answer: During the holiday, I'm focusing on improving my speaking.
+                hint: holiday
+              - zh: 他退出社团后专心练口语。
+                answer: After quitting the club, he's focusing on improving his speaking.
+                hint: quitting the club
+          - chunk: mainly focuses on meaning
+            items:
+              - zh: 新版单元主要讲词汇意义。
+                answer: The new unit mainly focuses on meaning in vocabulary.
+                hint: vocabulary
+              - zh: 她的课主要围绕交际意义展开。
+                answer: Her class mainly focuses on communicative meaning.
+                hint: communicative meaning
+      - key: focus-on-other
+        type: pattern_drill
+        title: 说专注于别的事
+        pattern: focus on [something]
+        patternMeaning: 专注于……
+        direction: zh_to_en
+        items:
+          - zh: 本周请专注于用户留存。
+            answer: This week, focus on user retention.
+            hint: user retention
+          - zh: 法官要求双方聚焦证据本身。
+            answer: The judge asked both sides to focus on the evidence itself.
+            hint: evidence itself
+          - zh: 复习阶段专注薄弱语法点。
+            answer: In review, focus on weak grammar points.
+            hint: weak grammar points
+      - key: focus-on-doing-other
+        type: pattern_drill
+        title: 说专心做别的事
+        pattern: focus on [doing]
+        patternMeaning: 专心做……
+        direction: zh_to_en
+        items:
+          - zh: 下月她专心写论文。
+            answer: Next month she will focus on writing her thesis.
+            hint: writing her thesis
+          - zh: 团队先专注修复关键缺陷。
+            answer: The team will focus on fixing critical bugs first.
+            hint: critical bugs
+          - zh: 我打算暑假专心练听力。
+            answer: I plan to focus on improving my listening over the summer.
+            hint: improving my listening
+      - key: focus-attention-other
+        type: pattern_drill
+        title: 说把注意力引向别处
+        pattern: focus attention on [something]
+        patternMeaning: 把注意力集中在……
+        direction: zh_to_en
+        items:
+          - zh: 公关稿把公众目光引向安全措施。
+            answer: The PR release focuses attention on safety measures.
+            hint: safety measures
+          - zh: 纪录片引导观众关注气候影响。
+            answer: The documentary focuses attention on climate impacts.
+            hint: climate impacts
+          - zh: 宣讲会着重谈人才培养。
+            answer: The briefing focuses attention on talent development.
+            hint: talent development
+      - key: mainly-focus-other
+        type: pattern_drill
+        title: 说主要关注别的方面
+        pattern: mainly focus on [something]
+        patternMeaning: 主要关注
+        direction: zh_to_en
+        items:
+          - zh: 播客主要聊职场沟通。
+            answer: The podcast mainly focuses on workplace communication.
+            hint: workplace communication
+          - zh: 评测主要测续航表现。
+            answer: The review mainly focuses on battery life.
+            hint: battery life
+          - zh: 培训主要练会议口语。
+            answer: Training mainly focuses on meeting speaking skills.
+            hint: meeting speaking
+      - key: focus-efforts-other
+        type: pattern_drill
+        title: 说把努力投向别处
+        pattern: focus your efforts on [something]
+        patternMeaning: 把精力放在……
+        direction: zh_to_en
+        items:
+          - zh: 请把精力放在招募上。
+            answer: Focus your efforts on hiring.
+            hint: hiring
+          - zh: 基金会优先支持农村教育。
+            answer: The foundation focuses its efforts on rural education.
+            hint: rural education
+          - zh: 抗疫初期政府全力保医疗物资。
+            answer: Early in the crisis, the government focused its efforts on medical supplies.
+            hint: medical supplies
+      - key: find-hard-focus-other
+        type: pattern_drill
+        title: 说在别处难以集中
+        pattern: find it hard to focus
+        patternMeaning: 难以集中注意力
+        direction: zh_to_en
+        items:
+          - zh: 开放办公室让我很难集中。
+            answer: I find it hard to focus in an open office.
+            hint: open office
+          - zh: 程序员说调试时很难专心。
+            answer: Developers find it hard to focus while debugging.
+            hint: while debugging
+          - zh: 课间孩子很难立刻回到状态。
+            answer: Kids find it hard to focus right after recess.
+            hint: right after recess
+      - key: focus-main-issue-build
+        type: sentence_decomposition
+        title: 把聚焦主要问题说完整
+        sourceKind: chunk
+        sourceText: focus on the main issue
+        fullSentence: When the debate gets noisy, focus on the main issue and park side arguments until later.
+        fullSentenceZh: 争论吵起来时，先盯住主要问题，旁枝末节留到以后再说。
+        levels:
+          - level: 1
+            label: 核心句
+            en: Focus on the main issue.
+            zh: 专注于主要问题。
+            highlight: ''
+            hint: 先说聚焦主要问题
+          - level: 2
+            label: 加情境
+            en: When the debate gets noisy, focus on the main issue.
+            zh: 争论变吵时，盯住主要问题。
+            highlight: When the debate gets noisy
+            hint: 补上争论吵时
+          - level: 3
+            label: 完整句
+            en: When the debate gets noisy, focus on the main issue and park side arguments until later.
+            zh: 争论吵起来时，先盯住主要问题，旁枝末节留到以后再说。
+            highlight: park side arguments
+            hint: 补旁枝稍后
+      - key: focusing-speaking-build
+        type: sentence_decomposition
+        title: 把专心练口语说完整
+        sourceKind: chunk
+        sourceText: I'm focusing on improving my speaking
+        fullSentence: This semester I'm focusing on improving my speaking, so I record myself every evening and review one mistake.
+        fullSentenceZh: 这学期我专心练口语，每晚录一段并复盘一个错误。
+        levels:
+          - level: 1
+            label: 核心句
+            en: I'm focusing on improving my speaking.
+            zh: 我正专注于提高口语。
+            highlight: ''
+            hint: 先说专心练口语
+          - level: 2
+            label: 加时间
+            en: This semester I'm focusing on improving my speaking.
+            zh: 这学期我专心练口语。
+            highlight: This semester
+            hint: 补这学期
+          - level: 3
+            label: 完整句
+            en: This semester I'm focusing on improving my speaking, so I record myself every evening and review one mistake.
+            zh: 这学期我专心练口语，每晚录一段并复盘一个错误。
+            highlight: record myself
+            hint: 补录音复盘

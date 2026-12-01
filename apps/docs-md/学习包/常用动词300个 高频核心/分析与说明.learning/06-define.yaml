@@ -1,0 +1,369 @@
+learning:
+  exercises:
+    pipeline:
+      - key: define-the-term-first
+        kind: chunk
+        type: chunk_substitution
+        title: 说先定义术语
+        chunk: define the term first
+        chunkMeaning: 先给术语下定义
+        direction: zh_to_en
+        items:
+          - zh: 我们先要定义这个术语。
+            answer: Define the term first.
+            hint: Define the term first
+          - zh: 讨论前沿得先把关键词说清楚。
+            answer: Before debating, define the term first.
+            hint: Before debating
+          - zh: 讲师开场就要求界定核心概念。
+            answer: The lecturer asked us to define the term first.
+            hint: The lecturer asked us
+      - key: define-success-as
+        kind: chunk
+        type: chunk_substitution
+        title: 说把成功定义为
+        chunk: define success as achieving the intended result
+        chunkMeaning: 将成功定义为达成预期结果
+        direction: zh_to_en
+        items:
+          - zh: 我们把成功定义为达成预期结果。
+            answer: We define success as achieving the intended result.
+            hint: We define success as
+          - zh: 团队把胜利理解为目标落地而非加班时长。
+            answer: The team defines success as achieving the intended result, not longer hours.
+            hint: not longer hours
+          - zh: 指南将成效等同于任务完成度。
+            answer: The guide defines success as achieving the intended result.
+            hint: The guide defines
+      - key: term-defined-as-follows
+        kind: chunk
+        type: chunk_substitution
+        title: 说术语定义如下
+        chunk: term is defined as follows
+        chunkMeaning: 该术语定义如下
+        direction: zh_to_en
+        items:
+          - zh: 该术语定义如下。
+            answer: The term is defined as follows.
+            hint: The term is defined as follows
+          - zh: 标准正文用一段话界定关键词。
+            answer: In the standard, the term is defined as follows.
+            hint: In the standard
+          - zh: 附录首条即给出「流利度」条文释义。
+            answer: In the appendix, fluency is defined as follows.
+            hint: fluency is defined
+      - key: define-what-counts-as-error
+        kind: chunk
+        type: chunk_substitution
+        title: 说界定什么算错误
+        chunk: define what counts as an error
+        chunkMeaning: 界定什么算作错误
+        direction: zh_to_en
+        items:
+          - zh: 要明确什么才算错误。
+            answer: We need to define what counts as an error.
+            hint: We need to define
+          - zh: 评分前先约定可接受的偏差范围。
+            answer: Before scoring, define what counts as an error.
+            hint: Before scoring
+          - zh: 写作课统一什么情形算重大语病。
+            answer: The writing class will define what counts as an error.
+            hint: The writing class
+      - key: clearly-defined-goal
+        kind: chunk
+        type: chunk_substitution
+        title: 说目标要清楚界定
+        chunk: goal needs to be clearly defined
+        chunkMeaning: 目标须清晰界定
+        direction: zh_to_en
+        items:
+          - zh: 目标需要界定清楚。
+            answer: The goal needs to be clearly defined.
+            hint: The goal needs to be
+          - zh: OKR 若含糊就收不到好反馈。
+            answer: OKRs need to be clearly defined to get useful feedback.
+            hint: to get useful feedback
+          - zh: 里程碑写清楚才知道算不算完成。
+            answer: Each milestone needs to be clearly defined.
+            hint: Each milestone
+      - key: broadly-defined-category
+        kind: chunk
+        type: chunk_substitution
+        title: 说类别定义宽泛
+        chunk: category is broadly defined
+        chunkMeaning: 类别采用宽泛定义
+        direction: zh_to_en
+        items:
+          - zh: 这个类别被宽泛地定义。
+            answer: The category is broadly defined.
+            hint: The category is broadly defined
+          - zh: 统计口径把近邻行业都纳进来。
+            answer: The sector category is broadly defined to include adjacent industries.
+            hint: adjacent industries
+          - zh: 规则用较宽释义覆盖多种情形。
+            answer: The rule category is broadly defined to cover edge cases.
+            hint: edge cases
+      - key: narrowly-defined-term
+        kind: chunk
+        type: chunk_substitution
+        title: 说术语狭义定义
+        chunk: term can be narrowly defined
+        chunkMeaning: 术语可做狭义界定
+        direction: zh_to_en
+        items:
+          - zh: 这个词可以作狭义定义。
+            answer: The term can be narrowly defined.
+            hint: The term can be narrowly defined
+          - zh: 法务倾向收紧「机密」的范围。
+            answer: Legal prefers the term to be narrowly defined.
+            hint: Legal prefers
+          - zh: 严格学科里它不含比喻用法。
+            answer: In technical writing, the term can be narrowly defined to exclude metaphorical use.
+            hint: exclude metaphorical use
+      - key: rules-define-boundaries
+        kind: chunk
+        type: chunk_substitution
+        title: 说规则划定边界
+        chunk: rules define clear boundaries
+        chunkMeaning: 规则划定清晰边界
+        direction: zh_to_en
+        items:
+          - zh: 规则划定了清晰边界。
+            answer: The rules define clear boundaries.
+            hint: The rules define clear boundaries
+          - zh: 手册清楚界定哪些行为越界。
+            answer: The handbook rules define clear boundaries for acceptable conduct.
+            hint: acceptable conduct
+          - zh: 分区纪律让学生知道各自责任区。
+            answer: Lab rules define clear boundaries for each station.
+            hint: for each station
+      - key: agreement-defines-role
+        kind: chunk
+        type: chunk_substitution
+        title: 说协议明确职责
+        chunk: agreement clearly defines each person's role
+        chunkMeaning: 协议清楚界定各人职责
+        direction: zh_to_en
+        items:
+          - zh: 协议清楚界定了每个人的职责。
+            answer: The agreement clearly defines each person's role.
+            hint: The agreement clearly defines
+          - zh: 合伙合同写清谁管产品谁管销售。
+            answer: The partnership agreement clearly defines each partner's role.
+            hint: each partner's role
+          - zh: SLA 逐条列明甲乙双方义务。
+            answer: The SLA clearly defines each party's role.
+            hint: each party's role
+      - key: how-define-progress
+        kind: chunk
+        type: chunk_substitution
+        title: 说如何定义进步影响衡量
+        chunk: How you define progress affects how you measure it
+        chunkMeaning: 你如何定义进步会影响你如何衡量
+        direction: zh_to_en
+        items:
+          - zh: 你怎么定义进步，就怎么衡量它。
+            answer: How you define progress affects how you measure it.
+            hint: How you define progress affects
+          - zh: 团队若把进步等同于口碑分，指标就得换一套。
+            answer: If the team defines progress as reputation, that affects how you measure it.
+            hint: If the team defines progress
+          - zh: 把进步理解成作品集，评估方式自然不同。
+            answer: How you define progress as a portfolio affects how you measure it.
+            hint: as a portfolio
+      - key: define-listen
+        kind: chunk
+        type: chunk_substitution
+        title: 听懂定义与界定
+        chunk: define
+        chunkMeaning: 定义；界定
+        direction: en_to_zh
+        items:
+          - en: How would you define fluency in this course?
+            answer: 在这门课里你怎么定义流利度？
+            hint: fluency in this course
+          - en: The policy defines remote work as three days per week minimum.
+            answer: 政策规定远程办公至少每周三天。
+            hint: three days per week
+          - en: We haven't clearly defined what counts as plagiarism yet.
+            answer: 我们还没清楚界定什么算抄袭。
+            hint: what counts as plagiarism
+      - key: define-state
+        type: vocab_sentence_building
+        title: 说 define 与常见搭配
+        vocabWord: define
+        vocabMeaning: 定义；界定
+        direction: zh_to_en
+        patterns:
+          - chunk: clearly define
+            items:
+              - zh: 请在方案里写清验收标准。
+                answer: Clearly define acceptance criteria in the plan.
+                hint: acceptance criteria
+              - zh: 领导要求把优先级说透了再开工。
+                answer: Management asked us to clearly define priorities before kickoff.
+                hint: before kickoff
+          - chunk: define boundaries
+            items:
+              - zh: 讨论前先划定辩论范围。
+                answer: Define boundaries for the debate upfront.
+                hint: for the debate
+              - zh: 合同界定数据使用边界。
+                answer: The contract defines boundaries for data use.
+                hint: for data use
+          - chunk: define a role
+            items:
+              - zh: 招聘得先把岗位画像写死。
+                answer: Recruiting should define a role before posting.
+                hint: before posting
+              - zh: 导师协议写清指导者的责任。
+                answer: The mentorship pact defines a mentor's role clearly.
+                hint: a mentor's role
+      - key: define-something-as-other
+        type: pattern_drill
+        title: 说把别的事物定义为
+        pattern: We define [something] as [something].
+        patternMeaning: 把A定义为B
+        direction: zh_to_en
+        items:
+          - zh: 我们把活跃定义为一周内至少打开三次。
+            answer: We define active as opening the app at least three times a week.
+            hint: opening the app
+          - zh: 指南把流失定义为连续三十天未登录。
+            answer: The guide defines churn as thirty days without a login.
+            hint: thirty days without a login
+          - zh: 课纲将输出定义为可复述的表达。
+            answer: The syllabus defines output as language you can reproduce.
+            hint: language you can reproduce
+      - key: how-define-other
+        type: pattern_drill
+        title: 说如何定义别的事
+        pattern: How would you define [something]?
+        patternMeaning: 你怎么定义……
+        direction: zh_to_en
+        items:
+          - zh: 你怎么定义高质量反馈？
+            answer: How would you define high-quality feedback?
+            hint: high-quality feedback
+          - zh: 如何界定「母语水平」？
+            answer: How would you define native-like proficiency?
+            hint: native-like proficiency
+          - zh: 你会怎样定义团队里的透明度？
+            answer: How would you define transparency on the team?
+            hint: transparency on the team
+      - key: broadly-define-other
+        type: pattern_drill
+        title: 说对别类宽泛定义
+        pattern: broadly define
+        patternMeaning: 宽泛定义
+        direction: zh_to_en
+        items:
+          - zh: 研究把「媒介」概念放得较宽。
+            answer: The study broadly defines media to include social platforms.
+            hint: include social platforms
+          - zh: 为了纳入更多样本，疾病分类被放宽。
+            answer: To enlarge the sample, the disease group is broadly defined.
+            hint: disease group
+          - zh: 开放授权条款对再利用作广义解释。
+            answer: The license broadly defines reuse rights.
+            hint: reuse rights
+      - key: narrowly-define-other
+        type: pattern_drill
+        title: 说对别词狭义定义
+        pattern: narrowly define
+        patternMeaning: 狭义定义
+        direction: zh_to_en
+        items:
+          - zh: 医学期刊对「治愈」界定很严。
+            answer: Journals narrowly define cure to mean long-term remission.
+            hint: long-term remission
+          - zh: 安全协议缩小了「外部设备」范围。
+            answer: The security policy narrowly defines external devices.
+            hint: external devices
+          - zh: 教材在逻辑章只谈形式有效性。
+            answer: The logic chapter narrowly defines validity.
+            hint: defines validity
+      - key: define-boundaries-other
+        type: pattern_drill
+        title: 说为别的事项划定边界
+        pattern: define boundaries
+        patternMeaning: 界定边界
+        direction: zh_to_en
+        items:
+          - zh: 讨论中请先界定哪些能开玩笑。
+            answer: In discussion, define boundaries around acceptable humor.
+            hint: acceptable humor
+          - zh: 隐私政策划定个人数据边界。
+            answer: The privacy policy defines boundaries for personal data.
+            hint: for personal data
+          - zh: 资助协议写清经费可用范围。
+            answer: The grant defines boundaries for allowable spending.
+            hint: allowable spending
+      - key: define-role-other
+        type: pattern_drill
+        title: 说明确别处的职责
+        pattern: define a role
+        patternMeaning: 明确职责
+        direction: zh_to_en
+        items:
+          - zh: 改版前要先定义产品经理的新角色。
+            answer: Before the redesign, define a role for product managers.
+            hint: for product managers
+          - zh: 章程写清监事会的职能。
+            answer: The charter defines a role for the oversight board.
+            hint: oversight board
+          - zh: 志愿者手册说明现场引导员的任务。
+            answer: The volunteer handbook defines a role for ushers on site.
+            hint: ushers on site
+      - key: define-term-build
+        type: sentence_decomposition
+        title: 把先定义术语说完整
+        sourceKind: chunk
+        sourceText: define the term first
+        fullSentence: If we argue without shared vocabulary, define the term first so everyone knows what we mean.
+        fullSentenceZh: 要是连词义都不统一就先争论，得先给术语下定义，大家才知道在说什么。
+        levels:
+          - level: 1
+            label: 核心句
+            en: Define the term first.
+            zh: 先定义这个术语。
+            highlight: ''
+            hint: 先说先定义术语
+          - level: 2
+            label: 加原因
+            en: Define the term first so everyone knows what we mean.
+            zh: 先定义术语，让大家知道我们指什么。
+            highlight: so everyone knows what we mean
+            hint: 加上让大家知道所指
+          - level: 3
+            label: 完整句
+            en: If we argue without shared vocabulary, define the term first so everyone knows what we mean.
+            zh: 要是连词义都不统一就先争论，得先给术语下定义，大家才知道在说什么。
+            highlight: If we argue without shared vocabulary
+            hint: 补上没有统一词义就争论
+      - key: define-success-build
+        type: sentence_decomposition
+        title: 把成功定义说完整
+        sourceKind: chunk
+        sourceText: define success as achieving the intended result
+        fullSentence: At the kickoff, we define success as achieving the intended result—not working longer hours for their own sake.
+        fullSentenceZh: 启动会上我们把成功定义为达成预期结果——而不是为了加班而加班。
+        levels:
+          - level: 1
+            label: 核心句
+            en: We define success as achieving the intended result.
+            zh: 我们把成功定义为达成预期结果。
+            highlight: ''
+            hint: 先说成功等于达成结果
+          - level: 2
+            label: 加场合
+            en: At the kickoff, we define success as achieving the intended result.
+            zh: 启动会上我们把成功定义为达成预期结果。
+            highlight: At the kickoff
+            hint: 加上启动会上
+          - level: 3
+            label: 完整句
+            en: At the kickoff, we define success as achieving the intended result—not working longer hours for their own sake.
+            zh: 启动会上我们把成功定义为达成预期结果——而不是为了加班而加班。
+            highlight: not working longer hours
+            hint: 补上不是为加班而加班

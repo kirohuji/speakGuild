@@ -1,0 +1,386 @@
+learning:
+  exercises:
+    pipeline:
+      - key: verify-information-first
+        kind: chunk
+        type: chunk_substitution
+        title: 说先核实信息
+        chunk: verify the information first
+        chunkMeaning: 先把信息核对清楚
+        direction: zh_to_en
+        items:
+          - zh: 请先核实信息。
+            answer: Verify the information first.
+            hint: Verify the information first
+          - zh: 记者被提醒要先核实信息再发布。
+            answer: Reporters were reminded to verify the information first.
+            hint: Reporters were reminded
+          - zh: 转发前务必先核实信息。
+            answer: Before you share it, verify the information first.
+            hint: Before you share it
+      - key: verify-identity
+        kind: chunk
+        type: chunk_substitution
+        title: 说验证身份
+        chunk: users must verify their identity
+        chunkMeaning: 用户须完成身份验证
+        direction: zh_to_en
+        items:
+          - zh: 用户必须验证身份。
+            answer: Users must verify their identity.
+            hint: Users must verify their identity
+          - zh: 开户时用户得验证身份。
+            answer: When opening an account, users must verify their identity.
+            hint: opening an account
+          - zh: 新政策要求用户每次重置密码时验证身份。
+            answer: The new policy requires users to verify their identity whenever they reset passwords.
+            hint: reset passwords
+      - key: verify-service-running
+        kind: chunk
+        type: chunk_substitution
+        title: 说确认服务在运行
+        chunk: verify that the service is running
+        chunkMeaning: 核实服务是否正常跑起来
+        direction: zh_to_en
+        items:
+          - zh: 请确认服务是否在运行。
+            answer: Verify that the service is running.
+            hint: Verify that the service is running
+          - zh: 值班手册要求先确认服务已启动。
+            answer: The runbook says to verify that the service is running first.
+            hint: runbook
+          - zh: 上线后我们得马上核实服务还在跑。
+            answer: After deployment we must verify that the service is running.
+            hint: After deployment
+      - key: verify-whether-fix-worked
+        kind: chunk
+        type: chunk_substitution
+        title: 说核实修复是否有效
+        chunk: verify whether the fix worked
+        chunkMeaning: 查清补丁有没有用
+        direction: zh_to_en
+        items:
+          - zh: 要核实修复是否有效。
+            answer: Verify whether the fix worked.
+            hint: whether the fix worked
+          - zh: QA 负责核实修复是否奏效。
+            answer: QA must verify whether the fix worked.
+            hint: QA must
+          - zh: 别急着关工单，先核实修复是否真有用。
+            answer: Don't close the ticket yet—verify whether the fix worked.
+            hint: Don't close the ticket yet
+      - key: independently-verified
+        kind: chunk
+        type: chunk_substitution
+        title: 说结果经独立核实
+        chunk: result has been independently verified
+        chunkMeaning: 结果已由第三方验证
+        direction: zh_to_en
+        items:
+          - zh: 结果已经过独立核实。
+            answer: The result has been independently verified.
+            hint: independently verified
+          - zh: 审计显示数据结果经独立验证。
+            answer: The audit shows the result has been independently verified.
+            hint: The audit shows
+          - zh: 未经独立核实的结果不能对外发布。
+            answer: Results that have not been independently verified must not be published.
+            hint: must not be published
+      - key: carefully-verified-entries
+        kind: chunk
+        type: chunk_substitution
+        title: 说逐条核对原件
+        chunk: carefully verified each entry against the original document
+        chunkMeaning: 对照原件细核每条记录
+        direction: zh_to_en
+        items:
+          - zh: 我们仔细对照原件核对了每条记录。
+            answer: We carefully verified each entry against the original document.
+            hint: against the original document
+          - zh: 会计按原件仔细核实了账目条目。
+            answer: The accountant carefully verified each entry against the original document.
+            hint: The accountant
+          - zh: 没有原件就别声称已逐条核实。
+            answer: Without the original, don't claim you carefully verified each entry against the original document.
+            hint: Without the original
+      - key: verify-accuracy-of-data
+        kind: chunk
+        type: chunk_substitution
+        title: 说验证数据准确性
+        chunk: verify the accuracy of the data
+        chunkMeaning: 核对数据是否准确
+        direction: zh_to_en
+        items:
+          - zh: 请验证数据的准确性。
+            answer: Verify the accuracy of the data.
+            hint: accuracy of the data
+          - zh: 科学家发布前必须验证数据准确性。
+            answer: Scientists must verify the accuracy of the data before publishing.
+            hint: before publishing
+          - zh: 工具可以帮我们验证数据是否准确。
+            answer: The tool can help us verify the accuracy of the data.
+            hint: The tool can help us
+      - key: verify-results-rerun-test
+        kind: chunk
+        type: chunk_substitution
+        title: 说重跑测试以验证结果
+        chunk: run the test again to verify the results
+        chunkMeaning: 再测一遍确认结果
+        direction: zh_to_en
+        items:
+          - zh: 请再跑一次测试来验证结果。
+            answer: Run the test again to verify the results.
+            hint: Run the test again
+          - zh: 实验员习惯重复测试以核实结果。
+            answer: The lab assistant runs the test again to verify the results.
+            hint: The lab assistant
+          - zh: 若结果可疑，就重跑测试核实。
+            answer: If the numbers look odd, run the test again to verify the results.
+            hint: look odd
+      - key: verify-address-against-record
+        kind: chunk
+        type: chunk_substitution
+        title: 说对照客户记录核实地址
+        chunk: verify the address against the customer's record
+        chunkMeaning: 依客户档案核对地址
+        direction: zh_to_en
+        items:
+          - zh: 请对照客户记录核实地址。
+            answer: Verify the address against the customer's record.
+            hint: customer's record
+          - zh: 配送前要依客户档案核对地址。
+            answer: Before shipping, verify the address against the customer's record.
+            hint: Before shipping
+          - zh: 客服被要求逐单对照记录核实地址。
+            answer: Support must verify the address against the customer's record for each order.
+            hint: for each order
+      - key: never-assume-verify
+        kind: chunk
+        type: chunk_substitution
+        title: 说重要数据要先核实
+        chunk: never assume important data is correct without verifying it
+        chunkMeaning: 别信重要数据未经核对
+        direction: zh_to_en
+        items:
+          - zh: 重要数据未经核实前别轻信。
+            answer: Never assume important data is correct without verifying it.
+            hint: Never assume important data
+          - zh: 培训强调：别假定数据正确，要先核实。
+            answer: Training stresses that you should never assume important data is correct without verifying it.
+            hint: Training stresses
+          - zh: 审计员说绝不能不核实就采信关键数字。
+            answer: Auditors say never assume important data is correct without verifying it.
+            hint: Auditors say
+      - key: verify-listen
+        kind: chunk
+        type: chunk_substitution
+        title: 听懂核实要求
+        chunk: verify
+        chunkMeaning: 核实；验证
+        direction: en_to_zh
+        items:
+          - en: Verify the information first before you forward the email.
+            answer: 转发邮件前请先核实信息。
+            hint: forward the email
+          - en: Users must verify their identity before accessing payroll data.
+            answer: 访问薪资数据前用户须验证身份。
+            hint: payroll data
+          - en: We ran the test again to verify the results matched the spec.
+            answer: 我们重跑测试以核实结果是否符合规格。
+            hint: matched the spec
+      - key: verify-that-listen
+        kind: chunk
+        type: chunk_substitution
+        title: 听懂确认是否……
+        chunk: verify that / verify whether
+        chunkMeaning: 核实是否
+        direction: en_to_zh
+        items:
+          - en: Please verify that the backup completed successfully.
+            answer: 请确认备份是否已成功完成。
+            hint: backup completed
+          - en: Verify whether the fix worked in production, not just in staging.
+            answer: 请核实修复在生产环境是否有效，而不只在预发环境。
+            hint: in production
+          - en: Security asked us to verify that all devices received the patch.
+            answer: 安全部门要求我们确认所有设备都已收到补丁。
+            hint: received the patch
+      - key: verify-state
+        type: vocab_sentence_building
+        title: 说核实信息、结果与准确性
+        vocabWord: verify
+        vocabMeaning: 核实；验证
+        direction: zh_to_en
+        patterns:
+          - chunk: carefully verify
+            items:
+              - zh: 会计仔细核对了发票。
+                answer: Accounting carefully verified the invoices.
+                hint: invoices
+              - zh: 发布前请仔细核实引用出处。
+                answer: Carefully verify citations before you publish.
+                hint: citations
+          - chunk: independently verify
+            items:
+              - zh: 第三方实验室独立验证了样品结果。
+                answer: A third-party lab independently verified the sample results.
+                hint: sample results
+              - zh: 重大结论须独立核实。
+                answer: Major conclusions must be independently verified.
+                hint: Major conclusions
+          - chunk: verify results
+            items:
+              - zh: 重复实验以验证结果。
+                answer: Repeat the experiment to verify the results.
+                hint: Repeat the experiment
+              - zh: 他们尚未验证模拟结果。
+                answer: They haven't verified the simulation results yet.
+                hint: simulation results；yet
+      - key: verify-information-other
+        type: pattern_drill
+        title: 说核实别的信息
+        pattern: verify [information]
+        patternMeaning: 核实信息
+        direction: zh_to_en
+        items:
+          - zh: 编辑要核实消息来源。
+            answer: Editors must verify the source information.
+            hint: source information
+          - zh: 请核实会议时间是否变更。
+            answer: Please verify whether the meeting time has changed.
+            hint: meeting time
+          - zh: 律师核实了合同条款信息。
+            answer: The lawyer verified the information in the contract clauses.
+            hint: contract clauses
+      - key: verify-identity-other
+        type: pattern_drill
+        title: 说验证别的身份场景
+        pattern: verify [identity/credentials]
+        patternMeaning: 验证身份／凭证
+        direction: zh_to_en
+        items:
+          - zh: 银行用短信验证码核实身份。
+            answer: The bank verifies identity with SMS codes.
+            hint: SMS codes
+          - zh: 登机前工作人员要核验旅客证件。
+            answer: Staff verify passengers' credentials before boarding.
+            hint: before boarding
+          - zh: API 通过令牌验证调用方身份。
+            answer: The API verifies the caller's identity via tokens.
+            hint: via tokens
+      - key: verify-that-other
+        type: pattern_drill
+        title: 说确认别的情况成立
+        pattern: verify that [clause]
+        patternMeaning: 核实……
+        direction: zh_to_en
+        items:
+          - zh: 确认所有节点已同步配置。
+            answer: Verify that all nodes have synced the configuration.
+            hint: synced the configuration
+          - zh: 请核实客户已收到通知。
+            answer: Please verify that the client received the notice.
+            hint: received the notice
+          - zh: 运维要确认数据库备份可用。
+            answer: Ops must verify that database backups are usable.
+            hint: backups are usable
+      - key: verify-whether-other
+        type: pattern_drill
+        title: 说核实别的条件是否满足
+        pattern: verify whether [clause]
+        patternMeaning: 核实是否……
+        direction: zh_to_en
+        items:
+          - zh: 核实新员工是否完成培训。
+            answer: Verify whether new hires completed training.
+            hint: completed training
+          - zh: 采购要确认供应商能否按时交货。
+            answer: Procurement must verify whether the supplier can deliver on time.
+            hint: deliver on time
+          - zh: 我们还没核实补丁是否覆盖所有版本。
+            answer: We haven't verified whether the patch covers all versions yet.
+            hint: covers all versions
+      - key: verify-against-other
+        type: pattern_drill
+        title: 说对照别的依据核实
+        pattern: verify [something] against [something]
+        patternMeaning: 对照……核实
+        direction: zh_to_en
+        items:
+          - zh: 对照发票核实付款金额。
+            answer: Verify the payment amount against the invoice.
+            hint: payment amount
+          - zh: 对照标准答案核对作业。
+            answer: Verify homework against the answer key.
+            hint: answer key
+          - zh: 系统会依据白名单验证链接。
+            answer: The system verifies links against an allowlist.
+            hint: allowlist
+      - key: verify-accuracy-other
+        type: pattern_drill
+        title: 说验证别的准确性
+        pattern: verify the accuracy of [something]
+        patternMeaning: 验证……的准确性
+        direction: zh_to_en
+        items:
+          - zh: 无人机要验证地图坐标的准确性。
+            answer: The drone mission verifies the accuracy of map coordinates.
+            hint: map coordinates
+          - zh: 编辑核对引文译文的准确性。
+            answer: Editors verify the accuracy of translated quotes.
+            hint: translated quotes
+          - zh: 上线前验证报表数字的准确性。
+            answer: Before go-live, verify the accuracy of the report figures.
+            hint: report figures
+      - key: verify-information-build
+        type: sentence_decomposition
+        title: 把先核实信息说完整
+        sourceKind: chunk
+        sourceText: verify the information first
+        fullSentence: Before you post the alert, verify the information first and note who confirmed it.
+        fullSentenceZh: 发布警报前请先核实信息，并注明由谁确认。
+        levels:
+          - level: 1
+            label: 核心句
+            en: Verify the information first.
+            zh: 请先核实信息。
+            highlight: ''
+            hint: 先说先核实信息
+          - level: 2
+            label: 加场景
+            en: Before you post the alert, verify the information first.
+            zh: 发布警报前请先核实信息。
+            highlight: Before you post the alert
+            hint: 补上发布警报前
+          - level: 3
+            label: 完整句
+            en: Before you post the alert, verify the information first and note who confirmed it.
+            zh: 发布警报前请先核实信息，并注明由谁确认。
+            highlight: note who confirmed it
+            hint: 补上注明确认人
+      - key: verify-results-build
+        type: sentence_decomposition
+        title: 把重测验证结果说完整
+        sourceKind: chunk
+        sourceText: run the test again to verify the results
+        fullSentence: After the config change, run the test again to verify the results and compare them with last week's baseline.
+        fullSentenceZh: 配置变更后请再跑测试以验证结果，并与上周基线对比。
+        levels:
+          - level: 1
+            label: 核心句
+            en: Run the test again to verify the results.
+            zh: 再跑一次测试以验证结果。
+            highlight: ''
+            hint: 先说重测验证结果
+          - level: 2
+            label: 加时机
+            en: After the config change, run the test again to verify the results.
+            zh: 配置变更后再跑测试以验证结果。
+            highlight: After the config change
+            hint: 补上配置变更后
+          - level: 3
+            label: 完整句
+            en: After the config change, run the test again to verify the results and compare them with last week's baseline.
+            zh: 配置变更后请再跑测试以验证结果，并与上周基线对比。
+            highlight: compare them with last week's baseline
+            hint: 补上与基线对比

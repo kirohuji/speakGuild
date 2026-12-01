@@ -1,0 +1,41 @@
+learning:
+  exercises:
+    pipeline:
+      - key: need-to
+        type: pattern_drill
+        title: I need to：今天做完、再查数字、她审文档
+        pattern: I need to [verb phrase].
+        patternMeaning: 我需要……
+        direction: zh_to_en
+        items:
+          - zh: 我今天得把这个做完。
+            answer: I need to finish this today.
+            hint: finish this today 是今天做完
+          - zh: 我需要再检查一下这些数字。
+            answer: I need to check the numbers again.
+            hint: the numbers 是这些数字
+          - zh: 她需要审一下这份文档。
+            answer: She needs to review the document.
+            hint: review the document 是审文档
+          - zh: 今天不用做完。我需要再检查一次。
+            answer: I don't need to finish it today. I need to check it again.
+            hint: check it again 是再检查一次
+          - zh: 你要走了吗？还没，我还得再发一封邮件。
+            answer: 'A: Are you leaving? B: Not yet. I need to send one more email.'
+            hint: one more email 是再一封邮件
+      - key: need-to-listen
+        type: pattern_drill
+        title: 听懂接下来要做的事
+        pattern: I need to [verb phrase].
+        patternMeaning: 我需要……
+        direction: en_to_zh
+        items:
+          - en: I need to update the file.
+            answer: 我需要更新这个文件。
+            hint: update the file 是更新文件
+          - en: He needs to finish the report today.
+            answer: 他今天得把报告做完。
+            hint: 换成 he，动词加 s
+          - en: 'A: Are you leaving? B: Not yet. I need to review the file.'
+            answer: A：你要走了吗？B：还没，我还得再看一下这个文件。
+            hint: review the file 是再看文件

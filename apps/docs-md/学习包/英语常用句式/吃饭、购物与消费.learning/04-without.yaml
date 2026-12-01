@@ -1,0 +1,41 @@
+learning:
+  exercises:
+    pipeline:
+      - key: without
+        type: pattern_drill
+        title: without：洋葱、糖、芝士和酱
+        pattern: Can I get [something] without [something]?
+        patternMeaning: 我可以要……不要……吗？
+        direction: zh_to_en
+        items:
+          - zh: 这个可以不要洋葱吗？
+            answer: Can I get this without onions?
+            hint: without 后面是去掉的东西
+          - zh: 我可以要一杯不加糖的咖啡吗？
+            answer: Can I get a coffee with no sugar?
+            hint: with no sugar 是不加糖
+          - zh: 她的沙拉可以不要芝士吗？
+            answer: Can she get the salad without cheese?
+            hint: 换成 she
+          - zh: 别放洋葱。这个可以不要洋葱吗？
+            answer: Don't add onions. Can I get this without onions?
+            hint: 先用 Don't add，再重复要求
+          - zh: 我要一份沙拉，可以不要洋葱吗？
+            answer: Can I get a salad without onions?
+            hint: a salad without onions 是沙拉不要洋葱
+      - key: without-listen
+        type: pattern_drill
+        title: 听懂 without
+        pattern: Can I get [something] without [something]?
+        patternMeaning: 我可以要……不要……吗？
+        direction: en_to_zh
+        items:
+          - en: Can I get the salad without onions?
+            answer: 沙拉可以不要洋葱吗？
+            hint: without onions 是不要洋葱
+          - en: Can I get a latte with no ice?
+            answer: 我可以要一杯不要冰的拿铁吗？
+            hint: with no ice 是不要冰
+          - en: 'A: Anything else? B: Can I get this without cheese?'
+            answer: A：还需要别的吗？B：这个可以不要芝士吗？
+            hint: cheese 是芝士

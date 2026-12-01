@@ -1,0 +1,386 @@
+learning:
+  exercises:
+    pipeline:
+      - key: regret-saying-that
+        kind: chunk
+        type: chunk_substitution
+        title: 说后悔说过那句
+        chunk: regret saying that
+        chunkMeaning: 后悔说了那话
+        direction: zh_to_en
+        items:
+          - zh: 我后悔说了那句话，伤到她了。
+            answer: I regret saying that—it hurt her.
+            hint: it hurt her
+          - zh: 吵架后他整夜想，真后悔脱口而出。
+            answer: After the argument, he lay awake and regretted saying that.
+            hint: lay awake
+          - zh: 直播嘴快怼观众，下播立刻后悔发言。
+            answer: He snapped at viewers on stream and regretted saying that once the mic was off.
+            hint: once the mic was off
+      - key: regret-my-decision
+        kind: chunk
+        type: chunk_substitution
+        title: 说后悔自己的决定
+        chunk: regret my decision
+        chunkMeaning: 后悔自己的决定
+        direction: zh_to_en
+        items:
+          - zh: 我后悔那个决定，当时太冲动。
+            answer: I regret my decision—I was too impulsive.
+            hint: too impulsive
+          - zh: 离职三个月后，她承认后悔当初走人。
+            answer: Three months after quitting, she admitted she regretted her decision.
+            hint: Three months after quitting
+          - zh: 投标截止后，团队复盘时都后悔选低价方案。
+            answer: After the bid closed, the team regretted their decision to go with the cheapest plan.
+            hint: cheapest plan
+      - key: regret-deeply
+        kind: chunk
+        type: chunk_substitution
+        title: 说深感后悔
+        chunk: deeply regret what happened
+        chunkMeaning: 对所发生的事深感后悔
+        direction: zh_to_en
+        items:
+          - zh: 我们对发生的事深感后悔，并愿意改正。
+            answer: We deeply regret what happened and want to make it right.
+            hint: make it right
+          - zh: 公司在声明里对数据泄露深感后悔。
+            answer: In the statement, the company deeply regretted what happened.
+            hint: In the statement
+          - zh: 教练赛后新闻发布会坦言对冲突深感后悔。
+            answer: At the press conference, the coach deeply regretted what happened on the pitch.
+            hint: on the pitch
+      - key: regret-immediately
+        kind: chunk
+        type: chunk_substitution
+        title: 说当场就后悔
+        chunk: immediately regretted saying it
+        chunkMeaning: 一出口就后悔
+        direction: zh_to_en
+        items:
+          - zh: 话一出口我就后悔了。
+            answer: I immediately regretted saying it.
+            hint: I immediately regretted saying it
+          - zh: 邮件点发送后，他立刻后悔写的语气。
+            answer: Right after he hit send, he immediately regretted saying it that harshly.
+            hint: that harshly
+          - zh: 孩子顶撞奶奶，话音落就红着脸后悔。
+            answer: The kid talked back to Grandma and immediately regretted saying it.
+            hint: talked back to Grandma
+      - key: regret-not-asking
+        kind: chunk
+        type: chunk_substitution
+        title: 说后悔没早点问
+        chunk: regret not asking sooner
+        chunkMeaning: 后悔没有早点问
+        direction: zh_to_en
+        items:
+          - zh: 我后悔没早点问清楚截止日期。
+            answer: I regret not asking sooner about the deadline.
+            hint: about the deadline
+          - zh: 合租三年才知道能养猫，她叹口气管怨自己没早问物业。
+            answer: After three years, she learned pets were allowed and regretted not asking sooner.
+            hint: pets were allowed
+          - zh: 谈判结束后，采购才后悔没早点问折扣条款。
+            answer: After the deal closed, procurement regretted not asking sooner about discount terms.
+            hint: discount terms
+      - key: regret-taking-job
+        kind: chunk
+        type: chunk_substitution
+        title: 说不后悔接下这份工作
+        chunk: don't regret taking the job
+        chunkMeaning: 不后悔接了这份工作
+        direction: zh_to_en
+        items:
+          - zh: 尽管很累，我不后悔接了这份工作。
+            answer: Even though it's exhausting, I don't regret taking the job.
+            hint: Even though it's exhausting
+          - zh: 五年后回看，他说他丝毫不后悔跳槽。
+            answer: Five years on, he said he didn't regret taking the job at the startup.
+            hint: at the startup
+          - zh: 夜班多、薪水一般，她却坚称不后悔入仕基层。
+            answer: With long night shifts and modest pay, she still doesn't regret taking the job in grassroots service.
+            hint: grassroots service
+      - key: regret-to-say
+        kind: chunk
+        type: chunk_substitution
+        title: 正式说遗憾地通知
+        chunk: regret to say that
+        chunkMeaning: 遗憾地说……
+        direction: zh_to_en
+        items:
+          - zh: 很遗憾地通知你，申请未通过。
+            answer: We regret to say that your application was not approved.
+            hint: was not approved
+          - zh: 主办方邮件开头写遗憾宣布演出取消。
+            answer: The organizer's email began, 'We regret to say that the concert is canceled.'
+            hint: the concert is canceled
+          - zh: 人事打电话遗憾告知名额已满。
+            answer: HR called and said they regret to say that all seats are filled.
+            hint: all seats are filled
+      - key: regret-things-ended
+        kind: chunk
+        type: chunk_substitution
+        title: 说遗憾事情这样收场
+        chunk: regret that things ended this way
+        chunkMeaning: 遗憾事情这样结束
+        direction: zh_to_en
+        items:
+          - zh: 我遗憾事情就这样收场了。
+            answer: I regret that things ended this way.
+            hint: I regret that things ended this way
+          - zh: 合伙人散伙声明里写彼此都遗憾闹僵。
+            answer: In the split announcement, both partners regretted that things ended this way.
+            hint: In the split announcement
+          - zh: 赛季末采访，老将哽咽说遗憾以失利收官。
+            answer: In the end-of-season interview, the veteran regretted that things ended this way.
+            hint: end-of-season interview
+      - key: live-to-regret
+        kind: chunk
+        type: chunk_substitution
+        title: 说将来可能会后悔
+        chunk: may live to regret that decision
+        chunkMeaning: 日后也许会后悔那决定
+        direction: zh_to_en
+        items:
+          - zh: 你现在省那点维护费，将来可能会后悔。
+            answer: You may live to regret that decision to cut maintenance spending.
+            hint: cut maintenance spending
+          - zh: 导师警告盲目退学的人日后多半后悔。
+            answer: The mentor warned that dropouts may live to regret that decision.
+            hint: dropouts
+          - zh: 城市卖光老厂房，市民担心下一代会后悔。
+            answer: Citizens fear the city may live to regret that decision to sell the old plants.
+            hint: sell the old plants
+      - key: regret-not-starting
+        kind: chunk
+        type: chunk_substitution
+        title: 说后悔没早点开始
+        chunk: regret not starting earlier
+        chunkMeaning: 后悔没有更早开始
+        direction: zh_to_en
+        items:
+          - zh: 我后悔没早点开始练口语。
+            answer: I regret not starting earlier with spoken practice.
+            hint: spoken practice
+          - zh: 四十岁开始存钱，他常感叹早该理财。
+            answer: Starting to save at forty, he regrets not starting earlier.
+            hint: Starting to save at forty
+          - zh: 术后复健拖太久，患者懊悔没早做康复。
+            answer: After delaying rehab, the patient regrets not starting earlier.
+            hint: delaying rehab
+      - key: regret-turning-down
+        kind: chunk
+        type: chunk_substitution
+        title: 说后悔拒绝机会
+        chunk: regretted turning down the opportunity
+        chunkMeaning: 后悔拒绝了那个机会
+        direction: zh_to_en
+        items:
+          - zh: 他后来后悔拒绝了那份驻外机会。
+            answer: He later regretted turning down the opportunity abroad.
+            hint: the opportunity abroad
+          - zh: 项目成功后，最初犹豫的人都后悔没上车。
+            answer: Once the project succeeded, those who hesitated regretted turning down the opportunity.
+            hint: Once the project succeeded
+          - zh: 奖学金违者后悔当初拒了交换生名额。
+            answer: Years later, she regretted turning down the exchange opportunity.
+            hint: exchange opportunity
+      - key: regret-listen
+        kind: chunk
+        type: chunk_substitution
+        title: 听懂后悔与遗憾地说
+        chunk: regret
+        chunkMeaning: 后悔；遗憾
+        direction: en_to_zh
+        items:
+          - en: I immediately regretted saying it once I saw her face.
+            answer: 一看到她的表情，我就后悔说了那句话。
+            hint: once I saw her face
+          - en: We regret to say that the shipment will be delayed again.
+            answer: 我们遗憾地通知，货物将再次延迟。
+            hint: will be delayed again
+          - en: I don't regret taking the job, even when overtime stacks up.
+            answer: 就算加班成堆，我也不后悔接了这份工作。
+            hint: overtime stacks up
+      - key: regret-state
+        type: vocab_sentence_building
+        title: 说后悔做过、没做与正式遗憾
+        vocabWord: regret
+        vocabMeaning: 后悔；遗憾
+        direction: zh_to_en
+        patterns:
+          - chunk: regret doing
+            items:
+              - zh: 他后悔当众质疑领导的判断。
+                answer: He regrets questioning the manager's judgment in public.
+                hint: in public
+              - zh: 我后悔太晚才道歉。
+                answer: I regret apologizing so late.
+                hint: apologizing so late
+          - chunk: regret not doing
+            items:
+              - zh: 她后悔没记下那位导游的联系方式。
+                answer: She regrets not writing down the tour guide's number.
+                hint: the tour guide's number
+              - zh: 我们后悔没给意见稿多留一天。
+                answer: We regret not leaving the draft one more day for comments.
+                hint: one more day for comments
+          - chunk: regret to say
+            items:
+              - zh: 很遗憾地说，名额已满无法再追加。
+                answer: We regret to say that seats are full and cannot be added.
+                hint: cannot be added
+              - zh: 委员会遗憾宣布原定论坛延期。
+                answer: The committee regrets to say that the forum is postponed.
+                hint: the forum is postponed
+      - key: regret-doing-other
+        type: pattern_drill
+        title: 说后悔做过别的事
+        pattern: I regret [doing].
+        patternMeaning: 我后悔做过……
+        direction: zh_to_en
+        items:
+          - zh: 我后悔在群里转发那条未经核实的消息。
+            answer: I regret sharing that unverified post in the group chat.
+            hint: unverified post
+          - zh: 他后悔那晚没打电话道晚安。
+            answer: He regrets not calling to say good night that evening.
+            hint: say good night
+          - zh: 她后悔答应替同事背锅。
+            answer: She regrets agreeing to take the blame for her coworker.
+            hint: take the blame
+      - key: regret-not-other
+        type: pattern_drill
+        title: 说后悔没做别的事
+        pattern: I regret not [doing].
+        patternMeaning: 我后悔没有……
+        direction: zh_to_en
+        items:
+          - zh: 我后悔没备份那张唯一的工作照。
+            answer: I regret not backing up that only working photo.
+            hint: backing up
+          - zh: 他后悔没来参加爷爷八十大寿。
+            answer: He regrets not coming to Grandpa's eightieth birthday.
+            hint: eightieth birthday
+          - zh: 我们后悔没在第一版就加无障碍入口。
+            answer: We regret not adding an accessible entrance in the first release.
+            hint: accessible entrance
+      - key: regret-that-other
+        type: pattern_drill
+        title: 说遗憾别的情况
+        pattern: I regret that [clause].
+        patternMeaning: 我遗憾……
+        direction: zh_to_en
+        items:
+          - zh: 我遗憾我们无法当面签下合同。
+            answer: I regret that we couldn't sign the contract in person.
+            hint: sign the contract in person
+          - zh: 她遗憾婚礼因疫情缩成家宴。
+            answer: She regrets that the wedding shrank to a family dinner because of the pandemic.
+            hint: shrank to a family dinner
+          - zh: 董事会遗憾季度目标又未达成。
+            answer: The board regrets that quarterly targets were missed again.
+            hint: were missed again
+      - key: regret-to-other
+        type: pattern_drill
+        title: 正式遗憾地说别的事
+        pattern: regret to [verb]
+        patternMeaning: 遗憾地……
+        direction: zh_to_en
+        items:
+          - zh: 我们遗憾通知面试改期至下周四。
+            answer: We regret to inform you that the interview moves to next Thursday.
+            hint: moves to next Thursday
+          - zh: 酒店遗憾告知泳池维修关闭。
+            answer: The hotel regrets to announce that the pool is closed for repairs.
+            hint: closed for repairs
+          - zh: 组委会遗憾通报冠军因伤退赛。
+            answer: The committee regrets to report that the champion withdrew due to injury.
+            hint: withdrew due to injury
+      - key: deeply-regret-other
+        type: pattern_drill
+        title: 在别的事上深感后悔
+        pattern: deeply regret
+        patternMeaning: 深感后悔
+        direction: zh_to_en
+        items:
+          - zh: 厂方对化学品泄漏深感后悔并停工自查。
+            answer: The plant deeply regrets the chemical leak and halted production for inspection.
+            hint: halted production
+          - zh: 她对自己缺席母亲手术当天深感后悔。
+            answer: She deeply regrets missing the day of her mother's operation.
+            hint: missing the day
+          - zh: 政府对迟缓救灾决策公开表示深感后悔。
+            answer: The government deeply regrets the slow disaster-response decisions.
+            hint: disaster-response decisions
+      - key: live-regret-other
+        type: pattern_drill
+        title: 说别的事日后会后悔
+        pattern: may live to regret
+        patternMeaning: 日后或许会后悔
+        direction: zh_to_en
+        items:
+          - zh: 砍掉语言课，学校也许日后会后悔。
+            answer: The school may live to regret cutting language programs.
+            hint: cutting language programs
+          - zh: 现在为赶工跳过安全培训，团队恐后悔。
+            answer: The team may live to regret skipping safety training to meet the rush.
+            hint: skipping safety training
+          - zh: 他为省税早卖股份，恐怕将来后悔。
+            answer: He may live to regret selling shares early just to save tax.
+            hint: selling shares early
+      - key: regret-saying-build
+        type: sentence_decomposition
+        title: 把后悔说那句话说完整
+        sourceKind: chunk
+        sourceText: regret saying that
+        fullSentence: The room went quiet, and I instantly regretted saying that about her promotion.
+        fullSentenceZh: 屋里一下子安静了，我立刻后悔说了有关她晋升的那句话。
+        levels:
+          - level: 1
+            label: 核心句
+            en: I regretted saying that.
+            zh: 我后悔说了那句。
+            highlight: ''
+            hint: 先说后悔说了那句
+          - level: 2
+            label: 加反应
+            en: The room went quiet, and I regretted saying that.
+            zh: 屋里安静了，我后悔说了那句。
+            highlight: The room went quiet
+            hint: 加上屋里安静
+          - level: 3
+            label: 完整句
+            en: The room went quiet, and I instantly regretted saying that about her promotion.
+            zh: 屋里一下子安静了，我立刻后悔说了有关她晋升的那句话。
+            highlight: about her promotion
+            hint: 补上关于她晋升
+      - key: regret-not-ask-build
+        type: sentence_decomposition
+        title: 把后悔没早点问说完整
+        sourceKind: chunk
+        sourceText: regret not asking sooner
+        fullSentence: After the lease ended, I regretted not asking sooner whether pets were allowed in the building.
+        fullSentenceZh: 租约到期后，我后悔没早点问楼里能不能养宠物。
+        levels:
+          - level: 1
+            label: 核心句
+            en: I regret not asking sooner.
+            zh: 我后悔没早点问。
+            highlight: ''
+            hint: 先说后悔没早问
+          - level: 2
+            label: 加时间点
+            en: After the lease ended, I regretted not asking sooner.
+            zh: 租约到期后，我后悔没早点问。
+            highlight: After the lease ended
+            hint: 加上租约到期后
+          - level: 3
+            label: 完整句
+            en: After the lease ended, I regretted not asking sooner whether pets were allowed in the building.
+            zh: 租约到期后，我后悔没早点问楼里能不能养宠物。
+            highlight: whether pets were allowed
+            hint: 补上能不能养宠物

@@ -1,0 +1,43 @@
+learning:
+  exercises:
+    pipeline:
+      - key: receipt
+        kind: chunk
+        type: chunk_substitution
+        title: 收据：麻烦给我、她、不要袋子
+        chunk: Can I get a receipt?
+        chunkMeaning: 可以给我一张收据吗？
+        direction: zh_to_en
+        items:
+          - zh: 可以给我一张收据吗？
+            answer: Can I get a receipt?
+            hint: receipt 是收据
+          - zh: 麻烦给我收据。
+            answer: Could I have the receipt, please?
+            hint: Could I have 更客气一点
+          - zh: 她可以要一张收据吗？
+            answer: Can she get a receipt?
+            hint: 换成 she
+          - zh: 我不要袋子。可以给我收据吗？
+            answer: I don't need a bag. Can I get a receipt?
+            hint: bag 是袋子
+          - zh: 需要收据吗？要的，谢谢。
+            answer: 'A: Do you need a receipt? B: Yes, please.'
+            hint: Yes, please 是要的
+      - key: receipt-listen
+        kind: chunk
+        type: chunk_substitution
+        title: 听懂收据
+        chunk: Can I get a receipt?
+        chunkMeaning: 可以给我一张收据吗？
+        direction: en_to_zh
+        items:
+          - en: Can I get a receipt too?
+            answer: 也可以给我一张收据吗？
+            hint: too 是也要
+          - en: Could I have a copy of the receipt?
+            answer: 可以再给我一张收据吗？
+            hint: a copy 是再来一份
+          - en: 'A: Do you need a receipt? B: Yes, please.'
+            answer: A：需要收据吗？B：要的，谢谢。
+            hint: 店员经常这样问

@@ -1,0 +1,41 @@
+learning:
+  exercises:
+    pipeline:
+      - key: would-you-like-to
+        type: pattern_drill
+        title: Would you like to：加入我们、改天午饭、聚会
+        pattern: Would you like to [verb phrase]?
+        patternMeaning: 你愿意……吗？
+        direction: zh_to_en
+        items:
+          - zh: 你愿意加入我们吗？
+            answer: Would you like to join us?
+            hint: Would you like to 更礼貌一点
+          - zh: 改天要不要一起吃午饭？
+            answer: Would you like to have lunch sometime?
+            hint: sometime 是改天找个时间
+          - zh: 她愿意一起去吗？
+            answer: Would she like to come with us?
+            hint: 换成 she
+          - zh: 今晚不想聚会。改天要不要一起吃午饭？
+            answer: I don't want to go to the party tonight. Would you like to have lunch sometime?
+            hint: go to the party 是去聚会
+          - zh: 你愿意来参加聚会吗？很愿意。
+            answer: 'A: Would you like to come to the party? B: I''d love to.'
+            hint: I'd love to 是很愿意
+      - key: would-you-like-to-listen
+        type: pattern_drill
+        title: 听懂 Would you like to
+        pattern: Would you like to [verb phrase]?
+        patternMeaning: 你愿意……吗？
+        direction: en_to_zh
+        items:
+          - en: Would you like to come with us?
+            answer: 你愿意和我们一起去吗？
+            hint: come with us 是一起去
+          - en: Would they like to join us for dinner?
+            answer: 他们愿意和我们一起吃晚饭吗？
+            hint: for dinner 是一起吃晚饭
+          - en: 'A: Would you like to come to the party? B: I''d love to.'
+            answer: A：你愿意来参加聚会吗？B：很愿意。
+            hint: come to the party 是来参加聚会

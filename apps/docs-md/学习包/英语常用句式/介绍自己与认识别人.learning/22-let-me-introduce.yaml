@@ -1,0 +1,41 @@
+learning:
+  exercises:
+    pipeline:
+      - key: introduce-you
+        type: pattern_drill
+        title: Let me introduce you to：换人、还没认识、互相介绍
+        pattern: Let me introduce you to [someone].
+        patternMeaning: 让我把你介绍给某人。
+        direction: zh_to_en
+        items:
+          - zh: 我来给你介绍我的朋友 Lucy。
+            answer: Let me introduce you to my friend, Lucy.
+            hint: introduce you to 后面是被介绍的人
+          - zh: 我来把你介绍给我们的财务经理。
+            answer: Let me introduce you to our finance manager.
+            hint: 可以介绍职位，不一定有名字
+          - zh: 你还没见过她。我来介绍一下。
+            answer: You haven't met her. Let me introduce you.
+            hint: 已经知道还没见过，to 可以先不说
+          - zh: Emma，我来把你介绍给 Daniel。
+            answer: Emma, let me introduce you to Daniel.
+            hint: 先叫 Emma，再把她介绍给 Daniel
+          - zh: 如果你们还不认识，我来给你们互相介绍。
+            answer: If you haven't met, let me introduce you to each other.
+            hint: 互相介绍用 each other
+      - key: introduce-you-listen
+        type: pattern_drill
+        title: 听懂 Let me introduce you
+        pattern: Let me introduce you to [someone].
+        patternMeaning: 让我把你介绍给某人。
+        direction: en_to_zh
+        items:
+          - en: Let me introduce you to my coworker, Sarah.
+            answer: 我来把你介绍给我的同事 Sarah。
+            hint: to 后面是 Sarah
+          - en: Emma, let me introduce you to Ben.
+            answer: Emma，我来把你介绍给 Ben。
+            hint: Emma 是被叫到的人
+          - en: Can I introduce you to my friend, Jack?
+            answer: 我可以把你介绍给我的朋友 Jack 吗？
+            hint: Can I 比 Let me 更像在征求同意

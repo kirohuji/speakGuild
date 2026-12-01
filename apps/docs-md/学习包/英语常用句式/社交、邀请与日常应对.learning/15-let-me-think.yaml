@@ -1,0 +1,43 @@
+learning:
+  exercises:
+    pipeline:
+      - key: let-me-think
+        kind: chunk
+        type: chunk_substitution
+        title: Let me think about it：之后回复、她想想、马上决定不了
+        chunk: Let me think about it.
+        chunkMeaning: 让我考虑一下。
+        direction: zh_to_en
+        items:
+          - zh: 让我考虑一下。
+            answer: Let me think about it.
+            hint: 现在还不能决定
+          - zh: 让我想一下，之后回复你。
+            answer: Let me think about it and get back to you.
+            hint: get back to you 是之后回复
+          - zh: 让她想想。
+            answer: Let her think about it.
+            hint: 换成 her
+          - zh: 我现在定不了。让我想一下。
+            answer: I can't decide right now. Let me think about it.
+            hint: can't decide 是定不了
+          - zh: 你这个周末想来吗？可能吧，让我想一下。
+            answer: 'A: Do you want to come this weekend? B: Maybe. Let me think about it.'
+            hint: Maybe 是可能吧
+      - key: let-me-think-listen
+        kind: chunk
+        type: chunk_substitution
+        title: 听懂让我想一下
+        chunk: Let me think about it.
+        chunkMeaning: 让我考虑一下。
+        direction: en_to_zh
+        items:
+          - en: Let me think about it.
+            answer: 让我考虑一下。
+            hint: think about it 是考虑
+          - en: Sunday might work. Let me think about it.
+            answer: 周日可能可以，让我想一下。
+            hint: might work 是可能可以
+          - en: 'A: Do you want to come this weekend? B: Maybe. Let me think about it.'
+            answer: A：你这个周末想来吗？B：可能吧，让我想一下。
+            hint: come this weekend 是这个周末来

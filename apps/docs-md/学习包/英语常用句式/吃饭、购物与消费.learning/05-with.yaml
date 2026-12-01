@@ -1,0 +1,41 @@
+learning:
+  exercises:
+    pipeline:
+      - key: with
+        type: pattern_drill
+        title: with：牛奶、燕麦奶、酱另外放
+        pattern: Can I get [something] with [something]?
+        patternMeaning: 我可以要……加……吗？
+        direction: zh_to_en
+        items:
+          - zh: 我可以要一杯加奶的咖啡吗？
+            answer: Can I get a coffee with milk?
+            hint: with milk 是加奶
+          - zh: 他可以要一杯加燕麦奶的拿铁吗？
+            answer: Can he get a latte with oat milk?
+            hint: oat milk 是燕麦奶
+          - zh: 我不要黑咖啡。可以加奶吗？
+            answer: I don't want it black. Can I get it with milk?
+            hint: black 是不加奶
+          - zh: 沙拉的酱可以另外放吗？
+            answer: Can I get the salad with the dressing on the side?
+            hint: on the side 是另外放
+          - zh: 酱汁可以另外放吗？
+            answer: Could I have the sauce on the side?
+            hint: Could I have 也是在提要求
+      - key: with-listen
+        type: pattern_drill
+        title: 听懂 with 和另外放
+        pattern: Can I get [something] with [something]?
+        patternMeaning: 我可以要……加……吗？
+        direction: en_to_zh
+        items:
+          - en: Can I get a coffee with oat milk?
+            answer: 我可以要一杯加燕麦奶的咖啡吗？
+            hint: oat milk 是燕麦奶
+          - en: Could I have the sauce on the side?
+            answer: 酱汁可以另外放吗？
+            hint: on the side 不是拌进去
+          - en: 'A: Anything else? B: Can I get it with cheese?'
+            answer: A：还需要别的吗？B：可以加芝士吗？
+            hint: with cheese 是加芝士

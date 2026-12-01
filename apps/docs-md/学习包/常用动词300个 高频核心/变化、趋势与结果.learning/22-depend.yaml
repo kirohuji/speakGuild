@@ -1,0 +1,386 @@
+learning:
+  exercises:
+    pipeline:
+      - key: depend-on-data
+        kind: chunk
+        type: chunk_substitution
+        title: 说结果看数据
+        chunk: result depends on the data
+        chunkMeaning: 结果取决于数据
+        direction: zh_to_en
+        items:
+          - zh: 结论好不好，得看原始数据干不干净。
+            answer: The result depends on the data.
+            hint: The result depends on
+          - zh: 没校准样本，指标会误导人。
+            answer: Without clean samples, the result depends on the data more than the model.
+            hint: more than the model
+          - zh: 评审强调：模型再漂亮也离不开底层数。
+            answer: Reviewers stressed that the result depends on the data.
+            hint: Reviewers stressed
+      - key: depend-on-whether
+        kind: chunk
+        type: chunk_substitution
+        title: 说要看有没有时间
+        chunk: depends on whether we have enough time
+        chunkMeaning: 取决于时间是否够用
+        direction: zh_to_en
+        items:
+          - zh: 能不能做完，就看时间够不够。
+            answer: It depends on whether we have enough time.
+            hint: It depends on whether
+          - zh: 老板问：二期功能下周能测吗？—得看工期。
+            answer: Whether phase two can ship next week depends on whether we have enough time.
+            hint: phase two can ship
+          - zh: 巡游展能不能多停一站，卡在小分队档期。
+            answer: The tour stop depends on whether we have enough time between gigs.
+            hint: between gigs
+      - key: depend-on-how
+        kind: chunk
+        type: chunk_substitution
+        title: 说成败看怎么用
+        chunk: success depends on how you use the tool
+        chunkMeaning: 成功与否取决于如何使用工具
+        direction: zh_to_en
+        items:
+          - zh: 疗效不只靠药，还看你怎么遵医嘱。
+            answer: Success depends on how you use the tool.
+            hint: how you use the tool
+          - zh: 教练说：平台再强，也得会搭练习节奏。
+            answer: The coach said success depends on how you use the tool every week.
+            hint: every week
+          - zh: 数据产品靠人问对问题才行。
+            answer: With this product, success depends on how you use the tool to frame questions.
+            hint: to frame questions
+      - key: it-depends
+        kind: chunk
+        type: chunk_substitution
+        title: 说要看情况
+        chunk: It depends.
+        chunkMeaning: 看情况再说
+        direction: zh_to_en
+        items:
+          - zh: 难不难？—得看情况。
+            answer: '"Is it hard?"—"It depends."'
+            hint: Is it hard
+          - zh: 客户追问能否当天发版，我们只能先含糊答一句。
+            answer: When the client asked for same-day launch, we could only say, "It depends."
+            hint: same-day launch
+          - zh: 能不能远程办公没有一刀切答案。
+            answer: There is no one-size-fits-all answer—it depends.
+            hint: one-size-fits-all
+      - key: depend-heavily-network
+        kind: chunk
+        type: chunk_substitution
+        title: 说高度依赖网络
+        chunk: system depends heavily on network access
+        chunkMeaning: 系统重度依赖网络
+        direction: zh_to_en
+        items:
+          - zh: 这套架构离了公网几乎转不动。
+            answer: The system depends heavily on network access.
+            hint: depends heavily on network access
+          - zh: 断网演练证明：核心流程都挂在链路上。
+            answer: The drill showed the system depends heavily on network access to stay online.
+            hint: to stay online
+          - zh: 城域光纤一抖，全家桶 SaaS 全发黄。
+            answer: When metro fiber flickered, every SaaS layer that depends heavily on network access slowed down.
+            hint: slowed down
+      - key: largely-depend-timing
+        kind: chunk
+        type: chunk_substitution
+        title: 说多半看时机
+        chunk: result largely depends on timing
+        chunkMeaning: 结果很大程度看节奏
+        direction: zh_to_en
+        items:
+          - zh: 融资窗口错位，估值会大打折扣。
+            answer: The result largely depends on timing.
+            hint: largely depends on timing
+          - zh: 营销同事提醒：发售日比创意更决定声量。
+            answer: Colleagues warned that the result largely depends on timing of the launch.
+            hint: timing of the launch
+          - zh: 庄稼收成不只靠降雨，还看播种早晚。
+            answer: For the harvest, the result largely depends on timing as much as rainfall.
+            hint: as much as rainfall
+      - key: entirely-depend-you
+        kind: chunk
+        type: chunk_substitution
+        title: 说不全由你决定
+        chunk: doesn't entirely depend on you
+        chunkMeaning: 并非全看你一人
+        direction: zh_to_en
+        items:
+          - zh: 成败不全是你背锅，还有合规在审。
+            answer: The outcome doesn't entirely depend on you.
+            hint: doesn't entirely depend on you
+          - zh: 导师安慰：录取结果还看委员会投票。
+            answer: Your advisor said admission doesn't entirely depend on you.
+            hint: admission
+          - zh: 项目能过终审，还得看董事会批复。
+            answer: Final approval doesn't entirely depend on you—the board still votes.
+            hint: the board still votes
+      - key: depend-on-context
+        kind: chunk
+        type: chunk_substitution
+        title: 说词义看语境
+        chunk: meaning depends on context
+        chunkMeaning: 含义随语境而变
+        direction: zh_to_en
+        items:
+          - zh: 同一个词，商务信和聊天里意思可不同。
+            answer: Meaning depends on context.
+            hint: Meaning depends on context
+          - zh: 直译笑话往往踩中文化语境雷。
+            answer: In jokes, meaning depends on context more than literal wording.
+            hint: more than literal wording
+          - zh: 教材提醒：读语块要看前后相邻句。
+            answer: The textbook notes that meaning depends on context in every unit.
+            hint: in every unit
+      - key: depend-on-circumstances
+        kind: chunk
+        type: chunk_substitution
+        title: 说取舍看具体局面
+        chunk: best choice depends on the circumstances
+        chunkMeaning: 最佳选择因势而定
+        direction: zh_to_en
+        items:
+          - zh: 没有永远最优，只有适合眼前局。
+            answer: The best choice depends on the circumstances.
+            hint: The best choice depends on
+          - zh: 法务说：和解还是诉讼要看证据强弱和舆情。
+            answer: Counsel said the best choice depends on the circumstances of each case.
+            hint: of each case
+          - zh: 投资经理：周期向上就别和防守策略死磕。
+            answer: The PM added that the best choice depends on the circumstances in the cycle.
+            hint: in the cycle
+      - key: depend-on-her-finish
+        kind: chunk
+        type: chunk_substitution
+        title: 说指望她收尾
+        chunk: can depend on her to finish the job
+        chunkMeaning: 可以指望她完工
+        direction: zh_to_en
+        items:
+          - zh: 收尾阶段可以押宝在她身上。
+            answer: You can depend on her to finish the job.
+            hint: You can depend on her to finish
+          - zh: 同事都说：遇上线卡点找她最稳。
+            answer: Teammates say you can depend on her to finish the job on launch night.
+            hint: on launch night
+          - zh: 虽然爱拖延，但这次她发誓一定交稿。
+            answer: Even if she procrastinates, we can depend on her to finish the job this time.
+            hint: this time
+      - key: best-solution-depends-goal
+        kind: chunk
+        type: chunk_substitution
+        title: 说方案看目标
+        chunk: best solution depends on what you're trying to achieve
+        chunkMeaning: 最佳解法取决你要达成什么
+        direction: zh_to_en
+        items:
+          - zh: 该买 SaaS 还是自建，先问清商业目标。
+            answer: The best solution depends on what you're trying to achieve.
+            hint: what you're trying to achieve
+          - zh: 架构评审结论：速度重要就换缓存，成本重要就削峰值。
+            answer: The review said the best solution depends on what you're trying to achieve this quarter.
+            hint: this quarter
+          - zh: 治疗师强调：康复路径各有各长，关键看你想回到哪种生活。
+            answer: The therapist said the best solution depends on what you're trying to achieve in daily life.
+            hint: in daily life
+      - key: depend-listen
+        kind: chunk
+        type: chunk_substitution
+        title: 听懂依赖与取决
+        chunk: depend on
+        chunkMeaning: 取决于；依赖
+        direction: en_to_zh
+        items:
+          - en: The best solution depends on what you're trying to achieve.
+            answer: 最佳方案取决于你想达成什么。
+            hint: what you're trying to achieve
+          - en: '"Can we ship Friday?"—"It depends."'
+            answer: 「周五能发吗？」—「要看情况。」
+            hint: ship Friday
+          - en: Our rollout doesn't entirely depend on you; legal still has to sign off.
+            answer: 上线不全由你一个人定，法务还得签字。
+            hint: legal still has to sign off
+      - key: depend-state
+        type: vocab_sentence_building
+        title: 说 depend on 常见骨架
+        vocabWord: depend
+        vocabMeaning: 取决于；依赖
+        direction: zh_to_en
+        patterns:
+          - chunk: depend on
+            items:
+              - zh: 命中率要看采样窗口。
+                answer: Hit rate depends on the sampling window.
+                hint: the sampling window
+              - zh: 孩子安全感离不开稳定陪伴。
+                answer: A child's sense of safety depends on steady company.
+                hint: steady company
+          - chunk: largely depend on
+            items:
+              - zh: 利润多半看原料指数。
+                answer: Margins largely depend on commodity prices.
+                hint: commodity prices
+              - zh: 口碑很差程度上靠首轮客服响应。
+                answer: Reputation largely depends on the first response from support.
+                hint: the first response
+          - chunk: entirely depend on
+            items:
+              - zh: 签证并不全看你的存款。
+                answer: The visa doesn't entirely depend on your savings.
+                hint: your savings
+              - zh: 团队士气并不完全系于领导一人。
+                answer: Morale doesn't entirely depend on one manager.
+                hint: one manager
+      - key: depend-on-other
+        type: pattern_drill
+        title: 说别的要素在左右结果
+        pattern: depend on [something]
+        patternMeaning: 取决于……
+        direction: zh_to_en
+        items:
+          - zh: 药效因人而异。
+            answer: Effects depend on body chemistry.
+            hint: body chemistry
+          - zh: 用户体验少不了设备性能。
+            answer: UX depends on device performance.
+            hint: device performance
+          - zh: 年终奖金跟公司利润走。
+            answer: Bonuses depend on company profits.
+            hint: company profits
+      - key: depend-on-whether-other
+        type: pattern_drill
+        title: 在别的事上说要不要
+        pattern: depend on whether [clause]
+        patternMeaning: 看是否……
+        direction: zh_to_en
+        items:
+          - zh: 露营去不去，得看周末下不下雨。
+            answer: The camping trip depends on whether it rains this weekend.
+            hint: rains this weekend
+          - zh: 续租与否等房东答复。
+            answer: Staying depends on whether the landlord renews.
+            hint: the landlord renews
+          - zh: 直播带货成不成，看库存能不能锁单。
+            answer: The live sale depends on whether we can lock inventory.
+            hint: lock inventory
+      - key: depend-on-how-other
+        type: pattern_drill
+        title: 在别的事上说怎么做
+        pattern: depend on how [clause]
+        patternMeaning: 取决于怎么做
+        direction: zh_to_en
+        items:
+          - zh: 团队氛围常取决于大家怎么吵架。
+            answer: Team vibe depends on how people argue.
+            hint: how people argue
+          - zh: 学语言的效果离不开你怎么复盘。
+            answer: Language gains depend on how you review mistakes.
+            hint: review mistakes
+          - zh: 并购整合顺不顺，看文化怎么嫁接。
+            answer: Integration depends on how cultures merge.
+            hint: cultures merge
+      - key: largely-depend-other
+        type: pattern_drill
+        title: 说别的因素占大头
+        pattern: largely depend on [something]
+        patternMeaning: 很大程度取决于
+        direction: zh_to_en
+        items:
+          - zh: 转化率多半看落地页能不能秒开。
+            answer: Conversion largely depends on page load speed.
+            hint: page load speed
+          - zh: 案件走向大都由证据链完整性定调。
+            answer: Case outcomes largely depend on how complete the evidence chain is.
+            hint: evidence chain
+          - zh: 稻产量八成由水源调度左右。
+            answer: Rice yield largely depends on how water is scheduled.
+            hint: water is scheduled
+      - key: depend-heavily-other
+        type: pattern_drill
+        title: 说别的重度依赖
+        pattern: depend heavily on [something]
+        patternMeaning: 严重依赖
+        direction: zh_to_en
+        items:
+          - zh: 小城财政极度靠土地款。
+            answer: The town budget depends heavily on land sales.
+            hint: land sales
+          - zh: 播客节目离不开剪辑志愿者。
+            answer: The podcast depends heavily on volunteer editors.
+            hint: volunteer editors
+          - zh: 推理服务吃 GPU 配额。
+            answer: Inference depends heavily on GPU quotas.
+            hint: GPU quotas
+      - key: it-depends-other
+        type: pattern_drill
+        title: 用 It depends 回别的问题
+        pattern: It depends.
+        patternMeaning: 看情况
+        direction: zh_to_en
+        items:
+          - zh: 包月划算吗？—看用量。
+            answer: '"Is the monthly plan worth it?"—"It depends."'
+            hint: monthly plan
+          - zh: 练口语要不要找外教？—我说先看你怕不怕开口。
+            answer: When asked about tutors, I said, "It depends."
+            hint: about tutors
+          - zh: 合并部门能不能提速？—没统一 KPI 前，只能含糊答。
+            answer: On merging teams, leadership answered, "It depends."
+            hint: merging teams
+      - key: depend-context-build
+        type: sentence_decomposition
+        title: 把看语境说完整
+        sourceKind: chunk
+        sourceText: depends on context
+        fullSentence: In translation, a polite phrase can sound rude if meaning depends on context the target reader does not share.
+        fullSentenceZh: 翻译里，礼貌用语也可能显得冒犯——若含义取决于目标读者不共享的语境。
+        levels:
+          - level: 1
+            label: 核心句
+            en: Meaning depends on context.
+            zh: 含义取决于语境。
+            highlight: ''
+            hint: 先说含义看语境
+          - level: 2
+            label: 加场景
+            en: In translation, meaning depends on context.
+            zh: 翻译里，含义要看语境。
+            highlight: In translation
+            hint: 补上在翻译里
+          - level: 3
+            label: 完整句
+            en: In translation, a polite phrase can sound rude if meaning depends on context the target reader does not share.
+            zh: 翻译里，礼貌用语也可能冒犯读者——若含义取决于他们不共享的语境。
+            highlight: the target reader does not share
+            hint: 补上读者不共享的语境
+      - key: depend-data-build
+        type: sentence_decomposition
+        title: 把看数据说完整
+        sourceKind: chunk
+        sourceText: result depends on the data
+        fullSentence: Before we publish the forecast, remember the result depends on the data we cleaned last night.
+        fullSentenceZh: 发布预测前记住：结果取决于我们昨晚清洗过的那份数据。
+        levels:
+          - level: 1
+            label: 核心句
+            en: The result depends on the data.
+            zh: 结果取决于数据。
+            highlight: ''
+            hint: 先说结果看数据
+          - level: 2
+            label: 加提醒
+            en: Remember, the result depends on the data.
+            zh: 记住，结果取决于数据。
+            highlight: Remember
+            hint: 加上记住
+          - level: 3
+            label: 完整句
+            en: Before we publish the forecast, remember the result depends on the data we cleaned last night.
+            zh: 发布预测前记住：结果取决于我们昨晚清洗过的数据。
+            highlight: we cleaned last night
+            hint: 补上昨晚清洗过的

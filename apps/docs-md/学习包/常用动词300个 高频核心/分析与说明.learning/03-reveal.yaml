@@ -1,0 +1,369 @@
+learning:
+  exercises:
+    pipeline:
+      - key: report-revealed-problems
+        kind: chunk
+        type: chunk_substitution
+        title: 说报告揭示问题
+        chunk: report revealed several problems
+        chunkMeaning: 报告揭示若干问题
+        direction: zh_to_en
+        items:
+          - zh: 报告揭示了几个问题。
+            answer: The report revealed several problems.
+            hint: The report revealed
+          - zh: 审计发现合规方面有多处漏洞。
+            answer: The audit revealed several problems in compliance.
+            hint: in compliance
+          - zh: 内部评估暴露出流程上的短板。
+            answer: The internal review revealed several problems in the workflow.
+            hint: in the workflow
+      - key: data-revealed-that
+        kind: chunk
+        type: chunk_substitution
+        title: 说数据揭示用户行为
+        chunk: data revealed that users behaved differently
+        chunkMeaning: 数据显示用户行为不同
+        direction: zh_to_en
+        items:
+          - zh: 数据显示用户行为有所不同。
+            answer: The data revealed that users behaved differently.
+            hint: The data revealed
+          - zh: 分析表明改版后点击路径变了。
+            answer: The analysis revealed that users behaved differently after the redesign.
+            hint: after the redesign
+          - zh: 埋点结果说明夜间活跃度上升。
+            answer: The tracking data revealed that users behaved differently at night.
+            hint: at night
+      - key: experiment-revealed-how
+        kind: chunk
+        type: chunk_substitution
+        title: 说实验揭示运作方式
+        chunk: experiment revealed how the process worked
+        chunkMeaning: 实验揭示了流程如何运作
+        direction: zh_to_en
+        items:
+          - zh: 实验揭示了流程如何运作。
+            answer: The experiment revealed how the process worked.
+            hint: The experiment revealed
+          - zh: 演示帮我们看清反应怎样进行。
+            answer: The demo revealed how the reaction worked step by step.
+            hint: step by step
+          - zh: 显微镜下终于看清细胞如何分裂。
+            answer: Under the microscope, we revealed how the cell division worked.
+            hint: the cell division
+      - key: pattern-revealed-by-analysis
+        kind: chunk
+        type: chunk_substitution
+        title: 说规律由分析揭示
+        chunk: pattern was revealed by further analysis
+        chunkMeaning: 进一步分析揭示了规律
+        direction: zh_to_en
+        items:
+          - zh: 进一步分析揭示了这一规律。
+            answer: The pattern was revealed by further analysis.
+            hint: was revealed by further analysis
+          - zh: 深入挖掘才发现季节性波动。
+            answer: The seasonal swing was revealed by further analysis.
+            hint: The seasonal swing
+          - zh: 二次建模让隐藏相关性浮出水面。
+            answer: A hidden correlation was revealed by further analysis.
+            hint: A hidden correlation
+      - key: comparison-revealed-difference
+        kind: chunk
+        type: chunk_substitution
+        title: 说对比揭示重大差异
+        chunk: comparison revealed a major difference
+        chunkMeaning: 对比揭示重大差异
+        direction: zh_to_en
+        items:
+          - zh: 对比揭示了重大差异。
+            answer: The comparison revealed a major difference.
+            hint: The comparison revealed
+          - zh: 并排看图才发现构图差距悬殊。
+            answer: Side-by-side viewing revealed a major difference in composition.
+            hint: in composition
+          - zh: 两种写法一对比，语气反差立现。
+            answer: Putting the two drafts together revealed a major difference in tone.
+            hint: in tone
+      - key: logs-clearly-revealed-source
+        kind: chunk
+        type: chunk_substitution
+        title: 说日志清楚揭示错误源
+        chunk: logs clearly revealed the source of the error
+        chunkMeaning: 日志清楚显示错误来源
+        direction: zh_to_en
+        items:
+          - zh: 日志清楚显示了错误来源。
+            answer: The logs clearly revealed the source of the error.
+            hint: The logs clearly revealed
+          - zh: 追踪记录一目了然地指向配置失误。
+            answer: The trace clearly revealed the source of the misconfiguration.
+            hint: misconfiguration
+          - zh: 服务器记录确凿指向坏掉的缓存层。
+            answer: Server logs clearly revealed the source of the failure in the cache layer.
+            hint: in the cache layer
+      - key: data-revealed-unexpected-pattern
+        kind: chunk
+        type: chunk_substitution
+        title: 说数据揭示意外规律
+        chunk: data revealed an unexpected pattern
+        chunkMeaning: 数据揭示意外模式
+        direction: zh_to_en
+        items:
+          - zh: 数据揭示了一个意外的模式。
+            answer: The data revealed an unexpected pattern.
+            hint: The data revealed
+          - zh: 销售曲线出现未曾料到的双峰。
+            answer: The sales curve revealed an unexpected pattern last quarter.
+            hint: last quarter
+          - zh: 调查显示退订集中在试用第三天。
+            answer: The survey revealed an unexpected pattern in cancellations on day three.
+            hint: on day three
+      - key: investigation-revealed-truth
+        kind: chunk
+        type: chunk_substitution
+        title: 说调查最终揭示真相
+        chunk: investigation eventually revealed the truth
+        chunkMeaning: 调查最终揭开真相
+        direction: zh_to_en
+        items:
+          - zh: 调查最终揭示了真相。
+            answer: The investigation eventually revealed the truth.
+            hint: The investigation eventually
+          - zh: 多年之后档案才还原史实。
+            answer: Years later, the archives eventually revealed the truth.
+            hint: the archives
+          - zh: 独立委员会历时半年查清内情。
+            answer: After six months, the independent panel eventually revealed the truth.
+            hint: the independent panel
+      - key: refused-reveal-details
+        kind: chunk
+        type: chunk_substitution
+        title: 说拒绝透露细节
+        chunk: refused to reveal any details
+        chunkMeaning: 拒绝透露任何细节
+        direction: zh_to_en
+        items:
+          - zh: 他拒绝透露任何细节。
+            answer: He refused to reveal any details.
+            hint: He refused to reveal
+          - zh: 发言人不愿公开谈判条款。
+            answer: The spokesperson refused to reveal any details of the talks.
+            hint: of the talks
+          - zh: 公司对外三缄其口，不披露金额。
+            answer: The company refused to reveal any details about the funding amount.
+            hint: about the funding amount
+      - key: refused-reveal-secret
+        kind: chunk
+        type: chunk_substitution
+        title: 说守口如瓶
+        chunk: refused to reveal the secret
+        chunkMeaning: 不肯泄露秘密
+        direction: zh_to_en
+        items:
+          - zh: 她拒绝泄露那个秘密。
+            answer: She refused to reveal the secret.
+            hint: She refused to reveal
+          - zh: 老员工守口如瓶，配方至今未公开。
+            answer: The veteran employee refused to reveal the secret recipe.
+            hint: the secret recipe
+          - zh: 证人当庭拒绝说出接头暗号。
+            answer: The witness refused to reveal the secret code in court.
+            hint: in court
+      - key: reveal-listen
+        kind: chunk
+        type: chunk_substitution
+        title: 听懂揭示与透露
+        chunk: reveal
+        chunkMeaning: 揭示；透露
+        direction: en_to_zh
+        items:
+          - en: The interview revealed tension between the two teams.
+            answer: 采访揭示了两支队伍之间的紧张关系。
+            hint: tension between the two teams
+          - en: She refused to reveal who gave her the tip.
+            answer: 她拒绝透露是谁给她提供了线索。
+            hint: who gave her the tip
+          - en: Further testing may reveal flaws we missed.
+            answer: 进一步测试可能会暴露我们疏漏的缺陷。
+            hint: flaws we missed
+      - key: reveal-state
+        type: vocab_sentence_building
+        title: 说 reveal 与常见搭配
+        vocabWord: reveal
+        vocabMeaning: 揭示；透露
+        direction: zh_to_en
+        patterns:
+          - chunk: clearly reveal
+            items:
+              - zh: 对比清楚暴露出逻辑漏洞。
+                answer: The comparison clearly reveals a flaw in the logic.
+                hint: a flaw in the logic
+              - zh: 热力图清楚显示热点区域。
+                answer: The heat map clearly reveals the hotspots.
+                hint: the hotspots
+          - chunk: reveal a pattern
+            items:
+              - zh: 长期追踪帮我们看出复习节奏。
+                answer: Long-term tracking reveals a pattern in review habits.
+                hint: review habits
+              - zh: 错题本最终会暴露反复出现的薄弱点。
+                answer: The mistake log eventually reveals a pattern in weak areas.
+                hint: weak areas
+          - chunk: reveal information
+            items:
+              - zh: 泄漏文件披露了谈判底线。
+                answer: The leaked files reveal information about the bargaining lines.
+                hint: bargaining lines
+              - zh: 采访透露了下一版功能方向。
+                answer: The interview reveals information about the next release.
+                hint: the next release
+      - key: revealed-that-other
+        type: pattern_drill
+        title: 说别的内容揭示从句
+        pattern: "[Something] revealed that [clause]."
+        patternMeaning: ……揭示……
+        direction: zh_to_en
+        items:
+          - zh: 民意调查说明支持率在下滑。
+            answer: The poll revealed that support is slipping.
+            hint: support is slipping
+          - zh: 试飞数据表明机翼需要加固。
+            answer: The flight test revealed that the wing needs reinforcement.
+            hint: needs reinforcement
+          - zh: 复盘证明沟通滞后酿成延误。
+            answer: The retrospective revealed that slow communication caused the delay.
+            hint: caused the delay
+      - key: reveal-how-other
+        type: pattern_drill
+        title: 说揭示别的运作方式
+        pattern: reveal how [clause]
+        patternMeaning: 揭示如何……
+        direction: zh_to_en
+        items:
+          - zh: 纪录片展示古城如何供水。
+            answer: The documentary reveals how the ancient city supplied water.
+            hint: supplied water
+          - zh: 图解说明算法怎样排序。
+            answer: The diagram reveals how the algorithm sorts items.
+            hint: sorts items
+          - zh: 新论文阐释微生物如何共生。
+            answer: The paper reveals how the microbes coexist.
+            hint: coexist
+      - key: reveal-pattern-other
+        type: pattern_drill
+        title: 说发现别的规律
+        pattern: reveal a pattern
+        patternMeaning: 揭示规律
+        direction: zh_to_en
+        items:
+          - zh: 学期成绩暴露出薄弱章节。
+            answer: Term grades reveal a pattern in weak chapters.
+            hint: weak chapters
+          - zh: 通勤数据说明周一早高峰更长。
+            answer: Commute data reveal a pattern of longer peaks on Monday mornings.
+            hint: Monday mornings
+          - zh: 访谈归纳出用户决策路径。
+            answer: The interviews reveal a pattern in how users decide.
+            hint: how users decide
+      - key: reveal-truth-other
+        type: pattern_drill
+        title: 说揭开别的事实
+        pattern: reveal the truth
+        patternMeaning: 揭示真相
+        direction: zh_to_en
+        items:
+          - zh: DNA 检测终于还原身世之谜。
+            answer: DNA testing eventually revealed the truth about his origins.
+            hint: about his origins
+          - zh: 日记公开后谎言不攻自破。
+            answer: Publishing the diary revealed the truth about the cover-up.
+            hint: about the cover-up
+          - zh: 黑客泄密让内幕浮出水面。
+            answer: The hack revealed the truth behind the contract.
+            hint: behind the contract
+      - key: reveal-information-other
+        type: pattern_drill
+        title: 说透露别的信息
+        pattern: reveal information
+        patternMeaning: 透露信息
+        direction: zh_to_en
+        items:
+          - zh: 记者被迫公布消息来源细节。
+            answer: The reporter had to reveal information about the source.
+            hint: about the source
+          - zh: 发布会透露了定价区间。
+            answer: The launch event revealed information about pricing tiers.
+            hint: pricing tiers
+          - zh: 法庭文件披露了股东结构。
+            answer: Court filings reveal information about the ownership structure.
+            hint: ownership structure
+      - key: reveal-secret-other
+        type: pattern_drill
+        title: 说泄露别的秘密
+        pattern: reveal a secret
+        patternMeaning: 透露秘密
+        direction: zh_to_en
+        items:
+          - zh: 自传一不小心抖出童年糗事。
+            answer: The memoir accidentally revealed a secret from his childhood.
+            hint: from his childhood
+          - zh: 留言被骂「剧透」，别泄露结局。
+            answer: "Don't reveal the secret ending in the comments."
+            hint: the secret ending
+          - zh: 聊天软件漏洞或致私密对话外泄。
+            answer: The bug could reveal a secret chat history.
+            hint: chat history
+      - key: reveal-that-build
+        type: sentence_decomposition
+        title: 把数据揭示说完整
+        sourceKind: chunk
+        sourceText: data revealed that users behaved differently
+        fullSentence: After we removed the pop-up, the data revealed that users behaved differently and stayed longer on the page.
+        fullSentenceZh: 去掉弹窗后，数据显示用户行为变了，而且在页面上停留更久。
+        levels:
+          - level: 1
+            label: 核心句
+            en: The data revealed that users behaved differently.
+            zh: 数据显示用户行为不同。
+            highlight: ''
+            hint: 先说数据揭示行为变化
+          - level: 2
+            label: 加动作
+            en: After we removed the pop-up, the data revealed that users behaved differently.
+            zh: 去掉弹窗后，数据显示用户行为变了。
+            highlight: After we removed the pop-up
+            hint: 加上去掉弹窗后
+          - level: 3
+            label: 完整句
+            en: After we removed the pop-up, the data revealed that users behaved differently and stayed longer on the page.
+            zh: 去掉弹窗后，数据显示用户行为变了，而且在页面上停留更久。
+            highlight: stayed longer on the page
+            hint: 补上停留更久
+      - key: reveal-truth-build
+        type: sentence_decomposition
+        title: 把揭示真相说完整
+        sourceKind: chunk
+        sourceText: investigation eventually revealed the truth
+        fullSentence: Despite political pressure, the investigation eventually revealed the truth and restored public trust.
+        fullSentenceZh: 尽管有政治压力，调查最终还是揭开了真相，并挽回了公众信任。
+        levels:
+          - level: 1
+            label: 核心句
+            en: The investigation eventually revealed the truth.
+            zh: 调查最终揭示了真相。
+            highlight: ''
+            hint: 先说调查揭示真相
+          - level: 2
+            label: 加转折
+            en: Despite pressure, the investigation eventually revealed the truth.
+            zh: 尽管有压力，调查还是揭示了真相。
+            highlight: Despite pressure
+            hint: 加上尽管有压力
+          - level: 3
+            label: 完整句
+            en: Despite political pressure, the investigation eventually revealed the truth and restored public trust.
+            zh: 尽管有政治压力，调查最终还是揭开了真相，并挽回了公众信任。
+            highlight: restored public trust
+            hint: 补上恢复公众信任

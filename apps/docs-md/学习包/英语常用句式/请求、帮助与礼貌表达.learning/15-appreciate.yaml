@@ -1,0 +1,69 @@
+learning:
+  exercises:
+    pipeline:
+      - key: appreciate
+        kind: chunk
+        type: chunk_substitution
+        title: Thanks / appreciate：真的很感激、谢谢帮忙、Thanks for
+        chunk: Thanks, I really appreciate it.
+        chunkMeaning: 谢谢，我真的很感激。
+        direction: zh_to_en
+        items:
+          - zh: 谢谢，我真的很感激。
+            answer: Thanks, I really appreciate it.
+            hint: appreciate it 是感激
+          - zh: 谢谢你帮我。
+            answer: Thanks for helping me.
+            hint: Thanks for + V-ing
+          - zh: 谢谢你的帮助。
+            answer: Thanks for your help.
+            hint: Thanks for + 名词
+          - zh: 别只说 Thanks。说 Thanks, I really appreciate it。
+            answer: Don't just say thanks. Say thanks, I really appreciate it.
+            hint: appreciate 更强一点
+          - zh: 我已经把文件发给你了。太好了，谢谢，真的很感谢。
+            answer: 'A: I sent you the file. B: Great, thanks. I really appreciate it.'
+            hint: Great 先接住好消息
+      - key: appreciate-listen
+        kind: chunk
+        type: chunk_substitution
+        title: 听懂感谢
+        chunk: Thanks, I really appreciate it.
+        chunkMeaning: 谢谢，我真的很感激。
+        direction: en_to_zh
+        items:
+          - en: Thanks, I really appreciate it.
+            answer: 谢谢，我真的很感激。
+            hint: really 加强感谢
+          - en: Thanks for helping me.
+            answer: 谢谢你帮我。
+            hint: helping me 是帮我
+          - en: 'A: I sent you the file. B: Great, thanks. I really appreciate it.'
+            answer: A：我已经把文件发给你了。B：太好了，谢谢，真的很感谢。
+            hint: sent you the file 是发了文件
+      - key: appreciate-expand
+        type: sentence_decomposition
+        title: 从谢谢扩到感谢帮忙，再说真的很感激
+        sourceKind: chunk
+        sourceText: Thanks, I really appreciate it.
+        fullSentence: Thanks for helping me. I really appreciate it.
+        fullSentenceZh: 谢谢你帮我。我真的很感激。
+        levels:
+          - level: 1
+            label: 先说谢谢
+            en: Thanks.
+            zh: 谢谢。
+            hint: 用 Thanks
+            highlight: ''
+          - level: 2
+            label: 说明谢什么
+            en: Thanks for helping me.
+            zh: 谢谢你帮我。
+            hint: Thanks for helping me
+            highlight: for helping me
+          - level: 3
+            label: 加强感激
+            en: Thanks for helping me. I really appreciate it.
+            zh: 谢谢你帮我。我真的很感激。
+            hint: I really appreciate it
+            highlight: I really appreciate it

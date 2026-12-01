@@ -1,0 +1,386 @@
+learning:
+  exercises:
+    pipeline:
+      - key: regularly-maintained
+        kind: chunk
+        type: chunk_substitution
+        title: 说系统定期维护
+        chunk: system is regularly maintained
+        chunkMeaning: 系统得到定期维护
+        direction: zh_to_en
+        items:
+          - zh: 每月第一个周日机房做深度保养。
+            answer: On the first Sunday monthly, the system is regularly maintained in the DC.
+            hint: first Sunday
+          - zh: 电厂 DCS 按季度更换风扇滤网。
+            answer: Each quarter the DCS system is regularly maintained on fan filters.
+            hint: fan filters
+          - zh: 校园核心交换按学期刷固件巡检。
+            answer: Each term the core switch system is regularly maintained with firmware sweeps.
+            hint: firmware sweeps
+      - key: maintain-high-standards
+        kind: chunk
+        type: chunk_substitution
+        title: 说保持高标准
+        chunk: maintain high standards
+        chunkMeaning: 维持高标准
+        direction: zh_to_en
+        items:
+          - zh: 米其林厨房即便忙季也不省工序。
+            answer: Even in peak season the kitchen must maintain high standards on prep steps.
+            hint: prep steps
+          - zh: 出版社校对错别字零容忍。
+            answer: The house maintains high standards on typo-free proofs.
+            hint: typo-free proofs
+          - zh: 冬奥会志愿服务培训仍按夏奥规格。
+            answer: Winter volunteer training maintains high standards on hospitality drills.
+            hint: hospitality drills
+      - key: maintain-stability
+        kind: chunk
+        type: chunk_substitution
+        title: 说升级还保持稳定
+        chunk: update improves performance while maintaining stability
+        chunkMeaning: 更新提性能同时保稳定
+        direction: zh_to_en
+        items:
+          - zh: 数据库内核升级后 QPS 升而不抖。
+            answer: After the kernel bump, the update improves performance while maintaining stability.
+            hint: kernel bump
+          - zh: 新调度器提吞吐却未增 P99 延迟。
+            answer: The new scheduler means the update improves performance while maintaining stability on latency tails.
+            hint: latency tails
+          - zh: 临床系统加模块后仍过等保测评。
+            answer: The module add-on shows the update improves performance while maintaining stability on compliance scores.
+            hint: compliance scores
+      - key: maintain-control-situation
+        kind: chunk
+        type: chunk_substitution
+        title: 说稳住局面
+        chunk: managed to maintain control of the situation
+        chunkMeaning: 设法控制住局面
+        direction: zh_to_en
+        items:
+          - zh: 突发群体事件时指挥长喊话分流。
+            answer: During the crowd surge, command managed to maintain control of the situation with PA directions.
+            hint: PA directions
+          - zh: 手术室大出血时麻醉团队稳住生命体征。
+            answer: In heavy bleeding, the OR team managed to maintain control of the situation on vitals.
+            hint: vitals
+          - zh: 交易闪崩时风控官限速撮合。
+            answer: In the flash crash, risk managed to maintain control of the situation on matching rates.
+            hint: matching rates
+      - key: maintained-contact-after
+        kind: chunk
+        type: chunk_substitution
+        title: 说项目结束后仍保持联系
+        chunk: maintained contact after the project ended
+        chunkMeaning: 项目结束后仍保持联络
+        direction: zh_to_en
+        items:
+          - zh: 合资到期后双方采购仍微信对账。
+            answer: After JV sunset, both sides maintained contact on procurement via WeChat.
+            hint: via WeChat
+          - zh: 毕业剧组散伙后主演仍共读剧本圈。
+            answer: Post-wrap, leads maintained contact after the project ended in a script circle.
+            hint: script circle
+          - zh: 奥运志愿者小组赛后仍约跑健康打卡。
+            answer: After the games, volunteers maintained contact after the project ended on fitness challenges.
+            hint: fitness challenges
+      - key: difficult-maintain-quality
+        kind: chunk
+        type: chunk_substitution
+        title: 说规模化后难保质量
+        chunk: "it's difficult to maintain quality at scale"
+        chunkMeaning: 规模化后难保质量
+        direction: zh_to_en
+        items:
+          - zh: 中央厨房开到五十城，品控投诉抬头。
+            answer: At fifty cities, it's difficult to maintain quality at scale for the central kitchen.
+            hint: central kitchen
+          - zh: 网课招生破十万，作业批改延迟。
+            answer: Past six-figure enrollments, it's difficult to maintain quality at scale on grading.
+            hint: on grading
+          - zh: SaaS 客户暴涨，客服 SLA 掉线。
+            answer: With exploding tenants, it's difficult to maintain quality at scale on support SLAs.
+            hint: support SLAs
+      - key: equipment-properly-maintained
+        kind: chunk
+        type: chunk_substitution
+        title: 说设备须妥善保养
+        chunk: equipment must be properly maintained
+        chunkMeaning: 设备须得到妥善维护
+        direction: zh_to_en
+        items:
+          - zh: 游乐园过山车每次运营前须巡检螺栓。
+            answer: Before each cycle, equipment must be properly maintained on coaster bolts.
+            hint: coaster bolts
+          - zh: 渔船发动机休渔季要做整套保养。
+            answer: Off-season, equipment must be properly maintained on fishing engines.
+            hint: fishing engines
+          - zh: 激光切割机镜片污染须按小时擦拭。
+            answer: On laser cutters, equipment must be properly maintained on lenses hourly.
+            hint: lenses hourly
+      - key: maintain-balance-speed-quality
+        kind: chunk
+        type: chunk_substitution
+        title: 说平衡速度与质量
+        chunk: maintain a balance between speed and quality
+        chunkMeaning: 在速度与质量间求平衡
+        direction: zh_to_en
+        items:
+          - zh: 新闻编辑部截稿前仍要双人校对。
+            answer: Before deadline, editors maintain a balance between speed and quality with dual proofreads.
+            hint: dual proofreads
+          - zh: 芯片 tape-out 前 EDA 团队赶工也要跑 signoff。
+            answer: Pre tape-out, EDA must maintain a balance between speed and quality on signoff.
+            hint: on signoff
+          - zh: 面馆高峰期出餐快也要保证汤底浓度。
+            answer: At rush, the noodle bar must maintain a balance between speed and quality on broth strength.
+            hint: broth strength
+      - key: maintain-equipment-ourselves
+        kind: chunk
+        type: chunk_substitution
+        title: 说自己维保设备
+        chunk: maintain the equipment ourselves
+        chunkMeaning: 自行维护设备
+        direction: zh_to_en
+        items:
+          - zh: 小农场不请外包，自己保养滴灌泵。
+            answer: The small farm will maintain the equipment ourselves on drip pumps.
+            hint: drip pumps
+          - zh: 乐队巡演自带技师夜调音响台。
+            answer: On tour the band will maintain the equipment ourselves on the mixing desk nightly.
+            hint: mixing desk
+          - zh: 实验室有手册，研究生自己保养气质仪。
+            answer: With the manual, grad students maintain the equipment ourselves on the GC-MS.
+            hint: GC-MS
+      - key: difficult-maintain-focus
+        kind: chunk
+        type: chunk_substitution
+        title: 说老被打断难专注
+        chunk: "it's difficult to maintain focus when you're constantly interrupted"
+        chunkMeaning: 不停被打断难保持专注
+        direction: zh_to_en
+        items:
+          - zh: 开放工位 Sales 插话让工程师无法深写代码。
+            answer: On open floors with sales pings, it's difficult to maintain focus when you're constantly interrupted.
+            hint: sales pings
+          - zh: 家里娃每十分钟敲门问零食。
+            answer: With kids knocking every ten minutes, it's difficult to maintain focus when you're constantly interrupted on thesis writing.
+            hint: thesis writing
+          - zh: 急诊护士同时三个铃声，很难写完护理记录。
+            answer: With triple beepers, it's difficult to maintain focus when you're constantly interrupted on charting.
+            hint: on charting
+      - key: team-maintains-servers
+        kind: chunk
+        type: chunk_substitution
+        title: 说团队维护多台服务器
+        chunk: team maintains several servers
+        chunkMeaning: 团队维护多台服务器
+        direction: zh_to_en
+        items:
+          - zh: 三人 SRE 轮班盯十二台裸金属。
+            answer: A three-person SRE team maintains several servers on twelve bare-metal boxes.
+            hint: twelve bare-metal
+          - zh: 中学机房俩网管周末给七台教学机打补丁。
+            answer: Two admins on weekends—the team maintains several servers in the school lab.
+            hint: school lab
+          - zh: 创业运维外包夜间巡检五台云主机。
+            answer: At night the outsourcer team maintains several servers across five cloud VMs.
+            hint: five cloud VMs
+      - key: maintain-listen
+        kind: chunk
+        type: chunk_substitution
+        title: 听懂 maintain 维护与保持
+        chunk: maintain
+        chunkMeaning: 维护；保持
+        direction: en_to_zh
+        items:
+          - en: The update improves performance while maintaining stability for legacy clients.
+            answer: 更新提升性能，同时为老客户端保持稳定。
+            hint: legacy clients
+          - en: We maintain the equipment ourselves because vendor SLA is too expensive offshore.
+            answer: 我们自行保养设备，因为厂商离岸 SLA 太贵。
+            hint: vendor SLA
+          - en: After the merger ended, we still maintained contact with the alumni network.
+            answer: 并购项目结束后，我们仍与校友网络保持联系。
+            hint: alumni network
+      - key: maintain-state
+        type: vocab_sentence_building
+        title: 说定期维护、保标准与保稳定
+        vocabWord: maintain
+        vocabMeaning: 维护；保持
+        direction: zh_to_en
+        patterns:
+          - chunk: regularly maintain
+            items:
+              - zh: 电梯厂商须按月做安全巡检。
+                answer: Elevator vendors must regularly maintain safety inspect cycles monthly.
+                hint: safety inspect cycles
+              - zh: 博客服务器要按周做快照与补丁。
+                answer: Blog servers must regularly maintain snapshots and patches weekly.
+                hint: snapshots and patches
+          - chunk: maintain standards
+            items:
+              - zh: 认证机构对考场纪律永不放水。
+                answer: Certifiers maintain standards on exam hall discipline year-round.
+                hint: exam hall discipline
+              - zh: 精品咖啡产地要维持杯测分数线。
+                answer: Origins maintain standards on cupping score cutoffs.
+                hint: cupping score cutoffs
+          - chunk: maintain stability
+            items:
+              - zh: 央行入市时须稳汇率预期。
+                answer: When intervening, the central bank must maintain stability in FX expectations.
+                hint: FX expectations
+              - zh: 游戏 hotfix 要保排位匹配不崩。
+                answer: Hotfixes must maintain stability on ranked matchmaking.
+                hint: ranked matchmaking
+      - key: maintain-system-other
+        type: pattern_drill
+        title: 说维护别的系统
+        pattern: maintain [a system]
+        patternMeaning: 维护……
+        direction: zh_to_en
+        items:
+          - zh: 外包团队维护城西供水 SCADA。
+            answer: Contractors maintain the west water SCADA system.
+            hint: SCADA system
+          - zh: 学生机管维护校园镜像站。
+            answer: Student admins maintain the campus mirror system.
+            hint: mirror system
+          - zh: 修道院义工维护古老钟楼的报时机构。
+            answer: Volunteers maintain the clock tower chiming system.
+            hint: chiming system
+      - key: maintain-quality-other
+        type: pattern_drill
+        title: 说在别的事上保质量
+        pattern: maintain [quality]
+        patternMeaning: 保持……质量
+        direction: zh_to_en
+        items:
+          - zh: 代工转厂期间品牌要盯面料手感。
+            answer: During factory moves, brands must maintain quality on fabric handfeel.
+            hint: fabric handfeel
+          - zh: 外卖扩店厨师长要守住辣度标准。
+            answer: As delivery expands, head chefs maintain quality on spice levels.
+            hint: spice levels
+          - zh: 远程授课时老师要维持互动密度。
+            answer: On remote classes, teachers maintain quality on interaction density.
+            hint: interaction density
+      - key: maintain-relationship-other
+        type: pattern_drill
+        title: 说维持别的人际关系
+        pattern: maintain a relationship with [someone]
+        patternMeaning: 与……保持关系
+        direction: zh_to_en
+        items:
+          - zh: 离职后经理仍与前同事互助内推。
+            answer: After quitting, the manager maintains a relationship with former peers on referrals.
+            hint: on referrals
+          - zh: 留学生与家乡导师定期视频汇报。
+            answer: Abroad, she maintains a relationship with her home advisor via monthly video.
+            hint: monthly video
+          - zh: 供应商销售与大客户节日前互赠样品。
+            answer: Account reps maintain a relationship with key buyers around holiday samplings.
+            hint: holiday samplings
+      - key: maintain-control-other
+        type: pattern_drill
+        title: 说在别的危机中把控局势
+        pattern: maintain control of [something]
+        patternMeaning: 保持对……的控制
+        direction: zh_to_en
+        items:
+          - zh: 直播突发恶评时主播要稳住节奏。
+            answer: When hate raids hit, hosts must maintain control of the show pacing.
+            hint: show pacing
+          - zh: 雪崩搜救队长要掌控搜救扇面。
+            answer: Search leads maintain control of the avalanche search sector on the slope.
+            hint: on the slope
+          - zh: 财务总监在舞弊曝光时要把现金流攥住。
+            answer: During fraud exposure, the CFO must maintain control of cash flow approvals.
+            hint: cash flow approvals
+      - key: maintain-contact-other
+        type: pattern_drill
+        title: 说与别处保持联络
+        pattern: maintain contact with [someone]
+        patternMeaning: 与……保持联系
+        direction: zh_to_en
+        items:
+          - zh: 交换学者回国仍与原实验室共著。
+            answer: Back home, scholars maintain contact with the host lab on co-authorship.
+            hint: co-authorship
+          - zh: 扶贫干部轮换后仍与村民微信群问候。
+            answer: After rotation, cadres maintain contact with villagers via group chats.
+            hint: group chats
+          - zh: 主编退休后仍与作者邮件改稿。
+            answer: Retired editors maintain contact with authors by email on revisions.
+            hint: on revisions
+      - key: maintain-balance-other
+        type: pattern_drill
+        title: 说在别的维度上求平衡
+        pattern: maintain a balance between [A] and [B]
+        patternMeaning: 在……与……间保持平衡
+        direction: zh_to_en
+        items:
+          - zh: 城市规划要平衡绿地与开发强度。
+            answer: Planners maintain a balance between green space and development intensity.
+            hint: development intensity
+          - zh: 产品经理要平衡创新与安全合规。
+            answer: PMs maintain a balance between innovation and safety compliance.
+            hint: safety compliance
+          - zh: 父母要平衡陪伴与孩子的自主空间。
+            answer: Parents maintain a balance between together time and kids' autonomy.
+            hint: kids' autonomy
+      - key: maintain-stability-build
+        type: sentence_decomposition
+        title: 把升级还保持稳定说完整
+        sourceKind: chunk
+        sourceText: update improves performance while maintaining stability
+        fullSentence: We doubled cache size in the release—the update improves performance while maintaining stability even when traffic spikes during payroll.
+        fullSentenceZh: 这版把缓存加大一倍——发薪高峰流量冲上来时，更新提升性能同时仍保持稳定。
+        levels:
+          - level: 1
+            label: 核心句
+            en: The update improves performance while maintaining stability.
+            zh: 更新提升性能同时保持稳定。
+            highlight: ''
+            hint: 先说提性能保稳定
+          - level: 2
+            label: 加改动
+            en: We doubled cache size, and the update improves performance while maintaining stability.
+            zh: 我们加大缓存，更新提性能又保稳定。
+            highlight: doubled cache size
+            hint: 补上加大缓存
+          - level: 3
+            label: 完整句
+            en: We doubled cache size in the release—the update improves performance while maintaining stability even when traffic spikes during payroll.
+            zh: 这版把缓存加大一倍——发薪高峰时，更新提升性能同时仍保持稳定。
+            highlight: when traffic spikes during payroll
+            hint: 补上发薪高峰流量
+      - key: maintain-standards-build
+        type: sentence_decomposition
+        title: 把保持高标准说完整
+        sourceKind: chunk
+        sourceText: maintain high standards
+        fullSentence: Budgets were cut, yet the lab still maintains high standards—every batch gets two independent QC reads.
+        fullSentenceZh: 预算被砍，实验室仍保持高标准——每批做两次独立质控读数。
+        levels:
+          - level: 1
+            label: 核心句
+            en: The lab maintains high standards.
+            zh: 实验室保持高标准。
+            highlight: ''
+            hint: 先说保持高标准
+          - level: 2
+            label: 加困难
+            en: Budgets were cut, but the lab maintains high standards.
+            zh: 预算削减，但实验室仍保持高标准。
+            highlight: Budgets were cut
+            hint: 补上预算削减
+          - level: 3
+            label: 完整句
+            en: Budgets were cut, yet the lab still maintains high standards—every batch gets two independent QC reads.
+            zh: 预算被砍，实验室仍保持高标准——每批做两次独立质控读数。
+            highlight: two independent QC reads
+            hint: 补上两次质控读数

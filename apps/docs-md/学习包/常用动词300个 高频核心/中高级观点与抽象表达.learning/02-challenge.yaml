@@ -1,0 +1,386 @@
+learning:
+  exercises:
+    pipeline:
+      - key: challenge-traditional-view
+        kind: chunk
+        type: chunk_substitution
+        title: 说挑战传统观点
+        chunk: challenges the traditional view
+        chunkMeaning: 挑战传统观点
+        direction: zh_to_en
+        items:
+          - zh: 这项研究挑战了传统观点。
+            answer: The study challenges the traditional view.
+            hint: The study challenges
+          - zh: 新数据一再挑战传统看法。
+            answer: Fresh data keeps challenging the traditional view.
+            hint: keeps challenging
+          - zh: 论文质疑关于天赋决定论的老说法。
+            answer: The paper challenges the traditional view on talent determinism.
+            hint: on talent determinism
+      - key: challenge-assumptions
+        kind: chunk
+        type: chunk_substitution
+        title: 说需要质疑假设
+        chunk: challenge some of our assumptions
+        chunkMeaning: 质疑我们的一些假设
+        direction: zh_to_en
+        items:
+          - zh: 我们需要重新质疑一些假设。
+            answer: We need to challenge some of our assumptions.
+            hint: We need to challenge
+          - zh: 工作坊鼓励学员质疑惯常前提。
+            answer: The workshop invites us to challenge some of our assumptions.
+            hint: invites us to
+          - zh: 设计评审前先检查哪些假设该被挑战。
+            answer: Before design review, check which assumptions we should challenge.
+            hint: should challenge
+      - key: challenged-in-court
+        kind: chunk
+        type: chunk_substitution
+        title: 说裁决在法庭受质疑
+        chunk: ruling was challenged in court
+        chunkMeaning: 裁决在法庭受到质疑
+        direction: zh_to_en
+        items:
+          - zh: 这项裁决在法庭上受到质疑。
+            answer: The ruling was challenged in court.
+            hint: was challenged in court
+          - zh: 环保组织在法庭挑战这项禁令。
+            answer: Environmental groups challenged the ban in court.
+            hint: challenged the ban in court
+          - zh: 去年有三项判决在法庭上被推翻前遭质疑。
+            answer: Three verdicts were challenged in court before they were overturned last year.
+            hint: before they were overturned
+      - key: challenge-you-to-explain
+        kind: chunk
+        type: chunk_substitution
+        title: 向人发起一句话挑战
+        chunk: challenge you to explain it in one sentence
+        chunkMeaning: 挑战你用一句话解释清楚
+        direction: zh_to_en
+        items:
+          - zh: 我挑战你用一句话解释清楚。
+            answer: I challenge you to explain it in one sentence.
+            hint: I challenge you to
+          - zh: 导师让学生用一句话概括核心论点。
+            answer: The mentor challenged them to explain the thesis in one sentence.
+            hint: the thesis
+          - zh: 主持人开玩笑，要嘉宾一句话说清政策影响。
+            answer: The host challenged the guest to explain the policy impact in one sentence.
+            hint: policy impact
+      - key: challenged-by-evidence
+        kind: chunk
+        type: chunk_substitution
+        title: 说理论受新证据挑战
+        chunk: has been challenged by new evidence
+        chunkMeaning: 受到新证据挑战
+        direction: zh_to_en
+        items:
+          - zh: 这个理论受到新证据的挑战。
+            answer: The theory has been challenged by new evidence.
+            hint: has been challenged by new evidence
+          - zh: 旧模型因最新实验数据而站不住脚。
+            answer: The old model has been challenged by new evidence.
+            hint: The old model
+          - zh: 假说遭遇反驳实验后岌岌可危。
+            answer: The hypothesis has been challenged by new evidence from replication trials.
+            hint: replication trials
+      - key: directly-challenge
+        kind: chunk
+        type: chunk_substitution
+        title: 说直接挑战先前结论
+        chunk: directly challenge the earlier conclusion
+        chunkMeaning: 直接挑战先前结论
+        direction: zh_to_en
+        items:
+          - zh: 这些发现直接挑战了先前结论。
+            answer: The findings directly challenge the earlier conclusion.
+            hint: The findings directly challenge
+          - zh: 第二组数据直接反驳早前推断。
+            answer: The second dataset directly challenges the earlier conclusion.
+            hint: The second dataset
+          - zh: 统计检验直接动摇原稿主张。
+            answer: The statistical test directly challenges the earlier conclusion.
+            hint: The statistical test
+      - key: challenge-conventional-wisdom
+        kind: chunk
+        type: chunk_substitution
+        title: 说挑战传统观念
+        chunk: challenges conventional wisdom
+        chunkMeaning: 挑战传统观念
+        direction: zh_to_en
+        items:
+          - zh: 这本书挑战传统观念。
+            answer: The book challenges conventional wisdom.
+            hint: The book challenges conventional wisdom
+          - zh: 纪录片质疑关于勤奋万能的旧观念。
+            answer: The documentary challenges conventional wisdom about hard work alone.
+            hint: about hard work alone
+          - zh: 演讲刻意挑战职场等级常识。
+            answer: The talk deliberately challenges conventional wisdom in the workplace.
+            hint: in the workplace
+      - key: challenge-authority
+        kind: chunk
+        type: chunk_substitution
+        title: 说愿意挑战权威
+        chunk: challenge authority
+        chunkMeaning: 挑战权威
+        direction: zh_to_en
+        items:
+          - zh: 他愿意质疑权威。
+            answer: He was willing to challenge authority.
+            hint: was willing to challenge authority
+          - zh: 年轻人更敢于挑战权威指令。
+            answer: Younger staff are more willing to challenge authority.
+            hint: more willing to
+          - zh: 记者有义务在必要时挑战当局说法。
+            answer: Reporters must challenge authority when the facts demand it.
+            hint: when the facts demand it
+      - key: challenge-yourself
+        kind: chunk
+        type: chunk_substitution
+        title: 说偶尔要挑战自己
+        chunk: challenge yourself occasionally
+        chunkMeaning: 偶尔挑战自己
+        direction: zh_to_en
+        items:
+          - zh: 你偶尔需要挑战自己。
+            answer: You need to challenge yourself occasionally.
+            hint: You need to challenge yourself occasionally
+          - zh: 教练建议每月给自己设一道难题。
+            answer: The coach says to challenge yourself occasionally with a harder task.
+            hint: with a harder task
+          - zh: 学语言要敢跳出舒适区。
+            answer: To learn a language, challenge yourself occasionally with unfamiliar topics.
+            hint: unfamiliar topics
+      - key: challenge-validity-results
+        kind: chunk
+        type: chunk_substitution
+        title: 质疑结果有效性
+        chunk: challenged the validity of the results
+        chunkMeaning: 质疑结果的有效性
+        direction: zh_to_en
+        items:
+          - zh: 审查人员质疑了这些结果的有效性。
+            answer: The reviewers challenged the validity of the results.
+            hint: The reviewers challenged the validity of
+          - zh: 同行评审质疑试点数据是否有效。
+            answer: Peer review challenged the validity of the pilot results.
+            hint: pilot results
+          - zh: 审计方对指标计算方法提出质疑。
+            answer: Auditors challenged the validity of the reported results.
+            hint: reported results
+      - key: challenge-assumptions-not-repeat
+        kind: chunk
+        type: chunk_substitution
+        title: 说好分析应质疑而非重复假设
+        chunk: challenge assumptions rather than simply repeat them
+        chunkMeaning: 质疑假设而非简单重复
+        direction: zh_to_en
+        items:
+          - zh: 好的分析应该质疑假设，而不是只是重复它们。
+            answer: Good analysis should challenge assumptions rather than simply repeat them.
+            hint: Good analysis should challenge assumptions
+          - zh: 课堂讨论要求学生质疑前提，不能复述讲义。
+            answer: Class discussion should challenge assumptions rather than simply repeat the slides.
+            hint: the slides
+          - zh: 编辑希望记者质疑官方说法，而非照抄通稿。
+            answer: Editors want reporters to challenge assumptions rather than simply repeat press releases.
+            hint: press releases
+      - key: challenge-listen
+        kind: chunk
+        type: chunk_substitution
+        title: 听懂质疑与挑战
+        chunk: challenge
+        chunkMeaning: 质疑／挑战
+        direction: en_to_zh
+        items:
+          - en: The new evidence challenges the idea that the problem has only one cause.
+            answer: 新证据挑战了「这个问题只有一个原因」的观点。
+            hint: only one cause
+          - en: Learning becomes deeper when you begin to challenge explanations that seem too simple.
+            answer: 当你开始质疑那些看起来过于简单的解释时，学习会变得更深入。
+            hint: seem too simple
+          - en: I challenged the estimate but did not oppose the project.
+            answer: 我质疑了估算，但并不反对这个项目。
+            hint: did not oppose
+      - key: challenge-state
+        type: vocab_sentence_building
+        title: 说质疑观点、challenge yourself 与向人发起挑战
+        vocabWord: challenge
+        vocabMeaning: 质疑／挑战
+        direction: zh_to_en
+        patterns:
+          - chunk: challenge an assumption
+            items:
+              - zh: 你得质疑成本会直线下降的假设。
+                answer: You need to challenge the assumption that costs will fall steadily.
+                hint: that costs will fall steadily
+              - zh: 他们质疑市场已饱和的假设。
+                answer: They challenged the assumption that the market is saturated.
+                hint: the market is saturated
+          - chunk: challenge yourself
+            items:
+              - zh: 每周用一篇短文挑战自己的表达极限。
+                answer: Challenge yourself each week with a short essay on a new topic.
+                hint: each week；a new topic
+              - zh: 我每年挑战自己完成一次公开演讲。
+                answer: I challenge myself to give one public talk every year.
+                hint: one public talk every year
+          - chunk: challenge someone to
+            items:
+              - zh: 我向他们发起挑战，一天内做出原型。
+                answer: I challenged them to build a prototype in one day.
+                hint: build a prototype in one day
+              - zh: 老师挑战学生当场改错句。
+                answer: The teacher challenged students to correct the sentence on the spot.
+                hint: on the spot
+      - key: challenge-idea-other
+        type: pattern_drill
+        title: 用 challenge 质疑其他观点
+        pattern: challenge an idea
+        patternMeaning: 质疑观点
+        direction: zh_to_en
+        items:
+          - zh: 期刊文章质疑速度优先于安全的理念。
+            answer: The journal article challenges the idea that speed beats safety.
+            hint: speed beats safety
+          - zh: 学员质疑「语法不必学」的说法。
+            answer: Learners challenged the idea that grammar does not matter.
+            hint: does not matter
+          - zh: 评论质疑低价等于低质的观念。
+            answer: The review challenges the idea that low price means low quality.
+            hint: low price means low quality
+      - key: challenge-assumption-other
+        type: pattern_drill
+        title: 在别的问题上质疑假设
+        pattern: challenge an assumption
+        patternMeaning: 质疑假设
+        direction: zh_to_en
+        items:
+          - zh: 审计质疑所有用户都在同一时区的假设。
+            answer: The audit challenged the assumption that all users share one time zone.
+            hint: share one time zone
+          - zh: 导师质疑口语一定比写作难的假设。
+            answer: The tutor challenged the assumption that speaking is always harder than writing.
+            hint: always harder than writing
+          - zh: 团队质疑远程办公必然降产的假设。
+            answer: The team challenged the assumption that remote work always cuts output.
+            hint: always cuts output
+      - key: challenge-decision-other
+        type: pattern_drill
+        title: 对别的决定提出异议
+        pattern: challenge a decision
+        patternMeaning: 对决定提出异议
+        direction: zh_to_en
+        items:
+          - zh: 员工在内部渠道质疑裁员决定。
+            answer: Staff challenged the decision to lay people off.
+            hint: to lay people off
+          - zh: 公民团体质疑关闭图书馆的决定。
+            answer: Citizens challenged the decision to close the library.
+            hint: to close the library
+          - zh: 股东在大会上质疑派息决定。
+            answer: Shareholders challenged the decision on the dividend at the meeting.
+            hint: on the dividend
+      - key: challenge-someone-to-do-other
+        type: pattern_drill
+        title: 向别人发起别的挑战
+        pattern: challenge [someone] to [do]
+        patternMeaning: 向某人挑战去做
+        direction: zh_to_en
+        items:
+          - zh: 她挑战对手在五分钟内总结方案。
+            answer: She challenged her rival to summarize the plan in five minutes.
+            hint: in five minutes
+          - zh: 主持人挑战嘉宾不用幻灯片演讲。
+            answer: The host challenged the guest to speak without slides.
+            hint: without slides
+          - zh: 哥哥挑战妹妹用英语讲完故事。
+            answer: Her brother challenged her to finish the story in English.
+            hint: finish the story in English
+      - key: be-challenged-by-other
+        type: pattern_drill
+        title: 说其他理论受到挑战
+        pattern: be challenged by [something]
+        patternMeaning: 受到……挑战
+        direction: zh_to_en
+        items:
+          - zh: 叙事受到目击者新证词挑战。
+            answer: The narrative has been challenged by new witness testimony.
+            hint: new witness testimony
+          - zh: 预算模型受到通胀数据挑战。
+            answer: The budget model has been challenged by recent inflation data.
+            hint: recent inflation data
+          - zh: 品牌定位受到竞争对手广告挑战。
+            answer: The brand position has been challenged by rival advertising.
+            hint: rival advertising
+      - key: challenge-conventional-wisdom-other
+        type: pattern_drill
+        title: 在其他话题上挑战传统观念
+        pattern: challenge conventional wisdom
+        patternMeaning: 挑战传统观念
+        direction: zh_to_en
+        items:
+          - zh: 播客挑战「越早越好」的学习常识。
+            answer: The podcast challenges conventional wisdom about learning early.
+            hint: about learning early
+          - zh: 研究挑战多任务提高效率的常识。
+            answer: The research challenges conventional wisdom on multitasking.
+            hint: on multitasking
+          - zh: 作者的访谈挑战成功者不靠运气的观念。
+            answer: The interview challenges conventional wisdom that success needs no luck.
+            hint: needs no luck
+      - key: challenge-traditional-build
+        type: sentence_decomposition
+        title: 把挑战传统观点说完整
+        sourceKind: chunk
+        sourceText: challenges the traditional view
+        fullSentence: A careful reading of the study shows it challenges the traditional view, yet it stops short of offering a full alternative.
+        fullSentenceZh: 细读该研究可知它挑战传统观点，但并未提出完整替代框架。
+        levels:
+          - level: 1
+            label: 核心句
+            en: The study challenges the traditional view.
+            zh: 这项研究挑战传统观点。
+            highlight: ''
+            hint: 先说研究挑战传统观点
+          - level: 2
+            label: 加评判
+            en: The study carefully challenges the traditional view.
+            zh: 研究审慎地挑战传统观点。
+            highlight: carefully
+            hint: 加上审慎地
+          - level: 3
+            label: 完整句
+            en: A careful reading of the study shows it challenges the traditional view, yet it stops short of offering a full alternative.
+            zh: 细读该研究可知它挑战传统观点，但并未提出完整替代框架。
+            highlight: stops short of offering a full alternative
+            hint: 补上未给出完整替代方案
+      - key: challenge-assumption-build
+        type: sentence_decomposition
+        title: 把质疑假设说完整
+        sourceKind: chunk
+        sourceText: challenge some of our assumptions
+        fullSentence: Before the next sprint, we should challenge some of our assumptions about who the real users are.
+        fullSentenceZh: 下一轮迭代前，我们应质疑一些关于真实用户是谁的假设。
+        levels:
+          - level: 1
+            label: 核心句
+            en: We need to challenge some of our assumptions.
+            zh: 我们需要质疑一些假设。
+            highlight: ''
+            hint: 先说需要质疑假设
+          - level: 2
+            label: 加时间
+            en: Before the next sprint, we need to challenge some of our assumptions.
+            zh: 下一轮迭代前，我们需要质疑一些假设。
+            highlight: Before the next sprint
+            hint: 加上在下一轮迭代前
+          - level: 3
+            label: 完整句
+            en: Before the next sprint, we should challenge some of our assumptions about who the real users are.
+            zh: 下一轮迭代前，我们应质疑一些关于真实用户是谁的假设。
+            highlight: about who the real users are
+            hint: 补上关于真实用户是谁

@@ -1,0 +1,67 @@
+learning:
+  exercises:
+    pipeline:
+      - key: im-a
+        type: pattern_drill
+        title: I'm a：换职业、疑问、否定
+        pattern: I'm a [noun].
+        patternMeaning: 我是一名……
+        direction: zh_to_en
+        items:
+          - zh: 我是一名设计师。
+            answer: I'm a designer.
+            hint: 职业前保留 a
+          - zh: 她是一名软件开发工程师。
+            answer: She's a software developer.
+            hint: 换成她，开发工程师用 software developer
+          - zh: 你是老师吗？
+            answer: Are you a teacher?
+            hint: 疑问句仍保留 a
+          - zh: 我不是医生，我是设计师。
+            answer: I'm not a doctor. I'm a designer.
+            hint: 否定是 I'm not a
+          - zh: 他是平面设计师，不是开发工程师。
+            answer: He's a graphic designer, not a developer.
+            hint: graphic designer 是职位，not a developer 排除另一个
+      - key: im-a-listen
+        type: pattern_drill
+        title: 听懂 I'm a + 职业
+        pattern: I'm a [noun].
+        patternMeaning: 我是一名……
+        direction: en_to_zh
+        items:
+          - en: I'm a graphic designer.
+            answer: 我是一名平面设计师。
+            hint: graphic designer 是一个职位
+          - en: He isn't a developer. He's a designer.
+            answer: 他不是开发工程师。他是设计师。
+            hint: isn't a 否定职业
+          - en: Are you a teacher or a designer?
+            answer: 你是老师还是设计师？
+            hint: or 连接两个职业
+      - key: work-expand
+        type: sentence_decomposition
+        title: 从职位扩到行业，再加兴趣
+        sourceKind: pattern
+        sourceText: I'm a [noun].
+        fullSentence: I'm a designer, and I work in tech. I'm really into photography.
+        fullSentenceZh: 我是一名设计师，而且我在科技行业工作。我特别喜欢摄影。
+        levels:
+          - level: 1
+            label: 先说职位
+            en: I'm a designer.
+            zh: 我是一名设计师。
+            hint: 用 I'm a 加职业
+            highlight: ''
+          - level: 2
+            label: 补上行业
+            en: I'm a designer, and I work in tech.
+            zh: 我是一名设计师，而且我在科技行业工作。
+            hint: 用 and I work in 加行业
+            highlight: and I work in tech
+          - level: 3
+            label: 加上兴趣
+            en: I'm a designer, and I work in tech. I'm really into photography.
+            zh: 我是一名设计师，而且我在科技行业工作。我特别喜欢摄影。
+            hint: 另起一句，用 I'm really into
+            highlight: I'm really into photography

@@ -1,0 +1,41 @@
+learning:
+  exercises:
+    pipeline:
+      - key: would-you-mind
+        type: pattern_drill
+        title: Would you mind：关门、等几分钟、查数字、帮我
+        pattern: Would you mind [V-ing phrase]?
+        patternMeaning: 你介意……吗？
+        direction: zh_to_en
+        items:
+          - zh: 你介意把门关上吗？
+            answer: Would you mind closing the door?
+            hint: mind 后用 V-ing
+          - zh: 你介意等几分钟吗？
+            answer: Would you mind waiting a few minutes?
+            hint: waiting 是等
+          - zh: 她介意再检查一下数字吗？
+            answer: Would she mind checking the numbers again?
+            hint: 换成 she
+          - zh: 别用动词原形。说 closing the door。
+            answer: Don't use the base form. Say closing the door.
+            hint: mind 后不是原形
+          - zh: 你介意帮我一下吗？完全不介意。
+            answer: 'A: Would you mind helping me with this? B: Not at all.'
+            hint: Not at all 是不介意
+      - key: would-you-mind-listen
+        type: pattern_drill
+        title: 听懂 Would you mind
+        pattern: Would you mind [V-ing phrase]?
+        patternMeaning: 你介意……吗？
+        direction: en_to_zh
+        items:
+          - en: Would you mind closing the door?
+            answer: 你介意把门关上吗？
+            hint: closing 是关上
+          - en: Would you mind checking the numbers again?
+            answer: 你介意再检查一下数字吗？
+            hint: again 是再一次
+          - en: 'A: Would you mind helping me with this? B: Not at all.'
+            answer: A：你介意帮我一下吗？B：完全不介意。
+            hint: Not at all 是完全不介意

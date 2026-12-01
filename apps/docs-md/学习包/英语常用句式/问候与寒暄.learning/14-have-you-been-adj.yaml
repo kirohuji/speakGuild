@@ -1,0 +1,41 @@
+learning:
+  exercises:
+    pipeline:
+      - key: have-you-been-adj
+        type: pattern_drill
+        title: Have you been [adjective]：忙、累、她、工作特别忙
+        pattern: Have you been [adjective] lately?
+        patternMeaning: 你最近一直……吗？
+        direction: zh_to_en
+        items:
+          - zh: 你最近忙吗？
+            answer: Have you been busy lately?
+            hint: busy 是忙
+          - zh: 你最近累吗？
+            answer: Have you been tired lately?
+            hint: tired 是累
+          - zh: 她最近忙吗？
+            answer: Has she been busy lately?
+            hint: 换成 she，用 Has she
+          - zh: 我最近不忙。你呢？
+            answer: I haven't been busy lately. How about you?
+            hint: haven't been 是否定
+          - zh: 你最近忙吗？是啊，最近工作特别忙。
+            answer: 'A: Have you been busy lately? B: Yeah, work''s been pretty crazy.'
+            hint: work's been pretty crazy 是工作特别忙
+      - key: have-you-been-adj-listen
+        type: pattern_drill
+        title: 听懂最近是不是某种状态
+        pattern: Have you been [adjective] lately?
+        patternMeaning: 你最近一直……吗？
+        direction: en_to_zh
+        items:
+          - en: Have you been busy lately?
+            answer: 你最近忙吗？
+            hint: lately 是最近
+          - en: Have you been quiet lately?
+            answer: 你最近很安静吗？
+            hint: quiet 是安静
+          - en: 'A: Have you been busy lately? B: Yeah, work''s been pretty crazy.'
+            answer: A：你最近忙吗？B：是啊，最近工作特别忙。
+            hint: pretty crazy 是特别忙

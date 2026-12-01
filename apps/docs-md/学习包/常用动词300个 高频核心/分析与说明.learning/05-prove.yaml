@@ -1,0 +1,369 @@
+learning:
+  exercises:
+    pipeline:
+      - key: prove-your-claim
+        kind: chunk
+        type: chunk_substitution
+        title: 说证明你的主张
+        chunk: prove your claim
+        chunkMeaning: 证明你的说法
+        direction: zh_to_en
+        items:
+          - zh: 你得证明自己的主张。
+            answer: You need to prove your claim.
+            hint: You need to prove
+          - zh: 法庭要求控方用证据支撑指控。
+            answer: The court asked the prosecution to prove their claim.
+            hint: the prosecution
+          - zh: 评论要拿出数据，不能空口论断。
+            answer: Critics must prove their claim with data.
+            hint: with data
+      - key: evidence-proved-that
+        kind: chunk
+        type: chunk_substitution
+        title: 说证据证明在场
+        chunk: evidence proved that he was there
+        chunkMeaning: 证据证明他当时在
+        direction: zh_to_en
+        items:
+          - zh: 证据证明他当时在场上。
+            answer: The evidence proved that he was there.
+            hint: The evidence proved
+          - zh: 监控确凿说明他昨晚到过仓库。
+            answer: The footage proved that he was there last night.
+            hint: last night
+          - zh: 证人证词证实他当时在会议室。
+            answer: Testimony proved that he was there in the meeting room.
+            hint: in the meeting room
+      - key: proved-everyone-wrong
+        kind: chunk
+        type: chunk_substitution
+        title: 说证明大家都错了
+        chunk: proved everyone wrong
+        chunkMeaning: 证明大家都看错了
+        direction: zh_to_en
+        items:
+          - zh: 他证明大家都错了。
+            answer: He proved everyone wrong.
+            hint: He proved everyone wrong
+          - zh: 决赛表现让质疑者闭嘴。
+            answer: The final performance proved everyone wrong.
+            hint: The final performance
+          - zh: 实验结果跟预测相反，打脸怀疑论者。
+            answer: The experiment proved everyone wrong about the model.
+            hint: about the model
+      - key: decision-proved-to-be-mistake
+        kind: chunk
+        type: chunk_substitution
+        title: 说决定最终被证明是错
+        chunk: decision proved to be a mistake
+        chunkMeaning: 决定最终被证明是错误
+        direction: zh_to_en
+        items:
+          - zh: 这个决定最后被证明是个错误。
+            answer: The decision proved to be a mistake.
+            hint: The decision proved to be
+          - zh: 匆忙并购事后看显然是个败笔。
+            answer: The rushed merger proved to be a mistake.
+            hint: The rushed merger
+          - zh: 临时降价策略回顾起来并不明智。
+            answer: The temporary price cut proved to be a mistake.
+            hint: temporary price cut
+      - key: proven-effective
+        kind: chunk
+        type: chunk_substitution
+        title: 说方法已被证明有效
+        chunk: method has been proven effective
+        chunkMeaning: 方法已被证明有效
+        direction: zh_to_en
+        items:
+          - zh: 这种方法已被证明有效。
+            answer: The method has been proven effective.
+            hint: The method has been proven
+          - zh: 间隔重复在多场试验中证实管用。
+            answer: Spaced repetition has been proven effective in trials.
+            hint: Spaced repetition
+          - zh: 新疫苗大规模使用后证实保护力强。
+            answer: The new vaccine has been proven effective at scale.
+            hint: at scale
+      - key: not-scientifically-proven
+        kind: chunk
+        type: chunk_substitution
+        title: 说未经科学证实
+        chunk: claim has not been scientifically proven
+        chunkMeaning: 说法尚未经科学证明
+        direction: zh_to_en
+        items:
+          - zh: 这一说法尚未经过科学证实。
+            answer: The claim has not been scientifically proven.
+            hint: The claim has not been
+          - zh: 保健品广告夸大了未经验证的功效。
+            answer: The ad sells benefits that have not been scientifically proven.
+            hint: benefits that have not been
+          - zh: 民间偏方缺少对照实验支撑。
+            answer: The folk remedy has not been scientifically proven.
+            hint: folk remedy
+      - key: not-conclusively-prove
+        kind: chunk
+        type: chunk_substitution
+        title: 说证据不能确证理论
+        chunk: evidence does not conclusively prove the theory
+        chunkMeaning: 证据不能确凿证明该理论
+        direction: zh_to_en
+        items:
+          - zh: 证据不能确凿地证明这个理论。
+            answer: The evidence does not conclusively prove the theory.
+            hint: does not conclusively prove
+          - zh: 现有样本不足以一锤定音。
+            answer: The current sample does not conclusively prove the theory.
+            hint: current sample
+          - zh: 批评者指出数据尚有多种解释空间。
+            answer: Critics say the data do not conclusively prove the theory.
+            hint: Critics say
+      - key: proved-useful
+        kind: chunk
+        type: chunk_substitution
+        title: 说实践证明有用
+        chunk: framework proved useful in practice
+        chunkMeaning: 框架在实践中证明有用
+        direction: zh_to_en
+        items:
+          - zh: 这个框架在实践中证明很有用。
+            answer: The framework proved useful in practice.
+            hint: The framework proved useful
+          - zh: 模板在现场调试中派上大用场。
+            answer: The template proved useful in practice on site.
+            hint: on site
+          - zh: 检查清单在急诊分流里证实好用。
+            answer: The checklist proved useful in practice in triage.
+            hint: in triage
+      - key: proved-difficult
+        kind: chunk
+        type: chunk_substitution
+        title: 说事实证明很难
+        chunk: task proved more difficult than expected
+        chunkMeaning: 任务比预想的难
+        direction: zh_to_en
+        items:
+          - zh: 这项任务比预想中难得多。
+            answer: The task proved more difficult than expected.
+            hint: The task proved more difficult
+          - zh: 跨部门对齐出乎意料地棘手。
+            answer: Alignment across departments proved more difficult than expected.
+            hint: Alignment across departments
+          - zh: 原计划一周的迁移拖成了三周。
+            answer: The migration proved more difficult than expected.
+            hint: The migration
+      - key: not-enough-prove-point
+        kind: chunk
+        type: chunk_substitution
+        title: 说单例不足以证明观点
+        chunk: one example is not enough to prove your point
+        chunkMeaning: 一个例子不足以证明你的观点
+        direction: zh_to_en
+        items:
+          - zh: 一个例子不足以证明你的观点。
+            answer: One example is not enough to prove your point.
+            hint: One example is not enough
+          - zh: 辩论时导师提醒别靠个例服人。
+            answer: In debate, the coach said one example is not enough to prove your point.
+            hint: the coach said
+          - zh: 孤证难立，得多举几例才站得住脚。
+            answer: A lone case is not enough to prove your point.
+            hint: A lone case
+      - key: prove-listen
+        kind: chunk
+        type: chunk_substitution
+        title: 听懂证明与证实
+        chunk: prove
+        chunkMeaning: 证明
+        direction: en_to_zh
+        items:
+          - en: Can you prove that the numbers are correct?
+            answer: 你能证明这些数字是对的吗？
+            hint: the numbers are correct
+          - en: The trial proved more stressful than she imagined.
+            answer: 庭审比她想象的更有压力。
+            hint: more stressful
+          - en: His research has not been scientifically proven yet.
+            answer: 他的研究尚未得到科学证实。
+            hint: scientifically proven
+      - key: prove-state
+        type: vocab_sentence_building
+        title: 说 prove 与常见搭配
+        vocabWord: prove
+        vocabMeaning: 证明；结果是
+        direction: zh_to_en
+        patterns:
+          - chunk: prove useful
+            items:
+              - zh: 小程序在线上线下联动里很实用。
+                answer: The mini app proved useful for linking online and offline flows.
+                hint: linking online and offline
+              - zh: 双语手册在海外出差时帮了大忙。
+                answer: The bilingual guide proved useful overseas.
+                hint: overseas
+          - chunk: prove difficult
+            items:
+              - zh: 精简文案比加字更难。
+                answer: Cutting copy proved more difficult than adding words.
+                hint: Cutting copy
+              - zh: 在截止日期前统一格式出乎意料地费劲。
+                answer: Unifying formats before the deadline proved difficult.
+                hint: Unifying formats
+          - chunk: prove your point
+            items:
+              - zh: 引用两名用户就能把论点说圆。
+                answer: Two user quotes can prove your point.
+                hint: Two user quotes
+              - zh: 对照实验更有力地支撑你的观点。
+                answer: A controlled test can prove your point more strongly.
+                hint: more strongly
+      - key: prove-that-other
+        type: pattern_drill
+        title: 说证明别的从句
+        pattern: Can you prove that [clause]?
+        patternMeaning: 能否证明……
+        direction: zh_to_en
+        items:
+          - zh: 你能证明系统没有泄露数据吗？
+            answer: Can you prove that the system did not leak data?
+            hint: did not leak data
+          - zh: 能否证明改动提升了留存？
+            answer: Can you prove that the change improved retention?
+            hint: improved retention
+          - zh: 能证实供应商按时交货了吗？
+            answer: Can you prove that the vendor delivered on time?
+            hint: delivered on time
+      - key: proved-adjective-other
+        type: pattern_drill
+        title: 说事实证明很……
+        pattern: "[Something] proved [adjective]."
+        patternMeaning: ……最终被证明……
+        direction: zh_to_en
+        items:
+          - zh: 远程入职最后证明是可行的。
+            answer: Remote onboarding proved feasible.
+            hint: Remote onboarding
+          - zh: 这座桥后来证实造价偏高。
+            answer: The bridge proved expensive.
+            hint: The bridge
+          - zh: 新政策起初不起眼，后来被证明很关键。
+            answer: The policy proved crucial later.
+            hint: proved crucial later
+      - key: scientifically-proven-other
+        type: pattern_drill
+        title: 说别的主张经科学证实
+        pattern: scientifically proven
+        patternMeaning: 经科学验证
+        direction: zh_to_en
+        items:
+          - zh: 只有科学验证过的剂量才建议服用。
+            answer: Only scientifically proven doses are recommended.
+            hint: doses are recommended
+          - zh: 宣传不得标榜未经证实的疗效。
+            answer: Ads must not claim scientifically proven cures without evidence.
+            hint: without evidence
+          - zh: 这种方法已在多国试验中被证实。
+            answer: The approach is scientifically proven across multiple trials.
+            hint: across multiple trials
+      - key: prove-conclusively-other
+        type: pattern_drill
+        title: 说确凿证明别的事
+        pattern: prove conclusively
+        patternMeaning: 确凿证明
+        direction: zh_to_en
+        items:
+          - zh: 还需要对照试验才能一锤定音。
+            answer: We need a controlled trial to prove conclusively that it works.
+            hint: that it works
+          - zh: 基因测序可确证亲子关系。
+            answer: Sequencing can prove conclusively who the parent is.
+            hint: who the parent is
+          - zh: 双层账簿一旦对上就能定案。
+            answer: Matching the two ledgers would prove conclusively who was responsible.
+            hint: who was responsible
+      - key: prove-to-be-other
+        type: pattern_drill
+        title: 说最终被证明是……
+        pattern: prove to be
+        patternMeaning: 最终证明是
+        direction: zh_to_en
+        items:
+          - zh: 临时主管后来成了常驻负责人。
+            answer: The interim lead proved to be the right long-term manager.
+            hint: the right long-term manager
+          - zh: 小错误累积成大事故。
+            answer: Small glitches proved to be a major outage.
+            hint: a major outage
+          - zh: 警告被证实不是虚惊一场。
+            answer: The warning proved to be justified.
+            hint: proved to be justified
+      - key: enough-to-prove-other
+        type: pattern_drill
+        title: 用别的依据论证观点
+        pattern: enough to prove your point
+        patternMeaning: 足以证明观点
+        direction: zh_to_en
+        items:
+          - zh: 两组数据并列就足够说明趋势了。
+            answer: Two trend lines side by side are enough to prove your point.
+            hint: Two trend lines
+          - zh: 一封邮件往来已能坐实时间线。
+            answer: One email thread is enough to prove your point about the timeline.
+            hint: about the timeline
+          - zh: 客户复购率足以支撑你的假设。
+            answer: Repeat purchase rates are enough to prove your point.
+            hint: Repeat purchase rates
+      - key: prove-that-build
+        type: sentence_decomposition
+        title: 把证据证明说完整
+        sourceKind: chunk
+        sourceText: evidence proved that he was there
+        fullSentence: Even without a confession, the evidence proved that he was there when the servers went down.
+        fullSentenceZh: 即使他没有认罪，证据也证明服务器宕机时他人在现场。
+        levels:
+          - level: 1
+            label: 核心句
+            en: The evidence proved that he was there.
+            zh: 证据证明他在场。
+            highlight: ''
+            hint: 先说证据证明在场
+          - level: 2
+            label: 加时间
+            en: The evidence proved that he was there when the servers went down.
+            zh: 证据证明服务器宕机时他在场。
+            highlight: when the servers went down
+            hint: 加上服务器宕机时
+          - level: 3
+            label: 完整句
+            en: Even without a confession, the evidence proved that he was there when the servers went down.
+            zh: 即使他没有认罪，证据也证明服务器宕机时他人在现场。
+            highlight: Even without a confession
+            hint: 补上即使没有认罪
+      - key: proved-useful-build
+        type: sentence_decomposition
+        title: 把实践证明有用说完整
+        sourceKind: chunk
+        sourceText: framework proved useful in practice
+        fullSentence: Skeptics doubted it at first, but the framework proved useful in practice once teams adopted it daily.
+        fullSentenceZh: 起初有人质疑，但团队每天用下来，这个框架在实践中确实管用。
+        levels:
+          - level: 1
+            label: 核心句
+            en: The framework proved useful in practice.
+            zh: 框架在实践中证明有用。
+            highlight: ''
+            hint: 先说实践中有用
+          - level: 2
+            label: 加条件
+            en: Once teams used it daily, the framework proved useful in practice.
+            zh: 团队每天用起来后，框架在实践中证明有用。
+            highlight: Once teams used it daily
+            hint: 加上每天用之后
+          - level: 3
+            label: 完整句
+            en: Skeptics doubted it at first, but the framework proved useful in practice once teams adopted it daily.
+            zh: 起初有人质疑，但团队每天用下来，这个框架在实践中确实管用。
+            highlight: Skeptics doubted it at first
+            hint: 补上起初有人质疑

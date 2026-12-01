@@ -1,0 +1,385 @@
+learning:
+  exercises:
+    pipeline:
+      - key: examine-the-evidence
+        kind: chunk
+        type: chunk_substitution
+        title: 说检查证据
+        chunk: examine the evidence
+        chunkMeaning: 审查证据
+        direction: zh_to_en
+        items:
+          - zh: 请检查这些证据。
+            answer: Examine the evidence.
+            hint: Examine the evidence
+          - zh: 陪审团需要时间审查证据。
+            answer: The jury needs time to examine the evidence.
+            hint: needs time
+          - zh: 写结论前，应先审查证据是否充分。
+            answer: Before you write the conclusion, examine whether the evidence is enough.
+            hint: whether the evidence is enough
+      - key: report-examines-problem
+        kind: chunk
+        type: chunk_substitution
+        title: 说报告深入研究问题
+        chunk: report examines the problem in detail
+        chunkMeaning: 报告详细剖析该问题
+        direction: zh_to_en
+        items:
+          - zh: 这份报告详细研究了这个问题。
+            answer: The report examines the problem in detail.
+            hint: examines the problem in detail
+          - zh: 白皮书会深入剖析交通拥堵问题。
+            answer: The white paper examines the traffic problem in detail.
+            hint: traffic problem
+          - zh: 目录显示第三章会细查延迟问题。
+            answer: The table of contents shows chapter three examines the delay problem in detail.
+            hint: chapter three
+      - key: study-examines-relationship
+        kind: chunk
+        type: chunk_substitution
+        title: 说研究二者关系
+        chunk: study examines the relationship between sleep and performance
+        chunkMeaning: 研究睡眠与表现的关系
+        direction: zh_to_en
+        items:
+          - zh: 这项研究探讨睡眠与表现的关系。
+            answer: The study examines the relationship between sleep and performance.
+            hint: between sleep and performance
+          - zh: 新论文审视饮食与注意力的关联。
+            answer: The new paper examines the relationship between diet and attention.
+            hint: between diet and attention
+          - zh: 跨校项目将检视练习量与口语进步的关系。
+            answer: The cross-school project will examine the relationship between practice volume and speaking progress.
+            hint: practice volume and speaking progress
+      - key: examined-whether-improved
+        kind: chunk
+        type: chunk_substitution
+        title: 说考察是否改善
+        chunk: examined whether the change improved performance
+        chunkMeaning: 考察改动是否提升了表现
+        direction: zh_to_en
+        items:
+          - zh: 我们考察了改动是否提升了表现。
+            answer: We examined whether the change improved performance.
+            hint: whether the change improved performance
+          - zh: 评审要核查新版本有没有提高效率。
+            answer: Reviewers examined whether the update improved efficiency.
+            hint: improved efficiency
+          - zh: 他们分析了培训有没有减少错误率。
+            answer: They examined whether the training reduced error rates.
+            hint: reduced error rates
+      - key: examine-sentence-closely
+        kind: chunk
+        type: chunk_substitution
+        title: 说更细看句子
+        chunk: examine the sentence more closely
+        chunkMeaning: 更仔细地审视句子
+        direction: zh_to_en
+        items:
+          - zh: 请更仔细地审视这个句子。
+            answer: Examine the sentence more closely.
+            hint: more closely
+          - zh: 批改时老师会逐句细查结构。
+            answer: When grading, the teacher examines each sentence more closely.
+            hint: each sentence
+          - zh: 发现语感别扭时，应再细看原句。
+            answer: When something sounds off, examine the sentence more closely.
+            hint: When something sounds off
+      - key: evidence-carefully-examined
+        kind: chunk
+        type: chunk_substitution
+        title: 说证据被仔细检查
+        chunk: evidence was carefully examined
+        chunkMeaning: 证据经过了仔细审查
+        direction: zh_to_en
+        items:
+          - zh: 证据经过了仔细检查。
+            answer: The evidence was carefully examined.
+            hint: was carefully examined
+          - zh: 听证会上，每一条记录都被仔细核对。
+            answer: At the hearing, every record was carefully examined.
+            hint: every record
+          - zh: 发表前，同行评审会仔细审查数据。
+            answer: Before publication, peer reviewers carefully examine the evidence.
+            hint: peer reviewers
+      - key: closely-examine-assumptions
+        kind: chunk
+        type: chunk_substitution
+        title: 说审视模型背后的假设
+        chunk: closely examine the assumptions behind the model
+        chunkMeaning: 审视模型背后假设
+        direction: zh_to_en
+        items:
+          - zh: 请深入审视模型背后的假设。
+            answer: Closely examine the assumptions behind the model.
+            hint: assumptions behind the model
+          - zh: 质疑者应细查预测算法的前提。
+            answer: Skeptics should closely examine the assumptions behind the forecast algorithm.
+            hint: forecast algorithm
+          - zh: 改参数前先审视理论假设是否成立。
+            answer: Before changing parameters, closely examine the assumptions behind the model.
+            hint: Before changing parameters
+      - key: investigators-examined-evidence
+        kind: chunk
+        type: chunk_substitution
+        title: 说调查人员检查证据
+        chunk: investigators examined the evidence
+        chunkMeaning: 调查方审查了证据
+        direction: zh_to_en
+        items:
+          - zh: 调查人员审查了证据。
+            answer: Investigators examined the evidence.
+            hint: Investigators examined the evidence
+          - zh: 警方在现场重新检验物证。
+            answer: Police examined the evidence again at the scene.
+            hint: at the scene
+          - zh: 独立小组将彻查举报材料。
+            answer: An independent panel will examine the evidence in the complaint.
+            hint: in the complaint
+      - key: examine-issue-in-detail
+        kind: chunk
+        type: chunk_substitution
+        title: 说详细研究议题
+        chunk: next chapter examines this issue in detail
+        chunkMeaning: 下一章详述此议题
+        direction: zh_to_en
+        items:
+          - zh: 下一章将详细讨论这个问题。
+            answer: The next chapter examines this issue in detail.
+            hint: examines this issue in detail
+          - zh: 附录 B 会细述隐私风险。
+            answer: Appendix B examines this issue in detail.
+            hint: Appendix B
+          - zh: 后半部分教材深入剖析发音难点。
+            answer: The second half of the course examines this issue in detail.
+            hint: The second half
+      - key: doctor-examined-patient
+        kind: chunk
+        type: chunk_substitution
+        title: 说医生检查患者
+        chunk: doctor examined the patient carefully
+        chunkMeaning: 医生仔细为患者做检查
+        direction: zh_to_en
+        items:
+          - zh: 医生仔细检查了患者。
+            answer: The doctor examined the patient carefully.
+            hint: examined the patient carefully
+          - zh: 急诊室医生快速而仔细地查体。
+            answer: The ER doctor examined the patient carefully despite the rush.
+            hint: despite the rush
+          - zh: 随访时护士协助医生复查伤口。
+            answer: At follow-up, the nurse helped as the doctor examined the patient carefully.
+            hint: At follow-up
+      - key: examine-listen
+        kind: chunk
+        type: chunk_substitution
+        title: 听懂检查与详述
+        chunk: examine
+        chunkMeaning: 检查；详细研究
+        direction: en_to_zh
+        items:
+          - en: Examine the evidence before you blame anyone.
+            answer: 指责任何人之前先审查证据。
+            hint: before you blame anyone
+          - en: The report examines the problem in detail on page twelve.
+            answer: 报告第十二页详细研究了这个问题。
+            hint: on page twelve
+          - en: We need to closely examine the assumptions behind this forecast.
+            answer: 我们需要审视这份预测背后的假设。
+            hint: assumptions behind this forecast
+      - key: examine-state
+        type: vocab_sentence_building
+        title: 说查证据、细看与详述
+        vocabWord: examine
+        vocabMeaning: 检查；详细研究
+        direction: zh_to_en
+        patterns:
+          - chunk: examine the evidence
+            items:
+              - zh: 律师要求法庭审查邮件证据。
+                answer: The lawyer asked the court to examine the email evidence.
+                hint: email evidence
+              - zh: 发表前团队会再查一遍原始记录。
+                answer: Before publishing, the team will examine the evidence again.
+                hint: again
+          - chunk: carefully examine
+            items:
+              - zh: 批改作文时要仔细查逻辑链。
+                answer: When marking essays, carefully examine the logic chain.
+                hint: logic chain
+              - zh: 审计员仔细核对每一项支出。
+                answer: Auditors carefully examine every expense item.
+                hint: every expense item
+          - chunk: examine in detail
+            items:
+              - zh: 手册下节会详述安全流程。
+                answer: The manual's next section examines safety procedures in detail.
+                hint: safety procedures
+              - zh: 纪录片区将细究气候变迁对农业的影响。
+                answer: The documentary examines climate impacts on farming in detail.
+                hint: climate impacts on farming
+      - key: examine-problem-other
+        type: pattern_drill
+        title: 说研究别的问题
+        pattern: examine [problem/issue]
+        patternMeaning: 研究问题
+        direction: zh_to_en
+        items:
+          - zh: 论文要研究城市噪音问题。
+            answer: The thesis examines the urban noise problem.
+            hint: urban noise problem
+          - zh: 委员会将审视招聘歧视投诉。
+            answer: The committee will examine hiring bias complaints.
+            hint: hiring bias complaints
+          - zh: 报刊细查了数据泄露事件。
+            answer: The press examined the data leak in detail.
+            hint: in detail
+      - key: examine-relationship-other
+        type: pattern_drill
+        title: 说研究别的关系
+        pattern: examine the relationship between
+        patternMeaning: 研究……之间的关系
+        direction: zh_to_en
+        items:
+          - zh: 研究审视阅读与词汇量的关系。
+            answer: The study examines the relationship between reading and vocabulary size.
+            hint: reading and vocabulary size
+          - zh: 我们正检视价格与销量的关联。
+            answer: We are examining the relationship between price and sales.
+            hint: price and sales
+          - zh: 课程会探讨动机与坚持度的关系。
+            answer: The course examines the relationship between motivation and persistence.
+            hint: motivation and persistence
+      - key: examine-whether-other
+        type: pattern_drill
+        title: 说考察别的条件
+        pattern: examine whether [clause]
+        patternMeaning: 考察是否……
+        direction: zh_to_en
+        items:
+          - zh: 团队要核查补丁是否修复漏洞。
+            answer: The team examined whether the patch fixed the flaw.
+            hint: fixed the flaw
+          - zh: 评委考察选手是否理解题意。
+            answer: Judges examine whether contestants understand the prompt.
+            hint: understand the prompt
+          - zh: 研究检视新政策是否减少浪费。
+            answer: The study examines whether the new policy reduced waste.
+            hint: reduced waste
+      - key: closely-examine-other
+        type: pattern_drill
+        title: 说审视别的对象
+        pattern: closely examine
+        patternMeaning: 仔细审视
+        direction: zh_to_en
+        items:
+          - zh: 编辑要细读合同中的免责条款。
+            answer: Editors should closely examine the disclaimer clauses in the contract.
+            hint: disclaimer clauses
+          - zh: 考古学家细察陶器上的纹路。
+            answer: Archaeologists closely examine patterns on the pottery.
+            hint: patterns on the pottery
+          - zh: 讲评时学生应细看自己的录音。
+            answer: During review, students should closely examine their own recordings.
+            hint: their own recordings
+      - key: examine-patient-other
+        type: pattern_drill
+        title: 说检查别的患者
+        pattern: examine the patient
+        patternMeaning: 检查患者
+        direction: zh_to_en
+        items:
+          - zh: 儿科医生仔细检查婴幼儿。
+            answer: The pediatrician examined the infant carefully.
+            hint: the infant carefully
+          - zh: 体检时护士先量生命体征再让医生查体。
+            answer: During the checkup, nurses took vitals before the doctor examined the patient.
+            hint: took vitals
+          - zh: 远程会诊前，当地医生会先当面查体。
+            answer: Before telemedicine, the local doctor examined the patient in person.
+            hint: in person
+      - key: examine-when-output
+        type: pattern_drill
+        title: 说细心审视自己的输出
+        pattern: when you examine your own output carefully
+        patternMeaning: 认真检查自己的产出时
+        direction: zh_to_en
+        items:
+          - zh: 认真检查自己的口语输出时，会发现重复用词。
+            answer: When you examine your own output carefully, you notice repeated words.
+            hint: repeated words
+          - zh: 细看自己的写作，往往能发现搭配问题。
+            answer: When you examine your own output carefully, you often spot collocation issues.
+            hint: collocation issues
+          - zh: 每次录音回放并细听，进步会更快。
+            answer: When you examine your own output carefully after each recording, progress speeds up.
+            hint: after each recording
+      - key: examine-how-other
+        type: pattern_drill
+        title: 说研究人们如何反应
+        pattern: examine how [clause]
+        patternMeaning: 研究人们如何……
+        direction: zh_to_en
+        items:
+          - zh: 论文研究学习者如何响应不同反馈。
+            answer: The paper examines how learners respond to different feedback.
+            hint: respond to different feedback
+          - zh: 调查审视用户如何发现新功能。
+            answer: The survey examines how users discover new features.
+            hint: discover new features
+          - zh: 课程探讨学生如何把语法放进真实对话。
+            answer: The class examines how students apply grammar in real conversation.
+            hint: apply grammar in real conversation
+      - key: examine-evidence-build
+        type: sentence_decomposition
+        title: 把检查证据说完整
+        sourceKind: chunk
+        sourceText: examine the evidence
+        fullSentence: Before we publish, we should examine the evidence, note what is missing, and adjust our conclusion accordingly.
+        fullSentenceZh: 发表前我们应审查证据、记下缺口，并据此调整结论。
+        levels:
+          - level: 1
+            label: 核心句
+            en: Examine the evidence.
+            zh: 检查证据。
+            highlight: ''
+            hint: 先说检查证据
+          - level: 2
+            label: 加时机
+            en: Before we publish, examine the evidence.
+            zh: 发表前先检查证据。
+            highlight: Before we publish
+            hint: 补上发表前
+          - level: 3
+            label: 完整句
+            en: Before we publish, we should examine the evidence, note what is missing, and adjust our conclusion accordingly.
+            zh: 发表前我们应审查证据、记下缺口，并据此调整结论。
+            highlight: adjust our conclusion accordingly
+            hint: 补上调整结论
+      - key: closely-examine-build
+        type: sentence_decomposition
+        title: 把审视假设说完整
+        sourceKind: chunk
+        sourceText: closely examine the assumptions behind the model
+        fullSentence: When the forecast missed badly, we had to closely examine the assumptions behind the model and rebuild it from scratch.
+        fullSentenceZh: 预测严重失准时，我们不得不审视模型背后的假设并从头重建。
+        levels:
+          - level: 1
+            label: 核心句
+            en: Closely examine the assumptions behind the model.
+            zh: 审视模型背后的假设。
+            highlight: ''
+            hint: 先说审视假设
+          - level: 2
+            label: 加原因
+            en: When the forecast missed, closely examine the assumptions behind the model.
+            zh: 预测失准时，要审视模型背后的假设。
+            highlight: When the forecast missed
+            hint: 补上预测失准
+          - level: 3
+            label: 完整句
+            en: When the forecast missed badly, we had to closely examine the assumptions behind the model and rebuild it from scratch.
+            zh: 预测严重失准时，我们不得不审视模型背后的假设并从头重建。
+            highlight: rebuild it from scratch
+            hint: 补上从头重建

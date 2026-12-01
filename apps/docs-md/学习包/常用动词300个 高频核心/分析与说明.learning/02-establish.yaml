@@ -1,0 +1,369 @@
+learning:
+  exercises:
+    pipeline:
+      - key: establish-the-facts
+        kind: chunk
+        type: chunk_substitution
+        title: 说先确定事实
+        chunk: first need to establish the facts
+        chunkMeaning: 首先需要弄清事实
+        direction: zh_to_en
+        items:
+          - zh: 我们首先需要确定事实。
+            answer: We first need to establish the facts.
+            hint: We first need to
+          - zh: 调查前应先把基本事实厘清。
+            answer: Before the inquiry, we need to establish the facts first.
+            hint: Before the inquiry
+          - zh: 记者强调报道前得核实事实。
+            answer: The reporter stressed that we need to establish the facts before publishing.
+            hint: before publishing
+      - key: established-that-no-data-lost
+        kind: chunk
+        type: chunk_substitution
+        title: 说调查确认数据未丢
+        chunk: investigation established that no data had been lost
+        chunkMeaning: 调查确认没有数据丢失
+        direction: zh_to_en
+        items:
+          - zh: 调查确认没有丢失任何数据。
+            answer: The investigation established that no data had been lost.
+            hint: The investigation established
+          - zh: 审计最终认定备份完整无缺。
+            answer: The audit established that no backups were missing.
+            hint: no backups were missing
+          - zh: 官方通报称经核查文件都在。
+            answer: The official notice established that all files were intact after verification.
+            hint: all files were intact
+      - key: establish-whether-related
+        kind: chunk
+        type: chunk_substitution
+        title: 说确定是否相关
+        chunk: establish whether the two events are related
+        chunkMeaning: 确定两起事件是否有关
+        direction: zh_to_en
+        items:
+          - zh: 要确定这两起事件是否相关。
+            answer: We need to establish whether the two events are related.
+            hint: We need to establish whether
+          - zh: 分析师正在判断故障与更新有没有联系。
+            answer: Analysts are trying to establish whether the outage and the update are related.
+            hint: the outage and the update
+          - zh: 法官要求查明指控与证据是否对应。
+            answer: The judge asked to establish whether the charges match the evidence.
+            hint: match the evidence
+      - key: establishes-relationship
+        kind: chunk
+        type: chunk_substitution
+        title: 说研究确立变量关系
+        chunk: study establishes a relationship between the two variables
+        chunkMeaning: 研究确立两变量间关系
+        direction: zh_to_en
+        items:
+          - zh: 研究确立了两个变量之间的关系。
+            answer: The study establishes a relationship between the two variables.
+            hint: The study establishes
+          - zh: 这篇论文证明睡眠与成绩存在关联。
+            answer: The paper establishes a relationship between sleep and grades.
+            hint: sleep and grades
+          - zh: 新模型说明价格与需求彼此牵动。
+            answer: The new model establishes a relationship between price and demand.
+            hint: price and demand
+      - key: not-yet-established-cause
+        kind: chunk
+        type: chunk_substitution
+        title: 说尚未确定原因
+        chunk: haven't yet established the cause
+        chunkMeaning: 尚未查明原因
+        direction: zh_to_en
+        items:
+          - zh: 我们还没确定原因。
+            answer: "We haven't yet established the cause."
+            hint: We haven't yet established
+          - zh: 调查小组至今未找出起火缘由。
+            answer: "The panel hasn't yet established the cause of the fire."
+            hint: of the fire
+          - zh: 技术团队尚未弄清宕机的直接诱因。
+            answer: "The tech team hasn't yet established the cause of the crash."
+            hint: of the crash
+      - key: establish-a-pattern
+        kind: chunk
+        type: chunk_substitution
+        title: 说需要更多数据定规律
+        chunk: more data is needed to establish a pattern
+        chunkMeaning: 需更多数据才能确定规律
+        direction: zh_to_en
+        items:
+          - zh: 需要更多数据才能确定规律。
+            answer: More data is needed to establish a pattern.
+            hint: More data is needed
+          - zh: 样本太小，难看出趋势。
+            answer: The sample is too small to establish a pattern yet.
+            hint: too small；yet
+          - zh: 观察周期拉长后才看得出模式。
+            answer: Only after a longer observation period can we establish a pattern.
+            hint: longer observation period
+      - key: establish-clear-rules
+        kind: chunk
+        type: chunk_substitution
+        title: 说开始前制定规则
+        chunk: establish clear rules before we begin
+        chunkMeaning: 开始前定下清晰规则
+        direction: zh_to_en
+        items:
+          - zh: 开始前我们要先定下清楚规则。
+            answer: We need to establish clear rules before we begin.
+            hint: We need to establish clear rules
+          - zh: 主持人要求各方先约好发言顺序。
+            answer: The chair asked everyone to establish clear rules before the debate.
+            hint: before the debate
+          - zh: 项目启动前须明确协作边界。
+            answer: The team must establish clear rules before the project starts.
+            hint: before the project starts
+      - key: clearly-establishes-what-happened
+        kind: chunk
+        type: chunk_substitution
+        title: 说证据清楚确认经过
+        chunk: evidence clearly establishes what happened
+        chunkMeaning: 证据清楚说明发生了什么
+        direction: zh_to_en
+        items:
+          - zh: 证据清楚地说明了发生了什么。
+            answer: The evidence clearly establishes what happened.
+            hint: The evidence clearly establishes
+          - zh: 监控录像确凿还原了事发过程。
+            answer: The CCTV footage clearly establishes what happened that night.
+            hint: that night
+          - zh: 邮件链清楚记录了决策链条。
+            answer: The email chain clearly establishes what happened in the decision process.
+            hint: in the decision process
+      - key: difficult-establish-connection
+        kind: chunk
+        type: chunk_substitution
+        title: 说难建直接联系
+        chunk: is difficult to establish a direct connection
+        chunkMeaning: 难以确立直接联系
+        direction: zh_to_en
+        items:
+          - zh: 很难确立直接联系。
+            answer: It is difficult to establish a direct connection.
+            hint: It is difficult to establish
+          - zh: 缺少中间变量时难证因果关系。
+            answer: Without mediators, it is difficult to establish a direct connection.
+            hint: Without mediators
+          - zh: 两地事件相隔太久，难扯上直接关系。
+            answer: Because the incidents are far apart in time, it is difficult to establish a direct connection.
+            hint: far apart in time
+      - key: pattern-well-established
+        kind: chunk
+        type: chunk_substitution
+        title: 说模式已得到确认
+        chunk: this pattern is well established
+        chunkMeaning: 这一模式已充分确立
+        direction: zh_to_en
+        items:
+          - zh: 这种模式已经得到充分确认。
+            answer: This pattern is well established.
+            hint: This pattern is well established
+          - zh: 文献里反复验证过这一学习路径。
+            answer: This learning path is well established in the literature.
+            hint: in the literature
+          - zh: 行业里季节性波动已是共识。
+            answer: Seasonal swings in the industry are well established.
+            hint: Seasonal swings
+      - key: establish-listen
+        kind: chunk
+        type: chunk_substitution
+        title: 听懂确定与建立
+        chunk: establish
+        chunkMeaning: 确定；建立
+        direction: en_to_zh
+        items:
+          - en: We need to establish whether the numbers are accurate.
+            answer: 我们需要确认这些数字是否准确。
+            hint: whether the numbers are accurate
+          - en: The report established a clear link between stress and errors.
+            answer: 报告确立了压力与出错之间的明确联系。
+            hint: a clear link
+          - en: They haven't established who made the final call.
+            answer: 他们还没确定谁做了最终决定。
+            hint: who made the final call
+      - key: establish-state
+        type: vocab_sentence_building
+        title: 说 establish 与常见搭配
+        vocabWord: establish
+        vocabMeaning: 确定；建立
+        direction: zh_to_en
+        patterns:
+          - chunk: clearly establish
+            items:
+              - zh: 时间线清楚证明了先后顺序。
+                answer: The timeline clearly establishes the order of events.
+                hint: the order of events
+              - zh: 对比清楚说明两者不属同类。
+                answer: The comparison clearly establishes that they belong to different categories.
+                hint: different categories
+          - chunk: establish the cause
+            items:
+              - zh: 化验旨在查明污染源。
+                answer: The lab work aims to establish the cause of the contamination.
+                hint: of the contamination
+              - zh: 调查还在找事故根因。
+                answer: Investigators are still trying to establish the cause of the accident.
+                hint: of the accident
+          - chunk: establish a connection
+            items:
+              - zh: 访谈试图把用户痛点和流失挂钩。
+                answer: The interviews try to establish a connection between pain points and churn.
+                hint: pain points and churn
+              - zh: 图表显示销量与广告支出相关。
+                answer: The chart establishes a connection between sales and ad spending.
+                hint: sales and ad spending
+      - key: establish-whether-other
+        type: pattern_drill
+        title: 说确定别的情况是否成立
+        pattern: We need to establish whether [clause].
+        patternMeaning: 须确定是否……
+        direction: zh_to_en
+        items:
+          - zh: 我们得弄清补丁是否引入了回归。
+            answer: We need to establish whether the patch introduced a regression.
+            hint: introduced a regression
+          - zh: 要先确认供应商能否按时交货。
+            answer: We need to establish whether the supplier can deliver on time.
+            hint: deliver on time
+          - zh: 律师要核实指控能否站得住脚。
+            answer: The lawyer needs to establish whether the allegations hold up.
+            hint: hold up
+      - key: establish-that-other
+        type: pattern_drill
+        title: 说确认别的从句
+        pattern: establish that [clause]
+        patternMeaning: 确定……
+        direction: zh_to_en
+        items:
+          - zh: 记录证明员工当时在场。
+            answer: The records establish that the employee was on site.
+            hint: was on site
+          - zh: 实验确认新方法更省电。
+            answer: The experiment establishes that the new method saves power.
+            hint: saves power
+          - zh: 听证认定公司知悉风险。
+            answer: The hearing establishes that the company knew the risks.
+            hint: knew the risks
+      - key: establish-rules-other
+        type: pattern_drill
+        title: 说为别的事定规则
+        pattern: establish rules
+        patternMeaning: 制定规则
+        direction: zh_to_en
+        items:
+          - zh: 班级需要建立公平的讨论规则。
+            answer: The class needs to establish rules for fair discussion.
+            hint: for fair discussion
+          - zh: 社区先得约定噪音管控办法。
+            answer: The community must establish rules on noise control first.
+            hint: on noise control
+          - zh: 联盟打算统一数据共享规范。
+            answer: The alliance plans to establish rules for data sharing.
+            hint: for data sharing
+      - key: establish-cause-other
+        type: pattern_drill
+        title: 说查明别的原因
+        pattern: establish the cause
+        patternMeaning: 确定原因
+        direction: zh_to_en
+        items:
+          - zh: 法医还在找死因。
+            answer: Forensics is still trying to establish the cause of death.
+            hint: of death
+          - zh: 工程师要定位延迟源头。
+            answer: Engineers must establish the cause of the latency.
+            hint: of the latency
+          - zh: 气象部门证实暴雨致灾主因。
+            answer: The weather service established the cause of the flooding.
+            hint: of the flooding
+      - key: establish-connection-other
+        type: pattern_drill
+        title: 说建立别的联系
+        pattern: establish a connection
+        patternMeaning: 确立联系
+        direction: zh_to_en
+        items:
+          - zh: 研究把饮食与炎症联系起来。
+            answer: The study establishes a connection between diet and inflammation.
+            hint: diet and inflammation
+          - zh: 散文试图贯通个人经历与理论。
+            answer: The essay establishes a connection between personal experience and theory.
+            hint: personal experience and theory
+          - zh: 数据说明口碑影响转化率。
+            answer: The data establishes a connection between word of mouth and conversion.
+            hint: word of mouth and conversion
+      - key: establish-pattern-other
+        type: pattern_drill
+        title: 说发现别的规律
+        pattern: establish a pattern
+        patternMeaning: 确定规律
+        direction: zh_to_en
+        items:
+          - zh: 分析师从日志里摸出攻击节奏。
+            answer: Analysts established a pattern in the attack logs.
+            hint: in the attack logs
+          - zh: 统计表明错误集中在周五发布。
+            answer: Statistics establish a pattern of errors on Friday releases.
+            hint: of errors on Friday releases
+          - zh: 长期观察揭示候鸟迁徙周期。
+            answer: Long-term observation establishes a pattern in migration cycles.
+            hint: migration cycles
+      - key: establish-facts-build
+        type: sentence_decomposition
+        title: 把确定事实说完整
+        sourceKind: chunk
+        sourceText: first need to establish the facts
+        fullSentence: Before we blame anyone, we first need to establish the facts and hear both sides.
+        fullSentenceZh: 在指责任何人之前，我们得先弄清事实，并听听双方说法。
+        levels:
+          - level: 1
+            label: 核心句
+            en: We first need to establish the facts.
+            zh: 我们首先需要确定事实。
+            highlight: ''
+            hint: 先说需要确定事实
+          - level: 2
+            label: 加条件
+            en: Before we blame anyone, we need to establish the facts.
+            zh: 在指责任何人之前，要确定事实。
+            highlight: Before we blame anyone
+            hint: 加上在指责之前
+          - level: 3
+            label: 完整句
+            en: Before we blame anyone, we first need to establish the facts and hear both sides.
+            zh: 在指责任何人之前，我们得先弄清事实，并听听双方说法。
+            highlight: hear both sides
+            hint: 补上听听双方
+      - key: establish-whether-build
+        type: sentence_decomposition
+        title: 把确定是否相关说完整
+        sourceKind: chunk
+        sourceText: establish whether the two events are related
+        fullSentence: With only hearsay so far, we still need to establish whether the two events are related before we publish.
+        fullSentenceZh: 目前都只是传闻，发表前我们仍需确定这两起事件是否有关。
+        levels:
+          - level: 1
+            label: 核心句
+            en: We need to establish whether the two events are related.
+            zh: 需要确定两起事件是否相关。
+            highlight: ''
+            hint: 先说确定是否相关
+          - level: 2
+            label: 加背景
+            en: With only hearsay, we need to establish whether the two events are related.
+            zh: 眼下只有传闻，得确认两起事件是否有关。
+            highlight: With only hearsay
+            hint: 加上只有传闻
+          - level: 3
+            label: 完整句
+            en: With only hearsay so far, we still need to establish whether the two events are related before we publish.
+            zh: 目前都只是传闻，发表前我们仍需确定这两起事件是否有关。
+            highlight: before we publish
+            hint: 补上发表之前

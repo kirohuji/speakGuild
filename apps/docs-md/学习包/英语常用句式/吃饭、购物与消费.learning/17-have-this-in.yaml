@@ -1,0 +1,41 @@
+learning:
+  exercises:
+    pipeline:
+      - key: have-this-in
+        type: pattern_drill
+        title: Do you have this in：黑色、大一码、M 码
+        pattern: Do you have this in [noun]?
+        patternMeaning: 这个有……的吗？
+        direction: zh_to_en
+        items:
+          - zh: 这个有黑色的吗？
+            answer: Do you have this in black?
+            hint: in black 是黑色
+          - zh: 这个有大一点的尺码吗？
+            answer: Do you have this in a larger size?
+            hint: a larger size 是大一码
+          - zh: 这个有 M 码吗？
+            answer: Do you have this in medium?
+            hint: medium 是 M 码
+          - zh: 没有 S 码吗？那有 M 码吗？
+            answer: You don't have this in small? Do you have this in medium?
+            hint: small 是 S，medium 是 M
+          - zh: 这双鞋有黑色的吗？
+            answer: Do you have these shoes in black?
+            hint: these shoes 换成这双鞋
+      - key: have-this-in-listen
+        type: pattern_drill
+        title: 听懂有没有这个颜色或尺码
+        pattern: Do you have this in [noun]?
+        patternMeaning: 这个有……的吗？
+        direction: en_to_zh
+        items:
+          - en: Do you have this in a smaller size?
+            answer: 这个有小一点的尺码吗？
+            hint: smaller 是更小
+          - en: We don't have this in medium. We have it in large.
+            answer: 这个没有 M 码。有 L 码。
+            hint: large 是 L 码
+          - en: 'A: Do you have this in medium? B: Let me check.'
+            answer: A：这个有 M 码吗？B：我帮你看一下。
+            hint: Let me check 是我看一下

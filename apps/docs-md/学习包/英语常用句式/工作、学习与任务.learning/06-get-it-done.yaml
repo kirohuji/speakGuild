@@ -1,0 +1,41 @@
+learning:
+  exercises:
+    pipeline:
+      - key: get-it-done
+        type: pattern_drill
+        title: get it done：今天、做点工作、她今晚、周五前
+        pattern: I have to get [something] done.
+        patternMeaning: 我得把……搞定。
+        direction: zh_to_en
+        items:
+          - zh: 我今天得把这个搞定。
+            answer: I have to get this done today.
+            hint: get this done 强调把事情做完
+          - zh: 我得做点工作。
+            answer: I need to get some work done.
+            hint: need to 和 have to 都能用
+          - zh: 她今晚得把报告搞定。
+            answer: She has to get the report done tonight.
+            hint: 换成 she
+          - zh: 中午前不用搞定。我得在周五前搞定。
+            answer: I don't have to get it done before noon. I have to get it done by Friday.
+            hint: before noon 是中午前，by Friday 是周五前
+          - zh: 要不要一起去吃午饭？晚点吧，我得先把这个搞定。
+            answer: 'A: Want to grab lunch? B: Maybe later. I have to get this done first.'
+            hint: first 是先做这个
+      - key: get-it-done-listen
+        type: pattern_drill
+        title: 听懂得把事情做完
+        pattern: I have to get [something] done.
+        patternMeaning: 我得把……搞定。
+        direction: en_to_zh
+        items:
+          - en: I have to get this done by the end of the day.
+            answer: 我得在今天结束前把它搞定。
+            hint: by the end of the day 是今天结束前
+          - en: He needs to get the assignment done.
+            answer: 他得把作业搞定。
+            hint: the assignment 是这份作业
+          - en: 'A: Want to grab lunch? B: Maybe later. I have to get the report done first.'
+            answer: A：要不要一起去吃午饭？B：晚点吧，我得先把报告搞定。
+            hint: the report 换成报告

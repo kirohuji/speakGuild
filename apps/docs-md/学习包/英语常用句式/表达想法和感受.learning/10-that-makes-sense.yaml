@@ -1,0 +1,43 @@
+learning:
+  exercises:
+    pipeline:
+      - key: that-makes-sense
+        kind: chunk
+        type: chunk_substitution
+        title: That makes sense：有道理、现在说得通、工作很多
+        chunk: That makes sense.
+        chunkMeaning: 有道理。
+        direction: zh_to_en
+        items:
+          - zh: 有道理。
+            answer: That makes sense.
+            hint: 表示理解并觉得合理
+          - zh: 好吧，现在说得通了。
+            answer: Okay, that makes sense now.
+            hint: now 是现在
+          - zh: 这就说得通了。你最近工作确实很多。
+            answer: That makes sense. You've been working a lot.
+            hint: You've been working a lot 是工作很多
+          - zh: 一开始说不通。现在说得通了。
+            answer: It didn't make sense at first. That makes sense now.
+            hint: didn't make sense 是说不通
+          - zh: 我因为不舒服所以提前走了。那就说得通了。
+            answer: 'A: I left early because I wasn''t feeling well. B: That makes sense.'
+            hint: wasn't feeling well 是不舒服
+      - key: that-makes-sense-listen
+        kind: chunk
+        type: chunk_substitution
+        title: 听懂有道理
+        chunk: That makes sense.
+        chunkMeaning: 有道理。
+        direction: en_to_zh
+        items:
+          - en: That makes sense.
+            answer: 有道理。
+            hint: makes sense 是说得通
+          - en: That makes sense. You've been working a lot.
+            answer: 有道理，你最近工作确实很多。
+            hint: working a lot 是工作很多
+          - en: 'A: I left early because I wasn''t feeling well. B: That makes sense.'
+            answer: A：我因为不舒服所以提前走了。B：那就说得通了。
+            hint: left early 是提前走

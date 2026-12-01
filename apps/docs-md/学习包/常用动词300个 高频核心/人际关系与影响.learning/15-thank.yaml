@@ -1,0 +1,386 @@
+learning:
+  exercises:
+    pipeline:
+      - key: thanked-him-for-help
+        kind: chunk
+        type: chunk_substitution
+        title: 说感谢他的帮助
+        chunk: thanked him for his help
+        chunkMeaning: 感谢他伸出援手
+        direction: zh_to_en
+        items:
+          - zh: 我感谢他帮了忙。
+            answer: I thanked him for his help.
+            hint: I thanked him for his help
+          - zh: 项目收尾后，经理当面谢过实习生。
+            answer: After the launch, the manager thanked him for his help.
+            hint: After the launch
+          - zh: 她差点忘了道谢，直到对方已出门才补了一句。
+            answer: She almost left without thanking him for his help.
+            hint: almost left without
+      - key: thank-you-for-waiting
+        kind: chunk
+        type: chunk_substitution
+        title: 说谢谢等候
+        chunk: Thank you for waiting
+        chunkMeaning: 感谢你耐心等
+        direction: zh_to_en
+        items:
+          - zh: 谢谢你愿意等。
+            answer: Thank you for waiting.
+            hint: Thank you for waiting
+          - zh: 诊所前台对着长队致歉：感谢大家等候。
+            answer: The clinic desk said, "Thank you for waiting."
+            hint: clinic desk
+          - zh: 客服修好页面后，第一时间向还在线的用户致谢。
+            answer: Once the page was fixed, support said thank you for waiting.
+            hint: Once the page was fixed
+      - key: like-to-thank-everyone
+        kind: chunk
+        type: chunk_substitution
+        title: 说想感谢所有帮忙的人
+        chunk: I'd like to thank everyone who helped
+        chunkMeaning: 想向所有施以援手的人致谢
+        direction: zh_to_en
+        items:
+          - zh: 我想感谢所有帮过忙的人。
+            answer: I'd like to thank everyone who helped.
+            hint: I'd like to thank everyone who helped
+          - zh: 颁奖典礼开场，主持人先向志愿者名单致意。
+            answer: At the opening, the host said they'd like to thank everyone who helped.
+            hint: At the opening
+          - zh: 灾后简报末尾，市长署名感谢各方支援。
+            answer: The mayor ended the briefing by saying he'd like to thank everyone who helped.
+            hint: ended the briefing
+      - key: cant-thank-enough
+        kind: chunk
+        type: chunk_substitution
+        title: 说感激不尽
+        chunk: can't thank you enough
+        chunkMeaning: 多谢得不够分量
+        direction: zh_to_en
+        items:
+          - zh: 我真的感激不尽。
+            answer: I can't thank you enough.
+            hint: I can't thank you enough
+          - zh: 借宿一周还帮我改简历，我只能一遍遍说谢不够。
+            answer: After a week on your couch and résumé edits, I can't thank you enough.
+            hint: résumé edits
+          - zh: 邮件里她写给导师：这份推荐信帮了大忙。
+            answer: In her email, she told her advisor she can't thank you enough for the reference.
+            hint: for the reference
+      - key: personally-thank-you
+        kind: chunk
+        type: chunk_substitution
+        title: 说想亲自道谢
+        chunk: wanted to personally thank you
+        chunkMeaning: 想当面郑重感谢
+        direction: zh_to_en
+        items:
+          - zh: 我想亲自向你道谢。
+            answer: I wanted to personally thank you.
+            hint: I wanted to personally thank you
+          - zh: 捐款人没留名，受益人周末特意登门致谢。
+            answer: The donor stayed anonymous, but she wanted to personally thank you.
+            hint: stayed anonymous
+          - zh: 视频会议挂断前，客户说下次来访一定要当面谢。
+            answer: Before ending the call, the client said they wanted to personally thank you.
+            hint: Before ending the call
+      - key: sincerely-thank-support
+        kind: chunk
+        type: chunk_substitution
+        title: 说真诚感谢支持
+        chunk: sincerely thank you for your support
+        chunkMeaning: 衷心感谢你的支持
+        direction: zh_to_en
+        items:
+          - zh: 我们真诚感谢你的支持。
+            answer: We sincerely thank you for your support.
+            hint: We sincerely thank you for your support
+          - zh: 众筹达标后，团队在公告里写给每位出资人。
+            answer: After hitting the goal, the team sincerely thank you for your support in the update.
+            hint: in the update
+          - zh: 校园电台片尾固定一句致谢收听赞助。
+            answer: The campus show ends by saying they sincerely thank you for your support.
+            hint: campus show
+      - key: thank-for-your-time
+        kind: chunk
+        type: chunk_substitution
+        title: 说感谢你抽时间
+        chunk: Thank you for your time
+        chunkMeaning: 感谢你花时间
+        direction: zh_to_en
+        items:
+          - zh: 感谢你抽时间。
+            answer: Thank you for your time.
+            hint: Thank you for your time
+          - zh: 速访结束，记者合上笔记本礼貌道别。
+            answer: As the quick interview ended, the reporter said thank you for your time.
+            hint: quick interview
+          - zh: 免费法律咨询十五分钟到点，律师提醒对方可以离场了。
+            answer: When the free slot ended, the lawyer said thank you for your time.
+            hint: free slot
+      - key: thank-goodness-nobody-hurt
+        kind: chunk
+        type: chunk_substitution
+        title: 说谢天谢地人没事
+        chunk: Thank goodness nobody was hurt
+        chunkMeaning: 万幸无人受伤
+        direction: zh_to_en
+        items:
+          - zh: 谢天谢地，没人受伤。
+            answer: Thank goodness nobody was hurt.
+            hint: Thank goodness nobody was hurt
+          - zh: 吊灯砸下来吓坏全场，事后主持人不断念叨万幸。
+            answer: After the chandelier fell, the host kept saying thank goodness nobody was hurt.
+            hint: chandelier fell
+          - zh: 追尾后两车主蹲在路边松口气。
+            answer: After the rear-end crash, both drivers said thank goodness nobody was hurt.
+            hint: rear-end crash
+      - key: thank-her-in-person
+        kind: chunk
+        type: chunk_substitution
+        title: 说想当面感谢她
+        chunk: wanted to thank her in person
+        chunkMeaning: 想当面跟她道谢
+        direction: zh_to_en
+        items:
+          - zh: 我想当面谢谢她。
+            answer: I wanted to thank her in person.
+            hint: I wanted to thank her in person
+          - zh: 她只在线上帮忙搬家，我打算周末送束花亲自谢。
+            answer: She only helped online, but I wanted to thank her in person with flowers.
+            hint: with flowers
+          - zh: 实习结束，学生跟 HR 说要回校前见导师一面。
+            answer: Before returning to campus, the intern wanted to thank her in person.
+            hint: Before returning to campus
+      - key: forgot-thank-helping
+        kind: chunk
+        type: chunk_substitution
+        title: 说忘了谢她帮忙
+        chunk: forgot to thank her for helping me yesterday
+        chunkMeaning: 忘了为昨天的帮助致谢
+        direction: zh_to_en
+        items:
+          - zh: 我忘了感谢她昨天帮了我。
+            answer: I forgot to thank her for helping me yesterday.
+            hint: I forgot to thank her for helping me yesterday
+          - zh: 今早翻聊天记录才惊觉没回谢那句改稿。
+            answer: Checking chats this morning, I realized I forgot to thank her for helping me yesterday.
+            hint: Checking chats
+          - zh: 他设了提醒，免得再漏掉对姐姐接送孩子的谢。
+            answer: He set a reminder after he forgot to thank her for helping me yesterday.
+            hint: set a reminder
+      - key: thank-supported-project
+        kind: chunk
+        type: chunk_substitution
+        title: 说感谢支持项目的人
+        chunk: thank everyone who supported the project
+        chunkMeaning: 向所有支持该项目的人致谢
+        direction: zh_to_en
+        items:
+          - zh: 我想感谢所有支持这个项目的人。
+            answer: I want to thank everyone who supported the project.
+            hint: I want to thank everyone who supported the project
+          - zh: 募捐达标后，负责人在直播里鞠躬致谢。
+            answer: After the goal was met, the lead said they want to thank everyone who supported the project.
+            hint: the lead
+          - zh: 闭幕短片滚动名单时旁白念出这句。
+            answer: As the credits rolled, the voice-over said they thank everyone who supported the project.
+            hint: voice-over
+      - key: thank-listen
+        kind: chunk
+        type: chunk_substitution
+        title: 听懂对方的感谢
+        chunk: thank
+        chunkMeaning: 感谢
+        direction: en_to_zh
+        items:
+          - en: I can't thank you enough for staying late to fix the export bug.
+            answer: 加班修导出 Bug，我真是感激不尽。
+            hint: export bug
+          - en: Thank goodness nobody was hurt when the shelf came down in the café.
+            answer: 咖啡馆货架塌了，谢天谢地没人受伤。
+            hint: shelf came down
+          - en: I'd like to thank everyone who donated before the fundraiser closed.
+            answer: 筹款截止前，我想感谢所有捐赠的人。
+            hint: fundraiser closed
+      - key: thank-state
+        type: vocab_sentence_building
+        title: 说亲自道谢、真诚感谢与谢天谢地
+        vocabWord: thank
+        vocabMeaning: 感谢
+        direction: zh_to_en
+        patterns:
+          - chunk: personally thank
+            items:
+              - zh: 颁奖后他想亲自感谢评委。
+                answer: After the ceremony, he wanted to personally thank the judges.
+                hint: the judges
+              - zh: 志愿者想当面谢那位匿名捐款者。
+                answer: The volunteer wanted to personally thank the anonymous donor.
+                hint: anonymous donor
+          - chunk: sincerely thank
+            items:
+              - zh: 校方在公开信里向校友真诚致谢。
+                answer: The school sincerely thanked alumni in an open letter.
+                hint: open letter
+              - zh: 组长在复盘会上感谢大家通宵上线。
+                answer: The lead sincerely thanked the team for the overnight launch.
+                hint: overnight launch
+          - chunk: thank goodness
+            items:
+              - zh: 停电四小时，谢天谢地冰箱里的药没坏。
+                answer: The power was out for hours—thank goodness the medicine in the fridge was fine.
+                hint: medicine in the fridge
+              - zh: 航班颠簸剧烈，幸好没人受伤。
+                answer: The flight was rough—thank goodness nobody was hurt.
+                hint: flight was rough
+      - key: thank-for-doing-other
+        type: pattern_drill
+        title: 为别的事感谢某人
+        pattern: Thank [someone] for [doing].
+        patternMeaning: 感谢某人做某事
+        direction: zh_to_en
+        items:
+          - zh: 请谢谢他为我们留座。
+            answer: Thank him for saving us a table.
+            hint: saving us a table
+          - zh: 别忘了感谢她替你改签机票。
+            answer: Don't forget to thank her for rebooking your flight.
+            hint: rebooking your flight
+          - zh: 老板让员工感谢客户耐心等补丁。
+            answer: The boss asked staff to thank clients for waiting patiently for the patch.
+            hint: waiting patiently
+      - key: thank-everyone-other
+        type: pattern_drill
+        title: 感谢另一群人
+        pattern: I'd like to thank everyone who [did].
+        patternMeaning: 我想感谢所有……的人
+        direction: zh_to_en
+        items:
+          - zh: 我想感谢所有连夜排涝的邻居。
+            answer: I'd like to thank everyone who pumped water all night.
+            hint: pumped water
+          - zh: 片尾字幕向每位无偿授权音乐的独立音乐人致谢。
+            answer: The credits say they'd like to thank everyone who licensed their music for free.
+            hint: licensed their music
+          - zh: 毕业典礼上校长感谢所有辅导新生的学长姐。
+            answer: At graduation, the president said he'd like to thank everyone who mentored freshmen.
+            hint: mentored freshmen
+      - key: thank-goodness-other
+        type: pattern_drill
+        title: 在别的事上谢天谢地
+        pattern: Thank goodness [clause]
+        patternMeaning: 谢天谢地……
+        direction: zh_to_en
+        items:
+          - zh: 备份还在，谢天谢地。
+            answer: Thank goodness the backup still worked.
+            hint: backup still worked
+          - zh: 数据线只差一秒就断了，幸好演示讲完了。
+            answer: Thank goodness the talk finished before the cable died.
+            hint: cable died
+          - zh: 护照找到了，不然赶不上海外航班。
+            answer: Thank goodness we found the passport before the international flight.
+            hint: international flight
+      - key: personally-thank-other
+        type: pattern_drill
+        title: 想当面感谢别人
+        pattern: I wanted to personally thank [someone]
+        patternMeaning: 我想亲自感谢……
+        direction: zh_to_en
+        items:
+          - zh: 复查通过后，她想当面谢那位急诊医生。
+            answer: After the follow-up cleared, she wanted to personally thank the ER doctor.
+            hint: ER doctor
+          - zh: 转学成功，男孩盼着见一面原来的班主任。
+            answer: Once the transfer went through, he wanted to personally thank his old homeroom teacher.
+            hint: homeroom teacher
+          - zh: 专辑上线，歌手想亲自谢混音师。
+            answer: When the album dropped, she wanted to personally thank the mixing engineer.
+            hint: mixing engineer
+      - key: cant-thank-enough-other
+        type: pattern_drill
+        title: 对别的事感激不尽
+        pattern: I can't thank you enough for [something]
+        patternMeaning: 对……感激不尽
+        direction: zh_to_en
+        items:
+          - zh: 你连夜改稿，我真是感激不尽。
+            answer: I can't thank you enough for rewriting the draft overnight.
+            hint: rewriting the draft
+          - zh: 邻居收留走失的狗一整晚，主人不知怎么谢才好。
+            answer: I can't thank you enough for keeping my dog safe all night.
+            hint: keeping my dog safe
+          - zh: 同事顶班让我陪产，她发短信说谢不够。
+            answer: She texted that she can't thank you enough for covering her shift for the birth.
+            hint: covering her shift
+      - key: thank-project-other
+        type: pattern_drill
+        title: 感谢支持别的项目
+        pattern: I want to thank everyone who [supported something]
+        patternMeaning: 想感谢所有支持……的人
+        direction: zh_to_en
+        items:
+          - zh: 我想感谢所有支持社区书库翻新的人。
+            answer: I want to thank everyone who supported the library renovation.
+            hint: library renovation
+          - zh: 纪录片导演在首映式上谢资助方。
+            answer: At the premiere, the director wanted to thank everyone who supported the film.
+            hint: supported the film
+          - zh: 开源维护者在 README 里致谢早期贡献者。
+            answer: The maintainer wants to thank everyone who supported the project from day one.
+            hint: from day one
+      - key: thank-waiting-build
+        type: sentence_decomposition
+        title: 把谢谢等候说完整
+        sourceKind: chunk
+        sourceText: Thank you for waiting
+        fullSentence: The clinic was an hour behind, but when my name was called I said, "Thank you for waiting—I'm the one who needed the slot."
+        fullSentenceZh: 诊所晚了一小时，叫到号时我说：「谢谢各位等候——需要这个号的是我了。」
+        levels:
+          - level: 1
+            label: 核心句
+            en: Thank you for waiting.
+            zh: 谢谢你们等候。
+            highlight: ''
+            hint: 先说谢谢等候
+          - level: 2
+            label: 加背景
+            en: The clinic was running late. Thank you for waiting.
+            zh: 诊所拖晚了，谢谢你们等。
+            highlight: running late
+            hint: 加上诊所拖晚了
+          - level: 3
+            label: 完整句
+            en: The clinic was an hour behind, but when my name was called I said, "Thank you for waiting—I'm the one who needed the slot."
+            zh: 诊所晚了一小时，叫到号时我说：「谢谢各位等候——需要这个号的是我了。」
+            highlight: I'm the one who needed the slot
+            hint: 补上叫到号、需要这个号
+      - key: cant-thank-build
+        type: sentence_decomposition
+        title: 把感激不尽说完整
+        sourceKind: chunk
+        sourceText: can't thank you enough
+        fullSentence: You drove two hours in the snow to bring the spare part, and I can't thank you enough—I would've missed the shipment without you.
+        fullSentenceZh: 你冒雪开了两小时车把备件送来，我真是感激不尽——没有你我就赶不上发货了。
+        levels:
+          - level: 1
+            label: 核心句
+            en: I can't thank you enough.
+            zh: 我真是感激不尽。
+            highlight: ''
+            hint: 先说感激不尽
+          - level: 2
+            label: 加原因
+            en: You brought the spare part, and I can't thank you enough.
+            zh: 你把备件送来了，我真是谢不够。
+            highlight: brought the spare part
+            hint: 加上送来备件
+          - level: 3
+            label: 完整句
+            en: You drove two hours in the snow to bring the spare part, and I can't thank you enough—I would've missed the shipment without you.
+            zh: 你冒雪开了两小时车把备件送来，我真是感激不尽——没有你我就赶不上发货了。
+            highlight: missed the shipment
+            hint: 补上冒雪开车、赶不上发货

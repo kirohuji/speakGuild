@@ -1,0 +1,41 @@
+learning:
+  exercises:
+    pipeline:
+      - key: submitted
+        type: pattern_drill
+        title: I've submitted：作业、报告、她的演示、已经交了
+        pattern: I've submitted [something].
+        patternMeaning: 我已经提交……了。
+        direction: zh_to_en
+        items:
+          - zh: 我已经提交作业了。
+            answer: I've submitted the assignment.
+            hint: submitted 是已经交上去了
+          - zh: 我已经提交报告了。
+            answer: I've submitted the report.
+            hint: the report 是报告
+          - zh: 她已经提交演示文稿了。
+            answer: She's submitted the presentation.
+            hint: 换成 she
+          - zh: 我还没交。我明天交。
+            answer: I haven't submitted it yet. I'll submit it tomorrow.
+            hint: tomorrow 是明天再交
+          - zh: 你交了吗？嗯，我已经提交了。
+            answer: 'A: Did you send it in? B: Yeah, I''ve already submitted it.'
+            hint: already 强调已经交了
+      - key: submitted-listen
+        type: pattern_drill
+        title: 听懂 I've submitted
+        pattern: I've submitted [something].
+        patternMeaning: 我已经提交……了。
+        direction: en_to_zh
+        items:
+          - en: I've already submitted the homework.
+            answer: 我已经把作业交了。
+            hint: the homework 是作业
+          - en: He hasn't submitted it yet.
+            answer: 他还没交。
+            hint: hasn't submitted 是否定
+          - en: 'A: Have you submitted it? B: Yeah, I''ve already submitted it.'
+            answer: A：你提交了吗？B：嗯，我已经提交了。
+            hint: Have you submitted it 是你交了吗

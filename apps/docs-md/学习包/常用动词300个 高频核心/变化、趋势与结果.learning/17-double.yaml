@@ -1,0 +1,386 @@
+learning:
+  exercises:
+    pipeline:
+      - key: sales-doubled-last-year
+        kind: chunk
+        type: chunk_substitution
+        title: 说去年销量翻倍
+        chunk: sales doubled last year
+        chunkMeaning: 去年销售额翻倍
+        direction: zh_to_en
+        items:
+          - zh: 去年销售额直接翻了一倍。
+            answer: Sales doubled last year.
+            hint: Sales doubled last year
+          - zh: 跨境电商年报里，最亮眼就是这条曲线。
+            answer: The annual report highlights that sales doubled last year.
+            hint: The annual report highlights
+          - zh: 股东会问管理层：翻倍靠促销还是靠新品。
+            answer: Shareholders asked how sales doubled last year.
+            hint: Shareholders asked
+      - key: doubled-server-capacity
+        kind: chunk
+        type: chunk_substitution
+        title: 说把服务器容量翻倍
+        chunk: doubled the server capacity
+        chunkMeaning: 将服务器容量加倍
+        direction: zh_to_en
+        items:
+          - zh: 我们把服务器容量翻了一倍。
+            answer: We doubled the server capacity.
+            hint: We doubled the server capacity
+          - zh: 黑五前夜，运维连夜加机器扛流量。
+            answer: Before Black Friday, ops doubled the server capacity overnight.
+            hint: Before Black Friday
+          - zh: 迁移上云后，弹性组一键扩到两倍。
+            answer: After the cloud move, they doubled the server capacity in one click.
+            hint: in one click
+      - key: team-doubled-in-size
+        kind: chunk
+        type: chunk_substitution
+        title: 说团队人数翻倍
+        chunk: team doubled in size
+        chunkMeaning: 团队规模扩大一倍
+        direction: zh_to_en
+        items:
+          - zh: 团队人数已经翻倍了。
+            answer: The team doubled in size.
+            hint: The team doubled in size
+          - zh: 融资到账后，研发编制一年里扩了一倍。
+            answer: After funding landed, the team doubled in size within a year.
+            hint: within a year
+          - zh: 护士长说急诊夜班人手比疫情前多一倍。
+            answer: The charge nurse said the ER team doubled in size post-pandemic.
+            hint: post-pandemic
+      - key: traffic-more-than-doubled
+        kind: chunk
+        type: chunk_substitution
+        title: 说流量增至两倍以上
+        chunk: traffic more than doubled
+        chunkMeaning: 流量增长超过一倍
+        direction: zh_to_en
+        items:
+          - zh: 流量不止翻倍，涨得更快。
+            answer: Traffic more than doubled.
+            hint: Traffic more than doubled
+          - zh: 明星直播带货那小时，访问冲垮了两台负载均衡。
+            answer: During the live sale, traffic more than doubled.
+            hint: During the live sale
+          - zh: 运营复盘：话题上热搜后，点击是平时的两倍还多。
+            answer: Postmortem notes show traffic more than doubled after trending.
+            hint: after trending
+      - key: costs-nearly-doubled
+        kind: chunk
+        type: chunk_substitution
+        title: 说成本几乎翻倍
+        chunk: costs nearly doubled
+        chunkMeaning: 成本接近翻倍
+        direction: zh_to_en
+        items:
+          - zh: 成本差不多翻了一倍。
+            answer: Costs nearly doubled.
+            hint: Costs nearly doubled
+          - zh: 芯片涨价让 BOM 清单吓人一跳。
+            answer: Chip inflation meant costs nearly doubled on the BOM.
+            hint: on the BOM
+          - zh: 房东涨租，小餐馆每月固定支出几乎乘二。
+            answer: After the rent hike, costs nearly doubled for the diner.
+            hint: for the diner
+      - key: orders-doubled-less-year
+        kind: chunk
+        type: chunk_substitution
+        title: 说不到一年订单翻倍
+        chunk: number of orders doubled in less than a year
+        chunkMeaning: 不到一年订单量翻倍
+        direction: zh_to_en
+        items:
+          - zh: 不到一年，订单数就翻了一倍。
+            answer: The number of orders doubled in less than a year.
+            hint: The number of orders doubled in less than a year
+          - zh: 订阅制上线后，复购把日单拉高得飞快。
+            answer: After subscriptions launched, the number of orders doubled in less than a year.
+            hint: After subscriptions launched
+          - zh: 出海东南亚十个月，仓库拣货量跟着上桌。
+            answer: Ten months into SEA, the number of orders doubled in less than a year.
+            hint: Ten months into SEA
+      - key: upgrade-doubled-capacity
+        kind: chunk
+        type: chunk_substitution
+        title: 说升级使容量翻倍
+        chunk: upgrade doubled capacity
+        chunkMeaning: 升级使容量加倍
+        direction: zh_to_en
+        items:
+          - zh: 这次升级把容量直接翻倍了。
+            answer: The upgrade doubled capacity.
+            hint: The upgrade doubled capacity
+          - zh: 新硬盘阵列替换旧盘，机柜总算不报警了。
+            answer: The new array meant the upgrade doubled capacity.
+            hint: The new array
+          - zh: 水厂滤池改造完，日产水猛增一倍。
+            answer: After filter work, the upgrade doubled capacity at the plant.
+            hint: at the plant
+      - key: doubled-amount-storage
+        kind: chunk
+        type: chunk_substitution
+        title: 说把存储量加倍
+        chunk: doubled the amount of storage
+        chunkMeaning: 将存储容量加倍
+        direction: zh_to_en
+        items:
+          - zh: 我们把可用存储翻了一倍。
+            answer: We doubled the amount of storage.
+            hint: We doubled the amount of storage
+          - zh: 档案数字化项目买到半价盘，容量顺势乘二。
+            answer: A disk deal let us double the amount of storage.
+            hint: A disk deal
+          - zh: 备份策略改成冷热分层后，总空间扩容一倍。
+            answer: Tiered backups helped us double the amount of storage.
+            hint: Tiered backups
+      - key: asset-doubled-in-value
+        kind: chunk
+        type: chunk_substitution
+        title: 说资产价值翻倍
+        chunk: asset doubled in value
+        chunkMeaning: 资产价值增至两倍
+        direction: zh_to_en
+        items:
+          - zh: 这项资产价值翻了一倍。
+            answer: The asset doubled in value.
+            hint: The asset doubled in value
+          - zh: 老城改造后，铺面估值两年内飙升一倍。
+            answer: After renovation, the asset doubled in value in two years.
+            hint: in two years
+          - zh: 早期员工股解禁，账面财富 overnight 乘二。
+            answer: When shares vested, the asset doubled in value on paper.
+            hint: on paper
+      - key: users-doubled-from-to
+        kind: chunk
+        type: chunk_substitution
+        title: 说用户从五千涨到一万
+        chunk: users doubled from 5,000 to 10,000
+        chunkMeaning: 用户数从五千增至一万
+        direction: zh_to_en
+        items:
+          - zh: 活跃用户从五千涨到了一万，正好翻倍。
+            answer: Users doubled from 5,000 to 10,000.
+            hint: Users doubled from 5,000 to 10,000
+          - zh: 周年庆拉新后，月活曲线台阶式跳升。
+            answer: After the anniversary push, users doubled from 5,000 to 10,000.
+            hint: After the anniversary push
+          - zh: 产品负责人 PPT 里，最醒目就是这条同比线。
+            answer: The deck shows users doubled from 5,000 to 10,000.
+            hint: The deck shows
+      - key: active-users-doubled-six-months
+        kind: chunk
+        type: chunk_substitution
+        title: 说半年活跃用户翻倍
+        chunk: number of active users doubled in six months
+        chunkMeaning: 半年内活跃用户翻倍
+        direction: zh_to_en
+        items:
+          - zh: 半年里，活跃用户数翻了一倍。
+            answer: The number of active users doubled in six months.
+            hint: The number of active users doubled in six months
+          - zh: 口语打卡活动上线后，DAU 曲线陡升。
+            answer: After the speaking streak launched, the number of active users doubled in six months.
+            hint: speaking streak
+          - zh: 投资人一页纸指标最醒目：活跃用户六个月翻倍。
+            answer: The one-pager highlights that the number of active users doubled in six months.
+            hint: one-pager highlights
+      - key: double-listen
+        kind: chunk
+        type: chunk_substitution
+        title: 听懂翻倍相关说法
+        chunk: double
+        chunkMeaning: 翻倍；使加倍
+        direction: en_to_zh
+        items:
+          - en: Traffic more than doubled after we fixed the checkout bug.
+            answer: 修好结账漏洞后，流量增长超过一倍。
+            hint: checkout bug
+          - en: We doubled the amount of storage before migrating the video archive.
+            answer: 迁移视频库之前，我们把存储量翻了一倍。
+            hint: video archive
+          - en: Costs nearly doubled when energy surcharges kicked in.
+            answer: 能源附加费一收，成本差不多翻了一倍。
+            hint: energy surcharges
+      - key: double-state
+        type: vocab_sentence_building
+        title: 说接近翻倍、容量翻倍与价值翻倍
+        vocabWord: double
+        vocabMeaning: 翻倍；使加倍
+        direction: zh_to_en
+        patterns:
+          - chunk: nearly double
+            items:
+              - zh: 机票税费调整后，往返价差不多翻番。
+                answer: Round-trip fares nearly doubled after the tax change.
+                hint: after the tax change
+              - zh: 健身房会员数一个季度就快乘二了。
+                answer: Gym memberships nearly doubled in one quarter.
+                hint: in one quarter
+          - chunk: double capacity
+            items:
+              - zh: 冷库加了一组蒸发器，产能直接乘二。
+                answer: They doubled capacity by adding another evaporator bank.
+                hint: another evaporator bank
+              - zh: 光纤升级后，机房出口带宽翻倍。
+                answer: Fiber work doubled capacity at the datacenter edge.
+                hint: datacenter edge
+          - chunk: double in value
+            items:
+              - zh: 纪念币发行十年后，市价翻了一番。
+                answer: The commemorative coin doubled in value after ten years.
+                hint: after ten years
+              - zh: 学区划分变动让老破小一夜之间抢手。
+                answer: Zoning shifts helped those flats double in value overnight.
+                hint: overnight
+      - key: something-doubles-other
+        type: pattern_drill
+        title: 说别的东西翻倍
+        pattern: '[Something] doubles'
+        patternMeaning: 某物翻倍
+        direction: zh_to_en
+        items:
+          - zh: 坚持晨读半年，词汇量像上了台阶。
+            answer: Her vocabulary doubled after six months of morning reading.
+            hint: after six months
+          - zh: 雨季降水量同比翻了一倍，水库总溢洪。
+            answer: Rainfall doubled compared with last season.
+            hint: compared with last season
+          - zh: 共享办公工位转租，收入半年内乘二。
+            answer: Sublease income doubled within half a year.
+            hint: within half a year
+      - key: double-something-other
+        type: pattern_drill
+        title: 说把别的东西加倍
+        pattern: double [something]
+        patternMeaning: 使……翻倍
+        direction: zh_to_en
+        items:
+          - zh: 厨师把盐减半尝着太淡，只好又把用量加回去一倍。
+            answer: The chef doubled the salt after the bland taste test.
+            hint: the salt
+          - zh: 组委会把决赛奖金提高到去年的两倍。
+            answer: Organizers doubled the prize money for the final.
+            hint: the prize money
+          - zh: 物流主管要求把夜班班次加倍以清积压。
+            answer: Logistics doubled night shifts to clear backlog.
+            hint: night shifts
+      - key: double-in-size-other
+        type: pattern_drill
+        title: 说别处规模翻倍
+        pattern: double in size
+        patternMeaning: 规模扩大一倍
+        direction: zh_to_en
+        items:
+          - zh: 露营地三年里帐篷位翻了一番。
+            answer: The campground doubled in size over three years.
+            hint: over three years
+          - zh: 社区图书馆扩建后，阅览座席多一倍。
+            answer: The library doubled in size after the annex opened.
+            hint: after the annex opened
+          - zh: 苔藓试验田在恒温箱里一周面积乘二。
+            answer: The moss patch doubled in size inside the incubator.
+            hint: inside the incubator
+      - key: more-than-double-other
+        type: pattern_drill
+        title: 说别处增至两倍以上
+        pattern: more than double
+        patternMeaning: 增长超过一倍
+        direction: zh_to_en
+        items:
+          - zh: 短剧投放后，注册不止翻倍。
+            answer: Sign-ups more than doubled after the mini-series ads.
+            hint: mini-series ads
+          - zh: 环保税上线，违规罚款个案超两倍增长。
+            answer: Fines more than doubled under the green tax.
+            hint: under the green tax
+          - zh: 音乐节加场，周边销量是去年的两倍以上。
+            answer: Merch sales more than doubled with the extra stage.
+            hint: extra stage
+      - key: double-capacity-other
+        type: pattern_drill
+        title: 说别的容量翻倍
+        pattern: double capacity
+        patternMeaning: 容量翻倍
+        direction: zh_to_en
+        items:
+          - zh: 港口加开泊位，吞吐能力翻番。
+            answer: New berths doubled capacity at the port.
+            hint: at the port
+          - zh: 电池包换新型号，续航里程理论值乘二。
+            answer: The new pack doubled capacity on paper for range.
+            hint: for range
+          - zh: 培训机构加周末班，招生名额扩一倍。
+            answer: Weekend classes doubled capacity for enrollment.
+            hint: for enrollment
+      - key: double-in-value-other
+        type: pattern_drill
+        title: 说别处价值翻倍
+        pattern: double in value
+        patternMeaning: 价值翻倍
+        direction: zh_to_en
+        items:
+          - zh: 限量球鞋二级市场几年内价格翻番。
+            answer: Limited sneakers doubled in value on resale markets.
+            hint: resale markets
+          - zh: 比特币减半周期里，矿工持仓有时 overnight 乘二。
+            answer: Miners' holdings doubled in value during halving hype.
+            hint: halving hype
+          - zh: 祖传手表拍品成交价比保底价高一倍。
+            answer: The heirloom watch doubled in value at auction.
+            hint: at auction
+      - key: sales-doubled-build
+        type: sentence_decomposition
+        title: 把销量翻倍说完整
+        sourceKind: chunk
+        sourceText: sales doubled last year
+        fullSentence: Investors smiled because sales doubled last year after we entered two new provinces with the same lean team.
+        fullSentenceZh: 投资人笑了，因为同一支精干团队打进两个新省份后，去年销售额翻了一倍。
+        levels:
+          - level: 1
+            label: 核心句
+            en: Sales doubled last year.
+            zh: 去年销售额翻倍了。
+            highlight: ''
+            hint: 先说去年销量翻倍
+          - level: 2
+            label: 加原因
+            en: Sales doubled last year after we entered two new provinces.
+            zh: 进入两个新省份后，去年销售额翻倍了。
+            highlight: entered two new provinces
+            hint: 加上进入两个新省份
+          - level: 3
+            label: 完整句
+            en: Investors smiled because sales doubled last year after we entered two new provinces with the same lean team.
+            zh: 投资人笑了，因为同一支精干团队打进两个新省份后，去年销售额翻了一倍。
+            highlight: with the same lean team
+            hint: 补上同一支精干团队
+      - key: doubled-storage-build
+        type: sentence_decomposition
+        title: 把存储加倍说完整
+        sourceKind: chunk
+        sourceText: doubled the amount of storage
+        fullSentence: We doubled the amount of storage before the drone footage archive arrived, so ingest would not throttle editors.
+        fullSentenceZh: 无人机素材库到之前，我们把存储量翻了一倍，这样导入就不会卡住剪辑师。
+        levels:
+          - level: 1
+            label: 核心句
+            en: We doubled the amount of storage.
+            zh: 我们把存储量翻了一倍。
+            highlight: ''
+            hint: 先说存储量翻倍
+          - level: 2
+            label: 加时间
+            en: We doubled the amount of storage before the archive arrived.
+            zh: 档案到之前，我们把存储量翻了一倍。
+            highlight: before the archive arrived
+            hint: 加上档案到之前
+          - level: 3
+            label: 完整句
+            en: We doubled the amount of storage before the drone footage archive arrived, so ingest would not throttle editors.
+            zh: 无人机素材库到之前，我们把存储量翻了一倍，这样导入就不会卡住剪辑师。
+            highlight: so ingest would not throttle editors
+            hint: 补上以免卡住剪辑师

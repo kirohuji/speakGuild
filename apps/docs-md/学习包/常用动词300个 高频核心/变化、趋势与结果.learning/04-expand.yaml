@@ -1,0 +1,386 @@
+learning:
+  exercises:
+    pipeline:
+      - key: market-expanding-rapidly
+        kind: chunk
+        type: chunk_substitution
+        title: 说市场快速扩张
+        chunk: market is expanding rapidly
+        chunkMeaning: 市场在迅速扩大
+        direction: zh_to_en
+        items:
+          - zh: 市场在快速扩张。
+            answer: The market is expanding rapidly.
+            hint: expanding rapidly
+          - zh: 东南亚需求井喷，当地市场一年就膨了好几圈。
+            answer: Demand in Southeast Asia means the market is expanding rapidly.
+            hint: Southeast Asia
+          - zh: 电子烟新规落地后，合规赛道反而跑得更快了。
+            answer: After the rules landed, the compliant segment is expanding rapidly.
+            hint: compliant segment
+      - key: expand-its-services
+        kind: chunk
+        type: chunk_substitution
+        title: 说计划扩大服务
+        chunk: company plans to expand its services
+        chunkMeaning: 公司拟拓展服务
+        direction: zh_to_en
+        items:
+          - zh: 公司计划扩大服务范围。
+            answer: The company plans to expand its services.
+            hint: plans to expand
+          - zh: 明年想加上门安装，董事会已原则上点头。
+            answer: Next year it plans to expand its services with on-site installation.
+            hint: on-site installation
+          - zh: 并购小厂之后，集团打算把售后网络也铺出去。
+            answer: After acquiring the small plant, the group plans to expand its services nationwide.
+            hint: nationwide
+      - key: expanded-into-asia
+        kind: chunk
+        type: chunk_substitution
+        title: 说业务拓展到亚洲
+        chunk: business expanded into Asia
+        chunkMeaning: 业务进军亚洲
+        direction: zh_to_en
+        items:
+          - zh: 业务拓展到了亚洲。
+            answer: The business expanded into Asia.
+            hint: expanded into Asia
+          - zh: 三年前只在欧美卖，如今亚洲六个国家都有仓。
+            answer: It used to sell only in Europe, but the business expanded into Asia.
+            hint: used to sell
+          - zh: 跨境电商把国货品牌第一次正式带进东京和大阪。
+            answer: Cross-border retail helped the business expand into Asia through Japan.
+            hint: Cross-border retail
+      - key: team-expanded-from-to
+        kind: chunk
+        type: chunk_substitution
+        title: 说团队从五人扩到二十人
+        chunk: team expanded from five people to twenty
+        chunkMeaning: 团队从五人增至二十人
+        direction: zh_to_en
+        items:
+          - zh: 团队从五人扩大到了二十人。
+            answer: The team expanded from five people to twenty.
+            hint: from five people to twenty
+          - zh: A 轮融资后，研发团队半年就从五人涨到二十人。
+            answer: After Series A, the R&D team expanded from five people to twenty in six months.
+            hint: six months
+          - zh: 旺季临时工转正，客服组从五人撑到了二十人在线。
+            answer: Seasonal hires stayed on, so support expanded from five people to twenty.
+            hint: support
+      - key: expand-on-that-point
+        kind: chunk
+        type: chunk_substitution
+        title: 说请进一步展开那一点
+        chunk: could you expand on that point
+        chunkMeaning: 能否详细说明那一点
+        direction: zh_to_en
+        items:
+          - zh: 你能把那一点详细展开吗？
+            answer: Could you expand on that point?
+            hint: Could you expand on
+          - zh: 幻灯上只有标题，主持人希望大家多讲两句。
+            answer: The slide only had a headline—could you expand on that point?
+            hint: only had a headline
+          - zh: 评委觉得论证跳步了，请你把那部分说透一点。
+            answer: Judges felt a gap in the logic—could you expand on that point?
+            hint: gap in the logic
+      - key: company-expanded-rapidly
+        kind: chunk
+        type: chunk_substitution
+        title: 说公司快速扩张
+        chunk: company expanded rapidly
+        chunkMeaning: 公司迅速做大
+        direction: zh_to_en
+        items:
+          - zh: 公司快速扩张。
+            answer: The company expanded rapidly.
+            hint: expanded rapidly
+          - zh: 疫情里线上业务暴涨，这家 SaaS 两年开了八个分公司。
+            answer: Online growth during the pandemic meant the company expanded rapidly.
+            hint: during the pandemic
+          - zh: 拿到战略投资后，连锁餐饮一年翻倍开店。
+            answer: After strategic funding, the chain expanded rapidly with new stores.
+            hint: new stores
+      - key: expand-storage-capacity
+        kind: chunk
+        type: chunk_substitution
+        title: 说扩大存储容量
+        chunk: expand storage capacity
+        chunkMeaning: 扩充仓储或存储空间
+        direction: zh_to_en
+        items:
+          - zh: 我们要扩大存储容量。
+            answer: We need to expand storage capacity.
+            hint: storage capacity
+          - zh: 4K 素材爆量后，剪辑组一直催运维加盘。
+            answer: After 4K assets piled up, editors pushed ops to expand storage capacity.
+            hint: 4K assets
+          - zh: 冷库翻了一倍，生鲜仓终于能扛住周末大单。
+            answer: Doubling the cold room helped expand storage capacity for fresh goods.
+            hint: cold room
+      - key: expand-your-knowledge
+        kind: chunk
+        type: chunk_substitution
+        title: 说阅读能拓宽知识
+        chunk: reading helps expand your knowledge
+        chunkMeaning: 阅读拓展见识
+        direction: zh_to_en
+        items:
+          - zh: 阅读有助于扩展你的知识面。
+            answer: Reading helps expand your knowledge.
+            hint: Reading helps
+          - zh: 跨学科刊物读多了，聊天时话题自然更广。
+            answer: Browsing across fields helps expand your knowledge in conversation.
+            hint: across fields
+          - zh: 跟外刊精读几个月，你会感觉词汇网络胖了一圈。
+            answer: Months of close reading help expand your knowledge of vocabulary links.
+            hint: vocabulary links
+      - key: expand-range-formats
+        kind: chunk
+        type: chunk_substitution
+        title: 说扩大支持的格式范围
+        chunk: update expands the range of supported formats
+        chunkMeaning: 更新支持更多格式
+        direction: zh_to_en
+        items:
+          - zh: 这次更新扩大了所支持格式的范围。
+            answer: The update expands the range of supported formats.
+            hint: supported formats
+          - zh: 2.0 版终于能导入 HEIC 和老式 Word 了。
+            answer: Version 2.0 expands the range of supported formats for imports.
+            hint: Version 2.0
+          - zh: 播放器补丁加上了杜比和 FLAC，老用户挺高兴。
+            answer: The player patch expands the range of supported audio formats.
+            hint: audio formats
+      - key: may-expand-further
+        kind: chunk
+        type: chunk_substitution
+        title: 说明年可能继续扩张
+        chunk: may expand further next year
+        chunkMeaning: 明年或再扩大
+        direction: zh_to_en
+        items:
+          - zh: 明年可能会进一步扩大。
+            answer: We may expand further next year.
+            hint: may expand further
+          - zh: 现金流稳了，管理层在讨论再开两条产线。
+            answer: With cash flow steadier, they may expand further next year.
+            hint: cash flow
+          - zh: 如果监管放行，海外仓还会在 2026 年加码。
+            answer: If regulators approve, overseas warehouses may expand further next year.
+            hint: overseas warehouses
+      - key: expand-beyond-planned
+        kind: chunk
+        type: chunk_substitution
+        title: 说项目超原计划扩大
+        chunk: project expanded far beyond what we had originally planned
+        chunkMeaning: 项目远超初定规模
+        direction: zh_to_en
+        items:
+          - zh: 项目规模远远超出了我们最初的计划。
+            answer: The project expanded far beyond what we had originally planned.
+            hint: far beyond
+          - zh: 客户不断加需求，交付范围最初两倍都不止了。
+            answer: Scope creep meant the project expanded far beyond what we had originally planned.
+            hint: Scope creep
+          - zh: MVP 做成平台后，预算表上的数字已经换了一页。
+            answer: Turning the MVP into a platform, we expanded far beyond what we had originally planned.
+            hint: MVP into a platform
+      - key: expand-listen
+        kind: chunk
+        type: chunk_substitution
+        title: 听懂 expand 相关表达
+        chunk: expand
+        chunkMeaning: 扩大；展开
+        direction: en_to_zh
+        items:
+          - en: Could you expand on that point? I only caught the headline.
+            answer: 你能把那点展开讲讲吗？我只听到标题。
+            hint: only caught the headline
+          - en: The business expanded into Asia, but Europe still pays the bills.
+            answer: 业务拓进了亚洲，但欧洲仍在养活公司。
+            hint: pays the bills
+          - en: Reading helps expand your knowledge, but practice turns it into output.
+            answer: 阅读能拓宽知识，但练习才能把它变成输出。
+            hint: turns it into output
+      - key: expand-state
+        type: vocab_sentence_building
+        title: 说 expand into、expand on、expand capacity
+        vocabWord: expand
+        vocabMeaning: 扩大；展开阐述
+        direction: zh_to_en
+        patterns:
+          - chunk: expand into
+            items:
+              - zh: 品牌明年要打进南美市场。
+                answer: The brand will expand into South America next year.
+                hint: South America
+              - zh:  cafe 想从大学城扩到市中心。
+                answer: The cafe plans to expand into downtown from campus.
+                hint: downtown
+          - chunk: expand on
+            items:
+              - zh: 请就安全风险再多说几句。
+                answer: Please expand on the security risks.
+                hint: security risks
+              - zh: 作者简介太短，能否把经历写详细点？
+                answer: The bio is short—could you expand on your experience?
+                hint: your experience
+          - chunk: expand capacity
+            items:
+              - zh: 峰值前要先把算力扩容。
+                answer: We must expand capacity before peak traffic.
+                hint: peak traffic
+              - zh: 水厂正在扩建过滤池。
+                answer: The plant is expanding filtration capacity.
+                hint: filtration
+      - key: expand-on-other
+        type: pattern_drill
+        title: 请就别的话题展开说明
+        pattern: Could you expand on [something]?
+        patternMeaning: 能否进一步说明……
+        direction: zh_to_en
+        items:
+          - zh: 能再讲讲成本结构吗？
+            answer: Could you expand on the cost structure?
+            hint: cost structure
+          - zh: 面试官让你把失败经历说具体些。
+            answer: Could you expand on a time you failed?
+            hint: a time you failed
+          - zh: 读者留言希望作者把第三张图背后的数据讲透。
+            answer: Could you expand on the data behind chart three?
+            hint: chart three
+      - key: expanded-from-other
+        type: pattern_drill
+        title: 说从某规模扩到另一规模
+        pattern: expanded from [amount] to [amount]
+        patternMeaning: 从……扩大到……
+        direction: zh_to_en
+        items:
+          - zh: 门店从三家开到了十五家。
+            answer: Stores expanded from three to fifteen.
+            hint: Stores
+          - zh: 社群成员从两百涨到了一千二。
+            answer: Membership expanded from 200 to 1,200.
+            hint: Membership
+          - zh: 带宽从百兆提到了千兆。
+            answer: Bandwidth expanded from 100 Mbps to 1 Gbps.
+            hint: Bandwidth
+      - key: expand-into-other
+        type: pattern_drill
+        title: 说进军别的地区或领域
+        pattern: expand into
+        patternMeaning: 扩展到
+        direction: zh_to_en
+        items:
+          - zh: 动画公司打算进军手游。
+            answer: The studio plans to expand into mobile games.
+            hint: mobile games
+          - zh: 农机厂想扩到东南亚售后网。
+            answer: The factory wants to expand into Southeast Asia for service.
+            hint: for service
+          - zh: 大学MOOC准备拓Corporate培训市场。
+            answer: The MOOC unit will expand into corporate training.
+            hint: corporate training
+      - key: expand-services-other
+        type: pattern_drill
+        title: 说扩大别的服务
+        pattern: expand its services
+        patternMeaning: 拓展服务
+        direction: zh_to_en
+        items:
+          - zh: 银行要加码小微企业信贷服务。
+            answer: The bank plans to expand its services for small firms.
+            hint: small firms
+          - zh: 快递公司拟增加上门回收业务。
+            answer: The courier will expand its services with pickup recycling.
+            hint: pickup recycling
+          - zh: 诊所准备开办夜间门诊。
+            answer: The clinic will expand its services with evening hours.
+            hint: evening hours
+      - key: expand-knowledge-other
+        type: pattern_drill
+        title: 说用别的方式拓宽知识
+        pattern: expand knowledge
+        patternMeaning: 扩展知识
+        direction: zh_to_en
+        items:
+          - zh: 旅行能拓宽你对文化的理解。
+            answer: Travel helps expand your knowledge of cultures.
+            hint: cultures
+          - zh: 旁听不同组的复盘会能学到新套路。
+            answer: Sitting in on other teams' reviews expands your knowledge of tactics.
+            hint: tactics
+          - zh: 互换书单比单打独斗读得快。
+            answer: Swapping reading lists helps expand knowledge faster.
+            hint: reading lists
+      - key: rapidly-expand-other
+        type: pattern_drill
+        title: 说别的对象快速扩张
+        pattern: rapidly expand
+        patternMeaning: 快速扩张
+        direction: zh_to_en
+        items:
+          - zh: 绿植电商在疫情里狂飙式扩张。
+            answer: Plant e-commerce expanded rapidly during the pandemic.
+            hint: plant e-commerce
+          - zh: 短剧赛道投资者涌入，产能窜得很快。
+            answer: Short-drama capacity expanded rapidly as investors piled in.
+            hint: Short-drama
+          - zh: 开源社区用户群一年翻了好几番。
+            answer: The open-source user base expanded rapidly within a year.
+            hint: user base
+      - key: expand-on-build
+        type: sentence_decomposition
+        title: 把 expand on 说完整
+        sourceKind: chunk
+        sourceText: could you expand on that point
+        fullSentence: Your slide only showed a bullet—could you expand on that point so the committee sees how costs break down?
+        fullSentenceZh: 幻灯上只打了个点——能否把那一点展开讲讲，让委员会看清成本怎么拆？
+        levels:
+          - level: 1
+            label: 核心句
+            en: Could you expand on that point?
+            zh: 你能把那一点详细展开吗？
+            highlight: ''
+            hint: 先请对方展开
+          - level: 2
+            label: 加原因
+            en: Your slide only showed a bullet—could you expand on that point?
+            zh: 幻灯上只打了个点——你能把那一点展开吗？
+            highlight: only showed a bullet
+            hint: 加上幻灯太简略
+          - level: 3
+            label: 完整句
+            en: Your slide only showed a bullet—could you expand on that point so the committee sees how costs break down?
+            zh: 幻灯上只打了个点——能否把那一点展开讲讲，让委员会看清成本怎么拆？
+            highlight: how costs break down
+            hint: 补上看清成本结构
+      - key: expanded-into-build
+        type: sentence_decomposition
+        title: 把 expand into 说完整
+        sourceKind: chunk
+        sourceText: business expanded into Asia
+        fullSentence: After two years in Europe, the business expanded into Asia with a warehouse in Singapore and support in local languages.
+        fullSentenceZh: 在欧洲做了两年后，业务借新加坡仓和多语言客服进了亚洲。
+        levels:
+          - level: 1
+            label: 核心句
+            en: The business expanded into Asia.
+            zh: 业务拓展到了亚洲。
+            highlight: ''
+            hint: 先说进军亚洲
+          - level: 2
+            label: 加时间
+            en: After two years in Europe, the business expanded into Asia.
+            zh: 在欧洲做了两年后，业务拓展到了亚洲。
+            highlight: After two years in Europe
+            hint: 加上欧洲两年
+          - level: 3
+            label: 完整句
+            en: After two years in Europe, the business expanded into Asia with a warehouse in Singapore and support in local languages.
+            zh: 在欧洲做了两年后，业务借新加坡仓和多语言客服进了亚洲。
+            highlight: warehouse in Singapore
+            hint: 补上新仓和本地语言

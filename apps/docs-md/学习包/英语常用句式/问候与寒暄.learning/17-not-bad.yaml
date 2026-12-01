@@ -1,0 +1,43 @@
+learning:
+  exercises:
+    pipeline:
+      - key: not-bad
+        kind: chunk
+        type: chunk_substitution
+        title: Not bad：谢谢、工作、不太差
+        chunk: Not bad.
+        chunkMeaning: 还不错。
+        direction: zh_to_en
+        items:
+          - zh: 还不错，谢谢。
+            answer: Not bad, thanks.
+            hint: thanks 常一起说
+          - zh: 最近怎么样？还不错。
+            answer: 'A: How''s it going? B: Not bad.'
+            hint: Not bad 是还不错
+          - zh: 工作还不错。
+            answer: Work's not bad.
+            hint: Work's 是工作
+          - zh: 不是特别好，但还不错。
+            answer: It's not great, but it's not bad.
+            hint: not great 和 not bad 对比
+          - zh: 还不错。我最近挺忙的。
+            answer: Not bad. I've been pretty busy lately.
+            hint: 后面可接近况
+      - key: not-bad-listen
+        kind: chunk
+        type: chunk_substitution
+        title: 听懂 Not bad
+        chunk: Not bad.
+        chunkMeaning: 还不错。
+        direction: en_to_zh
+        items:
+          - en: Not bad, thanks.
+            answer: 还不错，谢谢。
+            hint: thanks 是谢谢
+          - en: Not bad at all.
+            answer: 一点都不错。
+            hint: at all 加强
+          - en: 'A: How have you been? B: Not bad. I''ve been pretty busy lately.'
+            answer: A：最近过得怎么样？B：还不错。我最近挺忙的。
+            hint: lately 是最近

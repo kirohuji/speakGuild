@@ -1,0 +1,386 @@
+learning:
+  exercises:
+    pipeline:
+      - key: concerned-about-cost
+        kind: chunk
+        type: chunk_substitution
+        title: 说担心费用
+        chunk: I'm concerned about the cost
+        chunkMeaning: 我担心费用
+        direction: zh_to_en
+        items:
+          - zh: 我担心费用。
+            answer: I'm concerned about the cost.
+            hint: I'm concerned about the cost
+          - zh: 报价单一翻开，老板眉头就皱了。
+            answer: Opening the quote, he's concerned about the cost.
+            hint: he's concerned about the cost
+          - zh: 婚宴菜单超预算，新娘跟策划反复强调。
+            answer: The menu blew the budget—I'm concerned about the cost, the bride told the planner.
+            hint: blew the budget
+      - key: concerned-about-time-left
+        kind: chunk
+        type: chunk_substitution
+        title: 说担心所剩时间
+        chunk: I'm concerned about how much time we have left
+        chunkMeaning: 我担心还剩多少时间
+        direction: zh_to_en
+        items:
+          - zh: 我担心我们还剩多少时间。
+            answer: I'm concerned about how much time we have left.
+            hint: I'm concerned about how much time we have left
+          - zh: 冲刺周第一天，项目经理先看倒计时。
+            answer: On day one of crunch week, I'm concerned about how much time we have left.
+            hint: On day one of crunch week
+          - zh: 考官提醒只剩五分钟，队伍一阵低呼。
+            answer: When the proctor said five minutes, teams grew concerned about how much time we have left.
+            hint: teams grew concerned about
+      - key: deeply-concerned-about-situation
+        kind: chunk
+        type: chunk_substitution
+        title: 说对局势深感忧虑
+        chunk: are deeply concerned about the situation
+        chunkMeaning: 对局势深感担忧
+        direction: zh_to_en
+        items:
+          - zh: 我们对局势深感忧虑。
+            answer: We are deeply concerned about the situation.
+            hint: We are deeply concerned about the situation
+          - zh: 声明连夜起草，外长用了最重的措辞。
+            answer: The overnight statement says allies are deeply concerned about the situation.
+            hint: allies are deeply concerned
+          - zh: 股价连跌，投资人电话打爆董事会。
+            answer: With shares sliding, investors are deeply concerned about the situation.
+            hint: With shares sliding
+      - key: increasingly-concerned-about-delays
+        kind: chunk
+        type: chunk_substitution
+        title: 说越来越担心延期
+        chunk: we're increasingly concerned about the delays
+        chunkMeaning: 我们对延误越来越担心
+        direction: zh_to_en
+        items:
+          - zh: 我们对延误越来越担心。
+            answer: We're increasingly concerned about the delays.
+            hint: We're increasingly concerned about the delays
+          - zh: 第三周没进展，甲方在群里追问。
+            answer: With week three still stuck, we're increasingly concerned about the delays.
+            hint: With week three still stuck
+          - zh: 列车再次晚点，通勤族发帖吐槽。
+            answer: After another late train, riders posted we're increasingly concerned about the delays.
+            hint: After another late train
+      - key: what-concerns-me-most
+        kind: chunk
+        type: chunk_substitution
+        title: 说最担心的是信息太少
+        chunk: What concerns me most is the lack of information
+        chunkMeaning: 我最担心的是缺少信息
+        direction: zh_to_en
+        items:
+          - zh: 我最担心的是信息不足。
+            answer: What concerns me most is the lack of information.
+            hint: What concerns me most is the lack of information
+          - zh: 发布会后她上台第一句就抛这个。
+            answer: After the briefing, her first line was what concerns me most is the lack of information.
+            hint: her first line was
+          - zh: 家属联名信里也反复写同一点。
+            answer: The families' letter says what concerns me most is the lack of information.
+            hint: The families' letter says
+      - key: delay-concerns-me
+        kind: chunk
+        type: chunk_substitution
+        title: 说延误让我不安
+        chunk: the delay concerns me
+        chunkMeaning: 延误让我担心
+        direction: zh_to_en
+        items:
+          - zh: 延误让我担心。
+            answer: The delay concerns me.
+            hint: The delay concerns me
+          - zh: 货柜还卡在港口，采购每晚查轨迹。
+            answer: The container is still at port—the delay concerns me, purchasing said.
+            hint: The container is still at port
+          - zh: 手术排期一推再推，病人问医生风险。
+            answer: With surgery pushed again, the delay concerns me, the patient asked.
+            hint: With surgery pushed again
+      - key: decision-concerns-everyone
+        kind: chunk
+        type: chunk_substitution
+        title: 说决定关乎每个人
+        chunk: this decision concerns everyone
+        chunkMeaning: 这项决定关系到每个人
+        direction: zh_to_en
+        items:
+          - zh: 这项决定关系到每一个人。
+            answer: This decision concerns everyone.
+            hint: This decision concerns everyone
+          - zh: 全员大会开场，CEO 先强调利害。
+            answer: Opening the town hall, the CEO said this decision concerns everyone.
+            hint: Opening the town hall
+          - zh: 学费调整公告挂出后，家长群炸锅。
+            answer: After tuition changes posted, parents agreed this decision concerns everyone.
+            hint: After tuition changes posted
+      - key: directly-concerns-team
+        kind: chunk
+        type: chunk_substitution
+        title: 说变更直接关系全组
+        chunk: the change directly concerns everyone on the team
+        chunkMeaning: 这次变动直接关系团队每个人
+        direction: zh_to_en
+        items:
+          - zh: 这次变动直接关系团队每个人。
+            answer: The change directly concerns everyone on the team.
+            hint: The change directly concerns everyone on the team
+          - zh: 远程考勤新规印发，HR 逐人签字。
+            answer: The remote attendance rule directly concerns everyone on the team.
+            hint: The remote attendance rule
+          - zh: 奖金公式重写，销售周一例会划重点。
+            answer: With bonuses recalculated, the change directly concerns everyone on the team.
+            hint: With bonuses recalculated
+      - key: concerned-with-communication
+        kind: chunk
+        type: chunk_substitution
+        title: 说本章讲沟通
+        chunk: this chapter is concerned with communication
+        chunkMeaning: 本章涉及沟通
+        direction: zh_to_en
+        items:
+          - zh: 这一章讲的是沟通。
+            answer: This chapter is concerned with communication.
+            hint: This chapter is concerned with communication
+          - zh: 教材目录里这一单元专门讲人际技巧。
+            answer: In the syllabus, this chapter is concerned with communication skills.
+            hint: communication skills
+          - zh: 教授提醒考试范围就落在这章。
+            answer: The professor said this chapter is concerned with communication.
+            hint: The professor said
+      - key: mainly-concerned-with-motivation
+        kind: chunk
+        type: chunk_substitution
+        title: 说主要讲动机
+        chunk: the chapter is mainly concerned with motivation
+        chunkMeaning: 本章主要讨论动机
+        direction: zh_to_en
+        items:
+          - zh: 这一章主要讲动机。
+            answer: The chapter is mainly concerned with motivation.
+            hint: The chapter is mainly concerned with motivation
+          - zh: 读书笔记里她只标了激励段落。
+            answer: In her notes, she wrote the chapter is mainly concerned with motivation.
+            hint: In her notes
+          - zh: 研讨会谈学习心理，先从这章切入。
+            answer: The seminar starts where the chapter is mainly concerned with motivation.
+            hint: The seminar starts where
+      - key: rule-concerns-remote-workers
+        kind: chunk
+        type: chunk_substitution
+        title: 说新规关乎远程同事
+        chunk: the new rule concerns anyone who works from home
+        chunkMeaning: 新规定涉及所有在家办公的人
+        direction: zh_to_en
+        items:
+          - zh: 新规定关系到所有在家办公的人。
+            answer: The new rule concerns anyone who works from home.
+            hint: The new rule concerns anyone who works from home
+          - zh: 内网信一出，远程同事集体转发。
+            answer: When the memo landed, the new rule concerns anyone who works from home, they wrote.
+            hint: When the memo landed
+          - zh: 合规培训点名这条必须签收。
+            answer: Compliance training highlights that the new rule concerns anyone who works from home.
+            hint: Compliance training highlights
+      - key: concern-listen
+        kind: chunk
+        type: chunk_substitution
+        title: 听懂 concerned 怎么说
+        chunk: concerned
+        chunkMeaning: 担忧的；与……有关
+        direction: en_to_zh
+        items:
+          - en: I'm concerned about the cost, especially if we miss the early-bird discount.
+            answer: 我担心费用，尤其是错过早鸟折扣的话。
+            hint: especially if we miss the early-bird discount
+          - en: What concerns me most is the lack of information, not the delay itself.
+            answer: 我最担心的是信息不足，不是延误本身。
+            hint: not the delay itself
+          - en: This chapter is concerned with communication, not grammar drills.
+            answer: 本章讲的是沟通，不是语法操练。
+            hint: not grammar drills
+      - key: concern-state
+        type: vocab_sentence_building
+        title: 说 concern 几种常见搭配
+        vocabWord: concern
+        vocabMeaning: 担心；涉及
+        direction: zh_to_en
+        patterns:
+          - chunk: be concerned about
+            items:
+              - zh: 家长对孩子屏幕时间很焦虑。
+                answer: Parents are concerned about their kids' screen time.
+                hint: concerned about their kids' screen time
+              - zh: 我们担心仓库湿度超标。
+                answer: We're concerned about humidity levels in the warehouse.
+                hint: concerned about humidity levels
+          - chunk: concern someone
+            items:
+              - zh: 裁员计划让全公司不安。
+                answer: The layoff plan concerns everyone in the company.
+                hint: concerns everyone in the company
+              - zh: 隐私条款只跟付费用户有关。
+                answer: The privacy clause concerns paying users only.
+                hint: concerns paying users only
+          - chunk: be concerned with
+            items:
+              - zh: 这份报告聚焦供应链风险。
+                answer: The report is concerned with supply-chain risks.
+                hint: is concerned with supply-chain risks
+              - zh: 课程后半部分讨论协作工具。
+                answer: The second half of the course is concerned with collaboration tools.
+                hint: is concerned with collaboration tools
+      - key: concerned-about-other
+        type: pattern_drill
+        title: 说担心别的事
+        pattern: be concerned about [something]
+        patternMeaning: 担心……
+        direction: zh_to_en
+        items:
+          - zh: 医生担心她睡眠不足。
+            answer: The doctor is concerned about her lack of sleep.
+            hint: is concerned about her lack of sleep
+          - zh: 邻居担心老树台风天会倒。
+            answer: Neighbors are concerned about the old tree in the storm.
+            hint: are concerned about the old tree
+          - zh: 董事会担心品牌声誉受损。
+            answer: The board is concerned about damage to the brand's reputation.
+            hint: is concerned about damage to the brand's reputation
+      - key: deeply-increasingly-concerned-other
+        type: pattern_drill
+        title: 说愈发或非常担心
+        pattern: be deeply / increasingly concerned about
+        patternMeaning: 深感／越来越担心
+        direction: zh_to_en
+        items:
+          - zh: 环保组织深感气候数据滞后。
+            answer: Activists are deeply concerned about outdated climate data.
+            hint: are deeply concerned about outdated climate data
+          - zh: 住户越来越担心施工噪音。
+            answer: Residents are increasingly concerned about construction noise at night.
+            hint: are increasingly concerned about construction noise
+          - zh: 老师非常忧虑学生心理支持不足。
+            answer: Teachers are deeply concerned about weak student mental-health support.
+            hint: are deeply concerned about weak student mental-health support
+      - key: what-concerns-most-other
+        type: pattern_drill
+        title: 说别的最担心点
+        pattern: What concerns me most is...
+        patternMeaning: 我最担心的是……
+        direction: zh_to_en
+        items:
+          - zh: 我最担心的是安全培训走过场。
+            answer: What concerns me most is safety training that only checks boxes.
+            hint: What concerns me most is safety training
+          - zh: 他担心的是团队士气而不是预算。
+            answer: What concerns him most is team morale, not the budget.
+            hint: What concerns him most is team morale
+          - zh: 客户关心的是售后响应速度。
+            answer: What concerns the client most is how fast support responds.
+            hint: What concerns the client most is how fast
+      - key: concern-everyone-other
+        type: pattern_drill
+        title: 说别的事关乎大家
+        pattern: concern everyone / someone
+        patternMeaning: 关系到……
+        direction: zh_to_en
+        items:
+          - zh: 新考勤制度影响所有分店。
+            answer: The new attendance policy concerns everyone in every branch.
+            hint: concerns everyone in every branch
+          - zh: 水费上涨关乎整栋楼住户。
+            answer: The water-rate hike concerns everyone in the building.
+            hint: concerns everyone in the building
+          - zh: 这份保密协议只束缚签约作者。
+            answer: This NDA concerns signed contributors only.
+            hint: concerns signed contributors only
+      - key: concerned-with-other
+        type: pattern_drill
+        title: 说别的话题涉及什么
+        pattern: be concerned with [topic]
+        patternMeaning: 涉及／论述
+        direction: zh_to_en
+        items:
+          - zh: 论文第三章讲数据伦理。
+            answer: Chapter three is concerned with data ethics.
+            hint: is concerned with data ethics
+          - zh: 纪录片聚焦城市边缘群体。
+            answer: The documentary is concerned with people on the urban margins.
+            hint: is concerned with people on the urban margins
+          - zh: 这门选修主要讨论口语焦虑。
+            answer: The elective is mainly concerned with speaking anxiety.
+            hint: is mainly concerned with speaking anxiety
+      - key: directly-concern-other
+        type: pattern_drill
+        title: 说与谁直接相关
+        pattern: directly concern
+        patternMeaning: 直接关系
+        direction: zh_to_en
+        items:
+          - zh: 裁员名单直接点到每个项目组。
+            answer: The layoff list directly concerns every project team.
+            hint: directly concerns every project team
+          - zh: 税率调整直接关系小微企业。
+            answer: The tax tweak directly concerns small businesses.
+            hint: directly concerns small businesses
+          - zh: 改签条款只跟跨国航线乘客有关。
+            answer: The rebooking terms directly concern international passengers.
+            hint: directly concern international passengers
+      - key: concerned-about-build
+        type: sentence_decomposition
+        title: 把担心费用说完整
+        sourceKind: chunk
+        sourceText: I'm concerned about the cost
+        fullSentence: The design looks great, but I'm concerned about the cost if we add custom parts.
+        fullSentenceZh: 设计很好看，可要是加定制件，我就担心费用了。
+        levels:
+          - level: 1
+            label: 核心句
+            en: I'm concerned about the cost.
+            zh: 我担心费用。
+            highlight: ''
+            hint: 先担心费用
+          - level: 2
+            label: 加好评
+            en: The design looks great, but I'm concerned about the cost.
+            zh: 设计不错，但我担心费用。
+            highlight: The design looks great
+            hint: 加上设计不错
+          - level: 3
+            label: 完整句
+            en: The design looks great, but I'm concerned about the cost if we add custom parts.
+            zh: 设计很好看，可要是加定制件，我就担心费用了。
+            highlight: if we add custom parts
+            hint: 补上定制件条件
+      - key: concerns-most-build
+        type: sentence_decomposition
+        title: 把最担心的事说完整
+        sourceKind: chunk
+        sourceText: What concerns me most is the lack of information
+        fullSentence: We've waited three days, and what concerns me most is the lack of information, not the delay itself.
+        fullSentenceZh: 已经等了三天，我最愁的是没消息，不是拖这事本身。
+        levels:
+          - level: 1
+            label: 核心句
+            en: What concerns me most is the lack of information.
+            zh: 我最担心的是信息不足。
+            highlight: ''
+            hint: 先信息不足
+          - level: 2
+            label: 加等待
+            en: We've waited three days, and what concerns me most is the lack of information.
+            zh: 等了三天，我最愁的是没消息。
+            highlight: We've waited three days
+            hint: 加上等了三天
+          - level: 3
+            label: 完整句
+            en: We've waited three days, and what concerns me most is the lack of information, not the delay itself.
+            zh: 已经等了三天，我最愁的是没消息，不是拖这事本身。
+            highlight: not the delay itself
+            hint: 补上不是延误本身

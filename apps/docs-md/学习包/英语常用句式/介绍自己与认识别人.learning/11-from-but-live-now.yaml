@@ -1,0 +1,67 @@
+learning:
+  exercises:
+    pipeline:
+      - key: from-but-live
+        type: pattern_drill
+        title: 来自某地但现在住在某地：换人、否定和问答
+        pattern: I'm from [place], but I live in [place] now.
+        patternMeaning: 我来自某地，但现在住在某地。
+        direction: zh_to_en
+        items:
+          - zh: 我来自京都，不过现在住在东京。
+            answer: I'm from Kyoto, but I live in Tokyo now.
+            hint: from 是来处，live 是现在
+          - zh: 他来自加拿大，不过现在住在新加坡。
+            answer: He's from Canada, but he lives in Singapore now.
+            hint: 换成他，lives 加 s
+          - zh: 我来自北京，不过现在住在一个安静的小镇。
+            answer: I'm from Beijing, but I live in a quiet town now.
+            hint: 第二个地方可以是小镇
+          - zh: 她来自上海，不过已经不住那儿了，她现在住在伦敦。
+            answer: She's from Shanghai, but she doesn't live there now. She lives in London.
+            hint: 先说不住了，再说现在的城市
+          - zh: 你来自澳大利亚吗？是的，不过我现在住在新加坡。
+            answer: Are you from Australia? Yes, but I live in Singapore now.
+            hint: 先回答 Are you from，再用 but 接现居地
+      - key: from-but-live-listen
+        type: pattern_drill
+        title: 听懂来处和现居地的对比
+        pattern: I'm from [place], but I live in [place] now.
+        patternMeaning: 我来自某地，但现在住在某地。
+        direction: en_to_zh
+        items:
+          - en: I'm from Osaka, but I live in Tokyo now.
+            answer: 我来自大阪，不过现在住在东京。
+            hint: but 后面才是现在住的地方
+          - en: They're from Mexico, but they live in Canada now.
+            answer: 他们来自墨西哥，不过现在住在加拿大。
+            hint: they 用 are 和 live
+          - en: I'm originally from Shanghai, but I live in Singapore now.
+            answer: 我老家在上海，不过现在住在新加坡。
+            hint: originally 和 live now 同时出现
+      - key: origin-expand
+        type: sentence_decomposition
+        title: 从现居地扩到来处
+        sourceKind: pattern
+        sourceText: I'm from [place], but I live in [place] now.
+        fullSentence: I'm originally from Canada, but I live in Singapore now.
+        fullSentenceZh: 我原来是加拿大人，不过现在住在新加坡。
+        levels:
+          - level: 1
+            label: 先说现在住哪里
+            en: I live in Singapore.
+            zh: 我住在新加坡。
+            hint: 先用 I live in
+            highlight: ''
+          - level: 2
+            label: 补上来处
+            en: I'm from Canada, but I live in Singapore now.
+            zh: 我来自加拿大，不过现在住在新加坡。
+            hint: 前面加上 I'm from，用 but 接回去
+            highlight: I'm from Canada, but
+          - level: 3
+            label: 说明是原来的地方
+            en: I'm originally from Canada, but I live in Singapore now.
+            zh: 我原来是加拿大人，不过现在住在新加坡。
+            hint: 在 from 前加上 originally
+            highlight: originally

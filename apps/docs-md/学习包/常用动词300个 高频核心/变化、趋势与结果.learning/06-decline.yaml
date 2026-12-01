@@ -1,0 +1,386 @@
+learning:
+  exercises:
+    pipeline:
+      - key: sales-declined-last-year
+        kind: chunk
+        type: chunk_substitution
+        title: 说去年销售额下滑
+        chunk: sales declined last year
+        chunkMeaning: 去年销售下降
+        direction: zh_to_en
+        items:
+          - zh: 去年销售额下降了。
+            answer: Sales declined last year.
+            hint: declined last year
+          - zh: 服装品牌财报显示去年门店销售回落。
+            answer: The fashion brand reported that sales declined last year.
+            hint: reported
+          - zh: 宏观逆风加上消费谨慎，车企去年销量走低。
+            answer: With cautious spending, auto sales declined last year.
+            hint: cautious spending
+      - key: revenue-declined-by
+        kind: chunk
+        type: chunk_substitution
+        title: 说收入降了百分之八
+        chunk: revenue declined by 8%
+        chunkMeaning: 营收跌百分之八
+        direction: zh_to_en
+        items:
+          - zh: 收入下降了百分之八。
+            answer: Revenue declined by 8%.
+            hint: declined by 8%
+          - zh: 广告主力客户撤单，季度营收同比少了八个点。
+            answer: After a key advertiser left, revenue declined by 8% year on year.
+            hint: key advertiser
+          - zh: 门票降价促销也没挽住，全年收入还是掉了百分之八。
+            answer: Discounted tickets couldn't stop revenue declining by 8% for the year.
+            hint: for the year
+      - key: rate-declined-from-to
+        kind: chunk
+        type: chunk_substitution
+        title: 说比率从某值降到某值
+        chunk: rate declined from 12% to 7%
+        chunkMeaning: 比率从十二降到七
+        direction: zh_to_en
+        items:
+          - zh: 比率从百分之十二降到了百分之七。
+            answer: The rate declined from 12% to 7%.
+            hint: from 12% to 7%
+          - zh: 加息周期里房贷利率从十二一路滑到七。
+            answer: During the hiking cycle, the mortgage rate declined from 12% to 7%.
+            hint: mortgage rate
+          - zh: 转化率半年内从双位数掉到个位数中段。
+            answer: Conversion declined from 12% to 7% within six months.
+            hint: within six months
+      - key: performance-declined-over-time
+        kind: chunk
+        type: chunk_substitution
+        title: 说表现随时间变差
+        chunk: performance declined over time
+        chunkMeaning: 表现逐渐退步
+        direction: zh_to_en
+        items:
+          - zh: 表现随着时间的推移在下滑。
+            answer: Performance declined over time.
+            hint: over time
+          - zh: 硬盘老化以后，随机读写速度一年不如一年。
+            answer: As the drive aged, performance declined over time.
+            hint: As the drive aged
+          - zh: 没有复盘，公关团队的回应质量会慢慢走下坡。
+            answer: Without retrospectives, performance declined over time on PR replies.
+            hint: PR replies
+      - key: demand-began-to-decline
+        kind: chunk
+        type: chunk_substitution
+        title: 说需求开始下降
+        chunk: demand began to decline
+        chunkMeaning: 需求启始走低
+        direction: zh_to_en
+        items:
+          - zh: 需求开始下降了。
+            answer: Demand began to decline.
+            hint: began to decline
+          - zh: 补贴退坡后，新能源车订单掉头往下。
+            answer: After subsidies phased out, demand began to decline for EVs.
+            hint: EVs
+          - zh: 爆款生命周期的第三周，搜索热度终于低头了。
+            answer: In week three of the hit product, demand began to decline.
+            hint: week three
+      - key: steadily-declined
+        kind: chunk
+        type: chunk_substitution
+        title: 说稳步下降
+        chunk: number steadily declined
+        chunkMeaning: 数量稳定减少
+        direction: zh_to_en
+        items:
+          - zh: 数量在稳步下降。
+            answer: The number steadily declined.
+            hint: steadily declined
+          - zh: 纸质杂志订阅十个季度里一点点往下掉。
+            answer: Print subscriptions steadily declined for ten quarters.
+            hint: ten quarters
+          - zh: 出生率不是跳水，而是连续多年缓步走低。
+            answer: Births didn't crash—the number steadily declined for years.
+            hint: for years
+      - key: declined-sharply-june
+        kind: chunk
+        type: chunk_substitution
+        title: 说六月急剧下滑
+        chunk: demand declined sharply in June
+        chunkMeaning: 六月需求骤降
+        direction: zh_to_en
+        items:
+          - zh: 六月需求急剧下降。
+            answer: Demand declined sharply in June.
+            hint: sharply in June
+          - zh: 梅雨拉长，六月空调零售突然跌破预期。
+            answer: With endless rain, demand declined sharply in June for AC units.
+            hint: AC units
+          - zh: 政策突变那个六月，留学咨询量雪崩式下滑。
+            answer: After the policy shock, inquiries declined sharply in June.
+            hint: policy shock
+      - key: attendance-gradually-declined
+        kind: chunk
+        type: chunk_substitution
+        title: 说出席率逐渐降低
+        chunk: attendance gradually declined after the first week
+        chunkMeaning: 首周后出席渐减
+        direction: zh_to_en
+        items:
+          - zh: 第一周过后，出席率逐渐下降。
+            answer: Attendance gradually declined after the first week.
+            hint: after the first week
+          - zh: 线上研讨会新鲜劲一过，人数一周比一周少。
+            answer: Once the webinar novelty faded, attendance gradually declined after the first week.
+            hint: novelty faded
+          - zh: 训练营第五天一开会所，来打卡的学员明显稀了。
+            answer: After the midweek social, attendance gradually declined for the boot camp.
+            hint: boot camp
+      - key: declined-invitation
+        kind: chunk
+        type: chunk_substitution
+        title: 说礼貌谢绝邀请
+        chunk: politely declined the invitation
+        chunkMeaning: 婉拒邀请
+        direction: zh_to_en
+        items:
+          - zh: 她礼貌地谢绝了邀请。
+            answer: She politely declined the invitation.
+            hint: politely declined
+          - zh: 行程冲突，他发邮件客气地说去不了晚宴。
+            answer: With a schedule clash, he politely declined the invitation to the dinner.
+            hint: schedule clash
+          - zh: 身体刚养好，婉言推了校友会的演讲邀约。
+            answer: Still recovering, she politely declined the invitation to speak at the reunion.
+            hint: recovering
+      - key: declined-in-value
+        kind: chunk
+        type: chunk_substitution
+        title: 说资产贬值
+        chunk: asset declined in value
+        chunkMeaning: 资产价值下降
+        direction: zh_to_en
+        items:
+          - zh: 资产价值下降了。
+            answer: The asset declined in value.
+            hint: declined in value
+          - zh: 老城区的铺面租约没涨，评估价却年年缩水。
+            answer: Downtown shops saw rent flat while the asset declined in value.
+            hint: Downtown shops
+          - zh: 藏品在拍卖季没拍出价，市值明显回落。
+            answer: With no bids in the season, the asset declined in value.
+            hint: no bids
+      - key: engagement-declined-after-launch
+        kind: chunk
+        type: chunk_substitution
+        title: 说上线后参与度走低
+        chunk: user engagement declined after the initial launch
+        chunkMeaning: 首发后用户粘性下降
+        direction: zh_to_en
+        items:
+          - zh: 首发过后用户参与度下降了。
+            answer: User engagement declined after the initial launch.
+            hint: after the initial launch
+          - zh: 红包雨一停，日活曲线立刻掉头。
+            answer: Once bonus cash ended, user engagement declined after the initial launch.
+            hint: bonus cash ended
+          - zh: 版权剧完结第三周，App 时长均值掉了两成。
+            answer: Three weeks after the finale, engagement declined for the streaming app.
+            hint: streaming app
+      - key: decline-listen
+        kind: chunk
+        type: chunk_substitution
+        title: 听懂 decline 的下降与谢绝
+        chunk: decline
+        chunkMeaning: 下降；谢绝
+        direction: en_to_zh
+        items:
+          - en: She politely declined the invitation because she was still recovering.
+            answer: 她还在休养，礼貌地谢绝了邀请。
+            hint: still recovering
+          - en: Demand declined sharply in June, but July picked up a little.
+            answer: 六月需求急降，七月略回升。
+            hint: July picked up
+          - en: The asset declined in value after the policy shock.
+            answer: 政策冲击后资产贬值了。
+            hint: policy shock
+      - key: decline-state
+        type: vocab_sentence_building
+        title: 说 decline by、decline from、谢绝邀请
+        vocabWord: decline
+        vocabMeaning: 下降；谢绝
+        direction: zh_to_en
+        patterns:
+          - chunk: decline by
+            items:
+              - zh: 利润率同比降了四个点。
+                answer: Profit margins declined by four points year on year.
+                hint: Profit margins
+              - zh: 月度阅读完成率掉了三成。
+                answer: Monthly read-through declined by 30%.
+                hint: read-through
+          - chunk: decline from ... to
+            items:
+              - zh: 份额从四成滑到两成半。
+                answer: Share declined from 40% to 25%.
+                hint: Share
+              - zh: 日活从八万掉到五万二。
+                answer: DAU declined from 80,000 to 52,000.
+                hint: DAU
+          - chunk: decline an invitation
+            items:
+              - zh: 他因出差谢绝了婚礼邀请。
+                answer: He declined the wedding invitation because of a business trip.
+                hint: business trip
+              - zh: 我客气地回绝了面试后的饭局。
+                answer: I politely declined the invitation to dinner after the interview.
+                hint: after the interview
+      - key: declined-by-other
+        type: pattern_drill
+        title: 说别的事物下降了多少
+        pattern: declined by
+        patternMeaning: 下降了……
+        direction: zh_to_en
+        items:
+          - zh: 出口额一季度同比跌了六个点。
+            answer: Exports declined by six points year on year in Q1.
+            hint: Q1
+          - zh: 客单价半年内降了百分之十二。
+            answer: Average order value declined by 12% in six months.
+            hint: Average order value
+          - zh: 湖泊水位比旱季平均线低了两米多。
+            answer: Lake level declined by more than two meters from the dry-season average.
+            hint: dry-season average
+      - key: declined-from-other
+        type: pattern_drill
+        title: 说从某水平降到另一水平
+        pattern: declined from [amount] to [amount]
+        patternMeaning: 从……降至……
+        direction: zh_to_en
+        items:
+          - zh: 投标价从一百二十万杀到八十万。
+            answer: The bid declined from 1.2 million to 800,000.
+            hint: The bid
+          - zh: 心率从一百八回落到九十六。
+            answer: Heart rate declined from 180 to 96.
+            hint: Heart rate
+          - zh: 月度留存从六成掉到四成出头。
+            answer: Monthly retention declined from 60% to just over 40%.
+            hint: Monthly retention
+      - key: decline-over-time-other
+        type: pattern_drill
+        title: 说随时间衰退
+        pattern: declined over time
+        patternMeaning: 随时间下降
+        direction: zh_to_en
+        items:
+          - zh: 没保养的跑步机噪音会越来越大、性能越来越差。
+            answer: An unmaintained treadmill's performance declined over time.
+            hint: unmaintained treadmill
+          - zh: 隔阂不沟通，友谊会慢慢淡。
+            answer: Friendships declined over time without honest talks.
+            hint: without honest talks
+          - zh: 旧手机电池健康度一年年往下掉。
+            answer: Battery health declined over time on the old phone.
+            hint: old phone
+      - key: decline-sharply-other
+        type: pattern_drill
+        title: 说急剧下降
+        pattern: decline sharply
+        patternMeaning: 急剧下滑
+        direction: zh_to_en
+        items:
+          - zh: 台风登陆后海鲜价两天内跳水。
+            answer: Seafood prices declined sharply after the typhoon landed.
+            hint: typhoon landed
+          - zh: 法规出台当月，相关广告收入暴跌。
+            answer: Ad revenue for the category declined sharply the month the rule passed.
+            hint: the rule passed
+          - zh: 明星塌房那个周末，代言销量断崖式下滑。
+            answer: Endorsement sales declined sharply that weekend.
+            hint: that weekend
+      - key: decline-invitation-other
+        type: pattern_drill
+        title: 谢绝别的邀请
+        pattern: decline an invitation
+        patternMeaning: 谢绝邀请
+        direction: zh_to_en
+        items:
+          - zh: 她因家庭原因拒绝了 panel 邀请。
+            answer: She declined the invitation to the panel for family reasons.
+            hint: panel
+          - zh: 我扭伤脚踝，只好推掉球赛解说邀约。
+            answer: With a sprained ankle, I declined the invitation to commentate.
+            hint: commentate
+          - zh: 公司利益冲突，法务建议拒掉外部顾问函。
+            answer: Legal advised declining the invitation to advise the startup.
+            hint: advise the startup
+      - key: declined-in-value-other
+        type: pattern_drill
+        title: 说别的东西贬值
+        pattern: declined in value
+        patternMeaning: 价值下跌
+        direction: zh_to_en
+        items:
+          - zh: 纪念币在二级市场上跌了价。
+            answer: The commemorative coin declined in value on the resale market.
+            hint: resale market
+          - zh: 老款 Mac 在换新季后评估价缩水。
+            answer: Older Macs declined in value after the trade-in promo.
+            hint: trade-in promo
+          - zh: 商业地产评估在空置率走高后回落。
+            answer: Commercial property declined in value as vacancy rose.
+            hint: vacancy rose
+      - key: declined-by-build
+        type: sentence_decomposition
+        title: 把 declined by 说完整
+        sourceKind: chunk
+        sourceText: revenue declined by 8%
+        fullSentence: After our largest client left, revenue declined by 8%, and the board asked for a hiring freeze.
+        fullSentenceZh: 最大客户走后营收掉了百分之八，董事会要求冻结招聘。
+        levels:
+          - level: 1
+            label: 核心句
+            en: Revenue declined by 8%.
+            zh: 收入下降了百分之八。
+            highlight: ''
+            hint: 先说降百分之八
+          - level: 2
+            label: 加原因
+            en: After our largest client left, revenue declined by 8%.
+            zh: 最大客户离开后，收入下降了百分之八。
+            highlight: largest client left
+            hint: 加上客户流失
+          - level: 3
+            label: 完整句
+            en: After our largest client left, revenue declined by 8%, and the board asked for a hiring freeze.
+            zh: 最大客户走后营收掉了百分之八，董事会要求冻结招聘。
+            highlight: hiring freeze
+            hint: 补上冻结招聘
+      - key: decline-invitation-build
+        type: sentence_decomposition
+        title: 把谢绝邀请说完整
+        sourceKind: chunk
+        sourceText: politely declined the invitation
+        fullSentence: I was still recovering from the flu, so I politely declined the invitation to speak at the alumni dinner.
+        fullSentenceZh: 流感还没好利索，我客气地谢绝了校友晚宴的演讲邀请。
+        levels:
+          - level: 1
+            label: 核心句
+            en: I politely declined the invitation.
+            zh: 我礼貌地谢绝了邀请。
+            highlight: ''
+            hint: 先说婉拒
+          - level: 2
+            label: 加原因
+            en: I was still recovering, so I politely declined the invitation.
+            zh: 我还在恢复，所以礼貌地谢绝了邀请。
+            highlight: still recovering
+            hint: 加上还在恢复
+          - level: 3
+            label: 完整句
+            en: I was still recovering from the flu, so I politely declined the invitation to speak at the alumni dinner.
+            zh: 流感还没好利索，我客气地谢绝了校友晚宴的演讲邀请。
+            highlight: speak at the alumni dinner
+            hint: 补上晚宴演讲

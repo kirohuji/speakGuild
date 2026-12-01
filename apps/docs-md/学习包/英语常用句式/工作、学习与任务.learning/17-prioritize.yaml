@@ -1,0 +1,43 @@
+learning:
+  exercises:
+    pipeline:
+      - key: prioritize
+        kind: chunk
+        type: chunk_substitution
+        title: Which one should I prioritize：哪个任务、他、三件事
+        chunk: Which one should I prioritize?
+        chunkMeaning: 我应该优先做哪个？
+        direction: zh_to_en
+        items:
+          - zh: 我应该优先做哪个？
+            answer: Which one should I prioritize?
+            hint: prioritize 是优先处理
+          - zh: 我应该优先处理哪个任务？
+            answer: Which task should I prioritize?
+            hint: task 是任务
+          - zh: 他应该优先做哪个？
+            answer: Which one should he prioritize?
+            hint: 换成 he
+          - zh: 我今天有三件事要做完。我应该优先做哪个？
+            answer: I have three things to finish today. Which one should I prioritize?
+            hint: three things 是三件事
+          - zh: A：先做报告。B：好，我先处理那个。
+            answer: 'A: Start with the report. B: Okay, I''ll prioritize that.'
+            hint: I'll prioritize that 是我先处理那个
+      - key: prioritize-listen
+        kind: chunk
+        type: chunk_substitution
+        title: 听懂先做哪个
+        chunk: Which one should I prioritize?
+        chunkMeaning: 我应该优先做哪个？
+        direction: en_to_zh
+        items:
+          - en: Which project should I prioritize?
+            answer: 我应该优先做哪个项目？
+            hint: project 是项目
+          - en: I'll prioritize the presentation.
+            answer: 我先做演示文稿。
+            hint: the presentation 是被优先的那个
+          - en: 'A: I have three things to finish today. B: Start with the report.'
+            answer: A：我今天有三件事要做完。B：先做报告。
+            hint: Start with 是从……开始

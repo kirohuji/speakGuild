@@ -1,0 +1,41 @@
+learning:
+  exercises:
+    pipeline:
+      - key: take-care
+        type: pattern_drill
+        title: I'll take care of：这件事、邮件、图表、文件
+        pattern: I'll take care of [something].
+        patternMeaning: 我来处理……
+        direction: zh_to_en
+        items:
+          - zh: 这件事我来处理。
+            answer: I'll take care of it.
+            hint: it 指刚说的那件事
+          - zh: 邮件我来处理。
+            answer: I'll take care of the email.
+            hint: the email 是这封邮件
+          - zh: 图表我来处理。
+            answer: I'll take care of the charts.
+            hint: the charts 是图表
+          - zh: 幻灯片我不处理。文件我来处理。
+            answer: I won't take care of the slides. I'll take care of the file.
+            hint: won't take care of 是不负责这个
+          - zh: 谁来更新这个文件？我来处理。
+            answer: 'A: Who''s going to update the file? B: I''ll take care of it.'
+            hint: update the file 是更新文件
+      - key: take-care-listen
+        type: pattern_drill
+        title: 听懂 I'll take care of
+        pattern: I'll take care of [something].
+        patternMeaning: 我来处理……
+        direction: en_to_zh
+        items:
+          - en: I'll take care of the report.
+            answer: 报告我来处理。
+            hint: the report 是报告
+          - en: He'll take care of the presentation.
+            answer: 演示文稿他来处理。
+            hint: 换成 he
+          - en: 'A: I''ll take care of the charts. B: Thanks.'
+            answer: A：图表我来处理。B：谢谢。
+            hint: Thanks 是谢谢

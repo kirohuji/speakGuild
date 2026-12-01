@@ -1,0 +1,386 @@
+learning:
+  exercises:
+    pipeline:
+      - key: temperatures-fluctuate-between
+        kind: chunk
+        type: chunk_substitution
+        title: 说温度在区间内波动
+        chunk: temperatures fluctuate between 20 and 30 degrees
+        chunkMeaning: 气温在20到30度之间波动
+        direction: zh_to_en
+        items:
+          - zh: 这几天气温就在二十到三十度之间晃。
+            answer: Temperatures fluctuate between 20 and 30 degrees.
+            hint: Temperatures fluctuate between 20 and 30 degrees
+          - zh: 温室大棚里，日夜温差仍卡在这个区间。
+            answer: In the greenhouse, temperatures still fluctuate between 20 and 30 degrees.
+            hint: In the greenhouse
+          - zh: 预报员说本周没有冷空气，读数还是老范围。
+            answer: Forecasters say temperatures will fluctuate between 20 and 30 degrees.
+            hint: Forecasters say
+      - key: rate-fluctuates-around
+        kind: chunk
+        type: chunk_substitution
+        title: 说利率在某一水平附近波动
+        chunk: rate fluctuates around 5%
+        chunkMeaning: 利率在5%左右波动
+        direction: zh_to_en
+        items:
+          - zh: 利率一直在百分之五附近上下晃。
+            answer: The rate fluctuates around 5%.
+            hint: The rate fluctuates around 5%
+          - zh: 央行按兵不动，拆借价仍旧绕这个点打转。
+            answer: With no policy move, the rate fluctuates around 5%.
+            hint: With no policy move
+          - zh: 交易员说，午后波动也不会偏离太多。
+            answer: Traders expect the rate to fluctuate around 5% this afternoon.
+            hint: this afternoon
+      - key: demand-fluctuates-over-time
+        kind: chunk
+        type: chunk_substitution
+        title: 说需求随时间波动
+        chunk: demand fluctuates over time
+        chunkMeaning: 需求随时间起伏
+        direction: zh_to_en
+        items:
+          - zh: 需求不是一条直线，它会随时间波动。
+            answer: Demand fluctuates over time.
+            hint: Demand fluctuates over time
+          - zh: 零售总监提醒：别用单月数据定全年产能。
+            answer: The retail chief warned that demand fluctuates over time.
+            hint: The retail chief warned
+          - zh: 共享单车站点扩容，得接受淡旺轮回。
+            answer: For bike docks, planners accept that demand fluctuates over time.
+            hint: For bike docks
+      - key: prices-fluctuate-widely
+        kind: chunk
+        type: chunk_substitution
+        title: 说价格大幅波动
+        chunk: prices fluctuate widely
+        chunkMeaning: 价格起伏很大
+        direction: zh_to_en
+        items:
+          - zh: 这种商品的价格起伏特别大。
+            answer: Prices fluctuate widely.
+            hint: Prices fluctuate widely
+          - zh: 生鲜电商常告诫新手：别在暴涨暴跌时进货。
+            answer: Grocers warn newcomers that prices fluctuate widely.
+            hint: Grocers warn newcomers
+          - zh: 拍卖行说稀有邮票的行情很难预测。
+            answer: The auction house admits prices fluctuate widely for rare stamps.
+            hint: for rare stamps
+      - key: performance-continued-fluctuate
+        kind: chunk
+        type: chunk_substitution
+        title: 说表现持续波动
+        chunk: performance continued to fluctuate
+        chunkMeaning: 表现仍在波动
+        direction: zh_to_en
+        items:
+          - zh: 表现还是忽高忽低，一直波动。
+            answer: Performance continued to fluctuate.
+            hint: Performance continued to fluctuate
+          - zh: 尽管换了教练，运动员的发挥依旧不稳。
+            answer: Despite a new coach, performance continued to fluctuate.
+            hint: Despite a new coach
+          - zh: 基准测试跑了一周，分数没聚到一条线上。
+            answer: After a week of benchmarks, performance continued to fluctuate.
+            hint: After a week of benchmarks
+      - key: traffic-fluctuates-significantly
+        kind: chunk
+        type: chunk_substitution
+        title: 说流量白天波动明显
+        chunk: traffic fluctuates significantly during the day
+        chunkMeaning: 白天流量明显波动
+        direction: zh_to_en
+        items:
+          - zh: 白天的网站流量波动特别明显。
+            answer: Traffic fluctuates significantly during the day.
+            hint: Traffic fluctuates significantly during the day
+          - zh: CDN 报告显示午高峰和深夜简直两个世界。
+            answer: CDN reports show traffic fluctuates significantly during the day.
+            hint: CDN reports show
+          - zh: 客服排班得按小时扩容，因为访问忽上忽下。
+            answer: Support scales hourly because traffic fluctuates significantly during the day.
+            hint: Support scales hourly
+      - key: exchange-rate-fluctuates-daily
+        kind: chunk
+        type: chunk_substitution
+        title: 说汇率天天变
+        chunk: exchange rate fluctuates daily
+        chunkMeaning: 汇率每日波动
+        direction: zh_to_en
+        items:
+          - zh: 汇率几乎每天都在变。
+            answer: The exchange rate fluctuates daily.
+            hint: The exchange rate fluctuates daily
+          - zh: 外贸会计说，结账日必须盯盘中价。
+            answer: Exporters say the exchange rate fluctuates daily, so they watch the fixing.
+            hint: watch the fixing
+          - zh: 留学生家长群里天天问：今天换汇划算吗。
+            answer: Parents ask because the exchange rate fluctuates daily.
+            hint: Parents ask because
+      - key: fluctuate-throughout-day
+        kind: chunk
+        type: chunk_substitution
+        title: 说一整天都在波动
+        chunk: temperatures fluctuate throughout the day
+        chunkMeaning: 温度全天上下波动
+        direction: zh_to_en
+        items:
+          - zh: 一天里温度总在变，不会一直一个数。
+            answer: Temperatures fluctuate throughout the day.
+            hint: Temperatures fluctuate throughout the day
+          - zh: 幼儿园老师提醒家长多带一层，早晚凉中午热。
+            answer: Teachers note that temperatures fluctuate throughout the day.
+            hint: Teachers note
+          - zh: 空调自控难调，因为传感器读数全天飘。
+            answer: HVAC struggles because temperatures fluctuate throughout the day.
+            hint: HVAC struggles
+      - key: handle-fluctuating-demand
+        kind: chunk
+        type: chunk_substitution
+        title: 说应对波动的需求
+        chunk: system must handle fluctuating demand
+        chunkMeaning: 系统须应对起伏的需求
+        direction: zh_to_en
+        items:
+          - zh: 这套系统得扛得住需求忽高忽低。
+            answer: The system must handle fluctuating demand.
+            hint: The system must handle fluctuating demand
+          - zh: 架构评审强调：弹性伸缩不是可选项。
+            answer: Architecture reviews say the system must handle fluctuating demand.
+            hint: Architecture reviews say
+          - zh: 外卖高峰期两倍下单，底层得自动扩容。
+            answer: At lunch rush, the system must handle fluctuating demand.
+            hint: At lunch rush
+      - key: readings-fluctuated-narrow-range
+        kind: chunk
+        type: chunk_substitution
+        title: 说读数在窄区间内波动
+        chunk: readings fluctuated within a narrow range
+        chunkMeaning: 读数在很小范围内波动
+        direction: zh_to_en
+        items:
+          - zh: 读数一直在很窄的区间里小幅波动。
+            answer: Readings fluctuated within a narrow range.
+            hint: Readings fluctuated within a narrow range
+          - zh: 标定完成后，传感器曲线终于不再大幅甩动。
+            answer: After calibration, readings fluctuated within a narrow range.
+            hint: After calibration
+          - zh: 质检员签字：批内误差符合工艺窗。
+            answer: QA signed off because readings fluctuated within a narrow range.
+            hint: QA signed off
+      - key: energy-fluctuates-through-day
+        kind: chunk
+        type: chunk_substitution
+        title: 说精力全天起伏
+        chunk: energy level tends to fluctuate throughout the day
+        chunkMeaning: 精力水平往往全天波动
+        direction: zh_to_en
+        items:
+          - zh: 精力一天里会上上下下，很平常。
+            answer: Energy level tends to fluctuate throughout the day.
+            hint: Energy level tends to fluctuate throughout the day
+          - zh: 教练提醒运动员：别在午后低谷硬怼大重量。
+            answer: Coaches note energy level tends to fluctuate throughout the day.
+            hint: Coaches note
+          - zh: 番茄钟爱好者承认下午三点总想打盹。
+            answer: Pomodoro fans admit energy level tends to fluctuate throughout the day.
+            hint: Pomodoro fans admit
+      - key: fluctuate-listen
+        kind: chunk
+        type: chunk_substitution
+        title: 听懂波动相关说法
+        chunk: fluctuate
+        chunkMeaning: 波动；起伏
+        direction: en_to_zh
+        items:
+          - en: Traffic fluctuates significantly during the day, so alerts must scale too.
+            answer: 白天流量波动明显，所以告警也得跟着扩缩。
+            hint: alerts must scale
+          - en: The exchange rate fluctuates daily, which complicates tuition payments.
+            answer: 汇率天天变，让学费支付变复杂。
+            hint: tuition payments
+          - en: Performance continued to fluctuate until we pinned the bad thread pool setting.
+            answer: 在我们锁定错误的线程池设置前，表现一直在波动。
+            hint: bad thread pool setting
+      - key: fluctuate-state
+        type: vocab_sentence_building
+        title: 说明显波动、日内波动与波动需求
+        vocabWord: fluctuate
+        vocabMeaning: 波动；起伏
+        direction: zh_to_en
+        patterns:
+          - chunk: significantly fluctuate
+            items:
+              - zh: 双十一零点，订单量飙得惊人，随后又掉下来。
+                answer: Order volume significantly fluctuated around midnight.
+                hint: around midnight
+              - zh: 患者血糖在停药第一周大起大落。
+                answer: Blood sugar significantly fluctuated during the first drug-free week.
+                hint: drug-free week
+          - chunk: fluctuate daily
+            items:
+              - zh: 春笋收购价随早市竞价天天变。
+                answer: Bamboo shoot prices fluctuate daily at the morning market.
+                hint: morning market
+              - zh: 比特币短线客离不开分时图。
+                answer: Day traders watch charts because prices fluctuate daily.
+                hint: Day traders watch
+          - chunk: fluctuating demand
+            items:
+              - zh: 滑雪场造雪机要应对周末爆满、平日冷清。
+                answer: Snow machines must serve fluctuating demand on weekends versus weekdays.
+                hint: weekends versus weekdays
+              - zh: 云函数账单高，多半因为流量忽大忽小。
+                answer: High serverless bills often come from fluctuating demand.
+                hint: serverless bills
+      - key: fluctuate-between-other
+        type: pattern_drill
+        title: 说在别的区间波动
+        pattern: fluctuate between [amount] and [amount]
+        patternMeaning: 在……之间波动
+        direction: zh_to_en
+        items:
+          - zh: 新生儿体重第一周在三到四公斤之间晃。
+            answer: Newborns' weight fluctuated between three and four kilograms that week.
+            hint: three and four kilograms
+          - zh: 仓库湿度全年卡在百分之四十五到五十五。
+            answer: Warehouse humidity fluctuates between forty-five and fifty-five percent.
+            hint: forty-five and fifty-five percent
+          - zh: 兼职收入每月两千到三千块不等。
+            answer: Side income fluctuates between two and three thousand a month.
+            hint: two and three thousand
+      - key: fluctuate-around-other
+        type: pattern_drill
+        title: 说在别的水平附近波动
+        pattern: fluctuate around [amount]
+        patternMeaning: 在……附近波动
+        direction: zh_to_en
+        items:
+          - zh: 重症病人心率围在九十上下，医生仍不放心。
+            answer: Heart rate fluctuates around ninety in the ICU bed.
+            hint: in the ICU bed
+          - zh: 直播间人数平常在五千人左右打转。
+            answer: Live viewership fluctuates around five thousand on normal nights.
+            hint: five thousand
+          - zh: 书店日均客流绕八百人波动。
+            answer: Foot traffic fluctuates around eight hundred visitors a day.
+            hint: eight hundred visitors
+      - key: fluctuate-over-time-other
+        type: pattern_drill
+        title: 说别的东西随时间波动
+        pattern: fluctuate over time
+        patternMeaning: 随时间起伏
+        direction: zh_to_en
+        items:
+          - zh: 单词记忆曲线不会一直上升，会起伏。
+            answer: Recall scores fluctuate over time.
+            hint: Recall scores
+          - zh: 珊瑚白化面积随季节和洋流变化。
+            answer: Bleaching extent fluctuates over time with currents.
+            hint: with currents
+          - zh: 朋友联系频率毕业后时密时疏。
+            answer: How often we call fluctuates over time after graduation.
+            hint: after graduation
+      - key: fluctuate-widely-other
+        type: pattern_drill
+        title: 说别处大幅波动
+        pattern: fluctuate widely
+        patternMeaning: 大幅波动
+        direction: zh_to_en
+        items:
+          - zh: 实验疫苗抗体滴度个体差很大。
+            answer: Antibody titers fluctuate widely among trial volunteers.
+            hint: among trial volunteers
+          - zh: 二手车保值率因车况而不一。
+            answer: Resale values fluctuate widely by condition.
+            hint: by condition
+          - zh: 游客评价星级两极化，平均分跳得厉害。
+            answer: Review stars fluctuate widely for that hotel.
+            hint: for that hotel
+      - key: fluctuate-daily-other
+        type: pattern_drill
+        title: 说别的指标每天波动
+        pattern: fluctuate daily
+        patternMeaning: 每日波动
+        direction: zh_to_en
+        items:
+          - zh: 充电桩电价随分时政策天天变。
+            answer: EV charging rates fluctuate daily with time-of-use rules.
+            hint: time-of-use rules
+          - zh: 新闻 App 热搜榜每小时都在洗牌。
+            answer: Trending topics fluctuate daily on the app.
+            hint: on the app
+          - zh: 渔船出海次数受风浪预报影响日日不同。
+            answer: Sailing schedules fluctuate daily with wind reports.
+            hint: wind reports
+      - key: fluctuate-within-range-other
+        type: pattern_drill
+        title: 说在别的范围内波动
+        pattern: fluctuate within a range
+        patternMeaning: 在一定范围内波动
+        direction: zh_to_en
+        items:
+          - zh: 稳压电源输出被锁在正负零点五伏内。
+            answer: Output fluctuates within a range of half a volt.
+            hint: half a volt
+          - zh: 选手心率赛前稳定在区间，没被带乱节奏。
+            answer: Her heart rate fluctuated within a range before the start.
+            hint: before the start
+          - zh: 零件尺寸公差不大，抽检点聚在工艺带里。
+            answer: Part dimensions fluctuate within a narrow range in sampling.
+            hint: in sampling
+      - key: fluctuating-demand-build
+        type: sentence_decomposition
+        title: 把应对波动需求说完整
+        sourceKind: chunk
+        sourceText: fluctuating demand
+        fullSentence: We added autoscaling because the system must handle fluctuating demand when concerts let out downtown.
+        fullSentenceZh: 我们加了自动扩缩，因为演唱会散场时市中心需求忽高忽低，系统必须扛得住。
+        levels:
+          - level: 1
+            label: 核心句
+            en: The system must handle fluctuating demand.
+            zh: 系统必须应对波动的需求。
+            highlight: ''
+            hint: 先说必须应对波动需求
+          - level: 2
+            label: 加原因
+            en: We added autoscaling because the system must handle fluctuating demand.
+            zh: 我们加了自动扩缩，因为系统必须应对波动的需求。
+            highlight: We added autoscaling
+            hint: 加上加了自动扩缩
+          - level: 3
+            label: 完整句
+            en: We added autoscaling because the system must handle fluctuating demand when concerts let out downtown.
+            zh: 我们加了自动扩缩，因为演唱会散场时市中心需求忽高忽低，系统必须扛得住。
+            highlight: when concerts let out downtown
+            hint: 补上演唱会散场
+      - key: fluctuate-between-build
+        type: sentence_decomposition
+        title: 把在区间内波动说完整
+        sourceKind: chunk
+        sourceText: fluctuate between 20 and 30 degrees
+        fullSentence: Pack layers because temperatures fluctuate between 20 and 30 degrees even when the sky looks clear.
+        fullSentenceZh: 带上分层衣服，就算天看起来晴朗，气温也会在二十到三十度之间波动。
+        levels:
+          - level: 1
+            label: 核心句
+            en: Temperatures fluctuate between 20 and 30 degrees.
+            zh: 气温在二十到三十度之间波动。
+            highlight: ''
+            hint: 先说气温区间波动
+          - level: 2
+            label: 加建议
+            en: Pack layers because temperatures fluctuate between 20 and 30 degrees.
+            zh: 带上分层衣物，因为气温会在二十到三十度之间波动。
+            highlight: Pack layers
+            hint: 加上带分层衣物
+          - level: 3
+            label: 完整句
+            en: Pack layers because temperatures fluctuate between 20 and 30 degrees even when the sky looks clear.
+            zh: 带上分层衣服，就算天看起来晴朗，气温也会在二十到三十度之间波动。
+            highlight: even when the sky looks clear
+            hint: 补上就算天晴

@@ -1,0 +1,43 @@
+learning:
+  exercises:
+    pipeline:
+      - key: what-should-i-call
+        kind: chunk
+        type: chunk_substitution
+        title: 问怎么称呼：换人、给出选择
+        chunk: What should I call you?
+        chunkMeaning: 我应该怎么称呼你？
+        direction: zh_to_en
+        items:
+          - zh: 我该怎么称呼你？
+            answer: What should I call you?
+            hint: 问的是称呼，不是名字本身
+          - zh: 我该怎么称呼她？
+            answer: What should I call her?
+            hint: 换成她，用 her
+          - zh: 你叫 Christopher。我该怎么称呼你？
+            answer: Your name is Christopher. What should I call you?
+            hint: 先重复听到的名字，再问称呼
+          - zh: 我该叫他 Dan 还是 Daniel？
+            answer: What should I call him, Dan or Daniel?
+            hint: 两个称呼用 or 连接
+          - zh: 叫 Chris 就行。我该怎么称呼你的朋友？
+            answer: Chris is fine. What should I call your friend?
+            hint: 先接住对方的称呼，再问朋友
+      - key: what-should-i-call-listen
+        kind: chunk
+        type: chunk_substitution
+        title: 听懂别人在问称呼
+        chunk: What should I call you?
+        chunkMeaning: 我应该怎么称呼你？
+        direction: en_to_zh
+        items:
+          - en: What should I call you?
+            answer: 我该怎么称呼你？
+            hint: should call 问的是怎么叫
+          - en: What should I call her, Lisa or Miss Chen?
+            answer: 我该叫她 Lisa，还是陈小姐？
+            hint: or 后面是另一个称呼
+          - en: 'A: My name is Christopher. B: What should I call you? A: Chris is fine.'
+            answer: A：我叫 Christopher。B：我该怎么称呼你？A：叫 Chris 就行。
+            hint: fine 表示这个称呼可以

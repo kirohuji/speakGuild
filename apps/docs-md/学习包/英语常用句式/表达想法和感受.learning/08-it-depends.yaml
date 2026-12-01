@@ -1,0 +1,43 @@
+learning:
+  exercises:
+    pipeline:
+      - key: it-depends
+        kind: chunk
+        type: chunk_substitution
+        title: It depends：看情况、看天气、累了就点
+        chunk: It depends.
+        chunkMeaning: 看情况。
+        direction: zh_to_en
+        items:
+          - zh: 看情况。
+            answer: It depends.
+            hint: 答案取决于条件
+          - zh: 这要看天气。
+            answer: It depends on the weather.
+            hint: depends on 后面接条件
+          - zh: 这要看时间。
+            answer: It depends on the time.
+            hint: the time 是时间
+          - zh: 不是一定。还得看天气。
+            answer: It's not for sure. It depends on the weather.
+            hint: It depends on 说明条件
+          - zh: 你平时会在家做饭吗？看情况。如果累了，我就点东西吃。
+            answer: 'A: Do you usually cook at home? B: It depends. If I''m tired, I order something.'
+            hint: If 说明具体条件
+      - key: it-depends-listen
+        kind: chunk
+        type: chunk_substitution
+        title: 听懂看情况
+        chunk: It depends.
+        chunkMeaning: 看情况。
+        direction: en_to_zh
+        items:
+          - en: It depends.
+            answer: 看情况。
+            hint: 单独回答也可以
+          - en: Deal. Although it depends on the weather.
+            answer: 成交。不过还得看天气。
+            hint: Although 是不过
+          - en: 'A: Do you usually cook at home? B: It depends. If I''m tired, I order something.'
+            answer: A：你平时会在家做饭吗？B：看情况。如果累了，我就点东西吃。
+            hint: order something 是点东西

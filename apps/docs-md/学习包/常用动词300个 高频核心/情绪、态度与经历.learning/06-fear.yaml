@@ -1,0 +1,386 @@
+learning:
+  exercises:
+    pipeline:
+      - key: many-fear-failure
+        kind: chunk
+        type: chunk_substitution
+        title: 说很多人怕失败
+        chunk: many people fear failure
+        chunkMeaning: 大众畏惧失败
+        direction: zh_to_en
+        items:
+          - zh: 很多人害怕失败。
+            answer: Many people fear failure.
+            hint: Many people fear failure
+          - zh: 创业课上老师先点出这种心理障碍。
+            answer: In the startup class, the teacher opened by saying many people fear failure.
+            hint: In the startup class
+          - zh: 问卷显示求职者宁可不下注也不愿被拒。
+            answer: The survey shows many people fear failure more than rejection itself.
+            hint: more than rejection itself
+      - key: feared-losing-job
+        kind: chunk
+        type: chunk_substitution
+        title: 说害怕失业
+        chunk: feared losing his job
+        chunkMeaning: 担心丢掉工作
+        direction: zh_to_en
+        items:
+          - zh: 他害怕失业。
+            answer: He feared losing his job.
+            hint: He feared losing his job
+          - zh: 裁员风声起后夜班同事睡不好觉。
+            answer: After layoff rumors, night-shift coworkers feared losing their jobs.
+            hint: layoff rumors
+          - zh: 经济下滑那年日记里他反复写这句。
+            answer: In his diary that recession year, he wrote that he feared losing his job.
+            hint: that recession year
+      - key: fear-may-be-late
+        kind: chunk
+        type: chunk_substitution
+        title: 说担心已经太晚
+        chunk: fear that we may be too late
+        chunkMeaning: 怕错过时机
+        direction: zh_to_en
+        items:
+          - zh: 我们担心可能已经太晚了。
+            answer: We fear that we may be too late.
+            hint: We fear that we may be too late
+          - zh: 救护车还在路上，家属悄声说怕来不及。
+            answer: While the ambulance was still on the road, the family feared that they may be too late.
+            hint: While the ambulance was still on the road
+          - zh: 竞拍截止前几秒，买家盯着屏幕心跳加快。
+            answer: Seconds before the auction closed, the buyer feared that they may be too late.
+            hint: Seconds before the auction closed
+      - key: feared-losing-control
+        kind: chunk
+        type: chunk_substitution
+        title: 说最怕失控
+        chunk: feared losing control more than anything else
+        chunkMeaning: 最惧局面脱轨
+        direction: zh_to_en
+        items:
+          - zh: 他最害怕的就是失控。
+            answer: He feared losing control more than anything else.
+            hint: He feared losing control more than anything else
+          - zh: 机长训练里强调这种恐惧如何逼你练程序。
+            answer: Pilot training talks about how he feared losing control more than anything else.
+            hint: Pilot training
+          - zh: 回忆录里她承认舞台慌乱比批评更可怕。
+            answer: In the memoir she admits she feared losing control more than anything else on stage.
+            hint: on stage
+      - key: feared-losing-independence
+        kind: chunk
+        type: chunk_substitution
+        title: 说怕失去独立
+        chunk: feared losing her independence
+        chunkMeaning: 担忧 autonomy 丧失
+        direction: zh_to_en
+        items:
+          - zh: 她害怕失去独立。
+            answer: She feared losing her independence.
+            hint: She feared losing her independence
+          - zh: 长期住院前她跟律师讨论监护安排时直说。
+            answer: Before a long hospital stay, she told her lawyer she feared losing her independence.
+            hint: Before a long hospital stay
+          - zh: 老年居民最怕搬去和儿子同住的原因就在这。
+            answer: That's why many seniors feared losing their independence before moving in with their children.
+            hint: moving in with their children
+      - key: feared-for-safety
+        kind: chunk
+        type: chunk_substitution
+        title: 说担心他的安全
+        chunk: feared for his safety
+        chunkMeaning: 为他的安危揪心
+        direction: zh_to_en
+        items:
+          - zh: 我们担心他的安全。
+            answer: We feared for his safety.
+            hint: We feared for his safety
+          - zh: 登山队失联那夜，家属彻夜难眠。
+            answer: The night the climbing team lost contact, families feared for their safety.
+            hint: lost contact
+          - zh: 战地记者发回最后一条短信后，编辑部人人焦虑。
+            answer: After the war reporter's last text, the desk feared for his safety.
+            hint: After the war reporter's last text
+      - key: fear-consequences
+        kind: chunk
+        type: chunk_substitution
+        title: 说担心发声的后果
+        chunk: feared the consequences of speaking out
+        chunkMeaning: 惧揭弊之后果
+        direction: zh_to_en
+        items:
+          - zh: 她害怕公开说句子的后果。
+            answer: She feared the consequences of speaking out.
+            hint: She feared the consequences of speaking out
+          - zh: 内部举报人犹豫很久才递材料。
+            answer: The whistleblower hesitated for months because she feared the consequences of speaking out.
+            hint: hesitated for months
+          - zh: 纪录片采访对象打码正是因为怕报复。
+            answer: Sources were blurred because they feared the consequences of speaking out.
+            hint: Sources were blurred
+      - key: nothing-to-fear-feedback
+        kind: chunk
+        type: chunk_substitution
+        title: 说不用怕一点反馈
+        chunk: have nothing to fear from a little feedback
+        chunkMeaning: 轻微反馈不足惧
+        direction: zh_to_en
+        items:
+          - zh: 一点反馈没什么可怕的。
+            answer: We have nothing to fear from a little feedback.
+            hint: We have nothing to fear from a little feedback
+          - zh: 导师鼓励新人把批评当营养而非威胁。
+            answer: The mentor told newcomers they have nothing to fear from a little feedback.
+            hint: The mentor told newcomers
+          - zh: 复盘文化松动后，团队才敢说真话。
+            answer: Once retro culture loosened, the team agreed they have nothing to fear from a little feedback.
+            hint: Once retro culture loosened
+      - key: fear-making-wrong-decision
+        kind: chunk
+        type: chunk_substitution
+        title: 说害怕做错决定
+        chunk: feared making the wrong decision
+        chunkMeaning: 忧虑选错路
+        direction: zh_to_en
+        items:
+          - zh: 他害怕做错决定。
+            answer: He feared making the wrong decision.
+            hint: He feared making the wrong decision
+          - zh: 两个 offer 摆在桌上，他盯着合同一夜没睡。
+            answer: With two offers on the table, he feared making the wrong decision all night.
+            hint: two offers on the table
+          - zh: 外科医生术前总说怕误判病情。
+            answer: Before surgery, the surgeon often says he feared making the wrong decision about the case.
+            hint: about the case
+      - key: feared-for-safety-home
+        kind: chunk
+        type: chunk_substitution
+        title: 说她没回家时担心安全
+        chunk: feared for her safety when she didn't come home
+        chunkMeaning: 未归时忧其安危
+        direction: zh_to_en
+        items:
+          - zh: 她没回家时我们担心她的安全。
+            answer: We feared for her safety when she didn't come home.
+            hint: We feared for her safety when she didn't come home
+          - zh: 零点过后电话不接，父母冲出门找她。
+            answer: After midnight with no answer, her parents feared for her safety when she didn't come home.
+            hint: After midnight with no answer
+          - zh: 纪录片重演那夜寻人队的台词。
+            answer: The documentary replays how searchers feared for her safety when she didn't come home.
+            hint: The documentary replays
+      - key: people-fear-change
+        kind: chunk
+        type: chunk_substitution
+        title: 说人们常怕改变
+        chunk: people often fear change
+        chunkMeaning: 即使现状不佳也怕变
+        direction: zh_to_en
+        items:
+          - zh: 人们往往害怕改变。
+            answer: People often fear change even when the current situation isn't ideal.
+            hint: People often fear change
+          - zh: 组织改革课上用这句解释惯性阻力。
+            answer: Change-management class uses the idea that people often fear change.
+            hint: Change-management class
+          - zh: 社区居民反对新路未必理性，多半是怕未知。
+            answer: Residents blocking the new road show how people often fear change.
+            hint: blocking the new road
+      - key: fear-listen
+        kind: chunk
+        type: chunk_substitution
+        title: 听懂 fear 相关表达
+        chunk: fear
+        chunkMeaning: 害怕、担忧
+        direction: en_to_zh
+        items:
+          - en: People often fear change even when the current situation isn't ideal.
+            answer: 人们往往害怕改变，即便现状并不理想。
+            hint: even when the current situation isn't ideal
+          - en: She feared the consequences of speaking out.
+            answer: 她害怕公开说出后的后果。
+            hint: speaking out
+          - en: We have nothing to fear from a little feedback.
+            answer: 一点反馈没什么好怕的。
+            hint: a little feedback
+      - key: fear-state
+        type: vocab_sentence_building
+        title: 说 fear that 与 fear doing
+        vocabWord: fear
+        vocabMeaning: 害怕
+        direction: zh_to_en
+        patterns:
+          - chunk: fear that
+            items:
+              - zh: 我担心我们进展太快了。
+                answer: I fear that we're moving too fast.
+                hint: we're moving too fast
+              - zh: 董事会担心利润会继续下滑。
+                answer: The board fears that profits will keep falling.
+                hint: profits will keep falling
+          - chunk: fear [doing]
+            items:
+              - zh: 她害怕失去工作。
+                answer: She fears losing her job.
+                hint: losing her job
+              - zh: 学生怕选错专业。
+                answer: Students fear picking the wrong major.
+                hint: picking the wrong major
+          - chunk: fear for
+            items:
+              - zh: 雨夜我们担心他的安全。
+                answer: We feared for his safety on that rainy night.
+                hint: on that rainy night
+              - zh: 父母担心孩子在国外的健康。
+                answer: Parents fear for their child's health abroad.
+                hint: abroad
+      - key: fear-noun-other
+        type: pattern_drill
+        title: 说害怕别的事物
+        pattern: fear + noun
+        patternMeaning: 畏惧……
+        direction: zh_to_en
+        items:
+          - zh: 投资者害怕突然的政策转向。
+            answer: Investors fear sudden policy shifts.
+            hint: sudden policy shifts
+          - zh: 学生们普遍害怕公开演讲。
+            answer: Students often fear public speaking.
+            hint: public speaking
+          - zh: 社区害怕温室灾害重演。
+            answer: The community fears another flood like last year.
+            hint: another flood
+      - key: fear-that-other
+        type: pattern_drill
+        title: 说担心别的后果
+        pattern: fear that [clause]
+        patternMeaning: 担心……
+        direction: zh_to_en
+        items:
+          - zh: 他担心我们低估风险。
+            answer: He fears that we're underestimating the risk.
+            hint: underestimating the risk
+          - zh: 她担心客户会失去耐心。
+            answer: She fears that the client will lose patience.
+            hint: lose patience
+          - zh: 他们担心时间不够完成测试。
+            answer: They fear that there won't be enough time to finish testing.
+            hint: enough time to finish testing
+      - key: fear-doing-other
+        type: pattern_drill
+        title: 说害怕做某事的后果
+        pattern: fear [doing]
+        patternMeaning: 害怕……
+        direction: zh_to_en
+        items:
+          - zh: 经理怕冒犯关键客户。
+            answer: The manager fears offending a key client.
+            hint: offending a key client
+          - zh: 她怕烧掉所有桥。
+            answer: She fears burning all her bridges.
+            hint: burning all her bridges
+          - zh: 团队怕过早发布半成品。
+            answer: The team fears shipping half-baked features too early.
+            hint: half-baked features
+      - key: fear-for-other
+        type: pattern_drill
+        title: 说为别人的安全担心
+        pattern: fear for
+        patternMeaning: 为……担忧
+        direction: zh_to_en
+        items:
+          - zh: 我们为前线同事担心。
+            answer: We fear for our coworkers on the front line.
+            hint: on the front line
+          - zh: 邻居为独居老人担心。
+            answer: Neighbors fear for the elderly man who lives alone.
+            hint: lives alone
+          - zh: 父母为夜归的孩子担心。
+            answer: Parents fear for kids who come home late at night.
+            hint: come home late at night
+      - key: fear-consequences-other
+        type: pattern_drill
+        title: 说担心别的后果
+        pattern: fear the consequences
+        patternMeaning: 担心后果
+        direction: zh_to_en
+        items:
+          - zh: 员工怕迟到会记入档案。
+            answer: Staff fear the consequences of repeated lateness on their records.
+            hint: repeated lateness on their records
+          - zh: 他怕违约会毁信誉。
+            answer: He fears the consequences of breaking the contract on his reputation.
+            hint: on his reputation
+          - zh: 城市怕干旱持续带来限水。
+            answer: The city fears the consequences of a prolonged drought on water supply.
+            hint: prolonged drought
+      - key: nothing-fear-other
+        type: pattern_drill
+        title: 说对别的事不必害怕
+        pattern: have nothing to fear from
+        patternMeaning: 不必惧怕
+        direction: zh_to_en
+        items:
+          - zh: 诚实道歉没什么好怕的。
+            answer: You have nothing to fear from an honest apology.
+            hint: an honest apology
+          - zh: 小范围试点没什么可怕。
+            answer: We have nothing to fear from a small pilot test.
+            hint: a small pilot test
+          - zh: 公开数据来源无须畏惧。
+            answer: Researchers have nothing to fear from open data sources.
+            hint: open data sources
+      - key: fear-that-build
+        type: sentence_decomposition
+        title: 把担心已经太晚说完整
+        sourceKind: chunk
+        sourceText: fear that we may be too late
+        fullSentence: The rescue boat was still hours away, and we fear that we may be too late unless the weather clears by dawn.
+        fullSentenceZh: 救援船还要几小时才到，我们担心恐怕已经来不及了，除非黎明前天气转好。
+        levels:
+          - level: 1
+            label: 核心句
+            en: We fear that we may be too late.
+            zh: 我们担心可能已经太晚了。
+            highlight: ''
+            hint: 先说出担心太晚
+          - level: 2
+            label: 加等待
+            en: Help is still on the way, but we fear that we may be too late.
+            zh: 援助还在路上，但我们担心可能已经太晚。
+            highlight: Help is still on the way
+            hint: 加上援助还在路上
+          - level: 3
+            label: 完整句
+            en: The rescue boat was still hours away, and we fear that we may be too late unless the weather clears by dawn.
+            zh: 救援船还要几小时才到，我们担心恐怕已经来不及了，除非黎明前天气转好。
+            highlight: unless the weather clears by dawn
+            hint: 补上天亮前天气好转的条件
+      - key: fear-consequences-build
+        type: sentence_decomposition
+        title: 把担心后果说完整
+        sourceKind: chunk
+        sourceText: feared the consequences of speaking out
+        fullSentence: She had evidence in her inbox, but she feared the consequences of speaking out, so she met a lawyer first.
+        fullSentenceZh: 她收件箱里已有证据，却害怕公开说出的后果，于是先见了律师。
+        levels:
+          - level: 1
+            label: 核心句
+            en: She feared the consequences of speaking out.
+            zh: 她害怕公开说出来的后果。
+            highlight: ''
+            hint: 先说怕发声后果
+          - level: 2
+            label: 加证据
+            en: She had proof, but she feared the consequences of speaking out.
+            zh: 她有证据，却仍害怕公开的后果。
+            highlight: She had proof
+            hint: 加上她有证据
+          - level: 3
+            label: 完整句
+            en: She had evidence in her inbox, but she feared the consequences of speaking out, so she met a lawyer first.
+            zh: 她收件箱里已有证据，却害怕公开说出的后果，于是先见了律师。
+            highlight: met a lawyer first
+            hint: 补上先见律师

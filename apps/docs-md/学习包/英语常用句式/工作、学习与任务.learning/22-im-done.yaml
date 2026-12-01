@@ -1,0 +1,41 @@
+learning:
+  exercises:
+    pipeline:
+      - key: im-done
+        type: pattern_drill
+        title: I'm done：报告、作业、图表、提前了
+        pattern: I'm done with [something].
+        patternMeaning: 我做完……了。
+        direction: zh_to_en
+        items:
+          - zh: 报告我已经写完了。
+            answer: I'm done with the report.
+            hint: done 是已经完成，不是快完成
+          - zh: 我的作业做完了。
+            answer: I'm done with my homework.
+            hint: my homework 是我的作业
+          - zh: 图表我已经做完了。
+            answer: I'm done with the charts.
+            hint: the charts 是图表
+          - zh: 我们提前了。演示文稿已经做完了。
+            answer: We're ahead of schedule. I'm done with the presentation.
+            hint: ahead of schedule 是提前
+          - zh: 你还在做吗？没有，我已经做完了。
+            answer: 'A: Are you still working on it? B: No, I''m done.'
+            hint: 不接 with 就是已经做完
+      - key: im-done-listen
+        type: pattern_drill
+        title: 听懂 I'm done
+        pattern: I'm done with [something].
+        patternMeaning: 我做完……了。
+        direction: en_to_zh
+        items:
+          - en: I'm done with the slides.
+            answer: 幻灯片我已经做完了。
+            hint: the slides 是幻灯片
+          - en: He's done with the assignment.
+            answer: 作业他已经做完了。
+            hint: 换成 he
+          - en: 'A: Are you still working on the report? B: No, I''m done with it.'
+            answer: A：你还在做报告吗？B：没有，我已经做完了。
+            hint: it 指报告

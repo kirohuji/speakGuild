@@ -1,0 +1,386 @@
+learning:
+  exercises:
+    pipeline:
+      - key: worry-about-it
+        kind: chunk
+        type: chunk_substitution
+        title: 说为它担心
+        chunk: worry about it
+        chunkMeaning: 为这事发愁
+        direction: zh_to_en
+        items:
+          - zh: 别担心这个了。
+            answer: Don't worry about it.
+            hint: Don't worry about it
+          - zh: 朋友为小事失眠，她安慰说不用想太多。
+            answer: Her friend couldn't sleep over a small issue, so she said not to worry about it.
+            hint: couldn't sleep over a small issue
+          - zh: 经理看见下属愁眉苦脸，轻拍肩说先吃饭。
+            answer: Seeing a frown, the manager said, "Go eat first—don't worry about it."
+            hint: Go eat first
+      - key: worry-moving-too-fast
+        kind: chunk
+        type: chunk_substitution
+        title: 说担心进度太快
+        chunk: worry that we're moving too fast
+        chunkMeaning: 忧虑节奏过猛
+        direction: zh_to_en
+        items:
+          - zh: 我担心我们进展太快了。
+            answer: I worry that we're moving too fast.
+            hint: I worry that we're moving too fast
+          - zh: 迭代还没测完就要上线，技术负责人皱眉。
+            answer: Shipping before tests finish is why he worries that we're moving too fast.
+            hint: Shipping before tests finish
+          - zh: 董事会上她投了反对票并解释顾虑。
+            answer: At the board meeting she voted no because she worries that they're moving too fast.
+            hint: At the board meeting
+      - key: silence-worried-me
+        kind: chunk
+        type: chunk_substitution
+        title: 说沉默让我不安
+        chunk: silence worried me
+        chunkMeaning: 安静反让我担心
+        direction: zh_to_en
+        items:
+          - zh: 这种沉默让我很担心。
+            answer: The silence worried me.
+            hint: The silence worried me
+          - zh: 群聊突然没人回话，组长夜里复核日志。
+            answer: When the group chat went quiet, the lead said the silence worried him.
+            hint: When the group chat went quiet
+          - zh: 孩子平常叽叽喳喳，今晚一声不吭。
+            answer: The kid is usually chatty, so tonight's silence worried me.
+            hint: usually chatty
+      - key: worried-about-deadline
+        kind: chunk
+        type: chunk_substitution
+        title: 说担心截止日期
+        chunk: "I'm worried about the deadline"
+        chunkMeaning: 为截稿日焦虑
+        direction: zh_to_en
+        items:
+          - zh: 我担心截止日期。
+            answer: I'm worried about the deadline.
+            hint: I'm worried about the deadline
+          - zh: 周五交付还剩两天，她在日历上画满红圈。
+            answer: With two days left before Friday delivery, she said she's worried about the deadline.
+            hint: two days left
+          - zh: 合作方邮件追问进度，他回信坦承压力。
+            answer: When the partner emailed for status, he replied that he's worried about the deadline.
+            hint: emailed for status
+      - key: nothing-to-worry
+        kind: chunk
+        type: chunk_substitution
+        title: 说没什么好担心
+        chunk: there's nothing to worry about
+        chunkMeaning: 无需忧虑
+        direction: zh_to_en
+        items:
+          - zh: 没什么好担心的。
+            answer: There's nothing to worry about.
+            hint: There's nothing to worry about
+          - zh: 体检报告正常，医生笑着递还单据。
+            answer: The checkup came back normal, and the doctor said there's nothing to worry about.
+            hint: The checkup came back normal
+          - zh: 航班只是晚点四十分钟，地勤反复广播安抚。
+            answer: The flight was only forty minutes late, and staff said there's nothing to worry about.
+            hint: only forty minutes late
+      - key: constantly-worries-money
+        kind: chunk
+        type: chunk_substitution
+        title: 说总为钱发愁
+        chunk: constantly worries about money
+        chunkMeaning: 持续焦虑财务
+        direction: zh_to_en
+        items:
+          - zh: 她总为钱担心。
+            answer: She constantly worries about money.
+            hint: She constantly worries about money
+          - zh: 房租涨价后每晚她都在算账。
+            answer: After rent went up, she constantly worries about money before sleep.
+            hint: After rent went up
+          - zh: 访谈里自由职业者坦承收入不稳的恐慌。
+            answer: In the interview, the freelancer said she constantly worries about money.
+            hint: income instability
+      - key: worry-too-much
+        kind: chunk
+        type: chunk_substitution
+        title: 说别想太多
+        chunk: worry too much
+        chunkMeaning: 过度忧虑
+        direction: zh_to_en
+        items:
+          - zh: 你别想太多了。
+            answer: You worry too much.
+            hint: You worry too much
+          - zh: 母亲见其检查旅行箱第三遍，无奈地这么说。
+            answer: When he checked the suitcase a third time, his mother said he worries too much.
+            hint: checked the suitcase a third time
+          - zh: 心理课提醒大家区分合理警觉与焦虑循环。
+            answer: The wellness class warned that some people worry too much about things that haven't happened.
+            hint: things that haven't happened
+      - key: started-to-worry-no-reply
+        kind: chunk
+        type: chunk_substitution
+        title: 说她没回复时开始担心
+        chunk: started to worry when she didn't reply
+        chunkMeaning: 失联后开始焦虑
+        direction: zh_to_en
+        items:
+          - zh: 她没回复时我就开始担心了。
+            answer: I started to worry when she didn't reply.
+            hint: I started to worry when she didn't reply
+          - zh: 消息显示已读两小时无回音，他打电话。
+            answer: The message stayed on "read" for two hours, so he started to worry when she didn't reply.
+            hint: stayed on "read"
+          - zh: 纪录片旁白回顾寻人那夜的内心独白。
+            answer: The narration recalls how he started to worry when she didn't reply that night.
+            hint: that night
+      - key: parents-worried-sick
+        kind: chunk
+        type: chunk_substitution
+        title: 说父母担心得要命
+        chunk: parents were worried sick
+        chunkMeaning: 急得不行
+        direction: zh_to_en
+        items:
+          - zh: 父母担心得要命。
+            answer: The parents were worried sick.
+            hint: The parents were worried sick
+          - zh: 孩子夜不归宿，天亮才敲门回家。
+            answer: When the teen came home at dawn after staying out, the parents were worried sick.
+            hint: came home at dawn
+          - zh: 新闻镜头拍到搜救间隙家长捂脸哭泣。
+            answer: Between search shifts, cameras showed the parents were worried sick.
+            hint: Between search shifts
+      - key: worry-yourself-sick
+        kind: chunk
+        type: chunk_substitution
+        title: 说把自己担心坏了
+        chunk: worried himself sick waiting for the call
+        chunkMeaning: 等电话等到焦灼不堪
+        direction: zh_to_en
+        items:
+          - zh: 等电话他把自个儿担心坏了。
+            answer: He worried himself sick waiting for the call.
+            hint: He worried himself sick waiting for the call
+          - zh: 面试结果拖三天，他瘦了俩斤。
+            answer: After three days with no interview result, he worried himself sick waiting for the call.
+            hint: three days with no interview result
+          - zh: 小说里男主角守在公用电话亭一整夜。
+            answer: In the novel, he worried himself sick waiting for the call at the payphone.
+            hint: at the payphone
+      - key: tend-worry-not-happened
+        kind: chunk
+        type: chunk_substitution
+        title: 说常担心还没发生的事
+        chunk: tend to worry about things that haven't happened yet
+        chunkMeaning: 爱为未发生的事焦虑
+        direction: zh_to_en
+        items:
+          - zh: 我总爱担心还没发生的事。
+            answer: I tend to worry about things that haven't happened yet.
+            hint: I tend to worry about things that haven't happened yet
+          - zh: 冥想老师让她写下脑中所有「万一」。
+            answer: The meditation coach asked her to list every "what if" because she tends to worry about things that haven't happened yet.
+            hint: list every "what if"
+          - zh: 日记首页她承认脑海像在彩排灾难片。
+            answer: On the first page of her journal, she admits she tends to worry about things that haven't happened yet.
+            hint: On the first page of her journal
+      - key: worry-listen
+        kind: chunk
+        type: chunk_substitution
+        title: 听懂 worry 相关表达
+        chunk: worry
+        chunkMeaning: 担心
+        direction: en_to_zh
+        items:
+          - en: I'm worried about the deadline.
+            answer: 我担心截止日期。
+            hint: the deadline
+          - en: There's nothing to worry about—the results are fine.
+            answer: 没什么好担心的——结果没问题。
+            hint: the results are fine
+          - en: I tend to worry about things that haven't happened yet.
+            answer: 我总爱担心还没发生的事。
+            hint: haven't happened yet
+      - key: worry-state
+        type: vocab_sentence_building
+        title: 说 worry about 与 worried about
+        vocabWord: worry
+        vocabMeaning: 担心
+        direction: zh_to_en
+        patterns:
+          - chunk: worry about
+            items:
+              - zh: 你别为小事担心。
+                answer: Don't worry about the small stuff.
+                hint: the small stuff
+              - zh: 她常为健康数据烦恼。
+                answer: She worries about her health numbers a lot.
+                hint: health numbers
+          - chunk: "I'm worried about"
+            items:
+              - zh: 我担心剩余时间不够。
+                answer: I'm worried about how much time we have left.
+                hint: how much time we have left
+              - zh: 他担心演讲忘词。
+                answer: He's worried about forgetting his lines in the talk.
+                hint: forgetting his lines
+          - chunk: worry that
+            items:
+              - zh: 他们担心预算会超支。
+                answer: They worry that the budget will go over.
+                hint: the budget will go over
+              - zh: 她担心团队士气下滑。
+                answer: She worries that team morale is slipping.
+                hint: team morale is slipping
+      - key: worry-about-other
+        type: pattern_drill
+        title: 说为别的事担心
+        pattern: worry about [something]
+        patternMeaning: 担心……
+        direction: zh_to_en
+        items:
+          - zh: 别为天气担心，室内的。
+            answer: Don't worry about the weather—it's indoors.
+            hint: it's indoors
+          - zh: 他为父母的健康忧心。
+            answer: He worries about his parents' health.
+            hint: parents' health
+          - zh: 投资者担心利率上调。
+            answer: Investors worry about rising interest rates.
+            hint: rising interest rates
+      - key: worry-that-other
+        type: pattern_drill
+        title: 说担心别的情况
+        pattern: worry that [clause]
+        patternMeaning: 担心……
+        direction: zh_to_en
+        items:
+          - zh: 她担心我们忘了关键步骤。
+            answer: She worries that we'll forget a key step.
+            hint: forget a key step
+          - zh: 经理担心客户转投竞品。
+            answer: The manager worries that the client will switch to a rival.
+            hint: switch to a rival
+          - zh: 他们担心政策下周会变。
+            answer: They worry that the policy will change next week.
+            hint: change next week
+      - key: worried-about-other
+        type: pattern_drill
+        title: 说对别的感到担心
+        pattern: "I'm worried about [something]"
+        patternMeaning: 对……感到担心
+        direction: zh_to_en
+        items:
+          - zh: 我担心下周的路演现场设备。
+            answer: I'm worried about the gear at next week's roadshow.
+            hint: next week's roadshow
+          - zh: 她担心孩子升学压力。
+            answer: She's worried about the pressure her kid faces for exams.
+            hint: pressure her kid faces
+          - zh: 我们担心仓库湿度损坏纸张。
+            answer: We're worried about humidity in the warehouse damaging the paper.
+            hint: damaging the paper
+      - key: constantly-worry-other
+        type: pattern_drill
+        title: 说总在为别的事焦虑
+        pattern: constantly worry
+        patternMeaning: 一直担心
+        direction: zh_to_en
+        items:
+          - zh: 他总担心邮件被误解。
+            answer: He constantly worries that emails will be misread.
+            hint: emails will be misread
+          - zh: 她总担心家里门窗没锁。
+            answer: She constantly worries about whether doors and windows are locked.
+            hint: doors and windows are locked
+          - zh: 新人总担心说错话得罪人。
+            answer: New hires constantly worry about saying the wrong thing.
+            hint: saying the wrong thing
+      - key: start-worry-other
+        type: pattern_drill
+        title: 说在别的情况下开始担心
+        pattern: start to worry
+        patternMeaning: 开始担心
+        direction: zh_to_en
+        items:
+          - zh: 航班改签两次后我开始担心。
+            answer: After the flight changed twice, I started to worry.
+            hint: changed twice
+          - zh: 他听到奇怪噪音就开始担心管道漏气。
+            answer: When he heard a strange noise, he started to worry about a gas leak.
+            hint: a gas leak
+          - zh: 她看见乌云压顶就开始担心野餐泡汤。
+            answer: When she saw dark clouds, she started to worry the picnic would be ruined.
+            hint: the picnic would be ruined
+      - key: worried-sick-other
+        type: pattern_drill
+        title: 说把某人担心坏了
+        pattern: worried sick
+        patternMeaning: 担心得要命
+        direction: zh_to_en
+        items:
+          - zh: 奶奶听说你发烧担心得要命。
+            answer: Grandma was worried sick when she heard you had a fever.
+            hint: you had a fever
+          - zh: 他整夜没消息，伴侣急得睡不着。
+            answer: With no word all night, his partner was worried sick.
+            hint: no word all night
+          - zh: 宠物跑丢后主人三天没怎么吃饭。
+            answer: After the pet ran off, the owner was worried sick for three days.
+            hint: ran off
+      - key: worried-deadline-build
+        type: sentence_decomposition
+        title: 把担心截稿说完整
+        sourceKind: chunk
+        sourceText: "I'm worried about the deadline"
+        fullSentence: Two teammates are out sick, and I'm worried about the deadline unless we cut one feature today.
+        fullSentenceZh: 两位队友生病了，我担心赶不上截止日期，除非今天砍掉一个功能。
+        levels:
+          - level: 1
+            label: 核心句
+            en: I'm worried about the deadline.
+            zh: 我担心截止日期。
+            highlight: ''
+            hint: 先说担心截止日
+          - level: 2
+            label: 加人力
+            en: We're short on staff, and I'm worried about the deadline.
+            zh: 人手不够，我担心赶不上截止。
+            highlight: We're short on staff
+            hint: 加上人手不够
+          - level: 3
+            label: 完整句
+            en: Two teammates are out sick, and I'm worried about the deadline unless we cut one feature today.
+            zh: 两位队友生病了，我担心赶不上截止日期，除非今天砍掉一个功能。
+            highlight: unless we cut one feature today
+            hint: 补上除非今天砍功能
+      - key: nothing-worry-build
+        type: sentence_decomposition
+        title: 把无需担心说完整
+        sourceKind: chunk
+        sourceText: there's nothing to worry about
+        fullSentence: The doctor checked the scan twice and smiled, "There's nothing to worry about—come back in a year."
+        fullSentenceZh: 医生看了两遍片子笑着说：「没什么好担心的——一年后再来复查。」
+        levels:
+          - level: 1
+            label: 核心句
+            en: There's nothing to worry about.
+            zh: 没什么好担心的。
+            highlight: ''
+            hint: 先说无需担心
+          - level: 2
+            label: 加检查后
+            en: After the scan, there's nothing to worry about.
+            zh: 检查之后没什么好担心的。
+            highlight: After the scan
+            hint: 加上检查之后
+          - level: 3
+            label: 完整句
+            en: The doctor checked the scan twice and smiled, "There's nothing to worry about—come back in a year."
+            zh: 医生看了两遍片子笑着说：「没什么好担心的——一年后再来复查。」
+            highlight: come back in a year
+            hint: 补上一年后再来复查

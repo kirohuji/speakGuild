@@ -1,0 +1,386 @@
+learning:
+  exercises:
+    pipeline:
+      - key: operate-machine-trained
+        kind: chunk
+        type: chunk_substitution
+        title: 说只有受过培训才能操作机器
+        chunk: only trained staff may operate the machine
+        chunkMeaning: 仅培训员工可操作该机
+        direction: zh_to_en
+        items:
+          - zh: 车间墙上写着无证禁止碰冲压机。
+            answer: Only trained staff may operate the machine—the signage says so.
+            hint: signage
+          - zh: 化工实验操作规程要求持证上岗。
+            answer: Lab SOPs say only trained staff may operate the machine.
+            hint: Lab SOPs
+          - zh: 游乐设施每天开园前只有维保组能试跑。
+            answer: Before opening, only trained staff may operate the machine on the ride.
+            hint: on the ride
+      - key: operates-continuously
+        kind: chunk
+        type: chunk_substitution
+        title: 说系统持续运行
+        chunk: system operates continuously
+        chunkMeaning: 系统不间断运行
+        direction: zh_to_en
+        items:
+          - zh: 跨境支付中枢全年无休连轴转。
+            answer: The cross-border hub operates continuously all year.
+            hint: all year
+          - zh: 海水淡化站二十四小时抽水淡化。
+            answer: The desalination plant operates continuously.
+            hint: desalination plant
+          - zh: 教室新风机组上课期间不关停。
+            answer: During class the ventilation system operates continuously.
+            hint: During class
+      - key: operate-safely
+        kind: chunk
+        type: chunk_substitution
+        title: 说安全操作设备
+        chunk: make sure the equipment is operated safely
+        chunkMeaning: 确保设备被安全操作
+        direction: zh_to_en
+        items:
+          - zh: 监理要盯吊车司机按规程来。
+            answer: Supervisors must make sure the equipment is operated safely.
+            hint: Supervisors
+          - zh: 家庭用户也得给割草机装防护罩。
+            answer: At home, make sure the equipment is operated safely—use the guard.
+            hint: use the guard
+          - zh: 夜班要给叉车通道留足刹车距离。
+            answer: On night shift, make sure the equipment is operated safely with enough stopping room.
+            hint: stopping room
+      - key: operating-normally
+        kind: chunk
+        type: chunk_substitution
+        title: 说已恢复正常运行
+        chunk: system is now operating normally
+        chunkMeaning: 系统现已正常运行
+        direction: zh_to_en
+        items:
+          - zh: 换过电源模块后集群绿灯全亮。
+            answer: After the PSU swap, the system is now operating normally.
+            hint: PSU swap
+          - zh: 洪水退后水厂出水指标回到基线。
+            answer: After the flood receded, the plant is now operating normally.
+            hint: flood receded
+          - zh: 补丁打完后工单门户不再 502。
+            answer: Post-patch, the ticketing portal is now operating normally.
+            hint: Post-patch
+      - key: operate-independently
+        kind: chunk
+        type: chunk_substitution
+        title: 说各单元可独立运行
+        chunk: each unit can operate independently
+        chunkMeaning: 各单元能独立运转
+        direction: zh_to_en
+        items:
+          - zh: 模块化冷库任意一间坏掉不影响其他仓。
+            answer: In the modular cold store, each unit can operate independently.
+            hint: modular cold store
+          - zh: 多活数据中心任一连线断仍可服务。
+            answer: In the active-active DC, each unit can operate independently if a link drops.
+            hint: link drops
+          - zh: 编队无人机丢链后单机仍可返航。
+            answer: In the drone swarm, each unit can operate independently after link loss.
+            hint: link loss
+      - key: operate-remotely
+        kind: chunk
+        type: chunk_substitution
+        title: 说远程操作摄像头
+        chunk: can operate the camera remotely
+        chunkMeaning: 可远程操控摄像机
+        direction: zh_to_en
+        items:
+          - zh: 护工能在手机上给老人房间调云台。
+            answer: Caregivers can operate the camera remotely from their phones.
+            hint: from their phones
+          - zh: 天文爱好者用笔记本控郊野观测站。
+            answer: Hobbyists can operate the camera remotely from a laptop.
+            hint: from a laptop
+          - zh: 安保中心轮班员接警后远程开锁取证。
+            answer: Dispatchers can operate the camera remotely to record evidence.
+            hint: record evidence
+      - key: operate-full-capacity
+        kind: chunk
+        type: chunk_substitution
+        title: 说工厂满负荷运转
+        chunk: plant is operating at full capacity
+        chunkMeaning: 工厂满产能运行
+        direction: zh_to_en
+        items:
+          - zh: 新能源车订单爆单，总装线连轴转。
+            answer: With EV orders surging, the plant is operating at full capacity.
+            hint: EV orders surging
+          - zh: 芯片短缺缓解后晶圆厂三班倒。
+            answer: After relief from shortages, the fab is operating at full capacity.
+            hint: fab
+          - zh: 旺季来临糖厂二十四小时榨季不停。
+            answer: In peak season the sugar mill is operating at full capacity.
+            hint: sugar mill
+      - key: operate-lighting-system
+        kind: chunk
+        type: chunk_substitution
+        title: 说一人可操控灯光系统
+        chunk: a single person can operate the lighting system
+        chunkMeaning: 一人能操作整套灯光
+        direction: zh_to_en
+        items:
+          - zh: 新版控台让中小型演出单人就能搞定全场光。
+            answer: The new desk means a single person can operate the lighting system.
+            hint: new desk
+          - zh: 体育馆导播间培训后一个实习生也能试灯。
+            answer: After training, even an intern—a single person—can operate the lighting system.
+            hint: even an intern
+          - zh: 博物馆特展的灯光场景一键切换。
+            answer: For the museum special, a single person can operate the lighting system with presets.
+            hint: with presets
+      - key: operate-without-internet
+        kind: chunk
+        type: chunk_substitution
+        title: 说无网也能运行
+        chunk: device can operate without an internet connection
+        chunkMeaning: 设备可离线工作
+        direction: zh_to_en
+        items:
+          - zh: 野外测量仪在没信号的山里照样记点。
+            answer: In the mountains, the device can operate without an internet connection.
+            hint: In the mountains
+          - zh: 收银机在宽带断了时仍走离线队列。
+            answer: When broadband dies, the POS can operate without an internet connection.
+            hint: POS
+          - zh: 翻译笔在飞机上本地词库就能查。
+            answer: On the plane, the pen can operate without an internet connection.
+            hint: On the plane
+      - key: operate-different-markets
+        kind: chunk
+        type: chunk_substitution
+        title: 说各地运营方式不同
+        chunk: company operates differently in each market
+        chunkMeaning: 公司在各市场打法不同
+        direction: zh_to_en
+        items:
+          - zh: 快消巨头在欧洲直销、在东南亚分销并存。
+            answer: The FMCG giant operates differently in each market—direct in Europe, distributors in Southeast Asia.
+            hint: direct in Europe
+          - zh: 同一家外卖平台在欧美骑马仔自营、在国内开放平台。
+            answer: The delivery brand operates differently in each market it enters.
+            hint: it enters
+          - zh: 游戏公司在日韩偏重 IP 联动，在拉美打折促销。
+            answer: The publisher operates differently in each market on promotions and IP.
+            hint: promotions and IP
+      - key: operate-extreme-conditions
+        kind: chunk
+        type: chunk_substitution
+        title: 说设备能在极端条件下运行
+        chunk: device can operate under extreme conditions
+        chunkMeaning: 设备可在极端环境工作
+        direction: zh_to_en
+        items:
+          - zh: 高原基站需在低氧高寒下不断电。
+            answer: Plateau base stations mean the device can operate under extreme conditions on thin, cold air.
+            hint: thin, cold air
+          - zh: 井下传感器要耐九十度潮湿粉尘。
+            answer: Downhole sensors show the device can operate under extreme conditions in heat and dust.
+            hint: heat and dust
+          - zh: 南极科考气象站常年暴风雪里运转。
+            answer: Antarctic weather posts prove the device can operate under extreme conditions in blizzards year-round.
+            hint: blizzards year-round
+      - key: operate-listen
+        kind: chunk
+        type: chunk_substitution
+        title: 听懂 operate 工作与运行
+        chunk: operate
+        chunkMeaning: 操作；运营；运行
+        direction: en_to_zh
+        items:
+          - en: Each unit can operate independently if the central link fails.
+            answer: 中央链路失败时，各单元仍可独立运行。
+            hint: central link
+          - en: Make sure the equipment is operated safely when interns are on the floor.
+            answer: 实习生在车间时，要确保设备被安全操作。
+            hint: interns
+          - en: The plant is operating at full capacity for the holiday rush.
+            answer: 假日高峰期间，工厂正满负荷运转。
+            hint: holiday rush
+      - key: operate-state
+        type: vocab_sentence_building
+        title: 说安全操作、正常运行与独立运转
+        vocabWord: operate
+        vocabMeaning: 操作；运行
+        direction: zh_to_en
+        patterns:
+          - chunk: operate safely
+            items:
+              - zh: 焊接区必须戴面罩再开机。
+                answer: Operate safely in the weld bay—wear a hood before power on.
+                hint: weld bay
+              - zh: 实验室离心机要配平后才能转。
+                answer: Operate safely—balance the centrifuge before you spin it.
+                hint: balance the centrifuge
+          - chunk: operate normally
+            items:
+              - zh: 备份切换后主库应即刻恢复服务。
+                answer: After failover the primary should operate normally again.
+                hint: After failover
+              - zh: 清过缓存后门户别再跳登录环。
+                answer: After clearing cache the portal ought to operate normally.
+                hint: clearing cache
+          - chunk: operate independently
+            items:
+              - zh: 各边缘节点断网时仍要能缓存订单。
+                answer: Edge nodes must operate independently and cache orders offline.
+                hint: cache orders
+              - zh: 微电网小区停电时本地仍可照明。
+                answer: The microgrid should operate independently during blackouts.
+                hint: during blackouts
+      - key: operate-machine-other
+        type: pattern_drill
+        title: 说操作别的机器或系统
+        pattern: operate [a machine / system]
+        patternMeaning: 操作……
+        direction: zh_to_en
+        items:
+          - zh: 持证电工才能操作高压配电柜。
+            answer: Only licensed electricians may operate the high-voltage cabinet.
+            hint: high-voltage cabinet
+          - zh: 她一人能操作整条包装线。
+            answer: She can operate the whole packaging line alone.
+            hint: packaging line
+          - zh: 考古队员小心操作激光扫描仪。
+            answer: Crew members operate the laser scanner carefully on site.
+            hint: laser scanner
+      - key: something-operates-other
+        type: pattern_drill
+        title: 说某物在别处持续运转
+        pattern: '[something] operates [continuously / in a place]'
+        patternMeaning: ……运行
+        direction: zh_to_en
+        items:
+          - zh: 数据中心在南极科考站全年不停机。
+            answer: The data center operates year-round at the Antarctic station.
+            hint: Antarctic station
+          - zh: 这家物流公司在五个大洲同时运转。
+            answer: This logistics firm operates in five continents at once.
+            hint: five continents
+          - zh: 新风阀在冬天连续运行防潮。
+            answer: The damper operates continuously in winter to fight humidity.
+            hint: fight humidity
+      - key: operate-in-place-other
+        type: pattern_drill
+        title: 说在另一地区开展业务
+        pattern: operate in [place]
+        patternMeaning: 在……运营
+        direction: zh_to_en
+        items:
+          - zh: 合资银行目前只在港澳台展业。
+            answer: The joint bank operates only in Greater China for now.
+            hint: Greater China
+          - zh: 该 NGO 在战乱地区提供医疗。
+            answer: The NGO operates in conflict zones providing medical aid.
+            hint: conflict zones
+          - zh: 这家 SaaS 只在欧美英语市场卖席位。
+            answer: The SaaS vendor operates in English-speaking Europe and America only.
+            hint: English-speaking
+      - key: operate-under-conditions-other
+        type: pattern_drill
+        title: 说在恶劣条件下运行
+        pattern: operate under [conditions]
+        patternMeaning: 在……条件下运行
+        direction: zh_to_en
+        items:
+          - zh: 军用手持台能在零下四十度工作。
+            answer: Military radios operate under extreme cold—down to forty below.
+            hint: forty below
+          - zh: 海底阀门设计为高压盐水环境运转。
+            answer: Subsea valves operate under high pressure and salinity.
+            hint: high pressure
+          - zh: 火星车样机要在尘暴模拟舱里试跑。
+            answer: The rover prototype must operate under simulated dust storms.
+            hint: dust storms
+      - key: operate-remotely-other
+        type: pattern_drill
+        title: 说远程操控别的设备
+        pattern: operate [something] remotely
+        patternMeaning: 远程操作……
+        direction: zh_to_en
+        items:
+          - zh: 工程师在家远程开闸放水。
+            answer: Engineers operate the sluice gates remotely from home.
+            hint: sluice gates
+          - zh: 艺术家跨洋远程调雕塑投影。
+            answer: The artist operates the sculpture projector remotely across the ocean.
+            hint: sculpture projector
+          - zh: 农机队用平板远控播种机。
+            answer: Ag teams operate seeders remotely with tablets.
+            hint: seeders
+      - key: authorized-operate-system
+        type: pattern_drill
+        title: 说只有授权用户能操作系统
+        pattern: only authorized users may operate the system
+        patternMeaning: 仅授权用户可操作
+        direction: zh_to_en
+        items:
+          - zh: 核电站 SCADA 只有双因子账户能碰。
+            answer: Only authorized users may operate the system on plant SCADA.
+            hint: plant SCADA
+          - zh: 学校实验室温控只有技术员卡能调。
+            answer: Only authorized users may operate the system on lab HVAC.
+            hint: lab HVAC
+          - zh: 银行金库报警主机限值班安保操作。
+            answer: Only authorized users may operate the system on vault alarms.
+            hint: vault alarms
+      - key: operate-normally-build
+        type: sentence_decomposition
+        title: 把恢复正常运行说完整
+        sourceKind: chunk
+        sourceText: system is now operating normally
+        fullSentence: We replaced a faulty fan, flushed the cache, and now the system is operating normally—latency is back under fifty milliseconds.
+        fullSentenceZh: 我们换了故障风扇、清了缓存，系统现已正常运行——延迟回到五十毫秒以内。
+        levels:
+          - level: 1
+            label: 核心句
+            en: The system is now operating normally.
+            zh: 系统现已正常运行。
+            highlight: ''
+            hint: 先说现已正常
+          - level: 2
+            label: 加措施
+            en: We replaced a faulty fan, and the system is now operating normally.
+            zh: 我们换了故障风扇，系统现已正常运行。
+            highlight: replaced a faulty fan
+            hint: 补上换风扇
+          - level: 3
+            label: 完整句
+            en: We replaced a faulty fan, flushed the cache, and now the system is operating normally—latency is back under fifty milliseconds.
+            zh: 我们换了故障风扇、清了缓存，系统现已正常运行——延迟回到五十毫秒以内。
+            highlight: latency is back under fifty milliseconds
+            hint: 补上延迟回到五十毫秒内
+      - key: operate-safely-build
+        type: sentence_decomposition
+        title: 把安全操作说完整
+        sourceKind: chunk
+        sourceText: make sure the equipment is operated safely
+        fullSentence: New hires shadow a mentor for two weeks—we make sure the equipment is operated safely before they work solo.
+        fullSentenceZh: 新人先跟班两周——我们确保他们在单独上岗前能安全操作设备。
+        levels:
+          - level: 1
+            label: 核心句
+            en: Make sure the equipment is operated safely.
+            zh: 确保设备被安全操作。
+            highlight: ''
+            hint: 先说确保安全操作
+          - level: 2
+            label: 加对象
+            en: We make sure the equipment is operated safely before solo shifts.
+            zh: 我们确保独立值班前设备被安全操作。
+            highlight: before solo shifts
+            hint: 补上独立值班前
+          - level: 3
+            label: 完整句
+            en: New hires shadow a mentor for two weeks—we make sure the equipment is operated safely before they work solo.
+            zh: 新人先跟班两周——我们确保他们在单独上岗前能安全操作设备。
+            highlight: shadow a mentor for two weeks
+            hint: 补上跟班两周

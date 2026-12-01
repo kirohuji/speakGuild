@@ -1,0 +1,43 @@
+learning:
+  exercises:
+    pipeline:
+      - key: where-get-off
+        kind: chunk
+        type: chunk_substitution
+        title: Where should I get off：哪一站、否定和换人
+        chunk: Where should I get off?
+        chunkMeaning: 我应该在哪里下车？
+        direction: zh_to_en
+        items:
+          - zh: 我应该在哪里下车？
+            answer: Where should I get off?
+            hint: get off 是下车
+          - zh: 我应该在中央车站下吗？
+            answer: Should I get off at Central Station?
+            hint: at 后面是站名
+          - zh: 她应该在博物馆站下车。
+            answer: She should get off at Museum Station.
+            hint: 换成 she，should 仍在前
+          - zh: 别在这一站下。在下一站下。
+            answer: Don't get off at this stop. Get off at the next one.
+            hint: this stop 是这一站
+          - zh: 我们在酒店那一站下吗？
+            answer: Do we get off at the hotel?
+            hint: 换成 we，用 Do we
+      - key: where-get-off-listen
+        kind: chunk
+        type: chunk_substitution
+        title: 听懂在哪里下车
+        chunk: Where should I get off?
+        chunkMeaning: 我应该在哪里下车？
+        direction: en_to_zh
+        items:
+          - en: Should I get off at Central Station?
+            answer: 我应该在中央车站下吗？
+            hint: Should I 是在确认
+          - en: Get off at Museum Station.
+            answer: 在博物馆站下。
+            hint: 站名放在 at 后面
+          - en: 'A: Where should I get off? B: Get off at the next stop.'
+            answer: A：我应该在哪里下车？B：在下一站下。
+            hint: the next stop 是下一站

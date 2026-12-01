@@ -1,0 +1,67 @@
+learning:
+  exercises:
+    pipeline:
+      - key: ill-take
+        type: pattern_drill
+        title: I'll take：这个、这些、两个、两个都要
+        pattern: I'll take [something].
+        patternMeaning: 我要……
+        direction: zh_to_en
+        items:
+          - zh: 这个我要了。
+            answer: I'll take it.
+            hint: 单数用 it
+          - zh: 这些我要了。
+            answer: I'll take them.
+            hint: 复数用 them
+          - zh: 我要两个。
+            answer: I'll take two.
+            hint: two 直接接在 take 后面
+          - zh: 两个我都要。
+            answer: I'll take both.
+            hint: both 是两个都
+          - zh: 我不要小号的。我要这个。
+            answer: I won't take the small one. I'll take this one.
+            hint: won't take 先拒绝
+      - key: ill-take-listen
+        type: pattern_drill
+        title: 听懂 I'll take
+        pattern: I'll take [something].
+        patternMeaning: 我要……
+        direction: en_to_zh
+        items:
+          - en: I'll take this one.
+            answer: 我要这个。
+            hint: this one 是这个
+          - en: She'll take both jackets.
+            answer: 两件夹克她都要。
+            hint: both jackets 是两件都要
+          - en: 'A: This one''s on sale today. B: Great. I''ll take it.'
+            answer: A：这个今天打折。B：太好了，这个我要了。
+            hint: Great 是太好了
+      - key: ill-take-expand
+        type: sentence_decomposition
+        title: 决定买下以后说付款和收据
+        sourceKind: pattern
+        sourceText: I'll take [something].
+        fullSentence: I'll take it. Can I pay by card? Can I get a receipt?
+        fullSentenceZh: 这个我要了。我可以刷卡吗？可以给我收据吗？
+        levels:
+          - level: 1
+            label: 决定买
+            en: I'll take it.
+            zh: 这个我要了。
+            hint: 用 I'll take it
+            highlight: ''
+          - level: 2
+            label: 说刷卡
+            en: I'll take it. Can I pay by card?
+            zh: 这个我要了。我可以刷卡吗？
+            hint: 接上 Can I pay by card
+            highlight: Can I pay by card?
+          - level: 3
+            label: 再要收据
+            en: I'll take it. Can I pay by card? Can I get a receipt?
+            zh: 这个我要了。我可以刷卡吗？可以给我收据吗？
+            hint: 最后要收据
+            highlight: Can I get a receipt?

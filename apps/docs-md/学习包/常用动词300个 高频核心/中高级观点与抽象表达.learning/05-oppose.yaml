@@ -1,0 +1,386 @@
+learning:
+  exercises:
+    pipeline:
+      - key: oppose-the-change
+        kind: chunk
+        type: chunk_substitution
+        title: 说很多员工反对改变
+        chunk: opposed the change
+        chunkMeaning: 反对这个改变
+        direction: zh_to_en
+        items:
+          - zh: 很多员工反对这个改变。
+            answer: Many employees opposed the change.
+            hint: Many employees opposed the change
+          - zh: 居民集会反对拓宽马路计划。
+            answer: Residents opposed the change to widen the road.
+            hint: to widen the road
+          - zh: 多数委员在表决中反对章程修订。
+            answer: Most members opposed the change to the charter.
+            hint: to the charter
+      - key: oppose-reducing-budget
+        kind: chunk
+        type: chunk_substitution
+        title: 说反对削减预算
+        chunk: opposed reducing the budget
+        chunkMeaning: 反对削减预算
+        direction: zh_to_en
+        items:
+          - zh: 他们反对削减预算。
+            answer: They opposed reducing the budget.
+            hint: They opposed reducing the budget
+          - zh: 教师工会反对削减教研经费。
+            answer: The teachers' union opposed reducing the budget for research.
+            hint: for research
+          - zh: 议会少数派反对削减环保拨款。
+            answer: Opposition lawmakers opposed reducing the budget for green programs.
+            hint: for green programs
+      - key: opposed-to-using-fear
+        kind: chunk
+        type: chunk_substitution
+        title: 说反对用恐惧教学
+        chunk: "I'm opposed to using fear as a teaching method"
+        chunkMeaning: 反对把恐惧当作教学方法
+        direction: zh_to_en
+        items:
+          - zh: 我反对把恐惧作为教学方法。
+            answer: "I'm opposed to using fear as a teaching method."
+            hint: I'm opposed to using fear as a teaching method
+          - zh: 家长反对用羞辱督促孩子作业。
+            answer: Parents are opposed to using shame to push homework.
+            hint: using shame
+          - zh: 导师反对以淘汰率激励新手律师。
+            answer: The mentor is opposed to using attrition rates to motivate trainees.
+            hint: attrition rates
+      - key: strongly-opposed
+        kind: chunk
+        type: chunk_substitution
+        title: 说提议遭强烈反对
+        chunk: proposal was strongly opposed
+        chunkMeaning: 提议遭到强烈反对
+        direction: zh_to_en
+        items:
+          - zh: 这个提议遭到强烈反对。
+            answer: The proposal was strongly opposed.
+            hint: The proposal was strongly opposed
+          - zh: 关税方案在工会中引发强烈反对。
+            answer: The tariff plan was strongly opposed by unions.
+            hint: by unions
+          - zh: 夜间施工许可遭遇社区居民强烈抵制。
+            answer: The night-work permit was strongly opposed.
+            hint: night-work permit
+      - key: oppose-the-plan
+        kind: chunk
+        type: chunk_substitution
+        title: 说几名成员反对计划
+        chunk: opposed the plan
+        chunkMeaning: 反对这个计划
+        direction: zh_to_en
+        items:
+          - zh: 几名成员反对这个计划。
+            answer: Several members opposed the plan.
+            hint: Several members opposed the plan
+          - zh: 三位董事反对外包客服计划。
+            answer: Three directors opposed the plan to outsource support.
+            hint: to outsource support
+          - zh: 邻居联名反对改建车库的方案。
+            answer: Neighbors opposed the plan to convert the garage.
+            hint: to convert the garage
+      - key: actively-oppose-policy
+        kind: chunk
+        type: chunk_substitution
+        title: 说积极反对政策
+        chunk: actively opposed the policy
+        chunkMeaning: 积极反对该政策
+        direction: zh_to_en
+        items:
+          - zh: 这个团体积极反对该政策。
+            answer: The group actively opposed the policy.
+            hint: The group actively opposed the policy
+          - zh: 学生组织上街反对学费政策。
+            answer: Student groups actively opposed the tuition policy.
+            hint: tuition policy
+          - zh: 生产商协会积极抵制进口配额新政。
+            answer: Manufacturers actively opposed the new import quota policy.
+            hint: new import quota policy
+      - key: publicly-oppose-decision
+        kind: chunk
+        type: chunk_substitution
+        title: 说公开反对决定
+        chunk: publicly opposed the decision
+        chunkMeaning: 公开反对这个决定
+        direction: zh_to_en
+        items:
+          - zh: 她公开反对这个决定。
+            answer: She publicly opposed the decision.
+            hint: She publicly opposed the decision
+          - zh: 两位市级官员公开反对关闭游泳馆。
+            answer: Two city officials publicly opposed the decision to close the pool.
+            hint: to close the pool
+          - zh: 明星在社交平台公开反对账号封禁。
+            answer: The celebrity publicly opposed the decision on account bans.
+            hint: on account bans
+      - key: oppose-ban-street-parking
+        kind: chunk
+        type: chunk_substitution
+        title: 说店主反对禁路边停车
+        chunk: opposed the ban on street parking
+        chunkMeaning: 反对禁止路边停车
+        direction: zh_to_en
+        items:
+          - zh: 当地店主反对禁止路边停车的规定。
+            answer: Local shop owners opposed the ban on street parking.
+            hint: Local shop owners opposed the ban on
+          - zh: 餐馆老板联名反对夜间路边停车禁令。
+            answer: Restaurant owners opposed the ban on overnight street parking.
+            hint: overnight street parking
+          - zh: 零售协会抗议停车禁令冲击客流。
+            answer: Retail groups opposed the ban on street parking downtown.
+            hint: downtown
+      - key: opposed-to-change
+        kind: chunk
+        type: chunk_substitution
+        title: 说有人天然抗拒改变
+        chunk: opposed to change
+        chunkMeaning: 反对／抗拒改变
+        direction: zh_to_en
+        items:
+          - zh: 有些人天生比较抗拒改变。
+            answer: Some people are naturally opposed to change.
+            hint: are naturally opposed to change
+          - zh: 老设备用户往往抵触界面改版。
+            answer: Long-time users are often opposed to change in the UI.
+            hint: in the UI
+          - zh: 传统社团成员对改革持保留态度。
+            answer: Traditional guild members are opposed to change in rituals.
+            hint: in rituals
+      - key: oppose-the-merger
+        kind: chunk
+        type: chunk_substitution
+        title: 说股东反对合并
+        chunk: opposed the merger
+        chunkMeaning: 反对合并
+        direction: zh_to_en
+        items:
+          - zh: 几位股东反对合并。
+            answer: Several shareholders opposed the merger.
+            hint: Several shareholders opposed the merger
+          - zh: 工会反对两家航空公司合并。
+            answer: The union opposed the merger of the two airlines.
+            hint: of the two airlines
+          - zh: 监管担心垄断而反对合并案。
+            answer: Regulators opposed the merger on antitrust grounds.
+            hint: on antitrust grounds
+      - key: support-idea-oppose-practice
+        kind: chunk
+        type: chunk_substitution
+        title: 说支持想法但反对太快实施
+        chunk: support the idea, but oppose putting it into practice so soon
+        chunkMeaning: 支持想法但反对这么快付诸实践
+        direction: zh_to_en
+        items:
+          - zh: 我支持这个想法，但反对这么快就把它付诸实践。
+            answer: I support the idea, but I oppose putting it into practice so soon.
+            hint: I support the idea, but I oppose putting it into practice so soon
+          - zh: 委员会赞同远程办公理念，却反对立即全员执行。
+            answer: The committee supports the idea, but opposes putting it into practice so soon.
+            hint: The committee supports
+          - zh: 董事会认可数字化转型，但拒绝仓促上线。
+            answer: The board supports the idea, but opposes putting it into practice so soon.
+            hint: The board supports
+      - key: oppose-listen
+        kind: chunk
+        type: chunk_substitution
+        title: 听懂 oppose 的立场表达
+        chunk: oppose
+        chunkMeaning: 反对
+        direction: en_to_zh
+        items:
+          - en: Some people oppose change because they fear losing control.
+            answer: 有些人反对改变，是因为害怕失去控制。
+            hint: fear losing control
+          - en: You can challenge an argument without necessarily opposing its overall conclusion.
+            answer: 你可以质疑一个论证，而不一定反对它的总体结论。
+            hint: overall conclusion
+          - en: Residents opposed the rule that restricted parking to one side of the street.
+            answer: 居民反对只准在道路一侧停车的规定。
+            hint: restricted parking
+      - key: oppose-state
+        type: vocab_sentence_building
+        title: 说 oppose something、be opposed to 与 actively oppose
+        vocabWord: oppose
+        vocabMeaning: 反对
+        direction: zh_to_en
+        patterns:
+          - chunk: oppose something
+            items:
+              - zh: 议员反对提高燃油税。
+                answer: Lawmakers oppose the fuel tax hike.
+                hint: fuel tax hike
+              - zh: 社区反对新建 landfill。
+                answer: The community opposes the new landfill.
+                hint: the new landfill
+          - chunk: be opposed to
+            items:
+              - zh: 我反对用这个软件监控员工。
+                answer: "I'm opposed to using this software to monitor staff."
+                hint: to monitor staff
+              - zh: 团队反对在周会里点名批评个人。
+                answer: The team is opposed to naming individuals in weekly reviews.
+                hint: naming individuals
+          - chunk: actively oppose
+            items:
+              - zh: 活动人士积极反对拆除历史街区。
+                answer: Activists actively oppose demolishing the historic block.
+                hint: demolishing the historic block
+              - zh: 邻国积极反对单方面改界。
+                answer: Neighbors actively oppose unilateral border changes.
+                hint: unilateral border changes
+      - key: oppose-something-other
+        type: pattern_drill
+        title: 反对别的事情
+        pattern: oppose [something]
+        patternMeaning: 反对某事
+        direction: zh_to_en
+        items:
+          - zh: 选民反对提前大选。
+            answer: Voters oppose an early election.
+            hint: an early election
+          - zh: 医生协会反对自助诊断App上线。
+            answer: Physicians oppose the self-diagnosis app launch.
+            hint: self-diagnosis app launch
+          - zh: 机组反对取消夜航补贴。
+            answer: Crews oppose canceling the night-flight subsidy.
+            hint: canceling the night-flight subsidy
+      - key: oppose-doing-other
+        type: pattern_drill
+        title: 反对做别的事
+        pattern: oppose [doing]
+        patternMeaning: 反对做某事
+        direction: zh_to_en
+        items:
+          - zh: 董事会反对提高高管薪酬。
+            answer: The board opposes raising executive pay.
+            hint: raising executive pay
+          - zh: 市民反对开通通宵地铁。
+            answer: Citizens oppose running the subway all night.
+            hint: running the subway all night
+          - zh: 员工反对强制退回办公室。
+            answer: Staff oppose forcing everyone back to the office.
+            hint: forcing everyone back to the office
+      - key: be-opposed-to-other
+        type: pattern_drill
+        title: 在别的事上持反对态度
+        pattern: be opposed to [doing/noun]
+        patternMeaning: 反对……
+        direction: zh_to_en
+        items:
+          - zh: 她反对用罚款督促垃圾分类。
+            answer: She is opposed to using fines to enforce sorting.
+            hint: using fines
+          - zh: 委员会反对缩短公众评议期。
+            answer: The committee is opposed to shortening the public comment period.
+            hint: shortening the public comment period
+          - zh: 家长反对让孩子通宵玩游戏。
+            answer: Parents are opposed to letting kids game all night.
+            hint: letting kids game all night
+      - key: strongly-oppose-other
+        type: pattern_drill
+        title: 强烈反对别的话题
+        pattern: strongly oppose [something]
+        patternMeaning: 强烈反对
+        direction: zh_to_en
+        items:
+          - zh: 学界强烈反对削弱同行评审。
+            answer: Academia strongly opposes weakening peer review.
+            hint: weakening peer review
+          - zh: 员工强烈反对取消远程日。
+            answer: Staff strongly oppose ending remote days.
+            hint: ending remote days
+          - zh: 船员强烈反对减配安全员。
+            answer: Crew strongly oppose cutting safety officers.
+            hint: cutting safety officers
+      - key: oppose-ban-other
+        type: pattern_drill
+        title: 反对别的禁令
+        pattern: oppose a ban on [something]
+        patternMeaning: 反对禁止……
+        direction: zh_to_en
+        items:
+          - zh: 农民反对禁止烧秸秆。
+            answer: Farmers oppose a ban on burning straw.
+            hint: burning straw
+          - zh: 顾客反对禁止自带水瓶。
+            answer: Customers oppose a ban on bringing water bottles.
+            hint: bringing water bottles
+          - zh: 骑手反对禁止电动车进小区。
+            answer: Riders oppose a ban on e-bikes in the complex.
+            hint: e-bikes in the complex
+      - key: oppose-merger-other
+        type: pattern_drill
+        title: 反对别的合并或收购
+        pattern: oppose a merger
+        patternMeaning: 反对合并
+        direction: zh_to_en
+        items:
+          - zh: 消费者团体反对两家宽带商合并。
+            answer: Consumer groups oppose a merger between the two ISPs.
+            hint: between the two ISPs
+          - zh: 编辑工会反对媒体集团合并。
+            answer: Editors oppose a merger in the media group.
+            hint: in the media group
+          - zh: 监管质疑数据垄断而反对合并。
+            answer: Regulators oppose a merger over data monopoly fears.
+            hint: data monopoly fears
+      - key: opposed-to-build
+        type: sentence_decomposition
+        title: 把 be opposed to 说完整
+        sourceKind: chunk
+        sourceText: "I'm opposed to using fear as a teaching method"
+        fullSentence: "I'm opposed to using fear as a teaching method, because learners shut down when they feel humiliated."
+        fullSentenceZh: 我反对把恐惧当教学方法，因为学习者一旦感到羞辱就会封闭自己。
+        levels:
+          - level: 1
+            label: 核心句
+            en: "I'm opposed to using fear as a teaching method."
+            zh: 我反对把恐惧当教学方法。
+            highlight: ''
+            hint: 先说反对用恐惧教学
+          - level: 2
+            label: 加原因从句
+            en: "I'm opposed to using fear as a teaching method because it shuts learners down."
+            zh: 我反对把恐惧当教学方法，因为它会让学习者封闭。
+            highlight: because it shuts learners down
+            hint: 加上因为它让人封闭
+          - level: 3
+            label: 完整句
+            en: "I'm opposed to using fear as a teaching method, because learners shut down when they feel humiliated."
+            zh: 我反对把恐惧当教学方法，因为学习者一旦感到羞辱就会封闭自己。
+            highlight: when they feel humiliated
+            hint: 补上感到羞辱时
+      - key: oppose-change-build
+        type: sentence_decomposition
+        title: 把反对改变说完整
+        sourceKind: chunk
+        sourceText: opposed the change
+        fullSentence: Many employees opposed the change at first, but most came around after they saw the training plan.
+        fullSentenceZh: 起初很多员工反对这项改变，但看到培训计划后多数人转变了态度。
+        levels:
+          - level: 1
+            label: 核心句
+            en: Many employees opposed the change.
+            zh: 很多员工反对这项改变。
+            highlight: ''
+            hint: 先说员工反对改变
+          - level: 2
+            label: 加时间
+            en: Many employees opposed the change at first.
+            zh: 起初很多员工反对这项改变。
+            highlight: at first
+            hint: 加上起初
+          - level: 3
+            label: 完整句
+            en: Many employees opposed the change at first, but most came around after they saw the training plan.
+            zh: 起初很多员工反对这项改变，但看到培训计划后多数人转变了态度。
+            highlight: after they saw the training plan
+            hint: 补上看到培训计划后

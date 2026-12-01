@@ -1,0 +1,386 @@
+learning:
+  exercises:
+    pipeline:
+      - key: strengthen-security
+        kind: chunk
+        type: chunk_substitution
+        title: 说加强安全
+        chunk: strengthen security
+        chunkMeaning: 加强安全
+        direction: zh_to_en
+        items:
+          - zh: 我们需要加强安保。
+            answer: We need to strengthen security.
+            hint: We need to strengthen security
+          - zh: 数据泄露后，公司强制全员 MFA。
+            answer: After the breach, we moved to strengthen security with MFA for everyone.
+            hint: with MFA
+          - zh: 展馆夜间加巡逻，防珍贵展品被盗。
+            answer: The museum hired night guards to strengthen security around the collection.
+            hint: around the collection
+      - key: communication-strengthen-relationships
+        kind: chunk
+        type: chunk_substitution
+        title: 说沟通增进关系
+        chunk: honest communication can strengthen relationships
+        chunkMeaning: 坦诚沟通能增进关系
+        direction: zh_to_en
+        items:
+          - zh: 坦诚交流能拉近关系。
+            answer: Honest communication can strengthen relationships.
+            hint: Honest communication can
+          - zh: 夫妻财务透明后争吵少了一半。
+            answer: Opening the books showed honest communication can strengthen relationships.
+            hint: Opening the books
+          - zh: 远程同事靠每周一对一视频维系信任。
+            answer: Weekly one-on-ones prove honest communication can strengthen relationships remotely.
+            hint: remotely
+      - key: evidence-strengthen-argument
+        kind: chunk
+        type: chunk_substitution
+        title: 说证据加强论点
+        chunk: more evidence would strengthen the argument
+        chunkMeaning: 更多证据会加强论证
+        direction: zh_to_en
+        items:
+          - zh: 再多点证据，论证就更站得住脚。
+            answer: More evidence would strengthen the argument.
+            hint: More evidence would strengthen
+          - zh: 律师追加了监控时间戳，陪审团眉头松了。
+            answer: Adding timestamps shows more evidence would strengthen the argument.
+            hint: Adding timestamps
+          - zh: 论文审稿人要求补一组对照实验。
+            answer: Reviewers said more evidence would strengthen the argument in the paper.
+            hint: in the paper
+      - key: demand-strengthened-later
+        kind: chunk
+        type: chunk_substitution
+        title: 说需求年尾走强
+        chunk: demand strengthened later in the year
+        chunkMeaning: 全年后段需求走强
+        direction: zh_to_en
+        items:
+          - zh: 需求在年末明显走强。
+            answer: Demand strengthened later in the year.
+            hint: Demand strengthened later in the year
+          - zh: 暖冬推迟羽绒服销售，春节才爆发补货。
+            answer: After a mild start, demand strengthened later in the year for coats.
+            hint: for coats
+          - zh: 企业软件预算集中在财年最后一季签单。
+            answer: Enterprise deals show demand strengthened later in the year.
+            hint: Enterprise deals
+      - key: connection-strengthened-over-time
+        kind: chunk
+        type: chunk_substitution
+        title: 说联系随时间增强
+        chunk: connection strengthened over time
+        chunkMeaning: 联系随时间增强
+        direction: zh_to_en
+        items:
+          - zh: 联系随着时间越来越牢。
+            answer: The connection strengthened over time.
+            hint: The connection strengthened over time
+          - zh: 笔友通信十年，彼此成了应急联系人。
+            answer: Pen pals for a decade— their connection strengthened over time.
+            hint: Pen pals
+          - zh: 合资厂磨合三年后，供应链响应更同步。
+            answer: After three years, the joint venture connection strengthened over time.
+            hint: joint venture
+      - key: update-strengthens-security
+        kind: chunk
+        type: chunk_substitution
+        title: 说更新显著加强安全
+        chunk: update significantly strengthens security
+        chunkMeaning: 更新显著加强安全
+        direction: zh_to_en
+        items:
+          - zh: 这次更新大大提升了安全性。
+            answer: The update significantly strengthens security.
+            hint: The update significantly strengthens
+          - zh: 补丁默认关掉旧加密套件，扫出零高危。
+            answer: Dropping legacy ciphers shows the update significantly strengthens security.
+            hint: legacy ciphers
+          - zh: 网关改为双向 TLS，渗透测试过关。
+            answer: Mutual TLS means the update significantly strengthens security at the gateway.
+            hint: at the gateway
+      - key: practice-strengthens-skills
+        kind: chunk
+        type: chunk_substitution
+        title: 说练习强化技能
+        chunk: practice strengthens active language skills
+        chunkMeaning: 练习强化主动语言技能
+        direction: zh_to_en
+        items:
+          - zh: 练习能提高主动开口的能力。
+            answer: Practice strengthens active language skills.
+            hint: Practice strengthens active language skills
+          - zh: 每天用英语做站会，语感比光看书快。
+            answer: Daily English standups show practice strengthens active language skills.
+            hint: Daily English standups
+          - zh: 仿真客户电话让新人敢接外线。
+            answer: Role-play calls prove practice strengthens active language skills for new hires.
+            hint: for new hires
+      - key: experiences-strengthen-confidence
+        kind: chunk
+        type: chunk_substitution
+        title: 说成功经历增强信心
+        chunk: successful experiences strengthen confidence
+        chunkMeaning: 成功经验增强信心
+        direction: zh_to_en
+        items:
+          - zh: 成功经验会让人更自信。
+            answer: Successful experiences strengthen confidence.
+            hint: Successful experiences strengthen confidence
+          - zh: 首单谈成后，实习销售敢报原价了。
+            answer: Closing the first deal shows successful experiences strengthen confidence.
+            hint: Closing the first deal
+          - zh: 孩子钢琴考级过关，下次上台腿不抖了。
+            answer: Passing the piano exam proves successful experiences strengthen confidence.
+            hint: piano exam
+      - key: change-strengthens-protection
+        kind: chunk
+        type: chunk_substitution
+        title: 说改动加强保护
+        chunk: change strengthens data protection
+        chunkMeaning: 改动加强数据保护
+        direction: zh_to_en
+        items:
+          - zh: 这项改动强化了数据保护。
+            answer: The change strengthens data protection.
+            hint: The change strengthens data protection
+          - zh: 字段级加密上线，合规审计一次过。
+            answer: Field-level encryption shows the change strengthens data protection.
+            hint: Field-level encryption
+          - zh: 日志脱敏策略更新，外部共享更放心。
+            answer: New log redaction means the change strengthens data protection.
+            hint: log redaction
+      - key: evidence-case-for-change
+        kind: chunk
+        type: chunk_substitution
+        title: 说新证据支持改革
+        chunk: new evidence strengthens the case for change
+        chunkMeaning: 新证据增强改革理由
+        direction: zh_to_en
+        items:
+          - zh: 新证据让改革理由更充分了。
+            answer: New evidence strengthens the case for change.
+            hint: New evidence strengthens the case for change
+          - zh: 出生率数据公布后，学区合并议案人气升。
+            answer: Birth-rate stats show new evidence strengthens the case for change in districts.
+            hint: in districts
+          - zh: 试点节能减排效果超预期，董事会倾向投绿能。
+            answer: Pilot results mean new evidence strengthens the case for change in energy policy.
+            hint: energy policy
+      - key: repeated-use-strengthens-connection
+        kind: chunk
+        type: chunk_substitution
+        title: 说反复使用巩固联结
+        chunk: repeated use strengthens the connection between meaning and expression
+        chunkMeaning: 反复使用加强意义与表达之间的联系
+        direction: zh_to_en
+        items:
+          - zh: 反复使用能让意思和说法扣得更紧。
+            answer: Repeated use strengthens the connection between meaning and expression.
+            hint: Repeated use strengthens the connection
+          - zh: 同一 chunk 换五个情境说，回忆速度会上去。
+            answer: Five contexts for one chunk show repeated use strengthens the connection between meaning and expression.
+            hint: Five contexts
+          - zh: 闪卡若只认不守，输出还是卡壳。
+            answer: Recognition alone fails—repeated use strengthens the connection between meaning and expression.
+            hint: Recognition alone fails
+      - key: strengthen-listen
+        kind: chunk
+        type: chunk_substitution
+        title: 听懂 strengthen 相关表达
+        chunk: strengthen
+        chunkMeaning: 加强
+        direction: en_to_zh
+        items:
+          - en: Trust usually strengthens when actions stay consistent over time.
+            answer: 行动长期一致时，信任往往会增强。
+            hint: stay consistent
+          - en: The update significantly strengthens security without slowing the app.
+            answer: 更新在不让应用变慢的前提下显著加强了安全。
+            hint: without slowing the app
+          - en: More evidence would strengthen the argument in front of the board.
+            answer: 更多证据会让董事面前的论证更有力。
+            hint: in front of the board
+      - key: strengthen-state
+        type: vocab_sentence_building
+        title: 说显著加强、强化技能与增强信心
+        vocabWord: strengthen
+        vocabMeaning: 加强
+        direction: zh_to_en
+        patterns:
+          - chunk: significantly strengthen
+            items:
+              - zh: 新防火墙规则显著加固了边界防御。
+                answer: New firewall rules significantly strengthen perimeter defense.
+                hint: perimeter defense
+              - zh: 公布源数据显著增强了研究公信力。
+                answer: Publishing raw data significantly strengthens research credibility.
+                hint: research credibility
+          - chunk: strengthen skills
+            items:
+              - zh: 刻意慢练和弦有助于加强指法肌肉记忆。
+                answer: Slow chord drills strengthen skills in finger placement.
+                hint: finger placement
+              - zh: 模拟谈判轮换角色能锻炼临场反应。
+                answer: Rotating roles in mock talks strengthen skills under pressure.
+                hint: under pressure
+          - chunk: strengthen confidence
+            items:
+              - zh: 公开小胜利能帮孩子建立做题自信。
+                answer: Small public wins strengthen confidence in problem solving for kids.
+                hint: problem solving
+              - zh: 备份演练成功让运维对灾备更有底。
+                answer: A smooth drill strengthens confidence in disaster recovery for ops.
+                hint: disaster recovery
+      - key: strengthen-something-other
+        type: pattern_drill
+        title: 说加强别的事物
+        pattern: strengthen [something]
+        patternMeaning: 加强……
+        direction: zh_to_en
+        items:
+          - zh: 多语言客服热线加强了品牌本地化形象。
+            answer: Multilingual hotlines strengthen brand localization.
+            hint: brand localization
+          - zh: 加筋层加固了海堤抗浪性。
+            answer: Rebar layers strengthen seawall resistance to waves.
+            hint: resistance to waves
+          - zh: 透明预算流程增强了议员对项目的信任。
+            answer: Open budgeting strengthens lawmaker trust in the project.
+            hint: lawmaker trust
+      - key: strengthen-over-time-other
+        type: pattern_drill
+        title: 说别处随时间变强
+        pattern: strengthen over time
+        patternMeaning: 随时间增强
+        direction: zh_to_en
+        items:
+          - zh: 合金时效处理后硬度逐步提高。
+            answer: Alloy hardness can strengthen over time during aging.
+            hint: during aging
+          - zh: 同盟贸易往来越久，互认标准越深。
+            answer: Mutual standards strengthen over time as trade grows.
+            hint: as trade grows
+          - zh: 腹肌训练坚持几个月，核心稳定性会上来。
+            answer: Core stability can strengthen over time with steady training.
+            hint: steady training
+      - key: strengthen-argument-other
+        type: pattern_drill
+        title: 说在别处加强论证
+        pattern: strengthen the argument
+        patternMeaning: 加强论点
+        direction: zh_to_en
+        items:
+          - zh: 引用 meta-analysis 让药品安全论述更硬。
+            answer: A meta-analysis citation can strengthen the argument for drug safety.
+            hint: drug safety
+          - zh: 对照实验补做一组能堵住审稿人质疑。
+            answer: Another control arm would strengthen the argument in the grant.
+            hint: in the grant
+          - zh: 现场照片比口头描述更能打动陪审团。
+            answer: On-site photos strengthen the argument better than testimony alone.
+            hint: than testimony alone
+      - key: strengthen-case-for-other
+        type: pattern_drill
+        title: 说在别处增强支持理由
+        pattern: strengthen the case for [something]
+        patternMeaning: 增强支持……的理由
+        direction: zh_to_en
+        items:
+          - zh: 市民满意度回升支持延长轻轨议案。
+            answer: Rising satisfaction strengthens the case for extending the light rail.
+            hint: extending the light rail
+          - zh: 旱季节水数据利好海水淡化扩建。
+            answer: Dry-season savings strengthen the case for a larger desal plant.
+            hint: desal plant
+          - zh: 试点村收入上涨让扶贫模式值得推广。
+            answer: Village income gains strengthen the case for scaling the aid model.
+            hint: scaling the aid model
+      - key: strengthen-protection-other
+        type: pattern_drill
+        title: 说在别处加强保护
+        pattern: strengthen protection
+        patternMeaning: 加强保护
+        direction: zh_to_en
+        items:
+          - zh: 红树林修复项目加强了候鸟迁徙廊道。
+            answer: Mangrove restoration strengthens protection for migratory bird corridors.
+            hint: bird corridors
+          - zh: 儿童账号默认隐私选项升级护住未成年数据。
+            answer: Default privacy tiers strengthen protection for child accounts.
+            hint: child accounts
+          - zh: 外墙保温加防火层提升老旧小区安全。
+            answer: Fire-rated cladding strengthens protection on aging residential blocks.
+            hint: residential blocks
+      - key: strengthen-relationships-other
+        type: pattern_drill
+        title: 说在别处增进关系
+        pattern: strengthen relationships
+        patternMeaning: 加强关系
+        direction: zh_to_en
+        items:
+          - zh: 供应商开放工厂参观巩固了互信。
+            answer: Factory tours strengthen relationships with suppliers.
+            hint: with suppliers
+          - zh: 社团定期互助能拉近代际友谊。
+            answer: Mutual aid nights strengthen relationships across generations in the club.
+            hint: across generations
+          - zh: 联合义诊让两国医疗队结成长期伙伴。
+            answer: Joint clinics strengthen relationships between the two medical teams.
+            hint: medical teams
+      - key: strengthen-security-build
+        type: sentence_decomposition
+        title: 把加强安全说完整
+        sourceKind: chunk
+        sourceText: strengthen security
+        fullSentence: Before opening the API to partners, we decided to strengthen security by requiring scoped tokens and nightly scans.
+        fullSentenceZh: 向合作伙伴开放 API 前，我们决定用范围令牌和夜间扫描来加强安全。
+        levels:
+          - level: 1
+            label: 核心句
+            en: We decided to strengthen security.
+            zh: 我们决定加强安全。
+            highlight: ''
+            hint: 先说决定加强安全
+          - level: 2
+            label: 加手段
+            en: We decided to strengthen security by requiring scoped tokens and nightly scans.
+            zh: 我们决定用范围令牌和夜间扫描来加强安全。
+            highlight: by requiring scoped tokens and nightly scans
+            hint: 加上令牌和扫描
+          - level: 3
+            label: 完整句
+            en: Before opening the API to partners, we decided to strengthen security by requiring scoped tokens and nightly scans.
+            zh: 向合作伙伴开放 API 前，我们决定用范围令牌和夜间扫描来加强安全。
+            highlight: Before opening the API to partners
+            hint: 补上开放 API 前
+      - key: strengthen-confidence-build
+        type: sentence_decomposition
+        title: 把成功经验增信说完整
+        sourceKind: chunk
+        sourceText: successful experiences strengthen confidence
+        fullSentence: After she closed her first enterprise deal, successful experiences strengthen confidence enough that she volunteered to lead the next pitch.
+        fullSentenceZh: 首单大企业合同拿下后，成功经验让她自信到主动请缨主讲下一场路演。
+        levels:
+          - level: 1
+            label: 核心句
+            en: Successful experiences strengthen confidence.
+            zh: 成功经验增强信心。
+            highlight: ''
+            hint: 先说成功经验增信
+          - level: 2
+            label: 加经历
+            en: After she closed her first enterprise deal, successful experiences strengthen confidence.
+            zh: 签下首单大企业合同后，成功经验增强信心。
+            highlight: After she closed her first enterprise deal
+            hint: 加上首单大企业合同
+          - level: 3
+            label: 完整句
+            en: After she closed her first enterprise deal, successful experiences strengthen confidence enough that she volunteered to lead the next pitch.
+            zh: 首单大企业合同拿下后，成功经验让她自信到主动请缨主讲下一场路演。
+            highlight: volunteered to lead the next pitch
+            hint: 补上主动请缨主讲

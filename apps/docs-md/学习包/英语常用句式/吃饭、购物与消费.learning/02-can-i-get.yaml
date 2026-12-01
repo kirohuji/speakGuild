@@ -1,0 +1,41 @@
+learning:
+  exercises:
+    pipeline:
+      - key: can-i-get
+        type: pattern_drill
+        title: Can I get：大杯、她、我们和还要别的
+        pattern: Can I get [something]?
+        patternMeaning: 我可以要……吗？
+        direction: zh_to_en
+        items:
+          - zh: 我要一杯大杯咖啡。
+            answer: Can I get a large coffee?
+            hint: large 是大杯
+          - zh: 她可以要一杯饮料吗？
+            answer: Can she get a drink?
+            hint: 换成 she，用 Can she
+          - zh: 我要三明治，不要沙拉。
+            answer: Can I get a sandwich? I don't want a salad.
+            hint: 第二句说明不要的
+          - zh: 我们可以要两份甜点吗？
+            answer: Can we get two desserts?
+            hint: 换成 we
+          - zh: 还需要别的吗？我可以再要一杯咖啡吗？
+            answer: Anything else? Can I get another coffee?
+            hint: another 是再来一杯
+      - key: can-i-get-listen
+        type: pattern_drill
+        title: 听懂 Can I get
+        pattern: Can I get [something]?
+        patternMeaning: 我可以要……吗？
+        direction: en_to_zh
+        items:
+          - en: Can I get the chicken sandwich?
+            answer: 我可以要鸡肉三明治吗？
+            hint: the chicken sandwich 是那款三明治
+          - en: Can they get two salads?
+            answer: 他们可以要两份沙拉吗？
+            hint: they 用 Can they
+          - en: 'A: Anything else? B: Can I get a drink?'
+            answer: A：还需要别的吗？B：我可以要一杯饮料吗？
+            hint: Anything else 是还要别的吗

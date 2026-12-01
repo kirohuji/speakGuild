@@ -1,0 +1,386 @@
+learning:
+  exercises:
+    pipeline:
+      - key: announcement-triggered-reaction
+        kind: chunk
+        type: chunk_substitution
+        title: 说公告引发强烈反应
+        chunk: announcement triggered a strong reaction
+        chunkMeaning: 通告激起强烈反响
+        direction: zh_to_en
+        items:
+          - zh: 这条公告引发了强烈反应。
+            answer: The announcement triggered a strong reaction.
+            hint: The announcement
+          - zh: 裁员消息同样引发了强烈反应。
+            answer: The layoff news also triggered a strong reaction.
+            hint: layoff news
+          - zh: 涨价预告在网络上引发了强烈反应。
+            answer: The price hike preview triggered a strong reaction online.
+            hint: online
+      - key: signal-triggers-response
+        kind: chunk
+        type: chunk_substitution
+        title: 说信号触发自动响应
+        chunk: signal triggers an automatic response
+        chunkMeaning: 信号引来自动反应
+        direction: zh_to_en
+        items:
+          - zh: 该信号会触发自动响应。
+            answer: The signal triggers an automatic response.
+            hint: The signal
+          - zh: 烟雾传感器一报警就触发自动响应。
+            answer: The smoke sensor triggers an automatic response when it alarms.
+            hint: smoke sensor
+          - zh: 超限读数会触发系统的自动响应。
+            answer: Over-limit readings trigger an automatic response in the system.
+            hint: Over-limit readings
+      - key: event-triggered-policy-change
+        kind: chunk
+        type: chunk_substitution
+        title: 说事件引发政策变化
+        chunk: event triggered a major change in policy
+        chunkMeaning: 事件倒逼政策大改
+        direction: zh_to_en
+        items:
+          - zh: 这起事件引发了重大的政策变化。
+            answer: The event triggered a major change in policy.
+            hint: The event
+          - zh: 丑闻最终触发了监管政策的重大调整。
+            answer: The scandal eventually triggered a major change in regulatory policy.
+            hint: regulatory policy
+          - zh: 疫情促使各国政府触发重大的公共卫生政策变革。
+            answer: The pandemic triggered major changes in public health policy across governments.
+            hint: public health policy
+      - key: smell-triggered-memory
+        kind: chunk
+        type: chunk_substitution
+        title: 说气味勾起童年记忆
+        chunk: smell triggered a childhood memory
+        chunkMeaning: 气味唤醒儿时回忆
+        direction: zh_to_en
+        items:
+          - zh: 那股气味勾起了童年的记忆。
+            answer: The smell triggered a childhood memory.
+            hint: The smell
+          - zh: 烘焙的黄油香突然触发了童年记忆。
+            answer: The smell of baking butter suddenly triggered a childhood memory.
+            hint: baking butter
+          - zh: 海风的味道常能触发她与外婆在一起的童年记忆。
+            answer: Sea air often triggers childhood memories with her grandmother.
+            hint: Sea air
+      - key: triggered-by-user-input
+        kind: chunk
+        type: chunk_substitution
+        title: 说由用户输入触发
+        chunk: process is triggered by user input
+        chunkMeaning: 流程靠用户操作启动
+        direction: zh_to_en
+        items:
+          - zh: 该流程由用户输入触发。
+            answer: The process is triggered by user input.
+            hint: The process
+          - zh: 导出任务只有在上传完成后才会被用户操作触发。
+            answer: The export job is triggered by user input only after the upload finishes.
+            hint: after the upload
+          - zh: 批处理并非自动运行，而是由用户点击触发。
+            answer: The batch job is triggered by user input, not automatically.
+            hint: not automatically
+      - key: automatically-triggers-alert
+        kind: chunk
+        type: chunk_substitution
+        title: 说错误自动触发警报
+        chunk: error automatically triggers an alert
+        chunkMeaning: 出错即自动告警
+        direction: zh_to_en
+        items:
+          - zh: 错误会自动触发警报。
+            answer: The error automatically triggers an alert.
+            hint: The error automatically
+          - zh: 连续失败三次将自动触发警报。
+            answer: Three failures in a row automatically trigger an alert.
+            hint: Three failures
+          - zh: 未授权访问会自动触发安全警报。
+            answer: Unauthorized access automatically triggers a security alert.
+            hint: security alert
+      - key: complaint-triggered-investigation
+        kind: chunk
+        type: chunk_substitution
+        title: 说投诉引发内部调查
+        chunk: complaint triggered an internal investigation
+        chunkMeaning: 投诉引来内查
+        direction: zh_to_en
+        items:
+          - zh: 这起投诉引发了内部调查。
+            answer: The complaint triggered an internal investigation.
+            hint: The complaint
+          - zh: 匿名举报同样触发了内部调查。
+            answer: The anonymous tip also triggered an internal investigation.
+            hint: anonymous tip
+          - zh: 批量退款申请触发了财务部门的内部调查。
+            answer: Mass refund requests triggered an internal investigation in finance.
+            hint: in finance
+      - key: decline-triggered-concern
+        kind: chunk
+        type: chunk_substitution
+        title: 说暴跌引起担忧
+        chunk: sudden decline triggered concern
+        chunkMeaning: 急跌引发忧虑
+        direction: zh_to_en
+        items:
+          - zh: 骤降引发了担忧。
+            answer: The sudden decline triggered concern.
+            hint: sudden decline
+          - zh: 用户留存急剧下滑触发了投资界的担忧。
+            answer: A sharp drop in retention triggered concern among investors.
+            hint: among investors
+          - zh: 出口订单的突然下滑引发了行业担忧。
+            answer: A sudden decline in export orders triggered concern across the industry.
+            hint: export orders
+      - key: failure-triggered-chain-reaction
+        kind: chunk
+        type: chunk_substitution
+        title: 说首发故障引连锁反应
+        chunk: first failure triggered a chain reaction
+        chunkMeaning: 一处失手全盘连锁
+        direction: zh_to_en
+        items:
+          - zh: 第一次故障引发了连锁反应。
+            answer: The first failure triggered a chain reaction.
+            hint: first failure
+          - zh: 一台服务器宕机触发了全网的连锁反应。
+            answer: One server crash triggered a chain reaction across the network.
+            hint: server crash
+          - zh: 初审的一个漏洞触发了后续补丁的连锁反应。
+            answer: A flaw in the first review triggered a chain reaction of patches.
+            hint: chain reaction of patches
+      - key: canceling-triggers-refund
+        kind: chunk
+        type: chunk_substitution
+        title: 说取消订单自动退款
+        chunk: canceling the order automatically triggers a refund
+        chunkMeaning: 撤单即自动退钱
+        direction: zh_to_en
+        items:
+          - zh: 取消订单会自动触发退款。
+            answer: Canceling the order automatically triggers a refund.
+            hint: Canceling the order
+          - zh: 用户在应用里撤单会自动触发退款流程。
+            answer: Canceling in the app automatically triggers a refund.
+            hint: in the app
+          - zh: 超时未发货时，系统会自动触发退款。
+            answer: If shipment is late, the system automatically triggers a refund.
+            hint: shipment is late
+      - key: trigger-listen
+        kind: chunk
+        type: chunk_substitution
+        title: 听懂 trigger 怎么说
+        chunk: trigger
+        chunkMeaning: 触发；引发
+        direction: en_to_zh
+        items:
+          - en: The complaint triggered an internal investigation within 48 hours.
+            answer: 投诉在 48 小时内引发了内部调查。
+            hint: within 48 hours
+          - en: Canceling the order automatically triggers a refund if payment cleared.
+            answer: 若款项已到账，取消订单会自动触发退款。
+            hint: payment cleared
+          - en: A sudden decline in sales triggered concern on the earnings call.
+            answer: 销量骤降在业绩会上引发了担忧。
+            hint: earnings call
+      - key: what-triggered-listen
+        kind: chunk
+        type: chunk_substitution
+        title: 听懂 What triggered
+        chunk: What triggered
+        chunkMeaning: 是什么引发了……
+        direction: en_to_zh
+        items:
+          - en: What triggered the policy change was a leaked audit report.
+            answer: 引发政策变化的是一份泄露的审计报告。
+            hint: leaked audit
+          - en: What triggered the alert was a duplicate login from abroad.
+            answer: 触发警报的是一次来自海外的重复登录。
+            hint: duplicate login
+          - en: What triggered her childhood memory was the smell of jasmine tea.
+            answer: 勾起她童年记忆的是茉莉花茶的香气。
+            hint: jasmine tea
+      - key: trigger-state
+        type: vocab_sentence_building
+        title: 说触发调查、担忧与退款
+        vocabWord: trigger
+        vocabMeaning: 触发；引发
+        direction: zh_to_en
+        patterns:
+          - chunk: trigger an investigation
+            items:
+              - zh: 数据泄露可能触发监管调查。
+                answer: A data leak may trigger an investigation.
+                hint: data leak
+              - zh: 反常交易模式触发了反洗钱调查。
+                answer: Unusual trading patterns triggered an anti-money-laundering investigation.
+                hint: anti-money-laundering
+          - chunk: trigger concern
+            items:
+              - zh: 延迟披露引发了投资者担忧。
+                answer: The delayed disclosure triggered concern among investors.
+                hint: delayed disclosure
+              - zh: 异常高温触发了公共卫生担忧。
+                answer: Abnormally high heat triggered public health concern.
+                hint: Abnormally high heat
+          - chunk: trigger a refund
+            items:
+              - zh: 缺货会自动触发退款。
+                answer: Stockouts automatically trigger a refund.
+                hint: Stockouts
+              - zh: 重复扣款会触发原路退款。
+                answer: Double charges trigger a refund to the original card.
+                hint: original card
+      - key: what-triggered-other
+        type: pattern_drill
+        title: 问是什么引发了别的事
+        pattern: What triggered [something]?
+        patternMeaning: 是什么引发了……？
+        direction: zh_to_en
+        items:
+          - zh: 是什么引发了这场罢工？
+            answer: What triggered the strike?
+            hint: the strike
+          - zh: 是什么触发了系统重启？
+            answer: What triggered the system restart?
+            hint: system restart
+          - zh: 是什么引发了公众对隐私的担忧？
+            answer: What triggered public concern about privacy?
+            hint: about privacy
+      - key: automatically-trigger-other
+        type: pattern_drill
+        title: 说自动触发别的事
+        pattern: automatically trigger [something]
+        patternMeaning: 自动触发
+        direction: zh_to_en
+        items:
+          - zh: 水位超标会自动触发疏散广播。
+            answer: High water levels automatically trigger evacuation announcements.
+            hint: evacuation announcements
+          - zh: 证书过期会自动触发轮换任务。
+            answer: Expired certificates automatically trigger rotation jobs.
+            hint: rotation jobs
+          - zh: 关键词命中会自动触发内容审核。
+            answer: Keyword hits automatically trigger content review.
+            hint: content review
+      - key: triggered-by-other
+        type: pattern_drill
+        title: 说由别的原因触发
+        pattern: be triggered by [something]
+        patternMeaning: 由……触发
+        direction: zh_to_en
+        items:
+          - zh: 噩梦常由压力触发。
+            answer: Nightmares are often triggered by stress.
+            hint: stress
+          - zh: 限流由突发流量峰值触发。
+            answer: Rate limits are triggered by sudden traffic spikes.
+            hint: traffic spikes
+          - zh: 再审程序由新证据触发。
+            answer: A retrial is triggered by new evidence.
+            hint: new evidence
+      - key: trigger-change-other
+        type: pattern_drill
+        title: 说引发别的变化
+        pattern: trigger a change in [something]
+        patternMeaning: 引发……的变化
+        direction: zh_to_en
+        items:
+          - zh: 消费者抵制引发了定价策略的变化。
+            answer: The boycott triggered a change in pricing strategy.
+            hint: pricing strategy
+          - zh: 判例触发了对雇佣法理解的变化。
+            answer: The ruling triggered a change in how employment law is read.
+            hint: employment law
+          - zh: 新证据引发了叙事框架的变化。
+            answer: Fresh evidence triggered a change in the narrative frame.
+            hint: narrative frame
+      - key: trigger-chain-other
+        type: pattern_drill
+        title: 说引发别的连锁反应
+        pattern: trigger a chain reaction
+        patternMeaning: 引发连锁反应
+        direction: zh_to_en
+        items:
+          - zh: 谣言在社媒上引发了连锁反应。
+            answer: Rumors on social media triggered a chain reaction.
+            hint: social media
+          - zh: 一家银行挤兑可能触发整个体系的连锁反应。
+            answer: A run on one bank can trigger a chain reaction across the system.
+            hint: across the system
+          - zh: 一处代码回滚引发了部署流水线的连锁反应。
+            answer: One rollback triggered a chain reaction in the deploy pipeline.
+            hint: deploy pipeline
+      - key: trigger-reaction-other
+        type: pattern_drill
+        title: 说触发别种反应
+        pattern: trigger a reaction
+        patternMeaning: 引发反应
+        direction: zh_to_en
+        items:
+          - zh: 讽刺标题容易触发读者反感。
+            answer: Snarky headlines easily trigger a negative reaction from readers.
+            hint: negative reaction
+          - zh: 降价消息触发了市场的积极反应。
+            answer: The price cut triggered a positive reaction in the market.
+            hint: positive reaction
+          - zh: 过激言论会触发社群的集体反应。
+            answer: Extreme comments trigger a collective reaction in the community.
+            hint: collective reaction
+      - key: trigger-investigation-build
+        type: sentence_decomposition
+        title: 把投诉引调查说完整
+        sourceKind: chunk
+        sourceText: complaint triggered an internal investigation
+        fullSentence: A single complaint about billing errors triggered an internal investigation that spread to three other product lines.
+        fullSentenceZh: 一起账单错误投诉引发了内部调查，并波及另外三条产品线。
+        levels:
+          - level: 1
+            label: 核心句
+            en: The complaint triggered an internal investigation.
+            zh: 投诉引发了内部调查。
+            highlight: ''
+            hint: 先说投诉引调查
+          - level: 2
+            label: 加细节
+            en: A billing complaint triggered an internal investigation.
+            zh: 一起账单投诉引发了内部调查。
+            highlight: billing complaint
+            hint: 点明账单投诉
+          - level: 3
+            label: 完整句
+            en: A single complaint about billing errors triggered an internal investigation that spread to three other product lines.
+            zh: 一起账单错误投诉引发了内部调查，并波及另外三条产品线。
+            highlight: three other product lines
+            hint: 补上波及产品线
+      - key: auto-refund-build
+        type: sentence_decomposition
+        title: 把取消触发退款说完整
+        sourceKind: chunk
+        sourceText: canceling the order automatically triggers a refund
+        fullSentence: Canceling the order automatically triggers a refund, but the bank may take three days to show it on your statement.
+        fullSentenceZh: 取消订单会自动触发退款，但银行可能要三天才在账单上显示。
+        levels:
+          - level: 1
+            label: 核心句
+            en: Canceling the order triggers a refund.
+            zh: 取消订单会触发退款。
+            highlight: ''
+            hint: 先说撤单退款
+          - level: 2
+            label: 加自动
+            en: Canceling the order automatically triggers a refund.
+            zh: 取消订单会自动触发退款。
+            highlight: automatically
+            hint: 加上自动
+          - level: 3
+            label: 完整句
+            en: Canceling the order automatically triggers a refund, but the bank may take three days to show it on your statement.
+            zh: 取消订单会自动触发退款，但银行可能要三天才在账单上显示。
+            highlight: three days
+            hint: 补上到账时间

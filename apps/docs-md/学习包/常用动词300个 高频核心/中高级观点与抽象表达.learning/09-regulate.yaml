@@ -1,0 +1,386 @@
+learning:
+  exercises:
+    pipeline:
+      - key: government-regulates-industry
+        kind: chunk
+        type: chunk_substitution
+        title: 说政府监管行业
+        chunk: the government regulates the financial industry
+        chunkMeaning: 政府监管金融行业
+        direction: zh_to_en
+        items:
+          - zh: 政府监管金融行业。
+            answer: The government regulates the financial industry.
+            hint: The government regulates
+          - zh: 新设机构将加大对加密交易的监管。
+            answer: The new agency will regulate the financial industry more closely.
+            hint: more closely
+          - zh: 辩论焦点是：国家该不该严管信贷市场。
+            answer: The debate is whether the government should regulate the financial industry.
+            hint: whether the government should
+      - key: regulate-behavior
+        kind: chunk
+        type: chunk_substitution
+        title: 说社会规范行为
+        chunk: social rules regulate behavior
+        chunkMeaning: 社会规范约束行为
+        direction: zh_to_en
+        items:
+          - zh: 社会规范约束人的行为。
+            answer: Social rules regulate behavior.
+            hint: Social rules regulate
+          - zh: 职场礼仪也在无形中规范同事互动。
+            answer: Workplace etiquette also regulates behavior among coworkers.
+            hint: among coworkers
+          - zh: 礼仪课讲的就是习俗如何规训日常举止。
+            answer: The etiquette class explains how customs regulate behavior.
+            hint: how customs
+      - key: regulate-temperature
+        kind: chunk
+        type: chunk_substitution
+        title: 说系统自动调温
+        chunk: the system automatically regulates temperature
+        chunkMeaning: 系统自动调节温度
+        direction: zh_to_en
+        items:
+          - zh: 系统会自动调节温度。
+            answer: The system automatically regulates temperature.
+            hint: automatically regulates temperature
+          - zh: 恒温箱整夜维持细胞培养所需温度。
+            answer: The incubator regulates temperature automatically overnight.
+            hint: incubator
+          - zh: 智能地暖按室外气温自行调热。
+            answer: The smart heating regulates temperature based on outdoor conditions.
+            hint: based on outdoor conditions
+      - key: regulate-fares
+        kind: chunk
+        type: chunk_substitution
+        title: 说城市管制出租车费
+        chunk: the city regulates taxi fares
+        chunkMeaning: 城市管制出租车价
+        direction: zh_to_en
+        items:
+          - zh: 市政府管制出租车费用。
+            answer: The city regulates taxi fares.
+            hint: The city regulates taxi fares
+          - zh: 物价局拟对网约车起步价设上限。
+            answer: The pricing bureau plans to regulate taxi fares and ride-hail rates.
+            hint: ride-hail rates
+          - zh: 市民投诉后，监管开始审查机场打车加价。
+            answer: After complaints, officials moved to regulate taxi fares at the airport.
+            hint: at the airport
+      - key: regulate-access-data
+        kind: chunk
+        type: chunk_substitution
+        title: 说系统规范数据访问
+        chunk: the system regulates access to sensitive data
+        chunkMeaning: 系统规范敏感数据访问
+        direction: zh_to_en
+        items:
+          - zh: 该系统规范对敏感数据的访问。
+            answer: The system regulates access to sensitive data.
+            hint: regulates access to sensitive data
+          - zh: 零信任架构按角色动态管控机密文件。
+            answer: Zero-trust architecture regulates access to sensitive data by role.
+            hint: by role
+          - zh: 审计发现：旧版软件未妥善管控客户隐私库。
+            answer: The audit found the legacy app failed to regulate access to sensitive data.
+            hint: failed to
+      - key: regulate-use-of-cameras
+        kind: chunk
+        type: chunk_substitution
+        title: 说政策规范摄像头使用
+        chunk: the policy regulates the use of cameras in the building
+        chunkMeaning: 政策规范楼内摄像头使用
+        direction: zh_to_en
+        items:
+          - zh: 政策规范大楼里摄像头的使用。
+            answer: The policy regulates the use of cameras in the building.
+            hint: regulates the use of cameras
+          - zh: 物业新规要求监控只覆盖公共走廊。
+            answer: New property rules regulate the use of cameras in common areas.
+            hint: common areas
+          - zh: 员工手册写明：办公室录音录像须事先报批。
+            answer: The handbook regulates the use of recording devices in offices.
+            hint: recording devices
+      - key: regulate-your-breathing
+        kind: chunk
+        type: chunk_substitution
+        title: 说停下来调匀呼吸
+        chunk: she paused to regulate her breathing
+        chunkMeaning: 她停了一下调匀呼吸
+        direction: zh_to_en
+        items:
+          - zh: 她停下来调整呼吸。
+            answer: She paused to regulate her breathing.
+            hint: paused to regulate her breathing
+          - zh: 冲刺后他扶着膝盖，努力稳住气息。
+            answer: After the sprint, he paused to regulate his breathing.
+            hint: After the sprint
+          - zh: 演讲前她在后台做了几次深呼吸。
+            answer: Before the talk, she paused backstage to regulate her breathing.
+            hint: Before the talk
+      - key: regulate-emissions
+        kind: chunk
+        type: chunk_substitution
+        title: 说机构管控工厂排放
+        chunk: the agency regulates emissions from factories
+        chunkMeaning: 机构管控工厂排放
+        direction: zh_to_en
+        items:
+          - zh: 该机构监管工厂的排放。
+            answer: The agency regulates emissions from factories.
+            hint: regulates emissions from factories
+          - zh: 欧盟收紧对船舶硫排放的上限。
+            answer: The EU regulates emissions from shipping more strictly now.
+            hint: from shipping
+          - zh: 环评要求钢厂安装设备以符合尾气标准。
+            answer: Environmental review requires plants that regulate emissions from factories.
+            hint: Environmental review
+      - key: market-regulated-by-agencies
+        kind: chunk
+        type: chunk_substitution
+        title: 说市场受多部门监管
+        chunk: the market is regulated by several agencies
+        chunkMeaning: 市场受多家机构监管
+        direction: zh_to_en
+        items:
+          - zh: 该市场由多个机构监管。
+            answer: The market is regulated by several agencies.
+            hint: is regulated by several agencies
+          - zh: 跨境支付同时受央行与外汇局约束。
+            answer: Cross-border payments are regulated by several agencies.
+            hint: Cross-border payments
+          - zh: 医药品类上市须过药监局与卫健委两道关口。
+            answer: Drug launches are regulated by several agencies in China.
+            hint: Drug launches
+      - key: activity-strictly-regulated
+        kind: chunk
+        type: chunk_substitution
+        title: 说活动受到严格监管
+        chunk: the activity is strictly regulated
+        chunkMeaning: 该活动受到严格监管
+        direction: zh_to_en
+        items:
+          - zh: 这项活动受到严格监管。
+            answer: The activity is strictly regulated.
+            hint: is strictly regulated
+          - zh: 无人机商业航拍在市中心被严管。
+            answer: Commercial drone filming downtown is strictly regulated.
+            hint: Commercial drone filming
+          - zh: 博彩业务在多数省份属高度受限行业。
+            answer: Gambling operations are strictly regulated in most provinces.
+            hint: Gambling operations
+      - key: regulate-listen
+        kind: chunk
+        type: chunk_substitution
+        title: 听懂对方说监管或调节
+        chunk: regulate
+        chunkMeaning: 监管；调节
+        direction: en_to_zh
+        items:
+          - en: The city introduced new rules to regulate short-term rentals.
+            answer: 该市出台新规以监管短租。
+            hint: short-term rentals
+          - en: Your body regulates temperature automatically.
+            answer: 你的身体会自动调节体温。
+            hint: temperature automatically
+          - en: External rules can regulate behavior, but habits matter too.
+            answer: 外部规则能规范行为，但习惯同样重要。
+            hint: habits matter too
+      - key: regulate-state
+        type: vocab_sentence_building
+        title: 说监管排放、规范访问与调节呼吸
+        vocabWord: regulate
+        vocabMeaning: 监管；调节
+        direction: zh_to_en
+        patterns:
+          - chunk: regulate emissions
+            items:
+              - zh: 新规要求电厂严控二氧化碳排放。
+                answer: The new law requires plants to regulate emissions of carbon dioxide.
+                hint: carbon dioxide
+              - zh: 发动机升级旨在更好控制尾气。
+                answer: The engine upgrade helps regulate emissions from the exhaust.
+                hint: from the exhaust
+          - chunk: regulate access
+            items:
+              - zh: 角色权限系统规范谁能看工资表。
+                answer: Role permissions regulate access to payroll records.
+                hint: payroll records
+              - zh: 双因素验证规范远程登录内部网。
+                answer: Two-factor auth regulates access to the intranet remotely.
+                hint: remotely
+          - chunk: regulate your breathing
+            items:
+              - zh: 瑜伽课先教学生用腹式呼吸稳定节奏。
+                answer: Yoga class teaches students to regulate your breathing with the belly.
+                hint: with the belly
+              - zh: 紧张时不妨停几秒调匀气息再开口。
+                answer: When nervous, pause to regulate your breathing before speaking.
+                hint: before speaking
+      - key: how-does-regulate-other
+        type: pattern_drill
+        title: 问别的事如何起规范作用
+        pattern: How does [something] regulate [something]?
+        patternMeaning: ……如何规范／调节……
+        direction: zh_to_en
+        items:
+          - zh: 法律如何约束网络言论边界？
+            answer: How does the law regulate speech online?
+            hint: speech online
+          - zh: 算法如何影响推荐内容的多样性？
+            answer: How does the algorithm regulate diversity in recommended content?
+            hint: diversity in recommended content
+          - zh: 体内激素如何维持血糖稳定？
+            answer: How does insulin regulate blood sugar in the body?
+            hint: blood sugar
+      - key: be-regulated-by-other
+        type: pattern_drill
+        title: 说受别的机构监管
+        pattern: be regulated by
+        patternMeaning: 受……监管
+        direction: zh_to_en
+        items:
+          - zh: 民办诊所受卫健与市场监管双线约束。
+            answer: Private clinics are regulated by health and market authorities.
+            hint: health and market authorities
+          - zh: 外卖平台配送费在某些城市被限价。
+            answer: Delivery fees are regulated by local governments in some cities.
+            hint: local governments
+          - zh: 实验室废弃物处理受环保法规严格规范。
+            answer: Lab waste disposal is regulated by environmental rules.
+            hint: environmental rules
+      - key: regulate-the-use-of-other
+        type: pattern_drill
+        title: 说规范别的东西的使用
+        pattern: regulate the use of
+        patternMeaning: 规范……的使用
+        direction: zh_to_en
+        items:
+          - zh: 校规规范实验室化学品的使用。
+            answer: School rules regulate the use of chemicals in the lab.
+            hint: chemicals in the lab
+          - zh: 公会协议限制会员在竞品公司兼职。
+            answer: The guild charter regulates the use of member skills for rival firms.
+            hint: for rival firms
+          - zh: 小区公约规范公共区域烧烤用火。
+            answer: HOA bylaws regulate the use of open flames in shared spaces.
+            hint: open flames
+      - key: regulate-fares-other
+        type: pattern_drill
+        title: 说管制别的收费标准
+        pattern: regulate fares
+        patternMeaning: 管制收费
+        direction: zh_to_en
+        items:
+          - zh: 交通局拟统一城际大巴票价上限。
+            answer: Transit officials plan to regulate fares on intercity buses.
+            hint: intercity buses
+          - zh: 景区缆车票价受发改委指导。
+            answer: Scenic cable-car fares are regulated by pricing authorities.
+            hint: pricing authorities
+          - zh: 铁路票价在旺季是否应政府限价仍有争议。
+            answer: Debates continue over whether railways should regulate fares in peak season.
+            hint: peak season
+      - key: external-rules-regulate
+        type: pattern_drill
+        title: 说外部规则如何规范行为
+        pattern: rules regulate behavior
+        patternMeaning: 规则规范行为
+        direction: zh_to_en
+        items:
+          - zh: 课堂纪律帮助学生集中注意力。
+            answer: Classroom rules regulate behavior and help students focus.
+            hint: help students focus
+          - zh: 社区公约减少夜间噪音纠纷。
+            answer: Community bylaws regulate behavior around noise at night.
+            hint: around noise at night
+          - zh: 强硬语法有时反而束缚自然表达。
+            answer: Rigid grammar rules can regulate behavior in speech too rigidly.
+            hint: in speech too rigidly
+      - key: city-regulate-short-term-rentals
+        kind: chunk
+        type: chunk_substitution
+        title: 说城市监管短租房
+        chunk: the city introduced new rules to regulate short-term rentals
+        chunkMeaning: 城市出台新规监管短租
+        direction: zh_to_en
+        items:
+          - zh: 该市出台新规监管短租住房。
+            answer: The city introduced new rules to regulate short-term rentals.
+            hint: introduced new rules to regulate
+          - zh: 民宿平台被要求登记房源并接受检查。
+            answer: Platforms must follow new rules the city introduced to regulate short-term rentals.
+            hint: Platforms must follow
+          - zh: 业主抱怨：政策管得太细连打扫频次都管。
+            answer: Owners grumble that new rules to regulate short-term rentals cover cleaning too.
+            hint: cover cleaning too
+      - key: regulate-industry-other
+        type: pattern_drill
+        title: 说监管别的行业
+        pattern: regulate an industry
+        patternMeaning: 监管行业
+        direction: zh_to_en
+        items:
+          - zh: 新机构专职监管网游充值与广告。
+            answer: A new bureau will regulate the gaming industry's payments and ads.
+            hint: payments and ads
+          - zh: 食品追溯法强化对冷链监管的粒度。
+            answer: Traceability law regulates the food cold-chain industry more tightly.
+            hint: cold-chain industry
+          - zh: 碳市场规则正在规范电力企业的排放交易。
+            answer: Carbon-market rules regulate the power industry's emissions trading.
+            hint: emissions trading
+      - key: regulate-breathing-build
+        type: sentence_decomposition
+        title: 把停下来调呼吸说完整
+        sourceKind: chunk
+        sourceText: she paused to regulate her breathing
+        fullSentence: Before answering the hostile question, she paused to regulate her breathing and chose her words carefully.
+        fullSentenceZh: 面对挑衅提问前，她停下来调匀呼吸，再谨慎措辞。
+        levels:
+          - level: 1
+            label: 核心句
+            en: She paused to regulate her breathing.
+            zh: 她停下来调整呼吸。
+            highlight: ''
+            hint: 先说停下来调呼吸
+          - level: 2
+            label: 加时机
+            en: Before answering, she paused to regulate her breathing.
+            zh: 回答前她停下来调整呼吸。
+            highlight: Before answering
+            hint: 加上回答前
+          - level: 3
+            label: 完整句
+            en: Before answering the hostile question, she paused to regulate her breathing and chose her words carefully.
+            zh: 面对挑衅提问前，她停下来调匀呼吸，再谨慎措辞。
+            highlight: chose her words carefully
+            hint: 补上谨慎措辞
+      - key: regulate-access-build
+        type: sentence_decomposition
+        title: 把规范数据访问说完整
+        sourceKind: chunk
+        sourceText: the system regulates access to sensitive data
+        fullSentence: To pass the audit, the system regulates access to sensitive data and logs every download.
+        fullSentenceZh: 为通过审计，系统规范敏感数据访问并记录每次下载。
+        levels:
+          - level: 1
+            label: 核心句
+            en: The system regulates access to sensitive data.
+            zh: 系统规范敏感数据的访问。
+            highlight: ''
+            hint: 先说系统规范访问
+          - level: 2
+            label: 加目的
+            en: To pass the audit, the system regulates access to sensitive data.
+            zh: 为通过审计，系统规范敏感数据访问。
+            highlight: To pass the audit
+            hint: 加上为通过审计
+          - level: 3
+            label: 完整句
+            en: To pass the audit, the system regulates access to sensitive data and logs every download.
+            zh: 为通过审计，系统规范敏感数据访问并记录每次下载。
+            highlight: logs every download
+            hint: 补上记录下载

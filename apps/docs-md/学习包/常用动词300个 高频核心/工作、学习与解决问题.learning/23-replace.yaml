@@ -1,0 +1,386 @@
+learning:
+  exercises:
+    pipeline:
+      - key: replace-old-server
+        kind: chunk
+        type: chunk_substitution
+        title: 说换掉旧服务器
+        chunk: replace the old server
+        chunkMeaning: 更换旧服务器
+        direction: zh_to_en
+        items:
+          - zh: 我们准备把老旧服务器下线换新。
+            answer: We're going to replace the old server.
+            hint: replace the old server
+          - zh: 预算批了，机房周末动手换机器。
+            answer: With budget approved, ops will replace the old server this weekend.
+            hint: this weekend
+          - zh: 宕机太频繁，CTO 下令季内完成替换。
+            answer: After too many outages, the CTO ordered us to replace the old server.
+            hint: ordered us to
+      - key: replaced-cable-with-new
+        kind: chunk
+        type: chunk_substitution
+        title: 说用新线换掉旧线
+        chunk: replaced the old cable with a new one
+        chunkMeaning: 用新缆线换掉旧的
+        direction: zh_to_en
+        items:
+          - zh: 师傅把老化网线换成了新的。
+            answer: The tech replaced the old cable with a new one.
+            hint: replaced the old cable with a new one
+          - zh: 接触不良排查后，只换了根 HDMI。
+            answer: After wiggling failed, he replaced the old cable with a new one.
+            hint: After wiggling failed
+          - zh: 诊所影像科昨天刚换完数据线。
+            answer: Radiology replaced the old cable with a new one yesterday.
+            hint: yesterday
+      - key: replaced-by-newer-model
+        kind: chunk
+        type: chunk_substitution
+        title: 说被新型号取代
+        chunk: old model was replaced by a newer one
+        chunkMeaning: 旧型号被新型号取代
+        direction: zh_to_en
+        items:
+          - zh: 老款手机去年就被新款取代了。
+            answer: The old model was replaced by a newer one last year.
+            hint: was replaced by a newer one
+          - zh: 展台只摆新系列，旧款已撤。
+            answer: Only the new line is shown—the old model was replaced by a newer one.
+            hint: Only the new line
+          - zh: 招标写明旧设备退场、新机组进场。
+            answer: The bid states the old model was replaced by a newer one on site.
+            hint: on site
+      - key: damaged-part-needs-replaced
+        kind: chunk
+        type: chunk_substitution
+        title: 说损坏零件得换
+        chunk: damaged part needs to be replaced
+        chunkMeaning: 损坏部件需要更换
+        direction: zh_to_en
+        items:
+          - zh: 轴承磨坏了，只能整机换件。
+            answer: The damaged part needs to be replaced.
+            hint: The damaged part needs to be replaced
+          - zh: 检验单上写着叶轮不合格必须换。
+            answer: The report says the damaged part needs to be replaced, not repaired.
+            hint: not repaired
+          - zh: 保修期内厂家免费换模组。
+            answer: Under warranty, the damaged part needs to be replaced by the maker.
+            hint: by the maker
+      - key: wont-completely-replace-process
+        kind: chunk
+        type: chunk_substitution
+        title: 说新工具不会完全取代旧流程
+        chunk: won't completely replace the old process
+        chunkMeaning: 不会彻底取代旧流程
+        direction: zh_to_en
+        items:
+          - zh: 自动化再强也取代不了全部人工核对。
+            answer: Automation won't completely replace the old process.
+            hint: won't completely replace the old process
+          - zh: 产品经理解释 AI 只是辅助审批。
+            answer: The PM said the tool won't completely replace the old process.
+            hint: The PM said
+          - zh: 校长强调网课补位，不替代课堂讨论。
+            answer: The principal said online classes won't completely replace the old process of seminars.
+            hint: of seminars
+      - key: gradually-replaced-paper
+        kind: chunk
+        type: chunk_substitution
+        title: 说电子逐步取代纸质
+        chunk: digital systems gradually replaced paper records
+        chunkMeaning: 数字系统逐渐取代纸质档案
+        direction: zh_to_en
+        items:
+          - zh: 十年里电子病历慢慢替代了纸档案。
+            answer: Digital systems gradually replaced paper records over a decade.
+            hint: gradually replaced paper records
+          - zh: 档案馆长讲述库房如何逐年瘦身。
+            answer: The archivist said digital systems gradually replaced paper records.
+            hint: The archivist said
+          - zh: 税务局推广电子税票后柜面纸质大减。
+            answer: After e-invoices, digital systems gradually replaced paper records at counters.
+            hint: at counters
+      - key: replace-filter-when-wears-out
+        kind: chunk
+        type: chunk_substitution
+        title: 说滤芯磨损要换
+        chunk: replace the filter when it wears out
+        chunkMeaning: 滤芯磨坏就更换
+        direction: zh_to_en
+        items:
+          - zh: 净水器说明书写了磨耗就得换芯。
+            answer: Replace the filter when it wears out.
+            hint: Replace the filter when it wears out
+          - zh: 物业每年张贴更换滤芯提醒。
+            answer: Property management reminds tenants to replace the filter when it wears out.
+            hint: reminds tenants
+          - zh: 师傅演示如何判断滤网该报废。
+            answer: He showed how to tell when to replace the filter when it wears out.
+            hint: how to tell
+      - key: replace-value-manually
+        kind: chunk
+        type: chunk_substitution
+        title: 说手动替换数值
+        chunk: replace the value manually
+        chunkMeaning: 手动替换该值
+        direction: zh_to_en
+        items:
+          - zh: 公式算错时你可以手工改单元格。
+            answer: You can replace the value manually if the formula is wrong.
+            hint: replace the value manually
+          - zh: 导入失败日志提示字段要人手覆盖。
+            answer: The log says you may replace the value manually for bad rows.
+            hint: for bad rows
+          - zh: 游戏 Mod 允许玩家自己改默认参数。
+            answer: The mod lets players replace the value manually in config.
+            hint: in config
+      - key: replace-database-simpler
+        kind: chunk
+        type: chunk_substitution
+        title: 说换成更简单的库
+        chunk: replaced the old database with a simpler system
+        chunkMeaning: 用更简单的系统换掉旧数据库
+        direction: zh_to_en
+        items:
+          - zh: 团队把臃肿的旧库换成了轻量方案。
+            answer: The team replaced the old database with a simpler system.
+            hint: replaced the old database with a simpler system
+          - zh: 维护成本爆掉后 CTO 拍板迁移。
+            answer: After costs exploded, they replaced the old database with a simpler system.
+            hint: After costs exploded
+          - zh: 案例研究写他们如何一年半完成替换。
+            answer: The case study covers how they replaced the old database with a simpler system.
+            hint: The case study covers
+      - key: component-replaced-not-repaired
+        kind: chunk
+        type: chunk_substitution
+        title: 说组件只能换不能修
+        chunk: damaged component needs to be replaced rather than repaired
+        chunkMeaning: 损坏组件应更换而非维修
+        direction: zh_to_en
+        items:
+          - zh: 这块焊死的芯片只能整板换。
+            answer: The damaged component needs to be replaced rather than repaired.
+            hint: needs to be replaced rather than repaired
+          - zh: 工程师在工单里注明不可返修。
+            answer: The engineer noted the damaged component needs to be replaced rather than repaired.
+            hint: The engineer noted
+          - zh: 客户坚持修，但厂家政策是只换不修。
+            answer: Policy says the damaged component needs to be replaced rather than repaired.
+            hint: Policy says
+      - key: replace-some-equipment
+        kind: chunk
+        type: chunk_substitution
+        title: 说更换部分设备
+        chunk: replace some equipment
+        chunkMeaning: 更换一些设备
+        direction: zh_to_en
+        items:
+          - zh: 安全检查后学校决定换一批老旧电器。
+            answer: After the safety audit, the school will replace some equipment.
+            hint: replace some equipment
+          - zh: 农场拿补贴更新灌溉泵和阀。
+            answer: The farm used grants to replace some equipment in the field.
+            hint: in the field
+          - zh: 影院翻新优先换放映机和座椅。
+            answer: The renovation plan is to replace some equipment in the halls first.
+            hint: in the halls first
+      - key: replace-listen
+        kind: chunk
+        type: chunk_substitution
+        title: 听懂对方的替换
+        chunk: replace
+        chunkMeaning: 替换；更换
+        direction: en_to_zh
+        items:
+          - en: The damaged part needs to be replaced before we restart the line.
+            answer: 产线重启前得先换掉损坏的零件。
+            hint: before we restart
+          - en: Digital systems gradually replaced paper records in our archives.
+            answer: 我们档案室里数字系统渐渐取代了纸质记录。
+            hint: in our archives
+          - en: You can replace the value manually if the import fails.
+            answer: 导入失败的话你可以手动替换那个值。
+            hint: if the import fails
+      - key: replace-state
+        type: vocab_sentence_building
+        title: 说更换部件、逐步取代与手工替换
+        vocabWord: replace
+        vocabMeaning: 替换；更换
+        direction: zh_to_en
+        patterns:
+          - chunk: replace equipment
+            items:
+              - zh: 台风过后港口要先换受损吊装设备。
+                answer: After the typhoon, the port must replace equipment on the cranes.
+                hint: on the cranes
+              - zh: 实验室按年检结果更换老旧气瓶柜。
+                answer: The lab will replace equipment flagged in the annual inspection.
+                hint: flagged in
+          - chunk: gradually replace
+            items:
+              - zh: 公交公司五年计划用电动车替换柴油车。
+                answer: The transit authority will gradually replace diesel buses with electric ones.
+                hint: diesel buses
+              - zh: 出版社慢慢用电子书取代过季库存。
+                answer: The publisher gradually replaces overstocks with digital editions.
+                hint: digital editions
+          - chunk: replace manually
+            items:
+              - zh: 批处理卡住时操作员会手改异常行。
+                answer: When batches stall, operators manually replace the bad rows.
+                hint: the bad rows
+              - zh: 竞赛允许选手在时限内手工覆写默认值。
+                answer: Contest rules let you manually replace defaults before the cutoff.
+                hint: before the cutoff
+      - key: replace-with-other
+        type: pattern_drill
+        title: 说用别的东西替换
+        pattern: replace [something] with [something]
+        patternMeaning: 用……替换……
+        direction: zh_to_en
+        items:
+          - zh: 厨师用植物油换掉黄油做低胆固醇版。
+            answer: The chef replaced butter with vegetable oil for a lighter dish.
+            hint: vegetable oil
+          - zh: 编辑部把陈年老照片换成新扫的底片。
+            answer: Editors replaced old prints with newly scanned negatives.
+            hint: newly scanned
+          - zh: 乐队主唱生病，嘉宾顶替了她整场。
+            answer: The guest replaced her with another singer for the whole set.
+            hint: for the whole set
+      - key: replaced-by-other
+        type: pattern_drill
+        title: 说被别的事物取代
+        pattern: be replaced by
+        patternMeaning: 被……取代
+        direction: zh_to_en
+        items:
+          - zh: 煤油灯早已被电灯取代。
+            answer: Kerosene lamps were replaced by electric lights.
+            hint: electric lights
+          - zh: 这位导师退休后由助理接棒带组。
+            answer: She was replaced by her assistant after retirement.
+            hint: her assistant
+          - zh: 纸质票务在这个场馆几乎绝迹了。
+            answer: Paper tickets were replaced by mobile codes at this venue.
+            hint: mobile codes
+      - key: completely-replace-other
+        type: pattern_drill
+        title: 说完全取代别的做法
+        pattern: completely replace
+        patternMeaning: 完全取代
+        direction: zh_to_en
+        items:
+          - zh: 无人值守结算仍无法彻底取代人工收银。
+            answer: Self-checkout cannot completely replace staffed registers yet.
+            hint: staffed registers
+          - zh: 有人担心短视频会完全取代长篇阅读。
+            answer: Some fear shorts will completely replace long-form reading.
+            hint: long-form reading
+          - zh: 新协议想完全取代旧的邮件审批链。
+            answer: The new protocol aims to completely replace legacy email approvals.
+            hint: legacy email approvals
+      - key: gradually-replace-other
+        type: pattern_drill
+        title: 说慢慢换掉别的东西
+        pattern: gradually replace
+        patternMeaning: 逐渐取代
+        direction: zh_to_en
+        items:
+          - zh: 大学图书馆正逐年缩减纸质期刊架位。
+            answer: Libraries gradually replace print journals with online portals.
+            hint: online portals
+          - zh: 农户用滴灌一点一滴替代漫灌。
+            answer: Farmers gradually replace flood irrigation with drip lines.
+            hint: drip lines
+          - zh: 公司用内部 Wiki 慢慢代替散落的邮件帖。
+            answer: Teams gradually replace scattered threads with an internal wiki.
+            hint: internal wiki
+      - key: replace-equipment-other
+        type: pattern_drill
+        title: 说在别的场景换设备
+        pattern: replace equipment
+        patternMeaning: 更换设备
+        direction: zh_to_en
+        items:
+          - zh: 科考队抵达极地后先换冻坏的传感器。
+            answer: The crew replaced equipment that froze at the pole.
+            hint: that froze
+          - zh: 游乐园大修前必须换掉磨损的刹车片。
+            answer: The park replaced equipment on rides before the overhaul.
+            hint: on rides
+          - zh: 急诊室按协议定期更新监护仪电池舱。
+            answer: ER staff replace equipment modules on monitors on schedule.
+            hint: on schedule
+      - key: replace-manually-other
+        type: pattern_drill
+        title: 说在别处手工替换
+        pattern: replace manually
+        patternMeaning: 手动替换
+        direction: zh_to_en
+        items:
+          - zh: 裁判系统宕机时志愿者用笔改分数。
+            answer: Volunteers replace manually scores when the system dies.
+            hint: when the system dies
+          - zh: 设计师在样机上临时改色值给客户看。
+            answer: She replaced manually color values on the prototype.
+            hint: color values
+          - zh: 交易员在熔断时用电话指令覆写报价。
+            answer: Traders replace manually quotes over the phone during halts.
+            hint: during halts
+      - key: replace-with-build
+        type: sentence_decomposition
+        title: 把用新物替换说完整
+        sourceKind: chunk
+        sourceText: replaced the old cable with a new one
+        fullSentence: After the monitor kept flickering, I replaced the old cable with a new one and secured it with Velcro ties.
+        fullSentenceZh: 显示器老是闪，我换了新线并用魔术贴扎牢。
+        levels:
+          - level: 1
+            label: 核心句
+            en: I replaced the old cable with a new one.
+            zh: 我用新线换掉了旧缆线。
+            highlight: ''
+            hint: 先说换新线
+          - level: 2
+            label: 加原因
+            en: After the monitor kept flickering, I replaced the old cable with a new one.
+            zh: 显示器老是闪，我换了新缆线。
+            highlight: kept flickering
+            hint: 加上显示器闪
+          - level: 3
+            label: 完整句
+            en: After the monitor kept flickering, I replaced the old cable with a new one and secured it with Velcro ties.
+            zh: 显示器老是闪，我换了新线并用魔术贴扎牢。
+            highlight: secured it with Velcro ties
+            hint: 补上魔术贴扎牢
+      - key: replace-database-build
+        type: sentence_decomposition
+        title: 把换库说完整
+        sourceKind: chunk
+        sourceText: replaced the old database with a simpler system
+        fullSentence: To cut licensing fees, we replaced the old database with a simpler system and migrated overnight during a maintenance window.
+        fullSentenceZh: 为省许可费，我们在维护窗口连夜用更简单的系统替换了旧库。
+        levels:
+          - level: 1
+            label: 核心句
+            en: We replaced the old database with a simpler system.
+            zh: 我们用更简单的系统替换了旧数据库。
+            highlight: ''
+            hint: 先说换库
+          - level: 2
+            label: 加目的
+            en: To cut licensing fees, we replaced the old database with a simpler system.
+            zh: 为省许可费，我们用更简单的系统替换了旧库。
+            highlight: To cut licensing fees
+            hint: 加上为省许可费
+          - level: 3
+            label: 完整句
+            en: To cut licensing fees, we replaced the old database with a simpler system and migrated overnight during a maintenance window.
+            zh: 为省许可费，我们在维护窗口连夜用更简单的系统替换了旧库。
+            highlight: during a maintenance window
+            hint: 补上维护窗口连夜

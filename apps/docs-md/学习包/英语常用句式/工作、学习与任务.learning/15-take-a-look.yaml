@@ -1,0 +1,41 @@
+learning:
+  exercises:
+    pipeline:
+      - key: take-a-look
+        type: pattern_drill
+        title: take a look：这个、代码、她看文件、图表
+        pattern: Could you take a look at [something]?
+        patternMeaning: 你能帮我看一下……吗？
+        direction: zh_to_en
+        items:
+          - zh: 你能帮我看一下这个吗？
+            answer: Could you take a look at this?
+            hint: take a look at 是看一下
+          - zh: 你能帮我看一下我的代码吗？
+            answer: Could you take a look at my code?
+            hint: my code 是我的代码
+          - zh: 她能看一下这个文件吗？
+            answer: Could she take a look at the file?
+            hint: 换成 she
+          - zh: 你能看一下这些图表吗？
+            answer: Could you take a look at the charts?
+            hint: the charts 是图表
+          - zh: 我不确定这个对不对。发给我吧。你能帮我看一下吗？
+            answer: 'A: I''m not sure this is right. B: Send it to me. A: Could you take a look at it?'
+            hint: Send it to me 是发给我
+      - key: take-a-look-listen
+        type: pattern_drill
+        title: 听懂请人看一下
+        pattern: Could you take a look at [something]?
+        patternMeaning: 你能帮我看一下……吗？
+        direction: en_to_zh
+        items:
+          - en: Could you take a look at the report?
+            answer: 你能帮我看一下这份报告吗？
+            hint: the report 是报告
+          - en: Could you take a look at my slides when you have time?
+            answer: 你有时间的时候能帮我看一下我的幻灯片吗？
+            hint: when you have time 是有时间的时候
+          - en: 'A: Let me take a look. B: Could you take a look at this part?'
+            answer: A：我来看一下。B：你能看一下这一部分吗？
+            hint: Let me take a look 是我来看

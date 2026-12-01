@@ -1,0 +1,43 @@
+learning:
+  exercises:
+    pipeline:
+      - key: sounds-good
+        kind: chunk
+        type: chunk_substitution
+        title: Sounds good：我觉得可以、她觉得可以、听起来不行
+        chunk: Sounds good.
+        chunkMeaning: 听起来不错。
+        direction: zh_to_en
+        items:
+          - zh: 听起来不错。
+            answer: Sounds good.
+            hint: 接受建议时很常用
+          - zh: 我觉得这样不错。
+            answer: That sounds good to me.
+            hint: to me 是对我来说
+          - zh: 她觉得可以。
+            answer: That sounds good to her.
+            hint: 换成 her
+          - zh: 今晚不行。周日听起来不错。
+            answer: Tonight doesn't work. Sunday sounds good.
+            hint: doesn't work 是不行
+          - zh: 我们七点左右去吃晚饭吧。可以。
+            answer: 'A: Let''s get dinner around seven. B: Sounds good.'
+            hint: around seven 是七点左右
+      - key: sounds-good-listen
+        kind: chunk
+        type: chunk_substitution
+        title: 听懂 Sounds good
+        chunk: Sounds good.
+        chunkMeaning: 听起来不错。
+        direction: en_to_zh
+        items:
+          - en: Sounds good to me.
+            answer: 我觉得可以。
+            hint: to me 是我觉得
+          - en: That doesn't sound good.
+            answer: 那样听起来不太好。
+            hint: doesn't sound good 是否定
+          - en: 'A: Why don''t we go Sunday instead? B: Sounds good.'
+            answer: A：要不我们改成周日吧？B：听起来不错。
+            hint: instead 是改成

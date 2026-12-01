@@ -1,0 +1,56 @@
+learning:
+  vocabulary:
+    - breakfast
+    - coffee
+    - shower
+    - laundry
+    - gym
+    - exercise
+    - phone
+    - weekend
+    - midnight
+    - takeout
+    - email
+    - teeth
+    - walk
+  chunks:
+    - What time do you usually get up?
+    - I usually go to bed around eleven.
+    - I go for a walk after dinner.
+    - I usually take a shower before bed.
+    - I tend to stay up late on weekends.
+    - I don't usually work on weekends.
+    - How often do you cook at home?
+    - I exercise three times a week.
+    - I spend about an hour reading every night.
+    - I spend too much time on my phone.
+    - It usually takes me ten minutes to fall asleep.
+    - I have to get up at six tomorrow.
+    - I try to go to bed before eleven.
+    - I try to exercise every day.
+    - I feel like going out.
+    - I feel like having coffee.
+    - I don't feel like cooking tonight.
+    - I feel like going for a walk.
+    - I'm used to getting up early.
+    - I used to stay up really late.
+    - I end up ordering takeout.
+  patterns:
+    - What time do you usually [verb phrase]?
+    - I usually [verb phrase] at / around [time].
+    - I usually [verb phrase] before [noun / V-ing].
+    - I tend to [verb phrase].
+    - I don't usually [verb phrase].
+    - How often do you [verb phrase]?
+    - I [verb phrase] [frequency].
+    - I spend [duration] [V-ing].
+    - It takes me [duration] to [verb phrase].
+    - I have to [verb phrase].
+    - I try to [verb phrase].
+    - I feel like [V-ing].
+    - I'm used to [noun] / [V-ing].
+    - I used to [verb phrase].
+    - I end up [V-ing].
+  exercises:
+    enabled: true
+    pipeline: []

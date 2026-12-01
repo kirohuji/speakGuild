@@ -1,0 +1,386 @@
+learning:
+  exercises:
+    pipeline:
+      - key: arrange-the-meeting
+        kind: chunk
+        type: chunk_substitution
+        title: 说我去安排会议
+        chunk: 'I''ll arrange the meeting'
+        chunkMeaning: 我来订这场会
+        direction: zh_to_en
+        items:
+          - zh: 股东吵起来了，秘书说由她来订调解会。
+            answer: With shareholders arguing, the assistant said, "I'll arrange the meeting."
+            hint: shareholders arguing
+          - zh: 实验室爆管，院长让我尽快凑个安全复盘。
+            answer: After the lab leak, the dean told me, "I'll arrange the meeting."
+            hint: lab leak
+          - zh: 客户要连夜电话，销售说会议室他搞定。
+            answer: The client wanted a midnight call—sales said, "I'll arrange the meeting."
+            hint: midnight call
+      - key: arrange-for-transport
+        kind: chunk
+        type: chunk_substitution
+        title: 说安排交通
+        chunk: arranged for transport
+        chunkMeaning: 已经安排好交通
+        direction: zh_to_en
+        items:
+          - zh: 展团七点进场，后勤连夜订了中巴。
+            answer: For the 7 a.m. pavilion entry, logistics arranged for transport.
+            hint: 7 a.m. pavilion entry
+          - zh: 山区义诊，县医院替专家包了面包车。
+            answer: For the mountain clinic, the county hospital arranged for transport.
+            hint: mountain clinic
+          - zh: 杀青宴散场晚，制片给剧组叫了接驳车。
+            answer: After the wrap party, the producer arranged for transport for the crew.
+            hint: wrap party
+      - key: arrange-technician-come
+        kind: chunk
+        type: chunk_substitution
+        title: 说安排师傅上门
+        chunk: arranged for a technician to come
+        chunkMeaning: 约好了技术员来
+        direction: zh_to_en
+        items:
+          - zh: 冷库报警半夜响，物业已叫维修次日到。
+            answer: When the cold room alarm rang at night, property arranged for a technician to come next day.
+            hint: cold room alarm
+          - zh: 电梯困人，前台跟维保约了工程师一小时内到。
+            answer: After riders were trapped, the front desk arranged for a technician to come within an hour.
+            hint: riders were trapped
+          - zh: 新风机异响，房东说明天安排人来看。
+            answer: On the noisy air handler, the landlord arranged for a technician to come tomorrow.
+            hint: noisy air handler
+      - key: arrange-to-meet-six
+        kind: chunk
+        type: chunk_substitution
+        title: 说约好六点见
+        chunk: arranged to meet at six
+        chunkMeaning: 约好六点碰面
+        direction: zh_to_en
+        items:
+          - zh: 二手房交接，买卖双方约晚上六点门口见。
+            answer: For the handover, buyer and seller arranged to meet at six at the gate.
+            hint: at the gate
+          - zh: 导师出差只停一晚，我们约车站六点碰头。
+            answer: With one night in town, we arranged to meet at six at the station.
+            hint: at the station
+          - zh: 拼车去展会，群里说好六点便利店集合。
+            answer: For the expo carpool, we arranged to meet at six at the convenience store.
+            hint: convenience store
+      - key: arrange-files-by-date
+        kind: chunk
+        type: chunk_substitution
+        title: 说按日期整理文件
+        chunk: arranged the files by date
+        chunkMeaning: 把文件按日期排好了
+        direction: zh_to_en
+        items:
+          - zh: 审计抽查合同，实习生连夜按日归档。
+            answer: For the audit sample, the intern arranged the files by date overnight.
+            hint: audit sample
+          - zh: 理赔案卷上百份，她把扫描件按月份理齐。
+            answer: With a hundred claim folders, she arranged the files by date.
+            hint: claim folders
+          - zh: 族谱老照片电子化后按拍摄年代排序。
+            answer: After digitizing the album, they arranged the files by date.
+            hint: digitizing the album
+      - key: arrange-meeting-tomorrow
+        kind: chunk
+        type: chunk_substitution
+        title: 说明天安排个会
+        chunk: 'I''ll arrange a meeting for tomorrow'
+        chunkMeaning: 我明天给你订会
+        direction: zh_to_en
+        items:
+          - zh: 产能缺口确认不了，老板说第二天拉上供应。
+            answer: With capacity gaps unclear, the boss said, "I'll arrange a meeting for tomorrow."
+            hint: capacity gaps
+          - zh: 家长炸锅，年级主任说明早十点谈赔偿。
+            answer: After parents erupted, the grade lead said, "I'll arrange a meeting for tomorrow."
+            hint: parents erupted
+          - zh: 投资方急着要口径，助理答应次日九点对表。
+            answer: Investors wanted talking points— the aide said, "I'll arrange a meeting for tomorrow."
+            hint: talking points
+      - key: arrange-transportation-hotel
+        kind: chunk
+        type: chunk_substitution
+        title: 说酒店安排了交通
+        chunk: hotel arranged transportation for us
+        chunkMeaning: 酒店替我们安排了接送
+        direction: zh_to_en
+        items:
+          - zh: 海岛婚礼，度假村包船接宾客上岸。
+            answer: For the island wedding, the hotel arranged transportation for us.
+            hint: island wedding
+          - zh: 商务团无车，宾馆每天派班车去会展中心。
+            answer: With no rental cars, the hotel arranged transportation for us to the expo center daily.
+            hint: expo center daily
+          - zh: 暴雪封路，旅店协调 sled 送我们去机场。
+            answer: When roads closed in the blizzard, the hotel arranged transportation for us to the airport.
+            hint: blizzard
+      - key: arrange-items-in-order
+        kind: chunk
+        type: chunk_substitution
+        title: 说把东西按顺序摆好
+        chunk: arrange the items in order
+        chunkMeaning: 按顺序摆放物品
+        direction: zh_to_en
+        items:
+          - zh: 化学展柜，志愿者按危险等级从左到右摆。
+            answer: At the chemistry exhibit, volunteers arrange the items in order by hazard level.
+            hint: hazard level
+          - zh: 仓库盘点前，班长让按 SKU 序号上架。
+            answer: Before stocktake, the shift lead said to arrange the items in order by SKU.
+            hint: by SKU
+          - zh: 幼儿园材料区，孩子练习按大小码积木。
+            answer: In the kindergarten block area, kids arrange the items in order by size.
+            hint: by size
+      - key: arrange-visit-next-week
+        kind: chunk
+        type: chunk_substitution
+        title: 说安排下周参观
+        chunk: arrange a visit for next week
+        chunkMeaning: 约好下周来参观
+        direction: zh_to_en
+        items:
+          - zh: 采购商想参观产线，销售下周二带他进厂。
+            answer: The buyer wanted a plant tour—we'll arrange a visit for next week on Tuesday.
+            hint: plant tour
+          - zh: 教育部督导将至，校办安排下周巡查教室。
+            answer: With ministry inspectors coming, the office will arrange a visit for next week.
+            hint: ministry inspectors
+          - zh: 粉丝筹的探望，院方同意下周见康复中的球员。
+            answer: For fan-funded well-wishes, the hospital will arrange a visit for next week with the athlete.
+            hint: well-wishes
+      - key: arrange-everything
+        kind: chunk
+        type: chunk_substitution
+        title: 说一切都我来安排
+        chunk: 'I''ll arrange everything'
+        chunkMeaning: 全交给我来张罗
+        direction: zh_to_en
+        items:
+          - zh: 新娘 panic，闺蜜拍胸口头纱音乐她包办。
+            answer: When the bride panicked, her friend said, "Don't worry—I'll arrange everything."
+            hint: Don't worry
+          - zh: 父亲住院，大哥说陪护床位吃的他搞定。
+            answer: With Dad in hospital, big brother said, "I'll arrange everything."
+            hint: Dad in hospital
+          - zh: 外地亲戚来沪，表姐说住宿行程她一手包。
+            answer: Relatives flying in from out of town—cousin said, "I'll arrange everything."
+            hint: flying in
+      - key: arrange-someone-check
+        kind: chunk
+        type: chunk_substitution
+        title: 说已安排人来检查设备
+        chunk: 'I''ve arranged for someone to check the equipment tomorrow'
+        chunkMeaning: 约好了明天有人来查设备
+        direction: zh_to_en
+        items:
+          - zh: 锅炉年检到期，厂长说明天维保进厂。
+            answer: With the boiler inspection due, the plant chief said, "I've arranged for someone to check the equipment tomorrow."
+            hint: boiler inspection
+          - zh: 泳池漏电疑云，会所经理说明天电工来。
+            answer: On the pool leak rumor, the club manager said, "I've arranged for someone to check the equipment tomorrow."
+            hint: pool leak rumor
+          - zh: 塔吊异响，工地主任约好明早检方到场。
+            answer: On the crane noise, the site lead said, "I've arranged for someone to check the equipment tomorrow."
+            hint: crane noise
+      - key: arrange-listen
+        kind: chunk
+        type: chunk_substitution
+        title: 听懂对方说 arrange
+        chunk: arrange
+        chunkMeaning: 安排；排列
+        direction: en_to_zh
+        items:
+          - en: 'I''ll arrange a meeting for tomorrow if legal can join by video.'
+            answer: 要是法务能视频参加，我明天就安排个会。
+            hint: legal can join
+          - en: She arranged the files by date before the auditor arrived.
+            answer: 审计员来之前，她把文件按日期理好了。
+            hint: auditor arrived
+          - en: The hotel arranged transportation for us when the train was canceled.
+            answer: 火车取消后，酒店给我们安排了接送。
+            hint: train was canceled
+      - key: arrange-state
+        type: vocab_sentence_building
+        title: 说安排会议、交通与排序
+        vocabWord: arrange
+        vocabMeaning: 安排；整理
+        direction: zh_to_en
+        patterns:
+          - chunk: arrange a meeting
+            items:
+              - zh: 我需要周五前跟供应商碰一次价。
+                answer: I need to arrange a meeting with the supplier before Friday on pricing.
+                hint: on pricing
+              - zh: 班主任要帮家长和任课老师约个短会。
+                answer: The homeroom teacher must arrange a meeting between parents and subject teachers.
+                hint: subject teachers
+          - chunk: arrange for transport
+            items:
+              - zh: 展会结束晚，得给嘉宾安排回程车。
+                answer: After the expo closes late, arrange for transport for the guests.
+                hint: for the guests
+              - zh: 手术家属过夜，医院可以协调陪护班车。
+                answer: For families staying overnight, the hospital can arrange for transport on the shuttle.
+                hint: on the shuttle
+          - chunk: arrange in order
+            items:
+              - zh: 出货前把零件按工序码在托盘上。
+                answer: Before shipping, arrange the parts in order by process step on the pallet.
+                hint: by process step
+              - zh: 朗读比赛抽签后，把选手按出场顺序站好。
+                answer: After the draw, arrange the contestants in order for the recitation contest.
+                hint: for the recitation contest
+      - key: arrange-for-other
+        type: pattern_drill
+        title: 说为别的事安排服务
+        pattern: arrange for [something]
+        patternMeaning: 为……做好安排
+        direction: zh_to_en
+        items:
+          - zh: 国宴前得联系 florist 备桌花。
+            answer: Before the state dinner, arrange for flowers on every table.
+            hint: flowers on every table
+          - zh: 被告取保候审，律师要安排保证金账户。
+            answer: For bail, the lawyer must arrange for the bond account.
+            hint: bond account
+          - zh: 野外拍摄，制片得安排野外医生随队。
+            answer: On location shoot, the producer must arrange for a field medic on set.
+            hint: field medic
+      - key: arrange-for-someone-other
+        type: pattern_drill
+        title: 说安排别人去做别的事
+        pattern: arrange for someone to [do]
+        patternMeaning: 安排某人做
+        direction: zh_to_en
+        items:
+          - zh: 古籍要消杀，馆里约了修复师下周进库。
+            answer: For manuscript fumigation, the archive arranged for a conservator to enter next week.
+            hint: conservator to enter
+          - zh: 屋顶漏水，物业安排师傅周五上午补。
+            answer: On the roof leak, property arranged for a roofer to patch Friday morning.
+            hint: Friday morning
+          - zh: 口译突发缺席，组委会临时找了候补上场。
+            answer: When the interpreter dropped, the committee arranged for a backup to step in.
+            hint: backup to step in
+      - key: arrange-to-other
+        type: pattern_drill
+        title: 说约好做别的事
+        pattern: arrange to [do]
+        patternMeaning: 约好做
+        direction: zh_to_en
+        items:
+          - zh: 买卖双方约好下周过户签字。
+            answer: Buyer and seller arranged to sign the transfer next week.
+            hint: sign the transfer
+          - zh: 记者和爆料人约在车库见面交材料。
+            answer: The reporter and source arranged to meet in the garage to hand over files.
+            hint: in the garage
+          - zh: 师徒约周日晚视频复盘这一轮稿。
+            answer: Mentor and student arranged to review the draft by video Sunday night.
+            hint: by video
+      - key: arrange-by-other
+        type: pattern_drill
+        title: 说按别的标准排好
+        pattern: arrange [something] by [criterion]
+        patternMeaning: 按……排列
+        direction: zh_to_en
+        items:
+          - zh: 图书馆把新书按作者姓氏上架。
+            answer: The library arranged the new books by author surname on the shelf.
+            hint: author surname
+          - zh: 志愿表填报辅导，按录取概率从高到低列院校。
+            answer: In college counseling, they arranged the schools by admission odds, highest first.
+            hint: admission odds
+          - zh: 彩调色卡按 hue 环形摆在桌上。
+            answer: For color matching, they arranged the swatches by hue in a ring on the desk.
+            hint: by hue
+      - key: arrange-meeting-other
+        type: pattern_drill
+        title: 说为别的事订会
+        pattern: arrange a meeting
+        patternMeaning: 安排会议
+        direction: zh_to_en
+        items:
+          - zh: 罢工第三天，劳资双方要安排调解会。
+            answer: On the third strike day, both sides must arrange a mediation meeting.
+            hint: mediation meeting
+          - zh: 两校合并传闻四起，教育局约家长说明会。
+            answer: With merger rumors, the bureau must arrange a meeting with parents.
+            hint: with parents
+          - zh: 芯片短缺影响交付，客户要求安排紧急对账。
+            answer: With chip shortages hitting delivery, the client asked us to arrange a meeting on backlog numbers.
+            hint: backlog numbers
+      - key: arrange-visit-other
+        type: pattern_drill
+        title: 说安排别的参观或拜访
+        pattern: arrange a visit
+        patternMeaning: 安排参观/拜访
+        direction: zh_to_en
+        items:
+          - zh: 外交团想参观港口，外办下周协调通关。
+            answer: The diplomatic party wanted a port tour—the foreign office will arrange a visit next week.
+            hint: port tour
+          - zh: 患儿欲见宇航员，基金会安排参观训练中心。
+            answer: For the sick child meeting an astronaut, the foundation will arrange a visit to the training center.
+            hint: training center
+          - zh: 投资方淡季来厂，公关安排参观智能化产线。
+            answer: Investors visiting in the slow season—PR will arrange a visit on the smart production line.
+            hint: smart production line
+      - key: arrange-meeting-build
+        type: sentence_decomposition
+        title: 把安排会议说完整
+        sourceKind: chunk
+        sourceText: 'I''ll arrange the meeting'
+        fullSentence: 'The numbers still don''t match, so I''ll arrange the meeting and invite finance before we email the client.'
+        fullSentenceZh: 数字还是对不上，所以我会安排会议，并在给客户发邮件前把财务也叫上。
+        levels:
+          - level: 1
+            label: 核心句
+            en: 'I''ll arrange the meeting.'
+            zh: 我来安排会议。
+            highlight: ''
+            hint: 先说来安排会议
+          - level: 2
+            label: 加原因
+            en: 'The numbers still don''t match, so I''ll arrange the meeting.'
+            zh: 数字还是对不上，所以我会安排会议。
+            highlight: The numbers still don't match
+            hint: 补上数字对不上
+          - level: 3
+            label: 完整句
+            en: 'The numbers still don''t match, so I''ll arrange the meeting and invite finance before we email the client.'
+            zh: 数字还是对不上，所以我会安排会议，并在给客户发邮件前把财务也叫上。
+            highlight: invite finance before we email the client
+            hint: 补上加财务再发邮件
+      - key: arrange-everything-build
+        type: sentence_decomposition
+        title: 把「全我来安排」说完整
+        sourceKind: chunk
+        sourceText: 'I''ll arrange everything'
+        fullSentence: "You focus on the speech—I'll arrange everything else, from seats to the live stream backup."
+        fullSentenceZh: 你专心演讲——座位到直播备用线，其余的我全包。
+        levels:
+          - level: 1
+            label: 核心句
+            en: "I'll arrange everything."
+            zh: 一切我来安排。
+            highlight: ''
+            hint: 先说全我来安排
+          - level: 2
+            label: 加分工
+            en: "You focus on the speech—I'll arrange everything."
+            zh: 你专心演讲，其余的我来安排。
+            highlight: You focus on the speech
+            hint: 补上你专心演讲
+          - level: 3
+            label: 完整句
+            en: "You focus on the speech—I'll arrange everything else, from seats to the live stream backup."
+            zh: 你专心演讲——座位到直播备用线，其余的我全包。
+            highlight: from seats to the live stream backup
+            hint: 补上座位到备用线

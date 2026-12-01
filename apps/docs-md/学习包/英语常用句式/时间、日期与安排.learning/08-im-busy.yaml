@@ -1,0 +1,41 @@
+learning:
+  exercises:
+    pipeline:
+      - key: im-busy
+        type: pattern_drill
+        title: I'm busy：今晚、五点前、他、那个时间
+        pattern: I'm busy [time].
+        patternMeaning: 我……没空。
+        direction: zh_to_en
+        items:
+          - zh: 我今晚有事。
+            answer: I'm busy tonight.
+            hint: busy 是已经有安排
+          - zh: 我五点前都没空。
+            answer: I'm busy until five.
+            hint: until five 是直到五点
+          - zh: 他这个周末有事。
+            answer: He's busy this weekend.
+            hint: 换成 he
+          - zh: 我上午不忙。我下午有事。
+            answer: I'm not busy in the morning. I'm busy in the afternoon.
+            hint: not busy 是不忙
+          - zh: 三点能见面吗？那个时间我有事。
+            answer: 'A: Can you meet at three? B: I''m busy then.'
+            hint: then 指对方刚说的三点
+      - key: im-busy-listen
+        type: pattern_drill
+        title: 听懂 I'm busy
+        pattern: I'm busy [time].
+        patternMeaning: 我……没空。
+        direction: en_to_zh
+        items:
+          - en: I'm busy around noon.
+            answer: 我中午那会儿有事。
+            hint: around noon 是中午前后
+          - en: She's busy until six.
+            answer: 她六点前都有事。
+            hint: until six 是直到六点
+          - en: 'A: Can you meet at three? B: I''m busy then.'
+            answer: A：三点能见面吗？B：那个时间我有事。
+            hint: then 不用重复 three

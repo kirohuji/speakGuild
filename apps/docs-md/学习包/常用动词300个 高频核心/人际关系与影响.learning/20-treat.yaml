@@ -1,0 +1,386 @@
+learning:
+  exercises:
+    pipeline:
+      - key: treated-me-well
+        kind: chunk
+        type: chunk_substitution
+        title: 说他们对我很好
+        chunk: treated me very well
+        chunkMeaning: 待我十分周到
+        direction: zh_to_en
+        items:
+          - zh: 他们对我很好。
+            answer: They treated me very well.
+            hint: They treated me very well
+          - zh: 寄宿家庭暴风雨夜还腾出自建房给我。
+            answer: During the storm, the host family treated me very well.
+            hint: host family
+          - zh: 离职面谈里他先感谢团队态度。
+            answer: In the exit talk, he said they treated me very well.
+            hint: exit talk
+      - key: nobody-treated-badly
+        kind: chunk
+        type: chunk_substitution
+        title: 说没人该被恶劣对待
+        chunk: nobody deserves to be treated badly
+        chunkMeaning: 谁都不该受亏待
+        direction: zh_to_en
+        items:
+          - zh: 没人应该被恶劣对待。
+            answer: Nobody deserves to be treated badly.
+            hint: Nobody deserves to be treated badly
+          - zh: 反霸凌海报教室墙上这句话加粗。
+            answer: The anti-bullying poster says nobody deserves to be treated badly.
+            hint: anti-bullying poster
+          - zh: 劳动仲裁开场，调解员先读原则。
+            answer: The mediator opened by saying nobody deserves to be treated badly.
+            hint: mediator
+      - key: treat-as-child
+        kind: chunk
+        type: chunk_substitution
+        title: 说别把我当小孩
+        chunk: treat me as a child
+        chunkMeaning: 把我当小孩子看
+        direction: zh_to_en
+        items:
+          - zh: 别把我当小孩。
+            answer: Don't treat me as a child.
+            hint: Don't treat me as a child
+          - zh: 成年女儿抱怨父亲仍替她回消息。
+            answer: She told him not to treat her as a child.
+            hint: treat her as a child
+          - zh: 新律师在庭上说当事人有完全行为能力。
+            answer: The lawyer asked the court not to treat the client as a child.
+            hint: the client
+      - key: treat-complaints-serious
+        kind: chunk
+        type: chunk_substitution
+        title: 说认真对待安全投诉
+        chunk: treat all safety complaints as serious
+        chunkMeaning: 把一切安全投诉当大事
+        direction: zh_to_en
+        items:
+          - zh: 我们认真对待所有安全投诉。
+            answer: We treat all safety complaints as serious.
+            hint: We treat all safety complaints as serious
+          - zh: 化工厂新手册首页便是这条承诺。
+            answer: The plant manual says we treat all safety complaints as serious.
+            hint: plant manual
+          - zh: CEO 在事故后再承诺绝不轻视蛛丝马迹。
+            answer: After the incident, the CEO vowed we treat all safety complaints as serious.
+            hint: vowed
+      - key: treated-for-infection
+        kind: chunk
+        type: chunk_substitution
+        title: 说因感染接受治疗
+        chunk: was treated for an infection
+        chunkMeaning: 因感染而就医治疗
+        direction: zh_to_en
+        items:
+          - zh: 他因感染接受了治疗。
+            answer: He was treated for an infection.
+            hint: He was treated for an infection
+          - zh: 露营划伤后，诊所给他清创开药。
+            answer: After the camping cut, he was treated for an infection.
+            hint: camping cut
+          - zh: 病历摘要只写清这两条诊断。
+            answer: The chart summary noted he was treated for an infection.
+            hint: chart summary
+      - key: treated-with-respect
+        kind: chunk
+        type: chunk_substitution
+        title: 说应被尊重对待
+        chunk: everyone should be treated with respect
+        chunkMeaning: 人人都该获得尊重
+        direction: zh_to_en
+        items:
+          - zh: 每个人都应该受到尊重。
+            answer: Everyone should be treated with respect.
+            hint: Everyone should be treated with respect
+          - zh: 入职培训第一天 HR 宣读行为准则。
+            answer: On day one, HR said everyone should be treated with respect.
+            hint: day one
+          - zh: 工会协商条款把这一条写进合同附件。
+            answer: The contract appendix says everyone should be treated with respect.
+            hint: contract appendix
+      - key: treated-equally
+        kind: chunk
+        type: chunk_substitution
+        title: 说申请者应被平等对待
+        chunk: all applicants should be treated equally
+        chunkMeaning: 所有申请者一视同仁
+        direction: zh_to_en
+        items:
+          - zh: 所有申请者都应该被平等对待。
+            answer: All applicants should be treated equally.
+            hint: All applicants should be treated equally
+          - zh: 招生简章用黑体强调不偏袒校友子女。
+            answer: The admissions guide states all applicants should be treated equally.
+            hint: admissions guide
+          - zh: 仲裁员提醒评委勿因学校背景打折扣。
+            answer: The arbitrator reminded panels that all applicants should be treated equally.
+            hint: panels
+      - key: treated-fairly
+        kind: chunk
+        type: chunk_substitution
+        title: 说员工盼公平对待
+        chunk: employees expect to be treated fairly
+        chunkMeaning: 员工期待公正待遇
+        direction: zh_to_en
+        items:
+          - zh: 员工希望受到公平对待。
+            answer: Employees expect to be treated fairly.
+            hint: Employees expect to be treated fairly
+          - zh: 薪酬透明调研里这句话被引用最多。
+            answer: The pay survey quoted how employees expect to be treated fairly.
+            hint: pay survey
+          - zh: 工龄十年的老员工在罢工标语上写诉求。
+            answer: On the picket sign, veterans said employees expect to be treated fairly.
+            hint: picket sign
+      - key: treat-yourself-once
+        kind: chunk
+        type: chunk_substitution
+        title: 说偶尔犒劳自己
+        chunk: should treat yourself once in a while
+        chunkMeaning: 偶尔该好好对自己
+        direction: zh_to_en
+        items:
+          - zh: 你也应该偶尔犒劳一下自己。
+            answer: You should treat yourself once in a while.
+            hint: You should treat yourself once in a while
+          - zh: 高强度冲刺后，伴侣订了温泉提醒他休息。
+            answer: After the crunch, she said you should treat yourself once in a while.
+            hint: crunch
+          - zh: 理财博主在节俭章节末留这句例外。
+            answer: The finance blog ends by saying you should treat yourself once in a while.
+            hint: finance blog
+      - key: treat-you-to-dinner
+        kind: chunk
+        type: chunk_substitution
+        title: 说我请你吃晚饭
+        chunk: let me treat you to dinner
+        chunkMeaning: 晚饭我请客
+        direction: zh_to_en
+        items:
+          - zh: 我请你吃晚饭吧。
+            answer: Let me treat you to dinner.
+            hint: Let me treat you to dinner
+          - zh: 升职当晚他在电话里这样回老友祝贺。
+            answer: When friends congratulated him, he said let me treat you to dinner.
+            hint: congratulated
+          - zh: 留学签证下来，哥哥发来这条微信。
+            answer: After the visa came through, his brother texted let me treat you to dinner.
+            hint: visa came through
+      - key: how-people-treat-you
+        kind: chunk
+        type: chunk_substitution
+        title: 说待人方式比言语更真
+        chunk: how people treat you often tells you more
+        chunkMeaning: 别人怎么待你往往更说明问题
+        direction: zh_to_en
+        items:
+          - zh: 别人怎么待你，往往比他们说得多更能说明问题。
+            answer: How people treat you often tells you more.
+            hint: How people treat you often tells you more
+          - zh: 求职辅导课时，前辈拿这句当开场忠告。
+            answer: In career coaching, mentors cite how people treat you often tells you more.
+            hint: career coaching
+          - zh: 分手一年后，她在博客里重读旧聊天记录外的细节。
+            answer: A year later, she wrote that how people treat you often tells you more than sweet messages.
+            hint: sweet messages
+      - key: treat-listen
+        kind: chunk
+        type: chunk_substitution
+        title: 听懂对方的对待方式
+        chunk: treat
+        chunkMeaning: 对待；治疗
+        direction: en_to_zh
+        items:
+          - en: How people treat you often tells you more than what they say in a meeting.
+            answer: 别人怎么待你，往往比他们在会上说什么更能说明问题。
+            hint: in a meeting
+          - en: You can disagree with someone and still treat them with respect.
+            answer: 你可以不同意某人，但仍能尊重地对待他。
+            hint: disagree
+          - en: I want to be treated as an equal, not as someone who needs permission for every email.
+            answer: 我想被平等对待，而不是每发封邮件都要获批的人。
+            hint: permission
+      - key: treat-state
+        type: vocab_sentence_building
+        title: 说尊重对待、平等对待与犒劳自己
+        vocabWord: treat
+        vocabMeaning: 对待；治疗
+        direction: zh_to_en
+        patterns:
+          - chunk: treat with respect
+            items:
+              - zh: 访客应被尊重对待，无论订单大小。
+                answer: Every visitor should be treated with respect, whatever the order size.
+                hint: order size
+              - zh: 调解室规定：再生气也要尊重对方。
+                answer: Mediation rules say we treat each party with respect.
+                hint: each party
+          - chunk: treat equally
+            items:
+              - zh: 奖学金评审应平等对待城乡考生。
+                answer: Scholarship panels should treat urban and rural applicants equally.
+                hint: urban and rural
+              - zh: 游乐园对残障游客实行同工价待遇。
+                answer: The park treats guests with disabilities equally on pricing.
+                hint: on pricing
+          - chunk: treat yourself
+            items:
+              - zh: 马拉松后犒劳自己一顿大餐无妨。
+                answer: After the marathon, treat yourself to a big meal.
+                hint: big meal
+              - zh: 半年没休假，该给自己买张演唱会票。
+                answer: With no vacation in six months, treat yourself to concert tickets.
+                hint: concert tickets
+      - key: treat-respect-other
+        type: pattern_drill
+        title: 在别的关系里尊重对待
+        pattern: How would you treat [someone] in [situation]?
+        patternMeaning: 在……情境下你怎么对待……？
+        direction: zh_to_en
+        items:
+          - zh: 面试时你会怎么对待紧张的候选人？
+            answer: How would you treat a nervous candidate in an interview?
+            hint: nervous candidate
+          - zh: 高峰期你会怎么对待排队的小孩？
+            answer: How would you treat kids waiting in line during the rush?
+            hint: during the rush
+          - zh: 线上争议中你会怎样对待反对者？
+            answer: How would you treat dissenters in an online debate?
+            hint: dissenters
+      - key: treat-as-other
+        type: pattern_drill
+        title: 把别人当作别的身份
+        pattern: Don't treat [someone] as [something]
+        patternMeaning: 别把……当作……
+        direction: zh_to_en
+        items:
+          - zh: 别把助理当作私人跑腿。
+            answer: Don't treat your assistant as a personal errand runner.
+            hint: errand runner
+          - zh: 别把孩子当情绪垃圾桶。
+            answer: Don't treat your child as an emotional dumping ground.
+            hint: dumping ground
+          - zh: 别把志愿者当作免费劳动力。
+            answer: Don't treat volunteers as free labor.
+            hint: free labor
+      - key: treat-serious-other
+        type: pattern_drill
+        title: 把别的问题当严肃事
+        pattern: treat [something] as serious
+        patternMeaning: 把……当严肃问题
+        direction: zh_to_en
+        items:
+          - zh: 学校把网络骚扰当严肃问题。
+            answer: Schools treat online harassment as serious.
+            hint: online harassment
+          - zh: IT 把每次钓鱼邮件报告当大事。
+            answer: IT treats every phishing report as serious.
+            hint: phishing report
+          - zh: 医院把跌倒风险警示当紧急信号。
+            answer: The ward treats fall-risk alerts as serious.
+            hint: fall-risk alerts
+      - key: treat-fairly-other
+        type: pattern_drill
+        title: 希望别处也公平对待
+        pattern: '[Someone] expects to be treated fairly'
+        patternMeaning: ……期待被公平对待
+        direction: zh_to_en
+        items:
+          - zh: 外包团队也期待公平对待。
+            answer: Contractors expect to be treated fairly.
+            hint: Contractors
+          - zh: 零工劳动者希望平台公正算报酬。
+            answer: Gig workers expect to be treated fairly on payouts.
+            hint: on payouts
+          - zh: 租户希望维修请求被一视同仁。
+            answer: Tenants expect to be treated fairly on repair requests.
+            hint: repair requests
+      - key: treat-yourself-other
+        type: pattern_drill
+        title: 在别处犒劳自己
+        pattern: treat yourself to [something]
+        patternMeaning: 犒劳自己……
+        direction: zh_to_en
+        items:
+          - zh: 答辩通过，犒劳自己一杯精品咖啡。
+            answer: After the defense, treat yourself to a specialty coffee.
+            hint: specialty coffee
+          - zh: 年终奖到手，他打算犒劳自己短途旅行。
+            answer: With the bonus in, he'll treat himself to a weekend trip.
+            hint: weekend trip
+          - zh: 带娃马拉松后，妈妈决定犒劳自己按摩。
+            answer: After the kids' race, Mom will treat herself to a massage.
+            hint: massage
+      - key: treat-dinner-other
+        type: pattern_drill
+        title: 请别人吃别的
+        pattern: let me treat you to [something]
+        patternMeaning: 我请你……
+        direction: zh_to_en
+        items:
+          - zh: 我请你喝下午茶吧。
+            answer: Let me treat you to afternoon tea.
+            hint: afternoon tea
+          - zh: 球赛赢了，我请大家吃烧烤。
+            answer: We won—let me treat you to barbecue.
+            hint: barbecue
+          - zh: 签证批了，我请你吃庆功甜品。
+            answer: Visa approved—let me treat you to celebration dessert.
+            hint: celebration dessert
+      - key: treat-equal-build
+        type: sentence_decomposition
+        title: 把平等对待说完整
+        sourceKind: chunk
+        sourceText: want to be treated as an equal
+        fullSentence: I want to be treated as an equal in this partnership, not as a junior partner who only signs what headquarters sends down.
+        fullSentenceZh: 在这份合作里我想被平等对待，而不是总部往下发什么我就签什么的 junior partner。
+        levels:
+          - level: 1
+            label: 核心句
+            en: I want to be treated as an equal.
+            zh: 我想被平等对待。
+            highlight: ''
+            hint: 先说想当平等一方
+          - level: 2
+            label: 加场景
+            en: In this partnership, I want to be treated as an equal.
+            zh: 在这份合作里，我想被平等对待。
+            highlight: In this partnership
+            hint: 加上在这份合作里
+          - level: 3
+            label: 完整句
+            en: I want to be treated as an equal in this partnership, not as a junior partner who only signs what headquarters sends down.
+            zh: 在这份合作里我想被平等对待，而不是总部往下发什么我就签什么的 junior partner。
+            highlight: junior partner
+            hint: 补上不是 junior partner
+      - key: treat-respect-build
+        type: sentence_decomposition
+        title: 把尊重对待说完整
+        sourceKind: chunk
+        sourceText: treat them with respect
+        fullSentence: You can disagree with someone and still treat them with respect, especially when the disagreement is about timing, not values.
+        fullSentenceZh: 你可以不同意某人，尤其在分歧只是时间表而非价值观时，仍应尊重地对待他。
+        levels:
+          - level: 1
+            label: 核心句
+            en: You can still treat them with respect.
+            zh: 你仍可尊重地对待他们。
+            highlight: ''
+            hint: 先说仍可尊重对待
+          - level: 2
+            label: 加让步
+            en: You can disagree and still treat them with respect.
+            zh: 你可以不同意，但仍能尊重对待。
+            highlight: disagree
+            hint: 加上可以不同意
+          - level: 3
+            label: 完整句
+            en: You can disagree with someone and still treat them with respect, especially when the disagreement is about timing, not values.
+            zh: 你可以不同意某人，尤其在分歧只是时间表而非价值观时，仍应尊重地对待他。
+            highlight: timing, not values
+            hint: 补上时间表而非价值观

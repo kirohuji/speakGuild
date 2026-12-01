@@ -1,0 +1,41 @@
+learning:
+  exercises:
+    pipeline:
+      - key: cant-make-it
+        type: pattern_drill
+        title: I can't make it：今晚、六点、她、七点可以
+        pattern: I can't make it [time].
+        patternMeaning: 我……去不了。
+        direction: zh_to_en
+        items:
+          - zh: 我今晚去不了了。
+            answer: I can't make it tonight.
+            hint: make it 是能到场
+          - zh: 抱歉，我六点赶不过去。
+            answer: Sorry, I can't make it at six.
+            hint: at six 是在六点
+          - zh: 她明天去不了。
+            answer: She can't make it tomorrow.
+            hint: 换成 she
+          - zh: 我七点能到，六点不行。
+            answer: I can make it at seven, but I can't make it at six.
+            hint: can 和 can't 对上两个时间
+          - zh: 你今晚来吃饭吗？抱歉，我今晚去不了了。
+            answer: 'A: Are you coming to dinner? B: Sorry, I can''t make it tonight.'
+            hint: coming to dinner 是来吃饭
+      - key: cant-make-it-listen
+        type: pattern_drill
+        title: 听懂 can't make it
+        pattern: I can't make it [time].
+        patternMeaning: 我……去不了。
+        direction: en_to_zh
+        items:
+          - en: He can't make it on Friday.
+            answer: 他周五去不了。
+            hint: on Friday 是周五
+          - en: I can't make it this weekend.
+            answer: 我这个周末去不了。
+            hint: this weekend 是这个周末
+          - en: 'A: Are you coming to lunch? B: Sorry, I can''t make it.'
+            answer: A：你来吃午饭吗？B：抱歉，我去不了。
+            hint: lunch 是午饭

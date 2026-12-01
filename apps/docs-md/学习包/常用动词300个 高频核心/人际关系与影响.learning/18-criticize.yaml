@@ -1,0 +1,386 @@
+learning:
+  exercises:
+    pipeline:
+      - key: easy-criticize-others
+        kind: chunk
+        type: chunk_substitution
+        title: 说批评别人很容易
+        chunk: it's easy to criticize others
+        chunkMeaning: 挑剔别人谁都会
+        direction: zh_to_en
+        items:
+          - zh: 批评别人很容易。
+            answer: It's easy to criticize others.
+            hint: It's easy to criticize others
+          - zh: 领导反思会上，她先承认旁观者挑剔更省力。
+            answer: At the leadership retro, she said it's easy to criticize others from the sidelines.
+            hint: from the sidelines
+          - zh: 专栏开头就用这句话提醒读者先自查。
+            answer: The column opens by saying it's easy to criticize others.
+            hint: column opens
+      - key: criticized-the-decision
+        kind: chunk
+        type: chunk_substitution
+        title: 说很多人批评决定
+        chunk: many people criticized the decision
+        chunkMeaning: 众多人抨击该决定
+        direction: zh_to_en
+        items:
+          - zh: 很多人批评了这个决定。
+            answer: Many people criticized the decision.
+            hint: Many people criticized the decision
+          - zh: 涨价公告一出，评论区瞬间刷屏。
+            answer: After the price hike, many people criticized the decision online.
+            hint: price hike
+          - zh: 当地报纸社论标题直指市政砍伐古树。
+            answer: The editorial said many people criticized the decision to cut the old trees.
+            hint: cut the old trees
+      - key: criticized-late-arrival
+        kind: chunk
+        type: chunk_substitution
+        title: 说批评他迟到
+        chunk: criticized him for arriving late
+        chunkMeaning: 因迟到而责备他
+        direction: zh_to_en
+        items:
+          - zh: 她批评他迟到了。
+            answer: She criticized him for arriving late.
+            hint: She criticized him for arriving late
+          - zh: 婚礼彩排迟到二十分钟，新娘当场数落伴郎。
+            answer: Twenty minutes late to rehearsal, she criticized him for arriving late.
+            hint: rehearsal
+          - zh: 会议纪要里 HR 点名早会缺席的那位同事。
+            answer: The minutes noted that HR criticized him for arriving late.
+            hint: minutes
+      - key: criticized-for-response
+        kind: chunk
+        type: chunk_substitution
+        title: 说因回应方式遭批评
+        chunk: was criticized for its response
+        chunkMeaning: 回应方式受到抨击
+        direction: zh_to_en
+        items:
+          - zh: 公司因回应方式受到批评。
+            answer: The company was criticized for its response.
+            hint: The company was criticized for its response
+          - zh: 泄露事件 48 小时内没发声明，媒体群起攻之。
+            answer: With no statement in forty-eight hours, the company was criticized for its response.
+            hint: forty-eight hours
+          - zh: 非政府组织在记者会总结公关失分之处。
+            answer: At the briefing, NGOs said the brand was criticized for its response.
+            hint: NGOs
+      - key: openly-criticized-policy
+        kind: chunk
+        type: chunk_substitution
+        title: 说公开批评政策
+        chunk: openly criticized the policy
+        chunkMeaning: 公然质疑该政策
+        direction: zh_to_en
+        items:
+          - zh: 他公开批评了这项政策。
+            answer: He openly criticized the policy.
+            hint: He openly criticized the policy
+          - zh: 议员在质询时引用数据开火。
+            answer: In the hearing, the MP openly criticized the policy.
+            hint: hearing
+          - zh: 工会代表接受采访时毫不遮掩立场。
+            answer: On camera, the union rep openly criticized the policy.
+            hint: union rep
+      - key: publicly-criticized-decision
+        kind: chunk
+        type: chunk_substitution
+        title: 说公开抨击决定
+        chunk: publicly criticized the decision
+        chunkMeaning: 当众反对该决定
+        direction: zh_to_en
+        items:
+          - zh: 她公开批评了这个决定。
+            answer: She publicly criticized the decision.
+            hint: She publicly criticized the decision
+          - zh: 校友聚会上，教授当众质疑校董裁员。
+            answer: At the reunion, the professor publicly criticized the decision to lay off staff.
+            hint: lay off staff
+          - zh: 主治医生在全员邮件里反对削减急诊床位。
+            answer: The chief publicly criticized the decision in a hospital-wide email.
+            hint: hospital-wide email
+      - key: criticized-complaint-handling
+        kind: chunk
+        type: chunk_substitution
+        title: 说批评投诉处理方式
+        chunk: criticized the way the complaint was handled
+        chunkMeaning: 指责投诉怎么被处理
+        direction: zh_to_en
+        items:
+          - zh: 她批评了投诉的处理方式。
+            answer: She criticized the way the complaint was handled.
+            hint: She criticized the way the complaint was handled
+          - zh: 监察员报告中逐条数落客服推诿。
+            answer: The ombuds report criticized the way the complaint was handled.
+            hint: ombuds report
+          - zh: 消费者在直播里回放录音并点名流程漏洞。
+            answer: On the livestream, she criticized the way the complaint was handled.
+            hint: livestream
+      - key: unfairly-criticized
+        kind: chunk
+        type: chunk_substitution
+        title: 说觉得被不公批评
+        chunk: felt he had been unfairly criticized
+        chunkMeaning: 自觉挨了不公平的批
+        direction: zh_to_en
+        items:
+          - zh: 他觉得自己受到不公平批评。
+            answer: He felt he had been unfairly criticized.
+            hint: He felt he had been unfairly criticized
+          - zh: 绩效面谈后，他在日记里写委屈。
+            answer: After the review, he wrote that he felt he had been unfairly criticized.
+            hint: After the review
+          - zh: 同事私下劝他申诉，说指标被误读。
+            answer: Coworkers said he felt he had been unfairly criticized over the metrics.
+            hint: metrics
+      - key: criticize-without-solution
+        kind: chunk
+        type: chunk_substitution
+        title: 说只批评不给办法
+        chunk: it's easy to criticize without offering a solution
+        chunkMeaning: 光挑毛病不给方案太容易
+        direction: zh_to_en
+        items:
+          - zh: 只批评不给解决办法，谁都能做到。
+            answer: It's easy to criticize without offering a solution.
+            hint: It's easy to criticize without offering a solution
+          - zh: 创新工作坊先立规矩：吐槽得配一张草图。
+            answer: The workshop rule cited how it's easy to criticize without offering a solution.
+            hint: workshop rule
+          - zh: 导师回信末尾提醒研究生别当键盘评审。
+            answer: The mentor ended the email saying it's easy to criticize without offering a solution.
+            hint: ended the email
+      - key: criticized-failing-communicate
+        kind: chunk
+        type: chunk_substitution
+        title: 说因沟通不清被批
+        chunk: was criticized for failing to communicate clearly
+        chunkMeaning: 因没把话说清楚挨批
+        direction: zh_to_en
+        items:
+          - zh: 他因沟通不清楚受到批评。
+            answer: He was criticized for failing to communicate clearly.
+            hint: He was criticized for failing to communicate clearly
+          - zh: 变更窗口没通知到位，运维复盘直指他。
+            answer: After the outage window, he was criticized for failing to communicate clearly.
+            hint: outage window
+          - zh: 陪审团质疑证人含糊其辞。
+            answer: Jurors said the witness was criticized for failing to communicate clearly.
+            hint: witness
+      - key: criticize-specific-decision
+        kind: chunk
+        type: chunk_substitution
+        title: 说批评具体决定更有意义
+        chunk: it's more useful to criticize a specific decision
+        chunkMeaning: 批具体决定比攻击人更有用
+        direction: zh_to_en
+        items:
+          - zh: 批评一个具体决定比攻击人更有意义。
+            answer: It's more useful to criticize a specific decision.
+            hint: It's more useful to criticize a specific decision
+          - zh: 复盘会上主持提醒大家对准流程，不对人。
+            answer: At the retro, the host said it's more useful to criticize a specific decision.
+            hint: At the retro
+          - zh: 专栏写给政客粉丝：矛头应对准投票记录。
+            answer: The column argued it's more useful to criticize a specific decision than the person.
+            hint: than the person
+      - key: criticize-listen
+        kind: chunk
+        type: chunk_substitution
+        title: 听懂对方的批评
+        chunk: criticize
+        chunkMeaning: 批评
+        direction: en_to_zh
+        items:
+          - en: It's more useful to criticize a specific decision than to attack the person who made it.
+            answer: 批评具体决定，比攻击作决定的人更有用。
+            hint: specific decision
+          - en: Several readers criticized the book for leaving out important safety steps.
+            answer: 好几位读者批评这本书漏掉了重要的安全步骤。
+            hint: safety steps
+          - en: He publicly criticized the policy, but he also proposed three alternatives.
+            answer: 他公开批评了政策，但也提出了三个替代方案。
+            hint: three alternatives
+      - key: criticize-state
+        type: vocab_sentence_building
+        title: 说严厉批评、公开批评与光批不给招
+        vocabWord: criticize
+        vocabMeaning: 批评
+        direction: zh_to_en
+        patterns:
+          - chunk: harshly criticize
+            items:
+              - zh: 审计报告严厉批评了采购流程。
+                answer: The audit harshly criticized the procurement process.
+                hint: procurement process
+              - zh: 影评人尖锐批评这部电影的节奏。
+                answer: The critic harshly criticized the film's pacing.
+                hint: pacing
+          - chunk: publicly criticize
+            items:
+              - zh: 员工在 town hall 公开批评加班费政策。
+                answer: Staff publicly criticized the overtime policy at the town hall.
+                hint: town hall
+              - zh: 环保组织公开批评石油公司的新钻井计划。
+                answer: Activists publicly criticized the oil firm's new drilling plan.
+                hint: drilling plan
+          - chunk: criticize without offering a solution
+            items:
+              - zh: 别只会批评却不提修复建议。
+                answer: Don't criticize without offering a solution for the bug.
+                hint: for the bug
+              - zh: 评审如果光挑毛病，团队 morale 会掉。
+                answer: Reviews that criticize without offering a solution hurt team morale.
+                hint: team morale
+      - key: criticize-someone-other
+        type: pattern_drill
+        title: 因别的事批评某人
+        pattern: criticize [someone] for [doing]
+        patternMeaning: 因……批评某人
+        direction: zh_to_en
+        items:
+          - zh: 老板批评他开会玩手机。
+            answer: The boss criticized him for checking his phone in the meeting.
+            hint: checking his phone
+          - zh: 邻居批评他们深夜装修。
+            answer: Neighbors criticized them for renovating late at night.
+            hint: renovating late
+          - zh: 编辑批评作者没 cite 数据来源。
+            answer: The editor criticized the author for not citing sources.
+            hint: not citing sources
+      - key: criticize-something-other
+        type: pattern_drill
+        title: 批评别的决定或产品
+        pattern: Many people criticized [something]
+        patternMeaning: 很多人批评……
+        direction: zh_to_en
+        items:
+          - zh: 很多人批评这款应用的隐私条款。
+            answer: Many people criticized the app's privacy terms.
+            hint: privacy terms
+          - zh: 师生批评学校取消美育课。
+            answer: Students and teachers criticized the decision to cut arts classes.
+            hint: cut arts classes
+          - zh: 球迷批评俱乐部卖掉了当家前锋。
+            answer: Fans criticized the sale of the star striker.
+            hint: star striker
+      - key: be-criticized-other
+        type: pattern_drill
+        title: 因别的原因受到批评
+        pattern: be criticized for [doing]
+        patternMeaning: 因……受到批评
+        direction: zh_to_en
+        items:
+          - zh: 品牌因淡化事故被批评。
+            answer: The brand was criticized for downplaying the accident.
+            hint: downplaying the accident
+          - zh: 政治家因回避记者提问遭抨击。
+            answer: The politician was criticized for dodging reporters' questions.
+            hint: dodging reporters
+          - zh: 医院因候诊时间过长受到批评。
+            answer: The hospital was criticized for long wait times.
+            hint: long wait times
+      - key: criticize-way-other
+        type: pattern_drill
+        title: 批评别的处理方式
+        pattern: criticize the way [something] was handled
+        patternMeaning: 批评……的处理方式
+        direction: zh_to_en
+        items:
+          - zh: 居民批评疏散通知发得太晚。
+            answer: Residents criticized the way the evacuation notice was handled.
+            hint: evacuation notice
+          - zh: 员工批评裁员消息怎么被公布的。
+            answer: Staff criticized the way the layoff news was handled.
+            hint: layoff news
+          - zh: 家长批评退款流程对客户不友好。
+            answer: Parents criticized the way the refund was handled.
+            hint: refund
+      - key: unfair-criticize-other
+        type: pattern_drill
+        title: 说在别处被不公批评
+        pattern: feel unfairly criticized for [something]
+        patternMeaning: 觉得因……被不公批评
+        direction: zh_to_en
+        items:
+          - zh: 他觉得自己因口音被不公批评。
+            answer: He felt unfairly criticized for his accent.
+            hint: his accent
+          - zh: 实习生觉得因提问太多挨批不公平。
+            answer: She felt unfairly criticized for asking too many questions.
+            hint: asking questions
+          - zh: 供应商觉得质量问题的锅不该全扣在自己头上。
+            answer: The vendor felt unfairly criticized for the quality issue alone.
+            hint: quality issue
+      - key: criticize-solution-other
+        type: pattern_drill
+        title: 提醒别只批不给方案
+        pattern: don't criticize without offering a solution
+        patternMeaning: 别光批评不给解决办法
+        direction: zh_to_en
+        items:
+          - zh: 代码评审别只喷，要附带修复思路。
+            answer: Don't criticize without offering a solution in code review.
+            hint: code review
+          - zh: 家长会上，校长请家长提建议而非纯抱怨。
+            answer: At the PTA, the principal asked parents not to criticize without offering a solution.
+            hint: PTA
+          - zh: 设计评审要求每条吐槽配 mock。
+            answer: In design critique, don't criticize without offering a solution sketch.
+            hint: solution sketch
+      - key: criticize-decision-build
+        type: sentence_decomposition
+        title: 把批评决定说完整
+        sourceKind: chunk
+        sourceText: many people criticized the decision
+        fullSentence: Many people criticized the decision to close the night clinic, especially parents who relied on late-hour checkups for their kids.
+        fullSentenceZh: 很多人批评关闭夜间门诊的决定，尤其依赖深夜带孩子看病的家长。
+        levels:
+          - level: 1
+            label: 核心句
+            en: Many people criticized the decision.
+            zh: 很多人批评了这个决定。
+            highlight: ''
+            hint: 先说批评决定
+          - level: 2
+            label: 加内容
+            en: Many people criticized the decision to close the night clinic.
+            zh: 很多人批评关闭夜间门诊的决定。
+            highlight: close the night clinic
+            hint: 加上关闭夜间门诊
+          - level: 3
+            label: 完整句
+            en: Many people criticized the decision to close the night clinic, especially parents who relied on late-hour checkups for their kids.
+            zh: 很多人批评关闭夜间门诊的决定，尤其依赖深夜带孩子看病的家长。
+            highlight: late-hour checkups for their kids
+            hint: 补上深夜看病、家长
+      - key: criticize-solution-build
+        type: sentence_decomposition
+        title: 把只批评不说办法说完整
+        sourceKind: chunk
+        sourceText: criticize without offering a solution
+        fullSentence: In the retrofit meeting she reminded us it's easy to criticize without offering a solution, then sketched two wiring options on the whiteboard.
+        fullSentenceZh: 改造会上她提醒光批评不给办法太容易，然后在白板上画了两套布线方案。
+        levels:
+          - level: 1
+            label: 核心句
+            en: It's easy to criticize without offering a solution.
+            zh: 只批评不给办法太容易了。
+            highlight: ''
+            hint: 先说只批评不给办法
+          - level: 2
+            label: 加提醒
+            en: She reminded us it's easy to criticize without offering a solution.
+            zh: 她提醒我们光批评不给办法太容易。
+            highlight: She reminded us
+            hint: 加上她提醒
+          - level: 3
+            label: 完整句
+            en: In the retrofit meeting she reminded us it's easy to criticize without offering a solution, then sketched two wiring options on the whiteboard.
+            zh: 改造会上她提醒光批评不给办法太容易，然后在白板上画了两套布线方案。
+            highlight: two wiring options
+            hint: 补上改造会、两套布线

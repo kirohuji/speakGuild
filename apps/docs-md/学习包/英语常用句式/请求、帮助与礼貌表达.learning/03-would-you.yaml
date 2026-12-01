@@ -1,0 +1,41 @@
+learning:
+  exercises:
+    pipeline:
+      - key: would-you
+        type: pattern_drill
+        title: Would you：关窗、帮一下、在这里等、她
+        pattern: Would you [verb phrase]?
+        patternMeaning: 你愿意……吗？
+        direction: zh_to_en
+        items:
+          - zh: 可以请你把窗户关上吗？
+            answer: Would you close the window?
+            hint: Would you 强调愿不愿意
+          - zh: 你能帮我一下吗？
+            answer: Would you give me a hand?
+            hint: give me a hand 是帮一下
+          - zh: 她可以在这里等一下吗？
+            answer: Would she wait here for a moment?
+            hint: 换成 she
+          - zh: 别自己关。可以请你把窗户关上吗？
+            answer: Don't close it yourself. Would you close the window?
+            hint: 先排除自己做
+          - zh: 可以请你在这里等一下吗？可以。
+            answer: 'A: Would you wait here for a moment? B: Sure.'
+            hint: for a moment 是一会儿
+      - key: would-you-listen
+        type: pattern_drill
+        title: 听懂 Would you
+        pattern: Would you [verb phrase]?
+        patternMeaning: 你愿意……吗？
+        direction: en_to_zh
+        items:
+          - en: Would you close the window?
+            answer: 可以请你把窗户关上吗？
+            hint: close the window 是关窗
+          - en: Would you give me a hand?
+            answer: 你能帮我一下吗？
+            hint: give me a hand 是帮忙
+          - en: 'A: Would you wait here for a moment? B: Sure.'
+            answer: A：可以请你在这里等一下吗？B：可以。
+            hint: Sure 是可以

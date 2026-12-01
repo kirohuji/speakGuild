@@ -1,0 +1,43 @@
+learning:
+  exercises:
+    pipeline:
+      - key: long-time-no-see
+        kind: chunk
+        type: chunk_substitution
+        title: Long time no see：感叹、接近况、别太久没联系
+        chunk: Long time no see.
+        chunkMeaning: 好久不见。
+        direction: zh_to_en
+        items:
+          - zh: 好久不见！
+            answer: Long time no see!
+            hint: 更随意的久别问候
+          - zh: 好久不见！最近怎么样？最近挺好的。
+            answer: 'A: Long time no see! How have you been? B: I''ve been good.'
+            hint: 后面常接 How have you been
+          - zh: 别太久没见。好久不见。
+            answer: Don't stay away so long. Long time no see.
+            hint: stay away 是很久不见
+          - zh: 嘿，Ben！好久不见。很高兴又见到你！
+            answer: Hey, Ben! Long time no see. Good to see you again!
+            hint: 可以加人名，再接 again
+          - zh: 真的好久不见了。
+            answer: Wow, long time no see.
+            hint: Wow 加强语气
+      - key: long-time-no-see-listen
+        kind: chunk
+        type: chunk_substitution
+        title: 听懂好久不见
+        chunk: Long time no see.
+        chunkMeaning: 好久不见。
+        direction: en_to_zh
+        items:
+          - en: Long time no see!
+            answer: 好久不见！
+            hint: 语气很随意
+          - en: Long time no see. How have you been?
+            answer: 好久不见。你最近过得怎么样？
+            hint: 常接问近况
+          - en: 'A: Long time no see! How have you been? B: I''ve been good.'
+            answer: A：好久不见！最近怎么样？B：最近挺好的。
+            hint: I've been good 是最近挺好

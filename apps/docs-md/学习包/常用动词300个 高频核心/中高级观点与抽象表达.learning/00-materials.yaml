@@ -1,0 +1,1611 @@
+learning:
+  vocabulary:
+    - acknowledge
+    - openly acknowledge
+    - widely acknowledged
+    - acknowledge responsibility
+    - acknowledge limitations
+    - acknowledge receipt
+    - challenge
+    - directly challenge
+    - challenge conventional wisdom
+    - challenge authority
+    - challenge yourself
+    - challenge the validity of
+    - justify
+    - fully justify
+    - justify the expense
+    - justify a claim
+    - justify the risk
+    - advocate
+    - advocate change
+    - advocate reform
+    - advocate strongly for
+    - advocate on behalf of
+    - publicly advocate
+    - oppose
+    - actively oppose
+    - publicly oppose
+    - oppose a ban
+    - opposed to change
+    - oppose a merger
+    - defend
+    - strongly defend
+    - defend a claim
+    - defend your rights
+    - vigorously defend
+    - defend yourself against an accusation
+    - promote
+    - actively promote
+    - promote development
+    - promote cooperation
+    - promote a product
+    - promote healthy habits
+    - restrict
+    - severely restrict
+    - restrict freedom
+    - restrict usage
+    - restrict movement
+    - restrict sales to adults
+    - regulate
+    - regulate fares
+    - regulate access
+    - regulate the use of
+    - regulate your breathing
+    - regulate emissions
+    - impose
+    - impose a tax
+    - impose restrictions
+    - impose costs
+    - impose a burden
+    - impose your views on others
+    - preserve
+    - carefully preserve
+    - preserve identity
+    - preserve balance
+    - preserve evidence
+    - preserve food
+    - acquire
+    - gradually acquire
+    - acquire a habit
+    - acquire a taste for
+    - acquire assets
+    - retain
+    - retain information better
+    - retain meaning
+    - retain flexibility
+    - retain staff
+    - retain the right to do
+    - obtain
+    - successfully obtain
+    - obtain evidence
+    - obtain a copy
+    - obtain consent
+    - obtain funding
+    - emerge
+    - gradually emerge
+    - clearly emerge
+    - emerge unscathed
+    - emerge as a leader
+    - new trend emerges
+    - expose
+    - be repeatedly exposed to
+    - expose flaws
+    - publicly expose
+    - expose contact details
+    - perceive
+    - widely perceived as
+    - perceive a difference
+    - perceive risk
+    - perceive a threat
+    - anticipate
+    - correctly anticipate
+    - anticipate problems
+    - anticipate demand
+    - anticipate change
+    - anticipate a delay
+    - derive
+    - largely derive from
+    - derive meaning from
+    - derive value from
+    - derive an estimate from
+    - derive satisfaction from
+    - undergo
+    - undergo significant change
+    - undergo extensive testing
+    - undergo development
+    - undergo surgery
+    - undergo revision
+    - ensure
+    - help ensure
+    - ensure consistency
+    - ensure accuracy
+    - ensure compliance
+    - ensure long-term stability
+    - enhance
+    - significantly enhance
+    - enhance security
+    - enhance effectiveness
+    - enhance learning
+    - enhance visibility
+    - facilitate
+    - greatly facilitate
+    - facilitate cooperation
+    - facilitate understanding
+    - facilitate interaction
+    - facilitate a smooth transition
+    - trigger
+    - automatically trigger
+    - trigger an investigation
+    - trigger concern
+    - trigger a chain reaction
+    - trigger a refund
+    - shape
+    - strongly shape
+    - shape behavior
+    - shape perception
+    - shape development
+  chunks:
+    - acknowledge the problem first
+    - acknowledged that the original plan had failed
+    - acknowledged him with a nod
+    - 'report acknowledges the team''s contribution'
+    - is widely acknowledged as an expert in the field
+    - company openly acknowledged the mistake
+    - problem is widely acknowledged
+    - acknowledged responsibility for the decision
+    - good analysis should acknowledge its limitations
+    - acknowledge receipt of this email
+    - study challenges the traditional view
+    - challenge some of our assumptions
+    - ruling was challenged in court
+    - challenge you to explain it in one sentence
+    - theory has been challenged by new evidence
+    - findings directly challenge the earlier conclusion
+    - book challenges conventional wisdom
+    - was willing to challenge authority
+    - challenge yourself occasionally
+    - reviewers challenged the validity of the results
+    - justify the cost
+    - evidence does not justify changing the entire system
+    - struggled to justify his decision
+    - change is justified by the data
+    - were justified in delaying the release
+    - 'benefits don''t fully justify the cost'
+    - improvement may justify the expense
+    - need evidence to justify the claim
+    - 'potential benefits don''t justify the risk'
+    - safety concerns justified delaying the opening
+    - report advocates a gradual approach
+    - many teachers advocate using real-world materials
+    - advocates for equal access to education
+    - strongly advocate regular review
+    - approach is widely advocated
+    - advocate major changes to the system
+    - group advocates education reform
+    - advocates strongly for user privacy
+    - organization advocates on behalf of people with disabilities
+    - few companies publicly advocated the change at first
+    - many employees opposed the change
+    - opposed reducing the budget
+    - 'I''m opposed to using fear as a teaching method'
+    - proposal was strongly opposed
+    - several members opposed the plan
+    - group actively opposed the policy
+    - publicly opposed the decision
+    - local shop owners opposed the ban on street parking
+    - some people are naturally opposed to change
+    - several shareholders opposed the merger
+    - defended him against the criticism
+    - defend your position with evidence
+    - defended the decision publicly
+    - was only trying to defend himself
+    - system is designed to defend against attacks
+    - strongly defended her approach
+    - defend that claim
+    - workers formed a union to defend their rights
+    - 'vigorously defended the team''s decision'
+    - defend himself against an accusation of cheating
+    - program promotes active learning
+    - company promoted Maya after her first year
+    - campaign promotes awareness of online safety
+    - policy is intended to promote economic growth
+    - was promoted to manager
+    - school actively promotes independent learning
+    - activity promotes language development
+    - system promotes better cooperation between teams
+    - used social media to promote the product
+    - school promotes healthy habits through its lunch program
+    - policy restricts data collection
+    - access is restricted to authorized users
+    - users are restricted to three attempts
+    - rules restrict companies from sharing the data
+    - feature is restricted to paid users
+    - lack of memory severely restricts performance
+    - rule restricts individual freedom
+    - license restricts commercial usage
+    - injury restricted his movement
+    - store restricts sales of these products to adults
+    - government regulates the financial industry
+    - social rules regulate behavior
+    - system automatically regulates temperature
+    - market is regulated by several agencies
+    - activity is strictly regulated
+    - city regulates taxi fares
+    - system regulates access to sensitive data
+    - policy regulates the use of cameras in the building
+    - paused to regulate her breathing
+    - agency regulates emissions from factories
+    - government imposed new restrictions
+    - rule imposes extra costs on small businesses
+    - system imposes a limit on file size
+    - company may impose a penalty
+    - strict controls were imposed on the industry
+    - city imposed a tax on short-term rentals
+    - policy imposed restrictions on access
+    - change imposes additional costs on users
+    - process imposes a heavy burden on staff
+    - shares his views without imposing them on others
+    - goal is to preserve the original meaning
+    - method preserves image quality
+    - format preserves all metadata
+    - community works to preserve local traditions
+    - original structure has been preserved
+    - records were carefully preserved
+    - 'redesign preserved the product''s identity'
+    - preserve a balance between detail and clarity
+    - investigators preserved the evidence
+    - people used salt to preserve fish
+    - students acquire knowledge through experience
+    - takes time to acquire a new skill
+    - children acquire language naturally through exposure
+    - company acquired a smaller competitor
+    - fluency is acquired through repeated use
+    - learners gradually acquire a feel for natural phrasing
+    - acquired the habit of checking my notes before meetings
+    - acquired a taste for black coffee
+    - company acquired several valuable assets
+    - museum acquired the painting from a private collector
+    - 'it''s difficult to retain information you never use'
+    - regular review helps retain knowledge
+    - company retained control of the project
+    - good service helps retain customers
+    - image retains most of its original quality
+    - people retain information better when they use it actively
+    - shorter version retains the original meaning
+    - system retains enough flexibility
+    - flexible hours helped the company retain staff
+    - residents retain the right to appeal the decision
+    - obtained the information from public records
+    - obtain permission first
+    - similar results were obtained in later tests
+    - users must register to obtain access
+    - data was obtained from multiple sources
+    - successfully obtained approval
+    - investigators obtained new evidence
+    - can obtain a copy of the report from
+    - researchers must obtain informed consent
+    - project obtained additional funding
+    - a clear pattern emerged
+    - several problems emerged from the discussion
+    - emerged as the strongest candidate
+    - a different picture began to emerge
+    - new evidence emerged during the investigation
+    - pattern gradually emerged
+    - several themes clearly emerged from the interviews
+    - everyone emerged unscathed from the crash
+    - company emerged as a market leader
+    - a new trend is beginning to emerge
+    - investigation exposed serious problems
+    - exchange program exposes students to different ways of life
+    - children are exposed to language every day
+    - test exposed a weakness in the system
+    - report exposed what had really happened
+    - samples were repeatedly exposed to heat
+    - real use quickly exposes flaws in the design
+    - decision exposed the company to unnecessary risk
+    - investigation publicly exposed the corruption
+    - error exposed customers’ contact details
+    - people perceive risk differently
+    - users perceived the process as too complicated
+    - change was perceived as unfair
+    - perceived that something was wrong
+    - perceived how the mood in the room had changed
+    - system is widely perceived as reliable
+    - most users could perceive the difference
+    - people often overestimate risks they can easily perceive
+    - dog barked when it perceived a threat
+    - two teams perceived the same feedback differently
+    - anticipated several problems
+    - anticipate completing the work next week
+    - anticipate that demand will increase
+    - tried to anticipate how users would respond
+    - system behaved as anticipated
+    - correctly anticipated the increase in demand
+    - good planning helps anticipate problems
+    - company failed to anticipate demand
+    - systems should be designed to anticipate change
+    - anticipated delays during the holiday rush
+    - derive meaning from context
+    - word derives from Latin
+    - data is derived from user activity
+    - learners derive more benefit from active use
+    - cannot derive that conclusion from this evidence alone
+    - problem largely derives from poor design
+    - listeners derive meaning from context as well as words
+    - users derive value from simplicity
+    - derived the estimate from last year’s sales data
+    - derives a lot of satisfaction from teaching
+    - system underwent major changes
+    - product is undergoing testing
+    - underwent treatment for several months
+    - industry has undergone a major transformation
+    - proposal will undergo further review
+    - platform has undergone significant changes
+    - system underwent extensive testing
+    - product underwent years of development
+    - underwent surgery last year
+    - document underwent several revisions
+    - regular checks ensure quality
+    - check both names to ensure
+    - rules are designed to ensure safety
+    - policy ensures equal access to the service
+    - backup system is designed to ensure continuity
+    - testing helps ensure reliability
+    - template helps ensure consistency
+    - all results are checked to ensure accuracy
+    - process ensures compliance with regulations
+    - more testing is needed to ensure long-term stability
+    - update enhances image quality
+    - new architecture enhances performance
+    - examples enhance understanding
+    - change enhances the user experience
+    - learning is enhanced by meaningful practice
+    - feature significantly enhances usability
+    - encryption enhances security
+    - feedback enhances the effectiveness of practice
+    - active recall can enhance learning
+    - reflective strips enhance visibility at night
+    - platform facilitates communication between teams
+    - visual examples can facilitate learning
+    - system facilitates access to information
+    - questions were designed to facilitate discussion
+    - interface is designed to facilitate navigation
+    - automation greatly facilitates data processing
+    - shared tools facilitate cooperation
+    - diagram facilitates understanding
+    - design facilitates user interaction
+    - team prepared a guide to facilitate a smooth transition
+    - announcement triggered a strong reaction
+    - signal triggers an automatic response
+    - event triggered a major change in policy
+    - smell triggered a childhood memory
+    - process is triggered by user input
+    - error automatically triggers an alert
+    - complaint triggered an internal investigation
+    - sudden decline triggered concern
+    - first failure triggered a chain reaction
+    - canceling the order automatically triggers a refund
+    - experience shapes behavior
+    - language shapes the way we describe experience
+    - our habits are shaped by repetition
+    - book shaped my thinking about work
+    - 'today''s decisions shape the future'
+    - early experiences strongly shape expectations
+    - rewards can shape behavior
+    - media can shape public perception
+    - environment shapes development
+    - shaped the dough into small balls
+    - should acknowledge that no single method works equally
+    - acknowledged the problem but disagreed with the proposed solution
+    - being able to acknowledge uncertainty makes an argument
+    - good analysis should challenge assumptions rather than simply
+    - new evidence challenges the idea
+    - learning becomes deeper when you begin to challenge explanations
+    - more complexity is only useful when the benefits
+    - 'evidence doesn''t justify such a strong conclusion'
+    - should be able to justify why one expression
+    - advocate learning grammar through repeated use and comparison
+    - author advocates a more flexible approach to language learning
+    - some researchers advocate reducing unnecessary complexity in the model
+    - support the idea
+    - some people oppose change because they fear losing control
+    - can challenge an argument without necessarily opposing its
+    - if you make a strong claim
+    - defended his position even after several assumptions had
+    - defended her colleague against accusations of bias
+    - design should promote active use rather than passive recognition
+    - clear communication promotes trust within a team
+    - feature was originally created to promote regular review
+    - too many rigid rules can restrict natural language production
+    - current system restricts users to a fixed set
+    - limited vocabulary can restrict how precisely you express
+    - city introduced new rules to regulate short-term rentals
+    - body regulates temperature automatically
+    - external rules can regulate behavior
+    - rigid grammar rules can impose unnecessary limits on expression
+    - deadline imposed additional pressure on the team
+    - should be careful not to impose our own
+    - revision should improve clarity while preserving the original meaning
+    - digital archives help preserve information over long periods
+    - a good summary preserves the central logic even
+    - many grammatical patterns are acquired gradually through repeated exposure
+    - can acquire knowledge quickly
+    - repeated use helps you retain vocabulary far better
+    - revised version retains the core structure of the original
+    - What matters is not only how much you acquire
+    - obtain more reliable data before drawing a conclusion
+    - permission must be obtained before the information can
+    - same result was obtained under different conditions
+    - several unexpected problems emerged during testing
+    - real conversation exposes gaps that passive study can
+    - experiment exposed a problem
+    - learners often perceive long sentences as more difficult
+    - same behavior may be perceived differently in different cultures
+    - How users perceive a product can matter as
+    - good design anticipates how users may misunderstand a feature
+    - 'didn''t anticipate that the change would affect so'
+    - experienced speakers often anticipate what structure they will need
+    - much of our understanding of unfamiliar words is
+    - can derive several useful patterns from these examples
+    - conclusion cannot be derived from a single observation
+    - document has undergone several major revisions
+    - language ability undergoes gradual change through repeated use
+    - system needs to undergo further testing before release
+    - repeated review helps ensure
+    - assigning each issue to a specific person helps
+    - contrastive examples can enhance your understanding of subtle differences
+    - update enhances performance without changing the basic structure
+    - good feedback should enhance learning rather than simply
+    - well-designed prompts can facilitate active language production
+    - table facilitates comparison between similar structures
+    - technology should facilitate learning without making learners dependent
+    - 'question triggered a memory I hadn''t thought about'
+    - opening the emergency door triggers an alarm
+    - repeated language use gradually shapes your intuition about
+    - people around us shape our expectations more than
+    - early design choices can shape the entire direction
+    - openly acknowledge
+    - widely acknowledged
+    - acknowledge responsibility
+    - acknowledge limitations
+    - acknowledge receipt
+    - directly challenge
+    - challenge conventional wisdom
+    - challenge authority
+    - challenge yourself
+    - fully justify
+    - justify the expense
+    - justify a claim
+    - justify the risk
+    - advocate change
+    - advocate reform
+    - publicly advocate
+    - actively oppose
+    - publicly oppose
+    - oppose a ban
+    - opposed to change
+    - oppose a merger
+    - strongly defend
+    - defend a claim
+    - defend your rights
+    - vigorously defend
+    - defend yourself against an accusation
+    - actively promote
+    - promote development
+    - promote cooperation
+    - promote a product
+    - promote healthy habits
+    - severely restrict
+    - restrict freedom
+    - restrict usage
+    - restrict movement
+    - restrict sales to adults
+    - regulate fares
+    - regulate access
+    - regulate your breathing
+    - regulate emissions
+    - impose a tax
+    - impose restrictions
+    - impose costs
+    - impose a burden
+    - impose your views on others
+    - carefully preserve
+    - preserve identity
+    - preserve balance
+    - preserve evidence
+    - preserve food
+    - gradually acquire
+    - acquire a habit
+    - acquire assets
+    - retain information better
+    - retain meaning
+    - retain flexibility
+    - retain staff
+    - retain the right to do
+    - successfully obtain
+    - obtain evidence
+    - obtain a copy
+    - obtain consent
+    - obtain funding
+    - gradually emerge
+    - clearly emerge
+    - emerge unscathed
+    - emerge as a leader
+    - new trend emerges
+    - expose flaws
+    - publicly expose
+    - expose contact details
+    - widely perceived as
+    - perceive a difference
+    - perceive risk
+    - perceive a threat
+    - correctly anticipate
+    - anticipate problems
+    - anticipate demand
+    - anticipate change
+    - anticipate a delay
+    - largely derive from
+    - derive meaning from
+    - derive value from
+    - derive an estimate from
+    - derive satisfaction from
+    - undergo significant change
+    - undergo extensive testing
+    - undergo development
+    - undergo surgery
+    - undergo revision
+    - help ensure
+    - ensure consistency
+    - ensure accuracy
+    - ensure compliance
+    - ensure long-term stability
+    - significantly enhance
+    - enhance security
+    - enhance effectiveness
+    - enhance learning
+    - enhance visibility
+    - greatly facilitate
+    - facilitate cooperation
+    - facilitate understanding
+    - facilitate interaction
+    - facilitate a smooth transition
+    - automatically trigger
+    - trigger an investigation
+    - trigger concern
+    - trigger a chain reaction
+    - trigger a refund
+    - strongly shape
+    - shape behavior
+    - shape perception
+    - shape development
+  patterns:
+    - We need to acknowledge that [clause].
+    - Can you challenge [someone] to [do]?
+    - How can you justify [doing]?
+    - I advocate [doing].
+    - 'I''m opposed to [doing].'
+    - How would you defend [something] against [something]?
+    - Does [something] promote [something]?
+    - '[Something] restricts [someone] from [doing].'
+    - How does [something] regulate [something]?
+    - '[Someone] imposed [something] on [someone].'
+    - We should preserve [something] while [doing].
+    - How did [someone] acquire [something]?
+    - '[Something] helps [someone] retain [something].'
+    - Where can [someone] obtain [something]?
+    - '[Something] emerged from [something].'
+    - '[Something] exposes [someone] to [something].'
+    - '[Someone] perceives [something] as [adjective].'
+    - Did you anticipate [doing]?
+    - We can derive [something] from [something].
+    - '[Someone] underwent [something].'
+    - How can we ensure that [clause]?
+    - '[Something] enhances [something].'
+    - '[Something] facilitates [doing].'
+    - What triggered [something]?
+    - '[Something] shapes how [someone] [does something].'
+  chunk_models:
+    - structure: acknowledge something
+      meaning: 承认某事
+      examples:
+        - acknowledge the problem first
+    - structure: acknowledge that...
+      meaning: 承认……
+      examples:
+        - acknowledged that the original plan had failed
+    - structure: acknowledge someone
+      meaning: 向某人示意，表示注意到了对方
+      examples:
+        - acknowledged him with a nod
+    - structure: acknowledge someone's contribution
+      meaning: 认可某人的贡献
+      examples:
+        - 'report acknowledges the team''s contribution'
+    - structure: be acknowledged as
+      meaning: 被公认为
+      examples:
+        - is widely acknowledged as an expert in the field
+    - structure: openly acknowledge
+      meaning: 公开承认
+      examples:
+        - company openly acknowledged the mistake
+    - structure: widely acknowledged
+      meaning: 广泛认可
+      examples:
+        - problem is widely acknowledged
+    - structure: acknowledge responsibility
+      meaning: 承认责任
+      examples:
+        - acknowledged responsibility for the decision
+    - structure: acknowledge limitations
+      meaning: 承认局限
+      examples:
+        - good analysis should acknowledge its limitations
+    - structure: acknowledge receipt
+      meaning: 确认收到
+      examples:
+        - acknowledge receipt of this email
+    - structure: challenge an idea
+      meaning: 质疑观点
+      examples:
+        - study challenges the traditional view
+    - structure: challenge an assumption
+      meaning: 质疑假设
+      examples:
+        - challenge some of our assumptions
+    - structure: challenge a decision
+      meaning: 对决定提出异议
+      examples:
+        - ruling was challenged in court
+    - structure: challenge someone to do
+      meaning: 向某人提出挑战去做
+      examples:
+        - challenge you to explain it in one sentence
+    - structure: be challenged by
+      meaning: 受到……挑战
+      examples:
+        - theory has been challenged by new evidence
+    - structure: directly challenge
+      meaning: 直接质疑
+      examples:
+        - findings directly challenge the earlier conclusion
+    - structure: challenge conventional wisdom
+      meaning: 挑战传统观念
+      examples:
+        - book challenges conventional wisdom
+    - structure: challenge authority
+      meaning: 挑战权威
+      examples:
+        - was willing to challenge authority
+    - structure: challenge yourself
+      meaning: 挑战自己
+      examples:
+        - challenge yourself occasionally
+    - structure: challenge the validity of
+      meaning: 质疑……的有效性
+      examples:
+        - reviewers challenged the validity of the results
+    - structure: justify something
+      meaning: 证明某事合理
+      examples:
+        - justify the cost
+    - structure: justify doing
+      meaning: 为做某事提供理由
+      examples:
+        - evidence does not justify changing the entire system
+    - structure: justify a decision
+      meaning: 为决定提供依据
+      examples:
+        - struggled to justify his decision
+    - structure: be justified by
+      meaning: 因……而合理
+      examples:
+        - change is justified by the data
+    - structure: be justified in doing
+      meaning: 有充分理由做
+      examples:
+        - were justified in delaying the release
+    - structure: fully justify
+      meaning: 充分证明合理
+      examples:
+        - 'benefits don''t fully justify the cost'
+    - structure: justify the expense
+      meaning: 证明支出合理
+      examples:
+        - improvement may justify the expense
+    - structure: justify a claim
+      meaning: 为主张提供依据
+      examples:
+        - need evidence to justify the claim
+    - structure: justify the risk
+      meaning: 说明为什么值得冒险
+      examples:
+        - 'potential benefits don''t justify the risk'
+    - structure: justify delaying something
+      meaning: 使推迟某事有充分理由
+      examples:
+        - safety concerns justified delaying the opening
+    - structure: advocate something
+      meaning: 主张某事
+      examples:
+        - report advocates a gradual approach
+    - structure: advocate doing
+      meaning: 主张做某事
+      examples:
+        - many teachers advocate using real-world materials
+    - structure: advocate for something
+      meaning: 为某事积极倡导
+      examples:
+        - advocates for equal access to education
+    - structure: strongly advocate
+      meaning: 强烈主张
+      examples:
+        - strongly advocate regular review
+    - structure: be widely advocated
+      meaning: 被广泛提倡
+      examples:
+        - approach is widely advocated
+    - structure: advocate change
+      meaning: 主张改变
+      examples:
+        - advocate major changes to the system
+    - structure: advocate reform
+      meaning: 主张改革
+      examples:
+        - group advocates education reform
+    - structure: advocate strongly for
+      meaning: 强烈支持
+      examples:
+        - advocates strongly for user privacy
+    - structure: advocate on behalf of
+      meaning: 代表……发声
+      examples:
+        - organization advocates on behalf of people with disabilities
+    - structure: publicly advocate
+      meaning: 公开倡导
+      examples:
+        - few companies publicly advocated the change at first
+    - structure: oppose something
+      meaning: 反对某事
+      examples:
+        - many employees opposed the change
+    - structure: oppose doing
+      meaning: 反对做某事
+      examples:
+        - opposed reducing the budget
+    - structure: be opposed to
+      meaning: 反对……
+      examples:
+        - 'I''m opposed to using fear as a teaching method'
+    - structure: strongly oppose
+      meaning: 强烈反对
+      examples:
+        - proposal was strongly opposed
+    - structure: oppose a plan
+      meaning: 反对计划
+      examples:
+        - several members opposed the plan
+    - structure: actively oppose
+      meaning: 积极反对
+      examples:
+        - group actively opposed the policy
+    - structure: publicly oppose
+      meaning: 公开反对
+      examples:
+        - publicly opposed the decision
+    - structure: oppose a ban
+      meaning: 反对禁令
+      examples:
+        - local shop owners opposed the ban on street parking
+    - structure: opposed to change
+      meaning: 反对改变
+      examples:
+        - some people are naturally opposed to change
+    - structure: oppose a merger
+      meaning: 反对合并
+      examples:
+        - several shareholders opposed the merger
+    - structure: defend someone
+      meaning: 保护 / 为某人辩护
+      examples:
+        - defended him against the criticism
+    - structure: defend a position
+      meaning: 为立场辩护
+      examples:
+        - defend your position with evidence
+    - structure: defend a decision
+      meaning: 为决定辩护
+      examples:
+        - defended the decision publicly
+    - structure: defend yourself
+      meaning: 为自己辩护 / 保护自己
+      examples:
+        - was only trying to defend himself
+    - structure: defend against
+      meaning: 防御……
+      examples:
+        - system is designed to defend against attacks
+    - structure: strongly defend
+      meaning: 坚决捍卫
+      examples:
+        - strongly defended her approach
+    - structure: defend a claim
+      meaning: 为主张辩护
+      examples:
+        - defend that claim
+    - structure: defend your rights
+      meaning: 维护自己的权利
+      examples:
+        - workers formed a union to defend their rights
+    - structure: vigorously defend
+      meaning: 坚决维护或辩护
+      examples:
+        - 'vigorously defended the team''s decision'
+    - structure: defend yourself against an accusation
+      meaning: 为自己辩护以回应指控
+      examples:
+        - defend himself against an accusation of cheating
+    - structure: promote something
+      meaning: 推动、推广某事
+      examples:
+        - program promotes active learning
+    - structure: promote someone
+      meaning: 提拔某人
+      examples:
+        - company promoted Maya after her first year
+    - structure: promote awareness
+      meaning: 提高意识
+      examples:
+        - campaign promotes awareness of online safety
+    - structure: promote growth
+      meaning: 促进增长
+      examples:
+        - policy is intended to promote economic growth
+    - structure: be promoted to
+      meaning: 被晋升到
+      examples:
+        - was promoted to manager
+    - structure: actively promote
+      meaning: 积极推动
+      examples:
+        - school actively promotes independent learning
+    - structure: promote development
+      meaning: 促进发展
+      examples:
+        - activity promotes language development
+    - structure: promote cooperation
+      meaning: 促进合作
+      examples:
+        - system promotes better cooperation between teams
+    - structure: promote a product
+      meaning: 推广产品
+      examples:
+        - used social media to promote the product
+    - structure: promote healthy habits
+      meaning: 倡导健康习惯
+      examples:
+        - school promotes healthy habits through its lunch program
+    - structure: restrict something
+      meaning: 限制某物
+      examples:
+        - policy restricts data collection
+    - structure: restrict access
+      meaning: 限制访问
+      examples:
+        - access is restricted to authorized users
+    - structure: restrict someone to
+      meaning: 把某人限制在……范围
+      examples:
+        - users are restricted to three attempts
+    - structure: restrict someone from doing
+      meaning: 限制某人做
+      examples:
+        - rules restrict companies from sharing the data
+    - structure: be restricted to
+      meaning: 仅限于
+      examples:
+        - feature is restricted to paid users
+    - structure: severely restrict
+      meaning: 严重限制
+      examples:
+        - lack of memory severely restricts performance
+    - structure: restrict freedom
+      meaning: 限制自由
+      examples:
+        - rule restricts individual freedom
+    - structure: restrict usage
+      meaning: 限制使用
+      examples:
+        - license restricts commercial usage
+    - structure: restrict movement
+      meaning: 限制移动
+      examples:
+        - injury restricted his movement
+    - structure: restrict sales to adults
+      meaning: 仅限向成年人销售
+      examples:
+        - store restricts sales of these products to adults
+    - structure: regulate an industry
+      meaning: 监管行业
+      examples:
+        - government regulates the financial industry
+    - structure: regulate behavior
+      meaning: 规范行为
+      examples:
+        - social rules regulate behavior
+    - structure: regulate temperature
+      meaning: 调节温度
+      examples:
+        - system automatically regulates temperature
+    - structure: be regulated by
+      meaning: 受……监管 / 控制
+      examples:
+        - market is regulated by several agencies
+    - structure: strictly regulate
+      meaning: 严格监管
+      examples:
+        - activity is strictly regulated
+    - structure: regulate fares
+      meaning: 管制收费
+      examples:
+        - city regulates taxi fares
+    - structure: regulate access
+      meaning: 规范访问
+      examples:
+        - system regulates access to sensitive data
+    - structure: regulate the use of
+      meaning: 规范……的使用
+      examples:
+        - policy regulates the use of cameras in the building
+    - structure: regulate your breathing
+      meaning: 调节呼吸
+      examples:
+        - paused to regulate her breathing
+    - structure: regulate emissions
+      meaning: 管控排放
+      examples:
+        - agency regulates emissions from factories
+    - structure: impose something
+      meaning: 强加某事
+      examples:
+        - government imposed new restrictions
+    - structure: impose something on someone
+      meaning: 把某事强加给某人
+      examples:
+        - rule imposes extra costs on small businesses
+    - structure: impose a limit
+      meaning: 设置限制
+      examples:
+        - system imposes a limit on file size
+    - structure: impose a penalty
+      meaning: 施加处罚
+      examples:
+        - company may impose a penalty
+    - structure: be imposed on
+      meaning: 被强加于
+      examples:
+        - strict controls were imposed on the industry
+    - structure: impose a tax
+      meaning: 征税
+      examples:
+        - city imposed a tax on short-term rentals
+    - structure: impose restrictions
+      meaning: 实施限制
+      examples:
+        - policy imposed restrictions on access
+    - structure: impose costs
+      meaning: 增加成本
+      examples:
+        - change imposes additional costs on users
+    - structure: impose a burden
+      meaning: 增加负担
+      examples:
+        - process imposes a heavy burden on staff
+    - structure: impose your views on others
+      meaning: 把自己的观点强加给别人
+      examples:
+        - shares his views without imposing them on others
+    - structure: preserve something
+      meaning: 保存某物
+      examples:
+        - goal is to preserve the original meaning
+    - structure: preserve quality
+      meaning: 保持质量
+      examples:
+        - method preserves image quality
+    - structure: preserve information
+      meaning: 保存信息
+      examples:
+        - format preserves all metadata
+    - structure: preserve tradition
+      meaning: 保存传统
+      examples:
+        - community works to preserve local traditions
+    - structure: be preserved
+      meaning: 被保存下来
+      examples:
+        - original structure has been preserved
+    - structure: carefully preserve
+      meaning: 仔细保存
+      examples:
+        - records were carefully preserved
+    - structure: preserve identity
+      meaning: 保留特色 / 身份
+      examples:
+        - 'redesign preserved the product''s identity'
+    - structure: preserve balance
+      meaning: 保持平衡
+      examples:
+        - preserve a balance between detail and clarity
+    - structure: preserve evidence
+      meaning: 保存证据
+      examples:
+        - investigators preserved the evidence
+    - structure: preserve food
+      meaning: 保存食物
+      examples:
+        - people used salt to preserve fish
+    - structure: acquire knowledge
+      meaning: 获得知识
+      examples:
+        - students acquire knowledge through experience
+    - structure: acquire a skill
+      meaning: 掌握技能
+      examples:
+        - takes time to acquire a new skill
+    - structure: acquire a language
+      meaning: 习得语言
+      examples:
+        - children acquire language naturally through exposure
+    - structure: acquire a company
+      meaning: 收购公司
+      examples:
+        - company acquired a smaller competitor
+    - structure: be acquired through
+      meaning: 通过……获得
+      examples:
+        - fluency is acquired through repeated use
+    - structure: gradually acquire
+      meaning: 逐渐获得
+      examples:
+        - learners gradually acquire a feel for natural phrasing
+    - structure: acquire a habit
+      meaning: 养成习惯
+      examples:
+        - acquired the habit of checking my notes before meetings
+    - structure: acquire a taste for
+      meaning: 逐渐喜欢上
+      examples:
+        - acquired a taste for black coffee
+    - structure: acquire assets
+      meaning: 获得资产
+      examples:
+        - company acquired several valuable assets
+    - structure: acquire something from someone
+      meaning: 从某人那里取得某物
+      examples:
+        - museum acquired the painting from a private collector
+    - structure: retain information
+      meaning: 保留信息
+      examples:
+        - 'it''s difficult to retain information you never use'
+    - structure: retain knowledge
+      meaning: 保持知识
+      examples:
+        - regular review helps retain knowledge
+    - structure: retain control
+      meaning: 保持控制
+      examples:
+        - company retained control of the project
+    - structure: retain customers
+      meaning: 留住客户
+      examples:
+        - good service helps retain customers
+    - structure: retain quality
+      meaning: 保持质量
+      examples:
+        - image retains most of its original quality
+    - structure: retain information better
+      meaning: 把信息记得更牢
+      examples:
+        - people retain information better when they use it actively
+    - structure: retain meaning
+      meaning: 保留意义
+      examples:
+        - shorter version retains the original meaning
+    - structure: retain flexibility
+      meaning: 保持灵活性
+      examples:
+        - system retains enough flexibility
+    - structure: retain staff
+      meaning: 留住员工
+      examples:
+        - flexible hours helped the company retain staff
+    - structure: retain the right to do
+      meaning: 保留做某事的权利
+      examples:
+        - residents retain the right to appeal the decision
+    - structure: obtain information
+      meaning: 获得信息
+      examples:
+        - obtained the information from public records
+    - structure: obtain permission
+      meaning: 获得许可
+      examples:
+        - obtain permission first
+    - structure: obtain results
+      meaning: 获得结果
+      examples:
+        - similar results were obtained in later tests
+    - structure: obtain access
+      meaning: 获得访问权限
+      examples:
+        - users must register to obtain access
+    - structure: be obtained from
+      meaning: 从……获得
+      examples:
+        - data was obtained from multiple sources
+    - structure: successfully obtain
+      meaning: 成功获得
+      examples:
+        - successfully obtained approval
+    - structure: obtain evidence
+      meaning: 获取证据
+      examples:
+        - investigators obtained new evidence
+    - structure: obtain a copy
+      meaning: 获得一份副本
+      examples:
+        - can obtain a copy of the report
+    - structure: obtain consent
+      meaning: 获得同意
+      examples:
+        - researchers must obtain informed consent
+    - structure: obtain funding
+      meaning: 获得资金
+      examples:
+        - project obtained additional funding
+    - structure: something emerges
+      meaning: 某事物出现
+      examples:
+        - a clear pattern emerged
+    - structure: emerge from
+      meaning: 从……中出现
+      examples:
+        - several problems emerged from the discussion
+    - structure: emerge as
+      meaning: 逐渐成为
+      examples:
+        - emerged as the strongest candidate
+    - structure: begin to emerge
+      meaning: 开始显现
+      examples:
+        - a different picture began to emerge
+    - structure: new evidence emerges
+      meaning: 新证据出现
+      examples:
+        - new evidence emerged during the investigation
+    - structure: gradually emerge
+      meaning: 逐渐出现
+      examples:
+        - pattern gradually emerged
+    - structure: clearly emerge
+      meaning: 清晰显现
+      examples:
+        - several themes clearly emerged from the interviews
+    - structure: emerge unscathed
+      meaning: 安然脱身
+      examples:
+        - everyone emerged unscathed from the crash
+    - structure: emerge as a leader
+      meaning: 崭露头角成为领导者
+      examples:
+        - company emerged as a market leader
+    - structure: new trend emerges
+      meaning: 新趋势出现
+      examples:
+        - a new trend is beginning to emerge
+    - structure: expose something
+      meaning: 暴露某物
+      examples:
+        - investigation exposed serious problems
+    - structure: expose someone to something
+      meaning: 让某人接触某事物
+      examples:
+        - exchange program exposes students to different ways of life
+    - structure: be exposed to
+      meaning: 接触到；暴露于
+      examples:
+        - children are exposed to language every day
+    - structure: expose a weakness
+      meaning: 暴露弱点
+      examples:
+        - test exposed a weakness in the system
+    - structure: expose the truth
+      meaning: 揭露真相
+      examples:
+        - report exposed what had really happened
+    - structure: be repeatedly exposed to
+      meaning: 反复接触到
+      examples:
+        - samples were repeatedly exposed to heat
+    - structure: expose flaws
+      meaning: 暴露缺陷
+      examples:
+        - real use quickly exposes flaws in the design
+    - structure: expose something to risk
+      meaning: 使某事物面临风险
+      examples:
+        - decision exposed the company to unnecessary risk
+    - structure: publicly expose
+      meaning: 公开揭露
+      examples:
+        - investigation publicly exposed the corruption
+    - structure: expose contact details
+      meaning: 泄露联系方式
+      examples:
+        - error exposed customers’ contact details
+    - structure: perceive something
+      meaning: 感知到某事
+      examples:
+        - people perceive risk differently
+    - structure: perceive A as B
+      meaning: 把A看作B
+      examples:
+        - users perceived the process as too complicated
+    - structure: be perceived as
+      meaning: 被认为是
+      examples:
+        - change was perceived as unfair
+    - structure: perceive that...
+      meaning: 意识到……
+      examples:
+        - perceived that something was wrong
+    - structure: perceive how + clause
+      meaning: 察觉……如何变化或发生
+      examples:
+        - perceived how the mood in the room had changed
+    - structure: widely perceived as
+      meaning: 被广泛认为
+      examples:
+        - system is widely perceived as reliable
+    - structure: perceive a difference
+      meaning: 感知到差异
+      examples:
+        - most users could perceive the difference
+    - structure: perceive risk
+      meaning: 感知风险
+      examples:
+        - people often overestimate risks they can easily perceive
+    - structure: perceive a threat
+      meaning: 察觉到威胁
+      examples:
+        - dog barked when it perceived a threat
+    - structure: perceive something differently
+      meaning: 对同一事物有不同看法
+      examples:
+        - two teams perceived the same feedback differently
+    - structure: anticipate something
+      meaning: 预料某事
+      examples:
+        - anticipated several problems
+    - structure: anticipate doing
+      meaning: 预计会做
+      examples:
+        - anticipate completing the work next week
+    - structure: anticipate that...
+      meaning: 预计……
+      examples:
+        - anticipate that demand will increase
+    - structure: anticipate how...
+      meaning: 预判将如何……
+      examples:
+        - tried to anticipate how users would respond
+    - structure: as anticipated
+      meaning: 正如预期
+      examples:
+        - system behaved as anticipated
+    - structure: correctly anticipate
+      meaning: 正确预料
+      examples:
+        - correctly anticipated the increase in demand
+    - structure: anticipate problems
+      meaning: 预见问题
+      examples:
+        - good planning helps anticipate problems
+    - structure: anticipate demand
+      meaning: 预测需求
+      examples:
+        - company failed to anticipate demand
+    - structure: anticipate change
+      meaning: 预见变化
+      examples:
+        - systems should be designed to anticipate change
+    - structure: anticipate a delay
+      meaning: 预料到会延误
+      examples:
+        - anticipated delays during the holiday rush
+    - structure: derive A from B
+      meaning: 从B得到A
+      examples:
+        - derive meaning from context
+    - structure: A derives from B
+      meaning: A源自B
+      examples:
+        - word derives from Latin
+    - structure: be derived from
+      meaning: 源自……
+      examples:
+        - data is derived from user activity
+    - structure: derive benefit from
+      meaning: 从……获得益处
+      examples:
+        - learners derive more benefit from active use
+    - structure: derive a conclusion from
+      meaning: 从……推导结论
+      examples:
+        - cannot derive that conclusion from this evidence alone
+    - structure: largely derive from
+      meaning: 很大程度源自
+      examples:
+        - problem largely derives from poor design
+    - structure: derive meaning from
+      meaning: 从……获得意义
+      examples:
+        - listeners derive meaning from context as well as words
+    - structure: derive value from
+      meaning: 从……获得价值
+      examples:
+        - users derive value from simplicity
+    - structure: derive an estimate from
+      meaning: 根据……推算估值
+      examples:
+        - derived the estimate from last year’s sales data
+    - structure: derive satisfaction from
+      meaning: 从……中获得满足感
+      examples:
+        - derives a lot of satisfaction from teaching
+    - structure: undergo a change
+      meaning: 经历变化
+      examples:
+        - system underwent major changes
+    - structure: undergo testing
+      meaning: 接受测试
+      examples:
+        - product is undergoing testing
+    - structure: undergo treatment
+      meaning: 接受治疗
+      examples:
+        - underwent treatment for several months
+    - structure: undergo a transformation
+      meaning: 经历转变
+      examples:
+        - industry has undergone a major transformation
+    - structure: undergo review
+      meaning: 接受审核
+      examples:
+        - proposal will undergo further review
+    - structure: undergo significant change
+      meaning: 经历重大变化
+      examples:
+        - platform has undergone significant changes
+    - structure: undergo extensive testing
+      meaning: 接受大量测试
+      examples:
+        - system underwent extensive testing
+    - structure: undergo development
+      meaning: 经历开发
+      examples:
+        - product underwent years of development
+    - structure: undergo surgery
+      meaning: 接受手术
+      examples:
+        - underwent surgery last year
+    - structure: undergo revision
+      meaning: 经历修订
+      examples:
+        - document underwent several revisions
+    - structure: ensure something
+      meaning: 确保某事
+      examples:
+        - regular checks ensure quality
+    - structure: ensure that...
+      meaning: 确保……
+      examples:
+        - check both names to ensure
+    - structure: ensure safety
+      meaning: 确保安全
+      examples:
+        - rules are designed to ensure safety
+    - structure: ensure access
+      meaning: 确保能够访问
+      examples:
+        - policy ensures equal access to the service
+    - structure: be designed to ensure
+      meaning: 被设计用于确保
+      examples:
+        - backup system is designed to ensure continuity
+    - structure: help ensure
+      meaning: 有助于确保
+      examples:
+        - testing helps ensure reliability
+    - structure: ensure consistency
+      meaning: 确保一致性
+      examples:
+        - template helps ensure consistency
+    - structure: ensure accuracy
+      meaning: 确保准确性
+      examples:
+        - all results are checked to ensure accuracy
+    - structure: ensure compliance
+      meaning: 确保合规
+      examples:
+        - process ensures compliance with regulations
+    - structure: ensure long-term stability
+      meaning: 确保长期稳定
+      examples:
+        - more testing is needed to ensure long-term stability
+    - structure: enhance quality
+      meaning: 提升质量
+      examples:
+        - update enhances image quality
+    - structure: enhance performance
+      meaning: 提升性能
+      examples:
+        - new architecture enhances performance
+    - structure: enhance understanding
+      meaning: 加深理解
+      examples:
+        - examples enhance understanding
+    - structure: enhance user experience
+      meaning: 提升用户体验
+      examples:
+        - change enhances the user experience
+    - structure: be enhanced by
+      meaning: 因……而增强
+      examples:
+        - learning is enhanced by meaningful practice
+    - structure: significantly enhance
+      meaning: 显著增强
+      examples:
+        - feature significantly enhances usability
+    - structure: enhance security
+      meaning: 加强安全性
+      examples:
+        - encryption enhances security
+    - structure: enhance effectiveness
+      meaning: 提升效果
+      examples:
+        - feedback enhances the effectiveness of practice
+    - structure: enhance learning
+      meaning: 增强学习效果
+      examples:
+        - active recall can enhance learning
+    - structure: enhance visibility
+      meaning: 提高可见度
+      examples:
+        - reflective strips enhance visibility at night
+    - structure: facilitate communication
+      meaning: 促进沟通
+      examples:
+        - platform facilitates communication between teams
+    - structure: facilitate learning
+      meaning: 促进学习
+      examples:
+        - visual examples can facilitate learning
+    - structure: facilitate access
+      meaning: 方便获取
+      examples:
+        - system facilitates access to information
+    - structure: facilitate discussion
+      meaning: 促进讨论
+      examples:
+        - questions were designed to facilitate discussion
+    - structure: be designed to facilitate
+      meaning: 被设计用于促进
+      examples:
+        - interface is designed to facilitate navigation
+    - structure: greatly facilitate
+      meaning: 大大促进
+      examples:
+        - automation greatly facilitates data processing
+    - structure: facilitate cooperation
+      meaning: 促进合作
+      examples:
+        - shared tools facilitate cooperation
+    - structure: facilitate understanding
+      meaning: 帮助理解
+      examples:
+        - diagram facilitates understanding
+    - structure: facilitate interaction
+      meaning: 促进互动
+      examples:
+        - design facilitates user interaction
+    - structure: facilitate a smooth transition
+      meaning: 帮助顺利过渡
+      examples:
+        - team prepared a guide to facilitate a smooth transition
+    - structure: trigger a reaction
+      meaning: 引发反应
+      examples:
+        - announcement triggered a strong reaction
+    - structure: trigger a response
+      meaning: 引起响应
+      examples:
+        - signal triggers an automatic response
+    - structure: trigger a change
+      meaning: 引发变化
+      examples:
+        - event triggered a major change in policy
+    - structure: trigger a memory
+      meaning: 勾起记忆
+      examples:
+        - smell triggered a childhood memory
+    - structure: be triggered by
+      meaning: 由……触发
+      examples:
+        - process is triggered by user input
+    - structure: automatically trigger
+      meaning: 自动触发
+      examples:
+        - error automatically triggers an alert
+    - structure: trigger an investigation
+      meaning: 引发调查
+      examples:
+        - complaint triggered an internal investigation
+    - structure: trigger concern
+      meaning: 引起担忧
+      examples:
+        - sudden decline triggered concern
+    - structure: trigger a chain reaction
+      meaning: 引发连锁反应
+      examples:
+        - first failure triggered a chain reaction
+    - structure: trigger a refund
+      meaning: 触发退款
+      examples:
+        - canceling the order automatically triggers a refund
+    - structure: shape something
+      meaning: 塑造某物
+      examples:
+        - experience shapes behavior
+    - structure: shape the way...
+      meaning: 塑造……方式
+      examples:
+        - language shapes the way we describe experience
+    - structure: be shaped by
+      meaning: 受到……塑造
+      examples:
+        - our habits are shaped by repetition
+    - structure: shape someone's thinking
+      meaning: 塑造某人的思考方式
+      examples:
+        - book shaped my thinking about work
+    - structure: shape the future
+      meaning: 塑造未来
+      examples:
+        - 'today''s decisions shape the future'
+    - structure: strongly shape
+      meaning: 强烈影响并塑造
+      examples:
+        - early experiences strongly shape expectations
+    - structure: shape behavior
+      meaning: 塑造行为
+      examples:
+        - rewards can shape behavior
+    - structure: shape perception
+      meaning: 塑造认知
+      examples:
+        - media can shape public perception
+    - structure: shape development
+      meaning: 塑造发展
+      examples:
+        - environment shapes development
+    - structure: shape something into something
+      meaning: 把某物塑造成某种形状
+      examples:
+        - shaped the dough into small balls
+  exercises:
+    enabled: true
+    pipeline: []

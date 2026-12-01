@@ -1,0 +1,41 @@
+learning:
+  exercises:
+    pipeline:
+      - key: work-in
+        type: pattern_drill
+        title: I work in：换行业、否定、用来回答职业
+        pattern: I work in [noun].
+        patternMeaning: 我在……领域工作。
+        direction: zh_to_en
+        items:
+          - zh: 我在科技行业工作。
+            answer: I work in tech.
+            hint: in 后面是行业，不加 a
+          - zh: 她从事金融行业。
+            answer: She works in finance.
+            hint: 换成她，finance 前不用 a
+          - zh: 我不在教育行业，我在音乐行业。
+            answer: I don't work in education. I work in music.
+            hint: 否定用 don't work in
+          - zh: 你是做什么工作的？我从事教育行业。
+            answer: What do you do? I work in education.
+            hint: 用行业回答 What do you do
+          - zh: 他们在电影行业工作，不是金融。
+            answer: They work in movies, not finance.
+            hint: movies 是行业，not 后面直接接另一个行业
+      - key: work-in-listen
+        type: pattern_drill
+        title: 听懂 work in
+        pattern: I work in [noun].
+        patternMeaning: 我在……领域工作。
+        direction: en_to_zh
+        items:
+          - en: I work in education.
+            answer: 我从事教育行业。
+            hint: education 是领域
+          - en: He works in education, not finance.
+            answer: 他从事教育，不是金融。
+            hint: not 对比两个行业
+          - en: We both work in movies.
+            answer: 我们都在电影行业工作。
+            hint: both 表示两个人同一行业

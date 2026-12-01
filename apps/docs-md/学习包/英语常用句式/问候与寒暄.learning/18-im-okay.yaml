@@ -1,0 +1,43 @@
+learning:
+  exercises:
+    pipeline:
+      - key: im-okay
+        kind: chunk
+        type: chunk_substitution
+        title: I'm okay：有点累、不太好、她还行
+        chunk: I'm okay.
+        chunkMeaning: 我还行。
+        direction: zh_to_en
+        items:
+          - zh: 我还行。
+            answer: I'm okay.
+            hint: 有时暗示没有特别好
+          - zh: 我还行，就是有点累。
+            answer: I'm okay. Just a little tired.
+            hint: Just a little tired 常一起出现
+          - zh: 她还行。
+            answer: She's okay.
+            hint: 换成 she
+          - zh: 我不太好，但还行。
+            answer: I'm not great, but I'm okay.
+            hint: not great 先压一下
+          - zh: 最近怎么样？还行，就是有点累。
+            answer: 'A: How''s it going? B: I''m okay. Just a little tired.'
+            hint: Just a little 是有点
+      - key: im-okay-listen
+        kind: chunk
+        type: chunk_substitution
+        title: 听懂 I'm okay
+        chunk: I'm okay.
+        chunkMeaning: 我还行。
+        direction: en_to_zh
+        items:
+          - en: I'm okay, thanks.
+            answer: 我还行，谢谢。
+            hint: thanks 是谢谢
+          - en: I'm okay. Just a little tired.
+            answer: 我还行，就是有点累。
+            hint: a little tired 是有点累
+          - en: 'A: How are you? B: I''m okay. How about you?'
+            answer: A：你怎么样？B：还行。你呢？
+            hint: How about you 问回去

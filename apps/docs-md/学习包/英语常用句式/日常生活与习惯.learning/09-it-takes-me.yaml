@@ -1,0 +1,41 @@
+learning:
+  exercises:
+    pipeline:
+      - key: it-takes-me
+        type: pattern_drill
+        title: It takes me：入睡、穿衣服、吃早餐
+        pattern: It takes me [duration] to [verb phrase].
+        patternMeaning: 我花……时间做……。
+        direction: zh_to_en
+        items:
+          - zh: 我通常花十分钟入睡。
+            answer: It usually takes me ten minutes to fall asleep.
+            hint: fall asleep 是入睡
+          - zh: 我通常花十分钟穿衣服。
+            answer: It usually takes me ten minutes to get dressed.
+            hint: get dressed 是穿衣服
+          - zh: 她早上花二十分钟吃早餐。
+            answer: It takes her twenty minutes to have breakfast in the morning.
+            hint: 换成 her
+          - zh: 入睡用不了很久。我通常花十分钟。
+            answer: It doesn't take me long to fall asleep. It usually takes me ten minutes.
+            hint: doesn't take me long 是用不了很久
+          - zh: 你吃早餐要多久？大概二十分钟。
+            answer: 'A: How long does it take you to have breakfast? B: It takes me twenty minutes.'
+            hint: How long does it take you 是问要多久
+      - key: it-takes-me-listen
+        type: pattern_drill
+        title: 听懂要花多久
+        pattern: It takes me [duration] to [verb phrase].
+        patternMeaning: 我花……时间做……。
+        direction: en_to_zh
+        items:
+          - en: It usually takes me ten minutes to fall asleep.
+            answer: 我通常花十分钟入睡。
+            hint: ten minutes 是十分钟
+          - en: It takes me half an hour to read every day.
+            answer: 我每天花半小时读书。
+            hint: half an hour 是半小时
+          - en: 'A: How long does it take you to get dressed? B: About ten minutes.'
+            answer: A：你穿衣服要多久？B：大概十分钟。
+            hint: About ten minutes 是大概十分钟

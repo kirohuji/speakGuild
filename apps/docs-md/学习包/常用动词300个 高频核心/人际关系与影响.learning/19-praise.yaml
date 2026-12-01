@@ -1,0 +1,386 @@
+learning:
+  exercises:
+    pipeline:
+      - key: praised-for-honesty
+        kind: chunk
+        type: chunk_substitution
+        title: 说表扬她的坦诚
+        chunk: praised her for her honesty
+        chunkMeaning: 因诚实而称赞她
+        direction: zh_to_en
+        items:
+          - zh: 他表扬了她的坦诚。
+            answer: He praised her for her honesty.
+            hint: He praised her for her honesty
+          - zh: 听证会上，委员当着媒体称赞举报人。
+            answer: At the hearing, he praised her for her honesty on the record.
+            hint: on the record
+          - zh: 复盘邮件里经理写她主动承认估算有误。
+            answer: In the retro email, he praised her for her honesty about the bad estimate.
+            hint: bad estimate
+      - key: praised-handling-well
+        kind: chunk
+        type: chunk_substitution
+        title: 说因处理得当受表扬
+        chunk: was praised for handling the situation well
+        chunkMeaning: 因把局面处理得好而获赞
+        direction: zh_to_en
+        items:
+          - zh: 她因处理局面得当受到表扬。
+            answer: She was praised for handling the situation well.
+            hint: She was praised for handling the situation well
+          - zh: 停电危机中，值班护士冷静疏散病患。
+            answer: During the blackout, she was praised for handling the situation well.
+            hint: blackout
+          - zh: 社媒危机后，公关总监在全员会公开表扬她。
+            answer: After the social storm, the comms lead said she was praised for handling the situation well.
+            hint: comms lead
+      - key: manager-praised-highly
+        kind: chunk
+        type: chunk_substitution
+        title: 说经理高度赞扬工作
+        chunk: her manager praised her highly for her work
+        chunkMeaning: 上司高度肯定她的工作
+        direction: zh_to_en
+        items:
+          - zh: 她的经理高度赞扬了她的工作。
+            answer: Her manager praised her highly for her work.
+            hint: Her manager praised her highly for her work
+          - zh: 年终评估 PDF 首页便是这句评语。
+            answer: Page one of the review said her manager praised her highly for her work.
+            hint: review
+          - zh: 颁奖礼上主持人朗读了来自直线领导的信。
+            answer: On stage, they read that her manager praised her highly for her work.
+            hint: On stage
+      - key: praise-effort-not-talent
+        kind: chunk
+        type: chunk_substitution
+        title: 说表扬努力比天赋更好
+        chunk: it's often better to praise effort than talent alone
+        chunkMeaning: 肯定努力往往比只夸天赋更有意义
+        direction: zh_to_en
+        items:
+          - zh: 很多时候，表扬努力比只表扬天赋更好。
+            answer: It's often better to praise effort than talent alone.
+            hint: It's often better to praise effort than talent alone
+          - zh: 家校讲座引用成长型思维研究。
+            answer: The parenting talk cited how it's often better to praise effort than talent alone.
+            hint: parenting talk
+          - zh: 教练在白板上写下这句话当赛季口号。
+            answer: The coach wrote that it's often better to praise effort than talent alone.
+            hint: season motto
+      - key: quick-to-praise-initiative
+        kind: chunk
+        type: chunk_substitution
+        title: 说乐于表扬主动的人
+        chunk: she's quick to praise people who take the initiative
+        chunkMeaning: 她爱及时肯定主动出击的人
+        direction: zh_to_en
+        items:
+          - zh: 她乐于表扬主动做事的人。
+            answer: She's quick to praise people who take the initiative.
+            hint: She's quick to praise people who take the initiative
+          - zh: 部门周报里她总点名自发修文档的同事。
+            answer: In weekly notes, she's quick to praise people who take the initiative on docs.
+            hint: on docs
+          - zh: 新员工说老板娘看见有人补货就会当场夸。
+            answer: New hires say she's quick to praise people who take the initiative on restocking.
+            hint: restocking
+      - key: widely-praised
+        kind: chunk
+        type: chunk_substitution
+        title: 说广受好评
+        chunk: the film was widely praised
+        chunkMeaning: 影片赢得广泛赞誉
+        direction: zh_to_en
+        items:
+          - zh: 这部电影广受好评。
+            answer: The film was widely praised.
+            hint: The film was widely praised
+          - zh: 电影节闭幕当日，影评聚合分一路走高。
+            answer: After the festival, the film was widely praised.
+            hint: festival
+          - zh: 播客回顾十佳独立片时反复提起它。
+            answer: On the podcast rundown, they noted the film was widely praised.
+            hint: podcast rundown
+      - key: praise-the-result
+        kind: chunk
+        type: chunk_substitution
+        title: 说肯定成果
+        chunk: the client praised the result
+        chunkMeaning: 客户认可交付成果
+        direction: zh_to_en
+        items:
+          - zh: 客户肯定了成果。
+            answer: The client praised the result.
+            hint: The client praised the result
+          - zh: 演示结束后甲方当场鼓掌并续约。
+            answer: After the demo, the client praised the result and signed again.
+            hint: signed again
+          - zh: 结案邮件只有简短一句满意反馈。
+            answer: The closing email said the client praised the result.
+            hint: closing email
+      - key: praised-calm-pressure
+        kind: chunk
+        type: chunk_substitution
+        title: 说表扬他压力下冷静
+        chunk: praised him for staying calm under pressure
+        chunkMeaning: 赞扬他在高压下沉着
+        direction: zh_to_en
+        items:
+          - zh: 她表扬了他在压力下保持冷静。
+            answer: She praised him for staying calm under pressure.
+            hint: She praised him for staying calm under pressure
+          - zh: 手术室临时变故后，主任在晨会公开致谢。
+            answer: After the OR surprise, the chief praised him for staying calm under pressure.
+            hint: OR surprise
+          - zh: 直播翻车时导播事后发私信感谢。
+            answer: After the live glitch, the director praised him for staying calm under pressure.
+            hint: live glitch
+      - key: praised-class-new-student
+        kind: chunk
+        type: chunk_substitution
+        title: 说表扬全班帮新生适应
+        chunk: the teacher praised the class for helping the new student settle in
+        chunkMeaning: 老师称赞全班帮转学生融入
+        direction: zh_to_en
+        items:
+          - zh: 老师表扬全班帮助新同学适应环境。
+            answer: The teacher praised the class for helping the new student settle in.
+            hint: The teacher praised the class for helping the new student settle in
+          - zh: 家长会幻灯片里展示互助座位表。
+            answer: At parents' night, slides showed how the teacher praised the class for helping the new student settle in.
+            hint: parents' night
+          - zh: 校长来访时班主任复述这周暖心一幕。
+            answer: When the principal visited, the homeroom teacher said she praised the class for helping the new student settle in.
+            hint: homeroom teacher
+      - key: praised-quiet-ending
+        kind: chunk
+        type: chunk_substitution
+        title: 说影片结尾受好评
+        chunk: the film was praised for its quiet, understated ending
+        chunkMeaning: 电影低调收尾获赞
+        direction: zh_to_en
+        items:
+          - zh: 这部电影低调克制的结尾受到好评。
+            answer: The film was praised for its quiet, understated ending.
+            hint: The film was praised for its quiet, understated ending
+          - zh: 影评专栏专门分析最后五分钟的留白。
+            answer: The review column noted the film was praised for its quiet, understated ending.
+            hint: review column
+          - zh: 学院放映后 Q&A 里导演读出观众留言。
+            answer: After the campus screening, the director said the film was praised for its quiet, understated ending.
+            hint: campus screening
+      - key: product-praised-simplicity
+        kind: chunk
+        type: chunk_substitution
+        title: 说产品因简洁获赞
+        chunk: the product was praised for its simplicity
+        chunkMeaning: 产品因简洁好学而受表扬
+        direction: zh_to_en
+        items:
+          - zh: 这款产品因简洁受到好评。
+            answer: The product was praised for its simplicity.
+            hint: The product was praised for its simplicity
+          - zh: 评测视频三条都在夸上手门槛极低。
+            answer: In three reviews, the product was praised for its simplicity.
+            hint: three reviews
+          - zh: 获奖感言里设计主管引用媒体原话。
+            answer: In the award speech, design cited how the product was praised for its simplicity.
+            hint: award speech
+      - key: praise-listen
+        kind: chunk
+        type: chunk_substitution
+        title: 听懂对方的赞扬
+        chunk: praise
+        chunkMeaning: 表扬；赞扬
+        direction: en_to_zh
+        items:
+          - en: She's quick to praise people who take the initiative, not just those who hit numeric targets.
+            answer: 她乐于表扬主动做事的人，而不只是完成数字指标的人。
+            hint: numeric targets
+          - en: The client praised the result and asked us to pitch a follow-up project next quarter.
+            answer: 客户肯定了成果，并请我们下季度再提一个后续项目。
+            hint: follow-up project
+          - en: It's often better to praise effort than talent alone, especially with kids learning a new skill.
+            answer: 尤其是孩子学新技能时，表扬努力往往比只夸天赋更好。
+            hint: new skill
+      - key: praise-state
+        type: vocab_sentence_building
+        title: 说广受好评、肯定成果与及时表扬
+        vocabWord: praise
+        vocabMeaning: 表扬；赞扬
+        direction: zh_to_en
+        patterns:
+          - chunk: widely praised
+            items:
+              - zh: 这本回忆录上市后广受好评。
+                answer: The memoir was widely praised after release.
+                hint: after release
+              - zh: 这款开源工具因文档清晰而获誉。
+                answer: The open-source tool was widely praised for clear docs.
+                hint: clear docs
+          - chunk: praise the result
+            items:
+              - zh: 评审会后，主席公开肯定实验数据。
+                answer: After the panel, the chair praised the result of the trial data.
+                hint: trial data
+              - zh: 甲方在结算单旁手写了满意两字。
+                answer: The client praised the result on the invoice margin.
+                hint: invoice margin
+          - chunk: be quick to praise
+            items:
+              - zh: 她看到实习生主动答疑就会当场夸。
+                answer: She's quick to praise interns who jump in on Q&A.
+                hint: jump in on Q&A
+              - zh: 队长乐于及时表扬防守球员铲球。
+                answer: The captain is quick to praise defenders for clean tackles.
+                hint: clean tackles
+      - key: praise-for-other
+        type: pattern_drill
+        title: 因别的事表扬某人
+        pattern: praise [someone] for [doing]
+        patternMeaning: 因……表扬某人
+        direction: zh_to_en
+        items:
+          - zh: 校长表扬她组织义卖筹款。
+            answer: The principal praised her for organizing the charity sale.
+            hint: charity sale
+          - zh: 客户表扬销售迅速回复疑问。
+            answer: The client praised the rep for replying quickly to questions.
+            hint: replying quickly
+          - zh: 导演表扬演员一条过最难场次。
+            answer: The director praised the actor for nailing the hardest scene in one take.
+            hint: one take
+      - key: praise-for-something-other
+        type: pattern_drill
+        title: 因别的品质表扬
+        pattern: praise [someone] for [something]
+        patternMeaning: 因……赞扬某人
+        direction: zh_to_en
+        items:
+          - zh: 同事表扬他的耐心讲解。
+            answer: Coworkers praised him for his patience in explaining.
+            hint: patience
+          - zh: 评委表扬作品的节俭美学。
+            answer: Judges praised the piece for its minimalist aesthetic.
+            hint: minimalist aesthetic
+          - zh: 邻居表扬她花园四季有花。
+            answer: Neighbors praised her for the garden's year-round color.
+            hint: year-round color
+      - key: be-praised-other
+        type: pattern_drill
+        title: 因别的原因获赞
+        pattern: be praised for [doing]
+        patternMeaning: 因……受到赞扬
+        direction: zh_to_en
+        items:
+          - zh: 志愿者因彻夜值守获社区表扬。
+            answer: Volunteers were praised for staying on duty all night.
+            hint: all night
+          - zh: 期刊因开放数据政策受到学界称赞。
+            answer: The journal was praised for its open-data policy.
+            hint: open-data policy
+          - zh: 小镇因灾后互助被媒体报道褒奖。
+            answer: The town was praised for helping each other after the flood.
+            hint: after the flood
+      - key: praise-highly-other
+        type: pattern_drill
+        title: 高度赞扬别的贡献
+        pattern: praise [someone] highly for [something]
+        patternMeaning: 高度赞扬……
+        direction: zh_to_en
+        items:
+          - zh: 董事会高度赞扬 CTO 的云迁移成绩。
+            answer: The board praised the CTO highly for the cloud migration.
+            hint: cloud migration
+          - zh: 师门高度肯定她的田野调查。
+            answer: The department praised her highly for the field research.
+            hint: field research
+          - zh: 市长高度表扬医护的抗疫表现。
+            answer: The mayor praised nurses highly for their pandemic response.
+            hint: pandemic response
+      - key: widely-praised-other
+        type: pattern_drill
+        title: 别的作品广受好评
+        pattern: '[Something] was widely praised'
+        patternMeaning: ……广受好评
+        direction: zh_to_en
+        items:
+          - zh: 这款耳机因舒适度广受好评。
+            answer: The headphones were widely praised for comfort.
+            hint: for comfort
+          - zh: 新法案的国际版本赢得赞誉。
+            answer: The international draft was widely praised.
+            hint: international draft
+          - zh: 舞台剧全国巡演口碑爆棚。
+            answer: The stage show was widely praised on tour.
+            hint: on tour
+      - key: praise-effort-other
+        type: pattern_drill
+        title: 在别处强调表扬努力
+        pattern: it's better to praise effort than [something]
+        patternMeaning: 表扬……不如表扬努力
+        direction: zh_to_en
+        items:
+          - zh: 教孩子游泳时，夸坚持比夸天赋有用。
+            answer: When coaching swim class, it's better to praise effort than natural talent.
+            hint: natural talent
+          - zh: 绩效面谈里，肯定过程比只盯 KPI 更重要。
+            answer: In reviews, it's better to praise effort than raw KPI numbers.
+            hint: KPI numbers
+          - zh: 排练厅里，导演提醒别只夸颜值。
+            answer: In rehearsal, it's better to praise effort than looks alone.
+            hint: looks alone
+      - key: praise-honesty-build
+        type: sentence_decomposition
+        title: 把表扬坦诚说完整
+        sourceKind: chunk
+        sourceText: praised her for her honesty
+        fullSentence: During the audit debrief he praised her for her honesty about the missing receipts, and the room stopped looking for someone to fire.
+        fullSentenceZh: 审计复盘时，他表扬她坦诚说明收据缺失，会议室里也没人再想找替罪羊。
+        levels:
+          - level: 1
+            label: 核心句
+            en: He praised her for her honesty.
+            zh: 他表扬了她的坦诚。
+            highlight: ''
+            hint: 先说表扬坦诚
+          - level: 2
+            label: 加场合
+            en: During the audit, he praised her for her honesty.
+            zh: 审计过程中，他表扬了她的坦诚。
+            highlight: During the audit
+            hint: 加上审计过程中
+          - level: 3
+            label: 完整句
+            en: During the audit debrief he praised her for her honesty about the missing receipts, and the room stopped looking for someone to fire.
+            zh: 审计复盘时，他表扬她坦诚说明收据缺失，会议室里也没人再想找替罪羊。
+            highlight: missing receipts
+            hint: 补上收据缺失、不再找替罪羊
+      - key: praise-calm-build
+        type: sentence_decomposition
+        title: 把表扬沉着说完整
+        sourceKind: chunk
+        sourceText: praised him for staying calm under pressure
+        fullSentence: After the hackers hit the site, the VP praised him for staying calm under pressure while the team rerouted traffic and called customers.
+        fullSentenceZh: 网站遭攻击后，副总裁表扬他在团队改道流量并通知客户时仍保持冷静。
+        levels:
+          - level: 1
+            label: 核心句
+            en: She praised him for staying calm under pressure.
+            zh: 她表扬了他在压力下保持冷静。
+            highlight: ''
+            hint: 先说表扬冷静
+          - level: 2
+            label: 加事件
+            en: After the hackers hit the site, she praised him for staying calm under pressure.
+            zh: 网站被黑后，她表扬了他沉着应对。
+            highlight: hackers hit the site
+            hint: 加上网站被黑
+          - level: 3
+            label: 完整句
+            en: After the hackers hit the site, the VP praised him for staying calm under pressure while the team rerouted traffic and called customers.
+            zh: 网站遭攻击后，副总裁表扬他在团队改道流量并通知客户时仍保持冷静。
+            highlight: rerouted traffic
+            hint: 补上副总裁、改道流量

@@ -1,0 +1,41 @@
+learning:
+  exercises:
+    pipeline:
+      - key: im-from
+        type: pattern_drill
+        title: I'm from：换地方、疑问、否定和对比
+        pattern: I'm from [place].
+        patternMeaning: 我来自……
+        direction: zh_to_en
+        items:
+          - zh: 我来自新加坡。
+            answer: I'm from Singapore.
+            hint: 国家或城市都可以接在 from 后面
+          - zh: 她来自上海。
+            answer: She's from Shanghai.
+            hint: 换成她，用 She's from
+          - zh: 你来自日本吗？
+            answer: Are you from Japan?
+            hint: 改成疑问句，Are you from
+          - zh: 我不是本地人，我来自加拿大。
+            answer: I'm not from here. I'm from Canada.
+            hint: 本地用 not from here，再说 I'm from
+          - zh: 他们来自首尔，我来自釜山。
+            answer: They're from Seoul, and I'm from Busan.
+            hint: 两个人用 and 连成一句
+      - key: im-from-listen
+        type: pattern_drill
+        title: 听懂 I'm from
+        pattern: I'm from [place].
+        patternMeaning: 我来自……
+        direction: en_to_zh
+        items:
+          - en: I'm from Australia.
+            answer: 我来自澳大利亚。
+            hint: from 后面是国家
+          - en: He's from Seoul, not Busan.
+            answer: 他来自首尔，不是釜山。
+            hint: not 否定后面那个地方
+          - en: Are they from Beijing?
+            answer: 他们来自北京吗？
+            hint: they 用 Are

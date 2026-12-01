@@ -1,0 +1,67 @@
+learning:
+  exercises:
+    pipeline:
+      - key: missed-transport
+        type: pattern_drill
+        title: I missed：公交、末班、飞机和她
+        pattern: I missed [transport].
+        patternMeaning: 我没赶上……
+        direction: zh_to_en
+        items:
+          - zh: 我没赶上公交。
+            answer: I missed the bus.
+            hint: miss the bus 是没赶上公交
+          - zh: 我没赶上末班火车。
+            answer: I missed the last train.
+            hint: last 是末班
+          - zh: 她没赶上地铁。
+            answer: She missed the subway.
+            hint: 换成 she，missed 不变
+          - zh: 我没误机，我误了火车。
+            answer: I didn't miss my flight. I missed my train.
+            hint: flight 是航班
+          - zh: 你怎么迟到了？我没赶上火车。
+            answer: Why are you late? I missed my train.
+            hint: 用原因回答迟到
+      - key: missed-transport-listen
+        type: pattern_drill
+        title: 听懂没赶上车
+        pattern: I missed [transport].
+        patternMeaning: 我没赶上……
+        direction: en_to_zh
+        items:
+          - en: I missed my flight.
+            answer: 我没赶上飞机。
+            hint: flight 不是火车
+          - en: She missed the bus, not the train.
+            answer: 她没赶上的是公交，不是火车。
+            hint: not the train 排除火车
+          - en: 'A: Why are you late? B: I missed my train.'
+            answer: A：你怎么迟到了？B：我没赶上火车。
+            hint: missed my train 是原因
+      - key: missed-transport-expand
+        type: sentence_decomposition
+        title: 没赶上以后问下一班
+        sourceKind: pattern
+        sourceText: I missed [transport].
+        fullSentence: I missed the last train to London. When's the next one?
+        fullSentenceZh: 我没赶上去伦敦的末班火车。下一班什么时候？
+        levels:
+          - level: 1
+            label: 先说没赶上
+            en: I missed the train.
+            zh: 我没赶上火车。
+            hint: 用 I missed the train
+            highlight: ''
+          - level: 2
+            label: 问下一班
+            en: I missed the train. When's the next one?
+            zh: 我没赶上火车。下一班什么时候？
+            hint: When's the next one 问下一班
+            highlight: When's the next one?
+          - level: 3
+            label: 说清是去伦敦的末班
+            en: I missed the last train to London. When's the next one?
+            zh: 我没赶上去伦敦的末班火车。下一班什么时候？
+            hint: last 和 to London 说明错过的是哪班
+            highlight: the last train to London

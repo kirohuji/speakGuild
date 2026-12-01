@@ -1,0 +1,386 @@
+learning:
+  exercises:
+    pipeline:
+      - key: anticipated-several-problems
+        kind: chunk
+        type: chunk_substitution
+        title: 说预料到若干问题
+        chunk: anticipated several problems
+        chunkMeaning: 预见到几个问题
+        direction: zh_to_en
+        items:
+          - zh: 我们预料到了几个问题。
+            answer: We anticipated several problems.
+            hint: anticipated several problems
+          - zh: 上线前清单勾了十项，其中七项果然出现。
+            answer: Before launch we anticipated several problems, and seven showed up.
+            hint: Before launch we anticipated
+          - zh: 项目经理事前就点名了合规隐患。
+            answer: The PM anticipated several problems early on.
+            hint: anticipated several problems early on
+      - key: anticipate-completing-next-week
+        kind: chunk
+        type: chunk_substitution
+        title: 说预计下周能完成
+        chunk: anticipate completing the work next week
+        chunkMeaning: 预计下周完工
+        direction: zh_to_en
+        items:
+          - zh: 我们预计下周能完成这项工作。
+            answer: We anticipate completing the work next week.
+            hint: anticipate completing the work next week
+          - zh: 数据清洗收尾后，排期表指向下周五。
+            answer: After data cleaning wraps, we anticipate completing the work next week.
+            hint: After data cleaning wraps
+          - zh: 外包团队回信说，除非再改范围，否则下周交付。
+            answer: Unless the scope shifts again, we anticipate completing the work next week.
+            hint: Unless the scope shifts again
+      - key: anticipate-demand-increase
+        kind: chunk
+        type: chunk_substitution
+        title: 说预计需求会增加
+        chunk: anticipate that demand will increase
+        chunkMeaning: 预料需求会上升
+        direction: zh_to_en
+        items:
+          - zh: 我们预料需求会增加。
+            answer: We anticipate that demand will increase.
+            hint: anticipate that demand will increase
+          - zh: 促销季前，库存团队已按放量备货。
+            answer: Before the promo season, we anticipate that demand will increase.
+            hint: Before the promo season
+          - zh: 新线路开通，客运处上调班次预案。
+            answer: With the new route open, we anticipate that demand will increase.
+            hint: With the new route open
+      - key: anticipate-how-users-respond
+        kind: chunk
+        type: chunk_substitution
+        title: 说预判用户会如何反应
+        chunk: tried to anticipate how users would respond
+        chunkMeaning: 试图预判用户反应
+        direction: zh_to_en
+        items:
+          - zh: 我们试图预判用户会如何反应。
+            answer: We tried to anticipate how users would respond.
+            hint: anticipate how users would respond
+          - zh: 改版前做了可用性测试，就是为了猜反馈方向。
+            answer: Before the redesign, we tried to anticipate how users would respond.
+            hint: Before the redesign
+          - zh: 产品经理解读舆情，想提前准备客服话术。
+            answer: The PM tried to anticipate how users would respond to the price hike.
+            hint: to the price hike
+      - key: behaved-as-anticipated
+        kind: chunk
+        type: chunk_substitution
+        title: 说表现符合预期
+        chunk: system behaved as anticipated
+        chunkMeaning: 系统表现如预料
+        direction: zh_to_en
+        items:
+          - zh: 系统表现符合预期。
+            answer: The system behaved as anticipated.
+            hint: behaved as anticipated
+          - zh: 压测峰值下，延迟曲线与模型吻合。
+            answer: Under peak load, the system behaved as anticipated.
+            hint: Under peak load
+          - zh: 新药一期耐受性与临床前预测一致。
+            answer: In phase one, the drug behaved as anticipated.
+            hint: In phase one
+      - key: correctly-anticipated-demand
+        kind: chunk
+        type: chunk_substitution
+        title: 说正确预料到需求上升
+        chunk: correctly anticipated the increase in demand
+        chunkMeaning: 准确预见需求增长
+        direction: zh_to_en
+        items:
+          - zh: 我们正确预料到了需求的增加。
+            answer: We correctly anticipated the increase in demand.
+            hint: correctly anticipated the increase in demand
+          - zh: 黑五前扩招客服，事后证明决策正确。
+            answer: Hiring extra agents before Black Friday, we correctly anticipated the increase in demand.
+            hint: Hiring extra agents before Black Friday
+          - zh: 供应链按预测扩产，避免了断货。
+            answer: Supply chain scaling correctly anticipated the increase in demand.
+            hint: Supply chain scaling correctly anticipated
+      - key: anticipate-problems-planning
+        kind: chunk
+        type: chunk_substitution
+        title: 说规划有助于预见问题
+        chunk: good planning helps anticipate problems
+        chunkMeaning: 良好规划有助于预见问题
+        direction: zh_to_en
+        items:
+          - zh: 良好的规划有助于预见问题。
+            answer: Good planning helps anticipate problems.
+            hint: helps anticipate problems
+          - zh: 灾难演练清单越细，突发状况越少失手。
+            answer: Detailed drill checklists help anticipate problems.
+            hint: Detailed drill checklists help
+          - zh: 跨部门预沟通能降低集成风险。
+            answer: Cross-team rehearsals help anticipate problems before go-live.
+            hint: before go-live
+      - key: failed-anticipate-demand
+        kind: chunk
+        type: chunk_substitution
+        title: 说未能预料需求
+        chunk: company failed to anticipate demand
+        chunkMeaning: 公司未能预见需求
+        direction: zh_to_en
+        items:
+          - zh: 公司没能预料到需求。
+            answer: The company failed to anticipate demand.
+            hint: failed to anticipate demand
+          - zh: 爆款耳机断货三周，售后电话被打爆。
+            answer: After the earphones sold out for three weeks, the company failed to anticipate demand.
+            hint: sold out for three weeks
+          - zh: 低估开学季需求，教材库存见底。
+            answer: The publisher failed to anticipate demand at back-to-school season.
+            hint: at back-to-school season
+      - key: designed-anticipate-change
+        kind: chunk
+        type: chunk_substitution
+        title: 说系统应能预见变化
+        chunk: systems should be designed to anticipate change
+        chunkMeaning: 系统应被设计以应对变化
+        direction: zh_to_en
+        items:
+          - zh: 系统应当被设计成能预见变化。
+            answer: Systems should be designed to anticipate change.
+            hint: designed to anticipate change
+          - zh: 模块化架构就是为需求转向预留空间。
+            answer: Modular architecture should be designed to anticipate change.
+            hint: Modular architecture should be designed
+          - zh: 合规引擎需跟上法规迭代。
+            answer: Compliance engines should be designed to anticipate change in regulations.
+            hint: change in regulations
+      - key: anticipated-holiday-delays
+        kind: chunk
+        type: chunk_substitution
+        title: 说预料假期拥堵延误
+        chunk: anticipated delays during the holiday rush
+        chunkMeaning: 预料假期高峰会延误
+        direction: zh_to_en
+        items:
+          - zh: 我们预料假期高峰会出现延误。
+            answer: We anticipated delays during the holiday rush.
+            hint: anticipated delays during the holiday rush
+          - zh: 快递网点提前加人，仍挡不住爆仓。
+            answer: Even with extra staff, we anticipated delays during the holiday rush.
+            hint: Even with extra staff
+          - zh: 机场通告提醒旅客留出缓冲时间。
+            answer: Airport notices said they anticipated delays during the holiday rush.
+            hint: Airport notices said they anticipated
+      - key: good-design-anticipates-misunderstand
+        kind: chunk
+        type: chunk_substitution
+        title: 说好设计能预见误解
+        chunk: good design anticipates how users may misunderstand a feature
+        chunkMeaning: 好设计能预见用户如何误解功能
+        direction: zh_to_en
+        items:
+          - zh: 好的设计能预见用户可能如何误解某个功能。
+            answer: Good design anticipates how users may misunderstand a feature.
+            hint: anticipates how users may misunderstand a feature
+          - zh: 保存按钮旁加“自动同步云端”就是为误点离线保存。
+            answer: Good design anticipates how users may misunderstand a feature like offline save.
+            hint: like offline save
+          - zh: 新手引导刻意演示取消订阅，免得用户以为不能退。
+            answer: Onboarding anticipates how users may misunderstand a feature.
+            hint: Onboarding anticipates
+      - key: anticipate-listen
+        kind: chunk
+        type: chunk_substitution
+        title: 听懂对方说预料、预计
+        chunk: anticipate
+        chunkMeaning: 预料；预见
+        direction: en_to_zh
+        items:
+          - en: We anticipated several problems, so we built extra safeguards.
+            answer: 我们预料到了几个问题，所以加了额外保障。
+            hint: built extra safeguards
+          - en: We anticipate completing the work next week unless the client changes the scope.
+            answer: 除非客户改范围，我们预计下周能完成工作。
+            hint: unless the client changes the scope
+          - en: The system behaved as anticipated under peak traffic.
+            answer: 高峰期下，系统表现符合预期。
+            hint: under peak traffic
+      - key: anticipate-state
+        type: vocab_sentence_building
+        title: 说 anticipate problems 与 demand
+        vocabWord: anticipate
+        vocabMeaning: 预料；预见
+        direction: zh_to_en
+        patterns:
+          - chunk: anticipate problems
+            items:
+              - zh: 演练有助于提前发现问题。
+                answer: Drills help anticipate problems early.
+                hint: anticipate problems early
+              - zh: 财务应预料到汇率波动影响。
+                answer: Finance should anticipate problems from currency swings.
+                hint: anticipate problems from currency swings
+          - chunk: anticipate demand
+            items:
+              - zh: 零售商需预感节日采购潮。
+                answer: Retailers must anticipate demand during holidays.
+                hint: anticipate demand during holidays
+              - zh: 平台扩容为直播峰值做准备。
+                answer: The platform scaled up to anticipate demand during the live stream.
+                hint: to anticipate demand during the live stream
+          - chunk: correctly anticipate
+            items:
+              - zh: 分析师准确预言了失业率拐点。
+                answer: Analysts correctly anticipated the unemployment turning point.
+                hint: correctly anticipated the unemployment turning point
+              - zh: 气象站提前两天锁定台风路径。
+                answer: The weather service correctly anticipated the typhoon track.
+                hint: correctly anticipated the typhoon track
+      - key: anticipate-that-other
+        type: pattern_drill
+        title: 说预计别的情况会发生
+        pattern: anticipate that
+        patternMeaning: 预料……
+        direction: zh_to_en
+        items:
+          - zh: 董事会预计利润率会下滑。
+            answer: The board anticipates that margins will narrow.
+            hint: anticipates that margins will narrow
+          - zh: 学界预料该方法会被迅速复制。
+            answer: Scholars anticipate that the method will be replicated quickly.
+            hint: anticipate that the method will be replicated
+          - zh: 社区预料噪音投诉会激增。
+            answer: Residents anticipate that noise complaints will surge.
+            hint: anticipate that noise complaints will surge
+      - key: anticipate-doing-other
+        type: pattern_drill
+        title: 说预计会做别的事
+        pattern: anticipate doing
+        patternMeaning: 预计做
+        direction: zh_to_en
+        items:
+          - zh: 我们预计下月启动试点。
+            answer: We anticipate launching the pilot next month.
+            hint: anticipate launching the pilot
+          - zh: 客户预计明年削减 IT 预算。
+            answer: The client anticipates cutting IT budgets next year.
+            hint: anticipates cutting IT budgets
+          - zh: 学生预计暑假留校做科研。
+            answer: Students anticipate staying on campus for research this summer.
+            hint: anticipate staying on campus
+      - key: anticipate-how-other
+        type: pattern_drill
+        title: 说预判别的情况如何发展
+        pattern: anticipate how
+        patternMeaning: 预判如何
+        direction: zh_to_en
+        items:
+          - zh: 发言人试图预判记者追问角度。
+            answer: The spokesperson tried to anticipate how reporters would press.
+            hint: anticipate how reporters would press
+          - zh: 教练预判对手会变阵。
+            answer: The coach anticipated how the rival would shift formation.
+            hint: anticipated how the rival would shift
+          - zh: UX 团队猜测用户会误点哪里。
+            answer: The UX team anticipated how users might mis-tap.
+            hint: anticipated how users might mis-tap
+      - key: anticipate-change-other
+        type: pattern_drill
+        title: 说预见别的变化
+        pattern: anticipate change
+        patternMeaning: 预见变化
+        direction: zh_to_en
+        items:
+          - zh: 课程大纲应预留技术迭代空间。
+            answer: Syllabi should anticipate change in tooling.
+            hint: anticipate change in tooling
+          - zh: 谈判团队预料对方会改条款。
+            answer: Negotiators anticipate change in the counterparty's terms.
+            hint: anticipate change in the counterparty's terms
+          - zh: 城市规划要想到气候变暖带来的海平面抬升。
+            answer: Urban planners must anticipate change from rising seas.
+            hint: anticipate change from rising seas
+      - key: anticipate-delay-other
+        type: pattern_drill
+        title: 说预料别的延误
+        pattern: anticipate a delay
+        patternMeaning: 预料延误
+        direction: zh_to_en
+        items:
+          - zh: 海关申报排队，我们预计需多等两小时。
+            answer: We anticipate a delay of two hours at customs.
+            hint: anticipate a delay of two hours
+          - zh: 暴雨预警下，航班大概率晚点。
+            answer: With storm warnings, airlines anticipate a delay.
+            hint: anticipate a delay
+          - zh: 芯片短缺可能拖慢新车交付。
+            answer: Automakers anticipate a delay in new car deliveries due to chips.
+            hint: anticipate a delay in new car deliveries
+      - key: as-anticipated-other
+        type: pattern_drill
+        title: 说正如预料那样
+        pattern: as anticipated
+        patternMeaning: 正如预料
+        direction: zh_to_en
+        items:
+          - zh: 销量下滑，一如财务模型所示。
+            answer: Sales fell as anticipated in the financial model.
+            hint: fell as anticipated
+          - zh: 并购后整合阵痛，早被顾问点明。
+            answer: Post-merger friction surfaced as anticipated.
+            hint: surfaced as anticipated
+          - zh: 观众反响温和，符合市场调研。
+            answer: Audience reaction was muted as anticipated.
+            hint: was muted as anticipated
+      - key: anticipate-misunderstand-build
+        type: sentence_decomposition
+        title: 把预见用户误解说完整
+        sourceKind: chunk
+        sourceText: Good design anticipates how users may misunderstand a feature.
+        fullSentence: Good design anticipates how users may misunderstand a feature, so we added inline examples before they click save.
+        fullSentenceZh: 好设计能预见用户如何误解某功能，所以我们在保存按钮前加了行内示例。
+        levels:
+          - level: 1
+            label: 核心句
+            en: Good design anticipates how users may misunderstand a feature.
+            zh: 好设计能预见用户如何误解某个功能。
+            highlight: ''
+            hint: 先说好设计预见误解
+          - level: 2
+            label: 加所以我们
+            en: Good design anticipates how users may misunderstand a feature, so we added hints.
+            zh: 好设计能预见误解，所以我们加了提示。
+            highlight: so we added hints
+            hint: 加上所以我们加了提示
+          - level: 3
+            label: 完整句
+            en: Good design anticipates how users may misunderstand a feature, so we added inline examples before they click save.
+            zh: 好设计能预见用户如何误解某功能，所以我们在保存按钮前加了行内示例。
+            highlight: inline examples before they click save
+            hint: 明确是保存前示例
+      - key: anticipate-problems-build
+        type: sentence_decomposition
+        title: 把良好规划预见问题说完整
+        sourceKind: chunk
+        sourceText: Good planning helps anticipate problems.
+        fullSentence: Good planning helps anticipate problems, which is why we rehearsed the failover scenario twice last month.
+        fullSentenceZh: 良好规划有助于预见问题，所以我们上个月把故障切换演练了两次。
+        levels:
+          - level: 1
+            label: 核心句
+            en: Good planning helps anticipate problems.
+            zh: 良好的规划有助于预见问题。
+            highlight: ''
+            hint: 先说规划帮助预见问题
+          - level: 2
+            label: 加这就是为什么
+            en: Good planning helps anticipate problems, which is why we rehearsed.
+            zh: 良好规划有助于预见问题，所以我们做了演练。
+            highlight: which is why we rehearsed
+            hint: 加上所以我们演练
+          - level: 3
+            label: 完整句
+            en: Good planning helps anticipate problems, which is why we rehearsed the failover scenario twice last month.
+            zh: 良好规划有助于预见问题，所以我们上个月把故障切换演练了两次。
+            highlight: rehearsed the failover scenario twice last month
+            hint: 明确演练故障切换两次

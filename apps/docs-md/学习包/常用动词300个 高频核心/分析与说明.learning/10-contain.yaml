@@ -1,0 +1,386 @@
+learning:
+  exercises:
+    pipeline:
+      - key: file-contains-sensitive-info
+        kind: chunk
+        type: chunk_substitution
+        title: 说文件含敏感信息
+        chunk: file contains sensitive information
+        chunkMeaning: 文件含有敏感信息
+        direction: zh_to_en
+        items:
+          - zh: 这个文件含有敏感信息。
+            answer: The file contains sensitive information.
+            hint: contains sensitive information
+          - zh: 备份里还有客户身份证号。
+            answer: The backup also contains customer ID numbers.
+            hint: also contains customer ID numbers
+          - zh: 日志可能存有支付令牌。
+            answer: The logs may contain payment tokens.
+            hint: may contain payment tokens
+      - key: report-contains-useful-data
+        kind: chunk
+        type: chunk_substitution
+        title: 说报告包含有用数据
+        chunk: report contains useful data
+        chunkMeaning: 报告包含有用数据
+        direction: zh_to_en
+        items:
+          - zh: 这份报告包含有用的数据。
+            answer: The report contains useful data.
+            hint: contains useful data
+          - zh: 附录里还有可复现的样本。
+            answer: The appendix contains useful sample tables.
+            hint: contains useful sample tables
+          - zh: 数据集涵盖多年趋势。
+            answer: The dataset contains useful multi-year trends.
+            hint: contains useful multi-year trends
+      - key: document-contains-errors
+        kind: chunk
+        type: chunk_substitution
+        title: 说文稿仍有错误
+        chunk: document still contains several errors
+        chunkMeaning: 文稿仍有几处错误
+        direction: zh_to_en
+        items:
+          - zh: 这份文稿还存有好几处错误。
+            answer: The document still contains several errors.
+            hint: still contains several errors
+          - zh: 译文里依旧夹着过时术语。
+            answer: The translation still contains outdated terms.
+            hint: still contains outdated terms
+          - zh: 终稿仍有两处数据对不上。
+            answer: The final draft still contains two mismatched figures.
+            hint: still contains two mismatched figures
+      - key: details-contained-in-appendix
+        kind: chunk
+        type: chunk_substitution
+        title: 说详情写在附录里
+        chunk: details are contained in the appendix
+        chunkMeaning: 细节收录于附录
+        direction: zh_to_en
+        items:
+          - zh: 具体细节在附录里。
+            answer: The details are contained in the appendix.
+            hint: are contained in the appendix
+          - zh: 完整公式置于补充材料。
+            answer: The full formulas are contained in the supplementary material.
+            hint: are contained in the supplementary material
+          - zh: 法律条文见合同附件。
+            answer: The legal clauses are contained in the contract attachment.
+            hint: are contained in the contract attachment
+      - key: package-contains-components
+        kind: chunk
+        type: chunk_substitution
+        title: 说包装内含三件
+        chunk: package contains three components
+        chunkMeaning: 包装内含三个组件
+        direction: zh_to_en
+        items:
+          - zh: 这套产品包含三个部件。
+            answer: The package contains three components.
+            hint: contains three components
+          - zh: 礼盒里有茶、杯子和勺子。
+            answer: The gift set contains tea, a cup, and a spoon.
+            hint: contains tea, a cup, and a spoon
+          - zh: 套件附带驱动、手册和线缆。
+            answer: The kit contains drivers, a manual, and cables.
+            hint: contains drivers, a manual, and cables
+      - key: database-contains-records
+        kind: chunk
+        type: chunk_substitution
+        title: 说数据库含海量记录
+        chunk: database contains millions of records
+        chunkMeaning: 数据库含数百万条记录
+        direction: zh_to_en
+        items:
+          - zh: 数据库里存着数百万条记录。
+            answer: The database contains millions of records.
+            hint: contains millions of records
+          - zh: 仓库归档接近十亿行日志。
+            answer: The archive contains nearly a billion log lines.
+            hint: contains nearly a billion
+          - zh: 快照里仍有上周全部交易。
+            answer: The snapshot still contains all transactions from last week.
+            hint: still contains all transactions
+      - key: sample-contains-traces
+        kind: chunk
+        type: chunk_substitution
+        title: 说样本含金属痕量
+        chunk: sample contains traces of metal
+        chunkMeaning: 样本含金属痕量
+        direction: zh_to_en
+        items:
+          - zh: 样本里检测出微量金属。
+            answer: The sample contains traces of metal.
+            hint: contains traces of metal
+          - zh: 水质报告写有余氯残留。
+            answer: The water report shows the sample contains traces of chlorine.
+            hint: contains traces of chlorine
+          - zh: 土壤里还留有农药痕迹。
+            answer: The soil sample contains traces of pesticide.
+            hint: contains traces of pesticide
+      - key: logs-contain-useful-info
+        kind: chunk
+        type: chunk_substitution
+        title: 说日志含故障线索
+        chunk: logs contain useful information about the failure
+        chunkMeaning: 日志含有关故障的有用信息
+        direction: zh_to_en
+        items:
+          - zh: 日志里记着跟故障相关的有用信息。
+            answer: The logs contain useful information about the failure.
+            hint: contain useful information about the failure
+          - zh: 崩溃转储透露内存溢出位置。
+            answer: The crash dump contains useful information about the memory overflow.
+            hint: contains useful information about the memory overflow
+          - zh: 用户反馈邮件夹带复现步骤。
+            answer: The user emails contain useful information about how to reproduce it.
+            hint: contain useful information about how to reproduce
+      - key: contain-her-excitement
+        kind: chunk
+        type: chunk_substitution
+        title: 说难以抑制兴奋
+        chunk: could hardly contain her excitement
+        chunkMeaning: 几乎控制不住兴奋
+        direction: zh_to_en
+        items:
+          - zh: 她几乎按捺不住兴奋。
+            answer: She could hardly contain her excitement.
+            hint: could hardly contain her excitement
+          - zh: 听众听到好消息时忍不住欢呼。
+            answer: The audience could hardly contain their excitement when they heard the news.
+            hint: could hardly contain their excitement
+          - zh: 孩子看见礼物便笑出声。
+            answer: The child couldn't contain her excitement when she saw the present.
+            hint: couldn't contain her excitement
+      - key: contained-within-one-file
+        kind: chunk
+        type: chunk_substitution
+        title: 说配置都在一个文件里
+        chunk: all configuration is contained within one file
+        chunkMeaning: 全部配置包含在一个文件内
+        direction: zh_to_en
+        items:
+          - zh: 所有配置都写在一个文件里。
+            answer: All configuration is contained within one file.
+            hint: is contained within one file
+          - zh: 整套样式规则收纳进单页文档。
+            answer: All style rules are contained within one document.
+            hint: are contained within one document
+          - zh: 模块导出集中在同一入口。
+            answer: All module exports are contained within one entry point.
+            hint: are contained within one entry point
+      - key: report-contains-enough-evidence
+        kind: chunk
+        type: chunk_substitution
+        title: 说报告证据够下结论
+        chunk: report contains enough evidence to support the conclusion
+        chunkMeaning: 报告有足够证据支撑结论
+        direction: zh_to_en
+        items:
+          - zh: 报告里的证据足够支撑结论。
+            answer: The report contains enough evidence to support the conclusion.
+            hint: contains enough evidence to support the conclusion
+          - zh: 庭审记录材料足以定罪。
+            answer: The trial file contains enough evidence to support a conviction.
+            hint: contains enough evidence to support a conviction
+          - zh: 实验数据已能佐证假设。
+            answer: The experiment data now contains enough evidence to support the hypothesis.
+            hint: contains enough evidence to support the hypothesis
+      - key: contain-listen
+        kind: chunk
+        type: chunk_substitution
+        title: 听懂对方说含有或包含
+        chunk: contain
+        chunkMeaning: 含有；包含；抑制
+        direction: en_to_zh
+        items:
+          - en: The file contains sensitive information.
+            answer: 这个文件含有敏感信息。
+            hint: sensitive information
+          - en: The details are contained in the appendix.
+            answer: 具体细节在附录里。
+            hint: contained in the appendix
+          - en: She could hardly contain her excitement.
+            answer: 她几乎按捺不住兴奋。
+            hint: contain her excitement
+      - key: contain-state
+        type: vocab_sentence_building
+        title: 说含有数据与抑制情绪
+        vocabWord: contain
+        vocabMeaning: 含有；控制住
+        direction: zh_to_en
+        patterns:
+          - chunk: contain data
+            items:
+              - zh: 表格里存有去年全部销售额。
+                answer: The spreadsheet contains data on last year's sales.
+                hint: contains data on last year's sales
+              - zh: 芯片内嵌温度传感器读数。
+                answer: The chip contains temperature sensor readings.
+                hint: contains temperature sensor readings
+          - chunk: contain useful information
+            items:
+              - zh: 脚注里有些有用提示。
+                answer: The footnotes contain useful information.
+                hint: contain useful information
+              - zh: 旧硬盘可能还留有项目草稿。
+                answer: The old drive may still contain useful project drafts.
+                hint: may still contain useful project drafts
+          - chunk: contain your excitement
+            items:
+              - zh: 上台前他努力压住激动。
+                answer: He tried to contain his excitement before going on stage.
+                hint: tried to contain his excitement
+              - zh: 她听到录取通知时差点喊出来。
+                answer: She could barely contain her excitement when she got the admission letter.
+                hint: barely contain her excitement
+      - key: contain-something-other
+        type: pattern_drill
+        title: 说别的东西含有某物
+        pattern: contain [something]
+        patternMeaning: 含有某物
+        direction: zh_to_en
+        items:
+          - zh: 这汤里有花生，过敏请注意。
+            answer: The soup contains peanuts, so watch for allergies.
+            hint: contains peanuts
+          - zh: 房间壁画藏着一幅小肖像。
+            answer: The mural contains a hidden portrait.
+            hint: contains a hidden portrait
+          - zh: 条例第三章列出罚则清单。
+            answer: Chapter three of the rules contains a list of penalties.
+            hint: contains a list of penalties
+      - key: contained-in-other
+        type: pattern_drill
+        title: 说被包含在别处
+        pattern: be contained in
+        patternMeaning: 被包含在
+        direction: zh_to_en
+        items:
+          - zh: 密码提示藏在设置页底部。
+            answer: The password hint is contained in the bottom of the settings page.
+            hint: is contained in the bottom of
+          - zh: 指标定义见指标字典。
+            answer: The metric definitions are contained in the metrics dictionary.
+            hint: are contained in the metrics dictionary
+          - zh: 样例代码封在独立仓库里。
+            answer: The sample code is contained in a separate repository.
+            hint: is contained in a separate repository
+      - key: contained-within-other
+        type: pattern_drill
+        title: 说局限在某个范围内
+        pattern: contained within
+        patternMeaning: 包含在……之内
+        direction: zh_to_en
+        items:
+          - zh: 讨论仅限本次会议议题。
+            answer: The discussion should be contained within this meeting's agenda.
+            hint: contained within this meeting's agenda
+          - zh: 泄漏被控制在单一机房。
+            answer: The leak was contained within one server room.
+            hint: was contained within one server room
+          - zh: 预算增项不出本年度额度。
+            answer: Any budget add-ons must be contained within this year's limit.
+            hint: must be contained within this year's limit
+      - key: contain-traces-other
+        type: pattern_drill
+        title: 说含少量别的东西
+        pattern: contain traces of
+        patternMeaning: 含有少量……
+        direction: zh_to_en
+        items:
+          - zh: 空气样本里仍有污染物残余。
+            answer: The air sample contains traces of pollutants.
+            hint: contains traces of pollutants
+          - zh: 奶粉检出微量乳糖。
+            answer: The formula contains traces of lactose.
+            hint: contains traces of lactose
+          - zh: 古陶瓷表面留釉下彩绘痕迹。
+            answer: The antique ceramic contains traces of underglaze paint.
+            hint: contains traces of underglaze paint
+      - key: contain-errors-other
+        type: pattern_drill
+        title: 说仍含别的错误
+        pattern: contain errors
+        patternMeaning: 含有错误
+        direction: zh_to_en
+        items:
+          - zh: 自动翻译稿还有不少语病。
+            answer: The machine translation still contains several grammatical errors.
+            hint: still contains several grammatical errors
+          - zh: 表格里混进重复行。
+            answer: The spreadsheet contains duplicate rows.
+            hint: contains duplicate rows
+          - zh: 安装包可能带着签名问题。
+            answer: The installer may contain signature errors.
+            hint: may contain signature errors
+      - key: contain-emotion-other
+        type: pattern_drill
+        title: 说抑制别的情绪
+        pattern: contain [emotion]
+        patternMeaning: 控制住情绪
+        direction: zh_to_en
+        items:
+          - zh: 他在葬礼上强忍泪水。
+            answer: He contained his tears at the funeral.
+            hint: contained his tears
+          - zh: 主持人努力把怒火压下去。
+            answer: The host struggled to contain his anger on air.
+            hint: struggled to contain his anger
+          - zh: 她笑得乐不可支却不出声。
+            answer: She contained her laughter so she wouldn't disturb the library.
+            hint: contained her laughter
+      - key: contain-data-build
+        type: sentence_decomposition
+        title: 把包含有用数据说完整
+        sourceKind: chunk
+        sourceText: The report contains useful data.
+        fullSentence: The report contains useful data, so we should cite it in the proposal.
+        fullSentenceZh: 报告里有有用数据，提案里应该引用它。
+        levels:
+          - level: 1
+            label: 核心句
+            en: The report contains useful data.
+            zh: 报告包含有用数据。
+            highlight: ''
+            hint: 先说报告有有用数据
+          - level: 2
+            label: 加所以
+            en: The report contains useful data, so we should use it.
+            zh: 报告包含有用数据，所以我们应该用。
+            highlight: so we should use it
+            hint: 加上所以我们应该用
+          - level: 3
+            label: 完整句
+            en: The report contains useful data, so we should cite it in the proposal.
+            zh: 报告里有有用数据，提案里应该引用它。
+            highlight: cite it in the proposal
+            hint: 明确是在提案里引用
+      - key: contain-excitement-build
+        type: sentence_decomposition
+        title: 把抑制兴奋说完整
+        sourceKind: chunk
+        sourceText: She could hardly contain her excitement.
+        fullSentence: She could hardly contain her excitement when she saw her name on the list.
+        fullSentenceZh: 看见自己名字上榜时，她几乎按捺不住兴奋。
+        levels:
+          - level: 1
+            label: 核心句
+            en: She could hardly contain her excitement.
+            zh: 她几乎按捺不住兴奋。
+            highlight: ''
+            hint: 先说她控制不住兴奋
+          - level: 2
+            label: 加时间点
+            en: She could hardly contain her excitement when she saw it.
+            zh: 看见那件事时，她几乎按捺不住兴奋。
+            highlight: when she saw it
+            hint: 加上看见那件事时
+          - level: 3
+            label: 完整句
+            en: She could hardly contain her excitement when she saw her name on the list.
+            zh: 看见自己名字上榜时，她几乎按捺不住兴奋。
+            highlight: her name on the list
+            hint: 明确是看见名字上榜

@@ -1,0 +1,43 @@
+learning:
+  exercises:
+    pipeline:
+      - key: sorry-i-cant
+        kind: chunk
+        type: chunk_substitution
+        title: Sorry, I can't：现在不行、今天帮不了、得走了
+        chunk: Sorry, I can't.
+        chunkMeaning: 抱歉，我不行。
+        direction: zh_to_en
+        items:
+          - zh: 抱歉，我现在不行。
+            answer: Sorry, I can't right now.
+            hint: right now 是现在
+          - zh: 抱歉，我今天帮不了忙。
+            answer: Sorry, I can't help today.
+            hint: help today 是今天帮忙
+          - zh: 抱歉，我不能再多留一会儿。
+            answer: Sorry, I can't stay any longer.
+            hint: stay any longer 是再多留
+          - zh: 别只说 No。说 Sorry, I can't。
+            answer: Don't just say no. Say sorry, I can't.
+            hint: 先道歉再拒绝
+          - zh: 你能多留一会儿吗？抱歉，不行，我得走了。
+            answer: 'A: Can you stay a little longer? B: Sorry, I can''t. I have to leave.'
+            hint: I have to leave 是原因
+      - key: sorry-i-cant-listen
+        kind: chunk
+        type: chunk_substitution
+        title: 听懂 Sorry, I can't
+        chunk: Sorry, I can't.
+        chunkMeaning: 抱歉，我不行。
+        direction: en_to_zh
+        items:
+          - en: Sorry, I can't right now.
+            answer: 抱歉，我现在不行。
+            hint: right now 是现在
+          - en: Sorry, I can't. I'm busy right now.
+            answer: 抱歉，不行。我现在很忙。
+            hint: I'm busy 是原因
+          - en: 'A: Can you stay a little longer? B: Sorry, I can''t. I have to leave.'
+            answer: A：你能多留一会儿吗？B：抱歉，不行，我得走了。
+            hint: have to leave 是得走

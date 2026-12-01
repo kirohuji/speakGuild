@@ -1,0 +1,386 @@
+learning:
+  exercises:
+    pipeline:
+      - key: preserve-original-meaning
+        kind: chunk
+        type: chunk_substitution
+        title: 说保留原文含义
+        chunk: the goal is to preserve the original meaning
+        chunkMeaning: 目标是保留原意
+        direction: zh_to_en
+        items:
+          - zh: 目标是保留原文的含义。
+            answer: The goal is to preserve the original meaning.
+            hint: preserve the original meaning
+          - zh: 译者在删节时仍要尽量守住作者本意。
+            answer: When cutting, the translator still aims to preserve the original meaning.
+            hint: When cutting
+          - zh: 改写须知：可读性可以提高，但不能改掉头意。
+            answer: In rewriting, the goal is to preserve the original meaning while improving clarity.
+            hint: while improving clarity
+      - key: preserve-image-quality
+        kind: chunk
+        type: chunk_substitution
+        title: 说方法保持画质
+        chunk: the method preserves image quality
+        chunkMeaning: 该方法保持图像质量
+        direction: zh_to_en
+        items:
+          - zh: 这种方法能保持图像质量。
+            answer: The method preserves image quality.
+            hint: preserves image quality
+          - zh: 新压缩算法在缩小体积时尽量不损细节。
+            answer: The new codec preserves image quality when shrinking file size.
+            hint: when shrinking file size
+          - zh: 摄影师选用无损格式就是为了后期不修糊。
+            answer: She chose lossless RAW so the workflow preserves image quality.
+            hint: lossless RAW
+      - key: preserve-metadata
+        kind: chunk
+        type: chunk_substitution
+        title: 说格式保留元数据
+        chunk: the format preserves all metadata
+        chunkMeaning: 格式保留全部元数据
+        direction: zh_to_en
+        items:
+          - zh: 该格式保留所有元数据。
+            answer: The format preserves all metadata.
+            hint: preserves all metadata
+          - zh: 导出到开放标准时作者与拍摄信息仍完整。
+            answer: Exporting to the open standard preserves all metadata from the camera.
+            hint: from the camera
+          - zh: 档案馆要求迁移过程不得丢掉时间戳。
+            answer: The archive requires migration that preserves all metadata.
+            hint: migration
+      - key: preserve-local-traditions
+        kind: chunk
+        type: chunk_substitution
+        title: 说社区保护地方传统
+        chunk: the community works to preserve local traditions
+        chunkMeaning: 社区致力保护本地传统
+        direction: zh_to_en
+        items:
+          - zh: 社区努力保护当地传统。
+            answer: The community works to preserve local traditions.
+            hint: works to preserve local traditions
+          - zh: 节庆由志愿者办，就是为了留住老手艺。
+            answer: Volunteers run the festival to preserve local traditions.
+            hint: run the festival
+          - zh: 年轻一代返乡创业也在帮着守习俗。
+            answer: Young returnees also work to preserve local traditions in the village.
+            hint: in the village
+      - key: structure-has-been-preserved
+        kind: chunk
+        type: chunk_substitution
+        title: 说原有结构保存至今
+        chunk: the original structure has been preserved
+        chunkMeaning: 原结构被保存下来
+        direction: zh_to_en
+        items:
+          - zh: 原有结构被保存了下来。
+            answer: The original structure has been preserved.
+            hint: has been preserved
+          - zh: 修缮后老教堂的木梁仍是十九世纪的。
+            answer: After restoration, the original structure has been preserved inside.
+            hint: inside
+          - zh: 申报世界遗产时强调院落格局未大改。
+            answer: The heritage bid notes the original structure has been preserved.
+            hint: heritage bid
+      - key: carefully-preserve-records
+        kind: chunk
+        type: chunk_substitution
+        title: 说仔细保存档案
+        chunk: the records were carefully preserved
+        chunkMeaning: 档案被精心保存
+        direction: zh_to_en
+        items:
+          - zh: 这些记录被仔细保存了下来。
+            answer: The records were carefully preserved.
+            hint: were carefully preserved
+          - zh: 家族把战役日记藏在防潮柜里几十年。
+            answer: For decades the records were carefully preserved in a dry cabinet.
+            hint: dry cabinet
+          - zh: 博物馆以恒温恒湿箱守护线圈账本。
+            answer: In climate-controlled cases, the records were carefully preserved.
+            hint: climate-controlled cases
+      - key: preserve-product-identity
+        kind: chunk
+        type: chunk_substitution
+        title: 说改版保留产品特色
+        chunk: the redesign preserved the product's identity
+        chunkMeaning: 重新设计保住了产品辨识度
+        direction: zh_to_en
+        items:
+          - zh: 重新设计保留了产品的特色。
+            answer: The redesign preserved the product's identity.
+            hint: preserved the product's identity
+          - zh: 包装换新了，但标志性橙色还在。
+            answer: New packaging still preserved the product's identity with the orange stripe.
+            hint: orange stripe
+          - zh: 用户测试后说手感熟悉，品牌气质没丢。
+            answer: User tests found the refresh preserved the product's identity.
+            hint: the refresh
+      - key: preserve-balance-detail-clarity
+        kind: chunk
+        type: chunk_substitution
+        title: 说在细节与清晰间保平衡
+        chunk: preserve a balance between detail and clarity
+        chunkMeaning: 在细节与清晰间保持平衡
+        direction: zh_to_en
+        items:
+          - zh: 在细节与清晰之间保持平衡。
+            answer: Preserve a balance between detail and clarity.
+            hint: between detail and clarity
+          - zh: 技术报告要数据全，也不能让读者迷路。
+            answer: Technical reports should preserve a balance between detail and clarity.
+            hint: Technical reports should
+          - zh: 幻灯页数有限，讲者提醒设计师别堆字。
+            answer: With few slides, preserve a balance between detail and clarity.
+            hint: With few slides
+      - key: preserve-evidence
+        kind: chunk
+        type: chunk_substitution
+        title: 说调查人员保存证据
+        chunk: investigators preserved the evidence
+        chunkMeaning: 调查人员保存了证据
+        direction: zh_to_en
+        items:
+          - zh: 调查人员保存了证据。
+            answer: Investigators preserved the evidence.
+            hint: Investigators preserved
+          - zh: 警方对硬盘做镜像，防止数据被改。
+            answer: Police preserved the evidence by cloning the drives.
+            hint: cloning the drives
+          - zh: 实验室按链式 custody 封存样本。
+            answer: The lab preserved the evidence under strict chain of custody.
+            hint: chain of custody
+      - key: preserve-fish-with-salt
+        kind: chunk
+        type: chunk_substitution
+        title: 说用盐腌制鱼肉
+        chunk: people used salt to preserve fish
+        chunkMeaning: 人们用盐保存鱼
+        direction: zh_to_en
+        items:
+          - zh: 人们用盐来保存鱼。
+            answer: People used salt to preserve fish.
+            hint: used salt to preserve fish
+          - zh: 沿海农家把腌鱼挂在屋檐下过冬。
+            answer: Coastal families used salt to preserve fish for winter stores.
+            hint: winter stores
+          - zh: 博物馆展柜介绍先人如何用盐防腐。
+            answer: The exhibit explains how people used salt to preserve fish.
+            hint: The exhibit explains
+      - key: preserve-listen
+        kind: chunk
+        type: chunk_substitution
+        title: 听懂对方说保留与保存
+        chunk: preserve
+        chunkMeaning: 保留；保存
+        direction: en_to_zh
+        items:
+          - en: The revision should improve clarity while preserving the original meaning.
+            answer: 修订应提高清晰度，同时保留原意。
+            hint: improving clarity
+          - en: Digital archives help preserve information over long periods.
+            answer: 数字档案有助于长期保存信息。
+            hint: over long periods
+          - en: A good summary preserves the central logic even when you cut examples.
+            answer: 好的摘要即使删例子也要保住中心逻辑。
+            hint: central logic
+      - key: preserve-state
+        type: vocab_sentence_building
+        title: 说保留意义、保存证据与保留特色
+        vocabWord: preserve
+        vocabMeaning: 保留；保存
+        direction: zh_to_en
+        patterns:
+          - chunk: preserve identity
+            items:
+              - zh: 品牌升级时要保住原来的亲和力。
+                answer: A rebrand should still preserve identity and warmth.
+                hint: and warmth
+              - zh: 街区改造努力留住历史街貌。
+                answer: The renewal tries to preserve identity along the old street.
+                hint: along the old street
+          - chunk: preserve evidence
+            items:
+              - zh: 记者第一时间封存了原始录音。
+                answer: The reporter preserved evidence by sealing the raw audio.
+                hint: sealing the raw audio
+              - zh: 审计要求银行保留五年交易流水影像。
+                answer: Auditors require banks to preserve evidence of transactions for five years.
+                hint: for five years
+          - chunk: carefully preserve
+            items:
+              - zh: 修书匠小心修补十八世纪地图。
+                answer: Conservators carefully preserve the eighteenth-century map.
+                hint: Conservators
+              - zh: 口述史项目细致建档老人讲述。
+                answer: The oral-history team carefully preserves elders' stories on tape.
+                hint: on tape
+      - key: preserve-while-other
+        type: pattern_drill
+        title: 说在改动时保留别的东西
+        pattern: We should preserve [something] while [doing].
+        patternMeaning: 应在……时保留……
+        direction: zh_to_en
+        items:
+          - zh: 缩写时应保留论证主线。
+            answer: We should preserve the argument while shortening the draft.
+            hint: shortening the draft
+          - zh: 翻新教学楼时要留住原木楼梯。
+            answer: We should preserve the wooden stairs while renovating the building.
+            hint: renovating the building
+          - zh: 换成白话时别把讽刺味弄丢。
+            answer: We should preserve the irony while translating into plain English.
+            hint: translating into plain English
+      - key: preserve-meaning-other
+        type: pattern_drill
+        title: 说别的版本保留原意
+        pattern: preserve meaning
+        patternMeaning: 保留意义
+        direction: zh_to_en
+        items:
+          - zh: 简化版仍保留合同的法律含义。
+            answer: The plain-language copy preserves meaning of the contract.
+            hint: of the contract
+          - zh: 副标题要尽量传达原标题的力度。
+            answer: Subtitles should preserve meaning from the original headline.
+            hint: from the original headline
+          - zh: 孩子们复述故事时核心寓意不能跑。
+            answer: When kids retell it, they should preserve meaning of the fable.
+            hint: of the fable
+      - key: preserve-balance-other
+        type: pattern_drill
+        title: 说在别的事项上保持平衡
+        pattern: preserve balance
+        patternMeaning: 保持平衡
+        direction: zh_to_en
+        items:
+          - zh: 预算要在研发与营销间找平衡点。
+            answer: The budget must preserve balance between R&D and marketing.
+            hint: R&D and marketing
+          - zh: 法官试图在言论与隐私间拿捏尺度。
+            answer: Judges try to preserve balance between speech and privacy.
+            hint: speech and privacy
+          - zh: 远程混合办公要兼顾协作与独处。
+            answer: Hybrid work should preserve balance between collaboration and focus time.
+            hint: focus time
+      - key: preserve-food-other
+        type: pattern_drill
+        title: 说用别的方法保存食物
+        pattern: preserve food
+        patternMeaning: 保存食物
+        direction: zh_to_en
+        items:
+          - zh: 高海拔地区多用风干保存羊肉。
+            answer: In the mountains, families preserve food by air-drying mutton.
+            hint: air-drying mutton
+          - zh: 罐头厂靠高温杀菌延长果酱保质期。
+            answer: The cannery preserves food through heat sterilization.
+            hint: heat sterilization
+          - zh: 冰窖曾是夏季保鲜蔬果的手段。
+            answer: Ice cellars once helped households preserve food in summer.
+            hint: in summer
+      - key: preserve-central-logic
+        type: pattern_drill
+        title: 说摘要保留核心逻辑
+        pattern: preserve the central logic
+        patternMeaning: 保留中心逻辑
+        direction: zh_to_en
+        items:
+          - zh: 答辩陈述要压时间但逻辑链不能断。
+            answer: The defense talk must preserve the central logic despite shorter time.
+            hint: despite shorter time
+          - zh: 新闻导语删掉细节却仍要点明因果。
+            answer: A news lede should preserve the central logic of the report.
+            hint: of the report
+          - zh: 合并章节时别让读者看不出论证顺序。
+            answer: When merging chapters, preserve the central logic for readers.
+            hint: for readers
+      - key: digital-archives-preserve-information
+        kind: chunk
+        type: chunk_substitution
+        title: 说数字档案长期保存信息
+        chunk: digital archives help preserve information over long periods
+        chunkMeaning: 数字档案助长期保存信息
+        direction: zh_to_en
+        items:
+          - zh: 数字档案有助于长期保存信息。
+            answer: Digital archives help preserve information over long periods.
+            hint: preserve information over long periods
+          - zh: 国家级图书馆把民国报纸扫描入库防朽。
+            answer: National libraries use digital archives to preserve information over long periods.
+            hint: National libraries
+          - zh: 科研团队把田野录音迁上冷存储。
+            answer: Field teams rely on digital archives to preserve information over long periods.
+            hint: Field teams rely
+      - key: preserve-structure-other
+        type: pattern_drill
+        title: 说改版仍保住原有结构
+        pattern: preserve the structure
+        patternMeaning: 保留结构
+        direction: zh_to_en
+        items:
+          - zh: 换前端框架但要保住 API 骨架。
+            answer: We swap the UI but preserve the structure of the API.
+            hint: of the API
+          - zh: 儿童版故事可删细节，章节起伏不能改。
+            answer: The kids' edition should preserve the structure of the plot.
+            hint: of the plot
+          - zh: 合同重拟条款，支付方式段落保持不动。
+            answer: In redrafting, preserve the structure of the payment clauses.
+            hint: payment clauses
+      - key: preserve-meaning-build
+        type: sentence_decomposition
+        title: 把边改边保原意说完整
+        sourceKind: chunk
+        sourceText: the goal is to preserve the original meaning
+        fullSentence: During peer review, the goal is to preserve the original meaning while tightening every sentence.
+        fullSentenceZh: 同行评审时，目标是在收紧每句话的同时保留原意。
+        levels:
+          - level: 1
+            label: 核心句
+            en: The goal is to preserve the original meaning.
+            zh: 目标是保留原意。
+            highlight: ''
+            hint: 先说目标保原意
+          - level: 2
+            label: 加动作
+            en: The goal is to preserve the original meaning while editing.
+            zh: 编辑时目标是保留原意。
+            highlight: while editing
+            hint: 加上编辑时
+          - level: 3
+            label: 完整句
+            en: During peer review, the goal is to preserve the original meaning while tightening every sentence.
+            zh: 同行评审时，目标是在收紧每句话的同时保留原意。
+            highlight: while tightening every sentence
+            hint: 补上收紧每句
+      - key: preserve-balance-build
+        type: sentence_decomposition
+        title: 把细节与清晰平衡说完整
+        sourceKind: chunk
+        sourceText: preserve a balance between detail and clarity
+        fullSentence: In the executive summary, preserve a balance between detail and clarity so leaders can decide quickly.
+        fullSentenceZh: 高管摘要要在细节与清晰间取平衡，便于领导快速决断。
+        levels:
+          - level: 1
+            label: 核心句
+            en: Preserve a balance between detail and clarity.
+            zh: 在细节与清晰间保持平衡。
+            highlight: ''
+            hint: 先说细节清晰平衡
+          - level: 2
+            label: 加文档
+            en: In the summary, preserve a balance between detail and clarity.
+            zh: 在摘要里保持细节与清晰的平衡。
+            highlight: In the summary
+            hint: 加上在摘要里
+          - level: 3
+            label: 完整句
+            en: In the executive summary, preserve a balance between detail and clarity so leaders can decide quickly.
+            zh: 高管摘要要在细节与清晰间取平衡，便于领导快速决断。
+            highlight: so leaders can decide quickly
+            hint: 补上便于决断

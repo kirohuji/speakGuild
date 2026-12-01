@@ -1,0 +1,41 @@
+learning:
+  exercises:
+    pipeline:
+      - key: id-like-to-return
+        type: pattern_drill
+        title: I'd like to return：夹克、鞋、裙子
+        pattern: I'd like to return [something].
+        patternMeaning: 我想退……
+        direction: zh_to_en
+        items:
+          - zh: 我想退这件夹克。
+            answer: I'd like to return this jacket.
+            hint: I'd like to return 是已经决定退
+          - zh: 我想退这双鞋。
+            answer: I'd like to return these shoes.
+            hint: these shoes 是这双鞋
+          - zh: 她想退那条裙子。
+            answer: She'd like to return the dress.
+            hint: dress 是裙子
+          - zh: 我不想换。我想退掉。
+            answer: I don't want to exchange it. I'd like to return it.
+            hint: exchange 和 return 分开
+          - zh: 这个我想退。太小了。
+            answer: I'd like to return this. It's too small.
+            hint: 原因接在后面
+      - key: id-like-to-return-listen
+        type: pattern_drill
+        title: 听懂 I'd like to return
+        pattern: I'd like to return [something].
+        patternMeaning: 我想退……
+        direction: en_to_zh
+        items:
+          - en: I'd like to return this, please.
+            answer: 我想退这个。
+            hint: please 仍可用
+          - en: He'd like to return the shoes, not the jacket.
+            answer: 他想退鞋，不是退夹克。
+            hint: not the jacket 排除另一件
+          - en: 'A: How can I help you? B: I''d like to return this jacket.'
+            answer: A：需要什么帮助？B：我想退这件夹克。
+            hint: 在售后柜台这样说

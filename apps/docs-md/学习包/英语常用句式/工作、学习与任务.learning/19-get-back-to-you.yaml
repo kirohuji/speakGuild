@@ -1,0 +1,43 @@
+learning:
+  exercises:
+    pipeline:
+      - key: get-back-to-you
+        kind: chunk
+        type: chunk_substitution
+        title: I'll get back to you：晚点、今天下午、明天
+        chunk: I'll get back to you.
+        chunkMeaning: 我之后回复你。
+        direction: zh_to_en
+        items:
+          - zh: 我确认后再告诉你。
+            answer: I'll get back to you.
+            hint: 现在还不能回答
+          - zh: 我晚点回复你。
+            answer: I'll get back to you later.
+            hint: later 是晚点
+          - zh: 我今天下午回复你。
+            answer: I'll get back to you this afternoon.
+            hint: this afternoon 是今天下午
+          - zh: 我之后再跟进。我明天回复你。
+            answer: I'll follow up later. I'll get back to you tomorrow.
+            hint: follow up later 是之后跟进
+          - zh: 你知道什么时候能好吗？我还不确定，确认后回复你。
+            answer: 'A: Do you know when it''ll be ready? B: I''m not sure. I''ll get back to you.'
+            hint: it'll be ready 是能好
+      - key: get-back-to-you-listen
+        kind: chunk
+        type: chunk_substitution
+        title: 听懂回头回复
+        chunk: I'll get back to you.
+        chunkMeaning: 我之后回复你。
+        direction: en_to_zh
+        items:
+          - en: I'll get back to you tonight.
+            answer: 我今晚回复你。
+            hint: tonight 是今晚
+          - en: She'll get back to you this afternoon.
+            answer: 她今天下午回复你。
+            hint: 换成 she
+          - en: 'A: Do you know when it''ll be ready? B: I''ll get back to you tomorrow.'
+            answer: A：你知道什么时候能好吗？B：我明天回复你。
+            hint: tomorrow 是明天

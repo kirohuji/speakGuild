@@ -1,0 +1,60 @@
+learning:
+  vocabulary:
+    - coffee
+    - sandwich
+    - salad
+    - jacket
+    - shoes
+    - receipt
+    - card
+    - cash
+    - discount
+    - refund
+    - onion
+    - cheese
+    - fries
+  chunks:
+    - What do you recommend?
+    - Is this on sale?
+    - Is there a discount?
+    - Do you have any promotions?
+    - I'll think about it.
+    - For here or to go?
+    - Can I pay by card?
+    - Can I pay in cash?
+    - Can we pay separately?
+    - Can we split the bill?
+    - We'll pay together.
+    - It's on me.
+    - Could we get the check, please?
+    - Can I get a receipt?
+    - Can I return this?
+    - Can I exchange this?
+    - Can I get a refund?
+  patterns:
+    - I'd like [something].
+    - Can I get [something]?
+    - I'll have [something].
+    - Can I get [something] without [something]?
+    - Can I get [something] with [something]?
+    - Can I get extra [something]?
+    - Do you have [something]?
+    - What do you recommend for [something]?
+    - Does this come with [something]?
+    - How much is [something]?
+    - How much are [plural noun]?
+    - I'm looking for [something].
+    - Do you have this in [noun]?
+    - Can I try [something] on?
+    - It's too [adjective].
+    - It's a little too [adjective].
+    - It fits [adverb].
+    - I'll take [something].
+    - I'd like [something] to go.
+    - Can I get [something] to go?
+    - Can I pay with [something]?
+    - I'd like to return [something].
+    - I'd like to exchange [something] for [something].
+  exercises:
+    enabled: true
+    pipeline: []

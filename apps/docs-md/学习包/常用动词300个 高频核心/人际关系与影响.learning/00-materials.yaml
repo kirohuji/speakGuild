@@ -1,0 +1,1530 @@
+learning:
+  vocabulary:
+    - support
+    - fully support
+    - financially support
+    - support a friend
+    - support a family
+    - support a conclusion
+    - affect
+    - directly affect
+    - negatively affect
+    - deeply affect
+    - affect performance
+    - affect behavior
+    - influence
+    - strongly influence
+    - positively influence
+    - influence consumer choices
+    - influence the outcome
+    - be easily influenced
+    - persuade
+    - successfully persuade
+    - try to persuade
+    - difficult to persuade
+    - convince
+    - fully convinced
+    - hard to convince
+    - be enough to convince
+    - almost convince
+    - convince yourself
+    - remind
+    - gently remind
+    - constantly remind
+    - remind yourself
+    - need to be reminded
+    - invite
+    - formally invite
+    - invite participation
+    - invite feedback
+    - introduce
+    - briefly introduce
+    - introduce a concept
+    - introduce a new policy
+    - introduce yourself properly
+    - introduce a new feature
+    - contact
+    - contact customer service
+    - feel free to contact
+    - try to contact
+    - join
+    - join a conversation
+    - join the team
+    - join a meeting
+    - join together
+    - join in the discussion
+    - share
+    - openly share
+    - share information
+    - share your experience
+    - share the same view
+    - share the cost
+    - trust
+    - fully trust
+    - learn to trust
+    - find it hard to trust
+    - trust your judgment
+    - respect
+    - deeply respect
+    - appreciate
+    - really appreciate
+    - greatly appreciate
+    - learn to appreciate
+    - appreciate the value of
+    - thank
+    - personally thank
+    - sincerely thank
+    - thank goodness
+    - forgive
+    - find it hard to forgive
+    - never forgive
+    - forgive and forget
+    - forgive me for interrupting
+    - blame
+    - be unfairly blamed
+    - blame each other
+    - blame the delay on traffic
+    - be quick to blame
+    - partly to blame
+    - criticize
+    - harshly criticize
+    - publicly criticize
+    - criticize unfairly
+    - criticize without offering a solution
+    - praise
+    - widely praised
+    - praise the result
+    - be quick to praise
+    - treat
+    - treat with respect
+    - treat equally
+    - treat fairly
+    - treat yourself
+    - care
+    - really care about
+    - care about the outcome
+    - care for yourself
+    - care deeply about
+    - 'don''t care for'
+    - protect
+    - protect yourself
+    - protect privacy
+    - protect rights
+    - protect against damage
+    - protect from harm
+    - assist
+    - assist customers with returns
+    - assist in the process
+    - assist with tasks
+    - be happy to assist
+    - comfort
+    - try to comfort
+    - know how to comfort
+    - be comforted to hear
+    - be difficult to comfort
+    - value
+    - highly value
+    - value honesty
+    - value independence
+    - feel valued
+    - value quality over speed
+  chunks:
+    - supported me throughout the process
+    - support the idea in principle
+    - supported her in starting her own business
+    - supported him through a difficult period
+    - support the project
+    - fully support your decision
+    - supported him financially
+    - supported a friend through a hard time
+    - support his family
+    - affects how well you think
+    - directly affects users
+    - negatively affect sleep
+    - affects performance
+    - affects behavior
+    - influenced him greatly
+    - influenced the final decision
+    - influences how people think
+    - influenced by our environment
+    - influenced what I did next
+    - positively influence students
+    - product reviews can influence consumer choices
+    - several factors influenced the outcome
+    - he’s easily influenced by what he reads online
+    - persuaded him to stay
+    - persuaded me not to quit
+    - persuaded him into joining the team
+    - 'couldn''t persuade her that it was safe'
+    - was eventually persuaded to apologize
+    - successfully persuaded him to reconsider
+    - tried to persuade her to wait
+    - 'he''s difficult to persuade once he''s made up'
+    - could persuade him otherwise
+    - persuaded him out of quitting on the spot
+    - convinced him that the plan could work
+    - 'I''m convinced that this is the right approach'
+    - convinced me to try again
+    - his explanation failed to convince me
+    - 'I''m not fully convinced yet'
+    - 'he''s hard to convince without evidence'
+    - almost convinced me to change my mind
+    - kept trying to convince myself that everything was fine
+    - this song reminds me of school
+    - remind me about the meeting later
+    - remind me to call him
+    - reminded me that we had a deadline
+    - was reminded of something he once said
+    - gently reminded him that the deadline was tomorrow
+    - have to constantly remind myself to slow down
+    - remind yourself why you started
+    - sometimes need to be reminded to take a break
+    - did you invite Sarah
+    - invited us to dinner
+    - invited me to join them
+    - was invited to the meeting
+    - formally invited him to attend
+    - invited a few friends over
+    - invite feedback on the draft
+    - invited her back for a second interview
+    - let me introduce you to my colleague
+    - introduced me to jazz
+    - could you introduce yourself
+    - was introduced to the idea years ago
+    - let me briefly introduce the project
+    - introduced a new policy
+    - forgot to properly introduce myself
+    - 'I''ll contact him tomorrow'
+    - contact support if the issue continues
+    - can contact me directly
+    - was contacted by the company last week
+    - could you contact them by email
+    - contacted the landlord about the leak
+    - contacted customer service for a refund
+    - feel free to contact me if you have
+    - tried to contact her yesterday
+    - who should we contact in an emergency
+    - would you like to join us
+    - joined the company last year
+    - would you like to join us for dinner
+    - our team joined forces with a local charity
+    - joined the conversation halfway through
+    - joined the team in March
+    - 'I''ll join the meeting online'
+    - several groups joined together to help
+    - feel free to join in the discussion
+    - can I share something with you
+    - shared the news with us
+    - shared a room
+    - share that opinion
+    - share responsibility for the decision
+    - people were encouraged to openly share their views
+    - share information more effectively
+    - shared her experience with the group
+    - always share the same view
+    - share the cost of the taxi
+    - trust her completely
+    - trust this data yet
+    - trust you to make the right decision
+    - trust that you understand the risk
+    - trust her with important information
+    - takes time to fully trust someone
+    - found it hard to trust the process at first
+    - trusted me enough to tell me what happened
+    - learn to trust your own judgment
+    - respect her a lot
+    - 'respect people''s privacy'
+    - everyone has to respect the rules
+    - 'she''s respected for her honesty'
+    - deeply respect what she has achieved
+    - appreciate that you respect my boundaries
+    - respect her for admitting the mistake
+    - respect her wishes
+    - respect your right to disagree
+    - really appreciate your help
+    - appreciate you taking the time to help
+    - appreciate how difficult this is
+    - your help is greatly appreciated
+    - really appreciate your honesty
+    - your support is greatly appreciated
+    - 'I''ve learned to appreciate quiet time more'
+    - begin to appreciate the value of time
+    - I’d appreciate it if you could reply by Friday
+    - thanked her
+    - thanked him for his help
+    - Thank you for waiting
+    - 'I''d like to thank everyone who helped'
+    - 'can''t thank you enough'
+    - wanted to personally thank you
+    - sincerely thank you for your support
+    - Thank you for your time
+    - Thank goodness nobody was hurt
+    - wanted to thank her in person
+    - forgive me
+    - forgave him for the mistake
+    - 'can''t forgive him for lying to me'
+    - also need to forgive yourself
+    - found it hard to forgive what he had done
+    - 'said she''d never forgive him'
+    - asked him to forgive me for losing my temper
+    - 'it''s not always possible to forgive and forget'
+    - blamed him for the delay
+    - blamed the mistake on me
+    - 'who''s to blame'
+    - blame yourself for everything
+    - 'can''t blame her for leaving'
+    - was unfairly blamed for the failure
+    - spent hours blaming each other
+    - blamed the delay on heavy traffic
+    - people are often quick to blame others when
+    - poor communication was partly to blame
+    - 'it''s easy to criticize others'
+    - many people criticized the decision
+    - criticized him for arriving late
+    - was criticized for its response
+    - openly criticized the policy
+    - publicly criticized the decision
+    - criticized the way the complaint was handled
+    - felt he had been unfairly criticized
+    - it’s easy to criticize without offering a solution
+    - praised her for her honesty
+    - was praised for handling the situation well
+    - her manager praised her highly for her work
+    - 'it''s often better to praise effort than talent alone'
+    - she’s quick to praise people who take the initiative
+    - treated me very well
+    - nobody deserves to be treated badly
+    - treat me as a child
+    - treat all safety complaints as serious
+    - was treated for an infection
+    - everyone should be treated with respect
+    - all applicants should be treated equally
+    - employees expect to be treated fairly
+    - should treat yourself once in a while
+    - let me treat you to dinner
+    - care about what happens to you
+    - cared for her mother for years
+    - care what they think
+    - care for our cat while we were away
+    - cared enough to ask
+    - think about what you really care about
+    - cared about the outcome more than anyone expected
+    - also need to care for yourself
+    - really care for crowded places
+    - tried to protect his family
+    - protect the data
+    - this software protects against malware
+    - protect yourself financially
+    - parents naturally want to protect children from harm
+    - a member of staff will assist you
+    - assisted me with the paperwork
+    - assist with the setup
+    - was assisted by several volunteers
+    - volunteers assisted in organizing the event
+    - our staff can assist customers with returns
+    - assists with administrative tasks
+    - I’d be happy to assist with the setup
+    - tried to comfort him
+    - comforted her after the loss
+    - was comforted by what she said
+    - comforted me by listening quietly
+    - comforted her with a hug
+    - tried to comfort him after the interview
+    - didn’t know how to comfort her
+    - stayed to comfort a friend who was upset
+    - was comforted to hear that everyone was safe
+    - was so upset that he was difficult to comfort
+    - value my time
+    - employees want to feel valued
+    - 'she''s valued for her experience'
+    - value your opinion
+    - highly value user feedback
+    - value honesty in a relationship
+    - values her independence
+    - people work better when they feel valued
+    - our team values quality over speed
+    - good feedback should support improvement rather than simply
+    - 'supported his decision even though I wouldn''t have'
+    - sometimes simply listening is enough to make someone
+    - 'one bad experience shouldn''t affect every decision you'
+    - small changes in routine can affect how you
+    - his advice influenced my decision
+    - books can influence how you see the world long
+    - persuaded me to give the idea another chance
+    - 'it''s easier to persuade people when they feel'
+    - 'couldn''t persuade him to change his mind'
+    - need to convince everyone that your choice is right
+    - 'wasn''t convinced until I saw the results myself'
+    - remind me to send the file this afternoon
+    - 'sometimes need to remind myself that progress doesn''t'
+    - invited me to join the discussion
+    - invited a few users to test the early version
+    - a good question can invite someone to share more
+    - 'realized I''d been talking for ten minutes without'
+    - 'I''ll contact you as soon as I have'
+    - 'haven''t contacted him in months'
+    - joined the discussion after listening for a while
+    - invited me to join the project
+    - can be difficult to join a conversation when
+    - find it easier to understand my own thoughts
+    - shared responsibility for the mistake
+    - not everyone feels comfortable sharing personal information
+    - didn’t trust the figures until I checked where
+    - trust him to tell me the truth even
+    - also need to learn to trust your own judgment
+    - may disagree with his decision
+    - 'respecting someone''s boundaries is part of respecting the person'
+    - respect her for telling me the truth
+    - appreciate you being honest with me
+    - often appreciate something more
+    - really appreciate the effort you put into explaining this
+    - forgot to thank her for helping me yesterday
+    - thank everyone who supported the project
+    - 'need to thank me. I''m glad I could help'
+    - eventually forgave him
+    - instead of blaming each other
+    - 'blamed myself for something that wasn''t entirely under'
+    - 'it''s more useful to criticize a specific decision'
+    - was criticized for failing to communicate clearly
+    - several readers criticized the book for leaving out
+    - praised him for staying calm under pressure
+    - how people treat you often tells you more
+    - be treated as an equal
+    - can disagree with someone and still treat them
+    - people usually make more effort when they care
+    - care about the relationship
+    - sometimes setting a boundary is simply a way
+    - a colleague assisted me with the final review
+    - good technology should assist people rather than create
+    - 'didn''t know what to say'
+    - tried to comfort his son after the team lost
+    - was comforted by the fact that I wasn’t alone
+    - value honesty more than avoiding uncomfortable conversations
+    - people are more willing to contribute when they
+    - fully support
+    - financially support
+    - support a friend
+    - support a family
+    - support a conclusion
+    - directly affect
+    - negatively affect
+    - deeply affect
+    - affect performance
+    - affect behavior
+    - strongly influence
+    - positively influence
+    - influence consumer choices
+    - influence the outcome
+    - be easily influenced
+    - successfully persuade
+    - try to persuade
+    - difficult to persuade
+    - fully convinced
+    - hard to convince
+    - be enough to convince
+    - almost convince
+    - convince yourself
+    - gently remind
+    - constantly remind
+    - remind yourself
+    - be reminded
+    - formally invite
+    - invite participation
+    - invite feedback
+    - briefly introduce
+    - introduce a concept
+    - introduce a new policy
+    - introduce yourself properly
+    - introduce a new feature
+    - contact customer service
+    - feel free to contact
+    - try to contact
+    - join a conversation
+    - join the team
+    - join a meeting
+    - join together
+    - join in the discussion
+    - openly share
+    - share information
+    - share your experience
+    - share the same view
+    - share the cost
+    - fully trust
+    - learn to trust
+    - find it hard to trust
+    - trust your judgment
+    - deeply respect
+    - really appreciate
+    - greatly appreciate
+    - learn to appreciate
+    - personally thank
+    - sincerely thank
+    - thank goodness
+    - find it hard to forgive
+    - never forgive
+    - forgive and forget
+    - forgive me for interrupting
+    - be unfairly blamed
+    - blame each other
+    - blame the delay on traffic
+    - be quick to blame
+    - partly to blame
+    - harshly criticize
+    - publicly criticize
+    - criticize unfairly
+    - criticize without offering a solution
+    - widely praised
+    - praise the result
+    - be quick to praise
+    - treat with respect
+    - treat equally
+    - treat fairly
+    - treat yourself
+    - really care about
+    - care about the outcome
+    - care for yourself
+    - care deeply about
+    - protect yourself
+    - protect privacy
+    - protect rights
+    - protect against damage
+    - protect from harm
+    - assist customers with returns
+    - assist in the process
+    - assist with tasks
+    - be happy to assist
+    - try to comfort
+    - know how to comfort
+    - be comforted to hear
+    - be difficult to comfort
+    - highly value
+    - value honesty
+    - value independence
+    - feel valued
+    - value quality over speed
+  patterns:
+    - I support [someone] in [doing].
+    - How does [something] affect [someone]?
+    - '[Something] influences how [someone] [does something].'
+    - I managed to persuade [someone] to [do].
+    - Could you convince [someone] that [clause]?
+    - Please remind [someone] to [do].
+    - '[Something] reminds me of [something].'
+    - Would you like to join [someone] for [something]?
+    - Let me introduce [someone] to [someone].
+    - Please contact [someone] about [something].
+    - Can I share [something] with [someone]?
+    - I trust [someone] to [do].
+    - I respect [someone] for [doing].
+    - 'I''d appreciate it if you could [do].'
+    - Thank [someone] for [doing].
+    - Can you forgive [someone] for [doing]?
+    - 'Don''t blame [someone] for [something].'
+    - How would you treat [someone] in [situation]?
+    - I care about [something].
+    - '[Something] protects [someone] from [something].'
+    - Can you assist [someone] with [something]?
+  chunk_models:
+    - structure: support someone
+      meaning: 支持某人
+      examples:
+        - supported me throughout the process
+    - structure: support an idea
+      meaning: 支持观点
+      examples:
+        - support the idea in principle
+    - structure: support someone in doing
+      meaning: 支持某人做某事
+      examples:
+        - supported her in starting her own business
+    - structure: support someone through something
+      meaning: 陪伴并支持某人度过困难
+      examples:
+        - supported him through a difficult period
+    - structure: support a project
+      meaning: 支持项目
+      examples:
+        - support the project
+    - structure: fully support
+      meaning: 完全支持
+      examples:
+        - fully support your decision
+    - structure: financially support
+      meaning: 经济支持
+      examples:
+        - supported him financially
+    - structure: support a friend
+      meaning: 支持朋友
+      examples:
+        - supported a friend who was going through
+    - structure: support a family
+      meaning: 养家
+      examples:
+        - works two jobs to support his family
+    - structure: support a conclusion
+      meaning: 支持结论
+      examples:
+        - the data support this conclusion
+    - structure: affect someone
+      meaning: 影响某人
+      examples:
+        - the news affected him deeply
+    - structure: affect something
+      meaning: 影响某事
+      examples:
+        - the change may affect performance
+    - structure: affect how...
+      meaning: 影响……的方式
+      examples:
+        - sleep affects how well you think
+    - structure: be affected by
+      meaning: 受到……影响
+      examples:
+        - the result was affected by the weather
+    - structure: seriously affect
+      meaning: 严重影响
+      examples:
+        - the delay seriously affected the schedule
+    - structure: directly affect
+      meaning: 直接影响
+      examples:
+        - this directly affects users
+    - structure: negatively affect
+      meaning: 产生负面影响
+      examples:
+        - stress can negatively affect sleep
+    - structure: deeply affect
+      meaning: 深深影响
+      examples:
+        - the experience deeply affected her
+    - structure: affect performance
+      meaning: 影响表现
+      examples:
+        - lack of sleep affects performance
+    - structure: affect behavior
+      meaning: 影响行为
+      examples:
+        - environment affects behavior
+    - structure: influence someone
+      meaning: 影响某人
+      examples:
+        - his teacher influenced him greatly
+    - structure: influence a decision
+      meaning: 影响决定
+      examples:
+        - money influenced the final decision
+    - structure: influence how someone thinks
+      meaning: 影响思考方式
+      examples:
+        - culture influences how people think
+    - structure: be influenced by
+      meaning: 受到……影响
+      examples:
+        - 'we''re all influenced by our environment'
+    - structure: influence what someone does
+      meaning: 影响某人的做法
+      examples:
+        - your advice influenced what I did next
+    - structure: strongly influence
+      meaning: 强烈影响
+      examples:
+        - the experience strongly influenced his later work
+    - structure: positively influence
+      meaning: 积极影响
+      examples:
+        - good teachers can positively influence students
+    - structure: influence consumer choices
+      meaning: 影响消费者选择
+      examples:
+        - product reviews can influence consumer choices
+    - structure: influence the outcome
+      meaning: 左右结果
+      examples:
+        - several factors influenced the outcome
+    - structure: be easily influenced
+      meaning: 容易受影响
+      examples:
+        - he’s easily influenced by what he reads online
+    - structure: persuade someone to do
+      meaning: 说服某人做
+      examples:
+        - persuaded him to stay
+    - structure: persuade someone not to do
+      meaning: 说服某人不要做
+      examples:
+        - persuaded me not to quit
+    - structure: persuade someone into doing
+      meaning: 说动某人做
+      examples:
+        - persuaded him into joining the team
+    - structure: persuade someone that...
+      meaning: 使某人相信
+      examples:
+        - 'couldn''t persuade her that it was safe'
+    - structure: be persuaded to do
+      meaning: 被说服去做
+      examples:
+        - was eventually persuaded to apologize
+    - structure: successfully persuade
+      meaning: 成功说服
+      examples:
+        - successfully persuaded him to reconsider
+    - structure: try to persuade
+      meaning: 尝试说服
+      examples:
+        - tried to persuade her to wait
+    - structure: difficult to persuade
+      meaning: 很难说服
+      examples:
+        - 'he''s difficult to persuade once he''s made'
+    - structure: persuade someone otherwise
+      meaning: 让某人改变看法
+      examples:
+        - could persuade him otherwise
+    - structure: persuade someone out of doing
+      meaning: 劝某人放弃做某事
+      examples:
+        - persuaded him out of quitting on the spot
+    - structure: convince someone that...
+      meaning: 使某人相信……
+      examples:
+        - convinced him that the plan could work
+    - structure: convince someone of something
+      meaning: 使某人确信某事
+      examples:
+        - the evidence convinced me of his innocence
+    - structure: be convinced that...
+      meaning: 确信……
+      examples:
+        - 'I''m convinced that this is the right approach'
+    - structure: convince someone to do
+      meaning: 说服某人做
+      examples:
+        - convinced me to try again
+    - structure: fail to convince
+      meaning: 没能说服
+      examples:
+        - his explanation failed to convince me
+    - structure: fully convinced
+      meaning: 完全相信
+      examples:
+        - 'I''m not fully convinced yet'
+    - structure: hard to convince
+      meaning: 很难说服
+      examples:
+        - 'he''s hard to convince without evidence'
+    - structure: be enough to convince
+      meaning: 足以让人相信
+      examples:
+        - the screenshots were enough to convince me
+    - structure: almost convince
+      meaning: 差点说服
+      examples:
+        - almost convinced me to change my mind
+    - structure: convince yourself
+      meaning: 说服自己相信
+      examples:
+        - kept trying to convince myself that everything was fine
+    - structure: remind someone of something
+      meaning: 使某人想起
+      examples:
+        - this song reminds me of school
+    - structure: remind someone about something
+      meaning: 提醒某人某件事
+      examples:
+        - remind me about the meeting later
+    - structure: remind someone to do
+      meaning: 提醒某人去做
+      examples:
+        - remind me to call him
+    - structure: remind someone that...
+      meaning: 提醒某人某个事实
+      examples:
+        - reminded me that we had a deadline
+    - structure: be reminded of
+      meaning: 被勾起回忆
+      examples:
+        - was reminded of something he once said
+    - structure: gently remind
+      meaning: 委婉提醒
+      examples:
+        - gently reminded him that the deadline was tomorrow
+    - structure: constantly remind
+      meaning: 不断提醒
+      examples:
+        - have to constantly remind myself to slow down
+    - structure: remind yourself
+      meaning: 提醒自己
+      examples:
+        - remind yourself why you started
+    - structure: need to be reminded
+      meaning: 需要有人提醒
+      examples:
+        - sometimes need to be reminded to take a break
+    - structure: remind someone why...
+      meaning: 让某人想起为什么……
+      examples:
+        - the letter reminded me why I’d taken the job
+    - structure: invite someone
+      meaning: 邀请某人
+      examples:
+        - did you invite Sarah
+    - structure: invite someone to + event
+      meaning: 邀请某人参加
+      examples:
+        - invited us to dinner
+    - structure: invite someone to do
+      meaning: 邀请某人做
+      examples:
+        - invited me to join them
+    - structure: be invited to
+      meaning: 被邀请参加
+      examples:
+        - was invited to the meeting
+    - structure: invite questions
+      meaning: 欢迎提问
+      examples:
+        - the speaker invited questions at the end
+    - structure: formally invite
+      meaning: 正式邀请
+      examples:
+        - formally invited him to attend
+    - structure: invite someone over
+      meaning: 邀请某人来家里
+      examples:
+        - invited a few friends over
+    - structure: invite participation
+      meaning: 鼓励参与
+      examples:
+        - the format invites participation
+    - structure: invite feedback
+      meaning: 欢迎反馈
+      examples:
+        - invite feedback on the draft
+    - structure: invite someone back
+      meaning: 邀请某人再来
+      examples:
+        - invited her back for a second interview
+    - structure: introduce someone to someone
+      meaning: 介绍两人认识
+      examples:
+        - let me introduce you to my colleague
+    - structure: introduce something
+      meaning: 引入某物
+      examples:
+        - the update introduces several new features
+    - structure: introduce someone to something
+      meaning: 让某人接触某事
+      examples:
+        - introduced me to jazz
+    - structure: introduce yourself
+      meaning: 自我介绍
+      examples:
+        - could you introduce yourself
+    - structure: be introduced to
+      meaning: 被介绍 / 接触到
+      examples:
+        - was introduced to the idea years ago
+    - structure: briefly introduce
+      meaning: 简单介绍
+      examples:
+        - let me briefly introduce the project
+    - structure: introduce a concept
+      meaning: 引入概念
+      examples:
+        - the chapter introduces several key concepts
+    - structure: introduce a new policy
+      meaning: 推出新政策
+      examples:
+        - introduced a new policy
+    - structure: introduce yourself properly
+      meaning: 正式自我介绍
+      examples:
+        - forgot to properly introduce myself
+    - structure: introduce a new feature
+      meaning: 推出新功能
+      examples:
+        - the update introduced a new search feature
+    - structure: contact someone
+      meaning: 联系某人
+      examples:
+        - 'I''ll contact him tomorrow'
+    - structure: contact support
+      meaning: 联系客服
+      examples:
+        - contact support if the issue continues
+    - structure: contact someone directly
+      meaning: 直接联系某人
+      examples:
+        - can contact me directly
+    - structure: be contacted by
+      meaning: 被……联系
+      examples:
+        - was contacted by the company last week
+    - structure: contact someone by email
+      meaning: 通过邮件联系某人
+      examples:
+        - could you contact them by email
+    - structure: contact someone about something
+      meaning: 就某事联系某人
+      examples:
+        - contacted the landlord about the leak
+    - structure: contact customer service
+      meaning: 联系客服
+      examples:
+        - contacted customer service for a refund
+    - structure: feel free to contact
+      meaning: 有需要尽管联系
+      examples:
+        - feel free to contact me if you
+    - structure: try to contact
+      meaning: 尝试联系
+      examples:
+        - tried to contact her yesterday
+    - structure: contact someone in an emergency
+      meaning: 紧急情况下联系某人
+      examples:
+        - who should we contact in an emergency
+    - structure: join someone
+      meaning: 加入某人的活动或和某人待在一起
+      examples:
+        - would you like to join us
+    - structure: join a group/team
+      meaning: 加入团队
+      examples:
+        - joined the company last year
+    - structure: join in
+      meaning: 加入正在进行的活动
+      examples:
+        - everyone joined in
+    - structure: join someone for something
+      meaning: 和某人一起参加
+      examples:
+        - would you like to join us for dinner
+    - structure: join forces with someone
+      meaning: 与某人联手
+      examples:
+        - our team joined forces with a local charity
+    - structure: join a conversation
+      meaning: 加入对话
+      examples:
+        - joined the conversation halfway through
+    - structure: join the team
+      meaning: 加入团队
+      examples:
+        - joined the team in March
+    - structure: join a meeting
+      meaning: 参加会议
+      examples:
+        - 'I''ll join the meeting online'
+    - structure: join together
+      meaning: 联合起来
+      examples:
+        - several groups joined together to help
+    - structure: join in the discussion
+      meaning: 加入讨论
+      examples:
+        - feel free to join in the discussion
+    - structure: share something
+      meaning: 分享某物
+      examples:
+        - can I share something with you
+    - structure: share something with someone
+      meaning: 与某人分享
+      examples:
+        - shared the news with us
+    - structure: share a room
+      meaning: 共用房间
+      examples:
+        - shared a room
+    - structure: share an opinion
+      meaning: 持有相同观点
+      examples:
+        - share that opinion
+    - structure: share responsibility
+      meaning: 共同承担责任
+      examples:
+        - share responsibility for the decision
+    - structure: openly share
+      meaning: 坦诚分享
+      examples:
+        - people were encouraged to openly share their views
+    - structure: share information
+      meaning: 分享信息
+      examples:
+        - share information more effectively
+    - structure: share your experience
+      meaning: 分享自己的经历
+      examples:
+        - shared her experience with the group
+    - structure: share the same view
+      meaning: 持相同观点
+      examples:
+        - always share the same view
+    - structure: share the cost
+      meaning: 分摊费用
+      examples:
+        - share the cost of the taxi
+    - structure: trust someone
+      meaning: 信任某人
+      examples:
+        - trust her completely
+    - structure: trust something
+      meaning: 相信某物可靠
+      examples:
+        - trust this data yet
+    - structure: trust someone to do
+      meaning: 相信某人会做好
+      examples:
+        - trust you to make the right decision
+    - structure: trust that...
+      meaning: 相信……
+      examples:
+        - trust that you understand the risk
+    - structure: trust someone with something
+      meaning: 把某物放心交给某人
+      examples:
+        - trust her with important information
+    - structure: fully trust
+      meaning: 完全信任
+      examples:
+        - takes time to fully trust someone
+    - structure: learn to trust
+      meaning: 逐渐学会信任
+      examples:
+        - over time, I learned to trust her judgment
+    - structure: find it hard to trust
+      meaning: 觉得很难信任
+      examples:
+        - found it hard to trust the process at first
+    - structure: trust someone enough to do
+      meaning: 足够信任某人而愿意做某事
+      examples:
+        - trusted me enough to tell me what happened
+    - structure: trust your judgment
+      meaning: 相信自己的判断
+      examples:
+        - learn to trust your own judgment
+    - structure: respect someone
+      meaning: 尊重某人
+      examples:
+        - respect her a lot
+    - structure: respect someone's decision
+      meaning: 尊重某人的决定
+      examples:
+        - agree, but I respect your decision
+    - structure: respect someone's privacy
+      meaning: 尊重隐私
+      examples:
+        - 'respect people''s privacy'
+    - structure: respect the rules
+      meaning: 遵守、尊重规则
+      examples:
+        - everyone has to respect the rules
+    - structure: be respected for
+      meaning: 因……受到尊重
+      examples:
+        - 'she''s respected for her honesty'
+    - structure: deeply respect
+      meaning: 非常尊重
+      examples:
+        - deeply respect what she has achieved
+    - structure: respect someone’s boundaries
+      meaning: 尊重某人的界限
+      examples:
+        - appreciate that you respect my boundaries
+    - structure: respect someone for doing
+      meaning: 因为某种做法而敬重某人
+      examples:
+        - respect her for admitting the mistake
+    - structure: respect someone’s wishes
+      meaning: 尊重某人的意愿
+      examples:
+        - respect her wishes
+    - structure: respect someone’s right to do
+      meaning: 尊重某人做某事的权利
+      examples:
+        - respect your right to disagree
+    - structure: appreciate + noun
+      meaning: 感激 / 欣赏某事
+      examples:
+        - really appreciate your help
+    - structure: appreciate someone doing
+      meaning: 感激某人做某事
+      examples:
+        - appreciate you taking the time to help
+    - structure: appreciate how...
+      meaning: 理解并重视……
+      examples:
+        - appreciate how difficult this is
+    - structure: I appreciate it
+      meaning: 我很感谢
+      examples:
+        - thanks, I really appreciate it
+    - structure: be appreciated
+      meaning: 被重视
+      examples:
+        - your help is greatly appreciated
+    - structure: really appreciate
+      meaning: 非常感谢
+      examples:
+        - really appreciate your honesty
+    - structure: greatly appreciate
+      meaning: 十分感激
+      examples:
+        - your support is greatly appreciated
+    - structure: learn to appreciate
+      meaning: 逐渐懂得欣赏
+      examples:
+        - 'I''ve learned to appreciate quiet time more'
+    - structure: appreciate the value of
+      meaning: 意识到……的价值
+      examples:
+        - begin to appreciate the value of time
+    - structure: would appreciate it if...
+      meaning: 如果……我会很感激
+      examples:
+        - I’d appreciate it if you could reply by Friday
+    - structure: thank someone
+      meaning: 感谢某人
+      examples:
+        - thanked her
+    - structure: thank someone for something
+      meaning: 因某事感谢某人
+      examples:
+        - thanked him for his help
+    - structure: thank someone for doing
+      meaning: 感谢某人做某事
+      examples:
+        - Thank you for waiting
+    - structure: I'd like to thank
+      meaning: 我想感谢
+      examples:
+        - 'I''d like to thank everyone who helped'
+    - structure: can't thank someone enough
+      meaning: 感激不尽
+      examples:
+        - 'can''t thank you enough'
+    - structure: personally thank
+      meaning: 亲自感谢
+      examples:
+        - wanted to personally thank you
+    - structure: sincerely thank
+      meaning: 真诚感谢
+      examples:
+        - sincerely thank you for your support
+    - structure: thank you for your time
+      meaning: 感谢你抽时间
+      examples:
+        - Thank you for your time
+    - structure: thank goodness
+      meaning: 谢天谢地
+      examples:
+        - Thank goodness nobody was hurt
+    - structure: thank someone in person
+      meaning: 当面感谢某人
+      examples:
+        - wanted to thank her in person
+    - structure: forgive someone
+      meaning: 原谅某人
+      examples:
+        - forgive me
+    - structure: forgive someone for something
+      meaning: 原谅某人某事
+      examples:
+        - forgave him for the mistake
+    - structure: forgive someone for doing
+      meaning: 原谅某人做某事
+      examples:
+        - 'can''t forgive him for lying to me'
+    - structure: forgive yourself
+      meaning: 原谅自己
+      examples:
+        - also need to forgive yourself
+    - structure: be forgiven
+      meaning: 被原谅
+      examples:
+        - the mistake can be forgiven
+    - structure: find it hard to forgive
+      meaning: 觉得很难原谅
+      examples:
+        - found it hard to forgive what he had done
+    - structure: never forgive
+      meaning: 永远无法原谅
+      examples:
+        - 'said she''d never forgive him'
+    - structure: ask someone to forgive you
+      meaning: 请求某人原谅
+      examples:
+        - asked him to forgive me for losing my temper
+    - structure: forgive and forget
+      meaning: 既往不咎
+      examples:
+        - 'it''s not always possible to forgive and forget'
+    - structure: forgive me for interrupting
+      meaning: 请原谅我打断一下
+      examples:
+        - forgive me for interrupting, but there’s a
+    - structure: blame someone for something
+      meaning: 因某事责怪某人
+      examples:
+        - blamed him for the delay
+    - structure: blame something on someone
+      meaning: 把某事归咎于某人
+      examples:
+        - blamed the mistake on me
+    - structure: be to blame
+      meaning: 应该负责
+      examples:
+        - 'who''s to blame'
+    - structure: blame yourself
+      meaning: 责怪自己
+      examples:
+        - blame yourself for everything
+    - structure: can't blame someone for doing
+      meaning: 能理解某人为什么这样做
+      examples:
+        - 'can''t blame her for leaving'
+    - structure: be unfairly blamed
+      meaning: 被不公平地追责
+      examples:
+        - was unfairly blamed for the failure
+    - structure: blame each other
+      meaning: 相互指责
+      examples:
+        - spent hours blaming each other
+    - structure: blame the delay on traffic
+      meaning: 把延误归咎于交通
+      examples:
+        - blamed the delay on heavy traffic
+    - structure: be quick to blame
+      meaning: 动不动就归咎于
+      examples:
+        - people are often quick to blame others
+    - structure: partly to blame
+      meaning: 应负部分责任
+      examples:
+        - poor communication was partly to blame
+    - structure: criticize someone
+      meaning: 批评某人
+      examples:
+        - 'it''s easy to criticize others'
+    - structure: criticize something
+      meaning: 批评某事
+      examples:
+        - many people criticized the decision
+    - structure: criticize someone for doing
+      meaning: 因某事批评某人
+      examples:
+        - criticized him for arriving late
+    - structure: be criticized for
+      meaning: 因……受到批评
+      examples:
+        - was criticized for its response
+    - structure: openly criticize
+      meaning: 公开批评
+      examples:
+        - openly criticized the policy
+    - structure: harshly criticize
+      meaning: 严厉批评
+      examples:
+        - the report harshly criticized the management
+    - structure: publicly criticize
+      meaning: 公开批评
+      examples:
+        - publicly criticized the decision
+    - structure: criticize the way...
+      meaning: 批评处理方式
+      examples:
+        - criticized the way the complaint was handled
+    - structure: criticize unfairly
+      meaning: 不公平批评
+      examples:
+        - felt he had been unfairly criticized
+    - structure: criticize without offering a solution
+      meaning: 批评却没有提出解决办法
+      examples:
+        - it’s easy to criticize without offering a solution
+    - structure: praise someone
+      meaning: 表扬某人
+      examples:
+        - the teacher praised her
+    - structure: praise someone for something
+      meaning: 因某事表扬某人
+      examples:
+        - praised her for her honesty
+    - structure: praise someone for doing
+      meaning: 因做某事表扬
+      examples:
+        - was praised for handling the situation well
+    - structure: be praised for
+      meaning: 因……受到赞扬
+      examples:
+        - the product was praised for its simplicity
+    - structure: praise someone highly
+      meaning: 高度赞扬某人
+      examples:
+        - her manager praised her highly for her work
+    - structure: widely praised
+      meaning: 广受好评
+      examples:
+        - the film was widely praised
+    - structure: praise the result
+      meaning: 肯定成果
+      examples:
+        - the client praised the result
+    - structure: praise someone publicly
+      meaning: 公开表扬某人
+      examples:
+        - the coach praised the players publicly after the match
+    - structure: praise someone's effort
+      meaning: 表扬努力
+      examples:
+        - 'it''s often better to praise effort than talent alone'
+    - structure: be quick to praise
+      meaning: 乐于及时表扬
+      examples:
+        - she’s quick to praise people who take the initiative
+    - structure: treat someone well
+      meaning: 善待某人
+      examples:
+        - treated me very well
+    - structure: treat someone badly
+      meaning: 不善待某人
+      examples:
+        - nobody deserves to be treated badly
+    - structure: treat someone as...
+      meaning: 把某人当作……对待
+      examples:
+        - treat me as a child
+    - structure: treat something as serious
+      meaning: 把某事当成严肃问题
+      examples:
+        - treat all safety complaints as serious
+    - structure: treat someone for something
+      meaning: 治疗某人某种疾病
+      examples:
+        - was treated for an infection
+    - structure: treat with respect
+      meaning: 尊重地对待
+      examples:
+        - everyone should be treated with respect
+    - structure: treat equally
+      meaning: 平等对待
+      examples:
+        - all applicants should be treated equally
+    - structure: treat fairly
+      meaning: 公平对待
+      examples:
+        - employees expect to be treated fairly
+    - structure: treat yourself
+      meaning: 犒劳自己
+      examples:
+        - should treat yourself once in a while
+    - structure: treat someone to dinner
+      meaning: 请某人吃晚饭
+      examples:
+        - let me treat you to dinner
+    - structure: care about
+      meaning: 在乎
+      examples:
+        - care about what happens to you
+    - structure: care for someone
+      meaning: 照顾某人
+      examples:
+        - cared for her mother for years
+    - structure: care what...
+      meaning: 在意……
+      examples:
+        - care what they think
+    - structure: care for a pet
+      meaning: 照料宠物
+      examples:
+        - care for our cat while we were away
+    - structure: care enough to do
+      meaning: 足够在意而去做
+      examples:
+        - cared enough to ask
+    - structure: really care about
+      meaning: 真正在乎
+      examples:
+        - think about what you really care about
+    - structure: care about the outcome
+      meaning: 在乎结果
+      examples:
+        - cared about the outcome more than anyone expected
+    - structure: care for yourself
+      meaning: 照顾自己
+      examples:
+        - also need to care for yourself
+    - structure: care deeply about
+      meaning: 非常在乎
+      examples:
+        - cares deeply about the people he works with
+    - structure: don't care for
+      meaning: 不太喜欢
+      examples:
+        - really care for crowded places
+    - structure: protect someone
+      meaning: 保护某人
+      examples:
+        - tried to protect his family
+    - structure: protect something
+      meaning: 保护某物
+      examples:
+        - protect the data
+    - structure: protect someone from something
+      meaning: 保护某人免受……
+      examples:
+        - the law protects workers from discrimination
+    - structure: protect against something
+      meaning: 防护……
+      examples:
+        - this software protects against malware
+    - structure: be protected by
+      meaning: 受到……保护
+      examples:
+        - the files are protected by a password
+    - structure: protect yourself
+      meaning: 保护自己
+      examples:
+        - protect yourself financially
+    - structure: protect privacy
+      meaning: 保护隐私
+      examples:
+        - the system is designed to protect user privacy
+    - structure: protect rights
+      meaning: 保护权利
+      examples:
+        - the law protects individual rights
+    - structure: protect against damage
+      meaning: 防止损坏
+      examples:
+        - the padded case protects against damage during travel
+    - structure: protect from harm
+      meaning: 避免受到伤害
+      examples:
+        - parents naturally want to protect children from harm
+    - structure: assist someone
+      meaning: 协助某人
+      examples:
+        - a member of staff will assist you
+    - structure: assist someone with something
+      meaning: 帮某人处理某事
+      examples:
+        - assisted me with the paperwork
+    - structure: assist someone in doing
+      meaning: 协助某人做
+      examples:
+        - the tool assists users in finding errors
+    - structure: assist with something
+      meaning: 协助处理
+      examples:
+        - assist with the setup
+    - structure: be assisted by
+      meaning: 在……帮助下
+      examples:
+        - was assisted by several volunteers
+    - structure: assist in doing
+      meaning: 协助做某事
+      examples:
+        - volunteers assisted in organizing the event
+    - structure: assist customers with returns
+      meaning: 协助顾客办理退货
+      examples:
+        - our staff can assist customers with returns
+    - structure: assist in the process
+      meaning: 协助流程
+      examples:
+        - the software assists in the review process
+    - structure: assist with tasks
+      meaning: 协助任务
+      examples:
+        - assists with administrative tasks
+    - structure: be happy to assist
+      meaning: 乐意协助
+      examples:
+        - I’d be happy to assist with the setup
+    - structure: comfort someone
+      meaning: 安慰某人
+      examples:
+        - tried to comfort him
+    - structure: comfort someone after something
+      meaning: 某事之后安慰某人
+      examples:
+        - comforted her after the loss
+    - structure: be comforted by
+      meaning: 因……得到安慰
+      examples:
+        - was comforted by what she said
+    - structure: comfort someone by doing
+      meaning: 通过某个行动安慰某人
+      examples:
+        - comforted me by listening quietly
+    - structure: comfort someone with something
+      meaning: 用某种方式安慰某人
+      examples:
+        - comforted her with a hug
+    - structure: try to comfort
+      meaning: 试着安慰
+      examples:
+        - tried to comfort him after the interview
+    - structure: know how to comfort
+      meaning: 知道怎么安慰
+      examples:
+        - didn’t know how to comfort her
+    - structure: comfort someone who is upset
+      meaning: 安慰心情不好的人
+      examples:
+        - stayed to comfort a friend who was upset
+    - structure: be comforted to hear
+      meaning: 听到……感到安心
+      examples:
+        - was comforted to hear that everyone was safe
+    - structure: be difficult to comfort
+      meaning: 很难安慰
+      examples:
+        - was so upset that he was difficult to comfort
+    - structure: value something
+      meaning: 重视某物
+      examples:
+        - value my time
+    - structure: value someone
+      meaning: 重视某人
+      examples:
+        - employees want to feel valued
+    - structure: value something at + amount
+      meaning: 把某物估价为某金额
+      examples:
+        - valued the painting at £2,000
+    - structure: be valued for
+      meaning: 因……受到重视
+      examples:
+        - 'she''s valued for her experience'
+    - structure: value someone's opinion
+      meaning: 重视某人的意见
+      examples:
+        - value your opinion
+    - structure: highly value
+      meaning: 高度重视
+      examples:
+        - highly value user feedback
+    - structure: value honesty
+      meaning: 重视诚实
+      examples:
+        - value honesty in a relationship
+    - structure: value independence
+      meaning: 重视独立
+      examples:
+        - values her independence
+    - structure: feel valued
+      meaning: 感到被重视
+      examples:
+        - people work better when they feel valued
+    - structure: value quality over speed
+      meaning: 比起速度更看重质量
+      examples:
+        - our team values quality over speed
+  exercises:
+    enabled: true
+    pipeline: []

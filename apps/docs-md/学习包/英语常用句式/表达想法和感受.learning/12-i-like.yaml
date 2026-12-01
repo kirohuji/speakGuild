@@ -1,0 +1,67 @@
+learning:
+  exercises:
+    pipeline:
+      - key: i-like
+        type: pattern_drill
+        title: I like：安静地方、睡前阅读、做饭、周末
+        pattern: I like [noun / V-ing].
+        patternMeaning: 我喜欢……
+        direction: zh_to_en
+        items:
+          - zh: 我喜欢安静的地方。
+            answer: I like quiet places.
+            hint: quiet places 是安静的地方
+          - zh: 我喜欢睡前阅读。
+            answer: I like reading before bed.
+            hint: reading 用 V-ing
+          - zh: 她喜欢周末待在家里。
+            answer: She likes staying home on weekends.
+            hint: 换成 she
+          - zh: 我不喜欢很吵的地方。我喜欢安静的地方。
+            answer: I don't like noisy places. I like quiet places.
+            hint: noisy 和 quiet 对比
+          - zh: 你喜欢做饭吗？喜欢，其实我还挺喜欢的。
+            answer: 'A: Do you like cooking? B: Yeah, I actually really like it.'
+            hint: actually really 加强喜欢
+      - key: i-like-listen
+        type: pattern_drill
+        title: 听懂 I like
+        pattern: I like [noun / V-ing].
+        patternMeaning: 我喜欢……
+        direction: en_to_zh
+        items:
+          - en: I like walking around, getting coffee, and reading somewhere quiet.
+            answer: 我喜欢到处走走、喝杯咖啡，然后找个安静的地方看书。
+            hint: 并列几个爱好
+          - en: I like coffee.
+            answer: 我喜欢咖啡。
+            hint: coffee 是咖啡
+          - en: 'A: Do you like cooking? B: Yeah, I actually really like it.'
+            answer: A：你喜欢做饭吗？B：喜欢，其实我还挺喜欢的。
+            hint: really like it 是挺喜欢
+      - key: i-like-expand
+        type: sentence_decomposition
+        title: 从喜欢走走扩到喝咖啡，再找安静地方看书
+        sourceKind: pattern
+        sourceText: I like [noun / V-ing].
+        fullSentence: I like walking around, getting coffee, and reading somewhere quiet.
+        fullSentenceZh: 我喜欢到处走走、喝杯咖啡，然后找个安静的地方看书。
+        levels:
+          - level: 1
+            label: 先说走走
+            en: I like walking around.
+            zh: 我喜欢到处走走。
+            hint: 用 I like walking around
+            highlight: ''
+          - level: 2
+            label: 加上喝咖啡
+            en: I like walking around and getting coffee.
+            zh: 我喜欢到处走走、喝杯咖啡。
+            hint: getting coffee
+            highlight: and getting coffee
+          - level: 3
+            label: 再加看书
+            en: I like walking around, getting coffee, and reading somewhere quiet.
+            zh: 我喜欢到处走走、喝杯咖啡，然后找个安静的地方看书。
+            hint: somewhere quiet 是安静的地方
+            highlight: and reading somewhere quiet

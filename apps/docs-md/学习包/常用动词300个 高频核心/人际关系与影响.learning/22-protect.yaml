@@ -1,0 +1,385 @@
+learning:
+  exercises:
+    pipeline:
+      - key: protect-his-family
+        kind: chunk
+        type: chunk_substitution
+        title: 说保护家人
+        chunk: tried to protect his family
+        chunkMeaning: 设法护住家人
+        direction: zh_to_en
+        items:
+          - zh: 暴风夜里他拼命护住家人。
+            answer: He tried to protect his family during the storm.
+            hint: tried to protect his family
+          - zh: 父亲总想挡在孩子和坏消息之间。
+            answer: A father often tries to protect his family from bad news.
+            hint: protect his family from
+          - zh: 移民后，他加倍努力护着老家的亲人。
+            answer: After moving abroad, he worked harder to protect his family back home.
+            hint: protect his family back home
+      - key: protect-the-data
+        kind: chunk
+        type: chunk_substitution
+        title: 说保护数据
+        chunk: protect the data
+        chunkMeaning: 保护数据
+        direction: zh_to_en
+        items:
+          - zh: 必须保护好客户数据。
+            answer: We must protect the data.
+            hint: protect the data
+          - zh: 加密是为了防止数据外泄。
+            answer: Encryption helps protect the data from leaks.
+            hint: protect the data from leaks
+          - zh: 员工培训的第一课就是如何护数据。
+            answer: The first lesson in training is how to protect the data.
+            hint: how to protect the data
+      - key: protect-against-malware
+        kind: chunk
+        type: chunk_substitution
+        title: 说防恶意软件
+        chunk: protects against malware
+        chunkMeaning: 防护恶意软件
+        direction: zh_to_en
+        items:
+          - zh: 这套软件能防恶意程序。
+            answer: This software protects against malware.
+            hint: protects against malware
+          - zh: 防火墙主要挡外部攻击。
+            answer: The firewall protects against external attacks.
+            hint: protects against external attacks
+          - zh: 定期更新能防不少漏洞利用。
+            answer: Regular updates protect against many exploits.
+            hint: protect against many exploits
+      - key: protect-yourself-financially
+        kind: chunk
+        type: chunk_substitution
+        title: 说在经济上保护自己
+        chunk: protect yourself financially
+        chunkMeaning: 在经济上自我保护
+        direction: zh_to_en
+        items:
+          - zh: 签合同前要想好怎么在经济上保护自己。
+            answer: Think about how to protect yourself financially before you sign.
+            hint: protect yourself financially
+          - zh: 分散投资能帮你在股灾时保住本金。
+            answer: Diversifying can help you protect yourself financially when markets crash.
+            hint: when markets crash
+          - zh: 她买了保险，免得生病拖垮家里。
+            answer: She bought insurance to protect herself financially if she got sick.
+            hint: protect herself financially
+      - key: protect-privacy
+        kind: chunk
+        type: chunk_substitution
+        title: 说保护隐私
+        chunk: protect privacy
+        chunkMeaning: 保护隐私
+        direction: zh_to_en
+        items:
+          - zh: 新产品设计的首要目标是护隐私。
+            answer: The product is designed to protect user privacy.
+            hint: protect user privacy
+          - zh: 别在群里晒他人住址，要尊重隐私。
+            answer: Don't share people's addresses in the group—protect their privacy.
+            hint: protect their privacy
+          - zh: 法规要求企业更严地护客户隐私。
+            answer: Regulations require companies to protect customer privacy more strictly.
+            hint: protect customer privacy
+      - key: protect-rights
+        kind: chunk
+        type: chunk_substitution
+        title: 说保护权利
+        chunk: protect rights
+        chunkMeaning: 保护权利
+        direction: zh_to_en
+        items:
+          - zh: 法律应保护个人权利。
+            answer: The law should protect individual rights.
+            hint: protect individual rights
+          - zh: 工会站出来为员工权利发声。
+            answer: The union stepped in to protect workers' rights.
+            hint: protect workers' rights
+          - zh: 记者协会在保护新闻自由。
+            answer: The press association works to protect freedom of the press.
+            hint: protect freedom of the press
+      - key: protect-from-harm
+        kind: chunk
+        type: chunk_substitution
+        title: 说使孩子免受伤害
+        chunk: protect children from harm
+        chunkMeaning: 保护孩子不受伤害
+        direction: zh_to_en
+        items:
+          - zh: 父母天然想护孩子远离伤害。
+            answer: Parents naturally want to protect children from harm.
+            hint: protect children from harm
+          - zh: 头盔能在摔倒时减轻伤头风险。
+            answer: Helmets help protect children from harm when they fall.
+            hint: protect children from harm
+          - zh: 社区巡逻也意在让孩子晚上回家更安心。
+            answer: Neighborhood patrols partly aim to protect children from harm on the way home.
+            hint: on the way home
+      - key: protect-against-damage
+        kind: chunk
+        type: chunk_substitution
+        title: 说防运输磕碰
+        chunk: protect against damage during travel
+        chunkMeaning: 旅途中防损坏
+        direction: zh_to_en
+        items:
+          - zh: 加垫盒子能防托运磕坏。
+            answer: A padded case protects against damage during travel.
+            hint: protects against damage during travel
+          - zh: 他们用气泡膜包好相机防摔。
+            answer: They wrapped the camera in bubble wrap to protect it against damage.
+            hint: protect it against damage
+          - zh: 雨季寄书得防潮防压。
+            answer: When you ship books in the rainy season, pack them to protect against damage.
+            hint: protect against damage
+      - key: protect-yourself
+        kind: chunk
+        type: chunk_substitution
+        title: 说先保护好自己
+        chunk: protect yourself
+        chunkMeaning: 保护自己
+        direction: zh_to_en
+        items:
+          - zh: 争执升级时，先离开现场保护自己。
+            answer: If the argument escalates, leave and protect yourself first.
+            hint: protect yourself first
+          - zh: 网络诈骗多，上网得会护住自己。
+            answer: With so many scams online, you need to know how to protect yourself.
+            hint: how to protect yourself
+          - zh: 医生提醒：换季注意保暖，也是护自己。
+            answer: Doctors remind us that dressing warmly when seasons change helps you protect yourself.
+            hint: helps you protect yourself
+      - key: protect-listen
+        kind: chunk
+        type: chunk_substitution
+        title: 听懂保护与防护
+        chunk: protect
+        chunkMeaning: 保护
+        direction: en_to_zh
+        items:
+          - en: This software protects against malware, but you still need good habits.
+            answer: 这软件能防恶意程序，但好习惯也不能少。
+            hint: you still need good habits
+          - en: Parents naturally want to protect children from harm, even when kids push back.
+            answer: 父母自然想护孩子远离伤害，哪怕孩子不配合。
+            hint: even when kids push back
+          - en: The law is meant to protect individual rights, not just companies.
+            answer: 法律意在保护个人权利，不只是公司。
+            hint: not just companies
+      - key: protect-state
+        type: vocab_sentence_building
+        title: 说 protect 与 protect from / against
+        vocabWord: protect
+        vocabMeaning: 保护；防护
+        direction: zh_to_en
+        patterns:
+          - chunk: protect someone from
+            items:
+              - zh: 遮阳帽能减轻晒伤风险。
+                answer: A sun hat helps protect you from sunburn.
+                hint: protect you from sunburn
+              - zh: 疫苗帮助孩子远离重病。
+                answer: Vaccines protect children from serious illness.
+                hint: protect children from serious illness
+          - chunk: protect against
+            items:
+              - zh: 漆封能防锈蚀。
+                answer: A seal coat protects metal against rust.
+                hint: protects metal against rust
+              - zh: 备份能防误删丢档。
+                answer: Backups protect against losing files if you delete them by mistake.
+                hint: protect against losing files
+          - chunk: protect yourself
+            items:
+              - zh: 陌生链接别乱点，免得中招。
+                answer: Don't click random links—to protect yourself from scams.
+                hint: protect yourself from scams
+              - zh: 签合同前请律师看一眼更稳妥。
+                answer: Have a lawyer review the contract to protect yourself.
+                hint: to protect yourself
+      - key: protect-someone-other
+        type: pattern_drill
+        title: 说保护别人
+        pattern: protect [someone] from [something]
+        patternMeaning: 保护……免受……
+        direction: zh_to_en
+        items:
+          - zh: 法律护工人免受歧视。
+            answer: The law protects workers from discrimination.
+            hint: protects workers from discrimination
+          - zh: 挡在原定前是为了护同事名誉。
+            answer: He stood in front to protect his colleague from unfair criticism.
+            hint: protect his colleague from unfair criticism
+          - zh: 雨伞能遮雨，不能挡风。
+            answer: An umbrella protects you from rain, not from wind.
+            hint: protects you from rain
+      - key: protect-something-other
+        type: pattern_drill
+        title: 说保护别的东西
+        pattern: protect [something]
+        patternMeaning: 保护……
+        direction: zh_to_en
+        items:
+          - zh: 请护好这本珍贵的手稿。
+            answer: Please protect this precious manuscript.
+            hint: protect this precious manuscript
+          - zh: 国家公园旨在保护当地生态。
+            answer: National parks exist to protect local ecosystems.
+            hint: protect local ecosystems
+          - zh: 密码管理器帮你保管登录信息。
+            answer: A password manager helps protect your login details.
+            hint: protect your login details
+      - key: protect-against-other
+        type: pattern_drill
+        title: 说防别的风险
+        pattern: protect against [something]
+        patternMeaning: 防护……
+        direction: zh_to_en
+        items:
+          - zh: 防晒霜防紫外线灼伤。
+            answer: Sunscreen protects against UV burns.
+            hint: protects against UV burns
+          - zh: 通胀保值债 partly 为防购买力缩水。
+            answer: Inflation-linked bonds protect against losing purchasing power.
+            hint: protect against losing purchasing power
+          - zh: 降噪耳机减少听力损伤风险。
+            answer: Noise-canceling headphones protect against hearing damage in loud places.
+            hint: protect against hearing damage
+      - key: protect-yourself-other
+        type: pattern_drill
+        title: 在别情境里保护自己
+        pattern: protect yourself
+        patternMeaning: 保护自己
+        direction: zh_to_en
+        items:
+          - zh: 谈薪时留邮件记录是护自己。
+            answer: Keep email records when negotiating pay to protect yourself.
+            hint: when negotiating pay
+          - zh: 情绪失控前先离开会议室护自己。
+            answer: Step out of the meeting before you lose your temper to protect yourself.
+            hint: before you lose your temper
+          - zh: 旅游别晒护照全貌，也是防诈骗。
+            answer: Don't post full passport photos when you travel—protect yourself from fraud.
+            hint: protect yourself from fraud
+      - key: protect-rights-other
+        type: pattern_drill
+        title: 说维护别的权益
+        pattern: protect [rights]
+        patternMeaning: 保护……权利
+        direction: zh_to_en
+        items:
+          - zh: 记者为护公众知情权而斗争。
+            answer: Journalists fight to protect the public's right to know.
+            hint: protect the public's right to know
+          - zh: 新条款意在保护租户不被随意涨租。
+            answer: The new clause protects tenants from random rent hikes.
+            hint: protects tenants from random rent hikes
+          - zh: 律师建议签字前先护住知识产权。
+            answer: Lawyers advise protecting intellectual property before you sign.
+            hint: protecting intellectual property
+      - key: protect-pattern-other
+        type: pattern_drill
+        title: 用句型说护谁免什么
+        pattern: '[Something] protects [someone] from [something]'
+        patternMeaning: ……保护……免受……
+        direction: zh_to_en
+        items:
+          - zh: 安全带在急刹时护住乘客。
+            answer: Seat belts protect passengers from injury in a sudden stop.
+            hint: protect passengers from injury
+          - zh: 厚墙把噪音挡在卧室外。
+            answer: Thick walls protect you from noise from the street.
+            hint: protect you from noise
+          - zh: 透明流程护申请人免受偏见。
+            answer: A transparent process protects applicants from bias.
+            hint: protects applicants from bias
+      - key: law-protects-workers
+        kind: chunk
+        type: chunk_substitution
+        title: 说法律保护劳动者
+        chunk: the law protects workers from discrimination
+        chunkMeaning: 法律保护工人免受歧视
+        direction: zh_to_en
+        items:
+          - zh: 法律应保护工人不受歧视。
+            answer: The law protects workers from discrimination.
+            hint: protects workers from discrimination
+          - zh: 新条款明确禁止职场歧视。
+            answer: The new clause says the law protects workers from discrimination at work.
+            hint: at work
+          - zh: 工会提醒员工：歧视可以依法维权。
+            answer: The union reminded staff that the law protects workers from discrimination.
+            hint: reminded staff
+      - key: pattern-protects-from
+        type: pattern_drill
+        title: 用教材句型说防护
+        pattern: '[Something] protects [someone] from [something]'
+        patternMeaning: ……保护……免受……
+        direction: zh_to_en
+        items:
+          - zh: 蚊帐能防疟疾蚊叮咬。
+            answer: Bed nets protect children from malaria-carrying mosquitoes.
+            hint: protect children from malaria-carrying mosquitoes
+          - zh: 护栏防止游客坠崖。
+            answer: Railings protect visitors from falling off the cliff path.
+            hint: protect visitors from falling
+          - zh: 合同条款保护租户被随意驱逐。
+            answer: The lease protects tenants from being evicted without notice.
+            hint: protects tenants from being evicted
+      - key: protect-data-build
+        type: sentence_decomposition
+        title: 把保护数据说完整
+        sourceKind: chunk
+        sourceText: protect the data
+        fullSentence: We must protect the data, so every access request is logged and reviewed.
+        fullSentenceZh: 我们必须保护数据，所以每次访问都会记录并复核。
+        levels:
+          - level: 1
+            label: 核心句
+            en: We must protect the data.
+            zh: 我们必须保护数据。
+            highlight: ''
+            hint: 先说必须保护数据
+          - level: 2
+            label: 加原因
+            en: We must protect the data, so every access is controlled.
+            zh: 要保护数据，所以每次访问都受控。
+            highlight: every access is controlled
+            hint: 补上所以访问受控
+          - level: 3
+            label: 完整句
+            en: We must protect the data, so every access request is logged and reviewed.
+            zh: 我们必须保护数据，所以每次访问都会记录并复核。
+            highlight: logged and reviewed
+            hint: 补上记录并复核
+      - key: protect-family-build
+        type: sentence_decomposition
+        title: 把护住家人说完整
+        sourceKind: chunk
+        sourceText: tried to protect his family
+        fullSentence: During the flood, he tried to protect his family by moving them to the second floor.
+        fullSentenceZh: 洪水来时，他把家人挪到二楼，尽力护住他们。
+        levels:
+          - level: 1
+            label: 核心句
+            en: He tried to protect his family.
+            zh: 他尽力保护家人。
+            highlight: ''
+            hint: 先他尽力护家人
+          - level: 2
+            label: 加时间
+            en: During the flood, he tried to protect his family.
+            zh: 洪水时他尽力护住家人。
+            highlight: During the flood
+            hint: 加上洪水时
+          - level: 3
+            label: 完整句
+            en: During the flood, he tried to protect his family by moving them to the second floor.
+            zh: 洪水来时，他把家人挪到二楼，尽力护住他们。
+            highlight: by moving them to the second floor
+            hint: 补上挪到二楼的做法

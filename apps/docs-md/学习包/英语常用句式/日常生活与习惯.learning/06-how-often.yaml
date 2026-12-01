@@ -1,0 +1,41 @@
+learning:
+  exercises:
+    pipeline:
+      - key: how-often
+        type: pattern_drill
+        title: How often：做饭、锻炼、健身房、读书
+        pattern: How often do you [verb phrase]?
+        patternMeaning: 你多久……一次？
+        direction: zh_to_en
+        items:
+          - zh: 你多久在家做一次饭？
+            answer: How often do you cook at home?
+            hint: cook at home 是在家做饭
+          - zh: 你多久锻炼一次？
+            answer: How often do you exercise?
+            hint: exercise 是锻炼
+          - zh: 她多久去一次健身房？
+            answer: How often does she go to the gym?
+            hint: 换成 she，用 does
+          - zh: 你多久读一次书？
+            answer: How often do you read books?
+            hint: read books 是读书
+          - zh: 你多久锻炼一次？一周三次。
+            answer: 'A: How often do you exercise? B: Three times a week.'
+            hint: Three times a week 是一周三次
+      - key: how-often-listen
+        type: pattern_drill
+        title: 听懂多久一次
+        pattern: How often do you [verb phrase]?
+        patternMeaning: 你多久……一次？
+        direction: en_to_zh
+        items:
+          - en: How often do you go to the gym?
+            answer: 你多久去一次健身房？
+            hint: the gym 是健身房
+          - en: How often do you cook?
+            answer: 你多久做一次饭？
+            hint: cook 是做饭
+          - en: 'A: How often do you cook at home? B: Almost every day.'
+            answer: A：你多久在家做一次饭？B：几乎每天。
+            hint: Almost every day 是几乎每天

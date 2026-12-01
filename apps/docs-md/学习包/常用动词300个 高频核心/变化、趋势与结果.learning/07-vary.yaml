@@ -1,0 +1,386 @@
+learning:
+  exercises:
+    pipeline:
+      - key: prices-vary-from-to
+        kind: chunk
+        type: chunk_substitution
+        title: 说价格从十到五十不等
+        chunk: prices vary from $10 to $50
+        chunkMeaning: 价格十到五十美元不等
+        direction: zh_to_en
+        items:
+          - zh: 价格从十美元到五十美元不等。
+            answer: Prices vary from $10 to $50.
+            hint: vary from $10 to $50
+          - zh: 集市上手作杯定价跨度大，十刀到五十刀都有。
+            answer: At the market, prices vary from $10 to $50 for handmade mugs.
+            hint: handmade mugs
+          - zh: 不同渠道报价不一，同一款耳机价差能到四十刀。
+            answer: Across channels, prices vary from $10 to $50 for the same earbuds.
+            hint: same earbuds
+      - key: temperatures-vary-between
+        kind: chunk
+        type: chunk_substitution
+        title: 说温度在二十到三十度之间变化
+        chunk: temperatures vary between 20 and 30 degrees
+        chunkMeaning: 气温二十至三十度波动
+        direction: zh_to_en
+        items:
+          - zh: 温度在二十到三十度之间变化。
+            answer: Temperatures vary between 20 and 30 degrees.
+            hint: vary between 20 and 30
+          - zh: 这座海滨城秋天舒服，日均温多在二十到三十度晃。
+            answer: In autumn the coastal city sees temperatures vary between 20 and 30 degrees.
+            hint: coastal city
+          - zh: 大棚没恒温时，白天夜间温差能跨过十度线。
+            answer: Without climate control, temperatures vary between 20 and 30 degrees in the greenhouse.
+            hint: greenhouse
+      - key: vary-depending-on-data
+        kind: chunk
+        type: chunk_substitution
+        title: 说结果随数据而变
+        chunk: results vary depending on the data
+        chunkMeaning: 结果取决于数据
+        direction: zh_to_en
+        items:
+          - zh: 结果会因数据不同而变化。
+            answer: Results vary depending on the data.
+            hint: depending on the data
+          - zh: 抽样偏差没控制好的话，模型指标今天好看明天翻车。
+            answer: If sampling bias slips in, results vary depending on the data you feed in.
+            hint: feed in
+          - zh: 清洗规则改一行，报表数字能变一截。
+            answer: Change one cleaning rule and results vary depending on the data.
+            hint: cleaning rule
+      - key: usage-varies-by-age
+        kind: chunk
+        type: chunk_substitution
+        title: 说用法因年龄组而异
+        chunk: usage varies by age group
+        chunkMeaning: 各年龄段用法不同
+        direction: zh_to_en
+        items:
+          - zh: 用法因年龄组而异。
+            answer: Usage varies by age group.
+            hint: varies by age group
+          - zh: 青少年更爱短视频，银发用户更偏资讯——画像一针见血。
+            answer: Teens lean to clips while seniors read news—usage varies by age group.
+            hint: Teens lean to clips
+          - zh: 问卷显示功能点击率跟代际差很明显。
+            answer: The survey shows usage varies by age group for feature clicks.
+            hint: feature clicks
+      - key: vary-routine
+        kind: chunk
+        type: chunk_substitution
+        title: 说变换日常保持新鲜感
+        chunk: vary my routine to keep it interesting
+        chunkMeaning: 改变习惯以免枯燥
+        direction: zh_to_en
+        items:
+          - zh: 我会变换日常安排，免得无聊。
+            answer: I vary my routine to keep it interesting.
+            hint: vary my routine
+          - zh: 口语练习换场景换搭档，不然容易腻。
+            answer: For speaking drills, I vary my routine to keep it interesting.
+            hint: speaking drills
+          - zh: 健身计划里每周抽一天换项目，动力更足。
+            answer: In training I vary my routine to keep it interesting with a new workout weekly.
+            hint: new workout weekly
+      - key: vary-considerably
+        kind: chunk
+        type: chunk_substitution
+        title: 说成本差异相当大
+        chunk: costs vary considerably
+        chunkMeaning: 成本高低差很多
+        direction: zh_to_en
+        items:
+          - zh: 成本差异相当大。
+            answer: Costs vary considerably.
+            hint: vary considerably
+          - zh: 同样面积装修，一线城市跟县城报价能差好几倍。
+            answer: For the same floor plan, costs vary considerably between cities.
+            hint: between cities
+          - zh: 基因检测套餐渠道一多，价差就更离谱了。
+            answer: With more sellers, DNA kit costs vary considerably.
+            hint: DNA kit
+      - key: vary-widely
+        kind: chunk
+        type: chunk_substitution
+        title: 说观点五花八门
+        chunk: opinions vary widely
+        chunkMeaning: 意见分歧很大
+        direction: zh_to_en
+        items:
+          - zh: 意见差异很大。
+            answer: Opinions vary widely.
+            hint: vary widely
+          - zh: 加班文化吵翻天，员工评价两极分化。
+            answer: On crunch time, opinions vary widely inside the company.
+            hint: crunch time
+          - zh: 同一篇论文，不同审稿人结论能南辕北辙。
+            answer: On the same paper, opinions vary widely among reviewers.
+            hint: among reviewers
+      - key: vary-over-time
+        kind: chunk
+        type: chunk_substitution
+        title: 说表现随时间波动
+        chunk: performance varies over time
+        chunkMeaning: 表现时好时坏
+        direction: zh_to_en
+        items:
+          - zh: 表现会随时间变化。
+            answer: Performance varies over time.
+            hint: varies over time
+          - zh: 运动员状态不可能每周都一样，曲线有起伏才正常。
+            answer: Athletes can't peak every week—performance varies over time.
+            hint: Athletes
+          - zh: 蓝牙信号在地铁里时强时弱，体验不稳定。
+            answer: In the subway, Bluetooth performance varies over time.
+            hint: In the subway
+      - key: vary-according-to-demand
+        kind: chunk
+        type: chunk_substitution
+        title: 说价格随需求而变
+        chunk: price varies according to demand
+        chunkMeaning: 价随供需浮动
+        direction: zh_to_en
+        items:
+          - zh: 价格随需求变化。
+            answer: Price varies according to demand.
+            hint: according to demand
+          - zh: 节假日机票就是需求曲线活广告。
+            answer: Holiday airfare shows price varies according to demand.
+            hint: Holiday airfare
+          - zh: 动态定价下，晚高峰打车费经常比凌晨贵一截。
+            answer: With surge pricing, fares show price varies according to demand at rush hour.
+            hint: surge pricing
+      - key: vary-in-size
+        kind: chunk
+        type: chunk_substitution
+        title: 说文件大小不一
+        chunk: files vary in size
+        chunkMeaning: 文件体积各异
+        direction: zh_to_en
+        items:
+          - zh: 文件大小不一样。
+            answer: Files vary in size.
+            hint: vary in size
+          - zh: 备份包里既有几 KB 的配置，也有几 GB 的镜像。
+            answer: In the backup bundle, files vary in size from kilobytes to gigabytes.
+            hint: from kilobytes to gigabytes
+          - zh: 设计师导出的素材，PNG 和 PSD 体积差几个数量级。
+            answer: Exported assets show files vary in size between PNG and PSD.
+            hint: PNG and PSD
+      - key: vary-by-practice
+        kind: chunk
+        type: chunk_substitution
+        title: 说结果随练习频率而变
+        chunk: results may vary depending on how often you practice
+        chunkMeaning: 练得多少影响效果
+        direction: zh_to_en
+        items:
+          - zh: 结果可能因练习频率而不同。
+            answer: Results may vary depending on how often you practice.
+            hint: how often you practice
+          - zh: 口语 App 免责声明：打卡勤快才见效。
+            answer: The app disclaimer says results may vary depending on how often you practice.
+            hint: disclaimer
+          - zh: 有人一周三次就够了，有人要每天开口，效果曲线不一样。
+            answer: For some, three sessions work; for others daily practice matters—results may vary depending on how often you practice.
+            hint: daily practice
+      - key: vary-listen
+        kind: chunk
+        type: chunk_substitution
+        title: 听懂 vary 相关表达
+        chunk: vary
+        chunkMeaning: 变化；各不相同
+        direction: en_to_zh
+        items:
+          - en: Results vary depending on the data, so don't trust one run.
+            answer: 结果随数据而变，别只信一次跑出来的数。
+            hint: one run
+          - en: Opinions vary widely on remote work, but usage varies by age group too.
+            answer: 远程办公看法分歧大，用法也因人而异、因年龄而异。
+            hint: remote work
+          - en: Prices vary from $10 to $50, and quality varies just as much.
+            answer: 价格十到五十美元不等，质量差别也同样大。
+            hint: quality varies
+      - key: vary-state
+        type: vocab_sentence_building
+        title: 说 vary from、between、depending on
+        vocabWord: vary
+        vocabMeaning: 变化；不同
+        direction: zh_to_en
+        patterns:
+          - chunk: vary from ... to
+            items:
+              - zh: 课时从四十分钟到九十分钟不等。
+                answer: Class lengths vary from forty to ninety minutes.
+                hint: Class lengths
+              - zh: 月薪六千到一万二都有。
+                answer: Monthly pay varies from 6,000 to 12,000 yuan.
+                hint: Monthly pay
+          - chunk: vary between
+            items:
+              - zh: 湿度常在百分之四十到六十之间晃。
+                answer: Humidity varies between 40% and 60%.
+                hint: Humidity
+              - zh: 每周开会次数在一到三次之间。
+                answer: Weekly meetings vary between one and three.
+                hint: Weekly meetings
+          - chunk: vary depending on
+            items:
+              - zh: 口味因地区而定。
+                answer: Flavors vary depending on the region.
+                hint: the region
+              - zh: 发货时间会看仓库排班。
+                answer: Shipping times vary depending on warehouse shifts.
+                hint: warehouse shifts
+      - key: vary-depending-other
+        type: pattern_drill
+        title: 说随别的因素变化
+        pattern: "[Something] varies depending on [something]."
+        patternMeaning: 随……而不同
+        direction: zh_to_en
+        items:
+          - zh: 油耗会因路况而异。
+            answer: Fuel use varies depending on road conditions.
+            hint: road conditions
+          - zh: 到账速度要看银行批次。
+            answer: Settlement speed varies depending on bank batches.
+            hint: bank batches
+          - zh: 房间隔音如何得看邻居是谁。
+            answer: How quiet the room feels varies depending on the neighbors.
+            hint: the neighbors
+      - key: vary-from-other
+        type: pattern_drill
+        title: 说从某范围到某范围不等
+        pattern: vary from [amount] to [amount]
+        patternMeaning: 从……到……不等
+        direction: zh_to_en
+        items:
+          - zh: 小费习惯各地不同，从免给到百分之二十都有。
+            answer: Tipping habits vary from zero to 20%.
+            hint: Tipping habits
+          - zh: 班级人数二十五到四十五人不等。
+            answer: Class sizes vary from twenty-five to forty-five students.
+            hint: Class sizes
+          - zh: 徒步海拔差从五百米爬到两千米。
+            answer: Trail elevation gains vary from 500 to 2,000 meters.
+            hint: elevation gains
+      - key: vary-between-other
+        type: pattern_drill
+        title: 说在两数之间波动
+        pattern: vary between [amount] and [amount]
+        patternMeaning: 在……之间变化
+        direction: zh_to_en
+        items:
+          - zh: 心率运动时在一百二到一百六之间跳。
+            answer: Heart rate during exercise varies between 120 and 160.
+            hint: during exercise
+          - zh: 仓库湿度要维持在百分之三十到五十区间。
+            answer: Warehouse humidity should vary between 30% and 50% at most.
+            hint: at most
+          - zh: 项目工期估在五到九周摆动。
+            answer: Project timelines vary between five and nine weeks.
+            hint: Project timelines
+      - key: vary-by-other
+        type: pattern_drill
+        title: 说按类别有所不同
+        pattern: vary by
+        patternMeaning: 因……而异
+        direction: zh_to_en
+        items:
+          - zh: 退票规则因航空公司而异。
+            answer: Refund rules vary by airline.
+            hint: airline
+          - zh: 税率各州不同。
+            answer: Tax rates vary by state.
+            hint: by state
+          - zh: 接口限流按套餐档次区分。
+            answer: API rate limits vary by plan tier.
+            hint: plan tier
+      - key: vary-according-other
+        type: pattern_drill
+        title: 说随另一因素调整
+        pattern: vary according to
+        patternMeaning: 根据……而变化
+        direction: zh_to_en
+        items:
+          - zh: 学费按专业不同而不同。
+            answer: Tuition varies according to major.
+            hint: major
+          - zh: 灯光亮度会随环境光自动改。
+            answer: Brightness varies according to ambient light.
+            hint: ambient light
+          - zh: 提成比例跟季度业绩挂钩。
+            answer: Commission varies according to quarterly results.
+            hint: quarterly results
+      - key: vary-considerably-other
+        type: pattern_drill
+        title: 说差异相当大
+        pattern: vary considerably
+        patternMeaning: 相差甚多
+        direction: zh_to_en
+        items:
+          - zh: 各国疫苗接种率高低差很多。
+            answer: Vaccination rates vary considerably across countries.
+            hint: across countries
+          - zh: 两种编译器优化出来的速度可以差一个量级。
+            answer: Speeds vary considerably between the two compilers.
+            hint: two compilers
+          - zh: 同城学区房和郊区房价不在一个档位。
+            answer: Home prices vary considerably between school districts and suburbs.
+            hint: school districts
+      - key: vary-depending-build
+        type: sentence_decomposition
+        title: 把 vary depending on 说完整
+        sourceKind: chunk
+        sourceText: results vary depending on the data
+        fullSentence: Before you ship the model, remember results vary depending on the data, so validate on a fresh sample.
+        fullSentenceZh: 上线前记住：结果随数据而变，得用新样本再验一遍。
+        levels:
+          - level: 1
+            label: 核心句
+            en: Results vary depending on the data.
+            zh: 结果会因数据不同而变化。
+            highlight: ''
+            hint: 先说随数据而变
+          - level: 2
+            label: 加提醒
+            en: Remember, results vary depending on the data.
+            zh: 记住，结果会因数据不同而变化。
+            highlight: Remember
+            hint: 加上记住
+          - level: 3
+            label: 完整句
+            en: Before you ship the model, remember results vary depending on the data, so validate on a fresh sample.
+            zh: 上线前记住：结果随数据而变，得用新样本再验一遍。
+            highlight: validate on a fresh sample
+            hint: 补上上线前和新样本验证
+      - key: vary-from-build
+        type: sentence_decomposition
+        title: 把 vary from 说完整
+        sourceKind: chunk
+        sourceText: prices vary from $10 to $50
+        fullSentence: At the weekend market, prices vary from $10 to $50 for handmade bowls, so compare stalls before you buy.
+        fullSentenceZh: 周末集市上手作碗要价十到五十美元不等，买前多逛几家。
+        levels:
+          - level: 1
+            label: 核心句
+            en: Prices vary from $10 to $50.
+            zh: 价格从十美元到五十美元不等。
+            highlight: ''
+            hint: 先说价格区间
+          - level: 2
+            label: 加地点
+            en: At the weekend market, prices vary from $10 to $50.
+            zh: 周末集市上，价格从十美元到五十美元不等。
+            highlight: weekend market
+            hint: 加上周末集市
+          - level: 3
+            label: 完整句
+            en: At the weekend market, prices vary from $10 to $50 for handmade bowls, so compare stalls before you buy.
+            zh: 周末集市上手作碗要价十到五十美元不等，买前多逛几家。
+            highlight: compare stalls
+            hint: 补上手作碗和多逛几家

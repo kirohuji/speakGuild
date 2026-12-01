@@ -1,0 +1,386 @@
+learning:
+  exercises:
+    pipeline:
+      - key: justify-the-cost
+        kind: chunk
+        type: chunk_substitution
+        title: 说证明成本合理
+        chunk: justify the cost
+        chunkMeaning: 证明成本合理
+        direction: zh_to_en
+        items:
+          - zh: 你能说明这个成本是合理的吗？
+            answer: Can you justify the cost?
+            hint: Can you justify the cost
+          - zh: 采购部要你证明升级费用值得。
+            answer: Procurement wants you to justify the upgrade cost.
+            hint: upgrade cost
+          - zh: 董事质疑新生产线投入能否站住脚。
+            answer: Directors asked whether the firm can justify the cost of the new line.
+            hint: the cost of the new line
+      - key: not-justify-changing-system
+        kind: chunk
+        type: chunk_substitution
+        title: 说证据不足以支持换系统
+        chunk: does not justify changing the entire system
+        chunkMeaning: 不足以支持更换整个系统
+        direction: zh_to_en
+        items:
+          - zh: 这些证据不足以支持更换整个系统。
+            answer: The evidence does not justify changing the entire system.
+            hint: does not justify changing the entire system
+          - zh: 试点结果还不足以证明要全面替换平台。
+            answer: The pilot does not justify changing the entire system yet.
+            hint: The pilot；yet
+          - zh: 审计报告认为现有数据不支持整体迁移。
+            answer: The audit says the data do not justify changing the entire system.
+            hint: The audit says
+      - key: justify-his-decision
+        kind: chunk
+        type: chunk_substitution
+        title: 说很难为决定辩解
+        chunk: struggled to justify his decision
+        chunkMeaning: 很难为自己的决定给出充分理由
+        direction: zh_to_en
+        items:
+          - zh: 他很难为自己的决定给出充分理由。
+            answer: He struggled to justify his decision.
+            hint: He struggled to justify his decision
+          - zh: 经理在会上难以解释为何裁掉该组。
+            answer: The manager struggled to justify his decision to cut the team.
+            hint: to cut the team
+          - zh: 发言人在记者追问下难以自圆其说。
+            answer: At the press conference, she struggled to justify her decision.
+            hint: At the press conference
+      - key: justified-by-data
+        kind: chunk
+        type: chunk_substitution
+        title: 说改变有数据依据
+        chunk: change is justified by the data
+        chunkMeaning: 改变有数据作为合理依据
+        direction: zh_to_en
+        items:
+          - zh: 这个改变有数据作为合理依据。
+            answer: The change is justified by the data.
+            hint: is justified by the data
+          - zh: 新费率靠用量统计显得站得住脚。
+            answer: The new pricing is justified by the data on usage.
+            hint: on usage
+          - zh: 政策调整在最新调查面前说得通。
+            answer: The policy shift is justified by the data from the latest survey.
+            hint: from the latest survey
+      - key: justified-in-delaying
+        kind: chunk
+        type: chunk_substitution
+        title: 说有充分理由推迟发布
+        chunk: were justified in delaying the release
+        chunkMeaning: 有充分理由推迟发布
+        direction: zh_to_en
+        items:
+          - zh: 我们有充分理由推迟发布。
+            answer: We were justified in delaying the release.
+            hint: We were justified in delaying the release
+          - zh: 开发组因安全漏洞而延期合情合理。
+            answer: The dev team was justified in delaying the release after the security flaw.
+            hint: after the security flaw
+          - zh: 鉴于测试未完成，推迟上线是正当的。
+            answer: Given unfinished tests, they were justified in delaying the release.
+            hint: Given unfinished tests
+      - key: dont-fully-justify-cost
+        kind: chunk
+        type: chunk_substitution
+        title: 说收益不足以完全证明成本
+        chunk: don't fully justify the cost
+        chunkMeaning: 不足以完全证明成本合理
+        direction: zh_to_en
+        items:
+          - zh: 这些收益不足以完全证明成本是合理的。
+            answer: The benefits don't fully justify the cost.
+            hint: The benefits don't fully justify the cost
+          - zh: 短期销量撑不起这笔广告费。
+            answer: Short-term sales don't fully justify the cost.
+            hint: Short-term sales
+          - zh: 节能幅度还不足以让翻新投入完全说得通。
+            answer: Energy savings don't fully justify the cost of the renovation yet.
+            hint: of the renovation yet
+      - key: justify-the-expense
+        kind: chunk
+        type: chunk_substitution
+        title: 说提升可能值得这笔支出
+        chunk: may justify the expense
+        chunkMeaning: 可能证明支出合理
+        direction: zh_to_en
+        items:
+          - zh: 这种提升可能值得这笔支出。
+            answer: The improvement may justify the expense.
+            hint: The improvement may justify the expense
+          - zh: 若故障率减半，维护费或许说得通。
+            answer: Halving failures may justify the expense.
+            hint: Halving failures
+          - zh: 用户体验改进或能撑起额外服务器成本。
+            answer: Better UX may justify the expense of extra servers.
+            hint: of extra servers
+      - key: justify-the-claim
+        kind: chunk
+        type: chunk_substitution
+        title: 说需要证据支撑主张
+        chunk: need evidence to justify the claim
+        chunkMeaning: 需要证据支持主张
+        direction: zh_to_en
+        items:
+          - zh: 你需要证据支持这个主张。
+            answer: You need evidence to justify the claim.
+            hint: You need evidence to justify the claim
+          - zh: 记者要求数据支撑疗效说法。
+            answer: Reporters need evidence to justify the claim about the cure rate.
+            hint: about the cure rate
+          - zh: 评审提醒作者用引用支撑断言。
+            answer: Reviewers need evidence to justify the claim in section three.
+            hint: in section three
+      - key: dont-justify-the-risk
+        kind: chunk
+        type: chunk_substitution
+        title: 说潜在收益不值得冒险
+        chunk: don't justify the risk
+        chunkMeaning: 不足以说明风险值得冒
+        direction: zh_to_en
+        items:
+          - zh: 潜在收益不足以说明这个风险值得冒。
+            answer: The potential benefits don't justify the risk.
+            hint: The potential benefits don't justify the risk
+          - zh: 市场份额增速撑不起合规罚款的可能。
+            answer: Market share gains don't justify the risk of heavy fines.
+            hint: heavy fines
+          - zh: 略快一周发布不足以承担数据丢失险。
+            answer: A one-week speedup doesn't justify the risk of data loss.
+            hint: data loss
+      - key: justified-delaying-opening
+        kind: chunk
+        type: chunk_substitution
+        title: 说安全顾虑使推迟开业合理
+        chunk: safety concerns justified delaying the opening
+        chunkMeaning: 安全顾虑使推迟开业合理
+        direction: zh_to_en
+        items:
+          - zh: 出于安全考虑，推迟开放是合理的。
+            answer: Safety concerns justified delaying the opening.
+            hint: Safety concerns justified delaying the opening
+          - zh: 结构隐患让商场延期开业说得通。
+            answer: Structural issues justified delaying the opening of the mall.
+            hint: of the mall
+          - zh: 消防验收未过，推迟营运正当。
+            answer: Failed fire checks justified delaying the opening.
+            hint: Failed fire checks
+      - key: benefits-justify-complexity
+        kind: chunk
+        type: chunk_substitution
+        title: 说只有收益够大复杂度才值得
+        chunk: benefits justify it
+        chunkMeaning: 收益足以支撑（复杂度等）
+        direction: zh_to_en
+        items:
+          - zh: 只有收益足够大时，更高的复杂度才值得。
+            answer: More complexity is only useful when the benefits justify it.
+            hint: when the benefits justify it
+          - zh: 额外模块仅在转化提升够大时才该上。
+            answer: Add the module only when the benefits justify it.
+            hint: only when
+          - zh: 新流程要证明能省钱才值得推行。
+            answer: Adopt the new process when the benefits justify it.
+            hint: when the benefits justify it
+      - key: justify-listen
+        kind: chunk
+        type: chunk_substitution
+        title: 听懂 justify 的论证语气
+        chunk: justify
+        chunkMeaning: 证明合理／给出依据
+        direction: en_to_zh
+        items:
+          - en: The evidence doesn't justify such a strong conclusion.
+            answer: 这些证据不足以支持如此强的结论。
+            hint: such a strong conclusion
+          - en: You should be able to justify why one expression fits the context better than another.
+            answer: 你应该能够解释为什么一个表达比另一个更适合这个语境。
+            hint: fits the context better
+          - en: She explained the delay, justified the extra expense, and defended the decision.
+            answer: 她说明了延误，证明了额外支出合理，并为决定辩护。
+            hint: defended the decision
+      - key: justify-state
+        type: vocab_sentence_building
+        title: 说 justify the cost、justify a claim 与 be justified in doing
+        vocabWord: justify
+        vocabMeaning: 证明合理
+        direction: zh_to_en
+        patterns:
+          - chunk: justify the cost
+            items:
+              - zh: 你得证明培训预算是合理的。
+                answer: You need to justify the cost of the training budget.
+                hint: of the training budget
+              - zh: 团队无法为双倍云费自圆其说。
+                answer: The team cannot justify the cost of doubling cloud fees.
+                hint: doubling cloud fees
+          - chunk: justify a claim
+            items:
+              - zh: 请用数据证明「用户留存翻倍」的主张。
+                answer: Use data to justify the claim that retention doubled.
+                hint: that retention doubled
+              - zh: 律师尝试为「无过失」主张举证。
+                answer: The lawyer tried to justify the claim of no fault.
+                hint: of no fault
+          - chunk: be justified in doing
+            items:
+              - zh: 他们有权在发现隐患后停工。
+                answer: They were justified in halting work after finding the hazard.
+                hint: halting work；after finding the hazard
+              - zh: 家长因恶劣天气有权让孩子居家。
+                answer: Parents were justified in keeping children home due to severe weather.
+                hint: due to severe weather
+      - key: justify-something-other
+        type: pattern_drill
+        title: 为别的事证明合理
+        pattern: justify [something]
+        patternMeaning: 证明某事合理
+        direction: zh_to_en
+        items:
+          - zh: 你能证明加班时长合理吗？
+            answer: Can you justify the overtime hours?
+            hint: the overtime hours
+          - zh: 报告试图证明涨价幅度合理。
+            answer: The report tries to justify the price increase.
+            hint: the price increase
+          - zh: 研发要为第二数据中心的开支说理。
+            answer: R&D must justify the spend on a second data center.
+            hint: spend on a second data center
+      - key: justify-doing-other
+        type: pattern_drill
+        title: 为别的做法提供理由
+        pattern: justify [doing]
+        patternMeaning: 为做某事提供理由
+        direction: zh_to_en
+        items:
+          - zh: 数据不足以支持取消折扣。
+            answer: The data do not justify canceling the discount.
+            hint: canceling the discount
+          - zh: 事故率下降难以支撑全面自动驾驶试点。
+            answer: Lower accident rates do not justify rolling out full self-driving yet.
+            hint: rolling out full self-driving yet
+          - zh: 用户增长不足以证明关掉旧版合理。
+            answer: User growth does not justify shutting down the legacy app.
+            hint: shutting down the legacy app
+      - key: be-justified-by-other
+        type: pattern_drill
+        title: 说别的改变有依据支撑
+        pattern: be justified by [something]
+        patternMeaning: 因……而合理
+        direction: zh_to_en
+        items:
+          - zh: 裁员由连续亏损数据所支撑。
+            answer: The layoffs are justified by two years of losses.
+            hint: two years of losses
+          - zh: 新税率靠碳排放统计显得合理。
+            answer: The new tax rate is justified by carbon emission figures.
+            hint: carbon emission figures
+          - zh: 延长保修靠返修率下降而有理。
+            answer: The extended warranty is justified by falling repair rates.
+            hint: falling repair rates
+      - key: be-justified-in-doing-other
+        type: pattern_drill
+        title: 说有充分理由做别的事
+        pattern: be justified in [doing]
+        patternMeaning: 有充分理由做
+        direction: zh_to_en
+        items:
+          - zh: 他们在合同模糊时有权拒签。
+            answer: They were justified in refusing to sign when the contract was vague.
+            hint: refusing to sign
+          - zh: 护士发现用药错误后有权暂停输液。
+            answer: The nurse was justified in stopping the infusion after a medication error.
+            hint: stopping the infusion
+          - zh: 邻国在证据确凿时有权采取反制。
+            answer: The neighbor state was justified in taking countermeasures once the evidence was clear.
+            hint: taking countermeasures
+      - key: justify-the-risk-other
+        type: pattern_drill
+        title: 在别的事上权衡风险是否值得
+        pattern: justify the risk
+        patternMeaning: 说明风险值得冒
+        direction: zh_to_en
+        items:
+          - zh: 董事会质疑新产品上市风险是否值得。
+            answer: The board asked whether the launch justified the risk.
+            hint: whether the launch justified the risk
+          - zh: 探险队需证明极地行程的风险合理。
+            answer: The expedition must justify the risk of the polar trek.
+            hint: of the polar trek
+          - zh: 创业者难以让投资人相信烧钱节奏合理。
+            answer: The founder struggled to justify the risk of the current burn rate.
+            hint: current burn rate
+      - key: justify-delaying-other
+        type: pattern_drill
+        title: 说推迟别的事有充分理由
+        pattern: justify delaying [something]
+        patternMeaning: 使推迟某事有充分理由
+        direction: zh_to_en
+        items:
+          - zh: 监管反馈使推迟提交正当。
+            answer: Regulatory feedback justified delaying the filing.
+            hint: delaying the filing
+          - zh: 缺件使推迟发货合理。
+            answer: Missing parts justified delaying the shipment.
+            hint: delaying the shipment
+          - zh: 暴雨使推迟户外婚礼说得通。
+            answer: The storm justified delaying the outdoor wedding.
+            hint: outdoor wedding
+      - key: justify-cost-build
+        type: sentence_decomposition
+        title: 把证明成本合理说完整
+        sourceKind: chunk
+        sourceText: justify the cost
+        fullSentence: Before we approve the budget, finance needs you to justify the cost with projected savings, not just enthusiasm.
+        fullSentenceZh: 预算获批前，财务要你以预计节省而非热情来证明这笔成本合理。
+        levels:
+          - level: 1
+            label: 核心句
+            en: Can you justify the cost?
+            zh: 你能证明成本合理吗？
+            highlight: ''
+            hint: 先问能否证明成本
+          - level: 2
+            label: 加条件
+            en: Before we approve the budget, can you justify the cost?
+            zh: 批预算前，你能证明成本合理吗？
+            highlight: Before we approve the budget
+            hint: 加上在批预算前
+          - level: 3
+            label: 完整句
+            en: Before we approve the budget, finance needs you to justify the cost with projected savings, not just enthusiasm.
+            zh: 预算获批前，财务要你以预计节省而非热情来证明这笔成本合理。
+            highlight: with projected savings, not just enthusiasm
+            hint: 补上要用预计节省说明
+      - key: justified-in-build
+        type: sentence_decomposition
+        title: 把有理由推迟说完整
+        sourceKind: chunk
+        sourceText: were justified in delaying the release
+        fullSentence: After testers found a critical bug, we were justified in delaying the release even though marketing had already announced the date.
+        fullSentenceZh: 测试发现严重漏洞后，尽管市场已公布日期，我们仍有充分理由推迟发布。
+        levels:
+          - level: 1
+            label: 核心句
+            en: We were justified in delaying the release.
+            zh: 我们推迟发布是合理的。
+            highlight: ''
+            hint: 先说推迟发布合理
+          - level: 2
+            label: 加原因
+            en: After testers found a critical bug, we were justified in delaying the release.
+            zh: 测试发现严重漏洞后，推迟发布合理。
+            highlight: After testers found a critical bug
+            hint: 加上发现严重漏洞后
+          - level: 3
+            label: 完整句
+            en: After testers found a critical bug, we were justified in delaying the release even though marketing had already announced the date.
+            zh: 测试发现严重漏洞后，尽管市场已公布日期，我们仍有充分理由推迟发布。
+            highlight: even though marketing had already announced the date
+            hint: 补上尽管市场已公布日期

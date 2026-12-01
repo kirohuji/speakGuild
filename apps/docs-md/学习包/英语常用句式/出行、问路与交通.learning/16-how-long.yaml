@@ -1,0 +1,41 @@
+learning:
+  exercises:
+    pipeline:
+      - key: how-long
+        type: pattern_drill
+        title: How long does it take：机场、那里、从酒店出发
+        pattern: How long does it take to get to [place]?
+        patternMeaning: 到……要多久？
+        direction: zh_to_en
+        items:
+          - zh: 到机场要多久？
+            answer: How long does it take to get to the airport?
+            hint: How long 问时间
+          - zh: 到那里要多久？
+            answer: How long does it take to get there?
+            hint: there 代替已经说过的地方，不加 to
+          - zh: 她到博物馆要多久？
+            answer: How long does it take her to get to the museum?
+            hint: her 放在 take 后面
+          - zh: 到市中心要多久？大约三十分钟。
+            answer: How long does it take to get downtown? About thirty minutes.
+            hint: downtown 前通常不加 to
+          - zh: 从酒店到车站要多久？
+            answer: How long does it take to get from the hotel to the station?
+            hint: from ... to ... 是起点和终点
+      - key: how-long-listen
+        type: pattern_drill
+        title: 听懂要多久
+        pattern: How long does it take to get to [place]?
+        patternMeaning: 到……要多久？
+        direction: en_to_zh
+        items:
+          - en: How long does it take to get there?
+            answer: 到那里要多久？
+            hint: there 不加 to
+          - en: It takes about twenty minutes to get to the airport.
+            answer: 到机场大约要二十分钟。
+            hint: It takes 是陈述，不是问句
+          - en: 'A: How long does it take to get downtown? B: About thirty minutes.'
+            answer: A：到市中心要多久？B：大约三十分钟。
+            hint: About 表示大约

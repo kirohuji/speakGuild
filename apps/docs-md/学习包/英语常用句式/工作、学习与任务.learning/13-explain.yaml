@@ -1,0 +1,41 @@
+learning:
+  exercises:
+    pipeline:
+      - key: explain
+        type: pattern_drill
+        title: Could you explain：这一部分、怎么运作、再讲这个例子
+        pattern: Could you explain [something]?
+        patternMeaning: 你能解释一下……吗？
+        direction: zh_to_en
+        items:
+          - zh: 你能解释一下这一部分吗？
+            answer: Could you explain this part?
+            hint: Could you 比 Can you 更客气
+          - zh: 你能解释一下这个怎么运作吗？
+            answer: Could you explain how this works?
+            hint: how this works 是怎么运作
+          - zh: 你能再解释一下这个例子吗？
+            answer: Could you explain this example again?
+            hint: again 是再一次
+          - zh: 第一部分我懂。你能解释一下最后一部分吗？
+            answer: I understand the first part. Could you explain the last part?
+            hint: the last part 是最后一部分
+          - zh: 我不太确定自己理解了。哪一部分？你能再解释一下这个例子吗？
+            answer: 'A: I''m not sure I understand. B: Which part? A: Could you explain this example again.'
+            hint: Which part 是哪一部分
+      - key: explain-listen
+        type: pattern_drill
+        title: 听懂请人解释
+        pattern: Could you explain [something]?
+        patternMeaning: 你能解释一下……吗？
+        direction: en_to_zh
+        items:
+          - en: Could you explain why this happened?
+            answer: 你能解释一下为什么会这样吗？
+            hint: why this happened 是为什么会这样
+          - en: Could you explain what this means?
+            answer: 你能解释一下这是什么意思吗？
+            hint: what this means 是什么意思
+          - en: I'm not sure I understand this part. Could you explain it?
+            answer: 我不太确定自己理解了这一部分。你能解释一下吗？
+            hint: 没听懂的人接着请对方解释

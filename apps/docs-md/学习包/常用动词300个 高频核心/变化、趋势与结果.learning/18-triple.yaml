@@ -1,0 +1,386 @@
+learning:
+  exercises:
+    pipeline:
+      - key: demand-tripled-two-years
+        kind: chunk
+        type: chunk_substitution
+        title: 说两年需求增至三倍
+        chunk: demand tripled in two years
+        chunkMeaning: 两年内需求增至三倍
+        direction: zh_to_en
+        items:
+          - zh: 两年里，需求涨到了原来的三倍。
+            answer: Demand tripled in two years.
+            hint: Demand tripled in two years
+          - zh: 电动两轮补贴退坡后，内销仍年年攀高。
+            answer: Even after subsidies faded, demand tripled in two years.
+            hint: Even after subsidies faded
+          - zh: 市长引经据典：绿化苗木订单三年翻了两番多。
+            answer: The mayor cited data showing demand tripled in two years.
+            hint: The mayor cited data
+      - key: company-tripled-production
+        kind: chunk
+        type: chunk_substitution
+        title: 说公司产量增至三倍
+        chunk: company tripled production
+        chunkMeaning: 公司产量提升到三倍
+        direction: zh_to_en
+        items:
+          - zh: 公司把产量提到了三倍。
+            answer: The company tripled production.
+            hint: The company tripled production
+          - zh: 自动化产线投产，日用口罩日产翻了两番。
+            answer: With new lines, the company tripled production of masks.
+            hint: of masks
+          - zh: 董事会纪要写：芯片封测产能三年内乘三。
+            answer: Minutes say the company tripled production over three years.
+            hint: Minutes say
+      - key: revenue-tripled-million
+        kind: chunk
+        type: chunk_substitution
+        title: 说营收从一百万涨到三百万
+        chunk: revenue tripled from one million to three million
+        chunkMeaning: 营收从一百万增至三百万
+        direction: zh_to_en
+        items:
+          - zh: 营收从一百万涨到了三百万，正好三倍。
+            answer: Revenue tripled from one million to three million.
+            hint: Revenue tripled from one million to three million
+          - zh: SaaS 续约率稳住后，ARR 台阶式跳跃。
+            answer: After renewals held, revenue tripled from one million to three million.
+            hint: After renewals held
+          - zh: 路演 PPT 用柱状图直观展示这条三倍线。
+            answer: The pitch deck shows revenue tripled from one million to three million.
+            hint: The pitch deck shows
+      - key: business-tripled-in-size
+        kind: chunk
+        type: chunk_substitution
+        title: 说业务规模增至三倍
+        chunk: business tripled in size
+        chunkMeaning: 业务规模扩大到三倍
+        direction: zh_to_en
+        items:
+          - zh: 生意规模已经扩大到三倍了。
+            answer: The business tripled in size.
+            hint: The business tripled in size
+          - zh: 加盟店下沉县域，品牌触角三年里猛长。
+            answer: With county franchises, the business tripled in size.
+            hint: With county franchises
+          - zh: 创始人回忆：从夫妻档到三百人，像换了公司。
+            answer: The founder said the business tripled in size since the early days.
+            hint: since the early days
+      - key: traffic-nearly-tripled
+        kind: chunk
+        type: chunk_substitution
+        title: 说流量接近增至三倍
+        chunk: traffic nearly tripled
+        chunkMeaning: 流量接近三倍增长
+        direction: zh_to_en
+        items:
+          - zh: 流量差不多涨到了三倍。
+            answer: Traffic nearly tripled.
+            hint: Traffic nearly tripled
+          - zh: 开源项目在 Hacker News 上榜，GitHub star 井喷。
+            answer: After trending, traffic nearly tripled to the repo.
+            hint: to the repo
+          - zh: 政务 App 纳新补贴，日活瞬间逼近三倍。
+            answer: Sign-up bonuses meant traffic nearly tripled on the civic app.
+            hint: civic app
+      - key: demand-more-than-tripled
+        kind: chunk
+        type: chunk_substitution
+        title: 说需求增至三倍以上
+        chunk: demand more than tripled after the launch
+        chunkMeaning: 上线后需求超过三倍
+        direction: zh_to_en
+        items:
+          - zh: 产品一上线，需求就不止三倍地飙。
+            answer: Demand more than tripled after the launch.
+            hint: Demand more than tripled after the launch
+          - zh: 网红同款一上架，库存预警连响三天。
+            answer: When the drop went live, demand more than tripled after the launch.
+            hint: When the drop went live
+          - zh: 客服主管说：首发周末工单是内测峰值的四倍。
+            answer: Support leads note demand more than tripled after the launch.
+            hint: Support leads note
+      - key: upgrade-tripled-capacity
+        kind: chunk
+        type: chunk_substitution
+        title: 说升级使容量增至三倍
+        chunk: upgrade tripled storage capacity
+        chunkMeaning: 升级使存储容量达三倍
+        direction: zh_to_en
+        items:
+          - zh: 升级之后，存储容量变成了三倍。
+            answer: The upgrade tripled storage capacity.
+            hint: The upgrade tripled storage capacity
+          - zh: 全闪存阵列替换机械盘，机柜密度大变样。
+            answer: The all-flash swap meant the upgrade tripled storage capacity.
+            hint: all-flash swap
+          - zh: 对象存储分层启用后，桶上限放开三倍。
+            answer: Tiering rules showed the upgrade tripled storage capacity.
+            hint: Tiering rules
+      - key: factory-tripled-production
+        kind: chunk
+        type: chunk_substitution
+        title: 说工厂产量增三倍
+        chunk: factory tripled production
+        chunkMeaning: 工厂产量提升到三倍
+        direction: zh_to_en
+        items:
+          - zh: 工厂产量已经提到三倍了。
+            answer: The factory tripled production.
+            hint: The factory tripled production
+          - zh: 夜班双班倒加机器人上料，锂电出口猛增。
+            answer: With robots and night shifts, the factory tripled production.
+            hint: With robots and night shifts
+          - zh: 当地报刊标题：老牌纺织厂靠数字化逆风翻盘。
+            answer: Headlines say the factory tripled production after going digital.
+            hint: after going digital
+      - key: company-tripled-in-value
+        kind: chunk
+        type: chunk_substitution
+        title: 说公司估值增至三倍
+        chunk: company tripled in value
+        chunkMeaning: 公司价值增至三倍
+        direction: zh_to_en
+        items:
+          - zh: 公司估值涨到了三倍。
+            answer: The company tripled in value.
+            hint: The company tripled in value
+          - zh: B 轮融资后，独角兽榜单上的排位蹿升。
+            answer: After Series B, the company tripled in value on paper.
+            hint: on paper
+          - zh: 分析师报告：核心专利布局撑起了市值跃迁。
+            answer: Analysts argue the company tripled in value on IP alone.
+            hint: on IP alone
+      - key: tripled-available-storage
+        kind: chunk
+        type: chunk_substitution
+        title: 说可用存储增至三倍
+        chunk: tripled the amount of available storage
+        chunkMeaning: 可用存储量增至三倍
+        direction: zh_to_en
+        items:
+          - zh: 我们把可用存储量提到了三倍。
+            answer: We tripled the amount of available storage.
+            hint: We tripled the amount of available storage
+          - zh: 冷归档搬上磁带库，热层仍扩了三倍空间。
+            answer: Cold tiering let us triple the amount of available storage online.
+            hint: online
+          - zh: 预算追加一块，NAS 盘位一次性加满。
+            answer: Extra budget helped us triple the amount of available storage.
+            hint: Extra budget
+      - key: traffic-tripled-after-release
+        kind: chunk
+        type: chunk_substitution
+        title: 说功能上线后流量近三倍
+        chunk: traffic nearly tripled after the feature was released
+        chunkMeaning: 功能发布后流量接近增至三倍
+        direction: zh_to_en
+        items:
+          - zh: 功能一发布，流量差不多涨到了三倍。
+            answer: Traffic nearly tripled after the feature was released.
+            hint: Traffic nearly tripled after the feature was released
+          - zh: 上线实时字幕后，晚高峰带宽监控爆表。
+            answer: Live captions meant traffic nearly tripled after the feature was released.
+            hint: Live captions
+          - zh: 灰度复盘写着：新推荐条让点击近乎翻两番。
+            answer: The canary review says traffic nearly tripled after the feature was released.
+            hint: canary review
+      - key: triple-listen
+        kind: chunk
+        type: chunk_substitution
+        title: 听懂增至三倍的说法
+        chunk: triple
+        chunkMeaning: 增至三倍；使成三倍
+        direction: en_to_zh
+        items:
+          - en: Demand more than tripled after the launch, so we paused ads to catch up.
+            answer: 上线后需求超过三倍，我们只好暂停广告去赶工。
+            hint: paused ads
+          - en: The upgrade tripled storage capacity without doubling power draw.
+            answer: 升级让存储容量增至三倍，功耗却没有加倍。
+            hint: without doubling power draw
+          - en: Revenue tripled from one million to three million once renewals stabilized.
+            answer: 续约稳住后，营收从一百万涨到了三百万。
+            hint: renewals stabilized
+      - key: triple-state
+        type: vocab_sentence_building
+        title: 说接近三倍、产能三倍与价值三倍
+        vocabWord: triple
+        vocabMeaning: 增至三倍；使成三倍
+        direction: zh_to_en
+        patterns:
+          - chunk: nearly triple
+            items:
+              - zh: 马拉松报名开放首小时，名额几乎乘三。
+                answer: Slots nearly tripled in the first signup hour.
+                hint: first signup hour
+              - zh: 暑校咨询量一个夏天就快翻到三倍。
+                answer: Summer school inquiries nearly tripled over the break.
+                hint: over the break
+          - chunk: triple production
+            items:
+              - zh: 疫苗产线连轴转，针头日产扩三倍。
+                answer: Vaccine lines tripled production on syringe output.
+                hint: syringe output
+              - zh: 农企示范园嫁接新品种，亩产目标乘三。
+                answer: The demo farm tripled production per mu with new grafts.
+                hint: with new grafts
+          - chunk: triple in value
+            items:
+              - zh: 数字藏品系列二级成交三个月翻两番。
+                answer: The NFT set tripled in value within three months.
+                hint: within three months
+              - zh: 老工业区更新，周边地块集体升值。
+                answer: Nearby lots tripled in value after the renewal.
+                hint: after the renewal
+      - key: something-triples-other
+        type: pattern_drill
+        title: 说别的东西增至三倍
+        pattern: '[Something] triples'
+        patternMeaning: 某物增至三倍
+        direction: zh_to_en
+        items:
+          - zh: 自习室通宵座位预约疫情期间翻了小两倍。
+            answer: Overnight study bookings tripled during the pandemic.
+            hint: during the pandemic
+          - zh: 户外瑜伽报名今年春天涨到了三倍。
+            answer: Outdoor yoga sign-ups tripled this spring.
+            hint: this spring
+          - zh: 投诉工单在涨价公告后一个月顶到三倍。
+            answer: Complaint tickets tripled the month after the price notice.
+            hint: after the price notice
+      - key: triple-something-other
+        type: pattern_drill
+        title: 说把别的东西增至三倍
+        pattern: triple [something]
+        patternMeaning: 使……增至三倍
+        direction: zh_to_en
+        items:
+          - zh: 慈善机构把救灾物资筹措目标提到三倍。
+            answer: The charity tripled its disaster relief target.
+            hint: disaster relief target
+          - zh: 主编把周刊页码从十二扩到三十六。
+            answer: The editor tripled the weekly page count.
+            hint: page count
+          - zh: 队长把训练跑量从五公里拉到十五。
+            answer: The captain tripled the squad's daily run distance.
+            hint: daily run distance
+      - key: triple-in-size-other
+        type: pattern_drill
+        title: 说别处规模达三倍
+        pattern: triple in size
+        patternMeaning: 规模增至三倍
+        direction: zh_to_en
+        items:
+          - zh: 流浪动物救助站领养人家数三年内乘三。
+            answer: Foster homes tripled in size for the shelter over three years.
+            hint: for the shelter
+          - zh: 微商团队从五人扩展到十五人。
+            answer: The reseller network tripled in size from five to fifteen people.
+            hint: from five to fifteen
+          - zh: 城市口袋公园面积一轮更新里扩三倍。
+            answer: Pocket parks tripled in size after the facelift round.
+            hint: after the facelift
+      - key: more-than-triple-other
+        type: pattern_drill
+        title: 说别处超过三倍增长
+        pattern: more than triple
+        patternMeaning: 增长超过三倍
+        direction: zh_to_en
+        items:
+          - zh: 双倍积分活动让商城 GMV 四倍于平时。
+            answer: Double points made GMV more than triple on the mall.
+            hint: on the mall
+          - zh: 暴雨灾害后保险理赔申请暴涨超三倍。
+            answer: Claims more than tripled after the flood.
+            hint: after the flood
+          - zh: 科研合作投稿量联合实验室成立一年破三倍数。
+            answer: Co-authored papers more than tripled after the lab opened.
+            hint: after the lab opened
+      - key: triple-capacity-other
+        type: pattern_drill
+        title: 说别的容量达三倍
+        pattern: triple capacity
+        patternMeaning: 容量增至三倍
+        direction: zh_to_en
+        items:
+          - zh: 新焊接产线把客车骨架日产乘三。
+            answer: The new line tripled capacity for bus frames.
+            hint: bus frames
+          - zh: 电解槽扩容项目让绿氢年产翻两番。
+            answer: Electrolyzer work tripled capacity for green hydrogen.
+            hint: green hydrogen
+          - zh: 考场增开两个楼层，机考座位扩三倍。
+            answer: Extra floors tripled capacity for computer-based tests.
+            hint: computer-based tests
+      - key: triple-in-value-other
+        type: pattern_drill
+        title: 说别处价值达三倍
+        pattern: triple in value
+        patternMeaning: 价值增至三倍
+        direction: zh_to_en
+        items:
+          - zh: 独立游戏获奖后，工作室股份报价猛涨。
+            answer: Studio shares tripled in value after the award.
+            hint: after the award
+          - zh: 古董茶具鉴定证书让它身价跳升三倍。
+            answer: The appraisal helped the tea set triple in value.
+            hint: tea set
+          - zh: 碳汇林项目核证后，林地交易价飙升。
+            answer: Verified credits let the woodland triple in value.
+            hint: Verified credits
+      - key: demand-tripled-build
+        type: sentence_decomposition
+        title: 把需求三年 triple 说完整
+        sourceKind: chunk
+        sourceText: demand tripled in two years
+        fullSentence: We hired ahead of forecasts because demand tripled in two years once word-of-mouth spread in the region.
+        fullSentenceZh: 口碑在区域内传开后，两年里需求增至三倍，我们只好提前扩招。
+        levels:
+          - level: 1
+            label: 核心句
+            en: Demand tripled in two years.
+            zh: 两年内需求增至三倍。
+            highlight: ''
+            hint: 先说两年需求三倍
+          - level: 2
+            label: 加原因
+            en: Demand tripled in two years once word-of-mouth spread.
+            zh: 口碑传开后，两年内需求增至三倍。
+            highlight: once word-of-mouth spread
+            hint: 加上口碑传开
+          - level: 3
+            label: 完整句
+            en: We hired ahead of forecasts because demand tripled in two years once word-of-mouth spread in the region.
+            zh: 口碑在区域内传开后，两年里需求增至三倍，我们只好提前扩招。
+            highlight: We hired ahead of forecasts
+            hint: 补上提前扩招
+      - key: tripled-production-build
+        type: sentence_decomposition
+        title: 把产量增至三倍说完整
+        sourceKind: chunk
+        sourceText: factory tripled production
+        fullSentence: Inspectors praised safety records after the factory tripled production without adding a second shift on the same line.
+        fullSentenceZh: 工厂在同一条产线没开第二班的情况下把产量提到三倍，检查员夸了安全记录。
+        levels:
+          - level: 1
+            label: 核心句
+            en: The factory tripled production.
+            zh: 工厂产量增至三倍。
+            highlight: ''
+            hint: 先说工厂产量三倍
+          - level: 2
+            label: 加方式
+            en: The factory tripled production without adding a second shift.
+            zh: 工厂没加第二班就把产量增至三倍。
+            highlight: without adding a second shift
+            hint: 加上没加第二班
+          - level: 3
+            label: 完整句
+            en: Inspectors praised safety records after the factory tripled production without adding a second shift on the same line.
+            zh: 工厂在同一条产线没开第二班的情况下把产量提到三倍，检查员夸了安全记录。
+            highlight: Inspectors praised safety records
+            hint: 补上检查员夸安全

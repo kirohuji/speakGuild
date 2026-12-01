@@ -1,0 +1,386 @@
+learning:
+  exercises:
+    pipeline:
+      - key: invite-sarah
+        kind: chunk
+        type: chunk_substitution
+        title: 说有没有邀请某人
+        chunk: did you invite Sarah
+        chunkMeaning: 你邀请莎拉了吗
+        direction: zh_to_en
+        items:
+          - zh: 周年趴你请 Sarah 了吗？
+            answer: Did you invite Sarah to the anniversary party?
+            hint: anniversary party
+          - zh: 读书会你叫上 Sarah 没？
+            answer: Did you invite Sarah to the book club?
+            hint: book club
+          - zh: 野餐名单里你有没有邀请 Sarah？
+            answer: Did you invite Sarah for the picnic?
+            hint: for the picnic
+      - key: invite-to-dinner
+        kind: chunk
+        type: chunk_substitution
+        title: 说邀请吃晚饭
+        chunk: invited us to dinner
+        chunkMeaning: 邀请我们吃晚饭
+        direction: zh_to_en
+        items:
+          - zh: 邻居邀请我们去楼下小馆吃晚饭。
+            answer: The neighbors invited us to dinner at the corner bistro.
+            hint: corner bistro
+          - zh: 导师周末邀请我们到外面聚餐。
+            answer: Our adviser invited us to dinner on Saturday.
+            hint: on Saturday
+          - zh: 甲方代表邀请我们进包间边吃边谈合同。
+            answer: The client rep invited us to dinner in a private room.
+            hint: private room
+      - key: invite-to-join
+        kind: chunk
+        type: chunk_substitution
+        title: 说邀请一起参加
+        chunk: invited me to join them
+        chunkMeaning: 邀请我跟他们一起
+        direction: zh_to_en
+        items:
+          - zh: 同事邀请我一起参加黑客松。
+            answer: Coworkers invited me to join them at the hackathon.
+            hint: at the hackathon
+          - zh: 登山社学长邀请我加入他们的夜爬。
+            answer: A senior climber invited me to join them for a night hike.
+            hint: night hike
+          - zh: 策展人邀请我一起参加开幕预览。
+            answer: The curator invited me to join them at the preview opening.
+            hint: preview opening
+      - key: invite-to-meeting
+        kind: chunk
+        type: chunk_substitution
+        title: 说受邀参加会议
+        chunk: was invited to the meeting
+        chunkMeaning: 受邀出席会议
+        direction: zh_to_en
+        items:
+          - zh: 我被邀请参加周一的合规会议。
+            answer: I was invited to the meeting on Monday about compliance.
+            hint: about compliance
+          - zh: 实习生也被邀请参加客户复盘会。
+            answer: The intern was invited to the meeting with the client review.
+            hint: client review
+          - zh: 社区代表受邀参加市政听证件会。
+            answer: A community rep was invited to the meeting on ID reforms.
+            hint: ID reforms
+      - key: invite-formally-attend
+        kind: chunk
+        type: chunk_substitution
+        title: 说正式邀请出席
+        chunk: formally invited him to attend
+        chunkMeaning: 正式邀请他出席
+        direction: zh_to_en
+        items:
+          - zh: 使馆正式邀请他出席国庆招待会。
+            answer: The embassy formally invited him to attend the National Day reception.
+            hint: National Day reception
+          - zh: 校方正式邀请他出席校庆典礼。
+            answer: The university formally invited him to attend the anniversary ceremony.
+            hint: anniversary ceremony
+          - zh: 商会正式邀请他出席产洽论坛。
+            answer: The chamber formally invited him to attend the industry forum.
+            hint: industry forum
+      - key: invite-friends-over
+        kind: chunk
+        type: chunk_substitution
+        title: 说请朋友来家里
+        chunk: invited a few friends over
+        chunkMeaning: 叫了几位朋友来家里
+        direction: zh_to_en
+        items:
+          - zh: 周六我们叫了几个朋友来家里看球。
+            answer: On Saturday we invited a few friends over to watch the match.
+            hint: watch the match
+          - zh: 搬新家那天她请了几位朋友来暖暖房。
+            answer: On move-in day she invited a few friends over.
+            hint: move-in day
+          - zh: 寒假他请了几个朋友来家里联机。
+            answer: During winter break he invited a few friends over to game online.
+            hint: game online
+      - key: invite-feedback
+        kind: chunk
+        type: chunk_substitution
+        title: 说欢迎对草稿提意见
+        chunk: invite feedback on the draft
+        chunkMeaning: 欢迎对草稿反馈
+        direction: zh_to_en
+        items:
+          - zh: 封面邮件里我请大家对草稿提意见。
+            answer: In the cover email, I invite feedback on the draft.
+            hint: cover email
+          - zh: 行长在备忘录里欢迎大家挑错。
+            answer: In the memo, the director invites feedback on the draft.
+            hint: the director
+          - zh: 产品页底部设置按钮征集意见。
+            answer: The product page button invites feedback on the draft.
+            hint: product page button
+      - key: invite-second-interview
+        kind: chunk
+        type: chunk_substitution
+        title: 说邀请二面
+        chunk: invited her back for a second interview
+        chunkMeaning: 请她回来二面
+        direction: zh_to_en
+        items:
+          - zh: HR 请她下周回来二面。
+            answer: HR invited her back for a second interview next week.
+            hint: next week
+          - zh: 硅谷团队邀她飞回去终面。
+            answer: The Bay Area team invited her back for a second interview on site.
+            hint: on site
+          - zh: 面试官欣赏她坦诚，请她后天再来聊。
+            answer: Impressed by her honesty, they invited her back for a second interview.
+            hint: Impressed by her honesty
+      - key: invite-join-discussion
+        kind: chunk
+        type: chunk_substitution
+        title: 说邀请参与讨论
+        chunk: invited me to join the discussion
+        chunkMeaning: 邀请我加入讨论
+        direction: zh_to_en
+        items:
+          - zh: 版主邀请我加入讨论楼。
+            answer: The mod invited me to join the discussion thread.
+            hint: discussion thread
+          - zh: 社群管理员拉我进政策讨论群。
+            answer: The admin invited me to join the discussion on policy.
+            hint: on policy
+          - zh: 老师在课间邀请我加入小组讨论。
+            answer: The teacher invited me to join the discussion after class.
+            hint: after class
+      - key: invite-beta-testers
+        kind: chunk
+        type: chunk_substitution
+        title: 说邀请用户内测
+        chunk: invited a few users to test the early version
+        chunkMeaning: 请几位用户测早期版本
+        direction: zh_to_en
+        items:
+          - zh: 我们邀请了十几位重度用户内测灰度版。
+            answer: We invited a few users to test the early version.
+            hint: We invited a few users
+          - zh: 社区版主挑早期玩家受邀试玩 alpha。
+            answer: Mod-picked players were invited to test the early version.
+            hint: Mod-picked players
+          - zh: 志愿者名单上的骑手受邀测新派单算法。
+            answer: Couriers on the volunteer list were invited to test the early version.
+            hint: volunteer list
+      - key: invite-participation-format
+        kind: chunk
+        type: chunk_substitution
+        title: 说流程鼓励参与
+        chunk: the format invites participation
+        chunkMeaning: 这种形式便于大家参与
+        direction: zh_to_en
+        items:
+          - zh: 圆桌环节的设计天然鼓励参与。
+            answer: The roundtable format invites participation.
+            hint: roundtable format
+          - zh: 匿名便签墙让观众愿开口。
+            answer: The anonymous wall invites participation from the audience.
+            hint: anonymous wall
+          - zh: 限时两分钟的倡议让新人也敢举手。
+            answer: The two-minute pitch slot invites participation from newcomers.
+            hint: two-minute pitch slot
+      - key: invite-listen
+        kind: chunk
+        type: chunk_substitution
+        title: 听懂对方说邀请
+        chunk: invite
+        chunkMeaning: 邀请
+        direction: en_to_zh
+        items:
+          - en: Did you invite Sarah to the rooftop stargazing, or should I text her?
+            answer: 天台观星你请 Sarah 了吗？要不要我发消息？
+            hint: rooftop stargazing
+          - en: The embassy formally invited him to attend the briefing next Monday.
+            answer: 使馆正式邀请他下周一出席简报会。
+            hint: briefing next Monday
+          - en: We invite feedback on the draft before legal locks the wording.
+            answer: 法务定稿前，欢迎大家对这个草稿提意见。
+            hint: before legal locks
+      - key: invite-state
+        type: vocab_sentence_building
+        title: 说请参加、正式邀请与征集反馈
+        vocabWord: invite
+        vocabMeaning: 邀请
+        direction: zh_to_en
+        patterns:
+          - chunk: invite someone to
+            items:
+              - zh: 团长邀请新人参加周末排练。
+                answer: The conductor invites newcomers to join weekend rehearsals.
+                hint: weekend rehearsals
+              - zh: HR 邀请候选人参加带薪试讲。
+                answer: HR invites candidates to a paid teaching demo.
+                hint: paid teaching demo
+          - chunk: formally invite
+            items:
+              - zh: 组委会正式邀请专家担任评审主席。
+                answer: The committee formally invites the expert to chair the jury.
+                hint: chair the jury
+              - zh: 领事馆正式邀请代表团参加国庆招待会。
+                answer: The consulate formally invites the delegation to the National Day reception.
+                hint: National Day reception
+          - chunk: invite feedback
+            items:
+              - zh: 开源仓库欢迎大家对 README 提反馈。
+                answer: The repo invites feedback on the README.
+                hint: on the README
+              - zh: 市长信箱邀请市民对手账草案留言。
+                answer: The mayor's inbox invites feedback on the budget draft.
+                hint: budget draft
+      - key: invite-to-other
+        type: pattern_drill
+        title: 说邀请参加别的活动
+        pattern: invite [someone] to [event]
+        patternMeaning: 邀请某人参加……
+        direction: zh_to_en
+        items:
+          - zh: 房东邀请住户参加消防演练。
+            answer: The landlord invites tenants to a fire drill.
+            hint: fire drill
+          - zh: 校长邀请校友回校讲职业故事。
+            answer: The principal invites alumni to share career stories on campus.
+            hint: career stories
+          - zh: 导游邀请团员参加早晨太极。
+            answer: The guide invites the group to morning tai chi.
+            hint: morning tai chi
+      - key: invite-join-other
+        type: pattern_drill
+        title: 说邀请一起参与别的事
+        pattern: invite [someone] to join
+        patternMeaning: 邀请加入……
+        direction: zh_to_en
+        items:
+          - zh: 队长邀请替补加入点球训练。
+            answer: The captain invites substitutes to join penalty practice.
+            hint: penalty practice
+          - zh: 博士师兄邀请她加入期刊审读小组。
+            answer: A PhD senior invites her to join the journal reading group.
+            hint: journal reading group
+          - zh: 直播主邀请观众加入协作歌单。
+            answer: The streamer invites viewers to join a collaborative playlist.
+            hint: collaborative playlist
+      - key: invite-over-other
+        type: pattern_drill
+        title: 说请朋友来家里做别的事
+        pattern: invite [friends] over
+        patternMeaning: 请朋友来家里
+        direction: zh_to_en
+        items:
+          - zh: 春节他们请朋友来家里包饺子。
+            answer: During Spring Festival they invite friends over to wrap dumplings.
+            hint: wrap dumplings
+          - zh: 期末考后她请室友来家里烤马卡龙。
+            answer: After finals she invites roommates over to bake macarons.
+            hint: bake macarons
+          - zh: 搬入新宿舍他请同学来家里试音。
+            answer: In the new dorm he invites classmates over to test speakers.
+            hint: test speakers
+      - key: invite-formally-other
+        type: pattern_drill
+        title: 说正式邀请出席别的场合
+        pattern: formally invite [someone] to attend
+        patternMeaning: 正式邀请出席
+        direction: zh_to_en
+        items:
+          - zh: 科学院正式邀请她出席授衔典礼。
+            answer: The academy formally invites her to attend the investiture.
+            hint: investiture
+          - zh: 外交部正式邀请观察员出席和会。
+            answer: The foreign ministry formally invites observers to attend the peace talks.
+            hint: peace talks
+          - zh: 工会正式邀请劳方代表出席听证会。
+            answer: The union formally invites labor reps to attend the hearing.
+            hint: the hearing
+      - key: invite-feedback-other
+        type: pattern_drill
+        title: 说在别处征集反馈
+        pattern: invite feedback on
+        patternMeaning: 欢迎对……反馈
+        direction: zh_to_en
+        items:
+          - zh: 教研组欢迎大家对新课标草案提反馈。
+            answer: The faculty invites feedback on the draft curriculum standards.
+            hint: curriculum standards
+          - zh: 地铁公司征集对夜间停运计划的反馈。
+            answer: The metro invites feedback on the night shutdown plan.
+            hint: night shutdown plan
+          - zh: 立法公开听证邀请对条款 A 提意见。
+            answer: The hearing invites feedback on clause A.
+            hint: clause A
+      - key: invite-participation-other
+        type: pattern_drill
+        title: 说别的设计鼓励参与
+        pattern: invite participation
+        patternMeaning: 鼓励参与
+        direction: zh_to_en
+        items:
+          - zh: 分组抽签让 shy 同学也愿意发言。
+            answer: Random group draws invite participation from shy students.
+            hint: shy students
+          - zh: 匿名投票器让大型讲座也有互动。
+            answer: Live polls invite participation in big lectures.
+            hint: big lectures
+          - zh: 线下贴纸墙让路人敢写下心愿。
+            answer: A sticker wall invites participation from passersby.
+            hint: passersby
+      - key: invite-dinner-build
+        type: sentence_decomposition
+        title: 把邀请赴宴说完整
+        sourceKind: chunk
+        sourceText: invited us to dinner
+        fullSentence: After the contract signing, the client invited us to dinner so we could toast without the lawyers in the room.
+        fullSentenceZh: 合同签完后，客户请我们吃晚饭，好能在没有律师的桌上举杯。
+        levels:
+          - level: 1
+            label: 核心句
+            en: The client invited us to dinner.
+            zh: 客户请我们吃晚饭。
+            highlight: ''
+            hint: 先说请吃晚饭
+          - level: 2
+            label: 加时间
+            en: After signing, the client invited us to dinner.
+            zh: 签完后客户请我们吃晚饭。
+            highlight: After signing
+            hint: 加上签完后
+          - level: 3
+            label: 完整句
+            en: After the contract signing, the client invited us to dinner so we could toast without the lawyers in the room.
+            zh: 合同签完后，客户请我们吃晚饭，好能在没有律师的桌上举杯。
+            highlight: so we could toast without the lawyers
+            hint: 补上举杯无律师
+      - key: invite-feedback-build
+        type: sentence_decomposition
+        title: 把征集反馈说完整
+        sourceKind: chunk
+        sourceText: invite feedback on the draft
+        fullSentence: In today's standup, we invite feedback on the draft before we hand it to legal at noon.
+        fullSentenceZh: 今天的站会上，我们请在中午交法务前对草稿提意见。
+        levels:
+          - level: 1
+            label: 核心句
+            en: We invite feedback on the draft.
+            zh: 我们欢迎对草稿提意见。
+            highlight: ''
+            hint: 先说征集反馈
+          - level: 2
+            label: 加场合
+            en: In standup, we invite feedback on the draft.
+            zh: 站会上我们征集对草稿的意见。
+            highlight: In standup
+            hint: 加上站会
+          - level: 3
+            label: 完整句
+            en: In today's standup, we invite feedback on the draft before we hand it to legal at noon.
+            zh: 今天的站会上，我们请在中午交法务前对草稿提意见。
+            highlight: before we hand it to legal at noon
+            hint: 补上交法务前

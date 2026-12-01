@@ -1,0 +1,26 @@
+learning:
+  exercises:
+    pipeline:
+      - key: name-question
+        kind: chunk
+        type: chunk_substitution
+        title: 问名字：换人、没听清、自己先答
+        chunk: What's your name?
+        chunkMeaning: 你叫什么名字？
+        direction: zh_to_en
+        items:
+          - zh: 嗨，你叫什么名字？
+            answer: Hi, what's your name?
+            hint: 先说 Hi，再问名字
+          - zh: 她叫什么名字？
+            answer: What's her name?
+            hint: 问她，用 her
+          - zh: 不好意思，我没听清。你叫什么名字？
+            answer: Sorry, what's your name again?
+            hint: 没听清，用 again
+          - zh: 你叫什么名字？我叫 Daniel。
+            answer: What's your name? I'm Daniel.
+            hint: 问完用 I'm 报出自己的名字
+          - zh: 我没听清他的名字。他叫什么？
+            answer: I didn't catch it. What's his name?
+            hint: 问他，用 his

@@ -1,0 +1,41 @@
+learning:
+  exercises:
+    pipeline:
+      - key: turn-left
+        type: pattern_drill
+        title: Turn left：红绿灯、银行、拐角和疑问
+        pattern: Turn left at [place].
+        patternMeaning: 在……左转。
+        direction: zh_to_en
+        items:
+          - zh: 在红绿灯处左转。
+            answer: Turn left at the traffic light.
+            hint: at 后面是转弯的参照物
+          - zh: 在银行那里左转。
+            answer: Turn left at the bank.
+            hint: 换成 the bank
+          - zh: 我应该在拐角左转吗？
+            answer: Should I turn left at the corner?
+            hint: 疑问用 Should I
+          - zh: 别在车站左转。
+            answer: Don't turn left at the station.
+            hint: 否定用 Don't turn left
+          - zh: 直走，然后在红绿灯左转。
+            answer: Go straight, then turn left at the traffic light.
+            hint: then 把直走和左转接上
+      - key: turn-left-listen
+        type: pattern_drill
+        title: 听懂左转
+        pattern: Turn left at [place].
+        patternMeaning: 在……左转。
+        direction: en_to_zh
+        items:
+          - en: Turn left at the corner.
+            answer: 在拐角处左转。
+            hint: corner 是拐角
+          - en: Should she turn left at the museum?
+            answer: 她应该在博物馆那里左转吗？
+            hint: she 用 Should she
+          - en: 'A: What do I do next? B: Turn left at the traffic light.'
+            answer: A：然后呢？B：在红绿灯处左转。
+            hint: next 是下一步

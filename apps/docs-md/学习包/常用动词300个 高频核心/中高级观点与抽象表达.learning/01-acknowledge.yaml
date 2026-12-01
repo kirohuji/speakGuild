@@ -1,0 +1,386 @@
+learning:
+  exercises:
+    pipeline:
+      - key: acknowledge-problem-first
+        kind: chunk
+        type: chunk_substitution
+        title: 说先承认问题
+        chunk: acknowledge the problem first
+        chunkMeaning: 先承认问题
+        direction: zh_to_en
+        items:
+          - zh: 我们得先承认问题。
+            answer: We need to acknowledge the problem first.
+            hint: We need to acknowledge the problem first
+          - zh: 启动改革前，管理层强调要先承认问题。
+            answer: Before reform, management stressed that we must acknowledge the problem first.
+            hint: Before reform；must acknowledge
+          - zh: 好的诊断总是先承认问题，再谈方案。
+            answer: A good diagnosis always acknowledges the problem first.
+            hint: always acknowledges
+      - key: acknowledge-that-plan-failed
+        kind: chunk
+        type: chunk_substitution
+        title: 承认原计划失败
+        chunk: acknowledged that the original plan had failed
+        chunkMeaning: 承认原计划已经失败
+        direction: zh_to_en
+        items:
+          - zh: 他承认原来的计划失败了。
+            answer: He acknowledged that the original plan had failed.
+            hint: He acknowledged that
+          - zh: 会上负责人坦白原计划没走通。
+            answer: At the meeting, the lead acknowledged that the original plan had failed.
+            hint: At the meeting
+          - zh: 邮件里她直接承认初版方案行不通。
+            answer: In the email, she acknowledged that the original plan had failed.
+            hint: In the email
+      - key: openly-acknowledge
+        kind: chunk
+        type: chunk_substitution
+        title: 说公开承认
+        chunk: openly acknowledge
+        chunkMeaning: 公开承认
+        direction: zh_to_en
+        items:
+          - zh: 公司公开承认了错误。
+            answer: The company openly acknowledged the mistake.
+            hint: The company openly acknowledged
+          - zh: 校长公开承认校园设施不足。
+            answer: The principal openly acknowledged the lack of facilities.
+            hint: lack of facilities
+          - zh: 发言人坦率承认数据有误。
+            answer: The spokesperson openly acknowledged that the data was wrong.
+            hint: that the data was wrong
+      - key: widely-acknowledged
+        kind: chunk
+        type: chunk_substitution
+        title: 说问题已获广泛承认
+        chunk: widely acknowledged
+        chunkMeaning: 广泛认可／承认
+        direction: zh_to_en
+        items:
+          - zh: 这个问题已经得到广泛承认。
+            answer: The problem is widely acknowledged.
+            hint: is widely acknowledged
+          - zh: 偏见普遍存在，已是公认事实。
+            answer: Bias is widely acknowledged across the industry.
+            hint: across the industry
+          - zh: 专家承认，沟通断层是主因之一。
+            answer: Communication gaps are widely acknowledged as a root cause.
+            hint: as a root cause
+      - key: acknowledge-responsibility
+        kind: chunk
+        type: chunk_substitution
+        title: 承认对决定负责
+        chunk: acknowledge responsibility for the decision
+        chunkMeaning: 承认对决定负有责任
+        direction: zh_to_en
+        items:
+          - zh: 他承认对这个决定负有责任。
+            answer: He acknowledged responsibility for the decision.
+            hint: acknowledged responsibility for
+          - zh: 机长事发后第一时间承认指挥责任。
+            answer: After the incident, the captain acknowledged responsibility for the decision.
+            hint: After the incident
+          - zh: 董事会上她主动承担裁撤方案的责任。
+            answer: At the board meeting, she acknowledged responsibility for the layoff plan.
+            hint: layoff plan
+      - key: acknowledge-limitations
+        kind: chunk
+        type: chunk_substitution
+        title: 说分析应承认局限
+        chunk: acknowledge its limitations
+        chunkMeaning: 承认自身局限
+        direction: zh_to_en
+        items:
+          - zh: 好的分析应该承认自身局限。
+            answer: Good analysis should acknowledge its limitations.
+            hint: Good analysis should acknowledge its limitations
+          - zh: 论文结尾坦承模型只适用于小样本。
+            answer: The paper acknowledges its limitations in small-sample settings.
+            hint: small-sample settings
+          - zh: 评审要求作者明确承认方法的短板。
+            answer: Reviewers asked the authors to acknowledge the method's limitations.
+            hint: the method's limitations
+      - key: acknowledge-receipt
+        kind: chunk
+        type: chunk_substitution
+        title: 说确认收到邮件
+        chunk: acknowledge receipt of this email
+        chunkMeaning: 确认收到此邮件
+        direction: zh_to_en
+        items:
+          - zh: 请确认收到这封邮件。
+            answer: Please acknowledge receipt of this email.
+            hint: Please acknowledge receipt of
+          - zh: 系统自动回复已确认收到申请。
+            answer: The auto-reply acknowledges receipt of the application.
+            hint: acknowledges receipt of the application
+          - zh: 合同要求乙方三天内书面确认收讫。
+            answer: The contract requires written acknowledgement of receipt within three days.
+            hint: written acknowledgement；within three days
+      - key: acknowledged-as-expert
+        kind: chunk
+        type: chunk_substitution
+        title: 说被公认为专家
+        chunk: is widely acknowledged as an expert in the field
+        chunkMeaning: 被公认为该领域专家
+        direction: zh_to_en
+        items:
+          - zh: 她被广泛认为是这个领域的专家。
+            answer: She is widely acknowledged as an expert in the field.
+            hint: She is widely acknowledged as
+          - zh: 他在东亚经济史方面被公认为权威。
+            answer: He is widely acknowledged as an expert in East Asian economic history.
+            hint: East Asian economic history
+          - zh: 这家实验室在神经科学界享有公认地位。
+            answer: The lab is widely acknowledged as an expert center in neuroscience.
+            hint: expert center
+      - key: acknowledge-team-contribution
+        kind: chunk
+        type: chunk_substitution
+        title: 认可团队贡献
+        chunk: acknowledges the team's contribution
+        chunkMeaning: 认可团队贡献
+        direction: zh_to_en
+        items:
+          - zh: 报告认可了团队的贡献。
+            answer: The report acknowledges the team's contribution.
+            hint: The report acknowledges
+          - zh: 颁奖词特别感谢志愿者付出。
+            answer: The ceremony speech acknowledges the volunteers' contribution.
+            hint: volunteers' contribution
+          - zh: 年度总结明确点名感谢研发同事。
+            answer: The year-end review acknowledges the R&D team's contribution.
+            hint: year-end review
+      - key: acknowledge-no-single-method
+        kind: chunk
+        type: chunk_substitution
+        title: 承认没有万能方法
+        chunk: acknowledge that no single method works equally well for every learner
+        chunkMeaning: 承认没有一种方法对所有学习者同样有效
+        direction: zh_to_en
+        items:
+          - zh: 我们应该承认，没有任何一种方法对所有学习者都同样有效。
+            answer: We should acknowledge that no single method works equally well for every learner.
+            hint: We should acknowledge that
+          - zh: 培训师先承认教学法因人而异，再介绍选项。
+            answer: The trainer first acknowledges that no single method works equally well for every learner.
+            hint: first acknowledges
+          - zh: 政策文件写明学习路径必须多样化。
+            answer: The policy acknowledges that no single method works equally well for every learner.
+            hint: The policy acknowledges
+      - key: acknowledge-problem-but-disagree
+        kind: chunk
+        type: chunk_substitution
+        title: 承认问题但不同意方案
+        chunk: acknowledged the problem but disagreed with the proposed solution
+        chunkMeaning: 承认问题存在但不同意提出的解决方案
+        direction: zh_to_en
+        items:
+          - zh: 他承认问题存在，但不同意提出的解决方案。
+            answer: He acknowledged the problem but disagreed with the proposed solution.
+            hint: acknowledged the problem but disagreed with
+          - zh: 议员承认交通拥堵，却反对新建收费路段。
+            answer: The lawmaker acknowledged the problem but disagreed with the proposed solution on toll lanes.
+            hint: on toll lanes
+          - zh: 班主任认可班级氛围紧张，但不赞成停课整顿。
+            answer: The homeroom teacher acknowledged the problem but disagreed with the proposed solution to suspend classes.
+            hint: to suspend classes
+      - key: acknowledge-listen
+        kind: chunk
+        type: chunk_substitution
+        title: 听懂承认与认可
+        chunk: acknowledge
+        chunkMeaning: 承认／认可
+        direction: en_to_zh
+        items:
+          - en: She acknowledged the problem but disagreed with the fix.
+            answer: 她承认了问题，但不同意提出的解决办法。
+            hint: but disagreed with the fix
+          - en: The CEO openly acknowledged the data breach.
+            answer: 首席执行官公开承认了数据泄露。
+            hint: data breach
+          - en: Being able to acknowledge uncertainty makes an argument more credible.
+            answer: 能够承认不确定性，会让论证更可信。
+            hint: more credible
+      - key: acknowledge-state
+        type: vocab_sentence_building
+        title: 说承认问题、承认 that 与确认收到
+        vocabWord: acknowledge
+        vocabMeaning: 承认
+        direction: zh_to_en
+        patterns:
+          - chunk: acknowledge that
+            items:
+              - zh: 我承认这次预测过于乐观。
+                answer: I acknowledge that this forecast was too optimistic.
+                hint: was too optimistic
+              - zh: 董事会承认现金流比预期紧。
+                answer: The board acknowledges that cash flow is tighter than expected.
+                hint: tighter than expected
+          - chunk: acknowledge responsibility for
+            items:
+              - zh: 经理承认对延误负责。
+                answer: The manager acknowledges responsibility for the delay.
+                hint: for the delay
+              - zh: 我们承认对沟通不畅负有部分责任。
+                answer: We acknowledge partial responsibility for the poor communication.
+                hint: partial responsibility
+          - chunk: acknowledge receipt of
+            items:
+              - zh: 请确认收到附件合同。
+                answer: Please acknowledge receipt of the attached contract.
+                hint: the attached contract
+              - zh: 系统已确认收到你的付款。
+                answer: The system has acknowledged receipt of your payment.
+                hint: has acknowledged receipt
+      - key: acknowledge-that-other
+        type: pattern_drill
+        title: 用 acknowledge that 承认别的情况
+        pattern: acknowledge that [clause]
+        patternMeaning: 承认……
+        direction: zh_to_en
+        items:
+          - zh: 他承认收据不见了。
+            answer: He acknowledged that the receipt was missing.
+            hint: the receipt was missing
+          - zh: 团队承认里程碑晚了三周。
+            answer: The team acknowledged that the milestone was three weeks late.
+            hint: three weeks late
+          - zh: 报告承认样本量仍偏小。
+            answer: The report acknowledges that the sample size remains small.
+            hint: remains small
+      - key: acknowledge-something-other
+        type: pattern_drill
+        title: 用 acknowledge 接名词表达承认
+        pattern: acknowledge [something]
+        patternMeaning: 承认某事
+        direction: zh_to_en
+        items:
+          - zh: 你得承认风险存在。
+            answer: You need to acknowledge the risk.
+            hint: the risk
+          - zh: 文章承认历史背景的复杂性。
+            answer: The article acknowledges the complexity of the historical context.
+            hint: historical context
+          - zh: 主持人承认现场声音问题。
+            answer: The host acknowledged the audio issue on stage.
+            hint: audio issue on stage
+      - key: need-acknowledge-that-other
+        type: pattern_drill
+        title: 说我们需要承认
+        pattern: We need to acknowledge that [clause]
+        patternMeaning: 我们需要承认……
+        direction: zh_to_en
+        items:
+          - zh: 我们需要承认用户反馈被忽视了。
+            answer: We need to acknowledge that user feedback was ignored.
+            hint: user feedback was ignored
+          - zh: 我们需要承认预算不足以支撑全套功能。
+            answer: We need to acknowledge that the budget cannot cover the full feature set.
+            hint: cannot cover the full feature set
+          - zh: 我们需要承认两位候选人都很优秀。
+            answer: We need to acknowledge that both candidates are strong.
+            hint: both candidates are strong
+      - key: openly-acknowledge-other
+        type: pattern_drill
+        title: 在别的事上公开承认
+        pattern: openly acknowledge [something]
+        patternMeaning: 公开承认
+        direction: zh_to_en
+        items:
+          - zh: 政府公开承认基建投资滞后。
+            answer: The government openly acknowledged delays in infrastructure spending.
+            hint: delays in infrastructure spending
+          - zh: 她公开承认对团队成员语气过硬。
+            answer: She openly acknowledged that her tone toward the team had been too harsh.
+            hint: too harsh
+          - zh: 厂商公开承认一批电池有缺陷。
+            answer: The manufacturer openly acknowledged a defect in one battery batch.
+            hint: one battery batch
+      - key: be-acknowledged-as-other
+        type: pattern_drill
+        title: 说在别的领域被公认
+        pattern: be acknowledged as [noun]
+        patternMeaning: 被公认为……
+        direction: zh_to_en
+        items:
+          - zh: 他被公认为可持续金融先驱。
+            answer: He is acknowledged as a pioneer in sustainable finance.
+            hint: pioneer in sustainable finance
+          - zh: 该校被公认为地区研究重镇。
+            answer: The university is widely acknowledged as a regional research hub.
+            hint: regional research hub
+          - zh: 该疗法被公认为更安全的选择。
+            answer: The therapy is acknowledged as a safer option.
+            hint: a safer option
+      - key: acknowledge-uncertainty-other
+        type: pattern_drill
+        title: 承认不确定性使论证更可信
+        pattern: acknowledge uncertainty
+        patternMeaning: 承认不确定性
+        direction: zh_to_en
+        items:
+          - zh: 承认不确定性让你的结论更站得住脚。
+            answer: Acknowledging uncertainty makes your conclusion more credible.
+            hint: Acknowledging uncertainty；more credible
+          - zh: 研究者坦然承认模型仍有盲区。
+            answer: The researchers acknowledge uncertainty in the model's blind spots.
+            hint: blind spots
+          - zh: 法官要求双方承认证据链缺口。
+            answer: The judge asked both sides to acknowledge uncertainty in the evidence chain.
+            hint: evidence chain
+      - key: acknowledge-problem-build
+        type: sentence_decomposition
+        title: 把先承认问题说完整
+        sourceKind: chunk
+        sourceText: acknowledge the problem first
+        fullSentence: Before we rewrite the policy, we need to acknowledge the problem first, even if fixing it will take months.
+        fullSentenceZh: 在重写政策之前，我们得先承认问题存在，即便解决要花数月。
+        levels:
+          - level: 1
+            label: 核心句
+            en: We need to acknowledge the problem first.
+            zh: 我们得先承认问题。
+            highlight: ''
+            hint: 先说先承认问题
+          - level: 2
+            label: 加时间
+            en: Before we rewrite the policy, we need to acknowledge the problem first.
+            zh: 重写政策前，我们得先承认问题。
+            highlight: Before we rewrite the policy
+            hint: 加上在重写政策之前
+          - level: 3
+            label: 完整句
+            en: Before we rewrite the policy, we need to acknowledge the problem first, even if fixing it will take months.
+            zh: 在重写政策之前，我们得先承认问题存在，即便解决要花数月。
+            highlight: even if fixing it will take months
+            hint: 补上即便修复要很久
+      - key: acknowledge-that-build
+        type: sentence_decomposition
+        title: 把承认局限说完整
+        sourceKind: chunk
+        sourceText: acknowledge its limitations
+        fullSentence: A thorough review should acknowledge its limitations while still recommending the pilot for a wider rollout.
+        fullSentenceZh: 一份周密的评审既要承认自身局限，仍可建议试点扩大推广。
+        levels:
+          - level: 1
+            label: 核心句
+            en: Good analysis should acknowledge its limitations.
+            zh: 好的分析应该承认自身局限。
+            highlight: ''
+            hint: 先说承认局限
+          - level: 2
+            label: 加主体
+            en: The review should acknowledge its limitations.
+            zh: 评审应该承认其局限。
+            highlight: The review
+            hint: 换成评审作主语
+          - level: 3
+            label: 完整句
+            en: A thorough review should acknowledge its limitations while still recommending the pilot for a wider rollout.
+            zh: 一份周密的评审既要承认自身局限，仍可建议试点扩大推广。
+            highlight: while still recommending the pilot
+            hint: 补上仍建议推广试点

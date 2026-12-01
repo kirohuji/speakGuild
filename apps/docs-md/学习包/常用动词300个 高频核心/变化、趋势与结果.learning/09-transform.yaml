@@ -1,0 +1,386 @@
+learning:
+  exercises:
+    pipeline:
+      - key: transform-industry
+        kind: chunk
+        type: chunk_substitution
+        title: 说彻底改变行业
+        chunk: technology transformed the industry
+        chunkMeaning: 技术彻底改变了行业
+        direction: zh_to_en
+        items:
+          - zh: 技术把这个行业翻了个底朝天。
+            answer: Technology transformed the industry.
+            hint: Technology transformed
+          - zh: 移动支付的普及让零售业面目一新。
+            answer: Mobile pay showed how technology transformed the industry.
+            hint: Mobile pay
+          - zh: 流媒体冲击下，电影院商业模式被重塑。
+            answer: Streaming forced us to admit technology transformed the industry.
+            hint: Streaming forced us
+      - key: transform-idea-into-product
+        kind: chunk
+        type: chunk_substitution
+        title: 说把想法做成产品
+        chunk: transformed the idea into a product
+        chunkMeaning: 把想法转变成产品
+        direction: zh_to_en
+        items:
+          - zh: 他们把创意做成了可售卖的产品。
+            answer: They transformed the idea into a product.
+            hint: They transformed the idea into
+          - zh: 黑客松冠军队三个月就上线 MVP。
+            answer: The hackathon winners transformed the idea into a product in three months.
+            hint: in three months
+          - zh: 专利布局完成后，原型才走向量产。
+            answer: After patents, they finally transformed the idea into a product.
+            hint: After patents
+      - key: building-transformed-into-hotel
+        kind: chunk
+        type: chunk_substitution
+        title: 说老楼改成酒店
+        chunk: old building was transformed into a hotel
+        chunkMeaning: 旧楼被改造成酒店
+        direction: zh_to_en
+        items:
+          - zh: 那栋老厂房被改造成精品酒店。
+            answer: The old building was transformed into a hotel.
+            hint: The old building was transformed into
+          - zh: 砖窑遗址如今是设计师旅店。
+            answer: The brick kiln site was transformed into a hotel for design tourists.
+            hint: for design tourists
+          - zh: 租界老银行大楼里现在有屋顶酒吧。
+            answer: The former bank building was transformed into a hotel with a rooftop bar.
+            hint: with a rooftop bar
+      - key: transforming-way-people-work
+        kind: chunk
+        type: chunk_substitution
+        title: 说正在改变人们工作方式
+        chunk: AI is transforming the way people work
+        chunkMeaning: 人工智能正在改变人们的工作方式
+        direction: zh_to_en
+        items:
+          - zh: 人工智能正在改变人们的工作方式。
+            answer: AI is transforming the way people work.
+            hint: AI is transforming
+          - zh: 代码助手让很多程序员先写测试再写实现。
+            answer: Coding copilots show AI is transforming the way people work.
+            hint: Coding copilots
+          - zh: 语音纪要工具让销售少写会议纪要。
+            answer: Voice note tools mean AI is transforming the way people work.
+            hint: Voice note tools
+      - key: experience-transformed-him
+        kind: chunk
+        type: chunk_substitution
+        title: 说经历完全改变了他
+        chunk: experience completely transformed him
+        chunkMeaning: 经历完全改变了他
+        direction: zh_to_en
+        items:
+          - zh: 那段经历彻底重塑了他。
+            answer: Experience completely transformed him.
+            hint: Experience completely transformed him
+          - zh: 战地采访回来后，他整个人沉静许多。
+            answer: After war reporting, experience completely transformed him.
+            hint: After war reporting
+          - zh: 独自环球骑行一年，他的优先级全变了。
+            answer: A solo year cycling the globe completely transformed him through experience.
+            hint: cycling the globe
+      - key: radically-transform-process
+        kind: chunk
+        type: chunk_substitution
+        title: 说彻底改变流程
+        chunk: technology radically transformed the process
+        chunkMeaning: 技术从根本上改变了流程
+        direction: zh_to_en
+        items:
+          - zh: 技术把整套流程改写了。
+            answer: Technology radically transformed the process.
+            hint: Technology radically transformed
+          - zh: 机器人分拣让仓储夜班人手减半。
+            answer: Robot sorting is how technology radically transformed the process.
+            hint: Robot sorting
+          - zh: 电子签章让合同审批从一周缩到一天。
+            answer: E-signatures show technology radically transformed the process.
+            hint: E-signatures
+      - key: online-booking-transformed-travel
+        kind: chunk
+        type: chunk_substitution
+        title: 说在线预订改变了旅游业
+        chunk: online booking transformed the travel industry
+        chunkMeaning: 在线预订改变了旅游业
+        direction: zh_to_en
+        items:
+          - zh: 在线预订重塑了旅游业。
+            answer: Online booking transformed the travel industry.
+            hint: Online booking transformed
+          - zh: 低价机票聚合器让旅行社门店锐减。
+            answer: Fare aggregators proved online booking transformed the travel industry.
+            hint: Fare aggregators
+          - zh: 民宿平台改变了城市短租格局。
+            answer: Short-term rental platforms are part of how online booking transformed the travel industry.
+            hint: Short-term rental platforms
+      - key: caterpillar-transforms-butterfly
+        kind: chunk
+        type: chunk_substitution
+        title: 说毛毛虫变蝴蝶
+        chunk: caterpillar transforms into a butterfly
+        chunkMeaning: 毛毛虫变成蝴蝶
+        direction: zh_to_en
+        items:
+          - zh: 毛毛虫会化作蝴蝶。
+            answer: The caterpillar transforms into a butterfly.
+            hint: transforms into a butterfly
+          - zh: 自然课里孩子们观察蛹如何破壳。
+            answer: In class, kids watch the caterpillar transform into a butterfly.
+            hint: In class
+          - zh: 书记员在图鉴旁标注变态发育阶段。
+            answer: The journal notes that the caterpillar transforms into a butterfly.
+            hint: The journal notes
+      - key: redesign-transformed-ux
+        kind: chunk
+        type: chunk_substitution
+        title: 说改版改变了体验
+        chunk: redesign transformed the user experience
+        chunkMeaning: 重新设计改变了用户体验
+        direction: zh_to_en
+        items:
+          - zh: 这次改版让体验焕然一新。
+            answer: The redesign transformed the user experience.
+            hint: The redesign transformed
+          - zh: 新导航去掉三级菜单，老人用得顺了。
+            answer: Flattening menus showed the redesign transformed the user experience.
+            hint: Flattening menus
+          - zh: 深色模式和更大字号赢得无障碍好评。
+            answer: Dark mode and larger type helped the redesign transform the user experience.
+            hint: Dark mode
+      - key: lighting-transformed-space
+        kind: chunk
+        type: chunk_substitution
+        title: 说灯光改造了空间
+        chunk: better lighting transformed the space
+        chunkMeaning: 更好的灯光让空间焕然一新
+        direction: zh_to_en
+        items:
+          - zh: 更好的灯光让整个空间活了起来。
+            answer: Better lighting transformed the space.
+            hint: Better lighting transformed
+          - zh: 暖色射灯一打，画廊像换了展厅。
+            answer: Warm spotlights showed how better lighting transformed the space.
+            hint: Warm spotlights
+          - zh: 天窗补光后，阁楼书房不再昏暗压迫。
+            answer: Skylight fill light means better lighting transformed the space.
+            hint: Skylight fill light
+      - key: major-change-transformed-workflow
+        kind: chunk
+        type: chunk_substitution
+        title: 说一大改动重写流程
+        chunk: one major change transformed the entire workflow
+        chunkMeaning: 一处大改动改变了整个工作流
+        direction: zh_to_en
+        items:
+          - zh: 一处关键改动让整个流程换了样。
+            answer: One major change transformed the entire workflow.
+            hint: One major change transformed
+          - zh: 引入主干开发后，发布节奏稳多了。
+            answer: Switching to trunk-based dev—one major change transformed the entire workflow.
+            hint: trunk-based dev
+          - zh: 病历电子化那次升级，护理交接彻底不同。
+            answer: Going digital with charts was one major change that transformed the entire workflow.
+            hint: going digital
+      - key: transform-listen
+        kind: chunk
+        type: chunk_substitution
+        title: 听懂 transform 相关表达
+        chunk: transform
+        chunkMeaning: 彻底改变
+        direction: en_to_zh
+        items:
+          - en: The renovation transformed a warehouse into loft offices.
+            answer: 这次翻新把仓库改造成了loft办公室。
+            hint: loft offices
+          - en: Repeated practice can gradually transform hesitation into fluency.
+            answer: 反复练习能逐渐把犹豫变成流利。
+            hint: hesitation into fluency
+          - en: Better lighting transformed the studio overnight.
+            answer: 更好的灯光一夜之间让工作室焕然一新。
+            hint: overnight
+      - key: transform-state
+        type: vocab_sentence_building
+        title: 说转变成、改造行业与改体验
+        vocabWord: transform
+        vocabMeaning: 彻底改变
+        direction: zh_to_en
+        patterns:
+          - chunk: transform into
+            items:
+              - zh: 闲置车库被改造成录音棚。
+                answer: The unused garage was transformed into a recording studio.
+                hint: recording studio
+              - zh: 废矿区打算改造成地质公园。
+                answer: The mined-out pit may be transformed into a geopark.
+                hint: geopark
+          - chunk: transform an industry
+            items:
+              - zh: 开源软件曾彻底改变服务器行业。
+                answer: Open source once transformed an industry built on proprietary servers.
+                hint: proprietary servers
+              - zh: 廉价卫星照片正在改变农业监测业。
+                answer: Cheap satellite imagery is transforming an industry around farm monitoring.
+                hint: farm monitoring
+          - chunk: transform experience
+            items:
+              - zh: 无障碍坡道改写了轮椅用户的进店体验。
+                answer: The ramp transformed experience for wheelchair users entering the shop.
+                hint: wheelchair users
+              - zh: 实时字幕功能改变了听障观众的观赛体验。
+                answer: Live captions transformed experience for deaf viewers at the match.
+                hint: deaf viewers
+      - key: transform-a-into-b-other
+        type: pattern_drill
+        title: 说把别的 A 变成 B
+        pattern: transform [A] into [B]
+        patternMeaning: 把A转变成B
+        direction: zh_to_en
+        items:
+          - zh: 发酵把葡萄汁酿成酒。
+            answer: Fermentation transforms grape juice into wine.
+            hint: grape juice into wine
+          - zh: 培训把应届生理成能独立带班的主管。
+            answer: The program transforms graduates into shift leads who can run a floor alone.
+            hint: shift leads
+          - zh: 旧码头将改成滨水公园。
+            answer: The city will transform the old pier into a waterfront park.
+            hint: waterfront park
+      - key: radically-transform-other
+        type: pattern_drill
+        title: 说彻底改变别的东西
+        pattern: radically transform [something]
+        patternMeaning: 彻底改变……
+        direction: zh_to_en
+        items:
+          - zh: 卫星互联网可能彻底改变偏远地区联网方式。
+            answer: Satellite internet could radically transform connectivity in remote areas.
+            hint: connectivity in remote areas
+          - zh: 新教材大纲彻底改了高考写作训练。
+            answer: The syllabus radically transformed writing prep for the exam.
+            hint: writing prep
+          - zh: 无痛分娩普及重塑了很多产妇的分娩体验。
+            answer: Epidurals radically transformed labor experience for many mothers.
+            hint: labor experience
+      - key: transform-way-other
+        type: pattern_drill
+        title: 说改变别的做事方式
+        pattern: transform the way [clause]
+        patternMeaning: 改变……的方式
+        direction: zh_to_en
+        items:
+          - zh: 共享单车改变了我们短途出行的习惯。
+            answer: Bike sharing transformed the way we make short trips.
+            hint: make short trips
+          - zh: 群收款小程序改了班级凑份子流程。
+            answer: Group payment apps transformed the way classes collect money.
+            hint: collect money
+          - zh: 电子病历改变了医生查房记笔记的方式。
+            answer: EMRs transformed the way doctors take notes on rounds.
+            hint: on rounds
+      - key: be-transformed-into-other
+        type: pattern_drill
+        title: 说别处被改造成
+        pattern: "[something] was transformed into [something]"
+        patternMeaning: ……被改造成……
+        direction: zh_to_en
+        items:
+          - zh: 旧机场候机楼现在是文创市集。
+            answer: The old terminal was transformed into a creative market.
+            hint: creative market
+          - zh: 矿井竖井改作深空望远镜冷却井。
+            answer: The mine shaft was transformed into a cooling well for a telescope.
+            hint: cooling well
+          - zh: 废弃铁轨沿线变成骑行绿道。
+            answer: The abandoned rail line was transformed into a cycling greenway.
+            hint: cycling greenway
+      - key: transform-space-other
+        type: pattern_drill
+        title: 说别处因改造而焕新
+        pattern: transform a space
+        patternMeaning: 改造空间
+        direction: zh_to_en
+        items:
+          - zh: 几盆绿植就把玄关变得温馨多了。
+            answer: A few plants can transform a space like the entryway.
+            hint: like the entryway
+          - zh: 镜面墙让小厨房显得敞亮。
+            answer: Mirror panels can transform a space as small as this kitchen.
+            hint: as small as this kitchen
+          - zh: 声学棉板把嘈杂会议室变得可录音。
+            answer: Acoustic panels transformed a space—the noisy meeting room—into a recordable studio.
+            hint: recordable studio
+      - key: passive-into-active-transform
+        type: pattern_drill
+        title: 说知识从被动变主动
+        pattern: transform passive knowledge into [something]
+        patternMeaning: 把被动知识转化为……
+        direction: zh_to_en
+        items:
+          - zh: 持续口语输出能把被动词汇变成脱口表达。
+            answer: Regular speaking can transform passive knowledge into ready expressions.
+            hint: ready expressions
+          - zh: 刻意复述有助于把看懂语法变成能用语法。
+            answer: Deliberate recall can transform passive knowledge into usable grammar.
+            hint: usable grammar
+          - zh: 场景演练帮护士把书本步骤变成 bedside 技能。
+            answer: Scenario drills transform passive knowledge into bedside skills for nurses.
+            hint: bedside skills
+      - key: transform-into-product-build
+        type: sentence_decomposition
+        title: 把想法变产品说完整
+        sourceKind: chunk
+        sourceText: transformed the idea into a product
+        fullSentence: Within six months, the founders transformed the idea into a product customers could preorder before mass production.
+        fullSentenceZh: 半年内，创始人把创意做成了顾客可预约量产的产品。
+        levels:
+          - level: 1
+            label: 核心句
+            en: They transformed the idea into a product.
+            zh: 他们把想法做成了产品。
+            highlight: ''
+            hint: 先说想法变产品
+          - level: 2
+            label: 加时间
+            en: Within six months, they transformed the idea into a product.
+            zh: 半年内，他们把想法做成了产品。
+            highlight: Within six months
+            hint: 加上半年内
+          - level: 3
+            label: 完整句
+            en: Within six months, the founders transformed the idea into a product customers could preorder before mass production.
+            zh: 半年内，创始人把创意做成了顾客可预约量产的产品。
+            highlight: customers could preorder
+            hint: 补上可预约量产
+      - key: transform-ux-build
+        type: sentence_decomposition
+        title: 把改版改体验说完整
+        sourceKind: chunk
+        sourceText: redesign transformed the user experience
+        fullSentence: After user interviews, the redesign transformed the user experience so first-time visitors could finish checkout without calling support.
+        fullSentenceZh: 用户访谈后，改版让首次访客无需找客服就能完成结账，体验完全不同。
+        levels:
+          - level: 1
+            label: 核心句
+            en: The redesign transformed the user experience.
+            zh: 改版改变了用户体验。
+            highlight: ''
+            hint: 先说改版改体验
+          - level: 2
+            label: 加背景
+            en: After user interviews, the redesign transformed the user experience.
+            zh: 用户访谈后，改版改变了用户体验。
+            highlight: After user interviews
+            hint: 加上用户访谈后
+          - level: 3
+            label: 完整句
+            en: After user interviews, the redesign transformed the user experience so first-time visitors could finish checkout without calling support.
+            zh: 用户访谈后，改版让首次访客无需找客服就能完成结账，体验完全不同。
+            highlight: without calling support
+            hint: 补上无需找客服

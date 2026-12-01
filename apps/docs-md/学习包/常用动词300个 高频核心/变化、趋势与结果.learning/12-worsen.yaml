@@ -1,0 +1,386 @@
+learning:
+  exercises:
+    pipeline:
+      - key: situation-worsened-overnight
+        kind: chunk
+        type: chunk_substitution
+        title: 说局势一夜恶化
+        chunk: situation worsened overnight
+        chunkMeaning: 局势一夜之间恶化
+        direction: zh_to_en
+        items:
+          - zh: 局势一夜之间急转直下。
+            answer: The situation worsened overnight.
+            hint: The situation worsened overnight
+          - zh: 谈判破裂消息一出，边境气氛骤紧。
+            answer: When talks collapsed, the situation worsened overnight at the border.
+            hint: at the border
+          - zh: 水库险情通报后，下游疏散令连夜升级。
+            answer: After the dam bulletin, the situation worsened overnight downstream.
+            hint: downstream
+      - key: delay-worsened-problem
+        kind: chunk
+        type: chunk_substitution
+        title: 说拖延让问题更糟
+        chunk: delay worsened the problem
+        chunkMeaning: 拖延使问题恶化
+        direction: zh_to_en
+        items:
+          - zh: 一拖再拖，问题更严重了。
+            answer: The delay worsened the problem.
+            hint: The delay worsened
+          - zh: 漏水三天才叫物业，天花板泡烂了。
+            answer: Waiting three days meant the delay worsened the problem with the ceiling.
+            hint: with the ceiling
+          - zh: 疫苗接种排队失控，暴晒加重老人不适。
+            answer: Chaotic queues show how the delay worsened the problem on vaccination day.
+            hint: vaccination day
+      - key: performance-continued-worsen
+        kind: chunk
+        type: chunk_substitution
+        title: 说表现持续变差
+        chunk: performance continued to worsen
+        chunkMeaning: 表现持续恶化
+        direction: zh_to_en
+        items:
+          - zh: 表现还在不断下滑。
+            answer: Performance continued to worsen.
+            hint: Performance continued to worsen
+          - zh: 连败五场后，球迷要求换帅声浪越来越高。
+            answer: After five straight losses, performance continued to worsen under the same coach.
+            hint: five straight losses
+          - zh: 内存泄漏没修，接口 p99 屡创新高。
+            answer: With the leak unfixed, performance continued to worsen on the API.
+            hint: on the API
+      - key: problem-may-worsen-over-time
+        kind: chunk
+        type: chunk_substitution
+        title: 说问题可能越拖越糟
+        chunk: problem may worsen over time
+        chunkMeaning: 问题可能随时间恶化
+        direction: zh_to_en
+        items:
+          - zh: 这个问题放着可能会越来越糟。
+            answer: The problem may worsen over time.
+            hint: The problem may worsen over time
+          - zh: 屋顶渗水不修，梁柱锈蚀会加速。
+            answer: Ignoring the roof leak means the problem may worsen over time in the beams.
+            hint: in the beams
+          - zh: 轻微牙裂不处理，咀嚼时可能整块崩掉。
+            answer: A small crack shows the problem may worsen over time when you chew.
+            hint: when you chew
+      - key: closure-worsened-congestion
+        kind: chunk
+        type: chunk_substitution
+        title: 说封路加剧拥堵
+        chunk: road closure worsened congestion
+        chunkMeaning: 封路加重了拥堵
+        direction: zh_to_en
+        items:
+          - zh: 封路让堵车更严重了。
+            answer: The road closure worsened congestion.
+            hint: The road closure worsened congestion
+          - zh: 主线养护没同步开放辅道，早高峰堵成停车场。
+            answer: Without a relief lane, the road closure worsened congestion at rush hour.
+            hint: rush hour
+          - zh: 马拉松封桥把车流挤进老旧城区。
+            answer: The marathon bridge shutdown worsened congestion in the old town.
+            hint: old town
+      - key: conditions-rapidly-worsened
+        kind: chunk
+        type: chunk_substitution
+        title: 说状况迅速恶化
+        chunk: conditions rapidly worsened
+        chunkMeaning: 状况迅速恶化
+        direction: zh_to_en
+        items:
+          - zh: 情况急速变差。
+            answer: Conditions rapidly worsened.
+            hint: Conditions rapidly worsened
+          - zh: 暴风雪两小时内能见度归零，救援队被迫暂停。
+            answer: In two hours of blizzard, conditions rapidly worsened for the rescue team.
+            hint: for the rescue team
+          - zh: 哭闹婴孩出现紫绀，护士立刻升级抢救。
+            answer: When cyanosis appeared, conditions rapidly worsened for the infant.
+            hint: for the infant
+      - key: issue-gradually-worsened
+        kind: chunk
+        type: chunk_substitution
+        title: 说问题慢慢加重
+        chunk: issue gradually worsened
+        chunkMeaning: 问题逐渐恶化
+        direction: zh_to_en
+        items:
+          - zh: 问题一点点变严重了。
+            answer: The issue gradually worsened.
+            hint: The issue gradually worsened
+          - zh: 键盘个别键失灵半年，如今整列无响应。
+            answer: Over six months, the issue gradually worsened from sticky keys to dead columns.
+            hint: dead columns
+          - zh: 邻居噪音从周末扩到工作日深夜。
+            answer: The noise complaint shows the issue gradually worsened across the week.
+            hint: across the week
+      - key: arguing-worsen-situation
+        kind: chunk
+        type: chunk_substitution
+        title: 说争吵只会更糟
+        chunk: arguing now will only worsen the situation
+        chunkMeaning: 现在争吵只会让情况更糟
+        direction: zh_to_en
+        items:
+          - zh: 现在吵起来只会火上浇油。
+            answer: Arguing now will only worsen the situation.
+            hint: Arguing now will only worsen
+          - zh: 年会酒桌上别翻旧账，经理劝大家冷静。
+            answer: At the banquet, the manager said arguing now will only worsen the situation.
+            hint: At the banquet
+          - zh: 家长群里互相指责，班主任提醒先对孩子好。
+            answer: In the chat, the homeroom teacher warned that arguing now will only worsen the situation.
+            hint: homeroom teacher
+      - key: weather-worsened-overnight
+        kind: chunk
+        type: chunk_substitution
+        title: 说天气一夜变坏
+        chunk: weather worsened overnight
+        chunkMeaning: 天气一夜之间变差
+        direction: zh_to_en
+        items:
+          - zh: 天气一夜变差了。
+            answer: The weather worsened overnight.
+            hint: The weather worsened overnight
+          - zh: 露营计划泡汤，雷达图凌晨变红。
+            answer: Campers woke to find the weather worsened overnight on the radar.
+            hint: on the radar
+          - zh: 港口作业叫停，阵风预报上调两级。
+            answer: Port ops halted because the weather worsened overnight.
+            hint: Port ops halted
+      - key: rule-worsened-existing-problem
+        kind: chunk
+        type: chunk_substitution
+        title: 说新规加重旧患
+        chunk: new rule worsened an existing problem
+        chunkMeaning: 新规定使原有问题恶化
+        direction: zh_to_en
+        items:
+          - zh: 新规让原来的麻烦更麻烦了。
+            answer: The new rule worsened an existing problem.
+            hint: The new rule worsened
+          - zh: 限塑令没配套回收点，街边垃圾更乱。
+            answer: Without recycling bins, the new rule worsened an existing problem with street litter.
+            hint: street litter
+          - zh: 加班申报制本意减负，结果汇报更细碎。
+            answer: Meant to cut overtime, the new rule worsened an existing problem with micro-reporting.
+            hint: micro-reporting
+      - key: ignoring-allows-worsen
+        kind: chunk
+        type: chunk_substitution
+        title: 说漠视会让问题恶化
+        chunk: ignoring the problem usually allows it to worsen
+        chunkMeaning: 忽视问题往往会让它恶化
+        direction: zh_to_en
+        items:
+          - zh: 放任不管，问题往往会越来越严重。
+            answer: Ignoring the problem usually allows it to worsen.
+            hint: Ignoring the problem usually allows
+          - zh: 牙医说小洞不补，迟早要根管。
+            answer: The dentist said ignoring the problem usually allows it to worsen.
+            hint: The dentist said
+          - zh: 运维告警调静音，不等于风险会自己消失。
+            answer: Muting alerts shows that ignoring the problem usually allows it to worsen.
+            hint: Muting alerts
+      - key: worsen-listen
+        kind: chunk
+        type: chunk_substitution
+        title: 听懂 worsen 相关表达
+        chunk: worsen
+        chunkMeaning: 恶化
+        direction: en_to_zh
+        items:
+          - en: Concentration worsens when I'm tired.
+            answer: 我累了注意力就会变差。
+            hint: when I'm tired
+          - en: A quick fix solved one issue but worsened another.
+            answer: 权宜之计解决了一个问题，却让另一个更严重。
+            hint: worsened another
+          - en: Conditions rapidly worsened after the storm made landfall.
+            answer: 暴风雨登陆后情况迅速恶化。
+            hint: made landfall
+      - key: worsen-state
+        type: vocab_sentence_building
+        title: 说快速恶化、逐渐恶化与使情况更糟
+        vocabWord: worsen
+        vocabMeaning: 恶化
+        direction: zh_to_en
+        patterns:
+          - chunk: rapidly worsen
+            items:
+              - zh: 酸雨来袭时湖泊 pH 会在数小时内骤降。
+                answer: Lake pH can rapidly worsen within hours when acid rain hits.
+                hint: acid rain
+              - zh: 脱水让中暑跑者状态急转直下。
+                answer: Dehydration can make a runner's condition rapidly worsen.
+                hint: runner's condition
+          - chunk: gradually worsen
+            items:
+              - zh: 长期久坐会让腰背慢性疼痛加重。
+                answer: Sitting all day can make back pain gradually worsen.
+                hint: back pain
+              - zh: 手机电池老化后续航逐月缩水。
+                answer: An aging phone battery gradually worsens battery life each month.
+                hint: battery life
+          - chunk: worsen the situation
+            items:
+              - zh: 慌报火警只会增添混乱。
+                answer: A false fire alarm will only worsen the situation.
+                hint: false fire alarm
+              - zh: 批评同事公开场合吵架会火上浇油。
+                answer: Calling someone out in public can worsen the situation at work.
+                hint: at work
+      - key: something-worsens-other
+        type: pattern_drill
+        title: 说别处情况变差
+        pattern: "[something] worsens"
+        patternMeaning: ……恶化
+        direction: zh_to_en
+        items:
+          - zh: 通胀预期抬升，民生焦虑加重。
+            answer: Inflation expectations worsen as groceries cost more.
+            hint: groceries cost more
+          - zh: 连续阴雨后，墙霉扩散加速。
+            answer: Mold worsens after days of damp weather.
+            hint: damp weather
+          - zh: 缺觉第三晚，脾气明显更急。
+            answer: My temper worsens on the third short night.
+            hint: third short night
+      - key: worsen-something-other
+        type: pattern_drill
+        title: 说让别的事更糟
+        pattern: worsen [something]
+        patternMeaning: 使……恶化
+        direction: zh_to_en
+        items:
+          - zh: 错误公关声明毁了仅剩的信任。
+            answer: A clumsy statement worsened the little trust that remained.
+            hint: trust that remained
+          - zh: 继续灌溉盐碱地只会加重土壤板结。
+            answer: More irrigation will worsen soil salinity on this field.
+            hint: soil salinity
+          - zh: 加税 rumor 打击了本来就不稳的投资情绪。
+            answer: Tax rumors worsened fragile investor sentiment.
+            hint: investor sentiment
+      - key: worsen-over-time-other
+        type: pattern_drill
+        title: 说别处会随时间恶化
+        pattern: worsen over time
+        patternMeaning: 随时间恶化
+        direction: zh_to_en
+        items:
+          - zh: 软骨磨损不治疗，走路会越来越疼。
+            answer: Cartilage wear can worsen over time without treatment.
+            hint: without treatment
+          - zh: 老旧管道锈蚀会让漏水概率逐年升高。
+            answer: Rust in old pipes can worsen over time.
+            hint: old pipes
+          - zh: 团队若从不复盘，沟通摩擦会积累。
+            answer: Team friction can worsen over time without retrospectives.
+            hint: without retrospectives
+      - key: worsen-overnight-other
+        type: pattern_drill
+        title: 说别处一夜变坏
+        pattern: worsen overnight
+        patternMeaning: 一夜之间恶化
+        direction: zh_to_en
+        items:
+          - zh: 汇率干预失败后，本币隔夜暴跌。
+            answer: The currency worsened overnight after failed intervention.
+            hint: failed intervention
+          - zh: 突发断供让芯片交货预期掉头向下。
+            answer: A supply cut worsened delivery outlooks overnight.
+            hint: delivery outlooks
+          - zh: 孩子皮疹扩散，奶爸凌晨送医。
+            answer: The rash worsened overnight and sent Dad to the ER at dawn.
+            hint: at dawn
+      - key: worsen-existing-other
+        type: pattern_drill
+        title: 说加重别的旧问题
+        pattern: worsen an existing problem
+        patternMeaning: 使已有问题恶化
+        direction: zh_to_en
+        items:
+          - zh: 临时补丁让内存泄露的老毛病复发得更凶。
+            answer: A hotfix worsened an existing problem with memory leaks.
+            hint: memory leaks
+          - zh: 禁摩令没补公交，通勤瓶颈更堵。
+            answer: The bike ban worsened an existing problem on commuter routes.
+            hint: commuter routes
+          - zh: 外加甜味剂可能刺激原本敏感的肠胃。
+            answer: Extra sweeteners can worsen an existing problem with digestion.
+            hint: with digestion
+      - key: continue-worsen-other
+        type: pattern_drill
+        title: 说别处持续恶化
+        pattern: continue to worsen
+        patternMeaning: 持续恶化
+        direction: zh_to_en
+        items:
+          - zh: 干旱一季接一季，水库见底新闻不绝。
+            answer: Drought seasons continue to worsen as reservoirs hit record lows.
+            hint: record lows
+          - zh: 失眠若不治，白天失误会连环出现。
+            answer: Daytime mistakes continue to worsen when insomnia goes untreated.
+            hint: insomnia goes untreated
+          - zh: 禽流感疫区扩大，扑杀压力升温。
+            answer: Culling pressure continues to worsen as bird flu spreads.
+            hint: bird flu spreads
+      - key: worsen-situation-build
+        type: sentence_decomposition
+        title: 把争吵雪上加霜说完整
+        sourceKind: chunk
+        sourceText: arguing now will only worsen the situation
+        fullSentence: In front of the client, arguing now will only worsen the situation, so we tabled the blame game until tonight.
+        fullSentenceZh: 在客户面前争吵只会火上浇油，我们把追责留到今晚再说。
+        levels:
+          - level: 1
+            label: 核心句
+            en: Arguing now will only worsen the situation.
+            zh: 现在争吵只会使情况恶化。
+            highlight: ''
+            hint: 先说争吵火上浇油
+          - level: 2
+            label: 加场合
+            en: In front of the client, arguing now will only worsen the situation.
+            zh: 在客户面前，争吵只会使情况恶化。
+            highlight: In front of the client
+            hint: 加上在客户面前
+          - level: 3
+            label: 完整句
+            en: In front of the client, arguing now will only worsen the situation, so we tabled the blame game until tonight.
+            zh: 在客户面前争吵只会火上浇油，我们把追责留到今晚再说。
+            highlight: tabled the blame game until tonight
+            hint: 补上留到今晚再说
+      - key: worsen-overnight-build
+        type: sentence_decomposition
+        title: 把局势一夜恶化说完整
+        sourceKind: chunk
+        sourceText: situation worsened overnight
+        fullSentence: After the surprise election results, the situation worsened overnight, and embassies issued travel warnings by dawn.
+        fullSentenceZh: 突发选举结果出炉后，局势一夜恶化，天亮前使馆就发布了旅行警告。
+        levels:
+          - level: 1
+            label: 核心句
+            en: The situation worsened overnight.
+            zh: 局势一夜之间恶化。
+            highlight: ''
+            hint: 先说局势一夜恶化
+          - level: 2
+            label: 加原因
+            en: After the surprise election results, the situation worsened overnight.
+            zh: 突发选举结果后，局势一夜之间恶化。
+            highlight: After the surprise election results
+            hint: 加上突发选举结果
+          - level: 3
+            label: 完整句
+            en: After the surprise election results, the situation worsened overnight, and embassies issued travel warnings by dawn.
+            zh: 突发选举结果出炉后，局势一夜恶化，天亮前使馆就发布了旅行警告。
+            highlight: embassies issued travel warnings by dawn
+            hint: 补上天亮前旅行警告

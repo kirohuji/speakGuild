@@ -1,0 +1,67 @@
+learning:
+  exercises:
+    pipeline:
+      - key: looking-for
+        type: pattern_drill
+        title: I'm looking for：夹克、便宜的、跑鞋
+        pattern: I'm looking for [something].
+        patternMeaning: 我在找……
+        direction: zh_to_en
+        items:
+          - zh: 我想买一件夹克。
+            answer: I'm looking for a jacket.
+            hint: looking for 是在找、想买
+          - zh: 我想找便宜一点的。
+            answer: I'm looking for something cheaper.
+            hint: something cheaper 是便宜一点的
+          - zh: 她想买一双跑鞋。
+            answer: She's looking for a pair of running shoes.
+            hint: a pair of 用于一双鞋
+          - zh: 我不是在找外套。我在找夹克。
+            answer: I'm not looking for a coat. I'm looking for a jacket.
+            hint: not looking for 先否定
+          - zh: 需要帮忙吗？我想找简单一点的。
+            answer: Can I help you? Yeah, I'm looking for something simple.
+            hint: something simple 是简单一点的
+      - key: looking-for-listen
+        type: pattern_drill
+        title: 听懂 I'm looking for
+        pattern: I'm looking for [something].
+        patternMeaning: 我在找……
+        direction: en_to_zh
+        items:
+          - en: I'm looking for a black jacket.
+            answer: 我想买一件黑色夹克。
+            hint: black 是黑色
+          - en: He isn't looking for shoes. He's looking for a jacket.
+            answer: 他不是在找鞋。他在找夹克。
+            hint: isn't looking for 是否定
+          - en: 'A: Can I help you? B: Yeah, I''m looking for a pair of running shoes.'
+            answer: A：需要帮忙吗？B：好的，我想买一双跑鞋。
+            hint: Yeah 对应好的
+      - key: looking-for-expand
+        type: sentence_decomposition
+        title: 从找夹克扩到颜色和尺码
+        sourceKind: pattern
+        sourceText: I'm looking for [something].
+        fullSentence: I'm looking for a simple jacket in black, in medium.
+        fullSentenceZh: 我想买一件简单的黑色夹克，M 码。
+        levels:
+          - level: 1
+            label: 先说找什么
+            en: I'm looking for a jacket.
+            zh: 我想买一件夹克。
+            hint: 用 I'm looking for
+            highlight: ''
+          - level: 2
+            label: 加上风格和颜色
+            en: I'm looking for a simple jacket in black.
+            zh: 我想买一件简单的黑色夹克。
+            hint: simple 和 in black
+            highlight: a simple jacket in black
+          - level: 3
+            label: 加上尺码
+            en: I'm looking for a simple jacket in black, in medium.
+            zh: 我想买一件简单的黑色夹克，M 码。
+            hint: in medium 是 M 码
+            highlight: in medium

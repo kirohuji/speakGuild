@@ -1,0 +1,67 @@
+learning:
+  exercises:
+    pipeline:
+      - key: do-you-want-to
+        type: pattern_drill
+        title: Do you want to：喝咖啡、一起去、今晚吃饭
+        pattern: Do you want to [verb phrase]?
+        patternMeaning: 你想……吗？
+        direction: zh_to_en
+        items:
+          - zh: 要不要一起喝杯咖啡？
+            answer: Do you want to grab coffee?
+            hint: grab coffee 是一起喝咖啡
+          - zh: 你想和我们一起去吗？
+            answer: Do you want to come with us?
+            hint: come with us 是和我们一起
+          - zh: 她想一起出去玩吗？
+            answer: Does she want to go out?
+            hint: 换成 she，用 Does she
+          - zh: 今晚不想逛街。要不要一起吃饭？
+            answer: I don't want to go shopping tonight. Do you want to get dinner?
+            hint: get dinner 是一起吃饭
+          - zh: 今晚要不要一起吃饭？好啊。
+            answer: 'A: Do you want to get dinner tonight? B: Sure.'
+            hint: Sure 是好啊
+      - key: do-you-want-to-listen
+        type: pattern_drill
+        title: 听懂 Do you want to
+        pattern: Do you want to [verb phrase]?
+        patternMeaning: 你想……吗？
+        direction: en_to_zh
+        items:
+          - en: Do you want to hang out this weekend?
+            answer: 这个周末要不要一起玩？
+            hint: hang out 是一起玩
+          - en: Do they want to join us?
+            answer: 他们想加入我们吗？
+            hint: join us 是加入我们
+          - en: 'A: Do you want to do something together? B: Sure. What do you have in mind?'
+            answer: A：要不要一起做点什么？B：可以啊，你有什么想法？
+            hint: What do you have in mind 是你有什么想法
+      - key: do-you-want-to-expand
+        type: sentence_decomposition
+        title: 从约咖啡扩到今晚，再说周末一起做点什么
+        sourceKind: pattern
+        sourceText: Do you want to [verb phrase]?
+        fullSentence: Do you want to grab coffee tonight? Or do you want to do something this weekend?
+        fullSentenceZh: 今晚要不要一起喝杯咖啡？还是这个周末一起做点什么？
+        levels:
+          - level: 1
+            label: 先约咖啡
+            en: Do you want to grab coffee?
+            zh: 要不要一起喝杯咖啡？
+            hint: 用 Do you want to grab coffee
+            highlight: ''
+          - level: 2
+            label: 加上今晚
+            en: Do you want to grab coffee tonight?
+            zh: 今晚要不要一起喝杯咖啡？
+            hint: tonight 放在句尾
+            highlight: tonight
+          - level: 3
+            label: 再问周末
+            en: Do you want to grab coffee tonight? Or do you want to do something this weekend?
+            zh: 今晚要不要一起喝杯咖啡？还是这个周末一起做点什么？
+            hint: Or 再给另一个选择
+            highlight: Or do you want to do something this weekend?

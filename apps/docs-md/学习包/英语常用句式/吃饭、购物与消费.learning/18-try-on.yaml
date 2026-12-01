@@ -1,0 +1,41 @@
+learning:
+  exercises:
+    pipeline:
+      - key: try-on
+        type: pattern_drill
+        title: try on：这个、这双鞋、她、试衣间
+        pattern: Can I try [something] on?
+        patternMeaning: 我可以试穿……吗？
+        direction: zh_to_en
+        items:
+          - zh: 我可以试穿这个吗？
+            answer: Can I try this on?
+            hint: try 和 on 之间可以放 this
+          - zh: 我可以试穿这双鞋吗？
+            answer: Can I try these shoes on?
+            hint: 鞋子用 these shoes
+          - zh: 她可以试穿这件夹克吗？
+            answer: Can she try the jacket on?
+            hint: 换成 she
+          - zh: 买之前我可以试穿吗？
+            answer: Can I try it on before I buy it?
+            hint: 代词 it 要放在 try 和 on 中间
+          - zh: 我可以试穿这个吗？试衣间在哪里？
+            answer: Can I try this on? Where's the fitting room?
+            hint: fitting room 是试衣间
+      - key: try-on-listen
+        type: pattern_drill
+        title: 听懂试穿
+        pattern: Can I try [something] on?
+        patternMeaning: 我可以试穿……吗？
+        direction: en_to_zh
+        items:
+          - en: Can I try them on?
+            answer: 我可以试穿它们吗？
+            hint: them 放在 try 和 on 中间
+          - en: She can try the shoes on over there.
+            answer: 她可以在那边试鞋。
+            hint: over there 是那边
+          - en: 'A: Can I try this on? B: Sure. The fitting room is over there.'
+            answer: A：我可以试穿这个吗？B：可以，试衣间在那边。
+            hint: Sure 是可以

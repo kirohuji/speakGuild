@@ -1,0 +1,401 @@
+learning:
+  exercises:
+    pipeline:
+      - key: assess-situation-first
+        kind: chunk
+        type: chunk_substitution
+        title: 说先评估形势
+        chunk: assess the situation first
+        chunkMeaning: 先摸清局面
+        direction: zh_to_en
+        items:
+          - zh: 先评估一下形势。
+            answer: Assess the situation first.
+            hint: Assess the situation first
+          - zh: 进现场前指挥官要求先评估局势。
+            answer: Before entering, the commander said to assess the situation first.
+            hint: Before entering
+          - zh: 别急着行动，先判断风险和环境。
+            answer: Do not rush in—assess the situation first.
+            hint: Do not rush in
+      - key: team-assessed-risks
+        kind: chunk
+        type: chunk_substitution
+        title: 说团队评估过风险
+        chunk: team assessed the risks before launch
+        chunkMeaning: 上线前团队做过风险评估
+        direction: zh_to_en
+        items:
+          - zh: 发布前团队评估了风险。
+            answer: The team assessed the risks before launch.
+            hint: before launch
+          - zh: 产品经理在灰度前与法务一起评估风险。
+            answer: The PM assessed the risks with legal before the beta.
+            hint: with legal
+          - zh: 没有评估风险就别推送生产环境。
+            answer: Do not push to production until the team has assessed the risks.
+            hint: push to production
+      - key: test-assesses-speaking
+        kind: chunk
+        type: chunk_substitution
+        title: 说测试评估口语表现
+        chunk: test assesses speaking performance
+        chunkMeaning: 测验考查口语表现
+        direction: zh_to_en
+        items:
+          - zh: 这项测试评估口语表现。
+            answer: The test assesses speaking performance.
+            hint: assesses speaking performance
+          - zh: 期末口试专门评估真实交流能力。
+            answer: The final oral exam assesses speaking performance in real tasks.
+            hint: in real tasks
+          - zh: 新 rubric 更细致地评估口语输出。
+            answer: The new rubric assesses speaking performance more finely.
+            hint: more finely
+      - key: assess-whether-worth-cost
+        kind: chunk
+        type: chunk_substitution
+        title: 说评估是否值得代价
+        chunk: assess whether the change is worth the cost
+        chunkMeaning: 评估改动是否划得来
+        direction: zh_to_en
+        items:
+          - zh: 评估一下这次改动是否值得付出的代价。
+            answer: Assess whether the change is worth the cost.
+            hint: worth the cost
+          - zh: 董事会要判断并购是否物有所值。
+            answer: The board must assess whether the acquisition is worth the cost.
+            hint: the acquisition
+          - zh: 改版前先算算收益是否抵得上投入。
+            answer: Before redesigning, assess whether the change is worth the cost.
+            hint: Before redesigning
+      - key: assessed-on-accuracy-fluency
+        kind: chunk
+        type: chunk_substitution
+        title: 说按准确与流利评估
+        chunk: students are assessed on both accuracy and fluency
+        chunkMeaning: 学生按准确度和流利度评分
+        direction: zh_to_en
+        items:
+          - zh: 学生要同时按准确度和流利度来评估。
+            answer: Students are assessed on both accuracy and fluency.
+            hint: both accuracy and fluency
+          - zh: 口语考试不只看语法，还看流利度。
+            answer: In the speaking exam, learners are assessed on both accuracy and fluency.
+            hint: speaking exam
+          - zh: 新量表明确要求从两方面打分。
+            answer: The new scale makes clear that students are assessed on both accuracy and fluency.
+            hint: The new scale
+      - key: difficult-accurately-assess
+        kind: chunk
+        type: chunk_substitution
+        title: 说难以准确评估
+        chunk: it's difficult to accurately assess long-term impact
+        chunkMeaning: 很难准确评估长期影响
+        direction: zh_to_en
+        items:
+          - zh: 很难准确评估长期影响。
+            answer: It's difficult to accurately assess long-term impact.
+            hint: It's difficult to accurately assess
+          - zh: 政策出台初期往往难以精确衡量远期效应。
+            answer: Early on, it is difficult to accurately assess long-term impact.
+            hint: Early on
+          - zh: 缺乏对照组时，准确评估长期影响更困难。
+            answer: Without a control group, it is difficult to accurately assess long-term impact.
+            hint: Without a control group
+      - key: carefully-assessed-options
+        kind: chunk
+        type: chunk_substitution
+        title: 说仔细评估过选项
+        chunk: carefully assessed the options
+        chunkMeaning: 审慎比较过各方案
+        direction: zh_to_en
+        items:
+          - zh: 我们仔细评估了各个选项。
+            answer: We carefully assessed the options.
+            hint: We carefully assessed the options
+          - zh: 委员会花了一周审慎比较方案。
+            answer: The committee carefully assessed the options for a week.
+            hint: for a week
+          - zh: 签字前法务已仔细权衡各途径。
+            answer: Before signing, legal carefully assessed the options.
+            hint: Before signing
+      - key: task-assesses-language-ability
+        kind: chunk
+        type: chunk_substitution
+        title: 说任务旨在评估语言能力
+        chunk: task is designed to assess actual language ability
+        chunkMeaning: 任务是为测真实语言能力而设
+        direction: zh_to_en
+        items:
+          - zh: 这项任务旨在评估真实的语言能力。
+            answer: The task is designed to assess actual language ability.
+            hint: actual language ability
+          - zh: 情境题比选择题更能测真实运用。
+            answer: Scenario tasks are designed to assess actual language ability better than multiple choice.
+            hint: better than multiple choice
+          - zh: 输出型练习意在考查能否真正说出来。
+            answer: Output drills are designed to assess actual language ability, not recall only.
+            hint: not recall only
+      - key: more-time-assess-impact
+        kind: chunk
+        type: chunk_substitution
+        title: 说需要更多时间评估影响
+        chunk: more time is needed to assess the impact
+        chunkMeaning: 尚需时日才能评估影响
+        direction: zh_to_en
+        items:
+          - zh: 还需要更多时间来评估影响。
+            answer: More time is needed to assess the impact.
+            hint: assess the impact
+          - zh: 改革刚落地，影响尚未看清。
+            answer: The reform just started—more time is needed to assess the impact.
+            hint: just started
+          - zh: 分析师称需再观察一季才能评判冲击。
+            answer: Analysts said more time is needed to assess the impact of the rate change.
+            hint: of the rate change
+      - key: team-assess-damage
+        kind: chunk
+        type: chunk_substitution
+        title: 说团队评估损失
+        chunk: team arrived to assess the damage
+        chunkMeaning: 团队到场勘查损失
+        direction: zh_to_en
+        items:
+          - zh: 团队已赶到评估损失情况。
+            answer: The team arrived to assess the damage.
+            hint: arrived to assess the damage
+          - zh: 保险公司派人现场核定灾损。
+            answer: The insurer sent staff to assess the damage on site.
+            hint: on site
+          - zh: 暴雨过后，工程师连夜勘查受损设施。
+            answer: After the storm, engineers arrived to assess the damage overnight.
+            hint: overnight
+      - key: assess-listen
+        kind: chunk
+        type: chunk_substitution
+        title: 听懂评估与研判
+        chunk: assess
+        chunkMeaning: 评估
+        direction: en_to_zh
+        items:
+          - en: Assess the situation first—then decide whether to evacuate.
+            answer: 先评估形势——再决定是否疏散。
+            hint: whether to evacuate
+          - en: Students are assessed on both accuracy and fluency in the oral exam.
+            answer: 口试中学生要同时按准确度和流利度评分。
+            hint: oral exam
+          - en: It is difficult to accurately assess long-term impact after one quarter.
+            answer: 只看一个季度很难准确评估长期影响。
+            hint: after one quarter
+      - key: assess-state
+        type: vocab_sentence_building
+        title: 说评估形势、风险与影响
+        vocabWord: assess
+        vocabMeaning: 评估
+        direction: zh_to_en
+        patterns:
+          - chunk: assess the situation
+            items:
+              - zh: 出警前消防员先勘察现场。
+                answer: Before responding, firefighters assess the situation.
+                hint: firefighters
+              - zh: 谈判前要先摸清对方底线。
+                answer: Before talks, assess the situation on the other side.
+                hint: on the other side
+          - chunk: assess risk
+            items:
+              - zh: 投资人下单前要评估风险。
+                answer: Investors assess risk before placing orders.
+                hint: placing orders
+              - zh: 医生会评估手术风险再签字。
+                answer: Doctors assess surgical risk before consent forms.
+                hint: consent forms
+          - chunk: assess impact
+            items:
+              - zh: 改版后三个月再评影响。
+                answer: Assess impact three months after the redesign.
+                hint: three months after
+              - zh: 我们要评一下新课时对学生负担的影响。
+                answer: We need to assess impact on student workload from the new schedule.
+                hint: student workload
+      - key: assess-situation-other
+        type: pattern_drill
+        title: 说评估别的局面
+        pattern: assess the situation
+        patternMeaning: 评估形势
+        direction: zh_to_en
+        items:
+          - zh: 急诊护士入院时先评估患者状况。
+            answer: ER nurses assess the situation when patients arrive.
+            hint: when patients arrive
+          - zh: 项目经理每日晨会前摸清进度风险。
+            answer: The PM assesses the situation before the daily standup.
+            hint: daily standup
+          - zh: 登山队遇暴风前先评估营地安全。
+            answer: The climbing team assesses the situation at camp before the storm hits.
+            hint: at camp
+      - key: assess-risk-other
+        type: pattern_drill
+        title: 说评估别的风险
+        pattern: assess [risk/risks]
+        patternMeaning: 评估风险
+        direction: zh_to_en
+        items:
+          - zh: 合规部要评估数据跨境风险。
+            answer: Compliance must assess cross-border data risks.
+            hint: cross-border data risks
+          - zh: 监理评估施工安全隐患。
+            answer: Supervisors assess safety risks on site.
+            hint: on site
+          - zh: 睡前父母会评估孩子独睡的风险。
+            answer: Parents assess bedtime risks before letting kids sleep alone.
+            hint: sleep alone
+      - key: assess-performance-other
+        type: pattern_drill
+        title: 说评估别的表现
+        pattern: assess performance
+        patternMeaning: 评估表现
+        direction: zh_to_en
+        items:
+          - zh: 季度复盘要评估团队表现。
+            answer: Quarterly reviews assess team performance.
+            hint: team performance
+          - zh: 教练赛后评估球员跑位。
+            answer: The coach assesses player movement after each match.
+            hint: player movement
+          - zh: 平台用 rubric 评估写作质量。
+            answer: The platform assesses writing performance with a rubric.
+            hint: with a rubric
+      - key: assess-whether-other
+        type: pattern_drill
+        title: 说评估别的决定
+        pattern: assess whether [clause]
+        patternMeaning: 评估是否……
+        direction: zh_to_en
+        items:
+          - zh: 财务要评估项目能否回本。
+            answer: Finance must assess whether the project will break even.
+            hint: break even
+          - zh: 人事评估候选人是否适合远程。
+            answer: HR assesses whether candidates fit remote work.
+            hint: remote work
+          - zh: 教师评估学生是否达到目标。
+            answer: Teachers assess whether students meet the goals.
+            hint: meet the goals
+      - key: accurately-assess-other
+        type: pattern_drill
+        title: 说准确评估别的指标
+        pattern: accurately assess
+        patternMeaning: 准确评估
+        direction: zh_to_en
+        items:
+          - zh: 很难准确评估创意工作的价值。
+            answer: It is hard to accurately assess the value of creative work.
+            hint: creative work
+          - zh: 量表帮助我们更准确评估口语流利度。
+            answer: The scale helps us accurately assess speaking fluency.
+            hint: speaking fluency
+          - zh: 噪声太多时难以准确评估信号强度。
+            answer: With too much noise, we cannot accurately assess signal strength.
+            hint: signal strength
+      - key: assess-ability-other
+        type: pattern_drill
+        title: 说评估别的能力
+        pattern: assess ability
+        patternMeaning: 评估能力
+        direction: zh_to_en
+        items:
+          - zh: 入学测主要评估听力理解能力。
+            answer: The entrance test assesses listening ability.
+            hint: listening ability
+          - zh: 招聘实操题评估解决问题能力。
+            answer: Practical tasks assess problem-solving ability.
+            hint: problem-solving ability
+          - zh: 单次考试无法全面评估语言表达能力。
+            answer: One exam cannot fully assess language ability.
+            hint: fully assess
+      - key: assess-damage-other
+        type: pattern_drill
+        title: 说评估别的损失
+        pattern: assess the damage
+        patternMeaning: 评估损坏、损失
+        direction: zh_to_en
+        items:
+          - zh: 工程师评估桥梁裂缝的损坏程度。
+            answer: Engineers assess the damage to the bridge cracks.
+            hint: bridge cracks
+          - zh: 理赔员上门核定水渍损失。
+            answer: Adjusters visit homes to assess the damage from water leaks.
+            hint: water leaks
+          - zh: 黑客事件后安全团队清点损害范围。
+            answer: After the breach, security assesses the damage across systems.
+            hint: across systems
+      - key: assess-output-other
+        type: pattern_drill
+        title: 说按目标评估自己的输出
+        pattern: assess your output based on what you were trying to express
+        patternMeaning: 按表达意图评估自己的输出
+        direction: zh_to_en
+        items:
+          - zh: 按你想表达的意思来评估自己的口语输出。
+            answer: Assess your output based on what you were trying to express.
+            hint: what you were trying to express
+          - zh: 别只盯错别字，要看看信息有没有传达到位。
+            answer: Do not fixate on typos—assess your output based on what you were trying to express.
+            hint: Do not fixate on typos
+          - zh: 练口语时先问：听众听懂我的意图了吗？
+            answer: When practicing speaking, assess your output based on what you were trying to express.
+            hint: When practicing speaking
+      - key: assess-situation-build
+        type: sentence_decomposition
+        title: 把先评估形势说完整
+        sourceKind: chunk
+        sourceText: assess the situation first
+        fullSentence: When the alarm sounded, the captain told us to assess the situation first and only then move the patients.
+        fullSentenceZh: 警报响起时，队长让我们先评估形势，再转移病人。
+        levels:
+          - level: 1
+            label: 核心句
+            en: Assess the situation first.
+            zh: 先评估形势。
+            highlight: ''
+            hint: 先说先评估形势
+          - level: 2
+            label: 加事件
+            en: When the alarm sounded, assess the situation first.
+            zh: 警报响起时，先评估形势。
+            highlight: When the alarm sounded
+            hint: 补上警报响起
+          - level: 3
+            label: 完整句
+            en: When the alarm sounded, the captain told us to assess the situation first and only then move the patients.
+            zh: 警报响起时，队长让我们先评估形势，再转移病人。
+            highlight: only then move the patients
+            hint: 补上再转移病人
+      - key: assess-impact-build
+        type: sentence_decomposition
+        title: 把评估影响说完整
+        sourceKind: chunk
+        sourceText: more time is needed to assess the impact
+        fullSentence: More time is needed to assess the impact, because users are still adapting to the new workflow.
+        fullSentenceZh: 尚需更多时间才能评估影响，因为用户仍在适应新流程。
+        levels:
+          - level: 1
+            label: 核心句
+            en: More time is needed to assess the impact.
+            zh: 还需要更多时间来评估影响。
+            highlight: ''
+            hint: 先说需要更多时间
+          - level: 2
+            label: 加对象
+            en: More time is needed to assess the impact of the rollout.
+            zh: 还需要更多时间评估这次推出的影响。
+            highlight: of the rollout
+            hint: 补上推出
+          - level: 3
+            label: 完整句
+            en: More time is needed to assess the impact, because users are still adapting to the new workflow.
+            zh: 尚需更多时间才能评估影响，因为用户仍在适应新流程。
+            highlight: still adapting to the new workflow
+            hint: 补上仍在适应

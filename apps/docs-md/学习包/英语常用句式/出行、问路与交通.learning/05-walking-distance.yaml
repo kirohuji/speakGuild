@@ -1,0 +1,43 @@
+learning:
+  exercises:
+    pipeline:
+      - key: walking-distance
+        kind: chunk
+        type: chunk_substitution
+        title: 走路能不能到：换地点、否定和给时间
+        chunk: Is it within walking distance?
+        chunkMeaning: 走路能到吗？
+        direction: zh_to_en
+        items:
+          - zh: 走路能到吗？
+            answer: Is it within walking distance?
+            hint: within walking distance 是可以步行到达
+          - zh: 酒店走路能到吗？
+            answer: Is the hotel within walking distance?
+            hint: 把 it 换成 the hotel
+          - zh: 博物馆走路到不了。
+            answer: The museum isn't within walking distance.
+            hint: 否定用 isn't within
+          - zh: 从车站走路能到市中心吗？
+            answer: Is downtown within walking distance of the station?
+            hint: of the station 说明从车站算
+          - zh: 走路能到吗？大概十五分钟。
+            answer: Is it within walking distance? Yeah, about fifteen minutes.
+            hint: Yeah 表示可以走过去
+      - key: walking-distance-listen
+        kind: chunk
+        type: chunk_substitution
+        title: 听懂能不能走路到
+        chunk: Is it within walking distance?
+        chunkMeaning: 走路能到吗？
+        direction: en_to_zh
+        items:
+          - en: Is the airport within walking distance?
+            answer: 机场走路能到吗？
+            hint: 机场通常很远，但这句是在问
+          - en: The hotel isn't within walking distance.
+            answer: 酒店走路到不了。
+            hint: isn't 表示不能走过去
+          - en: 'A: Is the hotel within walking distance? B: Yeah, about fifteen minutes.'
+            answer: A：酒店走路能到吗？B：可以，大概十五分钟。
+            hint: fifteen minutes 是十五分钟

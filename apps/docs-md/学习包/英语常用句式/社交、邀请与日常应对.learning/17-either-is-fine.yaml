@@ -1,0 +1,43 @@
+learning:
+  exercises:
+    pipeline:
+      - key: either-is-fine
+        kind: chunk
+        type: chunk_substitution
+        title: Either is fine：哪个都行、周五周六、咖啡茶
+        chunk: Either is fine.
+        chunkMeaning: 哪个都可以。
+        direction: zh_to_en
+        items:
+          - zh: 哪个都可以。
+            answer: Either is fine.
+            hint: 两个选择都能接受
+          - zh: 哪个对我来说都可以。
+            answer: Either works for me.
+            hint: works for me 也是可以
+          - zh: 周五还是周六？哪天都可以。
+            answer: 'A: Friday or Saturday? B: Either is fine.'
+            hint: Friday or Saturday 是两个选择
+          - zh: 咖啡还是茶都行。
+            answer: Coffee or tea? Either is fine.
+            hint: Coffee or tea 是咖啡还是茶
+          - zh: 徒步还是午饭？哪个都可以。
+            answer: Hiking or lunch? Either is fine.
+            hint: Hiking or lunch 是两个活动
+      - key: either-is-fine-listen
+        kind: chunk
+        type: chunk_substitution
+        title: 听懂哪个都可以
+        chunk: Either is fine.
+        chunkMeaning: 哪个都可以。
+        direction: en_to_zh
+        items:
+          - en: Either works for me.
+            answer: 哪个对我来说都可以。
+            hint: works for me 是对我合适
+          - en: Lunch or coffee? Either works for me.
+            answer: 午饭还是咖啡？哪个对我来说都可以。
+            hint: Either works for me 也是可以
+          - en: 'A: Friday or Saturday? B: Either is fine.'
+            answer: A：周五还是周六？B：哪天都可以。
+            hint: Either 指两天里任一天

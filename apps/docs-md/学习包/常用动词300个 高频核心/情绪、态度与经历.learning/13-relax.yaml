@@ -1,0 +1,386 @@
+learning:
+  exercises:
+    pipeline:
+      - key: relax-just
+        kind: chunk
+        type: chunk_substitution
+        title: 说放轻松就好
+        chunk: just relax
+        chunkMeaning: 放松就好
+        direction: zh_to_en
+        items:
+          - zh: 没事，放轻松就好。
+            answer: It's fine—just relax.
+            hint: It's fine
+          - zh: 牙医轻声安慰怕钻头的病人。
+            answer: The dentist whispered, 'Just relax—the drill won't hurt.'
+            hint: the drill won't hurt
+          - zh: 瑜伽课前教练让大家躺平呼吸。
+            answer: Before class, the coach said, 'Just relax and breathe.'
+            hint: breathe
+      - key: sit-back-relax
+        kind: chunk
+        type: chunk_substitution
+        title: 说坐下放松等着
+        chunk: sit back and relax
+        chunkMeaning: 坐下来放松
+        direction: zh_to_en
+        items:
+          - zh: 有事我来，你们坐下来放松等着。
+            answer: I'll handle it—sit back and relax.
+            hint: I'll handle it
+          - zh: 自动驾驶演示时工程师请体验者后靠。
+            answer: During the demo, the engineer said, 'Sit back and relax.'
+            hint: During the demo
+          - zh: 火锅上桌，朋友说碗筷都齐了先歇着。
+            answer: Once the hot pot arrived, she said, 'Sit back and relax.'
+            hint: Once the hot pot arrived
+      - key: music-helps-relax
+        kind: chunk
+        type: chunk_substitution
+        title: 说音乐帮助放松
+        chunk: music helps me relax
+        chunkMeaning: 音乐帮我放松
+        direction: zh_to_en
+        items:
+          - zh: 轻音乐能帮我放松下来。
+            answer: Soft music helps me relax.
+            hint: Soft music
+          - zh: 护士值班室播放爵士说减压。
+            answer: In the nurses' lounge, jazz helps her relax between shifts.
+            hint: between shifts
+          - zh: 备考孩子戴耳机称lo-fi歌单有效。
+            answer: During finals, lo-fi playlists help him relax.
+            hint: lo-fi playlists
+      - key: hard-completely-relax
+        kind: chunk
+        type: chunk_substitution
+        title: 说很难彻底放松
+        chunk: find it hard to completely relax
+        chunkMeaning: 很难完全放松
+        direction: zh_to_en
+        items:
+          - zh: 我总觉得很难完全放松。
+            answer: I find it hard to completely relax.
+            hint: I find it hard to completely relax
+          - zh: 创业者度假仍盯股价自嘲松不下来。
+            answer: On vacation, the founder still finds it hard to completely relax.
+            hint: On vacation
+          - zh: 急诊医生轮休册写大脑还在值班。
+            answer: On leave, the ER doctor finds it hard to completely relax.
+            hint: On leave
+      - key: relax-at-home
+        kind: chunk
+        type: chunk_substitution
+        title: 说只想在家放松
+        chunk: just want to relax at home
+        chunkMeaning: 只想在家歇着
+        direction: zh_to_en
+        items:
+          - zh: 今晚我只想在家放松。
+            answer: Tonight I just want to relax at home.
+            hint: Tonight
+          - zh: 连轴加班后她拒绝派对邀约。
+            answer: After back-to-back shifts, she just wants to relax at home.
+            hint: back-to-back shifts
+          - zh: 滑雪归来膝盖酸，只想躺沙发。
+            answer: Sore from skiing, he just wants to relax at home.
+            hint: Sore from skiing
+      - key: relax-rules
+        kind: chunk
+        type: chunk_substitution
+        title: 说去年放宽了规定
+        chunk: relaxed the rules
+        chunkMeaning: 放宽了规则
+        direction: zh_to_en
+        items:
+          - zh: 学校去年放宽了手机使用规定。
+            answer: The school relaxed the rules on phones last year.
+            hint: on phones
+          - zh: 疫情后园区复工入园检查放松。
+            answer: After reopening, the park relaxed the rules at the gate.
+            hint: at the gate
+          - zh: 航空联盟临时放宽改签条款。
+            answer: The airline alliance relaxed the rules on ticket changes temporarily.
+            hint: ticket changes
+      - key: relax-restrictions
+        kind: chunk
+        type: chunk_substitution
+        title: 说俱乐部放宽入会限制
+        chunk: relaxed its membership restrictions
+        chunkMeaning: 放宽了会员限制
+        direction: zh_to_en
+        items:
+          - zh: 俱乐部放宽了会员资格限制。
+            answer: The club relaxed its membership restrictions.
+            hint: The club relaxed its membership restrictions
+          - zh: 公社决议降低入门年龄门槛。
+            answer: The co-op relaxed its membership restrictions for younger residents.
+            hint: younger residents
+          - zh: 越野跑协会允许半职业车手报名。
+            answer: The trail-running association relaxed its membership restrictions on semi-pros.
+            hint: semi-pros
+      - key: hard-relax-presentation
+        kind: chunk
+        type: chunk_substitution
+        title: 说演讲前难放松
+        chunk: find it hard to relax before a presentation
+        chunkMeaning: 演讲前很难放松
+        direction: zh_to_en
+        items:
+          - zh: 上台前我总是很难放松。
+            answer: I find it hard to relax before a presentation.
+            hint: before a presentation
+          - zh: 研究生第一次答辩手抖说 calm down 没用。
+            answer: Before her first defense, she finds it hard to relax.
+            hint: first defense
+          - zh: 销售冠军坦言大单前仍会胃紧。
+            answer: Even the top rep finds it hard to relax before a presentation to the board.
+            hint: to the board
+      - key: relax-after-work
+        kind: chunk
+        type: chunk_substitution
+        title: 说下班后喜欢放松
+        chunk: like to relax after work
+        chunkMeaning: 下班后喜欢放松
+        direction: zh_to_en
+        items:
+          - zh: 我喜欢下班后泡个澡放松。
+            answer: I like to relax after work with a hot bath.
+            hint: with a hot bath
+          - zh: 服务员换鞋第一件事躺平刷剧。
+            answer: After shifts, she likes to relax after work on the couch.
+            hint: on the couch
+          - zh: 程序员关掉IDE去遛狗当仪式感。
+            answer: He likes to relax after work by walking the dog.
+            hint: walking the dog
+      - key: relax-shoulders
+        kind: chunk
+        type: chunk_substitution
+        title: 说深呼吸放松肩膀
+        chunk: relax your shoulders
+        chunkMeaning: 放松肩膀
+        direction: zh_to_en
+        items:
+          - zh: 深呼吸，把肩膀放松下来。
+            answer: Take a deep breath and relax your shoulders.
+            hint: Take a deep breath
+          - zh: 理疗师示范办公族拉伸颈背。
+            answer: The therapist said, 'Relax your shoulders and roll them back.'
+            hint: roll them back
+          - zh: 合唱排练前指挥让大家沉肩。
+            answer: Before rehearsal, the conductor said, 'Relax your shoulders.'
+            hint: Before rehearsal
+      - key: easier-when-relaxed
+        kind: chunk
+        type: chunk_substitution
+        title: 说放松时说话更顺
+        chunk: find it easier to speak when I'm relaxed
+        chunkMeaning: 放松时说话更容易
+        direction: zh_to_en
+        items:
+          - zh: 放松的时候我发现说话更顺。
+            answer: I find it easier to speak when I'm relaxed.
+            hint: when I'm relaxed
+          - zh: 口语老师让学生先笑再开口。
+            answer: The speaking coach says students find it easier to speak when they're relaxed.
+            hint: when they're relaxed
+          - zh: 直播连麦嘉宾说抱着狗聊更自然。
+            answer: The guest said she finds it easier to speak when she's relaxed at home with her dog.
+            hint: with her dog
+      - key: relax-listen
+        kind: chunk
+        type: chunk_substitution
+        title: 听懂放松与放宽
+        chunk: relax
+        chunkMeaning: 放松；放宽
+        direction: en_to_zh
+        items:
+          - en: I find it hard to completely relax until the slides are finally done.
+            answer: 幻灯片没做完前，我很难彻底放松。
+            hint: until the slides are finally done
+          - en: The club relaxed its membership restrictions after members complained.
+            answer: 会员投诉后，俱乐部放宽了入会限制。
+            hint: after members complained
+          - en: Sit back and relax—the driver knows this road well.
+            answer: 靠后坐放松吧——司机很熟悉这条路。
+            hint: knows this road well
+      - key: relax-state
+        type: vocab_sentence_building
+        title: 说放松身心、放宽规定与难松下来
+        vocabWord: relax
+        vocabMeaning: 放松；放宽
+        direction: zh_to_en
+        patterns:
+          - chunk: relax after
+            items:
+              - zh: 我喜欢下班后去河边散步放松。
+                answer: I like to relax after work with a walk by the river.
+                hint: walk by the river
+              - zh: 她喜欢在陪审团 duty 后泡澡放松。
+                answer: She likes to relax after jury duty with a long bath.
+                hint: jury duty
+          - chunk: help someone relax
+            items:
+              - zh: 热茶帮他在会议前冷静。
+                answer: Hot tea helps him relax before meetings.
+                hint: before meetings
+              - zh: 白噪音帮孩子在飞机上睡觉。
+                answer: White noise helps the kid relax on flights.
+                hint: on flights
+          - chunk: relax the rules
+            items:
+              - zh: 医院临时放宽探视时间。
+                answer: The hospital relaxed the rules on visiting hours temporarily.
+                hint: visiting hours
+              - zh: 组委会放宽着装要求允许运动鞋。
+                answer: The organizers relaxed the rules on dress code to allow sneakers.
+                hint: dress code
+      - key: relax-after-other
+        type: pattern_drill
+        title: 说在别的时段后放松
+        pattern: like to relax after
+        patternMeaning: ……之后喜欢放松
+        direction: zh_to_en
+        items:
+          - zh: 律师喜欢在开庭后快步走放松。
+            answer: The lawyer likes to relax after court with a brisk walk.
+            hint: brisk walk
+          - zh: 厨娘喜欢在晚市后听爵士放松。
+            answer: The chef likes to relax after the dinner rush with jazz.
+            hint: dinner rush
+          - zh: 牧民喜欢在接羊羔季后坐在门槛晒太阳。
+            answer: Shepherds like to relax after lambing season on the porch.
+            hint: lambing season
+      - key: relax-hard-other
+        type: pattern_drill
+        title: 说在别的情况下难放松
+        pattern: find it hard to relax
+        patternMeaning: 很难放松
+        direction: zh_to_en
+        items:
+          - zh: 我在陌生酒店床上很难放松入睡。
+            answer: I find it hard to relax asleep in unfamiliar hotel beds.
+            hint: unfamiliar hotel beds
+          - zh: 投资人版季度前团队难放下焦虑。
+            answer: Before investor demos, the team finds it hard to relax.
+            hint: investor demos
+          - zh: 父母在婴儿初夜监护时难合眼。
+            answer: On the baby's first nights home, parents find it hard to relax.
+            hint: first nights home
+      - key: relax-rules-other
+        type: pattern_drill
+        title: 说在别处放宽规定
+        pattern: relax the rules
+        patternMeaning: 放宽规则
+        direction: zh_to_en
+        items:
+          - zh: 图书馆期末周延长开放时间。
+            answer: The library relaxed the rules on closing times during finals.
+            hint: closing times
+          - zh: 城墙景区雨天允许室内吸烟区例外。
+            answer: The scenic area relaxed the rules on indoor smoking spots on rainy days.
+            hint: rainy days
+          - zh: 铁路公司暴雪后临时允许宠物上车。
+            answer: After the blizzard, the railway relaxed the rules on pets onboard.
+            hint: pets onboard
+      - key: sit-back-other
+        type: pattern_drill
+        title: 用坐下放松回应别的事
+        pattern: sit back and relax
+        patternMeaning: 靠后坐放松
+        direction: zh_to_en
+        items:
+          - zh: 行李我来搬，你先靠后坐放松。
+            answer: I'll carry the bags—sit back and relax.
+            hint: carry the bags
+          - zh: 课件我都调好，观众坐下享受就行。
+            answer: The slides are set—sit back and relax.
+            hint: The slides are set
+          - zh: 自动驾驶接管了，司机笑说交给我。
+            answer: Autopilot's on—sit back and relax.
+            hint: Autopilot's on
+      - key: music-relax-other
+        type: pattern_drill
+        title: 说别的东西帮自己放松
+        pattern: '[something] helps me relax'
+        patternMeaning: ……帮我放松
+        direction: zh_to_en
+        items:
+          - zh: 傍晚遛狗帮我放松紧绷的神经。
+            answer: Evening dog walks help me relax.
+            hint: Evening dog walks
+          - zh: 手冲咖啡的香味帮我松肩。
+            answer: The smell of pour-over coffee helps me relax.
+            hint: pour-over coffee
+          - zh: 十五分钟素描帮我从邮件里抽身。
+            answer: Fifteen minutes of sketching helps me relax away from email.
+            hint: away from email
+      - key: relax-when-speaking-other
+        type: pattern_drill
+        title: 说放松时对别的事更顺
+        pattern: easier when I'm relaxed
+        patternMeaning: 放松时更容易……
+        direction: zh_to_en
+        items:
+          - zh: 放松时我拼写错得更少。
+            answer: I spell better when I'm relaxed.
+            hint: spell better
+          - zh: 鼓手放松时节奏更稳。
+            answer: The drummer plays steadier when he's relaxed.
+            hint: plays steadier
+          - zh: 主持人在小品段落后问答更自然。
+            answer: The host answers questions more naturally when she's relaxed after the skit.
+            hint: after the skit
+      - key: just-relax-build
+        type: sentence_decomposition
+        title: 把「放轻松」说完整
+        sourceKind: chunk
+        sourceText: just relax
+        fullSentence: Your hands are shaking—just relax and tell me what you saw, one detail at a time.
+        fullSentenceZh: 你手在抖——放松，告诉我你看到了什么，一次一个细节。
+        levels:
+          - level: 1
+            label: 核心句
+            en: Just relax.
+            zh: 放松就好。
+            highlight: ''
+            hint: 先说放轻松
+          - level: 2
+            label: 加观察
+            en: Your hands are shaking—just relax.
+            zh: 你手在抖——放松。
+            highlight: Your hands are shaking
+            hint: 加上手在抖
+          - level: 3
+            label: 完整句
+            en: Your hands are shaking—just relax and tell me what you saw, one detail at a time.
+            zh: 你手在抖——放松，告诉我你看到了什么，一次一个细节。
+            highlight: one detail at a time
+            hint: 补上逐条说细节
+      - key: sit-back-build
+        type: sentence_decomposition
+        title: 把坐下放松说完整
+        sourceKind: chunk
+        sourceText: sit back and relax
+        fullSentence: Once the autopilot icon turned green, the captain joked, 'Sit back and relax—we'll be over the Alps in ten.'
+        fullSentenceZh: 自动驾驶图标变绿后，机长打趣说：「靠后坐放松——十分钟飞过阿尔卑斯。」
+        levels:
+          - level: 1
+            label: 核心句
+            en: Sit back and relax.
+            zh: 靠后坐放松。
+            highlight: ''
+            hint: 先说靠后坐放松
+          - level: 2
+            label: 加条件
+            en: Once autopilot is on, sit back and relax.
+            zh: 自动驾驶开了，就靠后坐放松。
+            highlight: autopilot is on
+            hint: 加上自动驾驶开了
+          - level: 3
+            label: 完整句
+            en: Once the autopilot icon turned green, the captain joked, 'Sit back and relax—we'll be over the Alps in ten.'
+            zh: 自动驾驶图标变绿后，机长打趣说：「靠后坐放松——十分钟飞过阿尔卑斯。」
+            highlight: over the Alps in ten
+            hint: 补上十分钟飞越阿尔卑斯

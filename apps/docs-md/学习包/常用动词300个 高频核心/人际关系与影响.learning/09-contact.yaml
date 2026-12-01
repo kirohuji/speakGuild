@@ -1,0 +1,386 @@
+learning:
+  exercises:
+    pipeline:
+      - key: contact-him-tomorrow
+        kind: chunk
+        type: chunk_substitution
+        title: 说明天联系他
+        chunk: I'll contact him tomorrow
+        chunkMeaning: 明天会联系他
+        direction: zh_to_en
+        items:
+          - zh: 我明天联系他。
+            answer: I'll contact him tomorrow.
+            hint: I'll contact him tomorrow
+          - zh: 她答应周一再联系客户。
+            answer: She promised to contact the client again on Monday.
+            hint: promised to contact
+          - zh: 资料齐了我就联系你。
+            answer: 'I''ll contact you as soon as I have the documents.'
+            hint: 'as soon as I have'
+      - key: contact-support-if-issue
+        kind: chunk
+        type: chunk_substitution
+        title: 说问题继续就找客服
+        chunk: contact support if the issue continues
+        chunkMeaning: 问题未解就联系支持
+        direction: zh_to_en
+        items:
+          - zh: 问题还在就联系客服。
+            answer: Contact support if the issue continues.
+            hint: Contact support if
+          - zh: 页面上写着故障持续请联系技术支持。
+            answer: The page says to contact support if the issue continues.
+            hint: The page says to
+          - zh: 重启没用，我只能再联系客服了。
+            answer: Restarting didn't help—I had to contact support again.
+            hint: had to contact support again
+      - key: contact-me-directly
+        kind: chunk
+        type: chunk_substitution
+        title: 说可以直接找我
+        chunk: contact me directly
+        chunkMeaning: 直接联系我
+        direction: zh_to_en
+        items:
+          - zh: 有疑问可以直接联系我。
+            answer: You can contact me directly if you have questions.
+            hint: You can contact me directly
+          - zh: 别绕前台，有事直打手机。
+            answer: Skip reception and contact me directly on my mobile.
+            hint: on my mobile
+          - zh: 客户更愿意直接联系产品经理。
+            answer: Clients prefer to contact the product manager directly.
+            hint: prefer to contact
+      - key: feel-free-to-contact
+        kind: chunk
+        type: chunk_substitution
+        title: 说有需要尽管联系
+        chunk: feel free to contact me
+        chunkMeaning: 随时欢迎联系
+        direction: zh_to_en
+        items:
+          - zh: 有问题尽管联系我。
+            answer: Feel free to contact me if you have questions.
+            hint: Feel free to contact me
+          - zh: 邮件末尾常写欢迎随时联系。
+            answer: Emails often end with "Feel free to contact me anytime."
+            hint: anytime
+          - zh: 她告诉学生课后都可以找她。
+            answer: She told students to feel free to contact her after class.
+            hint: after class
+      - key: contact-customer-service
+        kind: chunk
+        type: chunk_substitution
+        title: 说联系客服办退款
+        chunk: contact customer service
+        chunkMeaning: 找客户服务
+        direction: zh_to_en
+        items:
+          - zh: 我联系了客服申请退款。
+            answer: I contacted customer service for a refund.
+            hint: contacted customer service for a refund
+          - zh: 订单错了得先打给客服。
+            answer: If the order is wrong, contact customer service first.
+            hint: contact customer service first
+          - zh: 他们建议用户通过 App 联系客服。
+            answer: They suggest users contact customer service through the app.
+            hint: through the app
+      - key: try-to-contact-her
+        kind: chunk
+        type: chunk_substitution
+        title: 说试着联系她
+        chunk: tried to contact her yesterday
+        chunkMeaning: 昨天尝试联系
+        direction: zh_to_en
+        items:
+          - zh: 我昨天试着联系她。
+            answer: I tried to contact her yesterday.
+            hint: tried to contact her yesterday
+          - zh: 法务试了一整天都没联系上对方律师。
+            answer: Legal tried to contact the other lawyer all day but couldn't get through.
+            hint: couldn't get through
+          - zh: 关机了，我只能过会儿再试。
+            answer: Her phone was off—I can only try to contact her again later.
+            hint: try to contact her again
+      - key: contacted-about-the-leak
+        kind: chunk
+        type: chunk_substitution
+        title: 说就漏水联系了房东
+        chunk: contacted the landlord about the leak
+        chunkMeaning: 因漏水联系房东
+        direction: zh_to_en
+        items:
+          - zh: 我就漏水问题联系了房东。
+            answer: I contacted the landlord about the leak.
+            hint: contacted the landlord about the leak
+          - zh: 租户昨晚给物业打了电话报修。
+            answer: The tenant contacted the property manager about the leak last night.
+            hint: the property manager
+          - zh: 还没联系房东前别自己动手修管道。
+            answer: Don't fix the pipe yourself before you contact the landlord about the leak.
+            hint: before you contact
+      - key: was-contacted-by-company
+        kind: chunk
+        type: chunk_substitution
+        title: 说被公司联系了
+        chunk: was contacted by the company
+        chunkMeaning: 公司主动找来
+        direction: zh_to_en
+        items:
+          - zh: 上周公司联系了我。
+            answer: I was contacted by the company last week.
+            hint: was contacted by the company
+          - zh: 多位应聘者被猎头联系过。
+            answer: Several applicants were contacted by recruiters.
+            hint: were contacted by recruiters
+          - zh: 他没想到裁员名单公布后 HR 会找他。
+            answer: He didn't expect to be contacted by HR after the layoff list came out.
+            hint: to be contacted by HR
+      - key: contact-in-emergency
+        kind: chunk
+        type: chunk_substitution
+        title: 说紧急情况下找谁
+        chunk: contact someone in an emergency
+        chunkMeaning: 紧急时联系某人
+        direction: zh_to_en
+        items:
+          - zh: 紧急情况该联系谁？
+            answer: Who should we contact in an emergency?
+            hint: Who should we contact in an emergency
+          - zh: 告示上写了值班电话。
+            answer: The notice lists who to contact in an emergency.
+            hint: who to contact in an emergency
+          - zh: 孩子在学校走丢了该先打给保安室。
+            answer: If a child goes missing at school, contact security in an emergency first.
+            hint: contact security
+      - key: havent-contacted-in-months
+        kind: chunk
+        type: chunk_substitution
+        title: 说好几个月没联系了
+        chunk: haven't contacted him in months
+        chunkMeaning: 数月未联系
+        direction: zh_to_en
+        items:
+          - zh: 我已经好几个月没联系他了。
+            answer: 'I haven''t contacted him in months.'
+            hint: 'haven''t contacted him in months'
+          - zh: 分手后她再也没联系过前男友。
+            answer: She hasn't contacted her ex since the breakup.
+            hint: since the breakup
+          - zh: 项目结束后团队几乎没再联系客户。
+            answer: After the project ended, the team hardly contacted the client anymore.
+            hint: hardly contacted
+      - key: contact-when-i-have-update
+        kind: chunk
+        type: chunk_substitution
+        title: 说有消息就联系
+        chunk: contact you as soon as I have an update
+        chunkMeaning: 有进展立刻联系
+        direction: zh_to_en
+        items:
+          - zh: 一有消息我就联系你。
+            answer: 'I''ll contact you as soon as I have an update.'
+            hint: 'as soon as I have an update'
+          - zh: 医生说要等检查结果出来再联系家属。
+            answer: The doctor said she'd contact the family as soon as she had the results.
+            hint: as soon as she had the results
+          - zh: 项目经理承诺审批一通过就通知我们。
+            answer: The PM promised to contact us as soon as the approval came through.
+            hint: as soon as the approval came through
+      - key: contact-listen
+        kind: chunk
+        type: chunk_substitution
+        title: 听懂联系相关的说法
+        chunk: contact
+        chunkMeaning: 联系
+        direction: en_to_zh
+        items:
+          - en: Feel free to contact me if anything changes.
+            answer: 情况有变尽管联系我。
+            hint: if anything changes
+          - en: I contacted customer service for a refund.
+            answer: 我联系了客服办退款。
+            hint: for a refund
+          - en: Who should we contact in an emergency?
+            answer: 紧急情况下我们该联系谁？
+            hint: in an emergency
+      - key: contact-state
+        type: vocab_sentence_building
+        title: 说联系人与联系客服
+        vocabWord: contact
+        vocabMeaning: 联系
+        direction: zh_to_en
+        patterns:
+          - chunk: contact someone
+            items:
+              - zh: 下班前我会联系供应商。
+                answer: I'll contact the supplier before the end of the day.
+                hint: the supplier
+              - zh: 你能用邮件联系他们吗？
+                answer: Could you contact them by email?
+                hint: by email
+          - chunk: contact customer service
+            items:
+              - zh: 账单错了得联系客服。
+                answer: Contact customer service if the bill is wrong.
+                hint: if the bill is wrong
+              - zh: 她通过官网联系了客服。
+                answer: She contacted customer service through the website.
+                hint: through the website
+          - chunk: feel free to contact
+            items:
+              - zh: 后续问题欢迎随时联系我。
+                answer: Feel free to contact me about any follow-up questions.
+                hint: follow-up questions
+              - zh: 参观时有疑问尽管找向导。
+                answer: Feel free to contact the guide if you have questions on the tour.
+                hint: on the tour
+      - key: contact-about-other
+        type: pattern_drill
+        title: 就别的事联系别人
+        pattern: Please contact [someone] about [something].
+        patternMeaning: 请就某事联系某人
+        direction: zh_to_en
+        items:
+          - zh: 请就发票问题联系财务。
+            answer: Please contact finance about the invoice.
+            hint: finance；the invoice
+          - zh: 噪音扰民请联社区管理员。
+            answer: Please contact the building manager about the noise.
+            hint: the building manager；the noise
+          - zh: 改期的话请联系活动协调员。
+            answer: Please contact the event coordinator about rescheduling.
+            hint: rescheduling
+      - key: contact-directly-other
+        type: pattern_drill
+        title: 用别的方式直接联系
+        pattern: contact [someone] directly
+        patternMeaning: 直接联系
+        direction: zh_to_en
+        items:
+          - zh: 投诉可以直接找部门主管。
+            answer: You can contact the department head directly with complaints.
+            hint: the department head
+          - zh: 记者想直接联系发言人。
+            answer: The reporter wants to contact the spokesperson directly.
+            hint: the spokesperson
+          - zh: 别走后门，有事直说给负责人听。
+            answer: Don't go through back channels—contact the owner directly.
+            hint: the owner
+      - key: try-to-contact-other
+        type: pattern_drill
+        title: 尝试联系别的人
+        pattern: try to contact [someone]
+        patternMeaning: 试着联系
+        direction: zh_to_en
+        items:
+          - zh: 我试着联系诊所改预约。
+            answer: I tried to contact the clinic to reschedule.
+            hint: to reschedule
+          - zh: 他们一直联系不上证人。
+            answer: They've been trying to contact the witness.
+            hint: the witness
+          - zh: 网络断了只能试着用短信联系同事。
+            answer: With the network down, I could only try to contact coworkers by text.
+            hint: by text
+      - key: be-contacted-other
+        type: pattern_drill
+        title: 说被别人联系
+        pattern: be contacted by [someone]
+        patternMeaning: 被……联系
+        direction: zh_to_en
+        items:
+          - zh: 入选者会被组委会联系。
+            answer: Finalists will be contacted by the organizing committee.
+            hint: the organizing committee
+          - zh: 她刚被前同事联系，问要不要回去。
+            answer: She was just contacted by a former colleague about returning.
+            hint: about returning
+          - zh: 选民很少直接被候选人团队联系。
+            answer: Voters are rarely contacted directly by campaign teams.
+            hint: campaign teams
+      - key: contact-support-other
+        type: pattern_drill
+        title: 就别的问题找客服或支持
+        pattern: contact support
+        patternMeaning: 联系支持团队
+        direction: zh_to_en
+        items:
+          - zh: 登录失败就联系技术支持。
+            answer: Contact support if login keeps failing.
+            hint: if login keeps failing
+          - zh: 保修期内请先联系官方支持。
+            answer: Contact official support first while it's still under warranty.
+            hint: under warranty
+          - zh: 她让租客有问题就联系物业值班。
+            answer: She told tenants to contact on-call support if something breaks.
+            hint: on-call support
+      - key: feel-free-contact-other
+        type: pattern_drill
+        title: 在别的情境说欢迎联系
+        pattern: feel free to contact [someone]
+        patternMeaning: 欢迎随时联系
+        direction: zh_to_en
+        items:
+          - zh: 报名后有问题欢迎联系招生办。
+            answer: After signing up, feel free to contact admissions with questions.
+            hint: admissions
+          - zh: 旅程中随时联系当地向导。
+            answer: Feel free to contact your local guide anytime during the trip.
+            hint: anytime during the trip
+          - zh: 合作洽谈请直接联系商务邮箱。
+            answer: For partnership talks, feel free to contact the business inbox.
+            hint: the business inbox
+      - key: contact-you-build
+        type: sentence_decomposition
+        title: 说有消息就联系说完整
+        sourceKind: chunk
+        sourceText: contact you as soon as I have an update
+        fullSentence: 'I''ll contact you as soon as I have an update, so please keep your phone on.'
+        fullSentenceZh: 一有进展我就联系你，所以请保持手机畅通。
+        levels:
+          - level: 1
+            label: 核心句
+            en: 'I''ll contact you as soon as I have an update.'
+            zh: 一有进展我就联系你。
+            highlight: ''
+            hint: 先说有进展就联系
+          - level: 2
+            label: 加承诺
+            en: I promise I'll contact you as soon as I have an update.
+            zh: 我保证一有进展就联系你。
+            highlight: I promise
+            hint: 加上我保证
+          - level: 3
+            label: 完整句
+            en: 'I''ll contact you as soon as I have an update, so please keep your phone on.'
+            zh: 一有进展我就联系你，所以请保持手机畅通。
+            highlight: keep your phone on
+            hint: 补上请保持手机畅通
+      - key: contact-support-build
+        type: sentence_decomposition
+        title: 把联系客服说完整
+        sourceKind: chunk
+        sourceText: contact customer service
+        fullSentence: If the charge appears twice, contact customer service before disputing it with your bank.
+        fullSentenceZh: 若被重复扣款，请先联系客服，再跟银行争议这笔账。
+        levels:
+          - level: 1
+            label: 核心句
+            en: Contact customer service.
+            zh: 请联系客服。
+            highlight: ''
+            hint: 先说联系客服
+          - level: 2
+            label: 加条件
+            en: If the charge appears twice, contact customer service.
+            zh: 若出现重复扣款，请联系客服。
+            highlight: If the charge appears twice
+            hint: 加上若重复扣款
+          - level: 3
+            label: 完整句
+            en: If the charge appears twice, contact customer service before disputing it with your bank.
+            zh: 若被重复扣款，请先联系客服，再跟银行争议这笔账。
+            highlight: before disputing it with your bank
+            hint: 补上再跟银行争议

@@ -1,0 +1,386 @@
+learning:
+  exercises:
+    pipeline:
+      - key: clear-pattern-emerged
+        kind: chunk
+        type: chunk_substitution
+        title: 说清晰模式显现出来
+        chunk: a clear pattern emerged
+        chunkMeaning: 清晰模式浮现
+        direction: zh_to_en
+        items:
+          - zh: 一个清晰的模式显现出来。
+            answer: A clear pattern emerged.
+            hint: A clear pattern emerged
+          - zh: 多轮测试后，规律一目了然。
+            answer: After several rounds of testing, a clear pattern emerged.
+            hint: After several rounds of testing
+          - zh: 数据汇总完，趋势就显眼了。
+            answer: Once the data were compiled, a clear pattern emerged.
+            hint: Once the data were compiled
+      - key: problems-emerged-from-discussion
+        kind: chunk
+        type: chunk_substitution
+        title: 说讨论中暴露出若干问题
+        chunk: several problems emerged from the discussion
+        chunkMeaning: 讨论中浮现出几个问题
+        direction: zh_to_en
+        items:
+          - zh: 讨论中暴露出好几个问题。
+            answer: Several problems emerged from the discussion.
+            hint: emerged from the discussion
+          - zh: 复盘会上，审批流程的漏洞接连浮出水面。
+            answer: In the review meeting, several problems emerged from the discussion about approvals.
+            hint: about approvals
+          - zh: 头脑风暴刚结束，大家就看出预算缺口了。
+            answer: Right after brainstorming, several problems emerged from the discussion.
+            hint: Right after brainstorming
+      - key: emerged-as-strongest-candidate
+        kind: chunk
+        type: chunk_substitution
+        title: 说脱颖而出成为最强人选
+        chunk: emerged as the strongest candidate
+        chunkMeaning: 成为最突出的候选人
+        direction: zh_to_en
+        items:
+          - zh: 他脱颖而出，成为最强人选。
+            answer: He emerged as the strongest candidate.
+            hint: emerged as the strongest candidate
+          - zh: 三轮答辩后，她的方案被列为首选。
+            answer: After three rounds, her proposal emerged as the strongest candidate.
+            hint: After three rounds
+          - zh: 实测分数最高，该型号最终入选。
+            answer: With the top test scores, this model emerged as the strongest candidate.
+            hint: With the top test scores
+      - key: different-picture-began-emerge
+        kind: chunk
+        type: chunk_substitution
+        title: 说另一种图景开始显现
+        chunk: a different picture began to emerge
+        chunkMeaning: 另一番景象开始浮现
+        direction: zh_to_en
+        items:
+          - zh: 另一种图景开始显现出来。
+            answer: A different picture began to emerge.
+            hint: began to emerge
+          - zh: 新档案公开后，案情走向变了。
+            answer: After the files went public, a different picture began to emerge.
+            hint: After the files went public
+          - zh: 听取用户访谈后，团队对需求有了新认识。
+            answer: After user interviews, a different picture began to emerge.
+            hint: After user interviews
+      - key: new-evidence-emerged-investigation
+        kind: chunk
+        type: chunk_substitution
+        title: 说调查中新证据出现
+        chunk: new evidence emerged during the investigation
+        chunkMeaning: 调查过程中出现新证据
+        direction: zh_to_en
+        items:
+          - zh: 调查中出现了新证据。
+            answer: New evidence emerged during the investigation.
+            hint: emerged during the investigation
+          - zh: 搜查仓库时，警方拿到关键监控片段。
+            answer: During the warehouse search, new evidence emerged in the investigation.
+            hint: During the warehouse search
+          - zh: 二次审计里，账目差异被重新发现。
+            answer: In the second audit, new evidence emerged during the investigation.
+            hint: In the second audit
+      - key: pattern-gradually-emerged
+        kind: chunk
+        type: chunk_substitution
+        title: 说模式逐渐显现
+        chunk: pattern gradually emerged
+        chunkMeaning: 模式慢慢浮现
+        direction: zh_to_en
+        items:
+          - zh: 模式逐渐显现出来。
+            answer: A pattern gradually emerged.
+            hint: gradually emerged
+          - zh: 随着样本增多，语法偏好才看得出来。
+            answer: As samples grew, a pattern gradually emerged.
+            hint: As samples grew
+          - zh: 连读几周日志，故障点才串成线。
+            answer: After weeks of logs, a pattern gradually emerged.
+            hint: After weeks of logs
+      - key: themes-clearly-emerged-interviews
+        kind: chunk
+        type: chunk_substitution
+        title: 说访谈中主题清晰浮现
+        chunk: several themes clearly emerged from the interviews
+        chunkMeaning: 访谈中几个主题清晰显现
+        direction: zh_to_en
+        items:
+          - zh: 访谈中几个主题清晰地浮现出来。
+            answer: Several themes clearly emerged from the interviews.
+            hint: clearly emerged from the interviews
+          - zh: 十余位教师受访后，诉求高度一致。
+            answer: After a dozen teacher interviews, several themes clearly emerged.
+            hint: After a dozen teacher interviews
+          - zh: 焦点小组录音转写完毕，痛点就明显了。
+            answer: Once the focus group transcripts were ready, several themes clearly emerged from the interviews.
+            hint: Once the focus group transcripts were ready
+      - key: emerged-unscathed-crash
+        kind: chunk
+        type: chunk_substitution
+        title: 说意外中安然脱身
+        chunk: emerged unscathed from the crash
+        chunkMeaning: 车祸后毫发无损地脱身
+        direction: zh_to_en
+        items:
+          - zh: 他们在车祸中安然脱身。
+            answer: They emerged unscathed from the crash.
+            hint: emerged unscathed from the crash
+          - zh: 安全气囊弹出，司机没受重伤。
+            answer: The airbags deployed, and the driver emerged unscathed from the crash.
+            hint: The airbags deployed
+          - zh: 黑匣子证实：全员平安撤离。
+            answer: The black box confirmed everyone emerged unscathed from the crash.
+            hint: everyone emerged unscathed
+      - key: company-emerged-market-leader
+        kind: chunk
+        type: chunk_substitution
+        title: 说公司成为市场领导者
+        chunk: company emerged as a market leader
+        chunkMeaning: 公司崭露头角成为市场龙头
+        direction: zh_to_en
+        items:
+          - zh: 这家公司崭露头角，成为市场领导者。
+            answer: The company emerged as a market leader.
+            hint: emerged as a market leader
+          - zh: 价格战过后，它包揽了华北份额第一。
+            answer: After the price war, the company emerged as a market leader in North China.
+            hint: in North China
+          - zh: 新一代芯片量产，品牌地位随之抬升。
+            answer: With the new chip in mass production, the company emerged as a market leader.
+            hint: With the new chip in mass production
+      - key: new-trend-beginning-emerge
+        kind: chunk
+        type: chunk_substitution
+        title: 说新趋势开始显现
+        chunk: a new trend is beginning to emerge
+        chunkMeaning: 新趋势初见端倪
+        direction: zh_to_en
+        items:
+          - zh: 一种新趋势开始显现出来。
+            answer: A new trend is beginning to emerge.
+            hint: is beginning to emerge
+          - zh: 远程办公常态化后，二线租房热抬头。
+            answer: With remote work normalized, a new trend is beginning to emerge in rental markets.
+            hint: in rental markets
+          - zh: 短剧流量暴涨，品牌投放策略也在变。
+            answer: As short dramas surge, a new trend is beginning to emerge in ad spend.
+            hint: in ad spend
+      - key: unexpected-problems-emerged-testing
+        kind: chunk
+        type: chunk_substitution
+        title: 说测试中意外问题浮现
+        chunk: several unexpected problems emerged during testing
+        chunkMeaning: 测试阶段冒出若干意外问题
+        direction: zh_to_en
+        items:
+          - zh: 测试中出现了几个意料之外的问题。
+            answer: Several unexpected problems emerged during testing.
+            hint: unexpected problems emerged during testing
+          - zh: 压力测试里，缓存雪崩暴露无遗。
+            answer: Under load tests, several unexpected problems emerged during testing.
+            hint: Under load tests
+          - zh: Beta 用户反馈后，兼容性问题接二连三。
+            answer: After beta feedback, several unexpected problems emerged during testing.
+            hint: After beta feedback
+      - key: emerge-listen
+        kind: chunk
+        type: chunk_substitution
+        title: 听懂对方说浮现、出现
+        chunk: emerge / emerge from / emerge as
+        chunkMeaning: 出现；从……中浮现；成为
+        direction: en_to_zh
+        items:
+          - en: A clear pattern emerged after we compared the notes.
+            answer: 对照笔记后，一个清晰的模式显现出来。
+            hint: compared the notes
+          - en: Several problems emerged from the discussion, so we paused the rollout.
+            answer: 讨论中暴露出几个问题，所以我们暂停了上线。
+            hint: paused the rollout
+          - en: She emerged as the strongest candidate once the demo scores were published.
+            answer: 演示分数公布后，她成为最强人选。
+            hint: demo scores were published
+      - key: emerge-state
+        type: vocab_sentence_building
+        title: 说 emerge from 与 emerge as
+        vocabWord: emerge
+        vocabMeaning: 出现；浮现；脱颖而出
+        direction: zh_to_en
+        patterns:
+          - chunk: emerge from
+            items:
+              - zh: 危机中浮现出新的合作机会。
+                answer: New cooperation opportunities emerged from the crisis.
+                hint: emerged from the crisis
+              - zh: 长篇讨论后，共识才慢慢形成。
+                answer: Consensus emerged from the long discussion.
+                hint: emerged from the long discussion
+          - chunk: emerge as
+            items:
+              - zh: 这家初创公司逐渐成为行业标杆。
+                answer: The startup emerged as an industry benchmark.
+                hint: emerged as an industry benchmark
+              - zh: 他在项目中崭露头角，当上技术负责人。
+                answer: He emerged as the technical lead on the project.
+                hint: emerged as the technical lead
+          - chunk: gradually emerge
+            items:
+              - zh: 用户痛点是逐渐显现的，不是一夜暴雷。
+                answer: User pain points gradually emerged; they did not appear overnight.
+                hint: gradually emerged
+              - zh: 访谈越多，主题越清晰。
+                answer: The themes gradually emerged as we ran more interviews.
+                hint: gradually emerged
+      - key: emerge-from-other
+        type: pattern_drill
+        title: 说别的事物从某处浮现
+        pattern: '[Something] emerged from [something].'
+        patternMeaning: 从……中浮现
+        direction: zh_to_en
+        items:
+          - zh: 改革后期，矛盾从基层反馈里冒出来。
+            answer: Later in the reform, conflicts emerged from frontline feedback.
+            hint: emerged from frontline feedback
+          - zh: 灵感往往从跨界阅读里冒出来。
+            answer: Ideas often emerge from cross-disciplinary reading.
+            hint: emerge from cross-disciplinary reading
+          - zh: 和解方案从几轮非正式会谈中成形。
+            answer: A settlement emerged from several informal talks.
+            hint: emerged from several informal talks
+      - key: emerge-as-other
+        type: pattern_drill
+        title: 说逐渐成为某种角色或形象
+        pattern: emerge as
+        patternMeaning: 逐渐成为
+        direction: zh_to_en
+        items:
+          - zh: 开源社区迅速成为标准制定者。
+            answer: The open-source community emerged as a standards setter.
+            hint: emerged as a standards setter
+          - zh: 她获评后成为青年学者的榜样。
+            answer: After the award, she emerged as a role model for young scholars.
+            hint: emerged as a role model
+          - zh: 该协议或将成为跨境支付的默认选项。
+            answer: The protocol may emerge as the default for cross-border payments.
+            hint: emerge as the default
+      - key: begin-to-emerge-other
+        type: pattern_drill
+        title: 说别的情况开始显现
+        pattern: begin to emerge
+        patternMeaning: 开始显现
+        direction: zh_to_en
+        items:
+          - zh: 复苏迹象在季报里开始露头。
+            answer: Signs of recovery began to emerge in the quarterly report.
+            hint: began to emerge in the quarterly report
+          - zh: 语言习得的优势慢慢看得出来。
+            answer: Advantages in language acquisition began to emerge.
+            hint: began to emerge
+          - zh: 监管风向转变，罚单模式开始浮现。
+            answer: As regulatory winds shifted, a pattern of fines began to emerge.
+            hint: a pattern of fines began to emerge
+      - key: clearly-emerge-other
+        type: pattern_drill
+        title: 说清晰地浮现
+        pattern: clearly emerge from
+        patternMeaning: 从……中清晰显现
+        direction: zh_to_en
+        items:
+          - zh: 矛盾点从对照实验里一目了然。
+            answer: Contradictions clearly emerged from the controlled experiment.
+            hint: clearly emerged from the controlled experiment
+          - zh: 用户分层从行为数据里清晰显现。
+            answer: User segments clearly emerged from behavioral data.
+            hint: clearly emerged from behavioral data
+          - zh: 文化差异从双语语料里一眼能看出。
+            answer: Cultural differences clearly emerged from the bilingual corpus.
+            hint: clearly emerged from the bilingual corpus
+      - key: emerge-unscathed-other
+        type: pattern_drill
+        title: 说从变故中安然脱身
+        pattern: emerge unscathed from
+        patternMeaning: 从……中安然脱身
+        direction: zh_to_en
+        items:
+          - zh: 品牌从公关危机中几乎未受损伤。
+            answer: The brand emerged unscathed from the PR crisis.
+            hint: emerged unscathed from the PR crisis
+          - zh: 小组从通宵故障抢修里平安过关。
+            answer: The squad emerged unscathed from the overnight outage firefight.
+            hint: emerged unscathed from the overnight outage
+          - zh: 投资人从动荡市况里全身而退。
+            answer: Investors emerged unscathed from the volatile market.
+            hint: emerged unscathed from the volatile market
+      - key: new-trend-emerges-other
+        type: pattern_drill
+        title: 说新趋势出现
+        pattern: a new trend emerges
+        patternMeaning: 新趋势出现
+        direction: zh_to_en
+        items:
+          - zh: AI 辅学正在成为新趋势。
+            answer: AI-assisted study is a new trend emerging in schools.
+            hint: a new trend emerging
+          - zh: 微短剧带货又成新风向。
+            answer: A new trend emerges as short dramas drive sales.
+            hint: A new trend emerges
+          - zh: 绿色包装在跨境电商里抬头。
+            answer: A new trend emerges toward greener packaging in cross-border e-commerce.
+            hint: A new trend emerges toward greener packaging
+      - key: clear-pattern-build
+        type: sentence_decomposition
+        title: 把清晰模式显现说完整
+        sourceKind: chunk
+        sourceText: A clear pattern emerged.
+        fullSentence: A clear pattern emerged once we plotted the weekly scores, so we finally knew what to fix.
+        fullSentenceZh: 把每周分数画成图后，清晰模式显现出来，我们终于知道该改什么了。
+        levels:
+          - level: 1
+            label: 核心句
+            en: A clear pattern emerged.
+            zh: 一个清晰的模式显现出来。
+            highlight: ''
+            hint: 先说模式显现
+          - level: 2
+            label: 加条件
+            en: A clear pattern emerged once we plotted the weekly scores.
+            zh: 把每周分数画成图后，清晰模式显现出来。
+            highlight: once we plotted the weekly scores
+            hint: 加上画成图之后
+          - level: 3
+            label: 完整句
+            en: A clear pattern emerged once we plotted the weekly scores, so we finally knew what to fix.
+            zh: 把每周分数画成图后，清晰模式显现出来，我们终于知道该改什么了。
+            highlight: so we finally knew what to fix
+            hint: 明确因此知道改什么
+      - key: emerge-from-discussion-build
+        type: sentence_decomposition
+        title: 把问题从讨论中浮现说完整
+        sourceKind: chunk
+        sourceText: Several problems emerged from the discussion.
+        fullSentence: Several problems emerged from the discussion, which is why we delayed the launch until legal signed off.
+        fullSentenceZh: 讨论中暴露出几个问题，所以我们推迟上线，等法务签字。
+        levels:
+          - level: 1
+            label: 核心句
+            en: Several problems emerged from the discussion.
+            zh: 讨论中暴露出几个问题。
+            highlight: ''
+            hint: 先说问题从讨论浮现
+          - level: 2
+            label: 加所以
+            en: Several problems emerged from the discussion, so we delayed the launch.
+            zh: 讨论中暴露出几个问题，所以我们推迟了上线。
+            highlight: so we delayed the launch
+            hint: 加上所以推迟上线
+          - level: 3
+            label: 完整句
+            en: Several problems emerged from the discussion, which is why we delayed the launch until legal signed off.
+            zh: 讨论中暴露出几个问题，所以我们推迟上线，等法务签字。
+            highlight: until legal signed off
+            hint: 明确等到法务签字

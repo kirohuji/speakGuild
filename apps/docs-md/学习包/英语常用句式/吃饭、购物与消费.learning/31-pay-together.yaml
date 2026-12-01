@@ -1,0 +1,43 @@
+learning:
+  exercises:
+    pipeline:
+      - key: pay-together
+        kind: chunk
+        type: chunk_substitution
+        title: We'll pay together：不分开、他们、可以一起付吗
+        chunk: We'll pay together.
+        chunkMeaning: 我们一起付。
+        direction: zh_to_en
+        items:
+          - zh: 我们一起付。
+            answer: We'll pay together.
+            hint: together 是合在一起付
+          - zh: 我们一起付，不分开。
+            answer: We'll pay together, not separately.
+            hint: not separately 补充说明
+          - zh: 他们会一起付。
+            answer: They'll pay together.
+            hint: 换成 they
+          - zh: 我们不分开付。我们一起付。
+            answer: We won't pay separately. We'll pay together.
+            hint: won't 先否定分开
+          - zh: 我们可以一起付吗？
+            answer: Can we pay together?
+            hint: 改成请求
+      - key: pay-together-listen
+        kind: chunk
+        type: chunk_substitution
+        title: 听懂一起付
+        chunk: We'll pay together.
+        chunkMeaning: 我们一起付。
+        direction: en_to_zh
+        items:
+          - en: We'll pay together.
+            answer: 我们一起付。
+            hint: together 是一起
+          - en: Can you put it on one bill? We'll pay together.
+            answer: 可以开在一张账单上吗？我们一起付。
+            hint: one bill 是一张账单
+          - en: 'A: Together or separately? B: Together. We''ll pay together.'
+            answer: A：一起还是分开？B：一起。我们一起付。
+            hint: Together 可以直接回答

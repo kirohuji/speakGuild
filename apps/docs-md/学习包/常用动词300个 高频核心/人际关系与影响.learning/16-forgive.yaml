@@ -1,0 +1,386 @@
+learning:
+  exercises:
+    pipeline:
+      - key: forgive-me
+        kind: chunk
+        type: chunk_substitution
+        title: 说请原谅我
+        chunk: forgive me
+        chunkMeaning: 请原谅我
+        direction: zh_to_en
+        items:
+          - zh: 请原谅我。
+            answer: Forgive me.
+            hint: Forgive me
+          - zh: 发错群文件后，他在群里连发三条致歉。
+            answer: After sharing the wrong file, he wrote forgive me three times.
+            hint: sharing the wrong file
+          - zh: 迟到进门时她压低声音先道歉。
+            answer: Walking in late, she whispered forgive me first.
+            hint: Walking in late
+      - key: forgave-him-mistake
+        kind: chunk
+        type: chunk_substitution
+        title: 说原谅了他的错误
+        chunk: forgave him for the mistake
+        chunkMeaning: 因那处错误原谅他
+        direction: zh_to_en
+        items:
+          - zh: 她原谅了他那次失误。
+            answer: She forgave him for the mistake.
+            hint: She forgave him for the mistake
+          - zh: 台账对不上，会计查清是重复入账后选择释怀。
+            answer: Once the duplicate entry was found, she forgave him for the mistake.
+            hint: duplicate entry
+          - zh: 姐姐说弟弟赔钱道过歉，就不再追究。
+            answer: Her sister forgave him for the mistake after he paid and apologized.
+            hint: paid and apologized
+      - key: cant-forgive-lying
+        kind: chunk
+        type: chunk_substitution
+        title: 说无法原谅他撒谎
+        chunk: can't forgive him for lying to me
+        chunkMeaning: 不能原谅他对我说谎
+        direction: zh_to_en
+        items:
+          - zh: 我无法原谅他骗我。
+            answer: I can't forgive him for lying to me.
+            hint: I can't forgive him for lying to me
+          - zh: 病历被隐瞒后，妻子在调解室里摇头。
+            answer: In mediation, she said she can't forgive him for lying to me about the diagnosis.
+            hint: about the diagnosis
+          - zh: 朋友发现行程造假，群里直接拉黑前留了这句。
+            answer: Before blocking him, she wrote that she can't forgive him for lying to me.
+            hint: Before blocking him
+      - key: forgive-yourself-too
+        kind: chunk
+        type: chunk_substitution
+        title: 说也要原谅自己
+        chunk: also need to forgive yourself
+        chunkMeaning: 也得学会放过自己
+        direction: zh_to_en
+        items:
+          - zh: 你也得原谅自己。
+            answer: You also need to forgive yourself.
+            hint: You also need to forgive yourself
+          - zh: 治疗师让病人写下：失误不等于整个人的失败。
+            answer: The therapist said you also need to forgive yourself for one bad week.
+            hint: for one bad week
+          - zh: 离职后他反复回想措辞，室友提醒别苛责。
+            answer: His roommate said you also need to forgive yourself after a messy exit.
+            hint: messy exit
+      - key: hard-to-forgive-done
+        kind: chunk
+        type: chunk_substitution
+        title: 说很难原谅他的所作所为
+        chunk: found it hard to forgive what he had done
+        chunkMeaning: 觉得他做过的事难以释怀
+        direction: zh_to_en
+        items:
+          - zh: 她觉得很难原谅他的所作所为。
+            answer: She found it hard to forgive what he had done.
+            hint: She found it hard to forgive what he had done
+          - zh: 多年后偶遇，她坦言心结仍在。
+            answer: Years later, she still found it hard to forgive what he had done.
+            hint: Years later
+          - zh: 家人会议上她没法像姑姑那样轻描淡写。
+            answer: At the family meeting, she found it hard to forgive what he had done during the dispute.
+            hint: during the dispute
+      - key: never-forgive-him
+        kind: chunk
+        type: chunk_substitution
+        title: 说永远不会原谅他
+        chunk: said she'd never forgive him
+        chunkMeaning: 曾说永不会原谅他
+        direction: zh_to_en
+        items:
+          - zh: 她说过永远不会原谅他。
+            answer: She said she'd never forgive him.
+            hint: She said she'd never forgive him
+          - zh: 日记里那句誓言后来成了心照不宣的底线。
+            answer: In her journal, she once said she'd never forgive him for the betrayal.
+            hint: for the betrayal
+          - zh: 记者复述受害者庭外采访时的话。
+            answer: The reporter quoted her saying she'd never forgive him.
+            hint: quoted her
+      - key: asked-forgive-temper
+        kind: chunk
+        type: chunk_substitution
+        title: 说请他原谅自己发脾气
+        chunk: asked him to forgive me for losing my temper
+        chunkMeaning: 请他就自己发火一事谅解
+        direction: zh_to_en
+        items:
+          - zh: 我请他原谅我发了脾气。
+            answer: I asked him to forgive me for losing my temper.
+            hint: I asked him to forgive me for losing my temper
+          - zh: 争吵后我先打电话，声音还在抖。
+            answer: After the fight, I called and asked him to forgive me for losing my temper.
+            hint: After the fight
+          - zh: 邮件主题写：关于昨晚会议室那件事。
+            answer: The email subject read apology, and I asked him to forgive me for losing my temper.
+            hint: email subject
+      - key: forgive-and-forget-hard
+        kind: chunk
+        type: chunk_substitution
+        title: 说很难既往不咎
+        chunk: it's not always possible to forgive and forget
+        chunkMeaning: 并不总能原谅且忘干净
+        direction: zh_to_en
+        items:
+          - zh: 并不总能做到既往不咎。
+            answer: It's not always possible to forgive and forget.
+            hint: It's not always possible to forgive and forget
+          - zh: 夫妻顾问提醒：记忆不会像文件一样删除。
+            answer: The counselor said it's not always possible to forgive and forget.
+            hint: counselor
+          - zh: 纪录片里幸存者谈重建，而非假装没事。
+            answer: In the film, one survivor said it's not always possible to forgive and forget.
+            hint: survivor
+      - key: forgive-interrupting
+        kind: chunk
+        type: chunk_substitution
+        title: 说抱歉打断一下
+        chunk: forgive me for interrupting
+        chunkMeaning: 请原谅我插话
+        direction: zh_to_en
+        items:
+          - zh: 抱歉打断一下。
+            answer: Forgive me for interrupting.
+            hint: Forgive me for interrupting
+          - zh: 插进董事会发言时她先举手致歉。
+            answer: Raising her hand, she said forgive me for interrupting, but the numbers are wrong.
+            hint: the numbers are wrong
+          - zh: 旁听生轻声插问，开场白十分礼貌。
+            answer: The auditor leaned in and said forgive me for interrupting—quick question on page four.
+            hint: quick question
+      - key: eventually-forgave-him
+        kind: chunk
+        type: chunk_substitution
+        title: 说最终原谅了他
+        chunk: she eventually forgave him
+        chunkMeaning: 她到头来还是原谅了他
+        direction: zh_to_en
+        items:
+          - zh: 她最终原谅了他。
+            answer: She eventually forgave him.
+            hint: She eventually forgave him
+          - zh: 五年通信中断后，遗产分配前两人长谈一夜。
+            answer: Before the estate was split, she eventually forgave him.
+            hint: Before the estate
+          - zh: 回忆录最后一章写：恨意耗尽了，便放手。
+            answer: The memoir ends by saying she eventually forgave him, though trust never fully returned.
+            hint: trust never fully returned
+      - key: forgive-mistake-trust
+        kind: chunk
+        type: chunk_substitution
+        title: 说能原谅错误但信要时间
+        chunk: can forgive the mistake, but rebuilding trust will take time
+        chunkMeaning: 错可恕，信任难速成
+        direction: zh_to_en
+        items:
+          - zh: 我可以原谅这个错误，但重建信任需要时间。
+            answer: I can forgive the mistake, but rebuilding trust will take time.
+            hint: I can forgive the mistake, but rebuilding trust will take time
+          - zh: 伴侣道歉后，她在日记里写仍要慢慢观察。
+            answer: After the apology, she wrote that she can forgive the mistake, but rebuilding trust will take time.
+            hint: After the apology
+          - zh: 团队复盘结论：流程可以修，口碑得一点点攒回来。
+            answer: The retro noted we can forgive the mistake, but rebuilding trust will take time.
+            hint: The retro
+      - key: forgive-listen
+        kind: chunk
+        type: chunk_substitution
+        title: 听懂对方的原谅
+        chunk: forgive
+        chunkMeaning: 原谅
+        direction: en_to_zh
+        items:
+          - en: I can't forgive him for lying, but I can still wish him well from a distance.
+            answer: 他撒谎这事我原谅不了，但我仍可以远远祝福他。
+            hint: from a distance
+          - en: Forgive me for interrupting—the nurse is looking for you in the corridor.
+            answer: 抱歉打断一下——护士在走廊找你。
+            hint: nurse
+          - en: She found it hard to forgive what he had done, even after he paid for the damage.
+            answer: 就算他赔了损失，她仍很难原谅他的所作所为。
+            hint: paid for the damage
+      - key: forgive-state
+        type: vocab_sentence_building
+        title: 说难以原谅、永不原谅与既往不咎
+        vocabWord: forgive
+        vocabMeaning: 原谅
+        direction: zh_to_en
+        patterns:
+          - chunk: find it hard to forgive
+            items:
+              - zh: 她迟迟无法原谅那次公开羞辱。
+                answer: She found it hard to forgive the public humiliation.
+                hint: public humiliation
+              - zh: 老员工觉得很难原谅数据被误删。
+                answer: Veterans found it hard to forgive the accidental data wipe.
+                hint: data wipe
+          - chunk: never forgive
+            items:
+              - zh: 受害者在声明里说永不会原谅施暴者。
+                answer: The victim said she'd never forgive the attacker.
+                hint: the attacker
+              - zh: 他发誓永不原谅出卖队友的那个人。
+                answer: He swore he'd never forgive the teammate who sold them out.
+                hint: sold them out
+          - chunk: forgive and forget
+            items:
+              - zh: 朋友劝他们别太指望能一笔勾销。
+                answer: Friends warned it's not always easy to forgive and forget.
+                hint: not always easy
+              - zh: 调解员说原谅可以，但不必假装失忆。
+                answer: The mediator said you can forgive without pretending to forgive and forget.
+                hint: without pretending
+      - key: forgive-for-doing-other
+        type: pattern_drill
+        title: 原谅别人做的别的事
+        pattern: Can you forgive [someone] for [doing]?
+        patternMeaning: 你能原谅某人做某事吗？
+        direction: zh_to_en
+        items:
+          - zh: 你能原谅他忘了你的生日吗？
+            answer: Can you forgive him for forgetting your birthday?
+            hint: forgetting your birthday
+          - zh: 她能原谅室友深夜练吉他吗？
+            answer: Can she forgive her roommate for practicing guitar at midnight?
+            hint: practicing guitar
+          - zh: 老板能原谅那次未提前报备的外出吗？
+            answer: Can the boss forgive you for leaving without notice?
+            hint: without notice
+      - key: forgive-yourself-other
+        type: pattern_drill
+        title: 在别的事上原谅自己
+        pattern: You need to forgive yourself for [something]
+        patternMeaning: 你需要原谅自己……
+        direction: zh_to_en
+        items:
+          - zh: 你得原谅自己那次口误。
+            answer: You need to forgive yourself for that slip of the tongue.
+            hint: slip of the tongue
+          - zh: 马拉松退赛后，跑者要学会放过自己。
+            answer: After dropping out of the marathon, you need to forgive yourself for not finishing.
+            hint: not finishing
+          - zh: 第一次带团队搞砸排期，也要学会释怀。
+            answer: As a new lead, you need to forgive yourself for the scheduling mess.
+            hint: scheduling mess
+      - key: ask-forgive-other
+        type: pattern_drill
+        title: 请求原谅别的事
+        pattern: I asked [someone] to forgive me for [doing]
+        patternMeaning: 我请……原谅我……
+        direction: zh_to_en
+        items:
+          - zh: 我请他原谅我迟到半小时。
+            answer: I asked him to forgive me for being thirty minutes late.
+            hint: thirty minutes late
+          - zh: 我向邻居请罪，因为装修噪音太大。
+            answer: I asked the neighbors to forgive me for the renovation noise.
+            hint: renovation noise
+          - zh: 她跟母亲坦白，请原谅瞒报成绩。
+            answer: She asked her mother to forgive her for hiding the grades.
+            hint: hiding the grades
+      - key: hard-forgive-other
+        type: pattern_drill
+        title: 难以原谅别的情况
+        pattern: I find it hard to forgive [something]
+        patternMeaning: 我很难原谅……
+        direction: zh_to_en
+        items:
+          - zh: 我很难原谅那次背后说坏话。
+            answer: I find it hard to forgive the gossip behind my back.
+            hint: gossip behind my back
+          - zh: 他对抄袭很难释怀。
+            answer: He finds it hard to forgive the plagiarism.
+            hint: plagiarism
+          - zh: 团队对恶意删库仍耿耿于怀。
+            answer: The team finds it hard to forgive the malicious database wipe.
+            hint: database wipe
+      - key: never-forgive-other
+        type: pattern_drill
+        title: 说对别的事永不原谅
+        pattern: She said she'd never forgive [someone] for [something]
+        patternMeaning: 她说永不会原谅……
+        direction: zh_to_en
+        items:
+          - zh: 她说永远不会原谅那次泄密。
+            answer: She said she'd never forgive him for the leak.
+            hint: the leak
+          - zh: 受伤球员发誓不原谅恶意犯规的人。
+            answer: The injured player said he'd never forgive the tackler for the foul.
+            hint: the foul
+          - zh: 投资者声明不会原谅造假创始人。
+            answer: Investors said they'd never forgive the founder for the fraud.
+            hint: the fraud
+      - key: forgive-interrupt-other
+        type: pattern_drill
+        title: 为别的事礼貌打断
+        pattern: Forgive me for interrupting, but [clause]
+        patternMeaning: 抱歉打断，但是……
+        direction: zh_to_en
+        items:
+          - zh: 抱歉打断，但你的麦克风没开。
+            answer: Forgive me for interrupting, but your mic is muted.
+            hint: mic is muted
+          - zh: 请原谅插话，消防演练马上要开始。
+            answer: Forgive me for interrupting, but the fire drill is about to start.
+            hint: fire drill
+          - zh: 不好意思打断，客户在线上等你。
+            answer: Forgive me for interrupting, but the client is waiting online.
+            hint: waiting online
+      - key: forgive-mistake-build
+        type: sentence_decomposition
+        title: 把原谅错误说完整
+        sourceKind: chunk
+        sourceText: forgave him for the mistake
+        fullSentence: After we traced the bug to a misclick, she forgave him for the mistake and asked what safeguard we could add.
+        fullSentenceZh: 查清漏洞源于误点后，她原谅了他的失误，并问我们能加什么防护。
+        levels:
+          - level: 1
+            label: 核心句
+            en: She forgave him for the mistake.
+            zh: 她原谅了他那次错误。
+            highlight: ''
+            hint: 先说原谅错误
+          - level: 2
+            label: 加原因
+            en: After we found the misclick, she forgave him for the mistake.
+            zh: 找到误点后，她原谅了他的失误。
+            highlight: found the misclick
+            hint: 加上找到误点
+          - level: 3
+            label: 完整句
+            en: After we traced the bug to a misclick, she forgave him for the mistake and asked what safeguard we could add.
+            zh: 查清漏洞源于误点后，她原谅了他的失误，并问我们能加什么防护。
+            highlight: what safeguard we could add
+            hint: 补上追查漏洞、加防护
+      - key: forgive-forget-build
+        type: sentence_decomposition
+        title: 把既往不咎说完整
+        sourceKind: chunk
+        sourceText: forgive and forget
+        fullSentence: Friends told them it's not always possible to forgive and forget, so they focused on clear boundaries instead of pretending the fight never happened.
+        fullSentenceZh: 朋友说并不总能既往不咎，于是他们设定清晰边界，而不是假装争吵没发生过。
+        levels:
+          - level: 1
+            label: 核心句
+            en: It's not always possible to forgive and forget.
+            zh: 并不总能既往不咎。
+            highlight: ''
+            hint: 先说很难既往不咎
+          - level: 2
+            label: 加建议
+            en: Friends said it's not always possible to forgive and forget.
+            zh: 朋友说并不总能既往不咎。
+            highlight: Friends said
+            hint: 加上朋友说
+          - level: 3
+            label: 完整句
+            en: Friends told them it's not always possible to forgive and forget, so they focused on clear boundaries instead of pretending the fight never happened.
+            zh: 朋友说并不总能既往不咎，于是他们设定清晰边界，而不是假装争吵没发生过。
+            highlight: clear boundaries
+            hint: 补上边界、不假装没事

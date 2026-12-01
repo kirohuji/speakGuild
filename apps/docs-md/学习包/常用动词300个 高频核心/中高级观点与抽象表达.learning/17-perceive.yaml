@@ -1,0 +1,386 @@
+learning:
+  exercises:
+    pipeline:
+      - key: perceive-risk-differently
+        kind: chunk
+        type: chunk_substitution
+        title: 说人们对风险感受不同
+        chunk: people perceive risk differently
+        chunkMeaning: 人们对风险的感知不同
+        direction: zh_to_en
+        items:
+          - zh: 人们对风险的感知各不相同。
+            answer: People perceive risk differently.
+            hint: perceive risk differently
+          - zh: 同一则疫情通报，老少反应迥异。
+            answer: After the same health bulletin, people perceive risk differently.
+            hint: After the same health bulletin
+          - zh: 投资圈里，有人看波动为机会，有人看为威胁。
+            answer: In investing circles, people perceive risk differently.
+            hint: In investing circles
+      - key: perceived-process-complicated
+        kind: chunk
+        type: chunk_substitution
+        title: 说觉得流程太复杂
+        chunk: users perceived the process as too complicated
+        chunkMeaning: 用户觉得流程过于复杂
+        direction: zh_to_en
+        items:
+          - zh: 用户觉得流程太复杂。
+            answer: Users perceived the process as too complicated.
+            hint: perceived the process as too complicated
+          - zh: 注册要十步，受访者一致吐槽难用。
+            answer: With ten signup steps, users perceived the process as too complicated.
+            hint: With ten signup steps
+          - zh: 退税表格冗长，纳税人普遍喊烦。
+            answer: Tax filers perceived the process as too complicated.
+            hint: Tax filers perceived
+      - key: change-perceived-unfair
+        kind: chunk
+        type: chunk_substitution
+        title: 说变动被视为不公
+        chunk: change was perceived as unfair
+        chunkMeaning: 变动被认为不公平
+        direction: zh_to_en
+        items:
+          - zh: 这项变动被认为不公平。
+            answer: The change was perceived as unfair.
+            hint: was perceived as unfair
+          - zh: 裁员只动基层，员工士气瞬间坍塌。
+            answer: When only frontline staff were cut, the change was perceived as unfair.
+            hint: When only frontline staff were cut
+          - zh: 加班费调整未征询工会，舆论哗然。
+            answer: The overtime policy change was perceived as unfair.
+            hint: overtime policy change
+      - key: perceived-something-wrong
+        kind: chunk
+        type: chunk_substitution
+        title: 说察觉到不对劲
+        chunk: perceived that something was wrong
+        chunkMeaning: 意识到情况不对
+        direction: zh_to_en
+        items:
+          - zh: 他察觉到情况不对。
+            answer: He perceived that something was wrong.
+            hint: perceived that something was wrong
+          - zh: 账目小数点对不上，会计心里一紧。
+            answer: When the decimals did not line up, she perceived that something was wrong.
+            hint: When the decimals did not line up
+          - zh: 服务器风扇狂转，运维觉出不妥。
+            answer: As the fans roared, the engineer perceived that something was wrong.
+            hint: As the fans roared
+      - key: perceived-mood-changed
+        kind: chunk
+        type: chunk_substitution
+        title: 说察觉气氛变了
+        chunk: perceived how the mood in the room had changed
+        chunkMeaning: 察觉房间里气氛如何变化
+        direction: zh_to_en
+        items:
+          - zh: 他察觉到房间里的气氛变了。
+            answer: He perceived how the mood in the room had changed.
+            hint: perceived how the mood in the room had changed
+          - zh: 老板进门后，笑声戛然而止，她看在眼里。
+            answer: When the boss walked in, she perceived how the mood in the room had changed.
+            hint: When the boss walked in
+          - zh: 投票结果宣布瞬间，空气仿佛凝固。
+            answer: The moment the tally was read, he perceived how the mood in the room had changed.
+            hint: the tally was read
+      - key: widely-perceived-reliable
+        kind: chunk
+        type: chunk_substitution
+        title: 说被广泛认为可靠
+        chunk: system is widely perceived as reliable
+        chunkMeaning: 系统被广泛视作可靠
+        direction: zh_to_en
+        items:
+          - zh: 这个系统被广泛认为可靠。
+            answer: The system is widely perceived as reliable.
+            hint: widely perceived as reliable
+          - zh: 十年无重大事故，口碑自然稳。
+            answer: With a decade of uptime, the system is widely perceived as reliable.
+            hint: With a decade of uptime
+          - zh: 第三方评级 A，公众信得过。
+            answer: With an A rating, the platform is widely perceived as reliable.
+            hint: With an A rating
+      - key: perceive-the-difference
+        kind: chunk
+        type: chunk_substitution
+        title: 说能感知差异
+        chunk: most users could perceive the difference
+        chunkMeaning: 多数用户能察觉差别
+        direction: zh_to_en
+        items:
+          - zh: 大多数用户能感知到差别。
+            answer: Most users could perceive the difference.
+            hint: could perceive the difference
+          - zh: 高刷新屏一对比，玩家立刻分辨。
+            answer: Gamers could perceive the difference on the high-refresh screen.
+            hint: on the high-refresh screen
+          - zh: 双语者听得出母语者语调更自然。
+            answer: Bilingual listeners could perceive the difference in intonation.
+            hint: the difference in intonation
+      - key: easily-perceive-risk
+        kind: chunk
+        type: chunk_substitution
+        title: 说容易感知的风险常被高估
+        chunk: people often overestimate risks they can easily perceive
+        chunkMeaning: 人们常高估一眼能看出的风险
+        direction: zh_to_en
+        items:
+          - zh: 人们常会高估那些容易感知的风险。
+            answer: People often overestimate risks they can easily perceive.
+            hint: risks they can easily perceive
+          - zh: 空难新闻刷屏，驾车危险却被忽视。
+            answer: After plane crashes dominate headlines, people overestimate risks they can easily perceive.
+            hint: plane crashes dominate headlines
+          - zh: 醒目警告贴满墙，低调慢性病却被看轻。
+            answer: With loud warning labels, people overestimate risks they can easily perceive.
+            hint: loud warning labels
+      - key: perceived-a-threat
+        kind: chunk
+        type: chunk_substitution
+        title: 说察觉到威胁
+        chunk: dog barked when it perceived a threat
+        chunkMeaning: 狗察觉威胁时吠叫
+        direction: zh_to_en
+        items:
+          - zh: 狗察觉到威胁时就叫了起来。
+            answer: The dog barked when it perceived a threat.
+            hint: when it perceived a threat
+          - zh: 陌生人靠近围栏，牧羊犬立即示警。
+            answer: When a stranger neared the fence, the dog barked—it had perceived a threat.
+            hint: neared the fence
+          - zh: 雷雨将至，马匹不安，仿佛感到危险。
+            answer: Before the storm, the horses stirred as if they perceived a threat.
+            hint: as if they perceived a threat
+      - key: perceived-feedback-differently
+        kind: chunk
+        type: chunk_substitution
+        title: 说对同一反馈看法不同
+        chunk: two teams perceived the same feedback differently
+        chunkMeaning: 两个团队对同一反馈理解不同
+        direction: zh_to_en
+        items:
+          - zh: 两个团队对同一条反馈理解不同。
+            answer: Two teams perceived the same feedback differently.
+            hint: perceived the same feedback differently
+          - zh: 设计组听成鼓励，工程组听成批评。
+            answer: Design and engineering perceived the same feedback differently.
+            hint: Design and engineering perceived
+          - zh: 经销商与总部对退货率解读南辕北辙。
+            answer: Dealers and HQ perceived the same feedback differently on returns.
+            hint: on returns
+      - key: learners-perceive-sentences-hard
+        kind: chunk
+        type: chunk_substitution
+        title: 说学习者觉得长句更难
+        chunk: learners often perceive long sentences as more difficult
+        chunkMeaning: 学习者常把长句看作更难
+        direction: zh_to_en
+        items:
+          - zh: 学习者常把长句看成更难。
+            answer: Learners often perceive long sentences as more difficult.
+            hint: perceive long sentences as more difficult
+          - zh: 没有停顿标记时，朗读信心骤降。
+            answer: Without pause cues, learners perceive long sentences as more difficult.
+            hint: Without pause cues
+          - zh: 书面语堆砌从句，口语者更容易畏难。
+            answer: In dense academic prose, learners perceive long sentences as more difficult.
+            hint: dense academic prose
+      - key: perceive-listen
+        kind: chunk
+        type: chunk_substitution
+        title: 听懂对方说感知、看待
+        chunk: perceive / perceive as / widely perceived as
+        chunkMeaning: 感知；把……看作；被广泛认为
+        direction: en_to_zh
+        items:
+          - en: People perceive risk differently, so one policy won't fit everyone.
+            answer: 人们对风险的感知不同，所以一套政策不可能适合所有人。
+            hint: one policy won't fit everyone
+          - en: Users perceived the process as too complicated and abandoned it.
+            answer: 用户觉得流程太复杂，于是放弃了。
+            hint: abandoned it
+          - en: The system is widely perceived as reliable after years of stable service.
+            answer: 多年稳定运行后，这个系统被广泛认为可靠。
+            hint: years of stable service
+      - key: perceive-state
+        type: vocab_sentence_building
+        title: 说 perceive as 与 widely perceived as
+        vocabWord: perceive
+        vocabMeaning: 感知；认为
+        direction: zh_to_en
+        patterns:
+          - chunk: perceive A as B
+            items:
+              - zh: 观众把沉默解读为同意。
+                answer: The audience perceived the silence as agreement.
+                hint: perceived the silence as agreement
+              - zh: 员工把改革看作机会而非威胁。
+                answer: Staff perceived the reform as an opportunity, not a threat.
+                hint: perceived the reform as an opportunity
+          - chunk: widely perceived as
+            items:
+              - zh: 这款疫苗被广泛认为安全有效。
+                answer: The vaccine is widely perceived as safe and effective.
+                hint: widely perceived as safe and effective
+              - zh: 该学者被广泛视为领域权威。
+                answer: The scholar is widely perceived as an authority in the field.
+                hint: widely perceived as an authority
+          - chunk: perceive a difference
+            items:
+              - zh: 几乎没人分辨出两种配色的差别。
+                answer: Almost no one could perceive a difference between the two color schemes.
+                hint: perceive a difference between
+              - zh: 训练有素的耳朵能听出压缩失真。
+                answer: Trained ears can perceive a difference in compression artifacts.
+                hint: perceive a difference in compression
+      - key: perceive-as-other
+        type: pattern_drill
+        title: 说把别的事物看作什么
+        pattern: perceive something as
+        patternMeaning: 把……看作
+        direction: zh_to_en
+        items:
+          - zh: 投资者把加息看作收缩信号。
+            answer: Investors perceive rate hikes as tightening signals.
+            hint: perceive rate hikes as tightening signals
+          - zh: 用户把加载动画看作卡顿。
+            answer: Users perceive the spinner as lag.
+            hint: perceive the spinner as lag
+          - zh: 学生把红批注看作否定。
+            answer: Students perceive red markup as rejection.
+            hint: perceive red markup as rejection
+      - key: be-perceived-as-other
+        type: pattern_drill
+        title: 说被认为具有某种性质
+        pattern: be perceived as
+        patternMeaning: 被认为是
+        direction: zh_to_en
+        items:
+          - zh: 延迟上线被视为管理层失信。
+            answer: The delayed launch was perceived as a breach of trust.
+            hint: was perceived as a breach of trust
+          - zh: 夸大的广告语被视作误导。
+            answer: Inflated ad claims were perceived as misleading.
+            hint: were perceived as misleading
+          - zh: 自助流程被病人觉得冷漠。
+            answer: Self-check-in was perceived as cold by patients.
+            hint: was perceived as cold
+      - key: perceive-that-other
+        type: pattern_drill
+        title: 说意识到别的情况
+        pattern: perceive that
+        patternMeaning: 意识到……
+        direction: zh_to_en
+        items:
+          - zh: 经理意识到团队士气走低。
+            answer: The manager perceived that team morale was slipping.
+            hint: perceived that team morale was slipping
+          - zh: 评委察觉选手紧张过头。
+            answer: Judges perceived that the contestant was overly nervous.
+            hint: perceived that the contestant was overly nervous
+          - zh: 读者感到叙事立场偏颇。
+            answer: Readers perceived that the narrative was biased.
+            hint: perceived that the narrative was biased
+      - key: perceive-how-other
+        type: pattern_drill
+        title: 说察觉某种变化方式
+        pattern: perceive how
+        patternMeaning: 察觉……如何
+        direction: zh_to_en
+        items:
+          - zh: 导师看出学生如何应对批评。
+            answer: The mentor perceived how the student handled criticism.
+            hint: perceived how the student handled criticism
+          - zh: 分析师看清价格如何随情绪摇摆。
+            answer: Analysts perceived how prices swung with sentiment.
+            hint: perceived how prices swung
+          - zh: 旁听者留意语气如何软化立场。
+            answer: Observers perceived how tone softened positions.
+            hint: perceived how tone softened positions
+      - key: perceive-risk-other
+        type: pattern_drill
+        title: 说感知别的风险
+        pattern: perceive risk
+        patternMeaning: 感知风险
+        direction: zh_to_en
+        items:
+          - zh: 潜水员对暗流格外敏感。
+            answer: Divers perceive risk in hidden currents.
+            hint: perceive risk in hidden currents
+          - zh: 普通用户很难感知云端单点故障。
+            answer: Everyday users do not easily perceive risk in cloud single points of failure.
+            hint: do not easily perceive risk
+          - zh: 借款人低估违约概率。
+            answer: Borrowers often fail to perceive risk in default scenarios.
+            hint: fail to perceive risk
+      - key: perceive-threat-other
+        type: pattern_drill
+        title: 说察觉别的威胁
+        pattern: perceive a threat
+        patternMeaning: 察觉威胁
+        direction: zh_to_en
+        items:
+          - zh: 邻国把军演视为安全威胁。
+            answer: Neighbors perceived a threat in the joint military drills.
+            hint: perceived a threat in the joint military drills
+          - zh: 算法嗅到账户异常登录。
+            answer: The algorithm perceived a threat from an unusual login pattern.
+            hint: perceived a threat from an unusual login
+          - zh: 移民社群感到政策风向趋紧。
+            answer: Immigrant communities perceived a threat in the tighter policy signals.
+            hint: perceived a threat in the tighter policy
+      - key: perceive-unfair-build
+        type: sentence_decomposition
+        title: 把变动被认为不公说完整
+        sourceKind: chunk
+        sourceText: The change was perceived as unfair.
+        fullSentence: The change was perceived as unfair because only junior staff lost benefits, so HR called an emergency town hall.
+        fullSentenceZh: 这项变动被认为不公平，因为只有初级员工利益受损，人力资源部因此召开紧急全员会。
+        levels:
+          - level: 1
+            label: 核心句
+            en: The change was perceived as unfair.
+            zh: 这项变动被认为不公平。
+            highlight: ''
+            hint: 先说被认为不公平
+          - level: 2
+            label: 加原因
+            en: The change was perceived as unfair because only junior staff lost benefits.
+            zh: 这项变动被认为不公平，因为只有初级员工利益受损。
+            highlight: because only junior staff lost benefits
+            hint: 加上因为只有初级员工受损
+          - level: 3
+            label: 完整句
+            en: The change was perceived as unfair because only junior staff lost benefits, so HR called an emergency town hall.
+            zh: 这项变动被认为不公平，因为只有初级员工利益受损，人力资源部因此召开紧急全员会。
+            highlight: so HR called an emergency town hall
+            hint: 明确所以召开全员会
+      - key: widely-perceived-build
+        type: sentence_decomposition
+        title: 把广泛认为可靠说完整
+        sourceKind: chunk
+        sourceText: The system is widely perceived as reliable.
+        fullSentence: The system is widely perceived as reliable, yet we still run drills in case a rare edge case slips through.
+        fullSentenceZh: 系统被广泛认为可靠，但我们仍会演练，以防罕见边界情况漏网。
+        levels:
+          - level: 1
+            label: 核心句
+            en: The system is widely perceived as reliable.
+            zh: 这个系统被广泛认为可靠。
+            highlight: ''
+            hint: 先说被广泛认为可靠
+          - level: 2
+            label: 加但是
+            en: The system is widely perceived as reliable, yet we still run drills.
+            zh: 系统被广泛认为可靠，但我们仍会演练。
+            highlight: yet we still run drills
+            hint: 加上但仍会演练
+          - level: 3
+            label: 完整句
+            en: The system is widely perceived as reliable, yet we still run drills in case a rare edge case slips through.
+            zh: 系统被广泛认为可靠，但我们仍会演练，以防罕见边界情况漏网。
+            highlight: in case a rare edge case slips through
+            hint: 明确以防边界情况

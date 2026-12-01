@@ -1,0 +1,43 @@
+learning:
+  exercises:
+    pipeline:
+      - key: is-it-far
+        kind: chunk
+        type: chunk_substitution
+        title: Is it far：换地点、否定和不远
+        chunk: Is it far from here?
+        chunkMeaning: 离这里远吗？
+        direction: zh_to_en
+        items:
+          - zh: 离这里远吗？
+            answer: Is it far from here?
+            hint: 目的地已经清楚时用 it
+          - zh: 车站离这里远吗？
+            answer: Is the station far from here?
+            hint: 把 it 换成 the station
+          - zh: 机场离酒店远吗？
+            answer: Is the airport far from the hotel?
+            hint: from 后面换成酒店，不是 here
+          - zh: 离这里远吗？不远。
+            answer: Is it far from here? No, it isn't.
+            hint: 先问，再用 No 回答
+          - zh: 博物馆离市中心远吗？
+            answer: Is the museum far from downtown?
+            hint: downtown 是市中心
+      - key: is-it-far-listen
+        kind: chunk
+        type: chunk_substitution
+        title: 听懂别人问远不远
+        chunk: Is it far from here?
+        chunkMeaning: 离这里远吗？
+        direction: en_to_zh
+        items:
+          - en: Is the airport far from here?
+            answer: 机场离这里远吗？
+            hint: 机场是 the airport
+          - en: 'A: Is it far from here? B: No, it''s about a ten-minute walk.'
+            answer: A：离这里远吗？B：不远，走路大概十分钟。
+            hint: a ten-minute walk 是步行十分钟
+          - en: It isn't far from the station.
+            answer: 它离车站不远。
+            hint: isn't far 表示不远

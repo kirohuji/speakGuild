@@ -1,0 +1,41 @@
+learning:
+  exercises:
+    pipeline:
+      - key: originally-from
+        type: pattern_drill
+        title: I'm originally from：换人、疑问和现在不住那儿
+        pattern: I'm originally from [place].
+        patternMeaning: 我最初来自……
+        direction: zh_to_en
+        items:
+          - zh: 我老家在上海。
+            answer: I'm originally from Shanghai.
+            hint: originally 强调原来的地方
+          - zh: 她原本是首尔人。
+            answer: She's originally from Seoul.
+            hint: 换成她，originally 仍放在 from 前面
+          - zh: 你本来是哪里人？
+            answer: Where are you originally from?
+            hint: 疑问句里 originally 仍在 from 前
+          - zh: 我本来是北京人，不过现在不住在那儿了。
+            answer: I'm originally from Beijing, but I don't live there now.
+            hint: 用 but I don't live there 说明已经搬走
+          - zh: 他并不是东京人。
+            answer: He isn't originally from Tokyo.
+            hint: 否定用 isn't originally from
+      - key: originally-from-listen
+        type: pattern_drill
+        title: 听懂 originally from
+        pattern: I'm originally from [place].
+        patternMeaning: 我最初来自……
+        direction: en_to_zh
+        items:
+          - en: I'm originally from Chengdu.
+            answer: 我老家在成都。
+            hint: originally 不是现在住的地方
+          - en: We aren't originally from London.
+            answer: 我们并不是伦敦人。
+            hint: aren't 否定原来的来处
+          - en: 'A: Where are you from? B: I''m originally from Seoul.'
+            answer: A：你来自哪里？B：我原本来自首尔。
+            hint: 用 originally 回答来自哪里

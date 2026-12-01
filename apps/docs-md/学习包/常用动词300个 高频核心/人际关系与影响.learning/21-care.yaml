@@ -1,0 +1,385 @@
+learning:
+  exercises:
+    pipeline:
+      - key: care-about-what-happens
+        kind: chunk
+        type: chunk_substitution
+        title: 说在乎你的遭遇
+        chunk: care about what happens to you
+        chunkMeaning: 在乎你怎么了
+        direction: zh_to_en
+        items:
+          - zh: 我真的在乎你的遭遇。
+            answer: I really care about what happens to you.
+            hint: I really care about
+          - zh: 好上司会在意下属遇上什么事。
+            answer: A good manager cares about what happens to you.
+            hint: cares about what happens to you
+          - zh: 她总是先问别人过得怎样，因为她在乎。
+            answer: She always asks how people are because she cares about what happens to you.
+            hint: because she cares
+      - key: really-care-about
+        kind: chunk
+        type: chunk_substitution
+        title: 说真正在乎
+        chunk: really care about
+        chunkMeaning: 真正在意
+        direction: zh_to_en
+        items:
+          - zh: 你得想清楚自己真正在乎什么。
+            answer: Think about what you really care about.
+            hint: what you really care about
+          - zh: 他真的很在乎这份工作。
+            answer: He really cares about this job.
+            hint: really cares about
+          - zh: 团队真正在乎的是长期信任，不是一时输赢。
+            answer: The team really cares about long-term trust, not a single win.
+            hint: long-term trust
+      - key: care-about-the-outcome
+        kind: chunk
+        type: chunk_substitution
+        title: 说在乎结果
+        chunk: care about the outcome
+        chunkMeaning: 在意结果
+        direction: zh_to_en
+        items:
+          - zh: 她比谁都更在乎这次结果。
+            answer: She cared about the outcome more than anyone expected.
+            hint: cared about the outcome more than anyone expected
+          - zh: 如果只是走个过场，别人看得出来你不在乎结果。
+            answer: If you're just going through the motions, people see you don't care about the outcome.
+            hint: don't care about the outcome
+          - zh: 我们在乎结果，但更在乎过程是否公平。
+            answer: We care about the outcome, but we care more about whether the process was fair.
+            hint: care about the outcome
+      - key: care-deeply-about
+        kind: chunk
+        type: chunk_substitution
+        title: 说非常在乎
+        chunk: care deeply about
+        chunkMeaning: 深深在意
+        direction: zh_to_en
+        items:
+          - zh: 他非常在乎一起工作的同事。
+            answer: He cares deeply about the people he works with.
+            hint: cares deeply about
+          - zh: 父母深切地在乎孩子的感受。
+            answer: Parents care deeply about how their kids feel.
+            hint: care deeply about how
+          - zh: 她深切地在乎社区里发生的事。
+            answer: She cares deeply about what happens in the community.
+            hint: what happens in the community
+      - key: cared-for-her-mother
+        kind: chunk
+        type: chunk_substitution
+        title: 说照顾母亲多年
+        chunk: cared for her mother for years
+        chunkMeaning: 多年来照顾母亲
+        direction: zh_to_en
+        items:
+          - zh: 她照顾了母亲很多年。
+            answer: She cared for her mother for years.
+            hint: cared for her mother for years
+          - zh: 失业后，他全职在家照料父亲。
+            answer: After he lost his job, he cared for his father full-time.
+            hint: cared for his father
+          - zh: 邻居出国期间，他们帮忙照看老人。
+            answer: While the neighbors were abroad, they cared for the elderly couple next door.
+            hint: cared for the elderly couple
+      - key: care-for-yourself
+        kind: chunk
+        type: chunk_substitution
+        title: 说也要照顾自己
+        chunk: care for yourself
+        chunkMeaning: 照顾好自己
+        direction: zh_to_en
+        items:
+          - zh: 关心别人的同时，你也得照顾自己。
+            answer: While you look after others, you also need to care for yourself.
+            hint: also need to care for yourself
+          - zh: 忙季别忘了照顾自己。
+            answer: Don't forget to care for yourself during busy season.
+            hint: Don't forget to care for yourself
+          - zh: 她劝我：再拼也要先把自己顾好。
+            answer: She told me to care for myself even when I'm pushing hard.
+            hint: care for myself
+      - key: care-what-they-think
+        kind: chunk
+        type: chunk_substitution
+        title: 说在意别人怎么想
+        chunk: care what they think
+        chunkMeaning: 在意他们怎么看
+        direction: zh_to_en
+        items:
+          - zh: 别太在乎别人怎么想。
+            answer: Don't care too much what they think.
+            hint: what they think
+          - zh: 青少年常常很在意同学的眼光。
+            answer: Teenagers often care what their classmates think.
+            hint: care what their classmates think
+          - zh: 他嘴上说不介意，其实挺在意的。
+            answer: He says he doesn't care what they think, but he does.
+            hint: he doesn't care what they think
+      - key: cared-enough-to-ask
+        kind: chunk
+        type: chunk_substitution
+        title: 说在乎到愿意开口问
+        chunk: cared enough to ask
+        chunkMeaning: 在意到会去问
+        direction: zh_to_en
+        items:
+          - zh: 她足够在意，所以专程来问了一句。
+            answer: She cared enough to ask how I was doing.
+            hint: cared enough to ask
+          - zh: 他关心到愿意当面提敏感问题。
+            answer: He cared enough to ask about the delay in person.
+            hint: cared enough to ask about
+          - zh: 没人追问，说明大家其实没那么在乎。
+            answer: Nobody cared enough to ask what went wrong.
+            hint: cared enough to ask what went wrong
+      - key: care-about-the-relationship
+        kind: chunk
+        type: chunk_substitution
+        title: 说在乎这段关系
+        chunk: care about the relationship
+        chunkMeaning: 在意彼此关系
+        direction: zh_to_en
+        items:
+          - zh: 我们还在乎这段关系，所以愿意再谈一次。
+            answer: We still care about the relationship, so we're willing to talk again.
+            hint: care about the relationship
+          - zh: 争执之后，她先开口，因为她在乎我们。
+            answer: After the argument, she reached out because she cares about the relationship.
+            hint: because she cares about the relationship
+          - zh: 若双方都在乎关系，就会更努力沟通。
+            answer: People usually make more effort when they care about the relationship.
+            hint: when they care about the relationship
+      - key: dont-care-for-crowded
+        kind: chunk
+        type: chunk_substitution
+        title: 说不太喜欢拥挤
+        chunk: don't care for crowded places
+        chunkMeaning: 不喜欢人多拥挤的地方
+        direction: zh_to_en
+        items:
+          - zh: 我不太喜欢人挤人的地方。
+            answer: I don't really care for crowded places.
+            hint: don't really care for crowded places
+          - zh: 他不爱吃辣，也不是很爱那种很腻的甜点。
+            answer: He doesn't care for spicy food or very rich desserts.
+            hint: doesn't care for
+          - zh: 玲不喜欢喧闹的酒吧，更偏爱安静的咖啡馆。
+            answer: Ling doesn't care for noisy bars; she prefers quiet cafés.
+            hint: doesn't care for noisy bars
+      - key: care-listen
+        kind: chunk
+        type: chunk_substitution
+        title: 听懂在乎与照料
+        chunk: care
+        chunkMeaning: 在乎；照顾
+        direction: en_to_zh
+        items:
+          - en: She cared for her mother for years before she moved abroad.
+            answer: 她出国前照顾了母亲很多年。
+            hint: before she moved abroad
+          - en: I don't care what they think—I need to do what's right.
+            answer: 我不在乎他们怎么想——我得做对的事。
+            hint: I need to do what's right
+          - en: We still care about the relationship, even after the disagreement.
+            answer: 即使有分歧，我们仍在乎这段关系。
+            hint: even after the disagreement
+      - key: care-state
+        type: vocab_sentence_building
+        title: 说 care about 与 care for
+        vocabWord: care
+        vocabMeaning: 在乎；照料
+        direction: zh_to_en
+        patterns:
+          - chunk: care about
+            items:
+              - zh: 学生很在乎老师怎么看他们。
+                answer: Students care about how teachers see them.
+                hint: how teachers see them
+              - zh: 我们都很在乎项目的最终结果。
+                answer: We all care about the final result of the project.
+                hint: the final result of the project
+          - chunk: care for
+            items:
+              - zh: 她周末会去照顾邻居家的狗。
+                answer: She cares for the neighbor's dog on weekends.
+                hint: on weekends
+              - zh: 熬夜太多时，别忘了照顾自己。
+                answer: When you stay up too late, remember to care for yourself.
+                hint: remember to care for yourself
+          - chunk: take care of
+            items:
+              - zh: 出差时谁负责照看孩子？
+                answer: Who will take care of the kids while you're away?
+                hint: while you're away
+              - zh: 我先去处理这件事，你来顾一下现场。
+                answer: I'll handle this—you take care of things on site.
+                hint: take care of things on site
+      - key: care-about-other
+        type: pattern_drill
+        title: 说在乎别的事
+        pattern: I care about [something]
+        patternMeaning: 我在乎……
+        direction: zh_to_en
+        items:
+          - zh: 我在乎团队的士气。
+            answer: I care about the team's morale.
+            hint: the team's morale
+          - zh: 他们特别在乎数据隐私。
+            answer: They care deeply about data privacy.
+            hint: data privacy
+          - zh: 你究竟在乎什么？
+            answer: What do you really care about?
+            hint: What do you really care about
+      - key: care-for-other
+        type: pattern_drill
+        title: 说照料别人
+        pattern: care for [someone]
+        patternMeaning: 照顾某人
+        direction: zh_to_en
+        items:
+          - zh: 她请了假回家照顾生病的父亲。
+            answer: She took leave to care for her sick father.
+            hint: took leave
+          - zh: 护工白天照料病人，晚上交班。
+            answer: Nurses care for patients during the day and hand over at night.
+            hint: hand over at night
+          - zh: 你能帮忙看一下我住院的叔叔吗？
+            answer: Could you help care for my uncle while he's in hospital?
+            hint: while he's in hospital
+      - key: care-what-other
+        type: pattern_drill
+        title: 说在意别人怎么看
+        pattern: care what [someone] thinks
+        patternMeaning: 在意……怎么想
+        direction: zh_to_en
+        items:
+          - zh: 别太在乎老板每一句评价。
+            answer: Don't care too much what the boss thinks every time.
+            hint: what the boss thinks
+          - zh: 年轻时我常在意陌生人眼光。
+            answer: When I was younger, I cared what strangers thought.
+            hint: cared what strangers thought
+          - zh: 她真的不在乎网上骂声吗？
+            answer: Does she really not care what people online think?
+            hint: what people online think
+      - key: care-enough-other
+        type: pattern_drill
+        title: 说在乎到会去做
+        pattern: care enough to [do]
+        patternMeaning: 在意到会……
+        direction: zh_to_en
+        items:
+          - zh: 他够在乎，所以亲自去道歉了。
+            answer: He cared enough to apologize in person.
+            hint: apologize in person
+          - zh: 若你在乎真相，就该追问细节。
+            answer: If you care enough to know the truth, ask for the details.
+            hint: ask for the details
+          - zh: 她够关心，半夜还打来电话。
+            answer: She cared enough to call late at night.
+            hint: call late at night
+      - key: dont-care-for-other
+        type: pattern_drill
+        title: 说不太喜欢别的东西
+        pattern: don't care for [something]
+        patternMeaning: 不太喜欢……
+        direction: zh_to_en
+        items:
+          - zh: 我不爱太甜的饮料。
+            answer: I don't care for drinks that are too sweet.
+            hint: drinks that are too sweet
+          - zh: 他不怎么喜欢那种冷幽默。
+            answer: He doesn't care for that kind of dry humor.
+            hint: dry humor
+          - zh: 度假时我们尽量避开人多的海滩。
+            answer: On vacation we avoid crowded beaches—we don't care for them.
+            hint: crowded beaches
+      - key: take-care-of-other
+        type: pattern_drill
+        title: 用 take care of 说接手照看
+        pattern: take care of [something/someone]
+        patternMeaning: 照看；处理
+        direction: zh_to_en
+        items:
+          - zh: 我来处理报销，你先去接孩子。
+            answer: I'll take care of the expenses—you go pick up the kids.
+            hint: take care of the expenses
+          - zh: 植物留给我，你们放心去玩。
+            answer: I'll take care of the plants while you're away.
+            hint: take care of the plants
+          - zh: 这事我来跟，你别操心了。
+            answer: I'll take care of it—you don't need to worry.
+            hint: I'll take care of it
+      - key: when-they-care-other
+        type: pattern_drill
+        title: 说在乎时会更努力
+        pattern: when they care
+        patternMeaning: 当他们在乎时
+        direction: zh_to_en
+        items:
+          - zh: 人在乎结果时，通常会更拼。
+            answer: People usually make more effort when they care about the outcome.
+            hint: when they care about the outcome
+          - zh: 孩子在乎球队时，训练特别认真。
+            answer: Kids train harder when they care about the team.
+            hint: when they care about the team
+          - zh: 员工在乎公司文化时，更愿意留下来。
+            answer: Staff stay longer when they care about the culture.
+            hint: when they care about the culture
+      - key: care-about-build
+        type: sentence_decomposition
+        title: 把在乎结果说完整
+        sourceKind: chunk
+        sourceText: care about the outcome
+        fullSentence: She cared about the outcome more than anyone expected, so she stayed late to fix the report.
+        fullSentenceZh: 她比谁都更在乎结果，所以熬夜改报告。
+        levels:
+          - level: 1
+            label: 核心句
+            en: She cared about the outcome.
+            zh: 她在乎结果。
+            highlight: ''
+            hint: 先她在乎结果
+          - level: 2
+            label: 加程度
+            en: She cared about the outcome more than anyone expected.
+            zh: 她比谁都更在乎结果。
+            highlight: more than anyone expected
+            hint: 补上比预料更在乎
+          - level: 3
+            label: 完整句
+            en: She cared about the outcome more than anyone expected, so she stayed late to fix the report.
+            zh: 她比谁都更在乎结果，所以熬夜改报告。
+            highlight: stayed late to fix the report
+            hint: 补上因此熬夜改报告
+      - key: care-for-self-build
+        type: sentence_decomposition
+        title: 把照顾自己说完整
+        sourceKind: chunk
+        sourceText: care for yourself
+        fullSentence: While you support everyone else, you also need to care for yourself, or burnout will catch up with you.
+        fullSentenceZh: 你忙着照应别人的时候，也得照顾好自己，不然迟早会累垮。
+        levels:
+          - level: 1
+            label: 核心句
+            en: You also need to care for yourself.
+            zh: 你也得照顾自己。
+            highlight: ''
+            hint: 先说要照顾自己
+          - level: 2
+            label: 加对比
+            en: While you support everyone else, you also need to care for yourself.
+            zh: 你照顾别人的同时，也得照顾自己。
+            highlight: While you support everyone else
+            hint: 加上一边照顾别人
+          - level: 3
+            label: 完整句
+            en: While you support everyone else, you also need to care for yourself, or burnout will catch up with you.
+            zh: 你忙着照应别人的时候，也得照顾好自己，不然迟早会累垮。
+            highlight: burnout will catch up with you
+            hint: 补上否则会累垮

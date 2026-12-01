@@ -1,0 +1,43 @@
+learning:
+  exercises:
+    pipeline:
+      - key: id-love-to
+        kind: chunk
+        type: chunk_substitution
+        title: I'd love to：加入你们、她也愿意、今晚不行
+        chunk: I'd love to.
+        chunkMeaning: 我很愿意。
+        direction: zh_to_en
+        items:
+          - zh: 我很愿意。
+            answer: I'd love to.
+            hint: 热情接受邀请
+          - zh: 我很愿意和你们一起。
+            answer: I'd love to join you.
+            hint: join you 是和你们一起
+          - zh: 她也很愿意。
+            answer: She'd love to.
+            hint: 换成 she
+          - zh: 今晚不行。不过我很愿意改天去。
+            answer: I can't tonight. But I'd love to go another time.
+            hint: another time 是改天
+          - zh: 想和我们一起去吗？好啊，我很愿意。
+            answer: 'A: Want to come with us? B: Yeah, I''d love to.'
+            hint: Yeah 先接住，再用 I'd love to
+      - key: id-love-to-listen
+        kind: chunk
+        type: chunk_substitution
+        title: 听懂 I'd love to
+        chunk: I'd love to.
+        chunkMeaning: 我很愿意。
+        direction: en_to_zh
+        items:
+          - en: I'd love to come.
+            answer: 我很愿意来。
+            hint: come 是来参加
+          - en: They'd love to join us.
+            answer: 他们很愿意加入我们。
+            hint: 换成 they
+          - en: 'A: Want to come with us? B: Yeah, I''d love to.'
+            answer: A：想和我们一起去吗？B：好啊，我很愿意。
+            hint: come with us 是一起去

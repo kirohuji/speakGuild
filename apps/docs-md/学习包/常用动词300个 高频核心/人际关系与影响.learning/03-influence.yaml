@@ -1,0 +1,386 @@
+learning:
+  exercises:
+    pipeline:
+      - key: influence-greatly
+        kind: chunk
+        type: chunk_substitution
+        title: 说深受某人影响
+        chunk: influenced him greatly
+        chunkMeaning: 对他影响很大
+        direction: zh_to_en
+        items:
+          - zh: 高中物理老师对他影响极大。
+            answer: His high-school physics teacher influenced him greatly.
+            hint: high-school physics teacher
+          - zh: 战后日记深深塑造了他的世界观。
+            answer: Wartime journals influenced him greatly.
+            hint: Wartime journals
+          - zh: 社区医生朴实作风对他影响很深。
+            answer: The community doctor's humility influenced him greatly.
+            hint: humility
+      - key: influence-final-decision
+        kind: chunk
+        type: chunk_substitution
+        title: 说左右最终决定
+        chunk: influenced the final decision
+        chunkMeaning: 影响了最终决定
+        direction: zh_to_en
+        items:
+          - zh: 现场录音影响了陪审团的最终裁决。
+            answer: The courtroom recording influenced the final decision.
+            hint: courtroom recording
+          - zh: 孩子一句话影响了我们是否搬家。
+            answer: One sentence from the kid influenced the final decision to move.
+            hint: to move
+          - zh: 供应链报告影响了董事会拍板。
+            answer: The supply-chain report influenced the final decision.
+            hint: supply-chain report
+      - key: influence-how-think
+        kind: chunk
+        type: chunk_substitution
+        title: 说影响思维方式
+        chunk: influences how people think
+        chunkMeaning: 影响人们如何思考
+        direction: zh_to_en
+        items:
+          - zh: 算法推送会影响人们怎么想世界。
+            answer: Feed algorithms influence how people think about the world.
+            hint: about the world
+          - zh: 双语教育改变人们如何理解时间。
+            answer: Bilingual schooling influences how people think about time.
+            hint: about time
+          - zh: 边疆出差经历影响同事如何看待风险。
+            answer: Border postings influence how coworkers think about risk.
+            hint: about risk
+      - key: influence-by-environment
+        kind: chunk
+        type: chunk_substitution
+        title: 说受环境影响
+        chunk: influenced by our environment
+        chunkMeaning: 受环境影响
+        direction: zh_to_en
+        items:
+          - zh: 我们的消费观都受成长环境影响。
+            answer: We're all influenced by our environment when we spend money.
+            hint: when we spend money
+          - zh: 渔业社区的价值观深受海边环境塑造。
+            answer: Fishing villages are influenced by our environment and the sea.
+            hint: and the sea
+          - zh: 实验室氛围让学生判断也受环境牵制。
+            answer: Lab culture means students are influenced by our environment too.
+            hint: Lab culture
+      - key: influence-what-next
+        kind: chunk
+        type: chunk_substitution
+        title: 说影响下一步做法
+        chunk: influenced what I did next
+        chunkMeaning: 影响我接下来怎么做
+        direction: zh_to_en
+        items:
+          - zh: 客户反馈影响了我下一步怎么改界面。
+            answer: Client feedback influenced what I did next on the UI.
+            hint: on the UI
+          - zh: 体检指标让我调整了接下来三个月的饮食。
+            answer: Check-up numbers influenced what I did next with my diet.
+            hint: with my diet
+          - zh: 导师一句提醒改变了我接下来投简历的策略。
+            answer: A line from my mentor influenced what I did next with job applications.
+            hint: job applications
+      - key: influence-positively-students
+        kind: chunk
+        type: chunk_substitution
+        title: 说积极影响学生
+        chunk: positively influence students
+        chunkMeaning: 对学生产生积极影响
+        direction: zh_to_en
+        items:
+          - zh: 混龄课堂能积极影响学生自信心。
+            answer: Mixed-age classes can positively influence students' confidence.
+            hint: students' confidence
+          - zh: 实地考古课积极影响了历史系新生。
+            answer: Field digs positively influenced students in the history cohort.
+            hint: history cohort
+          - zh: 公开朗读习惯积极影响班里怯场的孩子。
+            answer: Public read-alouds positively influence students who fear speaking up.
+            hint: who fear speaking up
+      - key: influence-consumer-choices
+        kind: chunk
+        type: chunk_substitution
+        title: 说影响消费选择
+        chunk: influence consumer choices
+        chunkMeaning: 影响消费者选择
+        direction: zh_to_en
+        items:
+          - zh: 种草短视频会影响消费者买什么。
+            answer: Short-video reviews influence consumer choices.
+            hint: Short-video reviews
+          - zh: 碳标签开始左右超市顾客的选择。
+            answer: Carbon labels begin to influence consumer choices.
+            hint: Carbon labels
+          - zh: 限时折扣显著影响节日购物决定。
+            answer: Flash sales influence consumer choices during holidays.
+            hint: during holidays
+      - key: influence-outcome
+        kind: chunk
+        type: chunk_substitution
+        title: 说左右结果
+        chunk: several factors influenced the outcome
+        chunkMeaning: 多种因素左右了结果
+        direction: zh_to_en
+        items:
+          - zh: 天气、裁判和伤病共同影响了赛果。
+            answer: Weather, refs, and injuries—several factors influenced the outcome.
+            hint: Weather；refs；injuries
+          - zh: 报价、交付和风险条款一起决定了投标结果。
+            answer: Price, delivery, and risk clauses—several factors influenced the outcome.
+            hint: Price；delivery；risk clauses
+          - zh: 网络投票、评委分和助演加成影响了决赛名次。
+            answer: Fan votes, jury scores, and encore points—several factors influenced the outcome.
+            hint: Fan votes
+      - key: influence-easily-online
+        kind: chunk
+        type: chunk_substitution
+        title: 说容易被网上信息带偏
+        chunk: easily influenced by what he reads online
+        chunkMeaning: 容易被网上读到的内容影响
+        direction: zh_to_en
+        items:
+          - zh: 他容易被网上健康谣言带节奏。
+            answer: He's easily influenced by what he reads online about health.
+            hint: about health
+          - zh: 青少年易被网帖影响选大学专业。
+            answer: Teens are easily influenced by what they read online about majors.
+            hint: about majors
+          - zh: 叔叔买东西总被测评贴牵着走。
+            answer: My uncle is easily influenced by what he reads online before buying.
+            hint: before buying
+      - key: influence-advice-decision
+        kind: chunk
+        type: chunk_substitution
+        title: 说建议左右决定
+        chunk: his advice influenced my decision
+        chunkMeaning: 他的建议影响了我的决定
+        direction: zh_to_en
+        items:
+          - zh: 律师建议让我改了遗嘱分配。
+            answer: His advice influenced my decision on the will.
+            hint: on the will
+          - zh: 学长一句话影响我是否gap year。
+            answer: His advice influenced my decision about a gap year.
+            hint: gap year
+          - zh: 师傅劝我别立刻辞职，我最终听了。
+            answer: His advice influenced my decision to stay another quarter.
+            hint: stay another quarter
+      - key: influence-books-worldview
+        kind: chunk
+        type: chunk_substitution
+        title: 说书籍长远塑造观
+        chunk: books can influence how you see the world
+        chunkMeaning: 书能长期影响你看世界的方式
+        direction: zh_to_en
+        items:
+          - zh: 科幻长篇会影响你十年后的环保观。
+            answer: Sci-fi epics can influence how you see the world on climate.
+            hint: on climate
+          - zh: 旅行随笔改变我如何看陌生文化。
+            answer: Travel essays can influence how you see the world beyond home.
+            hint: beyond home
+          - zh: 民族志让他的偏见慢慢松动。
+            answer: Ethnographies can influence how you see the world after fieldwork.
+            hint: after fieldwork
+      - key: influence-listen
+        kind: chunk
+        type: chunk_substitution
+        title: 听懂对方说影响
+        chunk: influence
+        chunkMeaning: 影响
+        direction: en_to_zh
+        items:
+          - en: Product reviews can influence consumer choices more than ads now.
+            answer: 现在产品评测比广告更能影响消费选择。
+            hint: more than ads
+          - en: He's easily influenced by what he reads online about politics.
+            answer: 他很容易被网上关于政治的内容带偏。
+            hint: about politics
+          - en: Several factors influenced the outcome, not just luck.
+            answer: 多种因素左右了结果，不只是运气。
+            hint: not just luck
+      - key: influence-state
+        type: vocab_sentence_building
+        title: 说影响谁、左右结果与易受影响
+        vocabWord: influence
+        vocabMeaning: 影响
+        direction: zh_to_en
+        patterns:
+          - chunk: influence someone
+            items:
+              - zh: 徒步领队会影响新手如何评估海拔风险。
+                answer: Trail guides influence beginners assessing altitude risk.
+                hint: assessing altitude risk
+              - zh: 姐姐的职业经历深深影响弟弟选专业。
+                answer: His sister's career story influences him choosing a major.
+                hint: choosing a major
+          - chunk: influence the outcome
+            items:
+              - zh: 主场气氛会影响季后赛结果。
+                answer: Home-court energy can influence the outcome of playoffs.
+                hint: of playoffs
+              - zh: 最后一分钟罚球会影响赛果。
+                answer: Late free throws can influence the outcome of the game.
+                hint: of the game
+          - chunk: be easily influenced
+            items:
+              - zh: 我弟弟很容易被直播带货影响下单。
+                answer: My brother is easily influenced into buying during live streams.
+                hint: during live streams
+              - zh: 新生容易被学长社交媒体影响作息。
+                answer: Freshmen are easily influenced by seniors' social media habits.
+                hint: social media habits
+      - key: influence-how-other
+        type: pattern_drill
+        title: 说影响别人怎么想别的事
+        pattern: influence how [someone] [verb]
+        patternMeaning: 影响某人如何……
+        direction: zh_to_en
+        items:
+          - zh: 字幕质量会影响观众怎么理解讽刺。
+            answer: Subtitle quality influences how viewers catch sarcasm.
+            hint: catch sarcasm
+          - zh: 校园规章影响新生如何带visitor进楼。
+            answer: Dorm rules influence how freshmen bring visitors inside.
+            hint: bring visitors
+          - zh: 师傅示范影响徒弟怎么握凿子。
+            answer: The master's demo influences how apprentices hold the chisel.
+            hint: hold the chisel
+      - key: influence-decision-other
+        type: pattern_drill
+        title: 说左右别的决定
+        pattern: influence [someone's] decision
+        patternMeaning: 影响某人的决定
+        direction: zh_to_en
+        items:
+          - zh: 嫂子的亲身经历影响我们是否生二胎。
+            answer: My sister-in-law's story influenced our decision on a second child.
+            hint: second child
+          - zh: 产地风暴预警影响酒庄是否提前采摘。
+            answer: Storm alerts influenced the winery's decision to harvest early.
+            hint: harvest early
+          - zh: 试吃反馈影响店主是否改菜单。
+            answer: Tasting notes influenced the owner's decision to tweak the menu.
+            hint: tweak the menu
+      - key: influence-positively-other
+        type: pattern_drill
+        title: 说在别处产生积极影响
+        pattern: positively influence
+        patternMeaning: 积极影响
+        direction: zh_to_en
+        items:
+          - zh: 企业导师计划积极影响女工程师留存率。
+            answer: Mentorship programs positively influence retention among women engineers.
+            hint: retention
+          - zh: 社区菜园积极影响居民互动频率。
+            answer: Shared gardens positively influence how often neighbors interact.
+            hint: how often neighbors interact
+          - zh: 无障碍设计积极影响视障旅客信心。
+            answer: Accessible design positively influences blind travelers' confidence.
+            hint: travelers' confidence
+      - key: influence-consumer-other
+        type: pattern_drill
+        title: 说左右别的购买决定
+        pattern: influence consumer choices
+        patternMeaning: 影响消费选择
+        direction: zh_to_en
+        items:
+          - zh: 返修率口碑影响家电消费者选品牌。
+            answer: Repair-rate buzz influences consumer choices on appliances.
+            hint: on appliances
+          - zh: 闺蜜群晒单影响彩妆消费倾向。
+            answer: Group-chat hauls influence consumer choices on cosmetics.
+            hint: on cosmetics
+          - zh: 碳积分兑换影响旅客选航司。
+            answer: Carbon-credit swaps influence consumer choices among airlines.
+            hint: among airlines
+      - key: influence-by-other
+        type: pattern_drill
+        title: 说被别的事情牵着走
+        pattern: be influenced by
+        patternMeaning: 受到……影响
+        direction: zh_to_en
+        items:
+          - zh: 她的穿搭明显受韩系博主影响。
+            answer: Her outfits are clearly influenced by Korean fashion bloggers.
+            hint: Korean fashion bloggers
+          - zh: 公司文化深受创始人宗教背景影响。
+            answer: Company culture is influenced by the founder's faith background.
+            hint: faith background
+          - zh: 判决推理受先例案件影响。
+            answer: The ruling was influenced by earlier precedent cases.
+            hint: precedent cases
+      - key: influence-outcome-other
+        type: pattern_drill
+        title: 说别的因素左右结局
+        pattern: factors influence the outcome
+        patternMeaning: 因素左右结果
+        direction: zh_to_en
+        items:
+          - zh: 抽签顺序、体能和临场翻译影响奥运赛果。
+            answer: Draw order, stamina, and live interpreting—several factors influenced the outcome.
+            hint: Draw order
+          - zh: 服务器位置、缓存和当地政策影响合规审计结论。
+            answer: Server location, caching, and local laws—several factors influenced the outcome.
+            hint: local laws
+          - zh: 天气、鱼汛和社区巡逻影响丰收祭能不能办。
+            answer: Weather, fish runs, and patrol shifts—several factors influenced the outcome of the harvest festival.
+            hint: harvest festival
+      - key: influence-decision-build
+        type: sentence_decomposition
+        title: 把左右决定说完整
+        sourceKind: chunk
+        sourceText: influenced the final decision
+        fullSentence: After the site visit, safety concerns influenced the final decision to delay the opening.
+        fullSentenceZh: 现场踏勘后，安全顾虑影响了最终推迟开业的决定。
+        levels:
+          - level: 1
+            label: 核心句
+            en: Safety concerns influenced the final decision.
+            zh: 安全顾虑影响了最终决定。
+            highlight: ''
+            hint: 先说安全顾虑影响决定
+          - level: 2
+            label: 加动作
+            en: Safety concerns influenced the final decision to delay the opening.
+            zh: 安全顾虑影响了推迟开业的最终决定。
+            highlight: to delay the opening
+            hint: 加上推迟开业
+          - level: 3
+            label: 完整句
+            en: After the site visit, safety concerns influenced the final decision to delay the opening.
+            zh: 现场踏勘后，安全顾虑影响了最终推迟开业的决定。
+            highlight: After the site visit
+            hint: 补上场勘之后
+      - key: influence-online-build
+        type: sentence_decomposition
+        title: 把易被网文左右说完整
+        sourceKind: chunk
+        sourceText: easily influenced by what he reads online
+        fullSentence: He's easily influenced by what he reads online, so we fact-check headlines before dinner talk.
+        fullSentenceZh: 他很容易被网上读到的内容带走，所以晚饭聊新闻前我们会先核对标题。
+        levels:
+          - level: 1
+            label: 核心句
+            en: He's easily influenced by what he reads online.
+            zh: 他很容易被网上读到的内容影响。
+            highlight: ''
+            hint: 先说易被网上内容影响
+          - level: 2
+            label: 加对策
+            en: He's easily influenced by what he reads online, so we fact-check headlines.
+            zh: 他容易被网文带走，所以我们会先核对标题。
+            highlight: so we fact-check headlines
+            hint: 加上先核对标题
+          - level: 3
+            label: 完整句
+            en: He's easily influenced by what he reads online, so we fact-check headlines before dinner talk.
+            zh: 他很容易被网上读到的内容带走，所以晚饭聊新闻前我们会先核对标题。
+            highlight: before dinner talk
+            hint: 补上晚饭聊新闻前

@@ -1,0 +1,386 @@
+learning:
+  exercises:
+    pipeline:
+      - key: perform-final-check-deploy
+        kind: chunk
+        type: chunk_substitution
+        title: 说上线前做终检
+        chunk: perform a final check before deployment
+        chunkMeaning: 部署前做最后检查
+        direction: zh_to_en
+        items:
+          - zh: 运维要求今晚发版前再全量跑一遍。
+            answer: Ops wants us to perform a final check before deployment tonight.
+            hint: Ops wants
+          - zh: 小改动也必须在合并前做终检。
+            answer: Even tiny changes must include a final check before deployment.
+            hint: tiny changes
+          - zh: 回滚按钮待命时，团队仍坚持上线前复核配置。
+            answer: With rollback ready, the team still performs a final check before deployment.
+            hint: With rollback ready
+      - key: performed-detailed-analysis
+        kind: chunk
+        type: chunk_substitution
+        title: 说做过详细分析
+        chunk: performed a detailed analysis
+        chunkMeaning: 做了细致分析
+        direction: zh_to_en
+        items:
+          - zh: 产品组上周对用户留存做了深挖。
+            answer: Product performed a detailed analysis of retention last week.
+            hint: of retention
+          - zh: 法务在签约前审过竞品条款。
+            answer: Legal performed a detailed analysis before signing.
+            hint: before signing
+          - zh: 数据科学组用新特征重跑了模型误差拆解。
+            answer: The DS team performed a detailed analysis with new features.
+            hint: new features
+      - key: performs-well-under-pressure
+        kind: chunk
+        type: chunk_substitution
+        title: 说压力下照样稳
+        chunk: performs well under pressure
+        chunkMeaning: 承压表现好
+        direction: zh_to_en
+        items:
+          - zh: 这名门将加时点球从不抖。
+            answer: This keeper performs well under pressure.
+            hint: This keeper
+          - zh: 新引擎在极限压测下帧率仍稳定。
+            answer: The new engine performs well under pressure during stress tests.
+            hint: stress tests
+          - zh: 临时换人后编舞队照样拿第一。
+            answer: After a last-minute swap, the crew performs well under pressure and still wins.
+            hint: last-minute swap
+      - key: version-performed-poorly
+        kind: chunk
+        type: chunk_substitution
+        title: 说旧版表现差
+        chunk: old version performed poorly
+        chunkMeaning: 旧版本表现不佳
+        direction: zh_to_en
+        items:
+          - zh: 用户反馈上一版安卓卡顿严重。
+            answer: Users say the old version performed poorly on Android.
+            hint: on Android
+          - zh: 试点城市数据表明老算法 recall 掉得厉害。
+            answer: In pilot cities, the old version performed poorly on recall.
+            hint: on recall
+          - zh: 财务模型里，去年那套定价工具利润偏低。
+            answer: In the model, last year's pricing tool performed poorly on margins.
+            hint: on margins
+      - key: band-performed-live
+        kind: chunk
+        type: chunk_substitution
+        title: 说乐队现场演出
+        chunk: band performed live last night
+        chunkMeaning: 乐队昨晚现场演
+        direction: zh_to_en
+        items:
+          - zh: 夜市门口那支独立乐队昨晚爆满。
+            answer: The indie band by the night market performed live last night to a full crowd.
+            hint: full crowd
+          - zh: 校庆压轴是校友乐队连唱三首。
+            answer: The alumni band performed live last night as the finale.
+            hint: as the finale
+          - zh: 暴雨预警下室内场仍爆满，乐队照常开唱。
+            answer: Despite storm warnings indoors, the band performed live last night.
+            hint: Despite storm warnings
+      - key: model-performs-well-dataset
+        kind: chunk
+        type: chunk_substitution
+        title: 说模型在该数据集上好
+        chunk: model performs well on this dataset
+        chunkMeaning: 模型在这套数据上表现好
+        direction: zh_to_en
+        items:
+          - zh: 论文主表显示微调后模型在此基准领先两个点。
+            answer: The paper shows the fine-tuned model performs well on this dataset.
+            hint: fine-tuned
+          - zh: 标注清洗后，同一模型分数明显上去。
+            answer: After label cleanup, the same model performs well on this dataset.
+            hint: After label cleanup
+          - zh: 对手拿了我们的公开子集，复现时同样高分。
+            answer: Competitors reused our public split—the model performs well on this dataset for them too.
+            hint: public split
+      - key: system-performs-tasks-automatically
+        kind: chunk
+        type: chunk_substitution
+        title: 说系统自动执行任务
+        chunk: system performs several tasks automatically
+        chunkMeaning: 系统自动完成多项任务
+        direction: zh_to_en
+        items:
+          - zh: 夜间批处理会同步账单、推送报表、清理临时表。
+            answer: Overnight jobs mean the system performs several tasks automatically.
+            hint: Overnight jobs
+          - zh: 智能家居中枢在你离家后自动关窗、调温、喂宠。
+            answer: The hub performs several tasks automatically when you leave.
+            hint: when you leave
+          - zh: 无人仓负责拣选、称重、贴单串成一条流。
+            answer: In the dark warehouse, the system performs several tasks automatically along one line.
+            hint: along one line
+      - key: perform-checks-before-release
+        kind: chunk
+        type: chunk_substitution
+        title: 说发版前做几项检查
+        chunk: perform a few checks before releasing the update
+        chunkMeaning: 发布更新前做若干检查
+        direction: zh_to_en
+        items:
+          - zh: 移动端热修复必跑冒烟、权限、回滚三项。
+            answer: Mobile hotfixes need us to perform a few checks before releasing the update.
+            hint: Mobile hotfixes
+          - zh: 课程包上线前教研要过字幕、版权、测验。
+            answer: Curriculum must perform a few checks before releasing the update to students.
+            hint: to students
+          - zh: 实验室气体阀更新前安保和环测要双签。
+            answer: Security and EH&S perform a few checks before releasing the update to the valve firmware.
+            hint: valve firmware
+      - key: each-component-performs-function
+        kind: chunk
+        type: chunk_substitution
+        title: 说各组件各司其职
+        chunk: each component performs a different function
+        chunkMeaning: 每个部件承担不同功能
+        direction: zh_to_en
+        items:
+          - zh: 微服务拆分后，订单、库存、支付各管一块。
+            answer: After splitting services, each component performs a different function.
+            hint: After splitting
+          - zh: 这张开发板上的传感器、MCU、射频模块分工明确。
+            answer: On this board, each component performs a different function.
+            hint: On this board
+          - zh: 剧场灯光架里染色、追光、洗墙灯用途不同。
+            answer: In the rig, each component performs a different function.
+            hint: In the rig
+      - key: performs-well-simple-tasks
+        kind: chunk
+        type: chunk_substitution
+        title: 说简单任务上表现好
+        chunk: model performs well on simple tasks
+        chunkMeaning: 模型在简单任务上好
+        direction: zh_to_en
+        items:
+          - zh: 入门客服机器人答 FAQ 挺准，复杂工单仍要人。
+            answer: The entry bot performs well on simple tasks but not tricky tickets.
+            hint: tricky tickets
+          - zh: 儿童学习 App 的语音识别对短句友好。
+            answer: The kids app performs well on simple tasks like short phrases.
+            hint: short phrases
+          - zh: 演示里小模型分拣良品率超预期。
+            answer: In the demo, the small model performs well on simple tasks.
+            hint: In the demo
+      - key: performs-operation-automatically
+        kind: chunk
+        type: chunk_substitution
+        title: 说系统自动执行该操作
+        chunk: system performs this operation automatically
+        chunkMeaning: 系统自动完成此操作
+        direction: zh_to_en
+        items:
+          - zh: 归档任务触发后无需人工点确认。
+            answer: After the trigger, the system performs this operation automatically.
+            hint: After the trigger
+          - zh: 工资条生成在发薪日凌晨零秒跑完。
+            answer: On payroll morning, the system performs this operation automatically at midnight.
+            hint: at midnight
+          - zh: 备份完成后系统会自动把快照拷到异地桶。
+            answer: Post-backup, the system performs this operation automatically onto the off-site bucket.
+            hint: off-site bucket
+      - key: perform-listen
+        kind: chunk
+        type: chunk_substitution
+        title: 听懂 perform 职场用法
+        chunk: perform
+        chunkMeaning: 执行；表现
+        direction: en_to_zh
+        items:
+          - en: The old version performed poorly after we changed the cache layer.
+            answer: 改缓存层后，旧版表现变差了。
+            hint: cache layer
+          - en: Each component performs a different function in the routing mesh.
+            answer: 在路由网格里，各组件承担不同功能。
+            hint: routing mesh
+          - en: Please perform a final check before deployment—we cannot roll back silently.
+            answer: 部署前请做终检——我们没法静默回滚。
+            hint: roll back silently
+      - key: perform-state
+        type: vocab_sentence_building
+        title: 说执行检查、做分析与承压表现
+        vocabWord: perform
+        vocabMeaning: 执行；表现
+        direction: zh_to_en
+        patterns:
+          - chunk: perform a check
+            items:
+              - zh: 放行前请执行权限抽检。
+                answer: Perform a check on permissions before you ship.
+                hint: before you ship
+              - zh: 护士术前必须做身份核对。
+                answer: Nurses must perform a check on patient ID before surgery.
+                hint: patient ID
+          - chunk: perform an analysis
+            items:
+              - zh: 投委会要求对东南亚机会做分析。
+                answer: The IC wants us to perform an analysis of Southeast Asia opportunities.
+                hint: Southeast Asia
+              - zh: 请先分析根因再改架构。
+                answer: Perform an analysis of the root cause before redesigning the architecture.
+                hint: root cause
+          - chunk: perform under pressure
+            items:
+              - zh: 主持人在直播断线时仍从容控场。
+                answer: The host can perform under pressure when the feed drops live.
+                hint: feed drops
+              - zh: 交易日在熔断附近仍能冷静下单。
+                answer: Traders must perform under pressure near circuit breakers.
+                hint: circuit breakers
+      - key: i-performed-something
+        type: pattern_drill
+        title: 说自己做过某项工作
+        pattern: I performed [something].
+        patternMeaning: 我执行了……
+        direction: zh_to_en
+        items:
+          - zh: 我昨晚单独跑完回归测试。
+            answer: I performed the regression tests alone last night.
+            hint: regression tests
+          - zh: 实习第一周我就做了三场用户访谈。
+            answer: In week one I performed three user interviews.
+            hint: three user interviews
+          - zh: 外勤时我现场做了水质快检。
+            answer: On site I performed a quick water-quality check.
+            hint: water-quality check
+      - key: something-performs-well-on
+        type: pattern_drill
+        title: 说某物在某方面表现好
+        pattern: '[Something] performs well on [something].'
+        patternMeaning: ……在……上表现好
+        direction: zh_to_en
+        items:
+          - zh: 新显卡在这款游戏上帧率很稳。
+            answer: The new GPU performs well on this game.
+            hint: this game
+          - zh: 这款防晒霜在敏感肌人群里口碑高。
+            answer: This sunscreen performs well on sensitive-skin users.
+            hint: sensitive-skin users
+          - zh: 轻量模型在边缘设备上延迟低。
+            answer: The lightweight model performs well on edge devices.
+            hint: edge devices
+      - key: perform-check-other
+        type: pattern_drill
+        title: 在别的事上执行检查
+        pattern: perform a check
+        patternMeaning: 执行检查
+        direction: zh_to_en
+        items:
+          - zh: 库房盘点前要对 RFID 做抽检。
+            answer: Before inventory, perform a check on RFID tags.
+            hint: RFID tags
+          - zh: 飞行员起飞前做舱压自检。
+            answer: Pilots perform a check on cabin pressure before takeoff.
+            hint: cabin pressure
+          - zh: 发布博客前编辑会过一遍事实源。
+            answer: Editors perform a check on sources before publishing the post.
+            hint: on sources
+      - key: perform-analysis-other
+        type: pattern_drill
+        title: 在别的话题上做分析
+        pattern: perform an analysis
+        patternMeaning: 做分析
+        direction: zh_to_en
+        items:
+          - zh: 风控要对异常登录做行为分析。
+            answer: Risk must perform an analysis of suspicious logins.
+            hint: suspicious logins
+          - zh: 市调队分析竞品价格带。
+            answer: Field researchers perform an analysis of competitor pricing.
+            hint: competitor pricing
+          - zh: 医院定期分析手术并发症。
+            answer: The hospital performs an analysis of surgical complications each quarter.
+            hint: each quarter
+      - key: perform-under-pressure-other
+        type: pattern_drill
+        title: 在别的场合承压发挥
+        pattern: perform under pressure
+        patternMeaning: 在压力下表现
+        direction: zh_to_en
+        items:
+          - zh: 急诊医生在多点同时崩溃时仍稳。
+            answer: ER doctors must perform under pressure when multiple crashes arrive.
+            hint: multiple crashes
+          - zh: 辩论队在全国赛最后一分钟翻盘。
+            answer: The debate team can perform under pressure in national finals.
+            hint: national finals
+          - zh: 柜台人员在汇率闪崩时不能手抖。
+            answer: Desk staff need to perform under pressure during FX spikes.
+            hint: FX spikes
+      - key: perform-poorly-other
+        type: pattern_drill
+        title: 说别的东西表现差
+        pattern: perform poorly
+        patternMeaning: 表现不佳
+        direction: zh_to_en
+        items:
+          - zh: 廉价耳机在嘈杂地铁里几乎听不见。
+            answer: Cheap earbuds perform poorly on noisy subway rides.
+            hint: noisy subway
+          - zh: 旧 CRM 在多币种场景下经常算错。
+            answer: The legacy CRM performs poorly on multi-currency deals.
+            hint: multi-currency
+          - zh: 无人车在暴雨摄像头污损时掉链。
+            answer: The robotaxi performs poorly when cameras are blurred in heavy rain.
+            hint: heavy rain
+      - key: perform-check-build
+        type: sentence_decomposition
+        title: 把部署前终检说完整
+        sourceKind: chunk
+        sourceText: perform a final check before deployment
+        fullSentence: Traffic is split fifty-fifty, but we still perform a final check before deployment because the new auth plugin touches every request.
+        fullSentenceZh: 流量已对半切，但我们仍要在部署前做终检，因为新鉴权插件会碰到每个请求。
+        levels:
+          - level: 1
+            label: 核心句
+            en: We perform a final check before deployment.
+            zh: 我们在部署前做终检。
+            highlight: ''
+            hint: 先说部署前终检
+          - level: 2
+            label: 加背景
+            en: Traffic is split fifty-fifty, but we still perform a final check before deployment.
+            zh: 流量已对半切，但我们仍要做部署前终检。
+            highlight: Traffic is split fifty-fifty
+            hint: 补上流量对半切
+          - level: 3
+            label: 完整句
+            en: Traffic is split fifty-fifty, but we still perform a final check before deployment because the new auth plugin touches every request.
+            zh: 流量已对半切，但我们仍要在部署前做终检，因为新鉴权插件会碰到每个请求。
+            highlight: because the new auth plugin touches every request
+            hint: 补上新鉴权碰到每个请求
+      - key: perform-pressure-build
+        type: sentence_decomposition
+        title: 把承压表现好说完整
+        sourceKind: chunk
+        sourceText: performs well under pressure
+        fullSentence: The backup goalie is only twenty, but she performs well under pressure—she saved two penalties in extra time.
+        fullSentenceZh: 替补门将才二十岁，却在压力下表现出色——加时她扑出了两个点球。
+        levels:
+          - level: 1
+            label: 核心句
+            en: She performs well under pressure.
+            zh: 她在压力下表现很好。
+            highlight: ''
+            hint: 先说承压表现好
+          - level: 2
+            label: 加身份
+            en: The backup goalie is young, but she performs well under pressure.
+            zh: 替补门将很年轻，但她在压力下表现很好。
+            highlight: The backup goalie
+            hint: 补上替补门将
+          - level: 3
+            label: 完整句
+            en: The backup goalie is only twenty, but she performs well under pressure—she saved two penalties in extra time.
+            zh: 替补门将才二十岁，却在压力下表现出色——加时她扑出了两个点球。
+            highlight: saved two penalties in extra time
+            hint: 补上加时扑出点球
