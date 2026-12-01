@@ -1,0 +1,67 @@
+learning:
+  exercises:
+    pipeline:
+      - key: id-like
+        type: pattern_drill
+        title: I'd like：拿铁、沙拉、不要牛排
+        pattern: I'd like [something].
+        patternMeaning: 我想要……
+        direction: zh_to_en
+        items:
+          - zh: 我想要一杯拿铁。
+            answer: I'd like a latte, please.
+            hint: please 放在句尾
+          - zh: 她想要一份沙拉。
+            answer: She'd like a salad.
+            hint: 换成 she，用 She'd like
+          - zh: 我想要鸡肉三明治，不要牛排。
+            answer: I'd like the chicken sandwich, not the steak.
+            hint: not 排除不要的
+          - zh: 我们想要两杯咖啡。
+            answer: We'd like two coffees.
+            hint: 换成 we
+          - zh: 可以点餐了吗？我想要一份甜点。
+            answer: Are you ready to order? I'd like a dessert.
+            hint: 先接问句，再用 I'd like
+      - key: id-like-listen
+        type: pattern_drill
+        title: 听懂 I'd like
+        pattern: I'd like [something].
+        patternMeaning: 我想要……
+        direction: en_to_zh
+        items:
+          - en: I'd like an iced coffee.
+            answer: 我想要一杯冰咖啡。
+            hint: iced coffee 是冰咖啡
+          - en: He'd like the pasta, not the steak.
+            answer: 他想要意大利面，不要牛排。
+            hint: not the steak 是不要牛排
+          - en: 'A: Are you ready to order? B: I''d like a salad.'
+            answer: A：可以点餐了吗？B：我想要一份沙拉。
+            hint: 点餐回答用 I'd like
+      - key: id-like-expand
+        type: sentence_decomposition
+        title: 从一杯拿铁扩到不加糖、再改成外带
+        sourceKind: pattern
+        sourceText: I'd like [something].
+        fullSentence: I'd like a latte to go, with no sugar.
+        fullSentenceZh: 我想要一杯外带拿铁，不加糖。
+        levels:
+          - level: 1
+            label: 先点饮品
+            en: I'd like a latte.
+            zh: 我想要一杯拿铁。
+            hint: 用 I'd like a latte
+            highlight: ''
+          - level: 2
+            label: 说不要糖
+            en: I'd like a latte with no sugar.
+            zh: 我想要一杯不加糖的拿铁。
+            hint: with no sugar 放在后面
+            highlight: with no sugar
+          - level: 3
+            label: 改成外带
+            en: I'd like a latte to go, with no sugar.
+            zh: 我想要一杯外带拿铁，不加糖。
+            hint: to go 表示外带
+            highlight: to go

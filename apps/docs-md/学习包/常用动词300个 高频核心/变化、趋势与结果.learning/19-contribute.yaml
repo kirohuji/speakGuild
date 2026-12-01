@@ -1,0 +1,386 @@
+learning:
+  exercises:
+    pipeline:
+      - key: factors-contributed-failure
+        kind: chunk
+        type: chunk_substitution
+        title: 说多种因素导致失败
+        chunk: several factors contributed to the failure
+        chunkMeaning: 若干因素促成了失败
+        direction: zh_to_en
+        items:
+          - zh: 好几个因素叠在一起，才导致了这次失败。
+            answer: Several factors contributed to the failure.
+            hint: Several factors contributed to the failure
+          - zh: 复盘报告没甩锅个人，而是列了流程、工具和时间线。
+            answer: The postmortem listed how several factors contributed to the failure.
+            hint: The postmortem listed
+          - zh: 记者在发布会上追问：到底哪些环节推波助澜。
+            answer: Reporters asked which issues contributed to the failure.
+            hint: which issues
+      - key: lighting-contributes-room-feel
+        kind: chunk
+        type: chunk_substitution
+        title: 说灯光有助空间氛围
+        chunk: better lighting contributes to making the room feel
+        chunkMeaning: 更好的灯光有助让房间显得
+        direction: zh_to_en
+        items:
+          - zh: 更好的灯光能让房间感觉更敞亮。
+            answer: Better lighting contributes to making the room feel brighter.
+            hint: brighter
+          - zh: 设计师建议把台灯换成暖色轨道灯，气氛立刻柔软。
+            answer: Designers say better lighting contributes to making the room feel warmer.
+            hint: warmer
+          - zh: 民宿点评里，客人总夸落地窗加射灯的组合。
+            answer: Reviews note that better lighting contributes to making the room feel spacious.
+            hint: spacious
+      - key: contributed-ideas-project
+        kind: chunk
+        type: chunk_substitution
+        title: 说为项目贡献了想法
+        chunk: contributed several ideas to the project
+        chunkMeaning: 为项目贡献了几条想法
+        direction: zh_to_en
+        items:
+          - zh: 他给项目贡献了好几条点子。
+            answer: He contributed several ideas to the project.
+            hint: He contributed several ideas to the project
+          - zh: 头脑风暴时，实习生提出的草图被写进立项书。
+            answer: During brainstorming, she contributed several ideas to the project.
+            hint: During brainstorming
+          - zh: 开源社区邮件列表里，补丁作者还附了设计备忘。
+            answer: On the mailing list, he contributed several ideas to the project.
+            hint: On the mailing list
+      - key: communication-contributed-delay
+        kind: chunk
+        type: chunk_substitution
+        title: 说沟通不畅加剧延误
+        chunk: poor communication contributed significantly to the delay
+        chunkMeaning: 沟通不畅显著加剧了延误
+        direction: zh_to_en
+        items:
+          - zh: 沟通太差，大大拖慢了进度。
+            answer: Poor communication contributed significantly to the delay.
+            hint: Poor communication contributed significantly to the delay
+          - zh: 甲方群三天没统一口径，施工队只好停摆。
+            answer: Mixed messages meant poor communication contributed significantly to the delay.
+            hint: Mixed messages
+          - zh: 事后调查直指：Slack 频道分叉是延误帮凶。
+            answer: The audit found poor communication contributed significantly to the delay.
+            hint: The audit found
+      - key: everyone-contributed-cost
+        kind: chunk
+        type: chunk_substitution
+        title: 说大家分摊费用
+        chunk: everyone contributed towards the cost
+        chunkMeaning: 大家都为费用出了份子
+        direction: zh_to_en
+        items:
+          - zh: 费用是大家一起凑的。
+            answer: Everyone contributed towards the cost.
+            hint: Everyone contributed towards the cost
+          - zh: 毕业旅行预算超支，室友连夜 AA 补差额。
+            answer: When the trip ran over, everyone contributed towards the cost.
+            hint: When the trip ran over
+          - zh: 社区买健身器材，住户按户头摊了份子钱。
+            answer: For the gym gear, everyone contributed towards the cost.
+            hint: For the gym gear
+      - key: contributed-small-amount
+        kind: chunk
+        type: chunk_substitution
+        title: 说捐献了一点钱
+        chunk: contributed a small amount to the fundraiser
+        chunkMeaning: 为募捐出了一点钱
+        direction: zh_to_en
+        items:
+          - zh: 我给募捐只捐了一小块，数额不大。
+            answer: I contributed a small amount to the fundraiser.
+            hint: I contributed a small amount to the fundraiser
+          - zh: 学生社团义卖，她象征性塞了二十块。
+            answer: At the bake sale, she contributed a small amount to the fundraiser.
+            hint: At the bake sale
+          - zh: 同事轮流扫码，为的是不让发起人尴尬。
+            answer: Coworkers each contributed a small amount to the fundraiser.
+            hint: Coworkers each
+      - key: consistency-contributed-success
+        kind: chunk
+        type: chunk_substitution
+        title: 说坚持促成成功
+        chunk: consistency contributed to their success
+        chunkMeaning: 持之以恒促成了他们的成功
+        direction: zh_to_en
+        items:
+          - zh: 能坚持这么久，是他们成功的重要原因。
+            answer: Consistency contributed to their success.
+            hint: Consistency contributed to their success
+          - zh: 教练采访里强调：每天打卡比天赋更关键。
+            answer: The coach said consistency contributed to their success.
+            hint: The coach said
+          - zh: 校友分享会提问：你们如何做到十年如一。
+            answer: Alumni were asked how consistency contributed to their success.
+            hint: Alumni were asked
+      - key: feature-contributed-growth
+        kind: chunk
+        type: chunk_substitution
+        title: 说新功能拉动增长
+        chunk: new feature contributed to growth
+        chunkMeaning: 新功能促进了增长
+        direction: zh_to_en
+        items:
+          - zh: 这个新功能确实拉动了增长。
+            answer: The new feature contributed to growth.
+            hint: The new feature contributed to growth
+          - zh: 留存曲线在上线协作白板后抬头。
+            answer: Retention ticked up because the new feature contributed to growth.
+            hint: Retention ticked up
+          - zh: 投资人电话会第一页就是这条贡献叙事。
+            answer: The investor deck leads with how the new feature contributed to growth.
+            hint: investor deck
+      - key: change-contributed-indirectly-sales
+        kind: chunk
+        type: chunk_substitution
+        title: 说改动间接提振销量
+        chunk: change contributed indirectly to the increase in sales
+        chunkMeaning: 调整间接促成了销量上升
+        direction: zh_to_en
+        items:
+          - zh: 这次改动没直接打广告，却间接把销量抬上去了。
+            answer: The change contributed indirectly to the increase in sales.
+            hint: The change contributed indirectly to the increase in sales
+          - zh: 包装换色后，货架辨识度上来，回购跟着涨。
+            answer: Shelf pop from repackaging meant the change contributed indirectly to the increase in sales.
+            hint: Shelf pop
+          - zh: 市场部经理强调：这是品牌刷新带来的溢出效应。
+            answer: Marketing stressed the change contributed indirectly to the increase in sales.
+            hint: Marketing stressed
+      - key: contributes-regularly-newsletter
+        kind: chunk
+        type: chunk_substitution
+        title: 说定期给通讯供稿
+        chunk: contributes regularly to the newsletter
+        chunkMeaning: 定期为简报供稿
+        direction: zh_to_en
+        items:
+          - zh: 他固定给通讯写专栏。
+            answer: He contributes regularly to the newsletter.
+            hint: He contributes regularly to the newsletter
+          - zh: 志愿者轮换审稿，她每月交一篇科普稿。
+            answer: On rotation, she contributes regularly to the newsletter.
+            hint: On rotation
+          - zh: 社区人社媒简介写着：客座作者长期供稿。
+            answer: Her bio says she contributes regularly to the newsletter.
+            hint: Her bio says
+      - key: small-problems-contributed-failure
+        kind: chunk
+        type: chunk_substitution
+        title: 说小问题叠成最终失败
+        chunk: several small problems contributed to the final failure
+        chunkMeaning: 若干小问题共同导致最终失败
+        direction: zh_to_en
+        items:
+          - zh: 不少小毛病叠在一起，才酿成最后那次失败。
+            answer: Several small problems contributed to the final failure.
+            hint: Several small problems contributed to the final failure
+          - zh: 航站楼复盘列了培训、标线与广播三条小失误。
+            answer: The terminal review shows several small problems contributed to the final failure.
+            hint: terminal review
+          - zh: 项目经理强调：没有单一凶手，是误差累积。
+            answer: The PM stressed several small problems contributed to the final failure.
+            hint: The PM stressed
+      - key: contribute-listen
+        kind: chunk
+        type: chunk_substitution
+        title: 听懂 contribute to 相关说法
+        chunk: contribute to
+        chunkMeaning: 促成；对……有贡献
+        direction: en_to_zh
+        items:
+          - en: Poor communication contributed significantly to the delay, not just one bug.
+            answer: 不只是单个漏洞，沟通太差也显著加剧了延误。
+            hint: not just one bug
+          - en: Consistency contributed to their success more than any single campaign.
+            answer: 比起任何一次营销活动，坚持更是他们成功的原因。
+            hint: more than any single campaign
+          - en: She contributes regularly to the newsletter with plain-language explainers.
+            answer: 她定期给简报写通俗解读稿。
+            hint: plain-language explainers
+      - key: contribute-state
+        type: vocab_sentence_building
+        title: 说 contribute to 成功、增长与小额捐助
+        vocabWord: contribute
+        vocabMeaning: 贡献；促成
+        direction: zh_to_en
+        patterns:
+          - chunk: contribute to success
+            items:
+              - zh: 复盘说导师反馈常态化，才促成了她的晋升。
+                answer: Mentor feedback loops contributed to her success.
+                hint: Mentor feedback loops
+              - zh: 他把功劳归于团队互评机制。
+                answer: He said peer reviews contributed to their success.
+                hint: peer reviews
+          - chunk: contribute to growth
+            items:
+              - zh: 跨境频道本地化配音明显拉动下载。
+                answer: Localized dubbing contributed to growth overseas.
+                hint: overseas
+              - zh: 社区团购团长返佣推动了乡镇渗透。
+                answer: Captain rebates contributed to growth in townships.
+                hint: in townships
+          - chunk: contribute a small amount
+            items:
+              - zh: 旅客在景区箱里丢了些零钱做维护。
+                answer: Travelers contributed a small amount to trail upkeep.
+                hint: trail upkeep
+              - zh: 校友群组凑份子给实验室买显示器。
+                answer: Alumni contributed a small amount to buy lab monitors.
+                hint: lab monitors
+      - key: contribute-to-other
+        type: pattern_drill
+        title: 说促成别的事情
+        pattern: contribute to [something]
+        patternMeaning: 促成；有助于
+        direction: zh_to_en
+        items:
+          - zh: 步行通勤帮他保持清醒，也促成了减重。
+            answer: Walking to work contributed to his weight loss.
+            hint: weight loss
+          - zh: 透明 KPI 复盘减少了内耗，改善了士气。
+            answer: Open KPI reviews contributed to better morale.
+            hint: better morale
+          - zh: 共读书单让室友聊天话题多了，关系更近。
+            answer: A shared list contributed to closer roommate ties.
+            hint: closer roommate ties
+      - key: contribute-something-to-other
+        type: pattern_drill
+        title: 说向别处贡献某物
+        pattern: contribute [something] to
+        patternMeaning: 向……贡献
+        direction: zh_to_en
+        items:
+          - zh: 老教授把藏书捐给公共阅览室。
+            answer: The professor contributed books to the public reading room.
+            hint: books
+          - zh: 作曲家愿意为公益电影贡献配乐小样。
+            answer: The composer contributed demo tracks to the charity film.
+            hint: demo tracks
+          - zh: 志愿者向灾区厨房捐了两大袋面粉。
+            answer: Volunteers contributed flour to the relief kitchen.
+            hint: flour
+      - key: contribute-significantly-other
+        type: pattern_drill
+        title: 说对别处有显著影响
+        pattern: contribute significantly to
+        patternMeaning: 显著促成
+        direction: zh_to_en
+        items:
+          - zh: 熬夜加班显著加剧了她的偏头痛。
+            answer: Late shifts contributed significantly to her migraines.
+            hint: migraines
+          - zh: 错误的默认值显著拉高了客户流失率。
+            answer: Bad defaults contributed significantly to churn.
+            hint: churn
+          - zh: 旱季缺水显著推高了蔬菜价格。
+            answer: Drought contributed significantly to higher vegetable prices.
+            hint: vegetable prices
+      - key: contribute-indirectly-other
+        type: pattern_drill
+        title: 说间接促成别的事
+        pattern: contribute indirectly to
+        patternMeaning: 间接促成
+        direction: zh_to_en
+        items:
+          - zh: 开放自习室间接提升了周边咖啡馆午前客流。
+            answer: The study hall contributed indirectly to morning cafe traffic.
+            hint: morning cafe traffic
+          - zh: 字幕质量提升间接带动了二创投稿。
+            answer: Better captions contributed indirectly to fan remix posts.
+            hint: fan remix posts
+          - zh: 自行车绿道间接促进了沿线房产广告。
+            answer: The bike path contributed indirectly to roadside billboards.
+            hint: roadside billboards
+      - key: contribute-regularly-other
+        type: pattern_drill
+        title: 说定期为别处供稿
+        pattern: contribute regularly
+        patternMeaning: 定期贡献
+        direction: zh_to_en
+        items:
+          - zh: 她每周给社区电台录一期育儿问答。
+            answer: She contributes regularly to the community radio show.
+            hint: community radio show
+          - zh: 退休工程师固定向创客空间写硬件笔记。
+            answer: He contributes regularly to the maker wiki.
+            hint: maker wiki
+          - zh: 诗人轮流给地方志投稿短篇。
+            answer: Poets contribute regularly to the town gazette.
+            hint: town gazette
+      - key: contribute-towards-other
+        type: pattern_drill
+        title: 说为别的开支凑份子
+        pattern: contribute towards
+        patternMeaning: 为……出资
+        direction: zh_to_en
+        items:
+          - zh: 球员凑钱给助教买告别礼。
+            answer: Players contributed towards a farewell gift for the coach.
+            hint: farewell gift
+          - zh: 邻居分摊修屋顶的费用。
+            answer: Neighbors contributed towards fixing the shared roof.
+            hint: fixing the shared roof
+          - zh: 课题组共摊质谱机维修账单。
+            answer: Lab members contributed towards the mass spec repair bill.
+            hint: mass spec repair bill
+      - key: contribute-success-build
+        type: sentence_decomposition
+        title: 把 contribute to success 说完整
+        sourceKind: chunk
+        sourceText: contribute to success
+        fullSentence: She credits daily drills because consistency contributed to her success when she finally passed the interpreter exam.
+        fullSentenceZh: 她把每日口译练习归功于坚持——正是坚持促成了她最终通过口译考试的成功。
+        levels:
+          - level: 1
+            label: 核心句
+            en: Consistency contributed to her success.
+            zh: 坚持促成了她的成功。
+            highlight: ''
+            hint: 先说坚持促成成功
+          - level: 2
+            label: 加活动
+            en: Daily drills helped because consistency contributed to her success.
+            zh: 每日练习帮了大忙，因为坚持促成了她的成功。
+            highlight: Daily drills helped
+            hint: 加上每日练习
+          - level: 3
+            label: 完整句
+            en: She credits daily drills because consistency contributed to her success when she finally passed the interpreter exam.
+            zh: 她把每日口译练习归功于坚持——正是坚持促成了她最终通过口译考试的成功。
+            highlight: passed the interpreter exam
+            hint: 补上通过口译考试
+      - key: contribute-growth-build
+        type: sentence_decomposition
+        title: 把拉动增长说完整
+        sourceKind: chunk
+        sourceText: contribute to growth
+        fullSentence: The board approved more localization because the new feature contributed to growth in three new markets last quarter.
+        fullSentenceZh: 董事会批准加大本地化，因为新功能上季度在三个新市场拉动了增长。
+        levels:
+          - level: 1
+            label: 核心句
+            en: The new feature contributed to growth.
+            zh: 新功能促进了增长。
+            highlight: ''
+            hint: 先说新功能促增长
+          - level: 2
+            label: 加范围
+            en: The new feature contributed to growth in three new markets.
+            zh: 新功能在三个新市场促进了增长。
+            highlight: in three new markets
+            hint: 加上三个新市场
+          - level: 3
+            label: 完整句
+            en: The board approved more localization because the new feature contributed to growth in three new markets last quarter.
+            zh: 董事会批准加大本地化，因为新功能上季度在三个新市场拉动了增长。
+            highlight: The board approved more localization
+            hint: 补上董事会批准本地化

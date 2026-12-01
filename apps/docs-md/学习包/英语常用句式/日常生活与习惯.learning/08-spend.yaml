@@ -1,0 +1,41 @@
+learning:
+  exercises:
+    pipeline:
+      - key: spend
+        type: pattern_drill
+        title: I spend：一小时读书、太多手机、半小时锻炼
+        pattern: I spend [duration] [V-ing].
+        patternMeaning: 我花……时间做……。
+        direction: zh_to_en
+        items:
+          - zh: 我每晚花大约一小时读书。
+            answer: I spend about an hour reading every night.
+            hint: spend + 时间 + V-ing
+          - zh: 我花太多时间玩手机。
+            answer: I spend too much time on my phone.
+            hint: on my phone 用 on
+          - zh: 她每天花半小时锻炼。
+            answer: She spends half an hour exercising every day.
+            hint: 换成 she，spend 变 spends
+          - zh: 我读书时间不多。我花太多时间玩手机。
+            answer: I don't spend much time reading. I spend too much time on my phone.
+            hint: much time 和 too much time 对比
+          - zh: 你锻炼多久？我每天花半小时锻炼。
+            answer: 'A: How long do you exercise? B: I spend half an hour exercising every day.'
+            hint: half an hour 是半小时
+      - key: spend-listen
+        type: pattern_drill
+        title: 听懂花多少时间
+        pattern: I spend [duration] [V-ing].
+        patternMeaning: 我花……时间做……。
+        direction: en_to_zh
+        items:
+          - en: I spend about an hour reading every night.
+            answer: 我每晚花大约一小时读书。
+            hint: about an hour 是大约一小时
+          - en: I spend too much time on my phone before bed.
+            answer: 我睡前花太多时间玩手机。
+            hint: before bed 是睡前
+          - en: 'A: How long do you exercise? B: I spend half an hour exercising every day.'
+            answer: A：你锻炼多久？B：我每天花半小时锻炼。
+            hint: exercising 是锻炼

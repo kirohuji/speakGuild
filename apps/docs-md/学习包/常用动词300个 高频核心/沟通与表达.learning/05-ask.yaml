@@ -1,0 +1,418 @@
+learning:
+  exercises:
+    pipeline:
+      - key: ask-a-question
+        kind: chunk
+        type: chunk_substitution
+        title: 提个问题
+        chunk: ask a question
+        chunkMeaning: 提问
+        direction: zh_to_en
+        items:
+          - zh: 可以提个问题吗？
+            answer: Can I ask a question?
+            hint: Can I
+          - zh: 举手的学生想问一个问题。
+            answer: The student who raised a hand wants to ask a question.
+            hint: raised a hand
+          - zh: 讲座结束后欢迎大家提问。
+            answer: You're welcome to ask a question after the lecture.
+            hint: after the lecture
+      - key: ask-me-my-name
+        kind: chunk
+        type: chunk_substitution
+        title: 问我叫什么
+        chunk: ask me my name
+        chunkMeaning: 问我的名字
+        direction: zh_to_en
+        items:
+          - zh: 他问我叫什么名字。
+            answer: He asked me my name.
+            hint: He asked me
+          - zh: 登记时工作人员问了我的姓名。
+            answer: At check-in, the staff asked me my name.
+            hint: At check-in；staff
+          - zh: 小朋友见了生人总爱问人家名字。
+            answer: Little kids always ask strangers their name when they meet them.
+            hint: strangers；when they meet them
+      - key: ask-him-about-the-project
+        kind: chunk
+        type: chunk_substitution
+        title: 问他项目的事
+        chunk: ask him about the project
+        chunkMeaning: 问他关于项目
+        direction: zh_to_en
+        items:
+          - zh: 你去问问他项目进展怎么样。
+            answer: Go ask him about the project.
+            hint: Go
+          - zh: 会上有人向他询问了项目预算。
+            answer: At the meeting, someone asked him about the project budget.
+            hint: project budget
+          - zh: 客户邮件里问他关于项目时间表的事。
+            answer: In the email, the client asked him about the project timeline.
+            hint: client；project timeline
+      - key: ask-her-to-wait
+        kind: chunk
+        type: chunk_substitution
+        title: 让她等一下
+        chunk: ask her to wait
+        chunkMeaning: 请她等待
+        direction: zh_to_en
+        items:
+          - zh: 我请她在外面等一下。
+            answer: I asked her to wait outside.
+            hint: asked her to；outside
+          - zh: 秘书让她稍等，老板马上来。
+            answer: The secretary asked her to wait—the boss would be right there.
+            hint: secretary；right there
+          - zh: 接线员请她在线等候转接。
+            answer: The operator asked her to wait on the line for a transfer.
+            hint: on the line；transfer
+      - key: ask-if-i-was-free
+        kind: chunk
+        type: chunk_substitution
+        title: 问我有没有空
+        chunk: ask if I was free
+        chunkMeaning: 问我是否有空
+        direction: zh_to_en
+        items:
+          - zh: 她问我那晚有没有空。
+            answer: She asked if I was free that evening.
+            hint: that evening
+          - zh: 朋友发来消息问我周末空不空。
+            answer: A friend messaged me and asked if I was free on the weekend.
+            hint: messaged me；on the weekend
+          - zh: 客户打电话问我下午是不是有空见面。
+            answer: The client called and asked if I was free to meet in the afternoon.
+            hint: called；to meet
+      - key: ask-for-help
+        kind: chunk
+        type: chunk_substitution
+        title: 求助
+        chunk: ask for help
+        chunkMeaning: 请求帮助
+        direction: zh_to_en
+        items:
+          - zh: 别怕，向别人求助不丢人。
+            answer: Don't be afraid to ask for help.
+            hint: Don't be afraid to
+          - zh: 项目卡住时他向同事求助了。
+            answer: When the project got stuck, he asked a colleague for help.
+            hint: got stuck；colleague
+          - zh: 学生在论坛发帖求助。
+            answer: The student posted on the forum to ask for help.
+            hint: posted on the forum
+      - key: ask-for-permission
+        kind: chunk
+        type: chunk_substitution
+        title: 请求许可
+        chunk: ask for permission
+        chunkMeaning: 征求同意
+        direction: zh_to_en
+        items:
+          - zh: 拍照前要先征得同意。
+            answer: Ask for permission before taking photos.
+            hint: before taking photos
+          - zh: 孩子们进菜园前向爷爷请求许可。
+            answer: Before entering the garden, the kids asked Grandpa for permission.
+            hint: Before entering；Grandpa
+          - zh: 员工想提前下班，得先跟主管申请。
+            answer: Employees who want to leave early have to ask the supervisor for permission first.
+            hint: leave early；supervisor
+      - key: ask-around
+        kind: chunk
+        type: chunk_substitution
+        title: 四处打听
+        chunk: ask around
+        chunkMeaning: 到处问问
+        direction: zh_to_en
+        items:
+          - zh: 你可以四处打听一下哪家修车靠谱。
+            answer: You can ask around about which repair shop is reliable.
+            hint: which repair shop；reliable
+          - zh: 他丢了猫，在小区里挨家问了一圈。
+            answer: He lost his cat and asked around the neighborhood.
+            hint: lost his cat；neighborhood
+          - zh: 我们打听了几家才找到合适的房东。
+            answer: We asked around and finally found a suitable landlord.
+            hint: finally found；suitable landlord
+      - key: ask-yourself
+        kind: chunk
+        type: chunk_substitution
+        title: 扪心自问
+        chunk: ask yourself
+        chunkMeaning: 问问自己
+        direction: zh_to_en
+        items:
+          - zh: 做决定前先问问自己真正想要什么。
+            answer: Before deciding, ask yourself what you really want.
+            hint: Before deciding；what you really want
+          - zh: 你该问问自己这么做值不值。
+            answer: You should ask yourself whether it's worth it.
+            hint: whether it's worth it
+          - zh: 遇到困难时，她会问自己还能坚持多久。
+            answer: When things get hard, she asks herself how much longer she can keep going.
+            hint: things get hard；keep going
+      - key: ask-too-much
+        kind: chunk
+        type: chunk_substitution
+        title: 要求太过分
+        chunk: ask too much
+        chunkMeaning: 提的要求过高
+        direction: zh_to_en
+        items:
+          - zh: 我觉得这个要求有点过分。
+            answer: I think this asks too much.
+            hint: I think
+          - zh: 一天改十稿，是不是要求太多了？
+            answer: Ten drafts in one day—doesn't that ask too much?
+            hint: Ten drafts；doesn't that
+          - zh: 老板未必故意刁难，但任务量确实催人太甚。
+            answer: The boss may not mean to be harsh, but the workload really asks too much.
+            hint: may not mean；workload
+      - key: ask-question-listen
+        kind: chunk
+        type: chunk_substitution
+        title: 听懂对方在提问
+        chunk: ask a question
+        chunkMeaning: 提问
+        direction: en_to_zh
+        items:
+          - en: 'Feel free to ask a question at any time.'
+            answer: 随时欢迎提问。
+            hint: at any time
+          - en: She asked a question that nobody could answer.
+            answer: 她问了一个没人答得上的问题。
+            hint: nobody could answer
+          - en: 'He raised his hand and asked a question about the deadline.'
+            answer: 他举手问了一个关于截止日期的问题。
+            hint: raised his hand；deadline
+      - key: ask-for-help-listen
+        kind: chunk
+        type: chunk_substitution
+        title: 听懂对方求助
+        chunk: ask for help
+        chunkMeaning: 求助
+        direction: en_to_zh
+        items:
+          - en: 'It''s okay to ask for help when you''re stuck.'
+            answer: 卡住的时候求助是可以的。
+            hint: when you're stuck
+          - en: He finally asked for help after trying alone for weeks.
+            answer: 独自试了好几周后，他终于开口求助了。
+            hint: trying alone；for weeks
+          - en: 'Don''t hesitate to ask for help from the support team.'
+            answer: 别犹豫，可以向支持团队求助。
+            hint: support team
+      - key: ask-state
+        type: vocab_sentence_building
+        title: 说提问和请求
+        vocabWord: ask
+        vocabMeaning: 问；请求
+        direction: zh_to_en
+        patterns:
+          - chunk: ask someone
+            items:
+              - zh: 老师让我问她一个问题。
+                answer: The teacher told me to ask her a question.
+                hint: told me to
+              - zh: 他想当面问你意见。
+                answer: He wants to ask you in person for your opinion.
+                hint: in person；your opinion
+          - chunk: ask for
+            items:
+              - zh: 可以向前台要一张地图。
+                answer: You can ask the front desk for a map.
+                hint: front desk
+              - zh: 病人向护士要了一点水。
+                answer: The patient asked the nurse for some water.
+                hint: some water
+          - chunk: ask if / whether
+            items:
+              - zh: 她打电话问我能不能提前到。
+                answer: She called and asked if I could arrive early.
+                hint: arrive early
+              - zh: 面试官问我是否愿意出差。
+                answer: The interviewer asked whether I was willing to travel for work.
+                hint: willing to travel
+      - key: ask-question-other
+        type: pattern_drill
+        title: 在别的场合提问
+        pattern: ask a question (about)
+        patternMeaning: 提问
+        direction: zh_to_en
+        items:
+          - zh: 读者来信问了一个关于隐私的问题。
+            answer: A reader wrote in and asked a question about privacy.
+            hint: wrote in；privacy
+          - zh: 第一轮面试只允许问三个问题。
+            answer: You're only allowed to ask three questions in the first-round interview.
+            hint: first-round interview
+          - zh: 孩子一向爱问稀奇古怪的问题。
+            answer: The kid always likes to ask odd questions.
+            hint: odd questions
+      - key: ask-about-other
+        type: pattern_drill
+        title: 打听别的事
+        pattern: ask [someone] about [something]
+        patternMeaning: 询问关于
+        direction: zh_to_en
+        items:
+          - zh: 邻居向我打听了垃圾分类的规定。
+            answer: The neighbor asked me about the waste-sorting rules.
+            hint: waste-sorting rules
+          - zh: 记者向市长询问了交通规划。
+            answer: The reporter asked the mayor about the traffic plan.
+            hint: mayor；traffic plan
+          - zh: 新同事向老员工打听公司文化。
+            answer: The new hire asked veteran staff about the company culture.
+            hint: veteran staff；company culture
+      - key: ask-to-do-other
+        type: pattern_drill
+        title: 请别人做别的事
+        pattern: ask [someone] to [do]
+        patternMeaning: 请某人做
+        direction: zh_to_en
+        items:
+          - zh: 老师让学生交电子版作业。
+            answer: The teacher asked the students to submit digital assignments.
+            hint: submit digital assignments
+          - zh: 她请我帮忙搬一下箱子。
+            answer: She asked me to help move the boxes.
+            hint: help move the boxes
+          - zh: 医生嘱咐病人多走路。
+            answer: The doctor asked the patient to walk more.
+            hint: walk more
+      - key: ask-if-other
+        type: pattern_drill
+        title: 问别的能不能/是否
+        pattern: ask if / whether [clause]
+        patternMeaning: 问是否
+        direction: zh_to_en
+        items:
+          - zh: 客服问我能不能提供订单号。
+            answer: Customer service asked if I could provide the order number.
+            hint: order number
+          - zh: 房东问我是否介意养宠物。
+            answer: The landlord asked whether I minded having pets.
+            hint: minded having pets
+          - zh: 朋友问我愿不愿意一起做项目。
+            answer: A friend asked if I wanted to work on a project together.
+            hint: work on a project together
+      - key: ask-for-other
+        type: pattern_drill
+        title: 索要别的东西或帮助
+        pattern: ask for [something]
+        patternMeaning: 请求得到
+        direction: zh_to_en
+        items:
+          - zh: 实习生向导师要了反馈意见。
+            answer: The intern asked the mentor for feedback.
+            hint: mentor；feedback
+          - zh: 可申请加急处理，但要说明理由。
+            answer: You can ask for expedited handling, but you need to give a reason.
+            hint: expedited handling；give a reason
+          - zh: 他向公司申请了远程办公。
+            answer: He asked the company for permission to work remotely.
+            hint: permission to work remotely
+      - key: ask-around-yourself-other
+        type: pattern_drill
+        title: 打听或反思的别的用法
+        pattern: ask around / ask yourself
+        patternMeaning: 四处问；自问
+        direction: zh_to_en
+        items:
+          - zh: 租房前最好先问问熟人的经验。
+            answer: Before renting, you'd better ask around among friends for their experience.
+            hint: Before renting；among friends
+          - zh: 超标加班时，问问自己身体吃不吃得消。
+            answer: When overtime piles up, ask yourself if your body can take it.
+            hint: overtime piles up；can take it
+          - zh: 她在同行的圈子里打听哪家培训靠谱。
+            answer: She asked around in her professional circle about which training program is reliable.
+            hint: professional circle；training program
+      - key: ask-too-much-other
+        type: pattern_drill
+        title: 在别的情况说要求太高
+        pattern: ask too much (of someone)
+        patternMeaning: 要求过分
+        direction: zh_to_en
+        items:
+          - zh: 让新人独立扛整个项目，是不是太难为人？
+            answer: Making a newcomer run the whole project alone—that asks too much, doesn't it?
+            hint: Making a newcomer；doesn't it
+          - zh: 他只拿实习生工资，你别对他要求太高。
+            answer: He only gets an intern's pay—don't ask too much of him.
+            hint: intern's pay；of him
+          - zh: 合同条款对客户一方要求是不是太重了？
+            answer: Do the contract terms ask too much of the client side?
+            hint: contract terms；client side
+      - key: ask-name-other
+        type: pattern_drill
+        title: 问别人的信息
+        pattern: ask [someone] [my/your/their] name (or other info)
+        patternMeaning: 询问信息
+        direction: zh_to_en
+        items:
+          - zh: 入境时官员问了我的护照号码。
+            answer: At immigration, the officer asked me my passport number.
+            hint: immigration；passport number
+          - zh: 网上注册会问你邮箱。
+            answer: Online sign-up will ask you your email.
+            hint: Online sign-up；your email
+          - zh: 主持人向嘉宾询问了家乡。
+            answer: The host asked the guest their hometown.
+            hint: guest；hometown
+      - key: ask-wait-build
+        type: sentence_decomposition
+        title: 把请她等说完整
+        sourceKind: chunk
+        sourceText: ask her to wait
+        fullSentence: I asked her to wait in the lobby until her name was called.
+        fullSentenceZh: 我请她在大厅等，直到叫到她的名字。
+        levels:
+          - level: 1
+            label: 核心句
+            en: I asked her to wait.
+            zh: 我请她等一下。
+            highlight: ''
+            hint: 先说我请她等一下
+          - level: 2
+            label: 加地点
+            en: I asked her to wait in the lobby.
+            zh: 我请她在大厅等。
+            highlight: in the lobby
+            hint: 补上在大厅
+          - level: 3
+            label: 完整句
+            en: I asked her to wait in the lobby until her name was called.
+            zh: 我请她在大厅等，直到叫到她的名字。
+            highlight: until her name was called
+            hint: 补上直到叫到名字
+      - key: ask-free-build
+        type: sentence_decomposition
+        title: 把问我有空说成完整句
+        sourceKind: chunk
+        sourceText: ask if I was free
+        fullSentence: She texted me and asked if I was free for coffee on Friday afternoon.
+        fullSentenceZh: 她发消息问我周五下午有没有空一起喝咖啡。
+        levels:
+          - level: 1
+            label: 核心句
+            en: She asked if I was free.
+            zh: 她问我有没有空。
+            highlight: ''
+            hint: 先说她问我有没有空
+          - level: 2
+            label: 加方式
+            en: She texted me and asked if I was free.
+            zh: 她发消息问我有没有空。
+            highlight: texted me
+            hint: 补上发消息
+          - level: 3
+            label: 完整句
+            en: She texted me and asked if I was free for coffee on Friday afternoon.
+            zh: 她发消息问我周五下午有没有空一起喝咖啡。
+            highlight: for coffee on Friday afternoon
+            hint: 补上喝咖啡的时间和目的

@@ -1,0 +1,41 @@
+learning:
+  exercises:
+    pipeline:
+      - key: ive-been-ving
+        type: pattern_drill
+        title: I've been [V-ing]：工作很多、学习、休息、读书
+        pattern: I've been [V-ing] lately.
+        patternMeaning: 我最近一直在……
+        direction: zh_to_en
+        items:
+          - zh: 我最近一直工作很多。
+            answer: I've been working a lot lately.
+            hint: working a lot 是工作很多
+          - zh: 我最近学习很多。
+            answer: I've been studying a lot lately.
+            hint: studying 是学习
+          - zh: 她最近一直在休息。
+            answer: She's been relaxing lately.
+            hint: relaxing 是休息放松
+          - zh: 我最近没怎么工作。一直在读书。
+            answer: I haven't been working much lately. I've been reading a lot.
+            hint: reading 是读书
+          - zh: 有一点。我最近工作也挺多的。
+            answer: A little. I've been working a lot lately too.
+            hint: too 是也
+      - key: ive-been-ving-listen
+        type: pattern_drill
+        title: 听懂 I've been [V-ing]
+        pattern: I've been [V-ing] lately.
+        patternMeaning: 我最近一直在……
+        direction: en_to_zh
+        items:
+          - en: I've been working on a new project.
+            answer: 我最近一直在做一个新项目。
+            hint: working on 是在做
+          - en: I've been traveling a lot lately.
+            answer: 我最近一直在旅行。
+            hint: traveling 是旅行
+          - en: 'A: What have you been up to? B: I''ve been working a lot lately.'
+            answer: A：最近都在忙什么？B：最近一直工作挺多的。
+            hint: working a lot 是工作很多

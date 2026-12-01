@@ -1,0 +1,386 @@
+learning:
+  exercises:
+    pipeline:
+      - key: start-with-basics
+        kind: chunk
+        type: chunk_substitution
+        title: 说从基础开始
+        chunk: start with the basics
+        chunkMeaning: 从基础入手
+        direction: zh_to_en
+        items:
+          - zh: 学编程最好先打基础。
+            answer: It's best to start with the basics when learning to code.
+            hint: when learning to code
+          - zh: 教练让我们训练从基础动作开始。
+            answer: The coach told us to start with the basics in training.
+            hint: in training
+          - zh: 产品介绍别一上来就堆功能，从基础讲起。
+            answer: Don't pile on features in the demo—start with the basics.
+            hint: in the demo
+      - key: get-started-now
+        kind: chunk
+        type: chunk_substitution
+        title: 说赶紧动手
+        chunk: get started
+        chunkMeaning: 开始行动起来
+        direction: zh_to_en
+        items:
+          - zh: 别等了，现在就开始吧。
+            answer: Don't wait—get started now.
+            hint: Don't wait
+          - zh: 资料发你了，可以开工了。
+            answer: I've sent the files—you can get started.
+            hint: I've sent the files
+          - zh: 团队多数人已经动手写方案了。
+            answer: Most of the team have already gotten started on the proposal.
+            hint: on the proposal
+      - key: start-small-tip
+        kind: chunk
+        type: chunk_substitution
+        title: 说宜从小处着手
+        chunk: 'it''s better to start small'
+        chunkMeaning: 小规模起步更稳妥
+        direction: zh_to_en
+        items:
+          - zh: 第一次创业，从小规模做起更稳妥。
+            answer: For a first business, it's better to start small.
+            hint: For a first business
+          - zh: 别一口吃成胖子，先小规模试点。
+            answer: Don't bite off too much—it's better to start small.
+            hint: Don't bite off too much
+          - zh: 韩语老师建议口语练习每天五分钟就够，先从小开始。
+            answer: My Korean teacher says five minutes of speaking a day is enough—it's better to start small.
+            hint: five minutes of speaking
+      - key: start-from-scratch
+        kind: chunk
+        type: chunk_substitution
+        title: 说要从头再来
+        chunk: need to start from scratch
+        chunkMeaning: 需要从零开始
+        direction: zh_to_en
+        items:
+          - zh: 数据丢了，我们得从头建库。
+            answer: The data is gone—we need to start from scratch.
+            hint: The data is gone
+          - zh: 原版方案被否了，设计要全部重做。
+            answer: The original plan was rejected, so the design needs to start from scratch.
+            hint: was rejected
+          - zh: 菜谱全错了，这桌菜只能重新来。
+            answer: The recipe was all wrong—the meal has to start from scratch.
+            hint: the meal
+      - key: start-new-project
+        kind: chunk
+        type: chunk_substitution
+        title: 说启动新项目
+        chunk: started a new project
+        chunkMeaning: 开始了新项目
+        direction: zh_to_en
+        items:
+          - zh: 她年初启动了一个社区电台项目。
+            answer: She started a new project—a community radio station—early this year.
+            hint: early this year
+          - zh: 部门三月启动了新的客户调研。
+            answer: The department started a new project in March—a customer survey.
+            hint: in March
+          - zh: 他们去年启动了环保教育项目。
+            answer: They started a new project on environmental education last year.
+            hint: last year
+      - key: start-again-beginning
+        kind: chunk
+        type: chunk_substitution
+        title: 说从头再做一遍
+        chunk: start again from the beginning
+        chunkMeaning: 从一开始重新开始
+        direction: zh_to_en
+        items:
+          - zh: 录音杂音太多，只好从头再录。
+            answer: There was too much noise, so we had to start again from the beginning.
+            hint: There was too much noise
+          - zh: 拼图放错了，孩子只好全部拆了重来。
+            answer: The puzzle pieces were wrong, so the kid had to start again from the beginning.
+            hint: puzzle pieces
+          - zh: 合同条款改了，谈判得从零开始。
+            answer: The contract terms changed, so talks had to start again from the beginning.
+            hint: talks
+      - key: start-out-experiment
+        kind: chunk
+        type: chunk_substitution
+        title: 说起初只是小试验
+        chunk: started out as a small experiment
+        chunkMeaning: 最初只是个小实验
+        direction: zh_to_en
+        items:
+          - zh: 这家奶茶店起初只是室友在厨房试配方。
+            answer: The bubble-tea shop started out as a small experiment in a dorm kitchen.
+            hint: in a dorm kitchen
+          - zh: 这款 App 最早只是周末搞的小玩意儿。
+            answer: The app started out as a small experiment on weekends.
+            hint: on weekends
+          - zh: 选修课项目后来成了毕设，但一开始只是课堂作业。
+            answer: It became a thesis, but it started out as a small experiment for class.
+            hint: for class
+      - key: start-learning-seriously
+        kind: chunk
+        type: chunk_substitution
+        title: 说开始认真学
+        chunk: started learning English seriously last year
+        chunkMeaning: 去年起认真学英语
+        direction: zh_to_en
+        items:
+          - zh: 我去年才真正开始系统学英语。
+            answer: I started learning English seriously last year.
+            hint: I started learning English seriously last year
+          - zh: 弟弟跳槽外企后，去年起狠补商务英语。
+            answer: After changing jobs, my brother started learning English seriously last year.
+            hint: After changing jobs
+          - zh: 她备考托福，去年开始正经练输出。
+            answer: Preparing for the TOEFL, she started learning English seriously last year.
+            hint: Preparing for the TOEFL
+      - key: started-to-rain
+        kind: chunk
+        type: chunk_substitution
+        title: 说开始下雨了
+        chunk: started to rain
+        chunkMeaning: 下起雨来
+        direction: zh_to_en
+        items:
+          - zh: 我们刚出门就开始下雨了。
+            answer: It started to rain as soon as we left.
+            hint: as soon as we left
+          - zh: 音乐会进行到一半，天开始下起雨。
+            answer: It started to rain halfway through the concert.
+            hint: halfway through the concert
+          - zh: 露营第二天早上忽然开始下雨。
+            answer: The next morning on the camping trip, it started to rain.
+            hint: on the camping trip
+      - key: start-over-mistake
+        kind: chunk
+        type: chunk_substitution
+        title: 说搞砸了要重来
+        chunk: start over
+        chunkMeaning: 重新开始（推倒重来）
+        direction: zh_to_en
+        items:
+          - zh: 我画歪了，只能整张重画。
+            answer: I drew it crooked, so I had to start over.
+            hint: drew it crooked
+          - zh: 备份坏了，剪辑只能从头做。
+            answer: The backup failed, so the edit had to start over.
+            hint: The backup failed
+          - zh: 第一版用户不买账，产品只好推倒重做。
+            answer: Users didn't buy version one, so the product had to start over.
+            hint: version one
+      - key: start-using-english
+        kind: chunk
+        type: chunk_substitution
+        title: 说要多用英语输出
+        chunk: want to start using English more actively
+        chunkMeaning: 想更主动地用英语
+        direction: zh_to_en
+        items:
+          - zh: 我想更主动地把英语用起来。
+            answer: I want to start using English more actively.
+            hint: I want to start using English more actively
+          - zh: 俱乐部新成员都想开口说，而不只被动听。
+            answer: New club members want to start using English more actively, not just listen.
+            hint: not just listen
+          - zh: 换岗位后，他打算开会也尽量用英语表达。
+            answer: After the role change, he wants to start using English more actively in meetings too.
+            hint: in meetings
+      - key: start-listen
+        kind: chunk
+        type: chunk_substitution
+        title: 听懂对方说开始
+        chunk: start
+        chunkMeaning: 开始
+        direction: en_to_zh
+        items:
+          - en: Let's start with the basics before we open the editor.
+            answer: 开编辑器前先从基础讲起吧。
+            hint: before we open the editor
+          - en: It's better to start small and see if people respond.
+            answer: 先小规模试试，看大家有没有反应，这样更好。
+            hint: see if people respond
+          - en: We had to start over after the export corrupted the file.
+            answer: 导出把文件弄坏了，我们只好重来。
+            hint: corrupted the file
+      - key: start-state
+        type: vocab_sentence_building
+        title: 说从哪开始、动手与小步起步
+        vocabWord: start
+        vocabMeaning: 开始
+        direction: zh_to_en
+        patterns:
+          - chunk: start with
+            items:
+              - zh: 汇报先从结论说起。
+                answer: Start with the conclusion in the report.
+                hint: the conclusion
+              - zh: 复试官希望你从最近的项目讲起。
+                answer: The interviewer wants you to start with your latest project.
+                hint: your latest project
+          - chunk: get started
+            items:
+              - zh: 签到完就能开始做实验。
+                answer: You can get started on the lab right after check-in.
+                hint: on the lab
+              - zh: 大家吃完午饭就动手搬设备。
+                answer: Everyone got started moving the equipment after lunch.
+                hint: moving the equipment
+          - chunk: start small
+            items:
+              - zh: 社群运营先拉十个活跃用户试试。
+                answer: Start small with ten active users in the community.
+                hint: ten active users
+              - zh: 写作习惯每天两句日记就够，别贪多。
+                answer: Start small with two sentences of journaling a day.
+                hint: two sentences of journaling
+      - key: started-doing-other
+        type: pattern_drill
+        title: 说开始做别的事
+        pattern: 'I started [doing].'
+        patternMeaning: 我开始做……
+        direction: zh_to_en
+        items:
+          - zh: 失业后我开始学烘焙。
+            answer: I started learning baking after I lost my job.
+            hint: learning baking
+          - zh: 她去年开始每周晨跑。
+            answer: She started jogging every morning last year.
+            hint: jogging every morning
+          - zh: 搬来这边后我们开始一起做饭。
+            answer: We started cooking together after we moved here.
+            hint: cooking together
+      - key: start-with-other
+        type: pattern_drill
+        title: 说从别的内容起步
+        pattern: start with [something]
+        patternMeaning: 从……开始
+        direction: zh_to_en
+        items:
+          - zh: 排练先从慢速走一遍。
+            answer: Start with a slow run-through in rehearsal.
+            hint: a slow run-through
+          - zh: 读论文先从摘要和图表入手。
+            answer: Start with the abstract and figures when you read the paper.
+            hint: the abstract and figures
+          - zh: 装修先弄厨房，别全屋同时开工。
+            answer: Start with the kitchen—don't renovate the whole flat at once.
+            hint: don't renovate the whole flat
+      - key: get-started-other
+        type: pattern_drill
+        title: 说在别的事上动手
+        pattern: get started on [something]
+        patternMeaning: 开始做某事
+        direction: zh_to_en
+        items:
+          - zh: 合同签了就能动工装修。
+            answer: We can get started on the renovation once the contract is signed.
+            hint: once the contract is signed
+          - zh: 任务澄清后大家立刻写代码。
+            answer: Once the tasks were clear, everyone got started on the code.
+            hint: on the code
+          - zh: 行李收拾完她就开始改论文。
+            answer: After packing, she got started on revising her thesis.
+            hint: revising her thesis
+      - key: start-out-other
+        type: pattern_drill
+        title: 说起初做的是别的事
+        pattern: start out [doing / as]
+        patternMeaning: 起初；开始时
+        direction: zh_to_en
+        items:
+          - zh: 他起初想当画家，后来做了产品经理。
+            answer: He started out wanting to be a painter but became a product manager.
+            hint: wanting to be a painter
+          - zh: 这家店最早只是网上卖手工皂。
+            answer: The shop started out selling handmade soap online.
+            hint: selling handmade soap online
+          - zh: 我起初抗拒线上会议，现在习惯了。
+            answer: I started out hating online meetings, but I'm used to them now.
+            hint: hating online meetings
+      - key: start-from-other
+        type: pattern_drill
+        title: 说在别处从零起步
+        pattern: start from [point]
+        patternMeaning: 从某点重新开始
+        direction: zh_to_en
+        items:
+          - zh: 新团队没有现成模板，只好从白板 brainstorm 开始。
+            answer: With no template, the new team had to start from a whiteboard brainstorm.
+            hint: whiteboard brainstorm
+          - zh: 谱子丢了，乐队从第一段重排。
+            answer: The sheet music was missing, so the band started from the first movement again.
+            hint: the first movement
+          - zh: 账号被封，自媒体得从零攒粉。
+            answer: The account was banned, so the creator had to start from zero building an audience.
+            hint: building an audience
+      - key: start-to-other
+        type: pattern_drill
+        title: 说别的情况开始出现
+        pattern: start to [do]
+        patternMeaning: 开始（出现某种变化）
+        direction: zh_to_en
+        items:
+          - zh: 入夜后湖面开始起雾。
+            answer: The lake started to fog up after dark.
+            hint: after dark
+          - zh: 排练多次后演员开始入戏。
+            answer: After many rehearsals, the actors started to feel the roles.
+            hint: feel the roles
+          - zh: 库存见底，价格开始往上走。
+            answer: Stock ran low, and prices started to climb.
+            hint: Stock ran low
+      - key: get-started-build
+        type: sentence_decomposition
+        title: 把动手做说完整
+        sourceKind: chunk
+        sourceText: get started
+        fullSentence: After the briefing ended, we got started on the prototype so we could demo it Friday.
+        fullSentenceZh: 简报结束后我们马上动手做原型，好能在周五演示。
+        levels:
+          - level: 1
+            label: 核心句
+            en: We got started on the prototype.
+            zh: 我们开始做原型了。
+            highlight: ''
+            hint: 先说开始做原型
+          - level: 2
+            label: 加时间
+            en: After the briefing, we got started on the prototype.
+            zh: 简报后我们开始做原型。
+            highlight: After the briefing
+            hint: 补上简报后
+          - level: 3
+            label: 完整句
+            en: After the briefing ended, we got started on the prototype so we could demo it Friday.
+            zh: 简报结束后我们马上动手做原型，好能在周五演示。
+            highlight: so we could demo it Friday
+            hint: 补上要在周五演示
+      - key: start-small-build
+        type: sentence_decomposition
+        title: 把从小开始说完整
+        sourceKind: chunk
+        sourceText: start small
+        fullSentence: It's better to start small with one neighborhood market before we expand to three cities.
+        fullSentenceZh: 扩张到三座城市之前，最好先在一个社区市场小规模试点。
+        levels:
+          - level: 1
+            label: 核心句
+            en: It's better to start small.
+            zh: 最好从小规模开始。
+            highlight: ''
+            hint: 先说宜从小开始
+          - level: 2
+            label: 加范围
+            en: It's better to start small with one market.
+            zh: 最好先从一个市场小规模做起。
+            highlight: with one market
+            hint: 加上一个市场
+          - level: 3
+            label: 完整句
+            en: It's better to start small with one neighborhood market before we expand to three cities.
+            zh: 扩张到三座城市之前，最好先在一个社区市场小规模试点。
+            highlight: before we expand to three cities
+            hint: 补上扩张到三城之前

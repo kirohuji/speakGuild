@@ -1,0 +1,41 @@
+learning:
+  exercises:
+    pipeline:
+      - key: how-much-are
+        type: pattern_drill
+        title: How much are：鞋、耳机、买两个
+        pattern: How much are [plural noun]?
+        patternMeaning: 这些……多少钱？
+        direction: zh_to_en
+        items:
+          - zh: 这双鞋多少钱？
+            answer: How much are these shoes?
+            hint: 复数用 are
+          - zh: 这副耳机多少钱？
+            answer: How much are those headphones?
+            hint: those 是那副
+          - zh: 它们多少钱？九十美元。
+            answer: How much are they? They're ninety dollars.
+            hint: they 指已经拿着的复数商品
+          - zh: 买两个的话这些多少钱？
+            answer: How much are these if I buy two?
+            hint: if I buy two 是买两个
+          - zh: 小一号的那些多少钱？
+            answer: How much are the smaller ones?
+            hint: ones 代替前面的商品
+      - key: how-much-are-listen
+        type: pattern_drill
+        title: 听懂复数多少钱
+        pattern: How much are [plural noun]?
+        patternMeaning: 这些……多少钱？
+        direction: en_to_zh
+        items:
+          - en: How much are these?
+            answer: 这些多少钱？
+            hint: these 用 are
+          - en: These shoes aren't ninety dollars.
+            answer: 这双鞋不是九十美元。
+            hint: aren't 否定复数价格
+          - en: 'A: How much are these headphones? B: They''re ninety dollars.'
+            answer: A：这副耳机多少钱？B：九十美元。
+            hint: headphones 是耳机

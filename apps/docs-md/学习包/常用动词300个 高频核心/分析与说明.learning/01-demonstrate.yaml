@@ -1,0 +1,369 @@
+learning:
+  exercises:
+    pipeline:
+      - key: results-demonstrate-that
+        kind: chunk
+        type: chunk_substitution
+        title: 说结果表明有效
+        chunk: results demonstrate that the method is effective
+        chunkMeaning: 结果表明该方法有效
+        direction: zh_to_en
+        items:
+          - zh: 结果表明该方法有效。
+            answer: The results demonstrate that the method is effective.
+            hint: The results demonstrate
+          - zh: 最新数据表明新流程确实管用。
+            answer: The latest data demonstrates that the new process works.
+            hint: the new process works
+          - zh: 多次试验都说明这套做法可行。
+            answer: Repeated trials demonstrate that the approach is viable.
+            hint: Repeated trials；the approach is viable
+      - key: demonstrate-how-system-works
+        kind: chunk
+        type: chunk_substitution
+        title: 说演示系统怎么用
+        chunk: let me demonstrate how the system works
+        chunkMeaning: 让我演示系统如何运作
+        direction: zh_to_en
+        items:
+          - zh: 让我演示一下系统怎么用。
+            answer: Let me demonstrate how the system works.
+            hint: Let me demonstrate
+          - zh: 培训师当场示范软件怎么跑起来。
+            answer: The trainer will demonstrate how the software works on the spot.
+            hint: on the spot
+          - zh: 视频能清楚展示设备如何工作。
+            answer: The video demonstrates how the device works clearly.
+            hint: the device
+      - key: demonstrate-understanding
+        kind: chunk
+        type: chunk_substitution
+        title: 说展示理解程度
+        chunk: students need to demonstrate their understanding
+        chunkMeaning: 学生须展示理解
+        direction: zh_to_en
+        items:
+          - zh: 学生需要展示自己的理解。
+            answer: Students need to demonstrate their understanding.
+            hint: Students need to
+          - zh: 口试要求考生用例子证明自己懂了。
+            answer: The oral exam asks candidates to demonstrate their understanding with examples.
+            hint: with examples
+          - zh: 作业旨在让学生体现对概念的理解。
+            answer: The assignment is designed for students to demonstrate their understanding of the concepts.
+            hint: of the concepts
+      - key: demonstrate-effectiveness
+        kind: chunk
+        type: chunk_substitution
+        title: 说需要证明效果
+        chunk: further testing is needed to demonstrate effectiveness
+        chunkMeaning: 还需进一步测试以证效果
+        direction: zh_to_en
+        items:
+          - zh: 还需要进一步测试来证明效果。
+            answer: Further testing is needed to demonstrate effectiveness.
+            hint: Further testing is needed
+          - zh: 没有对照组就很难证明疗法有效。
+            answer: Without a control group, it is hard to demonstrate effectiveness.
+            hint: Without a control group
+          - zh: 团队打算用真实数据证明方案管用。
+            answer: The team plans to use real data to demonstrate effectiveness.
+            hint: use real data
+      - key: clearly-demonstrate-change
+        kind: chunk
+        type: chunk_substitution
+        title: 说数据清楚表明变化
+        chunk: data clearly demonstrates a change in behavior
+        chunkMeaning: 数据清楚显示行为变化
+        direction: zh_to_en
+        items:
+          - zh: 数据清楚表明用户行为发生了变化。
+            answer: The data clearly demonstrates a change in behavior.
+            hint: The data clearly demonstrates
+          - zh: 图表一目了然地说明销量在回升。
+            answer: The chart clearly demonstrates a change in sales trends.
+            hint: sales trends
+          - zh: 长期记录清楚显示出作息调整了。
+            answer: Long-term records clearly demonstrate a change in daily routines.
+            hint: daily routines
+      - key: successfully-demonstrate-concept
+        kind: chunk
+        type: chunk_substitution
+        title: 说成功展示概念
+        chunk: prototype successfully demonstrated the concept
+        chunkMeaning: 原型成功验证了概念
+        direction: zh_to_en
+        items:
+          - zh: 原型成功验证了这个概念。
+            answer: The prototype successfully demonstrated the concept.
+            hint: The prototype successfully
+          - zh: 试点项目出色地证明了想法可行。
+            answer: The pilot project successfully demonstrated the idea.
+            hint: the idea
+          - zh: 演示会上产品顺利展现了新功能的价值。
+            answer: At the demo, the product successfully demonstrated the value of the new feature.
+            hint: the value of the new feature
+      - key: demonstrate-how-to-fold
+        kind: chunk
+        type: chunk_substitution
+        title: 说演示怎么折叠
+        chunk: could you demonstrate how to fold it
+        chunkMeaning: 能否示范如何折叠
+        direction: zh_to_en
+        items:
+          - zh: 你能示范一下怎么折吗？
+            answer: Could you demonstrate how to fold it?
+            hint: Could you demonstrate
+          - zh: 师傅慢慢演示如何把纸折成鹤。
+            answer: The teacher slowly demonstrated how to fold the paper into a crane.
+            hint: into a crane
+          - zh: 说明书没写清，只好请人当面示范怎么收帐篷。
+            answer: The manual was unclear, so we asked someone to demonstrate how to fold the tent.
+            hint: the tent
+      - key: demonstrated-ability-to-explain
+        kind: chunk
+        type: chunk_substitution
+        title: 说展现讲解能力
+        chunk: demonstrated the ability to explain complex ideas clearly
+        chunkMeaning: 展现了清楚讲解复杂概念的能力
+        direction: zh_to_en
+        items:
+          - zh: 她展现了把复杂想法讲清楚的能力。
+            answer: She demonstrated the ability to explain complex ideas clearly.
+            hint: She demonstrated the ability
+          - zh: 答辩时他证明自己能清晰阐述难题。
+            answer: In the defense, he demonstrated the ability to explain difficult topics clearly.
+            hint: difficult topics
+          - zh: 这节课体现讲师能把抽象概念说得明白。
+            answer: The lesson demonstrated the ability to explain abstract ideas clearly.
+            hint: abstract ideas
+      - key: experiment-demonstrates-effect
+        kind: chunk
+        type: chunk_substitution
+        title: 说实验清楚展示效果
+        chunk: experiment demonstrates the effect clearly
+        chunkMeaning: 实验清楚展示效果
+        direction: zh_to_en
+        items:
+          - zh: 实验清楚地展示了效果。
+            answer: The experiment demonstrates the effect clearly.
+            hint: The experiment demonstrates
+          - zh: 对照试验直观说明温度对反应的影响。
+            answer: The controlled test demonstrates the effect of temperature clearly.
+            hint: of temperature
+          - zh: 课堂小实验清楚呈现表面张力的作用。
+            answer: The classroom experiment demonstrates the effect of surface tension clearly.
+            hint: surface tension
+      - key: difference-demonstrated-by-examples
+        kind: chunk
+        type: chunk_substitution
+        title: 说差异由例子体现
+        chunk: difference is demonstrated by these examples
+        chunkMeaning: 这些例子体现了差异
+        direction: zh_to_en
+        items:
+          - zh: 这些例子体现了两者差异。
+            answer: The difference is demonstrated by these examples.
+            hint: The difference is demonstrated
+          - zh: 对比句清楚说明两种语气的不同。
+            answer: The contrastive sentences demonstrate the difference clearly.
+            hint: The contrastive sentences
+          - zh: 三组数据足以说明价格策略的差别。
+            answer: The three data sets demonstrate the difference in pricing strategy.
+            hint: in pricing strategy
+      - key: demonstrate-listen
+        kind: chunk
+        type: chunk_substitution
+        title: 听懂展示与证明
+        chunk: demonstrate
+        chunkMeaning: 展示；证明
+        direction: en_to_zh
+        items:
+          - en: The results demonstrate that our approach works.
+            answer: 结果表明我们的做法有效。
+            hint: our approach works
+          - en: Could you demonstrate how to use this feature?
+            answer: 你能示范一下这个功能怎么用吗？
+            hint: this feature
+          - en: She demonstrated remarkable patience during the Q&A.
+            answer: 问答环节里她表现出了非凡的耐心。
+            hint: remarkable patience
+      - key: demonstrate-state
+        type: vocab_sentence_building
+        title: 说 demonstrate 与常见搭配
+        vocabWord: demonstrate
+        vocabMeaning: 展示；证明
+        direction: zh_to_en
+        patterns:
+          - chunk: clearly demonstrate
+            items:
+              - zh: 图表清楚说明趋势变了。
+                answer: The chart clearly demonstrates that the trend has shifted.
+                hint: the trend has shifted
+              - zh: 记录清楚体现态度在软化。
+                answer: The records clearly demonstrate a softer attitude.
+                hint: a softer attitude
+          - chunk: demonstrate understanding
+            items:
+              - zh: 请用一句话证明你懂了要点。
+                answer: Use one sentence to demonstrate your understanding of the main points.
+                hint: the main points
+              - zh: 小结要能体现你对材料的理解。
+                answer: The summary should demonstrate your understanding of the material.
+                hint: of the material
+          - chunk: demonstrate how to do
+            items:
+              - zh: 我来示范怎么装订报告。
+                answer: Let me demonstrate how to bind the report.
+                hint: bind the report
+              - zh: 视频演示如何导出数据。
+                answer: The video demonstrates how to export the data.
+                hint: export the data
+      - key: demonstrate-how-to-other
+        type: pattern_drill
+        title: 说演示别的操作
+        pattern: Could you demonstrate how to [do]?
+        patternMeaning: 能否示范如何……
+        direction: zh_to_en
+        items:
+          - zh: 你能演示一下怎么换滤芯吗？
+            answer: Could you demonstrate how to replace the filter?
+            hint: replace the filter
+          - zh: 请示范如何用快捷键保存。
+            answer: Could you demonstrate how to save with shortcuts?
+            hint: with shortcuts
+          - zh: 他愿意示范怎么给设备消毒。
+            answer: He offered to demonstrate how to sanitize the equipment.
+            hint: sanitize the equipment
+      - key: demonstrates-that-other
+        type: pattern_drill
+        title: 说别的内容表明……
+        pattern: "[Something] demonstrates that [clause]."
+        patternMeaning: ……表明……
+        direction: zh_to_en
+        items:
+          - zh: 访谈记录说明团队沟通有问题。
+            answer: The interview notes demonstrate that team communication is weak.
+            hint: team communication is weak
+          - zh: 复盘表明决策过程过于仓促。
+            answer: The postmortem demonstrates that the decision was rushed.
+            hint: the decision was rushed
+          - zh: 用户反馈证明界面仍令人困惑。
+            answer: User feedback demonstrates that the interface is still confusing.
+            hint: still confusing
+      - key: demonstrate-effectiveness-other
+        type: pattern_drill
+        title: 说证明别的事有效
+        pattern: demonstrate effectiveness
+        patternMeaning: 证明有效性
+        direction: zh_to_en
+        items:
+          - zh: 我们需要用指标证明培训有效。
+            answer: We need metrics to demonstrate effectiveness of the training.
+            hint: of the training
+          - zh: 随机试验旨在证明新药有效。
+            answer: The randomized trial aims to demonstrate effectiveness of the new drug.
+            hint: of the new drug
+          - zh: 案例研究帮助证明策略奏效。
+            answer: The case study helps demonstrate effectiveness of the strategy.
+            hint: of the strategy
+      - key: successfully-demonstrate-other
+        type: pattern_drill
+        title: 说成功展示别的事物
+        pattern: successfully demonstrate
+        patternMeaning: 成功展示
+        direction: zh_to_en
+        items:
+          - zh: 发布会成功展示了自动驾驶能力。
+            answer: The launch successfully demonstrated autonomous driving capability.
+            hint: autonomous driving capability
+          - zh: 学生成功演示了机器人抓取动作。
+            answer: The student successfully demonstrated the robot grasping motion.
+            hint: grasping motion
+          - zh: 实验室成功验证了储能方案。
+            answer: The lab successfully demonstrated the energy storage solution.
+            hint: the energy storage solution
+      - key: need-to-demonstrate-other
+        type: pattern_drill
+        title: 说须向别的人证明
+        pattern: need to demonstrate [something]
+        patternMeaning: 需要展示
+        direction: zh_to_en
+        items:
+          - zh: 创业者须向投资人证明盈利模式。
+            answer: Founders need to demonstrate a viable business model to investors.
+            hint: a viable business model
+          - zh: 申请人要向考官证明语言能力。
+            answer: Applicants need to demonstrate language ability to the examiners.
+            hint: language ability
+          - zh: 我们得向客户证明交付准时。
+            answer: We need to demonstrate on-time delivery to clients.
+            hint: on-time delivery
+      - key: demonstrate-that-clause-other
+        type: pattern_drill
+        title: 用 demonstrate that 说明别的情况
+        pattern: demonstrate that [clause]
+        patternMeaning: 表明……
+        direction: zh_to_en
+        items:
+          - zh: 日志表明系统在凌晨重启过。
+            answer: The logs demonstrate that the system restarted overnight.
+            hint: restarted overnight
+          - zh: 对比说明第一种写法更自然。
+            answer: The comparison demonstrates that the first version sounds more natural.
+            hint: sounds more natural
+          - zh: 试点证明远程协作可行。
+            answer: The pilot demonstrates that remote collaboration is feasible.
+            hint: remote collaboration
+      - key: demonstrate-how-build
+        type: sentence_decomposition
+        title: 把演示怎么做说完整
+        sourceKind: chunk
+        sourceText: let me demonstrate how the system works
+        fullSentence: Before we deploy, let me demonstrate how the system works so everyone knows what to expect.
+        fullSentenceZh: 上线前让我演示一下系统怎么运作，好让大家心里有数。
+        levels:
+          - level: 1
+            label: 核心句
+            en: Let me demonstrate how the system works.
+            zh: 让我演示系统怎么运作。
+            highlight: ''
+            hint: 先提出演示系统
+          - level: 2
+            label: 加时间
+            en: Before we deploy, let me demonstrate how the system works.
+            zh: 部署前让我演示系统怎么运作。
+            highlight: Before we deploy
+            hint: 加上部署前
+          - level: 3
+            label: 完整句
+            en: Before we deploy, let me demonstrate how the system works so everyone knows what to expect.
+            zh: 上线前让我演示一下系统怎么运作，好让大家心里有数。
+            highlight: so everyone knows what to expect
+            hint: 补上让大家有预期
+      - key: demonstrate-that-build
+        type: sentence_decomposition
+        title: 把结果表明说完整
+        sourceKind: chunk
+        sourceText: results demonstrate that the method is effective
+        fullSentence: After three rounds of review, the results demonstrate that the method is effective for most learners.
+        fullSentenceZh: 经过三轮复核，结果表明这套方法对大多数学习者都有效。
+        levels:
+          - level: 1
+            label: 核心句
+            en: The results demonstrate that the method is effective.
+            zh: 结果表明该方法有效。
+            highlight: ''
+            hint: 先说结果表明有效
+          - level: 2
+            label: 加范围
+            en: The results demonstrate that the method is effective for most learners.
+            zh: 结果表明该方法对大多数学习者有效。
+            highlight: for most learners
+            hint: 加上对大多数学习者
+          - level: 3
+            label: 完整句
+            en: After three rounds of review, the results demonstrate that the method is effective for most learners.
+            zh: 经过三轮复核，结果表明这套方法对大多数学习者都有效。
+            highlight: After three rounds of review
+            hint: 补上经过三轮复核

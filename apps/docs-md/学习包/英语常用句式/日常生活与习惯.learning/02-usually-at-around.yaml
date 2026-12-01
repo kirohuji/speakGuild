@@ -1,0 +1,41 @@
+learning:
+  exercises:
+    pipeline:
+      - key: usually-at-around
+        type: pattern_drill
+        title: I usually ... at/around：十一点睡、七点早餐、六点结束
+        pattern: I usually [verb phrase] at / around [time].
+        patternMeaning: 我通常在……
+        direction: zh_to_en
+        items:
+          - zh: 我通常十一点左右睡觉。
+            answer: I usually go to bed around eleven.
+            hint: around 是左右
+          - zh: 我通常七点左右吃早餐。
+            answer: I usually have breakfast around seven.
+            hint: have breakfast 是吃早餐
+          - zh: 她通常六点左右结束工作。
+            answer: She usually finishes work around six.
+            hint: 换成 she
+          - zh: 我通常不在午夜睡。我通常十一点睡。
+            answer: I don't usually go to bed at midnight. I usually go to bed at eleven.
+            hint: at eleven 是整点
+          - zh: 你通常几点下班？我通常六点左右结束。
+            answer: 'A: What time do you usually finish work? B: I usually finish around six.'
+            hint: finish around six 是六点左右结束
+      - key: usually-at-around-listen
+        type: pattern_drill
+        title: 听懂通常在几点
+        pattern: I usually [verb phrase] at / around [time].
+        patternMeaning: 我通常在……
+        direction: en_to_zh
+        items:
+          - en: I usually wake up at seven.
+            answer: 我通常七点醒来。
+            hint: wake up 是醒来
+          - en: I usually fall asleep around twelve.
+            answer: 我通常十二点左右入睡。
+            hint: fall asleep 是入睡
+          - en: 'A: What time do you usually go to bed? B: I usually go to bed around eleven.'
+            answer: A：你通常几点睡觉？B：我通常十一点左右睡觉。
+            hint: around eleven 是十一点左右

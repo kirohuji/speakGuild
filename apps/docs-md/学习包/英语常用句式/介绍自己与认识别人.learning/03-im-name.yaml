@@ -1,0 +1,67 @@
+learning:
+  exercises:
+    pipeline:
+      - key: im-name
+        type: pattern_drill
+        title: I'm：换人、否定、反问和接话
+        pattern: I'm [name].
+        patternMeaning: 我是……（名字）
+        direction: zh_to_en
+        items:
+          - zh: 嗨，我叫 Emma。
+            answer: Hi, I'm Emma.
+            hint: 日常自我介绍用 I'm
+          - zh: 他叫 Ben。
+            answer: He's Ben.
+            hint: 换成他，用 He's
+          - zh: 我不是 Alex，我叫 Chris。
+            answer: I'm not Alex. I'm Chris.
+            hint: 否定用 I'm not
+          - zh: 我叫 Maya。你呢？
+            answer: I'm Maya. How about you?
+            hint: 说完名字，用 How about you? 问回去
+          - zh: 对方说嗨我叫 Alex，你回答我叫 Sam。
+            answer: 'A: Hi, I''m Alex. B: I''m Sam.'
+            hint: 两个人都用 I'm + 名字
+      - key: im-name-listen
+        type: pattern_drill
+        title: 听懂 I'm + 名字
+        pattern: I'm [name].
+        patternMeaning: 我是……（名字）
+        direction: en_to_zh
+        items:
+          - en: Hi, I'm Lucy.
+            answer: 嗨，我叫 Lucy。
+            hint: Hi 加 I'm 是在自报名字
+          - en: She's not Emma. She's Lin.
+            answer: 她不是 Emma。她是 Lin。
+            hint: She's not 先否定
+          - en: 'A: Hi, I''m Alex. B: I''m Ben.'
+            answer: A：嗨，我叫 Alex。B：我叫 Ben。
+            hint: 双方都在报名字
+      - key: name-expand
+        type: sentence_decomposition
+        title: 从名字扩到称呼，再问对方
+        sourceKind: pattern
+        sourceText: I'm [name].
+        fullSentence: I'm Daniel, but you can call me Dan. What's your name?
+        fullSentenceZh: 我叫 Daniel，不过你可以叫我 Dan。你叫什么名字？
+        levels:
+          - level: 1
+            label: 先报名字
+            en: I'm Daniel.
+            zh: 我叫 Daniel。
+            hint: 用 I'm 加上名字
+            highlight: ''
+          - level: 2
+            label: 加上简称
+            en: I'm Daniel, but you can call me Dan.
+            zh: 我叫 Daniel，不过你可以叫我 Dan。
+            hint: 用 but you can call me 给简称
+            highlight: but you can call me Dan
+          - level: 3
+            label: 问回对方
+            en: I'm Daniel, but you can call me Dan. What's your name?
+            zh: 我叫 Daniel，不过你可以叫我 Dan。你叫什么名字？
+            hint: 说完自己的称呼，用 What's your name? 问回去
+            highlight: What's your name?

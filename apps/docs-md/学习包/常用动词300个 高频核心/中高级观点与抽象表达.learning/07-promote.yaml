@@ -1,0 +1,386 @@
+learning:
+  exercises:
+    pipeline:
+      - key: promotes-active-learning
+        kind: chunk
+        type: chunk_substitution
+        title: 说项目推动主动学习
+        chunk: promotes active learning
+        chunkMeaning: 推动主动学习
+        direction: zh_to_en
+        items:
+          - zh: 这个项目推动主动学习。
+            answer: The program promotes active learning.
+            hint: The program promotes active learning
+          - zh: 翻转课堂设计意在促进主动学习。
+            answer: The flipped class design promotes active learning.
+            hint: flipped class design
+          - zh: 新教材强调促使学生主动建构知识。
+            answer: The new textbook promotes active learning throughout.
+            hint: throughout
+      - key: promoted-maya
+        kind: chunk
+        type: chunk_substitution
+        title: 说公司提拔玛雅
+        chunk: promoted Maya after her first year
+        chunkMeaning: 工作满一年后提拔玛雅
+        direction: zh_to_en
+        items:
+          - zh: 玛雅工作满一年后，公司提拔了她。
+            answer: The company promoted Maya after her first year.
+            hint: The company promoted Maya after her first year
+          - zh: 人事在试用期满后晋升了优秀新人。
+            answer: HR promoted Maya after her first year for strong results.
+            hint: for strong results
+          - zh: 总部因业绩突出提前提拔区域主管。
+            answer: Headquarters promoted Maya after her first year on the job.
+            hint: on the job
+      - key: promotes-awareness-online-safety
+        kind: chunk
+        type: chunk_substitution
+        title: 说活动提升网络安全意识
+        chunk: promotes awareness of online safety
+        chunkMeaning: 提升网络安全意识
+        direction: zh_to_en
+        items:
+          - zh: 这项活动提升网络安全意识。
+            answer: The campaign promotes awareness of online safety.
+            hint: The campaign promotes awareness of online safety
+          - zh: 校园周系列活动普及防诈常识。
+            answer: The campus week promotes awareness of online safety.
+            hint: campus week
+          - zh: 公益广告呼吁家长关注儿童上网安全。
+            answer: The PSA promotes awareness of online safety for parents.
+            hint: for parents
+      - key: promote-economic-growth
+        kind: chunk
+        type: chunk_substitution
+        title: 说政策旨在促进经济增长
+        chunk: intended to promote economic growth
+        chunkMeaning: 旨在促进经济增长
+        direction: zh_to_en
+        items:
+          - zh: 该政策旨在促进经济增长。
+            answer: The policy is intended to promote economic growth.
+            hint: is intended to promote economic growth
+          - zh: 减税法案意在刺激经济扩张。
+            answer: The tax cut is intended to promote economic growth.
+            hint: The tax cut
+          - zh: 基建投资规划着眼拉动地区生产总值。
+            answer: The infrastructure plan is intended to promote economic growth.
+            hint: infrastructure plan
+      - key: promoted-to-manager
+        kind: chunk
+        type: chunk_substitution
+        title: 说被晋升为经理
+        chunk: was promoted to manager
+        chunkMeaning: 被晋升为经理
+        direction: zh_to_en
+        items:
+          - zh: 他被晋升为经理。
+            answer: He was promoted to manager.
+            hint: He was promoted to manager
+          - zh: 她通过内部竞聘升任经理。
+            answer: She was promoted to manager after the internal bid.
+            hint: after the internal bid
+          - zh: 年底绩效优秀者获升为团队经理。
+            answer: Top performers were promoted to manager at year-end.
+            hint: at year-end
+      - key: actively-promotes-independent-learning
+        kind: chunk
+        type: chunk_substitution
+        title: 说学校积极推动自主学习
+        chunk: actively promotes independent learning
+        chunkMeaning: 积极推动自主学习
+        direction: zh_to_en
+        items:
+          - zh: 学校积极推动自主学习。
+            answer: The school actively promotes independent learning.
+            hint: The school actively promotes independent learning
+          - zh: 图书馆项目鼓励学生独立检索资料。
+            answer: The library program actively promotes independent learning.
+            hint: library program
+          - zh: 新校训强调自主探究精神。
+            answer: The new motto actively promotes independent learning campus-wide.
+            hint: campus-wide
+      - key: promotes-language-development
+        kind: chunk
+        type: chunk_substitution
+        title: 说活动促进语言发展
+        chunk: promotes language development
+        chunkMeaning: 促进语言能力发展
+        direction: zh_to_en
+        items:
+          - zh: 这项活动促进语言能力发展。
+            answer: The activity promotes language development.
+            hint: The activity promotes language development
+          - zh: 亲子共读计划助力幼儿语言成长。
+            answer: The reading plan promotes language development in toddlers.
+            hint: in toddlers
+          - zh: 沉浸式夏令营刻意促进口语发展。
+            answer: The immersion camp promotes language development through speaking tasks.
+            hint: through speaking tasks
+      - key: promotes-cooperation-between-teams
+        kind: chunk
+        type: chunk_substitution
+        title: 说系统促进团队合作
+        chunk: promotes better cooperation between teams
+        chunkMeaning: 促进团队之间更好的合作
+        direction: zh_to_en
+        items:
+          - zh: 这个系统促进团队之间更好的合作。
+            answer: The system promotes better cooperation between teams.
+            hint: promotes better cooperation between teams
+          - zh: 共享看板工具有助于跨组协同。
+            answer: The shared kanban promotes better cooperation between teams.
+            hint: shared kanban
+          - zh: 新协作平台意图打破部门墙。
+            answer: The collaboration platform promotes better cooperation between teams.
+            hint: collaboration platform
+      - key: promote-the-product
+        kind: chunk
+        type: chunk_substitution
+        title: 说用社交媒体推广产品
+        chunk: used social media to promote the product
+        chunkMeaning: 通过社交媒体推广产品
+        direction: zh_to_en
+        items:
+          - zh: 他们通过社交媒体推广产品。
+            answer: They used social media to promote the product.
+            hint: used social media to promote the product
+          - zh: 初创团队靠短视频带货新款耳机。
+            answer: The startup used social media to promote the product launch.
+            hint: product launch
+          - zh: 品牌大使在直播里推介护肤系列。
+            answer: Ambassadors used social media to promote the product live.
+            hint: live
+      - key: promote-healthy-habits
+        kind: chunk
+        type: chunk_substitution
+        title: 说学校通过午餐倡导健康习惯
+        chunk: promotes healthy habits through its lunch program
+        chunkMeaning: 通过午餐项目倡导健康习惯
+        direction: zh_to_en
+        items:
+          - zh: 学校通过午餐项目倡导健康习惯。
+            answer: The school promotes healthy habits through its lunch program.
+            hint: promotes healthy habits through its lunch program
+          - zh: 企业食堂推行低脂菜单以培养健康饮食习惯。
+            answer: The cafeteria promotes healthy habits through its lunch program.
+            hint: cafeteria
+          - zh: 幼儿园点心时间教导分盘搭配。
+            answer: The kindergarten promotes healthy habits through its lunch program.
+            hint: kindergarten
+      - key: promote-active-use-not-passive
+        kind: chunk
+        type: chunk_substitution
+        title: 说设计应促主动使用而非被动识别
+        chunk: promote active use rather than passive recognition
+        chunkMeaning: 促进主动使用而不是被动识别
+        direction: zh_to_en
+        items:
+          - zh: 这个设计应该促进主动使用，而不是停留在被动识别。
+            answer: The design should promote active use rather than passive recognition.
+            hint: The design should promote active use
+          - zh: 词汇 App 应鼓励学生开口而非只认读。
+            answer: The vocab app should promote active use rather than passive recognition.
+            hint: vocab app
+          - zh: 课堂活动要推动学生产出句子。
+            answer: Class tasks should promote active use rather than passive recognition.
+            hint: Class tasks should
+      - key: promote-listen
+        kind: chunk
+        type: chunk_substitution
+        title: 听懂 promote 的推动含义
+        chunk: promote
+        chunkMeaning: 推动／推广／提拔
+        direction: en_to_zh
+        items:
+          - en: Clear communication promotes trust within a team.
+            answer: 清楚的沟通有助于建立团队信任。
+            hint: trust within a team
+          - en: The feature was originally created to promote regular review.
+            answer: 这个功能最初是为了促进规律复习而设计的。
+            hint: regular review
+          - en: The program promotes teamwork, the shared workspace facilitates collaboration, and better audio enhances remote meetings.
+            answer: 这个项目鼓励团队合作，共享工位让协作更方便，更好的音频则提高远程会议质量。
+            hint: enhances remote meetings
+      - key: promote-state
+        type: vocab_sentence_building
+        title: 说 promote something、be promoted to 与 actively promote
+        vocabWord: promote
+        vocabMeaning: 推动／推广
+        direction: zh_to_en
+        patterns:
+          - chunk: promote something
+            items:
+              - zh: 新政策推动可再生能源使用。
+                answer: The new policy promotes renewable energy use.
+                hint: renewable energy use
+              - zh: 导师制项目推动知识传承。
+                answer: The mentorship program promotes knowledge transfer.
+                hint: knowledge transfer
+          - chunk: be promoted to
+            items:
+              - zh: 她去年升任工程总监。
+                answer: She was promoted to engineering director last year.
+                hint: engineering director；last year
+              - zh: 他被提拔为亚太区负责人。
+                answer: He was promoted to head of Asia-Pacific.
+                hint: head of Asia-Pacific
+          - chunk: actively promote
+            items:
+              - zh: 市政府积极推动公共交通。
+                answer: The city actively promotes public transit.
+                hint: public transit
+              - zh: 俱乐部积极推广青年赛事。
+                answer: The club actively promotes youth tournaments.
+                hint: youth tournaments
+      - key: promote-something-other
+        type: pattern_drill
+        title: 推动别的事项
+        pattern: promote [something]
+        patternMeaning: 推动／推广某事
+        direction: zh_to_en
+        items:
+          - zh: 展会推动跨境技术交流。
+            answer: The expo promotes cross-border tech exchange.
+            hint: cross-border tech exchange
+          - zh: 课程大纲强调促进批判性阅读。
+            answer: The syllabus promotes critical reading.
+            hint: critical reading
+          - zh: 品牌活动推动可持续包装。
+            answer: The brand campaign promotes sustainable packaging.
+            hint: sustainable packaging
+      - key: promote-awareness-other
+        type: pattern_drill
+        title: 提升别的意识
+        pattern: promote awareness of [something]
+        patternMeaning: 提升……意识
+        direction: zh_to_en
+        items:
+          - zh: 纪录片提升对塑污的意识。
+            answer: The documentary promotes awareness of plastic pollution.
+            hint: plastic pollution
+          - zh: 义诊活动提升糖尿病预防意识。
+            answer: The clinic day promotes awareness of diabetes prevention.
+            hint: diabetes prevention
+          - zh: 校园讲座促进对心理求助的认知。
+            answer: Talks promote awareness of seeking mental health help.
+            hint: seeking mental health help
+      - key: promote-development-other
+        type: pattern_drill
+        title: 促进别方面的发展
+        pattern: promote development
+        patternMeaning: 促进发展
+        direction: zh_to_en
+        items:
+          - zh: 投资促进农村地区发展。
+            answer: Investment promotes development in rural areas.
+            hint: in rural areas
+          - zh: 开放数据政策促进创新生态发展。
+            answer: Open data policy promotes development in the innovation ecosystem.
+            hint: innovation ecosystem
+          - zh: 双语教育促进认知发展。
+            answer: Bilingual education promotes cognitive development.
+            hint: cognitive development
+      - key: promote-cooperation-other
+        type: pattern_drill
+        title: 在其他场景促进合作
+        pattern: promote cooperation
+        patternMeaning: 促进合作
+        direction: zh_to_en
+        items:
+          - zh: 联合演习促进军队互信合作。
+            answer: Joint drills promote cooperation among forces.
+            hint: among forces
+          - zh: 共享 KPI 促进销售与客服协作。
+            answer: Shared KPIs promote cooperation between sales and support.
+            hint: between sales and support
+          - zh: 教师协作文档促进备课合作。
+            answer: Co-authored lesson plans promote cooperation among teachers.
+            hint: among teachers
+      - key: promote-product-other
+        type: pattern_drill
+        title: 用别的方式推广产品
+        pattern: promote a product
+        patternMeaning: 推广产品
+        direction: zh_to_en
+        items:
+          - zh: 博主通过评测视频推广新键盘。
+            answer: Bloggers promote the product through review videos.
+            hint: through review videos
+          - zh: 线下快闪店推广限量球鞋。
+            answer: Pop-up stores promote the product in downtown malls.
+            hint: downtown malls
+          - zh: 邮件通讯向订阅者推介订阅服务。
+            answer: Newsletters promote the product to subscribers.
+            hint: to subscribers
+      - key: promote-healthy-habits-other
+        type: pattern_drill
+        title: 在其他场合倡导健康习惯
+        pattern: promote healthy habits
+        patternMeaning: 倡导健康习惯
+        direction: zh_to_en
+        items:
+          - zh: 社区健身房推行晨跑打卡习惯。
+            answer: The community gym promotes healthy habits with morning run check-ins.
+            hint: morning run check-ins
+          - zh: 企业 wellness 计划倡导步行开会。
+            answer: The wellness plan promotes healthy habits like walking meetings.
+            hint: walking meetings
+          - zh: 儿科诊所海报提醒定时饮水。
+            answer: Posters in the clinic promote healthy habits such as regular hydration.
+            hint: regular hydration
+      - key: promote-trust-build
+        type: sentence_decomposition
+        title: 把促进团队信任说完整
+        sourceKind: chunk
+        sourceText: promotes trust within a team
+        fullSentence: Clear communication promotes trust within a team, especially when deadlines are tight and roles overlap.
+        fullSentenceZh: 清楚的沟通促进团队信任，尤其在截止日紧迫、职责交叉时。
+        levels:
+          - level: 1
+            label: 核心句
+            en: Clear communication promotes trust within a team.
+            zh: 清楚的沟通促进团队信任。
+            highlight: ''
+            hint: 先说清楚沟通促信任
+          - level: 2
+            label: 加对比
+            en: Clear communication promotes trust within a team more than vague updates do.
+            zh: 清楚沟通比含糊通报更能促进团队信任。
+            highlight: more than vague updates do
+            hint: 加上比含糊通报更
+          - level: 3
+            label: 完整句
+            en: Clear communication promotes trust within a team, especially when deadlines are tight and roles overlap.
+            zh: 清楚的沟通促进团队信任，尤其在截止日紧迫、职责交叉时。
+            highlight: when deadlines are tight and roles overlap
+            hint: 补尤其在期限紧职责交叉时
+      - key: promote-active-use-build
+        type: sentence_decomposition
+        title: 把促进主动使用说完整
+        sourceKind: chunk
+        sourceText: promote active use rather than passive recognition
+        fullSentence: The design should promote active use rather than passive recognition, so learners speak the chunks instead of only tapping the right option.
+        fullSentenceZh: 设计应促主动使用而非被动识别，让学习者开口说词块，而不只是点对选项。
+        levels:
+          - level: 1
+            label: 核心句
+            en: The design should promote active use rather than passive recognition.
+            zh: 设计应促主动使用，而非被动识别。
+            highlight: ''
+            hint: 先说促主动而非被动
+          - level: 2
+            label: 加目的
+            en: The design should promote active use rather than passive recognition so learners produce language.
+            zh: 设计应促主动使用，让学生产出语言。
+            highlight: so learners produce language
+            hint: 加上让学生产出语言
+          - level: 3
+            label: 完整句
+            en: The design should promote active use rather than passive recognition, so learners speak the chunks instead of only tapping the right option.
+            zh: 设计应促主动使用而非被动识别，让学习者开口说词块，而不只是点对选项。
+            highlight: speak the chunks instead of only tapping the right option
+            hint: 补要开口说而非只点选

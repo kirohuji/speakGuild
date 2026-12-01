@@ -1,0 +1,41 @@
+learning:
+  exercises:
+    pipeline:
+      - key: anything
+        type: pattern_drill
+        title: Anything：新鲜事、有意思、令人兴奋、没什么
+        pattern: Anything [adjective]?
+        patternMeaning: 有什么……的吗？
+        direction: zh_to_en
+        items:
+          - zh: 最近有什么新鲜事吗？
+            answer: So, anything new?
+            hint: So 很自然地开启话题
+          - zh: 最近有什么有意思的事吗？
+            answer: Anything interesting?
+            hint: interesting 是有意思
+          - zh: 最近有什么令人兴奋的事吗？
+            answer: Anything exciting?
+            hint: exciting 是令人兴奋
+          - zh: 没什么新鲜事。还是老样子。
+            answer: Nothing new. Same as usual.
+            hint: Same as usual 是和平时一样
+          - zh: 最近有什么新鲜事吗？没什么新的。
+            answer: 'A: Anything new? B: Not really. Nothing new.'
+            hint: Not really 是没什么
+      - key: anything-listen
+        type: pattern_drill
+        title: 听懂有没有新鲜事
+        pattern: Anything [adjective]?
+        patternMeaning: 有什么……的吗？
+        direction: en_to_zh
+        items:
+          - en: Anything new?
+            answer: 最近有什么新鲜事吗？
+            hint: new 是新鲜
+          - en: Anything exciting at work?
+            answer: 工作上有什么令人兴奋的事吗？
+            hint: at work 是工作上
+          - en: 'A: Anything interesting? B: Not really.'
+            answer: A：最近有什么有意思的事吗？B：没什么。
+            hint: interesting 是有意思

@@ -1,0 +1,41 @@
+learning:
+  exercises:
+    pipeline:
+      - key: how-about-ving
+        type: pattern_drill
+        title: How about：喝咖啡、散步、看电影、吃午饭
+        pattern: How about [V-ing phrase]?
+        patternMeaning: ……怎么样？
+        direction: zh_to_en
+        items:
+          - zh: 去喝杯咖啡怎么样？
+            answer: How about getting some coffee?
+            hint: getting 是 V-ing
+          - zh: 去散步怎么样？
+            answer: How about going for a walk?
+            hint: going for a walk 是去散步
+          - zh: 去徒步怎么样？
+            answer: How about going hiking?
+            hint: going hiking 是去徒步
+          - zh: 别去逛街了。看电影怎么样？
+            answer: Let's not go shopping. How about watching a movie?
+            hint: watching a movie 是看电影
+          - zh: 我们做点什么？看电影怎么样？
+            answer: 'A: What should we do? B: How about watching a movie?'
+            hint: What should we do 是我们做点什么
+      - key: how-about-ving-listen
+        type: pattern_drill
+        title: 听懂 How about 活动
+        pattern: How about [V-ing phrase]?
+        patternMeaning: ……怎么样？
+        direction: en_to_zh
+        items:
+          - en: How about hanging out this weekend?
+            answer: 这个周末一起玩怎么样？
+            hint: hanging out 是一起玩
+          - en: How about getting lunch and then going for a walk?
+            answer: 一起吃午饭，然后散散步怎么样？
+            hint: and then 是然后
+          - en: 'A: What should we do? B: How about going hiking?'
+            answer: A：我们做点什么？B：去徒步怎么样？
+            hint: going hiking 是去徒步

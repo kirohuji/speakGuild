@@ -1,0 +1,386 @@
+learning:
+  exercises:
+    pipeline:
+      - key: book-emphasizes-practical-usage
+        kind: chunk
+        type: chunk_substitution
+        title: 说书强调实用用法
+        chunk: book emphasizes practical usage
+        chunkMeaning: 书侧重实际运用
+        direction: zh_to_en
+        items:
+          - zh: 这本书强调实用用法。
+            answer: This book emphasizes practical usage.
+            hint: This book
+          - zh: 教材自始至终都强调实用用法。
+            answer: The textbook emphasizes practical usage throughout.
+            hint: throughout
+          - zh: 选书时我看重是否强调实用用法。
+            answer: When I choose books, I look for ones that emphasize practical usage.
+            hint: look for ones
+      - key: emphasize-that-takes-time
+        kind: chunk
+        type: chunk_substitution
+        title: 说强调这需要时间
+        chunk: emphasize that this takes time
+        chunkMeaning: 强调这事急不得
+        direction: zh_to_en
+        items:
+          - zh: 我希望强调这需要时间。
+            answer: I want to emphasize that this takes time.
+            hint: I want to
+          - zh: 导师在课堂上强调这事得花时间。
+            answer: The mentor emphasized in class that this takes time.
+            hint: in class
+          - zh: 更新说明再次强调培养习惯需要时间。
+            answer: The release notes again emphasize that this takes time.
+            hint: release notes
+      - key: emphasize-importance-of-output
+        kind: chunk
+        type: chunk_substitution
+        title: 说强调输出的重要性
+        chunk: course emphasizes the importance of output
+        chunkMeaning: 课程突出输出的价值
+        direction: zh_to_en
+        items:
+          - zh: 这门课强调输出的重要性。
+            answer: This course emphasizes the importance of output.
+            hint: This course
+          - zh: 训练营强调开口输出的重要。
+            answer: The boot camp emphasizes the importance of output.
+            hint: boot camp
+          - zh: 教材把输出放在首位来强调。
+            answer: The textbook emphasizes the importance of output above all.
+            hint: above all
+      - key: strongly-emphasize-context
+        kind: chunk
+        type: chunk_substitution
+        title: 说特别突出语境
+        chunk: guide strongly emphasizes context
+        chunkMeaning: 指南高度重视语境
+        direction: zh_to_en
+        items:
+          - zh: 这本指南特别强调语境。
+            answer: This guide strongly emphasizes context.
+            hint: This guide
+          - zh: 讲师反复强调语境的重要性。
+            answer: The instructor strongly emphasizes context in every lesson.
+            hint: in every lesson
+          - zh: 新版讲义强烈强调语境选择动词。
+            answer: The new handout strongly emphasizes context when choosing verbs.
+            hint: when choosing verbs
+      - key: particularly-emphasize-verb-choice
+        kind: chunk
+        type: chunk_substitution
+        title: 说特别讲动词选择
+        chunk: chapter particularly emphasizes verb choice
+        chunkMeaning: 本章专讲如何选动词
+        direction: zh_to_en
+        items:
+          - zh: 这一章特别强调了动词选择。
+            answer: This chapter particularly emphasizes verb choice.
+            hint: This chapter
+          - zh: 复习篇着重强调动词怎么用。
+            answer: The review chapter particularly emphasizes verb choice.
+            hint: review chapter
+          - zh: 视频系列尤其强调动词搭配。
+            answer: The video series particularly emphasizes verb choice and collocations.
+            hint: collocations
+      - key: emphasize-meaning-and-form
+        kind: chunk
+        type: chunk_substitution
+        title: 说既重意义也重形式
+        chunk: emphasize meaning as well as form
+        chunkMeaning: 意义与形式并重
+        direction: zh_to_en
+        items:
+          - zh: 好教学应既强调意义也强调形式。
+            answer: Good teaching should emphasize meaning as well as form.
+            hint: Good teaching
+          - zh: 导师让我们同时强调意义和形式。
+            answer: The tutor told us to emphasize meaning as well as form.
+            hint: told us to
+          - zh: 他的课既讲意义也讲形式。
+            answer: In his class, he emphasizes meaning as well as form.
+            hint: In his class
+      - key: emphasize-differences-between-structures
+        kind: chunk
+        type: chunk_substitution
+        title: 说突出两种结构差异
+        chunk: examples emphasize the difference between the two structures
+        chunkMeaning: 例句凸显两套结构之别
+        direction: zh_to_en
+        items:
+          - zh: 这些例子强调了两种结构的差异。
+            answer: These examples emphasize the difference between the two structures.
+            hint: These examples
+          - zh: 幻灯片用对比例句突出结构差异。
+            answer: The slides emphasize the difference between the two structures through paired sentences.
+            hint: paired sentences
+          - zh: 只有对比例句，才能强调两种结构的差别。
+            answer: Only paired sentences can emphasize the difference between the two structures.
+            hint: Only paired sentences
+      - key: emphasize-need-for-practice
+        kind: chunk
+        type: chunk_substitution
+        title: 说强调需要多练
+        chunk: emphasized the need for regular practice
+        chunkMeaning: 点出必须常练
+        direction: zh_to_en
+        items:
+          - zh: 他强调了需要经常练习。
+            answer: He emphasized the need for regular practice.
+            hint: He emphasized
+          - zh: 汇报结尾她强调要多练口语。
+            answer: At the end of the talk, she emphasized the need for regular practice.
+            hint: At the end
+          - zh: 顾问再次提醒要强调规律练习的必要。
+            answer: The coach again emphasized the need for regular practice.
+            hint: again
+      - key: cannot-emphasize-enough
+        kind: chunk
+        type: chunk_substitution
+        title: 说再怎么强调也不为过
+        chunk: can't emphasize enough how important this is
+        chunkMeaning: 重要性怎么说都不过分
+        direction: zh_to_en
+        items:
+          - zh: 这件事的重要性怎么说都不过分。
+            answer: I can't emphasize enough how important this is.
+            hint: I can't emphasize enough
+          - zh: 安全这事，老板总说怎么强调都不够。
+            answer: On safety, the boss says he can't emphasize enough how important this is.
+            hint: On safety
+          - zh: 对客户反馈，我们怎么强调重要性都不为过。
+            answer: On customer feedback, we can't emphasize enough how important this is.
+            hint: On customer feedback
+      - key: distinction-should-be-emphasized
+        kind: chunk
+        type: chunk_substitution
+        title: 说这个区别要强调
+        chunk: this distinction should be emphasized
+        chunkMeaning: 这一区分值得重点讲
+        direction: zh_to_en
+        items:
+          - zh: 这个区别应该被强调。
+            answer: This distinction should be emphasized.
+            hint: This distinction
+          - zh: 评审认为这点差异必须强调。
+            answer: Reviewers felt this distinction should be emphasized.
+            hint: Reviewers felt
+          - zh: 大纲写着这一区分要重点强调。
+            answer: The outline says this distinction should be emphasized.
+            hint: outline
+      - key: emphasize-listen
+        kind: chunk
+        type: chunk_substitution
+        title: 听懂在强调什么
+        chunk: emphasize
+        chunkMeaning: 强调
+        direction: en_to_zh
+        items:
+          - en: The course emphasizes the importance of output, not only grammar drills.
+            answer: 这门课强调输出的重要，不只是刷语法。
+            hint: grammar drills
+          - en: I can't emphasize enough how important backups are before you deploy.
+            answer: 部署前备份有多重要，我再怎么强调都不过分。
+            hint: before you deploy
+          - en: These examples emphasize the difference between the two structures.
+            answer: 这些例子突出了两种结构的差异。
+            hint: two structures
+      - key: emphasize-that-listen
+        kind: chunk
+        type: chunk_substitution
+        title: 听懂强调从句内容
+        chunk: emphasize that
+        chunkMeaning: 强调……
+        direction: en_to_zh
+        items:
+          - en: Let me emphasize that this takes time—you won't see results in a week.
+            answer: 我要强调，这需要时间——一周看不出效果。
+            hint: in a week
+          - en: The guide emphasizes that context drives verb choice.
+            answer: 指南强调语境决定动词选择。
+            hint: verb choice
+          - en: She emphasized that the distinction should be clear in your writing.
+            answer: 她强调，写作里这个区分要清楚。
+            hint: in your writing
+      - key: emphasize-state
+        type: vocab_sentence_building
+        title: 说强调意义、练习与重要性
+        vocabWord: emphasize
+        vocabMeaning: 强调
+        direction: zh_to_en
+        patterns:
+          - chunk: emphasize meaning as well as form
+            items:
+              - zh: 讲解时要同时强调意义和形式。
+                answer: When you explain, emphasize meaning as well as form.
+                hint: When you explain
+              - zh: 别只纠错，也要强调意义和形式。
+                answer: Do not only correct—emphasize meaning as well as form.
+                hint: Do not only correct
+          - chunk: emphasized the need for regular practice
+            items:
+              - zh: 教练强调要经常练。
+                answer: The coach emphasized the need for regular practice.
+                hint: coach
+              - zh: 她在邮件里再次强调规律练习的必要。
+                answer: She emphasized the need for regular practice again in her email.
+                hint: in her email
+          - chunk: can't emphasize enough
+            items:
+              - zh: 数据隐私的重要性怎么强调都不够。
+                answer: I can't emphasize enough how important data privacy is.
+                hint: data privacy
+              - zh: 开盘前检查清单的重要性务必牢记。
+                answer: We can't emphasize enough how important the pre-launch checklist is.
+                hint: pre-launch checklist
+      - key: emphasize-that-other
+        type: pattern_drill
+        title: 说强调别的内容
+        pattern: emphasize that [clause]
+        patternMeaning: 强调……
+        direction: zh_to_en
+        items:
+          - zh: 主管强调团队要先对齐目标。
+            answer: The manager emphasized that the team should align on goals first.
+            hint: align on goals
+          - zh: 报告强调变化仍在数据误差范围内。
+            answer: The report emphasized that the change is still within the margin of error.
+            hint: margin of error
+          - zh: 我想强调任何人都能提问。
+            answer: I want to emphasize that anyone can ask questions.
+            hint: anyone can ask
+      - key: emphasize-importance-other
+        type: pattern_drill
+        title: 说强调别的事的重要性
+        pattern: emphasize the importance of [something]
+        patternMeaning: 强调……的重要性
+        direction: zh_to_en
+        items:
+          - zh: 手册强调证据保存的重要性。
+            answer: The manual emphasizes the importance of keeping evidence.
+            hint: keeping evidence
+          - zh: 校长强调校规的重要性。
+            answer: The principal emphasizes the importance of school rules.
+            hint: school rules
+          - zh: 文章强调睡眠对学习的重要性。
+            answer: The article emphasizes the importance of sleep for learning.
+            hint: for learning
+      - key: emphasize-differences-other
+        type: pattern_drill
+        title: 说强调别处差异
+        pattern: emphasize differences
+        patternMeaning: 强调差异
+        direction: zh_to_en
+        items:
+          - zh: 图表强调各地区的收入差异。
+            answer: The chart emphasizes differences in income across regions.
+            hint: across regions
+          - zh: 对比课强调正式与非正式用法的差异。
+            answer: The comparison lesson emphasizes differences between formal and informal usage.
+            hint: formal and informal
+          - zh: 评测报告强调两版性能的差距。
+            answer: The benchmark report emphasizes differences in performance between the two builds.
+            hint: two builds
+      - key: strongly-emphasize-other
+        type: pattern_drill
+        title: 说在别处强烈强调
+        pattern: strongly emphasize [something]
+        patternMeaning: 特别强调
+        direction: zh_to_en
+        items:
+          - zh: 政策文件强烈强调透明度。
+            answer: The policy document strongly emphasizes transparency.
+            hint: transparency
+          - zh: 培训强烈强调客户第一。
+            answer: Training strongly emphasizes putting customers first.
+            hint: putting customers first
+          - zh: 新版章程强烈强调问责机制。
+            answer: The new charter strongly emphasizes accountability.
+            hint: accountability
+      - key: emphasize-need-other
+        type: pattern_drill
+        title: 说强调别的必要性
+        pattern: emphasize the need for [something]
+        patternMeaning: 强调对……的需要
+        direction: zh_to_en
+        items:
+          - zh: 市长讲话强调改善交通的必要性。
+            answer: The mayor's speech emphasized the need for better transit.
+            hint: better transit
+          - zh: 论文强调进一步研究的必要性。
+            answer: The paper emphasized the need for further research.
+            hint: further research
+          - zh: 公告强调加强沟通的必要性。
+            answer: The notice emphasized the need for stronger communication.
+            hint: stronger communication
+      - key: emphasize-meaning-other
+        type: pattern_drill
+        title: 说在别处突出意义
+        pattern: emphasize meaning
+        patternMeaning: 强调意义
+        direction: zh_to_en
+        items:
+          - zh: 阅读课强调理解意义而非生词量。
+            answer: The reading class emphasizes meaning rather than word counts.
+            hint: word counts
+          - zh: 她在反馈里强调句子传达的意义。
+            answer: In feedback, she emphasizes the meaning the sentence conveys.
+            hint: conveys
+          - zh: 讨论应强调文本深层意义。
+            answer: Discussion should emphasize the deeper meaning of the text.
+            hint: deeper meaning
+      - key: emphasize-that-build
+        type: sentence_decomposition
+        title: 把强调需要时间说完整
+        sourceKind: chunk
+        sourceText: emphasize that this takes time
+        fullSentence: Before you set expectations, emphasize that this takes time and progress may come in small steps.
+        fullSentenceZh: 设定期望前要先强调：这事得花时间，进展也许是一点点来的。
+        levels:
+          - level: 1
+            label: 核心句
+            en: Emphasize that this takes time.
+            zh: 强调这需要时间。
+            highlight: ''
+            hint: 先说强调需要时间
+          - level: 2
+            label: 加情境
+            en: Before you set expectations, emphasize that this takes time.
+            zh: 设定期望前，强调这需要时间。
+            highlight: Before you set expectations
+            hint: 补上设期望前
+          - level: 3
+            label: 完整句
+            en: Before you set expectations, emphasize that this takes time and progress may come in small steps.
+            zh: 设定期望前要先强调：这事得花时间，进展也许是一点点来的。
+            highlight: small steps
+            hint: 补上小步进展
+      - key: cannot-emphasize-build
+        type: sentence_decomposition
+        title: 把再怎么强调也不过说完整
+        sourceKind: chunk
+        sourceText: can't emphasize enough how important this is
+        fullSentence: I can't emphasize enough how important this is, so please read the safety section before you use the tool.
+        fullSentenceZh: 这事的重要性我怎么强调都不过分，用工具前请务必读完安全章节。
+        levels:
+          - level: 1
+            label: 核心句
+            en: I can't emphasize enough how important this is.
+            zh: 这事再强调重要性也不为过。
+            highlight: ''
+            hint: 先说怎么强调都不过分
+          - level: 2
+            label: 加请求
+            en: I can't emphasize enough how important this is—please check the checklist.
+            zh: 这事怎么强调都不过分——请过一遍清单。
+            highlight: please check the checklist
+            hint: 加上请查清单
+          - level: 3
+            label: 完整句
+            en: I can't emphasize enough how important this is, so please read the safety section before you use the tool.
+            zh: 这事的重要性我怎么强调都不过分，用工具前请务必读完安全章节。
+            highlight: before you use the tool
+            hint: 补上用工具前

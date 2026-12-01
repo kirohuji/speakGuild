@@ -1,0 +1,43 @@
+learning:
+  exercises:
+    pipeline:
+      - key: what-do-you-recommend
+        kind: chunk
+        type: chunk_substitution
+        title: What do you recommend：没来过、问她、先点名
+        chunk: What do you recommend?
+        chunkMeaning: 你推荐什么？
+        direction: zh_to_en
+        items:
+          - zh: 你推荐什么？
+            answer: What do you recommend?
+            hint: 不知道点什么时直接问
+          - zh: 我以前没来过。你推荐什么？
+            answer: I've never been here before. What do you recommend?
+            hint: 先说明没来过
+          - zh: 她推荐什么？
+            answer: What does she recommend?
+            hint: 换成 she，用 does
+          - zh: 我也不知道。你推荐什么？
+            answer: I don't know either. What do you recommend?
+            hint: either 表示我也不知道
+          - zh: 你推荐什么？意大利面吗？
+            answer: What do you recommend? The pasta?
+            hint: 再追问是不是意大利面
+      - key: what-do-you-recommend-listen
+        kind: chunk
+        type: chunk_substitution
+        title: 听懂推荐什么
+        chunk: What do you recommend?
+        chunkMeaning: 你推荐什么？
+        direction: en_to_zh
+        items:
+          - en: What do you recommend?
+            answer: 你推荐什么？
+            hint: recommend 是推荐
+          - en: What does he recommend?
+            answer: 他推荐什么？
+            hint: he 用 does
+          - en: 'A: I''ve never been here before. What do you recommend? B: The pasta is really good.'
+            answer: A：我以前没来过，你推荐什么？B：这里的意大利面很好吃。
+            hint: really good 是很好吃

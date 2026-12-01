@@ -1,0 +1,43 @@
+learning:
+  exercises:
+    pipeline:
+      - key: im-afraid-i-cant
+        kind: chunk
+        type: chunk_substitution
+        title: I'm afraid I can't：今天帮不了、今晚去不了、明天早上来不了
+        chunk: I'm afraid I can't.
+        chunkMeaning: 恐怕不行。
+        direction: zh_to_en
+        items:
+          - zh: 恐怕我今天帮不了你。
+            answer: I'm afraid I can't help you today.
+            hint: I'm afraid 是委婉拒绝
+          - zh: 恐怕我今晚去不了了。
+            answer: I'm afraid I can't make it tonight.
+            hint: can't make it 是去不了
+          - zh: 恐怕她明天早上来不了。
+            answer: I'm afraid she can't come tomorrow morning.
+            hint: 换成 she
+          - zh: 比 Sorry, I can't 更委婉。恐怕不行。
+            answer: This is softer than sorry, I can't. I'm afraid I can't.
+            hint: 更正式一点
+          - zh: 你明天早上能来吗？恐怕不行。
+            answer: 'A: Could you come tomorrow morning? B: I''m afraid I can''t.'
+            hint: Could you come 引出拒绝
+      - key: im-afraid-i-cant-listen
+        kind: chunk
+        type: chunk_substitution
+        title: 听懂 I'm afraid I can't
+        chunk: I'm afraid I can't.
+        chunkMeaning: 恐怕不行。
+        direction: en_to_zh
+        items:
+          - en: I'm afraid I can't.
+            answer: 恐怕不行。
+            hint: afraid 这里不是害怕
+          - en: I'm afraid I can't help you today.
+            answer: 恐怕我今天帮不了你。
+            hint: help you today 是今天帮你
+          - en: 'A: Could you come tomorrow morning? B: I''m afraid I can''t.'
+            answer: A：你明天早上能来吗？B：恐怕不行。
+            hint: tomorrow morning 是明天早上

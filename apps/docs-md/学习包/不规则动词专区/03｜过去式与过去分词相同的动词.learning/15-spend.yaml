@@ -1,0 +1,41 @@
+learning:
+  exercises:
+    pipeline:
+      - key: 15-spend-forms
+        type: pattern_drill
+        title: spend：三种形式选用
+        pattern: spend / spent / spent
+        patternMeaning: 花费（金钱、时间）
+        direction: zh_to_en
+        items:
+          - zh: "我花很多时间阅读。（\r）"
+            answer: I spend a lot of time reading.
+            hint: 选用正确的 spend 形式
+          - zh: "我整个下午都在学习。（\r）"
+            answer: I spent the afternoon studying.
+            hint: 选用正确的 spend 形式
+          - zh: "我已经把钱花光了。（\r）"
+            answer: I've spent all my money.
+            hint: 选用正确的 spend 形式
+          - zh: "今年维修开支更多。（**形式与使用：**spend → spent；描述时间投入时，常用 spend time doing。\r）"
+            answer: More money was spent on repairs this year.
+            hint: 选用正确的 spend 形式
+      - key: 15-spend-forms-listen
+        type: pattern_drill
+        title: 听辨 spend 的形式
+        pattern: spend / spent / spent
+        patternMeaning: 花费（金钱、时间）
+        direction: en_to_zh
+        items:
+          - en: I spend a lot of time reading.
+            answer: "我花很多时间阅读。（\r）"
+            hint: 先找时态线索，再判断是 V1 / V2 / V3
+          - en: I spent the afternoon studying.
+            answer: "我整个下午都在学习。（\r）"
+            hint: 先找时态线索，再判断是 V1 / V2 / V3
+          - en: I've spent all my money.
+            answer: "我已经把钱花光了。（\r）"
+            hint: 先找时态线索，再判断是 V1 / V2 / V3
+          - en: More money was spent on repairs this year.
+            answer: "今年维修开支更多。（**形式与使用：**spend → spent；描述时间投入时，常用 spend time doing。\r）"
+            hint: 先找时态线索，再判断是 V1 / V2 / V3

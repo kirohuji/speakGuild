@@ -1,0 +1,386 @@
+learning:
+  exercises:
+    pipeline:
+      - key: affect-how-think
+        kind: chunk
+        type: chunk_substitution
+        title: 说影响思考状态
+        chunk: affects how well you think
+        chunkMeaning: 影响你思考得好不好
+        direction: zh_to_en
+        items:
+          - zh: 缺觉会影响你思考是否清晰。
+            answer: Lack of sleep affects how well you think.
+            hint: Lack of sleep
+          - zh: 血糖波动让老师讲课时也分心。
+            answer: Blood-sugar swings affect how well you think in class.
+            hint: in class
+          - zh: 噪音会明显拖累你解题速度。
+            answer: Noise affects how well you think when you solve problems.
+            hint: when you solve problems
+      - key: affect-directly-users
+        kind: chunk
+        type: chunk_substitution
+        title: 说直接影响用户
+        chunk: directly affects users
+        chunkMeaning: 直接影响用户
+        direction: zh_to_en
+        items:
+          - zh: 这次宕机直接影响用户下单。
+            answer: This outage directly affects users trying to check out.
+            hint: trying to check out
+          - zh: 涨价条款会直接冲击免费层用户。
+            answer: The price hike directly affects users on the free tier.
+            hint: on the free tier
+          - zh: 字体过小直接影响老年用户的阅读。
+            answer: Tiny fonts directly affect users with weak eyesight.
+            hint: weak eyesight
+      - key: affect-sleep-negatively
+        kind: chunk
+        type: chunk_substitution
+        title: 说负面影响睡眠
+        chunk: negatively affect sleep
+        chunkMeaning: 对睡眠产生负面影响
+        direction: zh_to_en
+        items:
+          - zh: 夜班会负面影响睡眠质量。
+            answer: Night shifts can negatively affect sleep.
+            hint: Night shifts can
+          - zh: 睡前刷短视频容易拖累入睡。
+            answer: Scrolling before bed can negatively affect sleep.
+            hint: Scrolling before bed
+          - zh: 咖啡因超标对睡眠有负面作用。
+            answer: Too much caffeine can negatively affect sleep.
+            hint: Too much caffeine
+      - key: affect-performance
+        kind: chunk
+        type: chunk_substitution
+        title: 说影响表现
+        chunk: affects performance
+        chunkMeaning: 影响表现
+        direction: zh_to_en
+        items:
+          - zh: 膝盖旧伤会影响场上表现。
+            answer: An old knee injury affects performance on the court.
+            hint: on the court
+          - zh: 网络延迟会拖累电竞选手发挥。
+            answer: Lag affects performance in esports matches.
+            hint: in esports matches
+          - zh: 工具不顺手会影响设计师交稿效率。
+            answer: Clunky tools affect performance when designers ship files.
+            hint: when designers ship files
+      - key: affect-behavior
+        kind: chunk
+        type: chunk_substitution
+        title: 说影响行为
+        chunk: affects behavior
+        chunkMeaning: 影响行为方式
+        direction: zh_to_en
+        items:
+          - zh: 组里谁升职会影响大家的行为模式。
+            answer: Who gets promoted affects behavior in the team.
+            hint: in the team
+          - zh: 匿名举报制度会改变学生的课堂行为。
+            answer: Anonymous reporting affects behavior in the classroom.
+            hint: in the classroom
+          - zh: 奖励结构影响员工是否愿意加班。
+            answer: The bonus structure affects behavior around overtime.
+            hint: around overtime
+      - key: affect-deeply
+        kind: chunk
+        type: chunk_substitution
+        title: 说深受影响
+        chunk: deeply affected
+        chunkMeaning: 深受影响
+        direction: zh_to_en
+        items:
+          - zh: 纪录片深深影响了年轻观众。
+            answer: The documentary deeply affected young viewers.
+            hint: young viewers
+          - zh: 父亲去世深深影响了他的职业选择。
+            answer: His father's death deeply affected his career choices.
+            hint: career choices
+          - zh: 那场洪水深深影响了沿岸社区。
+            answer: The flood deeply affected communities along the river.
+            hint: along the river
+      - key: affect-one-bad-experience
+        kind: chunk
+        type: chunk_substitution
+        title: 说别因一次坏事全盘否定
+        chunk: one bad experience shouldn't affect every decision
+        chunkMeaning: 一次糟糕经历不该左右每个决定
+        direction: zh_to_en
+        items:
+          - zh: 别因为一次被骗就不信所有网购。
+            answer: One bad experience shouldn't affect every decision about buying online.
+            hint: about buying online
+          - zh: 一次面试挂了，不必影响此后每次投递。
+            answer: One bad experience shouldn't affect every decision to apply for jobs.
+            hint: to apply for jobs
+          - zh: 一顿踩雷不必让你对全城餐厅都失望。
+            answer: One bad experience shouldn't affect every decision about where to eat.
+            hint: where to eat
+      - key: affect-routine-changes
+        kind: chunk
+        type: chunk_substitution
+        title: 说作息小改变有影响
+        chunk: small changes in routine can affect how you feel
+        chunkMeaning: 日常小变化会影响感受
+        direction: zh_to_en
+        items:
+          - zh: 把散步提前一小时，整天心情都可能不同。
+            answer: Small changes in routine can affect how you feel all day.
+            hint: all day
+          - zh: 晚饭提早吃，夜间专注度会变。
+            answer: Small changes in routine can affect how you feel at night.
+            hint: at night
+          - zh: 早起十分钟喝水，有时就能少发一次脾气。
+            answer: Small changes in routine can affect how you feel toward coworkers.
+            hint: toward coworkers
+      - key: affect-users-decision
+        kind: chunk
+        type: chunk_substitution
+        title: 说影响用户决定
+        chunk: affect users' decisions
+        chunkMeaning: 影响用户的决定
+        direction: zh_to_en
+        items:
+          - zh: 默认勾选会影响用户退订意愿。
+            answer: Pre-checked boxes affect users' decisions to unsubscribe.
+            hint: to unsubscribe
+          - zh: 配色暗示会影响用户是否点购买。
+            answer: Color cues affect users' decisions to buy.
+            hint: to buy
+          - zh: 差评置顶会冲击用户下单。
+            answer: Pinned bad reviews affect users' decisions at checkout.
+            hint: at checkout
+      - key: affect-seriously-schedule
+        kind: chunk
+        type: chunk_substitution
+        title: 说严重影响进度
+        chunk: seriously affected the schedule
+        chunkMeaning: 严重耽误了进度
+        direction: zh_to_en
+        items:
+          - zh: 暴雨严重耽误了施工排期。
+            answer: The storm seriously affected the schedule.
+            hint: The storm
+          - zh: 芯片断供把上市计划往后推了好几周。
+            answer: The chip shortage seriously affected the schedule.
+            hint: chip shortage
+          - zh: 主编病假严重拖慢了刊物出刊。
+            answer: The editor's illness seriously affected the schedule.
+            hint: The editor's illness
+      - key: affect-weather-result
+        kind: chunk
+        type: chunk_substitution
+        title: 说受天气影响
+        chunk: the result was affected by the weather
+        chunkMeaning: 结果受到了天气影响
+        direction: zh_to_en
+        items:
+          - zh: 马拉松成绩受闷热天气拖累。
+            answer: The marathon result was affected by the weather.
+            hint: The marathon result
+          - zh: 户外婚礼因大风改到室内。
+            answer: The ceremony was affected by the weather.
+            hint: The ceremony
+          - zh: 露天展因冰雹缩短半天。
+            answer: The outdoor fair was affected by the weather.
+            hint: outdoor fair
+      - key: affect-listen
+        kind: chunk
+        type: chunk_substitution
+        title: 听懂对方说影响
+        chunk: affect
+        chunkMeaning: 影响
+        direction: en_to_zh
+        items:
+          - en: Stress can negatively affect sleep more than late meals do.
+            answer: 压力对睡眠的负面影响可能比宵夜还大。
+            hint: more than late meals
+          - en: How does this policy directly affect users in rural areas?
+            answer: 这项政策会怎样直接影响农村用户？
+            hint: rural areas
+          - en: One bad experience shouldn't affect every decision you make online.
+            answer: 一次糟糕经历不该影响你在网上做的每个决定。
+            hint: every decision you make
+      - key: affect-state
+        type: vocab_sentence_building
+        title: 说如何影响、负面影响与表现
+        vocabWord: affect
+        vocabMeaning: 影响
+        direction: zh_to_en
+        patterns:
+          - chunk: affect how
+            items:
+              - zh: 背景音乐会影响你复习专注度吗？
+                answer: Does background music affect how well you study?
+                hint: how well you study
+              - zh: 领队语气会影响队员敢不敢开口。
+                answer: The captain's tone affects how openly teammates speak up.
+                hint: speak up
+          - chunk: negatively affect
+            items:
+              - zh: 屏幕蓝光可能负面影响睡眠节律。
+                answer: Blue light from screens can negatively affect sleep rhythms.
+                hint: sleep rhythms
+              - zh: 长期加班会负面影响家庭关系。
+                answer: Chronic overtime can negatively affect family relationships.
+                hint: family relationships
+          - chunk: directly affect
+            items:
+              - zh: 汇率变动直接影响进口零食售价。
+                answer: Exchange rates directly affect prices of imported snacks.
+                hint: prices of imported snacks
+              - zh: 新限迁政策直接影响郊区户口落户。
+                answer: The residency cap directly affects suburban hukou applications.
+                hint: hukou applications
+      - key: affect-how-other
+        type: pattern_drill
+        title: 说影响别人别的方面
+        pattern: affect how [someone] [does]
+        patternMeaning: 影响某人做某事的方式
+        direction: zh_to_en
+        items:
+          - zh: 母语负迁移会影响她写英语邮件的语气。
+            answer: L1 interference affects how she writes English emails.
+            hint: writes English emails
+          - zh: 排行榜会影响孩子愿不愿意练琴。
+            answer: Leaderboards affect how willingly kids practice piano.
+            hint: practice piano
+          - zh: 座椅高度会影响司机夜间反应速度。
+            answer: Seat height affects how fast drivers react at night.
+            hint: react at night
+      - key: affect-performance-other
+        type: pattern_drill
+        title: 说在别的事上影响发挥
+        pattern: affect performance
+        patternMeaning: 影响表现
+        direction: zh_to_en
+        items:
+          - zh: 耳机漏气会影响辩手临场发挥。
+            answer: Leaky headphones affect performance in debates.
+            hint: in debates
+          - zh: 缺氧会拖累登山队速度。
+            answer: Thin air affects performance on high climbs.
+            hint: on high climbs
+          - zh: 指尖起泡会影响吉他手 solo。
+            answer: Blisters affect performance during guitar solos.
+            hint: during guitar solos
+      - key: affect-behavior-other
+        type: pattern_drill
+        title: 说改变别处的行为习惯
+        pattern: affect behavior
+        patternMeaning: 影响行为
+        direction: zh_to_en
+        items:
+          - zh: 罚款上限会影响司机是否礼让行人。
+            answer: Fine caps affect behavior at crosswalks.
+            hint: at crosswalks
+          - zh: 匿名论坛影响学生是否敢提问。
+            answer: Anonymity affects behavior in class Q&A.
+            hint: in class Q&A
+          - zh: 冰箱库存标签会影响家人是否浪费食物。
+            answer: Fridge labels affect behavior around food waste.
+            hint: food waste
+      - key: affect-decision-other
+        type: pattern_drill
+        title: 说影响别的决定
+        pattern: affect [someone's] decision
+        patternMeaning: 影响决定
+        direction: zh_to_en
+        items:
+          - zh: 第一印象会影响陪审员如何投票。
+            answer: First impressions affect jurors' decisions.
+            hint: jurors' decisions
+          - zh: 运费显示会影响客人选哪家快递。
+            answer: Shipping fees affect customers' decisions on carriers.
+            hint: on carriers
+          - zh: 学长一句话会影响新生是否转专业。
+            answer: A senior's story affects freshmen's decisions to switch majors.
+            hint: switch majors
+      - key: affect-deeply-other
+        type: pattern_drill
+        title: 说在别的事上深受触动
+        pattern: deeply affect
+        patternMeaning: 深深影响
+        direction: zh_to_en
+        items:
+          - zh: 战争纪录片深深影响了她的志愿选择。
+            answer: The war film deeply affected her volunteer choices.
+            hint: volunteer choices
+          - zh: 导师一封长信深深影响了他的写作风格。
+            answer: A long letter from her mentor deeply affected his writing style.
+            hint: writing style
+          - zh: 社区大火深深影响了店主的经营哲学。
+            answer: The market fire deeply affected the shopkeeper's business philosophy.
+            hint: business philosophy
+      - key: affect-by-other
+        type: pattern_drill
+        title: 说结果被别的原因左右
+        pattern: be affected by
+        patternMeaning: 受到……影响
+        direction: zh_to_en
+        items:
+          - zh: 民调结果受采样年龄结构影响。
+            answer: Poll results were affected by the age mix of respondents.
+            hint: age mix
+          - zh: 票房受盗版传播影响。
+            answer: Box-office numbers were affected by pirated copies online.
+            hint: pirated copies
+          - zh: 烘焙成品受当日湿度影响。
+            answer: The bake was affected by humidity that day.
+            hint: humidity that day
+      - key: affect-sleep-build
+        type: sentence_decomposition
+        title: 把影响睡眠说完整
+        sourceKind: chunk
+        sourceText: negatively affect sleep
+        fullSentence: "If you scroll in bed, blue light can negatively affect sleep—even when you're tired."
+        fullSentenceZh: 躺在床上刷手机时，蓝光仍可能负面影响睡眠——就算你已经很累。
+        levels:
+          - level: 1
+            label: 核心句
+            en: Blue light can negatively affect sleep.
+            zh: 蓝光可能对睡眠产生负面影响。
+            highlight: ''
+            hint: 先说负面影响睡眠
+          - level: 2
+            label: 加场景
+            en: In bed, blue light can negatively affect sleep.
+            zh: 躺在床上时，蓝光可能拖累睡眠。
+            highlight: In bed
+            hint: 补上躺在床上
+          - level: 3
+            label: 完整句
+            en: "If you scroll in bed, blue light can negatively affect sleep—even when you're tired."
+            zh: 躺在床上刷手机时，蓝光仍可能负面影响睡眠——就算你已经很累。
+            highlight: even when you're tired
+            hint: 补上就算很累
+      - key: affect-users-build
+        type: sentence_decomposition
+        title: 把影响用户说完整
+        sourceKind: chunk
+        sourceText: directly affects users
+        fullSentence: When checkout fails, downtime directly affects users who already entered payment details.
+        fullSentenceZh: 结账失败时，宕机会直接影响已经填完付款信息的用户。
+        levels:
+          - level: 1
+            label: 核心句
+            en: Downtime directly affects users.
+            zh: 宕机会直接影响用户。
+            highlight: ''
+            hint: 先说直接影响用户
+          - level: 2
+            label: 加情境
+            en: When checkout fails, downtime directly affects users.
+            zh: 结账失败时，宕机会直接影响用户。
+            highlight: When checkout fails
+            hint: 加上结账失败时
+          - level: 3
+            label: 完整句
+            en: When checkout fails, downtime directly affects users who already entered payment details.
+            zh: 结账失败时，宕机会直接影响已经填完付款信息的用户。
+            highlight: who already entered payment details
+            hint: 补上已填付款信息

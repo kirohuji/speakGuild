@@ -1,0 +1,41 @@
+learning:
+  exercises:
+    pipeline:
+      - key: too
+        type: pattern_drill
+        title: It's too：紧、有点大、鞋太小、松
+        pattern: It's too [adjective].
+        patternMeaning: 这个太……了。
+        direction: zh_to_en
+        items:
+          - zh: 这个太紧了。
+            answer: It's too tight.
+            hint: too tight 是太紧
+          - zh: 这个有点太大了。
+            answer: It's a little too big.
+            hint: a little 把程度降下来
+          - zh: 这双鞋太小了。
+            answer: These shoes are too small.
+            hint: 复数用 are too
+          - zh: 不是太紧，是太松了。
+            answer: It isn't too tight. It's too loose.
+            hint: loose 是太松
+          - zh: 穿起来怎么样？太大了。
+            answer: How does it fit? It's too big.
+            hint: How does it fit 是合不合身
+      - key: too-listen
+        type: pattern_drill
+        title: 听懂 It's too
+        pattern: It's too [adjective].
+        patternMeaning: 这个太……了。
+        direction: en_to_zh
+        items:
+          - en: It's a little too small.
+            answer: 这个有点太小了。
+            hint: a little too 是有点太
+          - en: They aren't too tight.
+            answer: 它们不算太紧。
+            hint: aren't too 是否定
+          - en: 'A: How does it fit? B: It''s a little too big.'
+            answer: A：穿起来怎么样？B：有点太大了。
+            hint: big 是大

@@ -1,0 +1,386 @@
+learning:
+  exercises:
+    pipeline:
+      - key: update-enhances-image-quality
+        kind: chunk
+        type: chunk_substitution
+        title: 说更新提升画质
+        chunk: update enhances image quality
+        chunkMeaning: 升级让画面更清晰
+        direction: zh_to_en
+        items:
+          - zh: 这次更新提升了图像质量。
+            answer: The update enhances image quality.
+            hint: The update
+          - zh: 新算法让夜景照片的图像质量更好。
+            answer: The new algorithm enhances image quality in night shots.
+            hint: night shots
+          - zh: 显示器驱动更新旨在增强图像质量。
+            answer: The display driver update aims to enhance image quality.
+            hint: display driver
+      - key: architecture-enhances-performance
+        kind: chunk
+        type: chunk_substitution
+        title: 说架构提升性能
+        chunk: new architecture enhances performance
+        chunkMeaning: 新架构跑得快
+        direction: zh_to_en
+        items:
+          - zh: 新架构提升了性能。
+            answer: The new architecture enhances performance.
+            hint: new architecture
+          - zh: 微服务拆分显著增强了系统性能。
+            answer: Splitting into microservices enhances performance significantly.
+            hint: microservices
+          - zh: 缓存层是为增强整体性能而加的。
+            answer: The cache layer was added to enhance overall performance.
+            hint: cache layer
+      - key: examples-enhance-understanding
+        kind: chunk
+        type: chunk_substitution
+        title: 说例子加深理解
+        chunk: examples enhance understanding
+        chunkMeaning: 例证助理解
+        direction: zh_to_en
+        items:
+          - zh: 好的例子能加深理解。
+            answer: Good examples enhance understanding.
+            hint: Good examples
+          - zh: 对比例句有助于增强对细微差别的理解。
+            answer: Contrastive sentences help enhance understanding of subtle differences.
+            hint: subtle differences
+          - zh: 图示常能更好地增强学生对概念的理解。
+            answer: Diagrams often enhance students' understanding of concepts better.
+            hint: students' understanding
+      - key: change-enhances-user-experience
+        kind: chunk
+        type: chunk_substitution
+        title: 说改动改善体验
+        chunk: change enhances the user experience
+        chunkMeaning: 调整让用户用得爽
+        direction: zh_to_en
+        items:
+          - zh: 这次改动提升了用户体验。
+            answer: This change enhances the user experience.
+            hint: This change
+          - zh: 暗色模式同样能增强用户体验。
+            answer: Dark mode also enhances the user experience.
+            hint: Dark mode
+          - zh: 简化结账流程是为了增强整体用户体验。
+            answer: Streamlining checkout is meant to enhance the user experience.
+            hint: Streamlining checkout
+      - key: enhanced-by-meaningful-practice
+        kind: chunk
+        type: chunk_substitution
+        title: 说有意义的练习加持
+        chunk: learning is enhanced by meaningful practice
+        chunkMeaning: 扎实练习让学习更好
+        direction: zh_to_en
+        items:
+          - zh: 有意义的练习能增强学习效果。
+            answer: Learning is enhanced by meaningful practice.
+            hint: meaningful practice
+          - zh: 真实输出比死记硬背更能增强学习。
+            answer: Real output enhances learning more than rote memorization.
+            hint: rote memorization
+          - zh: 如果没有有意义的练习，自学很难被真正增强。
+            answer: Without meaningful practice, self-study is rarely enhanced.
+            hint: self-study
+      - key: significantly-enhances-usability
+        kind: chunk
+        type: chunk_substitution
+        title: 说显著提升易用性
+        chunk: feature significantly enhances usability
+        chunkMeaning: 功能让产品更好用
+        direction: zh_to_en
+        items:
+          - zh: 这个功能显著提升了易用性。
+            answer: This feature significantly enhances usability.
+            hint: This feature
+          - zh: 快捷键面板显著增强了软件的易用性。
+            answer: The shortcut palette significantly enhances usability.
+            hint: shortcut palette
+          - zh: 语音输入显著提升了移动端的易用性。
+            answer: Voice input significantly enhances usability on mobile.
+            hint: on mobile
+      - key: encryption-enhances-security
+        kind: chunk
+        type: chunk_substitution
+        title: 说加密加强安全
+        chunk: encryption enhances security
+        chunkMeaning: 加密拉高安全级别
+        direction: zh_to_en
+        items:
+          - zh: 加密能增强安全性。
+            answer: Encryption enhances security.
+            hint: Encryption
+          - zh: 端到端加密大幅增强了聊天的安全性。
+            answer: End-to-end encryption greatly enhances security for chats.
+            hint: greatly
+          - zh: 定期轮换密钥也有助于增强安全。
+            answer: Rotating keys regularly also helps enhance security.
+            hint: Rotating keys
+      - key: feedback-enhances-effectiveness
+        kind: chunk
+        type: chunk_substitution
+        title: 说反馈提升练习效果
+        chunk: feedback enhances the effectiveness of practice
+        chunkMeaning: 反馈让练习更有用
+        direction: zh_to_en
+        items:
+          - zh: 及时反馈能增强练习效果。
+            answer: Timely feedback enhances the effectiveness of practice.
+            hint: Timely feedback
+          - zh: 具体点评比笼统打分更能增强练习成效。
+            answer: Specific comments enhance the effectiveness of practice more than vague scores.
+            hint: Specific comments
+          - zh: 同伴互评旨在增强演练的有效性。
+            answer: Peer review is meant to enhance the effectiveness of practice.
+            hint: Peer review
+      - key: active-recall-enhances-learning
+        kind: chunk
+        type: chunk_substitution
+        title: 说主动回忆促学习
+        chunk: active recall can enhance learning
+        chunkMeaning: 主动回忆学得牢
+        direction: zh_to_en
+        items:
+          - zh: 主动回忆能增强学习效果。
+            answer: Active recall can enhance learning.
+            hint: Active recall
+          - zh: 闭卷复述往往更能增强语言学习。
+            answer: Closed-book recall often enhances language learning more.
+            hint: Closed-book recall
+          - zh: 穿插小测的设计就是要增强学习记忆。
+            answer: Built-in quizzes are designed to enhance learning through recall.
+            hint: through recall
+      - key: strips-enhance-visibility
+        kind: chunk
+        type: chunk_substitution
+        title: 说反光条提高可见度
+        chunk: reflective strips enhance visibility at night
+        chunkMeaning: 夜行反光更清晰
+        direction: zh_to_en
+        items:
+          - zh: 反光条能在夜间提高可见度。
+            answer: Reflective strips enhance visibility at night.
+            hint: Reflective strips
+          - zh: 头盔上的反光贴增强了夜骑可见度。
+            answer: Reflective tape on helmets enhances visibility at night.
+            hint: helmets
+          - zh: 路障加了反光条以在夜间增强可见性。
+            answer: Barriers got reflective strips to enhance visibility at night.
+            hint: Barriers
+      - key: enhance-listen
+        kind: chunk
+        type: chunk_substitution
+        title: 听懂 enhance 怎么说
+        chunk: enhance
+        chunkMeaning: 增强；提升
+        direction: en_to_zh
+        items:
+          - en: Examples enhance understanding, especially when they show contrast.
+            answer: 例子能增强理解，尤其有对比时更明显。
+            hint: show contrast
+          - en: Encryption enhances security, but people still need strong passwords.
+            answer: 加密提升安全性，但用户仍需要强密码。
+            hint: strong passwords
+          - en: The update enhances image quality without slowing the app down.
+            answer: 这次更新提升了画质，却没有拖慢应用。
+            hint: slowing the app
+      - key: enhances-something-listen
+        kind: chunk
+        type: chunk_substitution
+        title: 听懂 A enhances B
+        chunk: enhances
+        chunkMeaning: 提升……
+        direction: en_to_zh
+        items:
+          - en: Feedback enhances the effectiveness of practice when it is specific.
+            answer: 反馈若具体，就能增强练习效果。
+            hint: specific
+          - en: The new architecture enhances performance on low-end devices too.
+            answer: 新架构在低端设备上也能提升性能。
+            hint: low-end devices
+          - en: Active recall can enhance learning more than rereading the same page.
+            answer: 主动回忆往往比反复读同一页更能促进学习。
+            hint: rereading
+      - key: enhance-state
+        type: vocab_sentence_building
+        title: 说增强安全、学习与可见度
+        vocabWord: enhance
+        vocabMeaning: 增强；提升
+        direction: zh_to_en
+        patterns:
+          - chunk: enhance security
+            items:
+              - zh: 多因素验证用于增强账户安全。
+                answer: Multi-factor auth is used to enhance security.
+                hint: Multi-factor auth
+              - zh: 定期打补丁能增强系统安全。
+                answer: Regular patching helps enhance security.
+                hint: Regular patching
+          - chunk: enhance learning
+            items:
+              - zh: 间隔复习能显著增强学习效果。
+                answer: Spaced review can significantly enhance learning.
+                hint: Spaced review
+              - zh: 让她用英语解释一遍，以增强学习效果。
+                answer: Ask her to explain in English to enhance learning.
+                hint: explain in English
+          - chunk: enhance visibility
+            items:
+              - zh: 加标签页旨在增强内容可见度。
+                answer: Tabs were added to enhance visibility of the content.
+                hint: Tabs
+              - zh: 更高对比度配色能增强夜间可见度。
+                answer: Higher-contrast colors enhance visibility at night.
+                hint: Higher-contrast colors
+      - key: enhances-other
+        type: pattern_drill
+        title: 说别的事物提升别的东西
+        pattern: '[Something] enhances [something].'
+        patternMeaning: ……提升/增强……
+        direction: zh_to_en
+        items:
+          - zh: 自然光能增强门店的吸引力。
+            answer: Natural light enhances the appeal of the store.
+            hint: appeal
+          - zh: 案例研讨能增强讨论的深度。
+            answer: Case studies enhance the depth of discussion.
+            hint: depth of discussion
+          - zh: 透明定价能增强客户信任。
+            answer: Transparent pricing enhances customer trust.
+            hint: customer trust
+      - key: significantly-enhance-other
+        type: pattern_drill
+        title: 说显著提升别处能力
+        pattern: significantly enhance [something]
+        patternMeaning: 显著增强
+        direction: zh_to_en
+        items:
+          - zh: 新芯片显著增强了推理速度。
+            answer: The new chip significantly enhances inference speed.
+            hint: inference speed
+          - zh: 结构化笔记显著增强了复习效率。
+            answer: Structured notes significantly enhance review efficiency.
+            hint: review efficiency
+          - zh: 降噪耳机显著增强了通话清晰度。
+            answer: Noise-canceling headsets significantly enhance call clarity.
+            hint: call clarity
+      - key: enhance-effectiveness-other
+        type: pattern_drill
+        title: 说提升别处的有效性
+        pattern: enhance the effectiveness of [something]
+        patternMeaning: 提高……的有效性
+        direction: zh_to_en
+        items:
+          - zh: 角色扮演能增强培训的有效性。
+            answer: Role-play enhances the effectiveness of training.
+            hint: training
+          - zh: 实时数据能增强政策干预的有效性。
+            answer: Live data enhances the effectiveness of policy interventions.
+            hint: policy interventions
+          - zh: 分段目标能增强长期计划的有效性。
+            answer: Milestones enhance the effectiveness of long-term plans.
+            hint: long-term plans
+      - key: enhanced-by-other
+        type: pattern_drill
+        title: 说因别的事而得到增强
+        pattern: be enhanced by [something]
+        patternMeaning: 因……而增强
+        direction: zh_to_en
+        items:
+          - zh: 叙事能力会因大量阅读而增强。
+            answer: Storytelling skills are enhanced by wide reading.
+            hint: wide reading
+          - zh: 团队士气会因公开认可而增强。
+            answer: Morale is enhanced by public recognition.
+            hint: public recognition
+          - zh: 模型精度会因更干净的训练集而增强。
+            answer: Model accuracy is enhanced by cleaner training data.
+            hint: cleaner training data
+      - key: enhance-understanding-other
+        type: pattern_drill
+        title: 说增强对别处的理解
+        pattern: enhance understanding of [something]
+        patternMeaning: 加深对……的理解
+        direction: zh_to_en
+        items:
+          - zh: 时间线有助于增强对历史背景的理解。
+            answer: Timelines enhance understanding of historical context.
+            hint: historical context
+          - zh: 双语对照能增强对语域差异的理解。
+            answer: Side-by-side translations enhance understanding of register differences.
+            hint: register differences
+          - zh: 实测对比能增强对性能瓶颈的理解。
+            answer: Benchmarks enhance understanding of performance bottlenecks.
+            hint: bottlenecks
+      - key: enhance-experience-other
+        type: pattern_drill
+        title: 说改善别处的体验
+        pattern: enhance the user experience
+        patternMeaning: 提升用户体验
+        direction: zh_to_en
+        items:
+          - zh: 离线模式旨在增强旅客的乘车体验。
+            answer: Offline mode is meant to enhance the traveler experience.
+            hint: traveler experience
+          - zh: 更少弹窗能增强读者体验。
+            answer: Fewer pop-ups enhance the reader experience.
+            hint: reader experience
+          - zh: 一键导出功能增强了创作者的工作体验。
+            answer: One-click export enhances the creator workflow experience.
+            hint: creator workflow
+      - key: enhance-understanding-build
+        type: sentence_decomposition
+        title: 把例子加深理解说完整
+        sourceKind: chunk
+        sourceText: examples enhance understanding
+        fullSentence: When the grammar is abstract, concrete examples enhance understanding more than another rule on the slide.
+        fullSentenceZh: 语法太抽象时，具体例子比幻灯上再添一条规则更能加深理解。
+        levels:
+          - level: 1
+            label: 核心句
+            en: Examples enhance understanding.
+            zh: 例子能加深理解。
+            highlight: ''
+            hint: 先说例子助理解
+          - level: 2
+            label: 加对比
+            en: Concrete examples enhance understanding more than more rules.
+            zh: 具体例子比更多规则更能加深理解。
+            highlight: Concrete examples
+            hint: 对比具体例子与规则
+          - level: 3
+            label: 完整句
+            en: When the grammar is abstract, concrete examples enhance understanding more than another rule on the slide.
+            zh: 语法太抽象时，具体例子比幻灯上再添一条规则更能加深理解。
+            highlight: on the slide
+            hint: 补上抽象语法情境
+      - key: enhanced-by-practice-build
+        type: sentence_decomposition
+        title: 把练习增强学习说完整
+        sourceKind: chunk
+        sourceText: learning is enhanced by meaningful practice
+        fullSentence: Learning is enhanced by meaningful practice, so we schedule short speaking drills instead of another passive lecture.
+        fullSentenceZh: 有意义的练习能增强学习效果，所以我们安排短口语操练，而不是再加一堂被动听讲。
+        levels:
+          - level: 1
+            label: 核心句
+            en: Learning is enhanced by meaningful practice.
+            zh: 有意义的练习能增强学习。
+            highlight: ''
+            hint: 先说有意义练习
+          - level: 2
+            label: 加结果
+            en: Learning is enhanced by meaningful practice, so progress feels real.
+            zh: 有意义的练习能增强学习，所以进步感更真实。
+            highlight: progress feels real
+            hint: 补上进步感
+          - level: 3
+            label: 完整句
+            en: Learning is enhanced by meaningful practice, so we schedule short speaking drills instead of another passive lecture.
+            zh: 有意义的练习能增强学习效果，所以我们安排短口语操练，而不是再加一堂被动听讲。
+            highlight: speaking drills
+            hint: 补上口语操练

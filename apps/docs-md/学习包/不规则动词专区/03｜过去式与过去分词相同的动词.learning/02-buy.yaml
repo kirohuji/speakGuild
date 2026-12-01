@@ -1,0 +1,41 @@
+learning:
+  exercises:
+    pipeline:
+      - key: 02-buy-forms
+        type: pattern_drill
+        title: buy：三种形式选用
+        pattern: buy / bought / bought
+        patternMeaning: 购买
+        direction: zh_to_en
+        items:
+          - zh: "我通常在这里买咖啡。（\r）"
+            answer: I usually buy coffee here.
+            hint: 选用正确的 buy 形式
+          - zh: "我上个月买了一台笔记本电脑。（\r）"
+            answer: I bought a laptop last month.
+            hint: 选用正确的 buy 形式
+          - zh: "我已经买好票了。（\r）"
+            answer: I've bought the tickets already.
+            hint: 选用正确的 buy 形式
+          - zh: 这幅画被一位收藏家买走了。（过去分词）
+            answer: The painting was bought by a collector.
+            hint: 完成时或被动：用过去分词 V3
+      - key: 02-buy-forms-listen
+        type: pattern_drill
+        title: 听辨 buy 的形式
+        pattern: buy / bought / bought
+        patternMeaning: 购买
+        direction: en_to_zh
+        items:
+          - en: I usually buy coffee here.
+            answer: "我通常在这里买咖啡。（\r）"
+            hint: 先找时态线索，再判断是 V1 / V2 / V3
+          - en: I bought a laptop last month.
+            answer: "我上个月买了一台笔记本电脑。（\r）"
+            hint: 先找时态线索，再判断是 V1 / V2 / V3
+          - en: I've bought the tickets already.
+            answer: "我已经买好票了。（\r）"
+            hint: 先找时态线索，再判断是 V1 / V2 / V3
+          - en: The painting was bought by a collector.
+            answer: 这幅画被一位收藏家买走了。（过去分词）
+            hint: 先找时态线索，再判断是 V1 / V2 / V3

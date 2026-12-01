@@ -1,0 +1,369 @@
+learning:
+  exercises:
+    pipeline:
+      - key: promise-to-call-you-tomorrow
+        kind: chunk
+        type: chunk_substitution
+        title: 说答应明天打电话
+        chunk: promise to call you tomorrow
+        chunkMeaning: 承诺明天给你打电话
+        direction: zh_to_en
+        items:
+          - zh: 他答应明天会给你打电话。
+            answer: He promised to call you tomorrow.
+            hint: He promised
+          - zh: 我能保证明天给你回电吗？
+            answer: Can I promise to call you tomorrow?
+            hint: Can I promise
+          - zh: 销售代表口头答应明天联系你。
+            answer: The sales rep promised to call you tomorrow.
+            hint: The sales rep
+      - key: promise-her-an-answer-by-friday
+        kind: chunk
+        type: chunk_substitution
+        title: 说周五前给答复
+        chunk: promise her an answer by Friday
+        chunkMeaning: 答应她周五前有答复
+        direction: zh_to_en
+        items:
+          - zh: 经理答应她周五前给书面答复。
+            answer: The manager promised her an answer by Friday.
+            hint: The manager promised
+          - zh: 我保证周五前回复她。
+            answer: I promise her an answer by Friday.
+            hint: I promise
+          - zh: HR 答应候选人周五前通知结果。
+            answer: HR promised her an answer by Friday.
+            hint: HR promised
+      - key: promise-me-that-he-would-be-careful
+        kind: chunk
+        type: chunk_substitution
+        title: 说向我保证他会小心
+        chunk: promise me that he would be careful
+        chunkMeaning: 向我保证他会谨慎
+        direction: zh_to_en
+        items:
+          - zh: 她向我保证他会很小心的。
+            answer: She promised me that he would be careful.
+            hint: She promised me
+          - zh: 爸爸答应我会注意安全。
+            answer: Dad promised me that he would be careful on the trip.
+            hint: on the trip
+          - zh: 班长向我打包票大家都会谨慎操作。
+            answer: The team lead promised me that they would be careful.
+            hint: the team lead
+      - key: promise-that-it-will-not-happen-again
+        kind: chunk
+        type: chunk_substitution
+        title: 说保证不再发生
+        chunk: promise that it will not happen again
+        chunkMeaning: 承诺这事不会再有
+        direction: zh_to_en
+        items:
+          - zh: 公司承诺此类故障不会再发生。
+            answer: The company promised that it will not happen again.
+            hint: The company promised
+          - zh: 我向客户保证不会重演。
+            answer: I promise that it will not happen again.
+            hint: I promise
+          - zh: 校长公开承诺校园霸凌不会再度出现。
+            answer: The principal publicly promised that it will not happen again.
+            hint: publicly promised
+      - key: promise-yourself
+        kind: chunk
+        type: chunk_substitution
+        title: 说对自己立誓
+        chunk: promise yourself
+        chunkMeaning: 向自己保证
+        direction: zh_to_en
+        items:
+          - zh: 新年你要答应自己早点睡。
+            answer: This new year, promise yourself you'll go to bed earlier.
+            hint: This new year；go to bed earlier
+          - zh: 比赛前告诉自己要更刻苦训练。
+            answer: Before the race, promise yourself you'll train harder.
+            hint: Before the race
+          - zh: 离开考场时，告诫自己别再拖延。
+            answer: Leaving the exam hall, promise yourself you won't procrastinate again.
+            hint: Leaving the exam hall
+      - key: promise-to-help
+        kind: chunk
+        type: chunk_substitution
+        title: 说答应帮忙
+        chunk: promise to help
+        chunkMeaning: 承诺提供帮助
+        direction: zh_to_en
+        items:
+          - zh: 邻居答应搬家时来帮忙。
+            answer: The neighbor promised to help with the move.
+            hint: with the move
+          - zh: 他当场答应伸出援手。
+            answer: He promised to help on the spot.
+            hint: on the spot
+          - zh: 志愿者口头承诺会协助登记。
+            answer: Volunteers promised to help with registration.
+            hint: with registration
+      - key: promise-not-to-tell-anyone
+        kind: chunk
+        type: chunk_substitution
+        title: 说保证不说出去
+        chunk: promise not to tell anyone
+        chunkMeaning: 承诺不对任何人说
+        direction: zh_to_en
+        items:
+          - zh: 她向我保证不会告诉任何人。
+            answer: She promised not to tell anyone.
+            hint: She promised
+          - zh: 你能发誓不对外泄露吗？
+            answer: Can you promise not to tell anyone?
+            hint: Can you promise
+          - zh: 孩子答应不把惊喜说破。
+            answer: The kid promised not to tell anyone about the surprise.
+            hint: about the surprise
+      - key: promise-an-answer
+        kind: chunk
+        type: chunk_substitution
+        title: 说保证有答复
+        chunk: promise an answer
+        chunkMeaning: 承诺给出答案
+        direction: zh_to_en
+        items:
+          - zh: 客服答应会给我们答复。
+            answer: Support promised an answer.
+            hint: Support promised
+          - zh: 调查小组承诺下周公布答案。
+            answer: The panel promised an answer next week.
+            hint: next week
+          - zh: 我无法保证立刻有答案。
+            answer: I can't promise an answer right away.
+            hint: I can't promise；right away
+      - key: promise-too-much
+        kind: chunk
+        type: chunk_substitution
+        title: 说承诺过多
+        chunk: promise too much
+        chunkMeaning: 许诺过头
+        direction: zh_to_en
+        items:
+          - zh: 竞选者容易许诺太多做不到的事。
+            answer: Candidates often promise too much.
+            hint: Candidates often
+          - zh: 别对产品功能承诺过头。
+            answer: Don't promise too much about what the product can do.
+            hint: about what the product can do
+          - zh: 这家初创公司因过度承诺被告。
+            answer: The startup was sued because it promised too much.
+            hint: because it promised
+      - key: promise-listen
+        kind: chunk
+        type: chunk_substitution
+        title: 听懂对方的承诺
+        chunk: promise
+        chunkMeaning: 承诺；保证
+        direction: en_to_zh
+        items:
+          - en: I promise I'll send the files before noon.
+            answer: 我保证中午前把文件发出去。
+            hint: send the files；before noon
+          - en: They promised to refund us if the item was defective.
+            answer: 他们承诺若商品有缺陷就退款。
+            hint: refund us；defective
+          - en: Did she promise to come to the party?
+            answer: 她答应来参加派对了吗？
+            hint: come to the party
+      - key: promise-that-listen
+        kind: chunk
+        type: chunk_substitution
+        title: 听懂保证的内容
+        chunk: promised that
+        chunkMeaning: 承诺……
+        direction: en_to_zh
+        items:
+          - en: The mayor promised that the road would be repaired this month.
+            answer: 市长承诺本月修好这条路。
+            hint: repaired this month
+          - en: He promised that he wouldn't share our data.
+            answer: 他保证不会分享我们的数据。
+            hint: wouldn't share our data
+          - en: Management promised that salaries would be paid on time.
+            answer: 管理层保证工资会按时发放。
+            hint: paid on time
+      - key: promise-state
+        type: vocab_sentence_building
+        title: 说承诺与保证
+        vocabWord: promise
+        vocabMeaning: 承诺；保证
+        direction: zh_to_en
+        patterns:
+          - chunk: promise to
+            items:
+              - zh: 我答应今晚把报告发给你。
+                answer: I promise to send you the report tonight.
+                hint: send you the report tonight
+              - zh: 他们答应尽快修复漏洞。
+                answer: They promise to patch the flaw quickly.
+                hint: patch the flaw quickly
+          - chunk: promise not to
+            items:
+              - zh: 我向团队保证不会再迟到。
+                answer: I promise the team I won't be late again.
+                hint: the team；won't be late again
+              - zh: 厂商承诺不再收集多余权限。
+                answer: The vendor promises not to collect extra permissions.
+                hint: collect extra permissions
+          - chunk: promise someone
+            items:
+              - zh: 我向老板保证会控成本。
+                answer: I promised my boss I'd control costs.
+                hint: I'd control costs
+              - zh: 她向孩子保证周末去动物园。
+                answer: She promised the kids a zoo trip on the weekend.
+                hint: a zoo trip on the weekend
+      - key: promise-to-other
+        type: pattern_drill
+        title: 承诺做别的事
+        pattern: promise to [do]
+        patternMeaning: 承诺做某事
+        direction: zh_to_en
+        items:
+          - zh: 开发者承诺年内推出安卓版。
+            answer: Developers promise to release an Android version this year.
+            hint: release an Android version
+          - zh: 外交官员承诺带回被扣押公民。
+            answer: Diplomats promise to bring home detained citizens.
+            hint: bring home detained citizens
+          - zh: 父亲答应教我开车。
+            answer: My father promised to teach me to drive.
+            hint: teach me to drive
+      - key: promise-something-other
+        type: pattern_drill
+        title: 向别人许诺别的东西
+        pattern: promise [someone] [something]
+        patternMeaning: 向某人许诺
+        direction: zh_to_en
+        items:
+          - zh: 品牌向用户承诺终身保修。
+            answer: The brand promises users a lifetime warranty.
+            hint: a lifetime warranty
+          - zh: 他向女友许诺一场旅行。
+            answer: He promised his girlfriend a trip.
+            hint: his girlfriend a trip
+          - zh: 政府向灾区民众承诺重建资金。
+            answer: The government promises disaster victims rebuilding funds.
+            hint: rebuilding funds
+      - key: promise-that-other
+        type: pattern_drill
+        title: 保证别的情况
+        pattern: promise that [clause]
+        patternMeaning: 保证……
+        direction: zh_to_en
+        items:
+          - zh: 航空公司保证航班正点率会提升。
+            answer: The airline promises that on-time rates will improve.
+            hint: on-time rates will improve
+          - zh: 她向我保证弟弟已安全到家。
+            answer: She promised me that my brother got home safely.
+            hint: got home safely
+          - zh: 董事会保证股东会提前知情。
+            answer: The board promises that shareholders will know in advance.
+            hint: know in advance
+      - key: promise-not-to-other
+        type: pattern_drill
+        title: 保证不做别的事
+        pattern: promise not to [do]
+        patternMeaning: 承诺不做
+        direction: zh_to_en
+        items:
+          - zh: 记者承诺不公开信源姓名。
+            answer: The reporter promises not to reveal the source's name.
+            hint: reveal the source's name
+          - zh: 施工方承诺夜间不再噪音施工。
+            answer: The contractor promises not to work noisily at night.
+            hint: work noisily at night
+          - zh: 我向你保证不再提那件事。
+            answer: I promise not to bring that up again.
+            hint: bring that up again
+      - key: promise-yourself-other
+        type: pattern_drill
+        title: 对自己立下别的承诺
+        pattern: promise yourself
+        patternMeaning: 对自己承诺
+        direction: zh_to_en
+        items:
+          - zh: 离职那天，给自己许诺放慢生活节奏。
+            answer: On your last day, promise yourself a slower pace of life.
+            hint: On your last day；a slower pace of life
+          - zh: 读完那本书后，跟自己保证要更勇敢。
+            answer: After the book, promise yourself you'll be braver.
+            hint: After the book
+          - zh: 夺冠后，提醒自己还要脚踏实地。
+            answer: After winning, promise yourself you'll stay grounded.
+            hint: stay grounded
+      - key: promise-too-much-other
+        type: pattern_drill
+        title: 说别处许诺过度
+        pattern: promise too much
+        patternMeaning: 承诺过多
+        direction: zh_to_en
+        items:
+          - zh: 别对投资人承诺过高的回报。
+            answer: Don't promise too much return to investors.
+            hint: return to investors
+          - zh: 这条广告因夸大疗效被下架。
+            answer: The ad was pulled because it promised too much about the cure.
+            hint: about the cure
+          - zh: 新主管容易对团队承诺太多交付。
+            answer: New managers often promise too much to their teams.
+            hint: to their teams
+      - key: promise-call-build
+        type: sentence_decomposition
+        title: 把明天来电承诺说完整
+        sourceKind: chunk
+        sourceText: promise to call you tomorrow
+        fullSentence: Once I'm out of meetings, I promise to call you tomorrow before six.
+        fullSentenceZh: 等我开完会，我保证明天六点前给你打电话。
+        levels:
+          - level: 1
+            label: 核心句
+            en: I promise to call you tomorrow.
+            zh: 我保证明天给你打电话。
+            highlight: ''
+            hint: 先说我保证明天来电
+          - level: 2
+            label: 加条件
+            en: Once I'm out of meetings, I promise to call you tomorrow.
+            zh: 等我开完会，我保证明天给你打电话。
+            highlight: Once I'm out of meetings
+            hint: 加上等我开完会
+          - level: 3
+            label: 完整句
+            en: Once I'm out of meetings, I promise to call you tomorrow before six.
+            zh: 等我开完会，我保证明天六点前给你打电话。
+            highlight: before six
+            hint: 把时间说成六点前
+      - key: promise-again-build
+        type: sentence_decomposition
+        title: 把不再重演承诺说完整
+        sourceKind: chunk
+        sourceText: promise that it will not happen again
+        fullSentence: After the outage, we promise that it will not happen again by adding redundant servers.
+        fullSentenceZh: 宕机之后，我们承诺不会再发生，方式是加装冗余服务器。
+        levels:
+          - level: 1
+            label: 核心句
+            en: We promise that it will not happen again.
+            zh: 我们保证不会再发生。
+            highlight: ''
+            hint: 先说我方保证不会再有
+          - level: 2
+            label: 加背景
+            en: After the outage, we promise that it will not happen again.
+            zh: 宕机之后，我们保证不会再发生。
+            highlight: After the outage
+            hint: 加上宕机之后
+          - level: 3
+            label: 完整句
+            en: After the outage, we promise that it will not happen again by adding redundant servers.
+            zh: 宕机之后，我们承诺不会再发生，方式是加装冗余服务器。
+            highlight: by adding redundant servers
+            hint: 补充措施是加装冗余服务器

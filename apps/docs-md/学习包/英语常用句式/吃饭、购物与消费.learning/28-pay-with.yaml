@@ -1,0 +1,41 @@
+learning:
+  exercises:
+    pipeline:
+      - key: pay-with
+        type: pattern_drill
+        title: pay with：手机、Apple Pay、她的手机
+        pattern: Can I pay with [something]?
+        patternMeaning: 我可以用……付款吗？
+        direction: zh_to_en
+        items:
+          - zh: 可以用手机支付吗？
+            answer: Can I pay with my phone?
+            hint: with my phone 是用手机
+          - zh: 可以用 Apple Pay 吗？
+            answer: Can I pay with Apple Pay?
+            hint: Apple Pay 直接放在 with 后面
+          - zh: 她可以用她的手机付吗？
+            answer: Can she pay with her phone?
+            hint: her phone 是她的手机
+          - zh: 我刷不了卡。可以用手机付吗？
+            answer: I can't pay by card. Can I pay with my phone?
+            hint: 先说卡不行，再改手机
+          - zh: 我们可以用 Apple Pay 吗？
+            answer: Can we pay with Apple Pay?
+            hint: 换成 we
+      - key: pay-with-listen
+        type: pattern_drill
+        title: 听懂用某种方式付
+        pattern: Can I pay with [something]?
+        patternMeaning: 我可以用……付款吗？
+        direction: en_to_zh
+        items:
+          - en: Can I pay with my phone?
+            answer: 可以用手机支付吗？
+            hint: my phone 是我的手机
+          - en: He can't pay with Apple Pay.
+            answer: 他不能用 Apple Pay。
+            hint: can't pay with 是否定
+          - en: 'A: Can I pay with my phone? B: Of course.'
+            answer: A：可以用手机支付吗？B：当然。
+            hint: Of course 是当然

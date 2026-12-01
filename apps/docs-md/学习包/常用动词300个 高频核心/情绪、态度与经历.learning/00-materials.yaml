@@ -1,0 +1,1549 @@
+learning:
+  vocabulary:
+    - enjoy
+    - really enjoy
+    - thoroughly enjoy
+    - enjoy your time
+    - enjoy every moment
+    - love
+    - absolutely love
+    - love the idea of
+    - love every minute of
+    - like
+    - really like
+    - like better
+    - like the idea of
+    - if you like
+    - dislike
+    - dislike being rushed
+    - strongly dislike
+    - openly dislike
+    - come to dislike
+    - hate
+    - absolutely hate
+    - hate the idea of
+    - hate to admit
+    - hate to see
+    - fear
+    - fear the consequences
+    - have nothing to fear
+    - worry
+    - constantly worry
+    - worry too much
+    - start to worry
+    - worried sick
+    - worry yourself sick
+    - mind
+    - 'don''t mind'
+    - 'wouldn''t mind'
+    - never mind
+    - mind your own business
+    - mind the gap
+    - regret
+    - deeply regret
+    - immediately regret
+    - regret the decision
+    - miss
+    - really miss
+    - miss out on
+    - miss the deadline
+    - miss a call
+    - 'can''t miss'
+    - suffer
+    - suffer a setback
+    - suffer badly
+    - suffer in silence
+    - suffer the consequences
+    - suffering from stress
+    - struggle
+    - really struggle with
+    - continue to struggle
+    - struggle alone
+    - struggle to keep up
+    - struggle to find time
+    - relax
+    - completely relax
+    - sit back and relax
+    - relax at home
+    - relax restrictions
+    - find it hard to relax
+    - bother
+    - really bother
+    - 'don''t let it bother you'
+    - 'can''t be bothered'
+    - surprise
+    - pleasantly surprised
+    - genuinely surprised
+    - hardly surprising
+    - disappoint
+    - deeply disappointed
+    - slightly disappointed
+    - hate to disappoint
+    - never disappoint
+    - disappointing result
+    - satisfy
+    - fully satisfy
+    - satisfy demand
+    - satisfy curiosity
+    - highly satisfied
+    - satisfy a condition
+    - frustrate
+    - deeply frustrated
+    - increasingly frustrated
+    - frustrating experience
+    - annoy
+    - really annoy
+    - slightly annoyed
+    - increasingly annoyed
+    - annoying habit
+    - upset
+    - deeply upset
+    - visibly upset
+    - upsetting news
+    - hurt
+    - deeply hurt
+    - physically hurt
+    - emotionally hurt
+    - hurt badly
+    - excite
+    - really excited
+    - genuinely excited
+    - excited to see
+    - get excited
+    - exciting idea
+    - interest
+    - really interest
+    - deeply interested in
+    - concern
+    - deeply concerned
+    - be increasingly concerned about
+    - directly concern
+    - be mainly concerned with
+    - admire
+    - deeply admire
+    - greatly admire
+    - admire from afar
+  chunks:
+    - really enjoyed the movie
+    - enjoy reading at night
+    - did you enjoy yourself
+    - enjoy being alone sometimes
+    - try to enjoy the experience
+    - really enjoy this kind of work
+    - thoroughly enjoyed the book
+    - hope you enjoy your time here
+    - enjoy walking alone
+    - try to enjoy every moment
+    - love my family
+    - love this song
+    - love reading late at night
+    - love to walk here in the morning
+    - 'I''d love to go with you'
+    - absolutely love this place
+    - love having you around
+    - love the idea of working remotely
+    - loved every minute of the trip
+    - loved her deeply
+    - like this version better
+    - like working alone
+    - like to plan my day in advance
+    - 'I''d like to ask you something'
+    - 'I''d like you to check this'
+    - really like the way this is organized
+    - which one do you like better
+    - like the idea of keeping things simple
+    - can stay here if you like
+    - would you like some tea
+    - dislike crowded places
+    - clearly dislikes me
+    - dislike waiting for people
+    - dislikes being watched while he works
+    - dislike the idea of rushing the decision
+    - dislike being rushed when I’m making a decision
+    - strongly dislikes being interrupted
+    - openly disliked each other
+    - dislike the way he talks to new staff
+    - hate loud noises
+    - hate waiting
+    - 'I''d hate to lose all this work'
+    - hated him for lying to her
+    - absolutely hate being late
+    - hate the idea of wasting time
+    - hate it when plans change at the last minute
+    - hate to see you so upset
+    - many people fear failure
+    - feared losing his job
+    - fear that we may be too late
+    - animal is feared by local villagers
+    - feared losing control more than anything else
+    - feared losing her independence
+    - feared for his safety
+    - feared the consequences of speaking out
+    - have nothing to fear from a little feedback
+    - worry about it
+    - 'worry that we''re moving too fast'
+    - silence worried me
+    - 'I''m worried about the deadline'
+    - 'there''s nothing to worry about'
+    - constantly worries about money
+    - worry too much
+    - 'started to worry when she didn''t reply'
+    - parents were worried sick
+    - worried himself sick waiting for the call
+    - mind the noise
+    - mind waiting
+    - do you mind me sitting here
+    - would you mind closing the door
+    - do you mind if I sit here
+    - mind at all
+    - 'wouldn''t mind a cup of coffee'
+    - 'never mind. It''s not important'
+    - just mind your own business
+    - mind the gap
+    - regret my decision
+    - regret saying that
+    - regret that things ended this way
+    - 'regret to say that we can''t accept the proposal'
+    - may live to regret that decision
+    - deeply regret what happened
+    - immediately regretted saying it
+    - don’t regret taking the job
+    - later regretted the decision
+    - regret not asking sooner
+    - miss you
+    - missed the bus
+    - miss living by the sea
+    - miss the chance to ask questions
+    - 'think you''re missing the point'
+    - really miss that place
+    - want to miss out on the opportunity
+    - 'can''t afford to miss the deadline'
+    - 'can''t miss the building'
+    - suffers from back pain
+    - company suffered heavy losses
+    - building suffered serious damage
+    - many people suffered because of the delay
+    - decision made everyone suffer
+    - project suffered a major setback
+    - small businesses suffered badly
+    - have to suffer in silence
+    - suffer the consequences of his decision
+    - many employees are suffering from stress
+    - struggle with pronunciation
+    - struggled to understand him
+    - struggled against strong winds
+    - people struggled for equal rights
+    - struggled on until help arrived
+    - really struggle with long listening passages
+    - company continues to struggle
+    - have to struggle alone
+    - struggled to keep up with the discussion
+    - struggle to find time to read during the week
+    - just relax
+    - like to relax after work
+    - music helps me relax
+    - relaxed the rules last year
+    - take a breath and relax your shoulders
+    - find it hard to completely relax
+    - sit back and relax
+    - just want to relax at home tonight
+    - club relaxed its membership restrictions
+    - find it hard to relax before a presentation
+    - does the noise bother you
+    - 'didn''t bother to reply'
+    - 'bother. I''ll do it myself'
+    - 'doesn''t bother me at all'
+    - really bothers me when people interrupt
+    - let it bother you too much
+    - 'can''t be bothered to cook tonight'
+    - want to bother him about something so small
+    - What bothers me is the lack of communication
+    - result surprised me
+    - was surprised by his reaction
+    - was surprised that he agreed
+    - was surprised to see her there
+    - surprised me that nobody asked about the cost
+    - was pleasantly surprised by the result
+    - was genuinely surprised
+    - surprised her with a gift
+    - surprised us by turning up early
+    - want to disappoint you
+    - 'I''m disappointed with the result'
+    - was disappointed by his reaction
+    - 'I''m disappointed that we couldn''t finish'
+    - was disappointed to find the store closed
+    - was deeply disappointed
+    - was slightly disappointed with the ending
+    - this place never disappoints
+    - result was disappointing
+    - 'answer didn''t satisfy me'
+    - product satisfies a real need
+    - design satisfies all the requirements
+    - 'I''m satisfied with the result'
+    - 'I''m satisfied that we''ve done enough'
+    - 'solution doesn''t fully satisfy our needs'
+    - 'supply can''t satisfy demand'
+    - opened the box just to satisfy my curiosity
+    - most users were highly satisfied
+    - application satisfies every condition for entry
+    - problem frustrated me
+    - 'I''m frustrated with myself'
+    - users were frustrated by the slow system
+    - 'I''m frustrated that I still can''t do it naturally'
+    - became frustrated after several failures
+    - felt deeply frustrated
+    - users became increasingly frustrated
+    - was a frustrating experience
+    - interruptions frustrated our efforts to finish on time
+    - frustrates me when the same problem keeps coming back
+    - that sound annoys me
+    - 'I''m annoyed with him'
+    - was annoyed by the constant noise
+    - 'I''m annoyed that he didn''t tell me earlier'
+    - get annoyed
+    - really annoys me when people do that
+    - was slightly annoyed
+    - became increasingly annoyed
+    - has an annoying habit of interrupting people
+    - find that sound really annoying
+    - 'didn''t mean to upset you'
+    - was upset about the decision
+    - are you upset with me
+    - was upset that nobody had told him
+    - get upset over something so small
+    - was deeply upset by what happened
+    - looked visibly upset
+    - cancellation upset our plans for the weekend
+    - received some upsetting news
+    - didn’t mean to upset you
+    - never wanted to hurt you
+    - be careful not to hurt yourself
+    - back hurts
+    - 'didn''t mean to hurt your feelings'
+    - was deeply hurt by his words
+    - was deeply hurt by the rejection
+    - nobody was physically hurt
+    - felt emotionally hurt
+    - was badly hurt in the accident
+    - hurts to lose someone you trust
+    - idea really excites me
+    - 'I''m excited about the project'
+    - 'I''m excited to try it'
+    - was excited by the possibilities
+    - announcement excited a lot of interest
+    - 'I''m really excited about this'
+    - sounded genuinely excited
+    - 'I''m excited to see what happens next'
+    - get too excited yet
+    - 'it''s an exciting idea'
+    - idea interested me
+    - 'I''m interested in psychology'
+    - could I interest you in a free trial
+    - this may be interesting to you
+    - I’d be interested to hear what you think
+    - that question really interests me
+    - 'he''s deeply interested in history'
+    - that kind of work doesn’t interest me
+    - What interests me most is how people learn
+    - got interested in taking photos on walks
+    - delay concerns me
+    - this decision concerns everyone
+    - 'I''m concerned about the cost'
+    - this chapter is concerned with communication
+    - book concerns itself with social change
+    - are deeply concerned about the situation
+    - we’re increasingly concerned about the delays
+    - What concerns me most is the lack of information
+    - change directly concerns everyone on the team
+    - chapter is mainly concerned with motivation
+    - really admire her
+    - stopped to admire the view
+    - admire him for his honesty
+    - 'she''s admired for her courage'
+    - was a much admired teacher
+    - deeply admire her independence
+    - 'greatly admire what you''ve done'
+    - admire his courage
+    - admired her from afar
+    - admire her for speaking up at the meeting
+    - enjoy learning things when I can actually use them
+    - 'didn''t expect to enjoy the trip as much'
+    - sometimes I enjoy doing nothing for an entire afternoon
+    - love stories that leave me thinking for days afterward
+    - 'I''d love to hear what you think about it'
+    - loves working on projects where she can create
+    - like explanations that show the logic behind the grammar
+    - 'I''d like to spend more time practicing speaking'
+    - 'dislike being rushed when I''m trying to think carefully'
+    - came to dislike the long commute
+    - 'hate feeling like I''m wasting time on something'
+    - 'I''d hate to make the same mistake again'
+    - 'hated being treated as if her opinion didn''t matter'
+    - people often fear change even when the current
+    - feared making the wrong decision
+    - feared for her safety when she didn’t come home
+    - 'tend to worry about things that haven''t happened yet'
+    - delay worried me more than I expected
+    - mind working alone as long as I know
+    - would you mind explaining that again
+    - 'wouldn''t mind taking a few days off'
+    - regret not starting earlier
+    - regretted turning down the opportunity
+    - regret the decision
+    - miss having more free time to read
+    - nearly missed the train because I left too late
+    - if you focus only on grammar
+    - 'concentration suffers when I don''t sleep enough'
+    - relationship suffered because neither of them wanted to communicate
+    - can struggle with something without having to suffer
+    - still struggle to produce long sentences quickly
+    - struggled with the decision for several weeks
+    - 'struggling with something doesn''t mean you''re making no progress'
+    - usually takes me a while to relax
+    - 'find it easier to speak when I''m relaxed'
+    - sometimes you understand more when you stop forcing yourself
+    - bothers me when I don’t hear back for days
+    - 'noise doesn''t bother me as much as it'
+    - 'didn''t even bother to explain what happened'
+    - was surprised by how quickly I got used
+    - 'answer didn''t surprise me at all'
+    - sometimes the things
+    - was disappointed that the conversation ended so badly
+    - first version disappointed users because it felt unfinished
+    - 'it''s normal to feel disappointed when reality doesn''t'
+    - a good product should satisfy a real need
+    - 'I''m satisfied with the progress'
+    - frustrates me when I understand a sentence
+    - was frustrated by how slowly the project was moving
+    - repeated delays frustrated our efforts to launch on time
+    - annoys me when someone asks a question
+    - was annoyed with myself for forgetting something so simple
+    - constant interruptions annoyed everyone
+    - was upset because she felt nobody had listened
+    - 'didn''t realize my comment had upset him so much'
+    - 'it''s difficult to think clearly when you''re upset'
+    - words hurt more than I expected
+    - hurt my shoulder lifting the box
+    - sometimes people hurt each other without fully understanding
+    - new ideas excite me more when I can
+    - was excited to finally see the project working
+    - 'I''m especially interested in how people turn passive'
+    - 'topic didn''t interest me at first'
+    - What interests me most is the logic behind
+    - I’m concerned about how much time we have left
+    - new rule concerns anyone who works from home
+    - admire people who can stay calm under pressure
+    - admired his ability to explain complicated ideas simply
+    - 'can admire someone''s work without agreeing with everything'
+    - really enjoy
+    - thoroughly enjoy
+    - enjoy your time
+    - enjoy every moment
+    - absolutely love
+    - really like
+    - like better
+    - if you like
+    - dislike being rushed
+    - strongly dislike
+    - openly dislike
+    - come to dislike
+    - absolutely hate
+    - hate to admit
+    - hate to see
+    - fear the consequences
+    - have nothing to fear
+    - constantly worry
+    - start to worry
+    - worried sick
+    - worry yourself sick
+    - 'wouldn''t mind'
+    - never mind
+    - mind your own business
+    - deeply regret
+    - immediately regret
+    - really miss
+    - miss the deadline
+    - miss a call
+    - 'can''t miss'
+    - suffer a setback
+    - suffer badly
+    - suffer in silence
+    - suffer the consequences
+    - suffering from stress
+    - continue to struggle
+    - struggle alone
+    - struggle to keep up
+    - struggle to find time
+    - completely relax
+    - relax at home
+    - relax restrictions
+    - find it hard to relax
+    - really bother
+    - let it bother you
+    - 'can''t be bothered'
+    - pleasantly surprised
+    - genuinely surprised
+    - hardly surprising
+    - deeply disappointed
+    - slightly disappointed
+    - hate to disappoint
+    - never disappoint
+    - disappointing result
+    - fully satisfy
+    - satisfy demand
+    - satisfy curiosity
+    - highly satisfied
+    - satisfy a condition
+    - deeply frustrated
+    - increasingly frustrated
+    - frustrating experience
+    - really annoy
+    - slightly annoyed
+    - increasingly annoyed
+    - annoying habit
+    - deeply upset
+    - visibly upset
+    - upsetting news
+    - deeply hurt
+    - physically hurt
+    - emotionally hurt
+    - hurt badly
+    - really excited
+    - genuinely excited
+    - excited to see
+    - get excited
+    - exciting idea
+    - really interest
+    - deeply concerned
+    - be increasingly concerned about
+    - directly concern
+    - deeply admire
+    - greatly admire
+    - admire from afar
+  patterns:
+    - I enjoy [doing].
+    - 'I''d love to [do].'
+    - 'I''d like [someone] to [do].'
+    - I dislike [doing].
+    - I hate it when [clause].
+    - 'I''m worried about [something].'
+    - I worry that [clause].
+    - Would you mind [doing]?
+    - Do you mind if [clause]?
+    - I regret [doing].
+    - I regret to [do].
+    - I miss [doing].
+    - I struggle to [do].
+    - It bothers me when [clause].
+    - 'I''m surprised that [clause].'
+    - 'I''m disappointed that [clause].'
+    - 'I''m satisfied with [something].'
+    - What concerns me is [something].
+  chunk_models:
+    - structure: enjoy + noun
+      meaning: 喜欢、享受某事物
+      examples:
+        - really enjoyed the movie
+    - structure: enjoy doing
+      meaning: 喜欢做某事
+      examples:
+        - enjoy reading at night
+    - structure: enjoy yourself
+      meaning: 玩得开心
+      examples:
+        - did you enjoy yourself
+    - structure: enjoy being...
+      meaning: 享受处于某状态
+      examples:
+        - enjoy being alone sometimes
+    - structure: enjoy the experience
+      meaning: 享受经历
+      examples:
+        - try to enjoy the experience
+    - structure: really enjoy
+      meaning: 很喜欢
+      examples:
+        - really enjoy this kind of work
+    - structure: thoroughly enjoy
+      meaning: 非常享受
+      examples:
+        - thoroughly enjoyed the book
+    - structure: enjoy your time
+      meaning: 享受时光
+      examples:
+        - hope you enjoy your time here
+    - structure: enjoy doing something alone
+      meaning: 喜欢独自做某事
+      examples:
+        - enjoy walking alone
+    - structure: enjoy every moment
+      meaning: 享受每一刻
+      examples:
+        - try to enjoy every moment
+    - structure: love someone
+      meaning: 爱某人
+      examples:
+        - love my family
+    - structure: love something
+      meaning: 非常喜欢某物
+      examples:
+        - love this song
+    - structure: love doing
+      meaning: 很喜欢做某事
+      examples:
+        - love reading late at night
+    - structure: love to do
+      meaning: 很喜欢做某事
+      examples:
+        - love to walk here in the morning
+    - structure: would love to do
+      meaning: 非常想做
+      examples:
+        - 'I''d love to go with you'
+    - structure: absolutely love
+      meaning: 特别喜欢
+      examples:
+        - absolutely love this place
+    - structure: love having someone around
+      meaning: 喜欢有某人在身边
+      examples:
+        - love having you around
+    - structure: love the idea of
+      meaning: 很喜欢……这个想法
+      examples:
+        - love the idea of working remotely
+    - structure: love every minute of
+      meaning: 全程都很享受
+      examples:
+        - loved every minute of the trip
+    - structure: love someone deeply
+      meaning: 深爱某人
+      examples:
+        - loved her deeply
+    - structure: like + noun
+      meaning: 喜欢某物
+      examples:
+        - like this version better
+    - structure: like doing
+      meaning: 喜欢做某事
+      examples:
+        - like working alone
+    - structure: like to do
+      meaning: 喜欢 / 习惯做
+      examples:
+        - like to plan my day in advance
+    - structure: would like to do
+      meaning: 想要做
+      examples:
+        - 'I''d like to ask you something'
+    - structure: would like someone to do
+      meaning: 希望某人做
+      examples:
+        - 'I''d like you to check this'
+    - structure: really like
+      meaning: 很喜欢
+      examples:
+        - really like the way this is organized
+    - structure: like better
+      meaning: 更喜欢
+      examples:
+        - which one do you like better
+    - structure: like the idea of
+      meaning: 喜欢……这个想法
+      examples:
+        - like the idea of keeping things simple
+    - structure: if you like
+      meaning: 如果你愿意
+      examples:
+        - can stay here if you like
+    - structure: would you like something?
+      meaning: 你想要某物吗
+      examples:
+        - would you like some tea
+    - structure: dislike + noun
+      meaning: 不喜欢某物
+      examples:
+        - dislike crowded places
+    - structure: dislike someone
+      meaning: 不喜欢某人
+      examples:
+        - clearly dislikes me
+    - structure: dislike doing
+      meaning: 不喜欢做某事
+      examples:
+        - dislike waiting for people
+    - structure: dislike being + past participle
+      meaning: 不喜欢被……
+      examples:
+        - dislikes being watched while he works
+    - structure: dislike the idea of
+      meaning: 不喜欢……的想法
+      examples:
+        - dislike the idea of rushing the decision
+    - structure: dislike being rushed
+      meaning: 不喜欢被催
+      examples:
+        - dislike being rushed when I’m making a decision
+    - structure: strongly dislike
+      meaning: 很不喜欢
+      examples:
+        - strongly dislikes being interrupted
+    - structure: openly dislike
+      meaning: 明显表现出不喜欢
+      examples:
+        - openly disliked each other
+    - structure: dislike the way...
+      meaning: 不喜欢……的方式
+      examples:
+        - dislike the way he talks to new staff
+    - structure: come to dislike
+      meaning: 渐渐不喜欢
+      examples:
+        - over time, I came to dislike the long commute
+    - structure: hate + noun
+      meaning: 非常讨厌
+      examples:
+        - hate loud noises
+    - structure: hate doing
+      meaning: 很讨厌做某事
+      examples:
+        - hate waiting
+    - structure: hate to do
+      meaning: 不愿做某事
+      examples:
+        - 'hate to say this, but you''re wrong'
+    - structure: would hate to do
+      meaning: 很不希望发生
+      examples:
+        - 'I''d hate to lose all this work'
+    - structure: hate someone for doing
+      meaning: 因某事怨恨某人
+      examples:
+        - hated him for lying to her
+    - structure: absolutely hate
+      meaning: 极其讨厌
+      examples:
+        - absolutely hate being late
+    - structure: hate the idea of
+      meaning: 很讨厌……这个想法
+      examples:
+        - hate the idea of wasting time
+    - structure: hate to admit
+      meaning: 不愿承认
+      examples:
+        - hate to admit it, but you were right
+    - structure: hate it when...
+      meaning: 很讨厌……的时候
+      examples:
+        - hate it when plans change at the last minute
+    - structure: hate to see
+      meaning: 不忍看到
+      examples:
+        - hate to see you so upset
+    - structure: fear + noun
+      meaning: 害怕某物
+      examples:
+        - many people fear failure
+    - structure: fear doing
+      meaning: 害怕做某事会带来后果
+      examples:
+        - feared losing his job
+    - structure: fear that...
+      meaning: 担心……
+      examples:
+        - fear that we may be too late
+    - structure: be feared by
+      meaning: 被……害怕
+      examples:
+        - animal is feared by local villagers
+    - structure: fear the worst
+      meaning: 担心最坏情况
+      examples:
+        - 'when he didn''t call, we feared the worst'
+    - structure: fear something more than anything else
+      meaning: 最害怕某事
+      examples:
+        - feared losing control more than anything else
+    - structure: fear losing something
+      meaning: 害怕失去某物
+      examples:
+        - feared losing her independence
+    - structure: fear for someone's safety
+      meaning: 担心某人安全
+      examples:
+        - feared for his safety
+    - structure: fear the consequences
+      meaning: 担心后果
+      examples:
+        - feared the consequences of speaking out
+    - structure: have nothing to fear
+      meaning: 没什么可害怕的
+      examples:
+        - have nothing to fear from a little feedback
+    - structure: worry about
+      meaning: 担心某事
+      examples:
+        - worry about it
+    - structure: worry that...
+      meaning: 担心……
+      examples:
+        - 'worry that we''re moving too fast'
+    - structure: worry someone
+      meaning: 让某人担心
+      examples:
+        - silence worried me
+    - structure: be worried about
+      meaning: 对……感到担心
+      examples:
+        - 'I''m worried about the deadline'
+    - structure: nothing to worry about
+      meaning: 没什么可担心
+      examples:
+        - 'there''s nothing to worry about'
+    - structure: constantly worry
+      meaning: 一直担心
+      examples:
+        - constantly worries about money
+    - structure: worry too much
+      meaning: 过度担心
+      examples:
+        - worry too much
+    - structure: start to worry
+      meaning: 开始担心
+      examples:
+        - 'started to worry when she didn''t reply'
+    - structure: worried sick
+      meaning: 担心得不得了
+      examples:
+        - parents were worried sick
+    - structure: worry yourself sick
+      meaning: 担心得不得了
+      examples:
+        - worried himself sick waiting for the call
+    - structure: mind + noun
+      meaning: 介意某事
+      examples:
+        - mind the noise
+    - structure: mind doing
+      meaning: 介意做某事
+      examples:
+        - mind waiting
+    - structure: mind someone doing
+      meaning: 介意某人做某事
+      examples:
+        - do you mind me sitting here
+    - structure: would you mind doing
+      meaning: 你介意做……吗
+      examples:
+        - would you mind closing the door
+    - structure: do you mind if...
+      meaning: 你介意我……吗
+      examples:
+        - do you mind if I sit here
+    - structure: don't mind
+      meaning: 不介意
+      examples:
+        - mind at all
+    - structure: wouldn't mind
+      meaning: 挺想；不介意
+      examples:
+        - 'wouldn''t mind a cup of coffee'
+    - structure: never mind
+      meaning: 算了；没关系
+      examples:
+        - 'never mind. It''s not important'
+    - structure: mind your own business
+      meaning: 管好自己的事
+      examples:
+        - just mind your own business
+    - structure: mind the gap
+      meaning: 小心间隙
+      examples:
+        - mind the gap
+    - structure: regret + noun
+      meaning: 后悔某事
+      examples:
+        - regret my decision
+    - structure: regret doing
+      meaning: 后悔做过
+      examples:
+        - regret saying that
+    - structure: regret that...
+      meaning: 遗憾……
+      examples:
+        - regret that things ended this way
+    - structure: regret to say
+      meaning: 遗憾地说
+      examples:
+        - 'regret to say that we can''t accept the proposal'
+    - structure: live to regret
+      meaning: 将来会后悔
+      examples:
+        - may live to regret that decision
+    - structure: deeply regret
+      meaning: 深感后悔
+      examples:
+        - deeply regret what happened
+    - structure: immediately regret
+      meaning: 立刻后悔
+      examples:
+        - immediately regretted saying it
+    - structure: not regret doing
+      meaning: 不后悔做过
+      examples:
+        - don’t regret taking the job
+    - structure: regret the decision
+      meaning: 后悔决定
+      examples:
+        - later regretted the decision
+    - structure: regret not doing
+      meaning: 后悔没做
+      examples:
+        - regret not asking sooner
+    - structure: miss someone
+      meaning: 想念某人
+      examples:
+        - miss you
+    - structure: miss something
+      meaning: 错过某物 / 想念某事
+      examples:
+        - missed the bus
+    - structure: miss doing
+      meaning: 怀念做某事
+      examples:
+        - miss living by the sea
+    - structure: miss a chance
+      meaning: 错过机会
+      examples:
+        - miss the chance to ask questions
+    - structure: miss the point
+      meaning: 没抓住重点
+      examples:
+        - 'think you''re missing the point'
+    - structure: really miss
+      meaning: 非常想念
+      examples:
+        - really miss that place
+    - structure: miss out on
+      meaning: 错过体验 / 机会
+      examples:
+        - want to miss out on the opportunity
+    - structure: miss the deadline
+      meaning: 错过截止日期
+      examples:
+        - 'can''t afford to miss the deadline'
+    - structure: miss a call
+      meaning: 未接电话
+      examples:
+        - sorry, I missed your call
+    - structure: can't miss
+      meaning: 不会错过；很显眼
+      examples:
+        - 'can''t miss the building'
+    - structure: suffer from
+      meaning: 遭受某种问题
+      examples:
+        - suffers from back pain
+    - structure: suffer a loss
+      meaning: 遭受损失
+      examples:
+        - company suffered heavy losses
+    - structure: suffer damage
+      meaning: 遭受损坏
+      examples:
+        - building suffered serious damage
+    - structure: suffer because of
+      meaning: 因……受苦
+      examples:
+        - many people suffered because of the delay
+    - structure: make someone suffer
+      meaning: 让某人受苦
+      examples:
+        - decision made everyone suffer
+    - structure: suffer a setback
+      meaning: 遭遇挫折
+      examples:
+        - project suffered a major setback
+    - structure: suffer badly
+      meaning: 受损严重
+      examples:
+        - small businesses suffered badly
+    - structure: suffer in silence
+      meaning: 默默承受
+      examples:
+        - have to suffer in silence
+    - structure: suffer the consequences
+      meaning: 承担后果
+      examples:
+        - suffer the consequences of his decision
+    - structure: suffering from stress
+      meaning: 受压力困扰
+      examples:
+        - many employees are suffering from stress
+    - structure: struggle with something
+      meaning: 在某方面感到困难
+      examples:
+        - struggle with pronunciation
+    - structure: struggle to do
+      meaning: 努力但很难做到
+      examples:
+        - struggled to understand him
+    - structure: struggle against
+      meaning: 与……斗争
+      examples:
+        - struggled against strong winds
+    - structure: struggle for
+      meaning: 为……努力争取
+      examples:
+        - people struggled for equal rights
+    - structure: struggle on
+      meaning: 艰难地继续
+      examples:
+        - struggled on until help arrived
+    - structure: really struggle with
+      meaning: 非常吃力
+      examples:
+        - really struggle with long listening passages
+    - structure: continue to struggle
+      meaning: 持续困难
+      examples:
+        - company continues to struggle
+    - structure: struggle alone
+      meaning: 独自苦撑
+      examples:
+        - have to struggle alone
+    - structure: struggle to keep up
+      meaning: 很难跟上
+      examples:
+        - struggled to keep up with the discussion
+    - structure: struggle to find time
+      meaning: 很难抽出时间
+      examples:
+        - struggle to find time to read during the week
+    - structure: relax
+      meaning: 放松
+      examples:
+        - just relax
+    - structure: relax after
+      meaning: ……之后放松
+      examples:
+        - like to relax after work
+    - structure: help someone relax
+      meaning: 帮助某人放松
+      examples:
+        - music helps me relax
+    - structure: relax the rules
+      meaning: 放宽规定
+      examples:
+        - relaxed the rules last year
+    - structure: relax your shoulders
+      meaning: 放松肩膀
+      examples:
+        - take a breath and relax your shoulders
+    - structure: completely relax
+      meaning: 完全放松
+      examples:
+        - find it hard to completely relax
+    - structure: sit back and relax
+      meaning: 坐下来放松
+      examples:
+        - sit back and relax
+    - structure: relax at home
+      meaning: 在家放松
+      examples:
+        - just want to relax at home tonight
+    - structure: relax restrictions
+      meaning: 放宽限制
+      examples:
+        - club relaxed its membership restrictions
+    - structure: find it hard to relax
+      meaning: 很难放松下来
+      examples:
+        - find it hard to relax before a presentation
+    - structure: bother someone
+      meaning: 打扰 / 烦到某人
+      examples:
+        - does the noise bother you
+    - structure: bother to do
+      meaning: 费心去做
+      examples:
+        - 'didn''t bother to reply'
+    - structure: don't bother
+      meaning: 不用麻烦了
+      examples:
+        - 'bother. I''ll do it myself'
+    - structure: it doesn't bother me
+      meaning: 我不介意
+      examples:
+        - 'doesn''t bother me at all'
+    - structure: sorry to bother you
+      meaning: 抱歉打扰
+      examples:
+        - sorry to bother you, but can I ask something
+    - structure: really bother
+      meaning: 很困扰
+      examples:
+        - really bothers me when people interrupt
+    - structure: don't let it bother you
+      meaning: 别让它影响你
+      examples:
+        - let it bother you too much
+    - structure: can't be bothered
+      meaning: 懒得做
+      examples:
+        - 'can''t be bothered to cook tonight'
+    - structure: bother someone about
+      meaning: 因某事打扰某人
+      examples:
+        - want to bother him about something so small
+    - structure: what bothers me is...
+      meaning: 真正让我介意的是
+      examples:
+        - What bothers me is the lack of communication
+    - structure: surprise someone
+      meaning: 让某人惊讶
+      examples:
+        - result surprised me
+    - structure: be surprised by
+      meaning: 对……感到惊讶
+      examples:
+        - was surprised by his reaction
+    - structure: be surprised that...
+      meaning: 惊讶于……
+      examples:
+        - was surprised that he agreed
+    - structure: be surprised to do
+      meaning: 做某事时发现很意外
+      examples:
+        - was surprised to see her there
+    - structure: It surprises someone that...
+      meaning: 某事令某人惊讶
+      examples:
+        - surprised me that nobody asked about the cost
+    - structure: pleasantly surprised
+      meaning: 惊喜
+      examples:
+        - was pleasantly surprised by the result
+    - structure: genuinely surprised
+      meaning: 真正感到惊讶
+      examples:
+        - was genuinely surprised
+    - structure: hardly surprising
+      meaning: 并不奇怪
+      examples:
+        - 'given the situation, it''s hardly surprising'
+    - structure: surprise someone with
+      meaning: 用某物给某人惊喜
+      examples:
+        - surprised her with a gift
+    - structure: surprise someone by doing
+      meaning: 用某个举动给人惊喜
+      examples:
+        - surprised us by turning up early
+    - structure: disappoint someone
+      meaning: 让某人失望
+      examples:
+        - want to disappoint you
+    - structure: be disappointed with
+      meaning: 对某人 / 某物失望
+      examples:
+        - 'I''m disappointed with the result'
+    - structure: be disappointed by
+      meaning: 因某事失望
+      examples:
+        - was disappointed by his reaction
+    - structure: be disappointed that...
+      meaning: 对……感到失望
+      examples:
+        - 'I''m disappointed that we couldn''t finish'
+    - structure: be disappointed to find
+      meaning: 发现……时失望
+      examples:
+        - was disappointed to find the store closed
+    - structure: deeply disappointed
+      meaning: 非常失望
+      examples:
+        - was deeply disappointed
+    - structure: slightly disappointed
+      meaning: 有点失望
+      examples:
+        - was slightly disappointed with the ending
+    - structure: hate to disappoint
+      meaning: 不愿让人失望
+      examples:
+        - hate to disappoint you, but we’re fully booked
+    - structure: never disappoint
+      meaning: 从不让人失望
+      examples:
+        - this place never disappoints
+    - structure: disappointing result
+      meaning: 令人失望的结果
+      examples:
+        - result was disappointing
+    - structure: satisfy someone
+      meaning: 让某人满意
+      examples:
+        - 'answer didn''t satisfy me'
+    - structure: satisfy a need
+      meaning: 满足需求
+      examples:
+        - product satisfies a real need
+    - structure: satisfy a requirement
+      meaning: 满足要求
+      examples:
+        - design satisfies all the requirements
+    - structure: be satisfied with
+      meaning: 对……满意
+      examples:
+        - 'I''m satisfied with the result'
+    - structure: be satisfied that...
+      meaning: 确信并满意于……
+      examples:
+        - 'I''m satisfied that we''ve done enough'
+    - structure: fully satisfy
+      meaning: 完全满足
+      examples:
+        - 'solution doesn''t fully satisfy our needs'
+    - structure: satisfy demand
+      meaning: 满足需求
+      examples:
+        - 'supply can''t satisfy demand'
+    - structure: satisfy curiosity
+      meaning: 满足好奇心
+      examples:
+        - opened the box just to satisfy my curiosity
+    - structure: highly satisfied
+      meaning: 非常满意
+      examples:
+        - most users were highly satisfied
+    - structure: satisfy a condition
+      meaning: 满足一个条件
+      examples:
+        - application satisfies every condition for entry
+    - structure: frustrate someone
+      meaning: 让某人感到挫败
+      examples:
+        - problem frustrated me
+    - structure: be frustrated with
+      meaning: 对某人 / 某事感到挫败
+      examples:
+        - 'I''m frustrated with myself'
+    - structure: be frustrated by
+      meaning: 因……感到挫败
+      examples:
+        - users were frustrated by the slow system
+    - structure: be frustrated that...
+      meaning: 因某事实感到挫败
+      examples:
+        - 'I''m frustrated that I still can''t do it naturally'
+    - structure: become frustrated
+      meaning: 逐渐感到挫败
+      examples:
+        - became frustrated after several failures
+    - structure: deeply frustrated
+      meaning: 非常挫败
+      examples:
+        - felt deeply frustrated
+    - structure: increasingly frustrated
+      meaning: 越来越挫败
+      examples:
+        - users became increasingly frustrated
+    - structure: frustrating experience
+      meaning: 令人挫败的经历
+      examples:
+        - was a frustrating experience
+    - structure: frustrate someone’s efforts
+      meaning: 阻碍某人的努力
+      examples:
+        - interruptions frustrated our efforts to finish on time
+    - structure: It frustrates me when...
+      meaning: 遇到……我会觉得挫败
+      examples:
+        - frustrates me when the same problem keeps coming back
+    - structure: annoy someone
+      meaning: 让某人烦
+      examples:
+        - that sound annoys me
+    - structure: be annoyed with someone
+      meaning: 对某人感到生气 / 烦
+      examples:
+        - 'I''m annoyed with him'
+    - structure: be annoyed by something
+      meaning: 被某事烦到
+      examples:
+        - was annoyed by the constant noise
+    - structure: be annoyed that...
+      meaning: 因某事烦躁
+      examples:
+        - 'I''m annoyed that he didn''t tell me earlier'
+    - structure: get annoyed
+      meaning: 开始烦躁
+      examples:
+        - get annoyed
+    - structure: really annoy
+      meaning: 真让人烦
+      examples:
+        - really annoys me when people do that
+    - structure: slightly annoyed
+      meaning: 有点烦
+      examples:
+        - was slightly annoyed
+    - structure: increasingly annoyed
+      meaning: 越来越烦
+      examples:
+        - became increasingly annoyed
+    - structure: annoying habit
+      meaning: 烦人的习惯
+      examples:
+        - has an annoying habit of interrupting people
+    - structure: find something annoying
+      meaning: 觉得某事烦人
+      examples:
+        - find that sound really annoying
+    - structure: upset someone
+      meaning: 让某人难过 / 不安
+      examples:
+        - 'didn''t mean to upset you'
+    - structure: be upset about
+      meaning: 因某事难过
+      examples:
+        - was upset about the decision
+    - structure: be upset with someone
+      meaning: 生某人的气
+      examples:
+        - are you upset with me
+    - structure: be upset that...
+      meaning: 因……感到难受
+      examples:
+        - was upset that nobody had told him
+    - structure: get upset
+      meaning: 情绪变得不好
+      examples:
+        - get upset over something so small
+    - structure: deeply upset
+      meaning: 非常难过
+      examples:
+        - was deeply upset by what happened
+    - structure: visibly upset
+      meaning: 明显情绪不好
+      examples:
+        - looked visibly upset
+    - structure: upset someone’s plans
+      meaning: 打乱某人的计划
+      examples:
+        - cancellation upset our plans for the weekend
+    - structure: upsetting news
+      meaning: 令人难过的消息
+      examples:
+        - received some upsetting news
+    - structure: didn’t mean to upset someone
+      meaning: 无意让某人难过
+      examples:
+        - didn’t mean to upset you
+    - structure: hurt someone
+      meaning: 伤害某人
+      examples:
+        - never wanted to hurt you
+    - structure: hurt yourself
+      meaning: 弄伤自己
+      examples:
+        - be careful not to hurt yourself
+    - structure: something hurts
+      meaning: 某处疼
+      examples:
+        - back hurts
+    - structure: hurt someone's feelings
+      meaning: 伤害感情
+      examples:
+        - 'didn''t mean to hurt your feelings'
+    - structure: be hurt by
+      meaning: 被……伤害
+      examples:
+        - was deeply hurt by his words
+    - structure: deeply hurt
+      meaning: 深受伤害
+      examples:
+        - was deeply hurt by the rejection
+    - structure: physically hurt
+      meaning: 身体受伤
+      examples:
+        - nobody was physically hurt
+    - structure: emotionally hurt
+      meaning: 情感受伤
+      examples:
+        - felt emotionally hurt
+    - structure: hurt badly
+      meaning: 伤得很重
+      examples:
+        - was badly hurt in the accident
+    - structure: it hurts to...
+      meaning: ……让人很难受
+      examples:
+        - hurts to lose someone you trust
+    - structure: excite someone
+      meaning: 让某人兴奋
+      examples:
+        - idea really excites me
+    - structure: be excited about
+      meaning: 对……感到期待
+      examples:
+        - 'I''m excited about the project'
+    - structure: be excited to do
+      meaning: 很期待做
+      examples:
+        - 'I''m excited to try it'
+    - structure: be excited by
+      meaning: 被……激发兴奋
+      examples:
+        - was excited by the possibilities
+    - structure: excite interest
+      meaning: 激起兴趣
+      examples:
+        - announcement excited a lot of interest
+    - structure: really excited
+      meaning: 非常兴奋
+      examples:
+        - 'I''m really excited about this'
+    - structure: genuinely excited
+      meaning: 真心期待
+      examples:
+        - sounded genuinely excited
+    - structure: excited to see
+      meaning: 很期待看到
+      examples:
+        - 'I''m excited to see what happens next'
+    - structure: get excited
+      meaning: 兴奋起来
+      examples:
+        - get too excited yet
+    - structure: exciting idea
+      meaning: 令人兴奋的想法
+      examples:
+        - 'it''s an exciting idea'
+    - structure: interest someone
+      meaning: 引起某人兴趣
+      examples:
+        - idea interested me
+    - structure: be interested in
+      meaning: 对……感兴趣
+      examples:
+        - 'I''m interested in psychology'
+    - structure: interest someone in something
+      meaning: 引起某人对某事的兴趣
+      examples:
+        - could I interest you in a free trial
+    - structure: interesting to someone
+      meaning: 对某人有趣
+      examples:
+        - this may be interesting to you
+    - structure: be interested to hear
+      meaning: 很想听听
+      examples:
+        - I’d be interested to hear what you think
+    - structure: really interest
+      meaning: 很吸引
+      examples:
+        - that question really interests me
+    - structure: deeply interested in
+      meaning: 对……很感兴趣
+      examples:
+        - 'he''s deeply interested in history'
+    - structure: not interest someone
+      meaning: 引不起某人的兴趣
+      examples:
+        - that kind of work doesn’t interest me
+    - structure: interest someone most
+      meaning: 最吸引某人
+      examples:
+        - What interests me most is how people learn
+    - structure: get interested in doing
+      meaning: 开始对做某事感兴趣
+      examples:
+        - got interested in taking photos on walks
+    - structure: concern someone
+      meaning: 让某人担忧
+      examples:
+        - delay concerns me
+    - structure: concern someone / something
+      meaning: 与某人或某事有关
+      examples:
+        - this decision concerns everyone
+    - structure: be concerned about
+      meaning: 对……担忧
+      examples:
+        - 'I''m concerned about the cost'
+    - structure: be concerned with
+      meaning: 涉及；关注
+      examples:
+        - this chapter is concerned with communication
+    - structure: as far as I'm concerned
+      meaning: 就我而言
+      examples:
+        - 'as far as I''m concerned, the issue is settled'
+    - structure: concern itself with
+      meaning: 关注、涉及某个主题
+      examples:
+        - book concerns itself with social change
+    - structure: deeply concerned
+      meaning: 非常担忧
+      examples:
+        - are deeply concerned about the situation
+    - structure: be increasingly concerned about
+      meaning: 越来越担忧
+      examples:
+        - we’re increasingly concerned about the delays
+    - structure: concern someone most
+      meaning: 最让某人担心
+      examples:
+        - What concerns me most is the lack of information
+    - structure: directly concern
+      meaning: 与……直接相关
+      examples:
+        - change directly concerns everyone on the team
+    - structure: be mainly concerned with
+      meaning: 主要涉及
+      examples:
+        - chapter is mainly concerned with motivation
+    - structure: admire someone
+      meaning: 欣赏 / 敬佩某人
+      examples:
+        - really admire her
+    - structure: admire something
+      meaning: 欣赏某物
+      examples:
+        - stopped to admire the view
+    - structure: admire someone for something
+      meaning: 因某事敬佩某人
+      examples:
+        - admire him for his honesty
+    - structure: be admired for
+      meaning: 因……受到赞赏
+      examples:
+        - 'she''s admired for her courage'
+    - structure: much admired
+      meaning: 深受敬佩
+      examples:
+        - was a much admired teacher
+    - structure: deeply admire
+      meaning: 非常敬佩
+      examples:
+        - deeply admire her independence
+    - structure: greatly admire
+      meaning: 十分欣赏
+      examples:
+        - 'greatly admire what you''ve done'
+    - structure: admire someone's courage
+      meaning: 敬佩勇气
+      examples:
+        - admire his courage
+    - structure: admire from afar
+      meaning: 远远欣赏
+      examples:
+        - admired her from afar
+    - structure: admire someone for doing
+      meaning: 因为某个行为而敬佩某人
+      examples:
+        - admire her for speaking up at the meeting
+  exercises:
+    enabled: true
+    pipeline: []

@@ -1,0 +1,41 @@
+learning:
+  exercises:
+    pipeline:
+      - key: nice-to-see
+        type: pattern_drill
+        title: Nice / Good to see：又见到你、我也是、别用 meet
+        pattern: Nice / Good to see [someone].
+        patternMeaning: 很高兴见到……
+        direction: zh_to_en
+        items:
+          - zh: 很高兴又见到你。
+            answer: Good to see you again.
+            hint: again 是又一次
+          - zh: 嘿，很高兴见到你！我也是！
+            answer: 'A: Hey, good to see you! B: You too!'
+            hint: You too 是我也是
+          - zh: 很高兴见到你。
+            answer: Nice to see you.
+            hint: 已经认识的人用 see
+          - zh: 别说 meet。我们已经认识了，说 see。
+            answer: Don't say meet. We already know each other. Say see.
+            hint: meet 和 see 分开
+          - zh: 很高兴见到你们。
+            answer: Nice to see you guys.
+            hint: you guys 是你们
+      - key: nice-to-see-listen
+        type: pattern_drill
+        title: 听懂很高兴见到你
+        pattern: Nice / Good to see [someone].
+        patternMeaning: 很高兴见到……
+        direction: en_to_zh
+        items:
+          - en: Good to see you again.
+            answer: 很高兴又见到你。
+            hint: again 是又
+          - en: Nice to see you too.
+            answer: 我也很高兴见到你。
+            hint: too 是也
+          - en: 'A: Hey, good to see you! B: You too!'
+            answer: A：嘿，很高兴见到你！B：我也是！
+            hint: You too 很口语

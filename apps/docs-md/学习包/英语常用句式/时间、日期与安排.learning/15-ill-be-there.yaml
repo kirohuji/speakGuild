@@ -1,0 +1,41 @@
+learning:
+  exercises:
+    pipeline:
+      - key: ill-be-there
+        type: pattern_drill
+        title: I'll be there：七点、八点左右、她六点半前、八点
+        pattern: I'll be there at [time].
+        patternMeaning: 我会在……到。
+        direction: zh_to_en
+        items:
+          - zh: 我七点到。
+            answer: I'll be there at seven.
+            hint: at seven 是七点
+          - zh: 我八点左右到。
+            answer: I'll be there around eight.
+            hint: around 是左右
+          - zh: 她六点半之前到。
+            answer: She'll be there by six thirty.
+            hint: by 是不晚于这个时间
+          - zh: 我七点到不了。我八点到。
+            answer: I won't be there at seven. I'll be there at eight.
+            hint: won't be there 是到不了
+          - zh: 你几点到？我大概六点半到。
+            answer: 'A: What time will you get here? B: I''ll be there at about six thirty.'
+            hint: at about 是大概
+      - key: ill-be-there-listen
+        type: pattern_drill
+        title: 听懂 I'll be there
+        pattern: I'll be there at [time].
+        patternMeaning: 我会在……到。
+        direction: en_to_zh
+        items:
+          - en: I'll be there in ten minutes.
+            answer: 我十分钟后到。
+            hint: in ten minutes 是多久以后，不是几点
+          - en: We'll be there at seven.
+            answer: 我们七点到。
+            hint: 换成 we
+          - en: 'A: What time will you get here? B: I''ll be there around eight.'
+            answer: A：你几点到？B：我八点左右到。
+            hint: around eight 是八点左右

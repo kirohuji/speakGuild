@@ -1,0 +1,41 @@
+learning:
+  exercises:
+    pipeline:
+      - key: 17-tell-forms
+        type: pattern_drill
+        title: tell：三种形式选用
+        pattern: tell / told / told
+        patternMeaning: 告诉、讲述、辨别
+        direction: zh_to_en
+        items:
+          - zh: "请告诉我真相。（\r）"
+            answer: Please tell me the truth.
+            hint: 选用正确的 tell 形式
+          - zh: "她把一切都告诉了我。（\r）"
+            answer: She told me everything.
+            hint: 选用正确的 tell 形式
+          - zh: "我以前告诉过你。（\r）"
+            answer: I've told you before.
+            hint: 选用正确的 tell 形式
+          - zh: 有人告诉我们待在室内。（过去分词（被动））
+            answer: We were told to stay inside.
+            hint: 被动：be + 过去分词 V3
+      - key: 17-tell-forms-listen
+        type: pattern_drill
+        title: 听辨 tell 的形式
+        pattern: tell / told / told
+        patternMeaning: 告诉、讲述、辨别
+        direction: en_to_zh
+        items:
+          - en: Please tell me the truth.
+            answer: "请告诉我真相。（\r）"
+            hint: 先找时态线索，再判断是 V1 / V2 / V3
+          - en: She told me everything.
+            answer: "她把一切都告诉了我。（\r）"
+            hint: 先找时态线索，再判断是 V1 / V2 / V3
+          - en: I've told you before.
+            answer: "我以前告诉过你。（\r）"
+            hint: 先找时态线索，再判断是 V1 / V2 / V3
+          - en: We were told to stay inside.
+            answer: 有人告诉我们待在室内。（过去分词（被动））
+            hint: 先找时态线索，再判断是 V1 / V2 / V3

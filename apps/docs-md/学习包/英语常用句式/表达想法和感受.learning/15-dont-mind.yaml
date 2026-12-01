@@ -1,0 +1,41 @@
+learning:
+  exercises:
+    pipeline:
+      - key: dont-mind
+        type: pattern_drill
+        title: I don't mind：下雨、等、去哪儿、晚走
+        pattern: I don't mind [noun / V-ing].
+        patternMeaning: 我不介意……
+        direction: zh_to_en
+        items:
+          - zh: 我不介意下雨。
+            answer: I don't mind the rain.
+            hint: mind 后可接名词
+          - zh: 我不介意等。
+            answer: I don't mind waiting.
+            hint: waiting 用 V-ing
+          - zh: 她不介意晚一点走。
+            answer: She doesn't mind leaving a little later.
+            hint: 换成 she
+          - zh: 去哪儿我都不介意，只要有好喝的咖啡就行。
+            answer: I don't mind where we go, as long as there's good coffee.
+            hint: as long as 是只要
+          - zh: 我们晚一点走可以吗？可以，我不介意等。
+            answer: 'A: Is it okay if we leave a little later? B: Sure, I don''t mind waiting.'
+            hint: Sure 先答应
+      - key: dont-mind-listen
+        type: pattern_drill
+        title: 听懂 I don't mind
+        pattern: I don't mind [noun / V-ing].
+        patternMeaning: 我不介意……
+        direction: en_to_zh
+        items:
+          - en: I don't mind waiting.
+            answer: 我不介意等。
+            hint: waiting 是等
+          - en: I don't mind where we go, as long as there's good coffee.
+            answer: 去哪儿我都不介意，只要有好喝的咖啡就行。
+            hint: as long as 是只要
+          - en: 'A: Is it okay if we leave a little later? B: Sure, I don''t mind waiting.'
+            answer: A：我们晚一点走可以吗？B：可以，我不介意等。
+            hint: a little later 是晚一点

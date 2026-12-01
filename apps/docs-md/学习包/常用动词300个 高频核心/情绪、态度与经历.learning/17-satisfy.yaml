@@ -1,0 +1,386 @@
+learning:
+  exercises:
+    pipeline:
+      - key: satisfied-with-result
+        kind: chunk
+        type: chunk_substitution
+        title: 说对结果满意
+        chunk: I'm satisfied with the result
+        chunkMeaning: 结果可以接受
+        direction: zh_to_en
+        items:
+          - zh: 我对结果满意。
+            answer: I'm satisfied with the result.
+            hint: I'm satisfied with the result
+          - zh: 签 off 前她在看板上勾了绿勾。
+            answer: Before sign-off, she said she's satisfied with the result.
+            hint: sign-off
+          - zh: 客户回访只写了一句：达标。
+            answer: The follow-up said they're satisfied with the result.
+            hint: follow-up
+      - key: satisfied-that-enough
+        kind: chunk
+        type: chunk_substitution
+        title: 说确信已经够了
+        chunk: I'm satisfied that we've done enough
+        chunkMeaning: 相信我们做到位了
+        direction: zh_to_en
+        items:
+          - zh: 我确信我们已经做得够多了。
+            answer: I'm satisfied that we've done enough.
+            hint: I'm satisfied that we've done enough
+          - zh: 凌晨两点，组长叫大家停手回家。
+            answer: At two a.m., the lead said he's satisfied that we've done enough.
+            hint: At two a.m.
+          - zh: 法官质询后律师表示不必再举证。
+            answer: After questioning, counsel said they're satisfied that they've done enough.
+            hint: counsel
+      - key: answer-didnt-satisfy
+        kind: chunk
+        type: chunk_substitution
+        title: 说回答没让我满意
+        chunk: the answer didn't satisfy me
+        chunkMeaning: 答复不能说服我
+        direction: zh_to_en
+        items:
+          - zh: 这个回答没让我满意。
+            answer: The answer didn't satisfy me.
+            hint: The answer didn't satisfy me
+          - zh: FAQ 里套话太多，她追问三封邮件。
+            answer: After the boilerplate FAQ, she said the answer didn't satisfy me.
+            hint: boilerplate FAQ
+          - zh: 听证会上议员摇头，表示要书面补充。
+            answer: In the hearing, the senator said the answer didn't satisfy him.
+            hint: senator
+      - key: satisfies-real-need
+        kind: chunk
+        type: chunk_substitution
+        title: 说产品满足真实需求
+        chunk: the product satisfies a real need
+        chunkMeaning: 产品击中刚需
+        direction: zh_to_en
+        items:
+          - zh: 这款产品满足真实需求。
+            answer: The product satisfies a real need.
+            hint: The product satisfies a real need
+          - zh: 田野访谈里农户不断点头。
+            answer: In field interviews, farmers said the tool satisfies a real need.
+            hint: farmers
+          - zh: 投资备忘第一句就写市场痛点对上了。
+            answer: The memo opens saying the product satisfies a real need in clinics.
+            hint: in clinics
+      - key: satisfies-requirements
+        kind: chunk
+        type: chunk_substitution
+        title: 说设计满足全部要求
+        chunk: the design satisfies all the requirements
+        chunkMeaning: 设计过关
+        direction: zh_to_en
+        items:
+          - zh: 设计满足全部要求。
+            answer: The design satisfies all the requirements.
+            hint: The design satisfies all the requirements
+          - zh: 合规在盖章邮件里一次性通过。
+            answer: Compliance wrote that the design satisfies all the requirements.
+            hint: Compliance
+          - zh: 验收会上乙方朗读了检测条目。
+            answer: At acceptance, they showed the design satisfies all the requirements.
+            hint: At acceptance
+      - key: doesnt-fully-satisfy
+        kind: chunk
+        type: chunk_substitution
+        title: 说方案没能完全满足
+        chunk: the solution doesn't fully satisfy our needs
+        chunkMeaning: 方案只解决了一部分
+        direction: zh_to_en
+        items:
+          - zh: 这个方案没能完全满足我们的需求。
+            answer: The solution doesn't fully satisfy our needs.
+            hint: The solution doesn't fully satisfy our needs
+          - zh: POC 能跑通主流程，却缺报表。
+            answer: The POC runs, but it doesn't fully satisfy our needs on reporting.
+            hint: on reporting
+          - zh: 采购在比价表里打了黄色备注。
+            answer: Procurement noted the solution doesn't fully satisfy our needs on uptime.
+            hint: on uptime
+      - key: cant-satisfy-demand
+        kind: chunk
+        type: chunk_substitution
+        title: 说供给赶不上需求
+        chunk: supply can't satisfy demand
+        chunkMeaning: 供不应求
+        direction: zh_to_en
+        items:
+          - zh: 供给满足不了需求。
+            answer: Supply can't satisfy demand.
+            hint: Supply can't satisfy demand
+          - zh: 芯片短缺那年首页横幅写满缺货。
+            answer: During the chip crunch, supply couldn't satisfy demand for months.
+            hint: chip crunch
+          - zh: 市长在记者会上承认疫苗预约爆满。
+            answer: The mayor admitted supply can't satisfy demand for appointments.
+            hint: for appointments
+      - key: satisfy-curiosity
+        kind: chunk
+        type: chunk_substitution
+        title: 说满足好奇心
+        chunk: opened the box just to satisfy my curiosity
+        chunkMeaning: 开箱只为看个究竟
+        direction: zh_to_en
+        items:
+          - zh: 我开箱只是为了满足好奇心。
+            answer: I opened the box just to satisfy my curiosity.
+            hint: I opened the box just to satisfy my curiosity
+          - zh: 包裹写着勿拆，她还是撕了封条。
+            answer: Though it said do not open, she did just to satisfy her curiosity.
+            hint: do not open
+          - zh: 博客标题：拆机只为验证谣言。
+            answer: The blog says he opened it just to satisfy his curiosity about the rumor.
+            hint: about the rumor
+      - key: highly-satisfied
+        kind: chunk
+        type: chunk_substitution
+        title: 说用户非常满意
+        chunk: most users were highly satisfied
+        chunkMeaning: 多数用户很满意
+        direction: zh_to_en
+        items:
+          - zh: 大多数用户非常满意。
+            answer: Most users were highly satisfied.
+            hint: Most users were highly satisfied
+          - zh: NPS 报告里绿色区域占七成以上。
+            answer: In the NPS deck, most users were highly satisfied after the fix.
+            hint: after the fix
+          - zh: 发布会上 CEO 引用调查数字。
+            answer: On stage, the CEO said most users were highly satisfied with support.
+            hint: with support
+      - key: satisfies-condition-entry
+        kind: chunk
+        type: chunk_substitution
+        title: 说申请满足报名条件
+        chunk: the application satisfies every condition for entry
+        chunkMeaning: 申请符合全部条件
+        direction: zh_to_en
+        items:
+          - zh: 这份申请满足所有报名条件。
+            answer: The application satisfies every condition for entry.
+            hint: The application satisfies every condition for entry
+          - zh: 秘书处核对清单后绿灯放行。
+            answer: After the checklist, staff confirmed the application satisfies every condition for entry.
+            hint: After the checklist
+          - zh: 奖学金 FAQ 写明缺一项就退件。
+            answer: The FAQ says the application must satisfy every condition for entry.
+            hint: must satisfy
+      - key: satisfied-with-progress
+        kind: chunk
+        type: chunk_substitution
+        title: 说对进展满意
+        chunk: I'm satisfied with the progress
+        chunkMeaning: 进度让人放心
+        direction: zh_to_en
+        items:
+          - zh: 我对进展满意。
+            answer: I'm satisfied with the progress.
+            hint: I'm satisfied with the progress
+          - zh: 月度复盘上导师说焦虑可以停了。
+            answer: In the monthly review, my mentor said he's satisfied with the progress.
+            hint: monthly review
+          - zh: 董事会简略写道：轨迹符合预期。
+            answer: The board wrote that it's satisfied with the progress so far.
+            hint: so far
+      - key: satisfy-listen
+        kind: chunk
+        type: chunk_substitution
+        title: 听懂满意与否
+        chunk: satisfy
+        chunkMeaning: 使满意；满足
+        direction: en_to_zh
+        items:
+          - en: I'm satisfied that we've done enough for this release, even if the edge cases wait for next sprint.
+            answer: 边缘情况下周再说也行，我相信这版 release 我们已经做得够多了。
+            hint: next sprint
+          - en: The solution doesn't fully satisfy our needs on reporting, so finance asked for a second vendor quote.
+            answer: 报表这块方案没完全满足我们，财务所以要再要一份报价。
+            hint: second vendor quote
+          - en: I opened the box just to satisfy my curiosity about whether the parts matched the leaked photos.
+            answer: 我开箱只是为了满足好奇心，看看零件是否和泄露图一致。
+            hint: leaked photos
+      - key: satisfy-state
+        type: vocab_sentence_building
+        title: 说满足需求与 be satisfied
+        vocabWord: satisfy
+        vocabMeaning: 使满意；满足
+        direction: zh_to_en
+        patterns:
+          - chunk: satisfy a need
+            items:
+              - zh: 这款折叠书桌满足小户型刚需。
+                answer: This foldable desk satisfies a real need in small flats.
+                hint: small flats
+              - zh: 夜班热线满足了孤独来电者倾诉的需求。
+                answer: The night hotline satisfies a need to talk for lonely callers.
+                hint: to talk
+          - chunk: be satisfied with
+            items:
+              - zh: 她对试妆效果挺满意。
+                answer: She's satisfied with the trial makeup.
+                hint: trial makeup
+              - zh: 投资方对第一季度现金流满意。
+                answer: Investors are satisfied with Q1 cash flow.
+                hint: Q1 cash flow
+          - chunk: be satisfied that
+            items:
+              - zh: 他确信记录已对齐。
+                answer: He's satisfied that the records line up.
+                hint: line up
+              - zh: 我们满意于安全培训全覆盖。
+                answer: We're satisfied that safety training reached everyone.
+                hint: reached everyone
+      - key: satisfy-someone-other
+        type: pattern_drill
+        title: 在别的事上让人满意
+        pattern: satisfy [someone]
+        patternMeaning: 让某人满意
+        direction: zh_to_en
+        items:
+          - zh: 详细时间线平息了股东质疑。
+            answer: The detailed timeline satisfied shareholders.
+            hint: shareholders
+          - zh: 额外样张让编辑点头过稿。
+            answer: Extra samples satisfied the editor.
+            hint: Extra samples
+          - zh: 退款加送修终于安抚了投诉客户。
+            answer: A refund plus repair satisfied the complainant.
+            hint: complainant
+      - key: satisfy-need-other
+        type: pattern_drill
+        title: 满足别的需求
+        pattern: satisfy [a need / demand]
+        patternMeaning: 满足……
+        direction: zh_to_en
+        items:
+          - zh: 社区菜园满足邻里自种愿望。
+            answer: The community plot satisfies a need to grow food locally.
+            hint: grow food locally
+          - zh: 周末加开班次缓解通勤拥挤。
+            answer: Extra weekend trains satisfy rush-hour demand.
+            hint: rush-hour demand
+          - zh: 字幕版满足听障观众需求。
+            answer: Captioned shows satisfy demand from deaf viewers.
+            hint: deaf viewers
+      - key: be-satisfied-with-other
+        type: pattern_drill
+        title: 对别的事满意
+        pattern: be satisfied with [something]
+        patternMeaning: 对……满意
+        direction: zh_to_en
+        items:
+          - zh: 裁判对自己判罚的一致性满意。
+            answer: The ref is satisfied with the consistency of his calls.
+            hint: consistency of his calls
+          - zh: 学生对宿舍网速满意。
+            answer: Students are satisfied with dorm Wi-Fi speed.
+            hint: Wi-Fi speed
+          - zh: 主编对本期封面摄影满意。
+            answer: The editor-in-chief was satisfied with the cover shoot.
+            hint: cover shoot
+      - key: be-satisfied-that-other
+        type: pattern_drill
+        title: 确信别的结论
+        pattern: be satisfied that [clause]
+        patternMeaning: 确信……
+        direction: zh_to_en
+        items:
+          - zh: 审计满意于库存账实相符。
+            answer: Auditors are satisfied that inventory matches the books.
+            hint: matches the books
+          - zh: 家长满意于校方已跟进欺凌举报。
+            answer: Parents are satisfied that the school followed up on bullying reports.
+            hint: followed up
+          - zh: 律师满意于证人陈述前后一致。
+            answer: Counsel was satisfied that the witness stayed consistent.
+            hint: stayed consistent
+      - key: fully-satisfy-other
+        type: pattern_drill
+        title: 完全满足别的事项
+        pattern: fully satisfy [something]
+        patternMeaning: 完全满足……
+        direction: zh_to_en
+        items:
+          - zh: 新协议完全满足出口合规条款。
+            answer: The new pact fully satisfies export compliance clauses.
+            hint: export compliance
+          - zh: 补丁完全满足性能 SLA。
+            answer: The patch fully satisfies the performance SLA.
+            hint: performance SLA
+          - zh: 膳食计划完全满足训练师卡路里指标。
+            answer: The meal plan fully satisfies the trainer's calorie targets.
+            hint: calorie targets
+      - key: satisfy-curiosity-other
+        type: pattern_drill
+        title: 为满足好奇心做别的事
+        pattern: satisfy [my] curiosity
+        patternMeaning: 满足好奇心
+        direction: zh_to_en
+        items:
+          - zh: 他查档案只为弄清家族史。
+            answer: He dug in the archives to satisfy his curiosity about his family tree.
+            hint: family tree
+          - zh: 孩子拆开遥控只为看里面齿轮。
+            answer: The kid cracked the remote to satisfy his curiosity about the gears.
+            hint: about the gears
+          - zh: 记者电话采访只为核实传闻。
+            answer: The reporter called sources to satisfy her curiosity about the rumor.
+            hint: about the rumor
+      - key: satisfied-result-build
+        type: sentence_decomposition
+        title: 把对结果满意说完整
+        sourceKind: chunk
+        sourceText: I'm satisfied with the result
+        fullSentence: I'm satisfied with the result because every tester who hated the beta signed off once we fixed the two bugs they kept hitting.
+        fullSentenceZh: 讨厌试用版的测试者在两个老 bug 修掉后都签字了，所以我对结果满意。
+        levels:
+          - level: 1
+            label: 核心句
+            en: I'm satisfied with the result.
+            zh: 我对结果满意。
+            highlight: ''
+            hint: 先说对结果满意
+          - level: 2
+            label: 加测试者
+            en: Every tester signed off, so I'm satisfied with the result.
+            zh: 测试者都签字了，我对结果满意。
+            highlight: Every tester signed off
+            hint: 加上测试者签字
+          - level: 3
+            label: 完整句
+            en: I'm satisfied with the result because every tester who hated the beta signed off once we fixed the two bugs they kept hitting.
+            zh: 讨厌试用版的测试者在两个老 bug 修掉后都签字了，所以我对结果满意。
+            highlight: fixed the two bugs
+            hint: 补上修掉两个 bug
+      - key: satisfy-curiosity-build
+        type: sentence_decomposition
+        title: 把 satisfy curiosity 说完整
+        sourceKind: chunk
+        sourceText: satisfy my curiosity
+        fullSentence: I opened the box just to satisfy my curiosity, and the serial number inside proved the rumor about a quiet hardware refresh was true.
+        fullSentenceZh: 我开箱只是为了满足好奇心，里面的序列号证明传闻中的静默硬件更新是真的。
+        levels:
+          - level: 1
+            label: 核心句
+            en: I opened the box just to satisfy my curiosity.
+            zh: 我开箱只是为了满足好奇心。
+            highlight: ''
+            hint: 先说开箱满足好奇
+          - level: 2
+            label: 加发现
+            en: I opened the box to satisfy my curiosity and checked the serial number.
+            zh: 我为满足好奇心开箱，查了序列号。
+            highlight: checked the serial number
+            hint: 加上查序列号
+          - level: 3
+            label: 完整句
+            en: I opened the box just to satisfy my curiosity, and the serial number inside proved the rumor about a quiet hardware refresh was true.
+            zh: 我开箱只是为了满足好奇心，里面的序列号证明传闻中的静默硬件更新是真的。
+            highlight: quiet hardware refresh
+            hint: 补上硬件更新传闻

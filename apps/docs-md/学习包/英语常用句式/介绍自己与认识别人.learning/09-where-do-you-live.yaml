@@ -1,0 +1,43 @@
+learning:
+  exercises:
+    pipeline:
+      - key: where-live
+        kind: chunk
+        type: chunk_substitution
+        title: 问现居地：现在、具体位置、是否还住
+        chunk: Where do you live?
+        chunkMeaning: 你住在哪里？
+        direction: zh_to_en
+        items:
+          - zh: 你住在哪里？
+            answer: Where do you live?
+            hint: live 问的是现在住哪里
+          - zh: 你现在住在哪里？
+            answer: Where do you live now?
+            hint: 加上 now，还是 do you live
+          - zh: 她住在新加坡的哪里？
+            answer: Where does she live in Singapore?
+            hint: 换成她，用 does she live
+          - zh: 你还住在纽约吗？
+            answer: Do you still live in New York?
+            hint: 是否还住，用 Do you still live
+          - zh: 我知道你来自哪里。你住在哪里？
+            answer: I know where you're from. Where do you live?
+            hint: from 已经知道了，接着问 live
+      - key: where-live-listen
+        kind: chunk
+        type: chunk_substitution
+        title: 听懂别人问住在哪里
+        chunk: Where do you live?
+        chunkMeaning: 你住在哪里？
+        direction: en_to_zh
+        items:
+          - en: Where do you live?
+            answer: 你住在哪里？
+            hint: 问的是现在的住处
+          - en: Where does he live now?
+            answer: 他现在住在哪里？
+            hint: he 用 does
+          - en: Do they still live in Boston?
+            answer: 他们还住在波士顿吗？
+            hint: still 是还住不住

@@ -1,0 +1,43 @@
+learning:
+  exercises:
+    pipeline:
+      - key: just-the-usual
+        kind: chunk
+        type: chunk_substitution
+        title: Just the usual：谢谢、和平时一样、不是老样子
+        chunk: Just the usual.
+        chunkMeaning: 还是老样子。
+        direction: zh_to_en
+        items:
+          - zh: 还是老样子。
+            answer: Just the usual.
+            hint: usual 是平常那样
+          - zh: 老样子，谢谢。
+            answer: Just the usual, thanks.
+            hint: thanks 可跟上
+          - zh: 没什么特别的——老样子。
+            answer: Nothing special — just the usual.
+            hint: 破折号前后同义
+          - zh: 和平时一样。
+            answer: Same as usual.
+            hint: Same as usual 也是老样子
+          - zh: 最近有什么新鲜事吗？没什么，还是老样子。
+            answer: 'A: Anything new? B: Not really. Just the usual.'
+            hint: Not really 是没什么
+      - key: just-the-usual-listen
+        kind: chunk
+        type: chunk_substitution
+        title: 听懂老样子
+        chunk: Just the usual.
+        chunkMeaning: 还是老样子。
+        direction: en_to_zh
+        items:
+          - en: Just the usual.
+            answer: 还是老样子。
+            hint: the usual 是老一套
+          - en: Same as usual.
+            answer: 和平时一样。
+            hint: same as 是和……一样
+          - en: 'A: Anything new? B: Not really. Same as usual.'
+            answer: A：最近有什么新鲜事吗？B：没什么，和平时一样。
+            hint: Same as usual 是和平时一样

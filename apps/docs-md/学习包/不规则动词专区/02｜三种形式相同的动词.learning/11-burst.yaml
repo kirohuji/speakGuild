@@ -1,0 +1,61 @@
+learning:
+  exercises:
+    pipeline:
+      - key: 11-burst-forms
+        type: pattern_drill
+        title: burst：三种形式选用
+        pattern: burst / burst / burst
+        patternMeaning: 突然爆裂、爆发或闯入。
+        direction: zh_to_en
+        items:
+          - zh: 小心，气球可能会爆。（原形）
+            answer: Be careful, or the balloon might burst.
+            hint: 习惯/现在：用原形 V1
+          - zh: 水管昨晚爆了。（过去式）
+            answer: The pipe burst last night.
+            hint: 过去事件：用过去式 V2
+          - zh: 其中一根水管已经爆裂了。（过去分词）
+            answer: One of the pipes has burst.
+            hint: 完成时或被动：用过去分词 V3
+      - key: 11-burst-forms-listen
+        type: pattern_drill
+        title: 听辨 burst 的形式
+        pattern: burst / burst / burst
+        patternMeaning: 突然爆裂、爆发或闯入。
+        direction: en_to_zh
+        items:
+          - en: Be careful, or the balloon might burst.
+            answer: 小心，气球可能会爆。（原形）
+            hint: 先找时态线索，再判断是 V1 / V2 / V3
+          - en: The pipe burst last night.
+            answer: 水管昨晚爆了。（过去式）
+            hint: 先找时态线索，再判断是 V1 / V2 / V3
+          - en: One of the pipes has burst.
+            answer: 其中一根水管已经爆裂了。（过去分词）
+            hint: 先找时态线索，再判断是 V1 / V2 / V3
+      - key: 11-burst-form-ladder
+        type: sentence_decomposition
+        title: burst：从现在到过去再到完成
+        sourceKind: pattern
+        sourceText: burst / burst / burst
+        fullSentence: One of the pipes has burst.
+        fullSentenceZh: 其中一根水管已经爆裂了。
+        levels:
+          - level: 1
+            label: 现在/习惯（V1）
+            en: Be careful, or the balloon might burst.
+            zh: 小心，气球可能会爆。
+            hint: 习惯/现在：用原形 V1
+            highlight: ''
+          - level: 2
+            label: 过去事件（V2）
+            en: The pipe burst last night.
+            zh: 水管昨晚爆了。
+            hint: 过去事件：用过去式 V2
+            highlight: ''
+          - level: 3
+            label: 完成/被动（V3）
+            en: One of the pipes has burst.
+            zh: 其中一根水管已经爆裂了。
+            hint: 完成时或被动：用过去分词 V3
+            highlight: ''

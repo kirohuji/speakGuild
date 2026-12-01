@@ -1,0 +1,386 @@
+learning:
+  exercises:
+    pipeline:
+      - key: select-the-file
+        kind: chunk
+        type: chunk_substitution
+        title: 说选中要打开的文件
+        chunk: select the file
+        chunkMeaning: 选定文件
+        direction: zh_to_en
+        items:
+          - zh: 选中你要打开的那个文件。
+            answer: Select the file you want to open.
+            hint: you want to open
+          - zh: 上传前请先在列表里点选对应文件。
+            answer: Before uploading, select the file from the list first.
+            hint: from the list
+          - zh: 如果路径没错，双击就能选中目标文件。
+            answer: If the path is right, double-click to select the file.
+            hint: double-click
+      - key: selected-from-applicants
+        kind: chunk
+        type: chunk_substitution
+        title: 说从上百人里筛出
+        chunk: selected from over a hundred applicants
+        chunkMeaning: 从逾百名申请者中选出
+        direction: zh_to_en
+        items:
+          - zh: 五位候选人是从一百多名申请者里挑出来的。
+            answer: Five candidates were selected from over a hundred applicants.
+            hint: Five candidates were
+          - zh: 最终入围名单全部从百余份简历中筛选产生。
+            answer: The shortlist was selected entirely from over a hundred applicants.
+            hint: shortlist
+          - zh: HR 说因为竞争激烈，只能在百余人里择优录取。
+            answer: HR said they could only select from over a hundred applicants because competition was fierce.
+            hint: competition was fierce
+      - key: selected-for-program
+        kind: chunk
+        type: chunk_substitution
+        title: 说入选项目
+        chunk: selected for the program
+        chunkMeaning: 被选入该计划
+        direction: zh_to_en
+        items:
+          - zh: 她入选了这个项目。
+            answer: She was selected for the program.
+            hint: was selected
+          - zh: 明年只有少数学生能被挑进交换计划。
+            answer: Only a few students will be selected for the program next year.
+            hint: next year
+          - zh: 听说你入围训练营了，恭喜被选进项目。
+            answer: I heard you made the boot camp—congrats on being selected for the program.
+            hint: boot camp
+      - key: selected-him-to-lead
+        kind: chunk
+        type: chunk_substitution
+        title: 说选他带队
+        chunk: selected him to lead the team
+        chunkMeaning: 选定由他带领团队
+        direction: zh_to_en
+        items:
+          - zh: 他们选他当队长带队。
+            answer: They selected him to lead the team.
+            hint: to lead the team
+          - zh: 评审一致认为应由他领衔攻关小组。
+            answer: The panel agreed they should select him to lead the task force.
+            hint: task force
+          - zh: 如果大家都信任他的判断，就干脆选他带队做试点。
+            answer: If everyone trusts his judgment, just select him to lead the pilot team.
+            hint: pilot team
+      - key: selected-as-winner
+        kind: chunk
+        type: chunk_substitution
+        title: 说当选为获奖者
+        chunk: selected as the winner
+        chunkMeaning: 被选为获胜者
+        direction: zh_to_en
+        items:
+          - zh: 她获选为冠军。
+            answer: She was selected as the winner.
+            hint: was selected as
+          - zh: 评委会昨晚敲定，今年大奖由她的短片夺得。
+            answer: The jury decided last night that her short film was selected as the winner.
+            hint: short film
+          - zh: 观众投票结束后，主持宣布他当选总冠军。
+            answer: After the audience vote, the host announced he was selected as the winner.
+            hint: audience vote
+      - key: carefully-selected-examples
+        kind: chunk
+        type: chunk_substitution
+        title: 说精心挑出的例子
+        chunk: carefully selected examples
+        chunkMeaning: 精挑细选的案例
+        direction: zh_to_en
+        items:
+          - zh: 这些都是仔细挑出来的例子。
+            answer: These are carefully selected examples.
+            hint: These are
+          - zh: 教材里的习题都是教研组精挑细选后收录的。
+            answer: The exercises in the textbook are carefully selected examples from the research team.
+            hint: research team
+          - zh: 发布会现场播放的视频片段同样是精心筛选的。
+            answer: The clips played at the launch are also carefully selected examples.
+            hint: clips played
+      - key: select-option-from-menu
+        kind: chunk
+        type: chunk_substitution
+        title: 说在菜单里选一项
+        chunk: select an option from the menu
+        chunkMeaning: 从菜单中选择选项
+        direction: zh_to_en
+        items:
+          - zh: 请在菜单里选一个选项。
+            answer: Select an option from the menu.
+            hint: Select an option
+          - zh: 安装向导会要求你从列表里勾选一项配置。
+            answer: The setup wizard asks you to select an option from the menu.
+            hint: setup wizard
+          - zh: 想切换语言的话，从设置菜单里选对应条目即可。
+            answer: To switch languages, just select an option from the menu in Settings.
+            hint: in Settings
+      - key: select-three-candidates
+        kind: chunk
+        type: chunk_substitution
+        title: 说挑出三名候选人
+        chunk: select three candidates
+        chunkMeaning: 选定三位候选人
+        direction: zh_to_en
+        items:
+          - zh: 公司选定了三位候选人。
+            answer: The company selected three candidates.
+            hint: The company
+          - zh: 一轮面试后，人事部只留下三名入围者。
+            answer: After the first round, HR selected three candidates to move on.
+            hint: move on
+          - zh: 董事会指令招聘团队本周内必须锁定三个最终人选。
+            answer: The board told recruiting to select three candidates by the end of this week.
+            hint: by the end of this week
+      - key: select-entries-at-random
+        kind: chunk
+        type: chunk_substitution
+        title: 说随机抽取条目
+        chunk: select ten entries at random
+        chunkMeaning: 随机选十条记录
+        direction: zh_to_en
+        items:
+          - zh: 我们随机抽了十条作品参加评审。
+            answer: We selected ten entries at random for review.
+            hint: for review
+          - zh: 质检员每天会从批次里任意抽取十件检测。
+            answer: Inspectors select ten items at random from each batch every day.
+            hint: from each batch
+          - zh: 抽奖程序自动随机选定十位获奖者。
+            answer: The lottery app selects ten winners at random automatically.
+            hint: lottery app
+      - key: select-multiple-items
+        kind: chunk
+        type: chunk_substitution
+        title: 说一次选中多项
+        chunk: select multiple items
+        chunkMeaning: 选中多个项目
+        direction: zh_to_en
+        items:
+          - zh: 按住 Shift 可以同时选多项。
+            answer: Hold down Shift to select multiple items.
+            hint: Hold down Shift
+          - zh: 批量删除前，记得先框选多个文件。
+            answer: Before deleting in bulk, remember to select multiple items first.
+            hint: deleting in bulk
+          - zh: 云盘支持按住 Ctrl 逐一点选多张照片上传。
+            answer: The cloud drive lets you hold Ctrl and select multiple items to upload.
+            hint: hold Ctrl
+      - key: select-from-listen
+        kind: chunk
+        type: chunk_substitution
+        title: 听懂从范围里选拔
+        chunk: select from
+        chunkMeaning: 从……中选出
+        direction: en_to_zh
+        items:
+          - en: We will select from the top twenty resumes only.
+            answer: 我们只会在前二十份简历里挑选。
+            hint: top twenty resumes
+          - en: Judges had to select from entries submitted before the deadline.
+            answer: 评委只能从截止前提交的作品里选。
+            hint: before the deadline
+          - en: You can select from three shipping speeds at checkout.
+            answer: 结账时你可以在三档配送速度里选一种。
+            hint: shipping speeds
+      - key: select-for-listen
+        kind: chunk
+        type: chunk_substitution
+        title: 听懂被选参加某事
+        chunk: selected for
+        chunkMeaning: 被选去参加／纳入
+        direction: en_to_zh
+        items:
+          - en: Only two schools were selected for the pilot study.
+            answer: 只有两所学校入选了这项试点研究。
+            hint: pilot study
+          - en: She was selected for the leadership workshop in Singapore.
+            answer: 她获选参加在新加坡举办的领导力工作坊。
+            hint: leadership workshop
+          - en: Our proposal was selected for funding this quarter.
+            answer: 我们的提案本季度获得了资助资格。
+            hint: funding this quarter
+      - key: select-state
+        type: vocab_sentence_building
+        title: 说挑选与入选
+        vocabWord: select
+        vocabMeaning: 挑选；选中
+        direction: zh_to_en
+        patterns:
+          - chunk: select [noun]
+            items:
+              - zh: 请在日历上点选合适的见面日期。
+                answer: Please select a suitable meeting date on the calendar.
+                hint: suitable meeting date
+              - zh: 用户得先选中要导出的联系人。
+                answer: Users must select the contacts they want to export first.
+                hint: want to export
+          - chunk: select from
+            items:
+              - zh: 评委会将从五十幅画中选出三幅展出。
+                answer: The jury will select three paintings from fifty entries for display.
+                hint: fifty entries
+              - zh: 导师让我从五篇论文里挑一篇做展示。
+                answer: My advisor asked me to select one paper from five to present.
+                hint: to present
+          - chunk: be selected as
+            items:
+              - zh: 他被选为当月最佳员工。
+                answer: He was selected as employee of the month.
+                hint: employee of the month
+              - zh: 这部影片获选为开幕片。
+                answer: The film was selected as the opening feature.
+                hint: opening feature
+      - key: select-noun-other
+        type: pattern_drill
+        title: 说选中别的事物
+        pattern: select [noun]
+        patternMeaning: 选中某物
+        direction: zh_to_en
+        items:
+          - zh: 用鼠标拖一下就能选中整段文字。
+            answer: Drag with the mouse to select the whole paragraph.
+            hint: whole paragraph
+          - zh: 结账时请选定配送地址再支付。
+            answer: At checkout, select a delivery address before you pay.
+            hint: delivery address
+          - zh: 老师让学生从词表里挑选十个单词背诵。
+            answer: The teacher asked students to select ten words from the list to memorize.
+            hint: to memorize
+      - key: select-from-other
+        type: pattern_drill
+        title: 说从别的集合里选
+        pattern: select from [range]
+        patternMeaning: 从某范围选出
+        direction: zh_to_en
+        items:
+          - zh: 董事会将从四位副总里挑继任者。
+            answer: The board will select a successor from four vice presidents.
+            hint: four vice presidents
+          - zh: 餐厅午餐套餐要从当日特供里选主菜。
+            answer: For the lunch set, you select a main course from the daily specials.
+            hint: daily specials
+          - zh: 软件会提示你从备份列表中选恢复点。
+            answer: The software prompts you to select a restore point from the backup list.
+            hint: restore point
+      - key: select-to-do-other
+        type: pattern_drill
+        title: 说选某人做别的事
+        pattern: select [someone] to [do]
+        patternMeaning: 选某人去做
+        direction: zh_to_en
+        items:
+          - zh: 组委会选她代表城市发言。
+            answer: The committee selected her to speak for the city.
+            hint: speak for the city
+          - zh: 客户从我们团队里挑了两名工程师驻场。
+            answer: The client selected two engineers from our team to work on-site.
+            hint: work on-site
+          - zh: 学校选他参加国际数学奥林匹克。
+            answer: The school selected him to compete in the International Math Olympiad.
+            hint: International Math Olympiad
+      - key: carefully-selected-other
+        type: pattern_drill
+        title: 说别处精心挑选
+        pattern: carefully selected
+        patternMeaning: 精心挑选
+        direction: zh_to_en
+        items:
+          - zh: 画廊展出的是策展人精挑细选的作品。
+            answer: The gallery shows carefully selected works chosen by the curator.
+            hint: chosen by the curator
+          - zh: 这份礼品篮里的零食都是用心挑的。
+            answer: The snacks in this gift basket are carefully selected.
+            hint: gift basket
+          - zh: 播客每期嘉宾都来自嘉宾库中严选名单。
+            answer: Each podcast guest comes from a carefully selected pool in our roster.
+            hint: pool in our roster
+      - key: select-at-random-other
+        type: pattern_drill
+        title: 说在别处随机抽取
+        pattern: select at random
+        patternMeaning: 随机选取
+        direction: zh_to_en
+        items:
+          - zh: 审计部门会不定期随机抽单检查。
+            answer: The audit team will select vouchers at random for spot checks.
+            hint: spot checks
+          - zh: 课堂提问时老师经常任意点人回答。
+            answer: During class the teacher often selects students at random to answer.
+            hint: students at random
+          - zh: 游戏抽卡算法会随机选定稀有道具。
+            answer: The gacha algorithm selects rare items at random.
+            hint: gacha algorithm
+      - key: select-multiple-other
+        type: pattern_drill
+        title: 说一次选多个别的东西
+        pattern: select multiple items
+        patternMeaning: 选中多项
+        direction: zh_to_en
+        items:
+          - zh: 在资源管理器里可以框选多个文件夹打包。
+            answer: In the file explorer you can select multiple items and zip them.
+            hint: zip them
+          - zh: 提交报销前，记得勾选所有相关发票。
+            answer: Before submitting expenses, select multiple items for all related receipts.
+            hint: related receipts
+          - zh: 表格支持按住 Shift 连续选中多行数据。
+            answer: The sheet lets you hold Shift to select multiple items in a row range.
+            hint: row range
+      - key: select-file-build
+        type: sentence_decomposition
+        title: 把选中文件说完整
+        sourceKind: chunk
+        sourceText: select the file
+        fullSentence: Select the file you exported yesterday and upload it to the shared folder.
+        fullSentenceZh: 选中你昨天导出的那个文件，上传到共享文件夹。
+        levels:
+          - level: 1
+            label: 核心句
+            en: Select the file.
+            zh: 选中那个文件。
+            highlight: ''
+            hint: 先说选中文件
+          - level: 2
+            label: 加描述
+            en: Select the file you exported yesterday.
+            zh: 选中你昨天导出的文件。
+            highlight: you exported yesterday
+            hint: 补上昨天导出的
+          - level: 3
+            label: 完整句
+            en: Select the file you exported yesterday and upload it to the shared folder.
+            zh: 选中你昨天导出的那个文件，上传到共享文件夹。
+            highlight: upload it to the shared folder
+            hint: 补上并上传到共享文件夹
+      - key: select-program-build
+        type: sentence_decomposition
+        title: 把入选项目说完整
+        sourceKind: chunk
+        sourceText: selected for the program
+        fullSentence: She was selected for the program because her research fit the fellowship's goals.
+        fullSentenceZh: 她的研究方向符合 fellowship 的目标，因此入选该计划。
+        levels:
+          - level: 1
+            label: 核心句
+            en: She was selected for the program.
+            zh: 她入选了这个项目。
+            highlight: ''
+            hint: 先说她入选项目
+          - level: 2
+            label: 加一句原因开头
+            en: She was selected for the program because her research stood out.
+            zh: 因为她的研究突出，她入选了该项目。
+            highlight: because her research stood out
+            hint: 补上因为研究突出
+          - level: 3
+            label: 完整句
+            en: She was selected for the program because her research fit the fellowship's goals.
+            zh: 她的研究方向符合 fellowship 的目标，因此入选该计划。
+            highlight: fit the fellowship's goals
+            hint: 把原因说具体成符合 fellowship 目标

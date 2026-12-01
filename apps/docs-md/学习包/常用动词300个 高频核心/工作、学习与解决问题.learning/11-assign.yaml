@@ -1,0 +1,386 @@
+learning:
+  exercises:
+    pipeline:
+      - key: manager-assigned-tasks
+        kind: chunk
+        type: chunk_substitution
+        title: 说经理分了几项任务
+        chunk: manager assigned several tasks
+        chunkMeaning: 经理下发若干任务
+        direction: zh_to_en
+        items:
+          - zh: 季度冲刺前，主管一口气丢了五个工单过来。
+            answer: Before the quarter push, the manager assigned several tasks at once.
+            hint: at once
+          - zh: 新人入职第三天，组长列了一串上手练手活。
+            answer: On day three onboarding, the lead assigned several tasks to practice.
+            hint: to practice
+          - zh: 审计进场周，财务总监连分几个底稿活。
+            answer: During audit week, the CFO assigned several tasks on working papers.
+            hint: working papers
+      - key: assigned-me-new-task
+        kind: chunk
+        type: chunk_substitution
+        title: 说派给我新任务
+        chunk: assigned me a new task
+        chunkMeaning: 给我派了一项新活
+        direction: zh_to_en
+        items:
+          - zh: 刚交完标书，老板又让我整理竞对报价。
+            answer: Right after the bid, the boss assigned me a new task—competitor pricing.
+            hint: competitor pricing
+          - zh: 晚会撤场完，导播临时派我汇总收视率。
+            answer: After strike, the director assigned me a new task on overnight ratings.
+            hint: overnight ratings
+          - zh: 结课后助教被派去录慕课补拍镜头。
+            answer: After the term, the TA was assigned a new task to reshoot MOOC clips.
+            hint: reshoot MOOC clips
+      - key: assigned-to-engineering
+        kind: chunk
+        type: chunk_substitution
+        title: 说工单转给工程组
+        chunk: issue was assigned to the engineering team
+        chunkMeaning: 问题被派给工程团队
+        direction: zh_to_en
+        items:
+          - zh: 登录 502 反复出现，工单自动进了研发队列。
+            answer: On recurring 502 logins, the issue was assigned to the engineering team.
+            hint: recurring 502
+          - zh: 付费回调失败，客服升级后转后端排查。
+            answer: On failed payment callbacks, after escalation the issue was assigned to the engineering team.
+            hint: payment callbacks
+          - zh: 固件变砖投诉超阈，品管正式派给嵌入式组。
+            answer: With bricked-firmware tickets over threshold, QA routed it—the issue was assigned to the engineering team.
+            hint: bricked-firmware
+      - key: assigned-a-role
+        kind: chunk
+        type: chunk_substitution
+        title: 说每个人分到角色
+        chunk: each person was assigned a role
+        chunkMeaning: 每人被定了角色
+        direction: zh_to_en
+        items:
+          - zh: 话剧排演第一周，导演给全员定了分工。
+            answer: In week one of rehearsal, each person was assigned a role.
+            hint: week one
+          - zh: 应急演练，指挥部按预案给志愿者定位。
+            answer: In the drill, command assigned each person a role per the playbook.
+            hint: per the playbook
+          - zh: 辩论赛上场前，教练把一辩到四辩排齐。
+            answer: Before the debate round, each person was assigned a role—from first speaker to fourth.
+            hint: first speaker to fourth
+      - key: assigned-to-new-project
+        kind: chunk
+        type: chunk_substitution
+        title: 说被派进新项目
+        chunk: was assigned to the new project
+        chunkMeaning: 被调到新项目
+        direction: zh_to_en
+        items:
+          - zh: 老产品线裁人后，他被塞进跨境试点组。
+            answer: After the legacy layoff, he was assigned to the new project—cross-border pilot.
+            hint: cross-border pilot
+          - zh: 储干轮岗第三站，她被派去智慧园区。
+            answer: On rotation stop three, she was assigned to the new project on the smart campus.
+            hint: smart campus
+          - zh: 专利诉讼成立专项，四位律师全调进去。
+            answer: For the patent war room, each lawyer was assigned to the new project.
+            hint: patent war room
+      - key: responsibility-clearly-assigned
+        kind: chunk
+        type: chunk_substitution
+        title: 说责任要分清楚
+        chunk: responsibility should be clearly assigned
+        chunkMeaning: 责任必须明确到人
+        direction: zh_to_en
+        items:
+          - zh: 工地塌方调查，安监强调别扯皮。
+            answer: On the collapse inquiry, safety officials said responsibility should be clearly assigned.
+            hint: collapse inquiry
+          - zh: 联名账户被盗刷，银行要求签字划责。
+            answer: On the joint-account fraud, the bank said responsibility should be clearly assigned in writing.
+            hint: in writing
+          - zh: 疫苗冷链断链，卫健委通报要先定责。
+            answer: On the broken cold chain, the commission said responsibility should be clearly assigned first.
+            hint: broken cold chain
+      - key: lead-assigns-work-priority
+        kind: chunk
+        type: chunk_substitution
+        title: 说组长按优先级派活
+        chunk: lead assigns work based on priority
+        chunkMeaning: 负责人依优先级分配工作
+        direction: zh_to_en
+        items:
+          - zh: 爆款爆单时，班长先保 VIP 订单产线。
+            answer: When orders explode, the lead assigns work based on priority—VIP lines first.
+            hint: VIP lines first
+          - zh: 漏洞披露日，安全负责人先堵 RCE。
+            answer: On disclosure day, the security lead assigns work based on priority on RCE first.
+            hint: RCE first
+          - zh: 高考封网，网管优先保阅卷专线。
+            answer: During gaokao lockdown, the net lead assigns work based on priority on grading links.
+            hint: grading links
+      - key: assigned-priority
+        kind: chunk
+        type: chunk_substitution
+        title: 说工单标了优先级
+        chunk: each issue is assigned a priority
+        chunkMeaning: 每个问题都定了优先级别
+        direction: zh_to_en
+        items:
+          - zh: 新工单系统上线，故障自动分级进泳道。
+            answer: With the new ticket system, each issue is assigned a priority into swimlanes.
+            hint: swimlanes
+          - zh: 消防隐患整改单，红牌必 P0。
+            answer: On fire-code fixes, each issue is assigned a priority—red tags are P0.
+            hint: red tags are P0
+          - zh: 客户成功跟进流失预警，按金额打 P 级。
+            answer: On churn alerts, CS assigns each issue a priority by contract value.
+            hint: contract value
+      - key: assign-resources-testing
+        kind: chunk
+        type: chunk_substitution
+        title: 说给测试加人手
+        chunk: assign more resources to testing
+        chunkMeaning: 给测试调配更多资源
+        direction: zh_to_en
+        items:
+          - zh: 线上事故后，CTO 要求 QA 扩编两周。
+            answer: After the outage, the CTO said to assign more resources to testing for two weeks.
+            hint: for two weeks
+          - zh: 医疗器械送审前，质量部加招两名验证工程师。
+            answer: Before regulatory filing, quality must assign more resources to testing.
+            hint: regulatory filing
+          - zh: 游戏版本跳票两次，制作人砍美术补测。
+            answer: After two delays, the producer chose to assign more resources to testing over new art.
+            hint: over new art
+      - key: assigned-me-check-figures
+        kind: chunk
+        type: chunk_substitution
+        title: 说派我核数字
+        chunk: manager assigned me to check the figures
+        chunkMeaning: 经理派我去核对数据
+        direction: zh_to_en
+        items:
+          - zh: 并购交割前夜，财务总监让我重跑模型。
+            answer: On M&A closing night, finance assigned me to check the figures again.
+            hint: again
+          - zh: 补贴申报被退回，老板让我补对表格。
+            answer: With the subsidy bounced, the boss assigned me to check the figures in the forms.
+            hint: in the forms
+          - zh: 库存差异百万，仓储经理叫我带人复盘。
+            answer: On a million-yuan stock gap, the warehouse lead assigned me to check the figures with the team.
+            hint: with the team
+      - key: assign-bug-someone
+        kind: chunk
+        type: chunk_substitution
+        title: 说缺陷要指派到人
+        chunk: each bug should be assigned to someone
+        chunkMeaning: 每个 bug 都要有人负责
+        direction: zh_to_en
+        items:
+          - zh: 开源维护者立规：无 owner 的 issue 不准进 sprint。
+            answer: In the OSS rules, each bug should be assigned to someone before sprint entry.
+            hint: before sprint entry
+          - zh: 车队自驾测试，安全员强调责任到姓名。
+            answer: On convoy road tests, safety said each bug should be assigned to someone by name.
+            hint: by name
+          - zh: 校赛机器人掉线频发，导师要求每人认领一条。
+            answer: With dropout robots, the advisor said each bug should be assigned to someone on the roster.
+            hint: on the roster
+      - key: assign-listen
+        kind: chunk
+        type: chunk_substitution
+        title: 听懂对方说 assign
+        chunk: assign
+        chunkMeaning: 分配；指派
+        direction: en_to_zh
+        items:
+          - en: Each issue is assigned a priority before it enters the sprint board.
+            answer: 工单进冲刺板前会先标优先级。
+            hint: sprint board
+          - en: Responsibility should be clearly assigned before the night shift starts.
+            answer: 夜班开始前责任得分清楚。
+            hint: night shift
+          - en: The manager assigned me to check the figures against the bank statement.
+            answer: 经理派我对照银行流水核对数字。
+            hint: bank statement
+      - key: assign-state
+        type: vocab_sentence_building
+        title: 说派任务、分责任与配资源
+        vocabWord: assign
+        vocabMeaning: 分配
+        direction: zh_to_en
+        patterns:
+          - chunk: assign work
+            items:
+              - zh: 旺季临时工多，班长得按技能派活。
+                answer: With seasonal temps, the lead must assign work by skill.
+                hint: by skill
+              - zh: 远程团队跨时区，PM 上午统一派单。
+                answer: With remote time zones, the PM assigns work each morning.
+                hint: each morning
+          - chunk: assign responsibility
+            items:
+              - zh: 合资项目章程要写清谁对合规负责。
+                answer: The JV charter must assign responsibility for compliance clearly.
+                hint: for compliance
+              - zh: 医疗事故调查第一步是划清岗位责任。
+                answer: In the medical review, step one is to assign responsibility by role.
+                hint: by role
+          - chunk: assign resources
+            items:
+              - zh: 洪灾后修桥，指挥部把重型设备调到东线。
+                answer: After the flood, command must assign resources to the eastern bridge line.
+                hint: eastern bridge line
+              - zh: 研究经费缩减，实验室把 GPU 全给 NLP。
+                answer: With budget cuts, the lab assigns resources to NLP only.
+                hint: to NLP only
+      - key: assign-to-other
+        type: pattern_drill
+        title: 说把别的事交给别人
+        pattern: assign [something] to [someone]
+        patternMeaning: 把……分配给……
+        direction: zh_to_en
+        items:
+          - zh: 棘手投诉转给资深客服处理。
+            answer: The nasty complaint was assigned to a senior agent.
+            hint: senior agent
+          - zh: 野外样本周转慢，标本分给硕士 B 组分析。
+            answer: Slow field samples were assigned to master's group B for analysis.
+            hint: group B
+          - zh: 涉敏图纸只允许派给已过政审的同事。
+            answer: Sensitive drawings may only be assigned to colleagues with clearance.
+            hint: with clearance
+      - key: assign-someone-task-other
+        type: pattern_drill
+        title: 说给某人派别的活
+        pattern: assign someone a task
+        patternMeaning: 给某人派任务
+        direction: zh_to_en
+        items:
+          - zh: 期刊赶校，主编把目录核对派给实习生。
+            answer: On journal rush, the editor assigned an intern a task—check the TOC.
+            hint: check the TOC
+          - zh: 潜水救援出发前，队长给新人记时任务。
+            answer: Before the dive rescue, the captain assigned a rookie a task—time each run.
+            hint: time each run
+          - zh: 上市路演前，IR 给分析师整理 Q&A。
+            answer: Before the IPO roadshow, IR assigned an analyst a task on the Q&A deck.
+            hint: Q&A deck
+      - key: assigned-to-other
+        type: pattern_drill
+        title: 说被派去干别的事
+        pattern: be assigned to [something]
+        patternMeaning: 被派到……
+        direction: zh_to_en
+        items:
+          - zh: 新兵下连后被派去边境巡逻。
+            answer: After basic, he was assigned to border patrol.
+            hint: border patrol
+          - zh: 会计轮岗她被派去成本中心驻厂。
+            answer: On rotation, she was assigned to the cost center on-site.
+            hint: cost center
+          - zh: 选调生第二年派去县委办跟会。
+            answer: In year two, the cadre was assigned to the county party office for meetings.
+            hint: county party office
+      - key: assign-role-other
+        type: pattern_drill
+        title: 说在别的场合分配角色
+        pattern: assign a role
+        patternMeaning: 分配角色
+        direction: zh_to_en
+        items:
+          - zh: 创客马拉松开场，主持人给每组分产品官。
+            answer: At the hackathon kickoff, hosts assign each team a role—product owner.
+            hint: product owner
+          - zh: 法庭模拟课，教授给同学分原告被告。
+            answer: In moot court class, the professor assigns each student a role—plaintiff or defendant.
+            hint: plaintiff or defendant
+          - zh: 龙舟训练，教练给队员分鼓手舵手。
+            answer: In dragon-boat training, the coach assigns each member a role—drummer or steerer.
+            hint: drummer or steerer
+      - key: assign-priority-other
+        type: pattern_drill
+        title: 说给别的事项定优先级
+        pattern: assign priority
+        patternMeaning: 设定优先级
+        direction: zh_to_en
+        items:
+          - zh: 雪灾抢修，电网给破碎杆塔标最高级。
+            answer: In blizzard repairs, the grid assigns priority to broken towers first.
+            hint: broken towers
+          - zh: 药品召回，药监局要求给批次打紧急级。
+            answer: On drug recall, regulators require assigning priority as emergency per batch.
+            hint: per batch
+          - zh: 论文返修截止冲突，导师让学生作业降档。
+            answer: With revision deadlines, the advisor assigns priority lower to side projects.
+            hint: side projects
+      - key: assign-someone-do-other
+        type: pattern_drill
+        title: 说指派别人做别的事
+        pattern: assign someone to [do]
+        patternMeaning: 指派某人做
+        direction: zh_to_en
+        items:
+          - zh: 展会丢样机，老板派他连夜盯监控。
+            answer: With a missing demo unit, the boss assigned him to watch CCTV overnight.
+            hint: watch CCTV
+          - zh: 译文争议，总编派她对照原文仲裁。
+            answer: On translation disputes, the EIC assigned her to arbitrate against the source text.
+            hint: against the source text
+          - zh: 断供危机，采购派他驻厂保产。
+            answer: In supply-cut crisis, purchasing assigned him to stay at the plant to keep output.
+            hint: stay at the plant
+      - key: assign-task-build
+        type: sentence_decomposition
+        title: 把派新任务说完整
+        sourceKind: chunk
+        sourceText: assigned me a new task
+        fullSentence: The dashboard broke again, so the lead assigned me a new task and asked me to document every step for QA.
+        fullSentenceZh: 看板又坏了，所以组长派了我新活，还要求逐步记给 QA。
+        levels:
+          - level: 1
+            label: 核心句
+            en: The lead assigned me a new task.
+            zh: 组长派给我一项新任务。
+            highlight: ''
+            hint: 先说派了新任务
+          - level: 2
+            label: 加原因
+            en: The dashboard broke again, so the lead assigned me a new task.
+            zh: 看板又坏了，所以组长派给我一项新任务。
+            highlight: The dashboard broke again
+            hint: 补上看板又坏
+          - level: 3
+            label: 完整句
+            en: The dashboard broke again, so the lead assigned me a new task and asked me to document every step for QA.
+            zh: 看板又坏了，所以组长派了我新活，还要求逐步记给 QA。
+            highlight: document every step for QA
+            hint: 补上记步骤给 QA
+      - key: assign-responsibility-build
+        type: sentence_decomposition
+        title: 把责任分清楚说完整
+        sourceKind: chunk
+        sourceText: responsibility should be clearly assigned
+        fullSentence: Before the shift handover, responsibility should be clearly assigned so the night crew knows who signs each checklist.
+        fullSentenceZh: 交接班前责任要划清，夜班才知道每张清单谁签字。
+        levels:
+          - level: 1
+            label: 核心句
+            en: Responsibility should be clearly assigned.
+            zh: 责任应当明确分配。
+            highlight: ''
+            hint: 先说责任要明确
+          - level: 2
+            label: 加时间
+            en: Before the shift handover, responsibility should be clearly assigned.
+            zh: 交接班前，责任应当明确分配。
+            highlight: Before the shift handover
+            hint: 补上交接班前
+          - level: 3
+            label: 完整句
+            en: Before the shift handover, responsibility should be clearly assigned so the night crew knows who signs each checklist.
+            zh: 交接班前责任要划清，夜班才知道每张清单谁签字。
+            highlight: who signs each checklist
+            hint: 补上谁签清单

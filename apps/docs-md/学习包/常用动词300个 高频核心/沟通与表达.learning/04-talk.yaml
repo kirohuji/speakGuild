@@ -1,0 +1,402 @@
+learning:
+  exercises:
+    pipeline:
+      - key: talk-to-you
+        kind: chunk
+        type: chunk_substitution
+        title: 跟你聊
+        chunk: talk to you
+        chunkMeaning: 跟你说话
+        direction: zh_to_en
+        items:
+          - zh: 我得跟你聊聊。
+            answer: I need to talk to you.
+            hint: need to
+          - zh: 待会儿我有话想跟你说。
+            answer: I have something to talk to you about later.
+            hint: something to；later
+          - zh: 她不想在电话里跟我谈。
+            answer: She doesn't want to talk to me on the phone.
+            hint: doesn't want to；on the phone
+      - key: talk-with-her-for-an-hour
+        kind: chunk
+        type: chunk_substitution
+        title: 跟她聊了一小时
+        chunk: talk with her for an hour
+        chunkMeaning: 和她谈了约一小时
+        direction: zh_to_en
+        items:
+          - zh: 我跟她聊了一个小时。
+            answer: I talked with her for an hour.
+            hint: talked with her
+          - zh: 他们边走边谈，谈了一个多小时。
+            answer: They walked and talked with each other for more than an hour.
+            hint: walked and；more than an hour
+          - zh: 咨询师跟来访者谈了一个小时还没结束。
+            answer: The counselor talked with her for an hour and still wasn't finished.
+            hint: counselor；still wasn't finished
+      - key: talk-about-work
+        kind: chunk
+        type: chunk_substitution
+        title: 谈工作
+        chunk: talk about work
+        chunkMeaning: 聊工作
+        direction: zh_to_en
+        items:
+          - zh: 我们晚饭时老聊工作。
+            answer: We always talk about work at dinner.
+            hint: always；at dinner
+          - zh: 周末能不能别谈工作了？
+            answer: Can we not talk about work on the weekend?
+            hint: on the weekend
+          - zh: 一见面他们就停不下来地聊工作。
+            answer: Once they meet, they can't stop talking about work.
+            hint: can't stop talking
+      - key: talk-to-him-about-it
+        kind: chunk
+        type: chunk_substitution
+        title: 跟他谈这事
+        chunk: talk to him about it
+        chunkMeaning: 跟他聊这件事
+        direction: zh_to_en
+        items:
+          - zh: 你得跟他谈这事。
+            answer: You need to talk to him about it.
+            hint: need to
+          - zh: 我还没找机会跟他谈这件事。
+            answer: I haven't found a chance to talk to him about it yet.
+            hint: haven't found a chance；yet
+          - zh: 老板让我私下跟他谈谈这事。
+            answer: The boss asked me to talk to him about it in private.
+            hint: asked me to；in private
+      - key: talk-me-into-going
+        kind: chunk
+        type: chunk_substitution
+        title: 说服我去
+        chunk: talk me into going
+        chunkMeaning: 劝我去
+        direction: zh_to_en
+        items:
+          - zh: 他们说服我去了聚会。
+            answer: They talked me into going to the party.
+            hint: talked me into；the party
+          - zh: 别又把我劝去买不需要的东西。
+            answer: Don't talk me into buying things I don't need again.
+            hint: buying things；again
+          - zh: 她费了老劲才劝我答应出差。
+            answer: It took her a lot of effort to talk me into going on the business trip.
+            hint: It took her；business trip
+      - key: talk-things-through
+        kind: chunk
+        type: chunk_substitution
+        title: 把事情谈透
+        chunk: talk things through
+        chunkMeaning: 把问题聊清楚
+        direction: zh_to_en
+        items:
+          - zh: 我们得把这事谈透。
+            answer: We need to talk things through.
+            hint: We need to
+          - zh: 吵架后他们坐下来好好聊开了。
+            answer: After the fight they sat down and talked things through.
+            hint: After the fight；sat down
+          - zh: 项目负责人约好晚上把细节谈清楚。
+            answer: The project lead scheduled tonight to talk things through.
+            hint: project lead；scheduled tonight
+      - key: talk-it-over
+        kind: chunk
+        type: chunk_substitution
+        title: 再商量一下
+        chunk: talk it over
+        chunkMeaning: 好好商议
+        direction: zh_to_en
+        items:
+          - zh: 咱们再商量一下吧。
+            answer: Let's talk it over.
+            hint: Let's
+          - zh: 重大决定前他们俩总要先商量一番。
+            answer: Before big decisions, the two of them always talk it over first.
+            hint: big decisions；first
+          - zh: 报价收到后，董事会要再议一议。
+            answer: After receiving the quote, the board will talk it over again.
+            hint: receiving the quote；again
+      - key: talk-for-hours
+        kind: chunk
+        type: chunk_substitution
+        title: 聊好几个小时
+        chunk: talk for hours
+        chunkMeaning: 聊很久
+        direction: zh_to_en
+        items:
+          - zh: 老同学见面能聊好几个小时。
+            answer: Old classmates can talk for hours when they meet.
+            hint: Old classmates；when they meet
+          - zh: 他俩在咖啡厅聊了一下午。
+            answer: They talked for hours in the coffee shop that afternoon.
+            hint: coffee shop；that afternoon
+          - zh: 我们昨晚在电话里聊到凌晨。
+            answer: We talked for hours on the phone last night until late.
+            hint: on the phone；until late
+      - key: talk-openly-about-this
+        kind: chunk
+        type: chunk_substitution
+        title: 坦诚谈这个
+        chunk: talk openly about this
+        chunkMeaning: 公开坦诚地谈
+        direction: zh_to_en
+        items:
+          - zh: 我们应该坦诚谈谈这件事。
+            answer: We should talk openly about this.
+            hint: We should
+          - zh: 团队鼓励大家公开讨论心理问题。
+            answer: The team encourages everyone to talk openly about mental health.
+            hint: encourages；mental health
+          - zh: 政策允许员工坦诚谈加薪期望。
+            answer: The policy allows employees to talk openly about pay expectations.
+            hint: allows employees；pay expectations
+      - key: talk-him-out-of-quitting
+        kind: chunk
+        type: chunk_substitution
+        title: 劝他别辞职
+        chunk: talk him out of quitting
+        chunkMeaning: 劝退掉某个决定
+        direction: zh_to_en
+        items:
+          - zh: 经理劝他别辞职。
+            answer: The manager talked him out of quitting.
+            hint: talked him out of
+          - zh: 朋友们总算劝住了他，没卖房子。
+            answer: His friends finally talked him out of selling the house.
+            hint: finally；selling the house
+          - zh: 我没能劝服他取消那次冒险旅行。
+            answer: I couldn't talk him out of taking that risky trip.
+            hint: couldn't；risky trip
+      - key: talk-to-you-listen
+        kind: chunk
+        type: chunk_substitution
+        title: 听懂对方要跟你谈
+        chunk: talk to you
+        chunkMeaning: 跟你说话
+        direction: en_to_zh
+        items:
+          - en: 'We need to talk to you about your performance.'
+            answer: 我们得跟你谈谈你的表现。
+            hint: your performance
+          - en: 'Can I talk to you when you have a moment?'
+            answer: 你有空的时候我能跟你聊聊吗？
+            hint: when you have a moment
+          - en: 'She refused to talk to me after the argument.'
+            answer: 吵架后她不肯跟我说话。
+            hint: refused to；after the argument
+      - key: talk-about-listen
+        kind: chunk
+        type: chunk_substitution
+        title: 听懂对方聊的话题
+        chunk: talk about
+        chunkMeaning: 谈论
+        direction: en_to_zh
+        items:
+          - en: They talked about moving to another city.
+            answer: 他们聊起搬到另一座城市的事。
+            hint: moving；another city
+          - en: 'Let''s not talk about money tonight.'
+            answer: 今晚别谈钱的事。
+            hint: tonight
+          - en: Everyone was talking about the final match.
+            answer: 大家都在聊决赛。
+            hint: the final match
+      - key: talk-state
+        type: vocab_sentence_building
+        title: 说聊天和劝说
+        vocabWord: talk
+        vocabMeaning: 交谈；谈论
+        direction: zh_to_en
+        patterns:
+          - chunk: talk to / with
+            items:
+              - zh: 孩子需要跟父母多聊聊。
+                answer: Kids need to talk with their parents more.
+                hint: their parents
+              - zh: 我去跟房东谈谈漏水的事。
+                answer: I'll go talk to the landlord about the leak.
+                hint: the leak
+          - chunk: talk about
+            items:
+              - zh: 他们边走边聊天气。
+                answer: They talked about the weather as they walked.
+                hint: as they walked
+              - zh: 会上别提私人恩怨。
+                answer: Don't talk about personal grudges at the meeting.
+                hint: personal grudges
+          - chunk: talk it over / through
+            items:
+              - zh: 预算问题咱们明天再细聊。
+                answer: Let's talk the budget over tomorrow.
+                hint: the budget；tomorrow
+              - zh: 夫妻吵架后最好把话说开。
+                answer: After a fight, couples had better talk things through.
+                hint: couples；talk things through
+      - key: talk-to-about-other
+        type: pattern_drill
+        title: 跟别人谈别的事
+        pattern: talk to [someone] about [something]
+        patternMeaning: 跟某人谈某事
+        direction: zh_to_en
+        items:
+          - zh: 你跟老师谈过选课的事吗？
+            answer: Have you talked to the teacher about course selection?
+            hint: course selection
+          - zh: 我想跟室友谈谈卫生问题。
+            answer: I want to talk to my roommate about cleanliness.
+            hint: my roommate；cleanliness
+          - zh: 人事找他谈过绩效下滑的问题。
+            answer: HR talked to him about his slipping performance.
+            hint: HR；slipping performance
+      - key: talk-with-time-other
+        type: pattern_drill
+        title: 跟别人聊别的时长
+        pattern: talk with [someone] for [time]
+        patternMeaning: 与某人谈多久
+        direction: zh_to_en
+        items:
+          - zh: 妈妈跟女儿谈了半小时心里话。
+            answer: Mom talked with her daughter for half an hour about her feelings.
+            hint: half an hour；her feelings
+          - zh: 两国代表谈了一整天还没结果。
+            answer: Representatives from both countries talked with each other all day without a result.
+            hint: all day；without a result
+          - zh: 我们只聊了五分钟就决定合作。
+            answer: We talked with each other for five minutes and decided to work together.
+            hint: five minutes；work together
+      - key: talk-about-other
+        type: pattern_drill
+        title: 聊别的话题
+        pattern: talk about [topic]
+        patternMeaning: 谈论
+        direction: zh_to_en
+        items:
+          - zh: 同学聚在一起就爱聊游戏。
+            answer: Classmates love to talk about games when they get together.
+            hint: when they get together
+          - zh: 媒体上很少公开谈这个问题。
+            answer: The media rarely talks openly about this problem.
+            hint: rarely；this problem
+          - zh: 他们电话里聊了半天孩子的学校。
+            answer: They talked about their child's school on the phone for a long time.
+            hint: their child's school
+      - key: talk-into-other
+        type: pattern_drill
+        title: 劝别人做别的事
+        pattern: talk [someone] into [doing]
+        patternMeaning: 劝服去做
+        direction: zh_to_en
+        items:
+          - zh: 广告总想把你劝去买会员。
+            answer: Ads always try to talk you into buying a membership.
+            hint: Ads always try
+          - zh: 姐姐劝我试新款运动鞋。
+            answer: My sister talked me into trying the new running shoes.
+            hint: trying；running shoes
+          - zh: 他差点被说服投资那个项目。
+            answer: He was almost talked into investing in that project.
+            hint: was almost；investing
+      - key: talk-out-of-other
+        type: pattern_drill
+        title: 劝别人放弃别的事
+        pattern: talk [someone] out of [doing]
+        patternMeaning: 劝放弃
+        direction: zh_to_en
+        items:
+          - zh: 医生劝他别擅自停药。
+            answer: The doctor talked him out of stopping the medicine on his own.
+            hint: stopping the medicine
+          - zh: 同事们劝她别在冲动时辞职。
+            answer: Colleagues talked her out of quitting on impulse.
+            hint: on impulse
+          - zh: 爸妈没劝住他，他还是剃了光头。
+            answer: His parents couldn't talk him out of shaving his head.
+            hint: couldn't；shaving his head
+      - key: talk-through-over-other
+        type: pattern_drill
+        title: 把别的事谈开或商量
+        pattern: talk things through / talk it over
+        patternMeaning: 谈透；商议
+        direction: zh_to_en
+        items:
+          - zh: 合同纠纷只能坐下来慢慢谈。
+            answer: Contract disputes can only be settled by sitting down and talking things through.
+            hint: Contract disputes；sitting down
+          - zh: 续约条款我们下周再议。
+            answer: We'll talk the renewal terms over next week.
+            hint: renewal terms；next week
+          - zh: 吵架的情侣需要把误会聊清楚。
+            answer: Couples who fight need to talk things through about the misunderstanding.
+            hint: the misunderstanding
+      - key: talk-hours-openly-other
+        type: pattern_drill
+        title: 长时间或坦诚地聊别的
+        pattern: talk for hours / talk openly about
+        patternMeaning: 聊很久；坦诚谈
+        direction: zh_to_en
+        items:
+          - zh: 室友夜里常聊到天亮。
+            answer: Roommates often talk for hours until dawn.
+            hint: until dawn
+          - zh: 公司开始鼓励员工公开谈职业发展。
+            answer: The company is starting to encourage employees to talk openly about career growth.
+            hint: career growth
+          - zh: 播客一集能聊两个多小时。
+            answer: One episode of the podcast can mean talking for hours—over two.
+            hint: One episode；over two
+      - key: talk-into-build
+        type: sentence_decomposition
+        title: 把劝我去说成完整句
+        sourceKind: chunk
+        sourceText: talk me into going
+        fullSentence: My friends talked me into going to the concert even though I was tired.
+        fullSentenceZh: 朋友们劝我去听音乐会，尽管我很累。
+        levels:
+          - level: 1
+            label: 核心句
+            en: My friends talked me into going.
+            zh: 朋友们劝我去了。
+            highlight: ''
+            hint: 先说朋友们劝我去了
+          - level: 2
+            label: 加去哪里
+            en: My friends talked me into going to the concert.
+            zh: 朋友们劝我去听音乐会。
+            highlight: to the concert
+            hint: 补上去听音乐会
+          - level: 3
+            label: 完整句
+            en: My friends talked me into going to the concert even though I was tired.
+            zh: 朋友们劝我去听音乐会，尽管我很累。
+            highlight: even though I was tired
+            hint: 补上尽管我很累
+      - key: talk-openly-build
+        type: sentence_decomposition
+        title: 把坦诚谈这个说完整
+        sourceKind: chunk
+        sourceText: talk openly about this
+        fullSentence: We should talk openly about this so the whole team understands the risks.
+        fullSentenceZh: 我们应该坦诚谈这件事，好让整个团队都明白风险。
+        levels:
+          - level: 1
+            label: 核心句
+            en: We should talk openly about this.
+            zh: 我们应该坦诚谈这件事。
+            highlight: ''
+            hint: 先说我应该坦诚谈这件事
+          - level: 2
+            label: 加目的
+            en: We should talk openly about this so the team understands.
+            zh: 我们应该坦诚谈这件事，好让团队明白。
+            highlight: so the team understands
+            hint: 补上好让团队明白
+          - level: 3
+            label: 完整句
+            en: We should talk openly about this so the whole team understands the risks.
+            zh: 我们应该坦诚谈这件事，好让整个团队都明白风险。
+            highlight: the whole team；the risks
+            hint: 把范围和对象说完整

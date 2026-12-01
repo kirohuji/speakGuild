@@ -1,0 +1,386 @@
+learning:
+  exercises:
+    pipeline:
+      - key: track-progress-weekly
+        kind: chunk
+        type: chunk_substitution
+        title: 说每周跟进度
+        chunk: track progress every week
+        chunkMeaning: 每周跟踪进展
+        direction: zh_to_en
+        items:
+          - zh: 创业加速器，导师例会逼创始人报里程碑。
+            answer: In the accelerator, mentors track progress every week on milestones.
+            hint: on milestones
+          - zh: 戒糖打卡群，群主周日收前后对比照。
+            answer: In the sugar-free chat, the host tracks progress every week with before-after photos.
+            hint: before-after photos
+          - zh: 援非水稻项目，农技员双周量株高结实率。
+            answer: On the Africa rice aid, agronomists track progress every week on height and yield.
+            hint: height and yield
+      - key: system-tracks-every-change
+        kind: chunk
+        type: chunk_substitution
+        title: 说系统记下每次改动
+        chunk: system tracks every change
+        chunkMeaning: 系统追踪一切变更
+        direction: zh_to_en
+        items:
+          - zh: Git 企业版，每次合并进主分支都留审计。
+            answer: On enterprise Git, the system tracks every change merged to main with audit logs.
+            hint: audit logs
+          - zh: 医院 EMR 改处方，系统强制版本比对。
+            answer: On EMR prescription edits, the system tracks every change with version compare.
+            hint: version compare
+          - zh: 证券交易柜台，参数改动全链签名存档。
+            answer: On brokerage desks, the system tracks every change to parameters with signed archives.
+            hint: signed archives
+      - key: track-your-location
+        kind: chunk
+        type: chunk_substitution
+        title: 说 App 能追你的位置
+        chunk: app can track your location
+        chunkMeaning: 应用可跟踪定位
+        direction: zh_to_en
+        items:
+          - zh: 儿童手表家长端，争议在后台常开定位。
+            answer: On kids' watches, the parent app can track your location in the background—it's controversial.
+            hint: kids' watches
+          - zh: 山地越野赛强制 App，救援按 GPS 捞人。
+            answer: In trail races, the mandatory app can track your location for rescue pickup.
+            hint: rescue pickup
+          - zh: 共享单车结束页提示：可记录骑行轨迹。
+            answer: On bike-share end screens, the app can track your location on ride paths.
+            hint: ride paths
+      - key: tickets-track-issues
+        kind: chunk
+        type: chunk_substitution
+        title: 说用工单跟问题
+        chunk: use tickets to track issues
+        chunkMeaning: 用工单跟踪问题
+        direction: zh_to_en
+        items:
+          - zh: 开源社区禁止私聊报 bug，必须走 issue。
+            answer: In the OSS community, use tickets to track issues—no DM bugs.
+            hint: no DM bugs
+          - zh: 物业报修小程序，业主拍照自动生成单号。
+            answer: On property mini-apps, use tickets to track issues from photos residents upload.
+            hint: from photos
+          - zh: ITIL 流程写死：邮件不算数，工单才算闭环。
+            answer: Under ITIL, use tickets to track issues—email doesn't close the loop.
+            hint: doesn't close the loop
+      - key: track-where-parcel
+        kind: chunk
+        type: chunk_substitution
+        title: 说能查包裹在哪
+        chunk: can track where the parcel is
+        chunkMeaning: 可以追踪包裹位置
+        direction: zh_to_en
+        items:
+          - zh: 国际转运插入二段单号，客户实时看点位。
+            answer: On intl forwarding with second-leg IDs, customers can track where the parcel is live.
+            hint: live
+          - zh: 冷链药苗箱内置物联网，疾控大屏看得见。
+            answer: On vaccine cold boxes with IoT, staff can track where the parcel is on CDC screens.
+            hint: CDC screens
+          - zh: 家具大件拆段配送，短信链路的节点可点。
+            answer: On bulky furniture split delivery, buyers can track where the parcel is via SMS links.
+            hint: via SMS links
+      - key: carefully-track-behavior
+        kind: chunk
+        type: chunk_substitution
+        title: 说仔细记用户行为
+        chunk: carefully track user behavior
+        chunkMeaning: 细致跟踪用户行为
+        direction: zh_to_en
+        items:
+          - zh: 隐私合规版本，产品只留匿名漏斗步数。
+            answer: In privacy-compliant builds, PMs carefully track user behavior via anonymous funnel steps only.
+            hint: anonymous funnel steps
+          - zh: A/B 实验组，数据科学对账点击热区。
+            answer: In A/B cells, data scientists carefully track user behavior on click heatmaps.
+            hint: click heatmaps
+          - zh: 低龄 App 审核严，只能记录家长许可项。
+            answer: On kids apps under strict review, teams carefully track user behavior only on parent-approved fields.
+            hint: parent-approved fields
+      - key: track-results-over-time
+        kind: chunk
+        type: chunk_substitution
+        title: 说长期记录成绩变化
+        chunk: track your results over time
+        chunkMeaning: 随时间追踪你的成绩
+        direction: zh_to_en
+        items:
+          - zh: 健身 App 折线图，提醒别盯单日体重。
+            answer: On fitness apps, charts tell you to track your results over time—not daily weight alone.
+            hint: not daily weight alone
+          - zh: 语言学习 Streak 旁边配文：看季度正确率曲线。
+            answer: Beside streaks, copy says track your results over time on quarterly accuracy curves.
+            hint: quarterly accuracy curves
+          - zh: 工厂 OEE 看板，班组长按月对比停机损失。
+            answer: On plant OEE boards, leads track your results over time on downtime loss by month.
+            hint: downtime loss
+      - key: tracking-my-spending
+        kind: chunk
+        type: chunk_substitution
+        title: 说开始记开销
+        chunk: started tracking my spending
+        chunkMeaning: 我开始追踪支出
+        direction: zh_to_en
+        items:
+          - zh: 毕业第一份工资，我用表格分类记每一笔。
+            answer: On my first paycheck, I started tracking my spending in a spreadsheet by category.
+            hint: by category
+          - zh: 准备买房前，夫妻共用记账 App 半年。
+            answer: Before saving for a flat, we started tracking my spending together in an app for six months.
+            hint: for six months
+          - zh: 创业烧钱期，CEO 强制自己手录每日 burn。
+            answer: In startup burn mode, the CEO started tracking my spending manually on daily burn.
+            hint: daily burn
+      - key: track-delivery-online
+        kind: chunk
+        type: chunk_substitution
+        title: 说网上查配送
+        chunk: can track your delivery online
+        chunkMeaning: 可在线追踪派送
+        direction: zh_to_en
+        items:
+          - zh: 海淘清关慢，官网刷新的节点能安心一点。
+            answer: With slow customs on hauls, you can track your delivery online for each checkpoint refresh.
+            hint: checkpoint refresh
+          - zh: 同城急送骑手共享定位，收件人实时看路线。
+            answer: On same-city rush, you can track your delivery online on the rider's shared route.
+            hint: shared route
+          - zh: 大宗矿产铁运，企业门户提供列车 GIS。
+            answer: On bulk ore by rail, clients can track your delivery online via train GIS on the portal.
+            hint: train GIS
+      - key: tracks-attendance-daily
+        kind: chunk
+        type: chunk_substitution
+        title: 说学校每天记出勤
+        chunk: school tracks attendance daily
+        chunkMeaning: 学校每日记录考勤
+        direction: zh_to_en
+        items:
+          - zh: 新装闸机刷脸，迟到短信秒发家长。
+            answer: With new gate face scans, the school tracks attendance daily and texts parents on lateness.
+            hint: texts parents
+          - zh: 职校实习分散，辅导员钉钉定位签到汇总。
+            answer: With scattered internships, the vocational school tracks attendance daily via DingTalk check-ins.
+            hint: DingTalk check-ins
+          - zh: 国际学校在线课，教务从 Zoom 报表抽勤。
+            answer: On intl school online classes, admins tracks attendance daily from Zoom reports.
+            hint: Zoom reports
+      - key: track-time-spent
+        kind: chunk
+        type: chunk_substitution
+        title: 说开始记真实用时
+        chunk: started tracking how much time I actually spend
+        chunkMeaning: 开始记录我实际花多少时间
+        direction: zh_to_en
+        items:
+          - zh: 拖延症发作后，我写番茄钟统计碎事耗时。
+            answer: After procrastination spirals, I started tracking how much time I actually spend on Pomodoro logs.
+            hint: Pomodoro logs
+          - zh: 自媒体经营，剪辑师按项目记真实工时账单。
+            answer: Running media accounts, the editor started tracking how much time I actually spend per project for invoices.
+            hint: per project
+          - zh: 带娃考研双线，她在日历涂色看复习块。
+            answer: With kids and grad study, she started tracking how much time I actually spend by color blocks on the calendar.
+            hint: color blocks
+      - key: track-listen
+        kind: chunk
+        type: chunk_substitution
+        title: 听懂对方说 track
+        chunk: track
+        chunkMeaning: 跟踪；记录
+        direction: en_to_zh
+        items:
+          - en: Use tickets to track issues so nothing disappears in a private chat.
+            answer: 用工单跟问题，免得在私聊里消失。
+            hint: private chat
+          - en: I started tracking my spending after the rent went up again.
+            answer: 房租又涨了之后，我开始记开销。
+            hint: rent went up
+          - en: The school tracks attendance daily and alerts parents if a child leaves early.
+            answer: 学校每天记出勤，孩子早退就通知家长。
+            hint: leaves early
+      - key: track-state
+        type: vocab_sentence_building
+        title: 说跟进度、记支出与查快递
+        vocabWord: track
+        vocabMeaning: 跟踪
+        direction: zh_to_en
+        patterns:
+          - chunk: track progress
+            items:
+              - zh: OKR 季中，CEO 要各 VP 自报完成率。
+                answer: Mid-quarter on OKRs, the CEO asks each VP to track progress on completion rates.
+                hint: completion rates
+              - zh: 戒烟第四天最难受，小组要求打卡 cravings。
+                answer: On quit-day four cravings, the group asks you to track progress on cravings in the log.
+                hint: cravings in the log
+          - chunk: track spending
+            items:
+              - zh: 年终奖到手，理财师建议先记三个月支出结构。
+                answer: With the bonus in, the advisor says track spending structure for three months first.
+                hint: for three months
+              - zh: 摆摊创业试行，夜市摊主用语音记进货钱。
+                answer: Testing a stall, the vendor tracks spending on stock via voice notes nightly.
+                hint: via voice notes
+          - chunk: track a delivery
+            items:
+              - zh: 演出器材跨境，经纪每小时刷运单节点。
+                answer: On cross-border stage gear, the agent tracks a delivery hourly on waybill nodes.
+                hint: waybill nodes
+              - zh: 器官移植保温箱，医院跟航班+公路两端。
+                answer: On organ transplant boxes, the hospital tracks a delivery on flight plus road legs.
+                hint: flight plus road legs
+      - key: track-progress-other
+        type: pattern_drill
+        title: 说跟踪别的事项进展
+        pattern: track progress
+        patternMeaning: 跟踪进度
+        direction: zh_to_en
+        items:
+          - zh: 文物修复十年计，馆员每年拍显微对比。
+            answer: On a decade restoration, curators track progress with microscopic photos yearly.
+            hint: microscopic photos
+          - zh: 小区加装电梯，业委会按楼层签字表推进。
+            answer: On elevator retrofits, the owners' board tracks progress on per-floor signature sheets.
+            hint: signature sheets
+          - zh: 碳中和路线图，企业办月报吨当量减排量。
+            answer: On net-zero roadmaps, the ESG office tracks progress on monthly tonne reductions.
+            hint: tonne reductions
+      - key: track-changes-other
+        type: pattern_drill
+        title: 说记录别的数据变更
+        pattern: track changes
+        patternMeaning: 追踪变化
+        direction: zh_to_en
+        items:
+          - zh: 药监约谈后，药企质量系统盯处方模板改动。
+            answer: After regulatory talks, pharma QA systems track changes in prescription templates.
+            hint: prescription templates
+          - zh: 开源许可证合规，法务 watch fork 里 LICENSE 改动。
+            answer: On OSS license compliance, legal tracks changes to LICENSE files in forks.
+            hint: LICENSE files
+          - zh: 古籍数字化，馆员标 every OCR 修正行号。
+            answer: On digitizing classics, librarians track changes on every OCR fix line number.
+            hint: OCR fix
+      - key: carefully-track-other
+        type: pattern_drill
+        title: 说在别的事上细致记录
+        pattern: carefully track
+        patternMeaning: 仔细跟踪
+        direction: zh_to_en
+        items:
+          - zh: 濒危物种繁育，保育员逐日记进食排便。
+            answer: On endangered breeding, keepers carefully track feeding and droppings daily.
+            hint: feeding and droppings
+          - zh: 反垄断调查，律师精细整理邮件元数据链。
+            answer: On antitrust review, counsel carefully tracks email metadata chains.
+            hint: metadata chains
+          - zh: 精密机床温漂，工匠每班三点测温记录。
+            answer: On machine thermal drift, machinists carefully track temperatures at three points each shift.
+            hint: three points
+      - key: track-over-time-other
+        type: pattern_drill
+        title: 说长期追踪别的指标
+        pattern: track [something] over time
+        patternMeaning: 长期追踪……
+        direction: zh_to_en
+        items:
+          - zh: 抑郁复诊，医生让病人画情绪色条周记。
+            answer: On depression follow-ups, doctors ask patients to track mood over time in color weekly bars.
+            hint: mood
+          - zh: SaaS 反作弊，风控盯同一设备多账户登录曲线。
+            answer: On SaaS anti-fraud, risk tracks duplicate logins over time per device curve.
+            hint: per device
+          - zh: 流域河长制，河长办按月水质类别折线。
+            answer: On river chief system, offices track water-class over time monthly in line charts.
+            hint: water-class
+      - key: track-issue-other
+        type: pattern_drill
+        title: 说用别的方式跟踪问题
+        pattern: track an issue
+        patternMeaning: 跟踪问题
+        direction: zh_to_en
+        items:
+          - zh: 航空安全自愿报告，编号匿名贯穿整改闭环。
+            answer: On aviation ASRS, teams track an issue by anonymous ID through closure.
+            hint: anonymous ID
+          - zh: 消费者协会调解，专员用 case ID 串起录音。
+            answer: In consumer mediation, officers track an issue by case ID linking recordings.
+            hint: case ID
+          - zh: 芯片FA 失效分析，实验室一物一码跟样品。
+            answer: In chip FA labs, staff track an issue one-code-per-sample through the lab.
+            hint: one-code-per-sample
+      - key: track-attendance-other
+        type: pattern_drill
+        title: 说记录别的出勤或到场
+        pattern: track attendance
+        patternMeaning: 记录出勤
+        direction: zh_to_en
+        items:
+          - zh: 人大履职培训，办公厅刷卡统计出席率。
+            answer: On NPC training duty, the office tracks attendance by card scans for presence rates.
+            hint: presence rates
+          - zh: 剧组群演日结，场记用 iPad 勾到场领钱。
+            answer: On extras day rates, the AD tracks attendance on iPad ticks before pay.
+            hint: before pay
+          - zh: 线上马拉松作弊多，组委会用 GPS+自拍双验。
+            answer: On virtual marathons, organizers track attendance via GPS plus selfie double-checks.
+            hint: double-checks
+      - key: track-progress-build
+        type: sentence_decomposition
+        title: 把每周跟进度说完整
+        sourceKind: chunk
+        sourceText: track progress every week
+        fullSentence: The grant requires a written update, so we track progress every week and send the sponsor a one-page summary by Friday.
+        fullSentenceZh: 资助方要求书面更新，所以我们每周跟进度，并在周五寄一页摘要给对方。
+        levels:
+          - level: 1
+            label: 核心句
+            en: We track progress every week.
+            zh: 我们每周跟踪进度。
+            highlight: ''
+            hint: 先说每周跟进度
+          - level: 2
+            label: 加要求
+            en: The grant requires a written update, so we track progress every week.
+            zh: 资助要求书面更新，所以我们每周跟踪进度。
+            highlight: The grant requires a written update
+            hint: 补上资助要求书面更新
+          - level: 3
+            label: 完整句
+            en: The grant requires a written update, so we track progress every week and send the sponsor a one-page summary by Friday.
+            zh: 资助方要求书面更新，所以我们每周跟进度，并在周五寄一页摘要给对方。
+            highlight: send the sponsor a one-page summary by Friday
+            hint: 补充周五寄摘要
+      - key: track-spending-build
+        type: sentence_decomposition
+        title: 把开始记账说完整
+        sourceKind: chunk
+        sourceText: started tracking my spending
+        fullSentence: After the rent hike, I started tracking my spending in a shared sheet so my roommate and I could split costs fairly.
+        fullSentenceZh: 房租上涨后我开始记开销，用共享表格和室友公平分摊。
+        levels:
+          - level: 1
+            label: 核心句
+            en: I started tracking my spending.
+            zh: 我开始记录支出。
+            highlight: ''
+            hint: 先说开始记开销
+          - level: 2
+            label: 加原因
+            en: After the rent hike, I started tracking my spending.
+            zh: 房租上涨后，我开始记录支出。
+            highlight: After the rent hike
+            hint: 补上房租上涨后
+          - level: 3
+            label: 完整句
+            en: After the rent hike, I started tracking my spending in a shared sheet so my roommate and I could split costs fairly.
+            zh: 房租上涨后我开始记开销，用共享表格和室友公平分摊。
+            highlight: split costs fairly
+            hint: 补上公平分摊

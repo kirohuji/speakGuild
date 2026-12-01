@@ -1,0 +1,43 @@
+learning:
+  exercises:
+    pipeline:
+      - key: missed-my-stop
+        kind: chunk
+        type: chunk_substitution
+        title: I missed my stop：好像、他、没坐过
+        chunk: I missed my stop.
+        chunkMeaning: 我坐过站了。
+        direction: zh_to_en
+        items:
+          - zh: 我坐过站了。
+            answer: I missed my stop.
+            hint: miss my stop 是坐过自己的站
+          - zh: 我好像坐过站了。
+            answer: I think I missed my stop.
+            hint: I think 表示还不确定
+          - zh: 他坐过了博物馆那一站。
+            answer: He missed the museum stop.
+            hint: 换成 he，站名放前面
+          - zh: 我们为什么往回走？我刚才坐过站了。
+            answer: Why are we going back? I missed my stop.
+            hint: going back 是往回走
+          - zh: 我没坐过站。下一站才下。
+            answer: I didn't miss my stop. I get off at the next one.
+            hint: 否定用 didn't miss
+      - key: missed-my-stop-listen
+        kind: chunk
+        type: chunk_substitution
+        title: 听懂坐过站
+        chunk: I missed my stop.
+        chunkMeaning: 我坐过站了。
+        direction: en_to_zh
+        items:
+          - en: I think I missed my stop.
+            answer: 我好像坐过站了。
+            hint: I think 是好像
+          - en: She missed her stop and got off late.
+            answer: 她坐过站了，晚下了一站。
+            hint: got off late 是下晚了
+          - en: 'A: Why are we going back? B: I missed my stop.'
+            answer: A：我们为什么往回走？B：我刚才坐过站了。
+            hint: 这是在解释往回走

@@ -1,0 +1,386 @@
+learning:
+  exercises:
+    pipeline:
+      - key: recovered-from-illness
+        kind: chunk
+        type: chunk_substitution
+        title: 说从病中康复
+        chunk: recovered from the illness quickly
+        chunkMeaning: 很快从病中恢复
+        direction: zh_to_en
+        items:
+          - zh: 她很快就从病中康复了。
+            answer: She recovered from the illness quickly.
+            hint: She recovered from the illness
+          - zh: 流感周后，他三天就回去上班了。
+            answer: After flu week, he recovered from the illness quickly.
+            hint: After flu week
+          - zh: 儿科医生说多喝水让孩子好得快。
+            answer: The pediatrician said fluids help kids recover from the illness quickly.
+            hint: fluids help kids
+      - key: system-fully-recovered
+        kind: chunk
+        type: chunk_substitution
+        title: 说系统已完全恢复
+        chunk: system has fully recovered
+        chunkMeaning: 系统已完全恢复
+        direction: zh_to_en
+        items:
+          - zh: 系统已经完全恢复正常。
+            answer: The system has fully recovered.
+            hint: The system has fully recovered
+          - zh: 昨晚割接失败后，今早健康检查全绿。
+            answer: After last night's failed cutover, the system has fully recovered this morning.
+            hint: this morning
+          - zh: 支付网关宕机两小时后交易通道又通了。
+            answer: Two hours after the gateway crash, the system has fully recovered.
+            hint: gateway crash
+      - key: recovered-lost-files
+        kind: chunk
+        type: chunk_substitution
+        title: 说找回丢失文件
+        chunk: recovered the lost files
+        chunkMeaning: 找回了遗失的文件
+        direction: zh_to_en
+        items:
+          - zh: 我们找回了丢失的文件。
+            answer: We recovered the lost files.
+            hint: We recovered the lost files
+          - zh: 误删分区后，数据恢复公司连夜镜像盘。
+            answer: After an accidental wipe, we recovered the lost files via an overnight disk image.
+            hint: disk image
+          - zh: 云备份滞后一天，仍捞回大部分设计稿。
+            answer: Though backup lagged a day, we recovered the lost files for most drafts.
+            hint: for most drafts
+      - key: tool-recover-deleted-data
+        kind: chunk
+        type: chunk_substitution
+        title: 说工具能恢复删除数据
+        chunk: tool can recover deleted data
+        chunkMeaning: 工具能恢复被删数据
+        direction: zh_to_en
+        items:
+          - zh: 这款工具能恢复被删的数据。
+            answer: The tool can recover deleted data.
+            hint: The tool can recover
+          - zh: SD 卡误格式化后，取证软件扫出残余扇区。
+            answer: After formatting the SD card, the tool can recover deleted data from spare sectors.
+            hint: spare sectors
+          - zh: 手机上「最近删除」过期也别慌，厂家工具有时管用。
+            answer: Even past the phone's Recently Deleted window, the tool can recover deleted data sometimes.
+            hint: Recently Deleted
+      - key: demand-beginning-recover
+        kind: chunk
+        type: chunk_substitution
+        title: 说需求开始回升
+        chunk: demand is beginning to recover
+        chunkMeaning: 需求开始恢复
+        direction: zh_to_en
+        items:
+          - zh: 需求正开始回暖。
+            answer: Demand is beginning to recover.
+            hint: Demand is beginning to recover
+          - zh: 疫情管控放开后，机票搜索量抬头。
+            answer: After reopening, demand is beginning to recover in flight searches.
+            hint: flight searches
+          - zh: 二手房带看在降息传闻后第一周上扬。
+            answer: Tour bookings show demand is beginning to recover after rate-cut rumors.
+            hint: rate-cut rumors
+      - key: market-recovered-quickly
+        kind: chunk
+        type: chunk_substitution
+        title: 说市场快速反弹
+        chunk: market recovered quickly
+        chunkMeaning: 市场很快恢复
+        direction: zh_to_en
+        items:
+          - zh: 市场很快就反弹了。
+            answer: The market recovered quickly.
+            hint: The market recovered quickly
+          - zh: 闪电崩盘次日指数收复大半失地。
+            answer: After the flash crash, the market recovered quickly the next day.
+            hint: flash crash
+          - zh: 恐慌抛售一周后，小盘股领涨报复性反弹。
+            answer: A week after panic selling, the market recovered quickly led by small caps.
+            hint: small caps
+      - key: performance-gradually-recovered
+        kind: chunk
+        type: chunk_substitution
+        title: 说表现逐渐恢复
+        chunk: performance gradually recovered
+        chunkMeaning: 表现逐渐恢复
+        direction: zh_to_en
+        items:
+          - zh: 表现一点点回到了正轨。
+            answer: Performance gradually recovered.
+            hint: Performance gradually recovered
+          - zh: 换缓存策略后，接口延迟逐周下降。
+            answer: After swapping cache policy, performance gradually recovered week by week.
+            hint: week by week
+          - zh: 球星伤愈复出，球队胜率慢慢爬升。
+            answer: Once the star returned from injury, performance gradually recovered.
+            hint: returned from injury
+      - key: recovered-from-failure-auto
+        kind: chunk
+        type: chunk_substitution
+        title: 说故障后自动恢复
+        chunk: system recovered from the failure automatically
+        chunkMeaning: 系统从故障中自动恢复
+        direction: zh_to_en
+        items:
+          - zh: 系统在故障后自动恢复了。
+            answer: The system recovered from the failure automatically.
+            hint: recovered from the failure automatically
+          - zh: 节点失联三十秒后编排器拉起替补 pod。
+            answer: When the node vanished, the system recovered from the failure automatically via the orchestrator.
+            hint: via the orchestrator
+          - zh: 数据库主从切换脚本在凌晨自行跑完。
+            answer: Overnight, the system recovered from the failure automatically after failover scripts ran.
+            hint: failover scripts
+      - key: service-time-to-recover
+        kind: chunk
+        type: chunk_substitution
+        title: 说服务需要几分钟恢复
+        chunk: took the service a few minutes to recover
+        chunkMeaning: 服务花了几分钟才恢复
+        direction: zh_to_en
+        items:
+          - zh: 服务过了几分钟才恢复过来。
+            answer: It took the service a few minutes to recover.
+            hint: It took the service a few minutes
+          - zh: 缓存雪崩后监控显示四分钟才稳定。
+            answer: After cache avalanche, it took the service a few minutes to recover on the dashboard.
+            hint: cache avalanche
+          - zh: 重启集群后 API 网关逐步重新拉活连接。
+            answer: Following cluster restart, it took the service a few minutes to recover and warm connections.
+            hint: warm connections
+      - key: recover-cost-equipment
+        kind: chunk
+        type: chunk_substitution
+        title: 说收回设备成本
+        chunk: hope to recover the cost of the equipment
+        chunkMeaning: 希望收回设备成本
+        direction: zh_to_en
+        items:
+          - zh: 我们希望把设备成本赚回来。
+            answer: We hope to recover the cost of the equipment.
+            hint: We hope to recover the cost
+          - zh: 农机合作社赌两年后订单覆盖融资租赁款。
+            answer: The machinery coop hopes to recover the cost of the equipment within two seasons.
+            hint: within two seasons
+          - zh: 咖啡店靠高频外卖单想把磨豆机摊销掉。
+            answer: The café hopes to recover the cost of the equipment through delivery volume.
+            hint: through delivery volume
+      - key: server-recovered-after-connection
+        kind: chunk
+        type: chunk_substitution
+        title: 说连上后服务器自动恢复
+        chunk: server recovered automatically after the connection returned
+        chunkMeaning: 连接恢复后服务器自动恢复
+        direction: zh_to_en
+        items:
+          - zh: 网络连上后服务器就自己好了。
+            answer: The server recovered automatically after the connection returned.
+            hint: The server recovered automatically
+          - zh: 村宽带闪断又通，监控显示进程零人工介入。
+            answer: When village broadband flickered back, the server recovered automatically after the connection returned.
+            hint: village broadband
+          - zh: 地铁隧道出地面，车载路由重新注册即刻同步。
+            answer: Leaving the tunnel, the server recovered automatically after the connection returned on the train link.
+            hint: train link
+      - key: recover-listen
+        kind: chunk
+        type: chunk_substitution
+        title: 听懂 recover 相关表达
+        chunk: recover
+        chunkMeaning: 恢复；找回
+        direction: en_to_zh
+        items:
+          - en: Confidence can recover after failure if you keep practicing.
+            answer: 只要继续练，信心可以在失败后恢复。
+            hint: keep practicing
+          - en: It took the service a few minutes to recover after the restart.
+            answer: 重启后服务过了几分钟才恢复。
+            hint: after the restart
+          - en: We hope to recover the cost of the equipment within three years.
+            answer: 我们希望三年内收回设备成本。
+            hint: within three years
+      - key: recover-state
+        type: vocab_sentence_building
+        title: 说快速恢复、逐渐恢复与从失败中恢复
+        vocabWord: recover
+        vocabMeaning: 恢复；找回
+        direction: zh_to_en
+        patterns:
+          - chunk: quickly recover
+            items:
+              - zh: 轻伤员在补水后能迅速回场。
+                answer: Minor injuries can quickly recover after rehydration.
+                hint: after rehydration
+              - zh: 汇率冲击后出口订单有时几周回弹。
+                answer: Export orders can quickly recover within weeks after a rate shock.
+                hint: rate shock
+          - chunk: gradually recover
+            items:
+              - zh: 嗅味觉失灵患者往往数月慢慢好转。
+                answer: Patients with smell loss gradually recover over months.
+                hint: smell loss
+              - zh: 干涸水库注水一年，渔业资源缓慢回升。
+                answer: Fish stocks gradually recover a year after the reservoir refills.
+                hint: reservoir refills
+          - chunk: recover from failure
+            items:
+              - zh: 好团队能从发布事故里学到复盘习惯。
+                answer: Strong teams recover from failure with better postmortems.
+                hint: better postmortems
+              - zh: 熔断失败后，交易所能靠清算机制稳住。
+                answer: Exchanges recover from failure using clearing safeguards.
+                hint: clearing safeguards
+      - key: recover-from-other
+        type: pattern_drill
+        title: 说从别的事中恢复
+        pattern: recover from [something]
+        patternMeaning: 从……恢复
+        direction: zh_to_en
+        items:
+          - zh: 马拉松后他三天才摆脱酸痛。
+            answer: He took three days to recover from the marathon soreness.
+            hint: marathon soreness
+          - zh: 公司正在从数据泄露丑闻里重建口碑。
+            answer: The firm is recovering from the data breach scandal slowly.
+            hint: data breach scandal
+          - zh: 森林火灾后植被五年才见茂密树冠。
+            answer: The forest took years to recover from the blaze.
+            hint: the blaze
+      - key: recover-something-other
+        type: pattern_drill
+        title: 说找回别的东西
+        pattern: recover [something]
+        patternMeaning: 找回……
+        direction: zh_to_en
+        items:
+          - zh: 潜水员从沉船里打捞出铜币。
+            answer: Divers recovered coins from the wreck.
+            hint: from the wreck
+          - zh: 考古队用筛网回收碎陶片。
+            answer: Archaeologists recovered pottery shards with mesh screens.
+            hint: pottery shards
+          - zh: 律师帮客户追回误转的保证金。
+            answer: The lawyer recovered the miswired deposit for the client.
+            hint: miswired deposit
+      - key: begin-to-recover-other
+        type: pattern_drill
+        title: 说别处开始回暖
+        pattern: begin to recover
+        patternMeaning: 开始恢复
+        direction: zh_to_en
+        items:
+          - zh: 旅游业在边界重开后开始复苏。
+            answer: Tourism began to recover once borders reopened.
+            hint: borders reopened
+          - zh: 受损湿地养鹌鹑实验后生物多样性抬头。
+            answer: Biodiversity began to recover after the quail reintroduction trial.
+            hint: quail reintroduction
+          - zh: 学生出勤率在开学第三周改善。
+            answer: Attendance began to recover in week three of the term.
+            hint: week three
+      - key: recover-cost-other
+        type: pattern_drill
+        title: 说在别处收回成本
+        pattern: recover the cost of [something]
+        patternMeaning: 收回……的成本
+        direction: zh_to_en
+        items:
+          - zh: 屋顶光伏指望十年内回本。
+            answer: The rooftop solar hopes to recover the cost of the panels in ten years.
+            hint: in ten years
+          - zh: 专利许可费帮药企摊平了临床试验投入。
+            answer: Licensing fees helped recover the cost of the clinical trials.
+            hint: clinical trials
+          - zh: 夜市摊位要靠夏季客流把改装费赚回来。
+            answer: The night stall must recover the cost of the cart upgrades via summer traffic.
+            hint: cart upgrades
+      - key: fully-recover-other
+        type: pattern_drill
+        title: 说别处完全恢复
+        pattern: fully recover
+        patternMeaning: 完全恢复
+        direction: zh_to_en
+        items:
+          - zh: 偏头痛患者休眠一整夜有时能彻底缓过来。
+            answer: Some migraine patients fully recover after a full night's sleep.
+            hint: full night's sleep
+          - zh: 备份校验通过后，数据库指标回到基线。
+            answer: The database fully recovered once backup verification passed.
+            hint: backup verification
+          - zh: 台风过境后小岛电网全部合闸送电。
+            answer: The island grid fully recovered after crews closed every breaker.
+            hint: closed every breaker
+      - key: confidence-recover-other
+        type: pattern_drill
+        title: 说信心在别处恢复
+        pattern: confidence can recover
+        patternMeaning: 信心可以恢复
+        direction: zh_to_en
+        items:
+          - zh: 公开演讲受挫后，小型读书会能帮她重建勇气。
+            answer: After a talk went badly, confidence can recover through small reading circles.
+            hint: reading circles
+          - zh: 连赢两场友谊赛后，年轻球员踢球更敢做动作。
+            answer: Confidence can recover for young players after two friendly wins.
+            hint: friendly wins
+          - zh: 拿到客户致谢信那天，销售觉得自己又行了。
+            answer: Confidence can recover the day a client sends a thank-you note.
+            hint: thank-you note
+      - key: recover-failure-build
+        type: sentence_decomposition
+        title: 把从失败中恢复说完整
+        sourceKind: chunk
+        sourceText: system recovered from the failure automatically
+        fullSentence: After a bad deploy, the system recovered from the failure automatically once the old containers came back online.
+        fullSentenceZh: 糟糕部署后，旧容器重新上线，系统自动从故障中恢复了。
+        levels:
+          - level: 1
+            label: 核心句
+            en: The system recovered from the failure automatically.
+            zh: 系统自动从故障中恢复了。
+            highlight: ''
+            hint: 先说自动从故障恢复
+          - level: 2
+            label: 加原因
+            en: The system recovered from the failure automatically once the old containers came back online.
+            zh: 旧容器重新上线后，系统自动从故障中恢复了。
+            highlight: once the old containers came back online
+            hint: 加上旧容器上线
+          - level: 3
+            label: 完整句
+            en: After a bad deploy, the system recovered from the failure automatically once the old containers came back online.
+            zh: 糟糕部署后，旧容器重新上线，系统自动从故障中恢复了。
+            highlight: After a bad deploy
+            hint: 补上糟糕部署后
+      - key: recover-illness-build
+        type: sentence_decomposition
+        title: 把快速康复说完整
+        sourceKind: chunk
+        sourceText: recovered from the illness quickly
+        fullSentence: With rest and fluids, she recovered from the illness quickly and was back on the ward roster by Friday.
+        fullSentenceZh: 休息补水后，她很快康复，周五就回到值班表上。
+        levels:
+          - level: 1
+            label: 核心句
+            en: She recovered from the illness quickly.
+            zh: 她很快从病中康复。
+            highlight: ''
+            hint: 先说她快速康复
+          - level: 2
+            label: 加做法
+            en: With rest and fluids, she recovered from the illness quickly.
+            zh: 休息补水后，她很快康复。
+            highlight: With rest and fluids
+            hint: 加上休息补水
+          - level: 3
+            label: 完整句
+            en: With rest and fluids, she recovered from the illness quickly and was back on the ward roster by Friday.
+            zh: 休息补水后，她很快康复，周五就回到值班表上。
+            highlight: back on the ward roster by Friday
+            hint: 补上周五回值班表

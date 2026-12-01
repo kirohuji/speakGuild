@@ -1,0 +1,61 @@
+learning:
+  exercises:
+    pipeline:
+      - key: 04-overcome-forms
+        type: pattern_drill
+        title: overcome：三种形式选用
+        pattern: overcome / overcame / overcome
+        patternMeaning: '`overcome` 表示克服困难、障碍或恐惧，通常直接接被克服的事物；也可以表示被强烈的情绪影响。'
+        direction: zh_to_en
+        items:
+          - zh: 我们必须克服这些技术问题。（原形）
+            answer: We must overcome these technical issues.
+            hint: 习惯/现在：用原形 V1
+          - zh: 他最终克服了对飞行的恐惧。（过去式）
+            answer: He eventually overcame his fear of flying.
+            hint: 过去事件：用过去式 V2
+          - zh: 我们终于克服了最大的困难。（过去分词）
+            answer: We've finally overcome the biggest difficulty.
+            hint: 完成时或被动：用过去分词 V3
+      - key: 04-overcome-forms-listen
+        type: pattern_drill
+        title: 听辨 overcome 的形式
+        pattern: overcome / overcame / overcome
+        patternMeaning: '`overcome` 表示克服困难、障碍或恐惧，通常直接接被克服的事物；也可以表示被强烈的情绪影响。'
+        direction: en_to_zh
+        items:
+          - en: We must overcome these technical issues.
+            answer: 我们必须克服这些技术问题。（原形）
+            hint: 先找时态线索，再判断是 V1 / V2 / V3
+          - en: He eventually overcame his fear of flying.
+            answer: 他最终克服了对飞行的恐惧。（过去式）
+            hint: 先找时态线索，再判断是 V1 / V2 / V3
+          - en: We've finally overcome the biggest difficulty.
+            answer: 我们终于克服了最大的困难。（过去分词）
+            hint: 先找时态线索，再判断是 V1 / V2 / V3
+      - key: 04-overcome-form-ladder
+        type: sentence_decomposition
+        title: overcome：从现在到过去再到完成
+        sourceKind: pattern
+        sourceText: overcome / overcame / overcome
+        fullSentence: We've finally overcome the biggest difficulty.
+        fullSentenceZh: 我们终于克服了最大的困难。
+        levels:
+          - level: 1
+            label: 现在/习惯（V1）
+            en: We must overcome these technical issues.
+            zh: 我们必须克服这些技术问题。
+            hint: 习惯/现在：用原形 V1
+            highlight: ''
+          - level: 2
+            label: 过去事件（V2）
+            en: He eventually overcame his fear of flying.
+            zh: 他最终克服了对飞行的恐惧。
+            hint: 过去事件：用过去式 V2
+            highlight: ''
+          - level: 3
+            label: 完成/被动（V3）
+            en: We've finally overcome the biggest difficulty.
+            zh: 我们终于克服了最大的困难。
+            hint: 完成时或被动：用过去分词 V3
+            highlight: ''

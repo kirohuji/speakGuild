@@ -1,0 +1,43 @@
+learning:
+  exercises:
+    pipeline:
+      - key: ran-into-a-problem
+        kind: chunk
+        type: chunk_substitution
+        title: I ran into a problem：文件、她的数据、数字
+        chunk: I ran into a problem.
+        chunkMeaning: 我遇到一个问题。
+        direction: zh_to_en
+        items:
+          - zh: 我遇到一个问题。
+            answer: I ran into a problem.
+            hint: run into 是碰到
+          - zh: 这个文件出了点问题。
+            answer: I ran into a problem with the file.
+            hint: with the file 是文件上的问题
+          - zh: 她的数据出了点问题。
+            answer: She ran into a problem with the data.
+            hint: the data 是数据
+          - zh: 幻灯片没出问题。数字出了问题。
+            answer: I didn't run into a problem with the slides. I ran into a problem with the numbers.
+            hint: didn't run into 是没碰到
+          - zh: 怎么还没做完？数据那里出了点问题。
+            answer: 'A: Why isn''t it finished? B: I ran into a problem with the data.'
+            hint: Why isn't it finished 是怎么还没做完
+      - key: ran-into-a-problem-listen
+        kind: chunk
+        type: chunk_substitution
+        title: 听懂碰到问题
+        chunk: I ran into a problem.
+        chunkMeaning: 我遇到一个问题。
+        direction: en_to_zh
+        items:
+          - en: I ran into a problem with the code.
+            answer: 代码出了点问题。
+            hint: the code 是代码
+          - en: He ran into a problem.
+            answer: 他遇到一个问题。
+            hint: 换成 he，ran 不变
+          - en: 'A: What''s the problem? B: I ran into a problem with the numbers.'
+            answer: A：什么问题？B：数字那里出了点问题。
+            hint: the numbers 是数字

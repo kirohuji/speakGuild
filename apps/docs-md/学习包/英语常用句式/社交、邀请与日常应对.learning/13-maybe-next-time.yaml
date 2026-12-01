@@ -1,0 +1,43 @@
+learning:
+  exercises:
+    pipeline:
+      - key: maybe-next-time
+        kind: chunk
+        type: chunk_substitution
+        title: Maybe next time：抱歉、今晚不行、她下次
+        chunk: Maybe next time.
+        chunkMeaning: 下次吧。
+        direction: zh_to_en
+        items:
+          - zh: 下次吧。
+            answer: Maybe next time.
+            hint: 委婉拒绝
+          - zh: 抱歉，下次吧。
+            answer: Sorry, maybe next time.
+            hint: Sorry 放在前面
+          - zh: 她说下次吧。
+            answer: She said maybe next time.
+            hint: said 是她说
+          - zh: 今晚不行，下次吧。
+            answer: I can't tonight. Maybe next time.
+            hint: can't tonight 是今晚不行
+          - zh: 今晚想和我们一起去吗？今晚不行，下次吧。
+            answer: 'A: Want to come with us tonight? B: I can''t tonight. Maybe next time.'
+            hint: come with us tonight 是今晚一起去
+      - key: maybe-next-time-listen
+        kind: chunk
+        type: chunk_substitution
+        title: 听懂下次吧
+        chunk: Maybe next time.
+        chunkMeaning: 下次吧。
+        direction: en_to_zh
+        items:
+          - en: Maybe next time.
+            answer: 下次吧。
+            hint: next time 是下次
+          - en: Sorry, maybe next weekend.
+            answer: 抱歉，下个周末吧。
+            hint: next weekend 是下个周末
+          - en: 'A: Sorry, something came up. I can''t make it Sunday. Maybe next time. B: No worries.'
+            answer: A：抱歉，临时有事，周日去不了了。下次吧。B：没事。
+            hint: No worries 是没事

@@ -1,0 +1,418 @@
+learning:
+  exercises:
+    pipeline:
+      - key: seeking-a-solution
+        kind: chunk
+        type: chunk_substitution
+        title: 说正在寻找解决办法
+        chunk: seeking a solution
+        chunkMeaning: 寻求解决方案
+        direction: zh_to_en
+        items:
+          - zh: 双方仍在寻找化解争端的办法。
+            answer: Both sides are still seeking a solution to the dispute.
+            hint: Both sides；to the dispute
+          - zh: 工程组通宵寻找让系统恢复上线的方案。
+            answer: The engineering team stayed up seeking a solution overnight.
+            hint: engineering team；stayed up
+          - zh: 委员会致力于寻找长期可持续的出路。
+            answer: The committee is committed to seeking a solution that lasts.
+            hint: committed to；that lasts
+      - key: seek-help
+        kind: chunk
+        type: chunk_substitution
+        title: 说寻求帮助
+        chunk: seek help
+        chunkMeaning: 寻求帮助
+        direction: zh_to_en
+        items:
+          - zh: 如果你撑不住了，就该去寻求帮助。
+            answer: If you're overwhelmed, you should seek help.
+            hint: overwhelmed；should
+          - zh: 许多学生不愿向辅导员求助。
+            answer: Many students hesitate to seek help from counselors.
+            hint: hesitate；counselors
+          - zh: 社区鼓励独居老人主动寻求援助。
+            answer: The community encourages seniors living alone to seek help.
+            hint: seniors living alone
+      - key: seek-professional-advice
+        kind: chunk
+        type: chunk_substitution
+        title: 说寻求专业建议
+        chunk: seek professional advice
+        chunkMeaning: 咨询专业人士
+        direction: zh_to_en
+        items:
+          - zh: 签合同前最好先找律师咨询。
+            answer: Before signing, you'd better seek professional advice from a lawyer.
+            hint: Before signing；from a lawyer
+          - zh: 投资人建议创始人就股权结构寻求专业意见。
+            answer: Investors urged the founder to seek professional advice on equity structure.
+            hint: equity structure；founder
+          - zh: 她因税务问题向会计师寻求专业指导。
+            answer: She sought professional advice from an accountant on tax issues.
+            hint: tax issues；accountant
+      - key: sought-permission-enter
+        kind: chunk
+        type: chunk_substitution
+        title: 说申请进入许可
+        chunk: sought permission to enter
+        chunkMeaning: 申请获准进入
+        direction: zh_to_en
+        items:
+          - zh: 记者向管理方申请进入灾区采访。
+            answer: Reporters sought permission to enter the disaster zone for interviews.
+            hint: disaster zone；for interviews
+          - zh: 学生必须先征得老师同意才能进实验室。
+            answer: Students must seek permission to enter the lab from their teacher first.
+            hint: from their teacher first
+          - zh: 维修队已获准进入封闭楼层检修。
+            answer: The repair crew sought permission to enter the closed floor and got it.
+            hint: repair crew；closed floor
+      - key: seeks-to-improve-access
+        kind: chunk
+        type: chunk_substitution
+        title: 说致力于改善可及性
+        chunk: seeks to improve access
+        chunkMeaning: 力求改善访问/获取渠道
+        direction: zh_to_en
+        items:
+          - zh: 新政策旨在让农村居民更容易获得医疗。
+            answer: The new policy seeks to improve access to healthcare in rural areas.
+            hint: healthcare；rural areas
+          - zh: 平台更新力图让视障用户更好使用服务。
+            answer: The platform update seeks to improve access for visually impaired users.
+            hint: platform update；visually impaired users
+          - zh: 基金会希望改善偏远学校的网络接入。
+            answer: The foundation seeks to improve access to the internet for remote schools.
+            hint: foundation；remote schools
+      - key: actively-seek-feedback
+        kind: chunk
+        type: chunk_substitution
+        title: 说主动收集用户反馈
+        chunk: actively seek user feedback
+        chunkMeaning: 积极征求用户意见
+        direction: zh_to_en
+        items:
+          - zh: 好团队会主动向用户征集反馈。
+            answer: Good teams actively seek user feedback.
+            hint: Good teams
+          - zh: 发布 beta 版后，我们积极收集用户体验意见。
+            answer: After the beta launch, we actively seek user feedback.
+            hint: beta launch；we
+          - zh: 产品经理每月都会主动询问客户的使用感受。
+            answer: Each month the product manager actively seeks user feedback from clients.
+            hint: product manager；clients
+      - key: seeking-opportunities-learn
+        kind: chunk
+        type: chunk_substitution
+        title: 说寻找学习机会
+        chunk: seeking opportunities to learn
+        chunkMeaning: 寻觅学习机会
+        direction: zh_to_en
+        items:
+          - zh: 她在海外访学期间积极寻找学习机会。
+            answer: While studying abroad, she's seeking opportunities to learn.
+            hint: While studying abroad
+          - zh: 新人应该主动寻找能长本事的项目。
+            answer: New hires should be seeking opportunities to learn on real projects.
+            hint: New hires；real projects
+          - zh: 社群为成员对接导师和学习资源。
+            answer: The community helps members who are seeking opportunities to learn.
+            hint: helps members
+      - key: seeks-approval-others
+        kind: chunk
+        type: chunk_substitution
+        title: 说在意他人的认可
+        chunk: seeks approval from others
+        chunkMeaning: 寻求他人赞同
+        direction: zh_to_en
+        items:
+          - zh: 他做决定时总太在意别人怎么看。
+            answer: He always seeks approval from others when making decisions.
+            hint: when making decisions
+          - zh: 青少年有时通过着装来博取同伴认同。
+            answer: Teens sometimes seek approval from others through how they dress.
+            hint: Teens；how they dress
+          - zh: 心理健康课讲到不必事事讨人喜欢。
+            answer: The wellness class says you don't have to seek approval from others on everything.
+            hint: don't have to；on everything
+      - key: seeks-answers-questions
+        kind: chunk
+        type: chunk_substitution
+        title: 说追寻问题的答案
+        chunk: seeks answers to questions
+        chunkMeaning: 寻找问题答案
+        direction: zh_to_en
+        items:
+          - zh: 这本书带领读者探寻常见迷思的真相。
+            answer: The book helps readers who seek answers to questions about common myths.
+            hint: common myths；readers
+          - zh: 科学家长年追问宇宙起源之谜。
+            answer: Scientists seek answers to questions about the origin of the universe.
+            hint: Scientists；origin of the universe
+          - zh: 播客每期试着回应听众的疑问。
+            answer: Each episode seeks answers to questions from listeners.
+            hint: Each episode；from listeners
+      - key: continuously-seek-improvement
+        kind: chunk
+        type: chunk_substitution
+        title: 说持续追求改进
+        chunk: continuously seek improvement
+        chunkMeaning: 不断寻求进步
+        direction: zh_to_en
+        items:
+          - zh: 精益团队把持续改进写进文化里。
+            answer: The lean team continuously seeks improvement as part of their culture.
+            hint: lean team；part of their culture
+          - zh: 教练要求队员每天复盘、追求进步。
+            answer: The coach asks players to continuously seek improvement through daily review.
+            hint: coach；daily review
+          - zh: 公司声明将不断优化客户体验。
+            answer: The company says it will continuously seek improvement in customer experience.
+            hint: customer experience；company
+      - key: seek-to-listen
+        kind: chunk
+        type: chunk_substitution
+        title: 听懂对方在力图做某事
+        chunk: seek to
+        chunkMeaning: 力求；试图
+        direction: en_to_zh
+        items:
+          - en: The policy seeks to reduce traffic in the city center.
+            answer: 该政策旨在减少市中心交通流量。
+            hint: reduce traffic；city center
+          - en: She seeks to build trust with her new team.
+            answer: 她力图与新团队建立信任。
+            hint: build trust；new team
+          - en: Activists seek to raise awareness about climate risks.
+            answer: 活动人士试图提高人们对气候风险的认识。
+            hint: raise awareness；climate risks
+      - key: seek-help-listen
+        kind: chunk
+        type: chunk_substitution
+        title: 听懂对方在说自己去求助
+        chunk: seek help
+        chunkMeaning: 寻求帮助
+        direction: en_to_zh
+        items:
+          - en: Please seek help if you feel unsafe at work.
+            answer: 如果在工作中感到不安全，请寻求帮助。
+            hint: feel unsafe at work
+          - en: He finally sought help for his anxiety.
+            answer: 他终于为焦虑症去求助了。
+            hint: anxiety
+          - en: Students are encouraged to seek help early in the semester.
+            answer: 鼓励学生开学初就及时求助。
+            hint: early in the semester
+      - key: seek-state
+        type: vocab_sentence_building
+        title: 说主动寻找与力图达成
+        vocabWord: seek
+        vocabMeaning: 寻找；追求；力图
+        direction: zh_to_en
+        patterns:
+          - chunk: seek
+            items:
+              - zh: 他们在市场上寻找更便宜的供应商。
+                answer: They're seeking a cheaper supplier in the market.
+                hint: cheaper supplier
+              - zh: 毕业生纷纷寻找稳定的就业机会。
+                answer: Graduates are seeking stable job opportunities.
+                hint: stable job opportunities
+          - chunk: seek to
+            items:
+              - zh: 品牌力图在年轻群体里提高知名度。
+                answer: The brand seeks to raise awareness among young people.
+                hint: raise awareness；young people
+              - zh: 政府力图在五年内扩大医保覆盖面。
+                answer: The government seeks to expand health coverage within five years.
+                hint: expand health coverage
+          - chunk: actively seek
+            items:
+              - zh: 我们主动寻找多元化背景的候选人。
+                answer: We actively seek candidates from diverse backgrounds.
+                hint: diverse backgrounds
+              - zh: 社区志愿者积极寻找需要帮助的住户。
+                answer: Community volunteers actively seek residents who need help.
+                hint: residents who need help
+      - key: seek-noun-other
+        type: pattern_drill
+        title: 说寻找别的事物
+        pattern: seek [noun]
+        patternMeaning: 寻求某物
+        direction: zh_to_en
+        items:
+          - zh: 调查人员仍在寻找失踪证据的关键线索。
+            answer: Investigators still seek clues to the missing evidence.
+            hint: investigators；clues
+          - zh: 创业者到处寻找天使投资。
+            answer: Founders seek angel funding everywhere.
+            hint: angel funding；Founders
+          - zh: 读者在书里寻找共鸣与安慰。
+            answer: Readers seek comfort and resonance in books.
+            hint: comfort and resonance
+      - key: seek-advice-other
+        type: pattern_drill
+        title: 说向别处寻求建议
+        pattern: seek advice
+        patternMeaning: 征求建议
+        direction: zh_to_en
+        items:
+          - zh: 买房前她向多位朋友征求意见。
+            answer: Before buying a home, she sought advice from several friends.
+            hint: Before buying a home
+          - zh: 遇到纠纷时可以向调解中心咨询。
+            answer: In a dispute, you can seek advice from a mediation center.
+            hint: mediation center
+          - zh: 团队就技术选型向外部专家取经。
+            answer: The team sought advice from outside experts on tech choices.
+            hint: outside experts；tech choices
+      - key: seek-permission-other
+        type: pattern_drill
+        title: 说为别的事申请许可
+        pattern: seek permission
+        patternMeaning: 申请批准
+        direction: zh_to_en
+        items:
+          - zh: 摄制组必须向城管申请路边拍摄许可。
+            answer: The crew must seek permission from city management to film on the street.
+            hint: crew；film on the street
+          - zh: 学生拟在校内摆摊，已向学生会报批。
+            answer: Students who want to sell on campus have sought permission from the student union.
+            hint: student union；sell on campus
+          - zh: 公司就使用商标向品牌方寻求授权。
+            answer: The company sought permission from the brand owner to use the trademark.
+            hint: brand owner；trademark
+      - key: seek-to-other
+        type: pattern_drill
+        title: 说力图实现别的目标
+        pattern: seek to [do]
+        patternMeaning: 力求做某事
+        direction: zh_to_en
+        items:
+          - zh: 倡议团体力图推动立法禁止歧视。
+            answer: Advocacy groups seek to push legislation banning discrimination.
+            hint: Advocacy groups；banning discrimination
+          - zh: 新主管力图在季度内扭转士气。
+            answer: The new manager seeks to turn morale around within the quarter.
+            hint: turn morale around
+          - zh: 论文力图澄清概念混淆之处。
+            answer: The paper seeks to clarify points of conceptual confusion.
+            hint: conceptual confusion
+      - key: actively-seek-other
+        type: pattern_drill
+        title: 说积极寻找别的人或事
+        pattern: actively seek
+        patternMeaning: 主动寻觅
+        direction: zh_to_en
+        items:
+          - zh: HR 积极搜寻有行业经验的面试官。
+            answer: HR actively seeks interviewers with industry experience.
+            hint: interviewers；industry experience
+          - zh: 城市积极吸引可再生能源投资。
+            answer: The city actively seeks investment in renewable energy.
+            hint: renewable energy；investment
+          - zh: 开源项目主动寻找愿意维护文档的贡献者。
+            answer: The open-source project actively seeks contributors willing to maintain docs.
+            hint: maintain docs；contributors
+      - key: seek-opportunities-other
+        type: pattern_drill
+        title: 说寻找别的成长机会
+        pattern: seek opportunities
+        patternMeaning: 寻找机会
+        direction: zh_to_en
+        items:
+          - zh: 她在公司内部寻找轮岗机会。
+            answer: She seeks opportunities to rotate within the company.
+            hint: rotate within the company
+          - zh: 毕业生到一线城市寻找实习机会。
+            answer: Graduates seek opportunities for internships in major cities.
+            hint: major cities；internships
+          - zh: 卖家在跨境平台上寻找新客户。
+            answer: Sellers seek opportunities for new customers on cross-border platforms.
+            hint: cross-border platforms
+      - key: seek-approval-other
+        type: pattern_drill
+        title: 说在别的事上争取认可
+        pattern: seek approval
+        patternMeaning: 寻求批准/认同
+        direction: zh_to_en
+        items:
+          - zh: 预算方案须向董事会寻求批准。
+            answer: The budget plan must seek approval from the board.
+            hint: budget plan；from the board
+          - zh: 他不愿为了讨好上司而一再妥协。
+            answer: He refuses to seek approval from his boss by compromising again and again.
+            hint: refuses；compromising
+          - zh: 新政策在公开征询前需先获部委认可。
+            answer: The new policy must seek approval from ministries before public consultation.
+            hint: ministries；public consultation
+      - key: seek-improvement-other
+        type: pattern_drill
+        title: 说在别的领域追求改进
+        pattern: seek improvement
+        patternMeaning: 寻求改进
+        direction: zh_to_en
+        items:
+          - zh: 学校每年自查并追求教学质量提升。
+            answer: The school reviews itself each year and seeks improvement in teaching quality.
+            hint: teaching quality；reviews itself
+          - zh: 工厂通过数据仪表盘持续追求良率提高。
+            answer: The factory uses dashboards to continuously seek improvement in yield.
+            hint: dashboards；yield
+          - zh: 运动员在休赛期专项寻求速度突破。
+            answer: In the off-season, athletes seek improvement in speed through targeted training.
+            hint: off-season；targeted training
+      - key: seek-solution-build
+        type: sentence_decomposition
+        title: 把寻找解决方案说完整
+        sourceKind: chunk
+        sourceText: seeking a solution
+        fullSentence: After the outage, we spent the night seeking a solution that would let users log in again by morning.
+        fullSentenceZh: 宕机之后，我们通宵寻找能让用户早上重新登录的解决方案。
+        levels:
+          - level: 1
+            label: 核心句
+            en: We spent the night seeking a solution.
+            zh: 我们通宵寻找解决方案。
+            highlight: ''
+            hint: 先说通宵找方案
+          - level: 2
+            label: 加背景
+            en: After the outage, we spent the night seeking a solution.
+            zh: 宕机之后，我们通宵寻找解决方案。
+            highlight: After the outage
+            hint: 补上宕机之后
+          - level: 3
+            label: 完整句
+            en: After the outage, we spent the night seeking a solution that would let users log in again by morning.
+            zh: 宕机之后，我们通宵寻找能让用户早上重新登录的解决方案。
+            highlight: that would let users log in again by morning
+            hint: 补上让用户早上能再登录
+      - key: seek-help-build
+        type: sentence_decomposition
+        title: 把去求助说完整
+        sourceKind: chunk
+        sourceText: seek help
+        fullSentence: When the debt became unbearable, he finally sought help from a nonprofit counseling service.
+        fullSentenceZh: 债务压得喘不过气时，他终于向非营利咨询机构求助了。
+        levels:
+          - level: 1
+            label: 核心句
+            en: He finally sought help.
+            zh: 他终于去求助了。
+            highlight: ''
+            hint: 先说他终于求助
+          - level: 2
+            label: 加对象
+            en: He finally sought help from a counseling service.
+            zh: 他终于向咨询机构求助了。
+            highlight: from a counseling service
+            hint: 补上向咨询机构
+          - level: 3
+            label: 完整句
+            en: When the debt became unbearable, he finally sought help from a nonprofit counseling service.
+            zh: 债务压得喘不过气时，他终于向非营利咨询机构求助了。
+            highlight: When the debt became unbearable
+            hint: 补上债务不堪重负的背景

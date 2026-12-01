@@ -1,0 +1,386 @@
+learning:
+  exercises:
+    pipeline:
+      - key: dislike-crowded-places
+        kind: chunk
+        type: chunk_substitution
+        title: 说不喜欢人多的地方
+        chunk: dislike crowded places
+        chunkMeaning: 讨厌拥挤场合
+        direction: zh_to_en
+        items:
+          - zh: 我不喜欢人多的地方。
+            answer: I dislike crowded places.
+            hint: I dislike crowded places
+          - zh: 节假日商场太挤，她宁愿网购。
+            answer: Malls are packed on holidays, so she dislikes crowded places.
+            hint: Malls are packed on holidays
+          - zh: 对他来说嘈杂景点不如安静小路。
+            answer: For him, noisy tourist spots aren't worth it—he dislikes crowded places.
+            hint: noisy tourist spots
+      - key: clearly-dislikes-me
+        kind: chunk
+        type: chunk_substitution
+        title: 说明显不喜欢我
+        chunk: clearly dislikes me
+        chunkMeaning: 显然对我不满
+        direction: zh_to_en
+        items:
+          - zh: 他明显不喜欢我。
+            answer: He clearly dislikes me.
+            hint: He clearly dislikes me
+          - zh: 会议上他从不接我话，大家都看得出来。
+            answer: In meetings he never responds to me—he clearly dislikes me.
+            hint: never responds to me
+          - zh: 后辈觉得前辈冷脸，是因为偏见而非误会。
+            answer: The junior thinks the senior clearly dislikes him, not just a misunderstanding.
+            hint: not just a misunderstanding
+      - key: dislike-waiting-people
+        kind: chunk
+        type: chunk_substitution
+        title: 说不喜欢等人
+        chunk: dislike waiting for people
+        chunkMeaning: 讨厌等别人
+        direction: zh_to_en
+        items:
+          - zh: 我不喜欢等人。
+            answer: I dislike waiting for people.
+            hint: I dislike waiting for people
+          - zh: 她宁愿早到十分钟也不愿干站着。
+            answer: She'd rather arrive ten minutes early because she dislikes waiting for people.
+            hint: arrive ten minutes early
+          - zh: 朋友老迟到，他只好直说很烦。
+            answer: His friend is always late, so he said he dislikes waiting for people.
+            hint: His friend is always late
+      - key: dislike-being-watched
+        kind: chunk
+        type: chunk_substitution
+        title: 说不喜欢被盯着干活
+        chunk: dislikes being watched while he works
+        chunkMeaning: 讨厌工作时被围观
+        direction: zh_to_en
+        items:
+          - zh: 他不喜欢干活时被人盯着。
+            answer: He dislikes being watched while he works.
+            hint: He dislikes being watched while he works
+          - zh: 开放工位一站就来人看屏幕，他很不自在。
+            answer: At the open desk, people peek at his screen and he dislikes being watched while he works.
+            hint: peek at his screen
+          - zh: 在家办公反而专注，因为没人踱步旁观。
+            answer: He focuses better at home because he dislikes being watched while he works.
+            hint: focuses better at home
+      - key: dislike-idea-rushing
+        kind: chunk
+        type: chunk_substitution
+        title: 说不喜欢仓促做决定
+        chunk: dislike the idea of rushing the decision
+        chunkMeaning: 反感匆忙拍板
+        direction: zh_to_en
+        items:
+          - zh: 我不喜欢仓促做决定的想法。
+            answer: I dislike the idea of rushing the decision.
+            hint: I dislike the idea of rushing the decision
+          - zh: 董事会要求下周签字，法务团队集体反对赶工。
+            answer: The board wants signatures next week, but legal dislikes the idea of rushing the decision.
+            hint: the board wants signatures
+          - zh: 产品还没测完就上架，用户组公开表示无法接受。
+            answer: Shipping before testing finishes is why users dislike the idea of rushing the decision.
+            hint: Shipping before testing finishes
+      - key: dislike-being-rushed
+        kind: chunk
+        type: chunk_substitution
+        title: 说不喜欢做决定时被催
+        chunk: dislike being rushed when I'm making a decision
+        chunkMeaning: 讨厌思考时被催促
+        direction: zh_to_en
+        items:
+          - zh: 我做决定时不喜欢被催。
+            answer: I dislike being rushed when I'm making a decision.
+            hint: I dislike being rushed when I'm making a decision
+          - zh: 买车谈判里销售一直催签，买家很反感。
+            answer: At the dealership, sales kept pushing, and the buyer dislikes being rushed when making a decision.
+            hint: sales kept pushing
+          - zh: 她需要安静想几分钟，别打断思路。
+            answer: She needs quiet minutes to think and dislikes being rushed when she's making a decision.
+            hint: needs quiet minutes to think
+      - key: strongly-dislike-interrupted
+        kind: chunk
+        type: chunk_substitution
+        title: 说很讨厌被打断
+        chunk: strongly dislikes being interrupted
+        chunkMeaning: 非常反感插话
+        direction: zh_to_en
+        items:
+          - zh: 他非常讨厌被打断。
+            answer: He strongly dislikes being interrupted.
+            hint: He strongly dislikes being interrupted
+          - zh: 深度工作时电话铃一响他就烦躁。
+            answer: During deep work, a ringing phone sets him off because he strongly dislikes being interrupted.
+            hint: During deep work
+          - zh: 主持要求先听完再提问，就是因为他难忍抢话。
+            answer: The host asked people to listen first because he strongly dislikes being interrupted.
+            hint: listen first
+      - key: openly-disliked-each-other
+        kind: chunk
+        type: chunk_substitution
+        title: 说彼此明显不对付
+        chunk: openly disliked each other
+        chunkMeaning: 公开互相看不顺眼
+        direction: zh_to_en
+        items:
+          - zh: 他们彼此明显不对付。
+            answer: They openly disliked each other.
+            hint: They openly disliked each other
+          - zh: 走廊遇见连招呼都不打，同事都看在眼里。
+            answer: In the hallway they wouldn't even nod—they openly disliked each other.
+            hint: wouldn't even nod
+          - zh: 旧档案记载两位合伙人在最后一年反目。
+            answer: Old files show the two partners openly disliked each other in their final year.
+            hint: in their final year
+      - key: dislike-way-talks
+        kind: chunk
+        type: chunk_substitution
+        title: 说不喜欢他跟新人说话的方式
+        chunk: dislike the way he talks to new staff
+        chunkMeaning: 反感他对新人的语气
+        direction: zh_to_en
+        items:
+          - zh: 我不喜欢他跟新人说话的方式。
+            answer: I dislike the way he talks to new staff.
+            hint: I dislike the way he talks to new staff
+          - zh: 入职培训里他讽刺提问，HR 收到投诉。
+            answer: During onboarding he mocked questions, and HR heard people dislike the way he talks to new staff.
+            hint: During onboarding
+          - zh: 老员工私下劝他去学怎么带徒弟。
+            answer: Senior staff told him privately that people dislike the way he talks to new staff.
+            hint: told him privately
+      - key: come-to-dislike-commute
+        kind: chunk
+        type: chunk_substitution
+        title: 说渐渐讨厌长通勤
+        chunk: came to dislike the long commute
+        chunkMeaning: 逐渐受不了远距离上下班
+        direction: zh_to_en
+        items:
+          - zh: 我渐渐讨厌这段长通勤。
+            answer: I came to dislike the long commute.
+            hint: I came to dislike the long commute
+          - zh: 第一年还能忍，第三年她就转岗了。
+            answer: Year one was fine, but by year three she came to dislike the long commute.
+            hint: by year three
+          - zh: 搬家后他每天堵在路上，心态就变了。
+            answer: After moving, he was stuck in traffic daily and came to dislike the long commute.
+            hint: stuck in traffic daily
+      - key: dislike-rushed-thinking
+        kind: chunk
+        type: chunk_substitution
+        title: 说不喜欢认真想时被催
+        chunk: dislike being rushed when I'm trying to think carefully
+        chunkMeaning: 细心思考时烦被催
+        direction: zh_to_en
+        items:
+          - zh: 我认真想问题时不喜欢被催。
+            answer: I dislike being rushed when I'm trying to think carefully.
+            hint: I dislike being rushed when I'm trying to think carefully
+          - zh: 考试作文写到一半监考催交卷，考生很恼火。
+            answer: When the proctor rushed them mid-essay, students dislike being rushed when they're trying to think carefully.
+            hint: When the proctor rushed them
+          - zh: 她做重大选择前总要静坐半小时。
+            answer: Before big choices she sits quietly for half an hour because she dislikes being rushed when she's trying to think carefully.
+            hint: sits quietly for half an hour
+      - key: dislike-listen
+        kind: chunk
+        type: chunk_substitution
+        title: 听懂 dislike 相关表达
+        chunk: dislike
+        chunkMeaning: 不喜欢
+        direction: en_to_zh
+        items:
+          - en: I dislike being rushed when I'm making a decision.
+            answer: 我做决定时不喜欢被催。
+            hint: when I'm making a decision
+          - en: Over time, I came to dislike the long commute.
+            answer: 久而久之，我开始讨厌这段长通勤。
+            hint: Over time
+          - en: She strongly dislikes being interrupted during meetings.
+            answer: 她非常讨厌开会时被打断。
+            hint: during meetings
+      - key: dislike-state
+        type: vocab_sentence_building
+        title: 说 dislike doing 与 being rushed
+        vocabWord: dislike
+        vocabMeaning: 不喜欢
+        direction: zh_to_en
+        patterns:
+          - chunk: I dislike [doing]
+            items:
+              - zh: 我不喜欢人挤人的商场。
+                answer: I dislike shopping in crowded malls.
+                hint: crowded malls
+              - zh: 他不喜欢在会上被突然点名。
+                answer: He dislikes being called on suddenly in meetings.
+                hint: called on suddenly
+          - chunk: dislike the idea of
+            items:
+              - zh: 我们不喜欢匆忙通过这项条款。
+                answer: We dislike the idea of rushing this clause through.
+                hint: rushing this clause through
+              - zh: 她不喜欢推迟发布会。
+                answer: She dislikes the idea of postponing the launch.
+                hint: postponing the launch
+          - chunk: come to dislike
+            items:
+              - zh: 他渐渐受不了加班到深夜。
+                answer: He came to dislike working late into the night.
+                hint: working late into the night
+              - zh: 团队渐渐讨厌无休止的邮件线程。
+                answer: The team came to dislike endless email threads.
+                hint: endless email threads
+      - key: dislike-doing-other
+        type: pattern_drill
+        title: 说不喜欢做别的事
+        pattern: I dislike [doing]
+        patternMeaning: 不喜欢……
+        direction: zh_to_en
+        items:
+          - zh: 我不喜欢当众出糗。
+            answer: I dislike embarrassing myself in public.
+            hint: embarrassing myself in public
+          - zh: 她不喜欢把未完成的工作发出去。
+            answer: She dislikes sending out unfinished work.
+            hint: sending out unfinished work
+          - zh: 我们不喜欢临时改议程。
+            answer: We dislike changing the agenda at the last minute.
+            hint: at the last minute
+      - key: dislike-noun-other
+        type: pattern_drill
+        title: 说不喜欢别的事物
+        pattern: dislike + noun
+        patternMeaning: 讨厌某物
+        direction: zh_to_en
+        items:
+          - zh: 他讨厌突兀的提示音。
+            answer: He dislikes sudden notification sounds.
+            hint: sudden notification sounds
+          - zh: 我不喜欢冷冰冰的自动回复。
+            answer: I dislike cold automated replies.
+            hint: automated replies
+          - zh: 孩子们讨厌湿漉漉的雨伞进教室。
+            answer: The kids dislike wet umbrellas in the classroom.
+            hint: wet umbrellas
+      - key: dislike-being-other
+        type: pattern_drill
+        title: 说不喜欢被怎样对待
+        pattern: dislike being [past participle]
+        patternMeaning: 不喜欢被……
+        direction: zh_to_en
+        items:
+          - zh: 她不喜欢被当成新手对待。
+            answer: She dislikes being treated like a beginner.
+            hint: treated like a beginner
+          - zh: 他不喜欢被拿来跟别人比。
+            answer: He dislikes being compared with others.
+            hint: being compared with others
+          - zh: 我不喜欢在聚会上被硬拉着唱歌。
+            answer: I dislike being pushed to sing at parties.
+            hint: pushed to sing at parties
+      - key: strongly-dislike-other
+        type: pattern_drill
+        title: 说很讨厌别的情况
+        pattern: strongly dislike
+        patternMeaning: 很不喜欢
+        direction: zh_to_en
+        items:
+          - zh: 她非常讨厌会议拖堂。
+            answer: She strongly dislikes meetings that run over.
+            hint: meetings that run over
+          - zh: 他非常讨厌模糊的任务说明。
+            answer: He strongly dislikes vague task descriptions.
+            hint: vague task descriptions
+          - zh: 团队很讨厌在没有数据时下结论。
+            answer: The team strongly dislikes drawing conclusions without data.
+            hint: without data
+      - key: dislike-idea-other
+        type: pattern_drill
+        title: 说反感别的想法
+        pattern: dislike the idea of
+        patternMeaning: 不喜欢……的想法
+        direction: zh_to_en
+        items:
+          - zh: 他们不喜欢削减培训预算的主意。
+            answer: They dislike the idea of cutting the training budget.
+            hint: cutting the training budget
+          - zh: 她不喜欢把客户当试验品的做法。
+            answer: She dislikes the idea of treating customers like guinea pigs.
+            hint: treating customers like guinea pigs
+          - zh: 我不喜欢在深夜发工作消息。
+            answer: I dislike the idea of sending work messages late at night.
+            hint: late at night
+      - key: come-to-dislike-other
+        type: pattern_drill
+        title: 说渐渐开始讨厌别的事
+        pattern: come to dislike
+        patternMeaning: 渐渐不喜欢
+        direction: zh_to_en
+        items:
+          - zh: 他渐渐受不了无止境的闲聊群。
+            answer: He came to dislike endless group chats.
+            hint: endless group chats
+          - zh: 她渐渐讨厌熬夜刷手机。
+            answer: She came to dislike staying up scrolling on her phone.
+            hint: staying up scrolling on her phone
+          - zh: 我们渐渐烦透了重复填同样的表。
+            answer: We came to dislike filling out the same form over and over.
+            hint: over and over
+      - key: dislike-rushed-build
+        type: sentence_decomposition
+        title: 把讨厌被催说完整
+        sourceKind: chunk
+        sourceText: dislike being rushed when I'm making a decision
+        fullSentence: When buying a house, I dislike being rushed when I'm making a decision, so I asked the agent for a full weekend to think.
+        fullSentenceZh: 买房时我不喜欢在做决定时被催，所以我要经纪给我整个周末考虑。
+        levels:
+          - level: 1
+            label: 核心句
+            en: I dislike being rushed when I'm making a decision.
+            zh: 我做决定时不喜欢被催。
+            highlight: ''
+            hint: 先说讨厌被催做决定
+          - level: 2
+            label: 加场景
+            en: When buying a house, I dislike being rushed when I'm making a decision.
+            zh: 买房时我不喜欢做决定被催。
+            highlight: When buying a house
+            hint: 加上买房场景
+          - level: 3
+            label: 完整句
+            en: When buying a house, I dislike being rushed when I'm making a decision, so I asked the agent for a full weekend to think.
+            zh: 买房时我不喜欢在做决定时被催，所以我要经纪给我整个周末考虑。
+            highlight: asked the agent for a full weekend
+            hint: 补上向经纪要周末
+      - key: come-dislike-build
+        type: sentence_decomposition
+        title: 把渐渐讨厌说完整
+        sourceKind: chunk
+        sourceText: came to dislike the long commute
+        fullSentence: After two winters of icy roads, I came to dislike the long commute and started looking for a job closer to home.
+        fullSentenceZh: 熬过两个冰雪冬季的通勤后，我渐渐受不了长距离上下班，开始找离家近的工作。
+        levels:
+          - level: 1
+            label: 核心句
+            en: I came to dislike the long commute.
+            zh: 我渐渐讨厌这段长通勤。
+            highlight: ''
+            hint: 先说渐渐讨厌通勤
+          - level: 2
+            label: 加时间
+            en: After two years, I came to dislike the long commute.
+            zh: 两年后我开始讨厌这段长通勤。
+            highlight: After two years
+            hint: 加上两年后
+          - level: 3
+            label: 完整句
+            en: After two winters of icy roads, I came to dislike the long commute and started looking for a job closer to home.
+            zh: 熬过两个冰雪冬季的通勤后，我渐渐受不了长距离上下班，开始找离家近的工作。
+            highlight: started looking for a job closer to home
+            hint: 补上开始找近处工作

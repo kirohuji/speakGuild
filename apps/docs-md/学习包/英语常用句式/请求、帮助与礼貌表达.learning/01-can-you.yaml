@@ -1,0 +1,41 @@
+learning:
+  exercises:
+    pipeline:
+      - key: can-you
+        type: pattern_drill
+        title: Can you：开门、帮忙、等一下、她
+        pattern: Can you [verb phrase]?
+        patternMeaning: 你能……吗？
+        direction: zh_to_en
+        items:
+          - zh: 你能开一下门吗？
+            answer: Can you open the door?
+            hint: open the door 是开门
+          - zh: 你能帮我弄一下这个吗？
+            answer: Can you help me with this?
+            hint: help me with this 是帮忙处理这个
+          - zh: 她能等一下吗？
+            answer: Can she wait a minute?
+            hint: 换成 she
+          - zh: 别自己开。你能开一下门吗？
+            answer: Don't open it yourself. Can you open the door?
+            hint: 先说别自己开
+          - zh: 你能等一下吗？可以。
+            answer: 'A: Can you wait a minute? B: Sure.'
+            hint: Sure 是可以
+      - key: can-you-listen
+        type: pattern_drill
+        title: 听懂 Can you
+        pattern: Can you [verb phrase]?
+        patternMeaning: 你能……吗？
+        direction: en_to_zh
+        items:
+          - en: Can you wait a minute?
+            answer: 你能等一下吗？
+            hint: wait a minute 是等一下
+          - en: Can you help me with something?
+            answer: 你能帮我个忙吗？
+            hint: with something 是帮个忙
+          - en: 'A: Can you wait a minute? B: Sure.'
+            answer: A：你能等一下吗？B：可以。
+            hint: Sure 是可以

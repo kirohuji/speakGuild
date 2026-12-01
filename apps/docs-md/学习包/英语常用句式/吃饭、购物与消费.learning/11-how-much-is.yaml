@@ -1,0 +1,41 @@
+learning:
+  exercises:
+    pipeline:
+      - key: how-much-is
+        type: pattern_drill
+        title: How much is：这个、大号、夹克、打折后
+        pattern: How much is [something]?
+        patternMeaning: ……多少钱？
+        direction: zh_to_en
+        items:
+          - zh: 这个多少钱？
+            answer: How much is this?
+            hint: 单数用 is
+          - zh: 大号的多少钱？
+            answer: How much is the large one?
+            hint: the large one 是大号那个
+          - zh: 这件夹克多少钱？六十美元。
+            answer: How much is the jacket? It's sixty dollars.
+            hint: 先问，再接价格
+          - zh: 打折以后多少钱？
+            answer: How much is it if it's on sale?
+            hint: if 表示如果在打折
+          - zh: 大杯咖啡多少钱？
+            answer: How much is a large coffee?
+            hint: a large coffee 是大杯
+      - key: how-much-is-listen
+        type: pattern_drill
+        title: 听懂单数多少钱
+        pattern: How much is [something]?
+        patternMeaning: ……多少钱？
+        direction: en_to_zh
+        items:
+          - en: How much is the small one?
+            answer: 小号的多少钱？
+            hint: small one 是小号
+          - en: The jacket isn't sixty dollars. It's fifty.
+            answer: 夹克不是六十美元，是五十。
+            hint: isn't 否定这个价格
+          - en: 'A: How much is this? B: It''s sixty dollars.'
+            answer: A：这个多少钱？B：六十美元。
+            hint: sixty dollars 是六十美元

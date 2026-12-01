@@ -1,0 +1,35 @@
+learning:
+  exercises:
+    pipeline:
+      - key: 02-break-forms
+        type: pattern_drill
+        title: break：三种形式选用
+        pattern: break / broke / broken
+        patternMeaning: break
+        direction: zh_to_en
+        items:
+          - zh: "小心别弄坏屏幕。（\r）"
+            answer: Be careful not to break the screen.
+            hint: 选用正确的 break 形式
+          - zh: "他上周违背了承诺。（\r）"
+            answer: He broke his promise last week.
+            hint: 选用正确的 break 形式
+          - zh: "有人把窗户打碎了。（## 使用要点\r）"
+            answer: Someone has broken the window.
+            hint: 选用正确的 break 形式
+      - key: 02-break-forms-listen
+        type: pattern_drill
+        title: 听辨 break 的形式
+        pattern: break / broke / broken
+        patternMeaning: break
+        direction: en_to_zh
+        items:
+          - en: Be careful not to break the screen.
+            answer: "小心别弄坏屏幕。（\r）"
+            hint: 先找时态线索，再判断是 V1 / V2 / V3
+          - en: He broke his promise last week.
+            answer: "他上周违背了承诺。（\r）"
+            hint: 先找时态线索，再判断是 V1 / V2 / V3
+          - en: Someone has broken the window.
+            answer: "有人把窗户打碎了。（## 使用要点\r）"
+            hint: 先找时态线索，再判断是 V1 / V2 / V3

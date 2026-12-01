@@ -1,0 +1,41 @@
+learning:
+  exercises:
+    pipeline:
+      - key: i-feel-adj
+        type: pattern_drill
+        title: I feel：有点累、好多了、紧张、奇怪
+        pattern: I feel [adjective].
+        patternMeaning: 我感觉……
+        direction: zh_to_en
+        items:
+          - zh: 我感觉有点累。
+            answer: I feel a little tired.
+            hint: a little 是有点
+          - zh: 我现在感觉好多了。
+            answer: I feel much better now.
+            hint: much better 是好多了
+          - zh: 她感觉有点紧张。
+            answer: She feels a little nervous.
+            hint: 换成 she
+          - zh: 我不难过。我只是感觉有点奇怪。
+            answer: I'm not upset. I just feel a little strange.
+            hint: strange 是奇怪
+          - zh: 你还好吗？嗯，我只是有点紧张。
+            answer: 'A: Are you okay? B: Yeah, I just feel a little nervous.'
+            hint: just 是只是
+      - key: i-feel-adj-listen
+        type: pattern_drill
+        title: 听懂 I feel + 形容词
+        pattern: I feel [adjective].
+        patternMeaning: 我感觉……
+        direction: en_to_zh
+        items:
+          - en: I feel a little tired lately.
+            answer: 我最近感觉有点累。
+            hint: lately 是最近
+          - en: I feel much better now.
+            answer: 我现在感觉好多了。
+            hint: now 是现在
+          - en: 'A: Are you okay? B: Yeah, I just feel a little nervous.'
+            answer: A：你还好吗？B：嗯，我只是有点紧张。
+            hint: nervous 是紧张

@@ -1,0 +1,43 @@
+learning:
+  exercises:
+    pipeline:
+      - key: promotions
+        kind: chunk
+        type: chunk_substitution
+        title: Do you have any promotions：夹克、这周、刷卡
+        chunk: Do you have any promotions?
+        chunkMeaning: 有促销吗？
+        direction: zh_to_en
+        items:
+          - zh: 有什么促销吗？
+            answer: Do you have any promotions?
+            hint: promotions 是促销活动
+          - zh: 夹克有促销吗？
+            answer: Do you have any promotions on jackets?
+            hint: on jackets 限定商品
+          - zh: 今天没有促销。
+            answer: We don't have any promotions today.
+            hint: 否定用 don't have
+          - zh: 这周有促销吗？
+            answer: Do you have any promotions this week?
+            hint: this week 是这周
+          - zh: 刷卡有促销吗？
+            answer: Do you have any promotions if I pay by card?
+            hint: if 加上付款方式
+      - key: promotions-listen
+        kind: chunk
+        type: chunk_substitution
+        title: 听懂有没有促销
+        chunk: Do you have any promotions?
+        chunkMeaning: 有促销吗？
+        direction: en_to_zh
+        items:
+          - en: Do you have any promotions on shoes?
+            answer: 鞋有促销吗？
+            hint: on shoes 是在鞋上
+          - en: They don't have any promotions this week.
+            answer: 他们这周没有促销。
+            hint: this week 是这周
+          - en: 'A: Do you have any promotions? B: Not today.'
+            answer: A：有促销吗？B：今天没有。
+            hint: Not today 是今天没有

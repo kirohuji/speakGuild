@@ -1,0 +1,43 @@
+learning:
+  exercises:
+    pipeline:
+      - key: changed-my-mind
+        kind: chunk
+        type: chunk_substitution
+        title: I changed my mind：其实、她改主意、改成来
+        chunk: I changed my mind.
+        chunkMeaning: 我改变主意了。
+        direction: zh_to_en
+        items:
+          - zh: 我改变主意了。
+            answer: I changed my mind.
+            hint: 原来的决定变了
+          - zh: 其实我改变主意了。
+            answer: Actually, I changed my mind.
+            hint: Actually 是其实
+          - zh: 她改变主意了。
+            answer: She changed her mind.
+            hint: her mind 配 she
+          - zh: 我对吃午饭改变主意了，我更想喝杯咖啡。
+            answer: I changed my mind about lunch. I think I'd rather just get coffee.
+            hint: about lunch 是针对午饭
+          - zh: 我还以为你不来了。我改变主意了，我和你们一起去。
+            answer: 'A: I thought you weren''t coming. B: I changed my mind. I''m coming with you.'
+            hint: weren't coming 是不来了
+      - key: changed-my-mind-listen
+        kind: chunk
+        type: chunk_substitution
+        title: 听懂改变主意
+        chunk: I changed my mind.
+        chunkMeaning: 我改变主意了。
+        direction: en_to_zh
+        items:
+          - en: I changed my mind. I think I'll come.
+            answer: 我改变主意了。我想我还是来。
+            hint: I'll come 是新的决定
+          - en: He changed his mind about hiking.
+            answer: 他对徒步改变主意了。
+            hint: about hiking 是针对徒步
+          - en: 'A: I thought you weren''t coming. B: I changed my mind. I''m coming with you.'
+            answer: A：我还以为你不来了。B：我改变主意了，我和你们一起去。
+            hint: coming with you 是和你们一起

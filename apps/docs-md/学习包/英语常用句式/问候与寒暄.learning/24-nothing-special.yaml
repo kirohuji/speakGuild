@@ -1,0 +1,43 @@
+learning:
+  exercises:
+    pipeline:
+      - key: nothing-special
+        kind: chunk
+        type: chunk_substitution
+        title: Nothing special：还是老样子、周末、有点特别
+        chunk: Nothing special.
+        chunkMeaning: 没什么特别的事情。
+        direction: zh_to_en
+        items:
+          - zh: 没什么特别的事情。
+            answer: Nothing special.
+            hint: special 是特别
+          - zh: 没什么特别的，还是老样子。
+            answer: Nothing special. Just the usual.
+            hint: Just the usual 是老样子
+          - zh: 这个周末没什么特别的。
+            answer: Nothing special this weekend.
+            hint: this weekend 是这个周末
+          - zh: 不是没什么特别。面试挺重要的。
+            answer: It's not nothing special. The interview was important.
+            hint: interview 是面试
+          - zh: 有什么令人兴奋的事吗？没什么特别的。
+            answer: 'A: Anything exciting? B: Nothing special.'
+            hint: Anything exciting 引出回答
+      - key: nothing-special-listen
+        kind: chunk
+        type: chunk_substitution
+        title: 听懂没什么特别
+        chunk: Nothing special.
+        chunkMeaning: 没什么特别的事情。
+        direction: en_to_zh
+        items:
+          - en: Nothing special.
+            answer: 没什么特别的事情。
+            hint: special 是特别的
+          - en: Nothing special, just a quiet day.
+            answer: 没什么特别的，就是安静的一天。
+            hint: quiet day 是安静的一天
+          - en: 'A: Anything exciting? B: Nothing special today.'
+            answer: A：有什么令人兴奋的事吗？B：今天没什么特别的。
+            hint: today 是今天

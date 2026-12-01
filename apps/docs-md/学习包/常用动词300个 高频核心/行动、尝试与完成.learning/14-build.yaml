@@ -1,0 +1,386 @@
+learning:
+  exercises:
+    pipeline:
+      - key: built-new-system
+        kind: chunk
+        type: chunk_substitution
+        title: 说搭建了新系统
+        chunk: built a new system
+        chunkMeaning: 建立了新系统
+        direction: zh_to_en
+        items:
+          - zh: 我们搭了一套全新的工单系统。
+            answer: We built a new system.
+            hint: We built
+          - zh: 数据组去年做了实时看板。
+            answer: The data team built a new system last year.
+            hint: last year
+          - zh: 外包退场后，内部自己重建了监控。
+            answer: After the vendor left, we built a new system in-house.
+            hint: in-house
+      - key: built-app-from-scratch
+        kind: chunk
+        type: chunk_substitution
+        title: 说从零做应用
+        chunk: built the app from scratch
+        chunkMeaning: 从零打造应用
+        direction: zh_to_en
+        items:
+          - zh: 这个 App 完全是从零写的。
+            answer: We built the app from scratch.
+            hint: from scratch
+          - zh: 两名创始人花六个月手搓 MVP。
+            answer: The two founders built the app from scratch in six months.
+            hint: in six months
+          - zh: 没用模板，他们一行行敲出了客户端。
+            answer: Without templates, they built the app from scratch line by line.
+            hint: line by line
+      - key: build-up-confidence
+        kind: chunk
+        type: chunk_substitution
+        title: 说慢慢建立信心
+        chunk: need to build up confidence
+        chunkMeaning: 需要积累信心
+        direction: zh_to_en
+        items:
+          - zh: 我需要先慢慢把信心攒起来。
+            answer: I need to build up confidence.
+            hint: build up confidence
+          - zh: 演讲教练帮她一点点克服怯场。
+            answer: The coach helped her build up confidence on stage.
+            hint: on stage
+          - zh: 新手销售得多打几个电话才能不慌。
+            answer: New reps need to build up confidence before big accounts.
+            hint: before big accounts
+      - key: build-confidence-practice
+        kind: chunk
+        type: chunk_substitution
+        title: 说练习建立信心
+        chunk: regular practice builds confidence
+        chunkMeaning: 规律练习能建立信心
+        direction: zh_to_en
+        items:
+          - zh: 坚持练习会帮你建立信心。
+            answer: Regular practice builds confidence.
+            hint: Regular practice
+          - zh: 滑雪教练强调：雪时攒够，坡就不怕。
+            answer: On the slopes, regular practice builds confidence.
+            hint: On the slopes
+          - zh: 乐队排练让鼓手现场更稳。
+            answer: Rehearsing regularly builds confidence for the drummer.
+            hint: for the drummer
+      - key: build-a-habit
+        kind: chunk
+        type: chunk_substitution
+        title: 说建立习惯
+        chunk: takes time to build a habit
+        chunkMeaning: 养成习惯得花时间
+        direction: zh_to_en
+        items:
+          - zh: 养习惯不是几天的事。
+            answer: It takes time to build a habit.
+            hint: It takes time
+          - zh: 心理学家说 21 天只是入门。
+            answer: Psychologists say it takes time to build a habit properly.
+            hint: properly
+          - zh: 早起打卡群里，大家互相提醒耐心点。
+            answer: In the morning group, we remind each other it takes time to build a habit.
+            hint: remind each other
+      - key: build-better-system
+        kind: chunk
+        type: chunk_substitution
+        title: 说需建更好系统
+        chunk: need to build a better system
+        chunkMeaning: 需要更好的制度／系统
+        direction: zh_to_en
+        items:
+          - zh: 我们得搭一套更靠谱的流程。
+            answer: We need to build a better system.
+            hint: We need to
+          - zh: 医疗队缺物资，志愿者想建调度平台。
+            answer: Volunteers need to build a better system for supply runs.
+            hint: for supply runs
+          - zh: 学期末作业堆积，系主任呼吁重建批改机制。
+            answer: The chair said we need to build a better system for grading.
+            hint: for grading
+      - key: build-trust
+        kind: chunk
+        type: chunk_substitution
+        title: 说建立信任
+        chunk: trust takes time to build
+        chunkMeaning: 信任需要时间去建立
+        direction: zh_to_en
+        items:
+          - zh: 信任要靠时间慢慢积累。
+            answer: Trust takes time to build.
+            hint: Trust takes time
+          - zh: 领导道歉后，团队信任一点点恢复。
+            answer: After the apology, trust took time to build again.
+            hint: took time to build
+          - zh: 社区银行靠十年准时兑付换来口碑。
+            answer: The community bank showed trust takes time to build.
+            hint: community bank
+      - key: build-on-experience
+        kind: chunk
+        type: chunk_substitution
+        title: 说在经验上发展
+        chunk: each project builds on what we learned before
+        chunkMeaning: 每个项目都站在以往经验上
+        direction: zh_to_en
+        items:
+          - zh: 每个新项目都沿用前面积累的经验。
+            answer: Each project builds on what we learned before.
+            hint: what we learned before
+          - zh: 第二季综艺赛制参考了上一季收视数据。
+            answer: Season two builds on what we learned before in ratings.
+            hint: in ratings
+          - zh: 文学合集在后作中深化了前作主题。
+            answer: The sequel builds on what we learned before from the first novel.
+            hint: from the first novel
+      - key: built-feature-into-app
+        kind: chunk
+        type: chunk_substitution
+        title: 说把功能写进应用
+        chunk: built the feature into the app
+        chunkMeaning: 把功能做进 App
+        direction: zh_to_en
+        items:
+          - zh: 离线模式已经内置进客户端了。
+            answer: We built the feature into the app.
+            hint: We built
+          - zh: 安卓版把深色主题直接写进主包。
+            answer: On Android, they built the feature into the app.
+            hint: On Android
+          - zh: 密码管理不再跳转网页，已集成到 App 里。
+            answer: Password vault was built into the app this release.
+            hint: built into the app
+      - key: build-confidence-repeatedly
+        kind: chunk
+        type: chunk_substitution
+        title: 说靠重复难事建信心
+        chunk: build confidence by doing difficult things repeatedly
+        chunkMeaning: 靠反复做难事建立信心
+        direction: zh_to_en
+        items:
+          - zh: 反复挑战难事能帮你建立自信。
+            answer: You build confidence by doing difficult things repeatedly.
+            hint: doing difficult things repeatedly
+          - zh: 攀岩馆 wall run 课就是要你一遍遍冲难度。
+            answer: Wall-run classes build confidence by doing difficult things repeatedly.
+            hint: Wall-run classes
+          - zh: 模拟法庭让学生一遍遍在高压下发言。
+            answer: Mock trial builds confidence by doing difficult things repeatedly.
+            hint: Mock trial
+      - key: built-first-version-limited
+        kind: chunk
+        type: chunk_substitution
+        title: 说资源少也做出首版
+        chunk: built the first version with very limited resources
+        chunkMeaning: 在资源极少时做出第一版
+        direction: zh_to_en
+        items:
+          - zh: 他们靠着微薄预算搓出了第一个版本。
+            answer: They built the first version with very limited resources.
+            hint: very limited resources
+          - zh: 学生创业团队在宿舍做完了原型。
+            answer: The student team built the first version with very limited resources in a dorm.
+            hint: in a dorm
+          - zh: 灾区志愿者用旧手机搭了信息汇总页。
+            answer: Volunteers built the first version with very limited resources on donated phones.
+            hint: donated phones
+      - key: build-listen
+        kind: chunk
+        type: chunk_substitution
+        title: 听懂对方的建立
+        chunk: build
+        chunkMeaning: 建造；建立
+        direction: en_to_zh
+        items:
+          - en: Regular practice builds confidence, but only if you review what went wrong.
+            answer: 规律练习能建立信心，但前提是你会复盘哪里做错了。
+            hint: review what went wrong
+          - en: Trust takes time to build, so don't expect strangers to share secrets on day one.
+            answer: 信任需要时间建立，别指望第一天陌生人就掏心窝。
+            hint: on day one
+          - en: Each release builds on what we learned before from user crashes.
+            answer: 每次发布都建立在以前用户崩溃报告的经验上。
+            hint: user crashes
+      - key: build-state
+        type: vocab_sentence_building
+        title: 说建立信心、习惯与系统
+        vocabWord: build
+        vocabMeaning: 建造；建立
+        direction: zh_to_en
+        patterns:
+          - chunk: build confidence
+            items:
+              - zh: 小组互评帮她慢慢建立演示自信。
+                answer: Peer reviews help her build confidence for presentations.
+                hint: for presentations
+              - zh: 勇敢问路也能在旅行中建立开口自信。
+                answer: Asking for directions abroad can build confidence in speaking.
+                hint: in speaking
+          - chunk: build a habit
+            items:
+              - zh: 设固定写作时段能帮你养成日更习惯。
+                answer: A fixed writing slot helps you build a habit of daily posts.
+                hint: daily posts
+              - zh: 共用跑团打卡墙让晨练成习惯。
+                answer: A shared running board helps you build a habit of morning jogs.
+                hint: morning jogs
+          - chunk: build a system
+            items:
+              - zh: 他们正建一套志愿者值班排班系统。
+                answer: They're building a system to schedule volunteer shifts.
+                hint: volunteer shifts
+              - zh: 财务部需要建发票自动对账流程。
+                answer: Finance needs to build a system for auto-matching invoices.
+                hint: auto-matching invoices
+      - key: built-from-scratch-other
+        type: pattern_drill
+        title: 说从零打造别的东西
+        pattern: "I built [something] from scratch."
+        patternMeaning: 我从零建立了……
+        direction: zh_to_en
+        items:
+          - zh: 她从零搭了自己的作品集网站。
+            answer: She built her portfolio site from scratch.
+            hint: portfolio site
+          - zh: 我们没买 SaaS，自己写了库存脚本。
+            answer: We built the inventory tool from scratch.
+            hint: inventory tool
+          - zh: 餐厅把秘密酱汁配方从零研发出来。
+            answer: The kitchen built the signature sauce from scratch.
+            hint: signature sauce
+      - key: build-on-other
+        type: pattern_drill
+        title: 说在别的经验上继续
+        pattern: build on [something]
+        patternMeaning: 在……基础上发展
+        direction: zh_to_en
+        items:
+          - zh: 新教材在旧版练习上加了口语输出。
+            answer: The new textbook builds on the old workbook with speaking tasks.
+            hint: with speaking tasks
+          - zh: 续作在首季剧情上加了平行线。
+            answer: Season two builds on the first season's plot with parallel arcs.
+            hint: parallel arcs
+          - zh: 开源分支在社区补丁上加了企业权限。
+            answer: The fork builds on community patches with enterprise ACLs.
+            hint: enterprise ACLs
+      - key: build-confidence-other
+        type: pattern_drill
+        title: 说在别处建立信心
+        pattern: build confidence
+        patternMeaning: 建立信心
+        direction: zh_to_en
+        items:
+          - zh: 公开朗读诗歌帮她摆脱怯场。
+            answer: Public poetry readings build confidence for her.
+            hint: poetry readings
+          - zh: 队友击掌仪式让新守门员更敢扑。
+            answer: Pre-game huddles build confidence for the new goalie.
+            hint: new goalie
+          - zh: 小额成交练手让新人销售敢谈大单。
+            answer: Small wins build confidence before big deals.
+            hint: before big deals
+      - key: build-trust-other
+        type: pattern_drill
+        title: 说在别处建立信任
+        pattern: build trust
+        patternMeaning: 建立信任
+        direction: zh_to_en
+        items:
+          - zh: 准时回邮件能慢慢赢得客户信任。
+            answer: Timely email replies build trust with clients.
+            hint: with clients
+          - zh: 村医十年义诊换来乡亲信赖。
+            answer: A decade of free clinics helped the doctor build trust.
+            hint: free clinics
+          - zh: 开源团队公开 Roadmap 是为了建立信任。
+            answer: Publishing the roadmap helps build trust with users.
+            hint: with users
+      - key: build-system-other
+        type: pattern_drill
+        title: 说搭建别的系统
+        pattern: build a system
+        patternMeaning: 建立系统
+        direction: zh_to_en
+        items:
+          - zh: 大学信息中心在建统一身份认证。
+            answer: Campus IT is building a system for single sign-on.
+            hint: single sign-on
+          - zh: 渔民合作社想建产量共享数据库。
+            answer: The co-op wants to build a system to share catch data.
+            hint: catch data
+          - zh: 律所用低代码搭客户进度看板。
+            answer: The law firm is building a system to track client progress.
+            hint: track client progress
+      - key: build-habit-other
+        type: pattern_drill
+        title: 说养成别的习惯
+        pattern: build a habit
+        patternMeaning: 建立习惯
+        direction: zh_to_en
+        items:
+          - zh: 番茄钟帮工程师养成专注块。
+            answer: Pomodoro timers help engineers build a habit of focused blocks.
+            hint: focused blocks
+          - zh: 通勤听新闻让他养成跟时事。
+            answer: Commute news builds a habit of following current events.
+            hint: current events
+          - zh: 遛狗固定路线帮主人形成散步习惯。
+            answer: A fixed dog-walking route builds a habit of evening walks.
+            hint: evening walks
+      - key: scratch-build
+        type: sentence_decomposition
+        title: 把从零打造说完整
+        sourceKind: chunk
+        sourceText: built the app from scratch
+        fullSentence: With no funding and one borrowed laptop, we built the app from scratch and shipped it before graduation.
+        fullSentenceZh: 零融资、只有一台借来的笔记本，我们在毕业前从零做出来并上线了这款 App。
+        levels:
+          - level: 1
+            label: 核心句
+            en: We built the app from scratch.
+            zh: 我们从零打造了这个 App。
+            highlight: ''
+            hint: 先说从零打造
+          - level: 2
+            label: 加约束
+            en: With no funding, we built the app from scratch.
+            zh: 没有资金，我们仍从零打造了 App。
+            highlight: With no funding
+            hint: 加上没有资金
+          - level: 3
+            label: 完整句
+            en: With no funding and one borrowed laptop, we built the app from scratch and shipped it before graduation.
+            zh: 零融资、只有一台借来的笔记本，我们在毕业前从零做出来并上线了这款 App。
+            highlight: one borrowed laptop
+            hint: 补上借来的笔记本、毕业前上线
+      - key: trust-build
+        type: sentence_decomposition
+        title: 把建立信任说完整
+        sourceKind: chunk
+        sourceText: trust takes time to build
+        fullSentence: After the data leak, the CEO admitted mistakes and showed trust takes time to build—one honest update at a time.
+        fullSentenceZh: 数据泄露后，CEO 承认错误，并说信任要靠一次接一次坦诚更新慢慢建立。
+        levels:
+          - level: 1
+            label: 核心句
+            en: Trust takes time to build.
+            zh: 信任需要时间建立。
+            highlight: ''
+            hint: 先说信任需时间
+          - level: 2
+            label: 加背景
+            en: After the leak, trust takes time to build.
+            zh: 泄露事件之后，信任得慢慢重建。
+            highlight: After the leak
+            hint: 加上泄露之后
+          - level: 3
+            label: 完整句
+            en: After the data leak, the CEO admitted mistakes and showed trust takes time to build—one honest update at a time.
+            zh: 数据泄露后，CEO 承认错误，并说信任要靠一次接一次坦诚更新慢慢建立。
+            highlight: one honest update at a time
+            hint: 补上坦诚更新、承认错误

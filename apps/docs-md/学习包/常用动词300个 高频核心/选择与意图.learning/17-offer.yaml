@@ -1,0 +1,401 @@
+learning:
+  exercises:
+    pipeline:
+      - key: offered-help
+        kind: chunk
+        type: chunk_substitution
+        title: 说主动提出帮忙
+        chunk: offered help
+        chunkMeaning: 提供帮助
+        direction: zh_to_en
+        items:
+          - zh: 邻居听说我生病后主动提出要帮忙。
+            answer: After hearing I was sick, the neighbor offered help.
+            hint: After hearing；neighbor
+          - zh: 志愿者向灾区居民提供了帮助。
+            answer: Volunteers offered help to residents in the disaster area.
+            hint: Volunteers；disaster area
+          - zh: 她犹豫了一会儿，还是伸手帮了一把。
+            answer: She hesitated, then offered help.
+            hint: hesitated；then
+      - key: offered-me-a-job
+        kind: chunk
+        type: chunk_substitution
+        title: 说给我一份工作
+        chunk: offered me a job
+        chunkMeaning: 给我提供职位
+        direction: zh_to_en
+        items:
+          - zh: 那家公司给我发来了录用通知。
+            answer: That company offered me a job.
+            hint: That company
+          - zh: 实习结束后，老板愿意留我做全职。
+            answer: After the internship, the boss offered me a job.
+            hint: After the internship；boss
+          - zh: 猎头说有两家初创想给我 offer。
+            answer: The recruiter said two startups offered me a job.
+            hint: recruiter；startups
+      - key: offered-last-seat
+        kind: chunk
+        type: chunk_substitution
+        title: 说把最后一个座位让给别人
+        chunk: offered the last seat to a passenger
+        chunkMeaning: 把最后座位让给乘客
+        direction: zh_to_en
+        items:
+          - zh: 乘务员把仅剩的座位让给了一位老人。
+            answer: The attendant offered the last seat to a passenger who was elderly.
+            hint: attendant；elderly
+          - zh: 人满为患的公交上，有人把最后一个座让给抱孩子的乘客。
+            answer: On the packed bus, someone offered the last seat to a passenger with a child.
+            hint: packed bus；with a child
+          - zh: 导游把紧缺的位子让给了迟到的旅客。
+            answer: The guide offered the last seat to a passenger who arrived late.
+            hint: guide；arrived late
+      - key: offered-to-help
+        kind: chunk
+        type: chunk_substitution
+        title: 说主动提出可以帮忙
+        chunk: offered to help
+        chunkMeaning: 主动提出帮忙
+        direction: zh_to_en
+        items:
+          - zh: 他看到我搬不动箱子，就主动说要帮忙。
+            answer: He saw I couldn't lift the boxes and offered to help.
+            hint: couldn't lift the boxes
+          - zh: 同事加班时，她主动提出可以搭把手。
+            answer: When a colleague was working late, she offered to help.
+            hint: working late；colleague
+          - zh: 顾客结账时，店员主动问要不要帮忙拿袋子。
+            answer: At checkout, the clerk offered to help with the bags.
+            hint: clerk；with the bags
+      - key: offered-higher-salary
+        kind: chunk
+        type: chunk_substitution
+        title: 说开出更高薪水
+        chunk: offered a higher salary
+        chunkMeaning: 提供更高薪酬
+        direction: zh_to_en
+        items:
+          - zh: 竞争对手愿意付更高的工资挖我。
+            answer: A competitor offered a higher salary to hire me away.
+            hint: competitor；to hire me away
+          - zh: 谈薪后，公司提了更高的薪水 package。
+            answer: After negotiation, the company offered a higher salary.
+            hint: After negotiation；company
+          - zh: 为了留住骨干，HR 提出了加薪方案。
+            answer: To keep key staff, HR offered a higher salary.
+            hint: To keep key staff；HR
+      - key: offers-technical-support
+        kind: chunk
+        type: chunk_substitution
+        title: 说提供技术支持
+        chunk: offers technical support
+        chunkMeaning: 提供技术支持
+        direction: zh_to_en
+        items:
+          - zh: 这份订阅包含全天候技术支持。
+            answer: This subscription offers technical support around the clock.
+            hint: subscription；around the clock
+          - zh: 新软件为中小企业提供技术支持热线。
+            answer: The new software offers technical support for small businesses.
+            hint: small businesses
+          - zh: 云服务商会为付费客户提供技术支持。
+            answer: The cloud vendor offers technical support to paying customers.
+            hint: cloud vendor；paying customers
+      - key: offers-good-opportunity
+        kind: chunk
+        type: chunk_substitution
+        title: 说提供好机会
+        chunk: offers a good opportunity
+        chunkMeaning: 提供良机
+        direction: zh_to_en
+        items:
+          - zh: 这个奖学金给农村学生提供了很好的机会。
+            answer: This scholarship offers a good opportunity for rural students.
+            hint: scholarship；rural students
+          - zh: 远程实习为毕业生提供了锻炼的好机会。
+            answer: The remote internship offers a good opportunity for graduates.
+            hint: remote internship；graduates
+          - zh: 合并后的市场格局为新品牌提供了机会。
+            answer: The post-merger market offers a good opportunity for new brands.
+            hint: post-merger market；new brands
+      - key: offered-us-discount
+        kind: chunk
+        type: chunk_substitution
+        title: 说给我们打折
+        chunk: offered us a discount
+        chunkMeaning: 给我们折扣
+        direction: zh_to_en
+        items:
+          - zh: 因为我们是老客户，店家给我们打了个折。
+            answer: Because we're regulars, the shop offered us a discount.
+            hint: regulars；shop
+          - zh: 淡季时酒店常常给团队客源优惠。
+            answer: In the off-season, the hotel often offered us a discount on group rates.
+            hint: off-season；group rates
+          - zh: 经理听说我们订单量大，主动给了折扣。
+            answer: Hearing about our volume, the manager offered us a discount.
+            hint: volume；manager
+      - key: offered-me-lift
+        kind: chunk
+        type: chunk_substitution
+        title: 说顺路载我一段
+        chunk: offered me a lift home
+        chunkMeaning: 主动开车送我回家
+        direction: zh_to_en
+        items:
+          - zh: 雨下大了，同事说可以顺便送我回家。
+            answer: When the rain got heavy, a colleague offered me a lift home.
+            hint: rain got heavy；colleague
+          - zh: 聚会散场后，邻居主动提出要捎我回家。
+            answer: After the party, a neighbor offered me a lift home.
+            hint: After the party；neighbor
+          - zh: 末班车没了，朋友只好开车把我送回去。
+            answer: With no last bus, a friend offered me a lift home.
+            hint: no last bus；friend
+      - key: offer-to-do-listen
+        kind: chunk
+        type: chunk_substitution
+        title: 听懂对方主动提出可以做某事
+        chunk: offered to
+        chunkMeaning: 主动提出做
+        direction: en_to_zh
+        items:
+          - en: She offered to pick up the kids after school.
+            answer: 她主动提出放学后来接孩子。
+            hint: pick up the kids
+          - en: He offered to cover my shift on Saturday.
+            answer: 他主动提出周六替我值班。
+            hint: cover my shift
+          - en: They offered to host the meeting at their office.
+            answer: 他们主动提出在自己办公室开会。
+            hint: host the meeting
+      - key: offer-something-listen
+        kind: chunk
+        type: chunk_substitution
+        title: 听懂对方在提供某样东西
+        chunk: offered
+        chunkMeaning: 提供；开出
+        direction: en_to_zh
+        items:
+          - en: The university offered him a full scholarship.
+            answer: 大学给他提供了全额奖学金。
+            hint: full scholarship
+          - en: We were offered two options during the negotiation.
+            answer: 谈判中我们拿到了两个选项。
+            hint: two options；negotiation
+          - en: The seller offered a lower price if we paid in cash.
+            answer: 卖家说现金支付可以降价。
+            hint: paid in cash；lower price
+      - key: offer-state
+        type: vocab_sentence_building
+        title: 说主动提供与开出条件
+        vocabWord: offer
+        vocabMeaning: 提供；主动提出；开出（条件）
+        direction: zh_to_en
+        patterns:
+          - chunk: offer to
+            items:
+              - zh: 他主动提出帮我把家具搬上楼。
+                answer: He offered to help me carry the furniture upstairs.
+                hint: carry the furniture upstairs
+              - zh: 她愿意抽空陪我去复诊。
+                answer: She offered to take time to go with me to the follow-up visit.
+                hint: follow-up visit
+          - chunk: offer [someone]
+            items:
+              - zh: 公司给我续签时多给了一周年假。
+                answer: When renewing my contract, the company offered me an extra week of leave.
+                hint: extra week of leave
+              - zh: 主办方为嘉宾提供了接机服务。
+                answer: The organizer offered guests airport pickup.
+                hint: airport pickup；guests
+          - chunk: offer a
+            items:
+              - zh: 这家店为新客提供首单优惠。
+                answer: The shop offers a first-order discount for new customers.
+                hint: first-order discount
+              - zh: 课程页面写着提供职业咨询一次。
+                answer: The course page says it offers a career consultation session.
+                hint: career consultation session
+      - key: offer-noun-other
+        type: pattern_drill
+        title: 说提供别的事物
+        pattern: offer [noun]
+        patternMeaning: 提供某物
+        direction: zh_to_en
+        items:
+          - zh: 健身房为新会员提供免费体测。
+            answer: The gym offers a free fitness assessment for new members.
+            hint: free fitness assessment
+          - zh: 银行向小微企业推出了低息贷款产品。
+            answer: The bank offers low-interest loans to small businesses.
+            hint: low-interest loans
+          - zh: 雇主愿意提供搬迁补贴。
+            answer: The employer offers relocation support.
+            hint: relocation support
+      - key: offer-someone-something-other
+        type: pattern_drill
+        title: 说给某人提供别的东西
+        pattern: offer [someone] [something]
+        patternMeaning: 向某人提供
+        direction: zh_to_en
+        items:
+          - zh: 房东愿意给长期租客免一个月租。
+            answer: The landlord offered long-term tenants one month rent-free.
+            hint: long-term tenants；rent-free
+          - zh: 餐厅给生日顾客送了一份甜品。
+            answer: The restaurant offered birthday guests a complimentary dessert.
+            hint: complimentary dessert
+          - zh: 学校为困难学生提供了助学金。
+            answer: The school offered needy students financial aid.
+            hint: financial aid；needy students
+      - key: offer-something-to-other
+        type: pattern_drill
+        title: 说把别的东西提供给某人
+        pattern: offer [something] to [someone]
+        patternMeaning: 向某人提供某物
+        direction: zh_to_en
+        items:
+          - zh: 博物馆向儿童免费开放特定展厅。
+            answer: The museum offered free access to certain galleries for children.
+            hint: certain galleries；free access
+          - zh: 公司向员工提供了额外的培训名额。
+            answer: The company offered extra training slots to staff.
+            hint: extra training slots
+          - zh: 慈善机构向灾区家庭发放了物资包。
+            answer: The charity offered supply kits to families in the disaster zone.
+            hint: supply kits；disaster zone
+      - key: offer-to-other
+        type: pattern_drill
+        title: 说主动提出做别的事
+        pattern: offer to [do]
+        patternMeaning: 主动提出做某事
+        direction: zh_to_en
+        items:
+          - zh: 她主动提出替我去机场接客户。
+            answer: She offered to pick up the client at the airport for me.
+            hint: pick up the client
+          - zh: 实习生自愿加班整理归档材料。
+            answer: The intern offered to work late to sort the archive files.
+            hint: sort the archive files
+          - zh: 哥哥主动提出教弟弟骑车。
+            answer: My brother offered to teach my younger brother to ride a bike.
+            hint: teach；ride a bike
+      - key: be-offered-other
+        type: pattern_drill
+        title: 说收到别的工作或条件
+        pattern: be offered [something]
+        patternMeaning: 被提供；收到 offer
+        direction: zh_to_en
+        items:
+          - zh: 毕业后她陆续收到三家公司的录用意向。
+            answer: After graduation, she was offered jobs by three companies.
+            hint: three companies
+          - zh: 参会者有机会获得免费在线课程名额。
+            answer: Attendees were offered slots in a free online course.
+            hint: slots；online course
+          - zh: 谈判中我们被提供了更灵活的付款方式。
+            answer: In the talks, we were offered more flexible payment terms.
+            hint: flexible payment terms
+      - key: offer-support-other
+        type: pattern_drill
+        title: 说提供别的支持服务
+        pattern: offer support
+        patternMeaning: 提供支持
+        direction: zh_to_en
+        items:
+          - zh: 热线为焦虑的来电者提供情绪支持。
+            answer: The hotline offers support for anxious callers.
+            hint: hotline；anxious callers
+          - zh: 工会为被裁员工提供求职辅导。
+            answer: The union offers support with job hunting for laid-off staff.
+            hint: job hunting；laid-off staff
+          - zh: 应用为视障用户提供无障碍客服。
+            answer: The app offers support tailored for visually impaired users.
+            hint: visually impaired users
+      - key: offer-discount-other
+        type: pattern_drill
+        title: 说在别的情况下给优惠
+        pattern: offer a discount
+        patternMeaning: 提供折扣
+        direction: zh_to_en
+        items:
+          - zh: 订阅年费可享八折优惠。
+            answer: Annual subscriptions offer a twenty percent discount.
+            hint: twenty percent；Annual subscriptions
+          - zh: 品牌为返校季学生提供专属折扣。
+            answer: The brand offers a discount for students during back-to-school season.
+            hint: back-to-school season
+          - zh: 团购满十人，商家愿意再降价。
+            answer: For groups of ten or more, the merchant offers a deeper discount.
+            hint: groups of ten；deeper discount
+      - key: offer-opportunity-other
+        type: pattern_drill
+        title: 说提供别的成长机会
+        pattern: offer an opportunity
+        patternMeaning: 提供机会
+        direction: zh_to_en
+        items:
+          - zh: 交流项目为学生提供了海外实习机会。
+            answer: The exchange program offers an opportunity for overseas internships.
+            hint: exchange program；overseas internships
+          - zh: 开源社区给新手提供了练手的机会。
+            answer: The open-source community offers an opportunity for beginners to practice.
+            hint: open-source community；beginners
+          - zh: 新政策为返乡创业提供了窗口期。
+            answer: The new policy offers an opportunity for people returning home to start businesses.
+            hint: returning home；start businesses
+      - key: offer-help-build
+        type: sentence_decomposition
+        title: 把主动帮忙说完整
+        sourceKind: chunk
+        sourceText: offered to help
+        fullSentence: When the elevator broke down, a stranger offered to help carry my luggage upstairs.
+        fullSentenceZh: 电梯坏了，有个陌生人主动提出帮我把行李搬上楼。
+        levels:
+          - level: 1
+            label: 核心句
+            en: A stranger offered to help.
+            zh: 有个陌生人主动提出帮忙。
+            highlight: ''
+            hint: 先说陌生人主动帮忙
+          - level: 2
+            label: 加背景
+            en: When the elevator broke down, a stranger offered to help.
+            zh: 电梯坏了，有个陌生人主动提出帮忙。
+            highlight: When the elevator broke down
+            hint: 补上电梯坏了
+          - level: 3
+            label: 完整句
+            en: When the elevator broke down, a stranger offered to help carry my luggage upstairs.
+            zh: 电梯坏了，有个陌生人主动提出帮我把行李搬上楼。
+            highlight: carry my luggage upstairs
+            hint: 补上搬行李上楼
+      - key: offer-job-build
+        type: sentence_decomposition
+        title: 把收到工作机会说完整
+        sourceKind: chunk
+        sourceText: offered me a job
+        fullSentence: After the final interview, the startup offered me a job with flexible remote hours.
+        fullSentenceZh: 终面之后，那家初创公司给了我一份可灵活远程的工作。
+        levels:
+          - level: 1
+            label: 核心句
+            en: The startup offered me a job.
+            zh: 那家初创公司给了我一份工作。
+            highlight: ''
+            hint: 先说公司给了我工作
+          - level: 2
+            label: 加时间背景
+            en: After the final interview, the startup offered me a job.
+            zh: 终面之后，那家初创公司给了我一份工作。
+            highlight: After the final interview
+            hint: 补上终面之后
+          - level: 3
+            label: 完整句
+            en: After the final interview, the startup offered me a job with flexible remote hours.
+            zh: 终面之后，那家初创公司给了我一份可灵活远程的工作。
+            highlight: with flexible remote hours
+            hint: 补上灵活远程工时

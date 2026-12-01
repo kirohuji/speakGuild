@@ -1,0 +1,67 @@
+learning:
+  exercises:
+    pipeline:
+      - key: almost-done
+        type: pattern_drill
+        title: I'm almost done：报告、作业、她的幻灯片、快了
+        pattern: I'm almost done with [something].
+        patternMeaning: 我快做完……了。
+        direction: zh_to_en
+        items:
+          - zh: 这份报告我快写完了。
+            answer: I'm almost done with the report.
+            hint: almost done with 是快做完
+          - zh: 我的作业快做完了。
+            answer: I'm almost done with my homework.
+            hint: homework 是作业
+          - zh: 她的幻灯片快做完了。
+            answer: She's almost done with the slides.
+            hint: 换成 she
+          - zh: 进度正常。幻灯片快做完了。
+            answer: We're on track. I'm almost done with the slides.
+            hint: on track 是进度正常
+          - zh: 你还在工作吗？是，不过快做完了。
+            answer: 'A: Are you still working? B: Yeah, but I''m almost done.'
+            hint: 不说具体内容时可以直接说 almost done
+      - key: almost-done-listen
+        type: pattern_drill
+        title: 听懂 I'm almost done
+        pattern: I'm almost done with [something].
+        patternMeaning: 我快做完……了。
+        direction: en_to_zh
+        items:
+          - en: I'm making good progress. I'm almost done with the presentation.
+            answer: 进展顺利。演示文稿快做完了。
+            hint: making good progress 是进展顺利
+          - en: He's almost done.
+            answer: 他快做完了。
+            hint: 不接 with 也可以
+          - en: 'A: Are you still working? B: Yeah, but I''m almost done with the slides.'
+            answer: A：你还在做吗？B：是，不过幻灯片快做完了。
+            hint: the slides 是幻灯片
+      - key: almost-done-expand
+        type: sentence_decomposition
+        title: 从快做完收到幻灯片，再说还要一点时间
+        sourceKind: pattern
+        sourceText: I'm almost done with [something].
+        fullSentence: I'm almost done with the slides. I need a little more time.
+        fullSentenceZh: 幻灯片快做完了。我还需要一点时间。
+        levels:
+          - level: 1
+            label: 先说快了
+            en: I'm almost done.
+            zh: 我快做完了。
+            hint: 用 I'm almost done
+            highlight: ''
+          - level: 2
+            label: 说是幻灯片
+            en: I'm almost done with the slides.
+            zh: 幻灯片快做完了。
+            hint: with the slides 点明任务
+            highlight: with the slides
+          - level: 3
+            label: 补上还要时间
+            en: I'm almost done with the slides. I need a little more time.
+            zh: 幻灯片快做完了。我还需要一点时间。
+            hint: a little more time 是一点时间
+            highlight: I need a little more time

@@ -1,0 +1,41 @@
+learning:
+  exercises:
+    pipeline:
+      - key: 16-teach-forms
+        type: pattern_drill
+        title: teach：三种形式选用
+        pattern: teach / taught / taught
+        patternMeaning: 教、教授
+        direction: zh_to_en
+        items:
+          - zh: "她教英语。（\r）"
+            answer: She teaches English.
+            hint: 选用正确的 teach 形式
+          - zh: "父亲教会了我做饭。（\r）"
+            answer: My father taught me to cook.
+            hint: 选用正确的 teach 形式
+          - zh: "他从 2020 年就在这里教书。（\r）"
+            answer: He's taught here since 2020.
+            hint: 选用正确的 teach 形式
+          - zh: "我们被教导要检查自己的工作。（**形式与使用：**teach → taught，与 catch → caught 可放在一起记忆。\r）"
+            answer: We were taught to check our work.
+            hint: 选用正确的 teach 形式
+      - key: 16-teach-forms-listen
+        type: pattern_drill
+        title: 听辨 teach 的形式
+        pattern: teach / taught / taught
+        patternMeaning: 教、教授
+        direction: en_to_zh
+        items:
+          - en: She teaches English.
+            answer: "她教英语。（\r）"
+            hint: 先找时态线索，再判断是 V1 / V2 / V3
+          - en: My father taught me to cook.
+            answer: "父亲教会了我做饭。（\r）"
+            hint: 先找时态线索，再判断是 V1 / V2 / V3
+          - en: He's taught here since 2020.
+            answer: "他从 2020 年就在这里教书。（\r）"
+            hint: 先找时态线索，再判断是 V1 / V2 / V3
+          - en: We were taught to check our work.
+            answer: "我们被教导要检查自己的工作。（**形式与使用：**teach → taught，与 catch → caught 可放在一起记忆。\r）"
+            hint: 先找时态线索，再判断是 V1 / V2 / V3

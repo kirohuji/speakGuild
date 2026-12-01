@@ -1,0 +1,386 @@
+learning:
+  exercises:
+    pipeline:
+      - key: surprised-by-reaction
+        kind: chunk
+        type: chunk_substitution
+        title: 说对他的反应感到意外
+        chunk: was surprised by his reaction
+        chunkMeaning: 没想到他会那样反应
+        direction: zh_to_en
+        items:
+          - zh: 我对他的反应感到意外。
+            answer: I was surprised by his reaction.
+            hint: I was surprised by his reaction
+          - zh: 会上没人预料他会当场反驳导师。
+            answer: Nobody expected it—I was surprised by his reaction.
+            hint: Nobody expected it
+          - zh: 复盘里她承认邮件措辞让她大吃一惊。
+            answer: In the debrief, she said she was surprised by his reaction to the email tone.
+            hint: email tone
+      - key: surprised-that-agreed
+        kind: chunk
+        type: chunk_substitution
+        title: 说惊讶于他竟然同意
+        chunk: was surprised that he agreed
+        chunkMeaning: 没想到他会点头
+        direction: zh_to_en
+        items:
+          - zh: 我很惊讶他竟然同意了。
+            answer: I was surprised that he agreed.
+            hint: I was surprised that he agreed
+          - zh: 董事会本以为他会否决预算。
+            answer: The board was surprised that he agreed to the budget.
+            hint: to the budget
+          - zh: 同事私下说从没见过他签这种条款。
+            answer: Coworkers were surprised that he agreed without pushing back.
+            hint: without pushing back
+      - key: surprised-to-see
+        kind: chunk
+        type: chunk_substitution
+        title: 说意外看见她在场
+        chunk: was surprised to see her there
+        chunkMeaning: 没想到她居然也在
+        direction: zh_to_en
+        items:
+          - zh: 我很意外在那里看见她。
+            answer: I was surprised to see her there.
+            hint: I was surprised to see her there
+          - zh: 后台通道一转弯就撞上老同学。
+            answer: Around the corner, I was surprised to see her there at the venue.
+            hint: at the venue
+          - zh: 凌晨查岗时保安在日志里写见到负责人。
+            answer: The guard logged that he was surprised to see her there after midnight.
+            hint: after midnight
+      - key: pleasantly-surprised
+        kind: chunk
+        type: chunk_substitution
+        title: 说对结果 pleasantly surprised
+        chunk: was pleasantly surprised by the result
+        chunkMeaning: 结果比预想的好，挺惊喜
+        direction: zh_to_en
+        items:
+          - zh: 结果比我想的好，让我很惊喜。
+            answer: I was pleasantly surprised by the result.
+            hint: I was pleasantly surprised by the result
+          - zh: 试用版本粗糙，正式版却让人眼前一亮。
+            answer: The beta was rough, but I was pleasantly surprised by the result.
+            hint: The beta was rough
+          - zh: 客户回访邮件只写了一句超出预期。
+            answer: The client wrote that they were pleasantly surprised by the result.
+            hint: client wrote
+      - key: genuinely-surprised
+        kind: chunk
+        type: chunk_substitution
+        title: 说 genuinely surprised
+        chunk: was genuinely surprised
+        chunkMeaning: 真的没想到
+        direction: zh_to_en
+        items:
+          - zh: 我是真的没想到。
+            answer: I was genuinely surprised.
+            hint: I was genuinely surprised
+          - zh: 他平时面无表情，这次却笑出声。
+            answer: He rarely shows emotion, but he was genuinely surprised.
+            hint: rarely shows emotion
+          - zh: 主持人在直播里坦言被票数吓到。
+            answer: On air, the host said she was genuinely surprised by the votes.
+            hint: by the votes
+      - key: surprise-with-gift
+        kind: chunk
+        type: chunk_substitution
+        title: 说用礼物给她惊喜
+        chunk: surprised her with a gift
+        chunkMeaning: 送礼让她又惊又喜
+        direction: zh_to_en
+        items:
+          - zh: 我用一份礼物给了她惊喜。
+            answer: I surprised her with a gift.
+            hint: I surprised her with a gift
+          - zh: 团队在她返岗第一天悄悄放好礼盒。
+            answer: On her first day back, the team surprised her with a gift on her desk.
+            hint: on her desk
+          - zh: 周年晚餐上丈夫递出刻名字的手表。
+            answer: At the anniversary dinner, he surprised her with a gift she had hinted at.
+            hint: she had hinted at
+      - key: surprise-turning-up-early
+        kind: chunk
+        type: chunk_substitution
+        title: 说早到让大家意外
+        chunk: surprised us by turning up early
+        chunkMeaning: 他早早出现出乎我们意料
+        direction: zh_to_en
+        items:
+          - zh: 他早早到场，让我们很意外。
+            answer: He surprised us by turning up early.
+            hint: He surprised us by turning up early
+          - zh: 他平时踩点，那天却提前半小时到机场。
+            answer: He usually cuts it close, but he surprised us by turning up early at the airport.
+            hint: cuts it close
+          - zh: 项目经理在站会上提到供应商抢先送货。
+            answer: In stand-up, she said the vendor surprised us by turning up early with the pallets.
+            hint: with the pallets
+      - key: result-surprised-me
+        kind: chunk
+        type: chunk_substitution
+        title: 说结果让我惊讶
+        chunk: the result surprised me
+        chunkMeaning: 结果出乎我意料
+        direction: zh_to_en
+        items:
+          - zh: 结果让我很惊讶。
+            answer: The result surprised me.
+            hint: The result surprised me
+          - zh: 盲测打分和主观感受完全对不上。
+            answer: The blind scores did—the result surprised me.
+            hint: blind scores
+          - zh: 论文附录里作者坦承数据方向相反。
+            answer: In the appendix, the author admitted the result surprised him.
+            hint: admitted
+      - key: hardly-surprising
+        kind: chunk
+        type: chunk_substitution
+        title: 说并不奇怪
+        chunk: hardly surprising
+        chunkMeaning: 算不上意外
+        direction: zh_to_en
+        items:
+          - zh: 考虑到情况，这并不奇怪。
+            answer: Given the situation, it's hardly surprising.
+            hint: Given the situation
+          - zh: 连轴转三周后失手，同事都觉得正常。
+            answer: After three crunch weeks, a slip is hardly surprising.
+            hint: After three crunch weeks
+          - zh: 头条写迟交只是老问题的续集。
+            answer: The headline called the delay hardly surprising given the backlog.
+            hint: given the backlog
+      - key: surprised-nobody-asked-cost
+        kind: chunk
+        type: chunk_substitution
+        title: 说惊讶于没人问成本
+        chunk: it surprised me that nobody asked about the cost
+        chunkMeaning: 居然没人过问费用，真意外
+        direction: zh_to_en
+        items:
+          - zh: 居然没人问成本，让我很意外。
+            answer: It surprised me that nobody asked about the cost.
+            hint: It surprised me that nobody asked about the cost
+          - zh: 投标会上评委只谈工期，一字不提预算。
+            answer: At the bid review, it surprised me that nobody asked about the cost.
+            hint: bid review
+          - zh: 她在纪要里记下这个反常沉默。
+            answer: She noted that it surprised her that nobody asked about the cost.
+            hint: noted
+      - key: surprised-used-quickly
+        kind: chunk
+        type: chunk_substitution
+        title: 说意外这么快就习惯了
+        chunk: was surprised by how quickly I got used to it
+        chunkMeaning: 没想到适应得这么快
+        direction: zh_to_en
+        items:
+          - zh: 我惊讶于自己这么快就习惯了。
+            answer: I was surprised by how quickly I got used to it.
+            hint: I was surprised by how quickly I got used to it
+          - zh: 换工作后第一周还以为会失眠。
+            answer: The first week after switching jobs, I was surprised by how quickly I got used to it.
+            hint: switching jobs
+          - zh: 日记里她写新键盘比想象中顺手。
+            answer: In her journal, she wrote she was surprised by how quickly she got used to it.
+            hint: In her journal
+      - key: surprise-listen
+        kind: chunk
+        type: chunk_substitution
+        title: 听懂对方的惊讶
+        chunk: surprise
+        chunkMeaning: 使惊讶；意外
+        direction: en_to_zh
+        items:
+          - en: I was pleasantly surprised by the result, though I'd lowered my expectations after the beta.
+            answer: 试用版让我放低期待，正式结果却还是 pleasantly surprised。
+            hint: lowered my expectations
+          - en: It surprised me that nobody asked about the cost until finance walked in.
+            answer: 财务进来之前居然没人问成本，这让我很意外。
+            hint: finance walked in
+          - en: He surprised us by turning up early and already having the slides printed.
+            answer: 他早早到场，而且幻灯片都印好了，让我们大吃一惊。
+            hint: slides printed
+      - key: surprise-state
+        type: vocab_sentence_building
+        title: 说让人惊讶与 be surprised
+        vocabWord: surprise
+        vocabMeaning: 使惊讶；意外
+        direction: zh_to_en
+        patterns:
+          - chunk: surprise someone
+            items:
+              - zh: 成绩公布那天，消息惊动了全村。
+                answer: The scores surprised the whole village when they came out.
+                hint: when they came out
+              - zh: 突然的沉默让面试官一愣。
+                answer: The sudden silence surprised the interviewer.
+                hint: sudden silence
+          - chunk: be surprised by
+            items:
+              - zh: 她对团队的热情感到惊喜。
+                answer: She was surprised by the team's enthusiasm.
+                hint: enthusiasm
+              - zh: 读者对结局反转反应强烈。
+                answer: Readers were surprised by the twist ending.
+                hint: twist ending
+          - chunk: be surprised that
+            items:
+              - zh: 他惊讶于议会居然全票通过。
+                answer: He was surprised that parliament passed it unanimously.
+                hint: unanimously
+              - zh: 我们惊讶于补丁居然一天就上线。
+                answer: We were surprised that the patch shipped in a day.
+                hint: shipped in a day
+      - key: surprise-someone-other
+        type: pattern_drill
+        title: 别的事让人惊讶
+        pattern: '[Something] surprises [someone]'
+        patternMeaning: ……让某人意外
+        direction: zh_to_en
+        items:
+          - zh: 沉默让她比骂声还紧张。
+            answer: The silence surprises her more than shouting does.
+            hint: more than shouting
+          - zh: 财报里的现金储备惊到分析师。
+            answer: The cash reserve in the filing surprises analysts.
+            hint: cash reserve
+          - zh: 孩子记得每个纪念日总让外公开心又意外。
+            answer: How the kid remembers every anniversary surprises Grandpa.
+            hint: remembers every anniversary
+      - key: be-surprised-by-other
+        type: pattern_drill
+        title: 对别的事感到意外
+        pattern: be surprised by [something]
+        patternMeaning: 对……感到惊讶
+        direction: zh_to_en
+        items:
+          - zh: 游客对这座小城夜生活丰富感到意外。
+            answer: Visitors are surprised by how lively the town is at night.
+            hint: how lively
+          - zh: 他被同事募捐金额吓到了。
+            answer: He was surprised by the amount coworkers donated.
+            hint: amount coworkers donated
+          - zh: 评委对选手即兴发挥的质量眼前一亮。
+            answer: Judges were surprised by the quality of the improv.
+            hint: quality of the improv
+      - key: be-surprised-that-other
+        type: pattern_drill
+        title: 惊讶于别的事实
+        pattern: be surprised that [clause]
+        patternMeaning: 惊讶于……
+        direction: zh_to_en
+        items:
+          - zh: 她惊讶于没人反对新班次表。
+            answer: She was surprised that nobody objected to the new roster.
+            hint: new roster
+          - zh: 投资人惊讶于这家小店三周就回本。
+            answer: Investors were surprised that the shop broke even in three weeks.
+            hint: broke even
+          - zh: 我惊讶于他居然记得我过敏的食物。
+            answer: I was surprised that he remembered my food allergies.
+            hint: food allergies
+      - key: be-surprised-to-other
+        type: pattern_drill
+        title: 做某事时发现意外
+        pattern: be surprised to [verb]
+        patternMeaning: 意外发现……
+        direction: zh_to_en
+        items:
+          - zh: 他意外发现档案室还留着原件。
+            answer: He was surprised to find the originals still in the archive.
+            hint: still in the archive
+          - zh: 我意外听见他们在走廊和解。
+            answer: I was surprised to hear them make up in the hallway.
+            hint: make up
+          - zh: 学生意外发现例题和试卷几乎一样。
+            answer: Students were surprised to see the exam mirror the sample questions.
+            hint: mirror the sample questions
+      - key: pleasantly-surprised-other
+        type: pattern_drill
+        title: 对别的事 pleasantly surprised
+        pattern: be pleasantly surprised by [something]
+        patternMeaning: 对……惊喜
+        direction: zh_to_en
+        items:
+          - zh: 房客对维修速度 pleasantly surprised。
+            answer: Tenants were pleasantly surprised by how fast repairs came.
+            hint: how fast repairs
+          - zh: 读者对译本语气自然感到惊喜。
+            answer: Readers were pleasantly surprised by the natural tone of the translation.
+            hint: natural tone
+          - zh: 选手对现场音响效果眼前一亮。
+            answer: Contestants were pleasantly surprised by the stage sound.
+            hint: stage sound
+      - key: surprise-with-other
+        type: pattern_drill
+        title: 用别的方式给人惊喜
+        pattern: surprise [someone] with [something]
+        patternMeaning: 用……给某人惊喜
+        direction: zh_to_en
+        items:
+          - zh: 同事用蛋糕惊喜庆祝她转正。
+            answer: Coworkers surprised her with a cake when she went full-time.
+            hint: went full-time
+          - zh: 孙子用一幅画给奶奶惊喜。
+            answer: The grandson surprised Grandma with a drawing.
+            hint: with a drawing
+          - zh: 品牌用限量版配色惊喜老用户。
+            answer: The brand surprised loyal users with a limited colorway.
+            hint: limited colorway
+      - key: surprised-reaction-build
+        type: sentence_decomposition
+        title: 把对反应的惊讶说完整
+        sourceKind: chunk
+        sourceText: was surprised by his reaction
+        fullSentence: I was surprised by his reaction when I mentioned the budget, because he usually shrugs off money talks and changes the subject.
+        fullSentenceZh: 我一提预算，他对我的反应就让我意外——他平时碰到谈钱就打呵欠、岔开话题。
+        levels:
+          - level: 1
+            label: 核心句
+            en: I was surprised by his reaction.
+            zh: 我对他的反应感到意外。
+            highlight: ''
+            hint: 先说对反应意外
+          - level: 2
+            label: 加触发点
+            en: I was surprised by his reaction when I mentioned the budget.
+            zh: 我一提预算，他对我的反应就让我意外。
+            highlight: when I mentioned the budget
+            hint: 加上提到预算
+          - level: 3
+            label: 完整句
+            en: I was surprised by his reaction when I mentioned the budget, because he usually shrugs off money talks and changes the subject.
+            zh: 我一提预算，他对我的反应就让我意外——他平时碰到谈钱就打呵欠、岔开话题。
+            highlight: shrugs off money talks
+            hint: 补上他平时不谈钱
+      - key: pleasantly-surprised-build
+        type: sentence_decomposition
+        title: 把 pleasantly surprised 说完整
+        sourceKind: chunk
+        sourceText: was pleasantly surprised by the result
+        fullSentence: After the messy beta, I was pleasantly surprised by the result once customers started sending thank-you notes instead of bug reports.
+        fullSentenceZh: 试用版一团糟之后，客户开始发感谢信而不是 bug 报告，我对结果 pleasantly surprised。
+        levels:
+          - level: 1
+            label: 核心句
+            en: I was pleasantly surprised by the result.
+            zh: 我对结果 pleasantly surprised。
+            highlight: ''
+            hint: 先说惊喜于结果
+          - level: 2
+            label: 加对比
+            en: After the messy beta, I was pleasantly surprised by the result.
+            zh: 试用版很乱，正式结果却还是惊喜。
+            highlight: After the messy beta
+            hint: 加上试用版很乱
+          - level: 3
+            label: 完整句
+            en: After the messy beta, I was pleasantly surprised by the result once customers started sending thank-you notes instead of bug reports.
+            zh: 试用版一团糟之后，客户开始发感谢信而不是 bug 报告，我对结果很惊喜。
+            highlight: thank-you notes instead of bug reports
+            hint: 补上感谢信代替 bug

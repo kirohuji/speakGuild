@@ -1,0 +1,41 @@
+learning:
+  exercises:
+    pipeline:
+      - key: 09-lose-forms
+        type: pattern_drill
+        title: lose：三种形式选用
+        pattern: lose / lost / lost
+        patternMeaning: 失去、丢失
+        direction: zh_to_en
+        items:
+          - zh: "我有时会丢钥匙。（\r）"
+            answer: I sometimes lose my keys.
+            hint: 选用正确的 lose 形式
+          - zh: "我昨天丢了钱包。（\r）"
+            answer: I lost my wallet yesterday.
+            hint: 选用正确的 lose 形式
+          - zh: "我的票丢了。（\r）"
+            answer: I've lost my ticket.
+            hint: 选用正确的 lose 形式
+          - zh: 比赛在最后一分钟输掉了。（过去式）
+            answer: The match was lost in the final minute.
+            hint: 过去事件：用过去式 V2
+      - key: 09-lose-forms-listen
+        type: pattern_drill
+        title: 听辨 lose 的形式
+        pattern: lose / lost / lost
+        patternMeaning: 失去、丢失
+        direction: en_to_zh
+        items:
+          - en: I sometimes lose my keys.
+            answer: "我有时会丢钥匙。（\r）"
+            hint: 先找时态线索，再判断是 V1 / V2 / V3
+          - en: I lost my wallet yesterday.
+            answer: "我昨天丢了钱包。（\r）"
+            hint: 先找时态线索，再判断是 V1 / V2 / V3
+          - en: I've lost my ticket.
+            answer: "我的票丢了。（\r）"
+            hint: 先找时态线索，再判断是 V1 / V2 / V3
+          - en: The match was lost in the final minute.
+            answer: 比赛在最后一分钟输掉了。（过去式）
+            hint: 先找时态线索，再判断是 V1 / V2 / V3

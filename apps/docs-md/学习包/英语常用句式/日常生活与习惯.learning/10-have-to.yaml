@@ -1,0 +1,41 @@
+learning:
+  exercises:
+    pipeline:
+      - key: have-to
+        type: pattern_drill
+        title: I have to：明天六点起、今晚做完、早起
+        pattern: I have to [verb phrase].
+        patternMeaning: 我得……
+        direction: zh_to_en
+        items:
+          - zh: 我明天得六点起床。
+            answer: I have to get up at six tomorrow.
+            hint: have to 是不得不
+          - zh: 我今晚得把这个做完。
+            answer: I have to finish this tonight.
+            hint: finish this 是把这个做完
+          - zh: 她明天得早起。
+            answer: She has to get up early tomorrow.
+            hint: 换成 she，用 has to
+          - zh: 今晚不用早睡。我明天不用早起。
+            answer: I don't have to sleep early tonight. I don't have to get up early tomorrow.
+            hint: don't have to 是不必
+          - zh: 今晚想晚点回去吗？不行，我明天得早起。
+            answer: 'A: Want to stay out late? B: I can''t. I have to get up early tomorrow.'
+            hint: stay out late 是晚点回去
+      - key: have-to-listen
+        type: pattern_drill
+        title: 听懂得做什么
+        pattern: I have to [verb phrase].
+        patternMeaning: 我得……
+        direction: en_to_zh
+        items:
+          - en: I have to get up at six tomorrow, so I need to go to bed early tonight.
+            answer: 我明天得六点起床，所以今晚要早点睡。
+            hint: so 引出结果
+          - en: He has to finish this tonight.
+            answer: 他今晚得把这个做完。
+            hint: 换成 he
+          - en: 'A: Want to stay out late? B: I can''t. I have to get up early tomorrow.'
+            answer: A：今晚想晚点回去吗？B：不行，我明天得早起。
+            hint: I can't 是不行

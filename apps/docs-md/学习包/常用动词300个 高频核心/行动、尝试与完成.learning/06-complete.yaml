@@ -1,0 +1,386 @@
+learning:
+  exercises:
+    pipeline:
+      - key: completed-task-yesterday
+        kind: chunk
+        type: chunk_substitution
+        title: 说昨天做完了任务
+        chunk: completed the task yesterday
+        chunkMeaning: 昨天完成了任务
+        direction: zh_to_en
+        items:
+          - zh: 他昨天把盘点任务搞定了。
+            answer: He completed the task yesterday.
+            hint: He completed the task yesterday
+          - zh: 助理昨天核对完入库单才下班。
+            answer: The assistant completed the task yesterday—checking inbound slips—before leaving.
+            hint: checking inbound slips
+          - zh: 远程同事昨天提交了验收材料。
+            answer: The remote colleague completed the task yesterday by submitting acceptance docs.
+            hint: acceptance docs
+      - key: completed-project-on-time
+        kind: chunk
+        type: chunk_substitution
+        title: 说项目按期交付
+        chunk: completed the project on time
+        chunkMeaning: 按时完成项目
+        direction: zh_to_en
+        items:
+          - zh: 跨时区团队总算在承诺日上线。
+            answer: The global team completed the project on time.
+            hint: The global team
+          - zh: 尽管缺芯片，新车载系统仍按期完工。
+            answer: Despite chip shortages, they completed the project on time.
+            hint: Despite chip shortages
+          - zh: 馆方赶在展前一周完成策展工程。
+            answer: The museum completed the project on time a week before opening.
+            hint: a week before opening
+      - key: complete-this-form
+        kind: chunk
+        type: chunk_substitution
+        title: 说把表格填完
+        chunk: complete this form
+        chunkMeaning: 填写完成此表
+        direction: zh_to_en
+        items:
+          - zh: 入境前请在手机上把表格填好。
+            answer: Before entry, please complete this form on your phone.
+            hint: on your phone
+          - zh: 人事让你今天就交完成登记表。
+            answer: HR wants you to complete this form today.
+            hint: today
+          - zh: 志愿者入口指示：先填完这张健康申报。
+            answer: At the volunteer gate, complete this form first—the health declaration.
+            hint: the health declaration
+      - key: verify-email-complete-process
+        kind: chunk
+        type: chunk_substitution
+        title: 说验证邮箱才算走完流程
+        chunk: need to verify your email to complete the process
+        chunkMeaning: 需验证邮箱以完成流程
+        direction: zh_to_en
+        items:
+          - zh: 注册还差一步：验证邮箱才算办完。
+            answer: Sign-up has one more step—you need to verify your email to complete the process.
+            hint: Sign-up has one more step
+          - zh: 银行网申提示必须点邮件链接确认身份。
+            answer: The bank application says you need to verify your email to complete the process.
+            hint: The bank application
+          - zh: 不点验证，会员权益不会生效。
+            answer: You need to verify your email to complete the process before perks unlock.
+            hint: before perks unlock
+      - key: successfully-completed-course
+        kind: chunk
+        type: chunk_substitution
+        title: 说顺利结业
+        chunk: successfully completed the course
+        chunkMeaning: 成功完成课程
+        direction: zh_to_en
+        items:
+          - zh: 她夜班之余仍顺利拿到了证书。
+            answer: Despite night shifts, she successfully completed the course.
+            hint: Despite night shifts
+          - zh: 全班二十人里有十八人按期结业。
+            answer: Eighteen of twenty students successfully completed the course on schedule.
+            hint: on schedule
+          - zh: 补习一年，他终于通过联考课程。
+            answer: After a year of tutoring, he successfully completed the course.
+            hint: After a year of tutoring
+      - key: complete-the-setup
+        kind: chunk
+        type: chunk_substitution
+        title: 说按说明完成设置
+        chunk: Follow the instructions to complete the setup
+        chunkMeaning: 按指引完成安装设置
+        direction: zh_to_en
+        items:
+          - zh: 智能灯初次使用要按说明书走完配置。
+            answer: For first use of the smart light, follow the instructions to complete the setup.
+            hint: smart light
+          - zh: IT 邮件写着：照步骤做完才算入网成功。
+            answer: The IT email says follow the instructions to complete the setup before you're on the network.
+            hint: before you're on the network
+          - zh: 打印机联网失败时客服让你重走向导。
+            answer: When Wi-Fi failed, support said to follow the instructions to complete the setup again.
+            hint: again
+      - key: complete-final-step
+        kind: chunk
+        type: chunk_substitution
+        title: 说做完最后一步激活
+        chunk: Complete the final step to activate your account
+        chunkMeaning: 完成最后一步以激活账户
+        direction: zh_to_en
+        items:
+          - zh: App 提示：上传头像就能激活账号。
+            answer: The app says complete the final step to activate your account—upload a profile photo.
+            hint: upload a profile photo
+          - zh: 企业邮箱还差管理员审批这一环。
+            answer: Corporate email needs you to complete the final step to activate your account—admin approval.
+            hint: admin approval
+          - zh: 支付绑卡是开户流程的最后关口。
+            answer: Linking a card is when you complete the final step to activate your account.
+            hint: Linking a card
+      - key: completed-registration-fast
+        kind: chunk
+        type: chunk_substitution
+        title: 说注册几分钟搞定
+        chunk: completed the registration in less than five minutes
+        chunkMeaning: 五分钟内完成注册
+        direction: zh_to_en
+        items:
+          - zh: 新流程顺畅，我三分多钟就注册完了。
+            answer: The new flow was smooth—I completed the registration in less than five minutes.
+            hint: The new flow was smooth
+          - zh: 展会闸机扫码入场，观众注册极快。
+            answer: At the expo gate, visitors completed the registration in less than five minutes.
+            hint: At the expo gate
+          - zh: 极简表单让老人也能快速办好会员。
+            answer: The short form helped seniors complete the registration in less than five minutes.
+            hint: helped seniors
+      - key: complete-required-steps
+        kind: chunk
+        type: chunk_substitution
+        title: 说必填步骤都要走完
+        chunk: need to complete all the required steps
+        chunkMeaning: 需要完成全部必填步骤
+        direction: zh_to_en
+        items:
+          - zh: 签证系统提示缺材料就提交不了。
+            answer: The visa portal says you need to complete all the required steps before submitting.
+            hint: before submitting
+          - zh: 奖学金申请漏一步会被自动退回。
+            answer: For the scholarship, you need to complete all the required steps or it bounces back.
+            hint: or it bounces back
+          - zh: 临床试验入组前要逐项完成筛查。
+            answer: Before enrolling in the trial, you need to complete all the required steps in screening.
+            hint: in screening
+      - key: completed-on-time-passive
+        kind: chunk
+        type: chunk_substitution
+        title: 说某事已按期完工
+        chunk: was completed on time
+        chunkMeaning: 被按时完成
+        direction: zh_to_en
+        items:
+          - zh: 市政告知桥梁加固按期收官。
+            answer: The city said the bridge reinforcement was completed on time.
+            hint: bridge reinforcement
+          - zh: 甲方确认二期标段没拖工期。
+            answer: The client confirmed phase two was completed on time.
+            hint: phase two
+          - zh: 年报披露芯片厂扩建按时投产。
+            answer: The annual report said the fab expansion was completed on time.
+            hint: fab expansion
+      - key: complete-course-month
+        kind: chunk
+        type: chunk_substitution
+        title: 说上月学完课程
+        chunk: completed the course last month
+        chunkMeaning: 上个月完成了课程
+        direction: zh_to_en
+        items:
+          - zh: 他上月刚拿到急救证书。
+            answer: He completed the course last month and got the first-aid certificate.
+            hint: first-aid certificate
+          - zh: 同事上月结束 twelve-week 训练营。
+            answer: My coworker completed the course last month—the twelve-week boot camp.
+            hint: twelve-week boot camp
+          - zh: 社群统计显示上月百人结业输出课。
+            answer: Community stats show a hundred people completed the course last month on output skills.
+            hint: on output skills
+      - key: complete-listen
+        kind: chunk
+        type: chunk_substitution
+        title: 听懂对方说 complete
+        chunk: complete
+        chunkMeaning: 完成
+        direction: en_to_zh
+        items:
+          - en: Follow the instructions to complete the setup, then restart the app.
+            answer: 按说明完成设置，然后重启 App。
+            hint: then restart the app
+          - en: You need to verify your email to complete the process.
+            answer: 你需要验证邮箱才能完成流程。
+            hint: verify your email
+          - en: The phase-two retrofit was completed on time despite supply delays.
+            answer: 尽管供货延迟，二期改造仍按时完工。
+            hint: despite supply delays
+      - key: complete-state
+        type: vocab_sentence_building
+        title: 说完成项目、填表与最后一步
+        vocabWord: complete
+        vocabMeaning: 完成；使完整
+        direction: zh_to_en
+        patterns:
+          - chunk: successfully complete
+            items:
+              - zh: 小队顶着暴风雪仍成功登顶并安全下撤。
+                answer: The team successfully completed the summit climb and got down safely despite the blizzard.
+                hint: despite the blizzard
+              - zh: 首批志愿者成功完成社区筛查任务。
+                answer: The first volunteers successfully completed the community screening.
+                hint: community screening
+          - chunk: complete the setup
+            items:
+              - zh: 路由器蓝灯常亮才算配置完成。
+                answer: The router setup isn't done until the blue light stays on—complete the setup first.
+                hint: blue light stays on
+              - zh: 请先按向导把双因素认证打开。
+                answer: Complete the setup by turning on two-factor auth in the wizard.
+                hint: two-factor auth
+          - chunk: complete the final step
+            items:
+              - zh: 签署电子合同是入股最后一步。
+                answer: Signing the e-contract is when you complete the final step to join as a shareholder.
+                hint: join as a shareholder
+              - zh: 人脸识别通过即可解锁账户。
+                answer: Pass face verification to complete the final step and unlock the account.
+                hint: Pass face verification
+      - key: complete-form-other
+        type: pattern_drill
+        title: 说把别的表格办完
+        pattern: complete [a form / application]
+        patternMeaning: 填写完成……
+        direction: zh_to_en
+        items:
+          - zh: 房贷前要把收入证明表交齐。
+            answer: Before the mortgage, complete the income declaration form.
+            hint: income declaration form
+          - zh: 交换生须在周三前交完选课单。
+            answer: Exchange students must complete the course preference form by Wednesday.
+            hint: by Wednesday
+          - zh: 离职当天请把物品交接单签好。
+            answer: On your last day, complete the asset handover form.
+            hint: asset handover form
+      - key: complete-project-other
+        type: pattern_drill
+        title: 说在别的项目上完工
+        pattern: complete [a project] on time
+        patternMeaning: 按时完成项目
+        direction: zh_to_en
+        items:
+          - zh: 景观团队赶在开业前铺完广场。
+            answer: The landscape crew completed the plaza project on time before opening.
+            hint: the plaza project
+          - zh: 软件外包承诺迭代二按期上线。
+            answer: The vendor promised to complete the phase-two project on time.
+            hint: phase-two project
+          - zh: 纪录片摄制组按合同日交片。
+            answer: The documentary unit will complete the film project on time per contract.
+            hint: per contract
+      - key: complete-process-other
+        type: pattern_drill
+        title: 说用别的方式走完流程
+        pattern: complete the process
+        patternMeaning: 完成流程
+        direction: zh_to_en
+        items:
+          - zh: 指纹认证后退款流程才算闭环。
+            answer: Refunds complete the process only after fingerprint verification.
+            hint: fingerprint verification
+          - zh: 线下签字是并购交割最后环节。
+            answer: An in-person signature completes the process for the merger close.
+            hint: merger close
+          - zh: 上传工作证明才能结束实名认证。
+            answer: Uploading proof of employment completes the process for ID verification.
+            hint: ID verification
+      - key: complete-steps-other
+        type: pattern_drill
+        title: 说在别处走完必填步骤
+        pattern: complete all the required steps
+        patternMeaning: 完成所有必填步骤
+        direction: zh_to_en
+        items:
+          - zh: 游戏账号转区前必须解绑三方登录。
+            answer: Before server transfer, complete all the required steps—including unlinking third-party logins.
+            hint: unlinking third-party logins
+          - zh: 领养手续要跑齐家访、培训、审查。
+            answer: Adoption requires you to complete all the required steps—home visit, training, background check.
+            hint: home visit
+          - zh: 进口报关每份单证缺一不可。
+            answer: For imports, complete all the required steps on every customs document.
+            hint: customs document
+      - key: complete-setup-other
+        type: pattern_drill
+        title: 说把别的设备配置完
+        pattern: complete the setup
+        patternMeaning: 完成设置
+        direction: zh_to_en
+        items:
+          - zh: 智能家居中枢要连上所有传感器才算装好。
+            answer: Complete the setup on the hub by pairing every sensor.
+            hint: pairing every sensor
+          - zh: 展会展位网络要按手册接好专线。
+            answer: Complete the setup for the booth network using the manual's dedicated line steps.
+            hint: dedicated line steps
+          - zh: 新车机要先校准摄像头再可用。
+            answer: Complete the setup on the head unit by calibrating the cameras first.
+            hint: calibrating the cameras
+      - key: complete-final-other
+        type: pattern_drill
+        title: 说在别处做最后一步
+        pattern: complete the final step
+        patternMeaning: 完成最后一步
+        direction: zh_to_en
+        items:
+          - zh: 提交作品集是美院报名最后环节。
+            answer: Submitting the portfolio is how you complete the final step for art school enrollment.
+            hint: art school enrollment
+          - zh: 马拉松领物要本人到场签免责声明。
+            answer: Picking up your bib in person completes the final step for the marathon.
+            hint: Picking up your bib
+          - zh: 云迁移切流量是上线前最后一关。
+            answer: Cutting traffic to the cloud completes the final step before go-live.
+            hint: before go-live
+      - key: complete-form-build
+        type: sentence_decomposition
+        title: 把填表办完说完整
+        sourceKind: chunk
+        sourceText: complete this form
+        fullSentence: Before the interview, complete this form at the front desk and bring it to room three.
+        fullSentenceZh: 面试前请在前台填好这张表，再带到三号室。
+        levels:
+          - level: 1
+            label: 核心句
+            en: Complete this form.
+            zh: 请把这张表填完。
+            highlight: ''
+            hint: 先说把表填完
+          - level: 2
+            label: 加时间
+            en: Before the interview, complete this form.
+            zh: 面试前请把这张表填完。
+            highlight: Before the interview
+            hint: 加上面试前
+          - level: 3
+            label: 完整句
+            en: Before the interview, complete this form at the front desk and bring it to room three.
+            zh: 面试前请在前台填好这张表，再带到三号室。
+            highlight: at the front desk and bring it to room three
+            hint: 补上前台填写并带到三号室
+      - key: complete-project-build
+        type: sentence_decomposition
+        title: 把按期交付说完整
+        sourceKind: chunk
+        sourceText: completed the project on time
+        fullSentence: Despite two redesigns, we completed the project on time because the client signed off early.
+        fullSentenceZh: 尽管改了两次稿，我们仍按期交付，因为客户早早签字了。
+        levels:
+          - level: 1
+            label: 核心句
+            en: We completed the project on time.
+            zh: 我们按时完成了项目。
+            highlight: ''
+            hint: 先说按时完成项目
+          - level: 2
+            label: 加困难
+            en: Despite two redesigns, we completed the project on time.
+            zh: 尽管两次改稿，我们仍按时完成了项目。
+            highlight: Despite two redesigns
+            hint: 加上尽管改稿
+          - level: 3
+            label: 完整句
+            en: Despite two redesigns, we completed the project on time because the client signed off early.
+            zh: 尽管改了两次稿，我们仍按期交付，因为客户早早签字了。
+            highlight: because the client signed off early
+            hint: 补上因为客户早签字

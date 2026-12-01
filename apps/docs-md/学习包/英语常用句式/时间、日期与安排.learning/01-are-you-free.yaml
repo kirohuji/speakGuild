@@ -1,0 +1,67 @@
+learning:
+  exercises:
+    pipeline:
+      - key: are-you-free
+        type: pattern_drill
+        title: Are you free：今晚、周末、她、他们
+        pattern: Are you free [time]?
+        patternMeaning: 你……有空吗？
+        direction: zh_to_en
+        items:
+          - zh: 你今晚有空吗？
+            answer: Are you free tonight?
+            hint: tonight 前面不加 at
+          - zh: 你这个周末有空吗？
+            answer: Are you free this weekend?
+            hint: this weekend 前面不加 on
+          - zh: 她明天下午有空吗？
+            answer: Is she free tomorrow afternoon?
+            hint: 换成 she，用 Is she
+          - zh: 他们下班后有空吗？
+            answer: Are they free after work?
+            hint: after work 是下班后
+          - zh: 你明天下午有空吗？应该有。
+            answer: 'A: Are you free tomorrow afternoon? B: I think so.'
+            hint: I think so 是应该有
+      - key: are-you-free-listen
+        type: pattern_drill
+        title: 听懂有没有空
+        pattern: Are you free [time]?
+        patternMeaning: 你……有空吗？
+        direction: en_to_zh
+        items:
+          - en: Are you free on Friday?
+            answer: 你周五有空吗？
+            hint: on Friday 是周五
+          - en: Is he free this weekend?
+            answer: 他这个周末有空吗？
+            hint: he 用 Is he
+          - en: 'A: Are you free tonight? B: I think so.'
+            answer: A：你今晚有空吗？B：应该有。
+            hint: I think so 不是一定有
+      - key: are-you-free-expand
+        type: sentence_decomposition
+        title: 从问周末有空收到周六下午，再约午饭
+        sourceKind: pattern
+        sourceText: Are you free [time]?
+        fullSentence: Are you free Saturday afternoon? Let's get lunch.
+        fullSentenceZh: 你周六下午有空吗？我们一起吃午饭吧。
+        levels:
+          - level: 1
+            label: 先问周末
+            en: Are you free this weekend?
+            zh: 你这个周末有空吗？
+            hint: 用 Are you free this weekend
+            highlight: ''
+          - level: 2
+            label: 收到具体下午
+            en: Are you free Saturday afternoon?
+            zh: 你周六下午有空吗？
+            hint: Saturday afternoon 是周六下午
+            highlight: Saturday afternoon
+          - level: 3
+            label: 接上午饭
+            en: Are you free Saturday afternoon? Let's get lunch.
+            zh: 你周六下午有空吗？我们一起吃午饭吧。
+            hint: Let's get lunch 是约午饭
+            highlight: Let's get lunch

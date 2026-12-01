@@ -1,0 +1,418 @@
+learning:
+  exercises:
+    pipeline:
+      - key: avoid-making-same-mistake
+        kind: chunk
+        type: chunk_substitution
+        title: 说避免再犯同样错误
+        chunk: avoid making the same mistake
+        chunkMeaning: 避免重蹈覆辙
+        direction: zh_to_en
+        items:
+          - zh: 我们得避免再犯同样的错误。
+            answer: We need to avoid making the same mistake.
+            hint: need to；the same mistake
+          - zh: 他发誓要避免再犯同样的错误。
+            answer: He swore to avoid making the same mistake.
+            hint: swore to
+          - zh: 复盘就是为了避免团队再犯同样的错误。
+            answer: The review is meant to help the team avoid making the same mistake.
+            hint: meant to help；the team
+      - key: try-to-avoid-checking-phone
+        kind: chunk
+        type: chunk_substitution
+        title: 说尽量少刷手机
+        chunk: try to avoid checking my phone
+        chunkMeaning: 尽量避免看手机
+        direction: zh_to_en
+        items:
+          - zh: 开会时我尽量不看手机。
+            answer: I try to avoid checking my phone during meetings.
+            hint: during meetings
+          - zh: 睡觉前她尽量不刷手机。
+            answer: She tries to avoid checking her phone before bed.
+            hint: before bed
+          - zh: 你试过在饭桌上尽量不看手机吗？
+            answer: Have you tried to avoid checking your phone at the dinner table?
+            hint: at the dinner table
+      - key: avoid-unnecessary-stress
+        kind: chunk
+        type: chunk_substitution
+        title: 说避免不必要的压力
+        chunk: avoid unnecessary stress
+        chunkMeaning: 避免多余压力
+        direction: zh_to_en
+        items:
+          - zh: 提前规划能避免不必要的压力。
+            answer: Planning ahead helps you avoid unnecessary stress.
+            hint: Planning ahead
+          - zh: 别给自己安排太满，避免不必要的压力。
+            answer: Don't overbook yourself—avoid unnecessary stress.
+            hint: Don't overbook
+          - zh: 团队通过分批上线来避免不必要的压力。
+            answer: The team avoided unnecessary stress by rolling out in phases.
+            hint: rolling out in phases
+      - key: been-avoiding-me
+        kind: chunk
+        type: chunk_substitution
+        title: 说一直在躲着我
+        chunk: been avoiding me
+        chunkMeaning: 躲着某人
+        direction: zh_to_en
+        items:
+          - zh: 你是不是一直在躲着我？
+            answer: Have you been avoiding me?
+            hint: Have you been
+          - zh: 他这周到一直在躲着我。
+            answer: He's been avoiding me all week.
+            hint: all week
+          - zh: 我不是故意躲着你，只是太忙了。
+            answer: I haven't been avoiding you on purpose—I've just been too busy.
+            hint: on purpose；too busy
+      - key: help-avoid-problems
+        kind: chunk
+        type: chunk_substitution
+        title: 说有助于避免问题
+        chunk: help avoid problems
+        chunkMeaning: 帮助避免问题
+        direction: zh_to_en
+        items:
+          - zh: 及早沟通有助于避免问题。
+            answer: Early communication helps avoid problems.
+            hint: Early communication
+          - zh: 自动化测试有助于避免上线后的问题。
+            answer: Automated tests help avoid problems after launch.
+            hint: Automated tests；after launch
+          - zh: 清晰的职责分工能帮团队避免问题。
+            answer: Clear roles help the team avoid problems.
+            hint: Clear roles
+      - key: avoid-all-risk
+        kind: chunk
+        type: chunk_substitution
+        title: 说回避一切风险
+        chunk: avoid all risk
+        chunkMeaning: 规避一切风险
+        direction: zh_to_en
+        items:
+          - zh: 没人能回避一切风险。
+            answer: No one can avoid all risk.
+            hint: No one can
+          - zh: 过于谨慎反而会回避一切机会。
+            answer: Being too cautious can make you avoid all risk—and all opportunity.
+            hint: too cautious；opportunity
+          - zh: 投资策略试图回避所有市场风险。
+            answer: The strategy tries to avoid all market risk.
+            hint: market risk
+      - key: carefully-avoided-subject
+        kind: chunk
+        type: chunk_substitution
+        title: 说刻意避开话题
+        chunk: carefully avoided the subject
+        chunkMeaning: 小心避开话题
+        direction: zh_to_en
+        items:
+          - zh: 整场晚饭他都刻意避开那个话题。
+            answer: He carefully avoided the subject all through dinner.
+            hint: all through dinner
+          - zh: 主持人刻意避开了敏感话题。
+            answer: The host carefully avoided the sensitive subject.
+            hint: sensitive subject
+          - zh: 他们在会上小心翼翼地避开了裁员话题。
+            answer: They carefully avoided the subject of layoffs at the meeting.
+            hint: the subject of layoffs
+      - key: avoid-conflict
+        kind: chunk
+        type: chunk_substitution
+        title: 说避免冲突
+        chunk: avoid conflict
+        chunkMeaning: 避免冲突
+        direction: zh_to_en
+        items:
+          - zh: 她都尽量在工作里避免冲突。
+            answer: She tries to avoid conflict at work.
+            hint: at work
+          - zh: 明确规则有助于避免冲突。
+            answer: Clear rules help avoid conflict.
+            hint: Clear rules
+          - zh: 别为了回避冲突就什么都不说。
+            answer: Don't stay silent just to avoid conflict.
+            hint: stay silent；just to
+      - key: avoid-risk-of-data-loss
+        kind: chunk
+        type: chunk_substitution
+        title: 说避免数据丢失风险
+        chunk: avoid the risk of data loss
+        chunkMeaning: 避免数据丢失
+        direction: zh_to_en
+        items:
+          - zh: 我们要备份以避免数据丢失的风险。
+            answer: We back up data to avoid the risk of data loss.
+            hint: back up data
+          - zh: 双机热备用于避免数据丢失的风险。
+            answer: Failover is used to avoid the risk of data loss.
+            hint: Failover
+          - zh: 别在无网络时编辑关键表，以免数据丢失。
+            answer: Don't edit critical tables offline to avoid the risk of data loss.
+            hint: offline；critical tables
+      - key: avoid-unnecessary-complexity
+        kind: chunk
+        type: chunk_substitution
+        title: 说避免不必要的复杂
+        chunk: avoid unnecessary complexity
+        chunkMeaning: 避免过度复杂
+        direction: zh_to_en
+        items:
+          - zh: 第一版要避免不必要的复杂设计。
+            answer: The first version should avoid unnecessary complexity.
+            hint: first version
+          - zh: 我们选择简单方案，避免不必要的复杂。
+            answer: We chose the simple option to avoid unnecessary complexity.
+            hint: simple option
+          - zh: 写文档时别堆术语，避免不必要的复杂。
+            answer: Don't overload docs with jargon—avoid unnecessary complexity.
+            hint: overload；jargon
+      - key: avoid-doing-listen
+        kind: chunk
+        type: chunk_substitution
+        title: 听懂对方说避免做某事
+        chunk: avoid doing
+        chunkMeaning: 避免做
+        direction: en_to_zh
+        items:
+          - en: We need to avoid making the same mistake twice.
+            answer: 我们得避免再犯同样的错误。
+            hint: twice
+          - en: Try to avoid checking your phone during the presentation.
+            answer: 演讲时尽量别看手机。
+            hint: during the presentation
+          - en: She avoided discussing salary in the first interview.
+            answer: 第一轮面试她刻意避开了谈薪水。
+            hint: in the first interview
+      - key: avoid-noun-listen
+        kind: chunk
+        type: chunk_substitution
+        title: 听懂避开某物或某人
+        chunk: avoid
+        chunkMeaning: 避开
+        direction: en_to_zh
+        items:
+          - en: He's been avoiding me since our argument.
+            answer: 吵架之后他一直在躲着我。
+            hint: since our argument
+          - en: She tries to avoid unnecessary stress during the holidays.
+            answer: 过节期间她尽量给自己减压，避免不必要的压力。
+            hint: during the holidays
+          - en: The guide carefully avoided the subject of politics.
+            answer: 导游小心翼翼地避开了政治话题。
+            hint: politics
+      - key: avoid-state
+        type: vocab_sentence_building
+        title: 说清 avoid doing 与避开名词
+        vocabWord: avoid
+        vocabMeaning: 避免；躲开
+        direction: zh_to_en
+        patterns:
+          - chunk: avoid doing
+            items:
+              - zh: 尽量避免在邮件里抱怨同事。
+                answer: Try to avoid complaining about colleagues in emails.
+                hint: complaining about colleagues
+              - zh: 他一直在避免谈分手的事。
+                answer: He's been avoiding talking about the breakup.
+                hint: talking about the breakup
+          - chunk: try to avoid doing
+            items:
+              - zh: 我尽量不在睡前喝咖啡。
+                answer: I try to avoid drinking coffee before bed.
+                hint: drinking coffee
+              - zh: 团队尽量不在周五下午发版。
+                answer: The team tries to avoid releasing on Friday afternoons.
+                hint: releasing
+          - chunk: avoid conflict / risk
+            items:
+              - zh: 清晰分工有助于避免冲突。
+                answer: Clear division of labor helps avoid conflict.
+                hint: division of labor
+              - zh: 加密传输可降低数据泄露风险。
+                answer: Encrypted transfer helps avoid the risk of data leaks.
+                hint: Encrypted transfer
+      - key: avoid-doing-other
+        type: pattern_drill
+        title: 说避免做别的事
+        pattern: avoid [doing]
+        patternMeaning: 避免做
+        direction: zh_to_en
+        items:
+          - zh: 避免在公共场合大声争论。
+            answer: Avoid arguing loudly in public.
+            hint: arguing loudly
+          - zh: 她避免单独跟老板谈加薪。
+            answer: She avoids discussing a raise alone with her boss.
+            hint: discussing a raise
+          - zh: 我们应避免过度承诺客户。
+            answer: We should avoid overpromising to clients.
+            hint: overpromising
+      - key: try-avoid-doing-other
+        type: pattern_drill
+        title: 说尽量避免做别的事
+        pattern: try to avoid [doing]
+        patternMeaning: 尽量不做
+        direction: zh_to_en
+        items:
+          - zh: 路上尽量别频繁变道。
+            answer: Try to avoid changing lanes too often on the road.
+            hint: changing lanes
+          - zh: 感冒时尽量别熬夜加班。
+            answer: Try to avoid working late overtime when you're sick.
+            hint: working late overtime
+          - zh: 写邮件时尽量别用全大写。
+            answer: Try to avoid writing emails in all caps.
+            hint: in all caps
+      - key: avoid-someone-other
+        type: pattern_drill
+        title: 说躲开别的人
+        pattern: avoid [someone]
+        patternMeaning: 躲着某人
+        direction: zh_to_en
+        items:
+          - zh: 会后他一直在躲着项目经理。
+            answer: He's been avoiding the project manager since the meeting.
+            hint: since the meeting
+          - zh: 别刻意躲开愿意帮你的同事。
+            answer: Don't deliberately avoid coworkers who want to help.
+            hint: deliberately
+          - zh: 她尽量躲开爱打听私事的邻居。
+            answer: She tries to avoid the neighbor who pries into her life.
+            hint: pries into her life
+      - key: avoid-noun-other
+        type: pattern_drill
+        title: 说避开别的事物
+        pattern: avoid [noun]
+        patternMeaning: 避开某物
+        direction: zh_to_en
+        items:
+          - zh: 过敏体质要避开花生制品。
+            answer: People with allergies should avoid peanut products.
+            hint: peanut products
+          - zh: 投资上要避开过度集中一只股票。
+            answer: In investing, avoid putting too much into a single stock.
+            hint: a single stock
+          - zh: 路线规划要避开施工路段。
+            answer: Route planning should avoid construction zones.
+            hint: construction zones
+      - key: avoid-conflict-other
+        type: pattern_drill
+        title: 说在别处避免冲突
+        pattern: avoid conflict
+        patternMeaning: 避免冲突
+        direction: zh_to_en
+        items:
+          - zh: 家庭聚会时尽量别避免冲突走到极端。
+            answer: At family gatherings, try not to let conflict avoidance go too far.
+            hint: family gatherings
+          - zh: 好领导会主动沟通以避免冲突。
+            answer: Good leaders communicate early to avoid conflict.
+            hint: communicate early
+          - zh: 盲目让步并不能真正避免冲突。
+            answer: Blind compromise doesn't really avoid conflict.
+            hint: Blind compromise
+      - key: avoid-risk-other
+        type: pattern_drill
+        title: 说避免别的风险
+        pattern: avoid the risk of
+        patternMeaning: 避免…风险
+        direction: zh_to_en
+        items:
+          - zh: 加冗余是为了避免单点故障的风险。
+            answer: Redundancy is added to avoid the risk of a single point of failure.
+            hint: single point of failure
+          - zh: 签署NDA以避免泄密的风险。
+            answer: Sign an NDA to avoid the risk of leaks.
+            hint: Sign an NDA
+          - zh: 别把密码写在便签上，以免被盗用的风险。
+            answer: Don't write passwords on sticky notes to avoid the risk of misuse.
+            hint: sticky notes；misuse
+      - key: help-avoid-other
+        type: pattern_drill
+        title: 说帮助避免别的问题
+        pattern: help avoid
+        patternMeaning: 帮助预防
+        direction: zh_to_en
+        items:
+          - zh: 清单文化有助于避免遗漏步骤。
+            answer: Checklist culture helps avoid missed steps.
+            hint: Checklist culture；missed steps
+          - zh: 同行评审有助于避免明显漏洞。
+            answer: Peer review helps avoid obvious bugs.
+            hint: Peer review；obvious bugs
+          - zh: 演练有助于避免慌乱中的误判。
+            answer: Drills help avoid bad calls in a panic.
+            hint: Drills；in a panic
+      - key: carefully-avoid-other
+        type: pattern_drill
+        title: 说刻意避开别的话题
+        pattern: carefully avoid
+        patternMeaning: 小心避开
+        direction: zh_to_en
+        items:
+          - zh: 家长当面会谈时小心避开成绩攀比。
+            answer: At parent meetings, carefully avoid comparing grades.
+            hint: comparing grades
+          - zh: 采访里他小心避开了个人感情问题。
+            answer: In the interview, he carefully avoided questions about his personal life.
+            hint: personal life
+          - zh: 外交辞令里常小心避开强硬措辞。
+            answer: Diplomatic language often carefully avoids harsh wording.
+            hint: harsh wording
+      - key: avoid-mistake-build
+        type: sentence_decomposition
+        title: 把避免重犯错误说完整
+        sourceKind: chunk
+        sourceText: avoid making the same mistake
+        fullSentence: We must avoid making the same mistake we made during last year's launch.
+        fullSentenceZh: 我们必须避免再犯去年上线时犯过的同样错误。
+        levels:
+          - level: 1
+            label: 核心句
+            en: We must avoid making the same mistake.
+            zh: 我们必须避免再犯同样的错误。
+            highlight: ''
+            hint: 先说必须避免同样错误
+          - level: 2
+            label: 加时间参照
+            en: We must avoid making the same mistake as last time.
+            zh: 我们必须避免再犯上次那样的错误。
+            highlight: as last time
+            hint: 补上像上次一样
+          - level: 3
+            label: 完整句
+            en: We must avoid making the same mistake we made during last year's launch.
+            zh: 我们必须避免再犯去年上线时犯过的同样错误。
+            highlight: last year's launch
+            hint: 点明是去年上线
+      - key: avoid-phone-build
+        type: sentence_decomposition
+        title: 把尽量不看手机说完整
+        sourceKind: chunk
+        sourceText: try to avoid checking my phone
+        fullSentence: I try to avoid checking my phone during meetings so I can stay focused.
+        fullSentenceZh: 开会时我尽量不看手机，这样才能集中注意力。
+        levels:
+          - level: 1
+            label: 核心句
+            en: I try to avoid checking my phone.
+            zh: 我尽量不看手机。
+            highlight: ''
+            hint: 先说我尽量不看手机
+          - level: 2
+            label: 加场合
+            en: I try to avoid checking my phone during meetings.
+            zh: 开会时我尽量不看手机。
+            highlight: during meetings
+            hint: 补上开会时
+          - level: 3
+            label: 完整句
+            en: I try to avoid checking my phone during meetings so I can stay focused.
+            zh: 开会时我尽量不看手机，这样才能集中注意力。
+            highlight: so I can stay focused
+            hint: 补上目的：保持专注

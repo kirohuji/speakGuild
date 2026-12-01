@@ -1,0 +1,386 @@
+learning:
+  exercises:
+    pipeline:
+      - key: report-highlights-major-issues
+        kind: chunk
+        type: chunk_substitution
+        title: 说报告点出三大问题
+        chunk: report highlights three major issues
+        chunkMeaning: 报告凸显三项主要问题
+        direction: zh_to_en
+        items:
+          - zh: 报告指出了三个主要问题。
+            answer: The report highlights three major issues.
+            hint: The report
+          - zh: 审计报告列出并凸显三大漏洞。
+            answer: The audit report highlights three major issues in security.
+            hint: in security
+          - zh: 摘要再次点出报告里的三个主问题。
+            answer: The summary again highlights the three major issues from the report.
+            hint: from the report
+      - key: example-highlights-difference
+        kind: chunk
+        type: chunk_substitution
+        title: 说例子把差异点出来
+        chunk: example highlights the difference clearly
+        chunkMeaning: 例句把差别讲得很清楚
+        direction: zh_to_en
+        items:
+          - zh: 这个例子清楚突出了差异。
+            answer: This example highlights the difference clearly.
+            hint: This example
+          - zh: 最后一组对比例句清楚标出差别。
+            answer: The final pair of sentences highlights the difference clearly.
+            hint: final pair
+          - zh: 动画用字幕清楚突出两者不同。
+            answer: The animation highlights the difference clearly with on-screen labels.
+            hint: on-screen labels
+      - key: failure-highlighted-weakness
+        kind: chunk
+        type: chunk_substitution
+        title: 说失败暴露出弱点
+        chunk: failure highlighted a weakness in the system
+        chunkMeaning: 故障让系统弱点显现出来
+        direction: zh_to_en
+        items:
+          - zh: 这次失败凸显了系统里的弱点。
+            answer: The failure highlighted a weakness in the system.
+            hint: The failure
+          - zh: 宕机事件暴露了架构上的弱点。
+            answer: The outage highlighted a weakness in the system architecture.
+            hint: architecture
+          - zh: 幸亏测试失败，我们才发现系统弱点。
+            answer: Luckily the test failure highlighted a weakness in the system early.
+            hint: early
+      - key: incident-highlighted-backups
+        kind: chunk
+        type: chunk_substitution
+        title: 说事故凸显备份重要
+        chunk: incident highlighted the importance of backups
+        chunkMeaning: 事件让人看到备份多要紧
+        direction: zh_to_en
+        items:
+          - zh: 这起事故凸显了备份的重要性。
+            answer: The incident highlighted the importance of backups.
+            hint: The incident
+          - zh: 数据丢失事件再次强调备份有多重要。
+            answer: The data loss incident highlighted the importance of backups again.
+            hint: data loss
+          - zh: 勒索事件让整个公司重视备份。
+            answer: The ransomware incident highlighted the importance of backups company-wide.
+            hint: company-wide
+      - key: findings-highlighted-summary
+        kind: chunk
+        type: chunk_substitution
+        title: 说摘要标出主要发现
+        chunk: main findings are highlighted in the summary
+        chunkMeaning: 摘要里标出核心结论
+        direction: zh_to_en
+        items:
+          - zh: 主要发现在摘要里被突出显示。
+            answer: The main findings are highlighted in the summary.
+            hint: main findings
+          - zh: 执行摘要用粗体突出主要结论。
+            answer: The executive summary highlights the main findings in bold.
+            hint: in bold
+          - zh: 读者只需看摘要里的重点发现。
+            answer: Readers can see the main findings highlighted in the summary.
+            hint: Readers can see
+      - key: examples-clearly-highlight-contrast
+        kind: chunk
+        type: chunk_substitution
+        title: 说例子清楚标出对比
+        chunk: examples clearly highlight the contrast
+        chunkMeaning: 例句鲜明呈现对照
+        direction: zh_to_en
+        items:
+          - zh: 这些例子清楚凸显了对比。
+            answer: These examples clearly highlight the contrast.
+            hint: These examples
+          - zh: 并排例句清楚突出两种语气差别。
+            answer: Side-by-side sentences clearly highlight the contrast in tone.
+            hint: contrast in tone
+          - zh: 配色让图表里的对比更醒目。
+            answer: The color scheme clearly highlights the contrast in the chart.
+            hint: color scheme
+      - key: summary-highlights-key-points
+        kind: chunk
+        type: chunk_substitution
+        title: 说摘要列出要点
+        chunk: summary highlights the key points
+        chunkMeaning: 小结勾出关键信息
+        direction: zh_to_en
+        items:
+          - zh: 摘要对要点做了突出说明。
+            answer: The summary highlights the key points.
+            hint: The summary
+          - zh: 幻灯片最后一页重申并突出要点。
+            answer: The last slide highlights the key points again.
+            hint: last slide
+          - zh: 复习卡片专为突出要点而设计。
+            answer: The review cards are designed to highlight the key points.
+            hint: review cards
+      - key: testing-highlighted-weaknesses
+        kind: chunk
+        type: chunk_substitution
+        title: 说测试揪出多处弱点
+        chunk: testing highlighted several weaknesses
+        chunkMeaning: 测试暴露若干薄弱环节
+        direction: zh_to_en
+        items:
+          - zh: 测试凸显出好几个弱点。
+            answer: Testing highlighted several weaknesses.
+            hint: Testing
+          - zh: 负载测试标出了性能上的多处短板。
+            answer: Load testing highlighted several weaknesses in performance.
+            hint: performance
+          - zh: 回归后 QA 仍发现多处薄弱环节。
+            answer: After the regression, QA highlighted several weaknesses.
+            hint: After the regression
+      - key: report-highlights-potential-risks
+        kind: chunk
+        type: chunk_substitution
+        title: 说报告点出潜在风险
+        chunk: report highlights potential risks
+        chunkMeaning: 报告提示可能风险
+        direction: zh_to_en
+        items:
+          - zh: 报告强调了潜在风险。
+            answer: The report highlights potential risks.
+            hint: The report
+          - zh: 合规审查突出列举潜在风险项。
+            answer: The compliance review highlights potential risks in detail.
+            hint: in detail
+          - zh: 董事会材料着重标出潜在风险。
+            answer: Board materials highlight potential risks up front.
+            hint: up front
+      - key: highlight-sentence-yellow
+        kind: chunk
+        type: chunk_substitution
+        title: 说用黄色标出关键句
+        chunk: highlight the key sentence in yellow
+        chunkMeaning: 黄标突出关键一句
+        direction: zh_to_en
+        items:
+          - zh: 请用黄色标出关键句子。
+            answer: Highlight the key sentence in yellow.
+            hint: Highlight the key sentence
+          - zh: 编辑用荧光笔把关键句标黄。
+            answer: The editor highlighted the key sentence in yellow.
+            hint: editor
+          - zh: 讲义要求学员自己标黄重点句。
+            answer: The handout asks learners to highlight the key sentence in yellow.
+            hint: handout
+      - key: highlight-listen
+        kind: chunk
+        type: chunk_substitution
+        title: 听懂突出了什么
+        chunk: highlight
+        chunkMeaning: 突出
+        direction: en_to_zh
+        items:
+          - en: The report highlights three major issues we missed in the draft.
+            answer: 报告指出了草稿里漏看的三个主要问题。
+            hint: missed in the draft
+          - en: This example highlights the difference clearly—read both sentences aloud.
+            answer: 这个例子把差别标得很清楚——把两句都朗读一遍。
+            hint: read both sentences
+          - en: Testing highlighted several weaknesses before launch, which saved us.
+            answer: 上线前测试揪出了好几处弱点，算是救了咱们。
+            hint: before launch
+      - key: highlight-in-listen
+        kind: chunk
+        type: chunk_substitution
+        title: 听懂在哪里被突出
+        chunk: highlighted in
+        chunkMeaning: 在……中被突出
+        direction: en_to_zh
+        items:
+          - en: The main findings are highlighted in the summary on page two.
+            answer: 主要发现在第二页摘要里被突出显示。
+            hint: page two
+          - en: Risks are highlighted in red on the dashboard.
+            answer: 仪表盘上用红色标出了风险。
+            hint: in red
+          - en: Key terms are highlighted in the glossary for quick review.
+            answer: 术语表里的关键词做了突出标记，方便复习。
+            hint: glossary
+      - key: highlight-state
+        type: vocab_sentence_building
+        title: 说突出要点、风险与差异
+        vocabWord: highlight
+        vocabMeaning: 突出；标出
+        direction: zh_to_en
+        patterns:
+          - chunk: summary highlights the key points
+            items:
+              - zh: 每周纪要应突出重点。
+                answer: Weekly notes should highlight the key points.
+                hint: Weekly notes
+              - zh: 她的幻灯片总是突出核心要点。
+                answer: Her slides always highlight the key points.
+                hint: Her slides
+          - chunk: report highlights potential risks
+            items:
+              - zh: 投资备忘录要标出潜在风险。
+                answer: The investment memo must highlight potential risks.
+                hint: investment memo
+              - zh: 律师在合同里突出列举风险条款。
+                answer: The lawyer highlighted potential risks in the contract.
+                hint: in the contract
+          - chunk: highlight the key sentence in yellow
+            items:
+              - zh: 共享文档里请把定义句标黄。
+                answer: In the shared doc, highlight the definition sentence in yellow.
+                hint: definition sentence
+              - zh: 学生用马克笔把考点句标黄。
+                answer: Students highlight the exam tip sentence in yellow.
+                hint: exam tip
+      - key: highlight-issues-other
+        type: pattern_drill
+        title: 说标出别的问题
+        pattern: highlight [issues/problems]
+        patternMeaning: 凸显问题
+        direction: zh_to_en
+        items:
+          - zh: 代码评审凸显了命名不一致的问题。
+            answer: The code review highlighted naming inconsistencies.
+            hint: naming inconsistencies
+          - zh: 用户访谈点出了流程痛点。
+            answer: User interviews highlighted workflow pain points.
+            hint: pain points
+          - zh: 复盘会标出沟通上的漏洞。
+            answer: The retrospective highlighted gaps in communication.
+            hint: gaps in communication
+      - key: highlight-difference-other
+        type: pattern_drill
+        title: 说突出别的差别
+        pattern: highlight the difference
+        patternMeaning: 突出差异
+        direction: zh_to_en
+        items:
+          - zh: 并排图表突出价格差异。
+            answer: Side-by-side charts highlight the price difference.
+            hint: price difference
+          - zh: 讲师用手势突出发音差别。
+            answer: The teacher uses gestures to highlight the pronunciation difference.
+            hint: pronunciation difference
+          - zh: 字幕颜色用来突出语义差别。
+            answer: Subtitle colors highlight the meaning difference.
+            hint: meaning difference
+      - key: highlight-importance-other
+        type: pattern_drill
+        title: 说凸显别的重要性
+        pattern: highlight the importance of [something]
+        patternMeaning: 突出……的重要性
+        direction: zh_to_en
+        items:
+          - zh: 开幕致辞强调多元共融的重要。
+            answer: The opening speech highlighted the importance of inclusion.
+            hint: inclusion
+          - zh: 安全月海报突出戴口罩的必要性。
+            answer: Safety month posters highlight the importance of wearing masks.
+            hint: wearing masks
+          - zh: 周年视频凸显客户信任的价值。
+            answer: The anniversary video highlights the importance of customer trust.
+            hint: customer trust
+      - key: clearly-highlight-other
+        type: pattern_drill
+        title: 说在别处清楚标出
+        pattern: clearly highlight [something]
+        patternMeaning: 清楚突出
+        direction: zh_to_en
+        items:
+          - zh: 图例应清楚标出异常数据点。
+            answer: The legend should clearly highlight outlier data points.
+            hint: outlier
+          - zh: 改版界面清楚突出主按钮。
+            answer: The redesigned UI clearly highlights the primary button.
+            hint: primary button
+          - zh: 她清楚点出了两条政策路线差别。
+            answer: She clearly highlighted the gap between the two policy paths.
+            hint: policy paths
+      - key: highlight-weakness-other
+        type: pattern_drill
+        title: 说暴露别的弱点
+        pattern: highlight a weakness
+        patternMeaning: 凸显弱点
+        direction: zh_to_en
+        items:
+          - zh: 模拟考暴露了我的时间分配弱点。
+            answer: The mock exam highlighted a weakness in my time management.
+            hint: time management
+          - zh: 渗透测试标出鉴权模块的短板。
+            answer: Pen testing highlighted a weakness in the auth module.
+            hint: auth module
+          - zh: 客户演示突出了文档不全的弱点。
+            answer: The client demo highlighted a weakness in our documentation.
+            hint: documentation
+      - key: highlight-risk-other
+        type: pattern_drill
+        title: 说突出别的风险
+        pattern: highlight risk
+        patternMeaning: 突出风险
+        direction: zh_to_en
+        items:
+          - zh: 红线评审突出供应链风险。
+            answer: Red-team review highlighted supply chain risk.
+            hint: supply chain
+          - zh: 年报着重标出汇率波动风险。
+            answer: The annual report highlights currency risk.
+            hint: currency risk
+          - zh: 条款用粗体突出违约风险。
+            answer: The clause highlights default risk in bold.
+            hint: default risk
+      - key: highlight-issues-build
+        type: sentence_decomposition
+        title: 把报告点出问题说完整
+        sourceKind: chunk
+        sourceText: report highlights three major issues
+        fullSentence: Before we ship, the report highlights three major issues, and each one needs an owner by Friday.
+        fullSentenceZh: 上线前，报告点出三个主要问题，每项都须在周五前有负责人。
+        levels:
+          - level: 1
+            label: 核心句
+            en: The report highlights three major issues.
+            zh: 报告指出了三个主要问题。
+            highlight: ''
+            hint: 先说报告点出问题
+          - level: 2
+            label: 加时间
+            en: Before we ship, the report highlights three major issues.
+            zh: 上线前，报告列出三大问题。
+            highlight: Before we ship
+            hint: 补上线上前
+          - level: 3
+            label: 完整句
+            en: Before we ship, the report highlights three major issues, and each one needs an owner by Friday.
+            zh: 上线前，报告点出三个主要问题，每项都须在周五前有负责人。
+            highlight: an owner by Friday
+            hint: 补负责人
+      - key: highlight-key-sentence-build
+        type: sentence_decomposition
+        title: 把标黄关键句说完整
+        sourceKind: chunk
+        sourceText: highlight the key sentence in yellow
+        fullSentence: When you read the contract, highlight the key sentence in yellow and ask legal if anything is unclear.
+        fullSentenceZh: 读合同时请把关键句标黄，有不明之处就问法务。
+        levels:
+          - level: 1
+            label: 核心句
+            en: Highlight the key sentence in yellow.
+            zh: 请用黄色标出关键句子。
+            highlight: ''
+            hint: 先说标黄关键句
+          - level: 2
+            label: 加动作
+            en: When you read the contract, highlight the key sentence in yellow.
+            zh: 读合同时把关键句标黄。
+            highlight: When you read the contract
+            hint: 补上读合同时
+          - level: 3
+            label: 完整句
+            en: When you read the contract, highlight the key sentence in yellow and ask legal if anything is unclear.
+            zh: 读合同时请把关键句标黄，有不明之处就问法务。
+            highlight: ask legal
+            hint: 补上问法务

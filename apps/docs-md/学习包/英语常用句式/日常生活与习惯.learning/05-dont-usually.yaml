@@ -1,0 +1,41 @@
+learning:
+  exercises:
+    pipeline:
+      - key: dont-usually
+        type: pattern_drill
+        title: I don't usually：周末不工作、不喝咖啡、不看电视
+        pattern: I don't usually [verb phrase].
+        patternMeaning: 我通常不……
+        direction: zh_to_en
+        items:
+          - zh: 我周末通常不工作。
+            answer: I don't usually work on weekends.
+            hint: don't usually 是否定习惯
+          - zh: 我通常不喝咖啡。
+            answer: I don't usually drink coffee.
+            hint: drink coffee 是喝咖啡
+          - zh: 她通常不睡懒觉。
+            answer: She doesn't usually sleep in.
+            hint: sleep in 是睡懒觉
+          - zh: 我晚上通常不看电视。
+            answer: I don't usually watch TV in the evening.
+            hint: in the evening 是晚上
+          - zh: 你晚上看电视吗？我通常不看。
+            answer: 'A: Do you watch TV at night? B: I don''t usually watch TV.'
+            hint: at night 是晚上
+      - key: dont-usually-listen
+        type: pattern_drill
+        title: 听懂通常不做
+        pattern: I don't usually [verb phrase].
+        patternMeaning: 我通常不……
+        direction: en_to_zh
+        items:
+          - en: I don't usually drink coffee in the morning.
+            answer: 我早上通常不喝咖啡。
+            hint: in the morning 是早上
+          - en: I don't usually work on weekends, but this Saturday I have to go to the office.
+            answer: 我周末通常不工作，但这个周六我得去办公室。
+            hint: but 引出例外
+          - en: 'A: Do you watch TV at night? B: I don''t usually watch TV.'
+            answer: A：你晚上看电视吗？B：我通常不看。
+            hint: don't usually 是通常不

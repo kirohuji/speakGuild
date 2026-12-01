@@ -1,0 +1,386 @@
+learning:
+  exercises:
+    pipeline:
+      - key: government-imposed-restrictions
+        kind: chunk
+        type: chunk_substitution
+        title: 说政府实施新限制
+        chunk: the government imposed new restrictions
+        chunkMeaning: 政府实施新限制
+        direction: zh_to_en
+        items:
+          - zh: 政府实施了新的限制措施。
+            answer: The government imposed new restrictions.
+            hint: The government imposed
+          - zh: 疫情反弹后当局再度收紧跨境政策。
+            answer: After the surge, authorities imposed new restrictions on travel.
+            hint: on travel
+          - zh: 议会今夜投票通过对私营企业的额外约束。
+            answer: Parliament tonight imposed new restrictions on private firms.
+            hint: on private firms
+      - key: impose-extra-costs
+        kind: chunk
+        type: chunk_substitution
+        title: 说规则给小企业增成本
+        chunk: the rule imposes extra costs on small businesses
+        chunkMeaning: 规定给小企业增加成本
+        direction: zh_to_en
+        items:
+          - zh: 这条规定给小企业带来额外成本。
+            answer: The rule imposes extra costs on small businesses.
+            hint: imposes extra costs on small businesses
+          - zh: 新环保标准让街边小店也要请人做检测。
+            answer: New green standards impose extra costs on small businesses downtown.
+            hint: downtown
+          - zh: 分析师称合规改造会把压力转嫁给个体户。
+            answer: Analysts say compliance refits impose extra costs on small businesses.
+            hint: compliance refits
+      - key: impose-limit-file-size
+        kind: chunk
+        type: chunk_substitution
+        title: 说系统限制文件大小
+        chunk: the system imposes a limit on file size
+        chunkMeaning: 系统对文件大小设限
+        direction: zh_to_en
+        items:
+          - zh: 系统对文件大小设置了限制。
+            answer: The system imposes a limit on file size.
+            hint: imposes a limit on file size
+          - zh: 免费版上传单份文档不得超过二十兆。
+            answer: The free tier imposes a limit on file size at twenty megabytes.
+            hint: twenty megabytes
+          - zh: 邮件网关会拦截超大附件。
+            answer: The mail gateway imposes a limit on file size for attachments.
+            hint: for attachments
+      - key: impose-a-penalty
+        kind: chunk
+        type: chunk_substitution
+        title: 说公司可能施加罚款
+        chunk: the company may impose a penalty
+        chunkMeaning: 公司或可处罚
+        direction: zh_to_en
+        items:
+          - zh: 公司可能会处以罚款。
+            answer: The company may impose a penalty.
+            hint: may impose a penalty
+          - zh: 合同写明迟交货将按日加收费用。
+            answer: The contract says the company may impose a penalty for late delivery.
+            hint: for late delivery
+          - zh: 平台警告：再违规就封店并罚款。
+            answer: The platform warned it may impose a penalty on repeat offenders.
+            hint: on repeat offenders
+      - key: imposed-on-industry
+        kind: chunk
+        type: chunk_substitution
+        title: 说严厉管控强加于行业
+        chunk: strict controls were imposed on the industry
+        chunkMeaning: 严规强加于该行业
+        direction: zh_to_en
+        items:
+          - zh: 严厉管控被强加在该行业上。
+            answer: Strict controls were imposed on the industry.
+            hint: were imposed on the industry
+          - zh: 财务丑闻后更紧的监管落到了全行业。
+            answer: After the scandal, tighter controls were imposed on the industry.
+            hint: tighter controls
+          - zh: 新法案把排放上限硬性套在钢铁业。
+            answer: The bill imposed strict controls on the steel industry.
+            hint: steel industry
+      - key: impose-a-tax
+        kind: chunk
+        type: chunk_substitution
+        title: 说城市对短租征税
+        chunk: the city imposed a tax on short-term rentals
+        chunkMeaning: 政府对短租征税
+        direction: zh_to_en
+        items:
+          - zh: 市政府对短租住房征税。
+            answer: The city imposed a tax on short-term rentals.
+            hint: imposed a tax on short-term rentals
+          - zh: 议会通过议案对民宿每晚加收清洁费税。
+            answer: Council imposed a tax on short-term rentals and cleaning fees.
+            hint: cleaning fees
+          - zh: 游客发现预订价里多了一项地方短租税。
+            answer: Travelers noticed the city had imposed a tax on short-term rentals.
+            hint: had imposed
+      - key: impose-restrictions-access
+        kind: chunk
+        type: chunk_substitution
+        title: 说政策限制访问权限
+        chunk: the policy imposed restrictions on access
+        chunkMeaning: 政策对访问施加限制
+        direction: zh_to_en
+        items:
+          - zh: 该政策对访问实施了限制。
+            answer: The policy imposed restrictions on access.
+            hint: imposed restrictions on access
+          - zh: 泄密后管理层收紧了研发区刷卡权限。
+            answer: After the leak, management imposed restrictions on access to R&D floors.
+            hint: R&D floors
+          - zh: 新安保条例限制访客单独进入机房。
+            answer: New security rules imposed restrictions on access to the server room.
+            hint: server room
+      - key: impose-additional-costs
+        kind: chunk
+        type: chunk_substitution
+        title: 说改动给用户增加成本
+        chunk: the change imposes additional costs on users
+        chunkMeaning: 改动给用户加码成本
+        direction: zh_to_en
+        items:
+          - zh: 这一改动给用户带来额外成本。
+            answer: The change imposes additional costs on users.
+            hint: imposes additional costs on users
+          - zh: 订阅涨价意味着老用户每月多付一笔。
+            answer: The price hike imposes additional costs on users who renew.
+            hint: who renew
+          - zh: 接口改版迫使客户重写集成，花钱又费时。
+            answer: The API overhaul imposes additional costs on users migrating integrations.
+            hint: migrating integrations
+      - key: impose-heavy-burden
+        kind: chunk
+        type: chunk_substitution
+        title: 说流程给员工加负担
+        chunk: the process imposes a heavy burden on staff
+        chunkMeaning: 流程给员工沉重负担
+        direction: zh_to_en
+        items:
+          - zh: 这一流程给员工带来沉重负担。
+            answer: The process imposes a heavy burden on staff.
+            hint: imposes a heavy burden on staff
+          - zh: 双重审批让柜台人员加班到闭店。
+            answer: Dual approvals impose a heavy burden on staff at the counter.
+            hint: at the counter
+          - zh: 手工对账占用了客服大部上班时间。
+            answer: Manual reconciliation imposes a heavy burden on staff each week.
+            hint: each week
+      - key: without-imposing-views
+        kind: chunk
+        type: chunk_substitution
+        title: 说分享观点但不强加于人
+        chunk: he shares his views without imposing them on others
+        chunkMeaning: 他表态却不强加于人
+        direction: zh_to_en
+        items:
+          - zh: 他分享自己的看法，但不强加给别人。
+            answer: He shares his views without imposing them on others.
+            hint: without imposing them on others
+          - zh: 导师鼓励学生辩论，而不是灌输单一答案。
+            answer: The mentor shares his views without imposing them on others in class.
+            hint: in class
+          - zh: 她在文章里亮明立场，也尊重不同读者。
+            answer: In the essay she shares her views without imposing them on others.
+            hint: In the essay
+      - key: impose-listen
+        kind: chunk
+        type: chunk_substitution
+        title: 听懂对方说强加或征收
+        chunk: impose
+        chunkMeaning: 强加；征收
+        direction: en_to_zh
+        items:
+          - en: Rigid grammar rules can impose unnecessary limits on expression.
+            answer: 僵硬的语法规则会给表达强加不必要的限制。
+            hint: unnecessary limits
+          - en: The deadline imposed additional pressure on the team.
+            answer: 截止日期给团队施加了额外压力。
+            hint: additional pressure
+          - en: We should be careful not to impose our own standards on learners.
+            answer: 我们要小心，别把自己的标准强加给学习者。
+            hint: on learners
+      - key: impose-state
+        type: vocab_sentence_building
+        title: 说征税、强加限制与强加观点
+        vocabWord: impose
+        vocabMeaning: 强加；征收
+        direction: zh_to_en
+        patterns:
+          - chunk: impose a tax
+            items:
+              - zh: 地方政府拟对含糖饮料征税。
+                answer: Local officials plan to impose a tax on sugary drinks.
+                hint: sugary drinks
+              - zh: 碳关税可能明年对进口商品开征。
+                answer: A carbon levy may impose a tax on imported goods next year.
+                hint: imported goods
+          - chunk: impose restrictions
+            items:
+              - zh: 封锁期间当局对出行实施限制。
+                answer: During lockdown authorities imposed restrictions on movement.
+                hint: on movement
+              - zh: 平台对用户发链接的频率设限。
+                answer: The app imposed restrictions on how often users can post links.
+                hint: how often users can post links
+          - chunk: impose your views on others
+            items:
+              - zh: 好的讨论要避免把自己的价值观强压给别人。
+                answer: Good discussions avoid imposing your views on others.
+                hint: Good discussions avoid
+              - zh: 他讲信仰时坦诚但不咄咄逼人。
+                answer: He talks about faith without imposing his views on others.
+                hint: without imposing
+      - key: imposed-on-other
+        type: pattern_drill
+        title: 说把某事强加给别人
+        pattern: '[Someone] imposed [something] on [someone].'
+        patternMeaning: ……把……强加于……
+        direction: zh_to_en
+        items:
+          - zh: 总部把冗长流程强加给各地分公司。
+            answer: Headquarters imposed the lengthy process on regional offices.
+            hint: regional offices
+          - zh: 父母不应把自己的职业梦压在孩子身上。
+            answer: Parents should not impose their career dreams on children.
+            hint: career dreams
+          - zh: 建筑师把个人审美强加给业主，忽视功能。
+            answer: The architect imposed his aesthetic on the client and ignored function.
+            hint: ignored function
+      - key: impose-costs-other
+        type: pattern_drill
+        title: 说给别的主体增加成本
+        pattern: impose costs
+        patternMeaning: 增加成本
+        direction: zh_to_en
+        items:
+          - zh: 包装新规给工厂带来试剂与人工开支。
+            answer: Packaging rules impose costs on factories for testing and labor.
+            hint: for testing and labor
+          - zh: 数据本地化要求给云厂商增数据中心投入。
+            answer: Data-localization laws impose costs on cloud providers.
+            hint: cloud providers
+          - zh: 冗员汇报线给创业团队徒增沟通负担。
+            answer: Extra management layers impose costs on startup teams in time.
+            hint: in time
+      - key: impose-a-burden-other
+        type: pattern_drill
+        title: 说给别的人群加重担
+        pattern: impose a burden
+        patternMeaning: 增加负担
+        direction: zh_to_en
+        items:
+          - zh: 频繁书面汇报给老师增添批改量。
+            answer: Frequent written reports impose a burden on teachers.
+            hint: on teachers
+          - zh: 亲属护理义务给患者家人带来情绪与金钱压力。
+            answer: Informal caregiving duties impose a burden on family members.
+            hint: family members
+          - zh: 多层签批让急诊采购变慢。
+            answer: Multi-step sign-offs impose a burden on ER supply staff.
+            hint: ER supply staff
+      - key: impose-restrictions-other
+        type: pattern_drill
+        title: 说对别的事项实施限制
+        pattern: impose restrictions
+        patternMeaning: 实施限制
+        direction: zh_to_en
+        items:
+          - zh: 制裁对高风险地区芯片出口设限。
+            answer: Sanctions impose restrictions on chip exports to flagged regions.
+            hint: flagged regions
+          - zh: 校规限制宿舍晚间访客人数。
+            answer: Dorm rules impose restrictions on evening visitors.
+            hint: evening visitors
+          - zh: 平台对评论区链接数量设上限。
+            answer: The platform imposed restrictions on links in comments.
+            hint: links in comments
+      - key: careful-not-impose
+        type: pattern_drill
+        title: 说小心别把标准强加于人
+        pattern: be careful not to impose
+        patternMeaning: 小心别强加
+        direction: zh_to_en
+        items:
+          - zh: 批改作文时注意别把母语习惯强加给学生。
+            answer: When marking essays, be careful not to impose native-speaker habits on learners.
+            hint: native-speaker habits
+          - zh: 跨国团队要警惕把自己的节日安排压给同事。
+            answer: Global teams should be careful not to impose local holidays on everyone.
+            hint: local holidays
+          - zh: 设计评审别把自己的审美标准强加给产品经理。
+            answer: In design reviews, be careful not to impose personal taste on the PM.
+            hint: on the PM
+      - key: deadline-imposed-pressure
+        kind: chunk
+        type: chunk_substitution
+        title: 说截止日给团队加压
+        chunk: the deadline imposed additional pressure on the team
+        chunkMeaning: 截止日期给团队增添压力
+        direction: zh_to_en
+        items:
+          - zh: 截止日期给团队施加了额外压力。
+            answer: The deadline imposed additional pressure on the team.
+            hint: imposed additional pressure on the team
+          - zh: 发布会定死在展会开幕前，大家通宵赶工。
+            answer: With launch set before the expo, the deadline imposed additional pressure on the team.
+            hint: before the expo
+          - zh: 经理提醒别再把紧急节点压得太紧。
+            answer: The manager said the last deadline imposed additional pressure on the team unfairly.
+            hint: unfairly
+      - key: impose-standards-on-learners
+        type: pattern_drill
+        title: 说别把母语标准强压给学习者
+        pattern: impose our own standards on
+        patternMeaning: 把自己的标准强加给
+        direction: zh_to_en
+        items:
+          - zh: 外教批改时要避免把母语流利度当唯一标尺。
+            answer: Graders should not impose our own standards on learners' fluency.
+            hint: learners' fluency
+          - zh: 出国留学评审别用本国学制硬套海外课程。
+            answer: Reviewers must not impose our own standards on foreign syllabi.
+            hint: foreign syllabi
+          - zh: 家长辅导英语时别把口音当羞耻。
+            answer: Parents should not impose our own standards on a child's accent.
+            hint: child's accent
+      - key: impose-views-build
+        type: sentence_decomposition
+        title: 把不强加观点说完整
+        sourceKind: chunk
+        sourceText: he shares his views without imposing them on others
+        fullSentence: In the panel, he shares his views without imposing them on others, even when the audience disagrees.
+        fullSentenceZh: 座谈会上他亮明立场却不强加于人，即便听众并不认同。
+        levels:
+          - level: 1
+            label: 核心句
+            en: He shares his views without imposing them on others.
+            zh: 他分享观点，但不强加给别人。
+            highlight: ''
+            hint: 先说不强加观点
+          - level: 2
+            label: 加场合
+            en: In the panel, he shares his views without imposing them on others.
+            zh: 在座谈会上，他分享观点却不强加于人。
+            highlight: In the panel
+            hint: 加上在座谈会上
+          - level: 3
+            label: 完整句
+            en: In the panel, he shares his views without imposing them on others, even when the audience disagrees.
+            zh: 座谈会上他亮明立场却不强加于人，即便听众并不认同。
+            highlight: even when the audience disagrees
+            hint: 补上即便听众反对
+      - key: impose-costs-build
+        type: sentence_decomposition
+        title: 把强加成本说完整
+        sourceKind: chunk
+        sourceText: the rule imposes extra costs on small businesses
+        fullSentence: If the rule imposes extra costs on small businesses, lawmakers promised grants to offset them.
+        fullSentenceZh: 若新规给小企业加码成本，立法者承诺用补贴对冲。
+        levels:
+          - level: 1
+            label: 核心句
+            en: The rule imposes extra costs on small businesses.
+            zh: 该规定给小企业带来额外成本。
+            highlight: ''
+            hint: 先说规定增成本
+          - level: 2
+            label: 加条件
+            en: If the rule imposes extra costs on small businesses, grants may follow.
+            zh: 若规定给小企业增成本，可能会发补贴。
+            highlight: If the rule
+            hint: 加上若规定
+          - level: 3
+            label: 完整句
+            en: If the rule imposes extra costs on small businesses, lawmakers promised grants to offset them.
+            zh: 若新规给小企业加码成本，立法者承诺用补贴对冲。
+            highlight: lawmakers promised grants to offset them
+            hint: 补上立法者承诺补贴

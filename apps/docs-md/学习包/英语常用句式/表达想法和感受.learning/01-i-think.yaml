@@ -1,0 +1,41 @@
+learning:
+  exercises:
+    pipeline:
+      - key: i-think
+        type: pattern_drill
+        title: I think：好主意、该走了、更好看
+        pattern: I think [clause].
+        patternMeaning: 我觉得……
+        direction: zh_to_en
+        items:
+          - zh: 我觉得这是个好主意。
+            answer: I think it's a good idea.
+            hint: I think 后直接接从句
+          - zh: 我觉得我们现在该走了。
+            answer: I think we should go now.
+            hint: we should go now 是该走了
+          - zh: 她觉得他是对的。
+            answer: She thinks he is right.
+            hint: 换成 she，think 变 thinks
+          - zh: 我不喜欢那个。我觉得这个更好看。
+            answer: I don't like that one. I think this one looks better.
+            hint: looks better 是更好看
+          - zh: 你喜欢这个吗？嗯，我觉得这个更好看。
+            answer: 'A: Do you like this one? B: Yeah, I think it looks better.'
+            hint: Yeah 先接住
+      - key: i-think-listen
+        type: pattern_drill
+        title: 听懂 I think
+        pattern: I think [clause].
+        patternMeaning: 我觉得……
+        direction: en_to_zh
+        items:
+          - en: I think we should wait.
+            answer: 我觉得我们应该等一下。
+            hint: should wait 是应该等
+          - en: I think we should do something this weekend.
+            answer: 我觉得我们这个周末应该出去做点什么。
+            hint: this weekend 是这个周末
+          - en: 'A: Do you like this one? B: Yeah, I think it looks better.'
+            answer: A：你喜欢这个吗？B：嗯，我觉得这个更好看。
+            hint: looks better 是更好看

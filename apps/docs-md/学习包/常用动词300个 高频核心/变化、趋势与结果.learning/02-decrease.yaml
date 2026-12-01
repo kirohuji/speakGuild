@@ -1,0 +1,386 @@
+learning:
+  exercises:
+    pipeline:
+      - key: demand-decreased-slightly
+        kind: chunk
+        type: chunk_substitution
+        title: 说需求略降
+        chunk: demand decreased slightly
+        chunkMeaning: 需求稍有下滑
+        direction: zh_to_en
+        items:
+          - zh: 需求略有下降。
+            answer: Demand decreased slightly.
+            hint: Demand decreased slightly
+          - zh: 促销结束后，客流量只是小幅回落。
+            answer: After the sale ended, demand decreased slightly.
+            hint: After the sale ended
+          - zh: 天气转暖后，羽绒服销量轻微走低。
+            answer: As the weather warmed, demand for coats decreased slightly.
+            hint: coats
+      - key: decrease-processing-time
+        kind: chunk
+        type: chunk_substitution
+        title: 说缩短了处理时间
+        chunk: change decreased processing time
+        chunkMeaning: 改动让处理更快
+        direction: zh_to_en
+        items:
+          - zh: 这次改动缩短了处理时间。
+            answer: The change decreased processing time.
+            hint: The change
+          - zh: 新算法把审批流程从三天压到了一天。
+            answer: The new algorithm decreased processing time for approvals.
+            hint: for approvals
+          - zh: 合并两个接口后，平均响应时间明显缩短。
+            answer: Merging two endpoints decreased processing time on average.
+            hint: on average
+      - key: errors-decreased-from-to
+        kind: chunk
+        type: chunk_substitution
+        title: 说错误数从多少降到多少
+        chunk: errors decreased from 50 to 20
+        chunkMeaning: 错误从五十降到二十
+        direction: zh_to_en
+        items:
+          - zh: 错误数从五十降到了二十。
+            answer: Errors decreased from 50 to 20.
+            hint: from 50 to 20
+          - zh: 修完校验逻辑后，线上报错从日均五十条掉到二十条。
+            answer: After fixing validation, daily errors decreased from 50 to 20.
+            hint: daily errors
+          - zh: 培训一轮下来，填表错误从四十处减到了十处。
+            answer: After one training round, form errors decreased from 40 to 10.
+            hint: form errors
+      - key: costs-decreased-by
+        kind: chunk
+        type: chunk_substitution
+        title: 说成本降了多少
+        chunk: costs decreased by 10%
+        chunkMeaning: 成本下降百分之十
+        direction: zh_to_en
+        items:
+          - zh: 成本降低了百分之十。
+            answer: Costs decreased by 10%.
+            hint: Costs decreased by
+          - zh: 换供应商谈判成功，采购价同比少了八个点。
+            answer: After renegotiating suppliers, costs decreased by 8% year on year.
+            hint: year on year
+          - zh: 节能改造后，办公楼电费比去年同期少了百分之十二。
+            answer: After the energy upgrade, electricity costs decreased by 12% versus last year.
+            hint: electricity costs
+      - key: response-time-decreased
+        kind: chunk
+        type: chunk_substitution
+        title: 说响应时间明显缩短
+        chunk: response time decreased significantly
+        chunkMeaning: 响应时间显著减少
+        direction: zh_to_en
+        items:
+          - zh: 响应时间显著缩短了。
+            answer: Response time decreased significantly.
+            hint: Response time decreased significantly
+          - zh: CDN 上线以后，海外用户首屏加载快了很多。
+            answer: After the CDN went live, response time decreased significantly for overseas users.
+            hint: overseas users
+          - zh: 索引优化让查询从两秒掉到了半秒以内。
+            answer: Index tuning made response time decrease significantly on queries.
+            hint: Index tuning
+      - key: noise-gradually-decreased
+        kind: chunk
+        type: chunk_substitution
+        title: 说噪音逐渐变小
+        chunk: noise gradually decreased
+        chunkMeaning: 噪声逐步减弱
+        direction: zh_to_en
+        items:
+          - zh: 噪音渐渐小了下去。
+            answer: The noise gradually decreased.
+            hint: gradually decreased
+          - zh: 施工队撤场后，楼道里的响动一点点弱了下去。
+            answer: After the crew left, hallway noise gradually decreased.
+            hint: hallway noise
+          - zh: 雨停之后，屋顶的滴答声慢慢听不见了。
+            answer: After the rain stopped, the dripping noise gradually decreased.
+            hint: dripping noise
+      - key: decrease-pressure
+        kind: chunk
+        type: chunk_substitution
+        title: 说降低管道压力
+        chunk: valve decreases the pressure in the pipe
+        chunkMeaning: 阀门减小管内压力
+        direction: zh_to_en
+        items:
+          - zh: 阀门会降低管道里的压力。
+            answer: The valve decreases the pressure in the pipe.
+            hint: in the pipe
+          - zh: 师傅拧小进水阀后，暖气管道压力马上下来了一截。
+            answer: After he turned the inlet valve down, it decreased the pressure in the pipe.
+            hint: inlet valve
+          - zh: 安全阀一动作，系统就会卸掉多余压力。
+            answer: When the relief valve trips, it decreases the pressure in the pipe.
+            hint: relief valve
+      - key: effect-decreases-over-time
+        kind: chunk
+        type: chunk_substitution
+        title: 说效果随时间减弱
+        chunk: effect decreases over time
+        chunkMeaning: 药效或效果逐渐变弱
+        direction: zh_to_en
+        items:
+          - zh: 效果会随时间减弱。
+            answer: The effect decreases over time.
+            hint: over time
+          - zh: 止痛药头两小时很管用，后面就没那么狠了。
+            answer: The painkiller works at first, but the effect decreases over time.
+            hint: painkiller
+          - zh: 清仓广告刚贴出去点击高，过几天热度会掉。
+            answer: The ad gets clicks at first, yet the effect decreases over time.
+            hint: the ad
+      - key: complaints-decreased-slightly
+        kind: chunk
+        type: chunk_substitution
+        title: 说投诉略有减少
+        chunk: number of complaints decreased slightly
+        chunkMeaning: 投诉量小幅下降
+        direction: zh_to_en
+        items:
+          - zh: 投诉数量略有下降。
+            answer: The number of complaints decreased slightly.
+            hint: number of complaints
+          - zh: 客服加了回访后，这个月差评只少了一点点。
+            answer: After follow-up calls, the number of complaints decreased slightly this month.
+            hint: this month
+          - zh: 配送提速不算革命性，但用户牢骚确实轻了一些。
+            answer: Faster delivery isn't dramatic, yet complaints decreased slightly.
+            hint: Faster delivery
+      - key: errors-after-simplify
+        kind: chunk
+        type: chunk_substitution
+        title: 说简化流程后出错减少
+        chunk: number of errors decreased after we simplified the process
+        chunkMeaning: 流程简化后错误变少
+        direction: zh_to_en
+        items:
+          - zh: 我们把流程简化后，错误数减少了。
+            answer: The number of errors decreased after we simplified the process.
+            hint: after we simplified the process
+          - zh: 表格砍掉五列之后，填错的情况明显少很多。
+            answer: After cutting five columns from the form, errors decreased noticeably.
+            hint: cutting five columns
+          - zh: 统一模板以后，跨部门对接的差错终于降下来了。
+            answer: Once we unified templates, the number of errors decreased after handoffs.
+            hint: unified templates
+      - key: practice-decrease-time
+        kind: chunk
+        type: chunk_substitution
+        title: 说练习能减少耗时
+        chunk: regular practice can decrease the amount of time
+        chunkMeaning: 常练能缩短用时
+        direction: zh_to_en
+        items:
+          - zh: 经常练习可以缩短所需时间。
+            answer: Regular practice can decrease the amount of time you need.
+            hint: you need
+          - zh: 每天跟读十分钟，开口前犹豫的时间会慢慢变短。
+            answer: Ten minutes of shadowing daily can decrease the amount of time you hesitate.
+            hint: shadowing
+          - zh: 熟记常用结构后，写邮件从半小时缩到十分钟。
+            answer: Learning common patterns can decrease the amount of time spent on emails.
+            hint: spent on emails
+      - key: decrease-listen
+        kind: chunk
+        type: chunk_substitution
+        title: 听懂 decrease 相关变化
+        chunk: decrease
+        chunkMeaning: 减少；下降
+        direction: en_to_zh
+        items:
+          - en: Errors decreased from 50 to 20 after we simplified the process.
+            answer: 简化流程后，错误从五十降到了二十。
+            hint: simplified the process
+          - en: Response time decreased significantly, but traffic didn't.
+            answer: 响应时间明显缩短，但流量并没有。
+            hint: but traffic didn't
+          - en: The effect decreases over time if you don't maintain the habit.
+            answer: 如果不保持习惯，效果会随时间减弱。
+            hint: maintain the habit
+      - key: decrease-state
+        type: vocab_sentence_building
+        title: 说 decrease 与 by、from、to
+        vocabWord: decrease
+        vocabMeaning: 减少；下降
+        direction: zh_to_en
+        patterns:
+          - chunk: decrease by
+            items:
+              - zh: 事故率比去年下降了百分之十五。
+                answer: The accident rate decreased by 15% compared with last year.
+                hint: accident rate
+              - zh: 本周退货量环比降了两成。
+                answer: Returns decreased by 20% week on week.
+                hint: week on week
+          - chunk: decrease from ... to
+            items:
+              - zh: 等待时间从五分钟降到两分钟。
+                answer: Wait time decreased from five minutes to two.
+                hint: Wait time
+              - zh: 库存从八百减到五百。
+                answer: Inventory decreased from 800 to 500.
+                hint: Inventory
+          - chunk: decrease to
+            items:
+              - zh: 利率降到了百分之三。
+                answer: The rate decreased to 3%.
+                hint: The rate
+              - zh: 日均步数掉到了四千步。
+                answer: Daily steps decreased to 4,000.
+                hint: Daily steps
+      - key: decreased-by-other
+        type: pattern_drill
+        title: 说别的事物降了多少
+        pattern: "[Something] decreased by [amount]."
+        patternMeaning: 某物减少了……
+        direction: zh_to_en
+        items:
+          - zh: 失业率今年降了零点五个百分点。
+            answer: Unemployment decreased by 0.5 percentage points this year.
+            hint: percentage points
+          - zh: 机票均价比旺季便宜了百分之二十五。
+            answer: Average fares decreased by 25% from peak season.
+            hint: from peak season
+          - zh: 单次充电续航比去年同期少了百分之八。
+            answer: Range per charge decreased by 8% versus last year.
+            hint: per charge
+      - key: decreased-from-other
+        type: pattern_drill
+        title: 说从某水平降到另一水平
+        pattern: "[Something] decreased from [amount] to [amount]."
+        patternMeaning: 从……降至……
+        direction: zh_to_en
+        items:
+          - zh: 体温从三十九度降到了三十七度。
+            answer: Temperature decreased from 39°C to 37°C.
+            hint: Temperature
+          - zh: 团队规模从三十人缩到了十八人。
+            answer: Team size decreased from 30 to 18.
+            hint: Team size
+          - zh: 袋装薯片从五百克改成了四百克。
+            answer: Bag weight decreased from 500 g to 400 g.
+            hint: Bag weight
+      - key: we-reduced-by-other
+        type: pattern_drill
+        title: 说我们把某物减少了多少
+        pattern: We reduced [something] by [amount].
+        patternMeaning: 我们把……减少了……
+        direction: zh_to_en
+        items:
+          - zh: 我们把会议时间缩短了三十分钟。
+            answer: We decreased meeting time by thirty minutes.
+            hint: meeting time
+          - zh: 运维把日志保留期从九十天减到三十天。
+            answer: Ops decreased log retention from ninety days to thirty.
+            hint: log retention
+          - zh: 设计把首页模块数砍掉了两个。
+            answer: Design decreased the number of homepage modules by two.
+            hint: homepage modules
+      - key: rate-decreased-to-other
+        type: pattern_drill
+        title: 说比率降到某水平
+        pattern: rate decreased to
+        patternMeaning: 比率降至
+        direction: zh_to_en
+        items:
+          - zh: 合格率降到了百分之九十五。
+            answer: The pass rate decreased to 95%.
+            hint: pass rate
+          - zh: 流失率终于掉到了百分之二以下。
+            answer: Churn decreased to below 2%.
+            hint: Churn
+          - zh: 通胀率回落到百分之三左右。
+            answer: Inflation decreased to around 3%.
+            hint: around 3%
+      - key: significantly-decrease-other
+        type: pattern_drill
+        title: 说某指标显著下降
+        pattern: significantly decrease
+        patternMeaning: 显著减少
+        direction: zh_to_en
+        items:
+          - zh: 上线防护后，误伤率显著降低。
+            answer: False positives decreased significantly after safeguards shipped.
+            hint: False positives
+          - zh: 换安静车厢后，通勤噪音显著变小。
+            answer: Commute noise decreased significantly in the quiet car.
+            hint: quiet car
+          - zh: 改版引导后，用户迷路次数显著减少。
+            answer: Users getting lost decreased significantly after the new guide.
+            hint: getting lost
+      - key: gradually-decrease-other
+        type: pattern_drill
+        title: 说逐渐下降
+        pattern: gradually decrease
+        patternMeaning: 逐步降低
+        direction: zh_to_en
+        items:
+          - zh: 续航会随着电池老化逐渐变短。
+            answer: Range gradually decreases as the battery ages.
+            hint: as the battery ages
+          - zh: 夕阳下，街上的喧嚣慢慢弱了下去。
+            answer: Street noise gradually decreased at sunset.
+            hint: at sunset
+          - zh: 停药后副作用会慢慢减轻。
+            answer: Side effects gradually decrease after you stop the drug.
+            hint: stop the drug
+      - key: decreased-by-build
+        type: sentence_decomposition
+        title: 把 decreased by 说完整
+        sourceKind: chunk
+        sourceText: costs decreased by 10%
+        fullSentence: After we renegotiated with suppliers, costs decreased by 10%, so we could lower prices slightly.
+        fullSentenceZh: 跟供应商重新谈妥后成本降了百分之十，我们才能稍微降价。
+        levels:
+          - level: 1
+            label: 核心句
+            en: Costs decreased by 10%.
+            zh: 成本降低了百分之十。
+            highlight: ''
+            hint: 先说降了多少
+          - level: 2
+            label: 加原因
+            en: After we renegotiated with suppliers, costs decreased by 10%.
+            zh: 跟供应商重新谈判后，成本降低了百分之十。
+            highlight: renegotiated with suppliers
+            hint: 加上谈判后
+          - level: 3
+            label: 完整句
+            en: After we renegotiated with suppliers, costs decreased by 10%, so we could lower prices slightly.
+            zh: 跟供应商重新谈妥后成本降了百分之十，我们才能稍微降价。
+            highlight: lower prices slightly
+            hint: 补上所以能降价
+      - key: errors-decreased-build
+        type: sentence_decomposition
+        title: 把错误减少说完整
+        sourceKind: chunk
+        sourceText: errors decreased from 50 to 20
+        fullSentence: After we simplified the process, errors decreased from 50 to 20, and the team finally stopped firefighting every Friday.
+        fullSentenceZh: 流程简化后错误从五十降到二十，团队终于不用每周五救火。
+        levels:
+          - level: 1
+            label: 核心句
+            en: Errors decreased from 50 to 20.
+            zh: 错误从五十降到了二十。
+            highlight: ''
+            hint: 先说从五十到二十
+          - level: 2
+            label: 加原因
+            en: After we simplified the process, errors decreased from 50 to 20.
+            zh: 简化流程后，错误从五十降到了二十。
+            highlight: simplified the process
+            hint: 加上简化流程
+          - level: 3
+            label: 完整句
+            en: After we simplified the process, errors decreased from 50 to 20, and the team finally stopped firefighting every Friday.
+            zh: 流程简化后错误从五十降到二十，团队终于不用每周五救火。
+            highlight: stopped firefighting every Friday
+            hint: 补上不用再每周五救火

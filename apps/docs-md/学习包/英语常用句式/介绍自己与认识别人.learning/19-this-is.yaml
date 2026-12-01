@@ -1,0 +1,41 @@
+learning:
+  exercises:
+    pipeline:
+      - key: this-is
+        type: pattern_drill
+        title: This is：换人、加上关系、否定
+        pattern: This is [someone].
+        patternMeaning: 这是某人。
+        direction: zh_to_en
+        items:
+          - zh: 这位是 Emma。
+            answer: This is Emma.
+            hint: 介绍眼前的人，用 This is
+          - zh: 这位是 Daniel，我们一起工作。
+            answer: This is Daniel. We work together.
+            hint: 名字后面补上怎么认识
+          - zh: Ben，这位是 Lisa。
+            answer: Ben, this is Lisa.
+            hint: 先叫在场的人，再介绍
+          - zh: 这位不是 Sarah，这位是 Lisa。
+            answer: This isn't Sarah. This is Lisa.
+            hint: 认错了就用 isn't，再说 This is
+          - zh: 各位，这位是 Jack。
+            answer: Everyone, this is Jack.
+            hint: 向一群人介绍，Everyone 放前面
+      - key: this-is-listen
+        type: pattern_drill
+        title: 听懂 This is 是在介绍人
+        pattern: This is [someone].
+        patternMeaning: 这是某人。
+        direction: en_to_zh
+        items:
+          - en: This is Emma.
+            answer: 这位是 Emma。
+            hint: This is 加名字是在介绍
+          - en: Ben, this is Maya.
+            answer: Ben，这位是 Maya。
+            hint: 逗号前是被叫到的人
+          - en: This is Daniel. We started today.
+            answer: 这位是 Daniel。我们今天才开始一起工作。
+            hint: 第二句补充关系

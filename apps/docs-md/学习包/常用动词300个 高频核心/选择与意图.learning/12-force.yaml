@@ -1,0 +1,402 @@
+learning:
+  exercises:
+    pipeline:
+      - key: forced-him-to-leave
+        kind: chunk
+        type: chunk_substitution
+        title: 说强迫他离开
+        chunk: forced him to leave
+        chunkMeaning: 迫使他离开
+        direction: zh_to_en
+        items:
+          - zh: 保安强迫他离开。
+            answer: Security forced him to leave.
+            hint: Security forced him
+          - zh: 吵闹的最终被迫他离开餐厅。
+            answer: The noise eventually forced him to leave the restaurant.
+            hint: eventually；the restaurant
+          - zh: 他们没给选择，只能强迫他离开。
+            answer: They gave him no choice and forced him to leave.
+            hint: gave him no choice
+      - key: forced-to-cancel-trip
+        kind: chunk
+        type: chunk_substitution
+        title: 说被迫取消行程
+        chunk: forced to cancel the trip
+        chunkMeaning: 被迫取消旅行
+        direction: zh_to_en
+        items:
+          - zh: 我们被迫取消了行程。
+            answer: We were forced to cancel the trip.
+            hint: We were forced to
+          - zh: 因为暴风雪，全家被迫取消行程。
+            answer: Because of the blizzard, the whole family was forced to cancel the trip.
+            hint: Because of the blizzard
+          - zh: 签证没过，她被迫取消出国行程。
+            answer: Her visa was denied, so she was forced to cancel the trip abroad.
+            hint: Her visa was denied
+      - key: force-quick-decisions
+        kind: chunk
+        type: chunk_substitution
+        title: 说逼人仓促决定
+        chunk: force people into quick decisions
+        chunkMeaning: 迫使人们仓促做出决定
+        direction: zh_to_en
+        items:
+          - zh: 限时优惠往往会逼人仓促决定。
+            answer: Flash sales often force people into quick decisions.
+            hint: Flash sales often
+          - zh: 别逼人仓促决定，给他们时间想想。
+            answer: Don't force people into quick decisions—give them time to think.
+            hint: give them time to think
+          - zh: 高压谈判会逼人仓促拍板。
+            answer: High-pressure talks can force people into quick decisions.
+            hint: High-pressure talks can
+      - key: forced-door-open
+        kind: chunk
+        type: chunk_substitution
+        title: 说强行把门弄开
+        chunk: forced the door open
+        chunkMeaning: 强行把门撬/推开
+        direction: zh_to_en
+        items:
+          - zh: 他们把门强行撬开了。
+            answer: They forced the door open.
+            hint: They forced the door
+          - zh: 消防员强行把门弄开救人。
+            answer: Firefighters forced the door open to rescue people.
+            hint: Firefighters；to rescue people
+          - zh: 小偷试图强行开门，但警报响了。
+            answer: The thief tried to force the door open, but the alarm went off.
+            hint: tried to；the alarm went off
+      - key: forced-change-strategy
+        kind: chunk
+        type: chunk_substitution
+        title: 说被迫改变策略
+        chunk: forced a change in strategy
+        chunkMeaning: 迫使改变战略
+        direction: zh_to_en
+        items:
+          - zh: 亏损迫使公司改变策略。
+            answer: Losses forced a change in strategy.
+            hint: Losses forced
+          - zh: 新法规迫使整个行业改变策略。
+            answer: The new regulations forced a change in strategy across the industry.
+            hint: across the industry
+          - zh: 客户撤单迫使我们改变营销策略。
+            answer: Losing the client forced a change in strategy for our marketing.
+            hint: for our marketing
+      - key: force-decision-today
+        kind: chunk
+        type: chunk_substitution
+        title: 说逼今天做决定
+        chunk: force a decision today
+        chunkMeaning: 迫使今天拍板
+        direction: zh_to_en
+        items:
+          - zh: 截止日期逼我们今天做决定。
+            answer: The deadline forces a decision today.
+            hint: The deadline forces
+          - zh: 董事会不想被事件逼着今天做决定。
+            answer: The board doesn't want events to force a decision today.
+            hint: The board doesn't want
+          - zh: 除非对方让步，否则我们不必今天被迫做决定。
+            answer: We don't have to force a decision today unless they give in.
+            hint: unless they give in
+      - key: force-yourself-get-up
+        kind: chunk
+        type: chunk_substitution
+        title: 说逼自己起床
+        chunk: force yourself to get up
+        chunkMeaning: 逼自己起来
+        direction: zh_to_en
+        items:
+          - zh: 冬天我得逼自己起床。
+            answer: In winter I have to force myself to get up.
+            hint: In winter I have to
+          - zh: 闹钟一响，她就逼自己起床。
+            answer: When the alarm rings, she forces herself to get up.
+            hint: When the alarm rings
+          - zh: 别赖床，逼自己起来出去走走。
+            answer: Don't stay in bed—force yourself to get up and take a walk.
+            hint: take a walk
+      - key: forced-difficult-position
+        kind: chunk
+        type: chunk_substitution
+        title: 说被逼入困境
+        chunk: forced into a difficult position
+        chunkMeaning: 被逼到艰难处境
+        direction: zh_to_en
+        items:
+          - zh: 谎言把他逼入了困境。
+            answer: The lie forced him into a difficult position.
+            hint: The lie forced him
+          - zh: 预算削减把我们逼入了艰难处境。
+            answer: Budget cuts forced us into a difficult position.
+            hint: Budget cuts forced us
+          - zh: 两面不讨好，经理被逼入了困境。
+            answer: Caught between both sides, the manager was forced into a difficult position.
+            hint: Caught between both sides
+      - key: physically-forced-out
+        kind: chunk
+        type: chunk_substitution
+        title: 说被强行赶出去
+        chunk: physically forced out of the room
+        chunkMeaning: 被强行拖出房间
+        direction: zh_to_en
+        items:
+          - zh: 保安把他强行推出了房间。
+            answer: Guards physically forced him out of the room.
+            hint: Guards physically forced him
+          - zh: 闹事者被强行带出了会议室。
+            answer: The troublemaker was physically forced out of the room.
+            hint: The troublemaker was
+          - zh: 没人应被强行赶出公共空间。
+            answer: No one should be physically forced out of the room.
+            hint: No one should be
+      - key: forced-out-competition
+        kind: chunk
+        type: chunk_substitution
+        title: 说被迫退出比赛
+        chunk: forced her out of the competition
+        chunkMeaning: 迫使她退出竞赛
+        direction: zh_to_en
+        items:
+          - zh: 伤病迫使她退出比赛。
+            answer: Injury forced her out of the competition.
+            hint: Injury forced her
+          - zh: 不公平规则最终把她逼出了比赛。
+            answer: Unfair rules eventually forced her out of the competition.
+            hint: Unfair rules eventually
+          - zh: 被告主办方收了贿赂，把她硬生生逼出比赛。
+            answer: She claimed the organizers took bribes and forced her out of the competition.
+            hint: claimed the organizers
+      - key: force-listen
+        kind: chunk
+        type: chunk_substitution
+        title: 听懂被迫和强迫
+        chunk: be forced to
+        chunkMeaning: 被迫做……
+        direction: en_to_zh
+        items:
+          - en: We were forced to cancel the trip at the last minute.
+            answer: 我们最后一刻被迫取消了行程。
+            hint: at the last minute
+          - en: She was forced to leave because the building was unsafe.
+            answer: 大楼不安全，她被迫离开。
+            hint: because the building was unsafe
+          - en: I had to force myself to get up after only three hours of sleep.
+            answer: 我只睡了三小时，不得不逼自己起床。
+            hint: only three hours of sleep
+      - key: force-pattern-listen
+        kind: chunk
+        type: chunk_substitution
+        title: 听懂逼迫和迫使改变
+        chunk: force
+        chunkMeaning: 强迫；迫使
+        direction: en_to_zh
+        items:
+          - en: The crisis forced a change in strategy.
+            answer: 危机迫使战略改变。
+            hint: The crisis
+          - en: Don't force people into quick decisions they will regret.
+            answer: 别逼人做会后悔的仓促决定。
+            hint: they will regret
+          - en: Protesters tried to force the door open.
+            answer: 抗议者试图强行把门弄开。
+            hint: Protesters tried to
+      - key: force-state
+        type: vocab_sentence_building
+        title: 分清强迫别人和被迫
+        vocabWord: force
+        vocabMeaning: 强迫；迫使
+        direction: zh_to_en
+        patterns:
+          - chunk: force someone to
+            items:
+              - zh: 别逼孩子吃他不喜欢的食物。
+                answer: Don't force kids to eat food they don't like.
+                hint: food they don't like
+              - zh: 舆论逼他公开道歉。
+                answer: Public pressure forced him to apologize openly.
+                hint: apologize openly
+          - chunk: be forced to
+            items:
+              - zh: 列车延误，我们被迫改签到晚班车。
+                answer: The train was delayed, so we were forced to rebook a later one.
+                hint: rebook a later one
+              - zh: 服务器宕机迫使我们推迟发布。
+                answer: The server crash forced us to postpone the launch.
+                hint: postpone the launch
+          - chunk: force yourself to
+            items:
+              - zh: 紧张时我逼自己深呼吸。
+                answer: When I'm nervous, I force myself to breathe deeply.
+                hint: breathe deeply
+              - zh: 他逼自己微笑与客户握手。
+                answer: He forced himself to smile and shake hands with the client.
+                hint: shake hands with the client
+      - key: force-someone-to-other
+        type: pattern_drill
+        title: 强迫别人做别的事
+        pattern: force [someone] to [do]
+        patternMeaning: 强迫某人做
+        direction: zh_to_en
+        items:
+          - zh: 雇主不能强迫员工加班不给钱。
+            answer: Employers can't force employees to work overtime without pay.
+            hint: work overtime without pay
+          - zh: 别逼他表态，让他想清楚。
+            answer: Don't force him to take a stand—let him think it through.
+            hint: take a stand；think it through
+          - zh: 战争强迫数百万人离开家园。
+            answer: War forced millions to leave their homes.
+            hint: millions；leave their homes
+      - key: forced-to-other
+        type: pattern_drill
+        title: 说被迫做别的事
+        pattern: be forced to [do]
+        patternMeaning: 被迫做
+        direction: zh_to_en
+        items:
+          - zh: 洪水迫使他们撤离城镇。
+            answer: Floods forced them to evacuate the town.
+            hint: evacuate the town
+          - zh: 资金短缺，我们被迫裁员。
+            answer: A lack of funds forced us to cut staff.
+            hint: cut staff
+          - zh: 她因病被迫缺席决赛。
+            answer: Illness forced her to miss the finals.
+            hint: miss the finals
+      - key: force-yourself-other
+        type: pattern_drill
+        title: 逼自己做别的事
+        pattern: force yourself to [do]
+        patternMeaning: 逼自己做
+        direction: zh_to_en
+        items:
+          - zh: 累的时候我也要逼自己运动。
+            answer: Even when I'm tired, I force myself to exercise.
+            hint: Even when I'm tired
+          - zh: 演讲前他逼自己放松肩膀。
+            answer: Before the talk, he forced himself to relax his shoulders.
+            hint: relax his shoulders
+          - zh: writer's block 时她逼自己写一百字。
+            answer: When she has writer's block, she forces herself to write a hundred words.
+            hint: write a hundred words
+      - key: force-into-other
+        type: pattern_drill
+        title: 逼人进入别的情况
+        pattern: force [someone] into [doing/situation]
+        patternMeaning: 迫使陷入
+        direction: zh_to_en
+        items:
+          - zh: 涨价会逼顾客转向竞争对手。
+            answer: Price hikes force customers into switching to rivals.
+            hint: switching to rivals
+          - zh: 别把孩子逼进他不想要的专业。
+            answer: Don't force kids into a major they don't want.
+            hint: a major they don't want
+          - zh: 丑闻把政府逼入了防御姿态。
+            answer: The scandal forced the government into a defensive position.
+            hint: a defensive position
+      - key: force-change-other
+        type: pattern_drill
+        title: 迫使别的改变或决定
+        pattern: force a change / decision
+        patternMeaning: 迫使改变；迫使决定
+        direction: zh_to_en
+        items:
+          - zh: 用户流失迫使产品改版。
+            answer: User churn forced a change in the product.
+            hint: User churn
+          - zh: 法官的裁决迫使议会修订法律。
+            answer: The ruling forced a change in the law by parliament.
+            hint: by parliament
+          - zh: 别让人进来就逼你当场签合同。
+            answer: Don't let them walk in and force a decision on the spot.
+            hint: on the spot
+      - key: force-open-other
+        type: pattern_drill
+        title: 说强行打开别的东西
+        pattern: force [something] open
+        patternMeaning: 强行打开
+        direction: zh_to_en
+        items:
+          - zh: 急救员强行打开车窗救人。
+            answer: Medics forced the car window open to reach the victim.
+            hint: to reach the victim
+          - zh: 别用螺丝刀硬把锁撬开。
+            answer: Don't force the lock open with a screwdriver.
+            hint: with a screwdriver
+          - zh: 风暴把谷仓门吹得不得不强行推开。
+            answer: The storm jammed the barn door, and they had to force it open.
+            hint: jammed the barn door
+      - key: force-out-other
+        type: pattern_drill
+        title: 说被迫退出或赶出
+        pattern: force [someone] out of
+        patternMeaning: 迫使退出；赶出
+        direction: zh_to_en
+        items:
+          - zh: 派系斗争把他挤出了管理层。
+            answer: Office politics forced him out of management.
+            hint: Office politics
+          - zh: 红牌迫使他退出冠军争夺战。
+            answer: A red card forced him out of the title race.
+            hint: the title race
+          - zh: 高昂房租把小商户逐出了这条街。
+            answer: Soaring rent forced small shops out of the street.
+            hint: Soaring rent
+      - key: force-cancel-build
+        type: sentence_decomposition
+        title: 把被迫取消行程说完整
+        sourceKind: chunk
+        sourceText: forced to cancel the trip
+        fullSentence: We were forced to cancel the trip because the airline went on strike.
+        fullSentenceZh: 航司罢工，我们被迫取消了行程。
+        levels:
+          - level: 1
+            label: 核心句
+            en: We were forced to cancel the trip.
+            zh: 我们被迫取消了行程。
+            highlight: ''
+            hint: 先说被迫取消行程
+          - level: 2
+            label: 加原因
+            en: We were forced to cancel the trip because of bad weather.
+            zh: 天气不好，我们被迫取消了行程。
+            highlight: because of bad weather
+            hint: 加上因为天气不好
+          - level: 3
+            label: 完整句
+            en: We were forced to cancel the trip because the airline went on strike.
+            zh: 航司罢工，我们被迫取消了行程。
+            highlight: the airline went on strike
+            hint: 把原因具体成航司罢工
+      - key: force-strategy-build
+        type: sentence_decomposition
+        title: 把被迫改变策略说完整
+        sourceKind: chunk
+        sourceText: forced a change in strategy
+        fullSentence: Market pressure forced a change in strategy before we ran out of cash.
+        fullSentenceZh: 市场压力迫使我们调整战略，免得资金耗尽。
+        levels:
+          - level: 1
+            label: 核心句
+            en: Market pressure forced a change in strategy.
+            zh: 市场压力迫使战略改变。
+            highlight: ''
+            hint: 先说市场压力迫使改变战略
+          - level: 2
+            label: 加时间
+            en: Market pressure forced a change in strategy this quarter.
+            zh: 本季度市场压力迫使战略改变。
+            highlight: this quarter
+            hint: 加上本季度
+          - level: 3
+            label: 完整句
+            en: Market pressure forced a change in strategy before we ran out of cash.
+            zh: 市场压力迫使我们调整战略，免得资金耗尽。
+            highlight: before we ran out of cash
+            hint: 补上在资金耗尽之前

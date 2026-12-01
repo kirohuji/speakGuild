@@ -1,0 +1,386 @@
+learning:
+  exercises:
+    pipeline:
+      - key: struggle-with-pronunciation
+        kind: chunk
+        type: chunk_substitution
+        title: 说发音老是卡壳
+        chunk: struggle with pronunciation
+        chunkMeaning: 在发音上很吃力
+        direction: zh_to_en
+        items:
+          - zh: 我在发音上一直很吃力。
+            answer: I struggle with pronunciation.
+            hint: I struggle with pronunciation
+          - zh: 闽南语母语者常说/th/音让他们头疼。
+            answer: Speakers from Minnan backgrounds often struggle with pronunciation of /th/.
+            hint: of /th/
+          - zh: 脱口秀演员自曝童年口吃，练发音超久。
+            answer: The comedian said he used to struggle with pronunciation because of childhood stuttering.
+            hint: childhood stuttering
+      - key: struggle-to-understand
+        kind: chunk
+        type: chunk_substitution
+        title: 说很难听懂对方
+        chunk: struggled to understand him
+        chunkMeaning: 很难听懂他
+        direction: zh_to_en
+        items:
+          - zh: 口音太重，我很难听懂他。
+            answer: With the heavy accent, I struggled to understand him.
+            hint: With the heavy accent
+          - zh: 工地噪声里，安全员费劲听懂工人吼的内容。
+            answer: Amid construction noise, the safety officer struggled to understand him.
+            hint: construction noise
+          - zh: 视频卡顿，远程学生无奈说听不清老师讲什么。
+            answer: When the stream lagged, students struggled to understand him.
+            hint: the stream lagged
+      - key: really-struggle-listening
+        kind: chunk
+        type: chunk_substitution
+        title: 说听力段落特别难
+        chunk: really struggle with long listening passages
+        chunkMeaning: 长听力材料非常吃力
+        direction: zh_to_en
+        items:
+          - zh: 我对长篇听力材料非常吃力。
+            answer: I really struggle with long listening passages.
+            hint: long listening passages
+          - zh: 备考雅思的她说学术讲座篇最折磨人。
+            answer: Preparing for IELTS, she said she really struggles with long listening passages.
+            hint: Preparing for IELTS
+          - zh: 课上Survey显示六成同学怕新闻听力。
+            answer: A class survey showed many really struggle with long listening passages from news shows.
+            hint: from news shows
+      - key: continue-to-struggle
+        kind: chunk
+        type: chunk_substitution
+        title: 说公司仍在困境中
+        chunk: continues to struggle
+        chunkMeaning: 仍在苦苦挣扎
+        direction: zh_to_en
+        items:
+          - zh: 这家零售商仍在苦苦挣扎。
+            answer: The retailer continues to struggle.
+            hint: The retailer
+          - zh: 亏损第三季，影院集团继续承压。
+            answer: Into its third losing season, the cinema chain continues to struggle.
+            hint: third losing season
+          - zh: 分析报告指出电动汽车小众品牌难翻身。
+            answer: The analyst report says the niche EV brand continues to struggle.
+            hint: niche EV brand
+      - key: struggle-alone
+        kind: chunk
+        type: chunk_substitution
+        title: 说只能独自硬撑
+        chunk: have to struggle alone
+        chunkMeaning: 只能独自苦撑
+        direction: zh_to_en
+        items:
+          - zh: 没有支援时，我只能独自苦撑。
+            answer: Without backup, I have to struggle alone.
+            hint: Without backup
+          - zh: 单亲妈妈兼职三份，常言一个人扛全局。
+            answer: Working three jobs, the single mom says she has to struggle alone.
+            hint: Working three jobs
+          - zh: 偏远村医论文稿说村头就他一个大夫。
+            answer: In the essay, the rural doctor wrote that he has to struggle alone most nights.
+            hint: most nights
+      - key: struggle-keep-up
+        kind: chunk
+        type: chunk_substitution
+        title: 说跟不上讨论
+        chunk: struggled to keep up with the discussion
+        chunkMeaning: 很难跟上讨论
+        direction: zh_to_en
+        items:
+          - zh: 话题跳太快，我很难跟上讨论。
+            answer: The topic jumped around, and I struggled to keep up with the discussion.
+            hint: jumped around
+          - zh: 初学者在课堂上时常跟不上辩论。
+            answer: Beginners often struggled to keep up with the discussion in the debate club.
+            hint: debate club
+          - zh: 她换岗第一周跟不上技术术语满天飞。
+            answer: Her first week in the new role, she struggled to keep up with the discussion in stand-ups.
+            hint: in stand-ups
+      - key: struggle-find-time
+        kind: chunk
+        type: chunk_substitution
+        title: 说很难挤出阅读时间
+        chunk: struggle to find time to read
+        chunkMeaning: 很难找时间阅读
+        direction: zh_to_en
+        items:
+          - zh: 工作日我很难找时间阅读。
+            answer: On weekdays I struggle to find time to read.
+            hint: On weekdays
+          - zh: 新手爸妈半夜喂奶后几乎不看书。
+            answer: New parents struggle to find time to read during the newborn months.
+            hint: newborn months
+          - zh: 驻村书记日记写最想安静读完一本书。
+            answer: The village secretary's journal says he struggles to find time to read after dusk meetings.
+            hint: after dusk meetings
+      - key: struggle-for-rights
+        kind: chunk
+        type: chunk_substitution
+        title: 说为权利而奋斗
+        chunk: struggled for equal rights
+        chunkMeaning: 为平等权利而斗争
+        direction: zh_to_en
+        items:
+          - zh: 几代人曾为平等权利而奋斗。
+            answer: Generations struggled for equal rights.
+            hint: Generations
+          - zh: 纪录片讲述码头工人争取同工同酬历程。
+            answer: The documentary shows dockworkers who struggled for equal rights on pay.
+            hint: on pay
+          - zh: 展板上青年残障者推动无障碍出行权利。
+            answer: The exhibit highlights youth who struggled for equal rights to accessible transit.
+            hint: accessible transit
+      - key: struggle-on-until-help
+        kind: chunk
+        type: chunk_substitution
+        title: 说咬牙撑到救援
+        chunk: struggled on until help arrived
+        chunkMeaning: 艰难坚持到援助到来
+        direction: zh_to_en
+        items:
+          - zh: 他们在暴风雪中艰难坚持到救援赶到。
+            answer: They struggled on until help arrived in the blizzard.
+            hint: in the blizzard
+          - zh: 徒步者扭伤脚踝仍挪动数小时等直升机。
+            answer: With a sprained ankle, the hiker struggled on until help arrived.
+            hint: sprained ankle
+          - zh: 渔民船机坏了，划桨到天亮才被拖回。
+            answer: After the engine died, the fishers struggled on until help arrived at dawn.
+            hint: at dawn
+      - key: struggle-with-decision
+        kind: chunk
+        type: chunk_substitution
+        title: 说抉择挣扎了好几周
+        chunk: struggled with the decision for several weeks
+        chunkMeaning: 为决定挣扎数周
+        direction: zh_to_en
+        items:
+          - zh: 我为这个决定挣扎了好几个星期。
+            answer: I struggled with the decision for several weeks.
+            hint: for several weeks
+          - zh: 夫妇俩为是否移居国外拉扯一个月。
+            answer: The couple struggled with the decision for several weeks about moving abroad.
+            hint: about moving abroad
+          - zh: CEO 内部信称裁员方案让他失眠多周。
+            answer: In a staff letter, the CEO said he struggled with the decision for several weeks.
+            hint: layoff plan
+      - key: struggle-progress
+        kind: chunk
+        type: chunk_substitution
+        title: 说吃力不等于没进步
+        chunk: struggling doesn't mean you're making no progress
+        chunkMeaning: 挣扎并不意味着零进步
+        direction: zh_to_en
+        items:
+          - zh: 挣扎并不意味着你没有进步。
+            answer: Struggling doesn't mean you're making no progress.
+            hint: Struggling doesn't mean you're making no progress
+          - zh: 教练安慰队员说比分落后仍可练战术。
+            answer: The coach reminded them struggling doesn't mean you're making no progress on tactics.
+            hint: on tactics
+          - zh: 语言交换伙伴告诉她磕绊对话也是积累。
+            answer: Her language partner said struggling doesn't mean you're making no progress.
+            hint: language partner
+      - key: struggle-listen
+        kind: chunk
+        type: chunk_substitution
+        title: 听懂吃力与奋斗
+        chunk: struggle
+        chunkMeaning: 吃力；奋斗
+        direction: en_to_zh
+        items:
+          - en: I really struggle with long listening passages unless I preview the vocabulary.
+            answer: 若不预习词汇，我对长听力材料真的很吃力。
+            hint: preview the vocabulary
+          - en: The startup continues to struggle even after the second funding round.
+            answer: 即便完成第二轮融资，这家初创仍在苦苦挣扎。
+            hint: second funding round
+          - en: You can struggle with something without having to suffer in silence.
+            answer: 你可以在某事上吃力，但不必默默受苦。
+            hint: suffer in silence
+      - key: struggle-state
+        type: vocab_sentence_building
+        title: 说在某方面吃力、很难做到与独自苦撑
+        vocabWord: struggle
+        vocabMeaning: 吃力；奋斗
+        direction: zh_to_en
+        patterns:
+          - chunk: struggle with
+            items:
+              - zh: 我在开会英语上依旧吃力。
+                answer: I still struggle with English in meetings.
+                hint: in meetings
+              - zh: 新生儿父母常被睡眠剥夺折磨。
+                answer: New parents often struggle with sleep deprivation.
+                hint: sleep deprivation
+          - chunk: struggle to
+            items:
+              - zh: 他很难在压力下说话自然。
+                answer: He struggles to sound natural under pressure.
+                hint: sound natural
+              - zh: 社区很难招到合格幼教。
+                answer: The community struggles to hire qualified preschool teachers.
+                hint: preschool teachers
+          - chunk: struggle alone
+            items:
+              - zh: 她拒绝求助，只能独自死磕论文。
+                answer: She refused help and had to struggle alone on the thesis.
+                hint: on the thesis
+              - zh: 小店主在淡季独自撑门店。
+                answer: The shop owner has to struggle alone through the slow season.
+                hint: slow season
+      - key: struggle-with-other
+        type: pattern_drill
+        title: 说在别的方面吃力
+        pattern: struggle with [something]
+        patternMeaning: 在……上吃力
+        direction: zh_to_en
+        items:
+          - zh: 老将开始在恢复速度上吃力。
+            answer: The veteran struggles with recovery speed now.
+            hint: recovery speed
+          - zh: 市民在垃圾分类新规上摸不着头脑。
+            answer: Residents struggle with the new sorting rules.
+            hint: sorting rules
+          - zh: 演员在短视频平台上与注意力搏斗。
+            answer: Actors struggle with holding attention on short-video platforms.
+            hint: holding attention
+      - key: struggle-to-other
+        type: pattern_drill
+        title: 说很难做到别的事
+        pattern: I struggle to [do].
+        patternMeaning: 我很难……
+        direction: zh_to_en
+        items:
+          - zh: 我很难在陌生人前开口讲笑话。
+            answer: I struggle to tell jokes in front of strangers.
+            hint: tell jokes
+          - zh: 临床医生很难下班彻底断联。
+            answer: Clinicians struggle to unplug completely after shifts.
+            hint: unplug completely
+          - zh: 小企业主很难兼顾记账和跑客户。
+            answer: Small owners struggle to juggle bookkeeping and client visits.
+            hint: juggle bookkeeping
+      - key: struggle-keep-up-other
+        type: pattern_drill
+        title: 说跟不上别的节奏
+        pattern: struggle to keep up with
+        patternMeaning: 很难跟上……
+        direction: zh_to_en
+        items:
+          - zh: 留学生很难跟上本地俚语速聊天。
+            answer: International students struggle to keep up with slang in casual chat.
+            hint: slang in casual chat
+          - zh: 老工人很难跟上自动化产线节拍。
+            answer: Veteran workers struggle to keep up with the automated line pace.
+            hint: automated line pace
+          - zh: 我在播客节目的梗滚动里常掉队。
+            answer: I struggle to keep up with the running jokes on that podcast.
+            hint: running jokes
+      - key: struggle-find-time-other
+        type: pattern_drill
+        title: 说很难挤出时间做别的事
+        pattern: struggle to find time to
+        patternMeaning: 很难找到时间做……
+        direction: zh_to_en
+        items:
+          - zh: 护士长很难抽空陪家人吃晚饭。
+            answer: The head nurse struggles to find time to dine with family.
+            hint: dine with family
+          - zh: 考研人很难在工作间隙练口语。
+            answer: Grad-school applicants struggle to find time to practice speaking between shifts.
+            hint: practice speaking
+          - zh: 农场主雨季很难维护农机。
+            answer: Farmers struggle to find time to service machines during the rainy season.
+            hint: service machines
+      - key: continue-struggle-other
+        type: pattern_drill
+        title: 说别的团队仍在困境
+        pattern: continue to struggle
+        patternMeaning: 持续挣扎
+        direction: zh_to_en
+        items:
+          - zh: 地区报纸广告衰退后仍艰难求生。
+            answer: Regional papers continue to struggle after ad revenue collapsed.
+            hint: ad revenue collapsed
+          - zh: 小众语言应用下载低，团队继续承压。
+            answer: The minority-language app continues to struggle with low downloads.
+            hint: low downloads
+          - zh: 半成品楼在监管下难复工。
+            answer: The half-built tower continues to struggle under tightened oversight.
+            hint: tightened oversight
+      - key: struggle-for-other
+        type: pattern_drill
+        title: 说为别的事而奋斗
+        pattern: struggle for
+        patternMeaning: 为……而奋斗
+        direction: zh_to_en
+        items:
+          - zh: 校友为更透明的捐赠制度发声。
+            answer: Alumni struggle for a more transparent donation policy.
+            hint: donation policy
+          - zh: 渔民为可持续配额据理力争。
+            answer: Fishers struggle for sustainable quotas.
+            hint: sustainable quotas
+          - zh: 住院医师为合理值班上限游说。
+            answer: Residents struggle for reasonable shift caps.
+            hint: shift caps
+      - key: struggle-pronunciation-build
+        type: sentence_decomposition
+        title: 把发音吃力说完整
+        sourceKind: chunk
+        sourceText: struggle with pronunciation
+        fullSentence: In the language lab, I still struggle with pronunciation when the recording plays at full speed.
+        fullSentenceZh: 在语音室里，录音全速播放时我仍然在发音上很吃力。
+        levels:
+          - level: 1
+            label: 核心句
+            en: I still struggle with pronunciation.
+            zh: 我仍然在发音上很吃力。
+            highlight: ''
+            hint: 先说发音吃力
+          - level: 2
+            label: 加场景
+            en: In the language lab, I struggle with pronunciation.
+            zh: 在语音室，我发音吃力。
+            highlight: In the language lab
+            hint: 加上语音室
+          - level: 3
+            label: 完整句
+            en: In the language lab, I still struggle with pronunciation when the recording plays at full speed.
+            zh: 在语音室里，录音全速播放时我仍然在发音上很吃力。
+            highlight: when the recording plays at full speed
+            hint: 补上全速播放
+      - key: struggle-keep-up-build
+        type: sentence_decomposition
+        title: 把跟不上讨论说完整
+        sourceKind: chunk
+        sourceText: struggled to keep up with the discussion
+        fullSentence: Half the acronyms were new to me, so I struggled to keep up with the discussion in the architecture review.
+        fullSentenceZh: 一半缩写对我很陌生，所以在架构评审里我很难跟上讨论。
+        levels:
+          - level: 1
+            label: 核心句
+            en: I struggled to keep up with the discussion.
+            zh: 我很难跟上讨论。
+            highlight: ''
+            hint: 先说跟不上讨论
+          - level: 2
+            label: 加原因
+            en: The acronyms were new, so I struggled to keep up with the discussion.
+            zh: 缩写很陌生，我很难跟上讨论。
+            highlight: The acronyms were new
+            hint: 加上缩写陌生
+          - level: 3
+            label: 完整句
+            en: Half the acronyms were new to me, so I struggled to keep up with the discussion in the architecture review.
+            zh: 一半缩写对我很陌生，所以在架构评审里我很难跟上讨论。
+            highlight: in the architecture review
+            hint: 补上架构评审

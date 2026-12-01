@@ -1,0 +1,41 @@
+learning:
+  exercises:
+    pipeline:
+      - key: im-used-to
+        type: pattern_drill
+        title: I'm used to：早起、晚上读书、习惯了
+        pattern: I'm used to [noun] / [V-ing].
+        patternMeaning: 我习惯……
+        direction: zh_to_en
+        items:
+          - zh: 我习惯早起。
+            answer: I'm used to getting up early.
+            hint: I'm used to + V-ing
+          - zh: 我习惯晚上读书。
+            answer: I'm used to reading at night.
+            hint: reading at night 是晚上读书
+          - zh: 她习惯早起。
+            answer: She's used to getting up early.
+            hint: 换成 she
+          - zh: 我还不习惯。不过我在习惯早起。
+            answer: I'm not used to it yet. But I'm getting used to getting up early.
+            hint: not used to 是还不习惯
+          - zh: 六点是不是太早了？对我来说还好，我习惯了。
+            answer: 'A: Isn''t six too early? B: Not for me. I''m used to it.'
+            hint: I'm used to it 是习惯了
+      - key: im-used-to-listen
+        type: pattern_drill
+        title: 听懂 I'm used to
+        pattern: I'm used to [noun] / [V-ing].
+        patternMeaning: 我习惯……
+        direction: en_to_zh
+        items:
+          - en: I'm used to getting up early.
+            answer: 我习惯早起。
+            hint: getting up early 是早起
+          - en: He's used to working late.
+            answer: 他习惯工作到很晚。
+            hint: working late 是工作到很晚
+          - en: 'A: Isn''t six too early? B: Not for me. I''m used to it.'
+            answer: A：六点是不是太早了？B：对我来说还好，我习惯了。
+            hint: Not for me 是对我来说还好

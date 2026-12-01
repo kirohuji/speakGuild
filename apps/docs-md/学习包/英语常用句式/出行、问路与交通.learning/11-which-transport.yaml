@@ -1,0 +1,41 @@
+learning:
+  exercises:
+    pipeline:
+      - key: which-transport
+        type: pattern_drill
+        title: Which ... should I take：公交、火车、地铁线
+        pattern: Which [transport] should I take?
+        patternMeaning: 我应该坐哪趟……？
+        direction: zh_to_en
+        items:
+          - zh: 我应该坐哪路公交？
+            answer: Which bus should I take?
+            hint: bus 是公交
+          - zh: 去大阪我应该坐哪趟火车？
+            answer: Which train should I take to Osaka?
+            hint: to Osaka 是目的地
+          - zh: 我应该坐哪条地铁线？
+            answer: Which subway line should I take?
+            hint: subway line 是地铁线路
+          - zh: 她不该坐公交。她该坐哪趟火车？
+            answer: She shouldn't take the bus. Which train should she take?
+            hint: shouldn't 先否定公交
+          - zh: 去机场要坐 2 号线吗？
+            answer: Should I take Line 2 to the airport?
+            hint: Line 2 是 2 号线
+      - key: which-transport-listen
+        type: pattern_drill
+        title: 听懂该坐哪一趟
+        pattern: Which [transport] should I take?
+        patternMeaning: 我应该坐哪趟……？
+        direction: en_to_zh
+        items:
+          - en: Which train should I take to London?
+            answer: 去伦敦我应该坐哪趟火车？
+            hint: to London 是去伦敦
+          - en: Take Line 2, not Line 3.
+            answer: 坐 2 号线，不要坐 3 号线。
+            hint: not 排除另一条线
+          - en: 'A: Which subway line should I take? B: Take Line 2.'
+            answer: A：我应该坐哪条地铁线？B：坐 2 号线。
+            hint: Take 是回答该坐哪条

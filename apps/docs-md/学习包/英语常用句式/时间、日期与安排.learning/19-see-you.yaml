@@ -1,0 +1,41 @@
+learning:
+  exercises:
+    pipeline:
+      - key: see-you
+        type: pattern_drill
+        title: See you：明天、七点、周五、到时候
+        pattern: See you [time].
+        patternMeaning: ……见。
+        direction: zh_to_en
+        items:
+          - zh: 明天见。
+            answer: See you tomorrow.
+            hint: tomorrow 前面不加 on
+          - zh: 七点见。
+            answer: See you at seven.
+            hint: at seven 是七点
+          - zh: 周五见。
+            answer: See you Friday.
+            hint: Friday 可以直接接在 see you 后面
+          - zh: 今晚不见。明天下午见。
+            answer: Not tonight. See you tomorrow afternoon.
+            hint: Not tonight 先改掉今晚
+          - zh: 那就六点半？好的，到时候见。
+            answer: 'A: So, six thirty? B: Sounds good. See you then.'
+            hint: then 指刚说定的时间
+      - key: see-you-listen
+        type: pattern_drill
+        title: 听懂再见
+        pattern: See you [time].
+        patternMeaning: ……见。
+        direction: en_to_zh
+        items:
+          - en: See you this weekend.
+            answer: 这个周末见。
+            hint: this weekend 是这个周末
+          - en: See you in a few minutes.
+            answer: 几分钟后见。
+            hint: in a few minutes 是几分钟以后
+          - en: 'A: So, Saturday at one? B: Sounds good. See you then.'
+            answer: A：那就周六一点？B：好的，到时候见。
+            hint: Saturday at one 是周六一点

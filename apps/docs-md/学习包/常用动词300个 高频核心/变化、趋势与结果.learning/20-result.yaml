@@ -1,0 +1,386 @@
+learning:
+  exercises:
+    pipeline:
+      - key: error-resulted-data-loss
+        kind: chunk
+        type: chunk_substitution
+        title: 说错误导致数据丢失
+        chunk: error resulted in data loss
+        chunkMeaning: 错误造成了数据丢失
+        direction: zh_to_en
+        items:
+          - zh: 这个错误直接造成了数据丢失。
+            answer: The error resulted in data loss.
+            hint: The error resulted in data loss
+          - zh: 运维值夜班时误删卷，日志里写得很清楚。
+            answer: Logs show an error resulted in data loss during the night shift.
+            hint: during the night shift
+          - zh: 客户索赔函第一句话就指向这次事故后果。
+            answer: The claim letter says the error resulted in data loss.
+            hint: The claim letter says
+      - key: problem-resulted-poor-config
+        kind: chunk
+        type: chunk_substitution
+        title: 说问题源于配置不当
+        chunk: problem resulted from poor configuration
+        chunkMeaning: 问题由配置不当引起
+        direction: zh_to_en
+        items:
+          - zh: 问题是配置没弄好造成的。
+            answer: The problem resulted from poor configuration.
+            hint: The problem resulted from poor configuration
+          - zh: 渗透测试报告把根因定在默认口令未改。
+            answer: Pentesters concluded the problem resulted from poor configuration.
+            hint: Pentesters concluded
+          - zh: 班主任复盘：教室投影失灵是线材接错，不是硬件坏。
+            answer: The IT note said the problem resulted from poor configuration.
+            hint: The IT note said
+      - key: requests-may-result-delays
+        kind: chunk
+        type: chunk_substitution
+        title: 说请求过多可能延误
+        chunk: too many requests may result in delays
+        chunkMeaning: 请求过多可能导致延误
+        direction: zh_to_en
+        items:
+          - zh: 请求太多，可能会拖慢响应。
+            answer: Too many requests may result in delays.
+            hint: Too many requests may result in delays
+          - zh: API 文档黄条提醒：别在循环里打 burst 调用。
+            answer: The docs warn too many requests may result in delays.
+            hint: The docs warn
+          - zh: 客服脚本建议用户合并操作，免排队太久。
+            answer: Scripts say too many requests may result in delays for big uploads.
+            hint: for big uploads
+      - key: changes-resulted-better-performance
+        kind: chunk
+        type: chunk_substitution
+        title: 说改动最终提升性能
+        chunk: changes ultimately resulted in better performance
+        chunkMeaning: 改动最终带来了更好表现
+        direction: zh_to_en
+        items:
+          - zh: 一连串调整最后确实让性能更好了。
+            answer: The changes ultimately resulted in better performance.
+            hint: The changes ultimately resulted in better performance
+          - zh: 索引重建加工缓存策略，延迟曲线终于平滑。
+            answer: After indexes and cache rules, changes ultimately resulted in better performance.
+            hint: After indexes and cache rules
+          - zh: 季度回顾幻灯片里最显眼的数字：P99 降了四成。
+            answer: The review deck shows changes ultimately resulted in better performance.
+            hint: review deck
+      - key: failure-resulted-human-error
+        kind: chunk
+        type: chunk_substitution
+        title: 说失败直接源于人为失误
+        chunk: failure resulted directly from human error
+        chunkMeaning: 失败直接由人为错误导致
+        direction: zh_to_en
+        items:
+          - zh: 失败就是人操作失误直接造成的。
+            answer: The failure resulted directly from human error.
+            hint: The failure resulted directly from human error
+          - zh: 空管录音显示：塔台误读高度表读数。
+            answer: Tapes prove the failure resulted directly from human error.
+            hint: Tapes prove
+          - zh: 医院声明：输错血型袋标签，无设备故障。
+            answer: The hospital said the failure resulted directly from human error.
+            hint: The hospital said
+      - key: poor-planning-result-failure
+        kind: chunk
+        type: chunk_substitution
+        title: 说规划不周可能导致失败
+        chunk: poor planning can result in failure
+        chunkMeaning: 计划不周可能导致失败
+        direction: zh_to_en
+        items:
+          - zh: 计划太糙，很容易走向失败。
+            answer: Poor planning can result in failure.
+            hint: Poor planning can result in failure
+          - zh: 创业导师第一课就讲：现金流表不是装饰品。
+            answer: Mentors warn poor planning can result in failure.
+            hint: Mentors warn
+          - zh: 纪录片里，极地探险队差点因补给清单漏项折返。
+            answer: The film shows poor planning can result in failure on expeditions.
+            hint: on expeditions
+      - key: discovery-resulted-changes
+        kind: chunk
+        type: chunk_substitution
+        title: 说发现引发重大变化
+        chunk: discovery resulted in major changes
+        chunkMeaning: 发现带来了重大变化
+        direction: zh_to_en
+        items:
+          - zh: 这项发现引发了很大的变化。
+            answer: The discovery resulted in major changes.
+            hint: The discovery resulted in major changes
+          - zh: 基因测序结果出炉，疗护指南连夜改写。
+            answer: Sequencing meant the discovery resulted in major changes to care.
+            hint: to care
+          - zh: 考古地层新的碳十四数据推翻了年表。
+            answer: New dates showed the discovery resulted in major changes.
+            hint: New dates showed
+      - key: failures-resulted-config-errors
+        kind: chunk
+        type: chunk_substitution
+        title: 说多数失败源于配置错误
+        chunk: most failures resulted from configuration errors
+        chunkMeaning: 大多数失败由配置错误引起
+        direction: zh_to_en
+        items:
+          - zh: 大多数失败都是配置搞错造成的。
+            answer: Most failures resulted from configuration errors.
+            hint: Most failures resulted from configuration errors
+          - zh: SRE 周报：本周五起事故里四起是 yaml 写错。
+            answer: The weekly SRE note says most failures resulted from configuration errors.
+            hint: weekly SRE note
+          - zh: 课堂演示强调：先 diff 配置，再怪代码。
+            answer: The lecture argues most failures resulted from configuration errors.
+            hint: The lecture argues
+      - key: mistake-resulted-short-delay
+        kind: chunk
+        type: chunk_substitution
+        title: 说失误造成短暂延误
+        chunk: mistake resulted in a short delay
+        chunkMeaning: 失误导致短暂延误
+        direction: zh_to_en
+        items:
+          - zh: 这个小失误只造成了短暂耽搁。
+            answer: The mistake resulted in a short delay.
+            hint: The mistake resulted in a short delay
+          - zh: 司机拐错一个路口，班车晚到五分钟。
+            answer: A wrong turn meant the mistake resulted in a short delay.
+            hint: A wrong turn
+          - zh: 播音员提词器卡了一瞬，直播节奏略乱。
+            answer: A teleprompter glitch meant the mistake resulted in a short delay.
+            hint: teleprompter glitch
+      - key: confusion-resulted-partly-unclear
+        kind: chunk
+        type: chunk_substitution
+        title: 说困惑部分源于说明不清
+        chunk: confusion resulted partly from unclear instructions
+        chunkMeaning: 困惑部分因指示不清而产生
+        direction: zh_to_en
+        items:
+          - zh: 大家犯迷糊，一部分是因为说明写得不够清楚。
+            answer: Confusion resulted partly from unclear instructions.
+            hint: Confusion resulted partly from unclear instructions
+          - zh: 新员工填表出错，培训手册步骤前后矛盾。
+            answer: Onboarding forms show confusion resulted partly from unclear instructions.
+            hint: Onboarding forms
+          - zh: 评委叹气：评分 rubric 术语太绕，选手理解不一。
+            answer: Judges said confusion resulted partly from unclear instructions.
+            hint: Judges said
+      - key: poor-communication-resulted-mistakes
+        kind: chunk
+        type: chunk_substitution
+        title: 说沟通差引发多余失误
+        chunk: poor communication resulted in several unnecessary mistakes
+        chunkMeaning: 沟通不畅导致多起本可避免的失误
+        direction: zh_to_en
+        items:
+          - zh: 沟通一塌糊涂，惹出一连串本不必犯的错。
+            answer: Poor communication resulted in several unnecessary mistakes.
+            hint: Poor communication resulted in several unnecessary mistakes
+          - zh: 施工群里图纸版本混乱，工人装错两次立柱。
+            answer: Mixed drawing versions meant poor communication resulted in several unnecessary mistakes.
+            hint: Mixed drawing versions
+          - zh: 事后访谈里，护士承认交班口述漏了过敏史。
+            answer: Handover gaps showed poor communication resulted in several unnecessary mistakes.
+            hint: Handover gaps
+      - key: result-listen
+        kind: chunk
+        type: chunk_substitution
+        title: 听懂 result in / result from
+        chunk: result in / result from
+        chunkMeaning: 导致／源于
+        direction: en_to_zh
+        items:
+          - en: The error resulted in data loss before backups finished syncing.
+            answer: 备份还没同步完，错误就造成了数据丢失。
+            hint: before backups finished syncing
+          - en: The problem resulted from poor configuration, not a hardware fault.
+            answer: 问题是配置不当造成的，不是硬件故障。
+            hint: not a hardware fault
+          - en: Confusion resulted partly from unclear instructions on the consent form.
+            answer: 同意书上的说明不清楚，也是困惑的部分原因。
+            hint: consent form
+      - key: result-state
+        type: vocab_sentence_building
+        title: 说 result in 失败、变化与 result from 错误
+        vocabWord: result
+        vocabMeaning: 导致；起因于
+        direction: zh_to_en
+        patterns:
+          - chunk: result in failure
+            items:
+              - zh: 忽视灰度可能让发布以失败告终。
+                answer: Ignoring canaries can result in failure at launch.
+                hint: at launch
+              - zh: 过度承诺时间点，项目很容易泡汤。
+                answer: Overpromising timelines can result in failure.
+                hint: Overpromising timelines
+          - chunk: result in changes
+            items:
+              - zh: 新法规会让课表排课方式大变。
+                answer: The new law may result in changes to scheduling.
+                hint: to scheduling
+              - zh: 并购消息足以引发组织架构调整。
+                answer: Merger news could result in changes across teams.
+                hint: across teams
+          - chunk: result from error
+            items:
+              - zh: 账单差错多半出自录入手误。
+                answer: Billing mistakes often result from error at data entry.
+                hint: data entry
+              - zh: 列车联控停车通常是信号逻辑配错。
+                answer: Emergency stops may result from error in signal logic.
+                hint: signal logic
+      - key: result-in-other
+        type: pattern_drill
+        title: 说导致别的后果
+        pattern: result in [something]
+        patternMeaning: 导致……
+        direction: zh_to_en
+        items:
+          - zh: 长期缺睡会导致判断力下降。
+            answer: Chronic sleep loss can result in poorer judgment.
+            hint: poorer judgment
+          - zh: 仓促合并分支可能引发全站回滚。
+            answer: Rushed merges may result in a full rollback.
+            hint: full rollback
+          - zh: 不当裁剪会招致布料浪费更多。
+            answer: Bad cutting may result in more fabric waste.
+            hint: fabric waste
+      - key: result-from-other
+        type: pattern_drill
+        title: 说源于别的原因
+        pattern: result from [cause]
+        patternMeaning: 由……引起
+        direction: zh_to_en
+        items:
+          - zh: 气味刺鼻往往源于密封条老化。
+            answer: Strong odors may result from worn door seals.
+            hint: worn door seals
+          - zh: 课堂走神有时是血糖过低，不是态度问题。
+            answer: Daydreaming may result from low blood sugar.
+            hint: low blood sugar
+          - zh: 音质发闷常因房间吸音不足。
+            answer: Muddy sound can result from poor room absorption.
+            hint: poor room absorption
+      - key: may-result-in-other
+        type: pattern_drill
+        title: 说可能导致别的结果
+        pattern: may result in
+        patternMeaning: 可能导致
+        direction: zh_to_en
+        items:
+          - zh: 忽视绝缘层可能触电。
+            answer: Skipping insulation may result in electric shock.
+            hint: electric shock
+          - zh: 连续通夜加班可能诱发心悸。
+            answer: All-nighters may result in palpitations.
+            hint: palpitations
+          - zh: 无证改装可能让保险失效。
+            answer: Unapproved mods may result in voided coverage.
+            hint: voided coverage
+      - key: ultimately-result-in-other
+        type: pattern_drill
+        title: 说最终导致别的结局
+        pattern: ultimately result in
+        patternMeaning: 最终导致
+        direction: zh_to_en
+        items:
+          - zh: 层层加税最终可能让小店关门。
+            answer: Layered taxes may ultimately result in shop closures.
+            hint: shop closures
+          - zh: 持续微塑料摄入最终会伤肝脏。
+            answer: Microplastic intake may ultimately result in liver damage.
+            hint: liver damage
+          - zh: 拖延保养最终会逼你换整机。
+            answer: Deferred maintenance may ultimately result in full replacement.
+            hint: full replacement
+      - key: result-directly-from-other
+        type: pattern_drill
+        title: 说直接源于别的因素
+        pattern: result directly from
+        patternMeaning: 直接源于
+        direction: zh_to_en
+        items:
+          - zh: 断电事故直接源于调度误操作。
+            answer: The blackout resulted directly from dispatch error.
+            hint: dispatch error
+          - zh: 漏检阳性样本直接源于条码贴反。
+            answer: The miss resulted directly from reversed barcodes.
+            hint: reversed barcodes
+          - zh: 赔偿判决直接源于合同条款遗漏不可抗力。
+            answer: The ruling resulted directly from a missing force majeure clause.
+            hint: force majeure clause
+      - key: result-partly-from-other
+        type: pattern_drill
+        title: 说部分源于别的原因
+        pattern: result partly from
+        patternMeaning: 部分源于
+        direction: zh_to_en
+        items:
+          - zh: 股价下挫部分源于谣言，不全怪业绩。
+            answer: The slide resulted partly from rumors.
+            hint: rumors
+          - zh: 水库干涸部分源于连年少雨，部分源于偷灌。
+            answer: The shortage resulted partly from drought and illegal irrigation.
+            hint: drought and illegal irrigation
+          - zh: 语言退步部分源于久未开口，部分因迁居后环境变化。
+            answer: Rusty speaking resulted partly from silence and partly from relocation.
+            hint: silence and relocation
+      - key: result-in-delay-build
+        type: sentence_decomposition
+        title: 把 result in a delay 说完整
+        sourceKind: chunk
+        sourceText: result in a delay
+        fullSentence: Airline staff apologized because a mislabeled gate mistake resulted in a delay that made passengers miss a connection.
+        fullSentenceZh: 登机口贴错标签的失误造成了延误，让旅客错过后续航班，航司员工为此道歉。
+        levels:
+          - level: 1
+            label: 核心句
+            en: The mistake resulted in a delay.
+            zh: 失误导致了延误。
+            highlight: ''
+            hint: 先说导致延误
+          - level: 2
+            label: 加原因
+            en: A mislabeled gate mistake resulted in a delay.
+            zh: 登机口标错造成了延误。
+            highlight: mislabeled gate
+            hint: 加上登机口标错
+          - level: 3
+            label: 完整句
+            en: Airline staff apologized because a mislabeled gate mistake resulted in a delay that made passengers miss a connection.
+            zh: 登机口贴错标签的失误造成了延误，让旅客错过后续航班，航司员工为此道歉。
+            highlight: miss a connection
+            hint: 补上错过后续航班
+      - key: result-from-error-build
+        type: sentence_decomposition
+        title: 把 result from error 说完整
+        sourceKind: chunk
+        sourceText: result from error
+        fullSentence: Investigators concluded most outages result from error in change tickets when teams skip peer review before deploy.
+        fullSentenceZh: 调查认为，多数宕机源于变更单上的错误——团队在上线前跳过了同行评审。
+        levels:
+          - level: 1
+            label: 核心句
+            en: Most outages result from error in change tickets.
+            zh: 多数宕机源于变更单错误。
+            highlight: ''
+            hint: 先说宕机源于变更错误
+          - level: 2
+            label: 加条件
+            en: Most outages result from error when teams skip peer review.
+            zh: 团队跳过同行评审时，宕机多源于错误。
+            highlight: skip peer review
+            hint: 加上跳过评审
+          - level: 3
+            label: 完整句
+            en: Investigators concluded most outages result from error in change tickets when teams skip peer review before deploy.
+            zh: 调查认为，多数宕机源于变更单上的错误——团队在上线前跳过了同行评审。
+            highlight: Investigators concluded
+            hint: 补上调查结论

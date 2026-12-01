@@ -1,0 +1,35 @@
+learning:
+  exercises:
+    pipeline:
+      - key: 13-know-forms
+        type: pattern_drill
+        title: know：三种形式选用
+        pattern: know / knew / known
+        patternMeaning: know
+        direction: zh_to_en
+        items:
+          - zh: "我知道答案。（\r）"
+            answer: I know the answer.
+            hint: 选用正确的 know 形式
+          - zh: "我当时就知道有些不对劲。（\r）"
+            answer: I knew something was wrong.
+            hint: 选用正确的 know 形式
+          - zh: "我从大学起就认识她。（## 使用要点\r）"
+            answer: I've known her since university.
+            hint: 选用正确的 know 形式
+      - key: 13-know-forms-listen
+        type: pattern_drill
+        title: 听辨 know 的形式
+        pattern: know / knew / known
+        patternMeaning: know
+        direction: en_to_zh
+        items:
+          - en: I know the answer.
+            answer: "我知道答案。（\r）"
+            hint: 先找时态线索，再判断是 V1 / V2 / V3
+          - en: I knew something was wrong.
+            answer: "我当时就知道有些不对劲。（\r）"
+            hint: 先找时态线索，再判断是 V1 / V2 / V3
+          - en: I've known her since university.
+            answer: "我从大学起就认识她。（## 使用要点\r）"
+            hint: 先找时态线索，再判断是 V1 / V2 / V3

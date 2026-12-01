@@ -1,0 +1,386 @@
+learning:
+  exercises:
+    pipeline:
+      - key: regular-checks-ensure-quality
+        kind: chunk
+        type: chunk_substitution
+        title: 说定期检查保质量
+        chunk: regular checks ensure quality
+        chunkMeaning: 例行检查保障质量
+        direction: zh_to_en
+        items:
+          - zh: 定期检查能确保质量。
+            answer: Regular checks ensure quality.
+            hint: Regular checks
+          - zh: 产线靠定期检查确保质量。
+            answer: The line relies on regular checks to ensure quality.
+            hint: The line relies on
+          - zh: 没有定期检查就难以确保质量。
+            answer: Without regular checks, it's hard to ensure quality.
+            hint: Without regular checks
+      - key: designed-to-ensure-safety
+        kind: chunk
+        type: chunk_substitution
+        title: 说规则旨在保安全
+        chunk: rules are designed to ensure safety
+        chunkMeaning: 规则为安全而设
+        direction: zh_to_en
+        items:
+          - zh: 这些规则旨在确保安全。
+            answer: These rules are designed to ensure safety.
+            hint: These rules
+          - zh: 新流程同样为保障安全而设计。
+            answer: The new workflow is also designed to ensure safety.
+            hint: new workflow
+          - zh: 园区规定都是为了确保参观者的安全。
+            answer: Campus rules are designed to ensure visitors' safety.
+            hint: visitors' safety
+      - key: policy-ensures-equal-access
+        kind: chunk
+        type: chunk_substitution
+        title: 说政策保证平等访问
+        chunk: policy ensures equal access to the service
+        chunkMeaning: 政策保障人人可用服务
+        direction: zh_to_en
+        items:
+          - zh: 这项政策确保人人平等使用服务。
+            answer: This policy ensures equal access to the service.
+            hint: This policy
+          - zh: 修订后的条例仍要保证平等访问。
+            answer: The revised rules still ensure equal access to the service.
+            hint: revised rules
+          - zh: 无障碍条款旨在确保平等获取服务。
+            answer: The accessibility clause is meant to ensure equal access to the service.
+            hint: accessibility clause
+      - key: backup-ensures-continuity
+        kind: chunk
+        type: chunk_substitution
+        title: 说备份保障业务连续
+        chunk: backup system is designed to ensure continuity
+        chunkMeaning: 备份系统保证不中断
+        direction: zh_to_en
+        items:
+          - zh: 备份系统旨在确保业务连续性。
+            answer: The backup system is designed to ensure continuity.
+            hint: backup system
+          - zh: 异地容灾同样为保证连续运行而设计。
+            answer: The disaster recovery site is designed to ensure continuity.
+            hint: disaster recovery site
+          - zh: 多活架构就是为了确保服务不断。
+            answer: A multi-active setup is designed to ensure continuity.
+            hint: multi-active setup
+      - key: testing-helps-ensure-reliability
+        kind: chunk
+        type: chunk_substitution
+        title: 说测试有助保可靠
+        chunk: testing helps ensure reliability
+        chunkMeaning: 测试提高可靠性
+        direction: zh_to_en
+        items:
+          - zh: 测试有助于确保可靠性。
+            answer: Testing helps ensure reliability.
+            hint: Testing helps
+          - zh: 回归测试帮我们在上线前确保可靠性。
+            answer: Regression tests help ensure reliability before launch.
+            hint: Regression tests；before launch
+          - zh: 压力测试同样有助于确保系统可靠。
+            answer: Load testing also helps ensure reliability.
+            hint: Load testing
+      - key: template-ensures-consistency
+        kind: chunk
+        type: chunk_substitution
+        title: 说模板保证一致
+        chunk: template helps ensure consistency
+        chunkMeaning: 模板统一格式与口径
+        direction: zh_to_en
+        items:
+          - zh: 模板有助于确保一致性。
+            answer: The template helps ensure consistency.
+            hint: The template
+          - zh: 共用模板能帮各组确保表述一致。
+            answer: A shared template helps teams ensure consistency.
+            hint: shared template
+          - zh: 标准幻灯片是为确保风格一致而备的。
+            answer: Standard slides are there to help ensure consistency.
+            hint: Standard slides
+      - key: checked-to-ensure-accuracy
+        kind: chunk
+        type: chunk_substitution
+        title: 说核查为保证准确
+        chunk: results are checked to ensure accuracy
+        chunkMeaning: 核对结果求准确
+        direction: zh_to_en
+        items:
+          - zh: 所有结果都会核查以确保准确。
+            answer: All results are checked to ensure accuracy.
+            hint: All results
+          - zh: 出版前数据要反复核对保证准确。
+            answer: Data is checked again before publication to ensure accuracy.
+            hint: before publication
+          - zh: 双人复核旨在确保数字准确无误。
+            answer: Dual review is used to ensure accuracy.
+            hint: Dual review
+      - key: process-ensures-compliance
+        kind: chunk
+        type: chunk_substitution
+        title: 说流程确保合规
+        chunk: process ensures compliance with regulations
+        chunkMeaning: 流程满足法规要求
+        direction: zh_to_en
+        items:
+          - zh: 这套流程确保符合法规。
+            answer: This process ensures compliance with regulations.
+            hint: This process
+          - zh: 内审流程要保证遵守监管规定。
+            answer: The audit process ensures compliance with regulations.
+            hint: audit process
+          - zh: 审批链的存在就是为了确保合规。
+            answer: The approval chain exists to ensure compliance with regulations.
+            hint: approval chain
+      - key: testing-ensure-long-term-stability
+        kind: chunk
+        type: chunk_substitution
+        title: 说还要测保长期稳定
+        chunk: more testing is needed to ensure long-term stability
+        chunkMeaning: 需更多测试保长久稳定
+        direction: zh_to_en
+        items:
+          - zh: 还需更多测试以确保长期稳定。
+            answer: More testing is needed to ensure long-term stability.
+            hint: More testing is needed
+          - zh: 耐力试验是为确保长期稳定不可少的一步。
+            answer: Endurance tests are needed to ensure long-term stability.
+            hint: Endurance tests
+          - zh: 在量产前，我们还得加测来确保长期稳定。
+            answer: Before mass production, we still need more testing to ensure long-term stability.
+            hint: Before mass production
+      - key: repeated-review-helps-ensure
+        kind: chunk
+        type: chunk_substitution
+        title: 说反复复习有助把关
+        chunk: repeated review helps ensure
+        chunkMeaning: 多轮复习更稳妥
+        direction: zh_to_en
+        items:
+          - zh: 反复复习有助于确保不出差错。
+            answer: Repeated review helps ensure there are no mistakes.
+            hint: no mistakes
+          - zh: 每周复盘能帮团队确保目标一致。
+            answer: Weekly review helps ensure the team stays aligned.
+            hint: stays aligned
+          - zh: 对照清单再读一遍，有助于确保没漏项。
+            answer: Going through the checklist again helps ensure nothing is missed.
+            hint: nothing is missed
+      - key: ensure-listen
+        kind: chunk
+        type: chunk_substitution
+        title: 听懂 ensure 怎么说
+        chunk: ensure
+        chunkMeaning: 确保
+        direction: en_to_zh
+        items:
+          - en: Testing helps ensure reliability, but it can't catch every edge case.
+            answer: 测试有助于确保可靠，但没法覆盖每个边界情况。
+            hint: edge case
+          - en: The policy ensures equal access to the service for all residents.
+            answer: 这项政策确保所有居民平等使用服务。
+            hint: residents
+          - en: More testing is needed to ensure long-term stability after the redesign.
+            answer: 改版后还需更多测试来确保长期稳定。
+            hint: after the redesign
+      - key: ensure-that-listen
+        kind: chunk
+        type: chunk_substitution
+        title: 听懂 ensure that 从句
+        chunk: ensure that
+        chunkMeaning: 确保……
+        direction: en_to_zh
+        items:
+          - en: Please ensure that both names match before you submit the form.
+            answer: 提交前请确保两个姓名一致。
+            hint: match
+          - en: We need to ensure that everyone receives the same information.
+            answer: 我们需要确保每个人都收到相同的信息。
+            hint: same information
+          - en: The backup plan ensures that work can continue if the main site fails.
+            answer: 备份方案确保主站故障时工作仍能继续。
+            hint: main site fails
+      - key: ensure-state
+        type: vocab_sentence_building
+        title: 说确保一致、准确与合规
+        vocabWord: ensure
+        vocabMeaning: 确保
+        direction: zh_to_en
+        patterns:
+          - chunk: ensure consistency
+            items:
+              - zh: 共用术语表能确保表述一致。
+                answer: A shared glossary helps ensure consistency.
+                hint: shared glossary
+              - zh: 样式指南用来确保视觉一致。
+                answer: The style guide is used to ensure consistency.
+                hint: style guide
+          - chunk: ensure accuracy
+            items:
+              - zh: 事实核查岗位负责确保报道准确。
+                answer: Fact-checkers work to ensure accuracy.
+                hint: Fact-checkers
+              - zh: 采血前要双人核对，确保准确。
+                answer: Before drawing blood, two nurses verify details to ensure accuracy.
+                hint: verify details
+          - chunk: ensure compliance
+            items:
+              - zh: 培训旨在确保员工遵守合规要求。
+                answer: Training aims to ensure compliance.
+                hint: Training aims
+              - zh: 日志留存是为了确保合规审计有依据。
+                answer: Log retention helps ensure compliance with audits.
+                hint: with audits
+      - key: ensure-that-other
+        type: pattern_drill
+        title: 说确保别的情况
+        pattern: How can we ensure that [clause]?
+        patternMeaning: 怎样才能确保……？
+        direction: zh_to_en
+        items:
+          - zh: 我们怎样才能确保数据不被误删？
+            answer: How can we ensure that data won't be deleted by mistake?
+            hint: deleted by mistake
+          - zh: 怎样才能确保新手也能跟上节奏？
+            answer: How can we ensure that beginners can keep up?
+            hint: keep up
+          - zh: 如何确保各方在签字前看清条款？
+            answer: How can we ensure that everyone reads the terms before signing?
+            hint: before signing
+      - key: help-ensure-other
+        type: pattern_drill
+        title: 说有助于确保别的事
+        pattern: help ensure [something]
+        patternMeaning: 有助于确保
+        direction: zh_to_en
+        items:
+          - zh: 明确分工有助于确保按时交付。
+            answer: Clear roles help ensure on-time delivery.
+            hint: on-time delivery
+          - zh: 同行评审有助于确保论点站得住脚。
+            answer: Peer review helps ensure the argument holds up.
+            hint: holds up
+          - zh: 预热环境有助于确保演示不出岔子。
+            answer: A dry run helps ensure the demo goes smoothly.
+            hint: goes smoothly
+      - key: designed-to-ensure-other
+        type: pattern_drill
+        title: 说为别的事而设计以保障
+        pattern: be designed to ensure [something]
+        patternMeaning: 旨在确保
+        direction: zh_to_en
+        items:
+          - zh: 加密层旨在确保数据传输安全。
+            answer: The encryption layer is designed to ensure secure transmission.
+            hint: secure transmission
+          - zh: 双签流程为保证审批公正而设计。
+            answer: Dual sign-off is designed to ensure fair approvals.
+            hint: fair approvals
+          - zh: 限流机制是为确保高峰时不宕机。
+            answer: Rate limiting is designed to ensure uptime during peaks.
+            hint: during peaks
+      - key: ensure-safety-other
+        type: pattern_drill
+        title: 说确保别处的安全
+        pattern: ensure safety
+        patternMeaning: 确保安全
+        direction: zh_to_en
+        items:
+          - zh: 施工前必须确保现场安全。
+            answer: You must ensure safety on site before work begins.
+            hint: on site
+          - zh: 实验守则要求我们首先确保操作者安全。
+            answer: Lab rules require us to ensure safety for operators first.
+            hint: operators
+          - zh: 新版脚手架规范要帮工地确保高空作业安全。
+            answer: The new scaffolding code helps sites ensure safety at height.
+            hint: at height
+      - key: ensure-access-other
+        type: pattern_drill
+        title: 说确保能获得别的东西
+        pattern: ensure access to [something]
+        patternMeaning: 确保能够访问/获得
+        direction: zh_to_en
+        items:
+          - zh: 图书馆要确保学生能访问期刊数据库。
+            answer: The library must ensure access to journal databases.
+            hint: journal databases
+          - zh: 开放数据政策旨在确保公众获取统计资料。
+            answer: Open-data policy aims to ensure access to public statistics.
+            hint: public statistics
+          - zh: 备用入口用来确保员工在 outage 时仍能访问系统。
+            answer: A fallback entry ensures access to the system during outages.
+            hint: during outages
+      - key: ensure-long-term-other
+        type: pattern_drill
+        title: 说确保别的长期目标
+        pattern: ensure long-term stability
+        patternMeaning: 确保长期稳定
+        direction: zh_to_en
+        items:
+          - zh: 储备金政策要确保财政长期稳定。
+            answer: Reserve policy should ensure long-term stability.
+            hint: Reserve policy
+          - zh: 物种恢复计划要保障生态长期稳定。
+            answer: The recovery plan must ensure long-term stability of the habitat.
+            hint: habitat
+          - zh: 架构师担心新依赖会破坏长期稳定。
+            answer: Architects worry the new dependency could undermine long-term stability.
+            hint: undermine
+      - key: ensure-accuracy-build
+        type: sentence_decomposition
+        title: 把为确保准确说完整
+        sourceKind: chunk
+        sourceText: checked to ensure accuracy
+        fullSentence: Before we publish the report, all figures are checked twice to ensure accuracy and avoid misleading comparisons.
+        fullSentenceZh: 报告发布前，所有数字会核对两遍，以确保准确、避免误导性对比。
+        levels:
+          - level: 1
+            label: 核心句
+            en: We check the figures to ensure accuracy.
+            zh: 我们核对数字以确保准确。
+            highlight: ''
+            hint: 先说核对求准确
+          - level: 2
+            label: 加时机
+            en: Before publication, we check the figures to ensure accuracy.
+            zh: 发布前我们核对数字以确保准确。
+            highlight: Before publication
+            hint: 加上发布前
+          - level: 3
+            label: 完整句
+            en: Before we publish the report, all figures are checked twice to ensure accuracy and avoid misleading comparisons.
+            zh: 报告发布前，所有数字会核对两遍，以确保准确、避免误导性对比。
+            highlight: misleading comparisons
+            hint: 补上避免误导对比
+      - key: ensure-compliance-build
+        type: sentence_decomposition
+        title: 把确保合规说完整
+        sourceKind: chunk
+        sourceText: process ensures compliance with regulations
+        fullSentence: Our onboarding process ensures compliance with regulations, so new hires cannot access customer data until training is complete.
+        fullSentenceZh: 入职流程确保符合法规，新员工在完成培训前不能接触客户数据。
+        levels:
+          - level: 1
+            label: 核心句
+            en: The process ensures compliance with regulations.
+            zh: 该流程确保符合法规。
+            highlight: ''
+            hint: 先说流程保合规
+          - level: 2
+            label: 加对象
+            en: Our onboarding process ensures compliance with regulations.
+            zh: 我们的入职流程确保符合法规。
+            highlight: onboarding
+            hint: 点明入职流程
+          - level: 3
+            label: 完整句
+            en: Our onboarding process ensures compliance with regulations, so new hires cannot access customer data until training is complete.
+            zh: 入职流程确保符合法规，新员工在完成培训前不能接触客户数据。
+            highlight: until training is complete
+            hint: 补上培训完成前限制

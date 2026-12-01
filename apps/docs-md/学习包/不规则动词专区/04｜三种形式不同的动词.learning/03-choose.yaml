@@ -1,0 +1,35 @@
+learning:
+  exercises:
+    pipeline:
+      - key: 03-choose-forms
+        type: pattern_drill
+        title: choose：三种形式选用
+        pattern: choose / chose / chosen
+        patternMeaning: choose
+        direction: zh_to_en
+        items:
+          - zh: "你可以选任何喜欢的座位。（\r）"
+            answer: You can choose whichever seat you like.
+            hint: 选用正确的 choose 形式
+          - zh: "我选了更便宜的方案。（\r）"
+            answer: I chose the cheaper option.
+            hint: 选用正确的 choose 形式
+          - zh: "新主席已经选出来了。（## 使用要点\r）"
+            answer: A new chairperson has been chosen.
+            hint: 选用正确的 choose 形式
+      - key: 03-choose-forms-listen
+        type: pattern_drill
+        title: 听辨 choose 的形式
+        pattern: choose / chose / chosen
+        patternMeaning: choose
+        direction: en_to_zh
+        items:
+          - en: You can choose whichever seat you like.
+            answer: "你可以选任何喜欢的座位。（\r）"
+            hint: 先找时态线索，再判断是 V1 / V2 / V3
+          - en: I chose the cheaper option.
+            answer: "我选了更便宜的方案。（\r）"
+            hint: 先找时态线索，再判断是 V1 / V2 / V3
+          - en: A new chairperson has been chosen.
+            answer: "新主席已经选出来了。（## 使用要点\r）"
+            hint: 先找时态线索，再判断是 V1 / V2 / V3

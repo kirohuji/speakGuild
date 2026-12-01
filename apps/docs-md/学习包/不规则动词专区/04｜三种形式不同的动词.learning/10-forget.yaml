@@ -1,0 +1,35 @@
+learning:
+  exercises:
+    pipeline:
+      - key: 10-forget-forms
+        type: pattern_drill
+        title: forget：三种形式选用
+        pattern: forget / forgot / forgotten
+        patternMeaning: forget
+        direction: zh_to_en
+        items:
+          - zh: "别忘了带钥匙。（\r）"
+            answer: Don't forget your keys.
+            hint: 选用正确的 forget 形式
+          - zh: "我忘记密码了。（\r）"
+            answer: I forgot my password.
+            hint: 选用正确的 forget 形式
+          - zh: "我现在想不起他的名字了。（## 使用要点\r）"
+            answer: I've forgotten his name.
+            hint: 选用正确的 forget 形式
+      - key: 10-forget-forms-listen
+        type: pattern_drill
+        title: 听辨 forget 的形式
+        pattern: forget / forgot / forgotten
+        patternMeaning: forget
+        direction: en_to_zh
+        items:
+          - en: Don't forget your keys.
+            answer: "别忘了带钥匙。（\r）"
+            hint: 先找时态线索，再判断是 V1 / V2 / V3
+          - en: I forgot my password.
+            answer: "我忘记密码了。（\r）"
+            hint: 先找时态线索，再判断是 V1 / V2 / V3
+          - en: I've forgotten his name.
+            answer: "我现在想不起他的名字了。（## 使用要点\r）"
+            hint: 先找时态线索，再判断是 V1 / V2 / V3

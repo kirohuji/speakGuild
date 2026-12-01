@@ -1,0 +1,41 @@
+learning:
+  exercises:
+    pipeline:
+      - key: wheres-the-nearest
+        type: pattern_drill
+        title: Where's the nearest：公交站、地铁、酒店和洗手间
+        pattern: Where's the nearest [noun]?
+        patternMeaning: 最近的……在哪里？
+        direction: zh_to_en
+        items:
+          - zh: 最近的公交站在哪里？
+            answer: Where's the nearest bus stop?
+            hint: nearest 放在设施前面
+          - zh: 最近的地铁站在哪里？
+            answer: Where's the nearest subway station?
+            hint: 换成 subway station
+          - zh: 这附近有出租车乘车点吗？最近的在哪里？
+            answer: Is there a taxi stand near here? Where's the nearest one?
+            hint: one 指刚才说的乘车点
+          - zh: 最近的洗手间不在车站里。那在哪里？
+            answer: The nearest restroom isn't in the station. Where is it?
+            hint: 先说不在车站里
+          - zh: 她在找酒店。最近的酒店在哪里？
+            answer: She's looking for a hotel. Where's the nearest hotel?
+            hint: 先说在找，再用 Where's the nearest hotel
+      - key: wheres-the-nearest-listen
+        type: pattern_drill
+        title: 听懂最近的设施在哪里
+        pattern: Where's the nearest [noun]?
+        patternMeaning: 最近的……在哪里？
+        direction: en_to_zh
+        items:
+          - en: Where's the nearest taxi stand?
+            answer: 最近的出租车乘车点在哪里？
+            hint: taxi stand 是出租车上车点
+          - en: Where's the nearest entrance?
+            answer: 最近的入口在哪里？
+            hint: entrance 是入口
+          - en: 'A: Where''s the nearest bus stop? B: Just outside the station.'
+            answer: A：最近的公交站在哪里？B：就在车站外面。
+            hint: outside the station 是车站外面

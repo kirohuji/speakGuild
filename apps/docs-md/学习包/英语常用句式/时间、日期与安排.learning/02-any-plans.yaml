@@ -1,0 +1,41 @@
+learning:
+  exercises:
+    pipeline:
+      - key: any-plans
+        type: pattern_drill
+        title: Do you have any plans：今晚、周末、他、没有安排
+        pattern: Do you have any plans [time]?
+        patternMeaning: 你……有什么安排吗？
+        direction: zh_to_en
+        items:
+          - zh: 你今晚有什么安排吗？
+            answer: Do you have any plans tonight?
+            hint: any plans 是有没有安排
+          - zh: 你这个周末有安排吗？
+            answer: Do you have any plans this weekend?
+            hint: this weekend 是这个周末
+          - zh: 他明天有安排吗？
+            answer: Does he have any plans tomorrow?
+            hint: 换成 he，用 Does he
+          - zh: 我下班后没什么安排。
+            answer: I don't have any plans after work.
+            hint: don't have any plans 是没有安排
+          - zh: 你下班后有安排吗？没什么。
+            answer: 'A: Do you have any plans after work? B: Not really.'
+            hint: Not really 是没什么
+      - key: any-plans-listen
+        type: pattern_drill
+        title: 听懂有没有安排
+        pattern: Do you have any plans [time]?
+        patternMeaning: 你……有什么安排吗？
+        direction: en_to_zh
+        items:
+          - en: Do you have any plans on Friday?
+            answer: 你周五有安排吗？
+            hint: on Friday 是周五
+          - en: She doesn't have any plans this weekend.
+            answer: 她这个周末没什么安排。
+            hint: doesn't have 是否定
+          - en: 'A: Do you have any plans tonight? B: Not really.'
+            answer: A：你今晚有安排吗？B：没什么。
+            hint: Not really 是委婉地说没有

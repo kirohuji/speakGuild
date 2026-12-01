@@ -1,0 +1,386 @@
+learning:
+  exercises:
+    pipeline:
+      - key: platform-facilitates-communication
+        kind: chunk
+        type: chunk_substitution
+        title: 说平台促进团队沟通
+        chunk: platform facilitates communication between teams
+        chunkMeaning: 平台帮各组沟通
+        direction: zh_to_en
+        items:
+          - zh: 这个平台促进团队之间的沟通。
+            answer: The platform facilitates communication between teams.
+            hint: The platform
+          - zh: 内部论坛同样能促进跨团队沟通。
+            answer: The internal forum also facilitates communication between teams.
+            hint: internal forum
+          - zh: 统一频道就是为了方便团队沟通。
+            answer: Shared channels are there to facilitate communication between teams.
+            hint: Shared channels
+      - key: examples-facilitate-learning
+        kind: chunk
+        type: chunk_substitution
+        title: 说视觉例子促学习
+        chunk: visual examples can facilitate learning
+        chunkMeaning: 图示有助学
+        direction: zh_to_en
+        items:
+          - zh: 视觉例子能促进学习。
+            answer: Visual examples can facilitate learning.
+            hint: Visual examples
+          - zh: 动图往往比纯文字更能促进学习。
+            answer: Animated demos often facilitate learning better than text alone.
+            hint: Animated demos
+          - zh: 老师在课上用实物促进学习。
+            answer: The teacher uses real objects in class to facilitate learning.
+            hint: real objects
+      - key: system-facilitates-access
+        kind: chunk
+        type: chunk_substitution
+        title: 说系统便于获取信息
+        chunk: system facilitates access to information
+        chunkMeaning: 系统让人更容易查资料
+        direction: zh_to_en
+        items:
+          - zh: 该系统便于获取信息。
+            answer: The system facilitates access to information.
+            hint: The system
+          - zh: 全文检索显著促进了信息获取。
+            answer: Full-text search greatly facilitates access to information.
+            hint: Full-text search
+          - zh: 开放 API 旨在促进信息访问。
+            answer: The open API is meant to facilitate access to information.
+            hint: open API
+      - key: designed-to-facilitate-discussion
+        kind: chunk
+        type: chunk_substitution
+        title: 说题目为讨论而设
+        chunk: questions were designed to facilitate discussion
+        chunkMeaning: 问题用来引出讨论
+        direction: zh_to_en
+        items:
+          - zh: 这些问题是为促进讨论而设计的。
+            answer: These questions were designed to facilitate discussion.
+            hint: These questions
+          - zh: 破冰题同样旨在促进讨论。
+            answer: Icebreakers were also designed to facilitate discussion.
+            hint: Icebreakers
+          - zh: 主持稿里的追问是为了促进现场讨论。
+            answer: Follow-up prompts in the script facilitate discussion on site.
+            hint: Follow-up prompts
+      - key: interface-facilitates-navigation
+        kind: chunk
+        type: chunk_substitution
+        title: 说界面方便导航
+        chunk: interface is designed to facilitate navigation
+        chunkMeaning: 界面帮用户找路
+        direction: zh_to_en
+        items:
+          - zh: 界面为便于导航而设计。
+            answer: The interface is designed to facilitate navigation.
+            hint: The interface
+          - zh: 面包屑导航旨在促进页面跳转。
+            answer: Breadcrumbs are designed to facilitate navigation.
+            hint: Breadcrumbs
+          - zh: 大屏地图帮助来访者在博物馆里导航。
+            answer: The floor map facilitates navigation inside the museum.
+            hint: floor map
+      - key: automation-greatly-facilitates
+        kind: chunk
+        type: chunk_substitution
+        title: 说自动化大大便利处理
+        chunk: automation greatly facilitates data processing
+        chunkMeaning: 自动化让数据处理省事
+        direction: zh_to_en
+        items:
+          - zh: 自动化大大促进了数据处理。
+            answer: Automation greatly facilitates data processing.
+            hint: Automation greatly
+          - zh: 脚本批量导入极大便利了数据处理。
+            answer: Scripted imports greatly facilitate data processing.
+            hint: Scripted imports
+          - zh: 流水线是为大大促进数据处理而建。
+            answer: The pipeline was built to greatly facilitate data processing.
+            hint: pipeline
+      - key: shared-tools-facilitate-cooperation
+        kind: chunk
+        type: chunk_substitution
+        title: 说共享工具促合作
+        chunk: shared tools facilitate cooperation
+        chunkMeaning: 共用工具好协作
+        direction: zh_to_en
+        items:
+          - zh: 共享工具有助于促进合作。
+            answer: Shared tools facilitate cooperation.
+            hint: Shared tools
+          - zh: 共用白板让跨时区合作更容易。
+            answer: A shared whiteboard facilitates cooperation across time zones.
+            hint: across time zones
+          - zh: 统一的设计库旨在促进部门合作。
+            answer: A unified design library facilitates cooperation between departments.
+            hint: between departments
+      - key: diagram-facilitates-understanding
+        kind: chunk
+        type: chunk_substitution
+        title: 说示意图助理解
+        chunk: diagram facilitates understanding
+        chunkMeaning: 一图胜千言
+        direction: zh_to_en
+        items:
+          - zh: 这张示意图有助于理解。
+            answer: This diagram facilitates understanding.
+            hint: This diagram
+          - zh: 流程图能迅速促进对机制的理解。
+            answer: A flowchart quickly facilitates understanding of the mechanism.
+            hint: flowchart
+          - zh: 分层架构图旨在帮助理解系统。
+            answer: The layered architecture diagram facilitates understanding of the system.
+            hint: architecture diagram
+      - key: design-facilitates-interaction
+        kind: chunk
+        type: chunk_substitution
+        title: 说设计促进互动
+        chunk: design facilitates user interaction
+        chunkMeaning: 设计让用户愿互动
+        direction: zh_to_en
+        items:
+          - zh: 这种设计促进用户互动。
+            answer: This design facilitates user interaction.
+            hint: This design
+          - zh: 话题卡片旨在促进课堂互动。
+            answer: Topic cards are meant to facilitate user interaction in class.
+            hint: Topic cards
+          - zh: 实时投票功能促进了观众互动。
+            answer: Live polls facilitate user interaction with the audience.
+            hint: Live polls
+      - key: guide-facilitates-smooth-transition
+        kind: chunk
+        type: chunk_substitution
+        title: 说指南助平稳过渡
+        chunk: guide to facilitate a smooth transition
+        chunkMeaning: 指南帮顺利交接
+        direction: zh_to_en
+        items:
+          - zh: 团队准备了一份指南以促进平稳过渡。
+            answer: The team prepared a guide to facilitate a smooth transition.
+            hint: prepared a guide
+          - zh: 手册旨在帮助客户顺利过渡到新系统。
+            answer: The handbook aims to facilitate a smooth transition to the new system.
+            hint: new system
+          - zh: 结对在岗一周是为了促进平稳交接。
+            answer: Shadowing for a week is meant to facilitate a smooth transition.
+            hint: Shadowing
+      - key: facilitate-listen
+        kind: chunk
+        type: chunk_substitution
+        title: 听懂 facilitate 怎么说
+        chunk: facilitate
+        chunkMeaning: 促进；使便利
+        direction: en_to_zh
+        items:
+          - en: Shared tools facilitate cooperation, but people still need shared goals.
+            answer: 共享工具促进合作，但大家仍要有共同目标。
+            hint: shared goals
+          - en: The diagram facilitates understanding of how the parts connect.
+            answer: 示意图有助于理解各部件如何衔接。
+            hint: parts connect
+          - en: Automation greatly facilitates data processing during peak hours.
+            answer: 高峰期自动化大大便利了数据处理。
+            hint: peak hours
+      - key: facilitates-doing-listen
+        kind: chunk
+        type: chunk_substitution
+        title: 听懂 facilitate 接动名词
+        chunk: facilitates
+        chunkMeaning: 促进……
+        direction: en_to_zh
+        items:
+          - en: Visual examples can facilitate learning without translating every word.
+            answer: 视觉例子能促进学习，不必逐词翻译。
+            hint: translating
+          - en: The platform facilitates communication between teams in different countries.
+            answer: 这个平台促进不同国家团队之间的沟通。
+            hint: different countries
+          - en: A short checklist facilitates a smooth transition when you change jobs.
+            answer: 跳槽时一份短清单有助于平稳过渡。
+            hint: change jobs
+      - key: facilitate-state
+        type: vocab_sentence_building
+        title: 说促进合作、理解与过渡
+        vocabWord: facilitate
+        vocabMeaning: 促进；使便利
+        direction: zh_to_en
+        patterns:
+          - chunk: facilitate cooperation
+            items:
+              - zh: 联合 KPI 表用来促进部门合作。
+                answer: Shared KPIs facilitate cooperation across departments.
+                hint: Shared KPIs
+              - zh: 轮换主持人能促进小组合作。
+                answer: Rotating facilitators facilitate cooperation in the group.
+                hint: Rotating facilitators
+          - chunk: facilitate understanding
+            items:
+              - zh: 类比能促进对抽象概念的理解。
+                answer: Analogies facilitate understanding of abstract ideas.
+                hint: abstract ideas
+              - zh: 双语摘要帮助促进跨文化理解。
+                answer: Bilingual summaries facilitate understanding across cultures.
+                hint: across cultures
+          - chunk: facilitate a smooth transition
+            items:
+              - zh: 交接文档促进平稳过渡。
+                answer: Handover docs facilitate a smooth transition.
+                hint: Handover docs
+              - zh: 试运行一周能促进新旧流程平稳过渡。
+                answer: A one-week pilot facilitates a smooth transition between workflows.
+                hint: between workflows
+      - key: facilitates-doing-other
+        type: pattern_drill
+        title: 说促进做别的事
+        pattern: '[Something] facilitates [doing].'
+        patternMeaning: ……促进/便于做……
+        direction: zh_to_en
+        items:
+          - zh: 统一模板促进快速写报告。
+            answer: A unified template facilitates writing reports quickly.
+            hint: writing reports
+          - zh: 低代码界面促进业务人员自己改流程。
+            answer: A low-code UI facilitates letting business users adjust workflows.
+            hint: adjust workflows
+          - zh: 远程桌面促进在家调试设备。
+            answer: Remote desktop facilitates debugging devices from home.
+            hint: debugging devices
+      - key: greatly-facilitate-other
+        type: pattern_drill
+        title: 说大大促进别的事
+        pattern: greatly facilitate [something]
+        patternMeaning: 大大促进
+        direction: zh_to_en
+        items:
+          - zh: 机器翻译大大促进了跨语言阅读。
+            answer: Machine translation greatly facilitates cross-language reading.
+            hint: cross-language reading
+          - zh: 电子签章大大促进了合同流转。
+            answer: E-signatures greatly facilitate contract turnaround.
+            hint: contract turnaround
+          - zh: 预制构件大大促进了现场施工。
+            answer: Prefab modules greatly facilitate on-site construction.
+            hint: on-site construction
+      - key: facilitate-cooperation-other
+        type: pattern_drill
+        title: 说促进别处的合作
+        pattern: facilitate cooperation
+        patternMeaning: 促进合作
+        direction: zh_to_en
+        items:
+          - zh: 透明预算能促进供应商合作。
+            answer: Transparent budgets facilitate cooperation with vendors.
+            hint: vendors
+          - zh: 联合复盘能促进校际合作。
+            answer: Joint debriefs facilitate cooperation between schools.
+            hint: between schools
+          - zh: 共享实验数据能促进科研合作。
+            answer: Shared lab data facilitates cooperation in research.
+            hint: in research
+      - key: facilitate-access-other
+        type: pattern_drill
+        title: 说便于获取别的东西
+        pattern: facilitate access to [something]
+        patternMeaning: 便于获取
+        direction: zh_to_en
+        items:
+          - zh: 坡道和电梯便于轮椅使用者进出。
+            answer: Ramps and lifts facilitate access to the building.
+            hint: building
+          - zh: 字幕功能便于听障观众获取内容。
+            answer: Captions facilitate access to the content for deaf viewers.
+            hint: deaf viewers
+          - zh: 镜像站点便于偏远地区获取资料。
+            answer: Mirror sites facilitate access to materials in remote areas.
+            hint: remote areas
+      - key: designed-to-facilitate-other
+        type: pattern_drill
+        title: 说为别处便利而设计
+        pattern: be designed to facilitate [something]
+        patternMeaning: 旨在促进
+        direction: zh_to_en
+        items:
+          - zh: 圆桌座位旨在促进坦诚讨论。
+            answer: Round tables are designed to facilitate open discussion.
+            hint: open discussion
+          - zh: 双语文档旨在促进跨国协作。
+            answer: Bilingual docs are designed to facilitate cross-border collaboration.
+            hint: cross-border collaboration
+          - zh: 新手引导旨在促进快速上手。
+            answer: Onboarding tours are designed to facilitate getting started quickly.
+            hint: getting started
+      - key: facilitate-interaction-other
+        type: pattern_drill
+        title: 说促进别处的互动
+        pattern: facilitate interaction
+        patternMeaning: 促进互动
+        direction: zh_to_en
+        items:
+          - zh: 分组讨论房间促进了小组互动。
+            answer: Breakout rooms facilitate interaction in small groups.
+            hint: small groups
+          - zh: 共创白板促进了线上线下互动。
+            answer: A co-editing board facilitates interaction online and offline.
+            hint: online and offline
+          - zh: 匿名提问墙促进了害羞学生的互动。
+            answer: An anonymous question wall facilitates interaction from shy students.
+            hint: shy students
+      - key: facilitate-discussion-build
+        type: sentence_decomposition
+        title: 把促进讨论说完整
+        sourceKind: chunk
+        sourceText: questions were designed to facilitate discussion
+        fullSentence: These questions were designed to facilitate discussion, so please answer with examples rather than yes or no.
+        fullSentenceZh: 这些问题是为促进讨论而设计的，请用例子回答，不要只答是或否。
+        levels:
+          - level: 1
+            label: 核心句
+            en: The questions facilitate discussion.
+            zh: 这些问题促进讨论。
+            highlight: ''
+            hint: 先说问题促讨论
+          - level: 2
+            label: 加设计意图
+            en: These questions were designed to facilitate discussion.
+            zh: 这些问题是为促进讨论而设计的。
+            highlight: were designed
+            hint: 加上设计意图
+          - level: 3
+            label: 完整句
+            en: These questions were designed to facilitate discussion, so please answer with examples rather than yes or no.
+            zh: 这些问题是为促进讨论而设计的，请用例子回答，不要只答是或否。
+            highlight: with examples
+            hint: 补上用例子回答
+      - key: smooth-transition-build
+        type: sentence_decomposition
+        title: 把助平稳过渡说完整
+        sourceKind: chunk
+        sourceText: guide to facilitate a smooth transition
+        fullSentence: We wrote a short guide to facilitate a smooth transition when the team adopts the new billing system next month.
+        fullSentenceZh: 我们写了份短指南，好让团队下月启用新计费系统时能平稳过渡。
+        levels:
+          - level: 1
+            label: 核心句
+            en: A guide facilitates a smooth transition.
+            zh: 指南有助于平稳过渡。
+            highlight: ''
+            hint: 先说指南助过渡
+          - level: 2
+            label: 加目的
+            en: We wrote a guide to facilitate a smooth transition.
+            zh: 我们写了指南以促进平稳过渡。
+            highlight: We wrote
+            hint: 补上我们写了
+          - level: 3
+            label: 完整句
+            en: We wrote a short guide to facilitate a smooth transition when the team adopts the new billing system next month.
+            zh: 我们写了份短指南，好让团队下月启用新计费系统时能平稳过渡。
+            highlight: new billing system
+            hint: 补上新计费系统

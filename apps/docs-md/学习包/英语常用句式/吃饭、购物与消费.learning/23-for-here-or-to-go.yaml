@@ -1,0 +1,43 @@
+learning:
+  exercises:
+    pipeline:
+      - key: for-here-or-to-go
+        kind: chunk
+        type: chunk_substitution
+        title: For here or to go：堂食、外带、确认
+        chunk: For here or to go?
+        chunkMeaning: 堂食还是外带？
+        direction: zh_to_en
+        items:
+          - zh: 堂食还是外带？
+            answer: For here or to go?
+            hint: 店员这样问
+          - zh: 堂食，谢谢。
+            answer: For here, please.
+            hint: for here 是堂食
+          - zh: 外带，谢谢。
+            answer: To go, please.
+            hint: to go 是外带
+          - zh: 这个是堂食还是外带？
+            answer: Is this for here or to go?
+            hint: 改成确认这一单
+          - zh: 店员问堂食还是外带，你说外带。
+            answer: 'A: For here or to go? B: To go, please.'
+            hint: 回答用 To go, please
+      - key: for-here-or-to-go-listen
+        kind: chunk
+        type: chunk_substitution
+        title: 听懂堂食还是外带
+        chunk: For here or to go?
+        chunkMeaning: 堂食还是外带？
+        direction: en_to_zh
+        items:
+          - en: For here, please.
+            answer: 堂食，谢谢。
+            hint: for here 不是外带
+          - en: Is hers for here or to go?
+            answer: 她的是堂食还是外带？
+            hint: hers 是她的那份
+          - en: 'A: For here or to go? B: For here, please.'
+            answer: A：堂食还是外带？B：堂食，谢谢。
+            hint: For here, please 是堂食

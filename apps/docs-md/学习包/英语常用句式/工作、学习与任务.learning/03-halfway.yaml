@@ -1,0 +1,41 @@
+learning:
+  exercises:
+    pipeline:
+      - key: halfway
+        type: pattern_drill
+        title: I'm halfway through：报告、书、演示、第一部分
+        pattern: I'm halfway through [something].
+        patternMeaning: 我做到……一半了。
+        direction: zh_to_en
+        items:
+          - zh: 报告我做到一半了。
+            answer: I'm halfway through the report.
+            hint: halfway through 是大约一半
+          - zh: 这本书我看到一半了。
+            answer: I'm halfway through the book.
+            hint: book 是书
+          - zh: 演示文稿她做到一半了。
+            answer: She's halfway through the presentation.
+            hint: 换成 she
+          - zh: 报告还没到一半。我还在第一部分。
+            answer: I'm not halfway through the report. I'm still on the first part.
+            hint: the first part 是第一部分
+          - zh: 你做完多少了？大概做到一半了。
+            answer: 'A: How much have you finished? B: I''m about halfway through it.'
+            hint: about 把一半说得更活
+      - key: halfway-listen
+        type: pattern_drill
+        title: 听懂做到一半
+        pattern: I'm halfway through [something].
+        patternMeaning: 我做到……一半了。
+        direction: en_to_zh
+        items:
+          - en: I'm about halfway through the assignment.
+            answer: 这个作业我大概做到一半了。
+            hint: assignment 是作业
+          - en: He's halfway through the book.
+            answer: 这本书他看到一半了。
+            hint: 换成 he
+          - en: 'A: How''s the report going? B: I''m about halfway through it.'
+            answer: A：报告做得怎么样？B：大概做到一半了。
+            hint: it 指报告

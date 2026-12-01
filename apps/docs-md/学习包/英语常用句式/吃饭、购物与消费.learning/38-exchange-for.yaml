@@ -1,0 +1,41 @@
+learning:
+  exercises:
+    pipeline:
+      - key: exchange-for
+        type: pattern_drill
+        title: exchange for：大一码、小一码、黑色
+        pattern: I'd like to exchange [something] for [something].
+        patternMeaning: 我想把……换成……
+        direction: zh_to_en
+        items:
+          - zh: 这个我想换成大一码。
+            answer: I'd like to exchange this for a larger size.
+            hint: for 后面是想换成的东西
+          - zh: 这双我想换成小一码。
+            answer: I'd like to exchange these for a smaller size.
+            hint: these 是这双
+          - zh: 她想把夹克换成黑色的。
+            answer: She'd like to exchange the jacket for a black one.
+            hint: a black one 是黑色那件
+          - zh: 我不要退款。我想换成 M 码。
+            answer: I don't want a refund. I'd like to exchange this for a medium.
+            hint: medium 是 M 码
+          - zh: 我想换成同款黑色的。
+            answer: I'd like to exchange this for the same one in black.
+            hint: the same one 是同款
+      - key: exchange-for-listen
+        type: pattern_drill
+        title: 听懂换成什么
+        pattern: I'd like to exchange [something] for [something].
+        patternMeaning: 我想把……换成……
+        direction: en_to_zh
+        items:
+          - en: I'd like to exchange this for a larger size.
+            answer: 这个我想换成大一码。
+            hint: a larger size 是大一码
+          - en: Can I exchange this for a larger size?
+            answer: 这个可以换成大一码吗？
+            hint: Can I exchange this for 是在问能不能换
+          - en: 'A: What''s wrong with it? B: It''s too small. I''d like to exchange it for a larger size.'
+            answer: A：有什么问题吗？B：太小了，我想换成大一码。
+            hint: for a larger size 是换成的目标

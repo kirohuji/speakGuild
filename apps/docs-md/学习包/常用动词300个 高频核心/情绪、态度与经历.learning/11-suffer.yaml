@@ -1,0 +1,386 @@
+learning:
+  exercises:
+    pipeline:
+      - key: suffer-from-back-pain
+        kind: chunk
+        type: chunk_substitution
+        title: 说长期腰酸背痛
+        chunk: suffers from back pain
+        chunkMeaning: 受腰痛困扰
+        direction: zh_to_en
+        items:
+          - zh: 他长期受腰痛困扰，久坐就更严重。
+            answer: He suffers from back pain, especially when he sits too long.
+            hint: sits too long
+          - zh: 司机说常年搬货让他腰痛缠身。
+            answer: The driver says he suffers from back pain after years of hauling cargo.
+            hint: hauling cargo
+          - zh: 理疗登记表显示很多程序员受此苦。
+            answer: The clinic form shows many programmers suffer from back pain.
+            hint: many programmers
+      - key: suffer-heavy-losses
+        kind: chunk
+        type: chunk_substitution
+        title: 说公司蒙受巨额亏损
+        chunk: suffered heavy losses
+        chunkMeaning: 遭受重大损失
+        direction: zh_to_en
+        items:
+          - zh: 上季度公司蒙受巨额亏损。
+            answer: The company suffered heavy losses last quarter.
+            hint: last quarter
+          - zh: 航运商在运费暴跌中损失惨重。
+            answer: Shippers suffered heavy losses when freight rates plunged.
+            hint: freight rates plunged
+          - zh: 小餐馆疫情封控后财报巨亏。
+            answer: The small restaurant suffered heavy losses after lockdowns.
+            hint: after lockdowns
+      - key: suffer-major-setback
+        kind: chunk
+        type: chunk_substitution
+        title: 说项目遭遇大挫折
+        chunk: suffered a major setback
+        chunkMeaning: 遭遇重大挫折
+        direction: zh_to_en
+        items:
+          - zh: 临床试验失败，项目遭遇重大挫折。
+            answer: The project suffered a major setback when the trial failed.
+            hint: when the trial failed
+          - zh: 主力伤退，球队赛季中段受挫。
+            answer: The team suffered a major setback after the star got injured.
+            hint: the star got injured
+          - zh: 核心供应商断货让新品发布延期受挫。
+            answer: The launch suffered a major setback when the key supplier cut off parts.
+            hint: cut off parts
+      - key: suffer-in-silence
+        kind: chunk
+        type: chunk_substitution
+        title: 说只能默默承受
+        chunk: suffer in silence
+        chunkMeaning: 默默忍受
+        direction: zh_to_en
+        items:
+          - zh: 很多患者只能默默忍受，不敢复诊。
+            answer: Many patients have to suffer in silence and avoid follow-up visits.
+            hint: avoid follow-up visits
+          - zh: 小镇女工面对骚扰，常被逼独撑。
+            answer: Women in the factory town often suffer in silence when harassed.
+            hint: when harassed
+          - zh: 社区提示家里有阿尔茨海默长者时，家人常不说。
+            answer: Families often suffer in silence when caring for relatives with dementia.
+            hint: with dementia
+      - key: suffer-consequences
+        kind: chunk
+        type: chunk_substitution
+        title: 说承担决定后果
+        chunk: suffer the consequences of his decision
+        chunkMeaning: 为自己的决定承担后果
+        direction: zh_to_en
+        items:
+          - zh: 他必须为自己的决定承担后果。
+            answer: He has to suffer the consequences of his decision.
+            hint: of his decision
+          - zh: 擅自删档的员工最后独自扛处分。
+            answer: The employee who wiped the drive suffered the consequences of his decision alone.
+            hint: wiped the drive
+          - zh: 退出联盟的国家尝到贸易反噬。
+            answer: The country that left the bloc suffered the consequences of that decision.
+            hint: left the bloc
+      - key: suffering-from-stress
+        kind: chunk
+        type: chunk_substitution
+        title: 说员工压力山大
+        chunk: suffering from stress
+        chunkMeaning: 饱受压力之苦
+        direction: zh_to_en
+        items:
+          - zh: 很多员工正饱受压力之苦。
+            answer: Many employees are suffering from stress.
+            hint: Many employees
+          - zh: 护士节后心理热线统计人数飙升。
+            answer: After the holiday rush, nurses reported suffering from stress.
+            hint: After the holiday rush
+          - zh: 高三班主任说班里一半人焦虑失眠。
+            answer: The senior-year homeroom teacher says half the class is suffering from stress.
+            hint: half the class
+      - key: suffer-serious-damage
+        kind: chunk
+        type: chunk_substitution
+        title: 说建筑严重受损
+        chunk: suffered serious damage
+        chunkMeaning: 遭受严重破坏
+        direction: zh_to_en
+        items:
+          - zh: 地震后老城不少房屋严重受损。
+            answer: After the quake, many old-town buildings suffered serious damage.
+            hint: After the quake
+          - zh: 仓库大火夜，铁皮棚子几乎烧塌。
+            answer: The warehouse suffered serious damage in the overnight blaze.
+            hint: overnight blaze
+          - zh: 暴风雨掀翻沿岸栈桥，码头遭重创。
+            answer: The pier suffered serious damage when the storm tore up the walkway.
+            hint: tore up the walkway
+      - key: suffer-because-delay
+        kind: chunk
+        type: chunk_substitution
+        title: 说因延误受苦
+        chunk: suffered because of the delay
+        chunkMeaning: 因延误而受苦
+        direction: zh_to_en
+        items:
+          - zh: 很多乘客因航班延误受苦一整夜。
+            answer: Many passengers suffered because of the delay overnight.
+            hint: overnight
+          - zh: 果农因清关延误烂掉一整柜车厘子。
+            answer: Growers suffered because of the delay at customs.
+            hint: at customs
+          - zh: 癌症患者因化验结果拖延错过手术窗口。
+            answer: Cancer patients suffered because of the delay in lab results.
+            hint: lab results
+      - key: suffer-badly
+        kind: chunk
+        type: chunk_substitution
+        title: 说小企业惨受打击
+        chunk: small businesses suffered badly
+        chunkMeaning: 小企业损失惨重
+        direction: zh_to_en
+        items:
+          - zh: 房租飙涨时，小企业损失惨重。
+            answer: When rent spiked, small businesses suffered badly.
+            hint: When rent spiked
+          - zh: 连锁咖啡挤垮街角小店，个体户哀鸿遍野。
+            answer: As chains expanded, small businesses suffered badly downtown.
+            hint: downtown
+          - zh: 限电周周边作坊订单被砍，普遍很惨。
+            answer: During the power-rationing week, small businesses suffered badly.
+            hint: power-rationing week
+      - key: concentration-suffers
+        kind: chunk
+        type: chunk_substitution
+        title: 说睡眠不足影响专注
+        chunk: concentration suffers when I don't sleep enough
+        chunkMeaning: 睡眠不足时注意力就变差
+        direction: zh_to_en
+        items:
+          - zh: 睡不好时，我的专注就滑坡。
+            answer: My concentration suffers when I don't sleep enough.
+            hint: don't sleep enough
+          - zh: 夜班记者坦言缺觉时写稿老跑题。
+            answer: The night reporter admits concentration suffers when he doesn't sleep enough.
+            hint: doesn't sleep enough
+          - zh: 备考咖啡因替代睡眠，自述听课走神。
+            answer: Cramming on caffeine, she says concentration suffers when she doesn't sleep enough.
+            hint: Cramming on caffeine
+      - key: relationship-suffered
+        kind: chunk
+        type: chunk_substitution
+        title: 说感情因不沟通而受伤
+        chunk: the relationship suffered
+        chunkMeaning: 关系受损
+        direction: zh_to_en
+        items:
+          - zh: 两人都不愿沟通，感情渐渐受挫。
+            answer: The relationship suffered because neither wanted to talk.
+            hint: neither wanted to talk
+          - zh: 异地恋两年，关系在时差里磨损。
+            answer: After two years long-distance, the relationship suffered.
+            hint: long-distance
+          - zh: 父母过度插手，年轻夫妻日渐冷淡。
+            answer: The relationship suffered when parents kept interfering.
+            hint: parents kept interfering
+      - key: suffer-listen
+        kind: chunk
+        type: chunk_substitution
+        title: 听懂遭受与受苦
+        chunk: suffer
+        chunkMeaning: 遭受；受苦
+        direction: en_to_zh
+        items:
+          - en: Many employees are suffering from stress after the reorganization.
+            answer: 重组之后，许多员工正饱受压力之苦。
+            hint: after the reorganization
+          - en: The town suffered serious damage, but nobody was physically hurt.
+            answer: 镇上遭受严重破坏，但没人受肉体伤害。
+            hint: physically hurt
+          - en: He chose to suffer the consequences rather than blame his team.
+            answer: 他选择承担后果，而不是推给团队。
+            hint: rather than blame his team
+      - key: suffer-state
+        type: vocab_sentence_building
+        title: 说患病困扰、蒙受损失与默默承受
+        vocabWord: suffer
+        vocabMeaning: 遭受；受苦
+        direction: zh_to_en
+        patterns:
+          - chunk: suffer from
+            items:
+              - zh: 她常年受偏头痛折磨。
+                answer: She suffers from migraines.
+                hint: migraines
+              - zh: 高新区不少白领受过敏困扰。
+                answer: Many white-collar workers in the district suffer from allergies.
+                hint: allergies
+          - chunk: suffer a setback
+            items:
+              - zh: 发射延期让火星任务受挫。
+                answer: The Mars mission suffered a setback when the launch slipped.
+                hint: when the launch slipped
+              - zh: 销售团队因丢单遭遇挫折。
+                answer: The sales team suffered a setback after losing the deal.
+                hint: losing the deal
+          - chunk: suffer in silence
+            items:
+              - zh: 很多护工只能默默硬扛超负荷。
+                answer: Many caregivers suffer in silence under crushing workloads.
+                hint: crushing workloads
+              - zh: 他选择独自忍受羞辱。
+                answer: He chose to suffer in silence rather than report the humiliation.
+                hint: report the humiliation
+      - key: suffer-from-other
+        type: pattern_drill
+        title: 说受别的问题困扰
+        pattern: suffer from [problem]
+        patternMeaning: 遭受……之苦
+        direction: zh_to_en
+        items:
+          - zh: 沿海渔民受赤潮影响减产。
+            answer: Coastal fishers suffer from red tides that cut catches.
+            hint: red tides
+          - zh: 城市老年人冬天受暖气不足之苦。
+            answer: Urban seniors suffer from weak heating in winter.
+            hint: weak heating
+          - zh: 初创团队受融资寒冬折磨。
+            answer: Startups suffer from a funding winter.
+            hint: funding winter
+      - key: suffer-loss-other
+        type: pattern_drill
+        title: 说在别处蒙受损失
+        pattern: suffer [loss / damage]
+        patternMeaning: 遭受损失或破坏
+        direction: zh_to_en
+        items:
+          - zh: 酒庄霜冻夜葡萄藤大面积折损。
+            answer: The vineyard suffered heavy damage on the frost night.
+            hint: frost night
+          - zh: 机构投资者在暴跌中账面巨亏。
+            answer: Institutional investors suffered huge losses in the crash.
+            hint: in the crash
+          - zh: 博物馆镇馆之宝运输时轻微受损。
+            answer: The museum suffered minor damage to the star exhibit in transit.
+            hint: in transit
+      - key: suffer-setback-other
+        type: pattern_drill
+        title: 说别的计划遭遇挫折
+        pattern: suffer a setback
+        patternMeaning: 遭遇挫折
+        direction: zh_to_en
+        items:
+          - zh: 芯片短缺让汽车改款计划受挫。
+            answer: Chip shortages made the car redesign suffer a setback.
+            hint: car redesign
+          - zh: 主力门将伤病让季后赛前景蒙阴。
+            answer: The playoff push suffered a setback when the keeper tore a ligament.
+            hint: tore a ligament
+          - zh: 关键证人爽约让起诉延期受挫。
+            answer: The prosecution suffered a setback when the witness no-showed.
+            hint: witness no-showed
+      - key: suffer-because-other
+        type: pattern_drill
+        title: 说因别的原因受苦
+        pattern: suffer because of
+        patternMeaning: 因……受苦
+        direction: zh_to_en
+        items:
+          - zh: 村民因水库改线失去良田而苦。
+            answer: Villagers suffer because of the reservoir reroute that took their fields.
+            hint: reservoir reroute
+          - zh: 骑手因平台算法考核超时罚款惨。
+            answer: Riders suffer because of penalties from tight algorithm deadlines.
+            hint: algorithm deadlines
+          - zh: 学生因宿舍施工噪音缺觉。
+            answer: Dorm residents suffer because of noise from overnight construction.
+            hint: overnight construction
+      - key: suffer-consequences-other
+        type: pattern_drill
+        title: 说为别的决定付出代价
+        pattern: suffer the consequences
+        patternMeaning: 承担后果
+        direction: zh_to_en
+        items:
+          - zh: 泄露源码的人终将独自扛法律责任。
+            answer: Whoever leaked the code will suffer the consequences alone.
+            hint: leaked the code
+          - zh: 违约方须承受合同里的罚金。
+            answer: The breaching party must suffer the consequences written into the contract.
+            hint: written into the contract
+          - zh: 禁赛球员要为暴力动作买单。
+            answer: The banned player will suffer the consequences of that violent tackle.
+            hint: violent tackle
+      - key: suffer-stress-other
+        type: pattern_drill
+        title: 说别人承受别种压力
+        pattern: suffering from stress
+        patternMeaning: 饱受压力
+        direction: zh_to_en
+        items:
+          - zh: 新父母常因缺觉压力身心俱疲。
+            answer: New parents are often suffering from stress due to sleep debt.
+            hint: sleep debt
+          - zh: 客服在高峰季被指标压得喘不过气。
+            answer: Support agents are suffering from stress during peak ticket seasons.
+            hint: peak ticket seasons
+          - zh: 志愿者连续救灾后心理支援告急。
+            answer: Relief volunteers are suffering from stress after back-to-back deployments.
+            hint: back-to-back deployments
+      - key: suffer-setback-build
+        type: sentence_decomposition
+        title: 把项目受挫说完整
+        sourceKind: chunk
+        sourceText: suffered a major setback
+        fullSentence: Funding froze overnight, so our satellite program suffered a major setback just before the test launch.
+        fullSentenceZh: 资金一夜冻结，我们的卫星项目就在试射前遭遇重大挫折。
+        levels:
+          - level: 1
+            label: 核心句
+            en: Our program suffered a major setback.
+            zh: 我们的项目遭遇重大挫折。
+            highlight: ''
+            hint: 先说项目受挫
+          - level: 2
+            label: 加原因
+            en: Funding froze, so our program suffered a major setback.
+            zh: 资金冻结，项目遭遇重大挫折。
+            highlight: Funding froze
+            hint: 加上资金冻结
+          - level: 3
+            label: 完整句
+            en: Funding froze overnight, so our satellite program suffered a major setback just before the test launch.
+            zh: 资金一夜冻结，我们的卫星项目就在试射前遭遇重大挫折。
+            highlight: just before the test launch
+            hint: 补上试射前
+      - key: suffer-silence-build
+        type: sentence_decomposition
+        title: 把默默忍受说完整
+        sourceKind: chunk
+        sourceText: suffer in silence
+        fullSentence: Afraid of losing seniority, she chose to suffer in silence even when the new policy cut her hours.
+        fullSentenceZh: 怕失去资历，即使新政策削减工时，她也选择默默忍受。
+        levels:
+          - level: 1
+            label: 核心句
+            en: She chose to suffer in silence.
+            zh: 她选择默默忍受。
+            highlight: ''
+            hint: 先说默默忍受
+          - level: 2
+            label: 加顾虑
+            en: Afraid of losing seniority, she chose to suffer in silence.
+            zh: 怕丢资历，她选择默默忍受。
+            highlight: Afraid of losing seniority
+            hint: 加上怕丢资历
+          - level: 3
+            label: 完整句
+            en: Afraid of losing seniority, she chose to suffer in silence even when the new policy cut her hours.
+            zh: 怕失去资历，即使新政策削减工时，她也选择默默忍受。
+            highlight: cut her hours
+            hint: 补上削减工时

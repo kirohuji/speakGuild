@@ -1,0 +1,70 @@
+learning:
+  exercises:
+    pipeline:
+      - key: 02-lie-forms
+        type: pattern_drill
+        title: lie：三种形式选用
+        pattern: lie / lay / lain
+        patternMeaning: 躺、平放、处于某个位置。
+        direction: zh_to_en
+        items:
+          - zh: 我吃完晚饭通常会躺在沙发上。（原形）
+            answer: I usually lie on the sofa after dinner.
+            hint: 习惯/现在：用原形 V1
+          - zh: 猫躺在桌子下面。（原形）
+            answer: The cat lies under the table.
+            hint: 习惯/现在：用原形 V1
+          - zh: 我昨晚在床上躺了几个小时。（过去式）
+            answer: I lay on the bed for hours last night.
+            hint: 过去事件：用过去式 V2
+          - zh: 他躺在地上一动不动。（过去式）
+            answer: He lay on the floor without moving.
+            hint: 过去事件：用过去式 V2
+          - zh: 在有人发现他以前，他已经在那里躺了几个小时。（过去分词）
+            answer: He had lain there for hours before anyone found him.
+            hint: 完成时或被动：用过去分词 V3
+      - key: 02-lie-forms-listen
+        type: pattern_drill
+        title: 听辨 lie 的形式
+        pattern: lie / lay / lain
+        patternMeaning: 躺、平放、处于某个位置。
+        direction: en_to_zh
+        items:
+          - en: I usually lie on the sofa after dinner.
+            answer: 我吃完晚饭通常会躺在沙发上。（原形）
+            hint: 先找时态线索，再判断是 V1 / V2 / V3
+          - en: The cat lies under the table.
+            answer: 猫躺在桌子下面。（原形）
+            hint: 先找时态线索，再判断是 V1 / V2 / V3
+          - en: I lay on the bed for hours last night.
+            answer: 我昨晚在床上躺了几个小时。（过去式）
+            hint: 先找时态线索，再判断是 V1 / V2 / V3
+          - en: He lay on the floor without moving.
+            answer: 他躺在地上一动不动。（过去式）
+            hint: 先找时态线索，再判断是 V1 / V2 / V3
+      - key: 02-lie-form-ladder
+        type: sentence_decomposition
+        title: lie：从现在到过去再到完成
+        sourceKind: pattern
+        sourceText: lie / lay / lain
+        fullSentence: He had lain there for hours before anyone found him.
+        fullSentenceZh: 在有人发现他以前，他已经在那里躺了几个小时。
+        levels:
+          - level: 1
+            label: 现在/习惯（V1）
+            en: I usually lie on the sofa after dinner.
+            zh: 我吃完晚饭通常会躺在沙发上。
+            hint: 习惯/现在：用原形 V1
+            highlight: ''
+          - level: 2
+            label: 过去事件（V2）
+            en: I lay on the bed for hours last night.
+            zh: 我昨晚在床上躺了几个小时。
+            hint: 过去事件：用过去式 V2
+            highlight: ''
+          - level: 3
+            label: 完成/被动（V3）
+            en: He had lain there for hours before anyone found him.
+            zh: 在有人发现他以前，他已经在那里躺了几个小时。
+            hint: 完成时或被动：用过去分词 V3
+            highlight: ''

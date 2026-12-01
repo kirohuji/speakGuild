@@ -1,0 +1,41 @@
+learning:
+  exercises:
+    pipeline:
+      - key: how-much
+        type: pattern_drill
+        title: How much is a ticket：目的地、单程和往返
+        pattern: How much is a ticket to [place]?
+        patternMeaning: 去……的票多少钱？
+        direction: zh_to_en
+        items:
+          - zh: 去牛津的票多少钱？
+            answer: How much is a ticket to Oxford?
+            hint: to 后面是目的地
+          - zh: 单程票多少钱？
+            answer: How much is a one-way ticket?
+            hint: one-way 是单程，可以不说目的地
+          - zh: 去机场的票多少钱？十二美元。
+            answer: How much is a ticket to the airport? Twelve dollars.
+            hint: 先问，再接价格
+          - zh: 往返票多少钱？
+            answer: How much is a return ticket?
+            hint: return ticket 是往返票
+          - zh: 她去伦敦的票多少钱？
+            answer: How much is her ticket to London?
+            hint: her 说明是她的票
+      - key: how-much-listen
+        type: pattern_drill
+        title: 听懂票价
+        pattern: How much is a ticket to [place]?
+        patternMeaning: 去……的票多少钱？
+        direction: en_to_zh
+        items:
+          - en: How much is a return ticket to Osaka?
+            answer: 去大阪的往返票多少钱？
+            hint: return 是往返
+          - en: A one-way ticket isn't twelve dollars.
+            answer: 单程票不是十二美元。
+            hint: isn't 否定这个价格
+          - en: 'A: How much is a ticket to the airport? B: Twelve dollars.'
+            answer: A：去机场的票多少钱？B：十二美元。
+            hint: Twelve dollars 是十二美元

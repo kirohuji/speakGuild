@@ -1,0 +1,386 @@
+learning:
+  exercises:
+    pipeline:
+      - key: consists-of-six-modules
+        kind: chunk
+        type: chunk_substitution
+        title: 说课程由六个模块组成
+        chunk: course consists of six modules
+        chunkMeaning: 课程由六个模块构成
+        direction: zh_to_en
+        items:
+          - zh: 这门课由六个模块组成。
+            answer: The course consists of six modules.
+            hint: consists of six modules
+          - zh: 培训分五个单元循序推进。
+            answer: The training consists of five units in sequence.
+            hint: consists of five units
+          - zh: 夏令营方案由户外与课堂两部分构成。
+            answer: The camp plan consists of outdoor and classroom parts.
+            hint: consists of outdoor and classroom parts
+      - key: consists-mainly-of-examples
+        kind: chunk
+        type: chunk_substitution
+        title: 说材料主要是例子
+        chunk: material consists mainly of examples
+        chunkMeaning: 材料主要由实例构成
+        direction: zh_to_en
+        items:
+          - zh: 这份材料主要由例子组成。
+            answer: The material consists mainly of examples.
+            hint: consists mainly of examples
+          - zh: 讲义大半是图解说明。
+            answer: The handout consists mainly of diagrams.
+            hint: consists mainly of diagrams
+          - zh: 播客内容以访谈为主。
+            answer: The podcast consists mainly of interviews.
+            hint: consists mainly of interviews
+      - key: consists-entirely-of-volunteers
+        kind: chunk
+        type: chunk_substitution
+        title: 说小组全是志愿者
+        chunk: group consists entirely of volunteers
+        chunkMeaning: 小组全部由志愿者组成
+        direction: zh_to_en
+        items:
+          - zh: 这个小组全部是志愿者。
+            answer: The group consists entirely of volunteers.
+            hint: consists entirely of volunteers
+          - zh: 编委会成员均为外部专家。
+            answer: The editorial board consists entirely of external experts.
+            hint: consists entirely of external experts
+          - zh: 演出阵容清一色是学生。
+            answer: The cast consists entirely of students.
+            hint: consists entirely of students
+      - key: consist-in-working-longer
+        kind: chunk
+        type: chunk_substitution
+        title: 说成功不单靠加班
+        chunk: success does not consist simply in working longer hours
+        chunkMeaning: 成功不在于单纯加班
+        direction: zh_to_en
+        items:
+          - zh: 成功并不在于单纯延长工作时间。
+            answer: Success does not consist simply in working longer hours.
+            hint: does not consist simply in working longer hours
+          - zh: 友谊的本质不在频繁点赞。
+            answer: Friendship does not consist simply in liking posts often.
+            hint: does not consist simply in liking posts
+          - zh: 健康不靠疯狂节食，而靠均衡习惯。
+            answer: Health does not consist simply in skipping meals.
+            hint: does not consist simply in skipping meals
+      - key: process-consists-of-stages
+        kind: chunk
+        type: chunk_substitution
+        title: 说流程分三个阶段
+        chunk: process consists of three main stages
+        chunkMeaning: 流程分三个主要阶段
+        direction: zh_to_en
+        items:
+          - zh: 流程由三个主要阶段组成。
+            answer: The process consists of three main stages.
+            hint: consists of three main stages
+          - zh: 新药审批分成临床前、临床与注册。
+            answer: Drug approval consists of preclinical, clinical, and registration stages.
+            hint: consists of preclinical, clinical, and registration stages
+          - zh: 入职手续涵盖签约、培训与设备领取。
+            answer: Onboarding consists of signing, training, and equipment pickup.
+            hint: consists of signing, training, and equipment pickup
+      - key: dataset-mainly-consists-of-text
+        kind: chunk
+        type: chunk_substitution
+        title: 说数据集主要是文本
+        chunk: dataset mainly consists of text
+        chunkMeaning: 数据集主要由文本构成
+        direction: zh_to_en
+        items:
+          - zh: 这个数据集主要就是文字。
+            answer: The dataset mainly consists of text.
+            hint: mainly consists of text
+          - zh: 语料库大半是论坛帖子。
+            answer: The corpus mainly consists of forum posts.
+            hint: mainly consists of forum posts
+          - zh: 存档以邮件线程为主体。
+            answer: The archive mainly consists of email threads.
+            hint: mainly consists of email threads
+      - key: work-largely-consists-of-review
+        kind: chunk
+        type: chunk_substitution
+        title: 说工作多是分析审阅
+        chunk: work largely consists of analysis and review
+        chunkMeaning: 工作大多由分析和审阅构成
+        direction: zh_to_en
+        items:
+          - zh: 工作很大一部分是分析和复核。
+            answer: The work largely consists of analysis and review.
+            hint: largely consists of analysis and review
+          - zh: 编辑日常主要是改稿与校对。
+            answer: An editor's day largely consists of editing and proofreading.
+            hint: largely consists of editing and proofreading
+          - zh: 审计季基本就是在翻凭证。
+            answer: The audit season largely consists of checking vouchers.
+            hint: largely consists of checking vouchers
+      - key: consist-of-stages-variant
+        kind: chunk
+        type: chunk_substitution
+        title: 说流程含若干阶段
+        chunk: process consists of several stages
+        chunkMeaning: 流程由若干阶段组成
+        direction: zh_to_en
+        items:
+          - zh: 整个流程有好几个阶段。
+            answer: The process consists of several stages.
+            hint: consists of several stages
+          - zh: 并购交易牵涉尽职调查、谈判与整合。
+            answer: The deal consists of due diligence, negotiation, and integration.
+            hint: consists of due diligence, negotiation, and integration
+          - zh: 发表一篇论文要经过投稿、审稿与排版。
+            answer: Publishing a paper consists of submission, review, and typesetting.
+            hint: consists of submission, review, and typesetting
+      - key: framework-consists-of-elements
+        kind: chunk
+        type: chunk_substitution
+        title: 说框架有四个核心要素
+        chunk: framework consists of four core elements
+        chunkMeaning: 框架由四个核心要素组成
+        direction: zh_to_en
+        items:
+          - zh: 这个框架由四个核心要素构成。
+            answer: The framework consists of four core elements.
+            hint: consists of four core elements
+          - zh: 商业模式画布含九个基本块。
+            answer: The business model canvas consists of nine basic blocks.
+            hint: consists of nine basic blocks
+          - zh: 安全策略覆盖身份、网络、数据与响应。
+            answer: The security policy consists of identity, network, data, and response pillars.
+            hint: consists of identity, network, data, and response pillars
+      - key: consist-in-choosing-detail
+        kind: chunk
+        type: chunk_substitution
+        title: 说难在选对细节粒度
+        chunk: difficulty consists in choosing the right level of detail
+        chunkMeaning: 难点在于选择恰当细节程度
+        direction: zh_to_en
+        items:
+          - zh: 难点在于选对细节的详略程度。
+            answer: The difficulty consists in choosing the right level of detail.
+            hint: consists in choosing the right level of detail
+          - zh: 写摘要最难的是取舍重点。
+            answer: Writing an abstract consists in choosing the right emphasis.
+            hint: consists in choosing the right emphasis
+          - zh: 口译挑战在同时抓含义与语气。
+            answer: Interpreting consists in catching both meaning and tone at once.
+            hint: consists in catching both meaning and tone
+      - key: document-consists-of-sections
+        kind: chunk
+        type: chunk_substitution
+        title: 说文档分多个部分
+        chunk: document consists of several sections
+        chunkMeaning: 文档由若干部分构成
+        direction: zh_to_en
+        items:
+          - zh: 这份文档分成好几个部分。
+            answer: The document consists of several sections.
+            hint: consists of several sections
+          - zh: 用户指南含安装、配置与排错三章。
+            answer: The user guide consists of installation, configuration, and troubleshooting chapters.
+            hint: consists of installation, configuration, and troubleshooting chapters
+          - zh: 章程由总则、组织和附则组成。
+            answer: The charter consists of general rules, organization, and supplementary articles.
+            hint: consists of general rules, organization, and supplementary articles
+      - key: consist-listen
+        kind: chunk
+        type: chunk_substitution
+        title: 听懂对方说由什么组成
+        chunk: consist of
+        chunkMeaning: 由……组成
+        direction: en_to_zh
+        items:
+          - en: The course consists of six modules.
+            answer: 这门课由六个模块组成。
+            hint: six modules
+          - en: The dataset mainly consists of text.
+            answer: 这个数据集主要由文本构成。
+            hint: mainly consists of text
+          - en: Success does not consist simply in working longer hours.
+            answer: 成功并不在于单纯延长工作时间。
+            hint: not consist simply in working longer hours
+      - key: consist-state
+        type: vocab_sentence_building
+        title: 说 consists of 与 consist in
+        vocabWord: consist
+        vocabMeaning: 组成；在于
+        direction: zh_to_en
+        patterns:
+          - chunk: consist of
+            items:
+              - zh: 团队由五名工程师组成。
+                answer: The team consists of five engineers.
+                hint: consists of five engineers
+              - zh: 晚餐包含汤、主菜和甜点。
+                answer: Dinner consists of soup, a main course, and dessert.
+                hint: consists of soup, a main course, and dessert
+          - chunk: mainly consist of
+            items:
+              - zh: 预算多半花在人工上。
+                answer: The budget mainly consists of labor costs.
+                hint: mainly consists of labor costs
+              - zh: 书页主要是图片和注释。
+                answer: The pages mainly consist of images and notes.
+                hint: mainly consist of images and notes
+          - chunk: consist in
+            items:
+              - zh: 学习的关键在于反复输出。
+                answer: Learning consists in practicing output repeatedly.
+                hint: consists in practicing output repeatedly
+              - zh: 策划的难点在协调时间。
+                answer: Planning consists in coordinating schedules.
+                hint: consists in coordinating schedules
+      - key: consist-of-other
+        type: pattern_drill
+        title: 说别的东西由什么组成
+        pattern: '[Something] consists of [something].'
+        patternMeaning: 由……组成
+        direction: zh_to_en
+        items:
+          - zh: 委员会由七名委员构成。
+            answer: The committee consists of seven members.
+            hint: consists of seven members
+          - zh: 宇宙万物由基本粒子组成——至少物理学说如此。
+            answer: Matter consists of fundamental particles, physics says.
+            hint: consists of fundamental particles
+          - zh: 这款游戏分剧情、挑战和自由三模式。
+            answer: The game consists of story, challenge, and free modes.
+            hint: consists of story, challenge, and free modes
+      - key: mainly-consist-of-other
+        type: pattern_drill
+        title: 说别的内容主要是某类
+        pattern: mainly consist of
+        patternMeaning: 主要由……构成
+        direction: zh_to_en
+        items:
+          - zh: 我的播放列表大多是播客。
+            answer: My playlist mainly consists of podcasts.
+            hint: mainly consists of podcasts
+          - zh: 河口沉积物以淤泥为主。
+            answer: Estuary deposits mainly consist of silt.
+            hint: mainly consist of silt
+          - zh: 这款App界面几乎全是图表。
+            answer: The app's interface mainly consists of charts.
+            hint: mainly consists of charts
+      - key: largely-consist-of-other
+        type: pattern_drill
+        title: 说别的活动大半是某事
+        pattern: largely consist of
+        patternMeaning: 大部分由……构成
+        direction: zh_to_en
+        items:
+          - zh: 研究生生活一大半在写论文。
+            answer: Graduate life largely consists of writing papers.
+            hint: largely consists of writing papers
+          - zh: 巡演日程基本上是排练和演出。
+            answer: The tour schedule largely consists of rehearsals and shows.
+            hint: largely consists of rehearsals and shows
+          - zh: 淡季经营多半靠维护老客户。
+            answer: The off-season largely consists of keeping existing clients happy.
+            hint: largely consists of keeping existing clients happy
+      - key: consist-of-stages-other
+        type: pattern_drill
+        title: 说别的流程分阶段
+        pattern: consist of stages
+        patternMeaning: 由多个阶段组成
+        direction: zh_to_en
+        items:
+          - zh: 语言习得常分输入、吸收与输出阶段。
+            answer: Language learning often consists of input, intake, and output stages.
+            hint: consists of input, intake, and output stages
+          - zh: 应急响应包括预警、处置与复盘。
+            answer: Emergency response consists of alert, response, and review stages.
+            hint: consists of alert, response, and review stages
+          - zh: 烘焙可分成准备、烘烤与冷却。
+            answer: Baking consists of prep, baking, and cooling stages.
+            hint: consists of prep, baking, and cooling stages
+      - key: consist-of-elements-other
+        type: pattern_drill
+        title: 说别的结构由要素构成
+        pattern: consist of elements
+        patternMeaning: 由若干要素组成
+        direction: zh_to_en
+        items:
+          - zh: 品牌识别由标志、色彩与字体组成。
+            answer: Brand identity consists of logo, color, and type elements.
+            hint: consists of logo, color, and type elements
+          - zh: 完整句子至少要有主语和谓语。
+            answer: A complete sentence consists of at least a subject and a predicate.
+            hint: consists of at least a subject and a predicate
+          - zh: 论证包含主张、理由与例证。
+            answer: An argument consists of a claim, reasons, and examples.
+            hint: consists of a claim, reasons, and examples
+      - key: consist-in-other
+        type: pattern_drill
+        title: 说别的难点本质在于
+        pattern: consist in
+        patternMeaning: 本质在于
+        direction: zh_to_en
+        items:
+          - zh: 翻译难在传达语气而非字面。
+            answer: Translation consists in conveying tone, not just words.
+            hint: consists in conveying tone
+          - zh: 领导力体现在分配资源与凝聚人心。
+            answer: Leadership consists in allocating resources and rallying people.
+            hint: consists in allocating resources and rallying people
+          - zh: 科研乐趣常在追问未知本身。
+            answer: The joy of research consists in pursuing the unknown.
+            hint: consists in pursuing the unknown
+      - key: consist-of-modules-build
+        type: sentence_decomposition
+        title: 把六个模块说完整
+        sourceKind: chunk
+        sourceText: The course consists of six modules.
+        fullSentence: The course consists of six modules, and each one ends with a short quiz.
+        fullSentenceZh: 这门课由六个模块组成，每块结束都有小测验。
+        levels:
+          - level: 1
+            label: 核心句
+            en: The course consists of six modules.
+            zh: 这门课由六个模块组成。
+            highlight: ''
+            hint: 先说课程由六个模块组成
+          - level: 2
+            label: 加并且
+            en: The course consists of six modules, and each one ends with a quiz.
+            zh: 这门课由六个模块组成，每块结尾有小测验。
+            highlight: each one ends with a quiz
+            hint: 加上每块结尾有测验
+          - level: 3
+            label: 完整句
+            en: The course consists of six modules, and each one ends with a short quiz.
+            zh: 这门课由六个模块组成，每块结束都有小测验。
+            highlight: short quiz
+            hint: 明确是小测验
+      - key: consist-in-detail-build
+        type: sentence_decomposition
+        title: 把难点在细节上说完整
+        sourceKind: chunk
+        sourceText: The difficulty consists in choosing the right level of detail.
+        fullSentence: The difficulty consists in choosing the right level of detail when you explain the rule.
+        fullSentenceZh: 讲解这条规则时，难点在于选对细节的详略程度。
+        levels:
+          - level: 1
+            label: 核心句
+            en: The difficulty consists in choosing the right level of detail.
+            zh: 难点在于选对细节的详略程度。
+            highlight: ''
+            hint: 先说难点在于选细节程度
+          - level: 2
+            label: 加情境
+            en: The difficulty consists in choosing the right level of detail in explanations.
+            zh: 做讲解时，难点在于选对细节的详略程度。
+            highlight: in explanations
+            hint: 加上在做讲解时
+          - level: 3
+            label: 完整句
+            en: The difficulty consists in choosing the right level of detail when you explain the rule.
+            zh: 讲解这条规则时，难点在于选对细节的详略程度。
+            highlight: when you explain the rule
+            hint: 明确是讲解这条规则时

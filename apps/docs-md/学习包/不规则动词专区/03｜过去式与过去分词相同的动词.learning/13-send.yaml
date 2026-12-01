@@ -1,0 +1,41 @@
+learning:
+  exercises:
+    pipeline:
+      - key: 13-send-forms
+        type: pattern_drill
+        title: send：三种形式选用
+        pattern: send / sent / sent
+        patternMeaning: 发送、寄送
+        direction: zh_to_en
+        items:
+          - zh: "我每周五寄信。（\r）"
+            answer: I send letters every Friday.
+            hint: 选用正确的 send 形式
+          - zh: "我昨天给你发了封邮件。（\r）"
+            answer: I sent you an email yesterday.
+            hint: 选用正确的 send 形式
+          - zh: "我已经发过文件了。（\r）"
+            answer: I've already sent the file.
+            hint: 选用正确的 send 形式
+          - zh: 文件今天早上寄出去了。（过去分词）
+            answer: The documents were sent this morning.
+            hint: 完成时或被动：用过去分词 V3
+      - key: 13-send-forms-listen
+        type: pattern_drill
+        title: 听辨 send 的形式
+        pattern: send / sent / sent
+        patternMeaning: 发送、寄送
+        direction: en_to_zh
+        items:
+          - en: I send letters every Friday.
+            answer: "我每周五寄信。（\r）"
+            hint: 先找时态线索，再判断是 V1 / V2 / V3
+          - en: I sent you an email yesterday.
+            answer: "我昨天给你发了封邮件。（\r）"
+            hint: 先找时态线索，再判断是 V1 / V2 / V3
+          - en: I've already sent the file.
+            answer: "我已经发过文件了。（\r）"
+            hint: 先找时态线索，再判断是 V1 / V2 / V3
+          - en: The documents were sent this morning.
+            answer: 文件今天早上寄出去了。（过去分词）
+            hint: 先找时态线索，再判断是 V1 / V2 / V3

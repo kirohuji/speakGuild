@@ -1,0 +1,41 @@
+learning:
+  exercises:
+    pipeline:
+      - key: how-do-i-get-to
+        type: pattern_drill
+        title: How do I get to：换地点、换人、从这里出发
+        pattern: How do I get to [place]?
+        patternMeaning: 我怎么去……？
+        direction: zh_to_en
+        items:
+          - zh: 我怎么去车站？
+            answer: How do I get to the station?
+            hint: get to 后面接要去的地方
+          - zh: 我从这里怎么去机场？
+            answer: How do I get to the airport from here?
+            hint: from here 说明出发点
+          - zh: 不好意思，博物馆怎么走？
+            answer: Excuse me, how do I get to the museum?
+            hint: 先说 Excuse me，再问路
+          - zh: 你怎么去市中心？
+            answer: How do you get to downtown?
+            hint: 换成 you，用 do you get
+          - zh: 别开车。我们怎么去酒店？
+            answer: Don't drive. How do we get to the hotel?
+            hint: 换成 we，用 do we get
+      - key: how-do-i-get-to-listen
+        type: pattern_drill
+        title: 听懂别人问路怎么走
+        pattern: How do I get to [place]?
+        patternMeaning: 我怎么去……？
+        direction: en_to_zh
+        items:
+          - en: How do we get to the hotel from the station?
+            answer: 我们从车站怎么去酒店？
+            hint: from the station 是出发点
+          - en: How does he get to the airport?
+            answer: 他怎么去机场？
+            hint: he 用 does
+          - en: 'A: How do I get to the museum? B: Take the subway.'
+            answer: A：我怎么去博物馆？B：坐地铁。
+            hint: 回答可以是交通方式

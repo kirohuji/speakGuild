@@ -1,0 +1,386 @@
+learning:
+  exercises:
+    pipeline:
+      - key: advise-him-to-wait
+        kind: chunk
+        type: chunk_substitution
+        title: 说建议他等等
+        chunk: advise him to wait
+        chunkMeaning: 建议他等待
+        direction: zh_to_en
+        items:
+          - zh: 我建议他等医生回来再提问。
+            answer: I advised him to wait until the doctor came back.
+            hint: until the doctor came back
+          - zh: 前台人员建议他排队等候。
+            answer: Reception advised him to wait in line.
+            hint: wait in line
+          - zh: 与其现在冲进去，不如建议他等等。
+            answer: Instead of rushing in now, advise him to wait.
+            hint: Instead of rushing in now
+      - key: advise-against-travelling-at-night
+        kind: chunk
+        type: chunk_substitution
+        title: 说建议别夜间出行
+        chunk: advise against travelling at night
+        chunkMeaning: 建议不要夜间旅行
+        direction: zh_to_en
+        items:
+          - zh: 使馆建议公民避免夜间独行山路。
+            answer: The embassy advises against travelling at night on mountain roads alone.
+            hint: on mountain roads alone
+          - zh: 导游明确建议不要夜里赶路。
+            answer: The guide clearly advises against travelling at night.
+            hint: clearly advises
+          - zh: 父母一贯建议孩子别深夜坐车。
+            answer: Parents always advise against travelling at night for their kids.
+            hint: Parents always
+      - key: advise-companies-on-security
+        kind: chunk
+        type: chunk_substitution
+        title: 说为企业做安全咨询
+        chunk: advise companies on security
+        chunkMeaning: 就安全问题向企业提供建议
+        direction: zh_to_en
+        items:
+          - zh: 她专门为企业网络安全提供咨询。
+            answer: She advises companies on security.
+            hint: She advises
+          - zh: 这家公司帮初创企业在合规上支招。
+            answer: This firm advises companies on security and compliance.
+            hint: and compliance
+          - zh: 顾问曾为多家企业讲解数据安全。
+            answer: The consultant used to advise companies on security issues.
+            hint: security issues
+      - key: advise-that-people-get-enough-sleep
+        kind: chunk
+        type: chunk_substitution
+        title: 说建议保证睡眠
+        chunk: advise that people get enough sleep
+        chunkMeaning: 建议人们睡够
+        direction: zh_to_en
+        items:
+          - zh: 健康机构建议大家保证充足睡眠。
+            answer: Health agencies advise that people get enough sleep.
+            hint: Health agencies
+          - zh: 医生常嘱病人睡够七小时。
+            answer: Doctors often advise that people get enough sleep.
+            hint: Doctors often
+          - zh: 研究表明应建议公众睡好觉。
+            answer: Studies advise that people get enough sleep for recovery.
+            hint: for recovery
+      - key: be-advised-to-arrive-early
+        kind: chunk
+        type: chunk_substitution
+        title: 说被告知要提前到
+        chunk: be advised to arrive early
+        chunkMeaning: 被建议提早到达
+        direction: zh_to_en
+        items:
+          - zh: 乘客被建议国际航班提前三小时到机场。
+            answer: Passengers are advised to arrive early for international flights.
+            hint: for international flights
+          - zh: 我们被告之活动开始前半小时入场。
+            answer: We were advised to arrive early before the event.
+            hint: before the event
+          - zh: 邀请函写明建议嘉宾提前到场。
+            answer: The invite says guests are advised to arrive early.
+            hint: guests are advised
+      - key: strongly-advise
+        kind: chunk
+        type: chunk_substitution
+        title: 说强烈建议
+        chunk: strongly advise
+        chunkMeaning: 强烈建议
+        direction: zh_to_en
+        items:
+          - zh: 我强烈建议你保存所有收据。
+            answer: I strongly advise keeping all receipts.
+            hint: keeping all receipts
+          - zh: 当局强烈建议撤离沿海地区。
+            answer: Authorities strongly advise leaving the coast.
+            hint: Authorities；leaving the coast
+          - zh: 律师强烈建议不要接受口头协议。
+            answer: The lawyer strongly advises against accepting verbal deals.
+            hint: against accepting verbal deals
+      - key: advise-her-not-to-rush
+        kind: chunk
+        type: chunk_substitution
+        title: 说建议她别急
+        chunk: advise her not to rush
+        chunkMeaning: 建议她不要匆忙
+        direction: zh_to_en
+        items:
+          - zh: 妈妈劝她别急着做重大决定。
+            answer: Her mother advised her not to rush into a big decision.
+            hint: into a big decision
+          - zh: 项目经理建议她先别急签单。
+            answer: The project manager advised her not to rush to sign.
+            hint: not to rush to sign
+          - zh: 导师反复劝她写作别太赶。
+            answer: The mentor kept advising her not to rush her writing.
+            hint: kept advising
+      - key: advise-caution
+        kind: chunk
+        type: chunk_substitution
+        title: 说提醒谨慎
+        chunk: advise caution
+        chunkMeaning: 建议保持谨慎
+        direction: zh_to_en
+        items:
+          - zh: 分析师提醒投资者保持谨慎。
+            answer: Analysts advise caution for investors.
+            hint: for investors
+          - zh: 警方在现场建议居民谨慎出行。
+            answer: Police advise caution for residents near the scene.
+            hint: near the scene
+          - zh: 说明书末尾一行写着：务请谨慎使用。
+            answer: The manual ends with a line that advises caution.
+            hint: ends with a line
+      - key: well-advised-to-keep-a-backup
+        kind: chunk
+        type: chunk_substitution
+        title: 说明智做法是备份
+        chunk: well advised to keep a backup
+        chunkMeaning: 明智之举是保留备份
+        direction: zh_to_en
+        items:
+          - zh: 你明智的做法是留一份线下备份。
+            answer: You're well advised to keep a backup offline.
+            hint: offline
+          - zh: 企业被提醒最好保留灾备副本。
+            answer: Companies are well advised to keep a backup in another region.
+            hint: in another region
+          - zh: 摄影师都懂：留个备份是明智的。
+            answer: Photographers know they're well advised to keep a backup.
+            hint: they know
+      - key: advise-booking-in-advance
+        kind: chunk
+        type: chunk_substitution
+        title: 说建议提前预订
+        chunk: advise booking in advance
+        chunkMeaning: 建议事先预约
+        direction: zh_to_en
+        items:
+          - zh: 医院建议提前预约专科门诊。
+            answer: The hospital advises booking in advance for specialist visits.
+            hint: for specialist visits
+          - zh: 餐厅高峰时段建议先订位。
+            answer: During peak hours, the restaurant advises booking in advance.
+            hint: During peak hours
+          - zh: 旅游局建议游客提早订车票。
+            answer: The tourism board advises booking in advance for train tickets.
+            hint: for train tickets
+      - key: advise-listen
+        kind: chunk
+        type: chunk_substitution
+        title: 听懂对方的劝告
+        chunk: advise
+        chunkMeaning: 劝告；建议
+        direction: en_to_zh
+        items:
+          - en: The broker advised us to diversify our portfolio.
+            answer: 经纪人建议我们分散投资组合。
+            hint: diversify our portfolio
+          - en: She was advised to rest for a week after the surgery.
+            answer: 术后她被建议休息一周。
+            hint: rest for a week；after the surgery
+          - en: What would you advise a first-time traveler to do?
+            answer: 你会建议初次旅行者做什么？
+            hint: first-time traveler
+      - key: advise-not-to-listen
+        kind: chunk
+        type: chunk_substitution
+        title: 听懂劝别怎么做
+        chunk: advised not to
+        chunkMeaning: 被建议不要……
+        direction: en_to_zh
+        items:
+          - en: He was advised not to drive until the medication wore off.
+            answer: 他被告之药效过去前不要开车。
+            hint: until the medication wore off
+          - en: We were advised not to post photos from the site.
+            answer: 我们被建议不要在现场发照片。
+            hint: post photos from the site
+          - en: Students were advised not to skip the safety briefing.
+            answer: 学生被建议不要跳过安全说明。
+            hint: skip the safety briefing
+      - key: advise-state
+        type: vocab_sentence_building
+        title: 说劝告与谨慎
+        vocabWord: advise
+        vocabMeaning: 劝告；建议
+        direction: zh_to_en
+        patterns:
+          - chunk: advise someone to
+            items:
+              - zh: 护士叮嘱他多喝水。
+                answer: The nurse advised him to drink more water.
+                hint: drink more water
+              - zh: 主管建议她先休假再谈。
+                answer: The supervisor advised her to take leave before discussing it.
+                hint: take leave before discussing it
+          - chunk: advise against
+            items:
+              - zh: 医生劝她别空腹跑步。
+                answer: The doctor advised her against running on an empty stomach.
+                hint: running on an empty stomach
+              - zh: 专家不建议在此时加仓。
+                answer: Experts advise against adding positions right now.
+                hint: adding positions right now
+          - chunk: be advised to
+            items:
+              - zh: 访客被告之佩戴访客证。
+                answer: Visitors are advised to wear visitor badges.
+                hint: wear visitor badges
+              - zh: 司机被告之雨天减速。
+                answer: Drivers are advised to slow down in the rain.
+                hint: slow down in the rain
+      - key: advise-to-other
+        type: pattern_drill
+        title: 建议别人做别的事
+        pattern: advise [someone] to [do]
+        patternMeaning: 建议某人做
+        direction: zh_to_en
+        items:
+          - zh: 教练建议队员们多练基本功。
+            answer: The coach advised the players to drill the basics more.
+            hint: drill the basics more
+          - zh: 会计师建议老板分开公私账户。
+            answer: The accountant advised the owner to separate personal and business accounts.
+            hint: separate personal and business accounts
+          - zh: 邻居建议我们联系物业。
+            answer: The neighbor advised us to contact the property management.
+            hint: contact the property management
+      - key: advise-against-other
+        type: pattern_drill
+        title: 建议别做别的事
+        pattern: advise against [doing]
+        patternMeaning: 建议不要做
+        direction: zh_to_en
+        items:
+          - zh: 手册建议不要用水冲洗电机。
+            answer: The manual advises against rinsing the motor with water.
+            hint: rinsing the motor with water
+          - zh: 气象员建议别在雷暴时登山。
+            answer: Forecasters advise against hiking during thunderstorms.
+            hint: hiking during thunderstorms
+          - zh: 老房东劝我们别租无合同房。
+            answer: The veteran landlord advised us against renting without a contract.
+            hint: renting without a contract
+      - key: advise-on-other
+        type: pattern_drill
+        title: 就别的问题给建议
+        pattern: advise [someone] on [topic]
+        patternMeaning: 就某事提建议
+        direction: zh_to_en
+        items:
+          - zh: 事务所帮客户做税务筹划。
+            answer: The firm advises clients on tax planning.
+            hint: tax planning
+          - zh: 她给小微企业做营销策略咨询。
+            answer: She advises small businesses on marketing strategy.
+            hint: marketing strategy
+          - zh: 工会就裁员赔偿向员工支招。
+            answer: The union advises workers on severance packages.
+            hint: severance packages
+      - key: advise-that-other
+        type: pattern_drill
+        title: 正式建议别的情况
+        pattern: advise that [clause]
+        patternMeaning: 建议……
+        direction: zh_to_en
+        items:
+          - zh: 指南建议儿童每天户外活动。
+            answer: The guideline advises that children play outside daily.
+            hint: play outside daily
+          - zh: 报告建议各国协调关税政策。
+            answer: The report advises that countries coordinate tariff policy.
+            hint: coordinate tariff policy
+          - zh: 校方建议家长参加说明会。
+            answer: The school advises that parents attend the briefing.
+            hint: attend the briefing
+      - key: strongly-advise-other
+        type: pattern_drill
+        title: 在别的事上强烈建议
+        pattern: strongly advise
+        patternMeaning: 强烈建议
+        direction: zh_to_en
+        items:
+          - zh: 证交会强烈建议披露内幕交易。
+            answer: The regulator strongly advises disclosing insider trades.
+            hint: disclosing insider trades
+          - zh: 法官强烈建议双方先调解。
+            answer: The judge strongly advises settling through mediation first.
+            hint: settling through mediation
+          - zh: 救援队强烈建议带够饮水。
+            answer: Rescuers strongly advise carrying enough water.
+            hint: carrying enough water
+      - key: well-advised-other
+        type: pattern_drill
+        title: 说别的明智之举
+        pattern: well advised to [do]
+        patternMeaning: 明智的做法是
+        direction: zh_to_en
+        items:
+          - zh: 出境游明智的做法是买保险。
+            answer: Travelers are well advised to buy insurance abroad.
+            hint: buy insurance abroad
+          - zh: 投标方明智的做法是细读条款。
+            answer: Bidders are well advised to read the terms carefully.
+            hint: read the terms carefully
+          - zh: 房主明智的做法是定期检查烟雾报警器。
+            answer: Homeowners are well advised to check smoke alarms regularly.
+            hint: check smoke alarms regularly
+      - key: advise-wait-build
+        type: sentence_decomposition
+        title: 把劝他等等说完整
+        sourceKind: chunk
+        sourceText: advise him to wait
+        fullSentence: I advised him to wait outside until the nurse called his name.
+        fullSentenceZh: 我建议他在外面等，直到护士叫到他的名字。
+        levels:
+          - level: 1
+            label: 核心句
+            en: I advised him to wait.
+            zh: 我建议他等等。
+            highlight: ''
+            hint: 先说我建议他等等
+          - level: 2
+            label: 加地点
+            en: I advised him to wait outside.
+            zh: 我建议他在外面等。
+            highlight: outside
+            hint: 加上在外面
+          - level: 3
+            label: 完整句
+            en: I advised him to wait outside until the nurse called his name.
+            zh: 我建议他在外面等，直到护士叫到他的名字。
+            highlight: until the nurse called his name
+            hint: 补上直到护士叫到名字
+      - key: advise-caution-build
+        type: sentence_decomposition
+        title: 把提醒谨慎说完整
+        sourceKind: chunk
+        sourceText: advise caution
+        fullSentence: After the fraud alert, regulators advise caution when signing unknown contracts.
+        fullSentenceZh: 诈骗预警发出后，监管机构告诫签约不明合同时要谨慎。
+        levels:
+          - level: 1
+            label: 核心句
+            en: Regulators advise caution.
+            zh: 监管机构提醒要谨慎。
+            highlight: ''
+            hint: 先说监管机构提醒谨慎
+          - level: 2
+            label: 加背景
+            en: After the fraud alert, regulators advise caution.
+            zh: 诈骗预警发出后，监管机构提醒要谨慎。
+            highlight: After the fraud alert
+            hint: 加上诈骗预警后
+          - level: 3
+            label: 完整句
+            en: After the fraud alert, regulators advise caution when signing unknown contracts.
+            zh: 诈骗预警发出后，监管机构告诫签约不明合同时要谨慎。
+            highlight: when signing unknown contracts
+            hint: 补充在签不明合同时要谨慎

@@ -1,0 +1,385 @@
+learning:
+  exercises:
+    pipeline:
+      - key: discuss-the-problem
+        kind: chunk
+        type: chunk_substitution
+        title: 说讨论这个问题
+        chunk: discuss the problem
+        chunkMeaning: 讨论这个问题
+        direction: zh_to_en
+        items:
+          - zh: 我们需要讨论这个问题。
+            answer: We need to discuss the problem.
+            hint: We need to
+          - zh: 他们昨天讨论了这个问题。
+            answer: They discussed the problem yesterday.
+            hint: yesterday
+          - zh: 会前先讨论一下这个问题吧。
+            answer: Let's discuss the problem before the meeting.
+            hint: Let's；before the meeting
+      - key: discuss-it-with-my-manager
+        kind: chunk
+        type: chunk_substitution
+        title: 说跟经理商量
+        chunk: discuss it with my manager
+        chunkMeaning: 跟我的经理讨论
+        direction: zh_to_en
+        items:
+          - zh: 我得跟经理商量一下。
+            answer: I need to discuss it with my manager.
+            hint: I need to
+          - zh: 她已经跟经理谈过这件事了。
+            answer: She has already discussed it with her manager.
+            hint: has already；her manager
+          - zh: 你最好先把这事跟经理谈谈。
+            answer: You'd better discuss it with your manager first.
+            hint: You'd better；first
+      - key: discuss-whether-to-postpone
+        kind: chunk
+        type: chunk_substitution
+        title: 说讨论是否推迟
+        chunk: discuss whether to postpone
+        chunkMeaning: 讨论要不要延期
+        direction: zh_to_en
+        items:
+          - zh: 他们在讨论要不要推迟发布会。
+            answer: They're discussing whether to postpone the launch.
+            hint: the launch
+          - zh: 委员会将讨论是否延期表决。
+            answer: The committee will discuss whether to postpone the vote.
+            hint: The committee will；the vote
+          - zh: 我们需要讨论是否推迟截止日期。
+            answer: We need to discuss whether to postpone the deadline.
+            hint: the deadline
+      - key: discuss-how-we-can-improve-it
+        kind: chunk
+        type: chunk_substitution
+        title: 说讨论怎么改进
+        chunk: discuss how we can improve it
+        chunkMeaning: 讨论如何改进
+        direction: zh_to_en
+        items:
+          - zh: 我们来讨论怎么改进它。
+            answer: Let's discuss how we can improve it.
+            hint: Let's
+          - zh: 工作坊重点讨论如何改进流程。
+            answer: The workshop focuses on discussing how we can improve it.
+            hint: The workshop focuses
+          - zh: 经理请团队讨论怎么把服务做得更好。
+            answer: The manager asked the team to discuss how we can improve it.
+            hint: asked the team
+      - key: discuss-in-detail
+        kind: chunk
+        type: chunk_substitution
+        title: 说详细讨论
+        chunk: discuss in detail
+        chunkMeaning: 深入讨论
+        direction: zh_to_en
+        items:
+          - zh: 我们还没详细讨论过条款。
+            answer: We haven't discussed the terms in detail yet.
+            hint: the terms；yet
+          - zh: 下周董事会将详细讨论预算。
+            answer: The board will discuss the budget in detail next week.
+            hint: The board will；next week
+          - zh: 请在会上把风险详细讲清楚。
+            answer: Please discuss the risks in detail at the meeting.
+            hint: the risks；at the meeting
+      - key: openly-discuss
+        kind: chunk
+        type: chunk_substitution
+        title: 说公开讨论
+        chunk: openly discuss
+        chunkMeaning: 公开谈论
+        direction: zh_to_en
+        items:
+          - zh: 公司鼓励公开讨论错误。
+            answer: The company encourages openly discussing mistakes.
+            hint: encourages；mistakes
+          - zh: 我们应该更公开地讨论薪资差距。
+            answer: We should openly discuss the pay gap.
+            hint: the pay gap
+          - zh: 他们第一次在大会上公开谈心理健康。
+            answer: For the first time they openly discussed mental health at the conference.
+            hint: For the first time；mental health
+      - key: further-discuss
+        kind: chunk
+        type: chunk_substitution
+        title: 说进一步讨论
+        chunk: further discuss
+        chunkMeaning: 继续商谈
+        direction: zh_to_en
+        items:
+          - zh: 这件事我们改天再深入聊。
+            answer: We'll further discuss this another day.
+            hint: another day
+          - zh: 双方同意下周再继续谈合同细节。
+            answer: Both sides agreed to further discuss the contract details next week.
+            hint: Both sides agreed；contract details
+          - zh: 议题太复杂，需要进一步讨论。
+            answer: The issue is too complex and needs to be discussed further.
+            hint: too complex；needs to be discussed further
+      - key: discuss-our-options
+        kind: chunk
+        type: chunk_substitution
+        title: 说讨论我们的选择
+        chunk: discuss our options
+        chunkMeaning: 讨论可选方案
+        direction: zh_to_en
+        items:
+          - zh: 我们先讨论一下有哪些选择。
+            answer: Let's discuss our options first.
+            hint: Let's；first
+          - zh: 顾问帮客户梳理并讨论了各类方案。
+            answer: The consultant helped discuss our options with the client.
+            hint: helped；with the client
+          - zh: 时间不多，得赶紧商量对策。
+            answer: We don't have much time, so we need to discuss our options quickly.
+            hint: don't have much time
+      - key: discuss-possible-solutions
+        kind: chunk
+        type: chunk_substitution
+        title: 说讨论可行办法
+        chunk: discuss possible solutions
+        chunkMeaning: 讨论可能的解决方案
+        direction: zh_to_en
+        items:
+          - zh: 小组在讨论可行的解决办法。
+            answer: The group is discussing possible solutions.
+            hint: The group is
+          - zh: 请会上先讨论几个可行方案。
+            answer: Please discuss possible solutions at the meeting first.
+            hint: at the meeting first
+          - zh: 他们花了整整下午讨论对策。
+            answer: They spent the whole afternoon discussing possible solutions.
+            hint: spent the whole afternoon
+      - key: discuss-listen
+        kind: chunk
+        type: chunk_substitution
+        title: 听懂对方说讨论
+        chunk: discuss
+        chunkMeaning: 讨论；商量
+        direction: en_to_zh
+        items:
+          - en: Let's discuss this after lunch.
+            answer: 我们午饭后再讨论这个吧。
+            hint: after lunch
+          - en: They discussed the proposal for over an hour.
+            answer: 他们讨论那份提案花了一个多小时。
+            hint: for over an hour
+          - en: I'd rather not discuss my personal life at work.
+            answer: 我不太想在单位聊私生活。
+            hint: personal life at work
+      - key: discuss-how-listen
+        kind: chunk
+        type: chunk_substitution
+        title: 听懂讨论如何做
+        chunk: discuss how / discuss whether
+        chunkMeaning: 讨论如何；讨论是否
+        direction: en_to_zh
+        items:
+          - en: We need to discuss how to reduce costs.
+            answer: 我们需要讨论如何降低成本。
+            hint: reduce costs
+          - en: They're discussing whether to merge the two teams.
+            answer: 他们在讨论要不要合并两个团队。
+            hint: merge the two teams
+          - en: The panel will discuss how AI affects education.
+            answer: 专家组将讨论人工智能如何影响教育。
+            hint: AI affects education
+      - key: discuss-state
+        type: vocab_sentence_building
+        title: 说讨论和商量
+        vocabWord: discuss
+        vocabMeaning: 讨论；商议
+        direction: zh_to_en
+        patterns:
+          - chunk: discuss the problem
+            items:
+              - zh: 客户要求当面讨论问题。
+                answer: The client wants to discuss the problem in person.
+                hint: in person
+              - zh: 我们一起把问题摊开说说。
+                answer: Let's get together and discuss the problem.
+                hint: get together
+          - chunk: discuss in detail
+            items:
+              - zh: 合同细则要慢慢细谈。
+                answer: We need to discuss the contract details in detail.
+                hint: contract details
+              - zh: 他们已就条款进行过深入讨论。
+                answer: They have discussed the clauses in detail already.
+                hint: the clauses already
+          - chunk: openly discuss
+            items:
+              - zh: 团队文化倡导坦诚交流。
+                answer: The team culture encourages openly discussing issues.
+                hint: encourages；issues
+              - zh: 我们应该公开谈谈分歧。
+                answer: We should openly discuss our disagreements.
+                hint: our disagreements
+      - key: discuss-with-other
+        type: pattern_drill
+        title: 说跟别人讨论
+        pattern: discuss [something] with [someone]
+        patternMeaning: 与某人讨论
+        direction: zh_to_en
+        items:
+          - zh: 我想跟同事讨论新流程。
+            answer: I want to discuss the new process with my colleagues.
+            hint: the new process；colleagues
+          - zh: 她和设计师讨论了配色方案。
+            answer: She discussed the color scheme with the designer.
+            hint: the color scheme
+          - zh: 家长应与孩子讨论网络安全。
+            answer: Parents should discuss online safety with their children.
+            hint: online safety
+      - key: discuss-whether-other
+        type: pattern_drill
+        title: 说讨论别的取舍
+        pattern: discuss whether [to clause]
+        patternMeaning: 讨论是否
+        direction: zh_to_en
+        items:
+          - zh: 董事会在讨论是否投资新项目。
+            answer: The board is discussing whether to invest in the new project.
+            hint: invest in the new project
+          - zh: 他们在商量要不要接受这份工作。
+            answer: They're discussing whether to accept the job offer.
+            hint: the job offer
+          - zh: 我们需要讨论是否公开这份报告。
+            answer: We need to discuss whether to release this report.
+            hint: release this report
+      - key: discuss-how-other
+        type: pattern_drill
+        title: 说讨论别的做法
+        pattern: discuss how [clause]
+        patternMeaning: 讨论如何
+        direction: zh_to_en
+        items:
+          - zh: 城市在讨论如何缓解交通拥堵。
+            answer: The city is discussing how to ease traffic congestion.
+            hint: ease traffic congestion
+          - zh: 班级讨论如何提高阅读成绩。
+            answer: The class discussed how to improve reading scores.
+            hint: improve reading scores
+          - zh: 我们会讨论如何应对供应短缺。
+            answer: We'll discuss how to deal with the supply shortage.
+            hint: deal with；supply shortage
+      - key: discuss-detail-other
+        type: pattern_drill
+        title: 说细谈别的话题
+        pattern: discuss [topic] in detail
+        patternMeaning: 详谈
+        direction: zh_to_en
+        items:
+          - zh: 律师与客户细谈了遗产安排。
+            answer: The lawyer discussed the estate plan in detail with the client.
+            hint: estate plan
+          - zh: 两篇论文都详细讨论了算法偏见。
+            answer: Both papers discuss algorithmic bias in detail.
+            hint: algorithmic bias
+          - zh: 我们还没深入讨论过搬迁计划。
+            answer: We haven't discussed the relocation plan in detail yet.
+            hint: relocation plan
+      - key: openly-discuss-other
+        type: pattern_drill
+        title: 说公开谈别的事
+        pattern: openly discuss
+        patternMeaning: 公开讨论
+        direction: zh_to_en
+        items:
+          - zh: 节目邀请嘉宾公开谈职场歧视。
+            answer: The show invites guests to openly discuss workplace discrimination.
+            hint: workplace discrimination
+          - zh: 学生希望更公开地讨论成绩标准。
+            answer: Students want to openly discuss grading standards.
+            hint: grading standards
+          - zh: 两国领导人公开讨论了贸易争端。
+            answer: The two leaders openly discussed the trade dispute.
+            hint: trade dispute
+      - key: further-discuss-other
+        type: pattern_drill
+        title: 说继续商量别的事
+        pattern: further discuss
+        patternMeaning: 进一步商谈
+        direction: zh_to_en
+        items:
+          - zh: 邮件里说我们会继续谈合作条款。
+            answer: The email says we'll further discuss the partnership terms.
+            hint: partnership terms
+          - zh: 休会后代表们还想再谈边境问题。
+            answer: After the break, delegates wanted to further discuss border issues.
+            hint: border issues
+          - zh: 如果首轮没结果，就再开会细聊。
+            answer: If round one fails, we'll meet again to further discuss it.
+            hint: meet again
+      - key: discuss-solutions-other
+        type: pattern_drill
+        title: 说讨论别的解决方案
+        pattern: discuss possible solutions
+        patternMeaning: 探讨对策
+        direction: zh_to_en
+        items:
+          - zh: 专家开会讨论气候危机的应对之策。
+            answer: Experts met to discuss possible solutions to the climate crisis.
+            hint: the climate crisis
+          - zh: 班级围绕校园霸凌讨论可行办法。
+            answer: The class discussed possible solutions to bullying on campus.
+            hint: bullying on campus
+          - zh: 工程师连夜讨论如何修好漏洞。
+            answer: Engineers stayed up discussing possible solutions to fix the bug.
+            hint: fix the bug
+      - key: discuss-problem-build
+        type: sentence_decomposition
+        title: 把讨论问题说完整
+        sourceKind: chunk
+        sourceText: discuss the problem
+        fullSentence: Before we approve the budget, we should discuss the problem that keeps delaying the project.
+        fullSentenceZh: 批准预算之前，我们应该讨论一下一直拖慢项目的那个问题。
+        levels:
+          - level: 1
+            label: 核心句
+            en: We should discuss the problem.
+            zh: 我们应该讨论这个问题。
+            highlight: ''
+            hint: 先说应该讨论这个问题
+          - level: 2
+            label: 加时机
+            en: Before we approve the budget, we should discuss the problem.
+            zh: 批准预算之前，我们应该讨论这个问题。
+            highlight: Before we approve the budget
+            hint: 补上批准预算之前
+          - level: 3
+            label: 完整句
+            en: Before we approve the budget, we should discuss the problem that keeps delaying the project.
+            zh: 批准预算之前，我们应该讨论一下一直拖慢项目的那个问题。
+            highlight: that keeps delaying the project
+            hint: 补上一直拖慢项目
+      - key: discuss-manager-build
+        type: sentence_decomposition
+        title: 把跟经理商量说完整
+        sourceKind: chunk
+        sourceText: discuss it with my manager
+        fullSentence: I plan to discuss it with my manager tomorrow so we can agree on the next steps.
+        fullSentenceZh: 我打算明天跟经理商量这事，好确定下一步怎么做。
+        levels:
+          - level: 1
+            label: 核心句
+            en: I plan to discuss it with my manager tomorrow.
+            zh: 我打算明天跟经理商量这事。
+            highlight: ''
+            hint: 先说明天跟经理商量
+          - level: 2
+            label: 加目的
+            en: I plan to discuss it with my manager tomorrow so we can agree.
+            zh: 我打算明天跟经理商量，好达成一致。
+            highlight: so we can agree
+            hint: 补上好达成一致
+          - level: 3
+            label: 完整句
+            en: I plan to discuss it with my manager tomorrow so we can agree on the next steps.
+            zh: 我打算明天跟经理商量这事，好确定下一步怎么做。
+            highlight: on the next steps
+            hint: 把一致具体成下一步

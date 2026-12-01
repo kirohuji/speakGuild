@@ -1,0 +1,35 @@
+learning:
+  exercises:
+    pipeline:
+      - key: 16-light-forms
+        type: pattern_drill
+        title: light：三种形式选用
+        pattern: light / lit / lit/lighted
+        patternMeaning: 点燃、照亮。
+        direction: zh_to_en
+        items:
+          - zh: 他点了一支烟。（过去式）
+            answer: He lit a cigarette.
+            hint: 过去事件：用过去式 V2
+          - zh: 房间由蜡烛照明。（过去分词）
+            answer: The room was lit by candles.
+            hint: 完成时或被动：用过去分词 V3
+          - zh: 那是一条照明充足的街道。（lighted 作形容词 ）
+            answer: It was a well-lighted street.
+            hint: 选用正确的 light 形式
+      - key: 16-light-forms-listen
+        type: pattern_drill
+        title: 听辨 light 的形式
+        pattern: light / lit / lit/lighted
+        patternMeaning: 点燃、照亮。
+        direction: en_to_zh
+        items:
+          - en: He lit a cigarette.
+            answer: 他点了一支烟。（过去式）
+            hint: 先找时态线索，再判断是 V1 / V2 / V3
+          - en: The room was lit by candles.
+            answer: 房间由蜡烛照明。（过去分词）
+            hint: 先找时态线索，再判断是 V1 / V2 / V3
+          - en: It was a well-lighted street.
+            answer: 那是一条照明充足的街道。（lighted 作形容词 ）
+            hint: 先找时态线索，再判断是 V1 / V2 / V3

@@ -1,0 +1,386 @@
+learning:
+  exercises:
+    pipeline:
+      - key: provide-support-new-users
+        kind: chunk
+        type: chunk_substitution
+        title: 说为新用户提供支持
+        chunk: provide support for new users
+        chunkMeaning: 为新用户提供支持
+        direction: zh_to_en
+        items:
+          - zh: 上线第一周客服加开新手专线。
+            answer: Week one after launch, we provide support for new users on a dedicated line.
+            hint: dedicated line
+          - zh: 企业内部 Wiki 旁边驻场导师答疑。
+            answer: Beside the wiki, mentors provide support for new users on site.
+            hint: on site
+          - zh: 银行 App 里视频柜员帮首次转账客户。
+            answer: In-app video tellers provide support for new users on first transfers.
+            hint: first transfers
+      - key: provide-more-information
+        kind: chunk
+        type: chunk_substitution
+        title: 说请补充更多信息
+        chunk: provide more information
+        chunkMeaning: 提供更多信息
+        direction: zh_to_en
+        items:
+          - zh: 海关要求进口商补交成分单。
+            answer: Customs asked the importer to provide more information on ingredients.
+            hint: on ingredients
+          - zh: 编辑部退稿信请作者补数据来源。
+            answer: The desk rejection asks the author to provide more information on sources.
+            hint: on sources
+          - zh: 保险公司核赔要伤者补事故经过说明。
+            answer: Claims wants the injured party to provide more information on how the crash happened.
+            hint: how the crash happened
+      - key: provide-feedback-directly
+        kind: chunk
+        type: chunk_substitution
+        title: 说用户可直接提交反馈
+        chunk: users can provide feedback directly
+        chunkMeaning: 用户可直接反馈
+        direction: zh_to_en
+        items:
+          - zh: 测试版设置里自带摇一摇报 bug。
+            answer: In beta settings, users can provide feedback directly with shake-to-report.
+            hint: shake-to-report
+          - zh: 课堂大屏扫码即可评讲课节奏。
+            answer: On the hall screen QR, users can provide feedback directly on pacing.
+            hint: on pacing
+          - zh: 公交小程序下车弹窗能打星留言。
+            answer: Off-bus popups let users provide feedback directly with stars and notes.
+            hint: stars and notes
+      - key: provide-learning-resources
+        kind: chunk
+        type: chunk_substitution
+        title: 说平台提供学习资源
+        chunk: platform provides learning resources
+        chunkMeaning: 平台提供学习资源
+        direction: zh_to_en
+        items:
+          - zh: 职教云汇集慕课、实训与考证题库。
+            answer: The vocational cloud platform provides learning resources across MOOCs, labs, and exam banks.
+            hint: MOOCs, labs
+          - zh: 社区图书馆线上借电子书与公开课。
+            answer: The library platform provides learning resources online for e-books and open classes.
+            hint: e-books
+          - zh: 企业内部学习 App 推微课与合规课。
+            answer: The corporate LXP platform provides learning resources on microlessons and compliance.
+            hint: microlessons
+      - key: provide-simple-solution
+        kind: chunk
+        type: chunk_substitution
+        title: 说工具提供简单方案
+        chunk: tool provides a simple solution
+        chunkMeaning: 工具给出简单解决办法
+        direction: zh_to_en
+        items:
+          - zh: 小插件一键把 Excel 乱列对齐。
+            answer: The add-in tool provides a simple solution for messy Excel columns.
+            hint: messy Excel columns
+          - zh: 路由 App 用三条建议解决家里网速慢。
+            answer: The router app tool provides a simple solution for home Wi-Fi slowness.
+            hint: Wi-Fi slowness
+          - zh: 停车小程序用共享车位表化解抢位。
+            answer: The parking mini tool provides a simple solution for spot hunting.
+            hint: spot hunting
+      - key: course-provides-examples
+        kind: chunk
+        type: chunk_substitution
+        title: 说课程给学员实战示例
+        chunk: course provides learners with practical examples
+        chunkMeaning: 课程为学员提供实操例
+        direction: zh_to_en
+        items:
+          - zh: 数据营每章附可运行 notebook 样例。
+            answer: The data bootcamp course provides learners with practical examples in each notebook.
+            hint: each notebook
+          - zh: 烹饪网课下发厨房可向街坊借锅具替代方案。
+            answer: The cooking course provides learners with practical examples for gear swaps.
+            hint: gear swaps
+          - zh: 安全培训用车间真实未遂事故做案例。
+            answer: The safety course provides learners with practical examples from near-miss reports.
+            hint: near-miss reports
+      - key: account-provides-access
+        kind: chunk
+        type: chunk_substitution
+        title: 说账户可访问高级功能
+        chunk: account provides access to advanced features
+        chunkMeaning: 账户开通高级功能
+        direction: zh_to_en
+        items:
+          - zh: 企业席位解锁 API 与审计日志。
+            answer: An enterprise seat means the account provides access to advanced features like API and audit logs.
+            hint: API and audit logs
+          - zh: 教师认证邮箱登录后能下教辅包。
+            answer: Verified educator mail means the account provides access to advanced features on resource packs.
+            hint: resource packs
+          - zh: 付费会员可看 4K 与多设备同播。
+            answer: Paid tier means the account provides access to advanced features on 4K and multi-device streaming.
+            hint: multi-device streaming
+      - key: report-provides-evidence
+        kind: chunk
+        type: chunk_substitution
+        title: 说报告为论断提供证据
+        chunk: report provides evidence for the claim
+        chunkMeaning: 报告支撑该主张
+        direction: zh_to_en
+        items:
+          - zh: 第三方验光报告支撑产品无害宣称。
+            answer: The third-party optometry report provides evidence for the claim of eye safety.
+            hint: eye safety
+          - zh: 环境监测年报为减排达标提供佐证。
+            answer: The annual ERM report provides evidence for the claim of emission compliance.
+            hint: emission compliance
+          - zh: 用户调研附录为改版必要性举证。
+            answer: The survey appendix provides evidence for the claim that a redesign is necessary.
+            hint: redesign is necessary
+      - key: company-provides-tech-support
+        kind: chunk
+        type: chunk_substitution
+        title: 说公司提供技术支持
+        chunk: company provides technical support
+        chunkMeaning: 公司提供技术支持
+        direction: zh_to_en
+        items:
+          - zh: 工业软件商为产线驻场工程师轮值。
+            answer: The industrial ISV company provides technical support with roving plant engineers.
+            hint: roving plant engineers
+          - zh: ISP 为企业宽带有 7x24 NOC 兜底。
+            answer: The ISP company provides technical support on business broadband around the clock.
+            hint: around the clock
+          - zh: 开源基金会为 LTS 分支维护安全补丁热线。
+            answer: The foundation company provides technical support on security patches for LTS.
+            hint: LTS
+      - key: tools-provide-structure
+        kind: chunk
+        type: chunk_substitution
+        title: 说好工具给结构又不死板
+        chunk: good tools provide structure without limiting flexibility
+        chunkMeaning: 好工具给结构却不限灵活
+        direction: zh_to_en
+        items:
+          - zh: 看板模板让新人不乱建列仍能自定义流。
+            answer: Kanban templates mean good tools provide structure without limiting flexibility.
+            hint: Kanban templates
+          - zh: 代码脚手架生成骨架但可随手改架构。
+            answer: Scaffolders show good tools provide structure without limiting flexibility for architects.
+            hint: for architects
+          - zh: 财报模型固定行列却容许加假设情景。
+            answer: Financial models prove good tools provide structure without limiting flexibility on scenarios.
+            hint: on scenarios
+      - key: system-provides-information
+        kind: chunk
+        type: chunk_substitution
+        title: 说系统提供有用信息
+        chunk: system provides useful information
+        chunkMeaning: 系统提供实用信息
+        direction: zh_to_en
+        items:
+          - zh: 地铁 App 实时显示拥挤车厢与换乘步行时间。
+            answer: The metro app system provides useful information on crowded cars and transfer walks.
+            hint: crowded cars
+          - zh: ERP 仪表盘汇总缺料预警与在途采购。
+            answer: The ERP dashboard system provides useful information on shortages and inbound POs.
+            hint: inbound POs
+          - zh: 可穿戴手表推送心率异常与久坐提醒。
+            answer: The wearable system provides useful information on heart spikes and sedentary alerts.
+            hint: sedentary alerts
+      - key: provide-listen
+        kind: chunk
+        type: chunk_substitution
+        title: 听懂 provide 提供与支持
+        chunk: provide
+        chunkMeaning: 提供
+        direction: en_to_zh
+        items:
+          - en: The course provides learners with practical examples they can run on a free tier account.
+            answer: 课程给学员提供能在免费账户上运行的实战示例。
+            hint: free tier
+          - en: Please provide more information about the outage window before we reschedule the migration.
+            answer: 改迁移时间前请补充更多关于故障时段的信息。
+            hint: outage window
+          - en: Our company provides technical support in the local language during business hours.
+            answer: 我们公司在工作时间用本地语言提供技术支持。
+            hint: local language
+      - key: provide-state
+        type: vocab_sentence_building
+        title: 说提供支持、信息与解决方案
+        vocabWord: provide
+        vocabMeaning: 提供
+        direction: zh_to_en
+        patterns:
+          - chunk: provide support
+            items:
+              - zh: 售后要为保外客户提供远程协助。
+                answer: After-sales must provide support for out-of-warranty clients remotely.
+                hint: out-of-warranty
+              - zh: 宿舍辅导员为新生提供安顿帮助。
+                answer: RAs provide support for freshmen settling in.
+                hint: settling in
+          - chunk: provide information
+            items:
+              - zh: 记者会向警方提供案发时间线。
+                answer: Reporters provide information to police on the timeline.
+                hint: timeline
+              - zh: 供应商需向采购提供环保资质复印件。
+                answer: Vendors provide information to procurement on green certificates.
+                hint: green certificates
+          - chunk: provide a solution
+            items:
+              - zh: IT 要为断网教室提供离线授课方案。
+                answer: IT must provide a solution for offline teaching when the net drops.
+                hint: when the net drops
+              - zh: 顾问需为库存积压提供清仓组合。
+                answer: Consultants must provide a solution for slow-moving stock.
+                hint: slow-moving stock
+      - key: provided-with-something
+        type: pattern_drill
+        title: 说给某人提供某物
+        pattern: I provided [someone] with [something].
+        patternMeaning: 我向……提供了……
+        direction: zh_to_en
+        items:
+          - zh: 我向实习律师提供了模板合同库。
+            answer: I provided the intern lawyer with a template contract library.
+            hint: template contract library
+          - zh: 我向家长群提供了在校接送路线图。
+            answer: I provided the parent chat with a pickup route map for school.
+            hint: pickup route map
+          - zh: 我向审核员提供了完整的变更日志。
+            answer: I provided the reviewers with the full change log.
+            hint: full change log
+      - key: provide-support-other
+        type: pattern_drill
+        title: 说在别的人群上提供支持
+        pattern: provide support for [someone]
+        patternMeaning: 为……提供支持
+        direction: zh_to_en
+        items:
+          - zh: 公益热线为家暴受害者提供心理辅导。
+            answer: The hotline provides support for domestic-violence survivors.
+            hint: survivors
+          - zh: 校友会为准毕业生提供求职模拟面试。
+            answer: Alumni provide support for soon-to-grads with mock interviews.
+            hint: mock interviews
+          - zh: 厂商为视障用户读屏优化文档。
+            answer: The vendor provides support for blind users via screen-reader docs.
+            hint: screen-reader docs
+      - key: provide-resources-other
+        type: pattern_drill
+        title: 说提供别的资源
+        pattern: provide [resources]
+        patternMeaning: 提供……资源
+        direction: zh_to_en
+        items:
+          - zh: 高校向农村中学提供实验器材周转。
+            answer: The university provides lab equipment resources to rural high schools.
+            hint: rural high schools
+          - zh: 云厂商向创业团队提供免费算力额度。
+            answer: The cloud firm provides compute credits resources to startup teams.
+            hint: compute credits
+          - zh: 博物馆向教师提供教案下载资源包。
+            answer: The museum provides lesson pack resources to teachers.
+            hint: lesson pack
+      - key: provide-access-other
+        type: pattern_drill
+        title: 说让别人能使用别的东西
+        pattern: provide access to [something]
+        patternMeaning: 提供……的访问权
+        direction: zh_to_en
+        items:
+          - zh: 图书馆联盟为县域中学提供期刊库入口。
+            answer: The consortium provides access to journal vaults for county high schools.
+            hint: journal vaults
+          - zh: 企业 SSO 为外包伙伴开通内网只读。
+            answer: Corporate SSO provides access to the intranet read-only for partners.
+            hint: read-only for partners
+          - zh: 开放平台为第三方提供沙盒交易环境。
+            answer: The open platform provides access to a sandbox trading environment for third parties.
+            hint: sandbox trading
+      - key: provide-feedback-other
+        type: pattern_drill
+        title: 说在别的渠道收集反馈
+        pattern: provide feedback on [something]
+        patternMeaning: 就……提供反馈
+        direction: zh_to_en
+        items:
+          - zh: 职工代表可就加班政策书面反馈。
+            answer: Staff reps may provide feedback on overtime policy in writing.
+            hint: overtime policy
+          - zh: 患者可对就诊动线扫码点评。
+            answer: Patients can provide feedback on visit flow via QR.
+            hint: visit flow
+          - zh: 市民能对地铁施工噪声线上留言。
+            answer: Residents can provide feedback on metro construction noise online.
+            hint: construction noise
+      - key: provide-evidence-other
+        type: pattern_drill
+        title: 说用别的材料举证
+        pattern: provide evidence for [something]
+        patternMeaning: 为……提供证据
+        direction: zh_to_en
+        items:
+          - zh: 仲裁员要求供货方提供质检流水单。
+            answer: The arbiter wants the supplier to provide evidence for batch quality.
+            hint: batch quality
+          - zh: 律师要原告提供聊天截图证明催款。
+            answer: Counsel wants the plaintiff to provide evidence for payment reminders in chats.
+            hint: payment reminders
+          - zh: 研究团队要用对照实验为疗效举证。
+            answer: The lab must provide evidence for efficacy via controlled trials.
+            hint: controlled trials
+      - key: provide-support-build
+        type: sentence_decomposition
+        title: 把为新用户提供支持说完整
+        sourceKind: chunk
+        sourceText: provide support for new users
+        fullSentence: Launch traffic doubled overnight, so we provide support for new users with extra chat staff until the backlog clears.
+        fullSentenceZh: 上线流量一夜翻倍，我们为新用户加派人手客服，直到积压清空。
+        levels:
+          - level: 1
+            label: 核心句
+            en: We provide support for new users.
+            zh: 我们为新用户提供支持。
+            highlight: ''
+            hint: 先说为新用户支持
+          - level: 2
+            label: 加背景
+            en: Traffic doubled, so we provide support for new users.
+            zh: 流量翻倍，所以我们为新用户提供支持。
+            highlight: Traffic doubled
+            hint: 补上流量翻倍
+          - level: 3
+            label: 完整句
+            en: Launch traffic doubled overnight, so we provide support for new users with extra chat staff until the backlog clears.
+            zh: 上线流量一夜翻倍，我们为新用户加派客服，直到积压清空。
+            highlight: extra chat staff until the backlog clears
+            hint: 补加派客服直到清空
+      - key: provide-solution-build
+        type: sentence_decomposition
+        title: 把提供简单方案说完整
+        sourceKind: chunk
+        sourceText: tool provides a simple solution
+        fullSentence: Teachers were drowning in duplicate slides—the tool provides a simple solution by merging decks and fixing fonts in one click.
+        fullSentenceZh: 老师被重复幻灯片淹没——这款工具一键合并 deck 并统一字体，给出简单方案。
+        levels:
+          - level: 1
+            label: 核心句
+            en: The tool provides a simple solution.
+            zh: 这款工具提供简单方案。
+            highlight: ''
+            hint: 先说简单方案
+          - level: 2
+            label: 加对象
+            en: For duplicate slides, the tool provides a simple solution.
+            zh: 针对重复幻灯片，工具提供简单方案。
+            highlight: duplicate slides
+            hint: 补上重复幻灯片
+          - level: 3
+            label: 完整句
+            en: Teachers were drowning in duplicate slides—the tool provides a simple solution by merging decks and fixing fonts in one click.
+            zh: 老师被重复幻灯片淹没——这款工具一键合并 deck 并统一字体，给出简单方案。
+            highlight: merging decks and fixing fonts in one click
+            hint: 补上一键合并统一字体

@@ -1,0 +1,386 @@
+learning:
+  exercises:
+    pipeline:
+      - key: continued-working
+        kind: chunk
+        type: chunk_substitution
+        title: 说还在继续干
+        chunk: continued working
+        chunkMeaning: 继续工作
+        direction: zh_to_en
+        items:
+          - zh: 停电三小时，他们仍在赶工。
+            answer: They continued working through a three-hour blackout.
+            hint: through a three-hour blackout
+          - zh: 医生劝她休息，可她还在写病历。
+            answer: The doctor told her to rest, but she continued working on charts.
+            hint: on charts
+          - zh: 评审延期了，设计组没停笔。
+            answer: The review slipped, yet the design team continued working.
+            hint: yet the design team
+      - key: continue-to-rise
+        kind: chunk
+        type: chunk_substitution
+        title: 说还在上涨
+        chunk: continue to rise
+        chunkMeaning: 持续上涨
+        direction: zh_to_en
+        items:
+          - zh: 房租在市区还在继续涨。
+            answer: Rent downtown continues to rise.
+            hint: downtown
+          - zh: 缺货消息一出，股价白天还在往上蹿。
+            answer: After the shortage news, the share price continued to rise during the day.
+            hint: during the day
+          - zh: 夏季用电高峰，电费持续走高。
+            answer: In summer peaks, power bills continue to rise.
+            hint: power bills
+      - key: continue-next-topic
+        kind: chunk
+        type: chunk_substitution
+        title: 说接着讲下一题
+        chunk: continue with the next topic
+        chunkMeaning: 继续讲下一个话题
+        direction: zh_to_en
+        items:
+          - zh: 休息五分钟，然后我们讲下一章。
+            answer: After a five-minute break, we'll continue with the next topic.
+            hint: After a five-minute break
+          - zh: Q&A 结束后主持人转入供应链部分。
+            answer: After Q&A, the host continued with the next topic on supply chains.
+            hint: on supply chains
+          - zh: 彩蛋放完，导演接着聊拍摄幕后。
+            answer: After the credits, the director continued with the next topic—behind the scenes.
+            hint: behind the scenes
+      - key: continued-discussion
+        kind: chunk
+        type: chunk_substitution
+        title: 说讨论接着进行
+        chunk: continued the discussion
+        chunkMeaning: 继续讨论
+        direction: zh_to_en
+        items:
+          - zh: 午餐后大家在咖啡厅接着聊预算。
+            answer: After lunch, we continued the discussion at the café.
+            hint: at the café
+          - zh: 电话断了又连上，谈判接着谈。
+            answer: The line dropped and reconnected, but we continued the discussion.
+            hint: The line dropped
+          - zh: 休庭十分钟后，律师继续辩论赔偿额。
+            answer: After a ten-minute recess, lawyers continued the discussion on damages.
+            hint: on damages
+      - key: continued-until-midnight
+        kind: chunk
+        type: chunk_substitution
+        title: 说一直持续到半夜
+        chunk: continued until midnight
+        chunkMeaning: 持续到午夜
+        direction: zh_to_en
+        items:
+          - zh: 彩排一直折腾到半夜。
+            answer: Rehearsal continued until midnight.
+            hint: Rehearsal
+          - zh: 黑客松团队编码冲到零点。
+            answer: The hackathon team continued until midnight coding.
+            hint: coding
+          - zh: 家长会争议大，开到半夜才散。
+            answer: The parent meeting continued until midnight because of disputes.
+            hint: because of disputes
+      - key: continue-despite-tired
+        kind: chunk
+        type: chunk_substitution
+        title: 说累了还坚持做
+        chunk: continued working despite being tired
+        chunkMeaning: 很累仍继续干活
+        direction: zh_to_en
+        items:
+          - zh: 夜班护士困得不行，仍接着查房。
+            answer: The night nurse continued working despite being tired on rounds.
+            hint: on rounds
+          - zh: 马拉松后半程他累瘫了还坚持跑。
+            answer: In the second half of the marathon, he continued working despite being tired—he kept running.
+            hint: kept running
+          - zh: 期末周室友熬夜，仍接着改幻灯片。
+            answer: During finals week, my roommate continued working despite being tired on the slides.
+            hint: on the slides
+      - key: continues-to-grow
+        kind: chunk
+        type: chunk_substitution
+        title: 说仍在增长
+        chunk: continues to grow
+        chunkMeaning: 持续增长
+        direction: zh_to_en
+        items:
+          - zh: 官号粉丝量还在往上涨。
+            answer: Followers on the official account continues to grow.
+            hint: on the official account
+          - zh: 开源项目贡献者名单还在变长。
+            answer: The contributor list for the open-source project continues to grow.
+            hint: contributor list
+          - zh: 午睡后幼崽的词汇量还在增加。
+            answer: After nap time, the toddler's vocabulary continues to grow.
+            hint: toddler's vocabulary
+      - key: continue-as-planned
+        kind: chunk
+        type: chunk_substitution
+        title: 说按原计划继续
+        chunk: will continue as planned
+        chunkMeaning: 将按计划推进
+        direction: zh_to_en
+        items:
+          - zh: 尽管下雨，游行仍将如期进行。
+            answer: Despite rain, the parade will continue as planned.
+            hint: Despite rain
+          - zh: CEO 辞职不影响发布，路线照旧。
+            answer: The CEO's resignation won't change the launch—it will continue as planned.
+            hint: the launch
+          - zh: 供应延迟，但装修档期不改。
+            answer: Supplies are late, but the renovation will continue as planned.
+            hint: the renovation
+      - key: continued-for-years
+        kind: chunk
+        type: chunk_substitution
+        title: 说持续了很多年
+        chunk: continued for years
+        chunkMeaning: 持续数年
+        direction: zh_to_en
+        items:
+          - zh: 两地分居他们撑了好几年。
+            answer: Their long-distance setup continued for years.
+            hint: long-distance setup
+          - zh: 边境摩擦时有发生，一拖再拖。
+            answer: Border friction continued for years.
+            hint: Border friction
+          - zh: 祖宅修了又修，工程烂尾多年。
+            answer: Repairs on the ancestral house continued for years unfinished.
+            hint: unfinished
+      - key: continue-where-left-off
+        kind: chunk
+        type: chunk_substitution
+        title: 说从上次停的地方接着
+        chunk: let's continue where we left off yesterday
+        chunkMeaning: 从昨天停下的地方继续
+        direction: zh_to_en
+        items:
+          - zh: 早会接着昨天没讲完的需求评审讲。
+            answer: In stand-up, let's continue where we left off yesterday on the requirements review.
+            hint: on the requirements review
+          - zh: 网课下周从第三节录音接着上。
+            answer: Next week the online class will continue where we left off yesterday on lesson three.
+            hint: on lesson three
+          - zh: 读小说今晚从第八章中断处接龙。
+            answer: Tonight with the novel, let's continue where we left off yesterday at chapter eight.
+            hint: at chapter eight
+      - key: continue-improving-english
+        kind: chunk
+        type: chunk_substitution
+        title: 说继续练英语输出
+        chunk: want to continue improving my English through regular output
+        chunkMeaning: 想通过持续输出继续提高英语
+        direction: zh_to_en
+        items:
+          - zh: 我想通过固定输出继续把英语练好。
+            answer: I want to continue improving my English through regular output.
+            hint: I want to continue improving my English through regular output
+          - zh: 社群打卡就是想用日常表达逼自己继续说。
+            answer: The community check-ins are how I want to continue improving my English through regular output.
+            hint: community check-ins
+          - zh: 她每周两篇日记，为的是口语别退步。
+            answer: She writes two journal entries a week because she wants to continue improving my English through regular output.
+            hint: two journal entries
+      - key: continue-listen
+        kind: chunk
+        type: chunk_substitution
+        title: 听懂对方说 continue
+        chunk: continue
+        chunkMeaning: 继续
+        direction: en_to_zh
+        items:
+          - en: We'll continue as planned even if a few people cancel.
+            answer: 就算有人取消，我们仍按原计划继续。
+            hint: even if a few people cancel
+          - en: Let's continue where we left off yesterday on the budget slides.
+            answer: 预算幻灯我们接着昨天停的地方继续吧。
+            hint: on the budget slides
+          - en: She continued working despite being tired after the night shift.
+            answer: 夜班后她很累，可还是继续干活。
+            hint: after the night shift
+      - key: continue-state
+        type: vocab_sentence_building
+        title: 说继续做、持续增长与接着上次
+        vocabWord: continue
+        vocabMeaning: 继续
+        direction: zh_to_en
+        patterns:
+          - chunk: continue working
+            items:
+              - zh: 停电时仓库拣货员还在干活。
+                answer: Warehouse pickers continued working during the outage.
+                hint: during the outage
+              - zh: 经费砍了，文献组仍接着整理档案。
+                answer: Funding was cut, but the archive team continued working.
+                hint: the archive team
+          - chunk: continue to grow
+            items:
+              - zh: 雨季过后竹林还在往上蹿。
+                answer: After the rainy season, the bamboo continues to grow.
+                hint: the bamboo
+              - zh: 会员订阅数二季度继续涨。
+                answer: Subscriber numbers continued to grow in Q2.
+                hint: in Q2
+          - chunk: continue as planned
+            items:
+              - zh: 安保升级不影响巡演，场次照旧。
+                answer: Security upgrades won't stop the tour—it continues as planned.
+                hint: the tour
+              - zh: 嘉宾临时换人，节目流程不变。
+                answer: The guest changed last minute, but the show continues as planned.
+                hint: the show
+      - key: continued-doing-other
+        type: pattern_drill
+        title: 说继续做别的事
+        pattern: 'I continued [doing].'
+        patternMeaning: 我继续做……
+        direction: zh_to_en
+        items:
+          - zh: 脚踝扭伤后她仍每天拉伸。
+            answer: After she sprained her ankle, she continued stretching every day.
+            hint: stretching every day
+          - zh: 噪声太大，他还在默念台词。
+            answer: With all the noise, he continued rehearsing his lines in his head.
+            hint: rehearsing his lines
+          - zh: 服务器告警，运维接着查日志。
+            answer: When alerts fired, ops continued digging through the logs.
+            hint: digging through the logs
+      - key: continue-with-other
+        type: pattern_drill
+        title: 说接着做别的环节
+        pattern: continue with [something]
+        patternMeaning: 继续做某事
+        direction: zh_to_en
+        items:
+          - zh: 试衣后请接着选配饰。
+            answer: After trying outfits, continue with accessories.
+            hint: accessories
+          - zh: 音阶练完，钢琴课进新曲子。
+            answer: After scales, the lesson continued with a new piece.
+            hint: a new piece
+          - zh: 前菜光盘，主线才上主菜。
+            answer: Once appetizers were gone, dinner continued with the main course.
+            hint: the main course
+      - key: continue-to-other
+        type: pattern_drill
+        title: 说别的情况还在发生
+        pattern: continue to [do]
+        patternMeaning: 持续……
+        direction: zh_to_en
+        items:
+          - zh: 裁员消息后，离职潮还在继续。
+            answer: After the layoff news, resignations continued to spread.
+            hint: resignations
+          - zh: 降息周期里，消费者仍谨慎花钱。
+            answer: In the easing cycle, consumers continued to spend cautiously.
+            hint: spend cautiously
+          - zh: 巡演收官后，点播量还在往上冒。
+            answer: After the tour ended, streaming numbers continued to climb.
+            hint: streaming numbers
+      - key: continue-until-other
+        type: pattern_drill
+        title: 说别的事一直持续到某时
+        pattern: continue until [time]
+        patternMeaning: 持续到……
+        direction: zh_to_en
+        items:
+          - zh: 辩论赛加时后打到十点才停。
+            answer: After overtime, the debate continued until ten.
+            hint: ten
+          - zh: 快递分拣高峰会忙到凌晨两点。
+            answer: During peak season, sorting continued until two a.m.
+            hint: two a.m.
+          - zh: 篝火聊天一直聊到星空露头。
+            answer: Around the fire, talk continued until the stars came out.
+            hint: the stars came out
+      - key: continue-despite-other
+        type: pattern_drill
+        title: 说在别的困难下仍继续
+        pattern: continue [doing] despite [something]
+        patternMeaning: 尽管……仍继续
+        direction: zh_to_en
+        items:
+          - zh: 暴雨预警下，船员仍按计划出海检修。
+            answer: Despite storm warnings, the crew continued sailing out for repairs.
+            hint: for repairs
+          - zh: 批评铺天盖地，作者仍每天更文。
+            answer: Despite harsh reviews, the author continued posting daily.
+            hint: posting daily
+          - zh: 芯片缺货，车间仍旧三班倒。
+            answer: Despite the chip shortage, the floor continued running three shifts.
+            hint: three shifts
+      - key: continue-left-off-other
+        type: pattern_drill
+        title: 说在别处接着上次进度
+        pattern: continue where we left off
+        patternMeaning: 从上次停下处继续
+        direction: zh_to_en
+        items:
+          - zh: 合练下次从第二乐章弱起接。
+            answer: Next rehearsal, continue where we left off in the second movement.
+            hint: the second movement
+          - zh: 编程课下节从循环作业接着教。
+            answer: Next class, continue where we left off on the loop homework.
+            hint: the loop homework
+          - zh: 装修队周一从厨房贴砖处接上。
+            answer: On Monday the crew will continue where we left off tiling the kitchen.
+            hint: tiling the kitchen
+      - key: continue-working-build
+        type: sentence_decomposition
+        title: 把累了还继续做说完整
+        sourceKind: chunk
+        sourceText: continued working despite being tired
+        fullSentence: She continued working despite being tired because the ambulance was still twenty minutes away.
+        fullSentenceZh: 她很累仍接着干活，因为救护车还要二十分钟才到。
+        levels:
+          - level: 1
+            label: 核心句
+            en: She continued working despite being tired.
+            zh: 她很累仍继续工作。
+            highlight: ''
+            hint: 先说累了还继续做
+          - level: 2
+            label: 加原因
+            en: She continued working despite being tired because help was far away.
+            zh: 她很累仍继续工作，因为援助还远。
+            highlight: because help was far away
+            hint: 补上因为援助还远
+          - level: 3
+            label: 完整句
+            en: She continued working despite being tired because the ambulance was still twenty minutes away.
+            zh: 她很累仍接着干活，因为救护车还要二十分钟才到。
+            highlight: the ambulance was still twenty minutes away
+            hint: 补上救护车还要二十分钟
+      - key: continue-left-off-build
+        type: sentence_decomposition
+        title: 把从上次接着做说完整
+        sourceKind: chunk
+        sourceText: continue where we left off
+        fullSentence: After the holiday, let's continue where we left off yesterday on the migration checklist.
+        fullSentenceZh: 假期后我们接着昨天没做完的迁移清单继续吧。
+        levels:
+          - level: 1
+            label: 核心句
+            en: Let's continue where we left off.
+            zh: 我们从上次停下的地方继续吧。
+            highlight: ''
+            hint: 先说从上次接着做
+          - level: 2
+            label: 加时间
+            en: After the holiday, let's continue where we left off.
+            zh: 假期后我们从上次停下的地方继续。
+            highlight: After the holiday
+            hint: 补上假期后
+          - level: 3
+            label: 完整句
+            en: After the holiday, let's continue where we left off yesterday on the migration checklist.
+            zh: 假期后我们接着昨天没做完的迁移清单继续吧。
+            highlight: on the migration checklist
+            hint: 补上迁移清单

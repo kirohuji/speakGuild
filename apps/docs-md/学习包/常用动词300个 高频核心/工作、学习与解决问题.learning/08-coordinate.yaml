@@ -1,0 +1,386 @@
+learning:
+  exercises:
+    pipeline:
+      - key: coordinate-entire-project
+        kind: chunk
+        type: chunk_substitution
+        title: 说协调整个项目
+        chunk: coordinates the entire project
+        chunkMeaning: 统筹整个项目
+        direction: zh_to_en
+        items:
+          - zh: 新厂长一人对接各条产线，统筹全厂项目。
+            answer: The new plant manager coordinates the entire project across all lines.
+            hint: across all lines
+          - zh: 她负责从立项到验收，总协调这盘棋。
+            answer: From kickoff to acceptance, she coordinates the entire project.
+            hint: From kickoff to acceptance
+          - zh: 外包混编队里，客户方 PM 得拉通全局。
+            answer: On the blended vendor team, the client's PM coordinates the entire project.
+            hint: blended vendor team
+      - key: coordinate-with-design
+        kind: chunk
+        type: chunk_substitution
+        title: 说与设计团队协调
+        chunk: 'I''ll coordinate with the design team'
+        chunkMeaning: 我会跟设计组对接
+        direction: zh_to_en
+        items:
+          - zh: 改版动效我先跟设计对齐，明天给你稿。
+            answer: 'I''ll coordinate with the design team on the motion update and send drafts tomorrow.'
+            hint: motion update
+          - zh: 印刷色差投诉——我去跟设计沟通调色。
+            answer: On the print color issue, I'll coordinate with the design team on the palette.
+            hint: on the palette
+          - zh: 展台改尺寸前，工程得先和设计碰一下。
+            answer: Before resizing the booth, engineering needs me to coordinate with the design team.
+            hint: resizing the booth
+      - key: coordinate-our-activities
+        kind: chunk
+        type: chunk_substitution
+        title: 说协调各方行动
+        chunk: coordinate our activities
+        chunkMeaning: 对齐我们的行动
+        direction: zh_to_en
+        items:
+          - zh: 两家分公司促销撞期，总部要求我们统一节奏。
+            answer: With promos overlapping, HQ asked us to coordinate our activities.
+            hint: promos overlapping
+          - zh: 志愿者分组后，先对齐今天各自干什么。
+            answer: After grouping volunteers, let's coordinate our activities for today.
+            hint: for today
+          - zh: 台风应急，社区和医院得先对一下分工。
+            answer: In typhoon response, the neighborhood and the hospital must coordinate our activities.
+            hint: typhoon response
+      - key: coordinate-between-teams
+        kind: chunk
+        type: chunk_substitution
+        title: 说在团队之间协调
+        chunk: coordinates between engineering and sales
+        chunkMeaning: 在研发与销售之间协调
+        direction: zh_to_en
+        items:
+          - zh: 他常驻中间层，替研发和销售传话排期。
+            answer: He sits in the middle and coordinates between engineering and sales.
+            hint: sits in the middle
+          - zh: 定制单太多，需要有人拉通工厂和客服。
+            answer: With heavy custom orders, someone must coordinate between the factory and support.
+            hint: factory and support
+          - zh: 并购整合期，他负责对接两家 IT 团队。
+            answer: During merger integration, he coordinates between the two IT teams.
+            hint: two IT teams
+      - key: well-coordinated-response
+        kind: chunk
+        type: chunk_substitution
+        title: 说应对配合到位
+        chunk: response was well coordinated
+        chunkMeaning: 应对行动配合得很好
+        direction: zh_to_en
+        items:
+          - zh: 演练复盘表扬了——出警和医院衔接很顺。
+            answer: The drill debrief praised how the response was well coordinated with hospitals.
+            hint: with hospitals
+          - zh: 断网四小时，客服和工程轮番通报，算有序。
+            answer: After four hours offline, support and engineering—the response was well coordinated.
+            hint: four hours offline
+          - zh: 音乐节突发撤离，安保与志愿者配合获赞。
+            answer: At the festival evacuation, the response was well coordinated, attendees said.
+            hint: festival evacuation
+      - key: coordinate-closely
+        kind: chunk
+        type: chunk_substitution
+        title: 说需要紧密协同
+        chunk: teams need to coordinate closely
+        chunkMeaning: 各团队要紧贴对齐
+        direction: zh_to_en
+        items:
+          - zh: 双 eleven 压测窗口短，前后端必须天天对齐。
+            answer: With a short load-test window, teams need to coordinate closely.
+            hint: load-test window
+          - zh: 跨国发版时差大，三地值班更要盯紧。
+            answer: Across time zones for release, teams need to coordinate closely.
+            hint: Across time zones
+          - zh: 联合搜救，海警和渔民得逐小时同步位置。
+            answer: In joint search and rescue, teams need to coordinate closely on positions hourly.
+            hint: on positions hourly
+      - key: coordinate-our-efforts
+        kind: chunk
+        type: chunk_substitution
+        title: 说把力量拧成一股绳
+        chunk: coordinate our efforts
+        chunkMeaning: 协调我们一起出力
+        direction: zh_to_en
+        items:
+          - zh: 筹款目标一张表，各校别各干各的容易重复。
+            answer: With one fundraising goal, schools should coordinate our efforts on one tracker.
+            hint: one tracker
+          - zh: 小区翻新，业主群先约好谁家哪天监工。
+            answer: For the block renovation, owners agreed to coordinate our efforts on watch duty.
+            hint: watch duty
+          - zh: 开源社区别重复造轮子，集中推同一补丁。
+            answer: In the open-source community, let's coordinate our efforts on one patch series.
+            hint: one patch series
+      - key: coordinate-schedules-hard
+        kind: chunk
+        type: chunk_substitution
+        title: 说对齐大家时间很难
+        chunk: 'it''s difficult to coordinate everyone''s schedules'
+        chunkMeaning: 很难把每个人的时间都合上
+        direction: zh_to_en
+        items:
+          - zh: 七人陪审团培训，律师抱怨档期老对不上。
+            answer: For seven jurors' training, it's difficult to coordinate everyone's schedules.
+            hint: seven jurors
+          - zh: 家长会因课外班撞车，学校直说约不齐。
+            answer: With after-school clashes, it's difficult to coordinate everyone's schedules for the PTA night.
+            hint: PTA night
+          - zh: 全球晨会，有人刚醒有人要下班，头疼。
+            answer: For a global stand-up, it's difficult to coordinate everyone's schedules.
+            hint: global stand-up
+      - key: coordinate-rollout
+        kind: chunk
+        type: chunk_substitution
+        title: 说协调上线安排
+        chunk: coordinate the rollout with customer support
+        chunkMeaning: 跟客服一起配合发布
+        direction: zh_to_en
+        items:
+          - zh: 大版本周五夜上线，我跟客服排好话术。
+            answer: On Friday night's major release, I'll coordinate the rollout with customer support.
+            hint: Friday night's major release
+          - zh: 资费调整敏感，运营要和热线同步安抚脚本。
+            answer: With sensitive pricing changes, ops must coordinate the rollout with customer support.
+            hint: pricing changes
+          - zh: 新支付渠道灰度，她拉群让客服先看 FAQ。
+            answer: For the new payment channel pilot, she'll coordinate the rollout with customer support.
+            hint: payment channel pilot
+      - key: coordinate-across-teams
+        kind: chunk
+        type: chunk_substitution
+        title: 说跨团队协调
+        chunk: coordinate across three teams
+        chunkMeaning: 在三个团队之间协调
+        direction: zh_to_en
+        items:
+          - zh: 数据平台改造得让数据、应用、安全三方对齐。
+            answer: The data platform refresh must coordinate across three teams.
+            hint: data platform refresh
+          - zh: 他兼三个事业部接口人，周会轮流听汇报。
+            answer: As liaison to three divisions, he coordinates across three teams weekly.
+            hint: three divisions
+          - zh: 智慧城市一期，交通、电力、通信各出一人联调。
+            answer: In smart-city phase one, they coordinate across three teams for joint testing.
+            hint: joint testing
+      - key: coordinate-frontend-backend
+        kind: chunk
+        type: chunk_substitution
+        title: 说前后端改动要对上
+        chunk: coordinate the frontend and backend changes carefully
+        chunkMeaning: 小心对齐前后端变更
+        direction: zh_to_en
+        items:
+          - zh: 接口字段改名，前端别半夜才发现 404。
+            answer: When API fields rename, coordinate the frontend and backend changes carefully.
+            hint: API fields rename
+          - zh: 支付回调要双端一起上，缺一边就全挂。
+            answer: Payment callbacks ship together—coordinate the frontend and backend changes carefully.
+            hint: Payment callbacks
+          - zh: 权限模型重写，得先对迁移脚本再动 UI。
+            answer: For the permission rewrite, coordinate the frontend and backend changes carefully first.
+            hint: permission rewrite
+      - key: coordinate-listen
+        kind: chunk
+        type: chunk_substitution
+        title: 听懂对方说 coordinate
+        chunk: coordinate
+        chunkMeaning: 协调
+        direction: en_to_zh
+        items:
+          - en: Teams need to coordinate closely before the joint audit next Monday.
+            answer: 下周一联合审计前，各团队要紧贴对齐。
+            hint: joint audit
+          - en: 'It''s difficult to coordinate everyone''s schedules during the holiday week.'
+            answer: 放假那周很难把大家的档期都合上。
+            hint: holiday week
+          - en: She coordinates between engineering and sales when custom specs change.
+            answer: 定制规格一变，她就在研发和销售之间协调。
+            hint: custom specs
+      - key: coordinate-state
+        type: vocab_sentence_building
+        title: 说与谁协调、对齐行动与上线
+        vocabWord: coordinate
+        vocabMeaning: 协调
+        direction: zh_to_en
+        patterns:
+          - chunk: coordinate with
+            items:
+              - zh: 法规更新后我得先跟法务口头对齐。
+                answer: After the rule change, I need to coordinate with legal first.
+                hint: coordinate with legal
+              - zh: 巡演换场经常要和当地场馆对接。
+                answer: On tour stops we often coordinate with local venues.
+                hint: local venues
+          - chunk: coordinate efforts
+            items:
+              - zh: 两个班级义卖别抢同一天摊位。
+                answer: The two classes should coordinate efforts on the bake-sale stalls.
+                hint: bake-sale stalls
+              - zh: 救灾物资别重复发到同一村镇。
+                answer: Relief teams must coordinate efforts so supplies don't double-hit the same village.
+                hint: same village
+          - chunk: coordinate the rollout
+            items:
+              - zh: 会员体系改版要和门店培训同步。
+                answer: Coordinate the rollout with store training for the new loyalty program.
+                hint: store training
+              - zh: 安全补丁上线前让运营先发公告。
+                answer: Coordinate the rollout so ops posts a notice before the security patch.
+                hint: security patch
+      - key: coordinate-with-other
+        type: pattern_drill
+        title: 说和别的人或部门协调
+        pattern: coordinate with [someone]
+        patternMeaning: 与……协调
+        direction: zh_to_en
+        items:
+          - zh: 并网前要和电网公司签确认函。
+            answer: Before grid connection, coordinate with the utility company on the confirmation letter.
+            hint: utility company
+          - zh: 研学团入境得先跟边检约好通道。
+            answer: For the study tour's entry, coordinate with border control on the lane.
+            hint: border control
+          - zh: 联名款发布要和 IP 方对素材。
+            answer: For the collab launch, coordinate with the IP owner on assets.
+            hint: IP owner
+      - key: coordinate-between-other
+        type: pattern_drill
+        title: 说在别的两组之间牵线
+        pattern: coordinate between [A] and [B]
+        patternMeaning: 在……之间协调
+        direction: zh_to_en
+        items:
+          - zh: 教材改版要帮编辑部和老师代表传话。
+            answer: On the textbook revision, she coordinates between editorial and teacher reps.
+            hint: teacher reps
+          - zh: 冷库温控争端，我夹在运维和供应商中间。
+            answer: On cold-storage alarms, I coordinate between ops and the vendor.
+            hint: cold-storage alarms
+          - zh: 合并后福利政策，人事得对两边工会。
+            answer: Post-merger benefits need HR to coordinate between both unions.
+            hint: both unions
+      - key: closely-coordinate-other
+        type: pattern_drill
+        title: 说在别的事上紧密协同
+        pattern: coordinate closely
+        patternMeaning: 紧密协调
+        direction: zh_to_en
+        items:
+          - zh: 器官转运窗口短，医院跟直升机队要秒级对齐。
+            answer: With a short organ transport window, hospitals coordinate closely with the air crew.
+            hint: air crew
+          - zh: 核电检修，承包商跟监管得天天碰头。
+            answer: During nuclear outage work, contractors coordinate closely with regulators daily.
+            hint: nuclear outage
+          - zh: 双人花样滑冰赛前，搭档要练到动作同时起。
+            answer: Before pairs skating, the duo coordinate closely on lift timing.
+            hint: lift timing
+      - key: coordinate-schedules-other
+        type: pattern_drill
+        title: 说在别的安排上对谁的时间
+        pattern: coordinate schedules
+        patternMeaning: 协调时间安排
+        direction: zh_to_en
+        items:
+          - zh: 模拟法庭六位法官学期里档期难凑。
+            answer: For moot court, it's hard to coordinate schedules among six judges.
+            hint: six judges
+          - zh: 合租房做饭别三人同时抢炉灶，得排班。
+            answer: In the shared flat, coordinate schedules so three people don't cook at once.
+            hint: shared flat
+          - zh: 无人机巡检要和禁飞区审批时间对上。
+            answer: For drone inspection, coordinate schedules with no-fly-zone approval times.
+            hint: no-fly-zone approval
+      - key: coordinate-efforts-other
+        type: pattern_drill
+        title: 说在别的事上合力不重复
+        pattern: coordinate efforts
+        patternMeaning: 协调行动
+        direction: zh_to_en
+        items:
+          - zh: 校友捐赠别三个群同时打同一企业电话。
+            answer: For alumni giving, coordinate efforts so three chats don't cold-call the same firm.
+            hint: cold-call the same firm
+          - zh: 河堤清淤，上下游村得约好谁先动铲车。
+            answer: On levee dredging, villages upstream and down coordinate efforts on excavator shifts.
+            hint: excavator shifts
+          - zh: 开源安全漏洞，各 fork 别各发各的补丁公告。
+            answer: On the security CVE, forks should coordinate efforts on one advisory.
+            hint: one advisory
+      - key: coordinate-across-other
+        type: pattern_drill
+        title: 说在别的项目上跨队拉通
+        pattern: coordinate across teams
+        patternMeaning: 跨团队协调
+        direction: zh_to_en
+        items:
+          - zh: 车载语音改版要拉硬件、算法、体验三方。
+            answer: For in-car voice refresh, coordinate across teams on hardware, models, and UX.
+            hint: hardware, models, and UX
+          - zh: 医院多院区会诊，影像科得跟五栋楼对齐。
+            answer: For multi-campus consults, radiology coordinates across five building teams.
+            hint: five building teams
+          - zh: 亚运会转播涉及转播、信号、安保多条线。
+            answer: For Asian Games feeds, production coordinates across broadcast, signal, and security teams.
+            hint: broadcast, signal, and security
+      - key: coordinate-with-build
+        type: sentence_decomposition
+        title: 把跟设计组协调说完整
+        sourceKind: chunk
+        sourceText: 'I''ll coordinate with the design team'
+        fullSentence: 'The client wants new icons by Friday, so I''ll coordinate with the design team before we freeze the API contract.'
+        fullSentenceZh: 客户周五前要新图标，所以冻结接口合同前我会先跟设计组对齐。
+        levels:
+          - level: 1
+            label: 核心句
+            en: 'I''ll coordinate with the design team.'
+            zh: 我会跟设计团队协调。
+            highlight: ''
+            hint: 先说跟设计组协调
+          - level: 2
+            label: 加原因
+            en: 'The client wants new icons by Friday, so I''ll coordinate with the design team.'
+            zh: 客户周五前要新图标，所以我会跟设计组协调。
+            highlight: The client wants new icons by Friday
+            hint: 补上客户要图标
+          - level: 3
+            label: 完整句
+            en: 'The client wants new icons by Friday, so I''ll coordinate with the design team before we freeze the API contract.'
+            zh: 客户周五前要新图标，所以冻结接口合同前我会先跟设计组对齐。
+            highlight: before we freeze the API contract
+            hint: 补上冻结合同前
+      - key: coordinate-rollout-build
+        type: sentence_decomposition
+        title: 把协调上线说完整
+        sourceKind: chunk
+        sourceText: coordinate the rollout with customer support
+        fullSentence: Traffic will double after the ad airs, so we'll coordinate the rollout with customer support and add extra agents for six hours.
+        fullSentenceZh: 广告播出后流量会翻倍，所以我们会跟客服一起配合发布，并加六小时人手。
+        levels:
+          - level: 1
+            label: 核心句
+            en: We'll coordinate the rollout with customer support.
+            zh: 我们会跟客服协调上线。
+            highlight: ''
+            hint: 先说跟客服协调上线
+          - level: 2
+            label: 加背景
+            en: Traffic will double after the ad airs, so we'll coordinate the rollout with customer support.
+            zh: 广告播出后流量会翻倍，所以我们会跟客服协调上线。
+            highlight: Traffic will double after the ad airs
+            hint: 补上流量会翻倍
+          - level: 3
+            label: 完整句
+            en: Traffic will double after the ad airs, so we'll coordinate the rollout with customer support and add extra agents for six hours.
+            zh: 广告播出后流量会翻倍，所以我们会跟客服一起配合发布，并加六小时人手。
+            highlight: add extra agents for six hours
+            hint: 补上增加客服人手

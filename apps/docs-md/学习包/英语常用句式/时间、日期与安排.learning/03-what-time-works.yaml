@@ -1,0 +1,43 @@
+learning:
+  exercises:
+    pipeline:
+      - key: what-time-works
+        kind: chunk
+        type: chunk_substitution
+        title: What time works：最方便、她、我六点后有空
+        chunk: What time works for you?
+        chunkMeaning: 什么时间对你方便？
+        direction: zh_to_en
+        items:
+          - zh: 什么时间对你方便？
+            answer: What time works for you?
+            hint: works for you 是对你方便
+          - zh: 什么时间对你最方便？
+            answer: What time works best for you?
+            hint: best 是最方便
+          - zh: 什么时间对她方便？
+            answer: What time works for her?
+            hint: 换成 her
+          - zh: 我六点以后有空。什么时间对你方便？
+            answer: I'm free after six. What time works for you?
+            hint: 先说自己有空，再问对方
+          - zh: 什么时间对你方便？六点左右比较合适。
+            answer: 'A: What time works for you? B: Around six would be good.'
+            hint: Around six 是六点左右
+      - key: what-time-works-listen
+        kind: chunk
+        type: chunk_substitution
+        title: 听懂什么时间方便
+        chunk: What time works for you?
+        chunkMeaning: 什么时间对你方便？
+        direction: en_to_zh
+        items:
+          - en: What time works for them?
+            answer: 什么时间对他们方便？
+            hint: them 是他们
+          - en: What time works best for him?
+            answer: 什么时间对他最方便？
+            hint: best 是最
+          - en: 'A: What time works for you? B: Around six would be good.'
+            answer: A：什么时间对你方便？B：六点左右比较合适。
+            hint: would be good 是比较合适

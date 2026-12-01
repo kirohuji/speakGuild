@@ -1,0 +1,43 @@
+learning:
+  exercises:
+    pipeline:
+      - key: pay-by-card
+        kind: chunk
+        type: chunk_substitution
+        title: pay by card：她、不能刷、我们
+        chunk: Can I pay by card?
+        chunkMeaning: 我可以刷卡吗？
+        direction: zh_to_en
+        items:
+          - zh: 我可以刷卡吗？
+            answer: Can I pay by card?
+            hint: by card 是刷卡，介词用 by
+          - zh: 她可以刷卡吗？
+            answer: Can she pay by card?
+            hint: 换成 she
+          - zh: 我不能刷卡。
+            answer: I can't pay by card.
+            hint: can't 表示这种支付不行
+          - zh: 我们可以刷卡吗？刷卡，谢谢。
+            answer: Can we pay by card? By card, please.
+            hint: By card, please 是选择刷卡
+          - zh: 你想刷卡还是付现金？刷卡，谢谢。
+            answer: Would you like to pay by card or in cash? By card, please.
+            hint: By card, please 是选择刷卡
+      - key: pay-by-card-listen
+        kind: chunk
+        type: chunk_substitution
+        title: 听懂刷卡
+        chunk: Can I pay by card?
+        chunkMeaning: 我可以刷卡吗？
+        direction: en_to_zh
+        items:
+          - en: Can I pay by card?
+            answer: 我可以刷卡吗？
+            hint: card 这里是银行卡
+          - en: They can't pay by card.
+            answer: 他们不能刷卡。
+            hint: can't 是否定
+          - en: 'A: Would you like to pay by card or in cash? B: By card, please.'
+            answer: A：你想刷卡还是付现金？B：刷卡，谢谢。
+            hint: or 连接两种方式

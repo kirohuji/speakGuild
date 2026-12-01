@@ -1,0 +1,43 @@
+learning:
+  exercises:
+    pipeline:
+      - key: im-in
+        kind: chunk
+        type: chunk_substitution
+        title: I'm in：算我一个、她也算、今晚不算
+        chunk: I'm in.
+        chunkMeaning: 算我一个。
+        direction: zh_to_en
+        items:
+          - zh: 算我一个。
+            answer: I'm in.
+            hint: 加入别人已经提出的计划
+          - zh: 把我也算上。
+            answer: Count me in.
+            hint: Count me in 也是算我一个
+          - zh: 她也算一个。
+            answer: She's in.
+            hint: 换成 she
+          - zh: 今晚我不参加。周末算我一个。
+            answer: I'm not in tonight. I'm in this weekend.
+            hint: not in 是不参加
+          - zh: 我们今晚去吃披萨。算我一个。
+            answer: 'A: We''re getting pizza tonight. B: I''m in.'
+            hint: getting pizza 是去吃披萨
+      - key: im-in-listen
+        kind: chunk
+        type: chunk_substitution
+        title: 听懂 I'm in
+        chunk: I'm in.
+        chunkMeaning: 算我一个。
+        direction: en_to_zh
+        items:
+          - en: I'm in for lunch.
+            answer: 午饭算我一个。
+            hint: for lunch 限定活动
+          - en: They're in.
+            answer: 他们也算。
+            hint: 换成 they
+          - en: 'A: How about getting lunch and then going for a walk? B: Yeah, I''m in.'
+            answer: A：一起吃午饭，然后散散步怎么样？B：好，算我一个。
+            hint: Yeah 先答应

@@ -1,0 +1,386 @@
+learning:
+  exercises:
+    pipeline:
+      - key: number-corresponds-to-category
+        kind: chunk
+        type: chunk_substitution
+        title: 说数字对应不同类别
+        chunk: each number corresponds to a different category
+        chunkMeaning: 每个数字对应不同类别
+        direction: zh_to_en
+        items:
+          - zh: 每个数字对应一种类别。
+            answer: Each number corresponds to a different category.
+            hint: corresponds to a different category
+          - zh: 颜色编码和地区代码一一对应。
+            answer: Each color code corresponds to a different region.
+            hint: corresponds to a different region
+          - zh: 星级和满意度档次相匹配。
+            answer: Each star rating corresponds to a satisfaction tier.
+            hint: corresponds to a satisfaction tier
+      - key: corresponds-with-what-we-saw
+        kind: chunk
+        type: chunk_substitution
+        title: 说描述和所见一致
+        chunk: description corresponds with what we saw
+        chunkMeaning: 描述与所见相符
+        direction: zh_to_en
+        items:
+          - zh: 描述跟我们看到的情况一致。
+            answer: The description corresponds with what we saw.
+            hint: corresponds with what we saw
+          - zh: 证人陈述与监控画面吻合。
+            answer: The witness account corresponds with what the camera captured.
+            hint: corresponds with what the camera captured
+          - zh: 买家评论和实物几乎对得上。
+            answer: The buyer review corresponds with what we received.
+            hint: corresponds with what we received
+      - key: corresponds-with-old-friend
+        kind: chunk
+        type: chunk_substitution
+        title: 说仍与老友通信
+        chunk: still corresponds with an old school friend
+        chunkMeaning: 仍与老同学保持通信
+        direction: zh_to_en
+        items:
+          - zh: 他仍与一位老同学保持书信往来。
+            answer: He still corresponds with an old school friend.
+            hint: still corresponds with an old school friend
+          - zh: 她每年都和海外笔友互通邮件。
+            answer: She still corresponds with her overseas pen pal each year.
+            hint: still corresponds with her overseas pen pal
+          - zh: 教授退休后继续与学生通信讨论论文。
+            answer: After retiring, the professor still corresponds with students about papers.
+            hint: still corresponds with students about papers
+      - key: result-corresponds-to-prediction
+        kind: chunk
+        type: chunk_substitution
+        title: 说结果和预测一致
+        chunk: result corresponds to what we predicted
+        chunkMeaning: 结果与预测相符
+        direction: zh_to_en
+        items:
+          - zh: 结果跟我们预测的一样。
+            answer: The result corresponds to what we predicted.
+            hint: corresponds to what we predicted
+          - zh: 实测曲线和模型输出高度吻合。
+            answer: The measured curve corresponds to what the model predicted.
+            hint: corresponds to what the model predicted
+          - zh: 投票统计与民调预判相近。
+            answer: The vote tally corresponds to what the poll predicted.
+            hint: corresponds to what the poll predicted
+      - key: color-corresponds-directly
+        kind: chunk
+        type: chunk_substitution
+        title: 说颜色直接对应状态
+        chunk: each color corresponds directly to one state
+        chunkMeaning: 每种颜色直接对应一种状态
+        direction: zh_to_en
+        items:
+          - zh: 每种颜色直接对应一种状态。
+            answer: Each color corresponds directly to one state.
+            hint: corresponds directly to one state
+          - zh: 灯色和故障代码逐一映射。
+            answer: Each light color corresponds directly to one fault code.
+            hint: corresponds directly to one fault code
+          - zh: 地图图层编号与数据源一一对应。
+            answer: Each map layer ID corresponds directly to one data source.
+            hint: corresponds directly to one data source
+      - key: levels-correspond-roughly
+        kind: chunk
+        type: chunk_substitution
+        title: 说等级大致对应能力阶段
+        chunk: levels correspond roughly to different stages of ability
+        chunkMeaning: 等级大致对应不同能力阶段
+        direction: zh_to_en
+        items:
+          - zh: 这些等级大致对应不同阶段的能力。
+            answer: The levels correspond roughly to different stages of ability.
+            hint: correspond roughly to different stages of ability
+          - zh: CEFR 等级和校内测评级别差不多对得上。
+            answer: CEFR bands correspond roughly to our internal placement levels.
+            hint: correspond roughly to our internal placement levels
+          - zh: 薪资档通常大致对应资历年限。
+            answer: Pay grades correspond roughly to years of experience.
+            hint: correspond roughly to years of experience
+      - key: figures-correspond-closely
+        kind: chunk
+        type: chunk_substitution
+        title: 说数字和估算接近
+        chunk: figures correspond closely to our estimates
+        chunkMeaning: 数字与估算高度吻合
+        direction: zh_to_en
+        items:
+          - zh: 这些数字跟我们的估算很接近。
+            answer: The figures correspond closely to our estimates.
+            hint: correspond closely to our estimates
+          - zh: 审计结果和账面数据大体一致。
+            answer: The audit results correspond closely to the ledger figures.
+            hint: correspond closely to the ledger figures
+          - zh: 出口统计与海关申报额高度相符。
+            answer: Export stats correspond closely to customs declarations.
+            hint: correspond closely to customs declarations
+      - key: labels-not-correspond-exactly
+        kind: chunk
+        type: chunk_substitution
+        title: 说标签与类别不完全对应
+        chunk: labels do not correspond exactly to the categories
+        chunkMeaning: 标签与类别并非一一对应
+        direction: zh_to_en
+        items:
+          - zh: 标签和类别并不完全对应。
+            answer: The labels do not correspond exactly to the categories.
+            hint: do not correspond exactly to the categories
+          - zh: 文件扩展名有时和真实格式对不上。
+            answer: File extensions do not correspond exactly to the actual formats.
+            hint: do not correspond exactly to the actual formats
+          - zh: 岗位头衔与职责并非严格映射。
+            answer: Job titles do not correspond exactly to responsibilities.
+            hint: do not correspond exactly to responsibilities
+      - key: categories-correspond-to-purposes
+        kind: chunk
+        type: chunk_substitution
+        title: 说类别大致对应交际目的
+        chunk: categories roughly correspond to different communicative purposes
+        chunkMeaning: 类别大致对应不同交际目的
+        direction: zh_to_en
+        items:
+          - zh: 这些类别大致对应不同的交际目的。
+            answer: The categories roughly correspond to different communicative purposes.
+            hint: roughly correspond to different communicative purposes
+          - zh: 教案中的功能模块对齐常见语用场景。
+            answer: The lesson modules roughly correspond to common pragmatic scenarios.
+            hint: roughly correspond to common pragmatic scenarios
+          - zh: 图标分类和用户任务意图大体匹配。
+            answer: Icon groups roughly correspond to user task intents.
+            hint: roughly correspond to user task intents
+      - key: scores-not-always-correspond
+        kind: chunk
+        type: chunk_substitution
+        title: 说分数变化不总对应真实进步
+        chunk: a change in test scores does not always correspond to real progress
+        chunkMeaning: 分数变动不一定等于真实进步
+        direction: zh_to_en
+        items:
+          - zh: 分数变化并不总意味着真实进步。
+            answer: A change in test scores does not always correspond to real progress.
+            hint: does not always correspond to real progress
+          - zh: 股市涨跌与客户满意度未必同步。
+            answer: Stock moves do not always correspond to customer satisfaction.
+            hint: do not always correspond to customer satisfaction
+          - zh: 社交媒体热度不等于线下销量。
+            answer: Social buzz does not always correspond to offline sales.
+            hint: does not always correspond to offline sales
+      - key: correspond-directly-to-state
+        kind: chunk
+        type: chunk_substitution
+        title: 说指标和状态一一对应
+        chunk: each metric corresponds directly to a system state
+        chunkMeaning: 每个指标直接对应系统状态
+        direction: zh_to_en
+        items:
+          - zh: 每个指标直接对应一种系统状态。
+            answer: Each metric corresponds directly to a system state.
+            hint: corresponds directly to a system state
+          - zh: 仪表盘指针和阀门开度严格对应。
+            answer: Each gauge reading corresponds directly to a valve opening.
+            hint: corresponds directly to a valve opening
+          - zh: 语言包字符串键与界面元素直映。
+            answer: Each string key corresponds directly to a UI element.
+            hint: corresponds directly to a UI element
+      - key: correspond-listen
+        kind: chunk
+        type: chunk_substitution
+        title: 听懂对方说对应或相符
+        chunk: correspond to / correspond with
+        chunkMeaning: 与……对应；与……一致；通信
+        direction: en_to_zh
+        items:
+          - en: Each number corresponds to a different category.
+            answer: 每个数字对应一种类别。
+            hint: corresponds to a different category
+          - en: The description corresponds with what we saw.
+            answer: 描述跟我们看到的情况一致。
+            hint: corresponds with what we saw
+          - en: He still corresponds with an old school friend.
+            answer: 他仍与一位老同学保持通信。
+            hint: corresponds with an old school friend
+      - key: correspond-state
+        type: vocab_sentence_building
+        title: 说 correspond to 与 with
+        vocabWord: correspond
+        vocabMeaning: 对应；相符；通信
+        direction: zh_to_en
+        patterns:
+          - chunk: correspond to
+            items:
+              - zh: 按钮编号和命令相对应。
+                answer: Button numbers correspond to commands.
+                hint: correspond to commands
+              - zh: 章节标题应与大纲条目一一对应。
+                answer: Chapter titles should correspond to the outline entries.
+                hint: should correspond to the outline entries
+          - chunk: correspond with
+            items:
+              - zh: 你的描述和我的笔记相符吗？
+                answer: Does your description correspond with my notes?
+                hint: correspond with my notes
+              - zh: 他仍与编辑部通信切磋。
+                answer: He still corresponds with the editorial desk.
+                hint: still corresponds with the editorial desk
+          - chunk: correspond closely to
+            items:
+              - zh: 实测值与理论预测高度接近。
+                answer: The measured values correspond closely to the theoretical prediction.
+                hint: correspond closely to the theoretical prediction
+              - zh: 新版界面布局和草图几乎一致。
+                answer: The new layout corresponds closely to the sketch.
+                hint: corresponds closely to the sketch
+      - key: correspond-to-other
+        type: pattern_drill
+        title: 说别的事物对应什么
+        pattern: '[Something] corresponds to [something].'
+        patternMeaning: 与……对应
+        direction: zh_to_en
+        items:
+          - zh: 罗马数字 I 对应阿拉伯数字 1。
+            answer: Roman I corresponds to Arabic 1.
+            hint: corresponds to Arabic 1
+          - zh: 每个端口编号对应一种协议。
+            answer: Each port number corresponds to a protocol.
+            hint: corresponds to a protocol
+          - zh: 学分要求和毕业标准相对应。
+            answer: Credit requirements correspond to graduation criteria.
+            hint: correspond to graduation criteria
+      - key: correspond-with-other
+        type: pattern_drill
+        title: 说与所见或他人通信一致
+        pattern: correspond with
+        patternMeaning: 与……一致；与……通信
+        direction: zh_to_en
+        items:
+          - zh: 现场记录和口头汇报互相印证。
+            answer: Field logs correspond with the oral briefing.
+            hint: correspond with the oral briefing
+          - zh: 她仍与导师每月通信汇报进度。
+            answer: She still corresponds with her advisor each month on progress.
+            hint: still corresponds with her advisor
+          - zh: 历史档案记载与出土文物对得上。
+            answer: The archive entries correspond with the excavated artifacts.
+            hint: correspond with the excavated artifacts
+      - key: correspond-directly-other
+        type: pattern_drill
+        title: 说别的东西直接对应
+        pattern: correspond directly to
+        patternMeaning: 与……直接对应
+        direction: zh_to_en
+        items:
+          - zh: 座位号与登机牌条码一一对应。
+            answer: Seat numbers correspond directly to boarding pass barcodes.
+            hint: correspond directly to boarding pass barcodes
+          - zh: 错误码 500 直接对应服务器故障。
+            answer: Error code 500 corresponds directly to server failure.
+            hint: corresponds directly to server failure
+          - zh: 音标符号与发音部位直映。
+            answer: IPA symbols correspond directly to articulation points.
+            hint: correspond directly to articulation points
+      - key: correspond-roughly-other
+        type: pattern_drill
+        title: 说大致对应别的情况
+        pattern: correspond roughly to
+        patternMeaning: 大致对应
+        direction: zh_to_en
+        items:
+          - zh: 课时数和难度大致对应。
+            answer: Class hours correspond roughly to difficulty level.
+            hint: correspond roughly to difficulty level
+          - zh: 海拔高度与植被类型大体相关。
+            answer: Altitude corresponds roughly to vegetation type.
+            hint: corresponds roughly to vegetation type
+          - zh: 仓库区位和配送半径差不多匹配。
+            answer: Warehouse zones correspond roughly to delivery radii.
+            hint: correspond roughly to delivery radii
+      - key: correspond-closely-other
+        type: pattern_drill
+        title: 说别的数据高度相符
+        pattern: correspond closely to
+        patternMeaning: 与……高度相符
+        direction: zh_to_en
+        items:
+          - zh: 仿真温度场与实测很接近。
+            answer: Simulated temperatures correspond closely to the measurements.
+            hint: correspond closely to the measurements
+          - zh: 译文节奏与原文呼吸点高度贴合。
+            answer: The translation's rhythm corresponds closely to the source pauses.
+            hint: corresponds closely to the source pauses
+          - zh: 新旧政策条款大体一致。
+            answer: The new policy clauses correspond closely to the old ones.
+            hint: correspond closely to the old ones
+      - key: correspond-exactly-other
+        type: pattern_drill
+        title: 说是否完全对应
+        pattern: correspond exactly to
+        patternMeaning: 与……完全对应
+        direction: zh_to_en
+        items:
+          - zh: 二维码序列号和产品 SN 完全一致吗？
+            answer: Does the QR serial correspond exactly to the product SN?
+            hint: correspond exactly to the product SN
+          - zh: 翻译有时无法与原文词义严丝合缝。
+            answer: Translations do not always correspond exactly to source word senses.
+            hint: do not always correspond exactly to source word senses
+          - zh: 矩阵行列索引必须严格对应单元格。
+            answer: Row and column indexes must correspond exactly to the cells.
+            hint: must correspond exactly to the cells
+      - key: correspond-category-build
+        type: sentence_decomposition
+        title: 把数字对应类别说完整
+        sourceKind: chunk
+        sourceText: Each number corresponds to a different category.
+        fullSentence: Each number corresponds to a different category, so check the legend before you answer.
+        fullSentenceZh: 每个数字对应一种类别，答题前先看图例。
+        levels:
+          - level: 1
+            label: 核心句
+            en: Each number corresponds to a different category.
+            zh: 每个数字对应一种类别。
+            highlight: ''
+            hint: 先说数字对应类别
+          - level: 2
+            label: 加所以
+            en: Each number corresponds to a different category, so check the legend.
+            zh: 每个数字对应一种类别，所以请看图例。
+            highlight: so check the legend
+            hint: 加上所以请看图例
+          - level: 3
+            label: 完整句
+            en: Each number corresponds to a different category, so check the legend before you answer.
+            zh: 每个数字对应一种类别，答题前先看图例。
+            highlight: before you answer
+            hint: 明确是答题前
+      - key: correspond-with-saw-build
+        type: sentence_decomposition
+        title: 把描述与所见一致说完整
+        sourceKind: chunk
+        sourceText: The description corresponds with what we saw.
+        fullSentence: The description corresponds with what we saw, which makes the witness more credible.
+        fullSentenceZh: 描述跟我们看见的一致，这让证人更可信。
+        levels:
+          - level: 1
+            label: 核心句
+            en: The description corresponds with what we saw.
+            zh: 描述跟我们看见的一致。
+            highlight: ''
+            hint: 先说描述与所见一致
+          - level: 2
+            label: 加这让
+            en: The description corresponds with what we saw, which helps.
+            zh: 描述跟我们看见的一致，这有帮助。
+            highlight: which helps
+            hint: 加上这有帮助
+          - level: 3
+            label: 完整句
+            en: The description corresponds with what we saw, which makes the witness more credible.
+            zh: 描述跟我们看见的一致，这让证人更可信。
+            highlight: makes the witness more credible
+            hint: 明确是让证人更可信

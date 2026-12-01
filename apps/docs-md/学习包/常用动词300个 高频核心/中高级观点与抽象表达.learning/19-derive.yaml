@@ -1,0 +1,386 @@
+learning:
+  exercises:
+    pipeline:
+      - key: derive-meaning-from-context
+        kind: chunk
+        type: chunk_substitution
+        title: 说从语境中获得意义
+        chunk: derive meaning from context
+        chunkMeaning: 从语境中理解意义
+        direction: zh_to_en
+        items:
+          - zh: 我们从语境中获得意义。
+            answer: We derive meaning from context.
+            hint: derive meaning from context
+          - zh: 生词没注解，读者就靠前后句猜。
+            answer: Without glosses, readers derive meaning from context.
+            hint: Without glosses
+          - zh: 听播客时，语调比单个词更重要。
+            answer: When listening to podcasts, we derive meaning from context.
+            hint: When listening to podcasts
+      - key: word-derives-from-latin
+        kind: chunk
+        type: chunk_substitution
+        title: 说词源自拉丁语
+        chunk: word derives from Latin
+        chunkMeaning: 该词源自拉丁语
+        direction: zh_to_en
+        items:
+          - zh: 这个词源自拉丁语。
+            answer: The word derives from Latin.
+            hint: derives from Latin
+          - zh: 「data」一词可追溯到拉丁「datum」。
+            answer: The term data derives from Latin.
+            hint: The term data derives
+          - zh: 法律术语多从罗马法系借入。
+            answer: Many legal terms derive from Latin.
+            hint: Many legal terms derive from Latin
+      - key: data-derived-from-activity
+        kind: chunk
+        type: chunk_substitution
+        title: 说数据源自用户活动
+        chunk: data is derived from user activity
+        chunkMeaning: 数据来源于用户行为
+        direction: zh_to_en
+        items:
+          - zh: 这些数据来源于用户活动。
+            answer: The data are derived from user activity.
+            hint: are derived from user activity
+          - zh: 推荐列表全靠点击与停留时长训练。
+            answer: Recommendations are derived from user activity logs.
+            hint: derived from user activity logs
+          - zh: 热力图根据鼠标轨迹生成。
+            answer: Heatmaps are derived from user activity on the page.
+            hint: derived from user activity on the page
+      - key: derive-benefit-active-use
+        kind: chunk
+        type: chunk_substitution
+        title: 说主动使用获益更多
+        chunk: learners derive more benefit from active use
+        chunkMeaning: 学习者从主动使用中获益更大
+        direction: zh_to_en
+        items:
+          - zh: 学习者从主动使用中获益更多。
+            answer: Learners derive more benefit from active use.
+            hint: derive more benefit from active use
+          - zh: 开口练习比光看视频更能巩固记忆。
+            answer: Speaking practice helps learners derive more benefit from active use.
+            hint: Speaking practice helps learners derive
+          - zh: 错题重做让用户比被动刷题进步快。
+            answer: Retaking missed items lets learners derive more benefit from active use.
+            hint: Retaking missed items lets learners derive
+      - key: cannot-derive-conclusion-alone
+        kind: chunk
+        type: chunk_substitution
+        title: 说单凭证据无法推出结论
+        chunk: cannot derive that conclusion from this evidence alone
+        chunkMeaning: 仅凭此证据推不出该结论
+        direction: zh_to_en
+        items:
+          - zh: 单凭这份证据推不出这个结论。
+            answer: You cannot derive that conclusion from this evidence alone.
+            hint: cannot derive that conclusion from this evidence alone
+          - zh: 样本只有十二人，统计功效不足。
+            answer: With only twelve subjects, you cannot derive that conclusion from this evidence alone.
+            hint: With only twelve subjects
+          - zh: 相关不等于因果，审查员当场否定推断。
+            answer: Because correlation is not causation, you cannot derive that conclusion from this evidence alone.
+            hint: correlation is not causation
+      - key: problem-largely-derives-design
+        kind: chunk
+        type: chunk_substitution
+        title: 说问题很大程度源于设计
+        chunk: problem largely derives from poor design
+        chunkMeaning: 问题主要源于拙劣设计
+        direction: zh_to_en
+        items:
+          - zh: 这个问题很大程度上源于糟糕的设计。
+            answer: The problem largely derives from poor design.
+            hint: largely derives from poor design
+          - zh: 三键同色的遥控器让用户频频误触。
+            answer: With three identical buttons, the problem largely derives from poor design.
+            hint: three identical buttons
+          - zh: 表单没有进度条，弃填率飙升。
+            answer: Without a progress bar, abandonment largely derives from poor design.
+            hint: abandonment largely derives from poor design
+      - key: derive-meaning-context-words
+        kind: chunk
+        type: chunk_substitution
+        title: 说听众也从语境得义
+        chunk: listeners derive meaning from context as well as words
+        chunkMeaning: 听者从语境和词语共同获取意义
+        direction: zh_to_en
+        items:
+          - zh: 听者不仅从词语，也从语境中获取意义。
+            answer: Listeners derive meaning from context as well as words.
+            hint: derive meaning from context as well as words
+          - zh: 讽刺常靠语调，不靠字面义。
+            answer: For sarcasm, listeners derive meaning from context as well as words.
+            hint: For sarcasm
+          - zh: 电话会议里背景噪音也传递情绪信号。
+            answer: On conference calls, listeners derive meaning from context as well as words.
+            hint: On conference calls
+      - key: derive-value-simplicity
+        kind: chunk
+        type: chunk_substitution
+        title: 说用户从简洁中获得价值
+        chunk: users derive value from simplicity
+        chunkMeaning: 用户从简洁中得到价值
+        direction: zh_to_en
+        items:
+          - zh: 用户从简洁中获得价值。
+            answer: Users derive value from simplicity.
+            hint: derive value from simplicity
+          - zh: 一键结账比多层菜单更受欢迎。
+            answer: With one-click checkout, users derive value from simplicity.
+            hint: With one-click checkout
+          - zh: 仪表板砍掉冗余卡片，留存上升。
+            answer: After trimming widgets, users derive value from simplicity.
+            hint: After trimming widgets
+      - key: derived-estimate-sales-data
+        kind: chunk
+        type: chunk_substitution
+        title: 说据去年销售数据推算估值
+        chunk: derived the estimate from last year's sales data
+        chunkMeaning: 根据去年销售数据得出估算
+        direction: zh_to_en
+        items:
+          - zh: 我们根据去年的销售数据得出了这一估算。
+            answer: We derived the estimate from last year's sales data.
+            hint: derived the estimate from last year's sales data
+          - zh: 财务部用同比曲线外推明年营收。
+            answer: Finance derived the estimate from last year's sales data.
+            hint: Finance derived the estimate
+          - zh: 审计师交叉核对了发票与 POS 明细。
+            answer: Auditors derived the estimate from last year's sales data and POS logs.
+            hint: and POS logs
+      - key: derive-satisfaction-teaching
+        kind: chunk
+        type: chunk_substitution
+        title: 说从教学中获得满足
+        chunk: derives a lot of satisfaction from teaching
+        chunkMeaning: 从教书获得很大满足感
+        direction: zh_to_en
+        items:
+          - zh: 他从教学中获得很大满足感。
+            answer: He derives a lot of satisfaction from teaching.
+            hint: derives a lot of satisfaction from teaching
+          - zh: 看到学生头一次用英语辩论，她特别欣慰。
+            answer: When students debate in English for the first time, she derives a lot of satisfaction from teaching.
+            hint: When students debate in English
+          - zh: 课后答疑邮箱仍爆满，他却乐在其中。
+            answer: Even with a full inbox after class, he derives a lot of satisfaction from teaching.
+            hint: full inbox after class
+      - key: derive-patterns-examples
+        kind: chunk
+        type: chunk_substitution
+        title: 说能从例子归纳模式
+        chunk: can derive several useful patterns from these examples
+        chunkMeaning: 可从这些例子归纳出实用模式
+        direction: zh_to_en
+        items:
+          - zh: 我们能从这些例子中归纳出几个有用的模式。
+            answer: We can derive several useful patterns from these examples.
+            hint: derive several useful patterns from these examples
+          - zh: 语料库对比后，搭配规则一目了然。
+            answer: After comparing corpora, we can derive several useful patterns from these examples.
+            hint: After comparing corpora
+          - zh: 错题本按语法点聚类，规律就浮现了。
+            answer: Clustering wrong answers, we can derive several useful patterns from these examples.
+            hint: Clustering wrong answers
+      - key: derive-listen
+        kind: chunk
+        type: chunk_substitution
+        title: 听懂对方说源自、得出
+        chunk: derive from / derive
+        chunkMeaning: 源自；从……得出
+        direction: en_to_zh
+        items:
+          - en: Learners derive more benefit from active use than from passive reading alone.
+            answer: 学习者从主动使用中获益比在被动阅读中更多。
+            hint: passive reading alone
+          - en: The problem largely derives from poor design, not from a single bug.
+            answer: 问题主要源于糟糕设计，而非单个漏洞。
+            hint: not from a single bug
+          - en: We derived the estimate from last year's sales data.
+            answer: 我们根据去年的销售数据得出了估算。
+            hint: last year's sales data
+      - key: derive-state
+        type: vocab_sentence_building
+        title: 说 derive from 与 derive meaning
+        vocabWord: derive
+        vocabMeaning: 源自；从……得出
+        direction: zh_to_en
+        patterns:
+          - chunk: derive from
+            items:
+              - zh: 许多成语源自历史典故。
+                answer: Many idioms derive from historical anecdotes.
+                hint: derive from historical anecdotes
+              - zh: 该漏洞很大程度上源自配置错误。
+                answer: The flaw largely derives from a configuration error.
+                hint: largely derives from a configuration error
+          - chunk: derive meaning from
+            items:
+              - zh: 诗歌读者从隐喻中获取意义。
+                answer: Poetry readers derive meaning from metaphor.
+                hint: derive meaning from metaphor
+              - zh: 同声传译员从语境和手势读义。
+                answer: Interpreters derive meaning from context and gesture.
+                hint: derive meaning from context and gesture
+          - chunk: derive value from
+            items:
+              - zh: 企业从数据互通中获得价值。
+                answer: Firms derive value from interconnected data.
+                hint: derive value from interconnected data
+              - zh: 读者从脚注里得到深度信息。
+                answer: Readers derive value from detailed footnotes.
+                hint: derive value from detailed footnotes
+      - key: derive-from-other
+        type: pattern_drill
+        title: 说别的事物源自什么
+        pattern: derive from
+        patternMeaning: 源自
+        direction: zh_to_en
+        items:
+          - zh: 该习俗源自沿海渔村的祭海节。
+            answer: The custom derives from a coastal fishing village festival.
+            hint: derives from a coastal fishing village festival
+          - zh: 算法参数大量源自公开论文。
+            answer: Many parameters derive from published papers.
+            hint: derive from published papers
+          - zh: 民族认同感部分源自共同语言。
+            answer: National identity partly derives from a shared language.
+            hint: partly derives from a shared language
+      - key: be-derived-from-other
+        type: pattern_drill
+        title: 说被认定源自什么
+        pattern: be derived from
+        patternMeaning: 源自（被动）
+        direction: zh_to_en
+        items:
+          - zh: 该指标源自客户净推荐值模型。
+            answer: The metric is derived from the Net Promoter model.
+            hint: is derived from the Net Promoter model
+          - zh: 训练语料源自开源新闻库。
+            answer: The training corpus is derived from open news archives.
+            hint: is derived from open news archives
+          - zh: 新版本功能清单源自用户投票。
+            answer: The feature list is derived from user votes.
+            hint: is derived from user votes
+      - key: derive-conclusion-other
+        type: pattern_drill
+        title: 说从别的证据推出结论
+        pattern: derive a conclusion from
+        patternMeaning: 从……推出结论
+        direction: zh_to_en
+        items:
+          - zh: 无法从单次实验推出普遍规律。
+            answer: You cannot derive a general conclusion from a single experiment.
+            hint: derive a general conclusion from a single experiment
+          - zh: 陪审团试图从供词矛盾中推出真相。
+            answer: Jurors tried to derive a conclusion from conflicting testimonies.
+            hint: derive a conclusion from conflicting testimonies
+          - zh: 分析师从四分位数据推断趋势。
+            answer: Analysts derived a conclusion from quarterly quartile data.
+            hint: derived a conclusion from quarterly quartile data
+      - key: largely-derive-other
+        type: pattern_drill
+        title: 说很大程度上源于别处
+        pattern: largely derive from
+        patternMeaning: 很大程度源自
+        direction: zh_to_en
+        items:
+          - zh: 延误很大程度源于审批链条过长。
+            answer: Delays largely derive from an overlong approval chain.
+            hint: largely derive from an overlong approval chain
+          - zh: 文化误解常源自翻译中的词义丢失。
+            answer: Cultural misunderstandings largely derive from lost nuance in translation.
+            hint: largely derive from lost nuance
+          - zh: 客户流失多数源自响应慢。
+            answer: Churn largely derives from slow response times.
+            hint: largely derives from slow response times
+      - key: derive-estimate-other
+        type: pattern_drill
+        title: 说根据别的数据推算
+        pattern: derive an estimate from
+        patternMeaning: 根据……推算
+        direction: zh_to_en
+        items:
+          - zh: 人口学家根据普查抽样推算迁移率。
+            answer: Demographers derive an estimate from census samples.
+            hint: derive an estimate from census samples
+          - zh: 工程师用传感器读数推算磨损寿命。
+            answer: Engineers derive an estimate from sensor readings.
+            hint: derive an estimate from sensor readings
+          - zh: 经济学家据采购经理人指数推测 GDP。
+            answer: Economists derive an estimate from PMI figures.
+            hint: derive an estimate from PMI figures
+      - key: derive-satisfaction-other
+        type: pattern_drill
+        title: 说从别的事获得满足
+        pattern: derive satisfaction from
+        patternMeaning: 从……获得满足
+        direction: zh_to_en
+        items:
+          - zh: 她从志愿服务中获得成就感。
+            answer: She derives satisfaction from volunteer work.
+            hint: derives satisfaction from volunteer work
+          - zh: 工匠从手工细节中获得乐趣。
+            answer: Craftsmen derive satisfaction from fine handwork.
+            hint: derive satisfaction from fine handwork
+          - zh: 研究者从可重复实验中获得安心。
+            answer: Researchers derive satisfaction from reproducible experiments.
+            hint: derive satisfaction from reproducible experiments
+      - key: derive-meaning-build
+        type: sentence_decomposition
+        title: 把从语境获义说完整
+        sourceKind: chunk
+        sourceText: We derive meaning from context.
+        fullSentence: We derive meaning from context, so a single unfamiliar word rarely stops us.
+        fullSentenceZh: 我们从语境中获得意义，所以单个生词很少会把我们卡住。
+        levels:
+          - level: 1
+            label: 核心句
+            en: We derive meaning from context.
+            zh: 我们从语境中获得意义。
+            highlight: ''
+            hint: 先说从语境获义
+          - level: 2
+            label: 加所以
+            en: We derive meaning from context, so unknown words rarely stop us.
+            zh: 我们从语境获义，所以生词很少挡住我们。
+            highlight: so unknown words rarely stop us
+            hint: 加上所以生词少挡路
+          - level: 3
+            label: 完整句
+            en: We derive meaning from context, so a single unfamiliar word rarely stops us.
+            zh: 我们从语境中获得意义，所以单个生词很少会把我们卡住。
+            highlight: a single unfamiliar word rarely stops us
+            hint: 明确是单个生词
+      - key: derive-poor-design-build
+        type: sentence_decomposition
+        title: 把问题源于设计说完整
+        sourceKind: chunk
+        sourceText: The problem largely derives from poor design.
+        fullSentence: The problem largely derives from poor design, which means we should fix the layout before patching more code.
+        fullSentenceZh: 问题主要源于糟糕设计，这意味着我们应先改布局，再堆代码补丁。
+        levels:
+          - level: 1
+            label: 核心句
+            en: The problem largely derives from poor design.
+            zh: 这个问题很大程度上源于糟糕的设计。
+            highlight: ''
+            hint: 先说问题源于设计
+          - level: 2
+            label: 加这意味着
+            en: The problem largely derives from poor design, which means we should fix the layout.
+            zh: 问题主要源于设计，这意味着我们应改布局。
+            highlight: which means we should fix the layout
+            hint: 加上应改布局
+          - level: 3
+            label: 完整句
+            en: The problem largely derives from poor design, which means we should fix the layout before patching more code.
+            zh: 问题主要源于糟糕设计，这意味着我们应先改布局，再堆代码补丁。
+            highlight: before patching more code
+            hint: 明确先改布局再打补丁

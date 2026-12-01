@@ -1,0 +1,1590 @@
+learning:
+  vocabulary:
+    - increase
+    - increase significantly
+    - gradually increase
+    - increase efficiency
+    - increase the risk of
+    - increase production
+    - decrease
+    - significantly decrease
+    - gradually decrease
+    - decrease the pressure
+    - decrease slightly
+    - reduce
+    - significantly reduce
+    - reduce costs
+    - reduce complexity
+    - reduce stress
+    - reduce dependence on
+    - expand
+    - rapidly expand
+    - expand capacity
+    - expand knowledge
+    - expand the range of
+    - expand further
+    - shrink
+    - gradually shrink
+    - shrink as demand falls
+    - shrink the gap
+    - shrink dramatically
+    - shrink back
+    - decline
+    - steadily decline
+    - decline sharply
+    - gradually decline
+    - decline an invitation
+    - decline in value
+    - vary
+    - vary considerably
+    - vary widely
+    - vary according to
+    - vary in size
+    - alter
+    - fundamentally alter
+    - alter behavior
+    - alter the outcome
+    - alter a plan
+    - alter clothes
+    - transform
+    - radically transform
+    - transform an industry
+    - transform into
+    - transform experience
+    - transform a space
+    - adapt
+    - adapt to change
+    - adapt quickly
+    - adapt the approach
+    - adapt to circumstances
+    - adapt a novel for television
+    - recover
+    - quickly recover
+    - gradually recover
+    - recover from failure
+    - recover the cost of
+    - worsen
+    - rapidly worsen
+    - gradually worsen
+    - worsen the situation
+    - worsen overnight
+    - worsen an existing problem
+    - strengthen
+    - significantly strengthen
+    - strengthen skills
+    - strengthen confidence
+    - strengthen protection
+    - strengthen the case for
+    - weaken
+    - significantly weaken
+    - gradually weaken
+    - weaken trust
+    - weaken the economy
+    - weaken the effect
+    - stabilize
+    - gradually stabilize
+    - stabilize prices
+    - stabilize performance
+    - stabilize the system
+    - fluctuate
+    - significantly fluctuate
+    - fluctuate daily
+    - fluctuate throughout the day
+    - fluctuating demand
+    - fluctuate within a range
+    - double
+    - nearly double
+    - double in less than a year
+    - double capacity
+    - double the amount
+    - double in value
+    - triple
+    - more than triple
+    - triple capacity
+    - triple production
+    - triple in value
+    - triple the amount
+    - contribute
+    - contribute a small amount
+    - contribute to success
+    - contribute to growth
+    - contribute indirectly to
+    - contribute regularly
+    - result
+    - result in failure
+    - result in changes
+    - result from error
+    - result in a delay
+    - result partly from
+    - cause
+    - directly cause
+    - cause problems
+    - cause confusion
+    - cause delays
+    - cause a change in
+    - depend
+    - largely depend on
+    - entirely depend on
+    - depend on context
+    - depend on circumstances
+    - determine
+    - largely determine
+    - determine the cause
+    - determine the value
+    - determine success
+    - determine how much
+    - reflect
+    - accurately reflect
+    - clearly reflect
+    - reflect differences
+    - reflect light
+    - indicate
+    - strongly indicate
+    - indicate the direction
+    - indicate a trend
+    - indicate a problem
+    - indicate your preference
+  chunks:
+    - demand increased rapidly
+    - increase capacity
+    - sales increased from 100 to 150
+    - costs increased by 20%
+    - number increased to 500
+    - usage increased significantly after the update
+    - difficulty gradually increases
+    - automation can increase efficiency
+    - poor maintenance increases the risk of failure
+    - factory increased production to meet demand
+    - demand decreased slightly
+    - change decreased processing time
+    - errors decreased from 50 to 20
+    - costs decreased by 10%
+    - rate decreased to 5%
+    - response time decreased significantly
+    - noise gradually decreased
+    - valve decreases the pressure in the pipe
+    - effect decreases over time
+    - number of complaints decreased slightly
+    - reduce costs
+    - change reduced processing time by 30%
+    - reduced the number to five
+    - backups reduce the risk of data loss
+    - workload has been reduced
+    - this significantly reduces memory usage
+    - reduce costs without reducing quality
+    - new design reduces complexity
+    - exercise may help reduce stress
+    - system reduces dependence on manual work
+    - market is expanding rapidly
+    - company plans to expand its services
+    - business expanded into Asia
+    - team expanded from five people to twenty
+    - could you expand on that point
+    - company expanded rapidly
+    - expand storage capacity
+    - reading helps expand your knowledge
+    - update expands the range of supported formats
+    - may expand further next year
+    - market is shrinking
+    - wash shrank my sweater
+    - team shrank from twenty people to twelve
+    - economy shrank by 2%
+    - these jeans may shrink in the wash
+    - gap gradually shrank
+    - market shrank as demand fell
+    - change helped shrink the gap
+    - available space shrank dramatically
+    - shrank back when the dog approached
+    - sales declined last year
+    - revenue declined by 8%
+    - rate declined from 12% to 7%
+    - performance declined over time
+    - demand began to decline
+    - number steadily declined
+    - demand declined sharply in June
+    - attendance gradually declined after the first week
+    - politely declined the invitation
+    - asset declined in value
+    - prices vary from $10 to $50
+    - temperatures vary between 20 and 30 degrees
+    - results vary depending on the data
+    - usage varies by age group
+    - vary my routine to keep it interesting
+    - costs vary considerably
+    - opinions vary widely
+    - performance varies over time
+    - price varies according to demand
+    - files vary in size
+    - new information altered my opinion
+    - technology has altered the way we work
+    - document has been altered
+    - slightly altered the design
+    - result could significantly alter our plans
+    - discovery fundamentally altered our understanding
+    - feedback can alter behavior
+    - one small decision could alter the outcome
+    - alter the plan
+    - tailor altered the jacket to fit me
+    - technology transformed the industry
+    - transformed the idea into a product
+    - old building was transformed into a hotel
+    - aI is transforming the way people work
+    - experience completely transformed him
+    - technology radically transformed the process
+    - online booking transformed the travel industry
+    - caterpillar transforms into a butterfly
+    - redesign transformed the user experience
+    - better lighting transformed the space
+    - took me time to adapt to the new job
+    - adapted the system to local needs
+    - material was adapted for beginners
+    - film was adapted from a novel
+    - I’m still adapting to working at night
+    - learn to adapt to change
+    - team adapted quickly
+    - adapted the approach based on feedback
+    - good plans can adapt to changing circumstances
+    - adapted the novel for television
+    - recovered from the illness quickly
+    - system has fully recovered
+    - recovered the lost files
+    - tool can recover deleted data
+    - demand is beginning to recover
+    - market recovered quickly
+    - performance gradually recovered
+    - system recovered from the failure automatically
+    - took the service a few minutes to recover
+    - hope to recover the cost of the equipment
+    - situation worsened overnight
+    - delay worsened the problem
+    - performance continued to worsen
+    - problem may worsen over time
+    - road closure worsened congestion
+    - conditions rapidly worsened
+    - issue gradually worsened
+    - arguing now will only worsen the situation
+    - weather worsened overnight
+    - new rule worsened an existing problem
+    - strengthen security
+    - honest communication can strengthen relationships
+    - more evidence would strengthen the argument
+    - demand strengthened later in the year
+    - connection strengthened over time
+    - update significantly strengthens security
+    - practice strengthens active language skills
+    - successful experiences strengthen confidence
+    - change strengthens data protection
+    - new evidence strengthens the case for change
+    - change weakened security
+    - demand began to weaken
+    - this evidence weakens their argument
+    - repeated failure weakened his confidence
+    - effect weakens over time
+    - delay significantly weakened demand
+    - signal gradually weakened
+    - inconsistent behavior weakens trust
+    - higher costs may weaken the economy
+    - time weakened the effect
+    - prices eventually stabilized
+    - update helped stabilize the system
+    - rate stabilized at around 5%
+    - demand is beginning to stabilize
+    - stabilize the situation first
+    - performance gradually stabilized
+    - policy was intended to stabilize prices
+    - patch stabilized performance
+    - restarted the service to stabilize the system
+    - temperature took several minutes to stabilize
+    - temperatures fluctuate between 20 and 30 degrees
+    - rate fluctuates around 5%
+    - demand fluctuates over time
+    - prices fluctuate widely
+    - performance continued to fluctuate
+    - traffic fluctuates significantly during the day
+    - exchange rate fluctuates daily
+    - temperatures fluctuate throughout the day
+    - system must handle fluctuating demand
+    - readings fluctuated within a narrow range
+    - sales doubled last year
+    - doubled the server capacity
+    - team doubled in size
+    - traffic more than doubled
+    - costs nearly doubled
+    - number of orders doubled in less than a year
+    - upgrade doubled capacity
+    - doubled the amount of storage
+    - asset doubled in value
+    - demand tripled in two years
+    - company tripled production
+    - revenue tripled from one million to three million
+    - business tripled in size
+    - traffic nearly tripled
+    - demand more than tripled after the launch
+    - upgrade tripled storage capacity
+    - factory tripled production
+    - company tripled in value
+    - tripled the amount of available storage
+    - several factors contributed to the failure
+    - better lighting contributes to making the room feel
+    - contributed several ideas to the project
+    - poor communication contributed significantly to the delay
+    - everyone contributed towards the cost
+    - contributed a small amount to the fundraiser
+    - consistency contributed to their success
+    - new feature contributed to growth
+    - change contributed indirectly to the increase in sales
+    - contributes regularly to the newsletter
+    - error resulted in data loss
+    - problem resulted from poor configuration
+    - too many requests may result in delays
+    - changes ultimately resulted in better performance
+    - failure resulted directly from human error
+    - poor planning can result in failure
+    - discovery resulted in major changes
+    - most failures resulted from configuration errors
+    - mistake resulted in a short delay
+    - confusion resulted partly from unclear instructions
+    - change caused several problems
+    - failure caused serious damage
+    - error caused the system to restart
+    - delay was caused by a network problem
+    - sudden change caused concern
+    - setting directly caused the failure
+    - this can cause problems later
+    - wording caused confusion
+    - issue caused several delays
+    - new timetable caused a change in travel patterns
+    - result depends on the data
+    - depends on whether we have enough time
+    - success depends on how you use the tool
+    - “Is it difficult?” “It depends.”
+    - system depends heavily on network access
+    - result largely depends on timing
+    - 'doesn''t entirely depend on you'
+    - meaning depends on context
+    - best choice depends on the circumstances
+    - can depend on her to finish the job
+    - determine the cause
+    - test determines whether the system is stable
+    - several factors determine how quickly you recover
+    - price is determined by demand
+    - one decision may determine the outcome
+    - early decisions largely determine the final structure
+    - 'still haven''t determined the cause'
+    - several factors determine the value
+    - consistency may determine long-term success
+    - determine how much material we’ll need
+    - results reflect real user behavior
+    - figures reflect recent changes in demand
+    - 'test doesn''t always reflect real-world performance'
+    - improvement is reflected in the data
+    - often reflect on what I could have done differently
+    - 'score doesn''t accurately reflect his ability'
+    - results clearly reflect the change
+    - budget reflects our priorities for the year
+    - numbers reflect differences in usage
+    - white walls reflect light into the room
+    - data indicates a clear trend
+    - results indicate that the change worked
+    - test indicates whether the service is available
+    - high usage is indicated by the red line
+    - evidence clearly indicates a problem
+    - results strongly indicate that the approach is effective
+    - arrow indicates the direction of travel
+    - numbers indicate a gradual increase
+    - high latency may indicate a network problem
+    - indicate your preference on the form
+    - confidence increased as I used English more often
+    - increase capacity without adding another server
+    - number of users increased steadily over several months
+    - number of errors decreased after we simplified the process
+    - regular practice can decrease the amount of time
+    - performance usually decreases when the system runs out
+    - goal is to reduce unnecessary steps without removing
+    - practicing common structures can reduce hesitation when speaking
+    - reduced the processing time from ten seconds to three
+    - reading widely helps expand the range of ideas
+    - project expanded far beyond what we had originally planned
+    - difference between the two versions gradually shrank
+    - managed to shrink the file without noticeably reducing
+    - concentration starts to decline late in the afternoon
+    - user engagement declined after the initial launch
+    - 'if a skill isn''t used for a long time'
+    - results may vary depending on how often you practice
+    - meaning of the expression can vary slightly by context
+    - altered the structure without changing the main idea
+    - experience gradually altered the way he thought about work
+    - repeated output can gradually transform passive knowledge into
+    - one major change transformed the entire workflow
+    - ability to adapt matters when conditions change faster
+    - server recovered automatically after the connection returned
+    - confidence can recover after failure if you continue
+    - ignoring the problem usually allows it to worsen
+    - 'concentration worsens when I''m tired'
+    - quick fix solved one issue but worsened another
+    - repeated use strengthens the connection between meaning and expression
+    - new evidence strengthened the case for a second trial
+    - trust usually strengthens when actions remain consistent over time
+    - lack of practice gradually weakens skills that were
+    - contradiction weakened his argument
+    - repeated broken promises can weaken trust very quickly
+    - schedule became easier to manage once my workload stabilized
+    - should stabilize the current version before adding more features
+    - energy level tends to fluctuate throughout the day
+    - short-term results may fluctuate even when the long-term
+    - number of active users doubled in six months
+    - doubled the amount of memory available to the service
+    - double the batch size to fill all the orders
+    - traffic nearly tripled after the feature was released
+    - adding more servers tripled the available capacity
+    - several small problems contributed to the final failure
+    - regular exposure contributes to better language intuition
+    - no single factor caused the change
+    - poor communication resulted in several unnecessary mistakes
+    - improvement resulted from several small changes rather than
+    - repeated practice eventually results in faster and more
+    - know what actually caused the failure
+    - stress can cause people to make decisions more
+    - faulty switch caused the lights to go out
+    - 'best solution depends on what you''re trying to achieve'
+    - need more data to determine whether the change
+    - 'your first attempt doesn''t determine your final ability'
+    - several factors together determine how the system behaves
+    - 'test scores don''t always reflect what someone can'
+    - change in behavior reflected a deeper shift in attitude
+    - took some time to reflect on what went wrong
+    - results indicate that users prefer the simpler version
+    - 'one mistake doesn''t necessarily indicate a deeper problem'
+    - a gradual decline in engagement may indicate
+    - increase significantly
+    - gradually increase
+    - increase efficiency
+    - increase production
+    - significantly decrease
+    - gradually decrease
+    - decrease the pressure
+    - decrease slightly
+    - significantly reduce
+    - reduce complexity
+    - reduce stress
+    - rapidly expand
+    - expand capacity
+    - expand knowledge
+    - expand further
+    - gradually shrink
+    - shrink as demand falls
+    - shrink the gap
+    - shrink dramatically
+    - shrink back
+    - steadily decline
+    - decline sharply
+    - gradually decline
+    - decline an invitation
+    - decline in value
+    - vary considerably
+    - vary widely
+    - vary in size
+    - fundamentally alter
+    - alter behavior
+    - alter the outcome
+    - alter a plan
+    - alter clothes
+    - radically transform
+    - transform an industry
+    - transform into
+    - transform experience
+    - transform a space
+    - adapt to change
+    - adapt quickly
+    - adapt the approach
+    - adapt to circumstances
+    - adapt a novel for television
+    - quickly recover
+    - gradually recover
+    - recover from failure
+    - rapidly worsen
+    - gradually worsen
+    - worsen the situation
+    - worsen overnight
+    - worsen an existing problem
+    - significantly strengthen
+    - strengthen skills
+    - strengthen confidence
+    - strengthen protection
+    - significantly weaken
+    - gradually weaken
+    - weaken trust
+    - weaken the economy
+    - weaken the effect
+    - gradually stabilize
+    - stabilize prices
+    - stabilize performance
+    - stabilize the system
+    - significantly fluctuate
+    - fluctuate daily
+    - fluctuate throughout the day
+    - fluctuating demand
+    - fluctuate within a range
+    - nearly double
+    - double in less than a year
+    - double capacity
+    - double the amount
+    - double in value
+    - more than triple
+    - triple capacity
+    - triple production
+    - triple in value
+    - triple the amount
+    - contribute a small amount
+    - contribute to success
+    - contribute to growth
+    - contribute regularly
+    - result in failure
+    - result in changes
+    - result from error
+    - result in a delay
+    - result partly from
+    - directly cause
+    - cause problems
+    - cause confusion
+    - cause delays
+    - depend on context
+    - depend on circumstances
+    - largely determine
+    - determine the value
+    - determine success
+    - determine how much
+    - accurately reflect
+    - clearly reflect
+    - reflect differences
+    - reflect light
+    - strongly indicate
+    - indicate the direction
+    - indicate a trend
+    - indicate a problem
+    - indicate your preference
+  patterns:
+    - '[Something] increased by [amount].'
+    - '[Something] increased from [amount] to [amount].'
+    - We increased [something] to [amount].
+    - '[Something] decreased by [amount].'
+    - We reduced [something] by [amount].
+    - We reduced [something] to [amount].
+    - Could you expand on [something]?
+    - '[Something] varies depending on [something].'
+    - We transformed [something] into [something].
+    - I adapted to [doing].
+    - We adapted [something] for [someone].
+    - I recovered from [something].
+    - '[Something] worsened over time.'
+    - '[Something] stabilized at [amount].'
+    - '[Something] fluctuates between [amount] and [amount].'
+    - '[Something] contributed to [something].'
+    - '[Something] resulted from [something].'
+    - '[Something] resulted in [something].'
+    - '[Something] depends on [something].'
+    - '[Something] indicates that [clause].'
+  chunk_models:
+    - structure: something increases
+      meaning: 某物增加
+      examples:
+        - demand increased rapidly
+    - structure: increase something
+      meaning: 提高某物
+      examples:
+        - increase capacity
+    - structure: increase from A to B
+      meaning: 从A增加到B
+      examples:
+        - sales increased from 100 to 150
+    - structure: increase by + amount
+      meaning: 增加了多少
+      examples:
+        - costs increased by 20%
+    - structure: increase to + level
+      meaning: 增加到某水平
+      examples:
+        - number increased to 500
+    - structure: increase significantly
+      meaning: 显著增加
+      examples:
+        - usage increased significantly after the update
+    - structure: gradually increase
+      meaning: 逐渐增加
+      examples:
+        - difficulty gradually increases
+    - structure: increase efficiency
+      meaning: 提高效率
+      examples:
+        - automation can increase efficiency
+    - structure: increase the risk of
+      meaning: 增加……风险
+      examples:
+        - poor maintenance increases the risk of failure
+    - structure: increase production
+      meaning: 提高产量
+      examples:
+        - factory increased production to meet demand
+    - structure: something decreases
+      meaning: 某物减少
+      examples:
+        - demand decreased slightly
+    - structure: decrease something
+      meaning: 降低某物
+      examples:
+        - change decreased processing time
+    - structure: decrease from A to B
+      meaning: 从A下降到B
+      examples:
+        - errors decreased from 50 to 20
+    - structure: decrease by + amount
+      meaning: 下降了多少
+      examples:
+        - costs decreased by 10%
+    - structure: decrease to + level
+      meaning: 降低到
+      examples:
+        - rate decreased to 5%
+    - structure: significantly decrease
+      meaning: 显著下降
+      examples:
+        - response time decreased significantly
+    - structure: gradually decrease
+      meaning: 逐步降低
+      examples:
+        - noise gradually decreased
+    - structure: decrease the pressure
+      meaning: 降低压力
+      examples:
+        - valve decreases the pressure in the pipe
+    - structure: decrease over time
+      meaning: 随时间下降
+      examples:
+        - effect decreases over time
+    - structure: decrease slightly
+      meaning: 略有减少
+      examples:
+        - number of complaints decreased slightly
+    - structure: reduce something
+      meaning: 减少某物
+      examples:
+        - reduce costs
+    - structure: reduce something by
+      meaning: 减少多少
+      examples:
+        - change reduced processing time by 30%
+    - structure: reduce something to
+      meaning: 降低到
+      examples:
+        - reduced the number to five
+    - structure: reduce the risk of
+      meaning: 降低……风险
+      examples:
+        - backups reduce the risk of data loss
+    - structure: be reduced
+      meaning: 被减少
+      examples:
+        - workload has been reduced
+    - structure: significantly reduce
+      meaning: 显著降低
+      examples:
+        - this significantly reduces memory usage
+    - structure: reduce costs
+      meaning: 降低成本
+      examples:
+        - reduce costs without reducing quality
+    - structure: reduce complexity
+      meaning: 降低复杂度
+      examples:
+        - new design reduces complexity
+    - structure: reduce stress
+      meaning: 减轻压力
+      examples:
+        - exercise may help reduce stress
+    - structure: reduce dependence on
+      meaning: 减少对……的依赖
+      examples:
+        - system reduces dependence on manual work
+    - structure: something expands
+      meaning: 某物扩大
+      examples:
+        - market is expanding rapidly
+    - structure: expand something
+      meaning: 扩大某物
+      examples:
+        - company plans to expand its services
+    - structure: expand into
+      meaning: 扩展到
+      examples:
+        - business expanded into Asia
+    - structure: expand from A to B
+      meaning: 从A扩大到B
+      examples:
+        - team expanded from five people to twenty
+    - structure: expand on something
+      meaning: 进一步展开说明
+      examples:
+        - could you expand on that point
+    - structure: rapidly expand
+      meaning: 快速扩张
+      examples:
+        - company expanded rapidly
+    - structure: expand capacity
+      meaning: 扩大容量
+      examples:
+        - expand storage capacity
+    - structure: expand knowledge
+      meaning: 扩展知识
+      examples:
+        - reading helps expand your knowledge
+    - structure: expand the range of
+      meaning: 扩大……范围
+      examples:
+        - update expands the range of supported formats
+    - structure: expand further
+      meaning: 进一步扩大
+      examples:
+        - may expand further next year
+    - structure: something shrinks
+      meaning: 某物缩小
+      examples:
+        - market is shrinking
+    - structure: shrink something
+      meaning: 使某物缩小或缩水
+      examples:
+        - wash shrank my sweater
+    - structure: shrink from A to B
+      meaning: 从A缩小到B
+      examples:
+        - team shrank from twenty people to twelve
+    - structure: shrink by + amount
+      meaning: 缩小了多少
+      examples:
+        - economy shrank by 2%
+    - structure: shrink in the wash
+      meaning: 洗后缩水
+      examples:
+        - these jeans may shrink in the wash
+    - structure: gradually shrink
+      meaning: 逐渐缩小
+      examples:
+        - gap gradually shrank
+    - structure: shrink as demand falls
+      meaning: 随需求下降而萎缩
+      examples:
+        - market shrank as demand fell
+    - structure: shrink the gap
+      meaning: 缩小差距
+      examples:
+        - change helped shrink the gap
+    - structure: shrink dramatically
+      meaning: 大幅缩小
+      examples:
+        - available space shrank dramatically
+    - structure: shrink back
+      meaning: 畏缩后退
+      examples:
+        - shrank back when the dog approached
+    - structure: something declines
+      meaning: 某物下降
+      examples:
+        - sales declined last year
+    - structure: decline by
+      meaning: 下降多少
+      examples:
+        - revenue declined by 8%
+    - structure: decline from A to B
+      meaning: 从A下降到B
+      examples:
+        - rate declined from 12% to 7%
+    - structure: decline over time
+      meaning: 随时间衰退
+      examples:
+        - performance declined over time
+    - structure: begin to decline
+      meaning: 开始下降
+      examples:
+        - demand began to decline
+    - structure: steadily decline
+      meaning: 稳步下降
+      examples:
+        - number steadily declined
+    - structure: decline sharply
+      meaning: 急剧下降
+      examples:
+        - demand declined sharply in June
+    - structure: gradually decline
+      meaning: 逐步下降
+      examples:
+        - attendance gradually declined after the first week
+    - structure: decline an invitation
+      meaning: 谢绝邀请
+      examples:
+        - politely declined the invitation
+    - structure: decline in value
+      meaning: 价值下降
+      examples:
+        - asset declined in value
+    - structure: vary from A to B
+      meaning: 从A到B不等
+      examples:
+        - prices vary from $10 to $50
+    - structure: vary between A and B
+      meaning: 在A和B之间变化
+      examples:
+        - temperatures vary between 20 and 30 degrees
+    - structure: vary depending on
+      meaning: 根据……而不同
+      examples:
+        - results vary depending on the data
+    - structure: vary by + category
+      meaning: 因类别而不同
+      examples:
+        - usage varies by age group
+    - structure: vary something
+      meaning: 改变某种做法或内容
+      examples:
+        - vary my routine to keep it interesting
+    - structure: vary considerably
+      meaning: 差异相当大
+      examples:
+        - costs vary considerably
+    - structure: vary widely
+      meaning: 差异广泛
+      examples:
+        - opinions vary widely
+    - structure: vary over time
+      meaning: 随时间变化
+      examples:
+        - performance varies over time
+    - structure: vary according to
+      meaning: 根据……而变化
+      examples:
+        - price varies according to demand
+    - structure: vary in size
+      meaning: 大小不同
+      examples:
+        - files vary in size
+    - structure: alter something
+      meaning: 改变某物
+      examples:
+        - new information altered my opinion
+    - structure: alter the way...
+      meaning: 改变……方式
+      examples:
+        - technology has altered the way we work
+    - structure: be altered
+      meaning: 被修改
+      examples:
+        - document has been altered
+    - structure: slightly alter
+      meaning: 稍作修改
+      examples:
+        - slightly altered the design
+    - structure: alter significantly
+      meaning: 明显改变
+      examples:
+        - result could significantly alter our plans
+    - structure: fundamentally alter
+      meaning: 从根本上改变
+      examples:
+        - discovery fundamentally altered our understanding
+    - structure: alter behavior
+      meaning: 改变行为
+      examples:
+        - feedback can alter behavior
+    - structure: alter the outcome
+      meaning: 改变结果
+      examples:
+        - one small decision could alter the outcome
+    - structure: alter a plan
+      meaning: 修改计划
+      examples:
+        - alter the plan
+    - structure: alter clothes
+      meaning: 修改衣服
+      examples:
+        - tailor altered the jacket to fit me
+    - structure: transform something
+      meaning: 彻底改变某物
+      examples:
+        - technology transformed the industry
+    - structure: transform A into B
+      meaning: 把A转变成B
+      examples:
+        - transformed the idea into a product
+    - structure: be transformed into
+      meaning: 被转化为
+      examples:
+        - old building was transformed into a hotel
+    - structure: transform the way...
+      meaning: 改变……方式
+      examples:
+        - aI is transforming the way people work
+    - structure: completely transform
+      meaning: 完全改变
+      examples:
+        - experience completely transformed him
+    - structure: radically transform
+      meaning: 彻底改变
+      examples:
+        - technology radically transformed the process
+    - structure: transform an industry
+      meaning: 彻底改变一个行业
+      examples:
+        - online booking transformed the travel industry
+    - structure: transform into
+      meaning: 转变成
+      examples:
+        - caterpillar transforms into a butterfly
+    - structure: transform experience
+      meaning: 改变体验
+      examples:
+        - redesign transformed the user experience
+    - structure: transform a space
+      meaning: 改造空间
+      examples:
+        - better lighting transformed the space
+    - structure: adapt to something
+      meaning: 适应某事
+      examples:
+        - took me time to adapt to the new job
+    - structure: adapt something to
+      meaning: 调整某物以适合
+      examples:
+        - adapted the system to local needs
+    - structure: adapt something for
+      meaning: 为某用途改编
+      examples:
+        - material was adapted for beginners
+    - structure: adapt from
+      meaning: 改编自
+      examples:
+        - film was adapted from a novel
+    - structure: adapt to doing
+      meaning: 适应做某事
+      examples:
+        - I’m still adapting to working at night
+    - structure: adapt to change
+      meaning: 适应变化
+      examples:
+        - learn to adapt to change
+    - structure: adapt quickly
+      meaning: 快速适应
+      examples:
+        - team adapted quickly
+    - structure: adapt the approach
+      meaning: 调整方法
+      examples:
+        - adapted the approach based on feedback
+    - structure: adapt to circumstances
+      meaning: 适应环境
+      examples:
+        - good plans can adapt to changing circumstances
+    - structure: adapt a novel for television
+      meaning: 把小说改编成电视剧
+      examples:
+        - adapted the novel for television
+    - structure: recover from
+      meaning: 从……恢复
+      examples:
+        - recovered from the illness quickly
+    - structure: fully recover
+      meaning: 完全恢复
+      examples:
+        - system has fully recovered
+    - structure: recover something
+      meaning: 找回某物
+      examples:
+        - recovered the lost files
+    - structure: recover lost data
+      meaning: 恢复丢失数据
+      examples:
+        - tool can recover deleted data
+    - structure: begin to recover
+      meaning: 开始恢复
+      examples:
+        - demand is beginning to recover
+    - structure: quickly recover
+      meaning: 快速恢复
+      examples:
+        - market recovered quickly
+    - structure: gradually recover
+      meaning: 逐渐恢复
+      examples:
+        - performance gradually recovered
+    - structure: recover from failure
+      meaning: 从失败中恢复
+      examples:
+        - system recovered from the failure automatically
+    - structure: take time to recover
+      meaning: 需要时间恢复
+      examples:
+        - took the service a few minutes to recover
+    - structure: recover the cost of
+      meaning: 收回某项成本
+      examples:
+        - hope to recover the cost of the equipment
+    - structure: something worsens
+      meaning: 某情况恶化
+      examples:
+        - situation worsened overnight
+    - structure: worsen something
+      meaning: 使某事恶化
+      examples:
+        - delay worsened the problem
+    - structure: continue to worsen
+      meaning: 持续恶化
+      examples:
+        - performance continued to worsen
+    - structure: worsen over time
+      meaning: 随时间恶化
+      examples:
+        - problem may worsen over time
+    - structure: worsen congestion
+      meaning: 加剧拥堵
+      examples:
+        - road closure worsened congestion
+    - structure: rapidly worsen
+      meaning: 快速恶化
+      examples:
+        - conditions rapidly worsened
+    - structure: gradually worsen
+      meaning: 逐渐恶化
+      examples:
+        - issue gradually worsened
+    - structure: worsen the situation
+      meaning: 使情况恶化
+      examples:
+        - arguing now will only worsen the situation
+    - structure: worsen overnight
+      meaning: 一夜之间恶化
+      examples:
+        - weather worsened overnight
+    - structure: worsen an existing problem
+      meaning: 使已有问题加重
+      examples:
+        - new rule worsened an existing problem
+    - structure: strengthen something
+      meaning: 加强某物
+      examples:
+        - strengthen security
+    - structure: strengthen a relationship
+      meaning: 加强关系
+      examples:
+        - honest communication can strengthen relationships
+    - structure: strengthen an argument
+      meaning: 增强论点
+      examples:
+        - more evidence would strengthen the argument
+    - structure: something strengthens
+      meaning: 某物变强
+      examples:
+        - demand strengthened later in the year
+    - structure: strengthen over time
+      meaning: 随时间增强
+      examples:
+        - connection strengthened over time
+    - structure: significantly strengthen
+      meaning: 显著加强
+      examples:
+        - update significantly strengthens security
+    - structure: strengthen skills
+      meaning: 强化技能
+      examples:
+        - practice strengthens active language skills
+    - structure: strengthen confidence
+      meaning: 增强信心
+      examples:
+        - successful experiences strengthen confidence
+    - structure: strengthen protection
+      meaning: 加强保护
+      examples:
+        - change strengthens data protection
+    - structure: strengthen the case for
+      meaning: 增强支持某观点的理由
+      examples:
+        - new evidence strengthens the case for change
+    - structure: weaken something
+      meaning: 削弱某物
+      examples:
+        - change weakened security
+    - structure: something weakens
+      meaning: 某物变弱
+      examples:
+        - demand began to weaken
+    - structure: weaken an argument
+      meaning: 削弱论点
+      examples:
+        - this evidence weakens their argument
+    - structure: weaken confidence
+      meaning: 削弱信心
+      examples:
+        - repeated failure weakened his confidence
+    - structure: weaken over time
+      meaning: 随时间减弱
+      examples:
+        - effect weakens over time
+    - structure: significantly weaken
+      meaning: 显著削弱
+      examples:
+        - delay significantly weakened demand
+    - structure: gradually weaken
+      meaning: 逐渐减弱
+      examples:
+        - signal gradually weakened
+    - structure: weaken trust
+      meaning: 削弱信任
+      examples:
+        - inconsistent behavior weakens trust
+    - structure: weaken the economy
+      meaning: 削弱经济
+      examples:
+        - higher costs may weaken the economy
+    - structure: weaken the effect
+      meaning: 减弱效果
+      examples:
+        - time weakened the effect
+    - structure: something stabilizes
+      meaning: 某物趋于稳定
+      examples:
+        - prices eventually stabilized
+    - structure: stabilize something
+      meaning: 使某物稳定
+      examples:
+        - update helped stabilize the system
+    - structure: stabilize at
+      meaning: 稳定在某水平
+      examples:
+        - rate stabilized at around 5%
+    - structure: begin to stabilize
+      meaning: 开始趋稳
+      examples:
+        - demand is beginning to stabilize
+    - structure: stabilize the situation
+      meaning: 稳定局面
+      examples:
+        - stabilize the situation first
+    - structure: gradually stabilize
+      meaning: 逐渐稳定
+      examples:
+        - performance gradually stabilized
+    - structure: stabilize prices
+      meaning: 稳定价格
+      examples:
+        - policy was intended to stabilize prices
+    - structure: stabilize performance
+      meaning: 稳定性能
+      examples:
+        - patch stabilized performance
+    - structure: stabilize the system
+      meaning: 稳定系统
+      examples:
+        - restarted the service to stabilize the system
+    - structure: take time to stabilize
+      meaning: 需要时间稳定下来
+      examples:
+        - temperature took several minutes to stabilize
+    - structure: fluctuate between A and B
+      meaning: 在A和B之间波动
+      examples:
+        - temperatures fluctuate between 20 and 30 degrees
+    - structure: fluctuate around
+      meaning: 在某水平附近波动
+      examples:
+        - rate fluctuates around 5%
+    - structure: fluctuate over time
+      meaning: 随时间波动
+      examples:
+        - demand fluctuates over time
+    - structure: fluctuate widely
+      meaning: 大幅波动
+      examples:
+        - prices fluctuate widely
+    - structure: continue to fluctuate
+      meaning: 持续波动
+      examples:
+        - performance continued to fluctuate
+    - structure: significantly fluctuate
+      meaning: 明显波动
+      examples:
+        - traffic fluctuates significantly during the day
+    - structure: fluctuate daily
+      meaning: 每天波动
+      examples:
+        - exchange rate fluctuates daily
+    - structure: fluctuate throughout the day
+      meaning: 一整天上下波动
+      examples:
+        - temperatures fluctuate throughout the day
+    - structure: fluctuating demand
+      meaning: 波动的需求
+      examples:
+        - system must handle fluctuating demand
+    - structure: fluctuate within a range
+      meaning: 在一定范围内波动
+      examples:
+        - readings fluctuated within a narrow range
+    - structure: something doubles
+      meaning: 某物翻倍
+      examples:
+        - sales doubled last year
+    - structure: double something
+      meaning: 使某物翻倍
+      examples:
+        - doubled the server capacity
+    - structure: double from A to B
+      meaning: 从A翻到B
+      examples:
+        - users doubled from 5,000 to 10,000
+    - structure: double in size
+      meaning: 大小扩大一倍
+      examples:
+        - team doubled in size
+    - structure: more than double
+      meaning: 增加到两倍以上
+      examples:
+        - traffic more than doubled
+    - structure: nearly double
+      meaning: 接近翻倍
+      examples:
+        - costs nearly doubled
+    - structure: double in less than a year
+      meaning: 不到一年翻倍
+      examples:
+        - number of orders doubled in less than a year
+    - structure: double capacity
+      meaning: 容量翻倍
+      examples:
+        - upgrade doubled capacity
+    - structure: double the amount
+      meaning: 把数量加倍
+      examples:
+        - doubled the amount of storage
+    - structure: double in value
+      meaning: 价值翻倍
+      examples:
+        - asset doubled in value
+    - structure: something triples
+      meaning: 某物增至三倍
+      examples:
+        - demand tripled in two years
+    - structure: triple something
+      meaning: 使某物变成三倍
+      examples:
+        - company tripled production
+    - structure: triple from A to B
+      meaning: 从A增至B
+      examples:
+        - revenue tripled from one million to three million
+    - structure: triple in size
+      meaning: 规模增至三倍
+      examples:
+        - business tripled in size
+    - structure: nearly triple
+      meaning: 接近三倍
+      examples:
+        - traffic nearly tripled
+    - structure: more than triple
+      meaning: 增至三倍以上
+      examples:
+        - demand more than tripled after the launch
+    - structure: triple capacity
+      meaning: 容量增至三倍
+      examples:
+        - upgrade tripled storage capacity
+    - structure: triple production
+      meaning: 产量增至三倍
+      examples:
+        - factory tripled production
+    - structure: triple in value
+      meaning: 价值增至三倍
+      examples:
+        - company tripled in value
+    - structure: triple the amount
+      meaning: 把数量增至三倍
+      examples:
+        - tripled the amount of available storage
+    - structure: contribute to something
+      meaning: 促成某事；对某事有贡献
+      examples:
+        - several factors contributed to the failure
+    - structure: contribute to doing
+      meaning: 有助于做成某事
+      examples:
+        - better lighting contributes to making the room
+    - structure: contribute something to
+      meaning: 向……贡献某物
+      examples:
+        - contributed several ideas to the project
+    - structure: contribute significantly to
+      meaning: 对……有显著影响
+      examples:
+        - poor communication contributed significantly to the delay
+    - structure: contribute towards
+      meaning: 为……作贡献
+      examples:
+        - everyone contributed towards the cost
+    - structure: contribute a small amount
+      meaning: 出一点钱
+      examples:
+        - contributed a small amount to the fundraiser
+    - structure: contribute to success
+      meaning: 促成成功
+      examples:
+        - consistency contributed to their success
+    - structure: contribute to growth
+      meaning: 促进增长
+      examples:
+        - new feature contributed to growth
+    - structure: contribute indirectly to
+      meaning: 间接促成
+      examples:
+        - change contributed indirectly to the increase in sales
+    - structure: contribute regularly
+      meaning: 定期作出贡献
+      examples:
+        - contributes regularly to the newsletter
+    - structure: result in + result
+      meaning: 导致……
+      examples:
+        - error resulted in data loss
+    - structure: result from + cause
+      meaning: 由……引起
+      examples:
+        - problem resulted from poor configuration
+    - structure: may result in
+      meaning: 可能导致
+      examples:
+        - too many requests may result in delays
+    - structure: ultimately result in
+      meaning: 最终导致
+      examples:
+        - changes ultimately resulted in better performance
+    - structure: result directly from
+      meaning: 直接源于
+      examples:
+        - failure resulted directly from human error
+    - structure: result in failure
+      meaning: 导致失败
+      examples:
+        - poor planning can result in failure
+    - structure: result in changes
+      meaning: 导致变化
+      examples:
+        - discovery resulted in major changes
+    - structure: result from error
+      meaning: 由错误引起
+      examples:
+        - most failures resulted from configuration errors
+    - structure: result in a delay
+      meaning: 导致延误
+      examples:
+        - mistake resulted in a short delay
+    - structure: result partly from
+      meaning: 部分源于
+      examples:
+        - confusion resulted partly from unclear instructions
+    - structure: cause something
+      meaning: 导致某事
+      examples:
+        - change caused several problems
+    - structure: cause damage
+      meaning: 造成损害
+      examples:
+        - failure caused serious damage
+    - structure: cause someone / something to do
+      meaning: 导致某人或某物做某事
+      examples:
+        - error caused the system to restart
+    - structure: be caused by
+      meaning: 由……造成
+      examples:
+        - delay was caused by a network problem
+    - structure: cause concern
+      meaning: 引起担忧
+      examples:
+        - sudden change caused concern
+    - structure: directly cause
+      meaning: 直接导致
+      examples:
+        - setting directly caused the failure
+    - structure: cause problems
+      meaning: 造成问题
+      examples:
+        - this can cause problems later
+    - structure: cause confusion
+      meaning: 造成困惑
+      examples:
+        - wording caused confusion
+    - structure: cause delays
+      meaning: 导致延误
+      examples:
+        - issue caused several delays
+    - structure: cause a change in
+      meaning: 导致某方面发生变化
+      examples:
+        - new timetable caused a change in travel patterns
+    - structure: depend on something
+      meaning: 取决于某事
+      examples:
+        - result depends on the data
+    - structure: depend on whether...
+      meaning: 取决于是否……
+      examples:
+        - depends on whether we have enough time
+    - structure: depend on how...
+      meaning: 取决于如何……
+      examples:
+        - success depends on how you use the tool
+    - structure: it depends
+      meaning: 要看情况
+      examples:
+        - “Is it difficult?” “It depends.”
+    - structure: depend heavily on
+      meaning: 高度依赖
+      examples:
+        - system depends heavily on network access
+    - structure: largely depend on
+      meaning: 很大程度取决于
+      examples:
+        - result largely depends on timing
+    - structure: entirely depend on
+      meaning: 完全取决于
+      examples:
+        - 'doesn''t entirely depend on you'
+    - structure: depend on context
+      meaning: 取决于语境
+      examples:
+        - meaning depends on context
+    - structure: depend on circumstances
+      meaning: 取决于情况
+      examples:
+        - best choice depends on the circumstances
+    - structure: depend on someone to do
+      meaning: 指望某人做某事
+      examples:
+        - can depend on her to finish the job
+    - structure: determine something
+      meaning: 确定某事
+      examples:
+        - determine the cause
+    - structure: determine whether...
+      meaning: 确定是否
+      examples:
+        - test determines whether the system is stable
+    - structure: determine how...
+      meaning: 确定如何 / 决定怎样
+      examples:
+        - several factors determine how quickly you recover
+    - structure: be determined by
+      meaning: 由……决定
+      examples:
+        - price is determined by demand
+    - structure: determine the outcome
+      meaning: 决定结果
+      examples:
+        - one decision may determine the outcome
+    - structure: largely determine
+      meaning: 很大程度决定
+      examples:
+        - early decisions largely determine the final structure
+    - structure: determine the cause
+      meaning: 确定原因
+      examples:
+        - 'still haven''t determined the cause'
+    - structure: determine the value
+      meaning: 确定价值
+      examples:
+        - several factors determine the value
+    - structure: determine success
+      meaning: 决定成功
+      examples:
+        - consistency may determine long-term success
+    - structure: determine how much
+      meaning: 查明或决定数量
+      examples:
+        - determine how much material we’ll need
+    - structure: reflect something
+      meaning: 反映某事
+      examples:
+        - results reflect real user behavior
+    - structure: reflect changes
+      meaning: 反映变化
+      examples:
+        - figures reflect recent changes in demand
+    - structure: reflect reality
+      meaning: 反映现实
+      examples:
+        - 'test doesn''t always reflect real-world performance'
+    - structure: be reflected in
+      meaning: 体现在……中
+      examples:
+        - improvement is reflected in the data
+    - structure: reflect on something
+      meaning: 回顾并思考
+      examples:
+        - often reflect on what I could have done differently
+    - structure: accurately reflect
+      meaning: 准确反映
+      examples:
+        - 'score doesn''t accurately reflect his ability'
+    - structure: clearly reflect
+      meaning: 清楚体现
+      examples:
+        - results clearly reflect the change
+    - structure: reflect someone’s priorities
+      meaning: 反映某人的优先事项
+      examples:
+        - budget reflects our priorities for the year
+    - structure: reflect differences
+      meaning: 体现差异
+      examples:
+        - numbers reflect differences in usage
+    - structure: reflect light
+      meaning: 反射光线
+      examples:
+        - white walls reflect light into the room
+    - structure: indicate something
+      meaning: 表明某事
+      examples:
+        - data indicates a clear trend
+    - structure: indicate that...
+      meaning: 表明……
+      examples:
+        - results indicate that the change worked
+    - structure: indicate whether...
+      meaning: 表明是否
+      examples:
+        - test indicates whether the service is available
+    - structure: be indicated by
+      meaning: 由……显示
+      examples:
+        - high usage is indicated by the red line
+    - structure: clearly indicate
+      meaning: 清楚表明
+      examples:
+        - evidence clearly indicates a problem
+    - structure: strongly indicate
+      meaning: 强烈表明
+      examples:
+        - results strongly indicate that the approach is effective
+    - structure: indicate the direction
+      meaning: 指示方向
+      examples:
+        - arrow indicates the direction of travel
+    - structure: indicate a trend
+      meaning: 显示趋势
+      examples:
+        - numbers indicate a gradual increase
+    - structure: indicate a problem
+      meaning: 表明有问题
+      examples:
+        - high latency may indicate a network problem
+    - structure: indicate your preference
+      meaning: 表明偏好
+      examples:
+        - indicate your preference on the form
+  exercises:
+    enabled: true
+    pipeline: []

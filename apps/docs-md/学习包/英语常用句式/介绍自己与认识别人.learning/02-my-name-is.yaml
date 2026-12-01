@@ -1,0 +1,41 @@
+learning:
+  exercises:
+    pipeline:
+      - key: my-name
+        type: pattern_drill
+        title: My name is：换名字、疑问、否定和简称
+        pattern: My name is [name].
+        patternMeaning: 我的名字是……
+        direction: zh_to_en
+        items:
+          - zh: 我的名字是 Daniel。
+            answer: My name is Daniel.
+            hint: 完整说出名字
+          - zh: 她的名字是 Emma。
+            answer: Her name is Emma.
+            hint: 换成她，用 Her name
+          - zh: 你的名字是 Alex 吗？
+            answer: Is your name Alex?
+            hint: 改成疑问句
+          - zh: 我的名字是 Alexander，不过你可以叫我 Alex。
+            answer: My name is Alexander, but you can call me Alex.
+            hint: 后半句用 but you can call me
+          - zh: 我的名字不是 Ben，是 Chris。
+            answer: My name isn't Ben. My name is Chris.
+            hint: 先否定，再说正确的名字
+      - key: my-name-listen
+        type: pattern_drill
+        title: 听懂 My name is
+        pattern: My name is [name].
+        patternMeaning: 我的名字是……
+        direction: en_to_zh
+        items:
+          - en: My name is Li Ming.
+            answer: 我的名字是李明。
+            hint: 名字照原文说出
+          - en: Her name isn't Sarah. Her name is Lin.
+            answer: 她不叫 Sarah。她叫 Lin。
+            hint: isn't 表示否定
+          - en: 'A: What''s your name? B: My name is Ben.'
+            answer: A：你叫什么名字？B：我的名字是 Ben。
+            hint: 用 My name is 回答

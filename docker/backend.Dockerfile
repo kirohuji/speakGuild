@@ -4,6 +4,7 @@ WORKDIR /app
 ARG NPM_REGISTRY=https://registry.npmmirror.com
 
 COPY package.json pnpm-lock.yaml pnpm-workspace.yaml .npmrc ./
+COPY patches patches
 COPY apps/backend/package.json apps/backend/package.json
 
 RUN corepack enable && corepack prepare pnpm@latest --activate
@@ -30,6 +31,7 @@ RUN apt-get update && apt-get install -y --no-install-recommends \
 ENV REMOTION_CHROME_EXECUTABLE=/usr/bin/chromium
 
 COPY package.json pnpm-lock.yaml pnpm-workspace.yaml .npmrc ./
+COPY patches patches
 COPY apps/backend/package.json apps/backend/package.json
 
 RUN corepack enable && corepack prepare pnpm@latest --activate

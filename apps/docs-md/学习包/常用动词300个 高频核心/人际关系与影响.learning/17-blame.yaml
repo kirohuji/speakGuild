@@ -1,0 +1,386 @@
+learning:
+  exercises:
+    pipeline:
+      - key: blamed-him-delay
+        kind: chunk
+        type: chunk_substitution
+        title: 说把延误怪在他身上
+        chunk: blamed him for the delay
+        chunkMeaning: 因延误归咎于他
+        direction: zh_to_en
+        items:
+          - zh: 他们把延误怪在他身上。
+            answer: They blamed him for the delay.
+            hint: They blamed him for the delay
+          - zh: 甲方邮件里第一句话就在追责项目经理。
+            answer: In the client email, they blamed him for the delay.
+            hint: client email
+          - zh: 复盘会上有人把票机故障算到他头上。
+            answer: At the retrospective, someone blamed him for the delay.
+            hint: retrospective
+      - key: blamed-mistake-on-me
+        kind: chunk
+        type: chunk_substitution
+        title: 说把错误推到我头上
+        chunk: blamed the mistake on me
+        chunkMeaning: 将过错栽给我
+        direction: zh_to_en
+        items:
+          - zh: 他把错误推到我头上。
+            answer: He blamed the mistake on me.
+            hint: He blamed the mistake on me
+          - zh: 日志显示是他人误操作，组长却在口头报告里甩锅。
+            answer: The logs showed otherwise, but he blamed the mistake on me in the verbal report.
+            hint: verbal report
+          - zh: 群里截图 circulate 后，她公开澄清被推责。
+            answer: After the screenshot spread, she said he blamed the mistake on me unfairly.
+            hint: unfairly
+      - key: whos-to-blame
+        kind: chunk
+        type: chunk_substitution
+        title: 问该谁负责
+        chunk: who's to blame
+        chunkMeaning: 谁该背锅
+        direction: zh_to_en
+        items:
+          - zh: 这该谁负责？
+            answer: Who's to blame?
+            hint: Who's to blame
+          - zh: 停电两小时，记者追问能源公司发言人。
+            answer: After the blackout, reporters asked who's to blame.
+            hint: blackout
+          - zh: 孩子打碎花瓶，夫妻俩先看地板再看彼此。
+            answer: When the vase shattered, they both asked who's to blame.
+            hint: vase shattered
+      - key: blame-yourself-everything
+        kind: chunk
+        type: chunk_substitution
+        title: 说别什么都怪自己
+        chunk: blame yourself for everything
+        chunkMeaning: 事事往自己身上揽责
+        direction: zh_to_en
+        items:
+          - zh: 别什么事都怪自己。
+            answer: Don't blame yourself for everything.
+            hint: Don't blame yourself for everything
+          - zh: 咨询师提醒完美主义者分清可控与不可控。
+            answer: The counselor told her not to blame yourself for everything.
+            hint: counselor
+          - zh: 团队失利后，教练单独跟门将谈话。
+            answer: After the loss, the coach said don't blame yourself for everything.
+            hint: After the loss
+      - key: cant-blame-her-leaving
+        kind: chunk
+        type: chunk_substitution
+        title: 说理解她离开
+        chunk: can't blame her for leaving
+        chunkMeaning: 她要走也无可厚非
+        direction: zh_to_en
+        items:
+          - zh: 她要走，我也能理解。
+            answer: I can't blame her for leaving.
+            hint: I can't blame her for leaving
+          - zh: 加班文化逼人走，同事在茶水间叹气。
+            answer: With the crunch culture, coworkers said they can't blame her for leaving.
+            hint: crunch culture
+          - zh: 播客里嘉宾评论明星退圈决定。
+            answer: On the podcast, the guest said you can't blame her for leaving that toxic set.
+            hint: toxic set
+      - key: unfairly-blamed-failure
+        kind: chunk
+        type: chunk_substitution
+        title: 说被不公平追责
+        chunk: was unfairly blamed for the failure
+        chunkMeaning: 失败责任被不公地算在他头上
+        direction: zh_to_en
+        items:
+          - zh: 这次失败被不公平地归咎于他。
+            answer: He was unfairly blamed for the failure.
+            hint: He was unfairly blamed for the failure
+          - zh: 董事会决议已成型，他却成唯一背锅的经理。
+            answer: Though the board had signed off, he was unfairly blamed for the failure.
+            hint: board had signed off
+          - zh: 调查报告中他被点名，实习生群聊为他鸣不平。
+            answer: The survey named him, but the interns said he was unfairly blamed for the failure.
+            hint: survey
+      - key: blaming-each-other-hours
+        kind: chunk
+        type: chunk_substitution
+        title: 说互相指责好几个小时
+        chunk: spent hours blaming each other
+        chunkMeaning: 互相甩锅耗了大半天
+        direction: zh_to_en
+        items:
+          - zh: 他们花好几个小时互相指责。
+            answer: They spent hours blaming each other.
+            hint: They spent hours blaming each other
+          - zh: 欠费断电后，业主和物业在群里吵到半夜。
+            answer: After the power cut, they spent hours blaming each other in the group chat.
+            hint: group chat
+          - zh: 合并失败当天，两家法务只在电话里对吼。
+            answer: On merger day, legal teams spent hours blaming each other on calls.
+            hint: legal teams
+      - key: blame-delay-traffic
+        kind: chunk
+        type: chunk_substitution
+        title: 说把延误归咎于交通
+        chunk: blamed the delay on heavy traffic
+        chunkMeaning: 把迟到怪到拥堵上
+        direction: zh_to_en
+        items:
+          - zh: 他们把延误归咎于严重拥堵。
+            answer: They blamed the delay on heavy traffic.
+            hint: They blamed the delay on heavy traffic
+          - zh: 接机牌举了四十分钟，司机语音里只有堵车。
+            answer: Holding the sign forty minutes, she heard they blamed the delay on heavy traffic.
+            hint: Holding the sign
+          - zh: 播客嘉宾迟到，开场先吐槽三环。
+            answer: The guest opened by saying they blamed the delay on heavy traffic.
+            hint: opened
+      - key: quick-to-blame-others
+        kind: chunk
+        type: chunk_substitution
+        title: 说一出事就怪别人
+        chunk: people are often quick to blame others when things go wrong
+        chunkMeaning: 出事时人总急着推责
+        direction: zh_to_en
+        items:
+          - zh: 一出问题，人们往往很快怪到别人头上。
+            answer: People are often quick to blame others when things go wrong.
+            hint: People are often quick to blame others when things go wrong
+          - zh: 社会学课用这条总结群体危机里的归因偏见。
+            answer: The lecture cited how people are often quick to blame others when things go wrong.
+            hint: attribution bias
+          - zh: 医疗差错分析会上，主任提醒别急着找替罪羊。
+            answer: At the mortality review, the chief warned that people are often quick to blame others when things go wrong.
+            hint: mortality review
+      - key: partly-to-blame-communication
+        kind: chunk
+        type: chunk_substitution
+        title: 说沟通不畅也有责任
+        chunk: poor communication was partly to blame
+        chunkMeaning: 沟通差要负部分责任
+        direction: zh_to_en
+        items:
+          - zh: 沟通不畅也要负一部分责任。
+            answer: Poor communication was partly to blame.
+            hint: Poor communication was partly to blame
+          - zh: 事后报告结论：信息不同步加剧了延误。
+            answer: The postmortem said poor communication was partly to blame.
+            hint: postmortem
+          - zh: 婚礼流程乱了，策划师坦承自己通知有误。
+            answer: When the timeline slipped, poor communication was partly to blame, the planner admitted.
+            hint: timeline slipped
+      - key: blamed-myself-unfairly
+        kind: chunk
+        type: chunk_substitution
+        title: 说曾怪自己不该担的责
+        chunk: blamed myself for something that wasn't entirely under my control
+        chunkMeaning: 为自己管不了的事自责
+        direction: zh_to_en
+        items:
+          - zh: 我曾经为并非完全由我控制的事责怪自己。
+            answer: I blamed myself for something that wasn't entirely under my control.
+            hint: I blamed myself for something that wasn't entirely under my control
+          - zh: 航班取消后，她意识到不该把怒火转向自责。
+            answer: After the canceled flight, she blamed herself for something that wasn't entirely under her control.
+            hint: blamed herself
+          - zh: 心理咨询师说许多家长会为孩子的成绩过度自责。
+            answer: In therapy, many parents admit they blamed themselves for something that wasn't entirely under their control.
+            hint: many parents
+      - key: blame-listen
+        kind: chunk
+        type: chunk_substitution
+        title: 听懂对方的归咎
+        chunk: blame
+        chunkMeaning: 责怪；归咎
+        direction: en_to_zh
+        items:
+          - en: Instead of blaming each other, we should map what actually failed in the workflow.
+            answer: 别再互相指责了，该梳理流程里到底哪一步出了问题。
+            hint: workflow
+          - en: I can't blame her for leaving a team that never shared credit.
+            answer: 团队从不分享功劳，她要走我也能理解。
+            hint: never shared credit
+          - en: He was unfairly blamed for the failure even though the budget had already been cut.
+            answer: 预算早就砍了，失败却仍被不公地归咎到他身上。
+            hint: budget had been cut
+      - key: blame-state
+        type: vocab_sentence_building
+        title: 说不公平归咎、相互指责与交通背锅
+        vocabWord: blame
+        vocabMeaning: 责怪；归咎
+        direction: zh_to_en
+        patterns:
+          - chunk: be unfairly blamed
+            items:
+              - zh: 前台被不公地归咎客人投诉。
+                answer: The receptionist was unfairly blamed for the guest complaint.
+                hint: guest complaint
+              - zh: 实习生被误认为是泄密者。
+                answer: The intern was unfairly blamed for the data leak.
+                hint: data leak
+          - chunk: blame each other
+            items:
+              - zh: 合办活动失败后，两家 NGO 互相指责。
+                answer: After the joint event failed, the NGOs blamed each other.
+                hint: NGOs
+              - zh: 夫妻为账单吵了一晚，谁也不服。
+                answer: They blamed each other all night over the bills.
+                hint: over the bills
+          - chunk: blame the delay on traffic
+            items:
+              - zh: 司机把迟到怪到雨夜封路上。
+                answer: The driver blamed the delay on traffic after the road closed in the rain.
+                hint: road closed
+              - zh: 代表团把行程延误归咎于市区拥堵。
+                answer: The delegation blamed the delay on heavy traffic downtown.
+                hint: downtown
+      - key: blame-for-other
+        type: pattern_drill
+        title: 因别的事责怪某人
+        pattern: Don't blame [someone] for [something].
+        patternMeaning: 别因……责怪某人
+        direction: zh_to_en
+        items:
+          - zh: 别因为他紧张就责怪他。
+            answer: Don't blame him for being nervous.
+            hint: being nervous
+          - zh: 别因天气取消婚礼而责怪新娘。
+            answer: Don't blame the bride for canceling because of the weather.
+            hint: canceling
+          - zh: 别因为孩子成绩波动责怪老师一个人。
+            answer: Don't blame the teacher alone for the grade drop.
+            hint: grade drop
+      - key: blame-on-other
+        type: pattern_drill
+        title: 把别的事推给某人
+        pattern: They blamed [something] on [someone]
+        patternMeaning: 他们把……归咎于……
+        direction: zh_to_en
+        items:
+          - zh: 他们把亏损归咎于新上任的 CFO。
+            answer: They blamed the losses on the new CFO.
+            hint: losses
+          - zh: 媒体把骚乱归咎于匿名账号。
+            answer: The press blamed the unrest on anonymous accounts.
+            hint: unrest
+          - zh: 业主把渗漏怪到楼上住户。
+            answer: Tenants blamed the leak on the upstairs neighbor.
+            hint: upstairs neighbor
+      - key: to-blame-other
+        type: pattern_drill
+        title: 问别的事该谁负责
+        pattern: Who's to blame for [something]?
+        patternMeaning: ……该怪谁？
+        direction: zh_to_en
+        items:
+          - zh: 数据泄露该怪谁？
+            answer: Who's to blame for the data breach?
+            hint: data breach
+          - zh: 音乐会取消是谁的责任？
+            answer: Who's to blame for calling off the concert?
+            hint: calling off the concert
+          - zh: 供应短缺该归咎哪一方？
+            answer: Who's to blame for the supply shortage?
+            hint: supply shortage
+      - key: cant-blame-other
+        type: pattern_drill
+        title: 理解别人别的选择
+        pattern: I can't blame [someone] for [doing]
+        patternMeaning: 某人做……我能理解
+        direction: zh_to_en
+        items:
+          - zh: 他拒接深夜电话，我能理解。
+            answer: I can't blame him for refusing late-night calls.
+            hint: refusing late-night calls
+          - zh: 她选择远程办公以减少通勤，无可厚非。
+            answer: I can't blame her for going remote to skip the commute.
+            hint: skip the commute
+          - zh: 投资者撤资求稳，情有可原。
+            answer: I can't blame investors for pulling out to play safe.
+            hint: play safe
+      - key: partly-blame-other
+        type: pattern_drill
+        title: 说别的原因也有一部分责任
+        pattern: '[Something] was partly to blame'
+        patternMeaning: ……也要负部分责任
+        direction: zh_to_en
+        items:
+          - zh: 培训不足也是部分原因。
+            answer: Poor training was partly to blame.
+            hint: Poor training
+          - zh: 老旧设备对事故也有责任。
+            answer: Outdated gear was partly to blame for the accident.
+            hint: accident
+          - zh: 文化默许隐瞒，对丑闻难辞其咎。
+            answer: A culture of secrecy was partly to blame for the scandal.
+            hint: scandal
+      - key: quick-blame-other
+        type: pattern_drill
+        title: 在别的情境里急着怪人
+        pattern: be quick to blame [someone]
+        patternMeaning: 动不动就怪……
+        direction: zh_to_en
+        items:
+          - zh: 管理层一出事就怪基层。
+            answer: Management is quick to blame frontline staff when metrics dip.
+            hint: frontline staff
+          - zh: 网友总爱先把锅甩给算法。
+            answer: Commenters are quick to blame the algorithm.
+            hint: algorithm
+          - zh: 他习惯先怪天气再反省自己。
+            answer: He's quick to blame the weather before checking his planning.
+            hint: checking his planning
+      - key: blame-delay-build
+        type: sentence_decomposition
+        title: 把归咎延误说完整
+        sourceKind: chunk
+        sourceText: blamed him for the delay
+        fullSentence: The client blamed him for the delay until the shipment logs showed the port strike, not his spreadsheet.
+        fullSentenceZh: 客户一度把延误怪在他身上，直到货运记录显示是港口罢工，而不是他的表格。
+        levels:
+          - level: 1
+            label: 核心句
+            en: The client blamed him for the delay.
+            zh: 客户把延误归咎于他。
+            highlight: ''
+            hint: 先说归咎延误
+          - level: 2
+            label: 加转折
+            en: The client blamed him for the delay until the logs arrived.
+            zh: 客户怪他延误，直到日志出来。
+            highlight: until the logs arrived
+            hint: 加上直到日志出来
+          - level: 3
+            label: 完整句
+            en: The client blamed him for the delay until the shipment logs showed the port strike, not his spreadsheet.
+            zh: 客户一度把延误怪在他身上，直到货运记录显示是港口罢工，而不是他的表格。
+            highlight: port strike
+            hint: 补上港口罢工、不是表格
+      - key: blame-each-other-build
+        type: sentence_decomposition
+        title: 把互相指责说完整
+        sourceKind: chunk
+        sourceText: spent hours blaming each other
+        fullSentence: After the launch crashed, engineering and marketing spent hours blaming each other until the CEO asked for a timeline, not a scapegoat.
+        fullSentenceZh: 上线崩溃后，工程与市场互相指责了几个小时，直到 CEO 要的是时间线，不是替罪羊。
+        levels:
+          - level: 1
+            label: 核心句
+            en: They spent hours blaming each other.
+            zh: 他们互相指责了好几个小时。
+            highlight: ''
+            hint: 先说互相指责
+          - level: 2
+            label: 加情境
+            en: After the launch crashed, they spent hours blaming each other.
+            zh: 上线失败后，他们互相怪了好几个小时。
+            highlight: launch crashed
+            hint: 加上上线失败
+          - level: 3
+            label: 完整句
+            en: After the launch crashed, engineering and marketing spent hours blaming each other until the CEO asked for a timeline, not a scapegoat.
+            zh: 上线崩溃后，工程与市场互相指责了几个小时，直到 CEO 要的是时间线，不是替罪羊。
+            highlight: timeline, not a scapegoat
+            hint: 补上工程市场、CEO 要时间线

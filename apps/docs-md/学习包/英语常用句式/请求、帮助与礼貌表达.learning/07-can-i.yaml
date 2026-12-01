@@ -1,0 +1,41 @@
+learning:
+  exercises:
+    pipeline:
+      - key: can-i
+        type: pattern_drill
+        title: Can I：坐这里、用手机、借笔、她
+        pattern: Can I [verb phrase]?
+        patternMeaning: 我可以……吗？
+        direction: zh_to_en
+        items:
+          - zh: 我可以坐这里吗？
+            answer: Can I sit here?
+            hint: 请求许可最常见
+          - zh: 我可以用一下你的手机吗？
+            answer: Can I use your phone?
+            hint: use your phone 是用你的手机
+          - zh: 她可以借一下你的笔吗？
+            answer: Can she borrow your pen?
+            hint: 换成 she
+          - zh: 别直接拿。先问我可以借一下你的笔吗？
+            answer: Don't just take it. Ask, can I borrow your pen?
+            hint: borrow your pen 是借笔
+          - zh: 我可以借一下你的笔吗？可以。
+            answer: 'A: Can I borrow your pen? B: Sure.'
+            hint: Sure 是可以
+      - key: can-i-listen
+        type: pattern_drill
+        title: 听懂 Can I
+        pattern: Can I [verb phrase]?
+        patternMeaning: 我可以……吗？
+        direction: en_to_zh
+        items:
+          - en: Can I sit here?
+            answer: 我可以坐这里吗？
+            hint: sit here 是坐这里
+          - en: Can I use your phone?
+            answer: 我可以用一下你的手机吗？
+            hint: your phone 是你的手机
+          - en: 'A: Can I borrow your pen? B: Sure.'
+            answer: A：我可以借一下你的笔吗？B：可以。
+            hint: borrow your pen 是借笔

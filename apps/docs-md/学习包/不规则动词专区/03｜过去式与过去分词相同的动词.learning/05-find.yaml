@@ -1,0 +1,41 @@
+learning:
+  exercises:
+    pipeline:
+      - key: 05-find-forms
+        type: pattern_drill
+        title: find：三种形式选用
+        pattern: find / found / found
+        patternMeaning: 找到、发现
+        direction: zh_to_en
+        items:
+          - zh: "我经常在书中发现有用的想法。（\r）"
+            answer: I often find useful ideas in books.
+            hint: 选用正确的 find 形式
+          - zh: "我在沙发下找到了钥匙。（\r）"
+            answer: I found my keys under the sofa.
+            hint: 选用正确的 find 形式
+          - zh: "我终于找到钱包了。（\r）"
+            answer: I've finally found my wallet.
+            hint: 选用正确的 find 形式
+          - zh: "失踪的孩子已经找到了。（**形式与使用：**注意 find → found，不要与 found（创立）这个独立动词混淆。\r）"
+            answer: The missing child has been found.
+            hint: 选用正确的 find 形式
+      - key: 05-find-forms-listen
+        type: pattern_drill
+        title: 听辨 find 的形式
+        pattern: find / found / found
+        patternMeaning: 找到、发现
+        direction: en_to_zh
+        items:
+          - en: I often find useful ideas in books.
+            answer: "我经常在书中发现有用的想法。（\r）"
+            hint: 先找时态线索，再判断是 V1 / V2 / V3
+          - en: I found my keys under the sofa.
+            answer: "我在沙发下找到了钥匙。（\r）"
+            hint: 先找时态线索，再判断是 V1 / V2 / V3
+          - en: I've finally found my wallet.
+            answer: "我终于找到钱包了。（\r）"
+            hint: 先找时态线索，再判断是 V1 / V2 / V3
+          - en: The missing child has been found.
+            answer: "失踪的孩子已经找到了。（**形式与使用：**注意 find → found，不要与 found（创立）这个独立动词混淆。\r）"
+            hint: 先找时态线索，再判断是 V1 / V2 / V3

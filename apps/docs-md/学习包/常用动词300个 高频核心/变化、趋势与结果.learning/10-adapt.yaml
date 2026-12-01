@@ -1,0 +1,386 @@
+learning:
+  exercises:
+    pipeline:
+      - key: adapt-to-new-job
+        kind: chunk
+        type: chunk_substitution
+        title: 说适应新工作
+        chunk: took me time to adapt to the new job
+        chunkMeaning: 我花了一段时间适应新工作
+        direction: zh_to_en
+        items:
+          - zh: 我花了一阵才适应新工作。
+            answer: It took me time to adapt to the new job.
+            hint: It took me time to adapt
+          - zh: 换组后她两个月才摸清汇报链。
+            answer: After switching teams, it took her time to adapt to the new job.
+            hint: switching teams
+          - zh: 刚毕业进工厂，师傅说你别急，磨合期正常。
+            answer: On the shop floor, my mentor said it would take time to adapt to the new job.
+            hint: shop floor
+      - key: adapted-system-local-needs
+        kind: chunk
+        type: chunk_substitution
+        title: 说按本地需求改系统
+        chunk: adapted the system to local needs
+        chunkMeaning: 按当地需求调整系统
+        direction: zh_to_en
+        items:
+          - zh: 我们按当地需求调整了系统。
+            answer: We adapted the system to local needs.
+            hint: We adapted the system to
+          - zh: 印尼分行把结算模块接上当地钱包。
+            answer: The Jakarta branch adapted the system to local needs for e-wallets.
+            hint: e-wallets
+          - zh: 乡村诊所版界面字号加大、离线缓存加长。
+            answer: The clinic edition adapted the system to local needs in rural areas.
+            hint: rural areas
+      - key: material-adapted-beginners
+        kind: chunk
+        type: chunk_substitution
+        title: 说教材为初学者改编
+        chunk: material was adapted for beginners
+        chunkMeaning: 材料为初学者做了改编
+        direction: zh_to_en
+        items:
+          - zh: 这套教材面向入门者做了简化。
+            answer: The material was adapted for beginners.
+            hint: The material was adapted for
+          - zh: 教研组删了偏难章节，配上音标导读。
+            answer: The faculty trimmed hard chapters so the material was adapted for beginners.
+            hint: trimmed hard chapters
+          - zh: 漫画版语法书把例子全换成校园场景。
+            answer: The comic grammar book shows the material was adapted for beginners.
+            hint: comic grammar book
+      - key: film-adapted-from-novel
+        kind: chunk
+        type: chunk_substitution
+        title: 说电影改编自大小说
+        chunk: film was adapted from a novel
+        chunkMeaning: 电影由小说改编
+        direction: zh_to_en
+        items:
+          - zh: 这部电影改编自一本小说。
+            answer: The film was adapted from a novel.
+            hint: The film was adapted from
+          - zh: 票房黑马其实是八十年代畅销书的影视化。
+            answer: The box-office hit shows the film was adapted from a novel.
+            hint: box-office hit
+          - zh: 作者亲自改结局，和原著分叉很大。
+            answer: The author rewrote the ending, but the film was adapted from a novel.
+            hint: rewrote the ending
+      - key: adapting-to-working-at-night
+        kind: chunk
+        type: chunk_substitution
+        title: 说还在适应夜班
+        chunk: "I'm still adapting to working at night"
+        chunkMeaning: 我仍在适应夜间工作
+        direction: zh_to_en
+        items:
+          - zh: 我还在适应夜班节奏。
+            answer: I'm still adapting to working at night.
+            hint: I'm still adapting to
+          - zh: 转行做急诊护士，生物钟还没调顺。
+            answer: As a new ER nurse, I'm still adapting to working at night.
+            hint: ER nurse
+          - zh: 客服转大夜班第三周，白天依旧犯困。
+            answer: In week three on graveyard shift, I'm still adapting to working at night.
+            hint: graveyard shift
+      - key: learn-adapt-to-change
+        kind: chunk
+        type: chunk_substitution
+        title: 说学会适应变化
+        chunk: learn to adapt to change
+        chunkMeaning: 学会适应变化
+        direction: zh_to_en
+        items:
+          - zh: 要学着适应不断变化的环境。
+            answer: Learn to adapt to change.
+            hint: Learn to adapt to change
+          - zh: 经理人课上老师反复强调这一条。
+            answer: In the manager course, we were told to learn to adapt to change.
+            hint: manager course
+          - zh: 制造业旺季淡季交错，新人得先学会扛得住变局。
+            answer: In manufacturing, rookies must learn to adapt to change early.
+            hint: manufacturing
+      - key: team-adapted-quickly
+        kind: chunk
+        type: chunk_substitution
+        title: 说团队快速适应
+        chunk: team adapted quickly
+        chunkMeaning: 团队很快适应
+        direction: zh_to_en
+        items:
+          - zh: 团队很快就适应了。
+            answer: The team adapted quickly.
+            hint: The team adapted quickly
+          - zh: 服务器迁云只停服两小时，研发当晚恢复节奏。
+            answer: After a two-hour cutover, the team adapted quickly.
+            hint: two-hour cutover
+          - zh: 新规限塑后，门店一周理顺打包流程。
+            answer: Once plastic limits hit, the team adapted quickly at the stores.
+            hint: plastic limits
+      - key: adapted-approach-feedback
+        kind: chunk
+        type: chunk_substitution
+        title: 说按反馈调整方法
+        chunk: adapted the approach based on feedback
+        chunkMeaning: 根据反馈调整了方法
+        direction: zh_to_en
+        items:
+          - zh: 我们根据反馈调整了做法。
+            answer: We adapted the approach based on feedback.
+            hint: We adapted the approach
+          - zh: 试用数据显示按钮太小，交互师把热点放大。
+            answer: Beta data showed tiny buttons, so we adapted the approach based on feedback.
+            hint: Beta data
+          - zh: 家长抱怨作业多，老师分层布置任务。
+            answer: After parents complained about workload, we adapted the approach based on feedback.
+            hint: parents complained
+      - key: plans-adapt-circumstances
+        kind: chunk
+        type: chunk_substitution
+        title: 说计划能随境而变
+        chunk: good plans can adapt to changing circumstances
+        chunkMeaning: 好计划能适应变化的环境
+        direction: zh_to_en
+        items:
+          - zh: 好计划得扛得住环境变化。
+            answer: Good plans can adapt to changing circumstances.
+            hint: Good plans can adapt
+          - zh: 露营路线留了备选溪谷，防暴雨封路。
+            answer: Our camping route shows good plans can adapt to changing circumstances.
+            hint: camping route
+          - zh: 融资寒冬里，灵活预算比刚性指标救命。
+            answer: In a funding winter, good plans can adapt to changing circumstances better than rigid KPIs.
+            hint: rigid KPIs
+      - key: novel-adapted-for-television
+        kind: chunk
+        type: chunk_substitution
+        title: 说小说改成电视剧
+        chunk: adapted the novel for television
+        chunkMeaning: 把小说改编成电视剧
+        direction: zh_to_en
+        items:
+          - zh: 他们把小说搬上了荧屏。
+            answer: They adapted the novel for television.
+            hint: They adapted the novel for
+          - zh: 编剧删了支线，好控每集四十分钟。
+            answer: The writers trimmed subplots when they adapted the novel for television.
+            hint: trimmed subplots
+          - zh: 原作者任顾问，怕人设走样。
+            answer: With the author consulting, they adapted the novel for television carefully.
+            hint: consulting
+      - key: ability-to-adapt-matters
+        kind: chunk
+        type: chunk_substitution
+        title: 说适应能力很重要
+        chunk: ability to adapt matters when conditions change faster
+        chunkMeaning: 变化更快时，适应能力很重要
+        direction: zh_to_en
+        items:
+          - zh: 节奏加快时，会不会应变就成了关键。
+            answer: Ability to adapt matters when conditions change faster.
+            hint: Ability to adapt matters
+          - zh: 半导体周期缩短，采购岗更看重灵活决断。
+            answer: In shorter chip cycles, ability to adapt matters when conditions change faster.
+            hint: chip cycles
+          - zh: 气候变数多，农户把品种多样化当保险。
+            answer: With volatile weather, ability to adapt matters when conditions change faster on the farm.
+            hint: on the farm
+      - key: adapt-listen
+        kind: chunk
+        type: chunk_substitution
+        title: 听懂 adapt 相关表达
+        chunk: adapt
+        chunkMeaning: 适应；改编
+        direction: en_to_zh
+        items:
+          - en: The film was adapted from a bestseller published ten years ago.
+            answer: 这部电影改编自十年前出版的一本畅销书。
+            hint: bestseller
+          - en: Good plans can adapt to changing circumstances without losing the goal.
+            answer: 好计划能在环境变化时调整而不丢目标。
+            hint: without losing the goal
+          - en: I'm still adapting to working at night after the shift change.
+            answer: 倒班后我还在适应夜班工作。
+            hint: shift change
+      - key: adapt-state
+        type: vocab_sentence_building
+        title: 说适应变化、改编与调整方法
+        vocabWord: adapt
+        vocabMeaning: 适应；改编
+        direction: zh_to_en
+        patterns:
+          - chunk: adapt to change
+            items:
+              - zh: 企业培训应帮人适应组织重组。
+                answer: Corporate training should help people adapt to change after restructuring.
+                hint: after restructuring
+              - zh: 留学生头一学期总要适应文化冲击。
+                answer: International students usually adapt to change in culture during the first term.
+                hint: culture during the first term
+          - chunk: adapt quickly
+            items:
+              - zh: 急诊科医护得在突发状况下迅速调整。
+                answer: ER staff must adapt quickly when cases spike suddenly.
+                hint: cases spike
+              - zh: 程序员换框架时若能快速上手，项目省时间。
+                answer: Devs who adapt quickly to new frameworks save the project time.
+                hint: new frameworks
+          - chunk: adapt the approach
+            items:
+              - zh: 销售发现客户冷漠，改走技术演示路线。
+                answer: Sales adapted the approach after buyers went quiet on price talks.
+                hint: buyers went quiet
+              - zh: 老师根据班级水平放慢了课文进度。
+                answer: The teacher adapted the approach to match the class level.
+                hint: match the class level
+      - key: adapt-to-something-other
+        type: pattern_drill
+        title: 说适应别的情况
+        pattern: adapt to [something/doing]
+        patternMeaning: 适应……
+        direction: zh_to_en
+        items:
+          - zh: 他慢慢适应了无糖饮食。
+            answer: He adapted to a sugar-free diet over a few weeks.
+            hint: sugar-free diet
+          - zh: 膝盖手术后，她学着适应散步代替跑步。
+            answer: After knee surgery, she adapted to walking instead of running.
+            hint: walking instead of running
+          - zh: 新员工还要适应开放式工位噪音。
+            answer: New hires still adapt to the noise in open-plan desks.
+            hint: open-plan desks
+      - key: adapt-something-to-other
+        type: pattern_drill
+        title: 说把别处改成适合
+        pattern: adapt [something] to [something]
+        patternMeaning: 把……调整以适应……
+        direction: zh_to_en
+        items:
+          - zh: 工程师把固件调成适合潮湿车间。
+            answer: Engineers adapted the firmware to humid shop floors.
+            hint: humid shop floors
+          - zh: 菜谱减盐版本面向高血压食客。
+            answer: The chef adapted the recipe to guests with high blood pressure.
+            hint: high blood pressure
+          - zh: 课件做了色盲友好配色。
+            answer: We adapted the slides to color-blind viewers.
+            hint: color-blind viewers
+      - key: adapt-for-other
+        type: pattern_drill
+        title: 说为别处改编
+        pattern: adapt [something] for [someone/purpose]
+        patternMeaning: 为……改编……
+        direction: zh_to_en
+        items:
+          - zh: 童书出版社把童话改成有声伴读版。
+            answer: The publisher adapted the fairy tales for young listeners on audio.
+            hint: young listeners
+          - zh: 健身房把瑜伽序列改成椅子辅助版给老人。
+            answer: The gym adapted the yoga flow for seniors using chairs.
+            hint: seniors using chairs
+          - zh: 手册出了图解版给一线工人。
+            answer: The manual was adapted for frontline workers with pictograms.
+            hint: pictograms
+      - key: adapt-from-other
+        type: pattern_drill
+        title: 说从别处改编而来
+        pattern: adapt from [source]
+        patternMeaning: 改编自……
+        direction: zh_to_en
+        items:
+          - zh: 这部舞剧从地方志人物原型出发。
+            answer: The dance drama was adapted from figures in local chronicles.
+            hint: local chronicles
+          - zh: 手游剧情脱胎于连载网文。
+            answer: The mobile game was adapted from a web serial.
+            hint: web serial
+          - zh: 播客剧本改编自法庭实录档案。
+            answer: The podcast script was adapted from real courtroom transcripts.
+            hint: courtroom transcripts
+      - key: adapt-circumstances-other
+        type: pattern_drill
+        title: 说在别处因势调整
+        pattern: adapt to circumstances
+        patternMeaning: 适应境遇
+        direction: zh_to_en
+        items:
+          - zh: 难民家庭在安置城市摸索新的生活规则。
+            answer: Refugee families adapt to circumstances in resettlement cities.
+            hint: resettlement cities
+          - zh: 期货交易员在震荡市缩仓位。
+            answer: Futures traders adapt to circumstances by cutting size in choppy markets.
+            hint: choppy markets
+          - zh: 乐队巡演取消后改线上 pay-what-you-want 演出。
+            answer: After tour cancellations, the band adapted to circumstances with pay-what-you-want streams.
+            hint: pay-what-you-want streams
+      - key: adapt-approach-other
+        type: pattern_drill
+        title: 说在别处改做法
+        pattern: adapt the approach
+        patternMeaning: 调整方法
+        direction: zh_to_en
+        items:
+          - zh: 调解员见双方僵持，改走分头访谈。
+            answer: The mediator adapted the approach and interviewed each side separately.
+            hint: interviewed each side
+          - zh: 牙医发现孩子怕钻声，换引导式脱敏。
+            answer: The dentist adapted the approach for a child scared of the drill sound.
+            hint: scared of the drill
+          - zh: 考古队雨季停工，改室内拓片建档。
+            answer: During rains, the team adapted the approach to indoor rubbing and cataloging.
+            hint: indoor rubbing
+      - key: adapt-to-change-build
+        type: sentence_decomposition
+        title: 把适应变化说完整
+        sourceKind: chunk
+        sourceText: learn to adapt to change
+        fullSentence: Early in the merger, we told every manager to learn to adapt to change before pushing for short-term targets.
+        fullSentenceZh: 并购初期，我们要求每位经理先学会适应变局，再谈短期指标。
+        levels:
+          - level: 1
+            label: 核心句
+            en: Learn to adapt to change.
+            zh: 学会适应变化。
+            highlight: ''
+            hint: 先说学会适应变化
+          - level: 2
+            label: 加对象
+            en: Managers should learn to adapt to change.
+            zh: 经理们应该学会适应变化。
+            highlight: Managers should
+            hint: 加上经理们应该
+          - level: 3
+            label: 完整句
+            en: Early in the merger, we told every manager to learn to adapt to change before pushing for short-term targets.
+            zh: 并购初期，我们要求每位经理先学会适应变局，再谈短期指标。
+            highlight: before pushing for short-term targets
+            hint: 补上再谈短期指标
+      - key: adapt-novel-tv-build
+        type: sentence_decomposition
+        title: 把小说改电视剧说完整
+        sourceKind: chunk
+        sourceText: adapted the novel for television
+        fullSentence: To keep loyal readers, the writers adapted the novel for television while keeping the original ending intact.
+        fullSentenceZh: 为留住原著粉，编剧把小说改编成电视剧时保留了原结局。
+        levels:
+          - level: 1
+            label: 核心句
+            en: They adapted the novel for television.
+            zh: 他们把小说改编成电视剧。
+            highlight: ''
+            hint: 先说小说改电视剧
+          - level: 2
+            label: 加目的
+            en: They adapted the novel for television to keep loyal readers.
+            zh: 为留住读者，他们把小说改编成电视剧。
+            highlight: to keep loyal readers
+            hint: 加上为留住读者
+          - level: 3
+            label: 完整句
+            en: To keep loyal readers, the writers adapted the novel for television while keeping the original ending intact.
+            zh: 为留住原著粉，编剧把小说改编成电视剧时保留了原结局。
+            highlight: keeping the original ending intact
+            hint: 补上保留原结局

@@ -1,0 +1,41 @@
+learning:
+  exercises:
+    pipeline:
+      - key: does-this-go-to
+        type: pattern_drill
+        title: Does this ... go to：公交、火车、不去
+        pattern: Does this [transport] go to [place]?
+        patternMeaning: 这趟……去……吗？
+        direction: zh_to_en
+        items:
+          - zh: 这辆公交去机场吗？
+            answer: Does this bus go to the airport?
+            hint: this bus 是眼前这辆
+          - zh: 这趟火车去中央车站吗？
+            answer: Does this train go to Central Station?
+            hint: Central Station 是中央车站
+          - zh: 这趟车不去市中心。
+            answer: This train doesn't go downtown.
+            hint: 否定用 doesn't go
+          - zh: 不好意思，这辆公交去市中心吗？去的。
+            answer: Excuse me, does this bus go downtown? Yes, it does.
+            hint: Yes, it does 是去
+          - zh: 这条地铁线去博物馆吗？
+            answer: Does this subway line go to the museum?
+            hint: subway line 也用 Does this
+      - key: does-this-go-to-listen
+        type: pattern_drill
+        title: 听懂这趟车去不去
+        pattern: Does this [transport] go to [place]?
+        patternMeaning: 这趟……去……吗？
+        direction: en_to_zh
+        items:
+          - en: Does this train go to Central Station?
+            answer: 这趟火车去中央车站吗？
+            hint: go to 后面是目的地
+          - en: This bus doesn't go to the airport.
+            answer: 这辆公交不去机场。
+            hint: doesn't go 表示不去
+          - en: 'A: Does this bus go to the airport? B: Yes, it does.'
+            answer: A：这辆公交去机场吗？B：去。
+            hint: Yes, it does 不要翻译成它做

@@ -1,0 +1,43 @@
+learning:
+  exercises:
+    pipeline:
+      - key: almost-there
+        kind: chunk
+        type: chunk_substitution
+        title: I'm almost there：抱歉、她、还没到
+        chunk: I'm almost there.
+        chunkMeaning: 我快到了。
+        direction: zh_to_en
+        items:
+          - zh: 我快到了。
+            answer: I'm almost there.
+            hint: 已经离目的地很近
+          - zh: 抱歉，我马上就到了。
+            answer: Sorry, I'm almost there.
+            hint: Sorry 先道歉
+          - zh: 她快到了。
+            answer: She's almost there.
+            hint: 换成 she
+          - zh: 我还没到，不过快了。
+            answer: I'm not there yet, but I'm almost there.
+            hint: not there yet 是还没到
+          - zh: 你还有多远？我快到了。
+            answer: 'A: How far away are you? B: I''m almost there.'
+            hint: How far away 是还有多远
+      - key: almost-there-listen
+        kind: chunk
+        type: chunk_substitution
+        title: 听懂快到了
+        chunk: I'm almost there.
+        chunkMeaning: 我快到了。
+        direction: en_to_zh
+        items:
+          - en: We're almost there.
+            answer: 我们快到了。
+            hint: 换成 we
+          - en: He's almost there now.
+            answer: 他现在快到了。
+            hint: now 是现在
+          - en: 'A: How far away are you? B: Sorry, I''m almost there.'
+            answer: A：你还有多远？B：抱歉，我马上就到了。
+            hint: Sorry 先道歉

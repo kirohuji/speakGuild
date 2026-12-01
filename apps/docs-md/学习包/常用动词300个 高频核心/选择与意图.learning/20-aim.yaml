@@ -1,0 +1,418 @@
+learning:
+  exercises:
+    pipeline:
+      - key: aim-to-finish-friday
+        kind: chunk
+        type: chunk_substitution
+        title: 说目标周五前完成
+        chunk: aim to finish by Friday
+        chunkMeaning: 打算周五前做完
+        direction: zh_to_en
+        items:
+          - zh: 我们争取这周五前交付初稿。
+            answer: We aim to finish by Friday with a first draft.
+            hint: first draft；We
+          - zh: 工程队计划周五前铺完这段路。
+            answer: The crew aims to finish by Friday on this road section.
+            hint: crew；road section
+          - zh: 如果测试顺利，QA 力争周五前结案。
+            answer: If testing goes well, QA aims to finish by Friday.
+            hint: If testing goes well；QA
+      - key: aims-at-improving-communication
+        kind: chunk
+        type: chunk_substitution
+        title: 说旨在改善沟通
+        chunk: aims at improving communication
+        chunkMeaning: 旨在改善沟通
+        direction: zh_to_en
+        items:
+          - zh: 新工具旨在让跨部门沟通更顺畅。
+            answer: The new tool aims at improving communication across departments.
+            hint: across departments；new tool
+          - zh: 这次团建旨在增进团队交流。
+            answer: This team-building event aims at improving communication within the team.
+            hint: team-building event；within the team
+          - zh: 政策调整力求让医患沟通更透明。
+            answer: The policy change aims at improving communication between doctors and patients.
+            hint: doctors and patients
+      - key: aiming-for-higher-score
+        kind: chunk
+        type: chunk_substitution
+        title: 说冲更高分数
+        chunk: aiming for a higher score
+        chunkMeaning: 以更高分为目标
+        direction: zh_to_en
+        items:
+          - zh: 她这次考试想比上次多考十分。
+            answer: She's aiming for a higher score than last time on this exam.
+            hint: than last time
+          - zh: 全班都在为下一次测验冲高分类。
+            answer: The whole class is aiming for a higher score on the next quiz.
+            hint: next quiz；whole class
+          - zh: 教练要求队员以更高命中率为目标。
+            answer: The coach wants players aiming for a higher score in shooting percentage.
+            hint: shooting percentage；coach
+      - key: aimed-at-advanced-learners
+        kind: chunk
+        type: chunk_substitution
+        title: 说面向进阶学习者
+        chunk: aimed at advanced learners
+        chunkMeaning: 针对高级学习者
+        direction: zh_to_en
+        items:
+          - zh: 这门 MOOC 主要面向有基础的学习者。
+            answer: This MOOC is aimed at advanced learners.
+            hint: This MOOC
+          - zh: 手册专为熟练用户设计，不是入门读物。
+            answer: The manual is aimed at advanced learners, not beginners.
+            hint: not beginners；manual
+          - zh: 研讨会议题设置照顾高水平参与者。
+            answer: The seminar topics are aimed at advanced learners in the field.
+            hint: seminar topics；in the field
+      - key: aimed-camera-at-door
+        kind: chunk
+        type: chunk_substitution
+        title: 说把镜头对准门
+        chunk: aimed the camera at the door
+        chunkMeaning: 将相机对准门
+        direction: zh_to_en
+        items:
+          - zh: 保安把监控对准出入口。
+            answer: Security aimed the camera at the door of the entrance.
+            hint: Security；entrance
+          - zh: 摄影师让镜头对准舞台中央的大门。
+            answer: The photographer aimed the camera at the door at center stage.
+            hint: photographer；center stage
+          - zh: 采访前，记者先对准会场大门试拍。
+            answer: Before the interview, the reporter aimed the camera at the door of the hall.
+            hint: reporter；hall
+      - key: aim-high
+        kind: chunk
+        type: chunk_substitution
+        title: 说志向要高
+        chunk: aim high
+        chunkMeaning: 目标定高；志存高远
+        direction: zh_to_en
+        items:
+          - zh: 教练总说打球要敢把目标定高。
+            answer: The coach always says to aim high on the court.
+            hint: on the court；coach
+          - zh: 创业可以志向远大，但得脚踏实地。
+            answer: In startups you can aim high, but stay realistic.
+            hint: stay realistic；startups
+          - zh: 父母鼓励孩子读书也要敢想敢拼。
+            answer: Parents encourage kids to aim high in their studies.
+            hint: in their studies；Parents
+      - key: aim-for-steady-improvement
+        kind: chunk
+        type: chunk_substitution
+        title: 说追求稳步提高
+        chunk: aim for steady improvement
+        chunkMeaning: 力求稳步进步
+        direction: zh_to_en
+        items:
+          - zh: 新经理强调要循序渐进，不求一夜暴涨。
+            answer: The new manager says to aim for steady improvement, not overnight spikes.
+            hint: not overnight spikes
+          - zh: 语言学习更适合以稳步提高为目标。
+            answer: Language learning works better if you aim for steady improvement.
+            hint: Language learning
+          - zh: 生产线 KPI 调整为追求持续改善。
+            answer: The line reset KPIs to aim for steady improvement.
+            hint: reset KPIs；line
+      - key: aim-for-balance
+        kind: chunk
+        type: chunk_substitution
+        title: 说力求平衡
+        chunk: aim for a balance
+        chunkMeaning: 追求平衡
+        direction: zh_to_en
+        items:
+          - zh: 远程办公要在效率和生活之间找平衡。
+            answer: With remote work, we need to aim for a balance between efficiency and life.
+            hint: remote work；efficiency and life
+          - zh: 饮食计划强调荤素搭配、均衡营养。
+            answer: The meal plan aims for a balance of nutrients.
+            hint: meal plan；nutrients
+          - zh: 政策想在增长与环保之间取得平衡。
+            answer: The policy aims for a balance between growth and environmental protection.
+            hint: growth and environmental protection
+      - key: aims-to-reduce-costs
+        kind: chunk
+        type: chunk_substitution
+        title: 说目标在于降成本
+        chunk: aims to reduce costs
+        chunkMeaning: 旨在降低成本
+        direction: zh_to_en
+        items:
+          - zh: 自动化项目首要目标是削减运营开支。
+            answer: The automation project aims to reduce costs in operations.
+            hint: automation project；operations
+          - zh: 重组旨在压缩供应链费用。
+            answer: The restructuring aims to reduce costs along the supply chain.
+            hint: restructuring；supply chain
+          - zh: 新合约条款力图帮客户节省物流成本。
+            answer: The new contract terms aim to reduce costs for clients on logistics.
+            hint: contract terms；logistics
+      - key: aimed-directly-centre
+        kind: chunk
+        type: chunk_substitution
+        title: 说径直瞄准中心
+        chunk: aimed directly at the centre
+        chunkMeaning: 直接对准中心
+        direction: zh_to_en
+        items:
+          - zh: 弓箭手一箭正中靶心。
+            answer: The archer aimed directly at the centre and hit it.
+            hint: archer；hit it
+          - zh: 聚光灯笔直打在舞台中央。
+            answer: The spotlight aimed directly at the centre of the stage.
+            hint: spotlight；stage
+          - zh: 批评似乎直指公司文化的核心问题。
+            answer: The criticism aimed directly at the centre of the company's culture problems.
+            hint: criticism；culture problems
+      - key: aim-to-listen
+        kind: chunk
+        type: chunk_substitution
+        title: 听懂对方在说打算做到什么
+        chunk: aim to
+        chunkMeaning: 旨在；打算
+        direction: en_to_zh
+        items:
+          - en: We aim to launch the feature in March.
+            answer: 我们打算三月上线这个功能。
+            hint: launch the feature；March
+          - en: The charity aims to feed five thousand families this winter.
+            answer: 这家慈善机构目标今年冬天救济五千户家庭。
+            hint: five thousand families
+          - en: They aim to cut emissions by thirty percent by 2030.
+            answer: 他们力争到 2030 年减排百分之三十。
+            hint: thirty percent；2030
+      - key: be-aimed-at-listen
+        kind: chunk
+        type: chunk_substitution
+        title: 听懂对方在说面向谁
+        chunk: aimed at
+        chunkMeaning: 针对；面向
+        direction: en_to_zh
+        items:
+          - en: The tax break is aimed at small businesses.
+            answer: 这项减税面向小微企业。
+            hint: small businesses；tax break
+          - en: The warning was aimed at drivers in icy conditions.
+            answer: 这条警告针对路面结冰时的驾驶员。
+            hint: icy conditions；drivers
+          - en: The update is aimed at improving security for admins.
+            answer: 这次更新旨在提升管理员账户安全。
+            hint: security；admins
+      - key: aim-state
+        type: vocab_sentence_building
+        title: 说设定目标与对准
+        vocabWord: aim
+        vocabMeaning: 瞄准；旨在；以…为目标
+        direction: zh_to_en
+        patterns:
+          - chunk: aim to
+            items:
+              - zh: 我们计划年底前把缺陷率降下来。
+                answer: We aim to cut the defect rate by year-end.
+                hint: defect rate；year-end
+              - zh: 课程旨在培养批判性思维。
+                answer: The course aims to develop critical thinking.
+                hint: critical thinking
+          - chunk: aim for
+            items:
+              - zh: 团队以季度营收增长百分之十五为目标。
+                answer: The team aims for fifteen percent quarterly revenue growth.
+                hint: quarterly revenue growth
+              - zh: 她练习投篮时力求稳定命中。
+                answer: In practice, she aims for consistent shooting accuracy.
+                hint: shooting accuracy
+          - chunk: be aimed at
+            items:
+              - zh: 广告主要面向千禧一代消费者。
+                answer: The ad is aimed at millennial consumers.
+                hint: millennial consumers
+              - zh: 新规旨在保护兼职员工权益。
+                answer: The new rule is aimed at protecting part-time workers' rights.
+                hint: part-time workers
+      - key: aim-to-other
+        type: pattern_drill
+        title: 说别的打算与目标
+        pattern: aim to [do]
+        patternMeaning: 旨在做某事
+        direction: zh_to_en
+        items:
+          - zh: 城市拟在五年内建成自行车专用网。
+            answer: The city aims to build a dedicated bike network in five years.
+            hint: bike network
+          - zh: 论文力图填补研究空白。
+            answer: The thesis aims to fill a gap in the research.
+            hint: fill a gap
+          - zh: 产品路线图力求简化 onboarding。
+            answer: The roadmap aims to simplify onboarding.
+            hint: simplify onboarding
+      - key: aim-at-other
+        type: pattern_drill
+        title: 说旨在实现别的效果
+        pattern: aim at [doing]
+        patternMeaning: 旨在……
+        direction: zh_to_en
+        items:
+          - zh: 培训计划旨在提升客服应变能力。
+            answer: The training program aims at improving support agents' adaptability.
+            hint: support agents
+          - zh: 品牌活动力求拉近与 Z 世代的距离。
+            answer: The campaign aims at getting closer to Gen Z.
+            hint: Gen Z；campaign
+          - zh: 法律修订意在遏制数据滥用。
+            answer: The legal revision aims at curbing data misuse.
+            hint: curbing data misuse
+      - key: aim-for-other
+        type: pattern_drill
+        title: 说以别的指标为目标
+        pattern: aim for [target]
+        patternMeaning: 以……为目标
+        direction: zh_to_en
+        items:
+          - zh: 销售部本季度以复购率为核心 KPI。
+            answer: Sales aims for a higher repeat purchase rate this quarter.
+            hint: repeat purchase rate
+          - zh: 马拉松新手先以完赛为目标。
+            answer: First-time marathoners aim for just finishing the race.
+            hint: finishing the race
+          - zh: 预算讨论以把差旅费砍掉两成为目标。
+            answer: Budget talks aim for a twenty percent cut in travel spending.
+            hint: twenty percent cut
+      - key: be-aimed-at-other
+        type: pattern_drill
+        title: 说别的对象或受众
+        pattern: be aimed at
+        patternMeaning: 面向；针对
+        direction: zh_to_en
+        items:
+          - zh: 科普视频主要给中学生看。
+            answer: The science videos are aimed at middle school students.
+            hint: middle school students
+          - zh: 补贴面向新能源车购买者。
+            answer: The subsidy is aimed at buyers of new energy vehicles.
+            hint: new energy vehicles
+          - zh: 这次追责针对管理层失职。
+            answer: The accountability drive is aimed at management failures.
+            hint: management failures
+      - key: aim-high-other
+        type: pattern_drill
+        title: 说在别的方面志存高远
+        pattern: aim high
+        patternMeaning: 目标定高
+        direction: zh_to_en
+        items:
+          - zh: 申请名校时不妨把目标定高一些。
+            answer: When applying to top schools, aim high.
+            hint: top schools
+          - zh: 设计奖投稿鼓励敢想敢做。
+            answer: The design award urges entrants to aim high.
+            hint: entrants；design award
+          - zh: 尽管资源有限，他们仍立志冲击行业标杆。
+            answer: Despite limited resources, they aim high against industry benchmarks.
+            hint: industry benchmarks
+      - key: aim-object-other
+        type: pattern_drill
+        title: 说把别的东西对准目标
+        pattern: aim [something] at
+        patternMeaning: 把……对准
+        direction: zh_to_en
+        items:
+          - zh: 猎人把步枪瞄准远处的鹿。
+            answer: The hunter aimed the rifle at the deer in the distance.
+            hint: rifle；deer
+          - zh: 抗议者把标语对准市政府大楼。
+            answer: Protesters aimed their signs at the city hall.
+            hint: city hall；signs
+          - zh: 营销把火力集中对准竞品弱点。
+            answer: Marketing aimed the campaign at competitors' weak points.
+            hint: weak points；campaign
+      - key: aim-balance-other
+        type: pattern_drill
+        title: 说在别处追求平衡
+        pattern: aim for a balance
+        patternMeaning: 力求平衡
+        direction: zh_to_en
+        items:
+          - zh: 教材编写力求深度与趣味兼顾。
+            answer: Textbook authors aim for a balance of depth and engagement.
+            hint: depth and engagement
+          - zh: 投资组合力求收益与风险平衡。
+            answer: The portfolio aims for a balance between return and risk.
+            hint: return and risk
+          - zh: 城市规划想兼顾居住与商业功能。
+            answer: Urban planning aims for a balance of residential and commercial use.
+            hint: residential and commercial use
+      - key: aim-reduce-other
+        type: pattern_drill
+        title: 说旨在实现别的削减目标
+        pattern: aim to reduce
+        patternMeaning: 旨在减少
+        direction: zh_to_en
+        items:
+          - zh: 节水倡议旨在减少工业用水。
+            answer: The water-saving initiative aims to reduce industrial water use.
+            hint: industrial water use
+          - zh: 夜班制度调整力图降低疲劳驾驶风险。
+            answer: Night-shift reforms aim to reduce fatigue-related driving risks.
+            hint: fatigue-related driving risks
+          - zh: 算法优化旨在减少误报率。
+            answer: Algorithm tuning aims to reduce false positive rates.
+            hint: false positive rates
+      - key: aim-finish-build
+        type: sentence_decomposition
+        title: 把周五前完成说完整
+        sourceKind: chunk
+        sourceText: aim to finish by Friday
+        fullSentence: We aim to finish by Friday so the client can review the prototype over the weekend.
+        fullSentenceZh: 我们争取周五前做完，好让客户周末审原型。
+        levels:
+          - level: 1
+            label: 核心句
+            en: We aim to finish by Friday.
+            zh: 我们争取周五前完成。
+            highlight: ''
+            hint: 先说周五前完成
+          - level: 2
+            label: 加目的
+            en: We aim to finish by Friday so the client can review.
+            zh: 我们争取周五前做完，好让客户审阅。
+            highlight: so the client can review
+            hint: 补上以便客户审阅
+          - level: 3
+            label: 完整句
+            en: We aim to finish by Friday so the client can review the prototype over the weekend.
+            zh: 我们争取周五前做完，好让客户周末审原型。
+            highlight: the prototype over the weekend
+            hint: 补上周末审原型
+      - key: aim-communication-build
+        type: sentence_decomposition
+        title: 把改善沟通的目标说完整
+        sourceKind: chunk
+        sourceText: aims at improving communication
+        fullSentence: The weekly sync aims at improving communication so remote teams stop duplicating work.
+        fullSentenceZh: 每周同步会旨在改善沟通，避免远程团队重复劳动。
+        levels:
+          - level: 1
+            label: 核心句
+            en: The weekly sync aims at improving communication.
+            zh: 每周同步会旨在改善沟通。
+            highlight: ''
+            hint: 先说周会改善沟通
+          - level: 2
+            label: 点明对象
+            en: The weekly sync aims at improving communication on remote teams.
+            zh: 每周同步会旨在改善远程团队的沟通。
+            highlight: on remote teams
+            hint: 补上远程团队
+          - level: 3
+            label: 完整句
+            en: The weekly sync aims at improving communication so remote teams stop duplicating work.
+            zh: 每周同步会旨在改善沟通，避免远程团队重复劳动。
+            highlight: stop duplicating work
+            hint: 补上避免重复劳动

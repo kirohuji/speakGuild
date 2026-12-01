@@ -1,0 +1,67 @@
+learning:
+  exercises:
+    pipeline:
+      - key: id-rather
+        type: pattern_drill
+        title: I'd rather：待在家、走路不打车、在家做饭、不逛街
+        pattern: I'd rather [verb].
+        patternMeaning: 我更愿意……
+        direction: zh_to_en
+        items:
+          - zh: 我今晚更想待在家里。
+            answer: I'd rather stay home tonight.
+            hint: rather 后接动词原形
+          - zh: 我宁愿走路也不想打车。
+            answer: I'd rather walk than take a taxi.
+            hint: than 连接另一个选择
+          - zh: 她今晚更想在家做饭。
+            answer: She'd rather cook at home tonight.
+            hint: 换成 she
+          - zh: 我不想出去吃。我今晚更想在家做饭。
+            answer: I don't want to eat out. I'd rather cook at home tonight.
+            hint: eat out 是出去吃
+          - zh: 你想出去吃吗？我今晚更想在家做饭。
+            answer: 'A: Do you want to eat out? B: I''d rather cook at home tonight.'
+            hint: cook at home 是在家做饭
+      - key: id-rather-listen
+        type: pattern_drill
+        title: 听懂 I'd rather
+        pattern: I'd rather [verb].
+        patternMeaning: 我更愿意……
+        direction: en_to_zh
+        items:
+          - en: I'd rather do that than spend the whole day shopping.
+            answer: 比起逛一整天街，我更愿意这样。
+            hint: than 后面是不太想要的
+          - en: I'd rather stay home tonight.
+            answer: 我今晚更想待在家里。
+            hint: stay home 是待在家
+          - en: 'A: Do you want to eat out? B: I''d rather cook at home tonight.'
+            answer: A：你想出去吃吗？B：我今晚更想在家做饭。
+            hint: eat out 是出去吃
+      - key: id-rather-expand
+        type: sentence_decomposition
+        title: 从更想待在家扩到比起逛街
+        sourceKind: pattern
+        sourceText: I'd rather [verb].
+        fullSentence: I'd rather stay home tonight than spend the whole day shopping.
+        fullSentenceZh: 我今晚更想待在家里，也不想逛一整天街。
+        levels:
+          - level: 1
+            label: 先说偏好
+            en: I'd rather stay home.
+            zh: 我更想待在家里。
+            hint: 用 I'd rather stay home
+            highlight: ''
+          - level: 2
+            label: 加上今晚
+            en: I'd rather stay home tonight.
+            zh: 我今晚更想待在家里。
+            hint: tonight 放句尾
+            highlight: tonight
+          - level: 3
+            label: 对比逛街
+            en: I'd rather stay home tonight than spend the whole day shopping.
+            zh: 我今晚更想待在家里，也不想逛一整天街。
+            hint: than 引出对比
+            highlight: than spend the whole day shopping

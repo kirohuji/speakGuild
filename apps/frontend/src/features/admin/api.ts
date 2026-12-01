@@ -136,6 +136,12 @@ export interface AdminUserLearningOverview {
     xpEarned: number
     recentRecords: any[]
   }
+  statistics?: {
+    activeSeconds: number
+    activeDays: number
+    currentStreakDays: number
+    uniqueQuestionsAnswered: number
+  }
 }
 
 export interface AdminUsersResult {

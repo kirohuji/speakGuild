@@ -1,0 +1,41 @@
+learning:
+  exercises:
+    pipeline:
+      - key: 04-feel-forms
+        type: pattern_drill
+        title: feel：三种形式选用
+        pattern: feel / felt / felt
+        patternMeaning: 感觉
+        direction: zh_to_en
+        items:
+          - zh: "我今天觉得累。（\r）"
+            answer: I feel tired today.
+            hint: 选用正确的 feel 形式
+          - zh: "面试前我很紧张。（\r）"
+            answer: I felt nervous before the interview.
+            hint: 选用正确的 feel 形式
+          - zh: "我以前从没这么累过。（\r）"
+            answer: I've never felt this tired before.
+            hint: 选用正确的 feel 形式
+          - zh: "通话之后她松了口气。（**形式与使用：**feel → felt 同时发生元音与词尾变化；feel 作为感官系动词时常接形容词。\r）"
+            answer: She felt relieved after the call.
+            hint: 选用正确的 feel 形式
+      - key: 04-feel-forms-listen
+        type: pattern_drill
+        title: 听辨 feel 的形式
+        pattern: feel / felt / felt
+        patternMeaning: 感觉
+        direction: en_to_zh
+        items:
+          - en: I feel tired today.
+            answer: "我今天觉得累。（\r）"
+            hint: 先找时态线索，再判断是 V1 / V2 / V3
+          - en: I felt nervous before the interview.
+            answer: "面试前我很紧张。（\r）"
+            hint: 先找时态线索，再判断是 V1 / V2 / V3
+          - en: I've never felt this tired before.
+            answer: "我以前从没这么累过。（\r）"
+            hint: 先找时态线索，再判断是 V1 / V2 / V3
+          - en: She felt relieved after the call.
+            answer: "通话之后她松了口气。（**形式与使用：**feel → felt 同时发生元音与词尾变化；feel 作为感官系动词时常接形容词。\r）"
+            hint: 先找时态线索，再判断是 V1 / V2 / V3

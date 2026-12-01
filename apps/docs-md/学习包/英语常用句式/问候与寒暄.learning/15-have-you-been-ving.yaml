@@ -1,0 +1,41 @@
+learning:
+  exercises:
+    pipeline:
+      - key: have-you-been-ving
+        type: pattern_drill
+        title: Have you been [V-ing]：睡得好、工作很多、学习、旅行
+        pattern: Have you been [V-ing] lately?
+        patternMeaning: 你最近一直在……吗？
+        direction: zh_to_en
+        items:
+          - zh: 你最近睡得好吗？
+            answer: Have you been getting enough sleep lately?
+            hint: enough sleep 是睡得够
+          - zh: 你最近工作很多吗？
+            answer: Have you been working a lot lately?
+            hint: working a lot 是工作很多
+          - zh: 他最近学习多吗？
+            answer: Has he been studying a lot lately?
+            hint: 换成 he
+          - zh: 我最近没怎么旅行。你呢？
+            answer: I haven't been traveling much lately. How about you?
+            hint: traveling 是旅行
+          - zh: 你最近工作很多吗？是啊，我也是。
+            answer: 'A: Have you been working a lot lately? B: Yeah, I have too.'
+            hint: I have too 是我也是
+      - key: have-you-been-ving-listen
+        type: pattern_drill
+        title: 听懂最近一直在做什么
+        pattern: Have you been [V-ing] lately?
+        patternMeaning: 你最近一直在……吗？
+        direction: en_to_zh
+        items:
+          - en: Have you been sleeping well lately?
+            answer: 你最近睡得好吗？
+            hint: sleeping well 是睡得好
+          - en: Have you been reading much lately?
+            answer: 你最近看书多吗？
+            hint: reading 是看书
+          - en: 'A: Have you been working a lot lately? B: A little.'
+            answer: A：你最近工作很多吗？B：有一点。
+            hint: A little 是有一点

@@ -1,0 +1,386 @@
+learning:
+  exercises:
+    pipeline:
+      - key: choose-any-seat
+        kind: chunk
+        type: chunk_substitution
+        title: 说随便选座位
+        chunk: choose any seat
+        chunkMeaning: 选任意座位
+        direction: zh_to_en
+        items:
+          - zh: 你可以随便选座位。
+            answer: You can choose any seat.
+            hint: You can
+          - zh: 进场后随便坐，座位自己选。
+            answer: After you enter, you can choose any seat you like.
+            hint: you like
+          - zh: 票上没写号，每位观众都能任选座位。
+            answer: There's no seat number on the ticket, so everyone can choose any seat.
+            hint: There's no seat number
+      - key: choose-between-two-offers
+        kind: chunk
+        type: chunk_substitution
+        title: 说在两个 offer 里选
+        chunk: choose between two offers
+        chunkMeaning: 在两个机会之间选择
+        direction: zh_to_en
+        items:
+          - zh: 我不得不在两份 offer 之间做选择。
+            answer: I had to choose between the two offers.
+            hint: had to
+          - zh: 她周五前得在两家公司的 offer 里选定一个。
+            answer: She has to choose between the two offers by Friday.
+            hint: by Friday
+          - zh: 工资差不多，难点是在两份 offer 之间取舍。
+            answer: The pay is similar—the hard part is choosing between the two offers.
+            hint: the hard part
+      - key: choose-from-several-options
+        kind: chunk
+        type: chunk_substitution
+        title: 说从几个选项里选
+        chunk: choose from several options
+        chunkMeaning: 从若干选项中选择
+        direction: zh_to_en
+        items:
+          - zh: 你可以从几个方案里选一个。
+            answer: You can choose from several options.
+            hint: several options
+          - zh: 菜单上花样多，顾客常能从多种甜品里挑一款。
+            answer: The menu has a lot to pick from, and customers often choose from several dessert options.
+            hint: dessert options
+          - zh: 申请时记得从列出的线路中选一条填写。
+            answer: When you apply, remember to choose from the routes listed on the form.
+            hint: the routes listed
+      - key: choose-to-stay-silent
+        kind: chunk
+        type: chunk_substitution
+        title: 说选择保持沉默
+        chunk: choose to stay silent
+        chunkMeaning: 选择不说话
+        direction: zh_to_en
+        items:
+          - zh: 她选择保持沉默。
+            answer: She chose to stay silent.
+            hint: chose to
+          - zh: 面对记者追问，他宁愿选择闭口不说。
+            answer: Facing reporters' questions, he chose to stay silent.
+            hint: Facing reporters' questions
+          - zh: 如果你觉得辩解只会让事情更糟，也可以选择沉默。
+            answer: If you feel explaining will only make things worse, you can choose to stay silent.
+            hint: make things worse
+      - key: choose-her-as-team-leader
+        kind: chunk
+        type: chunk_substitution
+        title: 说选她当组长
+        chunk: choose her as team leader
+        chunkMeaning: 选她担任队长
+        direction: zh_to_en
+        items:
+          - zh: 他们选她当组长。
+            answer: They chose her as team leader.
+            hint: as team leader
+          - zh: 经过讨论，部门决定选她做项目负责人。
+            answer: After discussion, the department chose her as project lead.
+            hint: project lead
+          - zh: 如果多数人都信任她的协调能力，不妨选她带队。
+            answer: If most people trust her coordination skills, you could choose her as team leader.
+            hint: coordination skills
+      - key: choose-your-words-carefully
+        kind: chunk
+        type: chunk_substitution
+        title: 说用词要慎重
+        chunk: choose your words carefully
+        chunkMeaning: 谨慎措辞
+        direction: zh_to_en
+        items:
+          - zh: 跟客户说话要慎重用词。
+            answer: Choose your words carefully when you talk to clients.
+            hint: when you talk to clients
+          - zh: 邮件里涉及赔偿时，请格外注意措辞。
+            answer: When the email touches on compensation, choose your words carefully.
+            hint: touches on compensation
+          - zh: 谈判桌上你最好每句话都斟酌清楚。
+            answer: At the negotiating table, you'd better choose your words carefully.
+            hint: negotiating table
+      - key: be-free-to-choose
+        kind: chunk
+        type: chunk_substitution
+        title: 说可以自由选择
+        chunk: be free to choose
+        chunkMeaning: 有权自由选择
+        direction: zh_to_en
+        items:
+          - zh: 每个人都应能自由选择。
+            answer: Everyone should be free to choose.
+            hint: Everyone should
+          - zh: 试用期内，员工可以自由决定是否续约。
+            answer: During the trial period, employees are free to choose whether to renew.
+            hint: whether to renew
+          - zh: 制度改了以后，用户终于能自由选套餐了。
+            answer: After the policy changed, users are finally free to choose their plan.
+            hint: their plan
+      - key: choose-wisely
+        kind: chunk
+        type: chunk_substitution
+        title: 说要明智地选择
+        chunk: choose wisely
+        chunkMeaning: 明智地选
+        direction: zh_to_en
+        items:
+          - zh: 机会只有一次，所以要选得明智。
+            answer: You only get one chance, so choose wisely.
+            hint: You only get one chance
+          - zh: 钱不多时，更得把每一笔开销都选好。
+            answer: When money is tight, you need to choose wisely with every purchase.
+            hint: money is tight
+          - zh: 导师提醒我们，职业早期每一步都要选明白。
+            answer: Our mentor reminded us to choose wisely at every step early in our career.
+            hint: early in our career
+      - key: choose-not-to-respond
+        kind: chunk
+        type: chunk_substitution
+        title: 说选择不回应
+        chunk: choose not to respond
+        chunkMeaning: 选择不作回复
+        direction: zh_to_en
+        items:
+          - zh: 他选择不回应那条消息。
+            answer: He chose not to respond to that message.
+            hint: to that message
+          - zh: 舆论压力大时，品牌有时会选择不回应质疑。
+            answer: Under heavy public pressure, brands sometimes choose not to respond to criticism.
+            hint: criticism
+          - zh: 你有权看到荒谬指控时选择沉默。
+            answer: You have the right to choose not to respond when accusations are absurd.
+            hint: accusations are absurd
+      - key: choose-what-to-do-next
+        kind: chunk
+        type: chunk_substitution
+        title: 说定接下来做什么
+        chunk: choose what to do next
+        chunkMeaning: 选择下一步行动
+        direction: zh_to_en
+        items:
+          - zh: 你可以自己决定接下来做什么。
+            answer: You can choose what to do next.
+            hint: You can
+          - zh: 试点结束后，团队得商量下一步怎么走。
+            answer: After the pilot, the team needs to choose what to do next.
+            hint: After the pilot
+          - zh: 数据摆在那儿，现在就差我们定下一步行动了。
+            answer: The data is on the table—we just need to choose what to do next.
+            hint: on the table
+      - key: choose-between-listen
+        kind: chunk
+        type: chunk_substitution
+        title: 听懂对方在两者间犹豫
+        chunk: choose between
+        chunkMeaning: 在……之间选择
+        direction: en_to_zh
+        items:
+          - en: I still can't choose between the online course and the in-person class.
+            answer: 我还是在网课和线下课之间选不定。
+            hint: online course；in-person class
+          - en: They asked us to choose between working from home and returning to the office.
+            answer: 他们让我们在居家办公和回办公室之间选一个。
+            hint: working from home
+          - en: You don't have to choose between your family and your career.
+            answer: 你不必在家庭和事业之间二选一。
+            hint: family and your career
+      - key: choose-to-listen
+        kind: chunk
+        type: chunk_substitution
+        title: 听懂对方说选择做某事
+        chunk: choose to
+        chunkMeaning: 选择做……
+        direction: en_to_zh
+        items:
+          - en: She chose to leave the meeting early instead of arguing.
+            answer: 她选择提前离会，而不是争辩。
+            hint: instead of arguing
+          - en: Many users choose to pay annually because it's cheaper.
+            answer: 很多用户选择按年付费，因为更便宜。
+            hint: pay annually
+          - en: We chose to postpone the launch until the bugs were fixed.
+            answer: 我们决定推迟上线，等 bug 修好再说。
+            hint: postpone the launch
+      - key: choose-state
+        type: vocab_sentence_building
+        title: 说怎么选、选什么
+        vocabWord: choose
+        vocabMeaning: 选择；挑选
+        direction: zh_to_en
+        patterns:
+          - chunk: choose between
+            items:
+              - zh: 晚餐点菜时，我总在沙拉和意面之间纠结。
+                answer: At dinner I always struggle to choose between salad and pasta.
+                hint: salad and pasta
+              - zh: 孩子得在钢琴和游泳课之间选一个课外班。
+                answer: The child has to choose between piano and swimming for an after-school class.
+                hint: after-school class
+          - chunk: choose from
+            items:
+              - zh: 请在列出的时间段里选一个方便见面的。
+                answer: Please choose from the time slots listed for a meeting that suits you.
+                hint: time slots listed
+              - zh: 酒店提供多种枕头，客人可以从里面挑选。
+                answer: The hotel offers several pillow types, and guests can choose from them.
+                hint: pillow types
+          - chunk: choose to
+            items:
+              - zh: 他选择公开道歉，而不是继续沉默。
+                answer: He chose to apologize publicly instead of staying silent.
+                hint: apologize publicly
+              - zh: 公司选择不裁员，而是削减奖金。
+                answer: The company chose not to lay people off but to cut bonuses instead.
+                hint: cut bonuses
+      - key: choose-noun-other
+        type: pattern_drill
+        title: 说选择别的东西
+        pattern: choose [noun]
+        patternMeaning: 选择某物
+        direction: zh_to_en
+        items:
+          - zh: 注册时请选一个用户名。
+            answer: Please choose a username when you sign up.
+            hint: when you sign up
+          - zh: 我挑了好久才选定生日礼物。
+            answer: It took me a while to choose the right birthday gift.
+            hint: the right birthday gift
+          - zh: 你可以任选一种语言的界面。
+            answer: You can choose any interface language you prefer.
+            hint: interface language
+      - key: choose-from-other
+        type: pattern_drill
+        title: 说从别的范围里选
+        pattern: choose from [range]
+        patternMeaning: 从……中挑选
+        direction: zh_to_en
+        items:
+          - zh: 应聘者要从五位导师里选一位。
+            answer: Applicants must choose a mentor from the five listed.
+            hint: the five listed
+          - zh: 展览上有三十幅画，观众只能选一幅带走复制品。
+            answer: With thirty paintings on show, visitors can choose one for a print.
+            hint: for a print
+          - zh: 请从我们提供的三种配色里选定主色。
+            answer: Please choose a main color from the three palettes we provided.
+            hint: three palettes
+      - key: choose-as-other
+        type: pattern_drill
+        title: 说选别人担任角色
+        pattern: choose [someone] as [role]
+        patternMeaning: 选某人担任
+        direction: zh_to_en
+        items:
+          - zh: 学生会选他当发言人。
+            answer: The student union chose him as spokesperson.
+            hint: spokesperson
+          - zh: 董事会可能选她出任下任 CEO。
+            answer: The board may choose her as the next CEO.
+            hint: the next CEO
+          - zh: 我们选了经验丰富的同事当培训导师。
+            answer: We chose an experienced colleague as the training mentor.
+            hint: training mentor
+      - key: choose-not-to-other
+        type: pattern_drill
+        title: 说选择不做别的事
+        pattern: choose not to [do]
+        patternMeaning: 选择不做
+        direction: zh_to_en
+        items:
+          - zh: 她选择不参加这次辩论。
+            answer: She chose not to take part in this debate.
+            hint: take part in
+          - zh: 很多家长选择不给孩子用手机刷短视频。
+            answer: Many parents choose not to let kids use phones for short videos.
+            hint: short videos
+          - zh: 政府选择暂不提高税率。
+            answer: The government chose not to raise taxes for now.
+            hint: for now
+      - key: choose-wisely-other
+        type: pattern_drill
+        title: 说在别的事上慎重选择
+        pattern: choose wisely
+        patternMeaning: 明智选择
+        direction: zh_to_en
+        items:
+          - zh: 选大学专业要慎重，别只看名气。
+            answer: Choose your major wisely—don't just follow the ranking.
+            hint: don't just follow the ranking
+          - zh: 合作前请把伙伴选好，免得后患无穷。
+            answer: Choose your partners wisely before you collaborate to avoid trouble later.
+            hint: before you collaborate
+          - zh: 投资渠道那么多，记得明智地选。
+            answer: There are so many investment channels—remember to choose wisely.
+            hint: investment channels
+      - key: free-to-choose-other
+        type: pattern_drill
+        title: 说在别的事情上自由选择
+        pattern: be free to choose
+        patternMeaning: 可自由选择
+        direction: zh_to_en
+        items:
+          - zh: 读者可以自由选择是否订阅付费专栏。
+            answer: Readers are free to choose whether to subscribe to the paid column.
+            hint: paid column
+          - zh: 新规章下，教师可以自由选用教材。
+            answer: Under the new rules, teachers are free to choose their textbooks.
+            hint: their textbooks
+          - zh: 股东有权自由决定卖不卖股票。
+            answer: Shareholders are free to choose whether to sell their stock.
+            hint: sell their stock
+      - key: choose-between-build
+        type: sentence_decomposition
+        title: 把两份 offer 间的选择说完整
+        sourceKind: chunk
+        sourceText: choose between two offers
+        fullSentence: I had to choose between the two offers because both teams wanted an answer this week.
+        fullSentenceZh: 两边团队都要本周回复，我不得不在两份 offer 之间做选择。
+        levels:
+          - level: 1
+            label: 核心句
+            en: I had to choose between the two offers.
+            zh: 我不得不在两份 offer 之间选择。
+            highlight: ''
+            hint: 先说不得不在两份 offer 间选
+          - level: 2
+            label: 加时间压力
+            en: I had to choose between the two offers this week.
+            zh: 我这周就得在两份 offer 之间选定。
+            highlight: this week
+            hint: 补上本周要定下来
+          - level: 3
+            label: 完整句
+            en: I had to choose between the two offers because both teams wanted an answer this week.
+            zh: 两边团队都要本周回复，我不得不在两份 offer 之间做选择。
+            highlight: because both teams wanted an answer
+            hint: 补上因为两边都要本周答复
+      - key: choose-silent-build
+        type: sentence_decomposition
+        title: 把选择沉默说完整
+        sourceKind: chunk
+        sourceText: choose to stay silent
+        fullSentence: She chose to stay silent during the interview rather than comment on the rumors.
+        fullSentenceZh: 采访中她没有回应谣言，而是选择保持沉默。
+        levels:
+          - level: 1
+            label: 核心句
+            en: She chose to stay silent.
+            zh: 她选择保持沉默。
+            highlight: ''
+            hint: 先说她选择沉默
+          - level: 2
+            label: 加场合
+            en: She chose to stay silent during the interview.
+            zh: 采访时她选择不说话。
+            highlight: during the interview
+            hint: 补上在采访中
+          - level: 3
+            label: 完整句
+            en: She chose to stay silent during the interview rather than comment on the rumors.
+            zh: 采访中她没有回应谣言，而是选择保持沉默。
+            highlight: rather than comment on the rumors
+            hint: 补上而不是评论谣言

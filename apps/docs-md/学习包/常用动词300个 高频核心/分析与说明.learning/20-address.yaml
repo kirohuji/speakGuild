@@ -1,0 +1,386 @@
+learning:
+  exercises:
+    pipeline:
+      - key: address-problem-directly
+        kind: chunk
+        type: chunk_substitution
+        title: 说直接处理问题
+        chunk: address the problem directly
+        chunkMeaning: 正面着手解决问题
+        direction: zh_to_en
+        items:
+          - zh: 请直接解决这个问题。
+            answer: Address the problem directly.
+            hint: Address the problem
+          - zh: 经理要求团队正面处理该问题。
+            answer: The manager asked the team to address the problem directly.
+            hint: asked the team
+          - zh: 邮件里她坦言必须直接处理问题。
+            answer: In the email, she said we must address the problem directly.
+            hint: In the email
+      - key: update-addresses-security-issues
+        kind: chunk
+        type: chunk_substitution
+        title: 说更新修复安全问题
+        chunk: update addresses several security issues
+        chunkMeaning: 更新弥合多项安全漏洞
+        direction: zh_to_en
+        items:
+          - zh: 这次更新处理了好几个安全问题。
+            answer: This update addresses several security issues.
+            hint: This update
+          - zh: 补丁说明写明修复多项安全隐患。
+            answer: The patch notes say the update addresses several security issues.
+            hint: patch notes
+          - zh: 客户催我们发布能处理安全问题的版本。
+            answer: Clients want a release that addresses several security issues.
+            hint: a release
+      - key: report-addresses-concerns
+        kind: chunk
+        type: chunk_substitution
+        title: 说报告回应用户担忧
+        chunk: report addresses users' main concerns
+        chunkMeaning: 报告回应用户主要顾虑
+        direction: zh_to_en
+        items:
+          - zh: 报告回应了用户的主要担忧。
+            answer: The report addresses users' main concerns.
+            hint: The report
+          - zh: 白皮书写明如何回应客户关切。
+            answer: The white paper explains how it addresses users' main concerns.
+            hint: white paper
+          - zh: 答疑直播旨在回应社区主要顾虑。
+            answer: The live Q&A aims to address users' main concerns.
+            hint: live Q&A
+      - key: section-addresses-important-question
+        kind: chunk
+        type: chunk_substitution
+        title: 说本节回答重要问题
+        chunk: this section addresses an important question
+        chunkMeaning: 本节讨论一个重要问题
+        direction: zh_to_en
+        items:
+          - zh: 这一部分回应一个重要的问题。
+            answer: This section addresses an important question.
+            hint: This section
+          - zh: 第三章正面回答关键疑问。
+            answer: Chapter three addresses an important question about pricing.
+            hint: about pricing
+          - zh: FAQ 专节解答核心疑问。
+            answer: The FAQ section addresses an important question for new hires.
+            hint: for new hires
+      - key: feature-addresses-specific-need
+        kind: chunk
+        type: chunk_substitution
+        title: 说功能满足特定需求
+        chunk: feature was designed to address a specific need
+        chunkMeaning: 功能为特定需求而设计
+        direction: zh_to_en
+        items:
+          - zh: 这个功能是为了满足特定需求而设计的。
+            answer: The feature was designed to address a specific need.
+            hint: The feature
+          - zh: 离线模式旨在解决弱网场景。
+            answer: Offline mode was designed to address a specific need in low-connectivity areas.
+            hint: low-connectivity
+          - zh: 新按钮回应了视障用户的需求。
+            answer: The new button was designed to address a specific need for visually impaired users.
+            hint: visually impaired
+      - key: proposal-directly-addresses-main-problem
+        kind: chunk
+        type: chunk_substitution
+        title: 说方案直指主要问题
+        chunk: proposal directly addresses the main problem
+        chunkMeaning: 提案正面解决核心问题
+        direction: zh_to_en
+        items:
+          - zh: 提案直接针对主要问题。
+            answer: The proposal directly addresses the main problem.
+            hint: The proposal
+          - zh: 修订方案正面回应核心痛点。
+            answer: The revised plan directly addresses the main problem we raised.
+            hint: we raised
+          - zh: 董事会觉得草案没有直面主问题。
+            answer: The board felt the draft did not directly address the main problem.
+            hint: did not
+      - key: issue-not-properly-addressed
+        kind: chunk
+        type: chunk_substitution
+        title: 说问题没妥善处理
+        chunk: issue has not been properly addressed
+        chunkMeaning: 问题尚未妥善解决
+        direction: zh_to_en
+        items:
+          - zh: 这个问题还没有得到妥善处理。
+            answer: The issue has not been properly addressed.
+            hint: The issue
+          - zh: 审计指出投诉流程未妥善解决。
+            answer: The audit found the complaint process has not been properly addressed.
+            hint: complaint process
+          - zh: 员工认为薪酬差距依旧没被正面处理。
+            answer: Staff feel the pay gap has not been properly addressed.
+            hint: pay gap
+      - key: address-privacy-concerns
+        kind: chunk
+        type: chunk_substitution
+        title: 说回应隐私担忧
+        chunk: address privacy concerns
+        chunkMeaning: 回应隐私方面的顾虑
+        direction: zh_to_en
+        items:
+          - zh: 我们需要回应隐私方面的担忧。
+            answer: We need to address privacy concerns.
+            hint: We need to
+          - zh: 律师团队正处理用户隐私顾虑。
+            answer: The legal team is working to address privacy concerns.
+            hint: legal team
+          - zh: 新政策旨在化解客户隐私疑虑。
+            answer: The new policy aims to address privacy concerns.
+            hint: aims to
+      - key: fix-not-address-root-cause
+        kind: chunk
+        type: chunk_substitution
+        title: 说修补没治本
+        chunk: fix doesn't address the root cause
+        chunkMeaning: 修复未触及根本原因
+        direction: zh_to_en
+        items:
+          - zh: 这个修补没有解决根本原因。
+            answer: The fix doesn't address the root cause.
+            hint: The fix
+          - zh: 临时方案没碰病根，团队都知道。
+            answer: Everyone knows the workaround doesn't address the root cause.
+            hint: workaround
+          - zh: 加热补丁只止血，没处理根源。
+            answer: The hotfix doesn't address the root cause—it only stops the bleeding.
+            hint: stops the bleeding
+      - key: course-addresses-gap
+        kind: chunk
+        type: chunk_substitution
+        title: 说课程填补空白
+        chunk: course was created to address a gap
+        chunkMeaning: 课程为弥补缺口而设
+        direction: zh_to_en
+        items:
+          - zh: 这门课是为了弥补一个空白而开的。
+            answer: The course was created to address a gap.
+            hint: The course
+          - zh: 工作坊针对市场培训缺口。
+            answer: The workshop was created to address a gap in market training.
+            hint: market training
+          - zh: 新模块回应了入门资源不足。
+            answer: The new module was created to address a gap in beginner resources.
+            hint: beginner resources
+      - key: address-listen
+        kind: chunk
+        type: chunk_substitution
+        title: 听懂在处理什么
+        chunk: address
+        chunkMeaning: 处理；回应
+        direction: en_to_zh
+        items:
+          - en: We need to address the problem directly instead of patching symptoms.
+            answer: 我们得直接解决问题，而不是只治标不治本。
+            hint: patching symptoms
+          - en: The update addresses several security issues customers reported last month.
+            answer: 更新处理了客户上月反馈的多个安全问题。
+            hint: reported last month
+          - en: The fix doesn't address the root cause, so the error may return.
+            answer: 修补没碰根本原因，错误可能还会出现。
+            hint: may return
+      - key: address-concerns-listen
+        kind: chunk
+        type: chunk_substitution
+        title: 听懂回应关切
+        chunk: address concerns
+        chunkMeaning: 回应担忧
+        direction: en_to_zh
+        items:
+          - en: The report addresses users' main concerns about data retention.
+            answer: 报告回应了用户对数据留存的主要担忧。
+            hint: data retention
+          - en: Please address privacy concerns before we launch in the EU.
+            answer: 在欧盟上线前，请先回应隐私方面的顾虑。
+            hint: launch in the EU
+          - en: The CEO's letter was meant to address concerns from investors.
+            answer: 首席执行官公开信旨在回应投资者的顾虑。
+            hint: investors
+      - key: address-state
+        type: vocab_sentence_building
+        title: 说处理问题、议题与担忧
+        vocabWord: address
+        vocabMeaning: 处理；着手解决
+        direction: zh_to_en
+        patterns:
+          - chunk: address the problem directly
+            items:
+              - zh: 复盘会上请直接谈问题。
+                answer: In the retrospective, address the problem directly.
+                hint: retrospective
+              - zh: 别绕圈子，正面处理问题。
+                answer: Stop circling—address the problem directly.
+                hint: Stop circling
+          - chunk: update addresses several security issues
+            items:
+              - zh: 今晚的补丁要修多个安全问题。
+                answer: Tonight's patch addresses several security issues.
+                hint: Tonight's patch
+              - zh: 发行说明写清更新解决了哪些安全漏洞。
+                answer: Release notes list how the update addresses several security issues.
+                hint: Release notes
+          - chunk: address privacy concerns
+            items:
+              - zh: 产品经理负责回应隐私顾虑。
+                answer: The product manager will address privacy concerns.
+                hint: product manager
+              - zh: 发布会前必须处理用户隐私担忧。
+                answer: We must address privacy concerns before the keynote.
+                hint: before the keynote
+      - key: address-problem-other
+        type: pattern_drill
+        title: 说处理别的问题
+        pattern: address [a problem/an issue]
+        patternMeaning: 处理（问题）
+        direction: zh_to_en
+        items:
+          - zh: 市长承诺处理住房危机。
+            answer: The mayor promised to address the housing crisis.
+            hint: housing crisis
+          - zh: 辅导员要处理宿舍纠纷。
+            answer: The counselor will address the dorm dispute.
+            hint: dorm dispute
+          - zh: 补丁准备处理登录故障。
+            answer: The patch will address the login failure.
+            hint: login failure
+      - key: directly-address-other
+        type: pattern_drill
+        title: 说直接回应别的事
+        pattern: directly address [something]
+        patternMeaning: 直接处理／回应
+        direction: zh_to_en
+        items:
+          - zh: 声明直接回应舆论质疑。
+            answer: The statement directly addresses public doubts.
+            hint: public doubts
+          - zh: 新预算直面赤字问题。
+            answer: The new budget directly addresses the deficit.
+            hint: deficit
+          - zh: 讲师直接回答学生提出的悖论。
+            answer: The lecturer directly addresses the paradox students raised.
+            hint: paradox
+      - key: properly-address-other
+        type: pattern_drill
+        title: 说妥善解决别的问题
+        pattern: properly address [something]
+        patternMeaning: 妥善处理
+        direction: zh_to_en
+        items:
+          - zh: 人力资源尚未妥善回应举报。
+            answer: HR has not properly addressed the whistleblower report.
+            hint: whistleblower
+          - zh: 合同须妥善处理终止条款争议。
+            answer: The contract must properly address disputes over termination clauses.
+            hint: termination clauses
+          - zh: 我希望主管能妥善回应我的申诉。
+            answer: I hope my supervisor will properly address my appeal.
+            hint: my appeal
+      - key: address-concerns-other
+        type: pattern_drill
+        title: 说回应别的顾虑
+        pattern: address [concerns]
+        patternMeaning: 回应担忧
+        direction: zh_to_en
+        items:
+          - zh: 发言人回应股东对债务的担忧。
+            answer: The spokesperson addressed shareholders' debt concerns.
+            hint: debt concerns
+          - zh: FAQ 解答家长对学习进度的顾虑。
+            answer: The FAQ addresses parents' concerns about learning progress.
+            hint: learning progress
+          - zh: 社区经理回应创作者对分成的担心。
+            answer: The community manager addressed creators' revenue concerns.
+            hint: revenue concerns
+      - key: address-root-cause-other
+        type: pattern_drill
+        title: 说治本别的问题
+        pattern: address the root cause
+        patternMeaning: 处理根本原因
+        direction: zh_to_en
+        items:
+          - zh: 复盘要求找出并处理失败根因。
+            answer: The postmortem must address the root cause of the outage.
+            hint: outage
+          - zh: 教练让她改正姿势以消除肩痛根源。
+            answer: The coach helped her address the root cause of shoulder pain.
+            hint: shoulder pain
+          - zh: 改革旨在处理腐败根源而非个案。
+            answer: Reform aims to address the root cause of corruption, not single cases.
+            hint: single cases
+      - key: address-gap-other
+        type: pattern_drill
+        title: 说弥补别的缺口
+        pattern: address a gap
+        patternMeaning: 弥补空白
+        direction: zh_to_en
+        items:
+          - zh: 新插件填补工作流空白。
+            answer: The new plug-in was built to address a gap in the workflow.
+            hint: workflow
+          - zh: 奖学金计划回应人才缺口。
+            answer: The scholarship addresses a gap in skilled talent.
+            hint: skilled talent
+          - zh: 译本旨在补足术语资料匮乏。
+            answer: The translation addresses a gap in terminology resources.
+            hint: terminology resources
+      - key: address-problem-build
+        type: sentence_decomposition
+        title: 把直接处理问题说完整
+        sourceKind: chunk
+        sourceText: address the problem directly
+        fullSentence: When customers escalate, address the problem directly, explain what you will do, and set a realistic timeline.
+        fullSentenceZh: 客户升级投诉时，要直面问题，说明会怎么处理，并给出可行时间表。
+        levels:
+          - level: 1
+            label: 核心句
+            en: Address the problem directly.
+            zh: 直接解决这个问题。
+            highlight: ''
+            hint: 先说直接处理问题
+          - level: 2
+            label: 加情境
+            en: When customers escalate, address the problem directly.
+            zh: 客户升级投诉时，请直接处理问题。
+            highlight: When customers escalate
+            hint: 补上客户升级时
+          - level: 3
+            label: 完整句
+            en: When customers escalate, address the problem directly, explain what you will do, and set a realistic timeline.
+            zh: 客户升级投诉时，要直面问题，说明会怎么处理，并给出可行时间表。
+            highlight: set a realistic timeline
+            hint: 补时间表
+      - key: address-root-cause-build
+        type: sentence_decomposition
+        title: 把治本说完整
+        sourceKind: chunk
+        sourceText: fix doesn't address the root cause
+        fullSentence: The hotfix helps tonight, but it doesn't address the root cause, so we still owe customers a permanent patch.
+        fullSentenceZh: 热修今晚能顶一顶，但没治本，我们仍欠客户一个永久补丁。
+        levels:
+          - level: 1
+            label: 核心句
+            en: The fix doesn't address the root cause.
+            zh: 这个修补没有解决根本原因。
+            highlight: ''
+            hint: 先说修补不治本
+          - level: 2
+            label: 加让步
+            en: The hotfix helps tonight, but it doesn't address the root cause.
+            zh: 热修今晚有用，但没触及根本原因。
+            highlight: The hotfix helps tonight
+            hint: 补上热修今晚
+          - level: 3
+            label: 完整句
+            en: The hotfix helps tonight, but it doesn't address the root cause, so we still owe customers a permanent patch.
+            zh: 热修今晚能顶一顶，但没治本，我们仍欠客户一个永久补丁。
+            highlight: permanent patch
+            hint: 补永久补丁

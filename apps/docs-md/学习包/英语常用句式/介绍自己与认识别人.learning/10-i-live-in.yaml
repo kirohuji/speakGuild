@@ -1,0 +1,41 @@
+learning:
+  exercises:
+    pipeline:
+      - key: live-in
+        type: pattern_drill
+        title: I live in：换城市、否定、是否还住
+        pattern: I live in [place].
+        patternMeaning: 我住在……
+        direction: zh_to_en
+        items:
+          - zh: 我住在伦敦。
+            answer: I live in London.
+            hint: 城市前用 in
+          - zh: 她住在东京。
+            answer: She lives in Tokyo.
+            hint: 换成她，live 要加 s
+          - zh: 我不住在市中心，我住在市中心附近。
+            answer: I don't live in the city center. I live near the city center.
+            hint: 否定用 don't live，附近用 near
+          - zh: 你还住在波士顿吗？不，我现在住在纽约。
+            answer: Do you still live in Boston? No, I live in New York now.
+            hint: 先问 still，再用 No 改口
+          - zh: 我们现在住在上海。
+            answer: We live in Shanghai now.
+            hint: 换成我们，now 放在句尾
+      - key: live-in-listen
+        type: pattern_drill
+        title: 听懂 I live in
+        pattern: I live in [place].
+        patternMeaning: 我住在……
+        direction: en_to_zh
+        items:
+          - en: I live in Paris.
+            answer: 我住在巴黎。
+            hint: in 后面是城市
+          - en: She lives near the office, not downtown.
+            answer: 她住在办公室附近，不住在市中心。
+            hint: near 不是 in
+          - en: They live in Singapore now.
+            answer: 他们现在住在新加坡。
+            hint: now 说明是现在

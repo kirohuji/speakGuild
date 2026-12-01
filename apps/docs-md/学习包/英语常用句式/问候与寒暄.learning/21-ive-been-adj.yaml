@@ -1,0 +1,67 @@
+learning:
+  exercises:
+    pipeline:
+      - key: ive-been-adj
+        type: pattern_drill
+        title: I've been [adjective]：挺忙、很累、她、压力大
+        pattern: I've been [adjective] lately.
+        patternMeaning: 我最近一直……
+        direction: zh_to_en
+        items:
+          - zh: 我最近挺忙的。
+            answer: I've been pretty busy lately.
+            hint: pretty busy 是挺忙
+          - zh: 我最近真的很累。
+            answer: I've been really tired lately.
+            hint: really tired 是真的很累
+          - zh: 她最近挺忙的。
+            answer: She's been pretty busy lately.
+            hint: 换成 she
+          - zh: 我最近不忙。挺安静的。
+            answer: I haven't been busy lately. It's been pretty quiet.
+            hint: pretty quiet 是挺安静
+          - zh: 最近过得怎么样？我最近挺忙的。
+            answer: 'A: How have you been? B: I''ve been pretty busy lately.'
+            hint: 回答 How have you been
+      - key: ive-been-adj-listen
+        type: pattern_drill
+        title: 听懂 I've been [adjective]
+        pattern: I've been [adjective] lately.
+        patternMeaning: 我最近一直……
+        direction: en_to_zh
+        items:
+          - en: I've been really stressed lately.
+            answer: 我最近压力挺大的。
+            hint: stressed 是有压力
+          - en: I've been really tired lately.
+            answer: 我最近真的很累。
+            hint: really 加强程度
+          - en: 'A: How have you been? B: I''ve been pretty busy lately.'
+            answer: A：最近过得怎么样？B：我最近挺忙的。
+            hint: pretty busy 是挺忙
+      - key: ive-been-adj-expand
+        type: sentence_decomposition
+        title: 从最近挺忙扩到在做新项目，再问项目进展
+        sourceKind: pattern
+        sourceText: I've been [adjective] lately.
+        fullSentence: I've been pretty busy lately. I've been working on a new project. How's the project going?
+        fullSentenceZh: 我最近挺忙的。我最近一直在做一个新项目。项目进展怎么样？
+        levels:
+          - level: 1
+            label: 先说挺忙
+            en: I've been pretty busy lately.
+            zh: 我最近挺忙的。
+            hint: 用 I've been pretty busy lately
+            highlight: ''
+          - level: 2
+            label: 说出在忙什么
+            en: I've been pretty busy lately. I've been working on a new project.
+            zh: 我最近挺忙的。我最近一直在做一个新项目。
+            hint: working on a new project
+            highlight: I've been working on a new project
+          - level: 3
+            label: 对方问进展
+            en: I've been pretty busy lately. I've been working on a new project. How's the project going?
+            zh: 我最近挺忙的。我最近一直在做一个新项目。项目进展怎么样？
+            hint: How's the project going
+            highlight: How's the project going?

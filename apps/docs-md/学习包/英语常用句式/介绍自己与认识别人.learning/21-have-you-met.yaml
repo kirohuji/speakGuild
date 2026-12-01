@@ -1,0 +1,41 @@
+learning:
+  exercises:
+    pipeline:
+      - key: have-you-met
+        type: pattern_drill
+        title: Have you met：换人、还没见过、问她
+        pattern: Have you met [someone]?
+        patternMeaning: 你见过某人吗？
+        direction: zh_to_en
+        items:
+          - zh: 你见过 Daniel 吗？
+            answer: Have you met Daniel?
+            hint: 见过用 Have you met，不用 Did you meet
+          - zh: Emma，你见过我的同事 Lisa 吗？
+            answer: Emma, have you met my coworker, Lisa?
+            hint: 先叫 Emma，再问她见过谁
+          - zh: 你见过他了吗？
+            answer: Have you met him yet?
+            hint: yet 表示到现在为止
+          - zh: 她见过我们的财务经理吗？
+            answer: Has she met our finance manager?
+            hint: 换成她，用 Has she met
+          - zh: 你还没见过 Lucy。你见过她吗？
+            answer: You haven't met Lucy. Have you met her?
+            hint: 先说还没见过，再确认
+      - key: have-you-met-listen
+        type: pattern_drill
+        title: 听懂 Have you met
+        pattern: Have you met [someone]?
+        patternMeaning: 你见过某人吗？
+        direction: en_to_zh
+        items:
+          - en: Have you met Daniel?
+            answer: 你见过 Daniel 吗？
+            hint: met 是 meet 的过去分词
+          - en: Have you met my friend, Lucy?
+            answer: 你见过我的朋友 Lucy 吗？
+            hint: my friend 说明关系
+          - en: I don't think you've met Emma. Have you met her?
+            answer: 我想你还没见过 Emma。你见过她吗？
+            hint: don't think you've met 是推测还不认识

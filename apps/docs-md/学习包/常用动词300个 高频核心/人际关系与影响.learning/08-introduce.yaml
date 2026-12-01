@@ -1,0 +1,386 @@
+learning:
+  exercises:
+    pipeline:
+      - key: introduce-you-to-colleague
+        kind: chunk
+        type: chunk_substitution
+        title: 说把同事介绍给你
+        chunk: let me introduce you to my colleague
+        chunkMeaning: 把你介绍给同事
+        direction: zh_to_en
+        items:
+          - zh: 让我把你介绍给我的同事。
+            answer: Let me introduce you to my colleague.
+            hint: Let me introduce you to
+          - zh: 会上他先把我介绍给新经理。
+            answer: At the meeting, he introduced me to the new manager first.
+            hint: At the meeting；introduced me to
+          - zh: 进门后别忘了把我们介绍给来宾。
+            answer: After walking in, don't forget to introduce us to the guests.
+            hint: don't forget to introduce
+      - key: briefly-introduce-project
+        kind: chunk
+        type: chunk_substitution
+        title: 说简单介绍项目
+        chunk: briefly introduce the project
+        chunkMeaning: 简要介绍项目
+        direction: zh_to_en
+        items:
+          - zh: 我先简单介绍一下项目。
+            answer: Let me briefly introduce the project.
+            hint: Let me briefly introduce
+          - zh: 主持人用五分钟介绍了方案。
+            answer: The host briefly introduced the proposal in five minutes.
+            hint: briefly introduced；in five minutes
+          - zh: 幻灯片太多，没时间细讲，只好概述。
+            answer: There were too many slides—we could only briefly introduce the project.
+            hint: could only briefly introduce
+      - key: introduce-yourself
+        kind: chunk
+        type: chunk_substitution
+        title: 说自我介绍
+        chunk: introduce yourself
+        chunkMeaning: 自我介绍
+        direction: zh_to_en
+        items:
+          - zh: 请你自我介绍一下。
+            answer: Could you introduce yourself?
+            hint: Could you introduce yourself
+          - zh: 我紧张得忘了好好自我介绍。
+            answer: I was so nervous that I forgot to properly introduce myself.
+            hint: forgot to properly introduce myself
+          - zh: 新人第一天都要做自我介绍。
+            answer: New hires introduce themselves on day one.
+            hint: introduce themselves
+      - key: introduce-someone-to-jazz
+        kind: chunk
+        type: chunk_substitution
+        title: 说把人领进新世界
+        chunk: introduce someone to something
+        chunkMeaning: 让某人接触某事物
+        direction: zh_to_en
+        items:
+          - zh: 是他把我带进了爵士乐。
+            answer: He introduced me to jazz.
+            hint: introduced me to
+          - zh: 导师几年前就把我引到了这个领域。
+            answer: My mentor introduced me to the field years ago.
+            hint: introduced me to the field
+          - zh: 那本书让我第一次接触到极简主义。
+            answer: That book introduced me to minimalism for the first time.
+            hint: for the first time
+      - key: introduce-new-policy
+        kind: chunk
+        type: chunk_substitution
+        title: 说推出新政策
+        chunk: introduce a new policy
+        chunkMeaning: 实行新政策
+        direction: zh_to_en
+        items:
+          - zh: 公司上周推出了新政策。
+            answer: The company introduced a new policy last week.
+            hint: introduced a new policy
+          - zh: 他们下月打算推出远程办公规定。
+            answer: They plan to introduce a new remote-work policy next month.
+            hint: plan to introduce
+          - zh: 新政策推出前得先培训员工。
+            answer: Staff need training before we introduce the new policy.
+            hint: before we introduce
+      - key: introduce-new-feature
+        kind: chunk
+        type: chunk_substitution
+        title: 说上线新功能
+        chunk: introduce a new feature
+        chunkMeaning: 添加新功能
+        direction: zh_to_en
+        items:
+          - zh: 这次更新增加了搜索功能。
+            answer: This update introduced a new search feature.
+            hint: introduced a new search feature
+          - zh: 产品团队要在季度末推出协作工具。
+            answer: The product team will introduce a new collaboration feature at quarter-end.
+            hint: will introduce
+          - zh: 用户抱怨前，我们本不该匆忙上线。
+            answer: We shouldn't have rushed to introduce the new feature before users complained.
+            hint: rushed to introduce
+      - key: introduce-a-concept
+        kind: chunk
+        type: chunk_substitution
+        title: 说引入一个概念
+        chunk: introduce a concept
+        chunkMeaning: 提出概念
+        direction: zh_to_en
+        items:
+          - zh: 这一章介绍了几个核心概念。
+            answer: This chapter introduces several key concepts.
+            hint: introduces several key concepts
+          - zh: 老师先用例子引出「同理心」这个概念。
+            answer: The teacher used an example to introduce the concept of empathy.
+            hint: introduce the concept of
+          - zh: 讨论前我得先解释一下这个词什么意思。
+            answer: Before the discussion, I need to introduce what the term means.
+            hint: introduce what the term means
+      - key: be-introduced-to-idea
+        kind: chunk
+        type: chunk_substitution
+        title: 说接触到某个想法
+        chunk: be introduced to the idea
+        chunkMeaning: 第一次听说某想法
+        direction: zh_to_en
+        items:
+          - zh: 我是很多年前才接触到这个想法的。
+            answer: I was introduced to the idea years ago.
+            hint: was introduced to the idea
+          - zh: 她在大学才第一次听说正念。
+            answer: She was introduced to mindfulness in college.
+            hint: was introduced to mindfulness
+          - zh: 孩子通过绘本才认识环保这个词。
+            answer: Kids were introduced to the idea of sustainability through picture books.
+            hint: were introduced to the idea of
+      - key: introduce-yourself-properly
+        kind: chunk
+        type: chunk_substitution
+        title: 说正式地做自我介绍
+        chunk: introduce yourself properly
+        chunkMeaning: 得体地自我介绍
+        direction: zh_to_en
+        items:
+          - zh: 电话里得先正式自我介绍。
+            answer: You need to introduce yourself properly on the call.
+            hint: introduce yourself properly
+          - zh: 他进门没报姓名，显得很突兀。
+            answer: He walked in without introducing himself properly.
+            hint: without introducing himself properly
+          - zh: 面试一开始就请候选人自我介绍。
+            answer: At the start of the interview, candidates introduce themselves properly.
+            hint: At the start of the interview
+      - key: invite-feedback-on-draft
+        kind: chunk
+        type: chunk_substitution
+        title: 说欢迎对草稿提意见
+        chunk: invite feedback on the draft
+        chunkMeaning: 征集对草稿的反馈
+        direction: zh_to_en
+        items:
+          - zh: 欢迎大家对草稿提意见。
+            answer: Please invite feedback on the draft.
+            hint: invite feedback on the draft
+          - zh: 她在邮件里请大家帮忙看初稿。
+            answer: She invited feedback on the draft in her email.
+            hint: invited feedback on the draft
+          - zh: 设计稿挂出来之后，团队就开始收反馈了。
+            answer: After the mock-up went up, the team invited feedback on the draft.
+            hint: After the mock-up went up
+      - key: talking-without-introducing
+        kind: chunk
+        type: chunk_substitution
+        title: 说聊了半天没介绍
+        chunk: without introducing myself
+        chunkMeaning: 没先自我介绍
+        direction: zh_to_en
+        items:
+          - zh: 我说了半天才意识到自己没做自我介绍。
+            answer: 'I''d been talking for ten minutes without introducing myself.'
+            hint: 'I''d been talking；without introducing myself'
+          - zh: 别一上来就讲方案，先打个招呼。
+            answer: Don't jump into the plan—introduce yourself first.
+            hint: introduce yourself first
+          - zh: 他热情寒暄，却一直没报姓名。
+            answer: He chatted warmly but never introduced himself properly.
+            hint: never introduced himself properly
+      - key: introduce-listen
+        kind: chunk
+        type: chunk_substitution
+        title: 听懂介绍相关的说法
+        chunk: introduce
+        chunkMeaning: 介绍
+        direction: en_to_zh
+        items:
+          - en: Let me introduce you to my colleague Emma.
+            answer: 让我把你介绍给我的同事艾玛。
+            hint: my colleague Emma
+          - en: 'I was introduced to the idea years ago.'
+            answer: 很多年前我就接触过这个想法了。
+            hint: years ago
+          - en: This update introduced a new search feature.
+            answer: 这次更新加入了新的搜索功能。
+            hint: new search feature
+      - key: introduce-state
+        type: vocab_sentence_building
+        title: 说介绍人与介绍事物
+        vocabWord: introduce
+        vocabMeaning: 介绍
+        direction: zh_to_en
+        patterns:
+          - chunk: introduce someone to someone
+            items:
+              - zh: 我把你介绍给项目经理。
+                answer: Let me introduce you to the project manager.
+                hint: the project manager
+              - zh: 学姐把我带进了辩论社。
+                answer: My senior introduced me to the debate club.
+                hint: the debate club
+          - chunk: introduce yourself
+            items:
+              - zh: 请大家用一分钟自我介绍。
+                answer: Please take a minute to introduce yourself.
+                hint: take a minute to
+              - zh: 他忘了在电话里报姓名。
+                answer: He forgot to introduce himself on the call.
+                hint: on the call
+          - chunk: introduce a new policy
+            items:
+              - zh: 人事部下周要推考勤新规。
+                answer: HR will introduce a new attendance policy next week.
+                hint: attendance policy
+              - zh: 学校今年实行了手机管理新规。
+                answer: The school introduced a new phone policy this year.
+                hint: introduced a new phone policy
+      - key: introduce-a-to-b-other
+        type: pattern_drill
+        title: 把别人介绍给别的人
+        pattern: Let me introduce [someone] to [someone].
+        patternMeaning: 让我把……介绍给……
+        direction: zh_to_en
+        items:
+          - zh: 让我把你介绍给法务同事。
+            answer: Let me introduce you to someone on the legal team.
+            hint: someone on the legal team
+          - zh: 他想把女儿介绍给导师认识。
+            answer: He wants to introduce his daughter to her mentor.
+            hint: introduce his daughter to
+          - zh: 主持人请嘉宾互相认识一下。
+            answer: The host asked the guests to introduce themselves to each other.
+            hint: introduce themselves to each other
+      - key: introduce-yourself-other
+        type: pattern_drill
+        title: 在别的场合自我介绍
+        pattern: introduce yourself
+        patternMeaning: 自我介绍
+        direction: zh_to_en
+        items:
+          - zh: 网课第一周记得在讨论区自我介绍。
+            answer: Remember to introduce yourself in the forum during week one.
+            hint: in the forum
+          - zh: 她面试时自我介绍很流畅。
+            answer: She introduced herself smoothly in the interview.
+            hint: introduced herself smoothly
+          - zh: 你们轮流用英文介绍一下自己。
+            answer: Take turns introducing yourselves in English.
+            hint: Take turns；yourselves
+      - key: introduce-to-something-other
+        type: pattern_drill
+        title: 把人领进别的话题或爱好
+        pattern: introduce [someone] to [something]
+        patternMeaning: 让某人接触
+        direction: zh_to_en
+        items:
+          - zh: 叔叔把我带进了摄影。
+            answer: My uncle introduced me to photography.
+            hint: photography
+          - zh: 这本书会向读者介绍人工智能的基本概念。
+            answer: The book introduces readers to the basics of AI.
+            hint: introduces readers to the basics of
+          - zh: 游学项目让孩子接触了另一种文化。
+            answer: The exchange program introduced the kids to another culture.
+            hint: introduced the kids to
+      - key: introduce-policy-feature-other
+        type: pattern_drill
+        title: 推出别的政策或功能
+        pattern: introduce [something] new
+        patternMeaning: 推出新的……
+        direction: zh_to_en
+        items:
+          - zh: 平台准备推出新的隐私设置。
+            answer: The platform is about to introduce new privacy settings.
+            hint: new privacy settings
+          - zh: 该市去年推出了垃圾分类新规。
+            answer: The city introduced a new waste-sorting rule last year.
+            hint: waste-sorting rule
+          - zh: 我们不想仓促上线未经测试的功能。
+            answer: We don't want to introduce an untested feature in a hurry.
+            hint: untested feature
+      - key: briefly-introduce-other
+        type: pattern_drill
+        title: 简要介绍别的话题
+        pattern: briefly introduce [something]
+        patternMeaning: 简要介绍
+        direction: zh_to_en
+        items:
+          - zh: 我先简单介绍一下背景。
+            answer: Let me briefly introduce the background.
+            hint: the background
+          - zh: 发言人用三分钟概述了议程。
+            answer: The spokesperson briefly introduced the agenda in three minutes.
+            hint: briefly introduced the agenda
+          - zh: 时间紧，只能粗略讲讲团队结构。
+            answer: Time is tight—we can only briefly introduce the team structure.
+            hint: team structure
+      - key: be-introduced-other
+        type: pattern_drill
+        title: 说在别处第一次听说
+        pattern: be introduced to [something]
+        patternMeaning: 接触到
+        direction: zh_to_en
+        items:
+          - zh: 我是在工作坊里第一次听说这套方法的。
+            answer: I was introduced to the method at a workshop.
+            hint: at a workshop
+          - zh: 孩子通过纪录片了解了海洋保护。
+            answer: The children were introduced to ocean conservation through a documentary.
+            hint: ocean conservation
+          - zh: 新员工入职培训会介绍公司价值观。
+            answer: New hires are introduced to the company values during onboarding.
+            hint: company values；onboarding
+      - key: introduce-you-build
+        type: sentence_decomposition
+        title: 把介绍同事说完整
+        sourceKind: chunk
+        sourceText: let me introduce you to my colleague
+        fullSentence: Before the client call, let me introduce you to my colleague Lin, who handles billing.
+        fullSentenceZh: 客户会前，让我先把你介绍给负责账务的同事小林。
+        levels:
+          - level: 1
+            label: 核心句
+            en: Let me introduce you to my colleague.
+            zh: 让我把你介绍给我的同事。
+            highlight: ''
+            hint: 先说介绍给同事
+          - level: 2
+            label: 加场合
+            en: Before the client call, let me introduce you to my colleague.
+            zh: 客户会前，让我先把你介绍给同事。
+            highlight: Before the client call
+            hint: 加上客户会前
+          - level: 3
+            label: 完整句
+            en: Before the client call, let me introduce you to my colleague Lin, who handles billing.
+            zh: 客户会前，让我先把你介绍给负责账务的同事小林。
+            highlight: who handles billing
+            hint: 补上同事负责什么
+      - key: introduce-yourself-build
+        type: sentence_decomposition
+        title: 把自我介绍说完整
+        sourceKind: chunk
+        sourceText: introduce yourself properly
+        fullSentence: When you join the video call, introduce yourself properly and say which team you're on.
+        fullSentenceZh: 进视频会议时，请先得体地自我介绍，并说明你在哪个团队。
+        levels:
+          - level: 1
+            label: 核心句
+            en: Introduce yourself properly.
+            zh: 请得体地自我介绍。
+            highlight: ''
+            hint: 先说得体自我介绍
+          - level: 2
+            label: 加场合
+            en: When you join the video call, introduce yourself properly.
+            zh: 进视频会议时，请得体地自我介绍。
+            highlight: When you join the video call
+            hint: 加上进视频会议时
+          - level: 3
+            label: 完整句
+            en: When you join the video call, introduce yourself properly and say which team you're on.
+            zh: 进视频会议时，请先得体地自我介绍，并说明你在哪个团队。
+            highlight: which team you're on
+            hint: 补上说明所在团队

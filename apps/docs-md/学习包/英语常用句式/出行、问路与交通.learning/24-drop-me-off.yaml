@@ -1,0 +1,41 @@
+learning:
+  exercises:
+    pipeline:
+      - key: drop-me-off
+        type: pattern_drill
+        title: Please drop me off：入口、这里、正门和她
+        pattern: Please drop me off at [place].
+        patternMeaning: 请在……让我下车。
+        direction: zh_to_en
+        items:
+          - zh: 请在入口让我下车。
+            answer: Please drop me off at the entrance.
+            hint: drop off 是停车让人下
+          - zh: 你可以在这里让我下车。
+            answer: You can drop me off here.
+            hint: here 前面不加 at
+          - zh: 请在酒店门口让我下车。
+            answer: Please drop me off in front of the hotel.
+            hint: in front of 是在门口
+          - zh: 别在车站让我下。在正门让我下。
+            answer: Don't drop me off at the station. Drop me off at the main entrance.
+            hint: main entrance 是正门
+          - zh: 请在下一个街角让她下车。
+            answer: Please drop her off at the next corner.
+            hint: her 换成她，corner 是街角
+      - key: drop-me-off-listen
+        type: pattern_drill
+        title: 听懂在哪里下车
+        pattern: Please drop me off at [place].
+        patternMeaning: 请在……让我下车。
+        direction: en_to_zh
+        items:
+          - en: You can drop me off at the main entrance.
+            answer: 你可以在正门让我下车。
+            hint: main entrance 是正门
+          - en: Please drop me off in front of the museum.
+            answer: 请在博物馆门口让我下车。
+            hint: in front of 是在前面
+          - en: 'A: Where should I stop? B: Please drop me off in front of the hotel.'
+            answer: A：我停在哪里？B：请在酒店门口让我下车。
+            hint: stop 这里是停车

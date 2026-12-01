@@ -1,0 +1,41 @@
+learning:
+  exercises:
+    pipeline:
+      - key: not-in-the-mood
+        type: pattern_drill
+        title: I'm not really in the mood：电影、出去、徒步、逛街
+        pattern: I'm not really in the mood for [noun / V-ing phrase].
+        patternMeaning: 我现在不太想……
+        direction: zh_to_en
+        items:
+          - zh: 我现在不太想看电影。
+            answer: I'm not really in the mood for a movie.
+            hint: in the mood for 是有心情做
+          - zh: 我现在不太想出去。
+            answer: I'm not really in the mood for going out.
+            hint: going out 用 V-ing
+          - zh: 她这周不太想徒步。
+            answer: She's not really in the mood for hiking this week.
+            hint: this week 是这周
+          - zh: 我有心情喝咖啡。不过不太想逛街。
+            answer: I'm in the mood for coffee. But I'm not really in the mood for shopping.
+            hint: 正面和负面对照
+          - zh: 今晚想出去吗？不太想，我现在没什么心情出去。
+            answer: 'A: Want to go out tonight? B: Not really. I''m not in the mood for going out.'
+            hint: Not really 先接住
+      - key: not-in-the-mood-listen
+        type: pattern_drill
+        title: 听懂没什么心情
+        pattern: I'm not really in the mood for [noun / V-ing phrase].
+        patternMeaning: 我现在不太想……
+        direction: en_to_zh
+        items:
+          - en: I'm not really in the mood for dinner.
+            answer: 我现在不太想吃晚饭。
+            hint: dinner 是晚饭
+          - en: He's not in the mood for a movie.
+            answer: 他没什么心情看电影。
+            hint: 换成 he
+          - en: 'A: Want to go hiking? B: Honestly, I''m not really in the mood for hiking this week.'
+            answer: A：想去徒步吗？B：说实话，我这周不太想徒步。
+            hint: Honestly 是说实话

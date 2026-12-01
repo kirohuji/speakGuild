@@ -1,0 +1,386 @@
+learning:
+  exercises:
+    pipeline:
+      - key: run-program-again
+        kind: chunk
+        type: chunk_substitution
+        title: 说再运行一次程序
+        chunk: run the program again
+        chunkMeaning: 再跑一遍程序
+        direction: zh_to_en
+        items:
+          - zh: 日志里出现空指针，开发让 QA 重跑脚本。
+            answer: After a null pointer in the logs, dev asked QA to run the program again.
+            hint: null pointer
+          - zh: 改过环境变量后请重新执行训练入口。
+            answer: After changing env vars, run the program again.
+            hint: env vars
+          - zh: 学生作业报错，助教说保存后再启动。
+            answer: Your homework crashed—save and run the program again.
+            hint: Your homework crashed
+      - key: run-meeting-today
+        kind: chunk
+        type: chunk_substitution
+        title: 说今天我来主持会议
+        chunk: I'll run the meeting today
+        chunkMeaning: 今天由我主持会
+        direction: zh_to_en
+        items:
+          - zh: 经理出差，产品代为主持站会。
+            answer: The manager is away—product will run the meeting today.
+            hint: product will
+          - zh: 榜单更新出错，值班组长顶框主持复盘。
+            answer: After a ranking bug, the on-call lead will run the meeting today.
+            hint: on-call lead
+          - zh: 实习生首次独自控场客户演示会。
+            answer: The intern will run the meeting today—the client demo.
+            hint: client demo
+      - key: everything-running-smoothly
+        kind: chunk
+        type: chunk_substitution
+        title: 说现在一切顺利
+        chunk: everything is running smoothly now
+        chunkMeaning: 现在运转顺畅
+        direction: zh_to_en
+        items:
+          - zh: 割接完成后值班群里终于安静了。
+            answer: After the cutover, everything is running smoothly now in the war room.
+            hint: cutover
+          - zh: 婚礼彩排一遍过，灯光音响都稳。
+            answer: Rehearsal went clean—everything is running smoothly now.
+            hint: Rehearsal
+          - zh: 新收银系统上线第二天门店没再报障。
+            answer: Day two after POS go-live, everything is running smoothly now.
+            hint: POS go-live
+      - key: run-more-tests
+        kind: chunk
+        type: chunk_substitution
+        title: 说多跑些测试
+        chunk: run more tests
+        chunkMeaning: 多做测试
+        direction: zh_to_en
+        items:
+          - zh: 回归没过，测试经理让今夜加密用例。
+            answer: Regression failed—run more tests tonight.
+            hint: tonight
+          - zh: 疫苗批次质疑声大，监管要求补抽检。
+            answer: With public doubt, regulators want us to run more tests on the batch.
+            hint: on the batch
+          - zh: 模型漂移报警后研发自动加跑对照组。
+            answer: After drift alerts, R&D will run more tests against the control set.
+            hint: control set
+      - key: runs-automatically
+        kind: chunk
+        type: chunk_substitution
+        title: 说作业每晚自动跑
+        chunk: job runs automatically every night
+        chunkMeaning: 任务每晚自动执行
+        direction: zh_to_en
+        items:
+          - zh: 台账同步 cron 半夜两点打快照。
+            answer: The ledger job runs automatically every night at two.
+            hint: at two
+          - zh: 杀毒定义更新无人值守也会拉。
+            answer: AV defs run automatically every night on managed PCs.
+            hint: managed PCs
+          - zh: 冷库温度报告每晚推送到值班机。
+            answer: The cold-room report job runs automatically every night.
+            hint: cold-room report
+      - key: runs-in-background
+        kind: chunk
+        type: chunk_substitution
+        title: 说进程在后台跑
+        chunk: process runs in the background
+        chunkMeaning: 进程后台运行
+        direction: zh_to_en
+        items:
+          - zh: 视频转码别让前台卡死，丢后台就行。
+            answer: For transcoding, let the process run in the background.
+            hint: transcoding
+          - zh: 同步盘图标一转，上传其实还在托底跑。
+            answer: The sync icon spins while the process runs in the background.
+            hint: sync icon
+          - zh: 杀毒全盘扫时你仍能写文档。
+            answer: During full scans the process runs in the background—you can still type.
+            hint: full scans
+      - key: ran-into-problem
+        kind: chunk
+        type: chunk_substitution
+        title: 说测试时遇到问题
+        chunk: ran into a problem during testing
+        chunkMeaning: 测试过程中碰到问题
+        direction: zh_to_en
+        items:
+          - zh: 灰度第二天埋点突然全零。
+            answer: On day two of beta we ran into a problem during testing—zero events.
+            hint: zero events
+          - zh: 新药动物实验里对照组异常死亡。
+            answer: In animal trials we ran into a problem during testing in the control arm.
+            hint: control arm
+          - zh: 车机在荒漠路试中 GPS 漂移到海里。
+            answer: On desert road tests we ran into a problem during testing with GPS drift.
+            hint: GPS drift
+      - key: running-out-of-storage
+        kind: chunk
+        type: chunk_substitution
+        title: 说存储快用完了
+        chunk: "we're running out of storage"
+        chunkMeaning: 存储空间将尽
+        direction: zh_to_en
+        items:
+          - zh: 监控盘报警，只剩百分之三空余。
+            answer: The monitor disk is red—we're running out of storage.
+            hint: monitor disk
+          - zh: 手机提示 iCloud 满了，照片停备份。
+            answer: iCloud pinged us—we're running out of storage on photos.
+            hint: on photos
+          - zh: 仓库 WMS 日志把磁盘撑爆在即。
+            answer: WMS logs show we're running out of storage on the warehouse node.
+            hint: warehouse node
+      - key: run-through-checklist
+        kind: chunk
+        type: chunk_substitution
+        title: 说再过一遍清单
+        chunk: run through the checklist once more
+        chunkMeaning: 再把清单过一遍
+        direction: zh_to_en
+        items:
+          - zh: 发射前指挥要各岗位口头复述项。
+            answer: Before launch, command wants us to run through the checklist once more.
+            hint: Before launch
+          - zh: 客户审计进场前 PM 拉大家再过文档清单。
+            answer: Ahead of the audit, the PM asked us to run through the checklist once more.
+            hint: Ahead of the audit
+          - zh: 手术团队消毒前护士默念器械点验表。
+            answer: Before scrub-in, nursing will run through the checklist once more.
+            hint: scrub-in
+      - key: server-runs-all-day
+        kind: chunk
+        type: chunk_substitution
+        title: 说服务器全天开着
+        chunk: server runs all day
+        chunkMeaning: 服务器整日运转
+        direction: zh_to_en
+        items:
+          - zh: 社区团购小程序饭点峰值不能宕。
+            answer: The grocery mini-app server runs all day for meal peaks.
+            hint: meal peaks
+          - zh: 医院 PACS 影像节点不收工。
+            answer: The PACS node runs all day for imaging access.
+            hint: imaging access
+          - zh: 矿场监控主机主备都常开保算力。
+            answer: Both mining monitor hosts run all day for hash visibility.
+            hint: hash visibility
+      - key: runs-small-business
+        kind: chunk
+        type: chunk_substitution
+        title: 说经营一家小生意
+        chunk: runs a small business
+        chunkMeaning: 经营小企业
+        direction: zh_to_en
+        items:
+          - zh: 她在老城区街口经营一家花店。
+            answer: She runs a small business—a flower shop on the old-town corner.
+            hint: flower shop
+          - zh: 表哥回乡后开了一家农机修理铺。
+            answer: After moving back, my cousin runs a small business fixing farm machines.
+            hint: fixing farm machines
+          - zh: 夫妻俩在游客码头旁经营奶茶档。
+            answer: The couple runs a small business, a milk-tea stall by the pier.
+            hint: milk-tea stall
+      - key: run-listen
+        kind: chunk
+        type: chunk_substitution
+        title: 听懂 run 的程序、会议与顺利
+        chunk: run
+        chunkMeaning: 运行；主持；进行
+        direction: en_to_zh
+        items:
+          - en: I'll run the meeting today so our lead can finish the board deck.
+            answer: 今天我来主持会，好让主管赶完董事会材料。
+            hint: board deck
+          - en: After the patch, everything is running smoothly now on staging.
+            answer: 补丁后，预发环境现在一切顺畅。
+            hint: staging
+          - en: We ran into a problem during testing when the API rate limit dropped to zero.
+            answer: 测试时我们遇到问题——接口限流被清零了。
+            hint: rate limit
+      - key: run-state
+        type: vocab_sentence_building
+        title: 说跑程序、主持会议与顺畅运转
+        vocabWord: run
+        vocabMeaning: 运行；主持
+        direction: zh_to_en
+        patterns:
+          - chunk: run the program
+            items:
+              - zh: 改完配置后请重跑批处理入口。
+                answer: After editing config, run the program entry for the batch job.
+                hint: batch job
+              - zh: 学生请先跑样例再交作业。
+                answer: Students—run the sample program before you submit.
+                hint: sample program
+          - chunk: run the meeting
+            items:
+              - zh: 副总监代主持季度战略会。
+                answer: The deputy will run the meeting for quarterly strategy.
+                hint: quarterly strategy
+              - zh: 轮值 Scrum Master 主持今日站会。
+                answer: Today's Scrum Master will run the meeting for stand-up.
+                hint: stand-up
+          - chunk: run smoothly
+            items:
+              - zh: 换班后呼叫中心队列应不再积压。
+                answer: After the shift swap, calls should run smoothly without backlog.
+                hint: without backlog
+              - zh: 节庆票务上线后购票应不卡顿。
+                answer: After tickets go live, checkout should run smoothly for the festival.
+                hint: checkout
+      - key: i-ran-something
+        type: pattern_drill
+        title: 说自己运行过别的东西
+        pattern: I ran [something].
+        patternMeaning: 我运行了……
+        direction: zh_to_en
+        items:
+          - zh: 我中午用笔记本跑完仿真。
+            answer: I ran the simulation on my laptop at noon.
+            hint: simulation
+          - zh: 昨晚我在家里 gpu 上训了一版小模型。
+            answer: Last night I ran a small model train on my home GPU.
+            hint: small model train
+          - zh: 我手动触发了一次数据库迁移脚本。
+            answer: I ran the database migration script manually.
+            hint: migration script
+      - key: something-runs-on
+        type: pattern_drill
+        title: 说某物依赖什么运行
+        pattern: '[Something] runs on [something].'
+        patternMeaning: ……在……上运行
+        direction: zh_to_en
+        items:
+          - zh: 这套 MES 只支持 Linux 工控机。
+            answer: This MES runs on Linux industrial PCs only.
+            hint: Linux industrial PCs
+          - zh: 老 VB 工具仍在 Win7 虚拟机上转。
+            answer: The legacy VB tool runs on a Win7 VM.
+            hint: Win7 VM
+          - zh: 移动端小游戏在浏览器 canvas 里跑。
+            answer: The mini-game runs on browser canvas on phones.
+            hint: browser canvas
+      - key: ran-into-other
+        type: pattern_drill
+        title: 说在别的事上碰到麻烦
+        pattern: I ran into [something].
+        patternMeaning: 我遇到……
+        direction: zh_to_en
+        items:
+          - zh: 报关时我碰到禁运品名单更新。
+            answer: At customs I ran into an updated embargo list.
+            hint: embargo list
+          - zh: 装机时我撞到机箱风道不够宽。
+            answer: During the build I ran into tight case airflow.
+            hint: tight case airflow
+          - zh: 访谈中我撞见受访者不愿谈薪酬。
+            answer: In the interview I ran into reluctance on salary.
+            hint: reluctance on salary
+      - key: run-meeting-other
+        type: pattern_drill
+        title: 说主持别的会议
+        pattern: run [a meeting]
+        patternMeaning: 主持……
+        direction: zh_to_en
+        items:
+          - zh: 法务主持供应商合规问答环节。
+            answer: Legal will run the vendor compliance Q&A.
+            hint: compliance Q&A
+          - zh: 学长主持毕设中期答辩。
+            answer: The senior student will run the midterm thesis defense.
+            hint: midterm thesis defense
+          - zh: 志愿者主持社区预算听证会。
+            answer: A volunteer will run the community budget hearing.
+            hint: budget hearing
+      - key: run-smoothly-other
+        type: pattern_drill
+        title: 说别的流程运转顺畅
+        pattern: '[something] runs smoothly'
+        patternMeaning: ……顺利运行
+        direction: zh_to_en
+        items:
+          - zh: 换自动路由器后校园网高峰不挤。
+            answer: After the new router, campus Wi-Fi runs smoothly at peak.
+            hint: at peak
+          - zh: 调队列之后直播带货支付很少超时。
+            answer: Checkout runs smoothly now during live commerce.
+            hint: live commerce
+          - zh: 合并仓库后出库扫描极少报错。
+            answer: Outbound scanning runs smoothly after the warehouse merge.
+            hint: warehouse merge
+      - key: run-automatically-other
+        type: pattern_drill
+        title: 说别的任务自动执行
+        pattern: '[something] runs automatically'
+        patternMeaning: ……自动运行
+        direction: zh_to_en
+        items:
+          - zh: 教师机每晚自动备份课件到 NAS。
+            answer: Teacher laptops run backups automatically every night to the NAS.
+            hint: every night
+          - zh: 灌溉阀在土壤湿度低时自行打开。
+            answer: Valves run automatically when soil moisture drops.
+            hint: soil moisture
+          - zh: 风控规则在新交易进来时自动计分。
+            answer: Risk rules run automatically on each new trade.
+            hint: each new trade
+      - key: run-smoothly-build
+        type: sentence_decomposition
+        title: 把一切顺利说完整
+        sourceKind: chunk
+        sourceText: everything is running smoothly now
+        fullSentence: We rolled back one bad config, warmed the cache, and now everything is running smoothly now—support tickets are quiet again.
+        fullSentenceZh: 我们回滚了错误配置、预热了缓存，现在一切顺畅——工单区又安静了。
+        levels:
+          - level: 1
+            label: 核心句
+            en: Everything is running smoothly now.
+            zh: 现在一切顺利运行。
+            highlight: ''
+            hint: 先说现在顺畅
+          - level: 2
+            label: 加动作
+            en: We rolled back one bad config, and everything is running smoothly now.
+            zh: 我们回滚了错误配置，现在一切顺畅。
+            highlight: rolled back one bad config
+            hint: 补回滚配置
+          - level: 3
+            label: 完整句
+            en: We rolled back one bad config, warmed the cache, and now everything is running smoothly now—support tickets are quiet again.
+            zh: 我们回滚了错误配置、预热了缓存，现在一切顺畅——工单区又安静了。
+            highlight: support tickets are quiet again
+            hint: 补上工单安静
+      - key: run-meeting-build
+        type: sentence_decomposition
+        title: 把主持会议说完整
+        sourceKind: chunk
+        sourceText: I'll run the meeting today
+        fullSentence: Our lead is stuck in customs, so I'll run the meeting today and keep the roadmap review on schedule.
+        fullSentenceZh: 主管卡在海关，所以今天我来主持会，让路线图评审按期进行。
+        levels:
+          - level: 1
+            label: 核心句
+            en: I'll run the meeting today.
+            zh: 今天我来主持会议。
+            highlight: ''
+            hint: 先说今天我来主持
+          - level: 2
+            label: 加原因
+            en: Our lead is away, so I'll run the meeting today.
+            zh: 主管不在，所以今天我来主持会议。
+            highlight: Our lead is away
+            hint: 补上主管不在
+          - level: 3
+            label: 完整句
+            en: Our lead is stuck in customs, so I'll run the meeting today and keep the roadmap review on schedule.
+            zh: 主管卡在海关，所以今天我来主持会，让路线图评审按期进行。
+            highlight: keep the roadmap review on schedule
+            hint: 补上路线图评审按期

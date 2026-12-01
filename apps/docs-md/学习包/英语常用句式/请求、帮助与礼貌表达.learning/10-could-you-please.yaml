@@ -1,0 +1,41 @@
+learning:
+  exercises:
+    pipeline:
+      - key: could-you-please
+        type: pattern_drill
+        title: Could you please：再说一遍、在这里等、再发一次
+        pattern: Could you please [verb phrase]?
+        patternMeaning: 可以麻烦你……吗？
+        direction: zh_to_en
+        items:
+          - zh: 可以麻烦你再说一遍吗？
+            answer: Could you please repeat that?
+            hint: please 放在 could you 后面
+          - zh: 可以请你在这里等一下吗？
+            answer: Could you please wait here?
+            hint: wait here 是在这里等
+          - zh: 她可以麻烦你再发一次吗？
+            answer: Could she please send it again?
+            hint: 换成 she
+          - zh: please 加一次就够。可以麻烦你再发一次吗？
+            answer: One please is enough. Could you please send it again?
+            hint: send it again 是再发一次
+          - zh: 可以麻烦你再发一次吗？可以，没问题。
+            answer: 'A: Could you please send it again? B: Sure, no problem.'
+            hint: Sure, no problem 是可以没问题
+      - key: could-you-please-listen
+        type: pattern_drill
+        title: 听懂 Could you please
+        pattern: Could you please [verb phrase]?
+        patternMeaning: 可以麻烦你……吗？
+        direction: en_to_zh
+        items:
+          - en: Could you please repeat that?
+            answer: 可以麻烦你再说一遍吗？
+            hint: repeat that 是再说一遍
+          - en: Could you please wait here?
+            answer: 可以请你在这里等一下吗？
+            hint: wait here 是在这里等
+          - en: 'A: Could you please send it again? B: Sure, no problem.'
+            answer: A：可以麻烦你再发一次吗？B：可以，没问题。
+            hint: no problem 是没问题

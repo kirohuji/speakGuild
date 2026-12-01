@@ -1,0 +1,67 @@
+learning:
+  exercises:
+    pipeline:
+      - key: 01-read-forms
+        type: pattern_drill
+        title: read：三种形式选用
+        pattern: read / read / read
+        patternMeaning: 阅读、朗读。
+        direction: zh_to_en
+        items:
+          - zh: 我每天晚上睡前都会看书。（原形）
+            answer: I read before bed every night.
+            hint: 习惯/现在：用原形 V1
+          - zh: 我想读这本书。（原形）
+            answer: I want to read this book.
+            hint: 习惯/现在：用原形 V1
+          - zh: 我昨天把整本书读完了。（过去式）
+            answer: I read the whole book yesterday.
+            hint: 过去事件：用过去式 V2
+          - zh: 这本书我以前读过。（过去分词）
+            answer: I've read this book before.
+            hint: 完成时或被动：用过去分词 V3
+      - key: 01-read-forms-listen
+        type: pattern_drill
+        title: 听辨 read 的形式
+        pattern: read / read / read
+        patternMeaning: 阅读、朗读。
+        direction: en_to_zh
+        items:
+          - en: I read before bed every night.
+            answer: 我每天晚上睡前都会看书。（原形）
+            hint: 先找时态线索，再判断是 V1 / V2 / V3
+          - en: I want to read this book.
+            answer: 我想读这本书。（原形）
+            hint: 先找时态线索，再判断是 V1 / V2 / V3
+          - en: I read the whole book yesterday.
+            answer: 我昨天把整本书读完了。（过去式）
+            hint: 先找时态线索，再判断是 V1 / V2 / V3
+          - en: I've read this book before.
+            answer: 这本书我以前读过。（过去分词）
+            hint: 先找时态线索，再判断是 V1 / V2 / V3
+      - key: 01-read-form-ladder
+        type: sentence_decomposition
+        title: read：从现在到过去再到完成
+        sourceKind: pattern
+        sourceText: read / read / read
+        fullSentence: I've read this book before.
+        fullSentenceZh: 这本书我以前读过。
+        levels:
+          - level: 1
+            label: 现在/习惯（V1）
+            en: I read before bed every night.
+            zh: 我每天晚上睡前都会看书。
+            hint: 习惯/现在：用原形 V1
+            highlight: ''
+          - level: 2
+            label: 过去事件（V2）
+            en: I read the whole book yesterday.
+            zh: 我昨天把整本书读完了。
+            hint: 过去事件：用过去式 V2
+            highlight: ''
+          - level: 3
+            label: 完成/被动（V3）
+            en: I've read this book before.
+            zh: 这本书我以前读过。
+            hint: 完成时或被动：用过去分词 V3
+            highlight: ''

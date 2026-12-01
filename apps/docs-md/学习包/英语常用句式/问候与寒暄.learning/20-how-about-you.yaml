@@ -1,0 +1,43 @@
+learning:
+  exercises:
+    pipeline:
+      - key: how-about-you
+        kind: chunk
+        type: chunk_substitution
+        title: How about you：你呢、他们呢、先答再问
+        chunk: How about you?
+        chunkMeaning: 你呢？
+        direction: zh_to_en
+        items:
+          - zh: 你呢？
+            answer: How about you?
+            hint: 把问题问回去
+          - zh: 挺忙的。你呢？
+            answer: Pretty busy. How about you?
+            hint: 先答再问
+          - zh: 他们呢？
+            answer: How about them?
+            hint: 换成 them
+          - zh: 别只回答。也问一句你呢。
+            answer: Don't just answer. Ask how about you too.
+            hint: 寒暄常来回问
+          - zh: 最近过得怎么样？我最近挺忙的。你呢？
+            answer: 'A: How have you been? B: I''ve been pretty busy lately. How about you?'
+            hint: 先答近况再问回去
+      - key: how-about-you-listen
+        kind: chunk
+        type: chunk_substitution
+        title: 听懂你呢
+        chunk: How about you?
+        chunkMeaning: 你呢？
+        direction: en_to_zh
+        items:
+          - en: How about you?
+            answer: 你呢？
+            hint: about you 是你这边
+          - en: I'm okay. How about you?
+            answer: 我还行。你呢？
+            hint: I'm okay 是还行
+          - en: 'A: How have you been? B: Pretty busy. How about you?'
+            answer: A：最近过得怎么样？B：挺忙的。你呢？
+            hint: Pretty busy 是挺忙

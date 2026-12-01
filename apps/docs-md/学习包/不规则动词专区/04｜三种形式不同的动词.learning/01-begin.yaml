@@ -1,0 +1,35 @@
+learning:
+  exercises:
+    pipeline:
+      - key: 01-begin-forms
+        type: pattern_drill
+        title: begin：三种形式选用
+        pattern: begin / began / begun
+        patternMeaning: begin
+        direction: zh_to_en
+        items:
+          - zh: "我们每次开会都会先简短汇报近况。（\r）"
+            answer: We begin each meeting with a short update.
+            hint: 选用正确的 begin 形式
+          - zh: "那场争论起因于一个小小的误会。（\r）"
+            answer: The argument began over a small misunderstanding.
+            hint: 选用正确的 begin 形式
+          - zh: "调查已经开始了。（## 使用要点\r）"
+            answer: The investigation has already begun.
+            hint: 选用正确的 begin 形式
+      - key: 01-begin-forms-listen
+        type: pattern_drill
+        title: 听辨 begin 的形式
+        pattern: begin / began / begun
+        patternMeaning: begin
+        direction: en_to_zh
+        items:
+          - en: We begin each meeting with a short update.
+            answer: "我们每次开会都会先简短汇报近况。（\r）"
+            hint: 先找时态线索，再判断是 V1 / V2 / V3
+          - en: The argument began over a small misunderstanding.
+            answer: "那场争论起因于一个小小的误会。（\r）"
+            hint: 先找时态线索，再判断是 V1 / V2 / V3
+          - en: The investigation has already begun.
+            answer: "调查已经开始了。（## 使用要点\r）"
+            hint: 先找时态线索，再判断是 V1 / V2 / V3

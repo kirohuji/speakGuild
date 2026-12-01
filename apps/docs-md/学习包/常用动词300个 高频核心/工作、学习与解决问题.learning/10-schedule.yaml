@@ -1,0 +1,386 @@
+learning:
+  exercises:
+    pipeline:
+      - key: scheduled-meeting-friday
+        kind: chunk
+        type: chunk_substitution
+        title: 说已订好周五的会
+        chunk: 'I''ve scheduled a meeting for Friday'
+        chunkMeaning: 我已把会约在周五
+        direction: zh_to_en
+        items:
+          - zh: 专利纠纷拖太久，律师终于周五约双方听证。
+            answer: With the patent fight dragging, counsel said, "I've scheduled a meeting for Friday."
+            hint: patent fight
+          - zh: OKR 对不齐，HR 把对齐会订在这周五下午。
+            answer: With misaligned OKRs, HR said, "I've scheduled a meeting for Friday afternoon."
+            hint: Friday afternoon
+          - zh: 仓库丢货，安保和采购约周五看监控。
+            answer: On missing stock, security and purchasing said, "We've scheduled a meeting for Friday."
+            hint: missing stock
+      - key: scheduled-update-monday
+        kind: chunk
+        type: chunk_substitution
+        title: 说更新定在周一
+        chunk: scheduled the update for Monday
+        chunkMeaning: 把更新排到周一
+        direction: zh_to_en
+        items:
+          - zh: 为避免周末值班，运维把补丁改到周一凌晨。
+            answer: To skip weekend on-call, ops scheduled the update for Monday.
+            hint: skip weekend on-call
+          - zh: 应用商店审核慢，产品把上架改到下周一。
+            answer: With slow app review, product scheduled the update for Monday.
+            hint: slow app review
+          - zh: 学校网课平台故障，信息中心周一统一升级。
+            answer: After the campus LMS crash, IT scheduled the update for Monday.
+            hint: LMS crash
+      - key: scheduled-to-arrive-six
+        kind: chunk
+        type: chunk_substitution
+        title: 说预定六点到达
+        chunk: train is scheduled to arrive at six
+        chunkMeaning: 列车准点计划六点进站
+        direction: zh_to_en
+        items:
+          - zh: 展板材料铁路运输，时刻表写着 18:00 到。
+            answer: Booth materials ship by rail—the train is scheduled to arrive at six.
+            hint: Booth materials
+          - zh: 测速磁悬浮试跑，新闻稿称今晚六点回库。
+            answer: On the maglev test run, the release says the train is scheduled to arrive at six at the depot.
+            hint: at the depot
+          - zh: 港珠澳跨境班列，口岸屏显示 18:00 到场。
+            answer: On the cross-border train, the screen shows it is scheduled to arrive at six.
+            hint: cross-border train
+      - key: scheduled-for-tomorrow
+        kind: chunk
+        type: chunk_substitution
+        title: 说测试排在明天
+        chunk: test is scheduled for tomorrow
+        chunkMeaning: 测试定在明天
+        direction: zh_to_en
+        items:
+          - zh: 消防喷淋年检，物业通知明天上午试压。
+            answer: For sprinkler inspection, property said the test is scheduled for tomorrow morning.
+            hint: sprinkler inspection
+          - zh: 新疫苗冷链验证，药监预约明天跑温控。
+            answer: For vaccine cold-chain proof, regulators said the test is scheduled for tomorrow.
+            hint: cold-chain proof
+          - zh: 软件 beta 封测，社区公告写明日同一时间开服。
+            answer: For software beta, the community post says the test is scheduled for tomorrow at the same hour.
+            hint: at the same hour
+      - key: scheduled-technicians-inspect
+        kind: chunk
+        type: chunk_substitution
+        title: 说已排两人来检修
+        chunk: scheduled two technicians to inspect the equipment
+        chunkMeaning: 安排了两名技术员检查设备
+        direction: zh_to_en
+        items:
+          - zh: 数据中心过热告警，主管排两名工程师夜查。
+            answer: On the data-center heat alert, the lead scheduled two technicians to inspect the equipment overnight.
+            hint: overnight
+          - zh: 游乐设施年检前，园方约双岗技师明天验旋翼。
+            answer: Before ride certification, the park scheduled two technicians to inspect the equipment on the rotor ride tomorrow.
+            hint: rotor ride
+          - zh: 船舶出港前，船务排两员巡查主机舱。
+            answer: Before sailing, marine ops scheduled two technicians to inspect the equipment in the engine room.
+            hint: engine room
+      - key: scheduled-weeks-advance
+        kind: chunk
+        type: chunk_substitution
+        title: 说活是提前几周排的
+        chunk: work was scheduled weeks in advance
+        chunkMeaning: 工作提早几周就订好了
+        direction: zh_to_en
+        items:
+          - zh: 春晚舞美，施工队两个月前就锁档期。
+            answer: For the gala stage, the work was scheduled weeks in advance—in fact months ago.
+            hint: gala stage
+          - zh: 市政修路挖沟，告示写四周前就排工期。
+            answer: On the municipal dig, the work was scheduled weeks in advance, the sign says.
+            hint: municipal dig
+          - zh: 南极补给航次，科研站半年前订船位。
+            answer: For the Antarctic resupply, the work was scheduled weeks in advance—half a year back.
+            hint: Antarctic resupply
+      - key: schedule-call-thursday
+        kind: chunk
+        type: chunk_substitution
+        title: 说约周四早上通话
+        chunk: 'let''s schedule a call for Thursday morning'
+        chunkMeaning: 咱们把电话约在周四上午
+        direction: zh_to_en
+        items:
+          - zh: 时区差太大，只能约周四美东早九点。
+            answer: With brutal time zones, "Let's schedule a call for Thursday morning Eastern."
+            hint: Thursday morning Eastern
+          - zh: 合同条款卡壳，双方提议周四上午再谈。
+            answer: Stuck on clauses, both sides said, "Let's schedule a call for Thursday morning."
+            hint: Stuck on clauses
+          - zh: 投资方要听路演稿，助理建议周四早碰。
+            answer: Investors want the deck rehearsed—the aide said, "Let's schedule a call for Thursday morning."
+            hint: deck rehearsed
+      - key: scheduled-dental-appointment
+        kind: chunk
+        type: chunk_substitution
+        title: 说约了下周牙科
+        chunk: scheduled a dental appointment for next week
+        chunkMeaning: 预约了下周看牙
+        direction: zh_to_en
+        items:
+          - zh: 备考熬夜牙痛，他下周二约了诊所。
+            answer: Grinding teeth in exam season, he scheduled a dental appointment for next week on Tuesday.
+            hint: on Tuesday
+          - zh: 公司体检发现智齿，HR 帮约下周洗牙拔牙。
+            answer: After the checkup flagged wisdom teeth, HR scheduled a dental appointment for next week.
+            hint: wisdom teeth
+          - zh: 孩子校牙套松了，家长约下周复查。
+            answer: With the kid's brace loose, parents scheduled a dental appointment for next week.
+            hint: brace loose
+      - key: scheduled-reminder-nine
+        kind: chunk
+        type: chunk_substitution
+        title: 说明早九点设了提醒
+        chunk: scheduled a reminder for nine tomorrow
+        chunkMeaning: 给明天九点订了提醒
+        direction: zh_to_en
+        items:
+          - zh: 怕睡过头误机，她在日历设明早九点的闹铃。
+            answer: Afraid of missing the flight, she scheduled a reminder for nine tomorrow.
+            hint: missing the flight
+          - zh: 助学金截止夜十二点，室友帮她设明早九点再弹。
+            answer: Grant deadline is midnight—her roommate scheduled a reminder for nine tomorrow as backup.
+            hint: Grant deadline
+          - zh: 导师答疑限五分钟，他设明早九点抢线提醒。
+            answer: For the five-minute office hour, he scheduled a reminder for nine tomorrow to queue early.
+            hint: queue early
+      - key: scheduled-training-shifts
+        kind: chunk
+        type: chunk_substitution
+        title: 说培训时间围着班次排
+        chunk: scheduled the training around everyone's shifts
+        chunkMeaning: 培训按大家轮班时间排开
+        direction: zh_to_en
+        items:
+          - zh: 24 小时便利店新品培训，店长分三批上完。
+            answer: For new SKU training at the 24-hour store, the manager scheduled the training around everyone's shifts.
+            hint: new SKU training
+          - zh: 护士三班倒，院感课只能挤在换班缝。
+            answer: With nurses on three shifts, infection control scheduled the training around everyone's shifts.
+            hint: infection control
+          - zh: 工厂旺季倒班，安全演练得跟班次交错。
+            answer: In peak season with rotating crews, safety scheduled the training around everyone's shifts.
+            hint: rotating crews
+      - key: scheduled-maintenance-sunday
+        kind: chunk
+        type: chunk_substitution
+        title: 说维护安排在周日晚
+        chunk: scheduled the maintenance for Sunday evening
+        chunkMeaning: 维护订在周日晚上
+        direction: zh_to_en
+        items:
+          - zh: 电商大促后流量低，平台周日夜升级数据库。
+            answer: After the sale slump, the platform scheduled the maintenance for Sunday evening on the database.
+            hint: database
+          - zh: 地铁信号改造，交通局选周日晚 minimal 客流。
+            answer: For signal upgrade, transit scheduled the maintenance for Sunday evening.
+            hint: signal upgrade
+          - zh: 校园网核心交换机，信息办周日 22:00 动刀。
+            answer: On the core switch, campus IT scheduled the maintenance for Sunday evening at ten.
+            hint: at ten
+      - key: schedule-listen
+        kind: chunk
+        type: chunk_substitution
+        title: 听懂对方说 schedule
+        chunk: schedule
+        chunkMeaning: 安排时间；时间表
+        direction: en_to_zh
+        items:
+          - en: The test is scheduled for tomorrow, so please back up your data tonight.
+            answer: 测试定在明天，今晚请备份数据。
+            hint: back up your data
+          - en: 'Let''s schedule a call for Thursday morning before the board lands.'
+            answer: 董事会落地前，咱们约周四早上通话吧。
+            hint: board lands
+          - en: Work was scheduled weeks in advance, but the venue canceled yesterday.
+            answer: 活提早几周就排好了，可场地昨天取消了。
+            hint: venue canceled
+      - key: schedule-state
+        type: vocab_sentence_building
+        title: 说排会、排时间与设提醒
+        vocabWord: schedule
+        vocabMeaning: 安排日程
+        direction: zh_to_en
+        patterns:
+          - chunk: schedule a meeting
+            items:
+              - zh: 法务要看原件，我得尽快约一场面谈。
+                answer: Legal needs originals—I must schedule a meeting soon.
+                hint: schedule a meeting soon
+              - zh: 三方合同迟迟不签，只能再排一轮律师会。
+                answer: With the tri-party deal stuck, we need to schedule a meeting with all counsel.
+                hint: all counsel
+          - chunk: schedule in advance
+            items:
+              - zh: 热门展览要提前几周抢票。
+                answer: Hot exhibits must be scheduled weeks in advance for tickets.
+                hint: for tickets
+              - zh: 超声检查最好提前一个月预约。
+                answer: Ultrasound slots should be scheduled in advance—about a month ahead.
+                hint: a month ahead
+          - chunk: schedule a reminder
+            items:
+              - zh: 缴房产税截止日，我在手机设个提醒。
+                answer: For the property-tax deadline, I scheduled a reminder on my phone.
+                hint: on my phone
+              - zh: 陪审义务提醒，法院系统自动发通知。
+                answer: For jury duty, the court scheduled a reminder automatically.
+                hint: jury duty
+      - key: schedule-for-time-other
+        type: pattern_drill
+        title: 说把别的事排在某时
+        pattern: schedule [something] for [time]
+        patternMeaning: 把……安排在……
+        direction: zh_to_en
+        items:
+          - zh: 壁画揭幕推迟，主办方改到国庆上午。
+            answer: With the mural unveiling delayed, organizers scheduled it for National Day morning.
+            hint: National Day morning
+          - zh: 地下管线探测，市政今晚封路两小时。
+            answer: For utility scanning, the city scheduled the lane closure for tonight two hours.
+            hint: lane closure
+          - zh: 新品发布会直播，市场部锁定周三 20:00。
+            answer: For the product live stream, marketing scheduled it for Wednesday at eight.
+            hint: Wednesday at eight
+      - key: scheduled-to-do-other
+        type: pattern_drill
+        title: 说按计划将要做别的事
+        pattern: be scheduled to [do]
+        patternMeaning: 预定将……
+        direction: zh_to_en
+        items:
+          - zh: 补给船按计划周五离港去南极。
+            answer: The supply ship is scheduled to leave port Friday for Antarctica.
+            hint: for Antarctica
+          - zh: 航天员按计划明晨出舱维修太阳能板。
+            answer: The crew is scheduled to exit the hatch tomorrow morning to fix the solar array.
+            hint: solar array
+          - zh: 核电站按计划下月停堆检修。
+            answer: The reactor is scheduled to shut down next month for outage work.
+            hint: outage work
+      - key: schedule-someone-other
+        type: pattern_drill
+        title: 说安排别人做别的事
+        pattern: schedule someone to [do]
+        patternMeaning: 安排某人做
+        direction: zh_to_en
+        items:
+          - zh: 年会彩排，导演排两名主持周日对词。
+            answer: For gala rehearsal, the director scheduled two hosts to run lines Sunday.
+            hint: run lines
+          - zh: 洪水预警，指挥部排小队半夜巡堤。
+            answer: With flood warnings, command scheduled teams to patrol the levee at midnight.
+            hint: patrol the levee
+          - zh: 芯片到货检验，QA 排双人周三显微镜抽检。
+            answer: On chip intake, QA scheduled two inspectors to sample under the microscope Wednesday.
+            hint: under the microscope
+      - key: schedule-call-other
+        type: pattern_drill
+        title: 说约别的话题通话
+        pattern: schedule a call
+        patternMeaning: 安排通话
+        direction: zh_to_en
+        items:
+          - zh: 汇率波动大，财务要和银行约早会谈 hedging。
+            answer: With FX swings, finance must schedule a call with the bank on hedging.
+            hint: on hedging
+          - zh: 模组供应商失信，采购要电话谈违约金。
+            answer: With the module vendor defaulting, purchasing must schedule a call on penalties.
+            hint: on penalties
+          - zh: 学生申诉截止，教务处跟院系约核对成绩。
+            answer: With appeals closing, the registrar must schedule a call with departments on grade checks.
+            hint: grade checks
+      - key: schedule-appointment-other
+        type: pattern_drill
+        title: 说预约别的服务
+        pattern: schedule an appointment
+        patternMeaning: 预约
+        direction: zh_to_en
+        items:
+          - zh: 签证打指纹，她约了下周领事大厅。
+            answer: For biometrics, she scheduled an appointment at the consulate next week.
+            hint: at the consulate
+          - zh: 耳朵闷涨，飞行员赶紧约航医检查。
+            answer: With ear pressure, the pilot scheduled an appointment with the flight surgeon.
+            hint: flight surgeon
+          - zh: 婚前体检紧，情侣约了周六公立妇幼。
+            answer: For pre-marriage checks, the couple scheduled an appointment at the public clinic Saturday.
+            hint: public clinic
+      - key: schedule-around-other
+        type: pattern_drill
+        title: 说围着别的安排定时间
+        pattern: schedule [something] around [something]
+        patternMeaning: 围绕……安排时间
+        direction: zh_to_en
+        items:
+          - zh: 导师带娃，组会只能围幼儿园接送排。
+            answer: With the advisor on kid pickup, we schedule seminars around school runs.
+            hint: school runs
+          - zh: 农机收割季，培训得围着天气窗口排。
+            answer: In harvest season, training is scheduled around weather windows.
+            hint: weather windows
+          - zh: F1 维修封，媒体采访围着进站窗口排。
+            answer: During the F1parc fermé, interviews are scheduled around pit-window gaps.
+            hint: pit-window gaps
+      - key: schedule-meeting-build
+        type: sentence_decomposition
+        title: 把周五的会说完整
+        sourceKind: chunk
+        sourceText: 'I''ve scheduled a meeting for Friday'
+        fullSentence: 'The vendor still owes us test data, so I''ve scheduled a meeting for Friday and asked them to send logs first.'
+        fullSentenceZh: 供应商还欠测试数据，所以我约了周五的会，并要求他们先发日志。
+        levels:
+          - level: 1
+            label: 核心句
+            en: 'I''ve scheduled a meeting for Friday.'
+            zh: 我已把会议安排在周五。
+            highlight: ''
+            hint: 先说约好了周五的会
+          - level: 2
+            label: 加原因
+            en: 'The vendor still owes us test data, so I''ve scheduled a meeting for Friday.'
+            zh: 供应商还欠测试数据，所以我约了周五的会。
+            highlight: The vendor still owes us test data
+            hint: 补上欠测试数据
+          - level: 3
+            label: 完整句
+            en: 'The vendor still owes us test data, so I''ve scheduled a meeting for Friday and asked them to send logs first.'
+            zh: 供应商还欠测试数据，所以我约了周五的会，并要求他们先发日志。
+            highlight: asked them to send logs first
+            hint: 补上要求先发日志
+      - key: schedule-advance-build
+        type: sentence_decomposition
+        title: 把提前几周排期说完整
+        sourceKind: chunk
+        sourceText: work was scheduled weeks in advance
+        fullSentence: Work was scheduled weeks in advance, but the port strike forced us to postpone the crane lift again.
+        fullSentenceZh: 工程提早几周就排好了，可港口罢工又迫使我们推迟吊装。
+        levels:
+          - level: 1
+            label: 核心句
+            en: Work was scheduled weeks in advance.
+            zh: 工作提早几周就排好了。
+            highlight: ''
+            hint: 先说提早几周排好
+          - level: 2
+            label: 加转折
+            en: Work was scheduled weeks in advance, but the port strike delayed us.
+            zh: 工作提早几周就排好了，可港口罢工耽误了我们。
+            highlight: but the port strike delayed us
+            hint: 补上港口罢工耽误
+          - level: 3
+            label: 完整句
+            en: Work was scheduled weeks in advance, but the port strike forced us to postpone the crane lift again.
+            zh: 工程提早几周就排好了，可港口罢工又迫使我们推迟吊装。
+            highlight: postpone the crane lift again
+            hint: 补上再次推迟吊装

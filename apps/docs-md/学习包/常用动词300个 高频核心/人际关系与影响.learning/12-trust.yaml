@@ -1,0 +1,386 @@
+learning:
+  exercises:
+    pipeline:
+      - key: trust-her-completely
+        kind: chunk
+        type: chunk_substitution
+        title: 说完全信任她
+        chunk: trust her completely
+        chunkMeaning: 百分之百相信她
+        direction: zh_to_en
+        items:
+          - zh: 我完全信任她。
+            answer: I trust her completely.
+            hint: trust her completely
+          - zh: 合作多年，客户对她毫无保留。
+            answer: After years of working together, clients trust her completely.
+            hint: After years of working together
+          - zh: 他从不质疑搭档，因为早已完全信赖。
+            answer: He never questions his partner because he trusts her completely.
+            hint: because he trusts her completely
+      - key: trust-you-to-decide
+        kind: chunk
+        type: chunk_substitution
+        title: 说相信你能做对决定
+        chunk: trust you to make the right decision
+        chunkMeaning: 相信你会判对
+        direction: zh_to_en
+        items:
+          - zh: 我相信你会做对决定。
+            answer: I trust you to make the right decision.
+            hint: trust you to make the right decision
+          - zh: 上司把预算交给你，就是信得过你的判断。
+            answer: Your boss handed you the budget because they trust you to make the right decision.
+            hint: handed you the budget
+          - zh: 家长松手让孩子选课，表示相信其选择。
+            answer: Parents let kids pick courses because they trust them to make the right decision.
+            hint: trust them to make
+      - key: trust-that-you-understand
+        kind: chunk
+        type: chunk_substitution
+        title: 说相信你明白风险
+        chunk: trust that you understand the risk
+        chunkMeaning: 信你懂其中的风险
+        direction: zh_to_en
+        items:
+          - zh: 我相信你明白其中的风险。
+            answer: I trust that you understand the risk.
+            hint: trust that you understand the risk
+          - zh: 律师签字前确认客户知情。
+            answer: The lawyer signs only when they trust that the client understands the risk.
+            hint: when they trust that
+          - zh: 领队交代完毕后相信队员都清楚后果。
+            answer: After the briefing, the leader trusts that the team understands the risk.
+            hint: After the briefing
+      - key: trust-her-with-information
+        kind: chunk
+        type: chunk_substitution
+        title: 说把重要信息托付给她
+        chunk: trust her with important information
+        chunkMeaning: 让她保管重要信息
+        direction: zh_to_en
+        items:
+          - zh: 我把重要信息放心交给她。
+            answer: I trust her with important information.
+            hint: trust her with important information
+          - zh: 董事会不会把未公开财报随便交给外人。
+            answer: The board won't trust outsiders with important financial information.
+            hint: won't trust outsiders with
+          - zh: 他只有在对律师充分信任时才透露细节。
+            answer: He only trusts his lawyer with important information when he's sure.
+            hint: when he's sure
+      - key: fully-trust-someone
+        kind: chunk
+        type: chunk_substitution
+        title: 说完全信任需要时间
+        chunk: takes time to fully trust someone
+        chunkMeaning: 彻底信任要过程
+        direction: zh_to_en
+        items:
+          - zh: 完全信任一个人需要时间。
+            answer: It takes time to fully trust someone.
+            hint: It takes time to fully trust someone
+          - zh: 她在创伤后很久才再次完全相信伴侣。
+            answer: After the trauma, it took years to fully trust her partner again.
+            hint: it took years to fully trust
+          - zh: 新团队不能指望一周就彼此托付。
+            answer: A new team can't expect to fully trust each other in a week.
+            hint: expect to fully trust each other
+      - key: find-it-hard-to-trust
+        kind: chunk
+        type: chunk_substitution
+        title: 说很难信任过程
+        chunk: found it hard to trust the process
+        chunkMeaning: 起初不信这套流程
+        direction: zh_to_en
+        items:
+          - zh: 我起初很难相信这套流程。
+            answer: I found it hard to trust the process at first.
+            hint: found it hard to trust the process
+          - zh: 病人对实验疗法抱怀疑态度。
+            answer: Patients found it hard to trust the new treatment at first.
+            hint: the new treatment
+          - zh: 员工改革头几个月普遍心里没底。
+            answer: Staff found it hard to trust the process during the first months of reform.
+            hint: during the first months of reform
+      - key: learn-to-trust-judgment
+        kind: chunk
+        type: chunk_substitution
+        title: 说学会相信自己的判断
+        chunk: learn to trust your own judgment
+        chunkMeaning: 逐渐信自己判断
+        direction: zh_to_en
+        items:
+          - zh: 你也要学会相信自己的判断。
+            answer: You also need to learn to trust your own judgment.
+            hint: learn to trust your own judgment
+          - zh: 导师叫她别总问别人，多信自己。
+            answer: Her mentor told her to learn to trust her own judgment more.
+            hint: told her to learn to trust
+          - zh: 经历过几次失败后，他终于敢拍板了。
+            answer: After a few failures, he learned to trust his own judgment.
+            hint: learned to trust his own judgment
+      - key: trust-him-enough-to-tell
+        kind: chunk
+        type: chunk_substitution
+        title: 说足够信任才肯说真相
+        chunk: trusted me enough to tell me what happened
+        chunkMeaning: 信我到愿意坦白
+        direction: zh_to_en
+        items:
+          - zh: 她足够信任我，把实情告诉了我。
+            answer: She trusted me enough to tell me what happened.
+            hint: trusted me enough to tell me what happened
+          - zh: 儿子只有在对父亲充分信任时才承认犯错。
+            answer: His son trusted him enough to tell him what happened only when he felt safe.
+            hint: when he felt safe
+          - zh: 同事愿意开口，说明已经把你看作自己人。
+            answer: She trusted you enough to tell you what happened—that says a lot.
+            hint: that says a lot
+      - key: dont-trust-data-yet
+        kind: chunk
+        type: chunk_substitution
+        title: 说还不能信这份数据
+        chunk: don't trust this data yet
+        chunkMeaning: 数据暂时不可信
+        direction: zh_to_en
+        items:
+          - zh: 我还不能相信这份数据。
+            answer: 'I don''t trust this data yet.'
+            hint: 'don''t trust this data yet'
+          - zh: 核实来源前分析师持保留态度。
+            answer: Analysts don't trust this data yet until the source is verified.
+            hint: until the source is verified
+          - zh: 样本量太小，统计师建议先别采纳。
+            answer: The statistician said not to trust this data yet—the sample is too small.
+            hint: the sample is too small
+      - key: trust-him-to-tell-truth
+        kind: chunk
+        type: chunk_substitution
+        title: 说信他会讲真话
+        chunk: trust him to tell me the truth
+        chunkMeaning: 相信他会说实话
+        direction: zh_to_en
+        items:
+          - zh: 我相信他会跟我说实话，哪怕不好听。
+            answer: I trust him to tell me the truth even when it's hard to hear.
+            hint: even when it's hard to hear
+          - zh: 记者信源一向不说假话。
+            answer: The reporter trusts him to tell the truth every time.
+            hint: every time
+          - zh: 即使意见不合，她仍相信他如实汇报。
+            answer: Even when they disagree, she trusts him to tell her the truth.
+            hint: Even when they disagree
+      - key: didnt-trust-figures
+        kind: chunk
+        type: chunk_substitution
+        title: 说核对前不信数字
+        chunk: didn't trust the figures until I checked
+        chunkMeaning: 查清来源才放心
+        direction: zh_to_en
+        items:
+          - zh: 查清出处前我不信这些数字。
+            answer: 'I didn''t trust the figures until I checked where they came from.'
+            hint: 'until I checked where they came from'
+          - zh: 审计员对报表保持怀疑直到逐行核对。
+            answer: The auditor didn't trust the figures until she checked each line.
+            hint: until she checked each line
+          - zh: 投资人在见到原始合同前不肯下单。
+            answer: Investors didn't trust the figures until they checked the original contract.
+            hint: the original contract
+      - key: trust-listen
+        kind: chunk
+        type: chunk_substitution
+        title: 听懂信任相关的说法
+        chunk: trust
+        chunkMeaning: 信任
+        direction: en_to_zh
+        items:
+          - en: I trust you to make the right decision.
+            answer: 我相信你会做对决定。
+            hint: make the right decision
+          - en: It takes time to fully trust someone.
+            answer: 完全信任一个人需要时间。
+            hint: fully trust someone
+          - en: I found it hard to trust the process at first.
+            answer: 我起初很难相信这套流程。
+            hint: at first
+      - key: trust-state
+        type: vocab_sentence_building
+        title: 说信任人与信任判断
+        vocabWord: trust
+        vocabMeaning: 信任
+        direction: zh_to_en
+        patterns:
+          - chunk: trust someone to
+            items:
+              - zh: 我信她能按时交付。
+                answer: I trust her to deliver on time.
+                hint: deliver on time
+              - zh: 父母相信孩子能照顾好自己。
+                answer: Parents trust their kids to take care of themselves.
+                hint: take care of themselves
+          - chunk: fully trust
+            items:
+              - zh: 重建后他们终于完全互信。
+                answer: After rebuilding, they fully trust each other again.
+                hint: fully trust each other
+              - zh: 我还不能完全相信这份报告。
+                answer: 'I can''t fully trust this report yet.'
+                hint: this report yet
+          - chunk: trust your judgment
+            items:
+              - zh: 这次听你的，我相信你的判断。
+                answer: I'll follow your call—I trust your judgment.
+                hint: I trust your judgment
+              - zh: 犹豫时她提醒自己相信直觉。
+                answer: When she's unsure, she tries to trust her judgment.
+                hint: trust her judgment
+      - key: trust-to-do-other
+        type: pattern_drill
+        title: 相信别人会做别的事
+        pattern: I trust [someone] to [do].
+        patternMeaning: 相信某人会……
+        direction: zh_to_en
+        items:
+          - zh: 我相信他会守秘。
+            answer: I trust him to keep it confidential.
+            hint: keep it confidential
+          - zh: 客户相信团队会按约交付。
+            answer: The client trusts the team to deliver as promised.
+            hint: deliver as promised
+          - zh: 她相信弟弟会把房间收拾好。
+            answer: She trusts her brother to clean up the room.
+            hint: clean up the room
+      - key: trust-with-other
+        type: pattern_drill
+        title: 把别的东西托付给别人
+        pattern: trust [someone] with [something]
+        patternMeaning: 把……交给某人保管
+        direction: zh_to_en
+        items:
+          - zh: 我能把孩子暂时托付给你吗？
+            answer: Can I trust you with my child for an hour?
+            hint: for an hour
+          - zh: 公司把密钥交给资深工程师保管。
+            answer: The firm trusts senior engineers with the keys.
+            hint: the keys
+          - zh: 她不愿把密码告诉不熟的人。
+            answer: She won't trust strangers with her passwords.
+            hint: her passwords
+      - key: learn-to-trust-other
+        type: pattern_drill
+        title: 在别的关系里学会信任
+        pattern: learn to trust
+        patternMeaning: 逐渐建立信任
+        direction: zh_to_en
+        items:
+          - zh: 受伤后她慢慢学会了再信别人。
+            answer: After getting hurt, she learned to trust people again slowly.
+            hint: trust people again slowly
+          - zh: 新领队需要时间让球员相信自己。
+            answer: The new coach needs time for players to learn to trust him.
+            hint: learn to trust him
+          - zh: 开放办公让员工更敢跨组协作。
+            answer: The open office helped teams learn to trust each other more.
+            hint: learn to trust each other
+      - key: hard-to-trust-other
+        type: pattern_drill
+        title: 在别的情况下难以信任
+        pattern: find it hard to trust
+        patternMeaning: 觉得很难信任
+        direction: zh_to_en
+        items:
+          - zh: 媒体炒作太多，他很难信新闻标题。
+            answer: With so much hype, he finds it hard to trust headlines.
+            hint: trust headlines
+          - zh: 被背叛过一次后，她很难再信承诺。
+            answer: After one betrayal, she finds it hard to trust promises.
+            hint: trust promises
+          - zh: 算法推荐越精准，有人反而越不信平台。
+            answer: The smarter the feed, the more some users find it hard to trust the platform.
+            hint: trust the platform
+      - key: trust-that-other
+        type: pattern_drill
+        title: 相信别的情况成立
+        pattern: trust that [clause]
+        patternMeaning: 相信……
+        direction: zh_to_en
+        items:
+          - zh: 我相信你会按时到。
+            answer: I trust that you'll arrive on time.
+            hint: you'll arrive on time
+          - zh: 股东相信管理层在说实话。
+            answer: Shareholders trust that management is telling the truth.
+            hint: telling the truth
+          - zh: 她相信真相迟早会水落石出。
+            answer: She trusts that the truth will come out eventually.
+            hint: will come out eventually
+      - key: trust-judgment-other
+        type: pattern_drill
+        title: 在别的决定上相信自己的判断
+        pattern: trust your judgment
+        patternMeaning: 相信你的判断
+        direction: zh_to_en
+        items:
+          - zh: 数据不全时更要信自己的专业直觉。
+            answer: When data is incomplete, trust your judgment more.
+            hint: trust your judgment more
+          - zh: 招聘官被提醒别忽视对人品的直觉。
+            answer: Recruiters are reminded to trust their judgment about character.
+            hint: about character
+          - zh: 董事会要敢在信息有限时拍板。
+            answer: Boards must learn to trust their judgment under uncertainty.
+            hint: under uncertainty
+      - key: trust-you-build
+        type: sentence_decomposition
+        title: 把相信你会做对决定说完整
+        sourceKind: chunk
+        sourceText: trust you to make the right decision
+        fullSentence: The budget is tight, but I trust you to make the right decision about what to cut.
+        fullSentenceZh: 预算很紧，但我相信你会就对的地方下刀。
+        levels:
+          - level: 1
+            label: 核心句
+            en: I trust you to make the right decision.
+            zh: 我相信你会做对决定。
+            highlight: ''
+            hint: 先说相信你会决定正确
+          - level: 2
+            label: 加背景
+            en: The budget is tight, but I trust you to make the right decision.
+            zh: 预算很紧，但我相信你会做对决定。
+            highlight: The budget is tight
+            hint: 加上预算紧
+          - level: 3
+            label: 完整句
+            en: The budget is tight, but I trust you to make the right decision about what to cut.
+            zh: 预算很紧，但我相信你会就对的地方下刀。
+            highlight: about what to cut
+            hint: 补上关于砍什么
+      - key: trust-process-build
+        type: sentence_decomposition
+        title: 把起初不信流程说完整
+        sourceKind: chunk
+        sourceText: found it hard to trust the process
+        fullSentence: I found it hard to trust the process at first, but the weekly check-ins helped me see it was working.
+        fullSentenceZh: 我起初很难信这套流程，但每周例会让逐渐看到它确实管用。
+        levels:
+          - level: 1
+            label: 核心句
+            en: I found it hard to trust the process.
+            zh: 我很难相信这套流程。
+            highlight: ''
+            hint: 先说很难信流程
+          - level: 2
+            label: 加起初
+            en: I found it hard to trust the process at first.
+            zh: 我起初很难相信这套流程。
+            highlight: at first
+            hint: 加上起初
+          - level: 3
+            label: 完整句
+            en: I found it hard to trust the process at first, but the weekly check-ins helped me see it was working.
+            zh: 我起初很难信这套流程，但每周例会让逐渐看到它确实管用。
+            highlight: the weekly check-ins helped me see it was working
+            hint: 补上例会带来转变

@@ -1,0 +1,402 @@
+learning:
+  exercises:
+    pipeline:
+      - key: report-any-problems
+        kind: chunk
+        type: chunk_substitution
+        title: 说上报遇到的问题
+        chunk: report any problems
+        chunkMeaning: 报告任何问题
+        direction: zh_to_en
+        items:
+          - zh: 发现问题请立刻上报。
+            answer: Please report any problems immediately.
+            hint: Please；immediately
+          - zh: 员工被鼓励及时反映工作中的问题。
+            answer: Staff are encouraged to report any problems in their work in time.
+            hint: are encouraged to；in time
+          - zh: 手册里写明了用户该如何上报故障。
+            answer: The manual explains how users should report any problems.
+            hint: explains how；should
+      - key: report-that-road-closed
+        kind: chunk
+        type: chunk_substitution
+        title: 汇报道路已封闭
+        chunk: report that the road was closed
+        chunkMeaning: 报告说路已封
+        direction: zh_to_en
+        items:
+          - zh: 电台报道说那条路已经封闭了。
+            answer: The radio reported that the road was closed.
+            hint: The radio reported
+          - zh: 司机打电话说前方道路因塌方封闭。
+            answer: The driver called and reported that the road was closed ahead due to a landslide.
+            hint: called and；ahead due to
+          - zh: 他们昨晚对外通报称主干道已封。
+            answer: They reported last night that the main road was closed.
+            hint: last night；main road
+      - key: report-incident-to-police
+        kind: chunk
+        type: chunk_substitution
+        title: 向警方报案
+        chunk: report the incident to the police
+        chunkMeaning: 向警方报告该事件
+        direction: zh_to_en
+        items:
+          - zh: 目击者把这件事报告给了警方。
+            answer: The witness reported the incident to the police.
+            hint: The witness
+          - zh: 公司要求员工尽快向警方报案。
+            answer: The company asked employees to report the incident to the police as soon as possible.
+            hint: asked employees to；as soon as possible
+          - zh: 她犹豫了很久，最后还是报了案。
+            answer: She hesitated for a long time but finally reported the incident to the police.
+            hint: hesitated for a long time；finally
+      - key: report-on-findings
+        kind: chunk
+        type: chunk_substitution
+        title: 汇报调查结论
+        chunk: report on its findings
+        chunkMeaning: 就其发现作汇报
+        direction: zh_to_en
+        items:
+          - zh: 委员会下周一将就调查结果作汇报。
+            answer: The committee will report on its findings next Monday.
+            hint: will；next Monday
+          - zh: 专家组花三个月写完了发现报告。
+            answer: The expert panel spent three months and will report on its findings.
+            hint: spent three months；will
+          - zh: 审计方需在年底前汇报其发现。
+            answer: The auditors need to report on its findings before the end of the year.
+            hint: need to；before the end of the year
+      - key: reported-to-be-missing
+        kind: chunk
+        type: chunk_substitution
+        title: 据报道失踪
+        chunk: be reported to be missing
+        chunkMeaning: 据报道失踪
+        direction: zh_to_en
+        items:
+          - zh: 那名登山者据报已经失踪。
+            answer: The climber is reported to be missing.
+            hint: The climber；is reported to be
+          - zh: 两名船员在风暴后据报失踪。
+            answer: Two sailors are reported to be missing after the storm.
+            hint: after the storm
+          - zh: 家人说他上月失联，媒体也称其失踪。
+            answer: His family says he lost contact last month, and he is reported to be missing.
+            hint: lost contact；is reported to be
+      - key: officially-report
+        kind: chunk
+        type: chunk_substitution
+        title: 作正式报告
+        chunk: officially report
+        chunkMeaning: 正式报告
+        direction: zh_to_en
+        items:
+          - zh: 医院必须把严重不良反应正式上报。
+            answer: Hospitals must officially report serious adverse reactions.
+            hint: must；serious adverse reactions
+          - zh: 办事处已正式向总部汇报了损失。
+            answer: The branch has officially reported the losses to headquarters.
+            hint: has；the losses
+          - zh: 他们尚未正式报告这起违规。
+            answer: They have not officially reported the violation yet.
+            hint: have not；yet
+      - key: report-a-problem
+        kind: chunk
+        type: chunk_substitution
+        title: 报告一个问题
+        chunk: report a problem
+        chunkMeaning: 报告问题
+        direction: zh_to_en
+        items:
+          - zh: 用户可以随时报告软件问题。
+            answer: Users can report a problem with the software at any time.
+            hint: can；with the software
+          - zh: 她向客服报告了支付故障。
+            answer: She reported a problem with payment to customer service.
+            hint: with payment；customer service
+          - zh: 别忍着，有问题就报上来。
+            answer: Don't hold back—report a problem if you find one.
+            hint: Don't hold back；if you find one
+      - key: report-findings
+        kind: chunk
+        type: chunk_substitution
+        title: 汇报发现
+        chunk: report findings
+        chunkMeaning: 汇报发现
+        direction: zh_to_en
+        items:
+          - zh: 研究团队将于周五汇报发现。
+            answer: The research team will report findings on Friday.
+            hint: will；on Friday
+          - zh: 调查组已向议会汇报了主要发现。
+            answer: The task force has reported findings to parliament.
+            hint: has；to parliament
+          - zh: 请用一页纸概括并汇报你的发现。
+            answer: Please summarize and report findings in one page.
+            hint: summarize and；in one page
+      - key: report-to-project-manager
+        kind: chunk
+        type: chunk_substitution
+        title: 向项目经理汇报
+        chunk: report to the project manager
+        chunkMeaning: 向项目经理报告
+        direction: zh_to_en
+        items:
+          - zh: 我每周一向项目经理汇报进度。
+            answer: I report to the project manager every Monday on progress.
+            hint: every Monday；on progress
+          - zh: 新人应该向项目经理汇报，而不是越级。
+            answer: New hires should report to the project manager, not skip levels.
+            hint: should；not skip levels
+          - zh: 接口人变更后，团队改向新经理汇报。
+            answer: After the contact changed, the team reports to the new project manager.
+            hint: After the contact changed；new
+      - key: report-a-change
+        kind: chunk
+        type: chunk_substitution
+        title: 报告有变更
+        chunk: report a change
+        chunkMeaning: 报告变化
+        direction: zh_to_en
+        items:
+          - zh: 日程有变请马上通知我们。
+            answer: Please report a change in the schedule right away.
+            hint: in the schedule；right away
+          - zh: 供应商已把价格变动报给了采购。
+            answer: The supplier has reported a change in price to procurement.
+            hint: has；in price
+          - zh: 系统要求你在地址改动时上报。
+            answer: The system asks you to report a change when your address changes.
+            hint: asks you to；when your address changes
+      - key: report-something-listen
+        kind: chunk
+        type: chunk_substitution
+        title: 听懂对方在汇报情况
+        chunk: report
+        chunkMeaning: 报告；汇报
+        direction: en_to_zh
+        items:
+          - en: Several users reported login issues this morning.
+            answer: 今早有多名用户报告了登录问题。
+            hint: login issues；this morning
+          - en: The field team will report back by six.
+            answer: 外勤组六点前会汇报回来。
+            hint: report back；by six
+          - en: Did anyone report the leak downstairs?
+            answer: 有人上报楼下漏水了吗？
+            hint: the leak downstairs
+      - key: report-that-listen
+        kind: chunk
+        type: chunk_substitution
+        title: 听懂对方转述的报道内容
+        chunk: reported that
+        chunkMeaning: 报告称……；汇报说……
+        direction: en_to_zh
+        items:
+          - en: The agency reported that demand had slowed in the third quarter.
+            answer: 该机构报告称第三季度需求放缓了。
+            hint: demand had slowed；third quarter
+          - en: Neighbors reported that they heard shouting last night.
+            answer: 邻居说昨晚听到有人吵架。
+            hint: heard shouting；last night
+          - en: The pilot reported that visibility was poor.
+            answer: 飞行员报告能见度很差。
+            hint: visibility was poor
+      - key: report-state
+        type: vocab_sentence_building
+        title: 说汇报与上报
+        vocabWord: report
+        vocabMeaning: 报告；汇报
+        direction: zh_to_en
+        patterns:
+          - chunk: report a problem
+            items:
+              - zh: 客户端闪退时，请报告问题。
+                answer: When the app crashes, please report a problem.
+                hint: When the app crashes
+              - zh: 她通过热线反映了网络故障。
+                answer: She reported a problem with the network through the hotline.
+                hint: through the hotline
+          - chunk: report to
+            items:
+              - zh: 实习生每天向导师汇报。
+                answer: Interns report to their mentor every day.
+                hint: every day；their mentor
+              - zh: 这项任务我直接向总监汇报。
+                answer: For this task I report directly to the director.
+                hint: directly to the director
+          - chunk: report findings
+            items:
+              - zh: 实验结束后我们要汇报发现。
+                answer: After the experiment we need to report findings.
+                hint: After the experiment
+              - zh: 记者会在会上公布调查结论。
+                answer: The journalist will report findings at the press conference.
+                hint: at the press conference
+      - key: report-something-other
+        type: pattern_drill
+        title: 汇报别的情况
+        pattern: report [something]
+        patternMeaning: 报告某事
+        direction: zh_to_en
+        items:
+          - zh: 保安向值班室报告了可疑人员。
+            answer: The guard reported a suspicious person to the duty room.
+            hint: suspicious person；duty room
+          - zh: 教师及时上报了校园欺凌事件。
+            answer: The teacher reported the bullying incident in time.
+            hint: bullying incident；in time
+          - zh: 请点击这里报告数据错误。
+            answer: Click here to report a data error.
+            hint: Click here；data error
+      - key: report-that-other
+        type: pattern_drill
+        title: 用从句汇报别的事
+        pattern: report that [clause]
+        patternMeaning: 报告称……
+        direction: zh_to_en
+        items:
+          - zh: 出口民调显示获胜方已公布胜选消息。
+            answer: Exit polls reported that the winner had claimed victory.
+            hint: Exit polls；claimed victory
+          - zh: 客服记录显示用户反映页面加载缓慢。
+            answer: Support logs reported that users said pages loaded slowly.
+            hint: said pages loaded slowly
+          - zh: 传感器记录表明温度已超过安全线。
+            answer: The sensors reported that the temperature had exceeded the safe line.
+            hint: had exceeded；safe line
+      - key: report-to-other
+        type: pattern_drill
+        title: 向别的负责人汇报
+        pattern: report [something] to [someone]
+        patternMeaning: 向某人报告
+        direction: zh_to_en
+        items:
+          - zh: 译者把文化差异问题反馈给了编辑。
+            answer: The translator reported the cultural issue to the editor.
+            hint: cultural issue；the editor
+          - zh: 护士把过敏反应及时告诉了医生。
+            answer: The nurse reported the allergic reaction to the doctor in time.
+            hint: allergic reaction；in time
+          - zh: 市民热线把投诉转报给相关部门。
+            answer: The hotline reported the complaint to the relevant department.
+            hint: relevant department
+      - key: report-on-other
+        type: pattern_drill
+        title: 就别的话题作汇报
+        pattern: report on [something]
+        patternMeaning: 就……作报告
+        direction: zh_to_en
+        items:
+          - zh: 顾问下月将就市场趋势作报告。
+            answer: The consultant will report on market trends next month.
+            hint: market trends；next month
+          - zh: 学生代表在班会上汇报了实习体会。
+            answer: The student rep reported on the internship experience at the class meeting.
+            hint: internship experience；class meeting
+          - zh: 记者就冲突现场作了连线报道。
+            answer: The reporter reported on the scene of the conflict live.
+            hint: live；scene of the conflict
+      - key: reported-to-other
+        type: pattern_drill
+        title: 说别的据报消息
+        pattern: be reported to [do/be]
+        patternMeaning: 据报道……
+        direction: zh_to_en
+        items:
+          - zh: 那座古城据报建于公元前三世纪。
+            answer: The ancient city is reported to date from the third century BC.
+            hint: is reported to date from
+          - zh: 公司据报正洽谈新一轮融资。
+            answer: The company is reported to be negotiating a new round of funding.
+            hint: negotiating；new round of funding
+          - zh: 会谈据报将于日内瓦重启。
+            answer: Talks are reported to restart in Geneva.
+            hint: restart；in Geneva
+      - key: officially-report-other
+        type: pattern_drill
+        title: 在别的事项上正式上报
+        pattern: officially report
+        patternMeaning: 正式报告
+        direction: zh_to_en
+        items:
+          - zh: 校方已正式上报这起欺凌事件。
+            answer: The school has officially reported the bullying case.
+            hint: bullying case
+          - zh: 厂商须正式报告召回原因。
+            answer: Manufacturers must officially report the reason for the recall.
+            hint: reason for the recall
+          - zh: 他们拖延数月后才正式报告亏损。
+            answer: They officially reported the losses only months later.
+            hint: only months later
+      - key: report-findings-change-other
+        type: pattern_drill
+        title: 汇报发现或变更
+        pattern: report findings / report a change
+        patternMeaning: 汇报发现；报告变化
+        direction: zh_to_en
+        items:
+          - zh: 病理科将在晨会汇报化验发现。
+            answer: Pathology will report findings at the morning briefing.
+            hint: morning briefing
+          - zh: 如有航程变动，机组会及时通报。
+            answer: The crew will report a change if the itinerary shifts.
+            hint: if the itinerary shifts
+          - zh: 审计组已汇报关键发现并建议整改。
+            answer: The audit team reported findings and recommended fixes.
+            hint: recommended fixes
+      - key: report-police-build
+        type: sentence_decomposition
+        title: 把向警方报案说完整
+        sourceKind: chunk
+        sourceText: report the incident to the police
+        fullSentence: We decided to report the incident to the police after reviewing the security footage.
+        fullSentenceZh: 看完监控后，我们决定把这件事向警方报案。
+        levels:
+          - level: 1
+            label: 核心句
+            en: We will report the incident to the police.
+            zh: 我们会把这件事向警方报案。
+            highlight: ''
+            hint: 先说向警方报案
+          - level: 2
+            label: 加决定
+            en: We decided to report the incident to the police.
+            zh: 我们决定把这件事向警方报案。
+            highlight: decided to
+            hint: 补上我们决定
+          - level: 3
+            label: 完整句
+            en: We decided to report the incident to the police after reviewing the security footage.
+            zh: 看完监控后，我们决定把这件事向警方报案。
+            highlight: after reviewing the security footage
+            hint: 补上看完监控之后
+      - key: report-findings-build
+        type: sentence_decomposition
+        title: 把汇报发现说完整
+        sourceKind: chunk
+        sourceText: report on its findings
+        fullSentence: The panel will report on its findings and recommend next steps at tomorrow's briefing.
+        fullSentenceZh: 小组将于明天的简报会上汇报发现并提出下一步建议。
+        levels:
+          - level: 1
+            label: 核心句
+            en: The panel will report on its findings.
+            zh: 小组将汇报其发现。
+            highlight: ''
+            hint: 先说将汇报发现
+          - level: 2
+            label: 加时间场合
+            en: The panel will report on its findings at tomorrow's briefing.
+            zh: 小组将于明天的简报会上汇报发现。
+            highlight: at tomorrow's briefing
+            hint: 补上明天的简报会
+          - level: 3
+            label: 完整句
+            en: The panel will report on its findings and recommend next steps at tomorrow's briefing.
+            zh: 小组将于明天的简报会上汇报发现并提出下一步建议。
+            highlight: recommend next steps
+            hint: 补上并提出下一步建议

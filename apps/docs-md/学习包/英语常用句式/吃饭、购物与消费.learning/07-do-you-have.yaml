@@ -1,0 +1,41 @@
+learning:
+  exercises:
+    pipeline:
+      - key: do-you-have
+        type: pattern_drill
+        title: Do you have：燕麦奶、素食、低因
+        pattern: Do you have [something]?
+        patternMeaning: 你们有……吗？
+        direction: zh_to_en
+        items:
+          - zh: 你们有燕麦奶吗？
+            answer: Do you have oat milk?
+            hint: 用来问有没有这种选择
+          - zh: 你们有素食选择吗？
+            answer: Do you have any vegetarian options?
+            hint: vegetarian options 是素食
+          - zh: 你们有低因咖啡吗？
+            answer: Do you have decaf coffee?
+            hint: decaf 是低因
+          - zh: 没有燕麦奶的话，有普通牛奶吗？
+            answer: If you don't have oat milk, do you have regular milk?
+            hint: if 先假设没有
+          - zh: 她想知道你们有没有蛋糕。
+            answer: She wants to know if you have any cake.
+            hint: if 后面是她要确认的事
+      - key: do-you-have-listen
+        type: pattern_drill
+        title: 听懂有没有
+        pattern: Do you have [something]?
+        patternMeaning: 你们有……吗？
+        direction: en_to_zh
+        items:
+          - en: Do you have any vegetarian options?
+            answer: 你们有素食选择吗？
+            hint: any 常出现在疑问句
+          - en: We don't have oat milk. Do you have soy milk?
+            answer: 我们没有燕麦奶。你们有豆奶吗？
+            hint: soy milk 是豆奶
+          - en: 'A: Do you have oat milk? B: Yes, we do.'
+            answer: A：你们有燕麦奶吗？B：有的。
+            hint: Yes, we do 是有

@@ -1,0 +1,386 @@
+learning:
+  exercises:
+    pipeline:
+      - key: analyze-problem-first
+        kind: chunk
+        type: chunk_substitution
+        title: 说先分析问题
+        chunk: analyze the problem first
+        chunkMeaning: 先把问题分析清楚
+        direction: zh_to_en
+        items:
+          - zh: 先分析问题再动手改。
+            answer: Analyze the problem first before you start changing things.
+            hint: before you start changing things
+          - zh: 导师一直强调要先分析问题。
+            answer: The mentor keeps saying we should analyze the problem first.
+            hint: The mentor keeps saying
+          - zh: 客户急了，我们还是得先分析问题。
+            answer: The client is pushing, but we still need to analyze the problem first.
+            hint: The client is pushing
+      - key: analyzed-data-carefully
+        kind: chunk
+        type: chunk_substitution
+        title: 说仔细分析了数据
+        chunk: analyzed the data carefully
+        chunkMeaning: 认真分析过数据
+        direction: zh_to_en
+        items:
+          - zh: 我们仔细分析了数据。
+            answer: We analyzed the data carefully.
+            hint: We analyzed the data carefully
+          - zh: 分析师昨晚把数据仔细过了一遍。
+            answer: The analyst analyzed the data carefully last night.
+            hint: last night
+          - zh: 报告好在有人仔细分析过数据。
+            answer: The report works because someone analyzed the data carefully.
+            hint: because someone
+      - key: team-analyzing-results
+        kind: chunk
+        type: chunk_substitution
+        title: 说团队正在分析结果
+        chunk: team is analyzing the results
+        chunkMeaning: 团队在研究结果
+        direction: zh_to_en
+        items:
+          - zh: 团队正在分析结果。
+            answer: The team is analyzing the results.
+            hint: The team is analyzing the results
+          - zh: 实验结束后，团队就开始分析结果了。
+            answer: After the experiment, the team started analyzing the results.
+            hint: After the experiment
+          - zh: 发布会前团队还在分析结果。
+            answer: Before the launch, the team is still analyzing the results.
+            hint: Before the launch
+      - key: carefully-analyzed-what-went-wrong
+        kind: chunk
+        type: chunk_substitution
+        title: 说仔细分析哪里出了问题
+        chunk: carefully analyzed what went wrong
+        chunkMeaning: 认真复盘失误
+        direction: zh_to_en
+        items:
+          - zh: 我们仔细分析了哪里出了问题。
+            answer: We carefully analyzed what went wrong.
+            hint: We carefully analyzed what went wrong
+          - zh: 事后复盘时，队长仔细分析了问题出在哪。
+            answer: During the review, the lead carefully analyzed what went wrong.
+            hint: During the review
+          - zh: 别互相甩锅，一起仔细分析哪里出了岔子。
+            answer: Stop blaming each other—carefully analyze what went wrong together.
+            hint: Stop blaming each other
+      - key: analyzed-performance-after-update
+        kind: chunk
+        type: chunk_substitution
+        title: 说更新后分析性能
+        chunk: analyzed performance after the update
+        chunkMeaning: 更新后做性能分析
+        direction: zh_to_en
+        items:
+          - zh: 更新后我们分析了性能。
+            answer: We analyzed performance after the update.
+            hint: after the update
+          - zh: 运维在补丁上线后分析了性能。
+            answer: Ops analyzed performance after the update went live.
+            hint: went live
+          - zh: 只有更新后分析性能，才知道有没有变好。
+            answer: You only know whether it improved if you analyze performance after the update.
+            hint: whether it improved
+      - key: analyzed-feedback-before-revising
+        kind: chunk
+        type: chunk_substitution
+        title: 说改课前先分析反馈
+        chunk: analyzed the feedback before revising the course
+        chunkMeaning: 修订课程前先消化反馈
+        direction: zh_to_en
+        items:
+          - zh: 改课前我们先分析了学员反馈。
+            answer: We analyzed the feedback before revising the course.
+            hint: before revising the course
+          - zh: 教研组在改版前仔细分析了反馈。
+            answer: The curriculum team analyzed the feedback carefully before revising the course.
+            hint: carefully
+          - zh: 没分析反馈就改课，容易改偏。
+            answer: If you revise the course without analyzing the feedback first, you may miss the point.
+            hint: without analyzing the feedback first
+      - key: analyzed-why-test-failed
+        kind: chunk
+        type: chunk_substitution
+        title: 说分析测试失败原因
+        chunk: team analyzed why the test had failed
+        chunkMeaning: 团队复盘测试为何没过
+        direction: zh_to_en
+        items:
+          - zh: 团队分析了测试为什么失败。
+            answer: The team analyzed why the test had failed.
+            hint: why the test had failed
+          - zh: 通宵后，大家坐下来分析测试为何没过。
+            answer: After the all-nighter, they analyzed why the test had failed.
+            hint: After the all-nighter
+          - zh: 经理要求团队说明如何分析测试失败原因。
+            answer: The manager asked how the team analyzed why the test had failed.
+            hint: how the team
+      - key: analyzed-failed-requests-pattern
+        kind: chunk
+        type: chunk_substitution
+        title: 说从失败请求里找规律
+        chunk: analyzed the failed requests and found a clear pattern
+        chunkMeaning: 分析失败请求并发现明显规律
+        direction: zh_to_en
+        items:
+          - zh: 我们分析了失败请求，发现了明显规律。
+            answer: We analyzed the failed requests and found a clear pattern.
+            hint: failed requests；clear pattern
+          - zh: 工程师从日志里分析失败请求，总算找到规律。
+            answer: The engineer analyzed the failed requests in the logs and found a clear pattern.
+            hint: in the logs
+          - zh: 不分析失败请求，很难看出系统哪块不稳。
+            answer: Without analyzing the failed requests, it's hard to spot a clear pattern.
+            hint: Without analyzing
+      - key: model-analyzes-patterns
+        kind: chunk
+        type: chunk_substitution
+        title: 说模型自动分析规律
+        chunk: model analyzes patterns in the data
+        chunkMeaning: 模型从数据里找模式
+        direction: zh_to_en
+        items:
+          - zh: 这个模型会分析数据里的规律。
+            answer: This model analyzes patterns in the data.
+            hint: patterns in the data
+          - zh: 新算法能自动分析数据中的模式。
+            answer: The new algorithm can analyze patterns in the data automatically.
+            hint: automatically
+          - zh: 我们让模型先分析数据规律，再下结论。
+            answer: We let the model analyze patterns in the data before we draw conclusions.
+            hint: before we draw conclusions
+      - key: carefully-analyze-chunk
+        kind: chunk
+        type: chunk_substitution
+        title: 说仔细分析
+        chunk: carefully analyze
+        chunkMeaning: 认真分析
+        direction: zh_to_en
+        items:
+          - zh: 做大改动前请仔细分析。
+            answer: Carefully analyze before you make major changes.
+            hint: before you make major changes
+          - zh: 他们仔细分析了每一步耗时。
+            answer: They carefully analyzed how long each step took.
+            hint: how long each step took
+          - zh: 审计员会仔细分析账目差异。
+            answer: The auditor will carefully analyze the discrepancies in the accounts.
+            hint: discrepancies in the accounts
+      - key: analyze-listen
+        kind: chunk
+        type: chunk_substitution
+        title: 听懂对方在分析什么
+        chunk: analyze
+        chunkMeaning: 分析
+        direction: en_to_zh
+        items:
+          - en: Analyze the problem first—we can fix symptoms later.
+            answer: 先分析问题——症状可以晚点再修。
+            hint: fix symptoms later
+          - en: We analyzed the data carefully and saw a seasonal trend.
+            answer: 我们仔细分析了数据，看出有季节性趋势。
+            hint: seasonal trend
+          - en: The team is analyzing the results before the board meeting.
+            answer: 董事会上会前，团队正在分析结果。
+            hint: before the board meeting
+      - key: analyze-why-listen
+        kind: chunk
+        type: chunk_substitution
+        title: 听懂分析原因
+        chunk: analyze why
+        chunkMeaning: 分析为什么
+        direction: en_to_zh
+        items:
+          - en: We analyzed why the test had failed and updated the checklist.
+            answer: 我们分析了测试为何失败，并更新了检查清单。
+            hint: updated the checklist
+          - en: She analyzed why users dropped off after step three.
+            answer: 她分析了用户为何在第三步后流失。
+            hint: dropped off；step three
+          - en: Before changing the system, analyze why the error keeps coming back.
+            answer: 改系统前先分析错误为何反复出现。
+            hint: keeps coming back
+      - key: analyze-state
+        type: vocab_sentence_building
+        title: 说分析问题、数据与反馈
+        vocabWord: analyze
+        vocabMeaning: 分析
+        direction: zh_to_en
+        patterns:
+          - chunk: analyze the problem first
+            items:
+              - zh: 部署失败时先分析问题。
+                answer: When deployment fails, analyze the problem first.
+                hint: When deployment fails
+              - zh: 新人要学会先分析问题再写代码。
+                answer: New hires should learn to analyze the problem first before coding.
+                hint: before coding
+          - chunk: analyzed the data carefully
+            items:
+              - zh: 分析师仔细分析了销售数据。
+                answer: The analyst analyzed the sales data carefully.
+                hint: sales data
+              - zh: 我们还没仔细分析用户数据。
+                answer: We haven't analyzed the user data carefully yet.
+                hint: haven't；yet
+          - chunk: analyze patterns
+            items:
+              - zh: 工具能自动分析使用规律。
+                answer: The tool can analyze patterns in usage automatically.
+                hint: in usage
+              - zh: 请分析日志里的错误规律。
+                answer: Please analyze patterns in the error logs.
+                hint: error logs
+      - key: analyze-data-other
+        type: pattern_drill
+        title: 说分析别的数据
+        pattern: analyze [data]
+        patternMeaning: 分析数据
+        direction: zh_to_en
+        items:
+          - zh: 我们得分析客户留存数据。
+            answer: We need to analyze customer retention data.
+            hint: customer retention data
+          - zh: 她在分析实验的原始记录。
+            answer: She's analyzing the raw records from the experiment.
+            hint: raw records
+          - zh: 系统每晚自动分析流量数据。
+            answer: The system analyzes traffic data every night.
+            hint: traffic data
+      - key: analyze-results-other
+        type: pattern_drill
+        title: 说分析别的结果
+        pattern: analyze [results]
+        patternMeaning: 分析结果
+        direction: zh_to_en
+        items:
+          - zh: 期末后要分析考试成绩。
+            answer: After finals, we'll analyze the exam results.
+            hint: exam results
+          - zh: 他们在分析民调结果。
+            answer: They're analyzing the poll results.
+            hint: poll results
+          - zh: 别急着宣布，先分析检测结果。
+            answer: Don't announce yet—analyze the test results first.
+            hint: test results first
+      - key: analyze-performance-other
+        type: pattern_drill
+        title: 说分析别的表现
+        pattern: analyze performance
+        patternMeaning: 分析表现／性能
+        direction: zh_to_en
+        items:
+          - zh: 季度末要分析团队表现。
+            answer: At quarter-end we analyze team performance.
+            hint: team performance
+          - zh: 工程师在分析应用性能瓶颈。
+            answer: Engineers are analyzing application performance bottlenecks.
+            hint: bottlenecks
+          - zh: 教练用录像分析球员表现。
+            answer: The coach uses video to analyze player performance.
+            hint: uses video
+      - key: analyze-feedback-other
+        type: pattern_drill
+        title: 说分析别的反馈
+        pattern: analyze the feedback
+        patternMeaning: 分析反馈
+        direction: zh_to_en
+        items:
+          - zh: 改版前记得分析用户反馈。
+            answer: Remember to analyze the feedback before you redesign.
+            hint: before you redesign
+          - zh: 产品经理每周分析客服反馈。
+            answer: The product manager analyzes customer feedback every week.
+            hint: customer feedback
+          - zh: 他们分析了 Beta 反馈才定路线图。
+            answer: They analyzed the beta feedback before setting the roadmap.
+            hint: before setting the roadmap
+      - key: analyze-patterns-other
+        type: pattern_drill
+        title: 说分析别的规律
+        pattern: analyze patterns
+        patternMeaning: 分析规律／模式
+        direction: zh_to_en
+        items:
+          - zh: 安全团队分析攻击规律。
+            answer: The security team analyzes attack patterns.
+            hint: attack patterns
+          - zh: 她用图表分析消费规律。
+            answer: She uses charts to analyze spending patterns.
+            hint: spending patterns
+          - zh: 模型正在分析语音里的节奏规律。
+            answer: The model is analyzing patterns in the speech rhythm.
+            hint: speech rhythm
+      - key: analyze-why-other
+        type: pattern_drill
+        title: 说分析别的原因
+        pattern: analyze why [clause]
+        patternMeaning: 分析为什么……
+        direction: zh_to_en
+        items:
+          - zh: 他们分析了为什么转化率下降。
+            answer: They analyzed why conversion rates dropped.
+            hint: conversion rates dropped
+          - zh: 请分析为什么备份总是失败。
+            answer: Please analyze why the backup keeps failing.
+            hint: keeps failing
+          - zh: 会上要分析项目为何延期。
+            answer: In the meeting we'll analyze why the project slipped.
+            hint: the project slipped
+      - key: analyze-problem-build
+        type: sentence_decomposition
+        title: 把先分析问题说完整
+        sourceKind: chunk
+        sourceText: analyze the problem first
+        fullSentence: Before we change the code, we should analyze the problem first and agree on what we are fixing.
+        fullSentenceZh: 改代码前应先分析问题，并先就「要修什么」达成一致。
+        levels:
+          - level: 1
+            label: 核心句
+            en: Analyze the problem first.
+            zh: 先分析问题。
+            highlight: ''
+            hint: 先说先分析问题
+          - level: 2
+            label: 加时间
+            en: Before we change the code, analyze the problem first.
+            zh: 改代码前先分析问题。
+            highlight: Before we change the code
+            hint: 补上改代码前
+          - level: 3
+            label: 完整句
+            en: Before we change the code, we should analyze the problem first and agree on what we are fixing.
+            zh: 改代码前应先分析问题，并先就「要修什么」达成一致。
+            highlight: agree on what we are fixing
+            hint: 补上达成一致
+      - key: analyzed-data-build
+        type: sentence_decomposition
+        title: 把仔细分析数据说完整
+        sourceKind: chunk
+        sourceText: analyzed the data carefully
+        fullSentence: We analyzed the data carefully over the weekend and found the spike matched the marketing push.
+        fullSentenceZh: 周末我们仔细分析了数据，发现峰值和营销活动对得上。
+        levels:
+          - level: 1
+            label: 核心句
+            en: We analyzed the data carefully.
+            zh: 我们仔细分析了数据。
+            highlight: ''
+            hint: 先说仔细分析数据
+          - level: 2
+            label: 加时间
+            en: Over the weekend, we analyzed the data carefully.
+            zh: 周末我们仔细分析了数据。
+            highlight: Over the weekend
+            hint: 补上周末
+          - level: 3
+            label: 完整句
+            en: We analyzed the data carefully over the weekend and found the spike matched the marketing push.
+            zh: 周末我们仔细分析了数据，发现峰值和营销活动对得上。
+            highlight: matched the marketing push
+            hint: 补上发现与营销对上

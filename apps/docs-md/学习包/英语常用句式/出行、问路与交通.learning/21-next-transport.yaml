@@ -1,0 +1,41 @@
+learning:
+  exercises:
+    pipeline:
+      - key: next-transport
+        type: pattern_drill
+        title: When is the next：公交、去伦敦、去机场
+        pattern: When is the next [transport]?
+        patternMeaning: 下一班……什么时候？
+        direction: zh_to_en
+        items:
+          - zh: 下一班公交什么时候？
+            answer: When is the next bus?
+            hint: next 是下一班
+          - zh: 下一班去伦敦的火车什么时候？
+            answer: When is the next train to London?
+            hint: to London 接在 train 后面
+          - zh: 下一班地铁什么时候？
+            answer: When is the next subway?
+            hint: subway 可以不说 train
+          - zh: 我没赶上火车。下一班什么时候？
+            answer: I missed the train. When's the next one?
+            hint: one 指刚才的火车
+          - zh: 下一班去机场的公交什么时候？
+            answer: When is the next bus to the airport?
+            hint: to the airport 是方向
+      - key: next-transport-listen
+        type: pattern_drill
+        title: 听懂下一班什么时候
+        pattern: When is the next [transport]?
+        patternMeaning: 下一班……什么时候？
+        direction: en_to_zh
+        items:
+          - en: When's the next one?
+            answer: 下一班什么时候？
+            hint: one 代替已经知道的车
+          - en: The next bus is in twenty minutes.
+            answer: 下一班公交二十分钟后到。
+            hint: in twenty minutes 是二十分钟后
+          - en: 'A: I missed the train. When''s the next one? B: In twenty minutes.'
+            answer: A：我没赶上火车。下一班什么时候？B：二十分钟后。
+            hint: In 表示过多久

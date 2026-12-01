@@ -5,7 +5,7 @@ import {
   Users, Search, Shield, ShieldAlert,
   Mail, Phone, Calendar, Loader2, ArrowLeft, CheckCircle2, XCircle,
   MessageSquare, Clapperboard, Star, Target, BarChart3, MonitorSmartphone, Link2,
-  GitBranch, TestTube2, Wifi,
+  GitBranch, TestTube2, Wifi, Clock3,
 } from 'lucide-react';
 import { Card, CardContent, CardHeader, CardTitle } from '@/components/ui/card';
 import { Button } from '@/components/ui/button';
@@ -97,6 +97,17 @@ const fmtShort = (n: number | undefined | null) => {
   return String(n);
 };
 
+const fmtStudyDuration = (seconds: number | undefined | null) => {
+  const total = Math.max(0, Math.floor(Number(seconds) || 0));
+  if (total <= 0) return '0 分钟';
+  if (total < 60) return '<1 分钟';
+  const hours = Math.floor(total / 3600);
+  const minutes = Math.ceil((total % 3600) / 60);
+  if (hours <= 0) return `${minutes} 分钟`;
+  if (minutes <= 0) return `${hours} 小时`;
+  return `${hours} 小时 ${minutes} 分钟`;
+};
+
 const fmtDateTime = (value: string | Date | undefined | null) => {
   if (!value) return '—';
   return new Date(value).toLocaleString('zh-CN');
@@ -169,7 +180,7 @@ function StatDot({
 }: {
   icon: React.ComponentType<{ className?: string }>;
   label: string;
-  value: number;
+  value: number | string;
   accent: 'blue' | 'violet' | 'emerald' | 'amber' | 'rose' | 'cyan';
 }) {
   const colors: Record<string, string> = {
@@ -180,13 +191,14 @@ function StatDot({
     rose: 'text-rose-500 bg-rose-500/10',
     cyan: 'text-cyan-500 bg-cyan-500/10',
   };
+  const display = typeof value === 'number' ? fmtShort(value) : value;
   return (
     <div className="flex items-center gap-2.5 rounded-lg bg-muted/40 px-3 py-2.5">
       <div className={cn('flex h-8 w-8 shrink-0 items-center justify-center rounded-lg', colors[accent])}>
         <Icon className="h-4 w-4" />
       </div>
       <div className="min-w-0">
-        <p className="text-lg font-bold leading-none">{fmtShort(value)}</p>
+        <p className="truncate text-lg font-bold leading-none">{display}</p>
         <p className="text-[11px] text-muted-foreground">{label}</p>
       </div>
     </div>
@@ -1077,7 +1089,19 @@ function UserRow({
 
                   <div className="min-h-0 flex-1 overflow-y-auto px-5 py-5">
                     <TabsContent value="learning" className="m-0 space-y-4">
-                      <div className="grid grid-cols-4 gap-3">
+                      <div className="grid grid-cols-2 gap-3 sm:grid-cols-3 lg:grid-cols-5">
+                        <StatDot
+                          icon={Clock3}
+                          label="累计学习时长"
+                          value={fmtStudyDuration(learningOverview?.statistics?.activeSeconds)}
+                          accent="amber"
+                        />
+                        <StatDot
+                          icon={Calendar}
+                          label="活跃天数"
+                          value={learningOverview?.statistics?.activeDays ?? 0}
+                          accent="rose"
+                        />
                         <StatDot icon={Target} label="知识点题目" value={learningOverview?.warmup.totalItems ?? 0} accent="cyan" />
                         <StatDot icon={CheckCircle2} label="已掌握" value={learningOverview?.warmup.masteredItems ?? 0} accent="emerald" />
                         <StatDot
@@ -1085,12 +1109,6 @@ function UserRow({
                           label="VN 会话"
                           value={learningOverview?.practice.sessionCount ?? detail._count.practiceSessions}
                           accent="blue"
-                        />
-                        <StatDot
-                          icon={Clapperboard}
-                          label="剧本记录"
-                          value={learningOverview?.story.recordCount ?? detail._count.storyRecords}
-                          accent="violet"
                         />
                       </div>
                       <UserLearningTabs overview={learningOverview} />

@@ -1,0 +1,61 @@
+learning:
+  exercises:
+    pipeline:
+      - key: 10-know-forms
+        type: pattern_drill
+        title: know：三种形式选用
+        pattern: know / knew / known
+        patternMeaning: 知道；认识。
+        direction: zh_to_en
+        items:
+          - zh: 我知道答案。（原形）
+            answer: I know the answer.
+            hint: 习惯/现在：用原形 V1
+          - zh: 我当时就知道出了问题。（过去式）
+            answer: I knew something was wrong.
+            hint: 过去事件：用过去式 V2
+          - zh: 我认识她很多年了。（过去分词）
+            answer: I have known her for years.
+            hint: 完成时或被动：用过去分词 V3
+      - key: 10-know-forms-listen
+        type: pattern_drill
+        title: 听辨 know 的形式
+        pattern: know / knew / known
+        patternMeaning: 知道；认识。
+        direction: en_to_zh
+        items:
+          - en: I know the answer.
+            answer: 我知道答案。（原形）
+            hint: 先找时态线索，再判断是 V1 / V2 / V3
+          - en: I knew something was wrong.
+            answer: 我当时就知道出了问题。（过去式）
+            hint: 先找时态线索，再判断是 V1 / V2 / V3
+          - en: I have known her for years.
+            answer: 我认识她很多年了。（过去分词）
+            hint: 先找时态线索，再判断是 V1 / V2 / V3
+      - key: 10-know-form-ladder
+        type: sentence_decomposition
+        title: know：从现在到过去再到完成
+        sourceKind: pattern
+        sourceText: know / knew / known
+        fullSentence: I have known her for years.
+        fullSentenceZh: 我认识她很多年了。
+        levels:
+          - level: 1
+            label: 现在/习惯（V1）
+            en: I know the answer.
+            zh: 我知道答案。
+            hint: 习惯/现在：用原形 V1
+            highlight: ''
+          - level: 2
+            label: 过去事件（V2）
+            en: I knew something was wrong.
+            zh: 我当时就知道出了问题。
+            hint: 过去事件：用过去式 V2
+            highlight: ''
+          - level: 3
+            label: 完成/被动（V3）
+            en: I have known her for years.
+            zh: 我认识她很多年了。
+            hint: 完成时或被动：用过去分词 V3
+            highlight: ''

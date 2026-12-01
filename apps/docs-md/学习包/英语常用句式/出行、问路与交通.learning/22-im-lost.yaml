@@ -1,0 +1,69 @@
+learning:
+  exercises:
+    pipeline:
+      - key: im-lost
+        kind: chunk
+        type: chunk_substitution
+        title: I think I'm lost：不好意思、没迷路、她在找
+        chunk: I think I'm lost.
+        chunkMeaning: 我好像迷路了。
+        direction: zh_to_en
+        items:
+          - zh: 我好像迷路了。
+            answer: I think I'm lost.
+            hint: I think 把语气放轻
+          - zh: 不好意思，我好像迷路了。
+            answer: Sorry, I think I'm lost.
+            hint: Sorry 放在前面
+          - zh: 我没迷路。车站在那边。
+            answer: I'm not lost. The station is that way.
+            hint: not lost 是没迷路
+          - zh: 她好像迷路了，她在找博物馆。
+            answer: She thinks she's lost. She's trying to find the museum.
+            hint: trying to find 是正在找
+          - zh: 你还好吗？我好像迷路了。
+            answer: Are you okay? No, I think I'm lost.
+            hint: 用 No 接上迷路
+      - key: im-lost-listen
+        kind: chunk
+        type: chunk_substitution
+        title: 听懂迷路
+        chunk: I think I'm lost.
+        chunkMeaning: 我好像迷路了。
+        direction: en_to_zh
+        items:
+          - en: I'm lost.
+            answer: 我迷路了。
+            hint: 没有 I think，语气更直接
+          - en: Sorry, we're lost.
+            answer: 不好意思，我们迷路了。
+            hint: we're 是我们
+          - en: 'A: Are you okay? B: I think I''m lost. I''m trying to find the station.'
+            answer: A：你还好吗？B：我好像迷路了，我在找车站。
+            hint: find the station 是找车站
+      - key: im-lost-expand
+        type: sentence_decomposition
+        title: 从迷路扩到在找车站
+        sourceKind: chunk
+        sourceText: I think I'm lost.
+        fullSentence: Sorry, I think I'm lost. I'm trying to find the station.
+        fullSentenceZh: 不好意思，我好像迷路了。我在找车站。
+        levels:
+          - level: 1
+            label: 先说好像迷路了
+            en: I think I'm lost.
+            zh: 我好像迷路了。
+            hint: 用 I think I'm lost
+            highlight: ''
+          - level: 2
+            label: 加上不好意思
+            en: Sorry, I think I'm lost.
+            zh: 不好意思，我好像迷路了。
+            hint: Sorry 放在句首
+            highlight: Sorry
+          - level: 3
+            label: 说出要找的地方
+            en: Sorry, I think I'm lost. I'm trying to find the station.
+            zh: 不好意思，我好像迷路了。我在找车站。
+            hint: 用 trying to find 说出目的地
+            highlight: I'm trying to find the station

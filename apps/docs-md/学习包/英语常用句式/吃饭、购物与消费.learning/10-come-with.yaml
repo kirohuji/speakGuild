@@ -1,0 +1,41 @@
+learning:
+  exercises:
+    pipeline:
+      - key: come-with
+        type: pattern_drill
+        title: come with：薯条、饮料、保修、米饭
+        pattern: Does this come with [something]?
+        patternMeaning: 这个带……吗？
+        direction: zh_to_en
+        items:
+          - zh: 这个配薯条吗？
+            answer: Does this come with fries?
+            hint: come with 是自带、包含
+          - zh: 这个包含饮料吗？
+            answer: Does this come with a drink?
+            hint: a drink 是一杯饮料
+          - zh: 这个带保修吗？
+            answer: Does this come with a warranty?
+            hint: warranty 是保修，购物也能用
+          - zh: 这个不配米饭。另一个配吗？
+            answer: This doesn't come with rice. Does the other one come with rice?
+            hint: the other one 是另一个
+          - zh: 配薯条吗？
+            answer: Does it come with fries?
+            hint: it 指刚点的那一份
+      - key: come-with-listen
+        type: pattern_drill
+        title: 听懂包不包括
+        pattern: Does this come with [something]?
+        patternMeaning: 这个带……吗？
+        direction: en_to_zh
+        items:
+          - en: Does this come with a drink?
+            answer: 这个包含饮料吗？
+            hint: a drink 是饮料
+          - en: It doesn't come with fries.
+            answer: 这个不配薯条。
+            hint: doesn't come with 是否定
+          - en: 'A: Does this come with rice? B: Yes, it does.'
+            answer: A：这个配米饭吗？B：配的。
+            hint: Yes, it does 是配的

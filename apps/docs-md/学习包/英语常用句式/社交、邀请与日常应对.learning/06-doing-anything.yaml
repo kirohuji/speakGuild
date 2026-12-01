@@ -1,0 +1,41 @@
+learning:
+  exercises:
+    pipeline:
+      - key: doing-anything
+        type: pattern_drill
+        title: Are you doing anything：今晚、周末、她下班后
+        pattern: Are you doing anything [time]?
+        patternMeaning: 你……有什么安排吗？
+        direction: zh_to_en
+        items:
+          - zh: 你今晚有什么安排吗？
+            answer: Are you doing anything tonight?
+            hint: doing anything 是有没有安排
+          - zh: 你这个周末有安排吗？
+            answer: Are you doing anything this weekend?
+            hint: this weekend 是这个周末
+          - zh: 她下班后有安排吗？
+            answer: Is she doing anything after work?
+            hint: 换成 she，用 Is she
+          - zh: 我今晚没什么安排。你有吗？
+            answer: I'm not doing anything tonight. Are you?
+            hint: Are you 省略后面的 doing anything
+          - zh: 你下班后有什么安排吗？没什么。
+            answer: 'A: Are you doing anything after work? B: Not really.'
+            hint: Not really 是没什么
+      - key: doing-anything-listen
+        type: pattern_drill
+        title: 听懂有没有安排
+        pattern: Are you doing anything [time]?
+        patternMeaning: 你……有什么安排吗？
+        direction: en_to_zh
+        items:
+          - en: Are you doing anything on Friday?
+            answer: 你周五有安排吗？
+            hint: on Friday 是周五
+          - en: He's not doing anything this weekend.
+            answer: 他这个周末没什么安排。
+            hint: 换成 he
+          - en: 'A: Are you doing anything this weekend? B: Not really. Why?'
+            answer: A：这个周末有什么安排吗？B：没什么，怎么了？
+            hint: Why 是怎么了

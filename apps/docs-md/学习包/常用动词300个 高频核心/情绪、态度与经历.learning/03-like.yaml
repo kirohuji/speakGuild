@@ -1,0 +1,386 @@
+learning:
+  exercises:
+    pipeline:
+      - key: like-version-better
+        kind: chunk
+        type: chunk_substitution
+        title: 说更喜欢这个版本
+        chunk: like this version better
+        chunkMeaning: 这个版本更合意
+        direction: zh_to_en
+        items:
+          - zh: 我更喜欢这个版本。
+            answer: I like this version better.
+            hint: I like this version better
+          - zh: 试听后团队一致倾向 acoustic 版。
+            answer: After listening, the team said they like this version better.
+            hint: After listening
+          - zh: 用户调研里多数人选简洁界面那一版。
+            answer: In the survey, most users said they like this version better.
+            hint: In the survey
+      - key: like-working-alone
+        kind: chunk
+        type: chunk_substitution
+        title: 说喜欢独自工作
+        chunk: like working alone
+        chunkMeaning: 喜欢一个人干活
+        direction: zh_to_en
+        items:
+          - zh: 我喜欢独自工作。
+            answer: I like working alone.
+            hint: I like working alone
+          - zh: 开放办公室太吵，他常戴耳机单干。
+            answer: The open office is noisy, so he likes working alone with headphones on.
+            hint: with headphones on
+          - zh: 她效率高，只要不打扰就能专注很久。
+            answer: She's productive and likes working alone as long as no one interrupts.
+            hint: as long as no one interrupts
+      - key: like-plan-day
+        kind: chunk
+        type: chunk_substitution
+        title: 说喜欢提前规划一天
+        chunk: like to plan my day in advance
+        chunkMeaning: 习惯事先排好日程
+        direction: zh_to_en
+        items:
+          - zh: 我喜欢提前规划一天。
+            answer: I like to plan my day in advance.
+            hint: I like to plan my day in advance
+          - zh: 前一晚列清单能让她早上不慌乱。
+            answer: Listing tasks the night before works because she likes to plan her day in advance.
+            hint: Listing tasks the night before
+          - zh: 自由职业者也一样，日程仍要心中有数。
+            answer: Even as a freelancer, he likes to plan his day in advance.
+            hint: Even as a freelancer
+      - key: would-like-to-ask
+        kind: chunk
+        type: chunk_substitution
+        title: 说想问您一件事
+        chunk: "I'd like to ask you something"
+        chunkMeaning: 想请教一下
+        direction: zh_to_en
+        items:
+          - zh: 我想问您一件事。
+            answer: I'd like to ask you something.
+            hint: I'd like to ask you something
+          - zh: 会议开始前她礼貌地开口请教。
+            answer: Before the meeting started, she said she'd like to ask you something.
+            hint: Before the meeting started
+          - zh: 邮件里先写这句，语气更柔和。
+            answer: In the email, starting with "I'd like to ask you something" sounds softer.
+            hint: sounds softer
+      - key: would-like-you-check
+        kind: chunk
+        type: chunk_substitution
+        title: 说希望您看一下
+        chunk: "I'd like you to check this"
+        chunkMeaning: 请帮忙核对
+        direction: zh_to_en
+        items:
+          - zh: 我想请您核对一下这个。
+            answer: I'd like you to check this.
+            hint: I'd like you to check this
+          - zh: 提交前主管让他再帮 eyeball 数字。
+            answer: Before submitting, his manager said she'd like him to check this.
+            hint: Before submitting
+          - zh: 客户端口误说成请你帮我把这份表过一遍。
+            answer: The client misspoke but meant they'd like you to check this spreadsheet.
+            hint: this spreadsheet
+      - key: really-like-organized
+        kind: chunk
+        type: chunk_substitution
+        title: 说很喜欢这种有条理的安排
+        chunk: really like the way this is organized
+        chunkMeaning: 很欣赏组织方式
+        direction: zh_to_en
+        items:
+          - zh: 我很喜欢这种有条理的做法。
+            answer: I really like the way this is organized.
+            hint: I really like the way this is organized
+          - zh: 新手指南清晰，学员反馈特别好。
+            answer: The beginner guide is clear, and learners say they really like the way this is organized.
+            hint: The beginner guide is clear
+          - zh: 文件夹命名统一，团队搬运资料省心。
+            answer: With consistent folder names, the team really likes the way this is organized.
+            hint: consistent folder names
+      - key: which-like-better
+        kind: chunk
+        type: chunk_substitution
+        title: 问更喜欢哪个
+        chunk: which one do you like better
+        chunkMeaning: 你更中意哪一个
+        direction: zh_to_en
+        items:
+          - zh: 你更喜欢哪一个？
+            answer: Which one do you like better?
+            hint: Which one do you like better
+          - zh: 试吃两款甜点时店员这么问顾客。
+            answer: When tasting two desserts, the clerk asks which one you like better.
+            hint: When tasting two desserts
+          - zh: 设计评审会上主持人让大家在 A/B 间选。
+            answer: At the design review, the host asked which one you like better.
+            hint: At the design review
+      - key: like-idea-simple
+        kind: chunk
+        type: chunk_substitution
+        title: 说喜欢把事情做简单的想法
+        chunk: like the idea of keeping things simple
+        chunkMeaning: 欣赏简约思路
+        direction: zh_to_en
+        items:
+          - zh: 我喜欢把事做简单的想法。
+            answer: I like the idea of keeping things simple.
+            hint: I like the idea of keeping things simple
+          - zh: 流程臃肿时，新人往往更力挺减法。
+            answer: When processes bloat, newcomers often say they like the idea of keeping things simple.
+            hint: When processes bloat
+          - zh: 产品经理解释为何界面要少按钮。
+            answer: The PM explained they like the idea of keeping things simple on the UI.
+            hint: on the UI
+      - key: stay-if-you-like
+        kind: chunk
+        type: chunk_substitution
+        title: 说愿意的话可以留下
+        chunk: can stay here if you like
+        chunkMeaning: 你愿意就待这儿
+        direction: zh_to_en
+        items:
+          - zh: 你愿意的话可以待在这儿。
+            answer: You can stay here if you like.
+            hint: You can stay here if you like
+          - zh: 活动结束后场地空出来，主办方对志愿者这么说。
+            answer: After the event, the space was free, and organizers said you can stay here if you like.
+            hint: After the event
+          - zh: 合租室友去出差，告诉朋友沙发能睡。
+            answer: While the roommate traveled, he said friends can stay here if they like.
+            hint: While the roommate traveled
+      - key: would-like-tea
+        kind: chunk
+        type: chunk_substitution
+        title: 问要不要来点茶
+        chunk: would you like some tea
+        chunkMeaning: 想喝茶吗
+        direction: zh_to_en
+        items:
+          - zh: 要来点茶吗？
+            answer: Would you like some tea?
+            hint: Would you like some tea
+          - zh: 客人进门前主人照例端壶问一句。
+            answer: When guests walk in, the host usually asks, "Would you like some tea?"
+            hint: When guests walk in
+          - zh: 茶楼服务员入座后先问热茶还是花茶。
+            answer: After you're seated, the server asks if you would like some tea.
+            hint: After you're seated
+      - key: like-explanations-logic
+        kind: chunk
+        type: chunk_substitution
+        title: 说喜欢讲清逻辑的解释
+        chunk: like explanations that show the logic behind the grammar
+        chunkMeaning: 偏好讲透语法逻辑的说法
+        direction: zh_to_en
+        items:
+          - zh: 我喜欢那种讲清语法逻辑的解释。
+            answer: I like explanations that show the logic behind the grammar.
+            hint: logic behind the grammar
+          - zh: 她抱怨死记规则没用，就想听为什么这样说。
+            answer: She said memorizing rules isn't enough—she likes explanations that show the logic behind the grammar.
+            hint: memorizing rules isn't enough
+          - zh: 高级班里学员集体要求少刷题多讲理。
+            answer: In the advanced class, learners said they like explanations that show the logic behind the grammar.
+            hint: In the advanced class
+      - key: like-listen
+        kind: chunk
+        type: chunk_substitution
+        title: 听懂 like 相关表达
+        chunk: like
+        chunkMeaning: 喜欢
+        direction: en_to_zh
+        items:
+          - en: "I'd like to spend more time practicing speaking."
+            answer: 我想多花时间练口语。
+            hint: practicing speaking
+          - en: Which one do you like better, the blue one or the gray one?
+            answer: 蓝色和灰色你更喜欢哪一个？
+            hint: the blue one or the gray one
+          - en: I really like the way the schedule is organized this week.
+            answer: 我很喜欢这周日程的安排方式。
+            hint: this week
+      - key: like-state
+        type: vocab_sentence_building
+        title: 说 would like to 与 like better
+        vocabWord: like
+        vocabMeaning: 喜欢
+        direction: zh_to_en
+        patterns:
+          - chunk: "I'd like to"
+            items:
+              - zh: 我想多花时间练开口说。
+                answer: I'd like to spend more time practicing speaking.
+                hint: practicing speaking
+              - zh: 我想先介绍一下背景。
+                answer: I'd like to introduce the background first.
+                hint: introduce the background first
+          - chunk: like better
+            items:
+              - zh: 我更喜欢纸质书的手感。
+                answer: I like paper books better.
+                hint: paper books
+              - zh: 会议室里他更喜欢靠窗的座位。
+                answer: In the meeting room, he likes the window seat better.
+                hint: window seat
+          - chunk: "I'd like you to"
+            items:
+              - zh: 我想请您再核对一遍附件。
+                answer: I'd like you to double-check the attachment.
+                hint: double-check the attachment
+              - zh: 经理希望你在周五前更新进度。
+                answer: The manager would like you to update the progress before Friday.
+                hint: before Friday
+      - key: like-to-other
+        type: pattern_drill
+        title: 说自己还喜欢做别的事
+        pattern: like to [do]
+        patternMeaning: 喜欢做……
+        direction: zh_to_en
+        items:
+          - zh: 我喜欢早起写日记。
+            answer: I like to journal early in the morning.
+            hint: early in the morning
+          - zh: 他喜欢下班后去健身房。
+            answer: He likes to go to the gym after work.
+            hint: after work
+          - zh: 我们喜欢周末试新菜谱。
+            answer: We like to try new recipes on weekends.
+            hint: try new recipes
+      - key: like-doing-other
+        type: pattern_drill
+        title: 说喜欢做别的事
+        pattern: like [doing]
+        patternMeaning: 喜欢……
+        direction: zh_to_en
+        items:
+          - zh: 她喜欢和同事一起吃午饭聊天。
+            answer: She likes eating lunch and chatting with coworkers.
+            hint: chatting with coworkers
+          - zh: 我喜欢走路时听播客。
+            answer: I like listening to podcasts while walking.
+            hint: while walking
+          - zh: 孩子们喜欢在院子里踢球。
+            answer: The kids like playing soccer in the yard.
+            hint: in the yard
+      - key: would-like-to-other
+        type: pattern_drill
+        title: 在别的事上礼貌地说想
+        pattern: "I'd like to [do]"
+        patternMeaning: 想要……
+        direction: zh_to_en
+        items:
+          - zh: 我想预约一次咨询。
+            answer: I'd like to book a consultation.
+            hint: book a consultation
+          - zh: 他想借几分钟说明情况。
+            answer: He'd like to take a few minutes to explain the situation.
+            hint: explain the situation
+          - zh: 我们想了解更多合作细节。
+            answer: We'd like to learn more about the partnership details.
+            hint: partnership details
+      - key: would-like-you-other
+        type: pattern_drill
+        title: 希望别人做别的事
+        pattern: "I'd like [someone] to [do]"
+        patternMeaning: 希望某人……
+        direction: zh_to_en
+        items:
+          - zh: 我想请你主持明天的站会。
+            answer: I'd like you to run tomorrow's stand-up.
+            hint: tomorrow's stand-up
+          - zh: 客户希望你周三演示新版本。
+            answer: The client would like you to demo the new version on Wednesday.
+            hint: on Wednesday
+          - zh: 老师希望你们课前预习阅读材料。
+            answer: The teacher would like you to preview the reading before class.
+            hint: preview the reading
+      - key: really-like-other
+        type: pattern_drill
+        title: 说很喜欢别的方式
+        pattern: really like
+        patternMeaning: 很喜欢
+        direction: zh_to_en
+        items:
+          - zh: 我很喜欢这种循序渐进的练法。
+            answer: I really like this step-by-step practice approach.
+            hint: step-by-step practice approach
+          - zh: 他很喜欢团队先对齐再动手。
+            answer: He really likes how the team aligns before starting work.
+            hint: aligns before starting work
+          - zh: 读者很喜欢作者用故事引出观点。
+            answer: Readers really like how the author opens with a story.
+            hint: opens with a story
+      - key: if-you-like-other
+        type: pattern_drill
+        title: 在别场合说愿意的话可以
+        pattern: if you like
+        patternMeaning: 如果你愿意
+        direction: zh_to_en
+        items:
+          - zh: 你想的话我们可以明天再讨论。
+            answer: We can discuss it tomorrow if you like.
+            hint: discuss it tomorrow
+          - zh: 方便的话你可以跟我一起过去。
+            answer: You can come with me if you like.
+            hint: come with me
+          - zh: 需要的话你可以先试用一周。
+            answer: You can try it for a week if you like.
+            hint: try it for a week
+      - key: would-like-ask-build
+        type: sentence_decomposition
+        title: 把礼貌请教说完整
+        sourceKind: chunk
+        sourceText: "I'd like to ask you something"
+        fullSentence: Before we jump into numbers, I'd like to ask you something about how your team handles feedback.
+        fullSentenceZh: 在谈数字之前，我想请教一下你们团队怎么处理反馈。
+        levels:
+          - level: 1
+            label: 核心句
+            en: I'd like to ask you something.
+            zh: 我想问您一件事。
+            highlight: ''
+            hint: 先礼貌开口
+          - level: 2
+            label: 加时机
+            en: Before we start, I'd like to ask you something.
+            zh: 开始之前我想问您一件事。
+            highlight: Before we start
+            hint: 加上开始之前
+          - level: 3
+            label: 完整句
+            en: Before we jump into numbers, I'd like to ask you something about how your team handles feedback.
+            zh: 在谈数字之前，我想请教一下你们团队怎么处理反馈。
+            highlight: how your team handles feedback
+            hint: 补上关于反馈处理
+      - key: like-better-build
+        type: sentence_decomposition
+        title: 把更喜欢说完整
+        sourceKind: chunk
+        sourceText: like this version better
+        fullSentence: After hearing both demos, I like this version better because it loads faster on slow networks.
+        fullSentenceZh: 两段演示都听过之后，我更喜欢这一版，因为在慢网上加载更快。
+        levels:
+          - level: 1
+            label: 核心句
+            en: I like this version better.
+            zh: 我更喜欢这个版本。
+            highlight: ''
+            hint: 先说出偏好
+          - level: 2
+            label: 加比较后
+            en: After comparing them, I like this version better.
+            zh: 比较之后我更喜欢这个版本。
+            highlight: After comparing them
+            hint: 加上比较之后
+          - level: 3
+            label: 完整句
+            en: After hearing both demos, I like this version better because it loads faster on slow networks.
+            zh: 两段演示都听过之后，我更喜欢这一版，因为在慢网上加载更快。
+            highlight: loads faster on slow networks
+            hint: 补上加载更快的原因

@@ -1,0 +1,393 @@
+learning:
+  exercises:
+    pipeline:
+      - key: value-my-time
+        kind: chunk
+        type: chunk_substitution
+        title: 说重视自己的时间
+        chunk: value my time
+        chunkMeaning: 珍惜我的时间
+        direction: zh_to_en
+        items:
+          - zh: 我很重视自己的时间。
+            answer: I value my time.
+            hint: I value my time
+          - zh: 自由职业者更懂得时间值钱。
+            answer: Freelancers learn to value their time.
+            hint: value their time
+          - zh: 她拒绝无效会议，因为珍惜时间。
+            answer: She skips pointless meetings because she values her time.
+            hint: values her time
+      - key: feel-valued
+        kind: chunk
+        type: chunk_substitution
+        title: 说想感到被重视
+        chunk: feel valued
+        chunkMeaning: 感到被重视
+        direction: zh_to_en
+        items:
+          - zh: 员工希望感到被重视。
+            answer: Employees want to feel valued.
+            hint: want to feel valued
+          - zh: 被公开表扬时，她觉得自己被重视了。
+            answer: When praised in public, she finally felt valued.
+            hint: felt valued
+          - zh: 人得到信任时，工作更卖力。
+            answer: People work better when they feel valued.
+            hint: when they feel valued
+      - key: valued-for-experience
+        kind: chunk
+        type: chunk_substitution
+        title: 说因经验受看重
+        chunk: be valued for her experience
+        chunkMeaning: 因她的经验而受重视
+        direction: zh_to_en
+        items:
+          - zh: 公司看重她的经验。
+            answer: She's valued for her experience.
+            hint: She's valued for her experience
+          - zh: 前线医护因经验备受尊敬。
+            answer: Frontline nurses are valued for their experience.
+            hint: are valued for their experience
+          - zh: 老匠人因技艺厚重而稀缺。
+            answer: The craftsman is valued for his experience in the trade.
+            hint: is valued for his experience in the trade
+      - key: value-your-opinion
+        kind: chunk
+        type: chunk_substitution
+        title: 说重视你的意见
+        chunk: value your opinion
+        chunkMeaning: 重视你的看法
+        direction: zh_to_en
+        items:
+          - zh: 我们真的很重视你的意见。
+            answer: We really value your opinion.
+            hint: value your opinion
+          - zh: 董事会开会前特意征询她看法。
+            answer: Before the board met, they asked because they value her opinion on risk.
+            hint: value her opinion on risk
+          - zh: 客户的话术里常说重视用户声音。
+            answer: Their copy says they value your opinion as a customer.
+            hint: value your opinion as a customer
+      - key: highly-value-feedback
+        kind: chunk
+        type: chunk_substitution
+        title: 说高度重视反馈
+        chunk: highly value user feedback
+        chunkMeaning: 高度重视用户反馈
+        direction: zh_to_en
+        items:
+          - zh: 我们高度重视用户反馈。
+            answer: We highly value user feedback.
+            hint: highly value user feedback
+          - zh: 产品经理每周读评论，因为重视反馈。
+            answer: The PM reads reviews weekly because they highly value user feedback.
+            hint: highly value user feedback
+          - zh: 改版前先问卷，体现对反馈的重视。
+            answer: They surveyed users first to show they highly value user feedback.
+            hint: highly value user feedback
+      - key: value-honesty
+        kind: chunk
+        type: chunk_substitution
+        title: 说重视诚实
+        chunk: value honesty in a relationship
+        chunkMeaning: 在关系中看重诚实
+        direction: zh_to_en
+        items:
+          - zh: 她在感情里最看重诚实。
+            answer: She values honesty in a relationship.
+            hint: values honesty in a relationship
+          - zh: 合伙创业，诚实比圆滑更重要。
+            answer: In a startup partnership, they value honesty in a relationship more than charm.
+            hint: value honesty in a relationship more than charm
+          - zh: 团队章程写明：诚实第一。
+            answer: The team charter says they value honesty in a relationship.
+            hint: they value honesty in a relationship
+      - key: value-independence
+        kind: chunk
+        type: chunk_substitution
+        title: 说重视独立
+        chunk: values her independence
+        chunkMeaning: 珍视她的独立
+        direction: zh_to_en
+        items:
+          - zh: 她很珍视独立。
+            answer: She values her independence.
+            hint: values her independence
+          - zh: 青春期孩子需要空间，父母得尊重。
+            answer: Teens need room; parents must value their independence.
+            hint: value their independence
+          - zh: 远程政策写清：信任员工的自主性。
+            answer: The remote policy shows the company values her independence at work.
+            hint: values her independence at work
+      - key: value-quality-over-speed
+        kind: chunk
+        type: chunk_substitution
+        title: 说重质不重量
+        chunk: value quality over speed
+        chunkMeaning: 比起速度更重视质量
+        direction: zh_to_en
+        items:
+          - zh: 我们团队更看重质量而非速度。
+            answer: Our team values quality over speed.
+            hint: values quality over speed
+          - zh: 手工坊宁愿慢，也要保品质。
+            answer: The workshop values quality over speed every time.
+            hint: values quality over speed
+          - zh: 快上线不是目的，稳才是。
+            answer: Shipping fast isn't the goal—we value quality over speed.
+            hint: we value quality over speed
+      - key: value-honesty-more
+        kind: chunk
+        type: chunk_substitution
+        title: 说 honesty 胜过躲尴尬
+        chunk: value honesty more than avoiding uncomfortable conversations
+        chunkMeaning: 宁可尴尬也要诚实
+        direction: zh_to_en
+        items:
+          - zh: 我们宁可谈得不舒服，也要诚实。
+            answer: We value honesty more than avoiding uncomfortable conversations.
+            hint: value honesty more than avoiding uncomfortable conversations
+          - zh: 经理公开说：别为和气隐瞒坏消息。
+            answer: The manager said they value honesty more than avoiding uncomfortable conversations.
+            hint: value honesty more than avoiding uncomfortable conversations
+          - zh: 长文里写道，沉默比争吵更伤信任。
+            answer: The essay argues they value honesty more than avoiding uncomfortable conversations.
+            hint: value honesty more than avoiding uncomfortable conversations
+      - key: willing-when-valued
+        kind: chunk
+        type: chunk_substitution
+        title: 说被重视才愿出力
+        chunk: more willing to contribute when they feel valued
+        chunkMeaning: 感到被重视就更愿贡献
+        direction: zh_to_en
+        items:
+          - zh: 人觉得被重视时，更愿多出力。
+            answer: People are more willing to contribute when they feel valued.
+            hint: more willing to contribute when they feel valued
+          - zh: 开源社区里，被致谢的作者更新更勤。
+            answer: In open source, maintainers contribute more when they feel valued.
+            hint: when they feel valued
+          - zh: 志愿者听到感谢，下次还来。
+            answer: Volunteers are more willing to contribute when they feel valued by the organizers.
+            hint: when they feel valued by the organizers
+      - key: value-listen
+        kind: chunk
+        type: chunk_substitution
+        title: 听懂 value 作重视
+        chunk: value
+        chunkMeaning: 重视
+        direction: en_to_zh
+        items:
+          - en: Our team values quality over speed, even when deadlines are tight.
+            answer: 哪怕截止日紧，我们仍更看重质量而不是速度。
+            hint: even when deadlines are tight
+          - en: She values honesty in a relationship, so she asked for the full story.
+            answer: 她在乎关系里的诚实，所以要求把事说清楚。
+            hint: so she asked for the full story
+          - en: Employees want to feel valued, not just paid on time.
+            answer: 员工想被重视，不只是按时发工资。
+            hint: not just paid on time
+      - key: value-state
+        type: vocab_sentence_building
+        title: 说 value 与 feel valued / 估价
+        vocabWord: value
+        vocabMeaning: 重视；估价
+        direction: zh_to_en
+        patterns:
+          - chunk: value + noun
+            items:
+              - zh: 公司重视创新与学习。
+                answer: The company values innovation and learning.
+                hint: values innovation and learning
+              - zh: 我尤其重视睡眠。
+                answer: I especially value sleep.
+                hint: value sleep
+          - chunk: feel valued
+            items:
+              - zh: 转正后他终于觉得被器重。
+                answer: After confirmation, he finally felt valued.
+                hint: finally felt valued
+              - zh: 没人听意见时，很容易觉得不被重视。
+                answer: When nobody listens, it's easy not to feel valued.
+                hint: not to feel valued
+          - chunk: be valued for
+            items:
+              - zh: 她因冷静决策而受倚重。
+                answer: She's valued for her calm judgment.
+                hint: valued for her calm judgment
+              - zh: 古董因稀缺而身价高。
+                answer: The antique is valued for its rarity.
+                hint: is valued for its rarity
+          - chunk: value at (estimate)
+            items:
+              - zh: 鉴定师把画估价为两万英镑。
+                answer: The appraiser valued the painting at twenty thousand pounds.
+                hint: valued the painting at twenty thousand pounds
+              - zh: 上市前公司估值二十亿。
+                answer: Before the IPO, the firm was valued at two billion.
+                hint: was valued at two billion
+      - key: value-something-other
+        type: pattern_drill
+        title: 说重视别的东西
+        pattern: value [something]
+        patternMeaning: 重视……
+        direction: zh_to_en
+        items:
+          - zh: 该校重视批判性思维。
+            answer: The school values critical thinking.
+            hint: values critical thinking
+          - zh: 农庄最看重土壤健康。
+            answer: The farm values soil health above all.
+            hint: values soil health
+          - zh: 客户重视售后服务。
+            answer: Customers value after-sales service.
+            hint: value after-sales service
+      - key: value-over-other
+        type: pattern_drill
+        title: 说 A 比 B 更重要
+        pattern: value [A] over [B]
+        patternMeaning: 比起 B 更重视 A
+        direction: zh_to_en
+        items:
+          - zh: 他更看重信誉，不是短期利润。
+            answer: He values reputation over short-term profit.
+            hint: values reputation over short-term profit
+          - zh: 设计团队重体验轻炫技。
+            answer: The design team values usability over flashy effects.
+            hint: values usability over flashy effects
+          - zh: 父母重安全，不只看分数。
+            answer: Parents value safety over grades alone.
+            hint: value safety over grades alone
+      - key: feel-valued-other
+        type: pattern_drill
+        title: 说在别情境感到被重视
+        pattern: feel valued
+        patternMeaning: 感到被重视
+        direction: zh_to_en
+        items:
+          - zh: 提案被采纳时，新人有归属感。
+            answer: When their proposal was accepted, new hires felt valued.
+            hint: felt valued
+          - zh: 会议请他先发言，他受宠若惊。
+            answer: He felt valued when they asked him to speak first.
+            hint: felt valued when they asked him to speak first
+          - zh: 没人复习他的代码，他觉得被边缘化。
+            answer: When nobody reviewed his code, he didn't feel valued.
+            hint: didn't feel valued
+      - key: valued-for-other
+        type: pattern_drill
+        title: 说因别的品质受看重
+        pattern: be valued for [something]
+        patternMeaning: 因……受重视
+        direction: zh_to_en
+        items:
+          - zh: 她因敢说真话而受敬重。
+            answer: She's valued for speaking up honestly.
+            hint: valued for speaking up honestly
+          - zh: 教授因教学耐心出名。
+            answer: The professor is valued for his patience in teaching.
+            hint: is valued for his patience in teaching
+          - zh: 这本旧手册因步骤清晰而留存。
+            answer: The old manual is valued for its clear steps.
+            hint: is valued for its clear steps
+      - key: highly-value-other
+        type: pattern_drill
+        title: 说高度重视别的事
+        pattern: highly value [something]
+        patternMeaning: 高度重视
+        direction: zh_to_en
+        items:
+          - zh: 董事会高度重视合规。
+            answer: The board highly values compliance.
+            hint: highly values compliance
+          - zh: 医院高度重视患者隐私。
+            answer: The hospital highly values patient privacy.
+            hint: highly values patient privacy
+          - zh: 校友基金高度重视透明披露。
+            answer: The alumni fund highly values transparent reporting.
+            hint: highly values transparent reporting
+      - key: value-opinion-other
+        type: pattern_drill
+        title: 说重视别人的看法
+        pattern: value [someone's] opinion
+        patternMeaning: 重视……的意见
+        direction: zh_to_en
+        items:
+          - zh: 导师一贯重视学生的质疑。
+            answer: The mentor values students' opinions.
+            hint: values students' opinions
+          - zh: 设计师重视一线销售的反馈。
+            answer: Designers value the sales team's opinion.
+            hint: value the sales team's opinion
+          - zh: 你重视伴侣感受吗？
+            answer: Do you value your partner's opinion?
+            hint: value your partner's opinion
+      - key: value-at-other
+        type: pattern_drill
+        title: 说给东西估价
+        pattern: value [something] at [amount]
+        patternMeaning: 估价为
+        direction: zh_to_en
+        items:
+          - zh: 银行把抵押品估为五十万。
+            answer: The bank valued the collateral at five hundred thousand.
+            hint: valued the collateral at five hundred thousand
+          - zh: 拍卖行给珠宝估了个起拍价。
+            answer: The auction house valued the jewelry at the opening bid.
+            hint: valued the jewelry at the opening bid
+          - zh: 税务员按市场价估了二手车。
+            answer: The assessor valued the used car at market price.
+            hint: valued the used car at market price
+      - key: value-quality-build
+        type: sentence_decomposition
+        title: 把重质不重量说完整
+        sourceKind: chunk
+        sourceText: value quality over speed
+        fullSentence: Our team values quality over speed, so we pushed the launch by a week.
+        fullSentenceZh: 我们宁可晚一周上线，也要保质量，团队一贯重质不重量。
+        levels:
+          - level: 1
+            label: 核心句
+            en: Our team values quality over speed.
+            zh: 我们团队重质不重量。
+            highlight: ''
+            hint: 先团队重质不重量
+          - level: 2
+            label: 加所以
+            en: We value quality over speed, so we test longer.
+            zh: 我们重质不重量，所以测得更久。
+            highlight: so we test longer
+            hint: 所以我们测得更久
+          - level: 3
+            label: 完整句
+            en: Our team values quality over speed, so we pushed the launch by a week.
+            zh: 我们宁可晚一周上线，也要保质量，团队一贯重质不重量。
+            highlight: pushed the launch by a week
+            hint: 补上推迟一周上线
+      - key: feel-valued-build
+        type: sentence_decomposition
+        title: 把感到被重视说完整
+        sourceKind: chunk
+        sourceText: feel valued
+        fullSentence: People work better when they feel valued, especially if managers explain how their work matters.
+        fullSentenceZh: 员工觉得被重视时更肯干，尤其当管理者讲清他们的工作有何意义。
+        levels:
+          - level: 1
+            label: 核心句
+            en: People work better when they feel valued.
+            zh: 人觉得被重视时工作更好。
+            highlight: ''
+            hint: 先感到被重视时更卖力
+          - level: 2
+            label: 加人群
+            en: Employees work better when they feel valued.
+            zh: 员工觉得被重视时更卖力。
+            highlight: Employees
+            hint: 点明是员工
+          - level: 3
+            label: 完整句
+            en: People work better when they feel valued, especially if managers explain how their work matters.
+            zh: 员工觉得被重视时更肯干，尤其当管理者讲清他们的工作有何意义。
+            highlight: explain how their work matters
+            hint: 补上解释工作意义

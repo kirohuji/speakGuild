@@ -1,0 +1,386 @@
+learning:
+  exercises:
+    pipeline:
+      - key: package-includes-support
+        kind: chunk
+        type: chunk_substitution
+        title: 说套餐含技术支持
+        chunk: package includes technical support
+        chunkMeaning: 套餐包括技术支持
+        direction: zh_to_en
+        items:
+          - zh: 这个套餐包含技术支持。
+            answer: The package includes technical support.
+            hint: includes technical support
+          - zh: 年费版本还涵盖培训材料。
+            answer: The annual plan also includes training materials.
+            hint: also includes training materials
+          - zh: 家庭版附赠云存储空间。
+            answer: The family plan includes cloud storage space.
+            hint: includes cloud storage space
+      - key: include-me-in-discussion
+        kind: chunk
+        type: chunk_substitution
+        title: 说把我算进讨论
+        chunk: include me in the discussion
+        chunkMeaning: 把我纳入讨论
+        direction: zh_to_en
+        items:
+          - zh: 讨论的时候把我也算进去。
+            answer: Include me in the discussion.
+            hint: Include me in the discussion
+          - zh: 下次评审务必让我参加。
+            answer: Be sure to include me in the next review.
+            hint: include me in the next review
+          - zh: 发会议纪要时别忘了写上我的名字。
+            answer: Don't forget to include me when you share the minutes.
+            hint: include me when
+      - key: work-includes-checking
+        kind: chunk
+        type: chunk_substitution
+        title: 说工作包括查反馈
+        chunk: work includes checking user feedback
+        chunkMeaning: 工作包括查看用户反馈
+        direction: zh_to_en
+        items:
+          - zh: 工作内容包括查看用户反馈。
+            answer: The work includes checking user feedback.
+            hint: includes checking user feedback
+          - zh: 她的日常还要汇总销售数据。
+            answer: Her routine includes compiling sales data.
+            hint: includes compiling sales data
+          - zh: 实习生的任务涵盖整理访谈记录。
+            answer: The intern's tasks include organizing interview notes.
+            hint: tasks include organizing
+      - key: include-cost-in-estimate
+        kind: chunk
+        type: chunk_substitution
+        title: 说把成本算进报价
+        chunk: include the cost in your estimate
+        chunkMeaning: 把成本纳入估算
+        direction: zh_to_en
+        items:
+          - zh: 估算时把运费也算进去。
+            answer: Include the cost in your estimate.
+            hint: Include the cost in your estimate
+          - zh: 报价单里请加上安装费。
+            answer: Please include the installation fee in your quote.
+            hint: include the installation fee in
+          - zh: 预算要涵盖税费和差旅。
+            answer: The budget should include taxes and travel.
+            hint: should include taxes and travel
+      - key: included-in-price
+        kind: chunk
+        type: chunk_substitution
+        title: 说维护费含在价格里
+        chunk: maintenance is included in the price
+        chunkMeaning: 维护费包含在价格内
+        direction: zh_to_en
+        items:
+          - zh: 维护费已经包含在价格里了。
+            answer: Maintenance is included in the price.
+            hint: Maintenance is included in the price
+          - zh: 早餐不算在房费之外。
+            answer: Breakfast is included in the room rate.
+            hint: is included in the room rate
+          - zh: 保修含在购买金额中。
+            answer: The warranty is included in the purchase amount.
+            hint: is included in the purchase amount
+      - key: also-includes-examples
+        kind: chunk
+        type: chunk_substitution
+        title: 说课程还包括实例
+        chunk: course also includes practical examples
+        chunkMeaning: 课程还包括实操例子
+        direction: zh_to_en
+        items:
+          - zh: 这门课还包括实用例子。
+            answer: The course also includes practical examples.
+            hint: also includes practical examples
+          - zh: 教材附录同样收录练习题。
+            answer: The textbook appendix also includes practice exercises.
+            hint: also includes practice exercises
+          - zh: 会员福利之外还赠送讲义。
+            answer: On top of member benefits, it also includes handouts.
+            hint: also includes handouts
+      - key: includes-info-about-behavior
+        kind: chunk
+        type: chunk_substitution
+        title: 说报告含行为信息
+        chunk: report includes information about user behavior
+        chunkMeaning: 报告包含用户行为信息
+        direction: zh_to_en
+        items:
+          - zh: 报告里附有用户行为相关数据。
+            answer: The report includes information about user behavior.
+            hint: includes information about user behavior
+          - zh: 白皮书涵盖市场趋势描述。
+            answer: The white paper includes information about market trends.
+            hint: includes information about market trends
+          - zh: 摘要应写清主要发现。
+            answer: The summary should include information about the main findings.
+            hint: should include information about
+      - key: included-in-final-list
+        kind: chunk
+        type: chunk_substitution
+        title: 说条目列入最终名单
+        chunk: item was included in the final list
+        chunkMeaning: 项目被列入最终名单
+        direction: zh_to_en
+        items:
+          - zh: 这项被列入最终名单了。
+            answer: The item was included in the final list.
+            hint: was included in the final list
+          - zh: 她的名字出现在入围名单里。
+            answer: Her name was included in the shortlist.
+            hint: was included in the shortlist
+          - zh: 新版本功能已写入发布说明。
+            answer: The new features were included in the release notes.
+            hint: were included in the release notes
+      - key: designed-to-include-everyone
+        kind: chunk
+        type: chunk_substitution
+        title: 说活动要让人人都参与
+        chunk: activity was designed to include everyone
+        chunkMeaning: 活动旨在让每个人都参与
+        direction: zh_to_en
+        items:
+          - zh: 这个活动本来就是要让每个人都参与进来。
+            answer: The activity was designed to include everyone.
+            hint: was designed to include everyone
+          - zh: 无障碍改造让大家都能使用。
+            answer: The accessibility upgrade was designed to include everyone.
+            hint: designed to include everyone
+          - zh: 混合会议形式方便远程同事加入。
+            answer: The hybrid format was designed to include everyone on the team.
+            hint: was designed to include everyone on the team
+      - key: include-link-to-article
+        kind: chunk
+        type: chunk_substitution
+        title: 说附上原文链接
+        chunk: include a link to the original article
+        chunkMeaning: 附上原文链接
+        direction: zh_to_en
+        items:
+          - zh: 请附上原文链接。
+            answer: Include a link to the original article.
+            hint: Include a link to the original article
+          - zh: 幻灯片里加上数据来源网址。
+            answer: Include a link to the data source in the slides.
+            hint: Include a link to the data source
+          - zh: 脚注请链回期刊页面。
+            answer: Include a link to the journal page in the footnote.
+            hint: Include a link to the journal page
+      - key: document-includes-examples
+        kind: chunk
+        type: chunk_substitution
+        title: 说文档含口语书面例子
+        chunk: document includes examples from both spoken and written English
+        chunkMeaning: 文档含口语与书面例子
+        direction: zh_to_en
+        items:
+          - zh: 这份文档包含口语和书面语两方面的例子。
+            answer: The document includes examples from both spoken and written English.
+            hint: includes examples from both spoken and written English
+          - zh: 指南同时收录正式邮件与聊天用语。
+            answer: The guide includes examples from both formal emails and chat.
+            hint: includes examples from both
+          - zh: 教材兼顾英式美式说法。
+            answer: The textbook includes examples from both British and American usage.
+            hint: includes examples from both British and American usage
+      - key: include-listen
+        kind: chunk
+        type: chunk_substitution
+        title: 听懂对方说包含什么
+        chunk: include
+        chunkMeaning: 包括；纳入
+        direction: en_to_zh
+        items:
+          - en: The package includes technical support for one year.
+            answer: 这个套餐包含一年的技术支持。
+            hint: technical support for one year
+          - en: Please include me in the discussion tomorrow.
+            answer: 明天讨论时请把我算进去。
+            hint: in the discussion tomorrow
+          - en: Maintenance is included in the price.
+            answer: 维护费已经包含在价格里了。
+            hint: included in the price
+      - key: include-state
+        type: vocab_sentence_building
+        title: 说包括某内容与列入名单
+        vocabWord: include
+        vocabMeaning: 包括；把……算在内
+        direction: zh_to_en
+        patterns:
+          - chunk: include something in
+            items:
+              - zh: 发票里请把税费写进去。
+                answer: Please include tax in the invoice.
+                hint: include tax in the invoice
+              - zh: 你把我的名字加进名单了吗？
+                answer: Did you include my name on the list?
+                hint: include my name on the list
+          - chunk: be included in
+            items:
+              - zh: 午餐包含在团费里。
+                answer: Lunch is included in the tour fee.
+                hint: is included in the tour fee
+              - zh: 这项服务不再包在基础版里。
+                answer: This service is no longer included in the basic plan.
+                hint: no longer included in
+          - chunk: also include
+            items:
+              - zh: 课程还包括小组练习。
+                answer: The course also includes group practice.
+                hint: also includes group practice
+              - zh: 附件里也有参考文献。
+                answer: The attachment also includes references.
+                hint: also includes references
+      - key: include-in-other
+        type: pattern_drill
+        title: 说把别的东西算进某处
+        pattern: Please include [something] in [something].
+        patternMeaning: 请把……纳入……
+        direction: zh_to_en
+        items:
+          - zh: 申报时把药费算进去。
+            answer: Please include medicine costs in your claim.
+            hint: include medicine costs in your claim
+          - zh: 汇报材料里加入最新图表。
+            answer: Please include the latest chart in the report materials.
+            hint: include the latest chart in
+          - zh: 合同附件要涵盖保密条款。
+            answer: Please include the confidentiality clause in the contract appendix.
+            hint: include the confidentiality clause in
+      - key: include-information-other
+        type: pattern_drill
+        title: 说包含关于别的事的信息
+        pattern: include information about
+        patternMeaning: 包含关于……的信息
+        direction: zh_to_en
+        items:
+          - zh: 手册需写清退换货流程。
+            answer: The manual should include information about returns and exchanges.
+            hint: include information about returns
+          - zh: 简报涵盖竞争对手动态。
+            answer: The brief includes information about competitor moves.
+            hint: includes information about competitor moves
+          - zh: 表单要留有紧急联系人栏目。
+            answer: The form includes information about an emergency contact.
+            hint: includes information about an emergency contact
+      - key: included-in-other
+        type: pattern_drill
+        title: 说别的内容被包含在内
+        pattern: be included in
+        patternMeaning: 被包括在……中
+        direction: zh_to_en
+        items:
+          - zh: 保险费含在月供里。
+            answer: Insurance is included in the monthly payment.
+            hint: is included in the monthly payment
+          - zh: 你的名字没进参会名单。
+            answer: Your name wasn't included in the attendee list.
+            hint: wasn't included in the attendee list
+          - zh: 这项福利对新员工也开放。
+            answer: This benefit is included in the package for new hires.
+            hint: is included in the package
+      - key: also-include-other
+        type: pattern_drill
+        title: 说还包括别的内容
+        pattern: also include
+        patternMeaning: 还包括
+        direction: zh_to_en
+        items:
+          - zh: 门票还包括导览讲解。
+            answer: The ticket also includes a guided tour.
+            hint: also includes a guided tour
+          - zh: 软件更新同样附带补丁说明。
+            answer: Software updates also include patch notes.
+            hint: also include patch notes
+          - zh: 礼盒里另外还有贺卡。
+            answer: The gift box also includes a greeting card.
+            hint: also includes a greeting card
+      - key: include-everyone-other
+        type: pattern_drill
+        title: 说让别的人也参与进来
+        pattern: include everyone
+        patternMeaning: 让每个人都参与
+        direction: zh_to_en
+        items:
+          - zh: 聚会安排要照顾到行动不便的朋友。
+            answer: Plan the party to include everyone, including friends with mobility needs.
+            hint: Plan the party to include everyone
+          - zh: 投票机制必须容纳少数意见。
+            answer: The voting system should include everyone, even dissenting voices.
+            hint: should include everyone
+          - zh: 线上白板方便远程同事一起画。
+            answer: The online whiteboard helps include everyone on the remote team.
+            hint: helps include everyone
+      - key: include-link-other
+        type: pattern_drill
+        title: 说附上指向别处的链接
+        pattern: include a link
+        patternMeaning: 附上链接
+        direction: zh_to_en
+        items:
+          - zh: 邮件里加上会议录像链接。
+            answer: Include a link to the meeting recording in the email.
+            hint: Include a link to the meeting recording
+          - zh: 请在脚注链到数据来源。
+            answer: Include a link to the data source in the footnote.
+            hint: Include a link to the data source
+          - zh: 读写作业要附词典页面。
+            answer: Include a link to the dictionary entry in the reading assignment.
+            hint: Include a link to the dictionary entry
+      - key: include-cost-build
+        type: sentence_decomposition
+        title: 把成本算进估算说完整
+        sourceKind: chunk
+        sourceText: Include the cost in your estimate.
+        fullSentence: Include the shipping cost in your estimate so we can compare quotes fairly.
+        fullSentenceZh: 估算时请把运费算进去，这样我们才能公平比价。
+        levels:
+          - level: 1
+            label: 核心句
+            en: Include the cost in your estimate.
+            zh: 估算时请把成本算进去。
+            highlight: ''
+            hint: 先说把成本算进估算
+          - level: 2
+            label: 加目的
+            en: Include the cost in your estimate so we can compare.
+            zh: 估算时请把成本算进去，这样我们才能比较。
+            highlight: so we can compare
+            hint: 加上这样我们才能比较
+          - level: 3
+            label: 完整句
+            en: Include the shipping cost in your estimate so we can compare quotes fairly.
+            zh: 估算时请把运费算进去，这样我们才能公平比价。
+            highlight: shipping cost；quotes fairly
+            hint: 明确是运费和公平比价
+      - key: include-everyone-build
+        type: sentence_decomposition
+        title: 把人人参与说完整
+        sourceKind: chunk
+        sourceText: The activity was designed to include everyone.
+        fullSentence: The activity was designed to include everyone, so we added captions and sign language.
+        fullSentenceZh: 这个活动就是要让每个人都参与，所以我们加了字幕和手语。
+        levels:
+          - level: 1
+            label: 核心句
+            en: The activity was designed to include everyone.
+            zh: 这个活动旨在让每个人都参与。
+            highlight: ''
+            hint: 先说活动要让人人都参与
+          - level: 2
+            label: 加所以
+            en: The activity was designed to include everyone, so we added support.
+            zh: 这个活动旨在让每个人都参与，所以我们加了支持。
+            highlight: so we added support
+            hint: 加上所以我们加了支持
+          - level: 3
+            label: 完整句
+            en: The activity was designed to include everyone, so we added captions and sign language.
+            zh: 这个活动就是要让每个人都参与，所以我们加了字幕和手语。
+            highlight: captions and sign language
+            hint: 把支持具体成字幕和手语

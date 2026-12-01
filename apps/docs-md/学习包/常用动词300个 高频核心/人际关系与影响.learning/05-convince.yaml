@@ -1,0 +1,386 @@
+learning:
+  exercises:
+    pipeline:
+      - key: convince-plan-work
+        kind: chunk
+        type: chunk_substitution
+        title: 说让对方相信方案可行
+        chunk: convinced him that the plan could work
+        chunkMeaning: 让他相信计划行得通
+        direction: zh_to_en
+        items:
+          - zh: 小规模试点数据让投资人相信方案能成。
+            answer: Pilot data convinced him that the plan could work.
+            hint: Pilot data
+          - zh: 我们用沙盘推演让他相信岸线修复计划行得通。
+            answer: A tabletop drill convinced him that the plan could work.
+            hint: tabletop drill
+          - zh: 供应商报价单终于让他信方案能落地。
+            answer: Vendor quotes convinced him that the plan could work.
+            hint: Vendor quotes
+      - key: convince-right-approach
+        kind: chunk
+        type: chunk_substitution
+        title: 说确信做法正确
+        chunk: I'm convinced that this is the right approach
+        chunkMeaning: 我确信这是正确做法
+        direction: zh_to_en
+        items:
+          - zh: 反复试错后，我确信这是正确路线。
+            answer: After many tries, I'm convinced that this is the right approach.
+            hint: After many tries
+          - zh: 临床指标好转，医生确信这是正确疗法。
+            answer: Better vitals made the doctor convinced that this is the right approach.
+            hint: Better vitals
+          - zh: 两轮用户访谈后，我坚信该走订阅制。
+            answer: Two rounds of interviews left me convinced that this is the right approach.
+            hint: Two rounds of interviews
+      - key: convince-try-again
+        kind: chunk
+        type: chunk_substitution
+        title: 说劝再试一次
+        chunk: convinced me to try again
+        chunkMeaning: 说服我再试一次
+        direction: zh_to_en
+        items:
+          - zh: 教练递来护膝，劝我再跑一次半马。
+            answer: My coach handed me knee sleeves and convinced me to try again.
+            hint: knee sleeves
+          - zh: 编辑修改开头的建议让我再投期刊。
+            answer: The editor's hook tweak convinced me to try again with the journal.
+            hint: with the journal
+          - zh: 队友备份数据后，我又重装系统试了一遍。
+            answer: After teammates backed up data, they convinced me to try again.
+            hint: backed up data
+      - key: convince-fail-explain
+        kind: chunk
+        type: chunk_substitution
+        title: 说解释没能让人信服
+        chunk: his explanation failed to convince me
+        chunkMeaning: 他的解释没能说服我
+        direction: zh_to_en
+        items:
+          - zh: 他关于延期的解释没打消我的疑虑。
+            answer: His explanation failed to convince me about the delay.
+            hint: about the delay
+          - zh: 官方通报没让我相信事故已控制住。
+            answer: The official statement failed to convince me.
+            hint: official statement
+          - zh: 供应商邮件没解释清涨价逻辑。
+            answer: The supplier's email failed to convince me on the price hike.
+            hint: price hike
+      - key: convince-not-fully
+        kind: chunk
+        type: chunk_substitution
+        title: 说还没完全被说服
+        chunk: I'm not fully convinced yet
+        chunkMeaning: 我还没完全信服
+        direction: zh_to_en
+        items:
+          - zh: 演示流畅，但我还没完全信。
+            answer: The demo ran smoothly, but I'm not fully convinced yet.
+            hint: demo ran smoothly
+          - zh: 公关回应礼貌，董事会仍半信半疑。
+            answer: The PR reply was polite, but the board is not fully convinced yet.
+            hint: board
+          - zh: 样品好吃，可我对供应链还不放心。
+            answer: The sample tasted great, but I'm not fully convinced yet about the supply chain.
+            hint: supply chain
+      - key: convince-hard-evidence
+        kind: chunk
+        type: chunk_substitution
+        title: 说没证据很难信
+        chunk: hard to convince without evidence
+        chunkMeaning: 没有证据很难说服
+        direction: zh_to_en
+        items:
+          - zh: 没有第三方检测，陪审团很难信你。
+            answer: Jurors are hard to convince without evidence from a third-party lab.
+            hint: third-party lab
+          - zh: 缺日志就很难让IT相信不是人为误删。
+            answer: IT is hard to convince without evidence like audit logs.
+            hint: audit logs
+          - zh: 没有流水，合伙人不会信盈利模型。
+            answer: Partners are hard to convince without evidence of cash flow.
+            hint: cash flow
+      - key: convince-enough-screenshots
+        kind: chunk
+        type: chunk_substitution
+        title: 说证据足以让人相信
+        chunk: the screenshots were enough to convince me
+        chunkMeaning: 截图足以让我相信
+        direction: zh_to_en
+        items:
+          - zh: 志愿者拍的现场图足够让我相信灾情严重。
+            answer: Volunteer photos were enough to convince me.
+            hint: Volunteer photos
+          - zh: 连续三张到账截图打消了我的怀疑。
+            answer: Three payment screenshots were enough to convince me.
+            hint: payment screenshots
+          - zh: 车厢监控截图足以证明他让了座。
+            answer: Cabin CCTV stills were enough to convince me he gave up his seat.
+            hint: gave up his seat
+      - key: convince-almost-mind
+        kind: chunk
+        type: chunk_substitution
+        title: 说差点被说服改主意
+        chunk: almost convinced me to change my mind
+        chunkMeaning: 差点劝我改主意
+        direction: zh_to_en
+        items:
+          - zh: 炫酷 demo 差点让我改投竞品。
+            answer: A flashy demo almost convinced me to change my mind about the vendor.
+            hint: about the vendor
+          - zh: 旅行博主 vlog 差点劝我改去冰岛。
+            answer: A travel vlog almost convinced me to change my mind about Chile.
+            hint: about Chile
+          - zh: 限时免运费差点让我改选这家网店。
+            answer: Free-shipping flash almost convinced me to change my mind on the retailer.
+            hint: on the retailer
+      - key: convince-yourself-fine
+        kind: chunk
+        type: chunk_substitution
+        title: 说不断说服自己没事
+        chunk: kept trying to convince myself that everything was fine
+        chunkMeaning: 一直说服自己一切都好
+        direction: zh_to_en
+        items:
+          - zh: 体检指标飘红，我却还自我安慰没事。
+            answer: Labs were red, but I kept trying to convince myself that everything was fine.
+            hint: Labs were red
+          - zh: 航班一再延误，他仍跟自己说没事。
+            answer: Flights kept slipping, yet he kept trying to convince himself that everything was fine.
+            hint: Flights kept slipping
+          - zh: 团队士气低，经理仍强撑说一切正常。
+            answer: Morale tanked, but the manager kept trying to convince himself that everything was fine.
+            hint: Morale tanked
+      - key: convince-everyone-right
+        kind: chunk
+        type: chunk_substitution
+        title: 说要说服所有人选择正确
+        chunk: need to convince everyone that your choice is right
+        chunkMeaning: 得让大家相信你的选择是对的
+        direction: zh_to_en
+        items:
+          - zh: 你要用数据说服全员新办事处选址没错。
+            answer: You need to convince everyone that your choice is right on the new office site.
+            hint: new office site
+          - zh: 选题会上，她用用户痛点说服大家方向没错。
+            answer: In the pitch, she needs to convince everyone that her choice is right.
+            hint: In the pitch
+          - zh: 校长讲话得让家属相信分层教学合理。
+            answer: The principal must convince everyone that the choice of tracked classes is right.
+            hint: tracked classes
+      - key: convince-until-results
+        kind: chunk
+        type: chunk_substitution
+        title: 说见到结果才信服
+        chunk: wasn't convinced until I saw the results myself
+        chunkMeaning: 亲眼看到结果才信
+        direction: zh_to_en
+        items:
+          - zh: 我起初不信新药，直到亲测指标下来。
+            answer: I wasn't convinced until I saw the results myself on my labs.
+            hint: on my labs
+          - zh: 她不信远程可行，直到自己带团队试了一季。
+            answer: She wasn't convinced until she saw the results herself after one quarter remote.
+            hint: one quarter remote
+          - zh: 董事会起初怀疑，直到现场品控数据曝光。
+            answer: The board wasn't convinced until they saw the results themselves on-site.
+            hint: on-site
+      - key: convince-listen
+        kind: chunk
+        type: chunk_substitution
+        title: 听懂对方说使相信
+        chunk: convince
+        chunkMeaning: 使相信；说服
+        direction: en_to_zh
+        items:
+          - en: His explanation failed to convince me that the outage was accidental.
+            answer: 他的解释没能让我相信宕机是意外。
+            hint: accidental
+          - en: I'm not fully convinced yet, but the pilot metrics look better.
+            answer: 我还没完全信服，但试点数据好看了些。
+            hint: pilot metrics
+          - en: She kept trying to convince herself that the deal was still fine.
+            answer: 她一直在说服自己这笔交易还行。
+            hint: the deal was still fine
+      - key: convince-state
+        type: vocab_sentence_building
+        title: 说使相信、证据说服与自我说服
+        vocabWord: convince
+        vocabMeaning: 使相信
+        direction: zh_to_en
+        patterns:
+          - chunk: convince someone that
+            items:
+              - zh: 水文图表要说服市长洪峰正在逼近。
+                answer: Hydrology charts must convince the mayor that the flood peak is approaching.
+                hint: flood peak
+              - zh: 用术后对比图说服家属方案有效。
+                answer: Before-and-after scans convinced the family that the plan worked.
+                hint: the plan worked
+          - chunk: hard to convince
+            items:
+              - zh: 没有对照实验很难说服学术委员会。
+                answer: Without a control trial, the committee is hard to convince.
+                hint: control trial
+              - zh: 没签名授权很难说服银行这是合法转账。
+                answer: Banks are hard to convince without a signed authorization.
+                hint: signed authorization
+          - chunk: convince yourself
+            items:
+              - zh: 她熬夜赶稿时不断说服自己还能撑。
+                answer: She kept trying to convince herself she could push through the all-nighter.
+                hint: push through
+              - zh: 我跑步岔气时说服自己再坚持两百米。
+                answer: With a stitch, I tried to convince myself to run two hundred more meters.
+                hint: two hundred more meters
+      - key: convince-that-other
+        type: pattern_drill
+        title: 说使相信别的情况
+        pattern: convince [someone] that [clause]
+        patternMeaning: 使某人相信……
+        direction: zh_to_en
+        items:
+          - zh: 用无人艇影像说服渔民禁渔必要。
+            answer: Drone footage convinced fishers that the ban was necessary.
+            hint: the ban was necessary
+          - zh: 开放排班表让员工相信领导没偏心。
+            answer: A public rota convinced staff that leadership wasn't playing favorites.
+            hint: playing favorites
+          - zh: 用同传录音说服评委她的法语够流利。
+            answer: Interpreting tapes convinced judges that her French was fluent enough.
+            hint: fluent enough
+      - key: convince-to-other
+        type: pattern_drill
+        title: 说说服去做别的事
+        pattern: convince [someone] to [do]
+        patternMeaning: 说服某人做……
+        direction: zh_to_en
+        items:
+          - zh: 师姐用实习名额说服他报名暑期实验室。
+            answer: A summer lab slot convinced him to apply for the internship.
+            hint: apply for the internship
+          - zh: 免改签费政策说服旅客延迟回国。
+            answer: A fee-free rebooking policy convinced travelers to delay flying home.
+            hint: delay flying home
+          - zh: 社区枪柜安全说明说服妈妈让他学射击。
+            answer: A locker safety briefing convinced Mom to let him take marksmanship class.
+            hint: marksmanship class
+      - key: convince-of-other
+        type: pattern_drill
+        title: 说让人确信别的事
+        pattern: convince [someone] of [something]
+        patternMeaning: 使某人确信某事
+        direction: zh_to_en
+        items:
+          - zh: 土地确权文件让农户确信承包权稳定。
+            answer: Land certificates convinced farmers of stable contract rights.
+            hint: contract rights
+          - zh: 第三方认证让她确信奶粉来源可靠。
+            answer: Third-party seals convinced her of the formula's reliable source.
+            hint: reliable source
+          - zh: 回顾录像让裁判确信判罚一致。
+            answer: Replay review convinced refs of consistent calls.
+            hint: consistent calls
+      - key: convince-enough-other
+        type: pattern_drill
+        title: 说别的证据足以信服
+        pattern: be enough to convince
+        patternMeaning: 足以让人相信
+        direction: zh_to_en
+        items:
+          - zh: 两条独立日志就足以让安全组信不是内鬼。
+            answer: Two independent logs were enough to convince security it wasn't an insider.
+            hint: wasn't an insider
+          - zh: 现场温湿度曲线足以说服馆长书画能展出。
+            answer: Live humidity curves were enough to convince the curator the scrolls could display.
+            hint: could display
+          - zh: 一张海外签收单足以让买家信包裹没到欺诈。
+            answer: One overseas delivery slip was enough to convince the buyer it wasn't fraud.
+            hint: wasn't fraud
+      - key: convince-fail-other
+        type: pattern_drill
+        title: 说别的解释没能让人信
+        pattern: fail to convince
+        patternMeaning: 未能说服
+        direction: zh_to_en
+        items:
+          - zh: 公关剪辑版没能让人信道歉真诚。
+            answer: The PR cut failed to convince viewers the apology was sincere.
+            hint: apology was sincere
+          - zh: 含糊时间表没能说服村民搬迁补偿到位。
+            answer: A vague timeline failed to convince villagers compensation would arrive.
+            hint: compensation would arrive
+          - zh: 美颜演示没能说服专家评审产品真实性。
+            answer: A beautified demo failed to convince judges the product was authentic.
+            hint: product was authentic
+      - key: convince-mind-other
+        type: pattern_drill
+        title: 说差点在别的事上改主意
+        pattern: almost convince [someone] to change [mind]
+        patternMeaning: 差点让某人改变想法
+        direction: zh_to_en
+        items:
+          - zh: 加息新闻差点让储户改投虚拟货币。
+            answer: Rate-hike headlines almost convinced savers to change their minds on crypto.
+            hint: on crypto
+          - zh: 邻居花园展几乎劝我拆掉露台种菜箱。
+            answer: A garden tour almost convinced me to change my mind on tearing out planter boxes.
+            hint: planter boxes
+          - zh: 教练演示新握法差点让我换发球动作。
+            answer: A grip demo almost convinced me to change my mind on my serve motion.
+            hint: serve motion
+      - key: convince-plan-build
+        type: sentence_decomposition
+        title: 把信方案可行说完整
+        sourceKind: chunk
+        sourceText: convinced him that the plan could work
+        fullSentence: After we stress-tested the supply chain, pilot numbers convinced him that the plan could work in the north region.
+        fullSentenceZh: 供应链压测后，试点数据让他相信计划在北部地区行得通。
+        levels:
+          - level: 1
+            label: 核心句
+            en: Pilot numbers convinced him that the plan could work.
+            zh: 试点数据让他相信计划可行。
+            highlight: ''
+            hint: 先说试点数据
+          - level: 2
+            label: 加区域
+            en: Pilot numbers convinced him that the plan could work in the north region.
+            zh: 试点数据让他相信计划在北部可行。
+            highlight: in the north region
+            hint: 加上北部区域
+          - level: 3
+            label: 完整句
+            en: After we stress-tested the supply chain, pilot numbers convinced him that the plan could work in the north region.
+            zh: 供应链压测后，试点数据让他相信计划在北部地区行得通。
+            highlight: stress-tested the supply chain
+            hint: 补上压测供应链
+      - key: convince-yourself-build
+        type: sentence_decomposition
+        title: 把自我安慰说完整
+        sourceKind: chunk
+        sourceText: kept trying to convince myself that everything was fine
+        fullSentence: Headaches lingered, but I kept trying to convince myself that everything was fine until the MRI came back.
+        fullSentenceZh: 头痛一直拖着，我仍说服自己没事，直到核磁结果出来。
+        levels:
+          - level: 1
+            label: 核心句
+            en: I kept trying to convince myself that everything was fine.
+            zh: 我一直说服自己一切都好。
+            highlight: ''
+            hint: 先说自我安慰
+          - level: 2
+            label: 加症状
+            en: Headaches lingered, but I kept trying to convince myself that everything was fine.
+            zh: 头痛还在，我却还说服自己没事。
+            highlight: Headaches lingered
+            hint: 加上头痛未消
+          - level: 3
+            label: 完整句
+            en: Headaches lingered, but I kept trying to convince myself that everything was fine until the MRI came back.
+            zh: 头痛一直拖着，我仍说服自己没事，直到核磁结果出来。
+            highlight: until the MRI came back
+            hint: 补上直到核磁结果

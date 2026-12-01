@@ -1,0 +1,41 @@
+learning:
+  exercises:
+    pipeline:
+      - key: is-it-okay-if
+        type: pattern_drill
+        title: Is it okay if I：早点走、坐这里、晚点打电话、下午发回
+        pattern: Is it okay if I [verb phrase]?
+        patternMeaning: 我……可以吗？
+        direction: zh_to_en
+        items:
+          - zh: 我今天早点走可以吗？
+            answer: Is it okay if I leave early today?
+            hint: leave early 是早点走
+          - zh: 我坐这里可以吗？
+            answer: Is it okay if I sit here?
+            hint: sit here 是坐这里
+          - zh: 她晚一点给我打电话可以吗？
+            answer: Is it okay if she calls me later?
+            hint: 换成 she
+          - zh: 不只是能不能。是问这样做会不会有问题。
+            answer: It's not just can I. Is it okay if I leave early today?
+            hint: okay if 强调合不合适
+          - zh: 我下午再发回给你可以吗？可以。
+            answer: 'A: Is it okay if I send it back to you this afternoon? B: Sure.'
+            hint: send it back 是发回去
+      - key: is-it-okay-if-listen
+        type: pattern_drill
+        title: 听懂这样可以吗
+        pattern: Is it okay if I [verb phrase]?
+        patternMeaning: 我……可以吗？
+        direction: en_to_zh
+        items:
+          - en: Is it okay if I leave early today?
+            answer: 我今天早点走可以吗？
+            hint: today 是今天
+          - en: Is it okay if I call you later?
+            answer: 我晚一点给你打电话可以吗？
+            hint: call you later 是晚点打电话
+          - en: 'A: Is it okay if I call you later? B: Sure.'
+            answer: A：我晚一点给你打电话可以吗？B：可以。
+            hint: Sure 是可以

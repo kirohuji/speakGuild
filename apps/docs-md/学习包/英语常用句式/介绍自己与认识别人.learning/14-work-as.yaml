@@ -1,0 +1,41 @@
+learning:
+  exercises:
+    pipeline:
+      - key: work-as
+        type: pattern_drill
+        title: I work as：换职位、疑问、过去和现在
+        pattern: I work as a [noun].
+        patternMeaning: 我担任……职位。
+        direction: zh_to_en
+        items:
+          - zh: 我的工作是设计师。
+            answer: I work as a designer.
+            hint: work as 后面是职位，保留 a
+          - zh: 她是做老师的。
+            answer: She works as a teacher.
+            hint: 换成她，works as
+          - zh: 你是做平面设计的吗？
+            answer: Do you work as a graphic designer?
+            hint: 疑问句用 Do you work as
+          - zh: 我以前做开发，现在做设计。
+            answer: I used to work as a developer. Now I work as a designer.
+            hint: 以前用 used to，现在回到 work as
+          - zh: 他不是做医生的，他是做护士的。
+            answer: He doesn't work as a doctor. He works as a nurse.
+            hint: 否定用 doesn't work as
+      - key: work-as-listen
+        type: pattern_drill
+        title: 听懂 work as
+        pattern: I work as a [noun].
+        patternMeaning: 我担任……职位。
+        direction: en_to_zh
+        items:
+          - en: I work as a teacher.
+            answer: 我是一名老师。
+            hint: as 后面是职位
+          - en: She works as a nurse at a hospital.
+            answer: 她在医院做护士。
+            hint: at a hospital 是地点，职位仍是 nurse
+          - en: 'A: What do you do? B: I work as a graphic designer.'
+            answer: A：你是做什么工作的？B：我是一名平面设计师。
+            hint: 用 work as 回答职业

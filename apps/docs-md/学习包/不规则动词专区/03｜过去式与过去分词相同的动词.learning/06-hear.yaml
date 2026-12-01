@@ -1,0 +1,41 @@
+learning:
+  exercises:
+    pipeline:
+      - key: 06-hear-forms
+        type: pattern_drill
+        title: hear：三种形式选用
+        pattern: hear / heard / heard
+        patternMeaning: 听见、听说
+        direction: zh_to_en
+        items:
+          - zh: "我能听见外面的音乐。（\r）"
+            answer: I can hear music outside.
+            hint: 选用正确的 hear 形式
+          - zh: "我昨晚听见了奇怪的声音。（\r）"
+            answer: I heard a strange noise last night.
+            hint: 选用正确的 hear 形式
+          - zh: "你听说那个消息了吗？（\r）"
+            answer: Have you heard the news?
+            hint: 选用正确的 hear 形式
+          - zh: "整栋楼都听到了广播通知。（**形式与使用：**hear 是听见声音，listen 是主动去听；heard 的拼写与读音都需要留意。\r）"
+            answer: The announcement was heard throughout the building.
+            hint: 选用正确的 hear 形式
+      - key: 06-hear-forms-listen
+        type: pattern_drill
+        title: 听辨 hear 的形式
+        pattern: hear / heard / heard
+        patternMeaning: 听见、听说
+        direction: en_to_zh
+        items:
+          - en: I can hear music outside.
+            answer: "我能听见外面的音乐。（\r）"
+            hint: 先找时态线索，再判断是 V1 / V2 / V3
+          - en: I heard a strange noise last night.
+            answer: "我昨晚听见了奇怪的声音。（\r）"
+            hint: 先找时态线索，再判断是 V1 / V2 / V3
+          - en: Have you heard the news?
+            answer: "你听说那个消息了吗？（\r）"
+            hint: 先找时态线索，再判断是 V1 / V2 / V3
+          - en: The announcement was heard throughout the building.
+            answer: "整栋楼都听到了广播通知。（**形式与使用：**hear 是听见声音，listen 是主动去听；heard 的拼写与读音都需要留意。\r）"
+            hint: 先找时态线索，再判断是 V1 / V2 / V3

@@ -1,0 +1,41 @@
+learning:
+  exercises:
+    pipeline:
+      - key: still-work
+        type: pattern_drill
+        title: still work：六点、明天、四点、周六
+        pattern: Does [time] still work for you?
+        patternMeaning: ……还方便吗？
+        direction: zh_to_en
+        items:
+          - zh: 六点对你来说还可以吗？
+            answer: Does six still work for you?
+            hint: still 是原来约的时间还行不行
+          - zh: 明天对你来说还方便吗？
+            answer: Does tomorrow still work for you?
+            hint: tomorrow 是明天
+          - zh: 四点你还方便吗？
+            answer: Does four still work for you?
+            hint: four 是四点
+          - zh: 周五不行了。周六你还方便吗？
+            answer: Friday doesn't work anymore. Does Saturday still work for you?
+            hint: anymore 是不再行了
+          - zh: 周五晚上对你来说还可以吗？可以，没问题。
+            answer: 'A: Does Friday evening still work for you? B: Yeah, that''s fine.'
+            hint: that's fine 是没问题
+      - key: still-work-listen
+        type: pattern_drill
+        title: 听懂时间还行不行
+        pattern: Does [time] still work for you?
+        patternMeaning: ……还方便吗？
+        direction: en_to_zh
+        items:
+          - en: Does three still work for her?
+            answer: 三点对她来说还可以吗？
+            hint: 换成 her
+          - en: Saturday doesn't work anymore.
+            answer: 周六不行了。
+            hint: anymore 是情况变了
+          - en: 'A: Does four still work for you? B: Yeah. I''m on my way now.'
+            answer: A：四点你还方便吗？B：可以。我现在已经在路上了。
+            hint: I'm on my way now 是已经出发

@@ -1,0 +1,386 @@
+learning:
+  exercises:
+    pipeline:
+      - key: monitor-system-continuously
+        kind: chunk
+        type: chunk_substitution
+        title: 说持续监控系统
+        chunk: monitor the system continuously
+        chunkMeaning: 不间断地监控系统
+        direction: zh_to_en
+        items:
+          - zh: 支付高峰期，SRE 盯着曲线整夜不眨眼。
+            answer: During the payment peak, SRE must monitor the system continuously.
+            hint: payment peak
+          - zh: 核磁共振运行中，技师按规程实时看参数。
+            answer: While the MRI runs, techs monitor the system continuously per protocol.
+            hint: per protocol
+          - zh: 挖矿机房过热季，运维远程 7×24 看板。
+            answer: In overheated mining season, ops monitor the system continuously on dashboards remotely.
+            hint: dashboards remotely
+      - key: monitors-application-performance
+        kind: chunk
+        type: chunk_substitution
+        title: 说工具盯着应用性能
+        chunk: tool monitors application performance
+        chunkMeaning: 工具监控应用性能
+        direction: zh_to_en
+        items:
+          - zh: APM 插件抓慢 SQL，告警邮件秒发。
+            answer: With the APM agent, the tool monitors application performance and emails on slow SQL.
+            hint: slow SQL
+          - zh: 手游海外服，平台自动盯帧率延迟。
+            answer: On overseas mobile shards, the platform monitors application performance on FPS and latency.
+            hint: FPS and latency
+          - zh: 医保结算系统，监管侧工具盯超时交易。
+            answer: On insurance clearing, the regulator's tool monitors application performance on timed-out transactions.
+            hint: timed-out transactions
+      - key: monitor-progress-closely
+        kind: chunk
+        type: chunk_substitution
+        title: 说紧盯项目进度
+        chunk: monitor progress closely
+        chunkMeaning: 密切盯进度
+        direction: zh_to_en
+        items:
+          - zh: 亚运开模倒计时，组委会日报盯节点。
+            answer: With Asian Games molds due, the committee must monitor progress closely daily.
+            hint: daily
+          - zh: 新药三期入组慢，CRO 周报逼中心追。
+            answer: With slow Phase III enrollment, the CRO must monitor progress closely each week.
+            hint: Phase III
+          - zh: 援建学校封顶前，指挥部夜查混凝土强度。
+            answer: Before the school topping-out, command must monitor progress closely on concrete strength.
+            hint: concrete strength
+      - key: monitors-network-activity
+        kind: chunk
+        type: chunk_substitution
+        title: 说软件监测网络活动
+        chunk: software monitors network activity
+        chunkMeaning: 软件监控网络流量行为
+        direction: zh_to_en
+        items:
+          - zh: 校园网部署了 IDS，异常外联秒报警。
+            answer: On campus net, the software monitors network activity and flags odd outbound links.
+            hint: odd outbound links
+          - zh: 工厂工控网隔离后，探针仍盯 PLC 心跳。
+            answer: After air-gap, the probe software monitors network activity on PLC heartbeats.
+            hint: PLC heartbeats
+          - zh: 交易所行情席，风控软件盯突发报单洪峰。
+            answer: On the trading floor, risk software monitors network activity on order surges.
+            hint: order surges
+      - key: process-monitored-automatically
+        kind: chunk
+        type: chunk_substitution
+        title: 说流程被自动监控
+        chunk: process is monitored automatically
+        chunkMeaning: 流程有自动监护
+        direction: zh_to_en
+        items:
+          - zh: 疫苗冷链车，温控与 GPS 一并上报。
+            answer: On vaccine trucks, the process is monitored automatically for temp and GPS.
+            hint: temp and GPS
+          - zh: 无人货架补货，视觉+重力双通道记账。
+            answer: On unmanned shelves, the process is monitored automatically by vision and weight.
+            hint: vision and weight
+          - zh: 污水处理厂，在线仪表连环保云平台。
+            answer: At the wastewater plant, the process is monitored automatically to the environmental cloud.
+            hint: environmental cloud
+      - key: closely-monitor-situation
+        kind: chunk
+        type: chunk_substitution
+        title: 说会密切盯局势
+        chunk: 'we''ll closely monitor the situation'
+        chunkMeaning: 我们将严密关注事态
+        direction: zh_to_en
+        items:
+          - zh: 台风路径摇摆，气象局每小时重申盯防。
+            answer: With the typhoon track wobbling, forecasters said, "We'll closely monitor the situation."
+            hint: typhoon track
+          - zh: 银行股闪崩，证监会表态持续关注。
+            answer: After bank shares plunged, the regulator said, "We'll closely monitor the situation."
+            hint: bank shares
+          - zh: 边境摩擦升温，外交部记者会同样措辞。
+            answer: With border friction heating, the ministry said, "We'll closely monitor the situation."
+            hint: border friction
+      - key: continuously-monitored
+        kind: chunk
+        type: chunk_substitution
+        title: 说服务器持续被监控
+        chunk: server is continuously monitored
+        chunkMeaning: 服务器一直在监控之下
+        direction: zh_to_en
+        items:
+          - zh: SOC 合约写明核心交易机 24 小时盯。
+            answer: Per the SOC contract, the server is continuously monitored.
+            hint: SOC contract
+          - zh: 空间站生活舱，地面指控中心常时遥测。
+            answer: In the station habitat, the server is continuously monitored from ground control.
+            hint: ground control
+          - zh: 选举计票系统，独立观察员见证监控不中断。
+            answer: On ballot tabulation, observers confirm the server is continuously monitored.
+            hint: ballot tabulation
+      - key: monitor-changes-over-time
+        kind: chunk
+        type: chunk_substitution
+        title: 说跟踪随时间的变化
+        chunk: monitor changes over time
+        chunkMeaning: 监测长期变化
+        direction: zh_to_en
+        items:
+          - zh: 湿地生态五年项目，每月采水样比对。
+            answer: On the five-year wetland study, teams monitor changes over time in water samples monthly.
+            hint: water samples
+          - zh: 青少年近视队列，眼科每年屈光追踪。
+            answer: In the myopia cohort, clinics monitor changes over time in refraction yearly.
+            hint: refraction yearly
+          - zh: 壁画褪色修复，博物馆用色差仪历年存档。
+            answer: On mural fading, the museum monitors changes over time with a colorimeter archive.
+            hint: colorimeter archive
+      - key: monitors-resource-usage
+        kind: chunk
+        type: chunk_substitution
+        title: 说看板盯资源占用
+        chunk: dashboard monitors resource usage
+        chunkMeaning: 仪表盘监控资源使用
+        direction: zh_to_en
+        items:
+          - zh: K8s 集群值班屏，红黄绿显示 CPU 内存。
+            answer: On the K8s war room, the dashboard monitors resource usage in red-yellow-green CPU and RAM.
+            hint: CPU and RAM
+          - zh: 城市供水 SCADA，大屏盯泵站吨水电耗。
+            answer: On city water SCADA, the dashboard monitors resource usage on pumping kWh per ton.
+            hint: kWh per ton
+          - zh: 影像云阅片，运维看 GPU 池占用热力图。
+            answer: On imaging cloud reads, ops' dashboard monitors resource usage on the GPU pool heat map.
+            hint: GPU pool
+      - key: monitored-for-overload
+        kind: chunk
+        type: chunk_substitution
+        title: 说盯着过载征兆
+        chunk: monitored the system for signs of overload
+        chunkMeaning: 监控系统是否过载
+        direction: zh_to_en
+        items:
+          - zh: 秒杀零点前，工程值守盯队列堆积。
+            answer: Before the flash sale zero hour, engineers monitored the system for signs of overload.
+            hint: flash sale
+          - zh: 演唱会抢票，网警协同厂商看带宽打满没。
+            answer: During ticket rush, police and vendor monitored the system for signs of overload on bandwidth.
+            hint: on bandwidth
+          - zh: 期末选课瞬间，教务信息系统值班整夜盯。
+            answer: At course-pick instant, staff monitored the system for signs of overload all night.
+            hint: course-pick
+      - key: monitor-error-rates
+        kind: chunk
+        type: chunk_substitution
+        title: 说每次发布后盯错误率
+        chunk: monitor error rates after every release
+        chunkMeaning: 每次发版后监控错误率
+        direction: zh_to_en
+        items:
+          - zh: 灰度政策写进手册：上线后一小时内盯 5xx。
+            answer: Per gray policy, teams monitor error rates after every release for an hour on 5xx.
+            hint: for an hour on 5xx
+          - zh: 金融科技合规，变更后 24 小时周报误报率。
+            answer: Under fintech compliance, teams monitor error rates after every release for a day in reports.
+            hint: for a day
+          - zh: 车载 OTA 团队，推送后远程看离线失败占比。
+            answer: After car OTA pushes, teams monitor error rates after every release on offline failure share.
+            hint: offline failure share
+      - key: monitor-listen
+        kind: chunk
+        type: chunk_substitution
+        title: 听懂对方说 monitor
+        chunk: monitor
+        chunkMeaning: 监控；监测
+        direction: en_to_zh
+        items:
+          - en: We'll closely monitor the situation until the river falls below the warning line.
+            answer: 河水降到警戒线以下前，我们会严密关注局势。
+            hint: warning line
+          - en: The dashboard monitors resource usage, so we can scale pods before users notice lag.
+            answer: 看板盯资源占用，我们就能在用户感到卡之前扩容 pod。
+            hint: scale pods
+          - en: They monitored the system for signs of overload during the ticket on-sale.
+            answer: 开票期间他们监控系统有无过载迹象。
+            hint: ticket on-sale
+      - key: monitor-state
+        type: vocab_sentence_building
+        title: 说盯系统、进度与用量
+        vocabWord: monitor
+        vocabMeaning: 监控
+        direction: zh_to_en
+        patterns:
+          - chunk: closely monitor
+            items:
+              - zh: 婴儿保温箱，护士每十五分钟贴身看参数。
+                answer: In the incubator, nurses closely monitor vitals every fifteen minutes.
+                hint: vitals
+              - zh: 大选计票夜，媒体严密盯几个摇摆县。
+                answer: On election night, outlets closely monitor a few swing counties.
+                hint: swing counties
+          - chunk: monitor progress
+            items:
+              - zh: 康复患者肌力弱，理疗师每周量表跟进。
+                answer: With weak strength, the therapist monitors progress weekly on scales.
+                hint: weekly on scales
+              - zh: 芯片流片周期长，项目经理双周盯良率。
+                answer: With long tape-out cycles, the PM monitors progress on yield biweekly.
+                hint: on yield
+          - chunk: monitor usage
+            items:
+              - zh: SaaS 老板盯 MAU，销售盯席位激活率。
+                answer: The SaaS CEO monitors usage via MAU; sales monitors seat activation.
+                hint: seat activation
+              - zh: 宿舍限电，后勤从用电曲线抓违规电器。
+                answer: With dorm power caps, logistics monitors usage on consumption curves for banned appliances.
+                hint: banned appliances
+      - key: monitor-system-other
+        type: pattern_drill
+        title: 说监控别的系统
+        pattern: monitor [a system]
+        patternMeaning: 监控……
+        direction: zh_to_en
+        items:
+          - zh: 智慧灯杆项目，城管中心盯路灯网关在线率。
+            answer: On smart poles, the city center monitors the streetlight gateway system online rate.
+            hint: gateway system
+          - zh: 血液库存冷柜，血站信息系统常时遥测温度。
+            answer: On blood cold storage, the blood-bank IS monitors the cooler system temperature continuously.
+            hint: cooler system
+          - zh: 海底光缆维护船，岸站监控声呐阵列状态。
+            answer: On cable repair vessels, shore monitors the sonar array system status.
+            hint: sonar array system
+      - key: monitor-performance-other
+        type: pattern_drill
+        title: 说盯别的绩效指标
+        pattern: monitor performance
+        patternMeaning: 监控表现/性能
+        direction: zh_to_en
+        items:
+          - zh: 基金风控盯组合回撤，超阈自动降杠杆。
+            answer: Fund risk monitors performance on drawdown and de-levers past threshold.
+            hint: on drawdown
+          - zh: 教练组用可穿戴盯球员冲刺心率恢复。
+            answer: Coaches monitor performance on sprint heart-rate recovery via wearables.
+            hint: heart-rate recovery
+          - zh: 电厂值长盯机组煤耗曲线对标行业标杆。
+            answer: The plant shift lead monitors performance on unit coal curves against industry benchmarks.
+            hint: coal curves
+      - key: continuously-monitor-other
+        type: pattern_drill
+        title: 说对别的事持续盯防
+        pattern: continuously monitor
+        patternMeaning: 持续监控
+        direction: zh_to_en
+        items:
+          - zh: 边防雷达站，操作员常时扫海空轮廓。
+            answer: At border radar, operators continuously monitor sea-air tracks.
+            hint: sea-air tracks
+          - zh: ICU 三座呼吸机并联中央站常时监护。
+            answer: In ICU, staff continuously monitor three ventilators from the central station.
+            hint: central station
+          - zh: 跨境洗钱模型，银行 7×24 跑规则引擎。
+            answer: On AML models, banks continuously monitor transactions in the rules engine around the clock.
+            hint: transactions
+      - key: monitor-changes-other
+        type: pattern_drill
+        title: 说观察别方面的变化
+        pattern: monitor changes
+        patternMeaning: 监测变化
+        direction: zh_to_en
+        items:
+          - zh: 冰川科考队，每年航拍同一断面退缩量。
+            answer: On glacier science, teams monitor changes in retreat on the same profile yearly by drone.
+            hint: retreat
+          - zh: 版权交易网站，法务盯侵权镜像站域名扩散。
+            answer: On rights exchange, legal monitors changes in mirror-site domain sprawl.
+            hint: domain sprawl
+          - zh: 菜市场指导价，发改委每逢节假日盯菜价波动。
+            answer: On guide prices, NDRC monitors changes in veggie quotes around holidays.
+            hint: veggie quotes
+      - key: monitor-for-signs-other
+        type: pattern_drill
+        title: 说盯着有无别的异常迹象
+        pattern: monitor for signs of [something]
+        patternMeaning: 留意……迹象
+        direction: zh_to_en
+        items:
+          - zh: 产后病房，护士盯产妇有无大出血征兆。
+            answer: On postpartum wards, nurses monitor for signs of hemorrhage.
+            hint: hemorrhage
+          - zh: 桥梁健康监测，传感器寻裂缝扩展迹象。
+            answer: On bridge health, sensors monitor for signs of crack growth.
+            hint: crack growth
+          - zh: 罐头厂金属检测，线长盯设备误剔除飙升没。
+            answer: On canning metal checks, the line lead monitors for signs of reject spikes.
+            hint: reject spikes
+      - key: monitor-usage-other
+        type: pattern_drill
+        title: 说盯别的资源用量
+        pattern: monitor usage
+        patternMeaning: 监控使用情况
+        direction: zh_to_en
+        items:
+          - zh: 共享会议室，行政从门禁日志看空置率。
+            answer: On shared rooms, admin monitors usage via access logs for vacancy.
+            hint: for vacancy
+          - zh: 公共自行车，运营盯高峰站点借还差额。
+            answer: On public bikes, ops monitors usage on peak station borrow-return gaps.
+            hint: borrow-return gaps
+          - zh: 高校算力平台，信息中心盯课题组 GPU 时长。
+            answer: On campus HPC, IT monitors usage of GPU hours by research group.
+            hint: GPU hours
+      - key: monitor-closely-build
+        type: sentence_decomposition
+        title: 把密切盯进度说完整
+        sourceKind: chunk
+        sourceText: monitor progress closely
+        fullSentence: The bridge is behind schedule, so we must monitor progress closely and report any supplier delay before Friday.
+        fullSentenceZh: 桥梁进度落后，所以必须紧盯进展，并在周五前上报任何供应商延误。
+        levels:
+          - level: 1
+            label: 核心句
+            en: We must monitor progress closely.
+            zh: 我们必须紧盯进度。
+            highlight: ''
+            hint: 先说紧盯进度
+          - level: 2
+            label: 加背景
+            en: The bridge is behind schedule, so we must monitor progress closely.
+            zh: 桥梁进度落后，所以必须紧盯进度。
+            highlight: The bridge is behind schedule
+            hint: 补上进度落后
+          - level: 3
+            label: 完整句
+            en: The bridge is behind schedule, so we must monitor progress closely and report any supplier delay before Friday.
+            zh: 桥梁进度落后，所以必须紧盯进展，并在周五前上报任何供应商延误。
+            highlight: report any supplier delay before Friday
+            hint: 补充周五前上报延误
+      - key: monitor-overload-build
+        type: sentence_decomposition
+        title: 把盯过载迹象说完整
+        sourceKind: chunk
+        sourceText: monitored the system for signs of overload
+        fullSentence: During the charity live stream, we monitored the system for signs of overload and throttled gift animations early.
+        fullSentenceZh: 慈善直播期间，我们监控系统有无过载，并提前限制了礼物动效。
+        levels:
+          - level: 1
+            label: 核心句
+            en: We monitored the system for signs of overload.
+            zh: 我们监控系统是否有过载迹象。
+            highlight: ''
+            hint: 先说盯过载迹象
+          - level: 2
+            label: 加情境
+            en: During the charity live stream, we monitored the system for signs of overload.
+            zh: 慈善直播期间，我们监控系统是否有过载迹象。
+            highlight: During the charity live stream
+            hint: 补上慈善直播期间
+          - level: 3
+            label: 完整句
+            en: During the charity live stream, we monitored the system for signs of overload and throttled gift animations early.
+            zh: 慈善直播期间，我们监控系统有无过载，并提前限制了礼物动效。
+            highlight: throttled gift animations early
+            hint: 补上提前限动效

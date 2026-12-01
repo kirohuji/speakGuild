@@ -1,0 +1,35 @@
+learning:
+  exercises:
+    pipeline:
+      - key: 06-drink-forms
+        type: pattern_drill
+        title: drink：三种形式选用
+        pattern: drink / drank / drunk
+        patternMeaning: drink
+        direction: zh_to_en
+        items:
+          - zh: "我很少喝碳酸饮料。（\r）"
+            answer: I rarely drink fizzy drinks.
+            hint: 选用正确的 drink 形式
+          - zh: "我今天早上咖啡喝多了。（\r）"
+            answer: I drank too much coffee this morning.
+            hint: 选用正确的 drink 形式
+          - zh: "她果汁已经喝完了。（## 使用要点\r）"
+            answer: She has drunk all the juice.
+            hint: 选用正确的 drink 形式
+      - key: 06-drink-forms-listen
+        type: pattern_drill
+        title: 听辨 drink 的形式
+        pattern: drink / drank / drunk
+        patternMeaning: drink
+        direction: en_to_zh
+        items:
+          - en: I rarely drink fizzy drinks.
+            answer: "我很少喝碳酸饮料。（\r）"
+            hint: 先找时态线索，再判断是 V1 / V2 / V3
+          - en: I drank too much coffee this morning.
+            answer: "我今天早上咖啡喝多了。（\r）"
+            hint: 先找时态线索，再判断是 V1 / V2 / V3
+          - en: She has drunk all the juice.
+            answer: "她果汁已经喝完了。（## 使用要点\r）"
+            hint: 先找时态线索，再判断是 V1 / V2 / V3

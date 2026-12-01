@@ -1,0 +1,386 @@
+learning:
+  exercises:
+    pipeline:
+      - key: experience-shapes-behavior
+        kind: chunk
+        type: chunk_substitution
+        title: 说经历塑造行为
+        chunk: experience shapes behavior
+        chunkMeaning: 阅历定行为方式
+        direction: zh_to_en
+        items:
+          - zh: 经历会塑造行为。
+            answer: Experience shapes behavior.
+            hint: Experience
+          - zh: 早年的挫折经历往往塑造人的行为。
+            answer: Early setbacks often shape behavior.
+            hint: Early setbacks
+          - zh: 团队文化也会慢慢塑造员工行为。
+            answer: Team culture gradually shapes employee behavior.
+            hint: Team culture
+      - key: language-shapes-way-we-describe
+        kind: chunk
+        type: chunk_substitution
+        title: 说语言塑造表述方式
+        chunk: language shapes the way we describe experience
+        chunkMeaning: 语言框定我们怎么讲经历
+        direction: zh_to_en
+        items:
+          - zh: 语言塑造我们描述经历的方式。
+            answer: Language shapes the way we describe experience.
+            hint: Language shapes
+          - zh: 母语往往塑造我们回忆往事的角度。
+            answer: Our first language shapes the way we describe experience and memory.
+            hint: first language
+          - zh: 专业术语会塑造我们讲述病例经历的方式。
+            answer: Jargon shapes the way clinicians describe experience with patients.
+            hint: clinicians
+      - key: habits-shaped-by-repetition
+        kind: chunk
+        type: chunk_substitution
+        title: 说习惯靠重复养成
+        chunk: our habits are shaped by repetition
+        chunkMeaning: 重复塑习惯
+        direction: zh_to_en
+        items:
+          - zh: 我们的习惯由重复塑造。
+            answer: Our habits are shaped by repetition.
+            hint: Our habits
+          - zh: 练琴孩子的技巧由日复一日的重复塑造。
+            answer: A young pianist's technique is shaped by repetition every day.
+            hint: young pianist
+          - zh: 写作习惯同样被不断修改打磨出来。
+            answer: Writing habits are also shaped by repetition in revision.
+            hint: in revision
+      - key: book-shaped-thinking
+        kind: chunk
+        type: chunk_substitution
+        title: 说书改变了我的思考
+        chunk: book shaped my thinking about work
+        chunkMeaning: 书重塑对工作看法
+        direction: zh_to_en
+        items:
+          - zh: 这本书塑造了我对工作的思考。
+            answer: This book shaped my thinking about work.
+            hint: This book
+          - zh: 那本传记深深塑造了她对领导力的看法。
+            answer: That biography deeply shaped her thinking about leadership.
+            hint: leadership
+          - zh: 课堂讨论进一步塑造了我对伦理与工作的思考。
+            answer: Class debate further shaped my thinking about ethics and work.
+            hint: ethics and work
+      - key: decisions-shape-future
+        kind: chunk
+        type: chunk_substitution
+        title: 说今天的决定塑造未来
+        chunk: today's decisions shape the future
+        chunkMeaning: 当下抉择定前路
+        direction: zh_to_en
+        items:
+          - zh: 今天的决定塑造未来。
+            answer: Today's decisions shape the future.
+            hint: Today's decisions
+          - zh: 董事会相信此刻的抉择会塑造公司的未来。
+            answer: The board believes today's decisions shape the company's future.
+            hint: company's future
+          - zh: 青年时的选择同样会塑造个人未来。
+            answer: Choices in youth also shape the future.
+            hint: Choices in youth
+      - key: early-experiences-shape-expectations
+        kind: chunk
+        type: chunk_substitution
+        title: 说早年经历塑期待
+        chunk: early experiences strongly shape expectations
+        chunkMeaning: 童年经验定预期
+        direction: zh_to_en
+        items:
+          - zh: 早年经历强烈塑造了人们的期待。
+            answer: Early experiences strongly shape expectations.
+            hint: Early experiences strongly
+          - zh: 第一次出国的经历往往会强烈塑造旅行期待。
+            answer: A first trip abroad often strongly shapes travel expectations.
+            hint: first trip abroad
+          - zh: 导师的早期反馈强烈塑造了他对研究的期待。
+            answer: Early feedback from a mentor strongly shaped his expectations about research.
+            hint: mentor
+      - key: rewards-shape-behavior
+        kind: chunk
+        type: chunk_substitution
+        title: 说奖惩塑形为
+        chunk: rewards can shape behavior
+        chunkMeaning: 奖励能改行为
+        direction: zh_to_en
+        items:
+          - zh: 奖励可以塑造行为。
+            answer: Rewards can shape behavior.
+            hint: Rewards can
+          - zh: 及时表扬更能有效塑造课堂行为。
+            answer: Timely praise can shape behavior in the classroom more effectively.
+            hint: Timely praise
+          - zh: 游戏化积分旨在塑造用户留存行为。
+            answer: Gamified points are meant to shape user retention behavior.
+            hint: retention behavior
+      - key: media-shape-perception
+        kind: chunk
+        type: chunk_substitution
+        title: 说媒体塑造认知
+        chunk: media can shape public perception
+        chunkMeaning: 媒介影响公众看法
+        direction: zh_to_en
+        items:
+          - zh: 媒体能够塑造公众认知。
+            answer: Media can shape public perception.
+            hint: Media can
+          - zh: 纪录片往往深刻塑造公众对历史的认知。
+            answer: Documentaries often deeply shape public perception of history.
+            hint: Documentaries
+          - zh: 算法推荐同样在悄悄塑造公众认知。
+            answer: Recommendation algorithms also quietly shape public perception.
+            hint: Recommendation algorithms
+      - key: environment-shapes-development
+        kind: chunk
+        type: chunk_substitution
+        title: 说环境塑造发展
+        chunk: environment shapes development
+        chunkMeaning: 环境左右成长轨迹
+        direction: zh_to_en
+        items:
+          - zh: 环境塑造发展。
+            answer: Environment shapes development.
+            hint: Environment
+          - zh: 家庭语言环境塑造儿童语言发展。
+            answer: The home language environment shapes children's development.
+            hint: home language environment
+          - zh: 城市公共空间也会影响社区文化发展。
+            answer: Urban public space also shapes community development.
+            hint: Urban public space
+      - key: shaped-dough-into-balls
+        kind: chunk
+        type: chunk_substitution
+        title: 说把面团搓成小球
+        chunk: shaped the dough into small balls
+        chunkMeaning: 搓面团成小圆团
+        direction: zh_to_en
+        items:
+          - zh: 她把面团搓成小圆球。
+            answer: She shaped the dough into small balls.
+            hint: She shaped
+          - zh: 助手把发酵好的面团塑成小丸子。
+            answer: The assistant shaped the risen dough into small balls.
+            hint: risen dough
+          - zh: 传统做法要求把面团先塑成均匀的小球。
+            answer: Tradition calls for shaping the dough into small balls first.
+            hint: Tradition calls for
+      - key: shape-listen
+        kind: chunk
+        type: chunk_substitution
+        title: 听懂 shape 怎么说
+        chunk: shape
+        chunkMeaning: 塑造
+        direction: en_to_zh
+        items:
+          - en: Experience shapes behavior more than a single lecture does.
+            answer: 经历比一堂课更能塑造行为。
+            hint: single lecture
+          - en: Media can shape public perception long before facts are verified.
+            answer: 在事实核实之前，媒体就能塑造公众认知。
+            hint: facts are verified
+          - en: Today's decisions shape the future whether we admit it or not.
+            answer: 承不承认，今天的决定都在塑造未来。
+            hint: admit it
+      - key: shapes-how-listen
+        kind: chunk
+        type: chunk_substitution
+        title: 听懂 shapes how
+        chunk: shapes how
+        chunkMeaning: 塑造……如何……
+        direction: en_to_zh
+        items:
+          - en: Language shapes how we describe painful experiences.
+            answer: 语言塑造我们如何描述痛苦经历。
+            hint: painful experiences
+          - en: Rewards shape how students participate in class discussions.
+            answer: 奖励塑造学生如何参与课堂讨论。
+            hint: class discussions
+          - en: Early mentors shape how young researchers think about failure.
+            answer: 早期导师塑造年轻研究者如何看待失败。
+            hint: think about failure
+      - key: shape-state
+        type: vocab_sentence_building
+        title: 说塑造行为、认知与发展
+        vocabWord: shape
+        vocabMeaning: 塑造
+        direction: zh_to_en
+        patterns:
+          - chunk: shape behavior
+            items:
+              - zh: 明确边界能塑造更健康的消费行为。
+                answer: Clear boundaries shape healthier spending behavior.
+                hint: spending behavior
+              - zh: 同伴规范常常塑造线上发言行为。
+                answer: Peer norms often shape online posting behavior.
+                hint: peer norms
+          - chunk: shape perception
+            items:
+              - zh: 标题党会扭曲并塑造公众认知。
+                answer: Clickbait headlines distort and shape public perception.
+                hint: Clickbait headlines
+              - zh: 第一手见证有助于更公正地塑造认知。
+                answer: Firsthand testimony helps shape perception more fairly.
+                hint: Firsthand testimony
+          - chunk: shape development
+            items:
+              - zh: 营养摄入塑造儿童早期发展。
+                answer: Nutrition intake shapes early childhood development.
+                hint: early childhood
+              - zh: 多样阅读能塑造审美发展。
+                answer: Varied reading shapes aesthetic development.
+                hint: aesthetic development
+      - key: shapes-how-other
+        type: pattern_drill
+        title: 说塑造别人如何做
+        pattern: '[Something] shapes how [someone] [does something].'
+        patternMeaning: ……塑造某人如何……
+        direction: zh_to_en
+        items:
+          - zh: 组织文化塑造管理者如何做决策。
+            answer: Culture shapes how managers make decisions.
+            hint: make decisions
+          - zh: 预算限制塑造设计师如何取舍功能。
+            answer: Budget limits shape how designers trade off features.
+            hint: trade off features
+          - zh: 社群规范塑造新人如何提问。
+            answer: Community norms shape how newcomers ask questions.
+            hint: ask questions
+      - key: strongly-shape-other
+        type: pattern_drill
+        title: 说强烈塑造别的事物
+        pattern: strongly shape [something]
+        patternMeaning: 强烈塑造
+        direction: zh_to_en
+        items:
+          - zh: 童年迁移经历强烈塑造身份认同。
+            answer: Childhood migration strongly shapes identity.
+            hint: identity
+          - zh: 第一次失败的项目强烈塑造风险意识。
+            answer: A first failed launch strongly shapes risk awareness.
+            hint: risk awareness
+          - zh: 战争记忆强烈塑造代际价值观。
+            answer: War memory strongly shapes values across generations.
+            hint: across generations
+      - key: shaped-by-other
+        type: pattern_drill
+        title: 说受别的东西塑造
+        pattern: be shaped by [something]
+        patternMeaning: 受……塑造
+        direction: zh_to_en
+        items:
+          - zh: 职业路径常被机遇塑造。
+            answer: Career paths are often shaped by chance opportunities.
+            hint: chance opportunities
+          - zh: 审美趣味被成长环境塑造。
+            answer: Taste is shaped by the environment you grow up in.
+            hint: grow up in
+          - zh: 公司战略被竞争压力塑造。
+            answer: Strategy is shaped by competitive pressure.
+            hint: competitive pressure
+      - key: shape-thinking-other
+        type: pattern_drill
+        title: 说塑造对别事的思考
+        pattern: shape someone's thinking about [something]
+        patternMeaning: 塑造对……的思考
+        direction: zh_to_en
+        items:
+          - zh: 那篇书评塑造了我对民主的思考。
+            answer: The review shaped my thinking about democracy.
+            hint: democracy
+          - zh: 实地调研塑造了她对贫困的思考。
+            answer: Fieldwork shaped her thinking about poverty.
+            hint: poverty
+          - zh: 跨文化婚姻塑造了他对家庭角色的思考。
+            answer: An intercultural marriage shaped his thinking about family roles.
+            hint: family roles
+      - key: shape-future-other
+        type: pattern_drill
+        title: 说塑造不同的未来
+        pattern: shape the future
+        patternMeaning: 塑造未来
+        direction: zh_to_en
+        items:
+          - zh: 气候政策将塑造能源行业的未来。
+            answer: Climate policy will shape the future of the energy industry.
+            hint: energy industry
+          - zh: 基础教育投资塑造国家的未来。
+            answer: Investment in basic education shapes a nation's future.
+            hint: nation's future
+          - zh: 开源协作正在塑造软件开发的未来。
+            answer: Open collaboration is shaping the future of software development.
+            hint: software development
+      - key: shape-into-other
+        type: pattern_drill
+        title: 说塑造成别的形状
+        pattern: shape something into something
+        patternMeaning: 把……塑造成……
+        direction: zh_to_en
+        items:
+          - zh: 陶艺师把陶土塑成细颈瓶。
+            answer: The potter shaped the clay into a narrow-neck vase.
+            hint: narrow-neck vase
+          - zh: 她把废金属打造成艺术雕塑。
+            answer: She shaped scrap metal into an art sculpture.
+            hint: art sculpture
+          - zh: 孩子们把雪团捏成小雪人。
+            answer: The kids shaped snow into little snowmen.
+            hint: little snowmen
+      - key: experience-shapes-build
+        type: sentence_decomposition
+        title: 把经历塑行为说完整
+        sourceKind: chunk
+        sourceText: experience shapes behavior
+        fullSentence: Experience shapes behavior over time, so one harsh comment rarely explains why someone reacts the way they do.
+        fullSentenceZh: 经历日积月累塑造行为，所以一句刻薄话很少能解释某人为何那样反应。
+        levels:
+          - level: 1
+            label: 核心句
+            en: Experience shapes behavior.
+            zh: 经历塑造行为。
+            highlight: ''
+            hint: 先说经历塑行为
+          - level: 2
+            label: 加时间
+            en: Experience shapes behavior over time.
+            zh: 经历久而久之塑造行为。
+            highlight: over time
+            hint: 加上久而久之
+          - level: 3
+            label: 完整句
+            en: Experience shapes behavior over time, so one harsh comment rarely explains why someone reacts the way they do.
+            zh: 经历日积月累塑造行为，所以一句刻薄话很少能解释某人为何那样反应。
+            highlight: one harsh comment
+            hint: 补上单次评论不够
+      - key: language-shapes-build
+        type: sentence_decomposition
+        title: 把语言塑表述说完整
+        sourceKind: chunk
+        sourceText: language shapes the way we describe experience
+        fullSentence: Language shapes the way we describe experience, which is why bilinguals often switch languages when emotions run high.
+        fullSentenceZh: 语言塑造我们描述经历的方式，所以情绪激动时双语者常会换一门语言说。
+        levels:
+          - level: 1
+            label: 核心句
+            en: Language shapes the way we describe experience.
+            zh: 语言塑造我们描述经历的方式。
+            highlight: ''
+            hint: 先说语言塑表述
+          - level: 2
+            label: 加结果
+            en: Language shapes the way we describe experience, especially painful ones.
+            zh: 语言塑造我们描述经历的方式，痛苦的亦然。
+            highlight: painful ones
+            hint: 点上痛苦经历
+          - level: 3
+            label: 完整句
+            en: Language shapes the way we describe experience, which is why bilinguals often switch languages when emotions run high.
+            zh: 语言塑造我们描述经历的方式，所以情绪激动时双语者常会换一门语言说。
+            highlight: switch languages
+            hint: 补上换语言说

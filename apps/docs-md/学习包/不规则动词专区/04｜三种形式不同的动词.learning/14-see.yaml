@@ -1,0 +1,35 @@
+learning:
+  exercises:
+    pipeline:
+      - key: 14-see-forms
+        type: pattern_drill
+        title: see：三种形式选用
+        pattern: see / saw / seen
+        patternMeaning: see
+        direction: zh_to_en
+        items:
+          - zh: "从这里我能看到车站。（\r）"
+            answer: I can see the station from here.
+            hint: 选用正确的 see 形式
+          - zh: "我昨天见到她了。（\r）"
+            answer: I saw her yesterday.
+            hint: 选用正确的 see 形式
+          - zh: "这部电影我以前看过。（## 使用要点\r）"
+            answer: I've seen this film before.
+            hint: 选用正确的 see 形式
+      - key: 14-see-forms-listen
+        type: pattern_drill
+        title: 听辨 see 的形式
+        pattern: see / saw / seen
+        patternMeaning: see
+        direction: en_to_zh
+        items:
+          - en: I can see the station from here.
+            answer: "从这里我能看到车站。（\r）"
+            hint: 先找时态线索，再判断是 V1 / V2 / V3
+          - en: I saw her yesterday.
+            answer: "我昨天见到她了。（\r）"
+            hint: 先找时态线索，再判断是 V1 / V2 / V3
+          - en: I've seen this film before.
+            answer: "这部电影我以前看过。（## 使用要点\r）"
+            hint: 先找时态线索，再判断是 V1 / V2 / V3

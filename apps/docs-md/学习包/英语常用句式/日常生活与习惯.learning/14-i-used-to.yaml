@@ -1,0 +1,67 @@
+learning:
+  exercises:
+    pipeline:
+      - key: i-used-to
+        type: pattern_drill
+        title: I used to：熬夜、不吃早餐、现在不了
+        pattern: I used to [verb phrase].
+        patternMeaning: 我过去常常……
+        direction: zh_to_en
+        items:
+          - zh: 我过去常常熬夜到很晚。
+            answer: I used to stay up really late.
+            hint: used to + 动词原形
+          - zh: 我过去常常不吃早餐。
+            answer: I used to skip breakfast.
+            hint: skip breakfast 是不吃早餐
+          - zh: 她过去常常熬夜。
+            answer: She used to stay up late.
+            hint: 换成 she
+          - zh: 我现在不再熬夜了。我过去常常熬夜。
+            answer: I don't stay up late anymore. I used to stay up really late.
+            hint: anymore 是不再
+          - zh: 你现在还熬夜吗？不再了。以前会，但现在睡得早一些。
+            answer: 'A: Do you still stay up late? B: Not anymore. I used to, but now I go to bed earlier.'
+            hint: I used to 可单独接住
+      - key: i-used-to-listen
+        type: pattern_drill
+        title: 听懂过去常常
+        pattern: I used to [verb phrase].
+        patternMeaning: 我过去常常……
+        direction: en_to_zh
+        items:
+          - en: I used to stay up really late, but now I go to bed before eleven.
+            answer: 我过去常常熬夜到很晚，但现在十一点前就睡了。
+            hint: but now 说明改变
+          - en: I used to skip breakfast.
+            answer: 我过去常常不吃早餐。
+            hint: skip 是跳过
+          - en: 'A: Do you still stay up late? B: Not anymore. I used to stay up really late.'
+            answer: A：你现在还熬夜吗？B：不再了。我过去常常熬得很晚。
+            hint: Not anymore 是不再
+      - key: i-used-to-expand
+        type: sentence_decomposition
+        title: 从过去熬夜扩到现在早睡，再说习惯早起
+        sourceKind: pattern
+        sourceText: I used to [verb phrase].
+        fullSentence: I used to stay up really late, but now I go to bed before eleven. I'm used to getting up early.
+        fullSentenceZh: 我过去常常熬夜到很晚，但现在十一点前就睡了。我习惯早起。
+        levels:
+          - level: 1
+            label: 先说过去
+            en: I used to stay up really late.
+            zh: 我过去常常熬夜到很晚。
+            hint: 用 I used to stay up really late
+            highlight: ''
+          - level: 2
+            label: 说出改变
+            en: I used to stay up really late, but now I go to bed before eleven.
+            zh: 我过去常常熬夜到很晚，但现在十一点前就睡了。
+            hint: but now 说明现在
+            highlight: but now I go to bed before eleven
+          - level: 3
+            label: 补上习惯
+            en: I used to stay up really late, but now I go to bed before eleven. I'm used to getting up early.
+            zh: 我过去常常熬夜到很晚，但现在十一点前就睡了。我习惯早起。
+            hint: I'm used to 是现在习惯
+            highlight: I'm used to getting up early

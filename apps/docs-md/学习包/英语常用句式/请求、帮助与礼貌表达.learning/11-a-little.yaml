@@ -1,0 +1,41 @@
+learning:
+  exercises:
+    pipeline:
+      - key: a-little
+        type: pattern_drill
+        title: Could you ... a little：说慢一点、调小、靠近、标题大一点
+        pattern: Could you [verb phrase] a little?
+        patternMeaning: 你可以稍微……一点吗？
+        direction: zh_to_en
+        items:
+          - zh: 你可以说慢一点吗？
+            answer: Could you speak a little slower?
+            hint: a little slower 是慢一点
+          - zh: 你可以把音乐调小一点吗？
+            answer: Could you turn the music down a little?
+            hint: turn ... down a little 是调小一点
+          - zh: 她可以靠近一点吗？
+            answer: Could she move a little closer?
+            hint: a little closer 是靠近一点
+          - zh: 不是完全改掉。你可以把标题稍微调大一点吗？
+            answer: Don't change it completely. Could you make the title a little bigger?
+            hint: a little bigger 是大一点
+          - zh: 你可以靠近一点吗？这样吗？正好。
+            answer: 'A: Could you move a little closer? B: Like this? A: Perfect.'
+            hint: Like this 是这样吗
+      - key: a-little-listen
+        type: pattern_drill
+        title: 听懂稍微……一点
+        pattern: Could you [verb phrase] a little?
+        patternMeaning: 你可以稍微……一点吗？
+        direction: en_to_zh
+        items:
+          - en: Could you speak a little slower?
+            answer: 你可以说慢一点吗？
+            hint: slower 是更慢
+          - en: Could you turn the music down a little?
+            answer: 你可以把音乐调小一点吗？
+            hint: turn down 是调小
+          - en: 'A: Could you move a little closer? B: Like this? A: Perfect.'
+            answer: A：你可以靠近一点吗？B：这样吗？A：正好。
+            hint: Perfect 是正好

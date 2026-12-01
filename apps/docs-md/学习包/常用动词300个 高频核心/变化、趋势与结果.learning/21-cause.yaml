@@ -1,0 +1,386 @@
+learning:
+  exercises:
+    pipeline:
+      - key: cause-problems
+        kind: chunk
+        type: chunk_substitution
+        title: 说引发问题
+        chunk: cause problems
+        chunkMeaning: 造成问题
+        direction: zh_to_en
+        items:
+          - zh: 这个改动以后会惹麻烦。
+            answer: This change can cause problems later.
+            hint: This change can；later
+          - zh: 权责不清往往带来扯皮。
+            answer: Unclear roles often cause problems.
+            hint: Unclear roles often
+          - zh: 一味堆功能容易埋下后患。
+            answer: Piling on features can easily cause problems down the road.
+            hint: down the road
+      - key: cause-delays
+        kind: chunk
+        type: chunk_substitution
+        title: 说导致延误
+        chunk: cause delays
+        chunkMeaning: 造成延误
+        direction: zh_to_en
+        items:
+          - zh: 接口排队太多会拖慢上线。
+            answer: Too many queued requests can cause delays.
+            hint: Too many queued requests
+          - zh: 审批卡在财务那边，进度被拖了好几天。
+            answer: Approval stuck with finance caused several delays.
+            hint: stuck with finance；several
+          - zh: 雨雪天气让车次一再晚点。
+            answer: Snow and rain kept causing delays.
+            hint: kept causing
+      - key: cause-confusion
+        kind: chunk
+        type: chunk_substitution
+        title: 说让人糊涂
+        chunk: cause confusion
+        chunkMeaning: 造成困惑
+        direction: zh_to_en
+        items:
+          - zh: 两套术语混用会把人绕晕。
+            answer: Mixing two glossaries can cause confusion.
+            hint: Mixing two glossaries
+          - zh: 邮件里那句话措辞不清，引来误解。
+            answer: The vague wording in the email caused confusion.
+            hint: vague wording
+          - zh: 标签改名却没同步文档，用户一头雾水。
+            answer: Renaming labels without updating docs caused confusion.
+            hint: without updating docs
+      - key: cause-concern
+        kind: chunk
+        type: chunk_substitution
+        title: 说引起担忧
+        chunk: cause concern
+        chunkMeaning: 令人担忧
+        direction: zh_to_en
+        items:
+          - zh: 库存骤降让采购很紧张。
+            answer: The sudden drop in inventory caused concern.
+            hint: sudden drop in inventory
+          - zh: 股价闪崩引发股东议论。
+            answer: The flash crash caused concern among shareholders.
+            hint: among shareholders
+          - zh: 连续泄露事件让企业声誉蒙阴影。
+            answer: Repeated data leaks caused concern about the company's reputation.
+            hint: about the company's reputation
+      - key: directly-cause-failure
+        kind: chunk
+        type: chunk_substitution
+        title: 说直接导致失败
+        chunk: directly caused the failure
+        chunkMeaning: 直接酿成失败
+        direction: zh_to_en
+        items:
+          - zh: 误删配置直接把发布搞砸。
+            answer: Deleting the wrong config directly caused the failure.
+            hint: Deleting the wrong config
+          - zh: 调查报告认定该项设置是主因。
+            answer: The report found that the setting directly caused the failure.
+            hint: The report found
+          - zh: 并非偶然，正是这条规则触发了全盘崩溃。
+            answer: It wasn't random—that rule directly caused the failure.
+            hint: that rule
+      - key: caused-system-restart
+        kind: chunk
+        type: chunk_substitution
+        title: 说导致系统重启
+        chunk: error caused the system to restart
+        chunkMeaning: 错误致系统重启
+        direction: zh_to_en
+        items:
+          - zh: 内存越界错误迫使机器重启。
+            answer: A memory fault error caused the system to restart.
+            hint: A memory fault
+          - zh: 值班记录显示昨晚异常让服务器自动重开。
+            answer: Last night's log shows an anomaly caused the system to restart.
+            hint: Last night's log
+          - zh: 补丁打错了，节点陆续重启。
+            answer: The botched patch caused the system to restart on several nodes.
+            hint: on several nodes
+      - key: caused-by-network
+        kind: chunk
+        type: chunk_substitution
+        title: 说延误来自网络
+        chunk: delay was caused by a network problem
+        chunkMeaning: 延误因网络问题所致
+        direction: zh_to_en
+        items:
+          - zh: 迟到是因为骨干网抖了一下。
+            answer: The delay was caused by a network problem.
+            hint: The delay was caused by
+          - zh: 客服回信：同步失败系链路故障。
+            answer: Support replied that the sync failure was caused by a network problem.
+            hint: sync failure
+          - zh: 不是人为误操作，而是机房之间丢包。
+            answer: It wasn't human error—the slowdown was caused by a network problem.
+            hint: the slowdown
+      - key: cause-change-in-patterns
+        kind: chunk
+        type: chunk_substitution
+        title: 说改变出行规律
+        chunk: caused a change in travel patterns
+        chunkMeaning: 改变了出行方式
+        direction: zh_to_en
+        items:
+          - zh: 新时刻表重塑了通勤习惯。
+            answer: The new timetable caused a change in travel patterns.
+            hint: The new timetable
+          - zh: 远程办公普及后，高峰车流明显变了。
+            answer: Remote work caused a change in travel patterns across the city.
+            hint: across the city
+          - zh: 高铁开通让沿线居民往返方式大改。
+            answer: The high-speed line caused a change in travel patterns along the corridor.
+            hint: along the corridor
+      - key: know-what-caused
+        kind: chunk
+        type: chunk_substitution
+        title: 说弄清真正原因
+        chunk: know what actually caused the failure
+        chunkMeaning: 搞清究竟何以致败
+        direction: zh_to_en
+        items:
+          - zh: 复盘前得先搞清根因。
+            answer: We need to know what actually caused the failure before the postmortem.
+            hint: before the postmortem
+          - zh: 没有日志就很难定位真凶。
+            answer: Without logs, it is hard to know what actually caused the failure.
+            hint: Without logs
+          - zh: 工程师通宵，就为弄清那次宕机缘由。
+            answer: Engineers pulled an all-nighter to know what actually caused the failure.
+            hint: pulled an all-nighter
+      - key: no-single-factor-caused
+        kind: chunk
+        type: chunk_substitution
+        title: 说并非单一因素
+        chunk: no single factor caused the change
+        chunkMeaning: 不是单一原因所致
+        direction: zh_to_en
+        items:
+          - zh: 指标突变，别只盯一个部门。
+            answer: No single factor caused the change in the metrics.
+            hint: in the metrics
+          - zh: 分析师提醒：宏观、汇率、供给都掺和进来了。
+            answer: Analysts noted that no single factor caused the change.
+            hint: Analysts noted
+          - zh: 复盘结论是多点共振，不是某个人背锅。
+            answer: The review concluded that no single factor caused the change.
+            hint: The review concluded
+      - key: stress-cause-decisions
+        kind: chunk
+        type: chunk_substitution
+        title: 说压力影响抉择
+        chunk: stress can cause people to make decisions more
+        chunkMeaning: 压力会让人更仓促决策
+        direction: zh_to_en
+        items:
+          - zh: 高压下人容易草率拍板。
+            answer: Stress can cause people to make decisions more quickly—but not always wisely.
+            hint: more quickly
+          - zh: 期权逼近期末，高管更易冲动抛售。
+            answer: Approaching deadlines can cause people to make decisions more emotionally.
+            hint: more emotionally
+          - zh: 失眠那晚我明显更易妥协。
+            answer: That sleepless night caused me to make decisions more defensively.
+            hint: more defensively
+      - key: cause-listen
+        kind: chunk
+        type: chunk_substitution
+        title: 听懂因果表述
+        chunk: cause
+        chunkMeaning: 导致；原因
+        direction: en_to_zh
+        items:
+          - en: Poor communication caused several unnecessary mistakes.
+            answer: 沟通不畅酿成了好几处本可避免的失误。
+            hint: several unnecessary mistakes
+          - en: We still do not know the root cause of the outage.
+            answer: 我们仍不知道这次宕机的根本原因。
+            hint: root cause
+          - en: The spike was caused by a faulty switch in the lighting panel.
+            answer: 骤升是由照明面板里一个故障开关引起的。
+            hint: faulty switch
+      - key: cause-state
+        type: vocab_sentence_building
+        title: 说 cause 与常见搭配
+        vocabWord: cause
+        vocabMeaning: 导致；原因
+        direction: zh_to_en
+        patterns:
+          - chunk: cause problems
+            items:
+              - zh: 缺测试用例会埋雷。
+                answer: Missing test cases can cause problems.
+                hint: Missing test cases
+              - zh: 重复收费惹来大量投诉。
+                answer: Double billing caused problems with customer trust.
+                hint: with customer trust
+          - chunk: directly cause
+            items:
+              - zh: 那条默认规则直接把迁移搞失败。
+                answer: That default rule directly caused the migration to fail.
+                hint: the migration to fail
+              - zh: 有人质疑：算法真能直接左右结果吗？
+                answer: Some asked whether the algorithm could directly cause that outcome.
+                hint: that outcome
+          - chunk: caused by
+            items:
+              - zh: 延误是供应商断货造成的。
+                answer: The delay was caused by a supplier stockout.
+                hint: supplier stockout
+              - zh: 波动多半由预期差驱动。
+                answer: The volatility was caused by mismatched expectations.
+                hint: mismatched expectations
+      - key: cause-something-other
+        type: pattern_drill
+        title: 说别的后果
+        pattern: cause [something]
+        patternMeaning: 导致某结果
+        direction: zh_to_en
+        items:
+          - zh: 霾天会加重呼吸道不适。
+            answer: Smog can cause breathing discomfort.
+            hint: breathing discomfort
+          - zh: 笨拙公关引发公关危机。
+            answer: Clumsy PR caused a reputational crisis.
+            hint: reputational crisis
+          - zh: 过度补贴扭曲了价格信号。
+            answer: Excessive subsidies caused distortions in price signals.
+            hint: distortions in price signals
+      - key: cause-sb-to-do-other
+        type: pattern_drill
+        title: 说促使他人行动
+        pattern: cause [someone] to [verb]
+        patternMeaning: 使某人做某事
+        direction: zh_to_en
+        items:
+          - zh: 谣言让群众抢购物资。
+            answer: Rumors caused people to stockpile groceries.
+            hint: stockpile groceries
+          - zh: 补贴退坡促使厂商转产。
+            answer: Fading subsidies caused manufacturers to shift production.
+            hint: shift production
+          - zh: 警报声让游客奔向出口。
+            answer: The alarm caused visitors to rush for the exit.
+            hint: rush for the exit
+      - key: be-caused-by-other
+        type: pattern_drill
+        title: 说别的原因链
+        pattern: be caused by [something]
+        patternMeaning: 由……造成
+        direction: zh_to_en
+        items:
+          - zh: 色差是校准脚本跑错所致。
+            answer: The color drift was caused by a miscalibrated script.
+            hint: miscalibrated script
+          - zh: 口臭可能源于胃食管反流。
+            answer: Bad breath may be caused by acid reflux.
+            hint: acid reflux
+          - zh: 争执缘起误会邮件里的附件名。
+            answer: The argument was caused by a misleading attachment name.
+            hint: misleading attachment name
+      - key: cause-problems-other
+        type: pattern_drill
+        title: 在别的场景里说惹麻烦
+        pattern: cause problems
+        patternMeaning: 惹麻烦
+        direction: zh_to_en
+        items:
+          - zh: 跨时区排班容易撞车。
+            answer: Cross-time-zone shifts can cause problems for handoffs.
+            hint: for handoffs
+          - zh: 硬编码密钥埋下审计雷。
+            answer: Hard-coded keys will cause problems during audits.
+            hint: during audits
+          - zh: 过度折扣伤了品牌溢价。
+            answer: Deep discounting caused problems for brand pricing.
+            hint: for brand pricing
+      - key: cause-delays-other
+        type: pattern_drill
+        title: 在别的环节里说拖延
+        pattern: cause delays
+        patternMeaning: 造成耽搁
+        direction: zh_to_en
+        items:
+          - zh: 海关抽检让货物多卡两天。
+            answer: Customs inspection caused delays of two days.
+            hint: of two days
+          - zh: 缺签字人，合同迟迟盖不了章。
+            answer: A missing signatory caused delays in closing the contract.
+            hint: in closing the contract
+          - zh: 路由抖动拖累了支付回调。
+            answer: Route flapping caused delays in payment callbacks.
+            hint: payment callbacks
+      - key: cause-change-in-other
+        type: pattern_drill
+        title: 说别的行为模式变掉
+        pattern: cause a change in [something]
+        patternMeaning: 导致……发生变化
+        direction: zh_to_en
+        items:
+          - zh: 新定价让用户黏着度下滑。
+            answer: The new pricing caused a change in user loyalty.
+            hint: user loyalty
+          - zh: 限塑令改变了商超购物习惯。
+            answer: The plastic ban caused a change in shopping habits.
+            hint: shopping habits
+          - zh: 远程复诊重塑了就医节奏。
+            answer: Telemedicine caused a change in how often patients check in.
+            hint: how often patients check in
+      - key: cause-problems-build
+        type: sentence_decomposition
+        title: 把惹麻烦说完整
+        sourceKind: chunk
+        sourceText: cause problems
+        fullSentence: If we skip regression tests again, this hotfix could cause problems for every downstream service.
+        fullSentenceZh: 要再跳过回归，这热修可能给下游所有服务惹麻烦。
+        levels:
+          - level: 1
+            label: 核心句
+            en: This hotfix could cause problems.
+            zh: 这热修可能惹麻烦。
+            highlight: ''
+            hint: 先说热修可能惹麻烦
+          - level: 2
+            label: 加条件
+            en: If we skip regression tests again, this hotfix could cause problems.
+            zh: 再跳过回归的话，这热修可能惹麻烦。
+            highlight: If we skip regression tests again
+            hint: 补上再跳过回归
+          - level: 3
+            label: 完整句
+            en: If we skip regression tests again, this hotfix could cause problems for every downstream service.
+            zh: 要再跳过回归，这热修可能给下游所有服务惹麻烦。
+            highlight: for every downstream service
+            hint: 补上影响所有下游
+      - key: caused-by-build
+        type: sentence_decomposition
+        title: 把归因说法说完整
+        sourceKind: chunk
+        sourceText: was caused by
+        fullSentence: The outage lasted twenty minutes because the failover was caused by a misrouted BGP update.
+        fullSentenceZh: 故障拖了二十分钟，因为切换失败源自一条跑偏的 BGP 更新。
+        levels:
+          - level: 1
+            label: 核心句
+            en: The failover was caused by a misrouted BGP update.
+            zh: 切换失败是一条跑偏的 BGP 更新造成的。
+            highlight: ''
+            hint: 先说切换失败的原因
+          - level: 2
+            label: 加时长
+            en: The outage lasted twenty minutes because the failover was caused by a misrouted BGP update.
+            zh: 故障持续二十分钟，因为切换失败源自那条 BGP 更新。
+            highlight: lasted twenty minutes
+            hint: 补上持续了二十分钟
+          - level: 3
+            label: 完整句
+            en: The outage lasted twenty minutes because the failover was caused by a misrouted BGP update.
+            zh: 故障拖了二十分钟，因为切换失败源自一条跑偏的 BGP 更新。
+            highlight: misrouted BGP update
+            hint: 强调 BGP 更新指路错误

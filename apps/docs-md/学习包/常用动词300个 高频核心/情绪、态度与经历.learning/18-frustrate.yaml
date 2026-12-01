@@ -1,0 +1,386 @@
+learning:
+  exercises:
+    pipeline:
+      - key: frustrated-with-myself
+        kind: chunk
+        type: chunk_substitution
+        title: 说对自己感到挫败
+        chunk: I'm frustrated with myself
+        chunkMeaning: 怪自己不行
+        direction: zh_to_en
+        items:
+          - zh: 我对自己感到挫败。
+            answer: I'm frustrated with myself.
+            hint: I'm frustrated with myself
+          - zh: 第三次忘带琴谱，她在后台深呼吸。
+            answer: After forgetting the score again, she's frustrated with herself.
+            hint: forgetting the score
+          - zh: 日记里写口语卡在同一句话一周。
+            answer: In her journal, she says she's frustrated with herself about the same line.
+            hint: the same line
+      - key: frustrated-by-slow-system
+        kind: chunk
+        type: chunk_substitution
+        title: 说被慢系统惹烦
+        chunk: users were frustrated by the slow system
+        chunkMeaning: 系统太慢让人抓狂
+        direction: zh_to_en
+        items:
+          - zh: 用户被慢系统搞得挫败。
+            answer: Users were frustrated by the slow system.
+            hint: Users were frustrated by the slow system
+          - zh: 高峰时段提交工单像抽卡。
+            answer: At peak hours, users were frustrated by the slow system for tickets.
+            hint: for tickets
+          - zh: 社媒截图里满屏转圈动画。
+            answer: Screenshots showed users frustrated by the slow system during checkout.
+            hint: during checkout
+      - key: frustrated-that-cant-naturally
+        kind: chunk
+        type: chunk_substitution
+        title: 说仍不能自然说出来
+        chunk: I'm frustrated that I still can't do it naturally
+        chunkMeaning: 还是说不顺，很憋屈
+        direction: zh_to_en
+        items:
+          - zh: 我很挫败，还是没法自然说出来。
+            answer: I'm frustrated that I still can't do it naturally.
+            hint: I'm frustrated that I still can't do it naturally
+          - zh: 课堂 role-play 后他小声跟同桌吐槽。
+            answer: After role-play, he said he's frustrated that he still can't do it naturally.
+            hint: After role-play
+          - zh: 语音日记里她承认语调还僵。
+            answer: In a voice note, she's frustrated that she still can't do it naturally in meetings.
+            hint: in meetings
+      - key: problem-frustrated-me
+        kind: chunk
+        type: chunk_substitution
+        title: 说问题让我很挫败
+        chunk: the problem frustrated me
+        chunkMeaning: 这问题磨人
+        direction: zh_to_en
+        items:
+          - zh: 这个问题让我很挫败。
+            answer: The problem frustrated me.
+            hint: The problem frustrated me
+          - zh: 路由总在生产环境偶发 500，他熬夜抓包。
+            answer: The flaky routing frustrated me all week.
+            hint: flaky routing
+          - zh: 论坛帖标题就写着三个字：快疯了。
+            answer: The thread title says the problem frustrated them for months.
+            hint: for months
+      - key: became-frustrated
+        kind: chunk
+        type: chunk_substitution
+        title: 说渐渐感到挫败
+        chunk: became frustrated after several failures
+        chunkMeaning: 连番失败后上火
+        direction: zh_to_en
+        items:
+          - zh: 几次失败后我开始挫败。
+            answer: I became frustrated after several failures.
+            hint: I became frustrated after several failures
+          - zh: 焊点连续虚焊，学徒摔了镊子。
+            answer: After bad joints stacked up, he became frustrated after several failures.
+            hint: bad joints
+          - zh: 申请表第三次被退，她打电话给导师。
+            answer: She became frustrated after several failures on the grant forms.
+            hint: grant forms
+      - key: deeply-frustrated
+        kind: chunk
+        type: chunk_substitution
+        title: 说 deeply frustrated
+        chunk: felt deeply frustrated
+        chunkMeaning: 挫败感很重
+        direction: zh_to_en
+        items:
+          - zh: 我感到非常挫败。
+            answer: I felt deeply frustrated.
+            hint: I felt deeply frustrated
+          - zh: 洪水泡掉手稿那晚，作者在旅馆写这四个字。
+            answer: When the flood took the manuscript, she felt deeply frustrated.
+            hint: took the manuscript
+          - zh: 赛后更衣室里守卫一言不发。
+            answer: In the locker room, he felt deeply frustrated about the turnover.
+            hint: about the turnover
+      - key: increasingly-frustrated
+        kind: chunk
+        type: chunk_substitution
+        title: 说越来越挫败
+        chunk: users became increasingly frustrated
+        chunkMeaning: 用户火气越来越大
+        direction: zh_to_en
+        items:
+          - zh: 用户越来越挫败。
+            answer: Users became increasingly frustrated.
+            hint: Users became increasingly frustrated
+          - zh: 宕机从二十分钟拖成两小时，推文刷屏。
+            answer: As downtime stretched, users became increasingly frustrated.
+            hint: downtime stretched
+          - zh: 产品经理在读 support 情绪曲线。
+            answer: The PM charted how users became increasingly frustrated each hour.
+            hint: each hour
+      - key: frustrating-experience
+        kind: chunk
+        type: chunk_substitution
+        title: 说挫败的经历
+        chunk: it was a frustrating experience
+        chunkMeaning: 整个过程很折磨
+        direction: zh_to_en
+        items:
+          - zh: 那是一次令人挫败的经历。
+            answer: It was a frustrating experience.
+            hint: It was a frustrating experience
+          - zh: 签证窗口排队七小时仍被拒。
+            answer: The visa line alone made it a frustrating experience.
+            hint: visa line
+          - zh: 测评写在五星里：流程糟心。
+            answer: The review called it a frustrating experience from start to finish.
+            hint: start to finish
+      - key: frustrates-me-when-repeat
+        kind: chunk
+        type: chunk_substitution
+        title: 说老问题反复出现
+        chunk: it frustrates me when the same problem keeps coming back
+        chunkMeaning: 同一毛病老复发，真火大
+        direction: zh_to_en
+        items:
+          - zh: 同一问题老复发，让我很挫败。
+            answer: It frustrates me when the same problem keeps coming back.
+            hint: It frustrates me when the same problem keeps coming back
+          - zh: 打印机每周卡纸，办公室贴求生指南。
+            answer: It frustrates everyone when the same problem keeps coming back on the printer.
+            hint: on the printer
+          - zh: 她在 stand-up 里第三次提登录 bug。
+            answer: In stand-up, she said it frustrates her when the same login bug keeps coming back.
+            hint: login bug
+      - key: frustrated-efforts-finish
+        kind: chunk
+        type: chunk_substitution
+        title: 说干扰拖慢收尾
+        chunk: interruptions frustrated our efforts to finish on time
+        chunkMeaning: 打断让按时完工泡汤
+        direction: zh_to_en
+        items:
+          - zh: 打断让我们很难按时做完。
+            answer: Interruptions frustrated our efforts to finish on time.
+            hint: Interruptions frustrated our efforts to finish on time
+          - zh: 消防演练卡在刊发前一小时。
+            answer: The fire drill frustrated our efforts to finish on time for the issue.
+            hint: for the issue
+          - zh: 编辑在 Slack 里@全员说明陪审团传票。
+            answer: The editor said jury duty frustrated our efforts to finish on time.
+            hint: jury duty
+      - key: frustrated-project-slow
+        kind: chunk
+        type: chunk_substitution
+        title: 说项目慢得让人抓狂
+        chunk: was frustrated by how slowly the project was moving
+        chunkMeaning: 项目拖拖拉拉憋死人
+        direction: zh_to_en
+        items:
+          - zh: 项目推进太慢，让我很挫败。
+            answer: I was frustrated by how slowly the project was moving.
+            hint: I was frustrated by how slowly the project was moving
+          - zh: 市政广场翻新三年仍围档，居民投诉信堆成山。
+            answer: Residents were frustrated by how slowly the project was moving downtown.
+            hint: downtown
+          - zh: 工程师在周记里画乌龟当配图。
+            answer: In the weekly log, he was frustrated by how slowly the project was moving.
+            hint: weekly log
+      - key: frustrate-listen
+        kind: chunk
+        type: chunk_substitution
+        title: 听懂挫败
+        chunk: frustrate
+        chunkMeaning: 使受挫；挫败
+        direction: en_to_zh
+        items:
+          - en: I'm frustrated that I still can't do it naturally, even though classmates say my grammar is fine.
+            answer: 同学们说语法没问题，我还是没法自然说出来，这让我很挫败。
+            hint: grammar is fine
+          - en: It frustrates me when the same problem keeps coming back after we ship a hotfix.
+            answer: 我们刚打热修补丁，同一问题又冒出来，真让人火大。
+            hint: ship a hotfix
+          - en: Users became increasingly frustrated as the outage passed the two-hour mark without an ETA.
+            answer: 宕机过了两小时仍没恢复时间，用户越来越挫败。
+            hint: without an ETA
+      - key: frustrate-state
+        type: vocab_sentence_building
+        title: 说让人挫败与 be frustrated
+        vocabWord: frustrate
+        vocabMeaning: 使受挫；挫败
+        direction: zh_to_en
+        patterns:
+          - chunk: frustrate someone
+            items:
+              - zh: 反复改稿拖垮了整个组。
+                answer: Endless rewrites frustrated the whole team.
+                hint: Endless rewrites
+              - zh: 迷宫般的菜单劝退了新客。
+                answer: The maze-like menu frustrated new customers.
+                hint: maze-like menu
+          - chunk: be frustrated with
+            items:
+              - zh: 她对进度落后生自己的气。
+                answer: She's frustrated with herself over the slow progress.
+                hint: slow progress
+              - zh: 他对客服推诿很恼火。
+                answer: He's frustrated with support for passing the buck.
+                hint: passing the buck
+          - chunk: be frustrated by
+            items:
+              - zh: 开发者被审核来回折磨。
+                answer: Developers are frustrated by the back-and-forth review.
+                hint: back-and-forth review
+              - zh: 乘客被缺失时刻表惹急。
+                answer: Passengers were frustrated by the missing timetables.
+                hint: missing timetables
+      - key: frustrate-someone-other
+        type: pattern_drill
+        title: 别的事让人受挫
+        pattern: frustrate [someone]
+        patternMeaning: 让某人挫败
+        direction: zh_to_en
+        items:
+          - zh: 模糊 brief 让设计师抓狂。
+            answer: The vague brief frustrated the designers.
+            hint: vague brief
+          - zh: 断网让远程面试者摔了耳机。
+            answer: The dropped call frustrated the remote candidates.
+            hint: remote candidates
+          - zh: 缺件让装配线停工又背锅。
+            answer: Missing parts frustrated the assembly crew.
+            hint: assembly crew
+      - key: be-frustrated-with-other
+        type: pattern_drill
+        title: 对别的人或事挫败
+        pattern: be frustrated with [someone/something]
+        patternMeaning: 对……感到挫败
+        direction: zh_to_en
+        items:
+          - zh: 她对拖延的承包商忍无可忍。
+            answer: She's frustrated with the stalled contractor.
+            hint: stalled contractor
+          - zh: 他对队友传球选择失望又急。
+            answer: He's frustrated with his teammate's passing choices.
+            hint: passing choices
+          - zh: 经理对重复犯错的流程咬牙。
+            answer: The manager is frustrated with the process for repeat errors.
+            hint: repeat errors
+      - key: be-frustrated-by-other
+        type: pattern_drill
+        title: 因别的事受挫
+        pattern: be frustrated by [something]
+        patternMeaning: 因……挫败
+        direction: zh_to_en
+        items:
+          - zh: 教师被考勤系统 bug 搞崩心态。
+            answer: Teachers are frustrated by bugs in the attendance system.
+            hint: attendance system
+          - zh: 旅客被改签三次惹毛。
+            answer: Travelers were frustrated by three rebookings.
+            hint: three rebookings
+          - zh: 编剧被临时改结局气晕。
+            answer: The writer was frustrated by the sudden ending change.
+            hint: ending change
+      - key: be-frustrated-that-other
+        type: pattern_drill
+        title: 因别的事实挫败
+        pattern: be frustrated that [clause]
+        patternMeaning: 挫败于……
+        direction: zh_to_en
+        items:
+          - zh: 她挫败于预算又砍一半。
+            answer: She's frustrated that the budget was cut again.
+            hint: cut again
+          - zh: 他们挫败于试点仍无法扩面。
+            answer: They were frustrated that the pilot still can't scale.
+            hint: can't scale
+          - zh: 我挫败于反馈隔了三周才来。
+            answer: I was frustrated that feedback took three weeks.
+            hint: three weeks
+      - key: it-frustrates-when-other
+        type: pattern_drill
+        title: 遇到别的情况会挫败
+        pattern: It frustrates me when [clause]
+        patternMeaning: ……的时候让我很挫败
+        direction: zh_to_en
+        items:
+          - zh: 会中有人不断插话让我很挫败。
+            answer: It frustrates me when people keep talking over each other in meetings.
+            hint: talking over each other
+          - zh: 队友不回 Slack 让我很火大。
+            answer: It frustrates me when teammates go silent on Slack.
+            hint: go silent
+          - zh: 自动保存失效让我很抓狂。
+            answer: It frustrates me when autosave fails without warning.
+            hint: without warning
+      - key: frustrating-experience-other
+        type: pattern_drill
+        title: 别的经历令人挫败
+        pattern: a frustrating experience
+        patternMeaning: 令人挫败的经历
+        direction: zh_to_en
+        items:
+          - zh: 理赔电话转七趟窗口是噩梦。
+            answer: Calling insurance seven times was a frustrating experience.
+            hint: seven times
+          - zh: 选课系统崩溃那早上人人暴躁。
+            answer: Registration day was a frustrating experience for everyone.
+            hint: Registration day
+          - zh: 租房中介放鸽子让他记一辈子。
+            answer: The no-show viewing was a frustrating experience he'll never forget.
+            hint: no-show viewing
+      - key: frustrate-efforts-build
+        type: sentence_decomposition
+        title: 把 frustrate efforts 说完整
+        sourceKind: chunk
+        sourceText: frustrated our efforts to finish on time
+        fullSentence: Random fire drills frustrated our efforts to finish on time, so we locked the newsroom for two hours and killed notifications.
+        fullSentenceZh: 随机消防演练打乱了我们按时收尾的努力，于是新闻间锁门两小时，通知全关。
+        levels:
+          - level: 1
+            label: 核心句
+            en: Interruptions frustrated our efforts to finish on time.
+            zh: 打断让我们很难按时做完。
+            highlight: ''
+            hint: 先说打断拖慢完工
+          - level: 2
+            label: 加具体打断
+            en: Fire drills frustrated our efforts to finish on time.
+            zh: 消防演练让我们很难按时做完。
+            highlight: Fire drills
+            hint: 加上消防演练
+          - level: 3
+            label: 完整句
+            en: Random fire drills frustrated our efforts to finish on time, so we locked the newsroom for two hours and killed notifications.
+            zh: 随机消防演练打乱了我们按时收尾的努力，于是新闻间锁门两小时，通知全关。
+            highlight: locked the newsroom
+            hint: 补上书新闻间、关通知
+      - key: frustrated-myself-build
+        type: sentence_decomposition
+        title: 把对自己挫败说完整
+        sourceKind: chunk
+        sourceText: I'm frustrated with myself
+        fullSentence: I'm frustrated with myself because I froze on the same sentence again, even though I'd rehearsed it with my tutor this morning.
+        fullSentenceZh: 明明早上跟导师练过，我又在同一句话上卡壳，真对自己挫败。
+        levels:
+          - level: 1
+            label: 核心句
+            en: I'm frustrated with myself.
+            zh: 我对自己感到挫败。
+            highlight: ''
+            hint: 先说对自己挫败
+          - level: 2
+            label: 加原因
+            en: I'm frustrated with myself because I froze again.
+            zh: 我又卡壳了，对自己很挫败。
+            highlight: froze again
+            hint: 加上又卡壳
+          - level: 3
+            label: 完整句
+            en: I'm frustrated with myself because I froze on the same sentence again, even though I'd rehearsed it with my tutor this morning.
+            zh: 明明早上跟导师练过，我又在同一句话上卡壳，真对自己挫败。
+            highlight: rehearsed it with my tutor
+            hint: 补上早上跟导师练过

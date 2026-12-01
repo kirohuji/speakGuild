@@ -1,0 +1,386 @@
+learning:
+  exercises:
+    pipeline:
+      - key: deliver-on-time
+        kind: chunk
+        type: chunk_substitution
+        title: 说按时交付
+        chunk: deliver on time
+        chunkMeaning: 按时交付
+        direction: zh_to_en
+        items:
+          - zh: 总包合同写明逾期按日罚息。
+            answer: The EPC contract says we must deliver on time or pay daily penalties.
+            hint: daily penalties
+          - zh: 插画师答应周五前交终稿海报。
+            answer: The illustrator promised to deliver on time by Friday on the final poster.
+            hint: final poster
+          - zh: 冷链承诺午前把疫苗送到社区门诊。
+            answer: Cold chain vows to deliver on time to clinics before noon.
+            hint: before noon
+      - key: deliver-real-value
+        kind: chunk
+        type: chunk_substitution
+        title: 说产品得带来真价值
+        chunk: product must deliver real value
+        chunkMeaning: 产品须交付真实价值
+        direction: zh_to_en
+        items:
+          - zh: 投资人不买单只会讲故事的 App。
+            answer: Investors won't fund an app that doesn't deliver real value.
+            hint: Investors
+          - zh: 企业内部工具要是省不了工时就是摆设。
+            answer: Internal tools must deliver real value by saving labor hours.
+            hint: saving labor hours
+          - zh: 在线课程得让学员涨薪才算值回票价。
+            answer: Online courses must deliver real value—measurable pay bumps.
+            hint: pay bumps
+      - key: delivered-better-results
+        kind: chunk
+        type: chunk_substitution
+        title: 说新方案效果更好
+        chunk: new approach delivered better results
+        chunkMeaning: 新方案产出更佳结果
+        direction: zh_to_en
+        items:
+          - zh: 改双周迭代后缺陷率降三分之一。
+            answer: After biweekly sprints, the new approach delivered better results on defect rates.
+            hint: defect rates
+          - zh: 田中法替换了旧施肥方案，亩产上去。
+            answer: Switching to Tanaka's method, the new approach delivered better results on yield.
+            hint: on yield
+          - zh: 医院引入临床路径，平均住院日缩短。
+            answer: With clinical pathways, the new approach delivered better results on length of stay.
+            hint: length of stay
+      - key: deliver-on-promise
+        kind: chunk
+        type: chunk_substitution
+        title: 说要兑现承诺
+        chunk: company needs to deliver on its promise
+        chunkMeaning: 公司需兑现承诺
+        direction: zh_to_en
+        items:
+          - zh: 众筹方若再跳票恐被集体诉讼。
+            answer: After more slips, the company needs to deliver on its promise to backers.
+            hint: to backers
+          - zh: 政府换届后施政纲领须见到首批项目。
+            answer: Post-election, the administration needs to deliver on its promise on flagship projects.
+            hint: flagship projects
+          - zh: 游戏厂商答应的子机内容不能再拖季。
+            answer: The studio needs to deliver on its promise on the promised DLC season.
+            hint: DLC season
+      - key: delivered-short-speech
+        kind: chunk
+        type: chunk_substitution
+        title: 说开幕式做了短致辞
+        chunk: delivered a short speech at the opening
+        chunkMeaning: 开幕式作了短演讲
+        direction: zh_to_en
+        items:
+          - zh: 校长在奖学金典礼开场讲了五分钟。
+            answer: The principal delivered a short speech at the opening of the scholarship gala.
+            hint: scholarship gala
+          - zh: 展商代表在工博会揭幕时致欢迎辞。
+            answer: A rep delivered a short speech at the opening of the trade fair.
+            hint: trade fair
+          - zh: 志愿者领队在公益跑发枪前动员队伍。
+            answer: The lead volunteer delivered a short speech at the opening of the charity run.
+            hint: charity run
+      - key: deliver-message-to-her
+        kind: chunk
+        type: chunk_substitution
+        title: 说请把话带到她那里
+        chunk: could you deliver this message to her
+        chunkMeaning: 帮我把消息转给她
+        direction: zh_to_en
+        items:
+          - zh: 会议散了，帮我跟她讲年会改线下。
+            answer: After the meeting, could you deliver this message to her about the offsite venue?
+            hint: offsite venue
+          - zh: 她失联了，请把续费链接微信转她。
+            answer: She's offline—could you deliver this message to her with the renewal link?
+            hint: renewal link
+          - zh: 柜台员工不在，能否捎话让前台回电。
+            answer: The desk agent is out—could you deliver this message to her to call back?
+            hint: call back
+      - key: files-delivered-to-client
+        kind: chunk
+        type: chunk_substitution
+        title: 说文件已交给客户
+        chunk: files were delivered to the client
+        chunkMeaning: 文件送达客户
+        direction: zh_to_en
+        items:
+          - zh: 律所昨夜用加密链发完尽职调查包。
+            answer: Last night the files were delivered to the client via secure links.
+            hint: secure links
+          - zh: 打印店骑手自送达投标原件。
+            answer: Courier drop-off meant the files were delivered to the client by hand.
+            hint: by hand
+          - zh: SaaS 自动把月报推到客户 SFTP。
+            answer: Automation meant the files were delivered to the client on SFTP monthly.
+            hint: monthly
+      - key: delivered-working-version
+        kind: chunk
+        type: chunk_substitution
+        title: 说不到六周交出可运行版本
+        chunk: delivered the first working version in less than six weeks
+        chunkMeaning: 六周内交付首个可用版
+        direction: zh_to_en
+        items:
+          - zh: 黑客马拉松冠军队快速上线 MVP。
+            answer: The hackathon champs delivered the first working version in less than six weeks.
+            hint: hackathon champs
+          - zh: 外包在合同节点前提前交了 alpha。
+            answer: The vendor delivered the first working version in less than six weeks—ahead of clause.
+            hint: ahead of clause
+          - zh: 学生创业课项目五周做出能打桩的 demo。
+            answer: The class project delivered the first working version in less than six weeks with a demo API.
+            hint: demo API
+      - key: platform-delivers-services
+        kind: chunk
+        type: chunk_substitution
+        title: 说平台在线提供服务
+        chunk: platform delivers services online
+        chunkMeaning: 平台在线交付服务
+        direction: zh_to_en
+        items:
+          - zh: 政务大厅 App 可远程公证与缴税。
+            answer: The gov hall platform delivers services online for notary and tax.
+            hint: notary and tax
+          - zh: 车企售后 App 在线预约保养与道路救援。
+            answer: The OEM platform delivers services online for service and roadside help.
+            hint: roadside help
+          - zh: 心理咨询平台视频接诊并开发票。
+            answer: The telehealth platform delivers services online for therapy and billing.
+            hint: therapy and billing
+      - key: team-delivered-promised
+        kind: chunk
+        type: chunk_substitution
+        title: 说团队兑现了承诺内容
+        chunk: team delivered everything that had been promised
+        chunkMeaning: 团队交付了所承诺的全部
+        direction: zh_to_en
+        items:
+          - zh: 迁移周末零投诉，清单项全部勾选。
+            answer: Over migration weekend, the team delivered everything that had been promised on the cutover list.
+            hint: cutover list
+          - zh: 承诺的三语文档和培训录屏一并入库。
+            answer: The team delivered everything that had been promised—trilingual docs and training videos.
+            hint: trilingual docs
+          - zh: 竞选承诺的十项社区改造如期完工。
+            answer: On schedule, the team delivered everything that had been promised on the ten neighborhood fixes.
+            hint: neighborhood fixes
+      - key: package-delivered-morning
+        kind: chunk
+        type: chunk_substitution
+        title: 说包裹今早送到
+        chunk: package was delivered this morning
+        chunkMeaning: 包裹今天上午送达
+        direction: zh_to_en
+        items:
+          - zh: 冷链药箱在九点前送到社区门诊。
+            answer: The cold-chain package was delivered this morning before nine at the clinic.
+            hint: before nine
+          - zh: 工程样机今早由顺丰放到实验室前台。
+            answer: The prototype package was delivered this morning to the lab reception via SF Express.
+            hint: lab reception
+          - zh: 部分文件上午已签收，其余下午到。
+            answer: Part of the package was delivered this morning; the rest arrives this afternoon.
+            hint: the rest arrives
+      - key: deliver-listen
+        kind: chunk
+        type: chunk_substitution
+        title: 听懂 deliver 交付与兑现
+        chunk: deliver
+        chunkMeaning: 交付；兑现；发表
+        direction: en_to_zh
+        items:
+          - en: If we miss two milestones, we may fail to deliver on our promise to enterprise customers.
+            answer: 若错过两个里程碑，我们可能无法对企业客户兑现承诺。
+            hint: enterprise customers
+          - en: The platform delivers services online so rural clinics can skip paper referrals.
+            answer: 平台在线提供服务，让乡村诊所不必走纸质转诊。
+            hint: paper referrals
+          - en: She delivered a short speech at the opening, then handed the mic to the mayor.
+            answer: 她在开幕式作了短致辞，然后把话筒交给市长。
+            hint: mayor
+      - key: deliver-state
+        type: vocab_sentence_building
+        title: 说按时交付、兑现承诺与传达消息
+        vocabWord: deliver
+        vocabMeaning: 交付；兑现
+        direction: zh_to_en
+        patterns:
+          - chunk: deliver on time
+            items:
+              - zh: 样机必须在展会开幕前到馆。
+                answer: Prototypes must deliver on time before the expo opens.
+                hint: before the expo opens
+              - zh: 期刊排版要在主编休年假前定稿。
+                answer: Layout must deliver on time before the editor's vacation.
+                hint: editor's vacation
+          - chunk: deliver on a promise
+            items:
+              - zh: 市长选前应把治堵承诺落到公交专线。
+                answer: Before the vote, the mayor must deliver on the promise of bus lanes.
+                hint: bus lanes
+              - zh: 品牌承诺环保包装一年内全面切换。
+                answer: The brand must deliver on the promise of eco packaging within a year.
+                hint: eco packaging
+          - chunk: deliver a message
+            items:
+              - zh: 助理请帮我转达会议改期。
+                answer: Ask the assistant to deliver a message about the reschedule.
+                hint: reschedule
+              - zh: 大使须向总部传达休战意向。
+                answer: The envoy must deliver a message on the ceasefire intent to HQ.
+                hint: ceasefire intent
+      - key: delivered-something-to
+        type: pattern_drill
+        title: 说把东西交给别人
+        pattern: I delivered [something] to [someone].
+        patternMeaning: 我把……交给……
+        direction: zh_to_en
+        items:
+          - zh: 我亲自把合同送到法务总监桌上。
+            answer: I delivered the contract to the general counsel in person.
+            hint: general counsel
+          - zh: 我午前把血样送到检验科。
+            answer: I delivered the blood samples to the lab before noon.
+            hint: blood samples
+          - zh: 我把备份硬盘交给值班员签收。
+            answer: I delivered the backup drive to the duty officer for sign-off.
+            hint: sign-off
+      - key: deliver-value-other
+        type: pattern_drill
+        title: 说别的事物得有价值
+        pattern: '[something] must deliver [real] value'
+        patternMeaning: ……须带来价值
+        direction: zh_to_en
+        items:
+          - zh: 顾问报告不能只有口号图表。
+            answer: Consulting reports must deliver real value, not slogans and charts only.
+            hint: slogans and charts
+          - zh: 开源插件得真帮开发者省时间。
+            answer: OSS plugins must deliver real value by saving dev time.
+            hint: saving dev time
+          - zh: 医保谈判药必须证明显著临床获益。
+            answer: Negotiated drugs must deliver real value in clinical benefit.
+            hint: clinical benefit
+      - key: deliver-results-other
+        type: pattern_drill
+        title: 说别的方案产出结果
+        pattern: '[approach] delivered [better] results'
+        patternMeaning: ……带来更好结果
+        direction: zh_to_en
+        items:
+          - zh: 夜班调度制让客诉翌晨降六成。
+            answer: Night-shift routing delivered better results on morning complaints.
+            hint: morning complaints
+          - zh: 双语客服试点让 NPS 跳了十二分。
+            answer: The bilingual pilot delivered better results on NPS.
+            hint: on NPS
+          - zh: 精准灌溉算法让用水降了两成。
+            answer: Precision irrigation delivered better results on water use.
+            hint: water use
+      - key: deliver-speech-other
+        type: pattern_drill
+        title: 说在别的场合发表演讲
+        pattern: deliver a speech
+        patternMeaning: 发表演讲
+        direction: zh_to_en
+        items:
+          - zh: 毕业生代表在典礼上发表感言。
+            answer: The valedictorian will deliver a speech at the ceremony.
+            hint: ceremony
+          - zh: CTO 在行业峰会做主旨演讲。
+            answer: The CTO will deliver a speech at the industry summit.
+            hint: industry summit
+          - zh: 工会主席在劳资谈判前对会员喊话。
+            answer: The union chair will deliver a speech to members before bargaining.
+            hint: before bargaining
+      - key: deliver-services-other
+        type: pattern_drill
+        title: 说向别处在线提供服务
+        pattern: deliver [services] online
+        patternMeaning: 在线提供……
+        direction: zh_to_en
+        items:
+          - zh: 法院 App 在线立案与电子送达。
+            answer: The court app delivers services online for filing and e-service.
+            hint: filing and e-service
+          - zh: 银行小程序远程开卡与视频核身。
+            answer: The bank mini-program delivers services online for account opening and video KYC.
+            hint: video KYC
+          - zh: 农机合作社 App 在线调度耕种服务。
+            answer: The coop app delivers services online for farm work booking.
+            hint: farm work booking
+      - key: deliver-presentation-other
+        type: pattern_drill
+        title: 说做别的演示汇报
+        pattern: deliver a presentation
+        patternMeaning: 做演示／汇报
+        direction: zh_to_en
+        items:
+          - zh: 销售下周向采购交付方案路演。
+            answer: Sales will deliver a presentation to procurement next week.
+            hint: procurement
+          - zh: 科研助理在国际会议做海报口头报告。
+            answer: The RA will deliver a presentation at the poster session abroad.
+            hint: poster session
+          - zh: 产品经理给董事做季度路线图讲解。
+            answer: The PM will deliver a presentation to the board on the quarterly roadmap.
+            hint: quarterly roadmap
+      - key: deliver-on-time-build
+        type: sentence_decomposition
+        title: 把按时交付说完整
+        sourceKind: chunk
+        sourceText: deliver on time
+        fullSentence: The port was closed for two days, yet we still managed to deliver on time because we rerouted through a smaller hub.
+        fullSentenceZh: 港口关了两天，我们仍按时交付，因为改走了小型枢纽港。
+        levels:
+          - level: 1
+            label: 核心句
+            en: We deliver on time.
+            zh: 我们按时交付。
+            highlight: ''
+            hint: 先说按时交付
+          - level: 2
+            label: 加障碍
+            en: The port was closed, but we deliver on time.
+            zh: 港口关了，但我们仍按时交付。
+            highlight: The port was closed
+            hint: 补上港口关闭
+          - level: 3
+            label: 完整句
+            en: The port was closed for two days, yet we still managed to deliver on time because we rerouted through a smaller hub.
+            zh: 港口关了两天，我们仍按时交付，因为改走了小型枢纽港。
+            highlight: rerouted through a smaller hub
+            hint: 补改走小型枢纽港
+      - key: deliver-promise-build
+        type: sentence_decomposition
+        title: 把兑现承诺说完整
+        sourceKind: chunk
+        sourceText: company needs to deliver on its promise
+        fullSentence: Subscribers are angry about delays—the company needs to deliver on its promise before renewal season starts.
+        fullSentenceZh: 用户因延期不满——公司须在续费季前兑现承诺。
+        levels:
+          - level: 1
+            label: 核心句
+            en: The company needs to deliver on its promise.
+            zh: 公司需要兑现承诺。
+            highlight: ''
+            hint: 先说需兑现承诺
+          - level: 2
+            label: 加情绪
+            en: Subscribers are angry, so the company needs to deliver on its promise.
+            zh: 用户不满，所以公司需兑现承诺。
+            highlight: Subscribers are angry
+            hint: 补上用户不满
+          - level: 3
+            label: 完整句
+            en: Subscribers are angry about delays—the company needs to deliver on its promise before renewal season starts.
+            zh: 用户因延期不满——公司须在续费季前兑现承诺。
+            highlight: before renewal season starts
+            hint: 补上续费季前

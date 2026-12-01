@@ -1,0 +1,43 @@
+learning:
+  exercises:
+    pipeline:
+      - key: nothing-much
+        kind: chunk
+        type: chunk_substitution
+        title: Nothing much：就是休息、没什么新鲜事、有很多事
+        chunk: Nothing much.
+        chunkMeaning: 没什么特别的。
+        direction: zh_to_en
+        items:
+          - zh: 没什么特别的。
+            answer: Nothing much.
+            hint: 没有特别值得说的事
+          - zh: 没什么，就是休息一下。
+            answer: Nothing much. Just relaxing.
+            hint: Just relaxing 是就是休息
+          - zh: 没什么新鲜事。
+            answer: Nothing much new.
+            hint: new 是新鲜
+          - zh: 不是没什么。最近事情挺多。
+            answer: It's not nothing much. I've been pretty busy.
+            hint: 反过来否定
+          - zh: 最近在忙什么？没什么，就是休息一下。
+            answer: 'A: What have you been up to? B: Nothing much. Just relaxing.'
+            hint: Just relaxing 是就是休息
+      - key: nothing-much-listen
+        kind: chunk
+        type: chunk_substitution
+        title: 听懂没什么
+        chunk: Nothing much.
+        chunkMeaning: 没什么特别的。
+        direction: en_to_zh
+        items:
+          - en: Nothing much.
+            answer: 没什么特别的。
+            hint: much 是多少
+          - en: Nothing much. Just relaxing at home.
+            answer: 没什么，就是在家休息。
+            hint: at home 是在家
+          - en: 'A: What have you been up to? B: Nothing much.'
+            answer: A：最近在忙什么？B：没什么。
+            hint: 单独用 Nothing much 也可以

@@ -1,0 +1,61 @@
+learning:
+  exercises:
+    pipeline:
+      - key: 04-go-forms
+        type: pattern_drill
+        title: go：三种形式选用
+        pattern: go / went / gone
+        patternMeaning: 去；离开；发生变化。
+        direction: zh_to_en
+        items:
+          - zh: 我每周末都去那里。（原形）
+            answer: I go there every weekend.
+            hint: 习惯/现在：用原形 V1
+          - zh: 我昨天早早回家了。（过去式）
+            answer: I went home early yesterday.
+            hint: 过去事件：用过去式 V2
+          - zh: 他去伦敦了，目前还没回来。（过去分词）
+            answer: He has gone to London.
+            hint: 完成时或被动：用过去分词 V3
+      - key: 04-go-forms-listen
+        type: pattern_drill
+        title: 听辨 go 的形式
+        pattern: go / went / gone
+        patternMeaning: 去；离开；发生变化。
+        direction: en_to_zh
+        items:
+          - en: I go there every weekend.
+            answer: 我每周末都去那里。（原形）
+            hint: 先找时态线索，再判断是 V1 / V2 / V3
+          - en: I went home early yesterday.
+            answer: 我昨天早早回家了。（过去式）
+            hint: 先找时态线索，再判断是 V1 / V2 / V3
+          - en: He has gone to London.
+            answer: 他去伦敦了，目前还没回来。（过去分词）
+            hint: 先找时态线索，再判断是 V1 / V2 / V3
+      - key: 04-go-form-ladder
+        type: sentence_decomposition
+        title: go：从现在到过去再到完成
+        sourceKind: pattern
+        sourceText: go / went / gone
+        fullSentence: He has gone to London.
+        fullSentenceZh: 他去伦敦了，目前还没回来。
+        levels:
+          - level: 1
+            label: 现在/习惯（V1）
+            en: I go there every weekend.
+            zh: 我每周末都去那里。
+            hint: 习惯/现在：用原形 V1
+            highlight: ''
+          - level: 2
+            label: 过去事件（V2）
+            en: I went home early yesterday.
+            zh: 我昨天早早回家了。
+            hint: 过去事件：用过去式 V2
+            highlight: ''
+          - level: 3
+            label: 完成/被动（V3）
+            en: He has gone to London.
+            zh: 他去伦敦了，目前还没回来。
+            hint: 完成时或被动：用过去分词 V3
+            highlight: ''

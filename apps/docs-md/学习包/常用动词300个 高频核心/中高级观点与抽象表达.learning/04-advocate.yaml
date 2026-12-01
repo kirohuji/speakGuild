@@ -1,0 +1,386 @@
+learning:
+  exercises:
+    pipeline:
+      - key: advocate-gradual-approach
+        kind: chunk
+        type: chunk_substitution
+        title: 说主张渐进做法
+        chunk: advocates a gradual approach
+        chunkMeaning: 主张采用渐进式方法
+        direction: zh_to_en
+        items:
+          - zh: 报告主张采用渐进式方法。
+            answer: The report advocates a gradual approach.
+            hint: The report advocates a gradual approach
+          - zh: 白皮书建议改革分阶段推进。
+            answer: The white paper advocates a gradual approach to reform.
+            hint: to reform
+          - zh: 顾问团主张房价调控应慢慢来。
+            answer: The advisory panel advocates a gradual approach to housing controls.
+            hint: housing controls
+      - key: advocate-using-materials
+        kind: chunk
+        type: chunk_substitution
+        title: 说主张用真实材料
+        chunk: advocate using real-world materials
+        chunkMeaning: 主张使用真实材料
+        direction: zh_to_en
+        items:
+          - zh: 很多老师主张使用真实材料。
+            answer: Many teachers advocate using real-world materials.
+            hint: Many teachers advocate using
+          - zh: 培训师常主张用新闻做口语练习。
+            answer: Trainers often advocate using real-world materials in speaking practice.
+            hint: in speaking practice
+          - zh: 语言学会倡议书主张教材贴近生活。
+            answer: The language society statement advocates using real-world materials.
+            hint: The language society statement
+      - key: advocate-for-equal-access
+        kind: chunk
+        type: chunk_substitution
+        title: 说倡导平等教育机会
+        chunk: advocates for equal access to education
+        chunkMeaning: 积极倡导平等教育机会
+        direction: zh_to_en
+        items:
+          - zh: 她积极倡导平等教育机会。
+            answer: She advocates for equal access to education.
+            hint: She advocates for equal access to education
+          - zh: 非营利组织为残障学生争取公平入学。
+            answer: The nonprofit advocates for equal access to education for disabled students.
+            hint: for disabled students
+          - zh: 候选人政纲强调城郊教育资源均等。
+            answer: The candidate advocates for equal access to education across suburbs and cities.
+            hint: across suburbs and cities
+      - key: strongly-advocate-review
+        kind: chunk
+        type: chunk_substitution
+        title: 说强烈主张规律复习
+        chunk: strongly advocate regular review
+        chunkMeaning: 强烈主张规律复习
+        direction: zh_to_en
+        items:
+          - zh: 我非常主张规律复习。
+            answer: I strongly advocate regular review.
+            hint: I strongly advocate regular review
+          - zh: 教研组强烈建议学生每天回顾错词。
+            answer: The faculty strongly advocate regular review of error words.
+            hint: of error words
+          - zh: 导师在开学典礼上力挺间隔复习。
+            answer: At orientation, the mentor strongly advocates regular review.
+            hint: At orientation
+      - key: widely-advocated
+        kind: chunk
+        type: chunk_substitution
+        title: 说做法广受提倡
+        chunk: is widely advocated
+        chunkMeaning: 得到广泛提倡
+        direction: zh_to_en
+        items:
+          - zh: 这种方法得到广泛提倡。
+            answer: The approach is widely advocated.
+            hint: The approach is widely advocated
+          - zh: 同伴互评在高校里已被广泛提倡。
+            answer: Peer review is widely advocated in higher education.
+            hint: in higher education
+          - zh: 主动输出如今被外语界广泛提倡。
+            answer: Active output is widely advocated in language teaching now.
+            hint: in language teaching now
+      - key: advocate-major-changes
+        kind: chunk
+        type: chunk_substitution
+        title: 说主张系统重大改革
+        chunk: advocate major changes to the system
+        chunkMeaning: 主张对系统进行重大改革
+        direction: zh_to_en
+        items:
+          - zh: 他们主张对系统进行重大改革。
+            answer: They advocate major changes to the system.
+            hint: They advocate major changes to the system
+          - zh: 工会要求医疗体系深度调整。
+            answer: The union advocates major changes to the health system.
+            hint: to the health system
+          - zh: 青年议员公开呼吁税制大改。
+            answer: Young lawmakers advocate major changes to the tax system.
+            hint: to the tax system
+      - key: advocate-education-reform
+        kind: chunk
+        type: chunk_substitution
+        title: 说主张教育改革
+        chunk: advocates education reform
+        chunkMeaning: 主张教育改革
+        direction: zh_to_en
+        items:
+          - zh: 这个组织主张教育改革。
+            answer: The group advocates education reform.
+            hint: The group advocates education reform
+          - zh: 专栏作者持续呼吁课程改革。
+            answer: The columnist advocates education reform through curriculum updates.
+            hint: through curriculum updates
+          - zh: 家长联盟推动考试制度革新。
+            answer: The parents' alliance advocates education reform on testing.
+            hint: on testing
+      - key: advocate-strongly-for-privacy
+        kind: chunk
+        type: chunk_substitution
+        title: 说强烈支持用户隐私
+        chunk: advocates strongly for user privacy
+        chunkMeaning: 强烈支持用户隐私
+        direction: zh_to_en
+        items:
+          - zh: 她强烈支持用户隐私保护。
+            answer: She advocates strongly for user privacy.
+            hint: She advocates strongly for user privacy
+          - zh: 隐私团体在国会前力挺用户隐私。
+            answer: Privacy groups advocate strongly for user privacy on Capitol Hill.
+            hint: on Capitol Hill
+          - zh: 首席法务在声明中捍卫用户隐私权。
+            answer: The chief legal officer advocates strongly for user privacy in the statement.
+            hint: in the statement
+      - key: advocate-on-behalf-of
+        kind: chunk
+        type: chunk_substitution
+        title: 说代表残障人士发声
+        chunk: advocates on behalf of people with disabilities
+        chunkMeaning: 代表残障人士发声
+        direction: zh_to_en
+        items:
+          - zh: 这个组织代表残障人士发声。
+            answer: The organization advocates on behalf of people with disabilities.
+            hint: advocates on behalf of people with disabilities
+          - zh: 律师在东岸为视障群体维权。
+            answer: The lawyer advocates on behalf of people with disabilities on the East Coast.
+            hint: on the East Coast
+          - zh: 志愿者联盟为罕见病家庭争取资源。
+            answer: Volunteers advocate on behalf of families facing rare diseases.
+            hint: families facing rare diseases
+      - key: publicly-advocate-change
+        kind: chunk
+        type: chunk_substitution
+        title: 说起初少有公司公开支持改变
+        chunk: publicly advocate the change
+        chunkMeaning: 公开倡导这一改变
+        direction: zh_to_en
+        items:
+          - zh: 起初很少有公司公开支持这一改变。
+            answer: Few companies publicly advocated the change at first.
+            hint: Few companies publicly advocated the change at first
+          - zh: 多数车企迟迟不愿公开力挺禁燃时间表。
+            answer: Most automakers were slow to publicly advocate the change on combustion bans.
+            hint: on combustion bans
+          - zh: 只有少数银行率先公开支持绿色贷款标准。
+            answer: Only a few banks publicly advocated the change early on.
+            hint: early on
+      - key: advocate-grammar-through-use
+        kind: chunk
+        type: chunk_substitution
+        title: 说主张通过使用学语法
+        chunk: advocate learning grammar through repeated use and comparison
+        chunkMeaning: 主张通过反复使用和对比学语法
+        direction: zh_to_en
+        items:
+          - zh: 我主张通过反复使用和对比来学习语法。
+            answer: I advocate learning grammar through repeated use and comparison.
+            hint: I advocate learning grammar through
+          - zh: 培训师同样推崇在语境中对比学语法。
+            answer: Trainers also advocate learning grammar through repeated use and comparison.
+            hint: Trainers also advocate
+          - zh: 工作坊材料鼓励学员边用边比较句式。
+            answer: Workshop materials advocate learning grammar through repeated use and comparison.
+            hint: Workshop materials
+      - key: advocate-listen
+        kind: chunk
+        type: chunk_substitution
+        title: 听懂 advocate 的主张语气
+        chunk: advocate
+        chunkMeaning: 主张／倡导
+        direction: en_to_zh
+        items:
+          - en: The author advocates a more flexible approach to language learning.
+            answer: 作者主张采用更灵活的语言学习方式。
+            hint: more flexible approach
+          - en: Some researchers advocate reducing unnecessary complexity in the model.
+            answer: 一些研究者主张降低模型中不必要的复杂度。
+            hint: unnecessary complexity
+          - en: The group advocates cycling to work, recommends safer routes, and promotes cycling through free workshops.
+            answer: 这个团体倡导骑车上班，推荐更安全的路线，并通过免费活动推广骑行。
+            hint: promotes cycling
+      - key: advocate-state
+        type: vocab_sentence_building
+        title: 说 advocate doing、advocate for 与 advocate change
+        vocabWord: advocate
+        vocabMeaning: 主张／倡导
+        direction: zh_to_en
+        patterns:
+          - chunk: advocate doing
+            items:
+              - zh: 我主张把会议录音开放给缺席同事。
+                answer: I advocate sharing meeting recordings with absent colleagues.
+                hint: sharing meeting recordings
+              - zh: 委员会主张减少一次性塑料使用。
+                answer: The committee advocates reducing single-use plastic.
+                hint: reducing single-use plastic
+          - chunk: advocate for
+            items:
+              - zh: 她为低成本住房发声。
+                answer: She advocates for affordable housing.
+                hint: affordable housing
+              - zh: 工会为加班补偿发声。
+                answer: The union advocates for overtime pay.
+                hint: overtime pay
+          - chunk: advocate change
+            items:
+              - zh: 活动人士主张修订移民政策。
+                answer: Activists advocate change to immigration policy.
+                hint: to immigration policy
+              - zh: 工程师主张调整发布流程。
+                answer: Engineers advocate change in the release workflow.
+                hint: in the release workflow
+      - key: advocate-something-other
+        type: pattern_drill
+        title: 主张别的做法或政策
+        pattern: advocate [something]
+        patternMeaning: 主张某事
+        direction: zh_to_en
+        items:
+          - zh: 医生团体主张扩大筛查范围。
+            answer: Physicians advocate wider screening.
+            hint: wider screening
+          - zh: 规划师主张混合用途街区。
+            answer: Planners advocate mixed-use neighborhoods.
+            hint: mixed-use neighborhoods
+          - zh: 学者主张公开原始数据。
+            answer: Scholars advocate open raw data.
+            hint: open raw data
+      - key: advocate-doing-other
+        type: pattern_drill
+        title: 主张做别的事
+        pattern: advocate [doing]
+        patternMeaning: 主张做某事
+        direction: zh_to_en
+        items:
+          - zh: 环保人士主张投资公共交通。
+            answer: Environmentalists advocate investing in public transit.
+            hint: investing in public transit
+          - zh: 教练主张赛前减量训练。
+            answer: Coaches advocate tapering training before a race.
+            hint: tapering training
+          - zh: 编辑主张删掉多余形容词。
+            answer: Editors advocate cutting redundant adjectives.
+            hint: cutting redundant adjectives
+      - key: advocate-for-other
+        type: pattern_drill
+        title: 为别的事业倡导
+        pattern: advocate for [something]
+        patternMeaning: 为……积极倡导
+        direction: zh_to_en
+        items:
+          - zh: 律师为无证移民争取合法身份路径。
+            answer: Lawyers advocate for a legal path for undocumented immigrants.
+            hint: legal path
+          - zh: 学生会为校园心理健康资源发声。
+            answer: The student union advocates for campus mental health resources.
+            hint: mental health resources
+          - zh: 社团代表小农户议价权。
+            answer: The coop advocates for small farmers' bargaining power.
+            hint: bargaining power
+      - key: strongly-advocate-other
+        type: pattern_drill
+        title: 强烈主张别的做法
+        pattern: strongly advocate [something/doing]
+        patternMeaning: 强烈主张
+        direction: zh_to_en
+        items:
+          - zh: 专家组强烈主张维持口罩指引。
+            answer: The expert panel strongly advocates keeping mask guidance.
+            hint: keeping mask guidance
+          - zh: 首席工程师强烈主张加冗余备份。
+            answer: The lead engineer strongly advocates adding redundant backups.
+            hint: adding redundant backups
+          - zh: 历史学家强烈主张保存口述档案。
+            answer: Historians strongly advocate preserving oral archives.
+            hint: preserving oral archives
+      - key: publicly-advocate-other
+        type: pattern_drill
+        title: 公开倡导别的话题
+        pattern: publicly advocate [something]
+        patternMeaning: 公开倡导
+        direction: zh_to_en
+        items:
+          - zh: 市长公开倡导碳中和路线图。
+            answer: The mayor publicly advocates a net-zero roadmap.
+            hint: a net-zero roadmap
+          - zh: 首席执行官公开倡导员工持股。
+            answer: The CEO publicly advocates employee ownership.
+            hint: employee ownership
+          - zh: 明星公开倡导心理健康去污名化。
+            answer: The celebrity publicly advocates destigmatizing mental health.
+            hint: destigmatizing mental health
+      - key: advocate-reform-other
+        type: pattern_drill
+        title: 主张别的改革
+        pattern: advocate reform
+        patternMeaning: 主张改革
+        direction: zh_to_en
+        items:
+          - zh: 议员主张选举资金改革。
+            answer: Lawmakers advocate campaign finance reform.
+            hint: campaign finance reform
+          - zh: 渔民团体主张渔业配额改革。
+            answer: Fishermen advocate quota reform.
+            hint: quota reform
+          - zh: 工会主张养老金制度改革。
+            answer: Unions advocate pension reform.
+            hint: pension reform
+      - key: advocate-gradual-build
+        type: sentence_decomposition
+        title: 把主张渐进做法说完整
+        sourceKind: chunk
+        sourceText: advocates a gradual approach
+        fullSentence: Although donors want quick wins, the report advocates a gradual approach so communities can adjust without panic.
+        fullSentenceZh: 尽管捐助方想要速赢，报告仍主张渐进做法，让社区从容调整。
+        levels:
+          - level: 1
+            label: 核心句
+            en: The report advocates a gradual approach.
+            zh: 报告主张渐进做法。
+            highlight: ''
+            hint: 先说报告主张渐进
+          - level: 2
+            label: 加对比
+            en: Although donors want quick wins, the report advocates a gradual approach.
+            zh: 尽管捐助方想要速赢，报告仍主张渐进做法。
+            highlight: Although donors want quick wins
+            hint: 加上尽管捐助方要速赢
+          - level: 3
+            label: 完整句
+            en: Although donors want quick wins, the report advocates a gradual approach so communities can adjust without panic.
+            zh: 尽管捐助方想要速赢，报告仍主张渐进做法，让社区从容调整。
+            highlight: so communities can adjust without panic
+            hint: 补上以便社区从容调整
+      - key: advocate-for-build
+        type: sentence_decomposition
+        title: 把为平等入学发声说完整
+        sourceKind: chunk
+        sourceText: advocates for equal access to education
+        fullSentence: For years she has advocated for equal access to education, even when local budgets barely covered textbooks.
+        fullSentenceZh: 多年来她倡导教育机会平等，即便当地预算几乎只够买课本。
+        levels:
+          - level: 1
+            label: 核心句
+            en: She advocates for equal access to education.
+            zh: 她倡导教育机会平等。
+            highlight: ''
+            hint: 先说她倡导平等入学
+          - level: 2
+            label: 加时间
+            en: For years she has advocated for equal access to education.
+            zh: 多年来她倡导教育机会平等。
+            highlight: For years
+            hint: 加上多年来
+          - level: 3
+            label: 完整句
+            en: For years she has advocated for equal access to education, even when local budgets barely covered textbooks.
+            zh: 多年来她倡导教育机会平等，即便当地预算几乎只够买课本。
+            highlight: even when local budgets barely covered textbooks
+            hint: 补即使预算只够课本

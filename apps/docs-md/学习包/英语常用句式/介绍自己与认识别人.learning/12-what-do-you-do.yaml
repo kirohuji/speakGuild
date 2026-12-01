@@ -1,0 +1,75 @@
+learning:
+  exercises:
+    pipeline:
+      - key: what-do-you-do
+        kind: chunk
+        type: chunk_substitution
+        title: 问职业：换人、打招呼之后再问
+        chunk: What do you do?
+        chunkMeaning: 你是做什么工作的？
+        direction: zh_to_en
+        items:
+          - zh: 你是做什么工作的？
+            answer: What do you do?
+            hint: 问职业，不是问此刻在做什么
+          - zh: 那么，你是做什么工作的？
+            answer: So, what do you do?
+            hint: 加上 So，句子还是 do you do
+          - zh: 她是做什么工作的？
+            answer: What does she do?
+            hint: 换成她，用 does she
+          - zh: 他们是做什么工作的？
+            answer: What do they do?
+            hint: 换成他们，用 do they
+          - zh: 很高兴认识你。你是做什么工作的？
+            answer: Nice to meet you. What do you do?
+            hint: 认识之后再问职业
+      - key: what-do-you-do-listen
+        kind: chunk
+        type: chunk_substitution
+        title: 听懂别人在问职业
+        chunk: What do you do?
+        chunkMeaning: 你是做什么工作的？
+        direction: en_to_zh
+        items:
+          - en: So, what do you do?
+            answer: 那么，你是做什么工作的？
+            hint: So 只是起头，问的仍是职业
+          - en: What does he do?
+            answer: 他是做什么工作的？
+            hint: he 用 does
+          - en: 'A: What do you do? B: I work in a hospital.'
+            answer: A：你是做什么工作的？B：我在医院工作。
+            hint: 回答可以是工作的地方
+      - key: job-or-doing
+        type: pattern_drill
+        title: 把职业和此刻在做的事分开
+        pattern: What do you do?
+        patternMeaning: 问职业，不是问此刻在做什么。
+        direction: zh_to_en
+        items:
+          - zh: 你现在在干什么？
+            answer: What are you doing?
+            hint: 此刻正在做的事，用 are you doing
+          - zh: 她是做什么工作的？她现在在干什么？
+            answer: What does she do? What is she doing?
+            hint: 前一句是职业，后一句是此刻
+          - zh: 他们现在在干什么？他们是做什么工作的？
+            answer: What are they doing? What do they do?
+            hint: doing 是此刻，do 是职业
+      - key: job-or-doing-listen
+        type: pattern_drill
+        title: 听懂职业和此刻在做的事
+        pattern: What do you do?
+        patternMeaning: 问职业，不是问此刻在做什么。
+        direction: en_to_zh
+        items:
+          - en: What are you doing right now?
+            answer: 你现在在干什么？
+            hint: right now 说明是此刻
+          - en: 'A: What do you do? B: I''m a designer. A: What are you doing now?'
+            answer: A：你是做什么工作的？B：我是设计师。A：你现在在做什么？
+            hint: do 先问职业，doing 再问此刻
+          - en: What is he doing? If you want his job, ask what he does.
+            answer: 他现在在干什么？如果你想问他的职业，要问他是做什么的。
+            hint: doing 和 does 不是同一个问题

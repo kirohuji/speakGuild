@@ -1,0 +1,67 @@
+learning:
+  exercises:
+    pipeline:
+      - key: stuck-on
+        type: pattern_drill
+        title: I'm stuck on：这道题、最后一节、她、数字
+        pattern: I'm stuck on [something].
+        patternMeaning: 我卡在……了。
+        direction: zh_to_en
+        items:
+          - zh: 我卡在这道题上了。
+            answer: I'm stuck on this question.
+            hint: this question 是这道题
+          - zh: 我卡在最后一部分了。
+            answer: I'm stuck on the last section.
+            hint: the last section 是最后一部分
+          - zh: 她卡在最后一部分了。
+            answer: She's stuck on the last part.
+            hint: the last part 是最后一部分
+          - zh: 幻灯片我没卡住。我卡在数字上了。
+            answer: I'm not stuck on the slides. I'm stuck on the numbers.
+            hint: the numbers 是这些数字
+          - zh: 做得怎么样？我卡在一个问题上了。
+            answer: 'A: How''s it going? B: I''m stuck on one problem.'
+            hint: one problem 是一个问题
+      - key: stuck-on-listen
+        type: pattern_drill
+        title: 听懂 I'm stuck
+        pattern: I'm stuck on [something].
+        patternMeaning: 我卡在……了。
+        direction: en_to_zh
+        items:
+          - en: I'm stuck on the presentation.
+            answer: 我卡在演示文稿上了。
+            hint: the presentation 是演示文稿
+          - en: He's stuck on this question.
+            answer: 他卡在这道题上了。
+            hint: 换成 he
+          - en: 'A: How''s it going? B: Pretty well, but I''m stuck on the last section.'
+            answer: A：做得怎么样？B：挺顺利的，不过我卡在最后一部分了。
+            hint: Pretty well 是挺顺利
+      - key: stuck-on-expand
+        type: sentence_decomposition
+        title: 从卡住扩到看不懂数字，再说是碰到了问题
+        sourceKind: pattern
+        sourceText: I'm stuck on [something].
+        fullSentence: I'm stuck on the last section. I ran into a problem with the numbers.
+        fullSentenceZh: 我卡在最后一部分了。数字那里出了问题。
+        levels:
+          - level: 1
+            label: 先说卡在哪
+            en: I'm stuck on the last section.
+            zh: 我卡在最后一部分了。
+            hint: 用 I'm stuck on the last section
+            highlight: ''
+          - level: 2
+            label: 说出不懂什么
+            en: I'm stuck on the last section. I don't understand the numbers.
+            zh: 我卡在最后一部分了。这些数字我不明白。
+            hint: I don't understand the numbers
+            highlight: I don't understand the numbers
+          - level: 3
+            label: 说成碰到问题
+            en: I'm stuck on the last section. I ran into a problem with the numbers.
+            zh: 我卡在最后一部分了。数字那里出了问题。
+            hint: ran into a problem with 是碰到问题
+            highlight: I ran into a problem with the numbers

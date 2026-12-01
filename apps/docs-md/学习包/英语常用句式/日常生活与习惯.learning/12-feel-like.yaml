@@ -1,0 +1,41 @@
+learning:
+  exercises:
+    pipeline:
+      - key: feel-like
+        type: pattern_drill
+        title: I feel like：出门、喝咖啡、不想做饭、散步
+        pattern: I feel like [V-ing].
+        patternMeaning: 我想……
+        direction: zh_to_en
+        items:
+          - zh: 我想出门。
+            answer: I feel like going out.
+            hint: feel like + V-ing
+          - zh: 我想喝咖啡。
+            answer: I feel like having coffee.
+            hint: having coffee 是喝咖啡
+          - zh: 她今晚不想做饭。
+            answer: She doesn't feel like cooking tonight.
+            hint: 换成 she
+          - zh: 今晚不想做饭。我想出去散步。
+            answer: I don't feel like cooking tonight. I feel like going for a walk.
+            hint: going for a walk 是去散步
+          - zh: 今晚想做饭吗？今晚不想做。
+            answer: 'A: Want to cook tonight? B: I don''t feel like cooking tonight.'
+            hint: don't feel like 是不想
+      - key: feel-like-listen
+        type: pattern_drill
+        title: 听懂想不想做
+        pattern: I feel like [V-ing].
+        patternMeaning: 我想……
+        direction: en_to_zh
+        items:
+          - en: I feel like going for a walk.
+            answer: 我想去散步。
+            hint: going for a walk 是散步
+          - en: I don't feel like cooking tonight, so I end up ordering takeout.
+            answer: 我今晚不想做饭，结果就点了外卖。
+            hint: ordering takeout 是点外卖
+          - en: 'A: Want to cook tonight? B: I don''t feel like cooking tonight.'
+            answer: A：今晚想做饭吗？B：今晚不想做。
+            hint: cooking tonight 是今晚做饭

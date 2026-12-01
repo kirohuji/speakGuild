@@ -1,0 +1,1401 @@
+learning:
+  vocabulary:
+    - say
+    - tell
+    - speak
+    - talk
+    - ask
+    - answer
+    - explain
+    - describe
+    - mention
+    - discuss
+    - suggest
+    - recommend
+    - advise
+    - warn
+    - promise
+    - admit
+    - deny
+    - agree
+    - argue
+    - claim
+    - report
+    - express
+    - announce
+    - complain
+    - reply
+    - say hello
+    - say sorry
+    - say yes
+    - say no
+    - needless to say
+    - tell the truth
+    - tell a lie
+    - tell a story
+    - tell the difference
+    - you can tell
+    - speak clearly
+    - speak slowly
+    - speak up
+    - generally speaking
+    - talk things through
+    - talk it over
+    - talk for hours
+    - talk openly
+    - ask a question
+    - ask for help
+    - ask for permission
+    - ask around
+    - ask yourself
+    - ask too much
+    - answer a question
+    - answer the phone
+    - answer correctly
+    - answer honestly
+    - answer immediately
+    - answer the door
+    - answer a message
+    - clearly explain
+    - difficult to explain
+    - explain yourself
+    - explain in detail
+    - describe what happened
+    - be described as
+    - accurately describe
+    - briefly describe
+    - describe in detail
+    - best described as
+    - difficult to describe
+    - not to mention
+    - briefly mention
+    - forget to mention
+    - worth mentioning
+    - as I mentioned earlier
+    - don't mention it
+    - discuss in detail
+    - openly discuss
+    - further discuss
+    - discuss options
+    - strongly suggest
+    - suggest an alternative
+    - suggest a solution
+    - highly recommend
+    - personally recommend
+    - recommend against
+    - strongly recommended
+    - strongly advise
+    - advise caution
+    - well advised
+    - clearly warn
+    - repeatedly warn
+    - warn against
+    - warn in advance
+    - promise yourself
+    - promise not to
+    - promise too much
+    - openly admit
+    - reluctantly admit
+    - have to admit
+    - admit defeat
+    - admit responsibility
+    - strongly deny
+    - repeatedly deny
+    - deny responsibility
+    - there's no denying
+    - completely agree
+    - partly agree
+    - agree to disagree
+    - generally agree
+    - mutually agree
+    - argue back
+    - argue endlessly
+    - argue convincingly
+    - argue your case
+    - falsely claim
+    - claim responsibility for
+    - claim a refund
+    - claim expenses
+    - officially report
+    - report a problem
+    - report findings
+    - report to someone
+    - express an opinion
+    - express feelings
+    - express concern
+    - express yourself
+    - express gratitude
+    - express interest
+    - express frustration
+    - officially announce
+    - publicly announce
+    - announce results
+    - announce the launch
+    - constantly complain
+    - complain bitterly
+    - complain formally
+    - nothing to complain about
+    - reply immediately
+    - reply politely
+    - fail to reply
+    - reply in writing
+    - message
+    - email
+    - conversation
+    - discussion
+    - suggestion
+    - advice
+    - warning
+    - promise
+    - opinion
+    - complaint
+    - reply
+    - truth
+    - lie
+    - story
+    - difference
+    - permission
+    - solution
+    - alternative
+    - responsibility
+    - accusation
+    - evidence
+    - clearly
+    - honestly
+    - openly
+    - briefly
+    - accurately
+    - immediately
+    - politely
+    - strongly
+    - formally
+    - publicly
+    - officially
+  chunks:
+    - say something
+    - say that she was tired
+    - say something to you
+    - be said to be wealthy
+    - say hello to your parents
+    - say sorry to her
+    - say yes
+    - say no
+    - say it more clearly
+    - needless to say
+    - tell me the truth
+    - tell me that she was leaving
+    - tell me to wait outside
+    - tell you about it later
+    - tell me how this works
+    - tell the truth
+    - tell a lie
+    - tell a funny story
+    - tell the difference
+    - you can tell
+    - speak English
+    - speak to you for a minute
+    - speak with my manager
+    - speak about her experience
+    - speak at the conference
+    - speak clearly
+    - speak slowly
+    - speak up
+    - speak for everyone
+    - generally speaking
+    - talk to you
+    - talk with her for an hour
+    - talk about work
+    - talk to him about it
+    - talk me into going
+    - talk things through
+    - talk it over
+    - talk for hours
+    - talk openly about this
+    - talk him out of quitting
+    - ask a question
+    - ask me my name
+    - ask him about the project
+    - ask her to wait
+    - ask if I was free
+    - ask for help
+    - ask for permission
+    - ask around
+    - ask yourself
+    - ask too much
+    - answer this question
+    - answer me
+    - answer the phone
+    - answer that she did not know
+    - answer correctly
+    - answer honestly
+    - answer immediately
+    - answer the door
+    - answer his message
+    - explain the problem
+    - explain the situation to her
+    - explain that he had been delayed
+    - explain why this happened
+    - explain how it works
+    - explain it clearly
+    - difficult to explain
+    - explain yourself
+    - explain in detail
+    - help explain the difference
+    - describe the man
+    - describe what happened
+    - describe how the accident happened
+    - describe the experience as frightening
+    - be described as peaceful
+    - accurately describe
+    - briefly describe
+    - describe in detail
+    - best described as
+    - difficult to describe
+    - mention the meeting
+    - mention that she might leave
+    - mention moving abroad
+    - mention him by name
+    - not to mention
+    - briefly mention
+    - forget to mention
+    - worth mentioning
+    - as I mentioned earlier
+    - don't mention it
+    - discuss the problem
+    - discuss it with my manager
+    - discuss whether to postpone
+    - discuss how we can improve it
+    - discuss in detail
+    - openly discuss
+    - further discuss
+    - discuss our options
+    - discuss possible solutions
+    - suggest another approach
+    - suggest waiting a little longer
+    - suggest that we leave early
+    - suggest something to you
+    - strongly suggest
+    - suggest an alternative
+    - suggest a solution
+    - evidence suggests
+    - nothing to suggest
+    - recommend a good book
+    - recommend booking early
+    - recommend that you wait
+    - recommend this restaurant to me
+    - highly recommend
+    - personally recommend
+    - recommend against doing that
+    - strongly recommended
+    - recommended for beginners
+    - advise him to wait
+    - advise against travelling at night
+    - advise companies on security
+    - advise that people get enough sleep
+    - be advised to arrive early
+    - strongly advise
+    - advise her not to rush
+    - advise caution
+    - well advised to keep a backup
+    - advise booking in advance
+    - warn us about the weather
+    - warn us of serious risks
+    - warn him not to go alone
+    - warn me that the road was dangerous
+    - clearly warn
+    - repeatedly warn
+    - warn against leaving the path
+    - warn in advance
+    - warn of possible delays
+    - you've been warned
+    - promise to call you tomorrow
+    - promise her an answer by Friday
+    - promise me that he would be careful
+    - promise that it will not happen again
+    - promise yourself
+    - promise to help
+    - promise not to tell anyone
+    - promise an answer
+    - promise too much
+    - admit a mistake
+    - admit that she was wrong
+    - admit lying
+    - admit to taking the money
+    - be admitted to hospital
+    - openly admit
+    - reluctantly admit
+    - have to admit
+    - admit defeat
+    - admit responsibility
+    - deny the accusation
+    - deny taking the money
+    - deny that he had lied
+    - deny him access
+    - cannot be denied
+    - strongly deny
+    - repeatedly deny
+    - deny responsibility
+    - deny access to the file
+    - there's no denying
+    - agree with you
+    - agree with that idea
+    - agree on a date
+    - agree to the terms
+    - agree to help
+    - completely agree
+    - partly agree
+    - agree to disagree
+    - generally agree
+    - mutually agree
+    - argue with you
+    - argue about money
+    - argue that the policy is ineffective
+    - argue for more investment
+    - argue against the proposal
+    - argue strongly for
+    - argue back
+    - argue endlessly
+    - argue convincingly
+    - argue your case
+    - claim that he was there
+    - claim to know him
+    - claim to have seen the accident
+    - claim ownership of the land
+    - be claimed to be faster
+    - falsely claim
+    - claim responsibility for the attack
+    - claim a refund
+    - claim travel expenses
+    - report any problems
+    - report that the road was closed
+    - report the incident to the police
+    - report on its findings
+    - be reported to be missing
+    - officially report
+    - report a problem
+    - report findings
+    - report to the project manager
+    - report a change
+    - express an opinion
+    - express his feelings
+    - express concern
+    - express yourself
+    - express the idea clearly
+    - freely express
+    - clearly express
+    - express my gratitude
+    - express interest
+    - express frustration
+    - announce the result
+    - announce that it would expand
+    - announce plans to open a new office
+    - announce the decision to the team
+    - officially announce
+    - publicly announce
+    - announce results
+    - announce the launch
+    - announce your resignation
+    - complain about work
+    - complain to the manager
+    - complain to the hotel about the noise
+    - complain that the room was too small
+    - complain of a headache
+    - constantly complain
+    - complain bitterly
+    - complain formally
+    - complain of pain
+    - nothing to complain about
+    - reply to me
+    - reply to your message
+    - reply to an email
+    - reply that he was not interested
+    - reply quickly
+    - reply immediately
+    - reply politely
+    - fail to reply
+    - reply in writing
+  patterns:
+    - Can I ask you [something]?
+    - Can you tell me [wh-clause]?
+    - I asked [someone] to [do].
+    - Let me explain [wh-clause].
+    - I suggest [doing].
+    - I suggest that [clause].
+    - I'd advise [someone] to [do].
+    - I warned [someone] not to [do].
+    - I promise to [do].
+    - I have to admit that [clause].
+    - I agree with [someone], but [clause].
+    - I complained to [someone] about [something].
+  chunk_models:
+    - structure: say [something]
+      meaning: 说某事
+      examples:
+        - say something
+    - structure: say that [clause]
+      meaning: 说……
+      examples:
+        - say that she was tired
+    - structure: say [something] to [someone]
+      meaning: 对某人说
+      examples:
+        - say something to you
+    - structure: be said to [do]
+      meaning: 据说……
+      examples:
+        - be said to be wealthy
+    - structure: say hello
+      meaning: 打招呼
+      examples:
+        - say hello to your parents
+    - structure: say sorry
+      meaning: 道歉
+      examples:
+        - say sorry to her
+    - structure: say yes
+      meaning: 答应
+      examples:
+        - say yes
+    - structure: say no
+      meaning: 拒绝
+      examples:
+        - say no
+    - structure: say [something] clearly
+      meaning: 清楚表达
+      examples:
+        - say it more clearly
+    - structure: needless to say
+      meaning: 不用说
+      examples:
+        - needless to say
+    - structure: tell [someone] [something]
+      meaning: 告诉某人某事
+      examples:
+        - tell me the truth
+    - structure: tell [someone] that [clause]
+      meaning: 告诉某人……
+      examples:
+        - tell me that she was leaving
+    - structure: tell [someone] to [do]
+      meaning: 叫某人做
+      examples:
+        - tell me to wait outside
+    - structure: tell [someone] about [something]
+      meaning: 告诉关于……
+      examples:
+        - tell you about it later
+    - structure: tell [someone] how/what [clause]
+      meaning: 告诉如何／什么
+      examples:
+        - tell me how this works
+    - structure: tell the truth
+      meaning: 说实话
+      examples:
+        - tell the truth
+    - structure: tell a lie
+      meaning: 撒谎
+      examples:
+        - tell a lie
+    - structure: tell a story
+      meaning: 讲故事
+      examples:
+        - tell a funny story
+    - structure: tell the difference
+      meaning: 看出区别
+      examples:
+        - tell the difference
+    - structure: you can tell
+      meaning: 可以看出来
+      examples:
+        - you can tell
+    - structure: speak [language]
+      meaning: 说某语言
+      examples:
+        - speak English
+    - structure: speak to [someone]
+      meaning: 和某人谈话
+      examples:
+        - speak to you for a minute
+    - structure: speak with [someone]
+      meaning: 与某人交流
+      examples:
+        - speak with my manager
+    - structure: speak about [something]
+      meaning: 谈论某事
+      examples:
+        - speak about her experience
+    - structure: speak at [event]
+      meaning: 在场合发言
+      examples:
+        - speak at the conference
+    - structure: speak clearly
+      meaning: 清楚地说
+      examples:
+        - speak clearly
+    - structure: speak slowly
+      meaning: 慢点说
+      examples:
+        - speak slowly
+    - structure: speak up
+      meaning: 大声说；大胆发言
+      examples:
+        - speak up
+    - structure: speak for [someone]
+      meaning: 代表某人发言
+      examples:
+        - speak for everyone
+    - structure: generally speaking
+      meaning: 一般来说
+      examples:
+        - generally speaking
+    - structure: talk to [someone]
+      meaning: 和某人谈话
+      examples:
+        - talk to you
+    - structure: talk with [someone]
+      meaning: 和某人交流
+      examples:
+        - talk with her for an hour
+    - structure: talk about [something]
+      meaning: 谈论某事
+      examples:
+        - talk about work
+    - structure: talk to [someone] about [something]
+      meaning: 和某人谈某事
+      examples:
+        - talk to him about it
+    - structure: talk [someone] into [doing]
+      meaning: 说服某人做
+      examples:
+        - talk me into going
+    - structure: talk things through
+      meaning: 谈清楚
+      examples:
+        - talk things through
+    - structure: talk it over
+      meaning: 商量一下
+      examples:
+        - talk it over
+    - structure: talk for hours
+      meaning: 聊很久
+      examples:
+        - talk for hours
+    - structure: talk openly
+      meaning: 坦诚交谈
+      examples:
+        - talk openly about this
+    - structure: talk [someone] out of [doing]
+      meaning: 劝某人别做
+      examples:
+        - talk him out of quitting
+    - structure: ask a question
+      meaning: 提问
+      examples:
+        - ask a question
+    - structure: ask [someone] [something]
+      meaning: 问某人某事
+      examples:
+        - ask me my name
+    - structure: ask [someone] about [something]
+      meaning: 问关于某事
+      examples:
+        - ask him about the project
+    - structure: ask [someone] to [do]
+      meaning: 请某人做
+      examples:
+        - ask her to wait
+    - structure: ask if/whether [clause]
+      meaning: 询问是否
+      examples:
+        - ask if I was free
+    - structure: ask for help
+      meaning: 求助
+      examples:
+        - ask for help
+    - structure: ask for permission
+      meaning: 请求许可
+      examples:
+        - ask for permission
+    - structure: ask around
+      meaning: 四处打听
+      examples:
+        - ask around
+    - structure: ask yourself
+      meaning: 问自己
+      examples:
+        - ask yourself
+    - structure: ask too much
+      meaning: 要求过多
+      examples:
+        - ask too much
+    - structure: answer a question
+      meaning: 回答问题
+      examples:
+        - answer this question
+    - structure: answer [someone]
+      meaning: 回答某人
+      examples:
+        - answer me
+    - structure: answer the phone
+      meaning: 接电话
+      examples:
+        - answer the phone
+    - structure: answer that [clause]
+      meaning: 回答说……
+      examples:
+        - answer that she did not know
+    - structure: answer correctly
+      meaning: 答对
+      examples:
+        - answer correctly
+    - structure: answer honestly
+      meaning: 如实回答
+      examples:
+        - answer honestly
+    - structure: answer immediately
+      meaning: 立即回应
+      examples:
+        - answer immediately
+    - structure: answer the door
+      meaning: 应门
+      examples:
+        - answer the door
+    - structure: answer a message
+      meaning: 回复消息
+      examples:
+        - answer his message
+    - structure: explain [something]
+      meaning: 解释某事
+      examples:
+        - explain the problem
+    - structure: explain [something] to [someone]
+      meaning: 向某人解释
+      examples:
+        - explain the situation to her
+    - structure: explain that [clause]
+      meaning: 解释说……
+      examples:
+        - explain that he had been delayed
+    - structure: explain why [clause]
+      meaning: 解释为什么
+      examples:
+        - explain why this happened
+    - structure: explain how [clause]
+      meaning: 解释如何
+      examples:
+        - explain how it works
+    - structure: clearly explain
+      meaning: 清楚解释
+      examples:
+        - explain it clearly
+    - structure: difficult to explain
+      meaning: 难以解释
+      examples:
+        - difficult to explain
+    - structure: explain yourself
+      meaning: 解释自己的行为
+      examples:
+        - explain yourself
+    - structure: explain in detail
+      meaning: 详细解释
+      examples:
+        - explain in detail
+    - structure: help explain
+      meaning: 有助于解释
+      examples:
+        - help explain the difference
+    - structure: describe [noun]
+      meaning: 描述某物
+      examples:
+        - describe the man
+    - structure: describe what happened
+      meaning: 描述发生了什么
+      examples:
+        - describe what happened
+    - structure: describe how [clause]
+      meaning: 描述如何……
+      examples:
+        - describe how the accident happened
+    - structure: describe [something] as [adjective]
+      meaning: 把…形容为
+      examples:
+        - describe the experience as frightening
+    - structure: be described as
+      meaning: 被描述为
+      examples:
+        - be described as peaceful
+    - structure: accurately describe
+      meaning: 准确描述
+      examples:
+        - accurately describe
+    - structure: briefly describe
+      meaning: 简要描述
+      examples:
+        - briefly describe
+    - structure: describe in detail
+      meaning: 详细描述
+      examples:
+        - describe in detail
+    - structure: best described as
+      meaning: 最适合形容为
+      examples:
+        - best described as
+    - structure: difficult to describe
+      meaning: 难以描述
+      examples:
+        - difficult to describe
+    - structure: mention [noun]
+      meaning: 提到某事
+      examples:
+        - mention the meeting
+    - structure: mention that [clause]
+      meaning: 提到……
+      examples:
+        - mention that she might leave
+    - structure: mention [doing]
+      meaning: 提到做某事
+      examples:
+        - mention moving abroad
+    - structure: mention [someone] by name
+      meaning: 点名提到
+      examples:
+        - mention him by name
+    - structure: not to mention
+      meaning: 更不用说
+      examples:
+        - not to mention
+    - structure: briefly mention
+      meaning: 简单提到
+      examples:
+        - briefly mention
+    - structure: forget to mention
+      meaning: 忘了提
+      examples:
+        - forget to mention
+    - structure: worth mentioning
+      meaning: 值得一提
+      examples:
+        - worth mentioning
+    - structure: as I mentioned earlier
+      meaning: 正如之前提到
+      examples:
+        - as I mentioned earlier
+    - structure: don't mention it
+      meaning: 不客气
+      examples:
+        - don't mention it
+    - structure: discuss [topic]
+      meaning: 讨论某事
+      examples:
+        - discuss the problem
+    - structure: discuss [something] with [someone]
+      meaning: 和某人讨论
+      examples:
+        - discuss it with my manager
+    - structure: discuss whether [clause]
+      meaning: 讨论是否
+      examples:
+        - discuss whether to postpone
+    - structure: discuss how [clause]
+      meaning: 讨论如何
+      examples:
+        - discuss how we can improve it
+    - structure: discuss in detail
+      meaning: 详细讨论
+      examples:
+        - discuss in detail
+    - structure: openly discuss
+      meaning: 坦诚讨论
+      examples:
+        - openly discuss
+    - structure: further discuss
+      meaning: 进一步讨论
+      examples:
+        - further discuss
+    - structure: discuss options
+      meaning: 讨论选项
+      examples:
+        - discuss our options
+    - structure: discuss possible solutions
+      meaning: 讨论解决办法
+      examples:
+        - discuss possible solutions
+    - structure: suggest [noun]
+      meaning: 建议方案
+      examples:
+        - suggest another approach
+    - structure: suggest [doing]
+      meaning: 建议做某事
+      examples:
+        - suggest waiting a little longer
+    - structure: suggest that [clause]
+      meaning: 建议……
+      examples:
+        - suggest that we leave early
+    - structure: suggest [something] to [someone]
+      meaning: 向某人提建议
+      examples:
+        - suggest something to you
+    - structure: strongly suggest
+      meaning: 强烈建议
+      examples:
+        - strongly suggest
+    - structure: suggest an alternative
+      meaning: 提出替代方案
+      examples:
+        - suggest an alternative
+    - structure: suggest a solution
+      meaning: 提出解决办法
+      examples:
+        - suggest a solution
+    - structure: evidence suggests
+      meaning: 证据表明
+      examples:
+        - evidence suggests
+    - structure: nothing to suggest
+      meaning: 没有迹象表明
+      examples:
+        - nothing to suggest
+    - structure: recommend [noun]
+      meaning: 推荐某物
+      examples:
+        - recommend a good book
+    - structure: recommend [doing]
+      meaning: 推荐做某事
+      examples:
+        - recommend booking early
+    - structure: recommend that [clause]
+      meaning: 建议……
+      examples:
+        - recommend that you wait
+    - structure: recommend [something] to [someone]
+      meaning: 向某人推荐
+      examples:
+        - recommend this restaurant to me
+    - structure: highly recommend
+      meaning: 强烈推荐
+      examples:
+        - highly recommend
+    - structure: personally recommend
+      meaning: 个人推荐
+      examples:
+        - personally recommend
+    - structure: recommend against [doing]
+      meaning: 建议不要
+      examples:
+        - recommend against doing that
+    - structure: strongly recommended
+      meaning: 强烈建议
+      examples:
+        - strongly recommended
+    - structure: recommended for [noun]
+      meaning: 推荐给……
+      examples:
+        - recommended for beginners
+    - structure: advise [someone] to [do]
+      meaning: 建议某人做
+      examples:
+        - advise him to wait
+    - structure: advise against [doing]
+      meaning: 建议不要做
+      examples:
+        - advise against travelling at night
+    - structure: advise [someone] on [something]
+      meaning: 就某事给建议
+      examples:
+        - advise companies on security
+    - structure: advise that [clause]
+      meaning: 建议……
+      examples:
+        - advise that people get enough sleep
+    - structure: be advised to [do]
+      meaning: 被建议做
+      examples:
+        - be advised to arrive early
+    - structure: strongly advise
+      meaning: 强烈建议
+      examples:
+        - strongly advise
+    - structure: advise [someone] not to [do]
+      meaning: 建议别做
+      examples:
+        - advise her not to rush
+    - structure: advise caution
+      meaning: 建议谨慎
+      examples:
+        - advise caution
+    - structure: well advised to [do]
+      meaning: 明智的做法
+      examples:
+        - well advised to keep a backup
+    - structure: advise [doing]
+      meaning: 建议做某事
+      examples:
+        - advise booking in advance
+    - structure: warn [someone] about [something]
+      meaning: 提醒注意
+      examples:
+        - warn us about the weather
+    - structure: warn [someone] of [something]
+      meaning: 提醒危险
+      examples:
+        - warn us of serious risks
+    - structure: warn [someone] not to [do]
+      meaning: 警告别做
+      examples:
+        - warn him not to go alone
+    - structure: warn [someone] that [clause]
+      meaning: 警告……
+      examples:
+        - warn me that the road was dangerous
+    - structure: clearly warn
+      meaning: 明确警告
+      examples:
+        - clearly warn
+    - structure: repeatedly warn
+      meaning: 反复警告
+      examples:
+        - repeatedly warn
+    - structure: warn against [doing]
+      meaning: 警告不要做
+      examples:
+        - warn against leaving the path
+    - structure: warn in advance
+      meaning: 提前提醒
+      examples:
+        - warn in advance
+    - structure: warn of possible delays
+      meaning: 提醒可能延误
+      examples:
+        - warn of possible delays
+    - structure: you've been warned
+      meaning: 已警告过
+      examples:
+        - you've been warned
+    - structure: promise to [do]
+      meaning: 承诺做某事
+      examples:
+        - promise to call you tomorrow
+    - structure: promise [someone] [something]
+      meaning: 向某人承诺
+      examples:
+        - promise her an answer by Friday
+    - structure: promise [someone] that [clause]
+      meaning: 向某人保证
+      examples:
+        - promise me that he would be careful
+    - structure: promise that [clause]
+      meaning: 保证……
+      examples:
+        - promise that it will not happen again
+    - structure: promise yourself
+      meaning: 对自己承诺
+      examples:
+        - promise yourself
+    - structure: promise to help
+      meaning: 答应帮忙
+      examples:
+        - promise to help
+    - structure: promise not to [do]
+      meaning: 答应不做
+      examples:
+        - promise not to tell anyone
+    - structure: promise an answer
+      meaning: 承诺答复
+      examples:
+        - promise an answer
+    - structure: promise too much
+      meaning: 承诺过多
+      examples:
+        - promise too much
+    - structure: admit [noun]
+      meaning: 承认某事
+      examples:
+        - admit a mistake
+    - structure: admit that [clause]
+      meaning: 承认……
+      examples:
+        - admit that she was wrong
+    - structure: admit [doing]
+      meaning: 承认做过
+      examples:
+        - admit lying
+    - structure: admit to [doing]
+      meaning: 承认做过
+      examples:
+        - admit to taking the money
+    - structure: be admitted to [place]
+      meaning: 入院
+      examples:
+        - be admitted to hospital
+    - structure: openly admit
+      meaning: 公开承认
+      examples:
+        - openly admit
+    - structure: reluctantly admit
+      meaning: 不情愿承认
+      examples:
+        - reluctantly admit
+    - structure: have to admit
+      meaning: 不得不承认
+      examples:
+        - have to admit
+    - structure: admit defeat
+      meaning: 认输
+      examples:
+        - admit defeat
+    - structure: admit responsibility
+      meaning: 承认责任
+      examples:
+        - admit responsibility
+    - structure: deny [noun]
+      meaning: 否认某事
+      examples:
+        - deny the accusation
+    - structure: deny [doing]
+      meaning: 否认做过
+      examples:
+        - deny taking the money
+    - structure: deny that [clause]
+      meaning: 否认……
+      examples:
+        - deny that he had lied
+    - structure: deny [someone] [something]
+      meaning: 拒绝给予
+      examples:
+        - deny him access
+    - structure: cannot be denied
+      meaning: 无法否认
+      examples:
+        - cannot be denied
+    - structure: strongly deny
+      meaning: 强烈否认
+      examples:
+        - strongly deny
+    - structure: repeatedly deny
+      meaning: 反复否认
+      examples:
+        - repeatedly deny
+    - structure: deny responsibility
+      meaning: 否认责任
+      examples:
+        - deny responsibility
+    - structure: deny access to [something]
+      meaning: 拒绝访问
+      examples:
+        - deny access to the file
+    - structure: there's no denying
+      meaning: 无可否认
+      examples:
+        - there's no denying
+    - structure: agree with [someone]
+      meaning: 同意某人
+      examples:
+        - agree with you
+    - structure: agree with [something]
+      meaning: 同意某观点
+      examples:
+        - agree with that idea
+    - structure: agree on [something]
+      meaning: 就某事达成一致
+      examples:
+        - agree on a date
+    - structure: agree to [something]
+      meaning: 同意条款
+      examples:
+        - agree to the terms
+    - structure: agree to [do]
+      meaning: 同意做某事
+      examples:
+        - agree to help
+    - structure: completely agree
+      meaning: 完全同意
+      examples:
+        - completely agree
+    - structure: partly agree
+      meaning: 部分同意
+      examples:
+        - partly agree
+    - structure: agree to disagree
+      meaning: 保留分歧
+      examples:
+        - agree to disagree
+    - structure: generally agree
+      meaning: 普遍认为
+      examples:
+        - generally agree
+    - structure: mutually agree
+      meaning: 双方同意
+      examples:
+        - mutually agree
+    - structure: argue with [someone]
+      meaning: 和某人争论
+      examples:
+        - argue with you
+    - structure: argue about [something]
+      meaning: 围绕某事争论
+      examples:
+        - argue about money
+    - structure: argue that [clause]
+      meaning: 主张……
+      examples:
+        - argue that the policy is ineffective
+    - structure: argue for [something]
+      meaning: 支持某观点
+      examples:
+        - argue for more investment
+    - structure: argue against [something]
+      meaning: 反对某观点
+      examples:
+        - argue against the proposal
+    - structure: argue strongly for
+      meaning: 有力主张
+      examples:
+        - argue strongly for
+    - structure: argue back
+      meaning: 顶嘴；反驳
+      examples:
+        - argue back
+    - structure: argue endlessly
+      meaning: 争论不休
+      examples:
+        - argue endlessly
+    - structure: argue convincingly
+      meaning: 有说服力论证
+      examples:
+        - argue convincingly
+    - structure: argue your case
+      meaning: 陈述理由
+      examples:
+        - argue your case
+    - structure: claim that [clause]
+      meaning: 声称……
+      examples:
+        - claim that he was there
+    - structure: claim to [do]
+      meaning: 声称……
+      examples:
+        - claim to know him
+    - structure: claim to have [done]
+      meaning: 声称已做过
+      examples:
+        - claim to have seen the accident
+    - structure: claim [noun]
+      meaning: 声称拥有
+      examples:
+        - claim ownership of the land
+    - structure: be claimed to [do]
+      meaning: 据称
+      examples:
+        - be claimed to be faster
+    - structure: falsely claim
+      meaning: 虚假声称
+      examples:
+        - falsely claim
+    - structure: claim responsibility for
+      meaning: 宣称负责
+      examples:
+        - claim responsibility for the attack
+    - structure: claim a refund
+      meaning: 申请退款
+      examples:
+        - claim a refund
+    - structure: claim expenses
+      meaning: 报销费用
+      examples:
+        - claim travel expenses
+    - structure: report [something]
+      meaning: 报告某事
+      examples:
+        - report any problems
+    - structure: report that [clause]
+      meaning: 报道说……
+      examples:
+        - report that the road was closed
+    - structure: report [something] to [someone]
+      meaning: 向某人报告
+      examples:
+        - report the incident to the police
+    - structure: report on [something]
+      meaning: 汇报某事
+      examples:
+        - report on its findings
+    - structure: be reported to [do]
+      meaning: 据报道
+      examples:
+        - be reported to be missing
+    - structure: officially report
+      meaning: 正式报告
+      examples:
+        - officially report
+    - structure: report a problem
+      meaning: 报告问题
+      examples:
+        - report a problem
+    - structure: report findings
+      meaning: 汇报发现
+      examples:
+        - report findings
+    - structure: report to [someone]
+      meaning: 向某人汇报
+      examples:
+        - report to the project manager
+    - structure: report a change
+      meaning: 报告变化
+      examples:
+        - report a change
+    - structure: express an opinion
+      meaning: 表达观点
+      examples:
+        - express an opinion
+    - structure: express feelings
+      meaning: 表达感受
+      examples:
+        - express his feelings
+    - structure: express concern
+      meaning: 表达担忧
+      examples:
+        - express concern
+    - structure: express yourself
+      meaning: 表达自己
+      examples:
+        - express yourself
+    - structure: express [something] clearly
+      meaning: 清楚表达
+      examples:
+        - express the idea clearly
+    - structure: freely express
+      meaning: 自由表达
+      examples:
+        - freely express
+    - structure: clearly express
+      meaning: 清晰表达
+      examples:
+        - clearly express
+    - structure: express gratitude
+      meaning: 表达感谢
+      examples:
+        - express my gratitude
+    - structure: express interest
+      meaning: 表达兴趣
+      examples:
+        - express interest
+    - structure: express frustration
+      meaning: 表达不满
+      examples:
+        - express frustration
+    - structure: announce [noun]
+      meaning: 宣布某事
+      examples:
+        - announce the result
+    - structure: announce that [clause]
+      meaning: 宣布……
+      examples:
+        - announce that it would expand
+    - structure: announce plans
+      meaning: 宣布计划
+      examples:
+        - announce plans to open a new office
+    - structure: announce [something] to [someone]
+      meaning: 向某人宣布
+      examples:
+        - announce the decision to the team
+    - structure: officially announce
+      meaning: 正式宣布
+      examples:
+        - officially announce
+    - structure: publicly announce
+      meaning: 公开宣布
+      examples:
+        - publicly announce
+    - structure: announce results
+      meaning: 公布结果
+      examples:
+        - announce results
+    - structure: announce the launch
+      meaning: 宣布发布
+      examples:
+        - announce the launch
+    - structure: announce your resignation
+      meaning: 宣布辞职
+      examples:
+        - announce your resignation
+    - structure: complain about [something]
+      meaning: 抱怨某事
+      examples:
+        - complain about work
+    - structure: complain to [someone]
+      meaning: 向某人投诉
+      examples:
+        - complain to the manager
+    - structure: complain to [someone] about [something]
+      meaning: 向某人投诉某事
+      examples:
+        - complain to the hotel about the noise
+    - structure: complain that [clause]
+      meaning: 抱怨……
+      examples:
+        - complain that the room was too small
+    - structure: complain of [symptom]
+      meaning: 主诉症状
+      examples:
+        - complain of a headache
+    - structure: constantly complain
+      meaning: 总是抱怨
+      examples:
+        - constantly complain
+    - structure: complain bitterly
+      meaning: 强烈抱怨
+      examples:
+        - complain bitterly
+    - structure: complain formally
+      meaning: 正式投诉
+      examples:
+        - complain formally
+    - structure: complain of pain
+      meaning: 诉说疼痛
+      examples:
+        - complain of pain
+    - structure: nothing to complain about
+      meaning: 没什么可抱怨
+      examples:
+        - nothing to complain about
+    - structure: reply to [someone]
+      meaning: 回复某人
+      examples:
+        - reply to me
+    - structure: reply to a message
+      meaning: 回复消息
+      examples:
+        - reply to your message
+    - structure: reply to an email
+      meaning: 回复邮件
+      examples:
+        - reply to an email
+    - structure: reply that [clause]
+      meaning: 回答说……
+      examples:
+        - reply that he was not interested
+    - structure: quickly reply
+      meaning: 很快回复
+      examples:
+        - reply quickly
+    - structure: reply immediately
+      meaning: 立即回复
+      examples:
+        - reply immediately
+    - structure: reply politely
+      meaning: 礼貌回应
+      examples:
+        - reply politely
+    - structure: fail to reply
+      meaning: 没有回复
+      examples:
+        - fail to reply
+    - structure: reply in writing
+      meaning: 书面回复
+      examples:
+        - reply in writing
+  exercises:
+    enabled: true
+    pipeline: []

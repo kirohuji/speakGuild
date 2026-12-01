@@ -1,0 +1,386 @@
+learning:
+  exercises:
+    pipeline:
+      - key: interested-in-psychology
+        kind: chunk
+        type: chunk_substitution
+        title: 说对心理学感兴趣
+        chunk: I'm interested in psychology
+        chunkMeaning: 我对心理学感兴趣
+        direction: zh_to_en
+        items:
+          - zh: 我对心理学感兴趣。
+            answer: I'm interested in psychology.
+            hint: I'm interested in psychology
+          - zh: 辅修课上她举手说想研究行为。
+            answer: In the elective, she said she's interested in psychology.
+            hint: she's interested in psychology
+          - zh: 读书会自我介绍，他先报了这个方向。
+            answer: At the club intro, he said I'm interested in psychology.
+            hint: At the club intro
+      - key: idea-interested-me
+        kind: chunk
+        type: chunk_substitution
+        title: 说想法引起兴趣
+        chunk: the idea interested me
+        chunkMeaning: 这个想法引起了我的兴趣
+        direction: zh_to_en
+        items:
+          - zh: 这个想法引起了我的兴趣。
+            answer: The idea interested me.
+            hint: The idea interested me
+          - zh: 把菜市场搬线上，听完路演他就记笔记。
+            answer: Putting wet markets online—the idea interested me, he wrote afterward.
+            hint: Putting wet markets online
+          - zh: 冷门语言课用游戏教学，她当场报名。
+            answer: Teaching rare languages through games—the idea interested me enough to sign up.
+            hint: enough to sign up
+      - key: deeply-interested-in-history
+        kind: chunk
+        type: chunk_substitution
+        title: 说对历史深感兴趣
+        chunk: he's deeply interested in history
+        chunkMeaning: 他对历史兴趣很深
+        direction: zh_to_en
+        items:
+          - zh: 他对历史很感兴趣。
+            answer: He's deeply interested in history.
+            hint: He's deeply interested in history
+          - zh: 书架塞满通史，室友笑他是活百科。
+            answer: With shelves of chronicles, he's deeply interested in history, his roommate jokes.
+            hint: With shelves of chronicles
+          - zh: 导览员问爱好，他脱口而出近代史。
+            answer: When the guide asked hobbies, he said he's deeply interested in history.
+            hint: When the guide asked hobbies
+      - key: interested-to-hear-think
+        kind: chunk
+        type: chunk_substitution
+        title: 说很想听听看法
+        chunk: I'd be interested to hear what you think
+        chunkMeaning: 很想听听你怎么想
+        direction: zh_to_en
+        items:
+          - zh: 我很想听听你怎么看。
+            answer: I'd be interested to hear what you think.
+            hint: I'd be interested to hear what you think
+          - zh: 邮件结尾，她礼貌求反馈意见。
+            answer: She closed the email with I'd be interested to hear what you think.
+            hint: closed the email with
+          - zh: 评审结束，主持人把话筒递给作者。
+            answer: After judging, the host said we'd be interested to hear what you think.
+            hint: we'd be interested to hear
+      - key: question-really-interests-me
+        kind: chunk
+        type: chunk_substitution
+        title: 说问题真抓人
+        chunk: that question really interests me
+        chunkMeaning: 那个问题真让我好奇
+        direction: zh_to_en
+        items:
+          - zh: 那个问题真让我感兴趣。
+            answer: That question really interests me.
+            hint: That question really interests me
+          - zh: 听众追问 AI 伦理，教授停笔记录。
+            answer: When the audience asked about AI ethics, that question really interests me, the professor said.
+            hint: When the audience asked about AI ethics
+          - zh: 作文题「快乐可以教吗」，孩子回家还在想。
+            answer: The essay prompt "Can joy be taught?"—that question really interests me, she told her mom.
+            hint: The essay prompt
+      - key: work-doesnt-interest-me
+        kind: chunk
+        type: chunk_substitution
+        title: 说某活引不起兴趣
+        chunk: that kind of work doesn't interest me
+        chunkMeaning: 那种工作引不起我的兴趣
+        direction: zh_to_en
+        items:
+          - zh: 那种工作引不起我兴趣。
+            answer: That kind of work doesn't interest me.
+            hint: That kind of work doesn't interest me
+          - zh: 表格复制粘贴，他坦言干不下去。
+            answer: Copying spreadsheets—that kind of work doesn't interest me, he admitted.
+            hint: Copying spreadsheets
+          - zh: 冷库盘点夜班，她在面试里直说无感。
+            answer: Night shifts in cold storage—that kind of work doesn't interest me.
+            hint: Night shifts in cold storage
+      - key: what-interests-me-most
+        kind: chunk
+        type: chunk_substitution
+        title: 说最感兴趣的是什么
+        chunk: What interests me most is how people learn
+        chunkMeaning: 我最感兴趣的是人如何学习
+        direction: zh_to_en
+        items:
+          - zh: 我最感兴趣的是人怎么学习。
+            answer: What interests me most is how people learn.
+            hint: What interests me most is how people learn
+          - zh: 博士答辩开场，他先抛研究动机。
+            answer: Opening his defense, he said what interests me most is how people learn.
+            hint: Opening his defense
+          - zh: 博客第一篇写的就是这个核心问题。
+            answer: His first post opens with what interests me most is how people learn.
+            hint: opens with what interests me most
+      - key: got-interested-in-photos
+        kind: chunk
+        type: chunk_substitution
+        title: 说开始对散步拍照感兴趣
+        chunk: got interested in taking photos on walks
+        chunkMeaning: 开始对散步拍照产生兴趣
+        direction: zh_to_en
+        items:
+          - zh: 我开始对散步时拍照感兴趣了。
+            answer: I got interested in taking photos on walks.
+            hint: got interested in taking photos on walks
+          - zh: 换小相机后，她每天绕湖拍夕阳。
+            answer: After buying a compact camera, she got interested in taking photos on walks.
+            hint: After buying a compact camera
+          - zh: 康复期慢行，他记录街角花开。
+            answer: While recovering, he got interested in taking photos on walks.
+            hint: While recovering
+      - key: especially-interested-passive-output
+        kind: chunk
+        type: chunk_substitution
+        title: 说尤其关心口语输出
+        chunk: I'm especially interested in how people turn passive input into active output
+        chunkMeaning: 我特别关心人如何把被动输入转成主动输出
+        direction: zh_to_en
+        items:
+          - zh: 我特别关心人们怎么把看懂变成说出口。
+            answer: I'm especially interested in how people turn passive input into active output.
+            hint: how people turn passive input into active output
+          - zh: 工作坊主题就落在这句口号上。
+            answer: The workshop topic is I'm especially interested in how people turn passive input into active output.
+            hint: The workshop topic is
+          - zh: 访谈里她反复追问从阅读到开口的桥梁。
+            answer: In the interview, she said she's especially interested in how people turn passive input into active output.
+            hint: In the interview
+      - key: topic-didnt-interest-first
+        kind: chunk
+        type: chunk_substitution
+        title: 说话题起初无感
+        chunk: the topic didn't interest me at first
+        chunkMeaning: 这话题起初没抓住我
+        direction: zh_to_en
+        items:
+          - zh: 这话题起初没引起我兴趣。
+            answer: The topic didn't interest me at first.
+            hint: The topic didn't interest me at first
+          - zh: 宏观经济学他原以为枯燥，后来却换专业。
+            answer: Macroeconomics—the topic didn't interest me at first, he confessed before switching majors.
+            hint: Macroeconomics
+          - zh: 纪录片前三分钟差点关，后面却看哭。
+            answer: The doc almost lost me—the topic didn't interest me at first.
+            hint: The doc almost lost me
+      - key: interest-you-in-trial
+        kind: chunk
+        type: chunk_substitution
+        title: 问要不要试试免费版
+        chunk: could I interest you in a free trial
+        chunkMeaning: 要不要体验一下免费试用
+        direction: zh_to_en
+        items:
+          - zh: 要不要体验一下免费试用？
+            answer: Could I interest you in a free trial?
+            hint: Could I interest you in a free trial
+          - zh: 客服弹窗礼貌招揽新用户。
+            answer: The chat bubble asks, could I interest you in a free trial?
+            hint: The chat bubble asks
+          - zh: 展台人员递名片时顺口邀约。
+            answer: At the booth, reps say could I interest you in a free trial?
+            hint: At the booth
+      - key: interest-listen
+        kind: chunk
+        type: chunk_substitution
+        title: 听懂 interested 怎么说
+        chunk: interested
+        chunkMeaning: 感兴趣的
+        direction: en_to_zh
+        items:
+          - en: I'm interested in psychology, but I haven't chosen a focus yet.
+            answer: 我对心理学感兴趣，但还没定方向。
+            hint: but I haven't chosen a focus yet
+          - en: That kind of work doesn't interest me, even if the pay is good.
+            answer: 那种工作引不起我兴趣，哪怕薪水不错。
+            hint: even if the pay is good
+          - en: What interests me most is how people learn from mistakes, not victories.
+            answer: 我最感兴趣的是人如何从失误中学习，而非从胜利里。
+            hint: not victories
+      - key: interest-state
+        type: vocab_sentence_building
+        title: 说 interest 几种常见搭配
+        vocabWord: interest
+        vocabMeaning: 使感兴趣；兴趣
+        direction: zh_to_en
+        patterns:
+          - chunk: be interested in
+            items:
+              - zh: 他对可持续设计着迷。
+                answer: He's interested in sustainable design.
+                hint: interested in sustainable design
+              - zh: 我们也想听你对新政策的看法。
+                answer: We're interested in your take on the new policy.
+                hint: interested in your take
+          - chunk: be interested to
+            items:
+              - zh: 很想知道他们怎么说服投资人的。
+                answer: I'd be interested to know how they convinced investors.
+                hint: interested to know how
+              - zh: 她想知道试点学校成效如何。
+                answer: She's interested to see how the pilot schools perform.
+                hint: interested to see how
+          - chunk: interest someone
+            items:
+              - zh: 纪录片选题抓住了评委。
+                answer: The documentary pitch interested the judges.
+                hint: interested the judges
+              - zh: 这句广告语没打动我。
+                answer: That ad line didn't interest me at all.
+                hint: didn't interest me at all
+      - key: interested-in-other
+        type: pattern_drill
+        title: 说对别的事感兴趣
+        pattern: be interested in [something / doing]
+        patternMeaning: 对……感兴趣
+        direction: zh_to_en
+        items:
+          - zh: 她对城市骑行路线很着迷。
+            answer: She's interested in urban cycling routes.
+            hint: interested in urban cycling routes
+          - zh: 孩子们对太空营心心念念。
+            answer: The kids are interested in joining the space camp.
+            hint: interested in joining the space camp
+          - zh: 董事会关注合规风险清单。
+            answer: The board is interested in the compliance risk checklist.
+            hint: interested in the compliance risk checklist
+      - key: interested-to-other
+        type: pattern_drill
+        title: 说很想了解别的事
+        pattern: be interested to [verb]
+        patternMeaning: 很想……
+        direction: zh_to_en
+        items:
+          - zh: 记者很想知道赔偿细节。
+            answer: Reporters are interested to learn the compensation details.
+            hint: interested to learn the compensation details
+          - zh: 我想看看新方案能不能落地。
+            answer: I'm interested to see whether the new plan can work on the ground.
+            hint: interested to see whether
+          - zh: 投资者关心明年现金流预测。
+            answer: Investors are interested to hear next year's cash-flow forecast.
+            hint: interested to hear next year's cash-flow forecast
+      - key: interest-someone-other
+        type: pattern_drill
+        title: 说某事引起别人兴趣
+        pattern: interest [someone]
+        patternMeaning: 引起某人的兴趣
+        direction: zh_to_en
+        items:
+          - zh: 古籍修复展吸引了很多年轻人。
+            answer: The book-restoration exhibit interested a lot of young visitors.
+            hint: interested a lot of young visitors
+          - zh: 她的创业故事打动了面试官。
+            answer: Her startup story interested the interviewer.
+            hint: interested the interviewer
+          - zh: 低价套餐没激起我的购买欲。
+            answer: The cheap bundle didn't interest me.
+            hint: didn't interest me
+      - key: what-interests-most-other
+        type: pattern_drill
+        title: 说别的最感兴趣点
+        pattern: What interests me most is...
+        patternMeaning: 我最感兴趣的是……
+        direction: zh_to_en
+        items:
+          - zh: 我最在意团队敢不敢说真话。
+            answer: What interests me most is whether the team speaks honestly.
+            hint: What interests me most is whether
+          - zh: 他最好奇数据从哪来。
+            answer: What interests him most is where the data comes from.
+            hint: What interests him most is where
+          - zh: 读者盯的是人物怎样改变。
+            answer: What interests readers most is how characters change.
+            hint: What interests readers most is how
+      - key: get-interested-other
+        type: pattern_drill
+        title: 说开始对别的事感兴趣
+        pattern: get interested in [doing]
+        patternMeaning: 开始对……感兴趣
+        direction: zh_to_en
+        items:
+          - zh: 疫情后她开始对烘焙上头。
+            answer: After the lockdown, she got interested in baking bread.
+            hint: got interested in baking bread
+          - zh: 儿子看完科幻片迷上火箭模型。
+            answer: After the sci-fi film, her son got interested in building model rockets.
+            hint: got interested in building model rockets
+          - zh: 旁听一次庭审，他就想读法律。
+            answer: Sitting in on one trial, he got interested in studying law.
+            hint: got interested in studying law
+      - key: not-interest-other
+        type: pattern_drill
+        title: 说对别的不感兴趣
+        pattern: doesn't interest someone
+        patternMeaning: 引不起某人的兴趣
+        direction: zh_to_en
+        items:
+          - zh: 八卦头条他一律跳过。
+            answer: Gossip headlines don't interest him.
+            hint: don't interest him
+          - zh: 资历竞赛对她没吸引力。
+            answer: The title race doesn't interest her anymore.
+            hint: doesn't interest her anymore
+          - zh: 单纯降价拉不动这群用户。
+            answer: Price cuts alone don't interest this user group.
+            hint: don't interest this user group
+      - key: interested-in-build
+        type: sentence_decomposition
+        title: 把对某领域兴趣说完整
+        sourceKind: chunk
+        sourceText: I'm interested in psychology
+        fullSentence: I work in marketing, but I'm interested in psychology because it helps me understand customers.
+        fullSentenceZh: 我做营销，但也对心理学感兴趣，因为能帮我懂客户。
+        levels:
+          - level: 1
+            label: 核心句
+            en: I'm interested in psychology.
+            zh: 我对心理学感兴趣。
+            highlight: ''
+            hint: 先对心理学感兴趣
+          - level: 2
+            label: 加职业
+            en: I work in marketing, but I'm interested in psychology.
+            zh: 我做营销，但也对心理学感兴趣。
+            highlight: I work in marketing
+            hint: 加上做营销
+          - level: 3
+            label: 完整句
+            en: I work in marketing, but I'm interested in psychology because it helps me understand customers.
+            zh: 我做营销，但也对心理学感兴趣，因为能帮我懂客户。
+            highlight: because it helps me understand customers
+            hint: 补上帮懂客户
+      - key: interested-hear-build
+        type: sentence_decomposition
+        title: 把想听看法说完整
+        sourceKind: chunk
+        sourceText: I'd be interested to hear what you think
+        fullSentence: We've tried three layouts, and I'd be interested to hear what you think before we print the brochure.
+        fullSentenceZh: 我们试过三种版式，印手册前很想听听你的意见。
+        levels:
+          - level: 1
+            label: 核心句
+            en: I'd be interested to hear what you think.
+            zh: 我很想听听你怎么想。
+            highlight: ''
+            hint: 先想听看法
+          - level: 2
+            label: 加上文
+            en: We've tried three layouts, and I'd be interested to hear what you think.
+            zh: 我们试了三种版式，想听听你的意见。
+            highlight: We've tried three layouts
+            hint: 加上试了三种版式
+          - level: 3
+            label: 完整句
+            en: We've tried three layouts, and I'd be interested to hear what you think before we print the brochure.
+            zh: 我们试过三种版式，印手册前很想听听你的意见。
+            highlight: before we print the brochure
+            hint: 补上班册印刷前

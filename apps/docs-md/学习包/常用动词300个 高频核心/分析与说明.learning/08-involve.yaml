@@ -1,0 +1,386 @@
+learning:
+  exercises:
+    pipeline:
+      - key: involve-risk
+        kind: chunk
+        type: chunk_substitution
+        title: 说任何投资都涉及风险
+        chunk: any investment involves risk
+        chunkMeaning: 任何投资都涉及风险
+        direction: zh_to_en
+        items:
+          - zh: 任何投资都涉及风险。
+            answer: Any investment involves risk.
+            hint: Any investment involves risk
+          - zh: 创始人承认，扩张也会带来风险。
+            answer: The founders admit that expansion also involves risk.
+            hint: The founders admit；also involves risk
+          - zh: 客户问得仔细：新产品到底牵涉哪些风险？
+            answer: The client asked carefully what risks the new product involves.
+            hint: what risks；involves
+      - key: involve-major-changes
+        kind: chunk
+        type: chunk_substitution
+        title: 说更新涉及界面大改
+        chunk: update involves major changes to the interface
+        chunkMeaning: 更新涉及界面重大改动
+        direction: zh_to_en
+        items:
+          - zh: 这次更新涉及界面的大幅改动。
+            answer: The update involves major changes to the interface.
+            hint: The update involves major changes
+          - zh: 下一版预计还会牵涉不少流程调整。
+            answer: The next version is expected to involve more process changes too.
+            hint: is expected to involve
+          - zh: 若改架构，变动会牵涉整个团队。
+            answer: If we change the architecture, it will involve the whole team.
+            hint: If we change；will involve
+      - key: involve-extra-work
+        kind: chunk
+        type: chunk_substitution
+        title: 说改日期需要额外工作
+        chunk: changing the date would involve extra work
+        chunkMeaning: 改日期会带来额外工作
+        direction: zh_to_en
+        items:
+          - zh: 改日期会牵涉不少额外工作。
+            answer: Changing the date would involve extra work.
+            hint: Changing the date would involve extra work
+          - zh: 把范围再扩一点，免不了多干活。
+            answer: Expanding the scope a bit more would involve extra work.
+            hint: Expanding the scope
+          - zh: 他说重拍整段会牵涉加班。
+            answer: He said reshooting the whole section would involve overtime.
+            hint: reshooting；overtime
+      - key: involved-in-project
+        kind: chunk
+        type: chunk_substitution
+        title: 说从一开始就参与项目
+        chunk: was involved in the project from the beginning
+        chunkMeaning: 从一开始就参与项目
+        direction: zh_to_en
+        items:
+          - zh: 他从一开始就参与了这个项目。
+            answer: He was involved in the project from the beginning.
+            hint: was involved in；from the beginning
+          - zh: 她去年就深度介入那项研究了。
+            answer: She was already heavily involved in that research last year.
+            hint: heavily involved in
+          - zh: 你们有没有从早期就参与试点？
+            answer: Were you involved in the pilot from the early stages?
+            hint: Were you involved in
+      - key: heavily-involved-in
+        kind: chunk
+        type: chunk_substitution
+        title: 说深度参与开发
+        chunk: heavily involved in development
+        chunkMeaning: 深度参与开发
+        direction: zh_to_en
+        items:
+          - zh: 他深度参与开发工作。
+            answer: He's heavily involved in development.
+            hint: He's heavily involved in development
+          - zh: 两位联合创始人都深陷产品迭代。
+            answer: Both cofounders are heavily involved in product iteration.
+            hint: Both cofounders are
+          - zh: 她不再一线写代码，但仍深度介入设计。
+            answer: She no longer codes daily, but she's still heavily involved in design.
+            hint: still heavily involved in design
+      - key: directly-involve-teams
+        kind: chunk
+        type: chunk_substitution
+        title: 说决定直接牵涉三个团队
+        chunk: decision directly involves three teams
+        chunkMeaning: 决定直接涉及三个团队
+        direction: zh_to_en
+        items:
+          - zh: 这个决定直接牵涉三个团队。
+            answer: This decision directly involves three teams.
+            hint: directly involves three teams
+          - zh: 裁员计划会直接波及多个部门。
+            answer: The layoff plan directly involves several departments.
+            hint: directly involves several departments
+          - zh: 合并后，预算调整会直接影响各分部。
+            answer: After the merger, budget shifts will directly involve every branch.
+            hint: will directly involve
+      - key: should-involve-users
+        kind: chunk
+        type: chunk_substitution
+        title: 说应该更早让用户参与
+        chunk: should involve users earlier
+        chunkMeaning: 应更早让用户参与
+        direction: zh_to_en
+        items:
+          - zh: 我们应该更早让用户参与进来。
+            answer: We should involve users earlier.
+            hint: We should involve users earlier
+          - zh: 设计流程得把一线员工纳入得更早。
+            answer: The design process should involve frontline staff earlier.
+            hint: should involve frontline staff earlier
+          - zh: 为何不在测试阶段就让客户介入？
+            answer: Why not involve customers during the testing phase?
+            hint: Why not involve customers
+      - key: task-involves-analyzing
+        kind: chunk
+        type: chunk_substitution
+        title: 说任务涉及分析大量数据
+        chunk: task involves analyzing large amounts of data
+        chunkMeaning: 任务涉及分析大量数据
+        direction: zh_to_en
+        items:
+          - zh: 这项任务涉及分析大量数据。
+            answer: The task involves analyzing large amounts of data.
+            hint: involves analyzing large amounts of data
+          - zh: 她的新岗位免不了要审阅冗长日志。
+            answer: Her new role involves reviewing long logs.
+            hint: involves reviewing long logs
+          - zh: 报告阶段会牵涉比对多个来源。
+            answer: The reporting phase involves comparing multiple sources.
+            hint: involves comparing
+      - key: involve-team-in-decision
+        kind: chunk
+        type: chunk_substitution
+        title: 说让全队参与决定
+        chunk: involved the whole team in the decision
+        chunkMeaning: 让全队参与决定
+        direction: zh_to_en
+        items:
+          - zh: 他让整个团队都参与了这项决定。
+            answer: He involved the whole team in the decision.
+            hint: involved the whole team in the decision
+          - zh: 经理希望把实习生也纳入讨论。
+            answer: The manager wanted to involve the interns in the discussion.
+            hint: wanted to involve；in the discussion
+          - zh: 家长未被允许介入学校政策制定。
+            answer: Parents weren't allowed to be involved in setting school policy.
+            hint: weren't allowed to be involved in
+      - key: job-involves-communication
+        kind: chunk
+        type: chunk_substitution
+        title: 说工作涉及大量沟通
+        chunk: job involves a lot of communication
+        chunkMeaning: 工作涉及大量沟通
+        direction: zh_to_en
+        items:
+          - zh: 这份工作涉及很多沟通。
+            answer: The job involves a lot of communication.
+            hint: involves a lot of communication
+          - zh: 咨询岗免不了要跟多方协调。
+            answer: Consulting involves a lot of coordination with different parties.
+            hint: involves a lot of coordination
+          - zh: 主持节目当然得频繁跟嘉宾交流。
+            answer: Hosting the show naturally involves a lot of communication with guests.
+            hint: naturally involves
+      - key: project-involved-more
+        kind: chunk
+        type: chunk_substitution
+        title: 说项目比预想更费协调
+        chunk: project involved more coordination than we originally expected
+        chunkMeaning: 项目牵涉的协调比预想多
+        direction: zh_to_en
+        items:
+          - zh: 这个项目牵涉的协调比我们原来想的多。
+            answer: The project involved more coordination than we originally expected.
+            hint: involved more coordination；originally expected
+          - zh: 搬迁比计划里牵涉更多审批环节。
+            answer: The move involved more approval steps than planned.
+            hint: involved more approval steps
+          - zh: 试点牵涉的沟通成本超出预算。
+            answer: The pilot involved more communication costs than budgeted.
+            hint: involved more communication costs
+      - key: involve-listen
+        kind: chunk
+        type: chunk_substitution
+        title: 听懂对方说牵涉什么
+        chunk: involve
+        chunkMeaning: 涉及；牵涉
+        direction: en_to_zh
+        items:
+          - en: The update involves major changes to the interface.
+            answer: 这次更新涉及界面的大幅改动。
+            hint: major changes to the interface
+          - en: She has been heavily involved in development since March.
+            answer: 她从三月起就深度参与开发。
+            hint: heavily involved in development
+          - en: Changing vendors would involve extra work for everyone.
+            answer: 换供应商会给每个人带来额外工作。
+            hint: extra work for everyone
+      - key: involve-state
+        type: vocab_sentence_building
+        title: 说涉及风险与参与项目
+        vocabWord: involve
+        vocabMeaning: 涉及；使参与
+        direction: zh_to_en
+        patterns:
+          - chunk: involve risk
+            items:
+              - zh: 跨境交易难免牵涉合规风险。
+                answer: Cross-border deals inevitably involve compliance risk.
+                hint: Cross-border deals；compliance risk
+              - zh: 任何实验都涉及一定不确定性。
+                answer: Any experiment involves some uncertainty.
+                hint: involves some uncertainty
+          - chunk: be involved in
+            items:
+              - zh: 我还没参与那次谈判。
+                answer: I wasn't involved in that negotiation.
+                hint: wasn't involved in
+              - zh: 你想多参与社区活动吗？
+                answer: Do you want to be more involved in community events?
+                hint: be more involved in
+          - chunk: involve extra work
+            items:
+              - zh: 双语版本会牵涉额外校对。
+                answer: A bilingual version would involve extra proofreading.
+                hint: would involve extra proofreading
+              - zh: 赶工免不了要加班。
+                answer: Rushing the deadline would involve working overtime.
+                hint: would involve working overtime
+      - key: involves-doing-other
+        type: pattern_drill
+        title: 说别的事涉及做什么
+        pattern: '[Something] involves [doing].'
+        patternMeaning: 涉及做某事
+        direction: zh_to_en
+        items:
+          - zh: 出国读书涉及适应新环境。
+            answer: Studying abroad involves adapting to a new environment.
+            hint: involves adapting
+          - zh: 当老师免不了要批改作业。
+            answer: Teaching involves grading homework.
+            hint: involves grading homework
+          - zh: 写论文牵涉反复修改引用。
+            answer: Writing the thesis involves revising citations again and again.
+            hint: involves revising citations
+      - key: involved-in-other
+        type: pattern_drill
+        title: 说参与别的事
+        pattern: be involved in [something]
+        patternMeaning: 参与；卷入
+        direction: zh_to_en
+        items:
+          - zh: 他不再参与那家公司的管理。
+            answer: He's no longer involved in running that company.
+            hint: involved in running
+          - zh: 你是否介入了那次纠纷？
+            answer: Were you involved in that dispute?
+            hint: Were you involved in
+          - zh: 志愿者深度参与灾后重建。
+            answer: Volunteers are deeply involved in post-disaster rebuilding.
+            hint: deeply involved in
+      - key: involve-someone-in-other
+        type: pattern_drill
+        title: 说让某人参与别的事
+        pattern: involve someone in [something]
+        patternMeaning: 让某人参与某事
+        direction: zh_to_en
+        items:
+          - zh: 请把法务也纳入这次谈判。
+            answer: Please involve legal in this negotiation.
+            hint: involve legal in
+          - zh: 她不希望大家都被卷进办公室政治。
+            answer: She didn't want everyone involved in office politics.
+            hint: involved in office politics
+          - zh: 教练让替补球员参与战术讨论。
+            answer: The coach involved substitute players in the tactics discussion.
+            hint: involved substitute players in
+      - key: directly-involve-other
+        type: pattern_drill
+        title: 说直接牵涉别的人或事
+        pattern: directly involve
+        patternMeaning: 直接涉及
+        direction: zh_to_en
+        items:
+          - zh: 新规会直接牵涉外卖骑手。
+            answer: The new rules directly involve delivery riders.
+            hint: directly involve delivery riders
+          - zh: 这次审计直接关联总部财务。
+            answer: This audit directly involves headquarters finance.
+            hint: directly involves headquarters finance
+          - zh: 战争会直接冲击能源供应链。
+            answer: The war directly involves energy supply chains.
+            hint: directly involves energy supply chains
+      - key: involve-risk-other
+        type: pattern_drill
+        title: 说别的情况牵涉风险
+        pattern: involve risk
+        patternMeaning: 涉及风险
+        direction: zh_to_en
+        items:
+          - zh: 公网部署难免有安全风险。
+            answer: Public deployment involves security risk.
+            hint: involves security risk
+          - zh: 借钱给陌生人牵涉信用风险。
+            answer: Lending money to strangers involves credit risk.
+            hint: involves credit risk
+          - zh: 野营若没有向导，涉及走失风险。
+            answer: Camping without a guide involves the risk of getting lost.
+            hint: involves the risk of getting lost
+      - key: involve-changes-other
+        type: pattern_drill
+        title: 说别的事牵涉改动
+        pattern: involve changes
+        patternMeaning: 涉及改变
+        direction: zh_to_en
+        items:
+          - zh: 换教材牵涉整套教案调整。
+            answer: Switching textbooks involves changes to the whole syllabus.
+            hint: involves changes to
+          - zh: 搬家牵涉地址和户口变更。
+            answer: Moving house involves changes to your address and household registration.
+            hint: involves changes to your address
+          - zh: 并购牵涉组织文化融合。
+            answer: The merger involves changes in organizational culture.
+            hint: involves changes in
+      - key: involve-risk-build
+        type: sentence_decomposition
+        title: 把投资牵涉风险说完整
+        sourceKind: chunk
+        sourceText: Any investment involves risk.
+        fullSentence: Any investment involves risk, so we need a clear exit plan.
+        fullSentenceZh: 任何投资都涉及风险，所以我们需要清晰的退出方案。
+        levels:
+          - level: 1
+            label: 核心句
+            en: Any investment involves risk.
+            zh: 任何投资都涉及风险。
+            highlight: ''
+            hint: 先说投资涉及风险
+          - level: 2
+            label: 加所以
+            en: Any investment involves risk, so we need a plan.
+            zh: 任何投资都涉及风险，所以我们需要计划。
+            highlight: so we need a plan
+            hint: 加上所以我们需要计划
+          - level: 3
+            label: 完整句
+            en: Any investment involves risk, so we need a clear exit plan.
+            zh: 任何投资都涉及风险，所以我们需要清晰的退出方案。
+            highlight: clear exit plan
+            hint: 把计划具体成退出方案
+      - key: involved-in-build
+        type: sentence_decomposition
+        title: 把参与项目说完整
+        sourceKind: chunk
+        sourceText: was involved in the project from the beginning
+        fullSentence: She was involved in the project from the beginning and helped define the goals.
+        fullSentenceZh: 她从一开始就参与了这个项目，还帮忙定了目标。
+        levels:
+          - level: 1
+            label: 核心句
+            en: She was involved in the project from the beginning.
+            zh: 她从一开始就参与了这个项目。
+            highlight: ''
+            hint: 先说她从一开始就参与项目
+          - level: 2
+            label: 加并且
+            en: She was involved in the project from the beginning and helped.
+            zh: 她从一开始就参与了这个项目，并且帮了忙。
+            highlight: and helped
+            hint: 加上并且帮了忙
+          - level: 3
+            label: 完整句
+            en: She was involved in the project from the beginning and helped define the goals.
+            zh: 她从一开始就参与了这个项目，还帮忙定了目标。
+            highlight: define the goals
+            hint: 把帮忙具体成定目标

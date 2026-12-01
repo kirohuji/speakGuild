@@ -1,0 +1,43 @@
+learning:
+  exercises:
+    pipeline:
+      - key: cant-complain
+        kind: chunk
+        type: chunk_substitution
+        title: Can't complain：你呢、最近忙但还行、可以抱怨
+        chunk: Can't complain.
+        chunkMeaning: 没什么可抱怨的。
+        direction: zh_to_en
+        items:
+          - zh: 还不错。你呢？
+            answer: Can't complain. How about you?
+            hint: 整体还不错
+          - zh: 工作怎么样？还不错。
+            answer: 'A: How''s work going? B: Can''t complain.'
+            hint: Can't complain 回答近况
+          - zh: 我最近一直很忙，不过还行。
+            answer: I've been busy lately, but I can't complain.
+            hint: but 表示整体仍可接受
+          - zh: 这次我可以抱怨。最近太累了。
+            answer: I can complain this time. I've been really tired lately.
+            hint: 去掉 can't 就变成真抱怨
+          - zh: 最近过得怎么样？还不错。
+            answer: 'A: How have you been? B: Can''t complain.'
+            hint: How have you been 也能用
+      - key: cant-complain-listen
+        kind: chunk
+        type: chunk_substitution
+        title: 听懂 Can't complain
+        chunk: Can't complain.
+        chunkMeaning: 没什么可抱怨的。
+        direction: en_to_zh
+        items:
+          - en: Can't complain.
+            answer: 没什么可抱怨的。
+            hint: 口语里等于还不错
+          - en: I can't complain about the new job.
+            answer: 新工作我没什么可抱怨的。
+            hint: about 后面是针对什么
+          - en: 'A: How''s work going? B: Can''t complain.'
+            answer: A：工作最近怎么样？B：还不错。
+            hint: work going 是工作进展

@@ -1,0 +1,67 @@
+learning:
+  exercises:
+    pipeline:
+      - key: id-love-to-but
+        type: pattern_drill
+        title: I'd love to, but：今晚有事、得工作、已有安排
+        pattern: I'd love to, but [clause].
+        patternMeaning: 我很想去，不过……
+        direction: zh_to_en
+        items:
+          - zh: 我很想去，不过今晚有事。
+            answer: I'd love to, but I'm busy tonight.
+            hint: 先肯定，再用 but 拒绝
+          - zh: 我很想去，不过我得工作。
+            answer: I'd love to, but I have to work.
+            hint: have to work 是得工作
+          - zh: 她很想去，不过已经有安排了。
+            answer: She'd love to, but she already has plans.
+            hint: already has plans 是已经有安排
+          - zh: 我很想去，不过周六上午得工作。
+            answer: I'd love to, but I have to work Saturday morning.
+            hint: Saturday morning 是周六上午
+          - zh: 想和我们一起吃晚饭吗？我很想去，不过已经有安排了。
+            answer: 'A: Want to join us for dinner? B: I''d love to, but I already have plans.'
+            hint: join us for dinner 是一起吃饭
+      - key: id-love-to-but-listen
+        type: pattern_drill
+        title: 听懂 I'd love to, but
+        pattern: I'd love to, but [clause].
+        patternMeaning: 我很想去，不过……
+        direction: en_to_zh
+        items:
+          - en: I'd love to, but I can't tonight.
+            answer: 我很想去，不过今晚不行。
+            hint: can't tonight 是今晚不行
+          - en: He'd love to, but he already has plans.
+            answer: 他很想去，不过已经有安排了。
+            hint: 换成 he
+          - en: 'A: Want to join us for dinner? B: I''d love to, but I have to work.'
+            answer: A：想和我们一起吃晚饭吗？B：我很想去，不过我得工作。
+            hint: have to work 是得工作
+      - key: id-love-to-but-expand
+        type: sentence_decomposition
+        title: 从很愿意扩到不过有事，再说下次吧
+        sourceKind: pattern
+        sourceText: I'd love to, but [clause].
+        fullSentence: I'd love to, but I'm busy tonight. Maybe next time.
+        fullSentenceZh: 我很想去，不过今晚有事。下次吧。
+        levels:
+          - level: 1
+            label: 先说愿意
+            en: I'd love to.
+            zh: 我很愿意。
+            hint: 用 I'd love to
+            highlight: ''
+          - level: 2
+            label: 加上原因
+            en: I'd love to, but I'm busy tonight.
+            zh: 我很想去，不过今晚有事。
+            hint: but 后面接原因
+            highlight: but I'm busy tonight
+          - level: 3
+            label: 补下次吧
+            en: I'd love to, but I'm busy tonight. Maybe next time.
+            zh: 我很想去，不过今晚有事。下次吧。
+            hint: Maybe next time 放在后面
+            highlight: Maybe next time

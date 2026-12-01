@@ -1,0 +1,41 @@
+learning:
+  exercises:
+    pipeline:
+      - key: not-really-into
+        type: pattern_drill
+        title: I'm not really into：运动、晚出去、逛街、恐怖片
+        pattern: I'm not really into [noun / V-ing].
+        patternMeaning: 我不太喜欢……
+        direction: zh_to_en
+        items:
+          - zh: 我对运动不是特别感兴趣。
+            answer: I'm not really into sports.
+            hint: into 表示感兴趣
+          - zh: 我不太喜欢很晚出去。
+            answer: I'm not really into going out late.
+            hint: going out late 用 V-ing
+          - zh: 她其实不太喜欢逛街。
+            answer: She's not really into shopping.
+            hint: shopping 是逛街
+          - zh: 不是讨厌。我对这类电影没什么兴趣。
+            answer: It's not that I hate them. I'm not really into them.
+            hint: them 指某类东西
+          - zh: 你喜欢恐怖片吗？不太喜欢，我对这类电影没什么兴趣。
+            answer: 'A: Do you like horror movies? B: Not really. I''m not really into them.'
+            hint: Not really 先接住
+      - key: not-really-into-listen
+        type: pattern_drill
+        title: 听懂 I'm not really into
+        pattern: I'm not really into [noun / V-ing].
+        patternMeaning: 我不太喜欢……
+        direction: en_to_zh
+        items:
+          - en: I'm not really into shopping.
+            answer: 我其实不太喜欢逛街。
+            hint: shopping 是逛街
+          - en: He's not really into sports.
+            answer: 他对运动不是特别感兴趣。
+            hint: 换成 he
+          - en: 'A: Do you like horror movies? B: Not really. I''m not really into them.'
+            answer: A：你喜欢恐怖片吗？B：不太喜欢，我对这类电影没什么兴趣。
+            hint: horror movies 是恐怖片

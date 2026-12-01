@@ -4,6 +4,7 @@ WORKDIR /app
 ARG NPM_REGISTRY=https://registry.npmmirror.com
 
 COPY package.json pnpm-lock.yaml pnpm-workspace.yaml ./
+COPY patches patches
 COPY apps/frontend/package.json apps/frontend/package.json
 
 RUN corepack enable && corepack prepare pnpm@latest --activate
@@ -38,6 +39,7 @@ WORKDIR /app
 ARG NPM_REGISTRY=https://registry.npmmirror.com
 
 COPY package.json pnpm-lock.yaml pnpm-workspace.yaml ./
+COPY patches patches
 COPY apps/frontend/package.json apps/frontend/package.json
 COPY apps/company/package.json apps/company/package.json
 

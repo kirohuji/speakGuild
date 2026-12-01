@@ -1,0 +1,41 @@
+learning:
+  exercises:
+    pipeline:
+      - key: can-i-get-to-go
+        type: pattern_drill
+        title: Can I get ... to go：这个、咖啡、她、我们
+        pattern: Can I get [something] to go?
+        patternMeaning: 我可以要外带的……吗？
+        direction: zh_to_en
+        items:
+          - zh: 这个可以外带吗？
+            answer: Can I get this to go?
+            hint: this 指手上这份
+          - zh: 我可以再要一杯外带咖啡吗？
+            answer: Can I get a coffee to go as well?
+            hint: as well 是也、另外
+          - zh: 她的三明治可以外带吗？
+            answer: Can she get the sandwich to go?
+            hint: 换成 she
+          - zh: 这个我要堂食，不要外带。
+            answer: Can I get this for here, not to go?
+            hint: for here 对上 to go
+          - zh: 我们可以要两杯外带咖啡吗？
+            answer: Can we get two coffees to go?
+            hint: 换成 we
+      - key: can-i-get-to-go-listen
+        type: pattern_drill
+        title: 听懂 Can I get ... to go
+        pattern: Can I get [something] to go?
+        patternMeaning: 我可以要外带的……吗？
+        direction: en_to_zh
+        items:
+          - en: Can I get the rest to go?
+            answer: 剩下的可以打包吗？
+            hint: the rest 是剩下的
+          - en: Can they get the salads to go?
+            answer: 他们的沙拉可以外带吗？
+            hint: they 用 Can they
+          - en: 'A: Anything to drink? B: Can I get a coffee to go?'
+            answer: A：要喝点什么吗？B：我可以要一杯外带咖啡吗？
+            hint: to go 说明是外带

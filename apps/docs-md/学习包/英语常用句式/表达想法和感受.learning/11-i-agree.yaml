@@ -1,0 +1,41 @@
+learning:
+  exercises:
+    pipeline:
+      - key: i-agree
+        type: pattern_drill
+        title: I agree：同意你、不太确定同意、不同意
+        pattern: I agree with [someone].
+        patternMeaning: 我同意……
+        direction: zh_to_en
+        items:
+          - zh: 我同意你的看法。
+            answer: I agree with you.
+            hint: agree with 后接人
+          - zh: 嗯，我同意。
+            answer: Yeah, I agree.
+            hint: 可单独说 I agree
+          - zh: 我不太确定我是否同意。
+            answer: I'm not sure I agree.
+            hint: 更柔和的保留
+          - zh: 我不同意这个计划。
+            answer: I don't agree with this plan.
+            hint: don't agree with 是不同意
+          - zh: 我觉得我们应该等一下。嗯，我同意。
+            answer: 'A: I think we should wait. B: Yeah, I agree.'
+            hint: Yeah 先接住
+      - key: i-agree-listen
+        type: pattern_drill
+        title: 听懂同意不同意
+        pattern: I agree with [someone].
+        patternMeaning: 我同意……
+        direction: en_to_zh
+        items:
+          - en: I agree with you.
+            answer: 我同意你的看法。
+            hint: with you 是同意你
+          - en: I'm not sure I agree.
+            answer: 我不太确定我是否同意。
+            hint: not sure 让语气更软
+          - en: 'A: I think we should wait. B: Yeah, I agree.'
+            answer: A：我觉得我们应该等一下。B：嗯，我同意。
+            hint: I agree 是我同意

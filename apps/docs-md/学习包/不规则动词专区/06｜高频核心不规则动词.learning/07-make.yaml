@@ -1,0 +1,61 @@
+learning:
+  exercises:
+    pipeline:
+      - key: 07-make-forms
+        type: pattern_drill
+        title: make：三种形式选用
+        pattern: make / made / made
+        patternMeaning: 制作；促成；使得。
+        direction: zh_to_en
+        items:
+          - zh: 大多数晚上我都会做晚饭。（原形）
+            answer: I make dinner most evenings.
+            hint: 习惯/现在：用原形 V1
+          - zh: 我们在报告里犯了一个错误。（过去式）
+            answer: We made a mistake in the report.
+            hint: 过去事件：用过去式 V2
+          - zh: 我已经做出决定了。（过去分词）
+            answer: I have made my decision.
+            hint: 完成时或被动：用过去分词 V3
+      - key: 07-make-forms-listen
+        type: pattern_drill
+        title: 听辨 make 的形式
+        pattern: make / made / made
+        patternMeaning: 制作；促成；使得。
+        direction: en_to_zh
+        items:
+          - en: I make dinner most evenings.
+            answer: 大多数晚上我都会做晚饭。（原形）
+            hint: 先找时态线索，再判断是 V1 / V2 / V3
+          - en: We made a mistake in the report.
+            answer: 我们在报告里犯了一个错误。（过去式）
+            hint: 先找时态线索，再判断是 V1 / V2 / V3
+          - en: I have made my decision.
+            answer: 我已经做出决定了。（过去分词）
+            hint: 先找时态线索，再判断是 V1 / V2 / V3
+      - key: 07-make-form-ladder
+        type: sentence_decomposition
+        title: make：从现在到过去再到完成
+        sourceKind: pattern
+        sourceText: make / made / made
+        fullSentence: I have made my decision.
+        fullSentenceZh: 我已经做出决定了。
+        levels:
+          - level: 1
+            label: 现在/习惯（V1）
+            en: I make dinner most evenings.
+            zh: 大多数晚上我都会做晚饭。
+            hint: 习惯/现在：用原形 V1
+            highlight: ''
+          - level: 2
+            label: 过去事件（V2）
+            en: We made a mistake in the report.
+            zh: 我们在报告里犯了一个错误。
+            hint: 过去事件：用过去式 V2
+            highlight: ''
+          - level: 3
+            label: 完成/被动（V3）
+            en: I have made my decision.
+            zh: 我已经做出决定了。
+            hint: 完成时或被动：用过去分词 V3
+            highlight: ''

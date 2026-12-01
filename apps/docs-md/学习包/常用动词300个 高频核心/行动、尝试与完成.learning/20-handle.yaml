@@ -1,0 +1,385 @@
+learning:
+  exercises:
+    pipeline:
+      - key: handle-this-problem
+        kind: chunk
+        type: chunk_substitution
+        title: 说处理这个问题
+        chunk: handle this problem
+        chunkMeaning: 接手处理难题
+        direction: zh_to_en
+        items:
+          - zh: 我来处理这个问题。
+            answer: I'll handle this problem.
+            hint: I'll handle
+          - zh: 经理让她先处理这个投诉问题。
+            answer: The manager asked her to handle this problem first.
+            hint: asked her to
+          - zh: 单靠邮件很难处理这种复杂问题。
+            answer: Email alone makes it hard to handle this problem.
+            hint: Email alone
+      - key: handled-situation-well
+        kind: chunk
+        type: chunk_substitution
+        title: 说局面应对得好
+        chunk: handled the situation well
+        chunkMeaning: 把情况处理妥当
+        direction: zh_to_en
+        items:
+          - zh: 她把突发状况处理得很好。
+            answer: She handled the situation well.
+            hint: handled the situation well
+          - zh: 安保人员冷静地应对了混乱场面。
+            answer: Security handled the situation well despite the chaos.
+            hint: despite the chaos
+          - zh: 主持人用笑话化解尴尬，场面应付得漂亮。
+            answer: The host handled the awkward situation well with humor.
+            hint: with humor
+      - key: handles-pressure-well
+        kind: chunk
+        type: chunk_substitution
+        title: 说扛压能力强
+        chunk: handles pressure well
+        chunkMeaning: 善于应对压力
+        direction: zh_to_en
+        items:
+          - zh: 她在高压下依旧发挥稳定。
+            answer: She handles pressure well.
+            hint: handles pressure well
+          - zh: 守门员临场向来能顶住压力。
+            answer: The goalie has always handled pressure well in clutch moments.
+            hint: in clutch moments
+          - zh: 新职位要选能承压的人。
+            answer: For the new role, pick someone who handles pressure well.
+            hint: pick someone who
+      - key: ill-handle-this-task
+        kind: chunk
+        type: chunk_substitution
+        title: 说这事我来做
+        chunk: I'll handle this task
+        chunkMeaning: 由我负责这项任务
+        direction: zh_to_en
+        items:
+          - zh: 这项跟进我来处理。
+            answer: I'll handle this task.
+            hint: I'll handle this task
+          - zh: 排班冲突了，他说加班那班他来做。
+            answer: When schedules clashed, he said he'll handle this task on the overtime shift.
+            hint: overtime shift
+          - zh: 客户非要对接人，组长说对接她来做。
+            answer: The client wanted one contact, so the lead said she'll handle this task.
+            hint: the lead said
+      - key: handle-it-yourself
+        kind: chunk
+        type: chunk_substitution
+        title: 说自己搞定
+        chunk: handle it yourself
+        chunkMeaning: 自己处理
+        direction: zh_to_en
+        items:
+          - zh: 这次你得自己搞定。
+            answer: You need to handle it yourself this time.
+            hint: this time
+          - zh: 教程写明：小问题请用户自行处理。
+            answer: The guide says minor issues—handle it yourself.
+            hint: minor issues
+          - zh: 爸没时间修，让我自己学着处理。
+            answer: Dad had no time, so I had to handle it myself.
+            hint: handle it myself
+      - key: handle-well-chunk
+        kind: chunk
+        type: chunk_substitution
+        title: 说处理得好
+        chunk: handle well
+        chunkMeaning: 应对得体
+        direction: zh_to_en
+        items:
+          - zh: 你把那段反馈应对得很好。
+            answer: You handled that feedback well.
+            hint: handled that feedback well
+          - zh: 实习生出乎意料地把接待办得很好。
+            answer: The intern handled the reception well beyond expectations.
+            hint: beyond expectations
+          - zh: 团队希望他能更好地处理冲突。
+            answer: The team wants him to handle conflicts well.
+            hint: handle conflicts
+      - key: handle-carefully
+        kind: chunk
+        type: chunk_substitution
+        title: 说小心操作
+        chunk: handle carefully
+        chunkMeaning: 谨慎处理
+        direction: zh_to_en
+        items:
+          - zh: 请小心搬这些设备。
+            answer: Handle the equipment carefully.
+            hint: Handle the equipment carefully
+          - zh: 敏感数据要格外小心处理。
+            answer: Handle sensitive data carefully.
+            hint: sensitive data
+          - zh: 考古队被提醒要轻拿轻放陶器。
+            answer: The dig crew was told to handle the pottery carefully.
+            hint: pottery
+      - key: handle-stress
+        kind: chunk
+        type: chunk_substitution
+        title: 说应对压力
+        chunk: handle stress
+        chunkMeaning: 消化压力
+        direction: zh_to_en
+        items:
+          - zh: 每个人抗压方式不同。
+            answer: Everyone handles stress differently.
+            hint: Everyone handles stress differently
+          - zh: 冥想帮她更好地应对压力。
+            answer: Meditation helps her handle stress better.
+            hint: handle stress better
+          - zh: 没运动，他就很难扛住期末压力。
+            answer: Without exercise, he can't handle stress during finals.
+            hint: during finals
+      - key: handle-responsibility
+        kind: chunk
+        type: chunk_substitution
+        title: 说能担更多责任
+        chunk: handle responsibility
+        chunkMeaning: 承担责任
+        direction: zh_to_en
+        items:
+          - zh: 她已准备好承担更多责任。
+            answer: She's ready to handle more responsibility.
+            hint: ready to handle more
+          - zh: 晋升前要看他能否扛住管理职责。
+            answer: Before promotion, check whether he can handle the responsibility.
+            hint: can handle the responsibility
+          - zh: 别把所有责任都压在孩子身上。
+            answer: Don't make kids handle adult-level responsibility alone.
+            hint: adult-level
+      - key: too-much-to-handle
+        kind: chunk
+        type: chunk_substitution
+        title: 说吃不消了
+        chunk: too much to handle
+        chunkMeaning: 难以应付
+        direction: zh_to_en
+        items:
+          - zh: 工作量已经让人吃不消。
+            answer: The workload became too much to handle.
+            hint: workload became too much
+          - zh: 同时管三个项目对他太多了。
+            answer: Running three projects at once was too much to handle for him.
+            hint: Running three projects
+          - zh: 情绪崩溃时，任何额外消息都难承受。
+            answer: When you're burned out, one more message can feel too much to handle.
+            hint: feel too much
+      - key: handle-listen
+        kind: chunk
+        type: chunk_substitution
+        title: 听懂 handle 相关说法
+        chunk: handle
+        chunkMeaning: 处理；应对
+        direction: en_to_zh
+        items:
+          - en: She handled the conversation much better than I expected.
+            answer: 她把那场对话应对得比我预想的好得多。
+            hint: much better than I expected
+          - en: I can handle the technical part if you cover the client calls.
+            answer: 客户电话你来，技术部分我能处理。
+            hint: technical part
+          - en: The workload became too much to handle after the layoffs.
+            answer: 裁员之后，工作量变得让人难以承受。
+            hint: after the layoffs
+      - key: handle-state
+        type: vocab_sentence_building
+        title: 说清楚由谁处理、怎么处理
+        vocabWord: handle
+        vocabMeaning: 处理；应对
+        direction: zh_to_en
+        patterns:
+          - chunk: handle well
+            items:
+              - zh: 希望你能把赔偿谈判处理好。
+                answer: I hope you can handle the compensation talks well.
+                hint: compensation talks
+              - zh: 他没把媒体问询处理好。
+                answer: He didn't handle the press questions well.
+                hint: press questions
+          - chunk: handle stress
+            items:
+              - zh: 夜班护士靠简短午休缓解压力。
+                answer: Night-shift nurses handle stress with short naps.
+                hint: short naps
+              - zh: 你先学怎么在考试季抗压。
+                answer: Learn to handle stress during exam season first.
+                hint: exam season
+          - chunk: handle responsibility
+            items:
+              - zh: 小组长要能承担值班责任。
+                answer: Team leads must handle on-call responsibility.
+                hint: on-call responsibility
+              - zh: 她不想独自扛整个预算责任。
+                answer: She doesn't want to handle budget responsibility alone.
+                hint: budget responsibility
+      - key: handle-problem-other
+        type: pattern_drill
+        title: 说处理别的问题
+        pattern: handle a problem
+        patternMeaning: 处理问题
+        direction: zh_to_en
+        items:
+          - zh: 前端能先处理显示异常。
+            answer: The front end can handle the display problem first.
+            hint: display problem
+          - zh: 谁来处理供应链延误？
+            answer: Who will handle the supply-chain problem?
+            hint: supply-chain
+          - zh: 我们得在同一周内处理欠款问题。
+            answer: We need to handle the overdue-payment problem within the week.
+            hint: within the week
+      - key: handle-situation-other
+        type: pattern_drill
+        title: 说应对别的局面
+        pattern: handle a situation
+        patternMeaning: 应对情况
+        direction: zh_to_en
+        items:
+          - zh: 培训教新人如何处置冲突场面。
+            answer: Training teaches newcomers how to handle conflict situations.
+            hint: conflict situations
+          - zh: 她在停电时冷静处置门店局面。
+            answer: She handled the blackout situation calmly in the store.
+            hint: blackout situation
+          - zh: 没有预案就很难应对骚动场面。
+            answer: Without a plan, it's hard to handle a crowd situation.
+            hint: crowd situation
+      - key: handle-pressure-other
+        type: pattern_drill
+        title: 说在别的情境下承压
+        pattern: handle pressure
+        patternMeaning: 应对压力
+        direction: zh_to_en
+        items:
+          - zh: 大赛经验帮他扛住终盘压力。
+            answer: Tournament experience helps him handle endgame pressure.
+            hint: endgame pressure
+          - zh: CEO 要能在股东大会压力下讲清楚战略。
+            answer: The CEO must handle shareholder-meeting pressure while explaining strategy.
+            hint: shareholder-meeting
+          - zh: 孤立练习让孩子学会承受射门压力。
+            answer: Isolated drills teach kids to handle shooting pressure.
+            hint: shooting pressure
+      - key: handle-task-other
+        type: pattern_drill
+        title: 说负责别的任务
+        pattern: handle a task
+        patternMeaning: 接手任务
+        direction: zh_to_en
+        items:
+          - zh: 助理负责处理差旅预订。
+            answer: The assistant handles travel-booking tasks.
+            hint: travel-booking
+          - zh: 今晚我处理数据导入任务。
+            answer: I'll handle the data-import task tonight.
+            hint: data-import
+          - zh: 机器人能处理重复录入任务。
+            answer: Bots can handle repetitive data-entry tasks.
+            hint: repetitive data-entry
+      - key: handle-yourself-other
+        type: pattern_drill
+        title: 说独自处理别的事
+        pattern: handle something yourself
+        patternMeaning: 自己动手处理
+        direction: zh_to_en
+        items:
+          - zh: 退换货请顾客在App内自行办理。
+            answer: Customers should handle returns themselves in the app.
+            hint: returns themselves
+          - zh: 他坚持自己处理报税。
+            answer: He insisted on handling taxes himself.
+            hint: handling taxes
+          - zh: 孩子要学会自己收拾烂摊子。
+            answer: Kids need to learn to handle messes themselves.
+            hint: messes themselves
+      - key: handle-carefully-other
+        type: pattern_drill
+        title: 说谨慎对待别的事物
+        pattern: handle carefully
+        patternMeaning: 小心处理
+        direction: zh_to_en
+        items:
+          - zh: 化验样本必须全程冷链小心搬运。
+            answer: Lab samples must be handled carefully on cold chain throughout.
+            hint: cold chain
+          - zh: 讨论隐私话题时要谨慎措辞。
+            answer: Handle privacy topics carefully in discussion.
+            hint: privacy topics
+          - zh: 把这些镜片当易碎品轻放。
+            answer: Handle these lenses carefully like fragile goods.
+            hint: fragile goods
+      - key: too-much-other
+        type: pattern_drill
+        title: 说别的事也吃不消
+        pattern: too much to handle
+        patternMeaning: 难以承受
+        direction: zh_to_en
+        items:
+          - zh: 单人带娃出差对她太难了。
+            answer: Business travel solo with a toddler was too much to handle.
+            hint: solo with a toddler
+          - zh: 舆情发酵后，公关量几乎扛不住。
+            answer: After the story blew up, PR volume was too much to handle.
+            hint: PR volume
+          - zh: 期末叠加兼职，他觉得快撑不住。
+            answer: Finals plus a side job felt too much to handle for him.
+            hint: Finals plus
+      - key: handle-situation-build
+        type: sentence_decomposition
+        title: 把应对局面说完整
+        sourceKind: chunk
+        sourceText: handled the situation well
+        fullSentence: She handled the situation well because she listened first and repeated the customer's concern before offering a fix.
+        fullSentenceZh: 她把局面处理得很好，因为她先倾听并复述了客户的顾虑，再给出解决办法。
+        levels:
+          - level: 1
+            label: 核心句
+            en: She handled the situation well.
+            zh: 她把局面处理得很好。
+            highlight: ''
+            hint: 先说她把局面处理好
+          - level: 2
+            label: 加做法
+            en: She handled the situation well because she listened first.
+            zh: 她把局面处理得很好，因为她先倾听。
+            highlight: because she listened first
+            hint: 加上因为她先倾听
+          - level: 3
+            label: 完整句
+            en: She handled the situation well because she listened first and repeated the customer's concern before offering a fix.
+            zh: 她把局面处理得很好，因为她先倾听并复述了客户的顾虑，再给出解决办法。
+            highlight: before offering a fix
+            hint: 补上复述顾虑再给办法
+      - key: handle-task-build
+        type: sentence_decomposition
+        title: 把接手任务说完整
+        sourceKind: chunk
+        sourceText: I'll handle this task
+        fullSentence: I'll handle this task after the stand-up, so you can finish the release notes first.
+        fullSentenceZh: 站会之后这项任务我来做，这样你能先写完发布说明。
+        levels:
+          - level: 1
+            label: 核心句
+            en: I'll handle this task.
+            zh: 这项任务我来做。
+            highlight: ''
+            hint: 先说这项任务我来做
+          - level: 2
+            label: 加时间
+            en: I'll handle this task after the stand-up.
+            zh: 站会之后这项任务我来做。
+            highlight: after the stand-up
+            hint: 加上站会之后
+          - level: 3
+            label: 完整句
+            en: I'll handle this task after the stand-up, so you can finish the release notes first.
+            zh: 站会之后这项任务我来做，这样你能先写完发布说明。
+            highlight: finish the release notes first
+            hint: 补上让你先写完发布说明

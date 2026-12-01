@@ -1,0 +1,47 @@
+learning:
+  vocabulary:
+    - originally
+    - live
+    - name
+    - call
+    - coworker
+    - introduce
+    - meet
+    - finance
+    - education
+    - developer
+    - designer
+    - graphic
+    - music
+    - movies
+    - hiking
+    - cooking
+  chunks:
+    - What's your name?
+    - What should I call you?
+    - Where are you from?
+    - Where do you live?
+    - What do you do?
+    - What are you into?
+    - This is my coworker, Sarah.
+  patterns:
+    - My name is [name].
+    - I'm [name].
+    - You can call me [name].
+    - What should I call [someone]?
+    - I'm from [place].
+    - I'm originally from [place].
+    - I live in [place].
+    - I'm from [place], but I live in [place] now.
+    - I'm a [noun].
+    - I work as a [noun].
+    - I work in [noun].
+    - What kind of [noun] are you into?
+    - I'm into [noun].
+    - This is [someone].
+    - This is my [noun], [someone].
+    - Have you met [someone]?
+    - Let me introduce you to [someone].
+  exercises:
+    enabled: true
+    pipeline: []

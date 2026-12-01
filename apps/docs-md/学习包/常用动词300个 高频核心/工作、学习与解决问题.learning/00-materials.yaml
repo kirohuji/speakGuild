@@ -1,0 +1,1581 @@
+learning:
+  vocabulary:
+    - perform
+    - perform under pressure
+    - perform poorly
+    - perform a check
+    - perform an analysis
+    - perform live
+    - operate
+    - operate safely
+    - operate normally
+    - operate independently
+    - operate remotely
+    - operate at full capacity
+    - run
+    - run automatically
+    - run in the background
+    - run into a problem
+    - run out of
+    - run through
+    - carry
+    - carry out instructions
+    - carry out research
+    - carry information
+    - carry a risk
+    - carry forward
+    - deliver
+    - deliver value
+    - deliver a message
+    - deliver on a promise
+    - deliver a speech
+    - provide
+    - provide support
+    - provide information
+    - provide feedback
+    - provide resources
+    - provide a solution
+    - maintain
+    - regularly maintain
+    - maintain stability
+    - maintain standards
+    - maintain control
+    - maintain contact
+    - coordinate
+    - closely coordinate
+    - coordinate efforts
+    - coordinate schedules
+    - coordinate the rollout
+    - coordinate across teams
+    - arrange
+    - arrange a meeting
+    - arrange transportation
+    - arrange in order
+    - arrange a visit
+    - arrange everything
+    - schedule
+    - schedule in advance
+    - schedule a call
+    - schedule an appointment
+    - schedule a reminder
+    - assign
+    - assign responsibility
+    - assign work
+    - assign priority
+    - assign resources
+    - monitor
+    - closely monitor
+    - continuously monitor
+    - monitor changes
+    - monitor usage
+    - track
+    - carefully track
+    - track spending
+    - track a delivery
+    - track attendance
+    - measure
+    - accurately measure
+    - measure effectiveness
+    - measure impact
+    - analyze
+    - carefully analyze
+    - analyze patterns
+    - analyze performance
+    - analyze the feedback
+    - identify
+    - correctly identify
+    - quickly identify
+    - identify patterns
+    - identify risks
+    - identify areas for improvement
+    - resolve
+    - fully resolve
+    - quickly resolve
+    - resolve successfully
+    - resolve a disagreement
+    - resolve to do
+    - process
+    - automatically process
+    - process quickly
+    - process files in batches
+    - process step by step
+    - implement
+    - successfully implement
+    - fully implement
+    - implement changes
+    - implement in stages
+    - implement a change across teams
+    - verify
+    - carefully verify
+    - independently verify
+    - verify accuracy
+    - verify results
+    - adjust
+    - slightly adjust
+    - adjust settings
+    - adjust expectations
+    - adjust accordingly
+    - update
+    - regularly update
+    - update to the latest version
+    - update status
+    - replace
+    - completely replace
+    - gradually replace
+    - replace equipment
+    - replace manually
+    - install
+    - properly install
+    - install manually
+    - install an update
+    - install from scratch
+    - come pre-installed
+    - configure
+    - properly configured
+    - manually configure
+    - configure access
+  chunks:
+    - system performs several tasks automatically
+    - system performs this operation automatically
+    - model performs well on this dataset
+    - each component performs a different function
+    - check is performed by the system
+    - performs well under pressure
+    - old version performed poorly
+    - perform a final check before deployment
+    - performed a detailed analysis
+    - band performed live last night
+    - only trained staff may operate the machine
+    - a single person can operate the lighting system
+    - system operates continuously
+    - company operates in several countries
+    - device can operate under extreme conditions
+    - make sure the equipment is operated safely
+    - system is now operating normally
+    - each unit can operate independently
+    - can operate the camera remotely
+    - plant is operating at full capacity
+    - run the program again
+    - run more tests
+    - runs a small business
+    - server runs all day
+    - everything is running smoothly now
+    - job runs automatically every night
+    - process runs in the background
+    - ran into a problem during testing
+    - 'we''re running out of storage'
+    - run through the checklist once more
+    - carry this box
+    - carried the files to the office
+    - team carried out the test
+    - company carried out an internal investigation
+    - role carries responsibility for the budget
+    - system carries out the instructions automatically
+    - carried out research on user behavior
+    - signal carries information
+    - change carries some risk
+    - carried the idea forward into the next version
+    - package was delivered this morning
+    - files were delivered to the client
+    - new approach delivered better results
+    - platform delivers services online
+    - delivered a clear presentation
+    - deliver on time
+    - product must deliver real value
+    - could you deliver this message to her
+    - company needs to deliver on its promise
+    - delivered a short speech at the opening
+    - system provides useful information
+    - course provides learners with practical examples
+    - provide support for new users
+    - account provides access to advanced features
+    - report provides evidence for the claim
+    - company provides technical support
+    - provide more information
+    - users can provide feedback directly
+    - platform provides learning resources
+    - tool provides a simple solution
+    - team maintains several servers
+    - 'it''s difficult to maintain quality at scale'
+    - takes effort to maintain a relationship
+    - maintain a balance between speed and quality
+    - equipment must be properly maintained
+    - system is regularly maintained
+    - update improves performance while maintaining stability
+    - maintain high standards
+    - managed to maintain control of the situation
+    - maintained contact after the project ended
+    - coordinates the entire project
+    - 'I''ll coordinate with the design team'
+    - coordinate our activities
+    - coordinates between engineering and sales
+    - response was well coordinated
+    - teams need to coordinate closely
+    - coordinate our efforts
+    - 'it''s difficult to coordinate everyone''s schedules'
+    - I’ll coordinate the rollout with customer support
+    - coordinate across three teams
+    - 'I''ll arrange the meeting'
+    - arranged for transport
+    - arranged for a technician to come
+    - arranged to meet at six
+    - arranged the files by date
+    - 'I''ll arrange a meeting for tomorrow'
+    - hotel arranged transportation for us
+    - arrange the items in order
+    - arrange a visit for next week
+    - 'I''ve scheduled a meeting for Friday'
+    - scheduled the update for Monday
+    - train is scheduled to arrive at six
+    - test is scheduled for tomorrow
+    - scheduled two technicians to inspect the equipment
+    - work was scheduled weeks in advance
+    - let’s schedule a call for Thursday morning
+    - scheduled a dental appointment for next week
+    - scheduled a reminder for nine tomorrow
+    - scheduled the training around everyone’s shifts
+    - manager assigned several tasks
+    - assigned me a new task
+    - issue was assigned to the engineering team
+    - each person was assigned a role
+    - was assigned to the new project
+    - responsibility should be clearly assigned
+    - lead assigns work based on priority
+    - each issue is assigned a priority
+    - assign more resources to testing
+    - manager assigned me to check the figures
+    - monitor the system continuously
+    - tool monitors application performance
+    - monitor progress closely
+    - software monitors network activity
+    - process is monitored automatically
+    - 'we''ll closely monitor the situation'
+    - server is continuously monitored
+    - monitor changes over time
+    - dashboard monitors resource usage
+    - monitored the system for signs of overload
+    - track progress every week
+    - system tracks every change
+    - app can track your location
+    - use tickets to track issues
+    - can track where the parcel is
+    - carefully track user behavior
+    - track your results over time
+    - started tracking my spending
+    - can track your delivery online
+    - school tracks attendance daily
+    - measured the distance
+    - need a better way to measure performance
+    - test results can help measure progress
+    - memory is measured in gigabytes
+    - measure our results against clear goals
+    - 'it''s difficult to accurately measure improvement'
+    - measure the effectiveness of the change
+    - study measures the impact of the policy
+    - measured how long each step took
+    - room measures four metres across
+    - analyzed the data carefully
+    - analyze the problem first
+    - team is analyzing the results
+    - system analyzes user behavior
+    - samples were analyzed for contamination
+    - carefully analyzed what went wrong
+    - model analyzes patterns in the data
+    - analyzed performance after the update
+    - analyzed the feedback before revising the course
+    - team analyzed why the test had failed
+    - identified several problems
+    - team identified the cause of the failure
+    - identified the problem as a wiring fault
+    - police identified the man
+    - device can be identified by its serial number
+    - system correctly identified the object
+    - quickly identified the problem
+    - model identifies patterns automatically
+    - identify potential risks early
+    - review identified several areas for improvement
+    - update resolved the issue
+    - managed to resolve the conflict
+    - dispute was resolved peacefully
+    - resolve this problem quickly
+    - issue has now been resolved
+    - problem has not been fully resolved
+    - team quickly resolved the issue
+    - conflict was successfully resolved
+    - met in person to resolve the disagreement
+    - resolved to finish the course by June
+    - server processes large amounts of data
+    - takes time to process new information
+    - your request is being processed
+    - payment was processed successfully
+    - software processes the image automatically
+    - system automatically processes incoming files
+    - model can process requests quickly
+    - process the files in batches overnight
+    - needed some time to process the news
+    - information is processed step by step
+    - implemented the plan last month
+    - team implemented a temporary solution
+    - implemented the new feature yesterday
+    - company implemented a new policy
+    - change will be implemented gradually
+    - team successfully implemented the change
+    - system has not been fully implemented yet
+    - 'we''ll implement the changes next week'
+    - we’ll implement the new policy in stages
+    - implemented the change across all teams
+    - verify the information first
+    - users must verify their identity
+    - verify that the service is running
+    - verify whether the fix worked
+    - result has been independently verified
+    - carefully verified each entry against the original document
+    - findings were independently verified
+    - verify the accuracy of the data
+    - run the test again to verify the results
+    - verify the address against the customer’s record
+    - adjust the settings
+    - took me time to adjust to the new schedule
+    - can adjust the volume here
+    - system adjusts based on user behavior
+    - plan may need to be adjusted
+    - slightly adjusted the layout
+    - try adjusting the settings first
+    - may need to adjust our expectations
+    - 'we''ll monitor the results and adjust accordingly'
+    - I’m still adjusting to working from home
+    - updated the software
+    - update your contact information
+    - 'I''ll update you on the progress tomorrow'
+    - document is updated regularly
+    - keep your software updated
+    - regularly update the database
+    - app updates the figures automatically
+    - update the task status
+    - I’ll keep you updated
+    - replace the old server
+    - replaced the old cable with a new one
+    - old model was replaced by a newer one
+    - replaced him as team leader
+    - damaged part needs to be replaced
+    - 'new tool won''t completely replace the old process'
+    - digital systems gradually replaced paper records
+    - replace some equipment
+    - replace the filter when it wears out
+    - can replace the value manually
+    - installed the software yesterday
+    - technician installed the new router
+    - install the app on your phone
+    - update has already been installed
+    - can install it from the official website
+    - make sure the driver is properly installed
+    - may need to install it manually
+    - device installed the update overnight
+    - install the system from scratch
+    - app comes pre-installed on the phone
+    - configured the system yesterday
+    - can configure the settings manually
+    - configured the server to restart automatically
+    - machine is configured for high performance
+    - system is configured to send alerts automatically
+    - make sure the network is properly configured
+    - can manually configure the connection
+    - configured the laptop for classroom use
+    - an administrator configured access for the new team
+    - printer was configured incorrectly
+    - model performs well on simple tasks
+    - perform a few checks before releasing the update
+    - a tool can perform the task correctly without
+    - device can operate without an internet connection
+    - only authorized users are allowed to operate the system
+    - company operates differently in each market
+    - running a project well requires more than just
+    - carried out several experiments before choosing the final approach
+    - system automatically carries out routine checks
+    - some decisions carry more risk than they seem
+    - courier delivered the package to the wrong address
+    - delivered the first working version in less than
+    - team delivered everything that had been promised
+    - good tools provide structure without limiting flexibility
+    - maintain the equipment ourselves
+    - 'it''s difficult to maintain focus when you''re constantly interrupted'
+    - need a process
+    - coordinate the frontend and backend changes carefully
+    - coordinated with several teams before making the final schedule
+    - coordinated the delivery with the warehouse team
+    - 'I''ve arranged for someone to check the equipment tomorrow'
+    - arrange the information in a clearer order
+    - everything had been arranged before the team arrived
+    - scheduled the maintenance for Sunday evening
+    - some tasks are easier to finish when you
+    - each bug should be assigned to someone
+    - teacher assigned us a short writing task
+    - clear ownership makes assigned work easier to track
+    - monitor error rates after every release
+    - system monitors changes
+    - started tracking how much time I actually spend
+    - ticket system helps us track each issue from
+    - 'if you don''t track progress'
+    - 'it''s easier to improve something when you can'
+    - measure response time before and after every major change
+    - not everything that matters is easy to measure
+    - analyzed the failed requests and found a clear pattern
+    - before changing the system
+    - analyzing your mistakes can show you which patterns
+    - identified the bug after analyzing the logs
+    - 'first step is to identify what you''re actually'
+    - issue was resolved after we changed the configuration
+    - should resolve the underlying problem rather than keep
+    - some disagreements can be resolved simply by clarifying
+    - system processes each file before storing it
+    - needed some time to process all the information
+    - processing data is only useful if the result
+    - implemented the simplest solution first
+    - a strategy has little value if nobody can
+    - verify the result before drawing any conclusions
+    - after implementing the fix
+    - never assume important data is correct without verifying it
+    - 'can adjust the difficulty based on the user''s performance'
+    - good systems should be flexible enough to adjust
+    - update the document whenever the process changes
+    - 'I''ll keep you updated if anything changes'
+    - updating software regularly can prevent many avoidable problems
+    - replaced the old database with a simpler system
+    - damaged component needs to be replaced rather than repaired
+    - 'new tools often change people''s work without completely'
+    - 'installed the latest version but haven''t configured it yet'
+    - software needs to be installed on every machine
+    - always check the requirements before installing a new system
+    - configured the system to save backups automatically
+    - many technical problems come from systems
+    - perform under pressure
+    - perform poorly
+    - perform a check
+    - perform an analysis
+    - perform live
+    - operate safely
+    - operate normally
+    - operate independently
+    - operate remotely
+    - operate at full capacity
+    - run automatically
+    - run in the background
+    - run into a problem
+    - run through
+    - carry out instructions
+    - carry out research
+    - carry information
+    - carry a risk
+    - carry forward
+    - deliver value
+    - deliver a message
+    - deliver on a promise
+    - deliver a speech
+    - provide support
+    - provide information
+    - provide feedback
+    - provide resources
+    - provide a solution
+    - regularly maintain
+    - maintain stability
+    - maintain standards
+    - maintain control
+    - maintain contact
+    - closely coordinate
+    - coordinate efforts
+    - coordinate schedules
+    - coordinate the rollout
+    - coordinate across teams
+    - arrange a meeting
+    - arrange transportation
+    - arrange in order
+    - arrange a visit
+    - arrange everything
+    - schedule in advance
+    - schedule a call
+    - schedule an appointment
+    - schedule a reminder
+    - assign responsibility
+    - assign work
+    - assign priority
+    - assign resources
+    - closely monitor
+    - continuously monitor
+    - monitor changes
+    - monitor usage
+    - carefully track
+    - track spending
+    - track a delivery
+    - track attendance
+    - accurately measure
+    - measure effectiveness
+    - measure impact
+    - carefully analyze
+    - analyze patterns
+    - analyze performance
+    - analyze the feedback
+    - correctly identify
+    - quickly identify
+    - identify patterns
+    - identify risks
+    - identify areas for improvement
+    - fully resolve
+    - quickly resolve
+    - resolve successfully
+    - resolve a disagreement
+    - resolve to do
+    - automatically process
+    - process quickly
+    - process files in batches
+    - process step by step
+    - successfully implement
+    - fully implement
+    - implement changes
+    - implement in stages
+    - implement a change across teams
+    - carefully verify
+    - independently verify
+    - verify accuracy
+    - verify results
+    - slightly adjust
+    - adjust settings
+    - adjust expectations
+    - adjust accordingly
+    - regularly update
+    - update to the latest version
+    - update status
+    - completely replace
+    - gradually replace
+    - replace equipment
+    - replace manually
+    - properly install
+    - install manually
+    - install an update
+    - install from scratch
+    - come pre-installed
+    - properly configured
+    - manually configure
+    - configure access
+  patterns:
+    - I performed [something].
+    - '[Something] performs well on [something].'
+    - I ran [something].
+    - '[Something] runs on [something].'
+    - I ran into [something].
+    - I carried out [something].
+    - I delivered [something] to [someone].
+    - I provided [someone] with [something].
+    - I need to coordinate with [someone].
+    - I arranged to [do].
+    - I arranged for [someone] to [do].
+    - '[Something] is scheduled for [time].'
+    - I assigned [something] to [someone].
+    - I need to monitor [something].
+    - I measured [something] against [something].
+    - I identified [something] as [something].
+    - I resolved [something] by [doing].
+    - I replaced [something] with [something].
+  chunk_models:
+    - structure: perform a task
+      meaning: 执行任务
+      examples:
+        - system performs several tasks automatically
+    - structure: perform an operation
+      meaning: 执行操作或做手术
+      examples:
+        - system performs this operation automatically
+    - structure: perform well
+      meaning: 表现良好
+      examples:
+        - model performs well on this dataset
+    - structure: perform a function
+      meaning: 发挥功能
+      examples:
+        - each component performs a different function
+    - structure: be performed by
+      meaning: 由……执行
+      examples:
+        - check is performed by the system
+    - structure: perform under pressure
+      meaning: 在压力下表现
+      examples:
+        - performs well under pressure
+    - structure: perform poorly
+      meaning: 表现不佳
+      examples:
+        - old version performed poorly
+    - structure: perform a check
+      meaning: 执行检查
+      examples:
+        - perform a final check before deployment
+    - structure: perform an analysis
+      meaning: 执行分析
+      examples:
+        - performed a detailed analysis
+    - structure: perform live
+      meaning: 现场演出
+      examples:
+        - band performed live last night
+    - structure: operate a machine
+      meaning: 操作机器
+      examples:
+        - only trained staff may operate the machine
+    - structure: operate a system
+      meaning: 操作某套系统
+      examples:
+        - a single person can operate the lighting system
+    - structure: something operates
+      meaning: 某物运行
+      examples:
+        - system operates continuously
+    - structure: operate in + place/field
+      meaning: 在某地 / 领域运营
+      examples:
+        - company operates in several countries
+    - structure: operate under + conditions
+      meaning: 在某条件下运行
+      examples:
+        - device can operate under extreme conditions
+    - structure: operate safely
+      meaning: 安全操作
+      examples:
+        - make sure the equipment is operated safely
+    - structure: operate normally
+      meaning: 正常运行
+      examples:
+        - system is now operating normally
+    - structure: operate independently
+      meaning: 独立运行
+      examples:
+        - each unit can operate independently
+    - structure: operate remotely
+      meaning: 远程操作
+      examples:
+        - can operate the camera remotely
+    - structure: operate at full capacity
+      meaning: 满负荷运转
+      examples:
+        - plant is operating at full capacity
+    - structure: run a program
+      meaning: 运行程序
+      examples:
+        - run the program again
+    - structure: run a test
+      meaning: 运行测试
+      examples:
+        - run more tests
+    - structure: run a business
+      meaning: 经营企业
+      examples:
+        - runs a small business
+    - structure: something runs
+      meaning: 某物运行
+      examples:
+        - server runs all day
+    - structure: run smoothly
+      meaning: 顺利运行
+      examples:
+        - everything is running smoothly now
+    - structure: run automatically
+      meaning: 自动运行
+      examples:
+        - job runs automatically every night
+    - structure: run in the background
+      meaning: 后台运行
+      examples:
+        - process runs in the background
+    - structure: run into a problem
+      meaning: 遇到问题
+      examples:
+        - ran into a problem during testing
+    - structure: run out of
+      meaning: 用完
+      examples:
+        - 'we''re running out of storage'
+    - structure: run through
+      meaning: 快速过一遍
+      examples:
+        - run through the checklist once more
+    - structure: carry something
+      meaning: 携带某物
+      examples:
+        - carry this box
+    - structure: carry something to
+      meaning: 把某物带到
+      examples:
+        - carried the files to the office
+    - structure: carry out a task
+      meaning: 执行任务
+      examples:
+        - team carried out the test
+    - structure: carry out an investigation
+      meaning: 开展调查
+      examples:
+        - company carried out an internal investigation
+    - structure: carry responsibility for
+      meaning: 对某事负有责任
+      examples:
+        - role carries responsibility for the budget
+    - structure: carry out instructions
+      meaning: 执行指示
+      examples:
+        - system carries out the instructions automatically
+    - structure: carry out research
+      meaning: 开展研究
+      examples:
+        - carried out research on user behavior
+    - structure: carry information
+      meaning: 携带信息
+      examples:
+        - signal carries information
+    - structure: carry a risk
+      meaning: 带有风险
+      examples:
+        - change carries some risk
+    - structure: carry forward
+      meaning: 延续、推进
+      examples:
+        - carried the idea forward into the next version
+    - structure: deliver something
+      meaning: 交付某物
+      examples:
+        - package was delivered this morning
+    - structure: deliver something to someone
+      meaning: 把某物送给某人
+      examples:
+        - files were delivered to the client
+    - structure: deliver results
+      meaning: 产生 / 交付结果
+      examples:
+        - new approach delivered better results
+    - structure: deliver a service
+      meaning: 提供服务
+      examples:
+        - platform delivers services online
+    - structure: deliver a presentation
+      meaning: 做演讲
+      examples:
+        - delivered a clear presentation
+    - structure: deliver on time
+      meaning: 按时交付
+      examples:
+        - deliver on time
+    - structure: deliver value
+      meaning: 带来价值
+      examples:
+        - product must deliver real value
+    - structure: deliver a message
+      meaning: 传达消息
+      examples:
+        - could you deliver this message to her
+    - structure: deliver on a promise
+      meaning: 兑现承诺
+      examples:
+        - company needs to deliver on its promise
+    - structure: deliver a speech
+      meaning: 发表演讲
+      examples:
+        - delivered a short speech at the opening
+    - structure: provide something
+      meaning: 提供某物
+      examples:
+        - system provides useful information
+    - structure: provide someone with something
+      meaning: 给某人提供某物
+      examples:
+        - course provides learners with practical examples
+    - structure: provide something for someone
+      meaning: 为某人提供
+      examples:
+        - provide support for new users
+    - structure: provide access to
+      meaning: 让人能够使用或获取
+      examples:
+        - account provides access to advanced features
+    - structure: provide evidence
+      meaning: 提供证据
+      examples:
+        - report provides evidence for the claim
+    - structure: provide support
+      meaning: 提供支持
+      examples:
+        - company provides technical support
+    - structure: provide information
+      meaning: 提供信息
+      examples:
+        - provide more information
+    - structure: provide feedback
+      meaning: 提供反馈
+      examples:
+        - users can provide feedback directly
+    - structure: provide resources
+      meaning: 提供资源
+      examples:
+        - platform provides learning resources
+    - structure: provide a solution
+      meaning: 提供解决方案
+      examples:
+        - tool provides a simple solution
+    - structure: maintain a system
+      meaning: 维护系统
+      examples:
+        - team maintains several servers
+    - structure: maintain quality
+      meaning: 保持质量
+      examples:
+        - 'it''s difficult to maintain quality at scale'
+    - structure: maintain a relationship
+      meaning: 维持关系
+      examples:
+        - takes effort to maintain a relationship
+    - structure: maintain balance
+      meaning: 保持平衡
+      examples:
+        - maintain a balance between speed and quality
+    - structure: be properly maintained
+      meaning: 得到妥善维护
+      examples:
+        - equipment must be properly maintained
+    - structure: regularly maintain
+      meaning: 定期维护
+      examples:
+        - system is regularly maintained
+    - structure: maintain stability
+      meaning: 保持稳定
+      examples:
+        - update improves performance while maintaining stability
+    - structure: maintain standards
+      meaning: 保持标准
+      examples:
+        - maintain high standards
+    - structure: maintain control
+      meaning: 保持控制
+      examples:
+        - managed to maintain control of the situation
+    - structure: maintain contact
+      meaning: 保持联系
+      examples:
+        - maintained contact after the project ended
+    - structure: coordinate a project
+      meaning: 协调项目
+      examples:
+        - coordinates the entire project
+    - structure: coordinate with someone
+      meaning: 与某人协调
+      examples:
+        - 'I''ll coordinate with the design team'
+    - structure: coordinate activities
+      meaning: 协调活动
+      examples:
+        - coordinate our activities
+    - structure: coordinate between teams
+      meaning: 在团队之间协调
+      examples:
+        - coordinates between engineering and sales
+    - structure: be well coordinated
+      meaning: 配合良好
+      examples:
+        - response was well coordinated
+    - structure: closely coordinate
+      meaning: 紧密协调
+      examples:
+        - teams need to coordinate closely
+    - structure: coordinate efforts
+      meaning: 协调行动
+      examples:
+        - coordinate our efforts
+    - structure: coordinate schedules
+      meaning: 协调时间
+      examples:
+        - 'it''s difficult to coordinate everyone''s schedules'
+    - structure: coordinate the rollout
+      meaning: 协调上线安排
+      examples:
+        - I’ll coordinate the rollout with customer support
+    - structure: coordinate across teams
+      meaning: 在多个团队之间协调
+      examples:
+        - coordinate across three teams
+    - structure: arrange something
+      meaning: 安排某事
+      examples:
+        - 'I''ll arrange the meeting'
+    - structure: arrange for something
+      meaning: 安排所需的服务或事物
+      examples:
+        - arranged for transport
+    - structure: arrange for someone to do
+      meaning: 安排某人做
+      examples:
+        - arranged for a technician to come
+    - structure: arrange to do
+      meaning: 约定做某事
+      examples:
+        - arranged to meet at six
+    - structure: arrange something by + criterion
+      meaning: 按某项标准排列
+      examples:
+        - arranged the files by date
+    - structure: arrange a meeting
+      meaning: 安排会议
+      examples:
+        - 'I''ll arrange a meeting for tomorrow'
+    - structure: arrange transportation
+      meaning: 安排交通
+      examples:
+        - hotel arranged transportation for us
+    - structure: arrange in order
+      meaning: 按顺序排列
+      examples:
+        - arrange the items in order
+    - structure: arrange a visit
+      meaning: 安排参观或拜访
+      examples:
+        - arrange a visit for next week
+    - structure: arrange everything
+      meaning: 安排好所有事情
+      examples:
+        - 'worry, I''ll arrange everything'
+    - structure: schedule a meeting
+      meaning: 安排会议时间
+      examples:
+        - 'I''ve scheduled a meeting for Friday'
+    - structure: schedule something for + time
+      meaning: 把某事安排在某个时间
+      examples:
+        - scheduled the update for Monday
+    - structure: be scheduled to do
+      meaning: 按计划将做
+      examples:
+        - train is scheduled to arrive at six
+    - structure: be scheduled for
+      meaning: 被安排在……
+      examples:
+        - test is scheduled for tomorrow
+    - structure: schedule someone to do
+      meaning: 安排某人做某事
+      examples:
+        - scheduled two technicians to inspect the equipment
+    - structure: schedule in advance
+      meaning: 提前安排
+      examples:
+        - work was scheduled weeks in advance
+    - structure: schedule a call
+      meaning: 约定通话时间
+      examples:
+        - let’s schedule a call for Thursday morning
+    - structure: schedule an appointment
+      meaning: 预约
+      examples:
+        - scheduled a dental appointment for next week
+    - structure: schedule a reminder
+      meaning: 设定提醒时间
+      examples:
+        - scheduled a reminder for nine tomorrow
+    - structure: schedule something around something
+      meaning: 配合某个安排来定时间
+      examples:
+        - scheduled the training around everyone’s shifts
+    - structure: assign a task
+      meaning: 分配任务
+      examples:
+        - manager assigned several tasks
+    - structure: assign someone a task
+      meaning: 给某人分配任务
+      examples:
+        - assigned me a new task
+    - structure: assign something to someone
+      meaning: 把某事交给某人
+      examples:
+        - issue was assigned to the engineering team
+    - structure: assign a role
+      meaning: 分配角色
+      examples:
+        - each person was assigned a role
+    - structure: be assigned to
+      meaning: 被分配到
+      examples:
+        - was assigned to the new project
+    - structure: assign responsibility
+      meaning: 分配责任
+      examples:
+        - responsibility should be clearly assigned
+    - structure: assign work
+      meaning: 分配工作
+      examples:
+        - lead assigns work based on priority
+    - structure: assign priority
+      meaning: 设置优先级
+      examples:
+        - each issue is assigned a priority
+    - structure: assign resources
+      meaning: 分配资源
+      examples:
+        - assign more resources to testing
+    - structure: assign someone to do
+      meaning: 指派某人做某事
+      examples:
+        - manager assigned me to check the figures
+    - structure: monitor a system
+      meaning: 监控系统
+      examples:
+        - monitor the system continuously
+    - structure: monitor performance
+      meaning: 监控性能
+      examples:
+        - tool monitors application performance
+    - structure: monitor progress
+      meaning: 监控进度
+      examples:
+        - monitor progress closely
+    - structure: monitor activity
+      meaning: 监测活动
+      examples:
+        - software monitors network activity
+    - structure: be monitored
+      meaning: 被监控
+      examples:
+        - process is monitored automatically
+    - structure: closely monitor
+      meaning: 密切监控
+      examples:
+        - 'we''ll closely monitor the situation'
+    - structure: continuously monitor
+      meaning: 持续监控
+      examples:
+        - server is continuously monitored
+    - structure: monitor changes
+      meaning: 监测变化
+      examples:
+        - monitor changes over time
+    - structure: monitor usage
+      meaning: 监控使用情况
+      examples:
+        - dashboard monitors resource usage
+    - structure: monitor for signs of something
+      meaning: 持续观察有无某种迹象
+      examples:
+        - monitored the system for signs of overload
+    - structure: track progress
+      meaning: 跟踪进度
+      examples:
+        - track progress every week
+    - structure: track changes
+      meaning: 跟踪变化
+      examples:
+        - system tracks every change
+    - structure: track location
+      meaning: 跟踪位置
+      examples:
+        - app can track your location
+    - structure: track an issue
+      meaning: 跟踪问题
+      examples:
+        - use tickets to track issues
+    - structure: track where...
+      meaning: 追踪所在位置
+      examples:
+        - can track where the parcel is
+    - structure: carefully track
+      meaning: 仔细跟踪
+      examples:
+        - carefully track user behavior
+    - structure: track over time
+      meaning: 随时间跟踪
+      examples:
+        - track your results over time
+    - structure: track spending
+      meaning: 记录支出
+      examples:
+        - started tracking my spending
+    - structure: track a delivery
+      meaning: 追踪配送进度
+      examples:
+        - can track your delivery online
+    - structure: track attendance
+      meaning: 记录出勤
+      examples:
+        - school tracks attendance daily
+    - structure: measure something
+      meaning: 测量某物
+      examples:
+        - measured the distance
+    - structure: measure performance
+      meaning: 衡量性能
+      examples:
+        - need a better way to measure performance
+    - structure: measure progress
+      meaning: 衡量进步
+      examples:
+        - test results can help measure progress
+    - structure: be measured in
+      meaning: 以……为单位衡量
+      examples:
+        - memory is measured in gigabytes
+    - structure: measure something against something
+      meaning: 依据另一项标准衡量
+      examples:
+        - measure our results against clear goals
+    - structure: accurately measure
+      meaning: 准确衡量
+      examples:
+        - 'it''s difficult to accurately measure improvement'
+    - structure: measure effectiveness
+      meaning: 衡量效果
+      examples:
+        - measure the effectiveness of the change
+    - structure: measure impact
+      meaning: 衡量影响
+      examples:
+        - study measures the impact of the policy
+    - structure: measure how long...
+      meaning: 测量需要多久
+      examples:
+        - measured how long each step took
+    - structure: measure + number
+      meaning: 尺寸为某个数值
+      examples:
+        - room measures four metres across
+    - structure: analyze data
+      meaning: 分析数据
+      examples:
+        - analyzed the data carefully
+    - structure: analyze a problem
+      meaning: 分析问题
+      examples:
+        - analyze the problem first
+    - structure: analyze results
+      meaning: 分析结果
+      examples:
+        - team is analyzing the results
+    - structure: analyze behavior
+      meaning: 分析行为
+      examples:
+        - system analyzes user behavior
+    - structure: be analyzed for
+      meaning: 为寻找某信息而分析
+      examples:
+        - samples were analyzed for contamination
+    - structure: carefully analyze
+      meaning: 仔细分析
+      examples:
+        - carefully analyzed what went wrong
+    - structure: analyze patterns
+      meaning: 分析规律
+      examples:
+        - model analyzes patterns in the data
+    - structure: analyze performance
+      meaning: 分析性能
+      examples:
+        - analyzed performance after the update
+    - structure: analyze the feedback
+      meaning: 分析反馈
+      examples:
+        - analyzed the feedback before revising the course
+    - structure: analyze why...
+      meaning: 分析原因
+      examples:
+        - team analyzed why the test had failed
+    - structure: identify a problem
+      meaning: 识别问题
+      examples:
+        - identified several problems
+    - structure: identify the cause
+      meaning: 找出原因
+      examples:
+        - team identified the cause of the failure
+    - structure: identify something as...
+      meaning: 确认某物是什么
+      examples:
+        - identified the problem as a wiring fault
+    - structure: identify someone
+      meaning: 确认身份
+      examples:
+        - police identified the man
+    - structure: be identified by
+      meaning: 根据……识别
+      examples:
+        - device can be identified by its serial number
+    - structure: correctly identify
+      meaning: 正确识别
+      examples:
+        - system correctly identified the object
+    - structure: quickly identify
+      meaning: 快速定位
+      examples:
+        - quickly identified the problem
+    - structure: identify patterns
+      meaning: 识别规律
+      examples:
+        - model identifies patterns automatically
+    - structure: identify risks
+      meaning: 识别风险
+      examples:
+        - identify potential risks early
+    - structure: identify areas for improvement
+      meaning: 找出改进点
+      examples:
+        - review identified several areas for improvement
+    - structure: resolve an issue
+      meaning: 解决问题
+      examples:
+        - update resolved the issue
+    - structure: resolve a conflict
+      meaning: 解决冲突
+      examples:
+        - managed to resolve the conflict
+    - structure: resolve a dispute
+      meaning: 解决争议
+      examples:
+        - dispute was resolved peacefully
+    - structure: resolve a problem
+      meaning: 解决问题
+      examples:
+        - resolve this problem quickly
+    - structure: be resolved
+      meaning: 被解决
+      examples:
+        - issue has now been resolved
+    - structure: fully resolve
+      meaning: 彻底解决
+      examples:
+        - problem has not been fully resolved
+    - structure: quickly resolve
+      meaning: 快速解决
+      examples:
+        - team quickly resolved the issue
+    - structure: resolve successfully
+      meaning: 成功解决
+      examples:
+        - conflict was successfully resolved
+    - structure: resolve a disagreement
+      meaning: 解决分歧
+      examples:
+        - met in person to resolve the disagreement
+    - structure: resolve to do
+      meaning: 决心做某事
+      examples:
+        - resolved to finish the course by June
+    - structure: process data
+      meaning: 处理数据
+      examples:
+        - server processes large amounts of data
+    - structure: process information
+      meaning: 处理信息
+      examples:
+        - takes time to process new information
+    - structure: process a request
+      meaning: 处理请求
+      examples:
+        - your request is being processed
+    - structure: process a payment
+      meaning: 处理付款
+      examples:
+        - payment was processed successfully
+    - structure: process an image
+      meaning: 处理图像
+      examples:
+        - software processes the image automatically
+    - structure: automatically process
+      meaning: 自动处理
+      examples:
+        - system automatically processes incoming files
+    - structure: process quickly
+      meaning: 快速处理
+      examples:
+        - model can process requests quickly
+    - structure: process files in batches
+      meaning: 分批处理文件
+      examples:
+        - process the files in batches overnight
+    - structure: take time to process
+      meaning: 需要时间消化信息
+      examples:
+        - needed some time to process the news
+    - structure: process step by step
+      meaning: 按步骤处理
+      examples:
+        - information is processed step by step
+    - structure: implement a plan
+      meaning: 实施计划
+      examples:
+        - implemented the plan last month
+    - structure: implement a solution
+      meaning: 落实解决方案
+      examples:
+        - team implemented a temporary solution
+    - structure: implement a feature
+      meaning: 实现功能
+      examples:
+        - implemented the new feature yesterday
+    - structure: implement a policy
+      meaning: 执行政策
+      examples:
+        - company implemented a new policy
+    - structure: be implemented
+      meaning: 被实施
+      examples:
+        - change will be implemented gradually
+    - structure: successfully implement
+      meaning: 成功实施
+      examples:
+        - team successfully implemented the change
+    - structure: fully implement
+      meaning: 完整实施
+      examples:
+        - system has not been fully implemented yet
+    - structure: implement changes
+      meaning: 实施改动
+      examples:
+        - 'we''ll implement the changes next week'
+    - structure: implement in stages
+      meaning: 分阶段实施
+      examples:
+        - we’ll implement the new policy in stages
+    - structure: implement a change across teams
+      meaning: 在多个团队中落实改动
+      examples:
+        - implemented the change across all teams
+    - structure: verify information
+      meaning: 核实信息
+      examples:
+        - verify the information first
+    - structure: verify identity
+      meaning: 验证身份
+      examples:
+        - users must verify their identity
+    - structure: verify that...
+      meaning: 确认……
+      examples:
+        - verify that the service is running
+    - structure: verify whether...
+      meaning: 核实是否
+      examples:
+        - verify whether the fix worked
+    - structure: be verified
+      meaning: 被核实
+      examples:
+        - result has been independently verified
+    - structure: carefully verify
+      meaning: 仔细核实
+      examples:
+        - carefully verified each entry against the original document
+    - structure: independently verify
+      meaning: 独立验证
+      examples:
+        - findings were independently verified
+    - structure: verify accuracy
+      meaning: 验证准确性
+      examples:
+        - verify the accuracy of the data
+    - structure: verify results
+      meaning: 验证结果
+      examples:
+        - run the test again to verify the results
+    - structure: verify something against something
+      meaning: 对照某项依据核实
+      examples:
+        - verify the address against the customer’s record
+    - structure: adjust something
+      meaning: 调整某物
+      examples:
+        - adjust the settings
+    - structure: adjust to something
+      meaning: 适应某事
+      examples:
+        - took me time to adjust to the new schedule
+    - structure: adjust the volume
+      meaning: 调整音量
+      examples:
+        - can adjust the volume here
+    - structure: adjust based on
+      meaning: 根据……调整
+      examples:
+        - system adjusts based on user behavior
+    - structure: be adjusted
+      meaning: 被调整
+      examples:
+        - plan may need to be adjusted
+    - structure: slightly adjust
+      meaning: 小幅调整
+      examples:
+        - slightly adjusted the layout
+    - structure: adjust settings
+      meaning: 调整设置
+      examples:
+        - try adjusting the settings first
+    - structure: adjust expectations
+      meaning: 调整预期
+      examples:
+        - may need to adjust our expectations
+    - structure: adjust accordingly
+      meaning: 相应调整
+      examples:
+        - 'we''ll monitor the results and adjust accordingly'
+    - structure: adjust to doing
+      meaning: 适应做某事
+      examples:
+        - I’m still adjusting to working from home
+    - structure: update something
+      meaning: 更新某物
+      examples:
+        - updated the software
+    - structure: update information
+      meaning: 更新信息
+      examples:
+        - update your contact information
+    - structure: update someone on something
+      meaning: 向某人告知最新进展
+      examples:
+        - 'I''ll update you on the progress tomorrow'
+    - structure: be updated
+      meaning: 被更新
+      examples:
+        - document is updated regularly
+    - structure: keep something updated
+      meaning: 保持最新
+      examples:
+        - keep your software updated
+    - structure: regularly update
+      meaning: 定期更新
+      examples:
+        - regularly update the database
+    - structure: update to the latest version
+      meaning: 更新到最新版
+      examples:
+        - update to the latest version before you log in
+    - structure: update something automatically
+      meaning: 自动更新某项内容
+      examples:
+        - app updates the figures automatically
+    - structure: update status
+      meaning: 更新状态
+      examples:
+        - update the task status
+    - structure: keep someone updated
+      meaning: 随时告知某人进展
+      examples:
+        - I’ll keep you updated
+    - structure: replace something
+      meaning: 替换某物
+      examples:
+        - replace the old server
+    - structure: replace something with something
+      meaning: 用某物替换另一物
+      examples:
+        - replaced the old cable with a new one
+    - structure: be replaced by
+      meaning: 被……替代
+      examples:
+        - old model was replaced by a newer one
+    - structure: replace someone
+      meaning: 接替某人
+      examples:
+        - replaced him as team leader
+    - structure: replace a part
+      meaning: 更换零件
+      examples:
+        - damaged part needs to be replaced
+    - structure: completely replace
+      meaning: 完全取代
+      examples:
+        - 'new tool won''t completely replace the old process'
+    - structure: gradually replace
+      meaning: 逐渐取代
+      examples:
+        - digital systems gradually replaced paper records
+    - structure: replace equipment
+      meaning: 更换设备
+      examples:
+        - replace some equipment
+    - structure: replace something when it wears out
+      meaning: 磨损后更换
+      examples:
+        - replace the filter when it wears out
+    - structure: replace manually
+      meaning: 手动替换
+      examples:
+        - can replace the value manually
+    - structure: install software
+      meaning: 安装软件
+      examples:
+        - installed the software yesterday
+    - structure: install a device
+      meaning: 安装设备
+      examples:
+        - technician installed the new router
+    - structure: install something on
+      meaning: 安装到……上
+      examples:
+        - install the app on your phone
+    - structure: be installed
+      meaning: 被安装
+      examples:
+        - update has already been installed
+    - structure: install from
+      meaning: 从……安装
+      examples:
+        - can install it from the official website
+    - structure: properly install
+      meaning: 正确安装
+      examples:
+        - make sure the driver is properly installed
+    - structure: install manually
+      meaning: 手动安装
+      examples:
+        - may need to install it manually
+    - structure: install an update
+      meaning: 安装更新
+      examples:
+        - device installed the update overnight
+    - structure: install from scratch
+      meaning: 从头安装
+      examples:
+        - install the system from scratch
+    - structure: come pre-installed
+      meaning: 出厂时已预装
+      examples:
+        - app comes pre-installed on the phone
+    - structure: configure a system
+      meaning: 配置系统
+      examples:
+        - configured the system yesterday
+    - structure: configure settings
+      meaning: 配置设置
+      examples:
+        - can configure the settings manually
+    - structure: configure something to do
+      meaning: 设置某物执行某个动作
+      examples:
+        - configured the server to restart automatically
+    - structure: be configured for
+      meaning: 为……配置
+      examples:
+        - machine is configured for high performance
+    - structure: be configured to do
+      meaning: 被配置成执行
+      examples:
+        - system is configured to send alerts automatically
+    - structure: properly configured
+      meaning: 配置正确
+      examples:
+        - make sure the network is properly configured
+    - structure: manually configure
+      meaning: 手动配置
+      examples:
+        - can manually configure the connection
+    - structure: configure something for use
+      meaning: 为指定场景配置某物
+      examples:
+        - configured the laptop for classroom use
+    - structure: configure access
+      meaning: 配置访问权限
+      examples:
+        - an administrator configured access for the new team
+    - structure: configure something incorrectly
+      meaning: 配置错误
+      examples:
+        - printer was configured incorrectly
+  exercises:
+    enabled: true
+    pipeline: []

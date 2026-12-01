@@ -1,0 +1,67 @@
+learning:
+  exercises:
+    pipeline:
+      - key: help-me
+        type: pattern_drill
+        title: Can you help me：搬、找钥匙、填表、with
+        pattern: Can you help me [verb phrase]?
+        patternMeaning: 你能帮我……吗？
+        direction: zh_to_en
+        items:
+          - zh: 你能帮我搬一下这个吗？
+            answer: Can you help me carry this?
+            hint: help me + 动词原形
+          - zh: 你能帮我处理一下这张表吗？
+            answer: Can you help me with this form?
+            hint: help me with 后接事物
+          - zh: 她能帮我找一下钥匙吗？
+            answer: Can she help me find my keys?
+            hint: 换成 she
+          - zh: 别只说 help me。说帮我找钥匙。
+            answer: Don't just say help me. Say can you help me find my keys?
+            hint: 后面要接具体动作
+          - zh: 你能帮我找一下钥匙吗？可以。你最后一次在哪里看到的？
+            answer: 'A: Can you help me find my keys? B: Sure. Where did you last see them?'
+            hint: Where did you last see them 是追问
+      - key: help-me-listen
+        type: pattern_drill
+        title: 听懂帮我做什么
+        pattern: Can you help me [verb phrase]?
+        patternMeaning: 你能帮我……吗？
+        direction: en_to_zh
+        items:
+          - en: Can you help me with this form?
+            answer: 你能帮我处理一下这张表吗？
+            hint: this form 是这张表
+          - en: Can you help me carry this?
+            answer: 你能帮我搬一下这个吗？
+            hint: carry this 是搬这个
+          - en: 'A: Can you help me find my keys? B: Sure. Where did you last see them?'
+            answer: A：你能帮我找一下钥匙吗？B：可以。你最后一次在哪里看到的？
+            hint: find my keys 是找钥匙
+      - key: help-me-expand
+        type: sentence_decomposition
+        title: 从帮我扩到看文件，再说检查数字
+        sourceKind: pattern
+        sourceText: Can you help me [verb phrase]?
+        fullSentence: Can you help me with something? Could you take a look at this file? Also, would you mind checking the numbers again?
+        fullSentenceZh: 你能帮我个忙吗？你可以帮我看一下这个文件吗？另外，你介意再检查一下数字吗？
+        levels:
+          - level: 1
+            label: 先请帮忙
+            en: Can you help me with something?
+            zh: 你能帮我个忙吗？
+            hint: 用 Can you help me with something
+            highlight: ''
+          - level: 2
+            label: 说出看文件
+            en: Can you help me with something? Could you take a look at this file?
+            zh: 你能帮我个忙吗？你可以帮我看一下这个文件吗？
+            hint: take a look at this file
+            highlight: Could you take a look at this file?
+          - level: 3
+            label: 再请查数字
+            en: Can you help me with something? Could you take a look at this file? Also, would you mind checking the numbers again?
+            zh: 你能帮我个忙吗？你可以帮我看一下这个文件吗？另外，你介意再检查一下数字吗？
+            hint: checking the numbers again
+            highlight: Also, would you mind checking the numbers again?

@@ -1,0 +1,41 @@
+learning:
+  exercises:
+    pipeline:
+      - key: how-about
+        type: pattern_drill
+        title: How about：周五、七点半、周六一点
+        pattern: How about [time]?
+        patternMeaning: ……怎么样？
+        direction: zh_to_en
+        items:
+          - zh: 周五怎么样？
+            answer: How about Friday?
+            hint: 用 How about 提出一个时间
+          - zh: 七点半怎么样？
+            answer: How about seven thirty?
+            hint: seven thirty 是七点半
+          - zh: 周六一点怎么样？
+            answer: How about Saturday at one?
+            hint: at one 是一点
+          - zh: 今晚不行。明天下午怎么样？
+            answer: Not tonight. How about tomorrow afternoon?
+            hint: Not tonight 先排除今晚
+          - zh: 我们什么时候见？周六下午怎么样？
+            answer: 'A: When should we meet? B: How about Saturday afternoon?'
+            hint: When should we meet 是什么时候见
+      - key: how-about-listen
+        type: pattern_drill
+        title: 听懂提议的时间
+        pattern: How about [time]?
+        patternMeaning: ……怎么样？
+        direction: en_to_zh
+        items:
+          - en: How about next week?
+            answer: 下周怎么样？
+            hint: next week 是下周
+          - en: How about later today?
+            answer: 今天晚些时候怎么样？
+            hint: later today 是今天晚些时候
+          - en: 'A: When should we meet? B: How about seven?'
+            answer: A：我们什么时候见？B：七点怎么样？
+            hint: seven 是七点

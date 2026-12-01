@@ -1,0 +1,41 @@
+learning:
+  exercises:
+    pipeline:
+      - key: do-you-mind-if
+        type: pattern_drill
+        title: Do you mind if I：坐这里、开窗、用充电器、坐着等
+        pattern: Do you mind if I [verb phrase]?
+        patternMeaning: 你介意我……吗？
+        direction: zh_to_en
+        items:
+          - zh: 你介意我坐这里吗？
+            answer: Do you mind if I sit here?
+            hint: if I 后面是我要做的事
+          - zh: 你介意我把窗户打开吗？
+            answer: Do you mind if I open the window?
+            hint: open the window 是开窗
+          - zh: 你介意我用一下你的充电器吗？
+            answer: Do you mind if I use your charger?
+            hint: your charger 是你的充电器
+          - zh: 不是请你开窗。是问我开窗可不可以。
+            answer: I'm not asking you to open it. Do you mind if I open the window?
+            hint: 和 Would you mind opening 分开
+          - zh: 你介意我坐这里等你检查吗？当然不介意。
+            answer: 'A: Do you mind if I sit here while you check it? B: Of course not.'
+            hint: Of course not 是当然不介意
+      - key: do-you-mind-if-listen
+        type: pattern_drill
+        title: 听懂你介意我……吗
+        pattern: Do you mind if I [verb phrase]?
+        patternMeaning: 你介意我……吗？
+        direction: en_to_zh
+        items:
+          - en: Do you mind if I sit here?
+            answer: 你介意我坐这里吗？
+            hint: sit here 是坐这里
+          - en: Do you mind if I use your charger?
+            answer: 你介意我用一下你的充电器吗？
+            hint: charger 是充电器
+          - en: 'A: Do you mind if I use your charger? B: Not at all.'
+            answer: A：你介意我用一下你的充电器吗？B：不介意。
+            hint: Not at all 是不介意

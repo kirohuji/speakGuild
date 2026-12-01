@@ -1,0 +1,386 @@
+learning:
+  exercises:
+    pipeline:
+      - key: persuade-to-stay
+        kind: chunk
+        type: chunk_substitution
+        title: 说劝对方留下
+        chunk: persuaded him to stay
+        chunkMeaning: 说服他留下
+        direction: zh_to_en
+        items:
+          - zh: 队友们劝住了要转会的后卫。
+            answer: Teammates persuaded him to stay.
+            hint: Teammates
+          - zh: 加薪承诺让核心工程师留了下来。
+            answer: A raise promise persuaded him to stay.
+            hint: A raise promise
+          - zh: 房东降租，租客答应续签。
+            answer: A rent cut persuaded him to stay.
+            hint: A rent cut
+      - key: persuade-not-quit
+        kind: chunk
+        type: chunk_substitution
+        title: 说劝别人别放弃
+        chunk: persuaded me not to quit
+        chunkMeaning: 劝住了我别辞职
+        direction: zh_to_en
+        items:
+          - zh: 合伙人让我冷静一周，劝住了我别辞职。
+            answer: My partner asked for a cooling week and persuaded me not to quit.
+            hint: cooling week
+          - zh: 客户续约意向劝住了我想离职的念头。
+            answer: A renewal letter persuaded me not to quit.
+            hint: renewal letter
+          - zh: 妈妈发老照片，劝我别放弃读博。
+            answer: Mom sent old photos and persuaded me not to quit the PhD.
+            hint: quit the PhD
+      - key: persuade-into-joining
+        kind: chunk
+        type: chunk_substitution
+        title: 说动加入团队
+        chunk: persuaded him into joining the team
+        chunkMeaning: 说动他加入团队
+        direction: zh_to_en
+        items:
+          - zh: 弹性工时把他拉进了远程小分队。
+            answer: Flexible hours persuaded him into joining the team.
+            hint: Flexible hours
+          - zh: 学长连着三周球场喊他，终于说动了。
+            answer: Three weeks of court invites persuaded him into joining the team.
+            hint: Three weeks
+          - zh: 开放源码 side project 说服他加入黑客松队。
+            answer: An open-source side project persuaded him into joining the team.
+            hint: open-source side project
+      - key: persuade-that-safe
+        kind: chunk
+        type: chunk_substitution
+        title: 说劝相信安全
+        chunk: couldn't persuade her that it was safe
+        chunkMeaning: 没能让她相信那是安全的
+        direction: zh_to_en
+        items:
+          - zh: 数据再漂亮，也劝不动她相信夜间徒步安全。
+            answer: Pretty charts couldn't persuade her that night hiking was safe.
+            hint: night hiking
+          - zh: 我讲了护送制度，她仍不信独行露营安全。
+            answer: I explained the escort system, but couldn't persuade her that solo camping was safe.
+            hint: solo camping
+          - zh: 培训再多，也劝不动阿姨相信自动洗衣机安全。
+            answer: Training slides couldn't persuade her that the washer was safe.
+            hint: the washer
+      - key: persuade-to-apologize
+        kind: chunk
+        type: chunk_substitution
+        title: 说劝对方道歉
+        chunk: was eventually persuaded to apologize
+        chunkMeaning: 最终被说动道歉
+        direction: zh_to_en
+        items:
+          - zh: 同事调解后，他最终道歉了。
+            answer: After mediation, he was eventually persuaded to apologize.
+            hint: After mediation
+          - zh: 看到客户撤单邮件，经理终于低声道歉。
+            answer: Seeing the cancellation email, he was eventually persuaded to apologize.
+            hint: cancellation email
+          - zh: 孩子写完反思，才被劝去向同学道歉。
+            answer: After writing a reflection, he was eventually persuaded to apologize.
+            hint: writing a reflection
+      - key: persuade-successfully-reconsider
+        kind: chunk
+        type: chunk_substitution
+        title: 说成功劝对方再想想
+        chunk: successfully persuaded him to reconsider
+        chunkMeaning: 成功劝其重新考虑
+        direction: zh_to_en
+        items:
+          - zh: 财务模型更新后，成功让他重新考虑投资。
+            answer: An updated model successfully persuaded him to reconsider.
+            hint: updated model
+          - zh: 第三方审计报告让他收回否决票。
+            answer: A third-party audit successfully persuaded him to reconsider.
+            hint: third-party audit
+          - zh: 学生联名信让他重审开除决定。
+            answer: A student petition successfully persuaded him to reconsider the expulsion.
+            hint: the expulsion
+      - key: persuade-try-wait
+        kind: chunk
+        type: chunk_substitution
+        title: 说劝再等一阵
+        chunk: tried to persuade her to wait
+        chunkMeaning: 试图劝她再等等
+        direction: zh_to_en
+        items:
+          - zh: 医生反复劝她等病理结果出来再手术。
+            answer: Doctors tried to persuade her to wait for biopsy results before surgery.
+            hint: biopsy results
+          - zh: 室友劝她等退款到账再订新机票。
+            answer: Her roommate tried to persuade her to wait for the refund before rebooking.
+            hint: for the refund
+          - zh: HR 劝她等晋升窗口开放再离职。
+            answer: HR tried to persuade her to wait until the promotion cycle opened.
+            hint: promotion cycle
+      - key: persuade-difficult-minded
+        kind: chunk
+        type: chunk_substitution
+        title: 说主意定了就很难劝
+        chunk: difficult to persuade once he's made up his mind
+        chunkMeaning: 主意定了就很难说服
+        direction: zh_to_en
+        items:
+          - zh: 他爸认准老屋翻修，劝不动。
+            answer: His dad wants to renovate the old house—he's difficult to persuade once he's made up his mind.
+            hint: renovate the old house
+          - zh: 她坚持裸辞环游，朋友拗不过。
+            answer: She insists on quitting to travel—she's difficult to persuade once she's made up her mind.
+            hint: quitting to travel
+          - zh: 舅舅要买镀金表，谁说都听不进。
+            answer: Uncle is set on a gold watch—he's difficult to persuade once he's made up his mind.
+            hint: gold watch
+      - key: persuade-otherwise
+        kind: chunk
+        type: chunk_substitution
+        title: 说劝别人改想法
+        chunk: could persuade him otherwise
+        chunkMeaning: 能劝得他改变主意
+        direction: zh_to_en
+        items:
+          - zh: 实地数据终于让他改了对外包的看法。
+            answer: Field data could persuade him otherwise about outsourcing.
+            hint: about outsourcing
+          - zh: 孩子画上全家旅行，爸爸改口不去加班了。
+            answer: The kid's drawing could persuade him otherwise about skipping the trip.
+            hint: skipping the trip
+          - zh: 亲身试乘后，他不再抵制电动车了。
+            answer: A test drive could persuade him otherwise about EVs.
+            hint: about EVs
+      - key: persuade-out-quitting
+        kind: chunk
+        type: chunk_substitution
+        title: 说劝当场别辞职
+        chunk: persuaded him out of quitting on the spot
+        chunkMeaning: 劝他别当场辞职
+        direction: zh_to_en
+        items:
+          - zh: 冷静室和冰水劝住了他要当场走人。
+            answer: A quiet room and water persuaded him out of quitting on the spot.
+            hint: quiet room
+          - zh: 同事拉他去露台吹风，才没冲动离职。
+            answer: A walk on the terrace persuaded him out of quitting on the spot.
+            hint: on the terrace
+          - zh: 总监承诺当晚复盘，他收起辞职信。
+            answer: A promise of same-night review persuaded him out of quitting on the spot.
+            hint: same-night review
+      - key: persuade-another-chance
+        kind: chunk
+        type: chunk_substitution
+        title: 说劝再给一次机会
+        chunk: persuaded me to give the idea another chance
+        chunkMeaning: 劝我再给这主意一次机会
+        direction: zh_to_en
+        items:
+          - zh: 试点数据好看，同事劝我再试线上课。
+            answer: Pilot numbers looked good; coworkers persuaded me to give the idea another chance.
+            hint: Pilot numbers
+          - zh: 用户回访让她愿意再测一版导航。
+            answer: User interviews persuaded her to give the idea another chance on navigation.
+            hint: on navigation
+          - zh: 导师连发三篇文献，我答应再做一个 MVP。
+            answer: Three papers from my adviser persuaded me to give the idea another chance.
+            hint: Three papers
+      - key: persuade-listen
+        kind: chunk
+        type: chunk_substitution
+        title: 听懂对方说说服
+        chunk: persuade
+        chunkMeaning: 说服
+        direction: en_to_zh
+        items:
+          - en: We tried to persuade her to wait until legal signed off.
+            answer: 我们试图劝她等法务签字再说。
+            hint: until legal signed off
+          - en: He's difficult to persuade once he's made up his mind about moving abroad.
+            answer: 他一决心出国就很难劝动。
+            hint: about moving abroad
+          - en: The pilot results persuaded me to give the partnership another chance.
+            answer: 试点结果说服我再给合作一次机会。
+            hint: another chance
+      - key: persuade-state
+        type: vocab_sentence_building
+        title: 说劝做、成功说服与难说服
+        vocabWord: persuade
+        vocabMeaning: 说服
+        direction: zh_to_en
+        patterns:
+          - chunk: persuade someone to
+            items:
+              - zh: 同事劝经理推迟裁员通知。
+                answer: Coworkers persuaded the manager to delay the layoff notice.
+                hint: layoff notice
+              - zh: 村民劝代表别签土地合同。
+                answer: Villagers persuaded the delegate not to sign the land deal.
+                hint: land deal
+          - chunk: successfully persuade
+            items:
+              - zh: 儿科护士成功劝家长给孩子打疫苗。
+                answer: The nurse successfully persuaded parents to vaccinate their child.
+                hint: vaccinate their child
+              - zh: 导游成功劝旅客改走备用路线。
+                answer: The guide successfully persuaded tourists to take the backup route.
+                hint: backup route
+          - chunk: difficult to persuade
+            items:
+              - zh: 固执房东很难劝降押金。
+                answer: A stubborn landlord is difficult to persuade on lowering the deposit.
+                hint: lowering the deposit
+              - zh: 他认准老派工具栈，劝换框架极难。
+                answer: He's set on a legacy stack—difficult to persuade to change frameworks.
+                hint: change frameworks
+      - key: persuade-to-other
+        type: pattern_drill
+        title: 说劝别人做别的事
+        pattern: persuade [someone] to [do]
+        patternMeaning: 说服某人做……
+        direction: zh_to_en
+        items:
+          - zh: 妹妹劝表哥去医院复查甲状腺。
+            answer: My cousin persuaded her brother to get a thyroid recheck at the hospital.
+            hint: thyroid recheck
+          - zh: 议员劝企业主公开供应链地图。
+            answer: The legislator persuaded owners to publish supply-chain maps.
+            hint: supply-chain maps
+          - zh: 老同学劝他在答辩前找英文教练。
+            answer: A classmate persuaded him to hire an English coach before the defense.
+            hint: before the defense
+      - key: persuade-not-other
+        type: pattern_drill
+        title: 说劝别做别的事
+        pattern: persuade [someone] not to [do]
+        patternMeaning: 劝某人不要做……
+        direction: zh_to_en
+        items:
+          - zh: 律师劝客户别在社交媒体发火。
+            answer: The lawyer persuaded the client not to rant on social media.
+            hint: rant on social media
+          - zh: 急救员劝围观者别挪动伤者。
+            answer: The medic persuaded bystanders not to move the injured runner.
+            hint: move the injured runner
+          - zh: 财经博主劝读者别把所有钱押在 meme 股上。
+            answer: The blogger persuaded readers not to go all in on meme stocks.
+            hint: meme stocks
+      - key: persuade-into-other
+        type: pattern_drill
+        title: 说动别人加入别的事
+        pattern: persuade [someone] into [doing]
+        patternMeaning: 说动某人做……
+        direction: zh_to_en
+        items:
+          - zh: 免费工作坊把他劝进志愿者仓库值夜班。
+            answer: A free workshop persuaded him into signing up for night warehouse shifts.
+            hint: night warehouse shifts
+          - zh: 乐队试听把他劝进街头合唱计划。
+            answer: A street audition persuaded him into joining the chorus project.
+            hint: chorus project
+          - zh: 自驾 Alaska 视频劝她参加极光摄影团。
+            answer: An Alaska vlog persuaded her into joining an aurora photo tour.
+            hint: aurora photo tour
+      - key: persuade-that-other
+        type: pattern_drill
+        title: 说劝相信别的情况
+        pattern: persuade [someone] that [clause]
+        patternMeaning: 使某人相信……
+        direction: zh_to_en
+        items:
+          - zh: 审计报告劝董事会相信现金流还够一季。
+            answer: The audit persuaded the board that cash would last another quarter.
+            hint: another quarter
+          - zh: 实地直播劝村民相信堤防已加固。
+            answer: Live drone footage persuaded villagers that the levee was reinforced.
+            hint: levee was reinforced
+          - zh: 手写感谢卡劝她相信搭档没偷懒。
+            answer: A handwritten thank-you note persuaded her that her partner wasn't slacking.
+            hint: wasn't slacking
+      - key: persuade-easier-other
+        type: pattern_drill
+        title: 说在别的情况下更好劝
+        pattern: easier to persuade when
+        patternMeaning: ……时更容易说服
+        direction: zh_to_en
+        items:
+          - zh: 对方放松时更容易劝他去体检。
+            answer: It's easier to persuade him to get a check-up when he's relaxed.
+            hint: when he's relaxed
+          - zh: 看到同行案例后更容易劝老板试错。
+            answer: It's easier to persuade the boss to experiment after peer case studies.
+            hint: peer case studies
+          - zh: 孩子睡足觉后更好劝分享玩具。
+            answer: It's easier to persuade kids to share toys after a full nap.
+            hint: after a full nap
+      - key: persuade-out-other
+        type: pattern_drill
+        title: 说劝放弃别的冲动
+        pattern: persuade [someone] out of [doing]
+        patternMeaning: 劝某人放弃做……
+        direction: zh_to_en
+        items:
+          - zh: 闺蜜劝她别冲动剪掉长发。
+            answer: Her best friend persuaded her out of cutting her hair on impulse.
+            hint: on impulse
+          - zh: 教练劝队员别临场换战术。
+            answer: The coach persuaded players out of changing tactics mid-game.
+            hint: mid-game
+          - zh: 财务劝CEO别冲动收购亏损厂。
+            answer: Finance persuaded the CEO out of buying the failing plant on a whim.
+            hint: on a whim
+      - key: persuade-stay-build
+        type: sentence_decomposition
+        title: 把劝留下说完整
+        sourceKind: chunk
+        sourceText: persuaded him to stay
+        fullSentence: After we doubled his equity, mentors persuaded him to stay through the product pivot.
+        fullSentenceZh: 我们把他的股权翻倍后，导师们说服他留下来扛过产品转型。
+        levels:
+          - level: 1
+            label: 核心句
+            en: Mentors persuaded him to stay.
+            zh: 导师们说服他留下。
+            highlight: ''
+            hint: 先说劝留下
+          - level: 2
+            label: 加背景
+            en: Through the pivot, mentors persuaded him to stay.
+            zh: 转型期导师们劝住了他别走。
+            highlight: Through the pivot
+            hint: 加上转型期
+          - level: 3
+            label: 完整句
+            en: After we doubled his equity, mentors persuaded him to stay through the product pivot.
+            zh: 我们把他的股权翻倍后，导师们说服他留下来扛过产品转型。
+            highlight: doubled his equity
+            hint: 补上加倍股权
+      - key: persuade-reconsider-build
+        type: sentence_decomposition
+        title: 把劝再考虑说完整
+        sourceKind: chunk
+        sourceText: successfully persuaded him to reconsider
+        fullSentence: Fresh user quotes successfully persuaded him to reconsider killing the offline mode feature.
+        fullSentenceZh: 新的用户原声成功说服他重新考虑砍掉离线模式功能。
+        levels:
+          - level: 1
+            label: 核心句
+            en: User quotes persuaded him to reconsider.
+            zh: 用户原声说服他再想想。
+            highlight: ''
+            hint: 先说用户原声
+          - level: 2
+            label: 加对象
+            en: User quotes persuaded him to reconsider killing the offline mode.
+            zh: 用户原声让他重新考虑砍掉离线模式。
+            highlight: killing the offline mode
+            hint: 加上砍掉离线模式
+          - level: 3
+            label: 完整句
+            en: Fresh user quotes successfully persuaded him to reconsider killing the offline mode feature.
+            zh: 新的用户原声成功说服他重新考虑砍掉离线模式功能。
+            highlight: Fresh user quotes successfully
+            hint: 补上新的且成功

@@ -1,0 +1,385 @@
+learning:
+  exercises:
+    pipeline:
+      - key: deal-with-it
+        kind: chunk
+        type: chunk_substitution
+        title: 说先忍着／以后再说
+        chunk: deal with it
+        chunkMeaning: 自己消化；改天处理
+        direction: zh_to_en
+        items:
+          - zh: 这事我们稍后再处理。
+            answer: We'll deal with it later.
+            hint: We'll deal with it later
+          - zh: 他丢下一句「自己看着办」就走了。
+            answer: He walked off saying, "Deal with it."
+            hint: Deal with it
+          - zh: 现在没空，只能先扛过去。
+            answer: We're too busy now—we'll just have to deal with it.
+            hint: have to deal with it
+      - key: deal-with-this-problem
+        kind: chunk
+        type: chunk_substitution
+        title: 说处理这个问题
+        chunk: deal with this problem
+        chunkMeaning: 着手解决问题
+        direction: zh_to_en
+        items:
+          - zh: 我们得处理这个问题。
+            answer: We need to deal with this problem.
+            hint: We need to deal with
+          - zh: 技术支持正在处理这个故障。
+            answer: Support is dealing with this problem now.
+            hint: is dealing with
+          - zh: 别想甩锅，一起来解决这个问题。
+            answer: Don't pass the buck—deal with this problem together.
+            hint: together
+      - key: hard-to-deal-with
+        kind: chunk
+        type: chunk_substitution
+        title: 说很难对付
+        chunk: hard to deal with
+        chunkMeaning: 难以应对
+        direction: zh_to_en
+        items:
+          - zh: 这类客户特别难搞。
+            answer: Clients like this are hard to deal with.
+            hint: hard to deal with
+          - zh: 老接口的兼容问题很难处理。
+            answer: Legacy compatibility issues are hard to deal with.
+            hint: Legacy compatibility
+          - zh: 他情绪上来时很难沟通。
+            answer: He's hard to deal with when he's upset.
+            hint: when he's upset
+      - key: deal-effectively-with
+        kind: chunk
+        type: chunk_substitution
+        title: 说有效处理
+        chunk: deal effectively with
+        chunkMeaning: 妥善高效应对
+        direction: zh_to_en
+        items:
+          - zh: 团队学会有效处理投诉。
+            answer: The team learned to deal effectively with complaints.
+            hint: deal effectively with complaints
+          - zh: 新流程帮我们更高效地处理退款。
+            answer: The new flow helps us deal effectively with refunds.
+            hint: refunds
+          - zh: 经理要示范如何有效应对冲突。
+            answer: Managers should model how to deal effectively with conflict.
+            hint: with conflict
+      - key: deal-with-customers
+        kind: chunk
+        type: chunk_substitution
+        title: 说每天对接客户
+        chunk: deal with customers every day
+        chunkMeaning: 日常与客户打交道
+        direction: zh_to_en
+        items:
+          - zh: 她每天都要跟客户打交道。
+            answer: She deals with customers every day.
+            hint: deals with customers every day
+          - zh: 柜台岗意味着天天面对各类顾客。
+            answer: The counter role means you deal with customers every day.
+            hint: counter role
+          - zh: 实习第一周就要学着日常对接客户。
+            answer: In week one, interns learn to deal with customers every day.
+            hint: In week one
+      - key: deal-with-pressure
+        kind: chunk
+        type: chunk_substitution
+        title: 说懂得应对压力
+        chunk: knows how to deal with pressure
+        chunkMeaning: 知道如何抗压
+        direction: zh_to_en
+        items:
+          - zh: 他知道怎么在压力下工作。
+            answer: He knows how to deal with pressure.
+            hint: knows how to deal with pressure
+          - zh: 急救培训教人如何在紧张局面下保持冷静。
+            answer: First-aid training teaches you how to deal with pressure on scene.
+            hint: on scene
+          - zh: 她能在截止前高压下依然交付。
+            answer: She knows how to deal with pressure and still ship before the deadline.
+            hint: still ship
+      - key: deal-with-when-happens
+        kind: chunk
+        type: chunk_substitution
+        title: 说发生了再处理
+        chunk: we'll deal with it when it happens
+        chunkMeaning: 临场再应对
+        direction: zh_to_en
+        items:
+          - zh: 真出问题了我们再处理。
+            answer: We'll deal with it when it happens.
+            hint: We'll deal with it when it happens
+          - zh: 他们不想预案，只想临场解决。
+            answer: They skipped planning and said we'll deal with it when it happens.
+            hint: skipped planning
+          - zh: 别过度担心还没发生的事。
+            answer: Don't worry too much—we'll deal with it when it happens.
+            hint: Don't worry too much
+      - key: deal-with-one-issue
+        kind: chunk
+        type: chunk_substitution
+        title: 说一次只处理一件事
+        chunk: deal with one issue at a time
+        chunkMeaning: 逐条解决问题
+        direction: zh_to_en
+        items:
+          - zh: 我们一次只处理一个问题。
+            answer: We deal with one issue at a time.
+            hint: one issue at a time
+          - zh: 列表太长时，先逐条解决。
+            answer: When the list is long, deal with one issue at a time.
+            hint: When the list is long
+          - zh: 项目经理要求团队不要并行挖太多坑。
+            answer: The PM asked the team to deal with one issue at a time.
+            hint: asked the team
+      - key: dealing-with-real-problems
+        kind: chunk
+        type: chunk_substitution
+        title: 说在实战里长见识
+        chunk: learn a lot by dealing with real problems
+        chunkMeaning: 在真实问题中长经验
+        direction: zh_to_en
+        items:
+          - zh: 处理真实问题能学到很多。
+            answer: You learn a lot by dealing with real problems.
+            hint: learn a lot by dealing
+          - zh: 驻场实习的价值就在面对真工单。
+            answer: On-site internships pay off when you learn by dealing with real problems.
+            hint: On-site internships
+          - zh: 模拟题再多，也不如亲手处理一次现场故障。
+            answer: Mock drills can't replace what you learn by dealing with real problems.
+            hint: can't replace
+      - key: deal-directly-with-client
+        kind: chunk
+        type: chunk_substitution
+        title: 说亲自对接客户
+        chunk: I'll deal directly with the client
+        chunkMeaning: 直接与甲方沟通
+        direction: zh_to_en
+        items:
+          - zh: 客户那块我亲自对接。
+            answer: I'll deal directly with the client.
+            hint: I'll deal directly with the client
+          - zh: 纠纷升级后，合伙人说他来直接跟客户谈。
+            answer: After the dispute escalated, the partner said he'll deal directly with the client.
+            hint: the partner said
+          - zh: 别让中间人传话，项目负责人应直接沟通。
+            answer: Skip the go-between—the lead should deal directly with the client.
+            hint: Skip the go-between
+      - key: deal-listen
+        kind: chunk
+        type: chunk_substitution
+        title: 听懂 deal with 相关说法
+        chunk: deal with
+        chunkMeaning: 处理；应对
+        direction: en_to_zh
+        items:
+          - en: We'll deal with it when it happens—no need to panic now.
+            answer: 真发生了我们再处理——现在不必慌。
+            hint: no need to panic
+          - en: Complaints are hard to deal with if you don't have clear policies.
+            answer: 没有明确政策，投诉就很难处理。
+            hint: clear policies
+          - en: She deals with customers every day, so she knows what they expect.
+            answer: 她天天对接客户，所以知道他们的期待。
+            hint: what they expect
+      - key: deal-state
+        type: vocab_sentence_building
+        title: 说清楚对付谁、怎么处理
+        vocabWord: deal
+        vocabMeaning: 处理（deal with）
+        direction: zh_to_en
+        patterns:
+          - chunk: deal with it
+            items:
+              - zh: 噪音来了也只能先凑合过。
+                answer: When the noise starts, we just have to deal with it.
+                hint: When the noise starts
+              - zh: 他说下班前会把这事处理掉。
+                answer: He said he'll deal with it before clocking out.
+                hint: before clocking out
+          - chunk: hard to deal with
+            items:
+              - zh: 旧版 API 的坑特别难搞。
+                answer: Legacy API quirks are hard to deal with.
+                hint: Legacy API quirks
+              - zh: 酒后他特别难沟通。
+                answer: He's hard to deal with after drinking.
+                hint: after drinking
+          - chunk: deal effectively with
+            items:
+              - zh: 我们要学会高效处理退款申请。
+                answer: We need to deal effectively with refund requests.
+                hint: refund requests
+              - zh: 社区版主在练怎么和平处置争论帖。
+                answer: Moderators are practicing how to deal effectively with heated threads.
+                hint: heated threads
+      - key: deal-with-problem-other
+        type: pattern_drill
+        title: 说处理别的问题
+        pattern: deal with a problem
+        patternMeaning: 处理问题
+        direction: zh_to_en
+        items:
+          - zh: 法务正在处理合同争议。
+            answer: Legal is dealing with a contract problem.
+            hint: contract problem
+          - zh: 运维通宵处理内存泄漏。
+            answer: Ops dealt with a memory-leak problem overnight.
+            hint: memory-leak
+          - zh: 导师帮学生处理选课冲突。
+            answer: Advisors help students deal with scheduling problems.
+            hint: scheduling problems
+      - key: deal-with-someone-other
+        type: pattern_drill
+        title: 说跟别的人打交道
+        pattern: deal with someone
+        patternMeaning: 与某人打交道
+        direction: zh_to_en
+        items:
+          - zh: 采购每天要跟多个供应商议价。
+            answer: Procurement deals with several suppliers daily.
+            hint: several suppliers
+          - zh: 新手护士学着跟焦虑家属沟通。
+            answer: New nurses learn to deal with anxious family members.
+            hint: anxious family members
+          - zh: 调解员擅长和对立双方对话。
+            answer: Mediators are skilled at dealing with opposing parties.
+            hint: opposing parties
+      - key: deal-with-pressure-other
+        type: pattern_drill
+        title: 说在别的情境下抗压
+        pattern: deal with pressure
+        patternMeaning: 应对压力
+        direction: zh_to_en
+        items:
+          - zh: 陪审团要在舆论压力下保持中立。
+            answer: Jurors must deal with public pressure while staying neutral.
+            hint: staying neutral
+          - zh: 初创公司创始人在融资压力下做决策。
+            answer: Founders deal with fundraising pressure when making calls.
+            hint: fundraising pressure
+          - zh: 运动心理课教人承受赛点压力。
+            answer: Sports psych classes teach athletes to deal with choke-point pressure.
+            hint: choke-point
+      - key: deal-with-situation-other
+        type: pattern_drill
+        title: 说处置别的局面
+        pattern: deal with a situation
+        patternMeaning: 处理情况
+        direction: zh_to_en
+        items:
+          - zh: 机长要在恶劣天气下处置备降局面。
+            answer: The captain must deal with a diversion situation in bad weather.
+            hint: diversion situation
+          - zh: HR 负责处理职场欺凌事件。
+            answer: HR deals with workplace-bullying situations.
+            hint: workplace-bullying
+          - zh: 志愿者培训包括如何应对拥挤场面。
+            answer: Volunteer training covers how to deal with crowd situations.
+            hint: crowd situations
+      - key: deal-effectively-other
+        type: pattern_drill
+        title: 说有效应对别的事
+        pattern: deal effectively with
+        patternMeaning: 高效处理
+        direction: zh_to_en
+        items:
+          - zh: 新客服脚本帮我们更高效处理愤怒来电。
+            answer: The new script helps us deal effectively with angry callers.
+            hint: angry callers
+          - zh: 班级规则教学生如何和平解决争执。
+            answer: Class rules show kids how to deal effectively with arguments.
+            hint: with arguments
+          - zh: 数据团队学会快速处置异常峰值。
+            answer: The data team learned to deal effectively with traffic spikes.
+            hint: traffic spikes
+      - key: hard-to-deal-other
+        type: pattern_drill
+        title: 说别的事也难搞
+        pattern: hard to deal with
+        patternMeaning: 难对付
+        direction: zh_to_en
+        items:
+          - zh: 没有原文档，遗留系统特别难维护。
+            answer: Legacy systems without docs are hard to deal with.
+            hint: without docs
+          - zh: 反复改需求的需求方很难合作。
+            answer: Stakeholders who keep changing scope are hard to deal with.
+            hint: changing scope
+          - zh: 慢性疼痛让她难以应付日常杂事。
+            answer: Chronic pain makes daily chores hard to deal with.
+            hint: daily chores
+      - key: deal-with-later-other
+        type: pattern_drill
+        title: 说别的事以后再说
+        pattern: deal with it later
+        patternMeaning: 稍后处理
+        direction: zh_to_en
+        items:
+          - zh: 报销单太多，下周再一并处理。
+            answer: Too many receipts—we'll deal with it later next week.
+            hint: next week
+          - zh: 先上线，性能债以后还。
+            answer: Ship first; we'll deal with performance debt later.
+            hint: performance debt
+          - zh: 争论留到复盘会再解决。
+            answer: Park the argument—we'll deal with it later in the retro.
+            hint: in the retro
+      - key: deal-with-it-build
+        type: sentence_decomposition
+        title: 把「以后再说」说完整
+        sourceKind: chunk
+        sourceText: deal with it
+        fullSentence: We'll deal with it later after the launch, because fixing edge cases now would delay the release.
+        fullSentenceZh: 上线之后再处理这事，因为现在修边角情况会耽误发布。
+        levels:
+          - level: 1
+            label: 核心句
+            en: We'll deal with it later.
+            zh: 我们以后再处理这事。
+            highlight: ''
+            hint: 先说以后再处理
+          - level: 2
+            label: 加时间点
+            en: We'll deal with it later after the launch.
+            zh: 上线之后再处理这事。
+            highlight: after the launch
+            hint: 加上上线之后
+          - level: 3
+            label: 完整句
+            en: We'll deal with it later after the launch, because fixing edge cases now would delay the release.
+            zh: 上线之后再处理这事，因为现在修边角情况会耽误发布。
+            highlight: would delay the release
+            hint: 补上因为现在修会耽误发布
+      - key: deal-with-problem-build
+        type: sentence_decomposition
+        title: 把处理问题说完整
+        sourceKind: chunk
+        sourceText: deal with this problem
+        fullSentence: We need to deal with this problem now, before more users hit the same login error.
+        fullSentenceZh: 我们得现在就处理这个问题，别让更多用户撞上同样的登录错误。
+        levels:
+          - level: 1
+            label: 核心句
+            en: We need to deal with this problem.
+            zh: 我们得处理这个问题。
+            highlight: ''
+            hint: 先说得处理这个问题
+          - level: 2
+            label: 加时间
+            en: We need to deal with this problem now.
+            zh: 我们得现在就处理这个问题。
+            highlight: now
+            hint: 加上现在就
+          - level: 3
+            label: 完整句
+            en: We need to deal with this problem now, before more users hit the same login error.
+            zh: 我们得现在就处理这个问题，别让更多用户撞上同样的登录错误。
+            highlight: before more users hit the same login error
+            hint: 补上在用户撞上同样错误之前

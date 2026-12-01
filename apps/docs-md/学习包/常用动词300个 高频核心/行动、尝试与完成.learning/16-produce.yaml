@@ -1,0 +1,385 @@
+learning:
+  exercises:
+    pipeline:
+      - key: produce-high-quality-work
+        kind: chunk
+        type: chunk_substitution
+        title: 说稳定产出高质量作品
+        chunk: produce high-quality work
+        chunkMeaning: 产出高质量工作成果
+        direction: zh_to_en
+        items:
+          - zh: 她一贯能产出高质量作品。
+            answer: She consistently produces high-quality work.
+            hint: consistently
+          - zh: 小团队也能持续做出高质量成果。
+            answer: A small team can still produce high-quality work consistently.
+            hint: consistently
+          - zh: 客户希望我们每月都能交付高质量产出。
+            answer: The client expects us to produce high-quality work every month.
+            hint: every month
+      - key: produce-consistently
+        kind: chunk
+        type: chunk_substitution
+        title: 说稳定产出
+        chunk: produce consistently
+        chunkMeaning: 持续稳定地产出
+        direction: zh_to_en
+        items:
+          - zh: 这个流程能稳定产出好结果。
+            answer: This process produces good results consistently.
+            hint: good results consistently
+          - zh: 他训练后口语输出更稳定了。
+            answer: After training, he produces output more consistently.
+            hint: After training
+          - zh: 没有系统就很难稳定产出。
+            answer: Without a system, it's hard to produce consistently.
+            hint: Without a system
+      - key: produce-electricity
+        kind: chunk
+        type: chunk_substitution
+        title: 说发电
+        chunk: produce electricity
+        chunkMeaning: 产生电力
+        direction: zh_to_en
+        items:
+          - zh: 白天太阳能板会发电。
+            answer: The panels produce electricity during the day.
+            hint: during the day
+          - zh: 这座水电站能为周边村镇供电。
+            answer: The hydropower plant produces electricity for nearby towns.
+            hint: for nearby towns
+          - zh: 风机在强风时能多发电。
+            answer: Turbines can produce more electricity in strong winds.
+            hint: in strong winds
+      - key: produce-enough
+        kind: chunk
+        type: chunk_substitution
+        title: 说产出不够／足够
+        chunk: produce enough
+        chunkMeaning: 产出足够数量
+        direction: zh_to_en
+        items:
+          - zh: 现有产能产不够订单量。
+            answer: Current capacity can't produce enough for the orders.
+            hint: can't produce enough
+          - zh: 农场今年终于产够了小麦。
+            answer: The farm finally produced enough wheat this year.
+            hint: finally produced enough
+          - zh: 你要先保证能产出足够的练习材料。
+            answer: You need to make sure you produce enough practice material first.
+            hint: practice material
+      - key: produces-educational-videos
+        kind: chunk
+        type: chunk_substitution
+        title: 说制作教学视频
+        chunk: produces educational videos
+        chunkMeaning: 产出教育类视频
+        direction: zh_to_en
+        items:
+          - zh: 频道每周制作教育视频。
+            answer: The channel produces educational videos every week.
+            hint: every week
+          - zh: 公司也开始产出面向员工的教育视频。
+            answer: The company now produces educational videos for staff too.
+            hint: for staff
+          - zh: 谁在负责制作这批入门视频？
+            answer: Who's responsible for producing these beginner videos?
+            hint: Who's responsible
+      - key: consistently-produces-quality
+        kind: chunk
+        type: chunk_substitution
+        title: 说一贯高质量产出
+        chunk: consistently produces high-quality work
+        chunkMeaning: 持续高质量成果
+        direction: zh_to_en
+        items:
+          - zh: 这位设计师一贯交付高质量作品。
+            answer: This designer consistently produces high-quality work.
+            hint: This designer consistently
+          - zh: 更换流程后，团队仍能稳定高质量产出。
+            answer: After the process change, the team still consistently produces high-quality work.
+            hint: After the process change
+          - zh: 经理表扬她持续产出高质量成果。
+            answer: The manager praised her for consistently producing high-quality work.
+            hint: praised her for
+      - key: unable-to-produce-evidence
+        kind: chunk
+        type: chunk_substitution
+        title: 说拿不出证据
+        chunk: were unable to produce evidence
+        chunkMeaning: 无法提供证据
+        direction: zh_to_en
+        items:
+          - zh: 他们当时拿不出证据。
+            answer: They were unable to produce evidence at the time.
+            hint: at the time
+          - zh: 被告方未能提供书面证据。
+            answer: The defense was unable to produce written evidence.
+            hint: written evidence
+          - zh: 没有日志，我们没法提供技术证据。
+            answer: Without logs, we're unable to produce technical evidence.
+            hint: Without logs
+      - key: produce-content-chunk
+        kind: chunk
+        type: chunk_substitution
+        title: 说产出内容
+        chunk: produce content
+        chunkMeaning: 制作内容
+        direction: zh_to_en
+        items:
+          - zh: 自媒体需要持续产出内容。
+            answer: Creators need to produce content consistently.
+            hint: Creators need to
+          - zh: 我们本月要产出三期播客内容。
+            answer: We need to produce three podcast episodes of content this month.
+            hint: three podcast episodes
+          - zh: AI 能辅助产出草稿，但不能替代思考。
+            answer: AI can help produce draft content, but it can't replace thinking.
+            hint: draft content
+      - key: produce-results-chunk
+        kind: chunk
+        type: chunk_substitution
+        title: 说产生结果
+        chunk: produce results
+        chunkMeaning: 带来结果
+        direction: zh_to_en
+        items:
+          - zh: 新方法终于产生了更好结果。
+            answer: The new approach finally produced better results.
+            hint: finally produced better
+          - zh: 没有复盘，训练很难产出结果。
+            answer: Without review, training rarely produces results.
+            hint: rarely produces
+          - zh: 广告投入三个月后才见明显结果。
+            answer: The ad spend didn't produce clear results until month three.
+            hint: until month three
+      - key: mass-produce-chunk
+        kind: chunk
+        type: chunk_substitution
+        title: 说批量生产
+        chunk: mass-produce
+        chunkMeaning: 大规模量产
+        direction: zh_to_en
+        items:
+          - zh: 这款零件可以廉价量产。
+            answer: The part can be mass-produced cheaply.
+            hint: mass-produced cheaply
+          - zh: 工厂明年准备量产新机型。
+            answer: The factory plans to mass-produce the new model next year.
+            hint: plans to mass-produce
+          - zh: 定制款不适合大规模生产。
+            answer: Custom editions aren't suited to mass production.
+            hint: mass production
+      - key: produce-listen
+        kind: chunk
+        type: chunk_substitution
+        title: 听懂 produce 相关说法
+        chunk: produce
+        chunkMeaning: 生产；产出
+        direction: en_to_zh
+        items:
+          - en: The treatment produced little effect at first.
+            answer: 起初治疗几乎没什么效果。
+            hint: little effect
+          - en: The model produces good results consistently.
+            answer: 这个模型能持续产出好结果。
+            hint: consistently
+          - en: They couldn't produce the documents before the deadline.
+            answer: 他们在截止前没能交出那些文件。
+            hint: before the deadline
+      - key: produce-state
+        type: vocab_sentence_building
+        title: 说清楚生产、制造和产出
+        vocabWord: produce
+        vocabMeaning: 生产；产生
+        direction: zh_to_en
+        patterns:
+          - chunk: produce consistently
+            items:
+              - zh: 写作习惯帮我稳定产出。
+                answer: A writing habit helps me produce consistently.
+                hint: writing habit
+              - zh: 没有反馈就很难稳定产出好稿。
+                answer: It's hard to produce good drafts consistently without feedback.
+                hint: without feedback
+          - chunk: produce enough
+            items:
+              - zh: 电池版还发不够电。
+                answer: The battery version can't produce enough power yet.
+                hint: enough power
+              - zh: 我们要在旺季前产够库存。
+                answer: We need to produce enough stock before peak season.
+                hint: before peak season
+          - chunk: produce high-quality work
+            items:
+              - zh: 交接不清就很难继续高质量交付。
+                answer: Unclear handoffs make it hard to keep producing high-quality work.
+                hint: Unclear handoffs
+              - zh: 导师要求他阶段内必须保持高质量产出。
+                answer: His advisor expects him to produce high-quality work throughout the phase.
+                hint: throughout the phase
+      - key: produce-noun-other
+        type: pattern_drill
+        title: 说生产别的东西
+        pattern: produce [noun]
+        patternMeaning: 生产某物
+        direction: zh_to_en
+        items:
+          - zh: 当地工厂生产医疗设备。
+            answer: Local factories produce medical equipment.
+            hint: medical equipment
+          - zh: 的土壤适合出产优质咖啡。
+            answer: The soil here produces high-quality coffee.
+            hint: high-quality coffee
+          - zh: 这个实验装置能产生强磁场。
+            answer: This lab setup can produce a strong magnetic field.
+            hint: magnetic field
+      - key: produce-results-other
+        type: pattern_drill
+        title: 说在别的事上见效
+        pattern: produce results
+        patternMeaning: 取得成效
+        direction: zh_to_en
+        items:
+          - zh: 每日复盘才能慢慢见效。
+            answer: Daily review is what finally produces results.
+            hint: Daily review
+          - zh: 单纯加课时未必能产出学习效果。
+            answer: Adding class hours alone may not produce learning results.
+            hint: learning results
+          - zh: 双语训练八周后才开始见成果。
+            answer: Bilingual training didn't produce results until week eight.
+            hint: until week eight
+      - key: produce-evidence-other
+        type: pattern_drill
+        title: 说出示别的证据
+        pattern: produce evidence
+        patternMeaning: 提供证据
+        direction: zh_to_en
+        items:
+          - zh: 律师要求对方出示邮件证据。
+            answer: The lawyer asked the other side to produce email evidence.
+            hint: email evidence
+          - zh: 审计要你三天内补齐凭证。
+            answer: Audit wants you to produce supporting documents within three days.
+            hint: supporting documents
+          - zh: 没有原件，我们无法提供法律效力证据。
+            answer: Without originals, we can't produce legally valid evidence.
+            hint: legally valid
+      - key: produce-effect-other
+        type: pattern_drill
+        title: 说产生效果
+        pattern: produce an effect
+        patternMeaning: 产生作用
+        direction: zh_to_en
+        items:
+          - zh: 微量调整就能产生明显效果。
+            answer: Tiny tweaks can produce a noticeable effect.
+            hint: noticeable effect
+          - zh: 第一针通常不会产生立竿见影的效果。
+            answer: The first dose usually doesn't produce an immediate effect.
+            hint: immediate effect
+          - zh: 背景音乐对注意力会产生不同效果。
+            answer: Background music can produce different effects on focus.
+            hint: different effects
+      - key: produce-content-other
+        type: pattern_drill
+        title: 说产出别的内容
+        pattern: produce content
+        patternMeaning: 制作内容
+        direction: zh_to_en
+        items:
+          - zh: 编辑部每天要产出短讯。
+            answer: The desk has to produce briefs every day.
+            hint: briefs every day
+          - zh: 训练营要求学员周产出Reflection日志。
+            answer: The boot camp asks learners to produce weekly reflection logs.
+            hint: weekly reflection logs
+          - zh: 别把产出内容和质量混为一谈。
+            answer: Don't confuse producing more content with producing better content.
+            hint: producing better content
+      - key: mass-produce-other
+        type: pattern_drill
+        title: 说量产别的产品
+        pattern: mass-produce
+        patternMeaning: 大规模生产
+        direction: zh_to_en
+        items:
+          - zh: 厂商计划量产低成本传感器。
+            answer: The vendor plans to mass-produce low-cost sensors.
+            hint: low-cost sensors
+          - zh: 设计改动后还能量产吗？
+            answer: Can we still mass-produce it after the design change?
+            hint: after the design change
+          - zh: 手工款永远不会被量产取代。
+            answer: Handmade pieces will never be fully replaced by mass-produced ones.
+            hint: mass-produced ones
+      - key: produce-electricity-other
+        type: pattern_drill
+        title: 说别的场景下发电
+        pattern: produce electricity
+        patternMeaning: 发电
+        direction: zh_to_en
+        items:
+          - zh: 备用发电机能在停电时供电。
+            answer: The backup generator can produce electricity during outages.
+            hint: during outages
+          - zh: 实验堆暂时还不能并网发电。
+            answer: The pilot reactor can't produce electricity for the grid yet.
+            hint: for the grid
+          - zh: 屋顶光伏在夏季发电最多。
+            answer: Rooftop panels produce the most electricity in summer.
+            hint: in summer
+      - key: produce-quality-build
+        type: sentence_decomposition
+        title: 把高质量产出说完整
+        sourceKind: chunk
+        sourceText: consistently produces high-quality work
+        fullSentence: Even under a tight deadline, she consistently produces high-quality work because she checks details twice.
+        fullSentenceZh: 即使截止很紧，她仍能持续产出高质量成果，因为她会复查两遍细节。
+        levels:
+          - level: 1
+            label: 核心句
+            en: She consistently produces high-quality work.
+            zh: 她持续产出高质量成果。
+            highlight: ''
+            hint: 先说她持续高质量产出
+          - level: 2
+            label: 加条件
+            en: Even under a tight deadline, she consistently produces high-quality work.
+            zh: 即使截止很紧，她仍能持续高质量产出。
+            highlight: Even under a tight deadline
+            hint: 加上即使截止很紧
+          - level: 3
+            label: 完整句
+            en: Even under a tight deadline, she consistently produces high-quality work because she checks details twice.
+            zh: 即使截止很紧，她仍能持续产出高质量成果，因为她会复查两遍细节。
+            highlight: checks details twice
+            hint: 补上因为她会复查两遍
+      - key: produce-evidence-build
+        type: sentence_decomposition
+        title: 把拿不出证据说完整
+        sourceKind: chunk
+        sourceText: were unable to produce evidence
+        fullSentence: The team was unable to produce evidence for the claim until the backup server was restored.
+        fullSentenceZh: 在备份服务器恢复之前，团队一直无法为那项主张提供证据。
+        levels:
+          - level: 1
+            label: 核心句
+            en: The team was unable to produce evidence.
+            zh: 团队无法提供证据。
+            highlight: ''
+            hint: 先说团队拿不出证据
+          - level: 2
+            label: 加对象
+            en: The team was unable to produce evidence for the claim.
+            zh: 团队无法为那项主张提供证据。
+            highlight: for the claim
+            hint: 加上为那项主张
+          - level: 3
+            label: 完整句
+            en: The team was unable to produce evidence for the claim until the backup server was restored.
+            zh: 在备份服务器恢复之前，团队一直无法为那项主张提供证据。
+            highlight: until the backup server was restored
+            hint: 补上直到备份服务器恢复

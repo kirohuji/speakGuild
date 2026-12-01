@@ -1,0 +1,369 @@
+learning:
+  exercises:
+    pipeline:
+      - key: succeed-in-solving
+        kind: chunk
+        type: chunk_substitution
+        title: 说成功解决问题
+        chunk: succeeded in solving the problem
+        chunkMeaning: 成功解决问题
+        direction: zh_to_en
+        items:
+          - zh: 我们最终把问题解决了。
+            answer: We succeeded in solving the problem.
+            hint: We succeeded in
+          - zh: 她改了三版代码，总算修好了漏洞。
+            answer: After three code revisions, she succeeded in solving the problem.
+            hint: After three code revisions
+          - zh: 实验室合作两周后突破了瓶颈。
+            answer: After two weeks in the lab, the team succeeded in solving the problem.
+            hint: in the lab
+      - key: eventually-succeed
+        kind: chunk
+        type: chunk_substitution
+        title: 说最终会成功
+        chunk: eventually succeed
+        chunkMeaning: 最终会成功
+        direction: zh_to_en
+        items:
+          - zh: 若持续努力，你也许会最终成功。
+            answer: If you keep trying, you may eventually succeed.
+            hint: keep trying
+          - zh: 创业第三年，公司终于扭亏为盈。
+            answer: In its third year, the startup eventually succeeded.
+            hint: third year
+          - zh: 屡考不过的学生第六次终于过关。
+            answer: The student who failed five times eventually succeeded.
+            hint: failed five times
+      - key: succeed-against-odds
+        kind: chunk
+        type: chunk_substitution
+        title: 说克服困难成功
+        chunk: succeeded against the odds
+        chunkMeaning: 逆境中成功
+        direction: zh_to_en
+        items:
+          - zh: 弱队还是在决赛里爆冷夺冠。
+            answer: The underdog team succeeded against the odds.
+            hint: underdog team
+          - zh: 预算被砍一半，项目组仍按期交付。
+            answer: With half the budget gone, the project succeeded against the odds.
+            hint: half the budget
+          - zh: 她在几乎没有导师的情况下完成了博士论文。
+            answer: She succeeded against the odds with almost no advisor support.
+            hint: advisor support
+      - key: succeed-in-life
+        kind: chunk
+        type: chunk_substitution
+        title: 说人生成功定义因人而异
+        chunk: succeed in life
+        chunkMeaning: 人生意义上的成功
+        direction: zh_to_en
+        items:
+          - zh: 人们对人生成功的定义各不相同。
+            answer: People define succeeding in life differently.
+            hint: define；differently
+          - zh: 他辞掉高薪，只为按自己的标准活出成功。
+            answer: He quit a high salary to succeed in life on his own terms.
+            hint: on his own terms
+          - zh: 社交媒体上的成功未必等于真实生活的成功。
+            answer: Success online doesn't always mean succeeding in life.
+            hint: doesn't always mean
+      - key: be-likely-to-succeed
+        kind: chunk
+        type: chunk_substitution
+        title: 说更可能成功
+        chunk: is more likely to succeed with local support
+        chunkMeaning: 有当地支持更易成功
+        direction: zh_to_en
+        items:
+          - zh: 有社区扶持，项目更容易做成。
+            answer: The project is more likely to succeed with local support.
+            hint: with local support
+          - zh: 合伙人有行业人脉，新产品胜算更大。
+            answer: With industry contacts on the team, the product is more likely to succeed.
+            hint: industry contacts
+          - zh: 早期用户反馈积极，证明这条路走得通。
+            answer: Positive feedback from early users shows the idea is more likely to succeed.
+            hint: early users
+      - key: succeed-in-business
+        kind: chunk
+        type: chunk_substitution
+        title: 说在商业上成功
+        chunk: succeeded in business
+        chunkMeaning: 经商成功
+        direction: zh_to_en
+        items:
+          - zh: 他在零售业打拼二十年，生意做得风生水起。
+            answer: He succeeded in business after twenty years in retail.
+            hint: twenty years in retail
+          - zh: 姐妹俩合伙开了咖啡馆，终于站稳了脚跟。
+            answer: The sisters succeeded in business with their café.
+            hint: with their café
+          - zh: 不是所有网红店都能在实体经济里长期成功。
+            answer: Not every viral shop succeeds in business long-term.
+            hint: long-term
+      - key: succeed-as-writer
+        kind: chunk
+        type: chunk_substitution
+        title: 说作为作家成功
+        chunk: succeeded as a writer
+        chunkMeaning: 在写作上获得成功
+        direction: zh_to_en
+        items:
+          - zh: 她的第一部小说走红后，算是在文坛站稳了。
+            answer: After her debut novel hit big, she succeeded as a writer.
+            hint: debut novel
+          - zh: 专栏写十年，他终于能以写作为生。
+            answer: After ten years of columns, he succeeded as a writer.
+            hint: ten years of columns
+          - zh: 靠短视频爆火不等于能当专业编剧混饭。
+            answer: Going viral on short video doesn't mean you'll succeed as a writer.
+            hint: short video
+      - key: dont-need-succeed-every-time
+        kind: chunk
+        type: chunk_substitution
+        title: 说不必次次都成功
+        chunk: "don't need to succeed every time to make progress"
+        chunkMeaning: 不必每次都成也能进步
+        direction: zh_to_en
+        items:
+          - zh: 你不必每次都成功才能取得进步。
+            answer: You don't need to succeed every time to make progress.
+            hint: to make progress
+          - zh: 教练告诉球员：失误没关系，重在积累。
+            answer: The coach said you don't need to succeed every time to make progress.
+            hint: The coach said
+          - zh: 学语言也是这样，说错几次很正常。
+            answer: With languages, you don't need to succeed every time to make progress.
+            hint: With languages
+      - key: people-likely-succeed-when
+        kind: chunk
+        type: chunk_substitution
+        title: 说人在何时更易成功
+        chunk: people are more likely to succeed when they
+        chunkMeaning: 人们在……时更可能成功
+        direction: zh_to_en
+        items:
+          - zh: 人们坚持复盘时，更容易走向成功。
+            answer: People are more likely to succeed when they review their work regularly.
+            hint: review their work regularly
+          - zh: 有导师把关，新人更能度过试用期。
+            answer: People are more likely to succeed when they have a mentor.
+            hint: have a mentor
+          - zh: 愿意求助的人，往往在危机里活得更久。
+            answer: People are more likely to succeed when they ask for help early.
+            hint: ask for help early
+      - key: succeed-at-tried
+        kind: chunk
+        type: chunk_substitution
+        title: 说在尝试过的事上成功
+        chunk: succeeded at what he tried to do
+        chunkMeaning: 在他尝试的事上获得成功
+        direction: zh_to_en
+        items:
+          - zh: 他想做的事，最后都办成了。
+            answer: He succeeded at what he tried to do.
+            hint: what he tried to do
+          - zh: 第一次摆摊卖花，她就小有盈余。
+            answer: On her first flower stall, she succeeded at what she tried to do.
+            hint: flower stall
+          - zh: 转岗做产品后，他很快适应并做出成绩。
+            answer: After switching to product, he succeeded at what he tried to do.
+            hint: switching to product
+      - key: succeed-listen
+        kind: chunk
+        type: chunk_substitution
+        title: 听懂对方的成功
+        chunk: succeed
+        chunkMeaning: 成功
+        direction: en_to_zh
+        items:
+          - en: You don't need to succeed every time to make progress in a new skill.
+            answer: 学新技能时，不必每次都成功也能进步。
+            hint: new skill
+          - en: The startup succeeded against the odds after losing two cofounders.
+            answer: 联合创始人走了两位之后，这家创业公司在逆境里还是做成了。
+            hint: losing two cofounders
+          - en: People are more likely to succeed when they share early drafts and ask for feedback.
+            answer: 人们若愿意分享初稿并征求反馈，更容易获得成功。
+            hint: early drafts
+      - key: succeed-state
+        type: vocab_sentence_building
+        title: 说成功做到、人生成功与逆境翻盘
+        vocabWord: succeed
+        vocabMeaning: 成功
+        direction: zh_to_en
+        patterns:
+          - chunk: succeed in
+            items:
+              - zh: 她终于在线下活动上成功交到朋友。
+                answer: She succeeded in making friends at the offline event.
+                hint: making friends
+              - zh: 团队成功把迁移窗口缩短到两小时。
+                answer: The team succeeded in shrinking the migration window to two hours.
+                hint: migration window
+          - chunk: eventually succeed
+            items:
+              - zh: 练了半年，他终于能连续说三分钟不卡壳。
+                answer: After six months, he eventually succeeded in speaking for three minutes straight.
+                hint: three minutes straight
+              - zh: 老店改外卖后，第四季度终于扭亏。
+                answer: After adding delivery, the old restaurant eventually succeeded in turning a profit.
+                hint: turning a profit
+          - chunk: succeed against the odds
+            items:
+              - zh: 重伤复出，她在锦标赛上逆风夺金。
+                answer: Coming back from injury, she succeeded against the odds at the championship.
+                hint: Coming back from injury
+              - zh: 众筹金额刚过线，电影还是拍成了。
+                answer: With barely funded pledges, the film succeeded against the odds.
+                hint: barely funded
+      - key: succeed-in-doing-other
+        type: pattern_drill
+        title: 说成功做到别的事
+        pattern: "I succeeded in [doing]."
+        patternMeaning: 我成功……
+        direction: zh_to_en
+        items:
+          - zh: 我总算把签证材料备齐了。
+            answer: I succeeded in getting the visa documents ready.
+            hint: visa documents
+          - zh: 他成功说服董事会推迟裁员。
+            answer: He succeeded in persuading the board to delay layoffs.
+            hint: delay layoffs
+          - zh: 我们成功在暴雨前把货发出去。
+            answer: We succeeded in shipping the goods before the storm.
+            hint: before the storm
+      - key: succeed-in-field-other
+        type: pattern_drill
+        title: 说在别的领域成功
+        pattern: succeed in [field]
+        patternMeaning: 在……方面成功
+        direction: zh_to_en
+        items:
+          - zh: 她在公益领域做出了全国影响。
+            answer: She succeeded in philanthropy with national impact.
+            hint: philanthropy
+          - zh: 弟弟在电竞比赛里拿过三次冠军。
+            answer: My younger brother succeeded in esports with three titles.
+            hint: esports
+          - zh: 本土品牌在海外社交媒体很难突围。
+            answer: Local brands seldom succeed in overseas social media.
+            hint: overseas social media
+      - key: succeed-as-other
+        type: pattern_drill
+        title: 说以别的身份获得成功
+        pattern: succeed as [role]
+        patternMeaning: 作为……获得成功
+        direction: zh_to_en
+        items:
+          - zh: 她从教师转岗，后来成了知名策展人。
+            answer: She left teaching and succeeded as a curator.
+            hint: as a curator
+          - zh: 退役后，他在解说席上同样出彩。
+            answer: After retirement, he succeeded as a commentator.
+            hint: as a commentator
+          - zh: 有人半路出家，照样能把烘焙店开红火。
+            answer: Some people succeed as bakers even after a midlife career change.
+            hint: midlife career change
+      - key: eventually-succeed-other
+        type: pattern_drill
+        title: 说别的事终会成功
+        pattern: eventually succeed
+        patternMeaning: 最终成功
+        direction: zh_to_en
+        items:
+          - zh: 专利拖了五年，公司还是拿下了。
+            answer: After five years, the firm eventually succeeded in winning the patent.
+            hint: winning the patent
+          - zh: habit stacking 久了，早起也就不难了。
+            answer: With habit stacking, you may eventually succeed at waking early.
+            hint: waking early
+          - zh: 老小区加装电梯谈判漫长，但有几栋已经谈成。
+            answer: Elevator talks drag on, yet a few buildings eventually succeeded.
+            hint: Elevator talks
+      - key: likely-succeed-other
+        type: pattern_drill
+        title: 说别的情况更易成功
+        pattern: be likely to succeed
+        patternMeaning: 有可能成功
+        direction: zh_to_en
+        items:
+          - zh: 有清晰里程碑的提案更容易获批。
+            answer: Proposals with clear milestones are likely to succeed.
+            hint: clear milestones
+          - zh: 团队若有互补技能，项目胜算更高。
+            answer: Teams with complementary skills are more likely to succeed.
+            hint: complementary skills
+          - zh: 先验证小市场的产品往往活得久。
+            answer: Products validated in a niche are more likely to succeed long term.
+            hint: long term
+      - key: odds-succeed-other
+        type: pattern_drill
+        title: 说在别的逆境里成功
+        pattern: succeed against the odds
+        patternMeaning: 逆境成功
+        direction: zh_to_en
+        items:
+          - zh: 拼图缺了两块，孩子还是拼完了图画。
+            answer: Missing two pieces, the kid still succeeded against the odds.
+            hint: Missing two pieces
+          - zh: 工厂停电三天，他们照样按时交货。
+            answer: After a three-day blackout, they succeeded against the odds on delivery.
+            hint: three-day blackout
+          - zh: 招生不满员，网课班仍实现盈利。
+            answer: With half-empty enrollment, the online class succeeded against the odds.
+            hint: half-empty enrollment
+      - key: succeed-in-build
+        type: sentence_decomposition
+        title: 把成功做到说完整
+        sourceKind: chunk
+        sourceText: succeeded in solving the problem
+        fullSentence: After three all-nighters, we succeeded in solving the problem that had blocked the launch for weeks.
+        fullSentenceZh: 连续熬了三个通宵后，我们终于解决了卡住发布数周的问题。
+        levels:
+          - level: 1
+            label: 核心句
+            en: We succeeded in solving the problem.
+            zh: 我们成功解决了问题。
+            highlight: ''
+            hint: 先说成功解决
+          - level: 2
+            label: 加时间
+            en: After three all-nighters, we succeeded in solving the problem.
+            zh: 熬了三个通宵后，我们成功解决了问题。
+            highlight: After three all-nighters
+            hint: 加上三个通宵
+          - level: 3
+            label: 完整句
+            en: After three all-nighters, we succeeded in solving the problem that had blocked the launch for weeks.
+            zh: 连续熬了三个通宵后，我们终于解决了卡住发布数周的问题。
+            highlight: that had blocked the launch for weeks
+            hint: 补上卡住发布数周
+      - key: odds-succeed-build
+        type: sentence_decomposition
+        title: 把逆境成功说完整
+        sourceKind: chunk
+        sourceText: succeeded against the odds
+        fullSentence: Injured and behind by two sets, she succeeded against the odds and reached the semifinals.
+        fullSentenceZh: 带伤且已输两盘，她仍在逆境中挺进了半决赛。
+        levels:
+          - level: 1
+            label: 核心句
+            en: She succeeded against the odds.
+            zh: 她在逆境中成功了。
+            highlight: ''
+            hint: 先说逆境成功
+          - level: 2
+            label: 加状况
+            en: Injured, she succeeded against the odds.
+            zh: 带伤的她仍在逆境中成功了。
+            highlight: Injured
+            hint: 加上带伤
+          - level: 3
+            label: 完整句
+            en: Injured and behind by two sets, she succeeded against the odds and reached the semifinals.
+            zh: 带伤且已输两盘，她仍在逆境中挺进了半决赛。
+            highlight: behind by two sets
+            hint: 补上输两盘、进半决赛

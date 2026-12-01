@@ -1,0 +1,386 @@
+learning:
+  exercises:
+    pipeline:
+      - key: explain-the-problem
+        kind: chunk
+        type: chunk_substitution
+        title: 说解释这个问题
+        chunk: explain the problem
+        chunkMeaning: 解释这个问题
+        direction: zh_to_en
+        items:
+          - zh: 你能解释一下这个问题吗？
+            answer: Can you explain the problem?
+            hint: Can you
+          - zh: 他花了几分钟解释这个问题。
+            answer: He spent a few minutes explaining the problem.
+            hint: spent a few minutes
+          - zh: 我先解释问题，再谈解决方案。
+            answer: Let me explain the problem first, then we'll talk about solutions.
+            hint: Let me；first
+      - key: explain-the-situation-to-her
+        kind: chunk
+        type: chunk_substitution
+        title: 说向她说明情况
+        chunk: explain the situation to her
+        chunkMeaning: 向她说明情况
+        direction: zh_to_en
+        items:
+          - zh: 我得向她说明情况。
+            answer: I need to explain the situation to her.
+            hint: I need to
+          - zh: 经理已经把情况跟她讲清楚了。
+            answer: The manager has already explained the situation to her.
+            hint: has already
+          - zh: 谁来向她说明发生了什么事？
+            answer: Who will explain the situation to her?
+            hint: Who will
+      - key: explain-that-he-had-been-delayed
+        kind: chunk
+        type: chunk_substitution
+        title: 说解释他耽搁了
+        chunk: explain that he had been delayed
+        chunkMeaning: 解释说他被耽搁了
+        direction: zh_to_en
+        items:
+          - zh: 他解释说路上耽搁了。
+            answer: He explained that he had been delayed.
+            hint: He explained
+          - zh: 她打电话解释说会议耽搁了。
+            answer: She called to explain that she had been delayed at the meeting.
+            hint: called to；at the meeting
+          - zh: 司机解释说堵车让他耽搁了。
+            answer: The driver explained that he had been delayed by traffic.
+            hint: by traffic
+      - key: explain-why-this-happened
+        kind: chunk
+        type: chunk_substitution
+        title: 说解释为什么会这样
+        chunk: explain why this happened
+        chunkMeaning: 解释为何会这样
+        direction: zh_to_en
+        items:
+          - zh: 没人能解释为什么会这样。
+            answer: No one could explain why this happened.
+            hint: No one could
+          - zh: 请解释为什么会发生这种事。
+            answer: Please explain why this happened.
+            hint: Please
+          - zh: 报告试图解释事故为何发生。
+            answer: The report tries to explain why this happened.
+            hint: The report tries
+      - key: explain-how-it-works
+        kind: chunk
+        type: chunk_substitution
+        title: 说解释它怎么运作
+        chunk: explain how it works
+        chunkMeaning: 解释工作原理
+        direction: zh_to_en
+        items:
+          - zh: 你能解释一下它怎么运作吗？
+            answer: Can you explain how it works?
+            hint: Can you
+          - zh: 他画图解释系统怎么运作。
+            answer: He drew a diagram to explain how it works.
+            hint: drew a diagram
+          - zh: 视频很好地解释了产品怎么运作。
+            answer: The video explains how it works very well.
+            hint: very well
+      - key: explain-it-clearly
+        kind: chunk
+        type: chunk_substitution
+        title: 说清楚
+        chunk: explain it clearly
+        chunkMeaning: 清楚地解释
+        direction: zh_to_en
+        items:
+          - zh: 请把话说清楚一点。
+            answer: Please explain it clearly.
+            hint: Please
+          - zh: 她用例子把它说得很清楚。
+            answer: She explained it clearly with examples.
+            hint: with examples
+          - zh: 如果你不能讲清楚，别人会听不懂。
+            answer: If you can't explain it clearly, people won't understand.
+            hint: If you can't；won't understand
+      - key: difficult-to-explain
+        kind: chunk
+        type: chunk_substitution
+        title: 说很难解释
+        chunk: difficult to explain
+        chunkMeaning: 难以解释
+        direction: zh_to_en
+        items:
+          - zh: 这种感觉很难解释。
+            answer: This feeling is difficult to explain.
+            hint: This feeling is
+          - zh: 原因很复杂，很难说清楚。
+            answer: The reasons are complicated and difficult to explain.
+            hint: are complicated and
+          - zh: 有些文化差别很难用几句话解释。
+            answer: Some cultural differences are difficult to explain in a few words.
+            hint: in a few words
+      - key: explain-yourself
+        kind: chunk
+        type: chunk_substitution
+        title: 说把话说清楚
+        chunk: explain yourself
+        chunkMeaning: 为自己说明
+        direction: zh_to_en
+        items:
+          - zh: 你得把话说清楚。
+            answer: You need to explain yourself.
+            hint: You need to
+          - zh: 老师让他说明自己为什么迟到。
+            answer: The teacher asked him to explain himself about being late.
+            hint: asked him；about being late
+          - zh: 如果你不说清楚，别人会误会你。
+            answer: If you don't explain yourself, people will misunderstand you.
+            hint: If you don't；will misunderstand
+      - key: explain-in-detail
+        kind: chunk
+        type: chunk_substitution
+        title: 说详细解释
+        chunk: explain in detail
+        chunkMeaning: 详细说明
+        direction: zh_to_en
+        items:
+          - zh: 他会详细解释整个流程。
+            answer: He will explain in detail how the whole process works.
+            hint: how the whole process works
+          - zh: 请再详细说明这一点。
+            answer: Please explain this point in detail again.
+            hint: this point；again
+          - zh: 报告里把风险写得很细。
+            answer: The report explains the risks in detail.
+            hint: the risks
+      - key: help-explain-the-difference
+        kind: chunk
+        type: chunk_substitution
+        title: 说帮忙解释区别
+        chunk: help explain the difference
+        chunkMeaning: 帮忙说明差异
+        direction: zh_to_en
+        items:
+          - zh: 这张图能帮你理解两者区别。
+            answer: This chart can help explain the difference.
+            hint: This chart can
+          - zh: 她举例说明了这两个词的区别。
+            answer: She used examples to help explain the difference.
+            hint: used examples
+          - zh: 我们需要一位专家帮忙解释差别。
+            answer: We need an expert to help explain the difference.
+            hint: We need an expert
+      - key: explain-listen
+        kind: chunk
+        type: chunk_substitution
+        title: 听懂对方在解释
+        chunk: explain
+        chunkMeaning: 解释；说明
+        direction: en_to_zh
+        items:
+          - en: Let me explain what went wrong.
+            answer: 让我解释一下出了什么问题。
+            hint: what went wrong
+          - en: She explained the rules very patiently.
+            answer: 她很耐心地解释了规则。
+            hint: very patiently；the rules
+          - en: I don't think he explained it well enough.
+            answer: 我觉得他讲得还不够清楚。
+            hint: well enough
+      - key: explain-why-listen
+        kind: chunk
+        type: chunk_substitution
+        title: 听懂对方说原因
+        chunk: explain why / explain how
+        chunkMeaning: 解释为何；解释如何
+        direction: en_to_zh
+        items:
+          - en: Can you explain why you changed your mind?
+            answer: 你能解释一下为什么改变主意了吗？
+            hint: changed your mind
+          - en: He explained how we could save time.
+            answer: 他解释了我们可以怎么节省时间。
+            hint: save time
+          - en: Nobody explained how to use the app.
+            answer: 没人说明这个应用怎么用。
+            hint: how to use the app
+      - key: explain-state
+        type: vocab_sentence_building
+        title: 说解释和说明
+        vocabWord: explain
+        vocabMeaning: 解释；说明
+        direction: zh_to_en
+        patterns:
+          - chunk: explain the problem
+            items:
+              - zh: 我来把问题说明白。
+                answer: Let me explain the problem clearly.
+                hint: clearly
+              - zh: 他没能把技术问题讲清楚。
+                answer: He couldn't explain the technical problem.
+                hint: technical
+          - chunk: explain in detail
+            items:
+              - zh: 文档里会逐步详细说明。
+                answer: The document will explain the steps in detail.
+                hint: the steps
+              - zh: 她愿意当面详细解释。
+                answer: She's willing to explain in detail in person.
+                hint: in person
+          - chunk: explain yourself
+            items:
+              - zh: 你有机会为自己说明一下。
+                answer: You have a chance to explain yourself.
+                hint: have a chance to
+              - zh: 他应该早点把立场说清楚。
+                answer: He should have explained himself earlier.
+                hint: should have；earlier
+      - key: explain-to-other
+        type: pattern_drill
+        title: 说向别的人解释
+        pattern: explain [something] to [someone]
+        patternMeaning: 向某人说明
+        direction: zh_to_en
+        items:
+          - zh: 我向团队解释了新安排。
+            answer: I explained the new arrangement to the team.
+            hint: the new arrangement
+          - zh: 她向孩子们解释为什么要规则。
+            answer: She explained to the kids why rules matter.
+            hint: why rules matter
+          - zh: 你能向客户解释一下延期的原因吗？
+            answer: Can you explain the delay to the client?
+            hint: the delay；the client
+      - key: explain-that-other
+        type: pattern_drill
+        title: 说解释别的从句
+        pattern: explain that [clause]
+        patternMeaning: 说明……
+        direction: zh_to_en
+        items:
+          - zh: 他解释说文件已经发了。
+            answer: He explained that the file had already been sent.
+            hint: had already been sent
+          - zh: 她解释说那不是她的错。
+            answer: She explained that it wasn't her fault.
+            hint: wasn't her fault
+          - zh: 他们解释说费用包含早餐。
+            answer: They explained that the fee includes breakfast.
+            hint: includes breakfast
+      - key: explain-why-other
+        type: pattern_drill
+        title: 说解释别的原因
+        pattern: explain why [clause]
+        patternMeaning: 解释为什么
+        direction: zh_to_en
+        items:
+          - zh: 请解释你为什么缺席。
+            answer: Please explain why you were absent.
+            hint: were absent
+          - zh: 文章解释市场为何波动。
+            answer: The article explains why the market is volatile.
+            hint: the market；volatile
+          - zh: 他没法解释服务器为什么又挂了。
+            answer: He can't explain why the server crashed again.
+            hint: crashed again
+      - key: explain-how-other
+        type: pattern_drill
+        title: 说解释别的做法
+        pattern: explain how [clause]
+        patternMeaning: 解释如何
+        direction: zh_to_en
+        items:
+          - zh: 她解释怎么拍出好照片。
+            answer: She explained how to take good photos.
+            hint: to take good photos
+          - zh: 手册解释怎么重置密码。
+            answer: The manual explains how to reset your password.
+            hint: reset your password
+          - zh: 他解释团队如何提高效率。
+            answer: He explained how the team can improve efficiency.
+            hint: improve efficiency
+      - key: explain-clearly-other
+        type: pattern_drill
+        title: 说用别的方式讲清楚
+        pattern: explain [something] clearly
+        patternMeaning: 把……说清楚
+        direction: zh_to_en
+        items:
+          - zh: 用简单的话把概念说清楚。
+            answer: Explain the idea clearly in simple words.
+            hint: in simple words
+          - zh: 图表有助于把数据说清楚。
+            answer: Charts help explain the data clearly.
+            hint: Charts help
+          - zh: 她没能把风险讲清楚。
+            answer: She didn't explain the risks clearly.
+            hint: the risks
+      - key: hard-to-explain-other
+        type: pattern_drill
+        title: 说别的事难解释
+        pattern: difficult to explain
+        patternMeaning: 难以说明
+        direction: zh_to_en
+        items:
+          - zh: 这种玩笑有时很难解释。
+            answer: Jokes like this are sometimes difficult to explain.
+            hint: Jokes like this
+          - zh: 情绪最难说清楚。
+            answer: Feelings are the hardest to explain.
+            hint: the hardest
+          - zh: 技术细节对客户来说很难讲明白。
+            answer: The technical details are difficult to explain to customers.
+            hint: to customers
+      - key: explain-problem-build
+        type: sentence_decomposition
+        title: 把解释问题说完整
+        sourceKind: chunk
+        sourceText: explain the problem
+        fullSentence: Can you explain the problem so everyone on the team understands what went wrong?
+        fullSentenceZh: 你能把问题解释一下，让团队里每个人都明白哪里出了岔子吗？
+        levels:
+          - level: 1
+            label: 核心句
+            en: Can you explain the problem?
+            zh: 你能解释一下这个问题吗？
+            highlight: ''
+            hint: 先请对方解释问题
+          - level: 2
+            label: 加目的
+            en: Can you explain the problem so everyone understands?
+            zh: 你能解释一下问题，让大家都能理解吗？
+            highlight: so everyone understands
+            hint: 补上当大家都能理解
+          - level: 3
+            label: 完整句
+            en: Can you explain the problem so everyone on the team understands what went wrong?
+            zh: 你能把问题解释一下，让团队里每个人都明白哪里出了岔子吗？
+            highlight: what went wrong
+            hint: 把理解具体成明白出了什么岔子
+      - key: explain-clearly-build
+        type: sentence_decomposition
+        title: 把说清楚说完整
+        sourceKind: chunk
+        sourceText: explain it clearly
+        fullSentence: If you explain it clearly, people are more likely to support your plan.
+        fullSentenceZh: 如果你讲得清楚，大家就更可能支持你的计划。
+        levels:
+          - level: 1
+            label: 核心句
+            en: If you explain it clearly, people will understand.
+            zh: 如果你讲清楚，大家就会明白。
+            highlight: ''
+            hint: 先说讲清楚就会明白
+          - level: 2
+            label: 加结果
+            en: If you explain it clearly, people are more likely to agree.
+            zh: 如果你讲清楚，大家更可能同意。
+            highlight: more likely to agree
+            hint: 把明白换成更可能同意
+          - level: 3
+            label: 完整句
+            en: If you explain it clearly, people are more likely to support your plan.
+            zh: 如果你讲得清楚，大家就更可能支持你的计划。
+            highlight: support your plan
+            hint: 把同意具体成支持你的计划

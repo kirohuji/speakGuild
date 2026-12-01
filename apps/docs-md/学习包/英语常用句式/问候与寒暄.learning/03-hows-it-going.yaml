@@ -1,0 +1,43 @@
+learning:
+  exercises:
+    pipeline:
+      - key: hows-it-going
+        kind: chunk
+        type: chunk_substitution
+        title: How's it going：还不错、工作、不太顺利
+        chunk: How's it going?
+        chunkMeaning: 最近怎么样？
+        direction: zh_to_en
+        items:
+          - zh: 最近怎么样？
+            answer: How's it going?
+            hint: 口语里很常见
+          - zh: 嘿，最近怎么样？
+            answer: Hey, how's it going?
+            hint: Hey 放在前面
+          - zh: 工作怎么样？
+            answer: How's it going with work?
+            hint: with work 限定工作
+          - zh: 不太顺利。你呢？
+            answer: It's not going great. How about you?
+            hint: not going great 是不太顺利
+          - zh: 最近怎么样？还不错。你呢？
+            answer: 'A: How''s it going? B: Can''t complain. How about you?'
+            hint: Can't complain 是还不错
+      - key: hows-it-going-listen
+        kind: chunk
+        type: chunk_substitution
+        title: 听懂 How's it going
+        chunk: How's it going?
+        chunkMeaning: 最近怎么样？
+        direction: en_to_zh
+        items:
+          - en: How's it going today?
+            answer: 今天怎么样？
+            hint: today 是今天
+          - en: How's everything?
+            answer: 一切都好吗？
+            hint: everything 是一切
+          - en: 'A: How''s it going? B: Can''t complain. How about you?'
+            answer: A：最近怎么样？B：还不错。你呢？
+            hint: How about you 是你呢

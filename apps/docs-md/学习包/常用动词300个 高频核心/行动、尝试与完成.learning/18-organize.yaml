@@ -1,0 +1,385 @@
+learning:
+  exercises:
+    pipeline:
+      - key: well-organized
+        kind: chunk
+        type: chunk_substitution
+        title: 说条理清楚
+        chunk: well organized
+        chunkMeaning: 组织井然有序
+        direction: zh_to_en
+        items:
+          - zh: 这份文档结构很清晰。
+            answer: The document is well organized.
+            hint: well organized
+          - zh: 她的笔记一向整理得很好。
+            answer: Her notes are always well organized.
+            hint: always well organized
+          - zh: 若没有归档规则，文件夹就不会井井有条。
+            answer: Without naming rules, the folders won't stay well organized.
+            hint: won't stay
+      - key: organize-your-thoughts
+        kind: chunk
+        type: chunk_substitution
+        title: 说理清思路
+        chunk: organize your thoughts
+        chunkMeaning: 整理想法
+        direction: zh_to_en
+        items:
+          - zh: 请给我一点时间理清思路。
+            answer: Give me a moment to organize my thoughts.
+            hint: Give me a moment
+          - zh: 散步有助于他理清想法。
+            answer: A walk helps him organize his thoughts.
+            hint: A walk helps
+          - zh: 动笔前先理清你要说的点。
+            answer: Organize your thoughts before you start writing.
+            hint: before you start writing
+      - key: organize-files
+        kind: chunk
+        type: chunk_substitution
+        title: 说整理文件
+        chunk: organize files
+        chunkMeaning: 归档整理文件
+        direction: zh_to_en
+        items:
+          - zh: 我上午都在整理文件。
+            answer: I spent the morning organizing files.
+            hint: spent the morning
+          - zh: 请按日期整理这些PDF。
+            answer: Please organize the PDFs by date.
+            hint: by date
+          - zh: 云盘乱成一团，得先整理文件。
+            answer: The cloud drive is a mess—we need to organize the files first.
+            hint: The cloud drive
+      - key: organize-a-meeting
+        kind: chunk
+        type: chunk_substitution
+        title: 说组织会议
+        chunk: organize a meeting
+        chunkMeaning: 安排会议
+        direction: zh_to_en
+        items:
+          - zh: 她要在下周组织一场会议。
+            answer: She needs to organize a meeting next week.
+            hint: next week
+          - zh: 谁负责组织季度复盘会？
+            answer: Who's going to organize the quarterly review meeting?
+            hint: quarterly review
+          - zh: 志愿者帮社区组织了一次圆桌。
+            answer: Volunteers organized a roundtable for the community.
+            hint: roundtable
+      - key: organize-into-groups
+        kind: chunk
+        type: chunk_substitution
+        title: 说分组整理
+        chunk: organize into groups
+        chunkMeaning: 分成小组
+        direction: zh_to_en
+        items:
+          - zh: 我们把志愿者分成三组。
+            answer: We organized the volunteers into three groups.
+            hint: into three groups
+          - zh: 老师让学生按话题分组。
+            answer: The teacher organized the students into groups by topic.
+            hint: by topic
+          - zh: 样本要按颜色分成四组。
+            answer: Organize the samples into four groups by color.
+            hint: by color
+      - key: organize-my-notes
+        kind: chunk
+        type: chunk_substitution
+        title: 说整理笔记
+        chunk: organize my notes
+        chunkMeaning: 归档自己的笔记
+        direction: zh_to_en
+        items:
+          - zh: 我周末要整理笔记。
+            answer: I'll organize my notes this weekend.
+            hint: this weekend
+          - zh: 换设备前先整理笔记。
+            answer: Organize your notes before you switch devices.
+            hint: before you switch devices
+          - zh: 他习惯每晚花十分钟整理笔记。
+            answer: He spends ten minutes organizing his notes every night.
+            hint: every night
+      - key: organized-the-meeting
+        kind: chunk
+        type: chunk_substitution
+        title: 说会议已安排好
+        chunk: organized the meeting
+        chunkMeaning: 已组织会议
+        direction: zh_to_en
+        items:
+          - zh: 助理昨天把会议安排好了。
+            answer: The assistant organized the meeting yesterday.
+            hint: yesterday
+          - zh: 是她组织的那场跨部门会议。
+            answer: She organized the cross-team meeting.
+            hint: cross-team meeting
+          - zh: 如果没有她，我们组织不了这次线上会。
+            answer: Without her, we couldn't have organized the meeting online.
+            hint: couldn't have organized
+      - key: organize-files-by-date
+        kind: chunk
+        type: chunk_substitution
+        title: 说按日期归档
+        chunk: organize the files by date
+        chunkMeaning: 按日期整理文件
+        direction: zh_to_en
+        items:
+          - zh: 请把文件按日期整理。
+            answer: Organize the files by date.
+            hint: by date
+          - zh: 档案员把旧卷宗按年份整理好了。
+            answer: The archivist organized the files by date.
+            hint: The archivist
+          - zh: 项目经理要求团队按日期整理附件。
+            answer: The PM asked the team to organize the files by date.
+            hint: asked the team
+      - key: organize-myself-better
+        kind: chunk
+        type: chunk_substitution
+        title: 说把自己安排得更清楚
+        chunk: organize myself better
+        chunkMeaning: 更好地自我管理
+        direction: zh_to_en
+        items:
+          - zh: 新学期我想把生活安排得更清楚。
+            answer: In the new term I want to organize myself better.
+            hint: In the new term
+          - zh: 日历帮他把日程理得更清。
+            answer: The calendar helps him organize himself better.
+            hint: helps him
+          - zh: 远程办公迫使我更好地规划自己。
+            answer: Remote work forced me to organize myself better.
+            hint: forced me
+      - key: examples-organized-into-groups
+        kind: chunk
+        type: chunk_substitution
+        title: 说例句分组呈现
+        chunk: the examples are organized into five groups
+        chunkMeaning: 例子分五组排列
+        direction: zh_to_en
+        items:
+          - zh: 例子被分成五组展示。
+            answer: The examples are organized into five groups.
+            hint: The examples are
+          - zh: 手册把练习按难度分成五组。
+            answer: The handbook organized the drills into five groups.
+            hint: the drills
+          - zh: 你能把这些词块分成四组吗？
+            answer: Can you organize these chunks into four groups?
+            hint: into four groups
+      - key: organize-listen
+        kind: chunk
+        type: chunk_substitution
+        title: 听懂 organize 相关说法
+        chunk: organize
+        chunkMeaning: 整理；组织
+        direction: en_to_zh
+        items:
+          - en: Give me a moment to organize my thoughts.
+            answer: 请给我一点时间理清思路。
+            hint: Give me a moment
+          - en: She organized the meeting for next Tuesday.
+            answer: 她把会议安排在了下周二。
+            hint: next Tuesday
+          - en: The table helps organize the information clearly.
+            answer: 这张表有助于把信息整理清楚。
+            hint: clearly
+      - key: organize-state
+        type: vocab_sentence_building
+        title: 说清楚整理什么、怎么组织
+        vocabWord: organize
+        vocabMeaning: 整理；组织
+        direction: zh_to_en
+        patterns:
+          - chunk: organize files
+            items:
+              - zh: 离职前我会先整理共享文件。
+                answer: I'll organize the shared files before I leave.
+                hint: before I leave
+              - zh: 谁负责整理客户合同？
+                answer: Who's responsible for organizing client contracts?
+                hint: client contracts
+          - chunk: organize a meeting
+            items:
+              - zh: 你能帮忙组织一次对齐会吗？
+                answer: Can you help organize an alignment meeting?
+                hint: alignment meeting
+              - zh: 他们忘了组织复盘会。
+                answer: They forgot to organize a retrospective.
+                hint: forgot to organize
+          - chunk: organize your thoughts
+            items:
+              - zh: 录音前先理清要点。
+                answer: Organize your thoughts before you record.
+                hint: before you record
+              - zh: 我需要五分钟整理脑中的论据。
+                answer: I need five minutes to organize my thoughts on the argument.
+                hint: on the argument
+      - key: organize-noun-other
+        type: pattern_drill
+        title: 说整理别的事物
+        pattern: organize [noun]
+        patternMeaning: 整理某物
+        direction: zh_to_en
+        items:
+          - zh: 请整理桌面上的线缆。
+            answer: Please organize the cables on the desk.
+            hint: cables on the desk
+          - zh: 策展人按年代整理藏品。
+            answer: The curator organized the collection by era.
+            hint: by era
+          - zh: 孩子要学会整理自己的玩具。
+            answer: Kids need to learn to organize their toys.
+            hint: their toys
+      - key: organize-by-other
+        type: pattern_drill
+        title: 说按别的标准分类
+        pattern: organize [something] by [criterion]
+        patternMeaning: 按标准整理
+        direction: zh_to_en
+        items:
+          - zh: 把照片按地点整理进相册。
+            answer: Organize the photos by location in the album.
+            hint: by location
+          - zh: 论坛帖子按主题整理。
+            answer: Forum posts are organized by topic.
+            hint: by topic
+          - zh: 请按优先级整理待办。
+            answer: Organize the to-do list by priority.
+            hint: by priority
+      - key: organize-event-other
+        type: pattern_drill
+        title: 说组织别的活动
+        pattern: organize an event
+        patternMeaning: 组织活动
+        direction: zh_to_en
+        items:
+          - zh: 学生会组织了校园市集。
+            answer: The student union organized a campus fair.
+            hint: campus fair
+          - zh: 人力资源组织年度团建。
+            answer: HR organized the annual team-building event.
+            hint: annual team-building
+          - zh:  NGO 在当地组织健康筛查。
+            answer: The NGO organized health screenings locally.
+            hint: health screenings
+      - key: organize-yourself-other
+        type: pattern_drill
+        title: 说在别的事上自律安排
+        pattern: organize yourself
+        patternMeaning: 自我安排
+        direction: zh_to_en
+        items:
+          - zh: 赛程紧，球员要自己管好作息。
+            answer: With a tight schedule, players must organize themselves.
+            hint: With a tight schedule
+          - zh: 她通过清单更好地安排自己。
+            answer: She organizes herself better with checklists.
+            hint: with checklists
+          - zh: 新手上路得先学会自我规划。
+            answer: Beginners need to learn to organize themselves first.
+            hint: learn to organize
+      - key: well-organized-other
+        type: pattern_drill
+        title: 说别的东西很规整
+        pattern: well organized
+        patternMeaning: 井井有条
+        direction: zh_to_en
+        items:
+          - zh: 工作坊现场布置得很有序。
+            answer: The workshop space is well organized.
+            hint: workshop space
+          - zh: 讲者的幻灯片结构清晰。
+            answer: The speaker's slides are well organized.
+            hint: speaker's slides
+          - zh: 资料库维护得好，检索就省力。
+            answer: When the archive stays well organized, search is easier.
+            hint: search is easier
+      - key: organize-into-other
+        type: pattern_drill
+        title: 说把别的东西分组
+        pattern: organize into groups
+        patternMeaning: 分组
+        direction: zh_to_en
+        items:
+          - zh: 我们把反馈按来源分组。
+            answer: We organized the feedback into groups by source.
+            hint: by source
+          - zh: 题库按难度分成三层。
+            answer: The question bank is organized into groups by difficulty.
+            hint: by difficulty
+          - zh: 志愿者被分成接待和指引两组。
+            answer: Volunteers were organized into reception and guide groups.
+            hint: reception and guide
+      - key: organize-information-other
+        type: pattern_drill
+        title: 说整理信息
+        pattern: organize information
+        patternMeaning: 整理资讯
+        direction: zh_to_en
+        items:
+          - zh: 研究员按年份整理访谈信息。
+            answer: Researchers organize the interview information by year.
+            hint: by year
+          - zh: 仪表盘帮助整理销售数据。
+            answer: The dashboard helps organize sales information.
+            hint: sales information
+          - zh: 没有标签就很难整理知识库信息。
+            answer: Without tags, it's hard to organize knowledge-base information.
+            hint: knowledge-base
+      - key: organize-thoughts-build
+        type: sentence_decomposition
+        title: 把理清思路说完整
+        sourceKind: chunk
+        sourceText: organize your thoughts
+        fullSentence: Give me a moment to organize my thoughts before I answer, because the question has two parts.
+        fullSentenceZh: 在我回答之前请给我一点时间理清思路，因为这个问法其实有两层。
+        levels:
+          - level: 1
+            label: 核心句
+            en: Give me a moment to organize my thoughts.
+            zh: 请给我一点时间理清思路。
+            highlight: ''
+            hint: 先说请给我时间理清思路
+          - level: 2
+            label: 加时间位置
+            en: Give me a moment to organize my thoughts before I answer.
+            zh: 在我回答之前请给我一点时间理清思路。
+            highlight: before I answer
+            hint: 加上在我回答之前
+          - level: 3
+            label: 完整句
+            en: Give me a moment to organize my thoughts before I answer, because the question has two parts.
+            zh: 在我回答之前请给我一点时间理清思路，因为这个问法其实有两层。
+            highlight: has two parts
+            hint: 补上因为问题有两层
+      - key: organize-meeting-build
+        type: sentence_decomposition
+        title: 把组织会议说完整
+        sourceKind: chunk
+        sourceText: organize a meeting
+        fullSentence: She organized a meeting for next week so both teams could agree on the rollout plan.
+        fullSentenceZh: 她安排了下周的会议，好让两个团队就上线方案达成一致。
+        levels:
+          - level: 1
+            label: 核心句
+            en: She organized a meeting for next week.
+            zh: 她安排了下周的会议。
+            highlight: ''
+            hint: 先说她安排下周会议
+          - level: 2
+            label: 加目的
+            en: She organized a meeting for next week to align both teams.
+            zh: 她安排了下周的会议来对齐两个团队。
+            highlight: to align both teams
+            hint: 加上来对齐两个团队
+          - level: 3
+            label: 完整句
+            en: She organized a meeting for next week so both teams could agree on the rollout plan.
+            zh: 她安排了下周的会议，好让两个团队就上线方案达成一致。
+            highlight: agree on the rollout plan
+            hint: 补上就上线方案达成一致

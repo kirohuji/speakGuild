@@ -1,0 +1,43 @@
+learning:
+  exercises:
+    pipeline:
+      - key: hi-hello-hey
+        kind: chunk
+        type: chunk_substitution
+        title: Hi / Hello / Hey：认识你、最近怎么样、你呢
+        chunk: Hi.
+        chunkMeaning: 嗨。
+        direction: zh_to_en
+        items:
+          - zh: 嗨，很高兴认识你。
+            answer: Hi, nice to meet you.
+            hint: 第一次见面用 meet
+          - zh: 嘿，Ben！
+            answer: Hey, Ben!
+            hint: Hey 更随意，可加人名
+          - zh: 你好，最近怎么样？
+            answer: Hello, how are you?
+            hint: Hello 最中性
+          - zh: 别用 Hey。跟不熟的人说 Hi。
+            answer: Don't say hey. Say hi to people you don't know well.
+            hint: Hi 通常更安全
+          - zh: 嗨！我叫 Emma。
+            answer: Hi! I'm Emma.
+            hint: Hi 后可接自我介绍
+      - key: hi-hello-hey-listen
+        kind: chunk
+        type: chunk_substitution
+        title: 听懂打招呼
+        chunk: Hi.
+        chunkMeaning: 嗨。
+        direction: en_to_zh
+        items:
+          - en: Hello!
+            answer: 你好！
+            hint: Hello 最中性
+          - en: Hey, Ben!
+            answer: 嘿，Ben！
+            hint: Hey 更随意
+          - en: Hi! I'm Emma.
+            answer: 嗨！我叫 Emma。
+            hint: Hi 后可接自我介绍

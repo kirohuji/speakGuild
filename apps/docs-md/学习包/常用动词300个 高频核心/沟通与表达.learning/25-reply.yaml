@@ -1,0 +1,402 @@
+learning:
+  exercises:
+    pipeline:
+      - key: reply-to-me
+        kind: chunk
+        type: chunk_substitution
+        title: 说回我消息
+        chunk: reply to me
+        chunkMeaning: 回复我
+        direction: zh_to_en
+        items:
+          - zh: 你怎么还不回我？
+            answer: Why haven't you replied to me yet?
+            hint: Why haven't you；yet
+          - zh: 他答应会尽快回复我。
+            answer: He promised to reply to me soon.
+            hint: promised to；soon
+          - zh: 请看完资料后回复我。
+            answer: Please reply to me after you read the materials.
+            hint: after you read the materials
+      - key: reply-to-your-message
+        kind: chunk
+        type: chunk_substitution
+        title: 说回复你的留言
+        chunk: reply to your message
+        chunkMeaning: 回复你的消息
+        direction: zh_to_en
+        items:
+          - zh: 抱歉现在才回复你的消息。
+            answer: Sorry for replying to your message so late.
+            hint: Sorry for；so late
+          - zh: 我昨晚忘记回复你的消息了。
+            answer: I forgot to reply to your message last night.
+            hint: forgot to；last night
+          - zh: 客服会在二十四小时内回复你的消息。
+            answer: Support will reply to your message within twenty-four hours.
+            hint: within twenty-four hours
+      - key: reply-to-an-email
+        kind: chunk
+        type: chunk_substitution
+        title: 说回复邮件
+        chunk: reply to an email
+        chunkMeaning: 回复电子邮件
+        direction: zh_to_en
+        items:
+          - zh: 我还没来得及回复那封邮件。
+            answer: I haven't had time to reply to an email yet.
+            hint: haven't had time to；yet
+          - zh: 请用正式语气回复客户邮件。
+            answer: Please reply to an email from the client in a formal tone.
+            hint: in a formal tone
+          - zh: 她习惯每天早上回复邮件。
+            answer: She usually replies to emails every morning.
+            hint: usually；every morning
+      - key: reply-not-interested
+        kind: chunk
+        type: chunk_substitution
+        title: 说回复称不感兴趣
+        chunk: reply that he was not interested
+        chunkMeaning: 回复说他没兴趣
+        direction: zh_to_en
+        items:
+          - zh: 他回信说自己不感兴趣。
+            answer: He replied that he was not interested.
+            hint: He replied that
+          - zh: 候选人礼貌地回复称无意跳槽。
+            answer: The candidate politely replied that he was not interested in switching jobs.
+            hint: politely；in switching jobs
+          - zh: 商家回复说对合作没兴趣。
+            answer: The vendor replied that they were not interested in partnering.
+            hint: they were not interested；partnering
+      - key: reply-quickly
+        kind: chunk
+        type: chunk_substitution
+        title: 说迅速回复
+        chunk: reply quickly
+        chunkMeaning: 快速回复
+        direction: zh_to_en
+        items:
+          - zh: 紧急事项请尽快回复。
+            answer: For urgent matters, please reply quickly.
+            hint: For urgent matters；please
+          - zh: 她一向回消息很快。
+            answer: She always replies quickly to messages.
+            hint: always；to messages
+          - zh: 团队承诺对客户问题快速响应。
+            answer: The team promised to reply quickly to client questions.
+            hint: promised to；client questions
+      - key: reply-immediately
+        kind: chunk
+        type: chunk_substitution
+        title: 说马上回复
+        chunk: reply immediately
+        chunkMeaning: 立即回复
+        direction: zh_to_en
+        items:
+          - zh: 看到这个请立刻回复。
+            answer: Please reply immediately when you see this.
+            hint: when you see this
+          - zh: 他一见警报就当即回复。
+            answer: He replied immediately as soon as he saw the alert.
+            hint: as soon as；the alert
+          - zh: 系统要求值班人员必须马上答复。
+            answer: The system requires on-duty staff to reply immediately.
+            hint: on-duty staff；requires
+      - key: reply-politely
+        kind: chunk
+        type: chunk_substitution
+        title: 说礼貌地回复
+        chunk: reply politely
+        chunkMeaning: 礼貌回复
+        direction: zh_to_en
+        items:
+          - zh: 即使不同意，也请礼貌回复。
+            answer: Even if you disagree, reply politely.
+            hint: Even if you disagree
+          - zh: 助理总是用敬语礼貌回信。
+            answer: The assistant always replies politely with respectful language.
+            hint: always；respectful language
+          - zh: 教孩子如何礼貌地回复长辈。
+            answer: Teach kids how to reply politely to elders.
+            hint: Teach kids how to；to elders
+      - key: fail-to-reply
+        kind: chunk
+        type: chunk_substitution
+        title: 说迟迟没回复
+        chunk: fail to reply
+        chunkMeaning: 未能回复
+        direction: zh_to_en
+        items:
+          - zh: 供应商一周了还没回信。
+            answer: The supplier has failed to reply for a week.
+            hint: for a week
+          - zh: 如果你没能及时回复，项目会耽搁。
+            answer: If you fail to reply in time, the project will be delayed.
+            hint: in time；will be delayed
+          - zh: 他因太忙一直没能回复邀请。
+            answer: He failed to reply to the invitation because he was too busy.
+            hint: to the invitation；too busy
+      - key: reply-in-writing
+        kind: chunk
+        type: chunk_substitution
+        title: 说书面回复
+        chunk: reply in writing
+        chunkMeaning: 以书面形式回复
+        direction: zh_to_en
+        items:
+          - zh: 投诉须以书面形式答复。
+            answer: Complaints must be answered by replying in writing.
+            hint: must be answered
+          - zh: 请七日内书面回复此函。
+            answer: Please reply in writing to this letter within seven days.
+            hint: within seven days；to this letter
+          - zh: 他们选择书面回复而非电话沟通。
+            answer: They chose to reply in writing instead of by phone.
+            hint: instead of by phone
+      - key: reply-in-thread
+        kind: chunk
+        type: chunk_substitution
+        title: 说在对话串里回复
+        chunk: reply to
+        chunkMeaning: 回复……
+        direction: zh_to_en
+        items:
+          - zh: 请直接回复这封邮件，不要另起一封。
+            answer: Please reply to this email instead of starting a new one.
+            hint: instead of starting a new one
+          - zh: 我只能在工作日回复工作邮件。
+            answer: I can only reply to work emails on weekdays.
+            hint: work emails；on weekdays
+          - zh: 请在同一主题串里回复上一条消息。
+            answer: Please reply to the last message in the thread.
+            hint: the last message；in the thread
+      - key: reply-to-listen
+        kind: chunk
+        type: chunk_substitution
+        title: 听懂对方说有没有回复
+        chunk: reply to
+        chunkMeaning: 回复
+        direction: en_to_zh
+        items:
+          - en: Could you reply to my email by tomorrow?
+            answer: 你能在明天之前回复我的邮件吗？
+            hint: by tomorrow
+          - en: She replied to everyone on the list except me.
+            answer: 她回复了名单上的所有人，除了我。
+            hint: everyone on the list；except me
+          - en: I haven't replied to his text yet.
+            answer: 我还没回他的短信。
+            hint: his text yet
+      - key: reply-that-listen
+        kind: chunk
+        type: chunk_substitution
+        title: 听懂对方回复的具体说法
+        chunk: replied that
+        chunkMeaning: 回复说……
+        direction: en_to_zh
+        items:
+          - en: She replied that she was stuck in traffic.
+            answer: 她回复说堵在路上。
+            hint: stuck in traffic
+          - en: They replied that the price was negotiable.
+            answer: 他们回复说价格可以商量。
+            hint: price was negotiable
+          - en: He replied that he needed more time to decide.
+            answer: 他回复说还需要时间考虑。
+            hint: more time to decide
+      - key: reply-state
+        type: vocab_sentence_building
+        title: 说回复与答复
+        vocabWord: reply
+        vocabMeaning: 回复
+        direction: zh_to_en
+        patterns:
+          - chunk: reply to
+            items:
+              - zh: 我刚回复了客户的询价。
+                answer: I just replied to the client's inquiry.
+                hint: just；client's inquiry
+              - zh: 请回复全体并抄送法务。
+                answer: Please reply to everyone and cc legal.
+                hint: cc legal
+          - chunk: reply immediately
+            items:
+              - zh: 安全警报必须立即答复。
+                answer: Security alerts must be replied to immediately.
+                hint: must be replied to
+              - zh: 她习惯一看到就秒回。
+                answer: She tends to reply immediately when she sees a message.
+                hint: when she sees a message
+          - chunk: fail to reply
+            items:
+              - zh: 多次催办后对方仍未回复。
+                answer: After several reminders they still failed to reply.
+                hint: After several reminders
+              - zh: 若未回复，默认视为同意条款。
+                answer: If you fail to reply, you're assumed to accept the terms.
+                hint: assumed to accept
+      - key: reply-to-other
+        type: pattern_drill
+        title: 回复别的人或渠道
+        pattern: reply to [someone/something]
+        patternMeaning: 回复
+        direction: zh_to_en
+        items:
+          - zh: 记者未能及时回复追问。
+            answer: The reporter failed to reply to follow-up questions in time.
+            hint: follow-up questions
+          - zh: 请回复工单并附上日志。
+            answer: Please reply to the ticket and attach the logs.
+            hint: attach the logs
+          - zh: 她礼貌地回复了每一位捐赠者。
+            answer: She replied politely to each donor.
+            hint: each donor
+      - key: reply-that-other
+        type: pattern_drill
+        title: 用从句回复别的事
+        pattern: reply that [clause]
+        patternMeaning: 回复说……
+        direction: zh_to_en
+        items:
+          - zh: 校方回复说宿舍已满。
+            answer: The school replied that the dorms were full.
+            hint: dorms were full
+          - zh: 律师回复称需要时间审阅合同。
+            answer: The lawyer replied that they needed time to review the contract.
+            hint: needed time to review
+          - zh: 主办方回复说活动照常举行。
+            answer: The organizer replied that the event would go ahead as planned.
+            hint: go ahead as planned
+      - key: reply-quickly-immediately-other
+        type: pattern_drill
+        title: 用别的速度回复
+        pattern: reply quickly / reply immediately
+        patternMeaning: 快速回复；立即回复
+        direction: zh_to_en
+        items:
+          - zh: 值班工程师应在五分钟内快速响应。
+            answer: On-call engineers should reply quickly within five minutes.
+            hint: within five minutes
+          - zh: 家长看到通知后当即回复确认。
+            answer: Parents replied immediately after seeing the notice to confirm.
+            hint: after seeing the notice
+          - zh: 别拖到晚上才匆忙回邮件。
+            answer: Don't wait until evening to reply quickly to emails.
+            hint: wait until evening
+      - key: reply-politely-other
+        type: pattern_drill
+        title: 在别的场合礼貌回复
+        pattern: reply politely
+        patternMeaning: 礼貌回复
+        direction: zh_to_en
+        items:
+          - zh: 拒绝邀请时也要礼貌回信。
+            answer: Reply politely even when you decline an invitation.
+            hint: even when you decline
+          - zh: 她在群聊里始终用敬语回复。
+            answer: She always replies politely with honorifics in the group chat.
+            hint: honorifics；group chat
+          - zh: 培训强调如何礼貌地回复差评。
+            answer: Training stresses how to reply politely to negative reviews.
+            hint: negative reviews
+      - key: fail-to-reply-other
+        type: pattern_drill
+        title: 在别的情况下没回复
+        pattern: fail to reply
+        patternMeaning: 未能回复
+        direction: zh_to_en
+        items:
+          - zh: 面试官若一周未回，可礼貌追问。
+            answer: If an interviewer fails to reply within a week, you may follow up politely.
+            hint: within a week；follow up
+          - zh: 合作方长时间未答复报价。
+            answer: The partner failed to reply to the quote for a long time.
+            hint: to the quote
+          - zh: 系统记录显示代理未回复工单。
+            answer: Logs show the agent failed to reply to the ticket.
+            hint: Logs show；the ticket
+      - key: reply-in-writing-other
+        type: pattern_drill
+        title: 以书面答复别的事项
+        pattern: reply in writing
+        patternMeaning: 书面回复
+        direction: zh_to_en
+        items:
+          - zh: 仲裁结果须书面送达双方。
+            answer: The arbitration outcome must be delivered by replying in writing to both parties.
+            hint: both parties
+          - zh: 申请人要求以书面形式回复决定理由。
+            answer: The applicant asked them to reply in writing with reasons for the decision.
+            hint: with reasons for the decision
+          - zh: 工会建议成员对解雇通知书面答复。
+            answer: The union advised members to reply in writing to termination notices.
+            hint: termination notices
+      - key: reply-message-email-other
+        type: pattern_drill
+        title: 回复别的消息或邮件
+        pattern: reply to your message / reply to an email
+        patternMeaning: 回复消息；回复邮件
+        direction: zh_to_en
+        items:
+          - zh: 我稍后回复你上午那条消息。
+            answer: I'll reply to your message from this morning later.
+            hint: from this morning later
+          - zh: 请先回复这封邮件再开会。
+            answer: Reply to this email before the meeting first.
+            hint: before the meeting
+          - zh: 自动回复说会尽快人工答复你的留言。
+            answer: The auto-reply says they'll reply to your message by hand soon.
+            hint: by hand soon
+      - key: reply-message-build
+        type: sentence_decomposition
+        title: 把回复留言说完整
+        sourceKind: chunk
+        sourceText: reply to your message
+        fullSentence: I'll reply to your message after the call with the numbers you asked for.
+        fullSentenceZh: 打完电话后我会回复你的消息，附上你要的数据。
+        levels:
+          - level: 1
+            label: 核心句
+            en: I'll reply to your message later.
+            zh: 我稍后回复你的消息。
+            highlight: ''
+            hint: 先说我稍后回复你的消息
+          - level: 2
+            label: 加时间条件
+            en: I'll reply to your message after the call.
+            zh: 打完电话后我会回复你的消息。
+            highlight: after the call
+            hint: 补上打完电话之后
+          - level: 3
+            label: 完整句
+            en: I'll reply to your message after the call with the numbers you asked for.
+            zh: 打完电话后我会回复你的消息，附上你要的数据。
+            highlight: with the numbers you asked for
+            hint: 补上附上你要的数据
+      - key: fail-reply-build
+        type: sentence_decomposition
+        title: 把没能回复说完整
+        sourceKind: chunk
+        sourceText: fail to reply
+        fullSentence: The vendor failed to reply to our urgent request, so we contacted a backup supplier.
+        fullSentenceZh: 供应商没回复我们的紧急请求，所以我们联系了备用供货商。
+        levels:
+          - level: 1
+            label: 核心句
+            en: The vendor failed to reply.
+            zh: 供应商未能回复。
+            highlight: ''
+            hint: 先说供应商未能回复
+          - level: 2
+            label: 加对象
+            en: The vendor failed to reply to our urgent request.
+            zh: 供应商没回复我们的紧急请求。
+            highlight: to our urgent request
+            hint: 补上我们的紧急请求
+          - level: 3
+            label: 完整句
+            en: The vendor failed to reply to our urgent request, so we contacted a backup supplier.
+            zh: 供应商没回复我们的紧急请求，所以我们联系了备用供货商。
+            highlight: contacted a backup supplier
+            hint: 补上因此联系了备用供货商

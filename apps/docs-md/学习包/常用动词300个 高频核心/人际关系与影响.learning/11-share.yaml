@@ -1,0 +1,386 @@
+learning:
+  exercises:
+    pipeline:
+      - key: share-something-with-you
+        kind: chunk
+        type: chunk_substitution
+        title: 说想跟你分享点事
+        chunk: can I share something with you
+        chunkMeaning: 能跟你说件事吗
+        direction: zh_to_en
+        items:
+          - zh: 我能跟你说件事吗？
+            answer: Can I share something with you?
+            hint: Can I share something with you
+          - zh: 她低声问能不能分享一个想法。
+            answer: She asked quietly if she could share something with me.
+            hint: if she could share something
+          - zh: 教练让学生结对分享感受。
+            answer: The coach had students share something with each other in pairs.
+            hint: share something with each other
+      - key: shared-the-news-with-us
+        kind: chunk
+        type: chunk_substitution
+        title: 说把消息告诉我们
+        chunk: shared the news with us
+        chunkMeaning: 与我们分享消息
+        direction: zh_to_en
+        items:
+          - zh: 他把消息告诉了我们。
+            answer: He shared the news with us.
+            hint: shared the news with us
+          - zh: 经理在晨会上公布了人事变动。
+            answer: The manager shared the news with us at the morning meeting.
+            hint: at the morning meeting
+          - zh: 她犹豫很久才把真相告诉朋友。
+            answer: She hesitated a long time before she shared the news with her friends.
+            hint: before she shared
+      - key: openly-share-views
+        kind: chunk
+        type: chunk_substitution
+        title: 说坦诚分享看法
+        chunk: openly share their views
+        chunkMeaning: 公开表达观点
+        direction: zh_to_en
+        items:
+          - zh: 大家被鼓励坦诚分享看法。
+            answer: People were encouraged to openly share their views.
+            hint: encouraged to openly share their views
+          - zh: 安全的环境里员工更愿意直言。
+            answer: In a safe environment, staff openly share their views more often.
+            hint: In a safe environment
+          - zh: 主持人请观众别顾虑，大胆发言。
+            answer: The host asked the audience to openly share their views without holding back.
+            hint: without holding back
+      - key: share-information-effectively
+        kind: chunk
+        type: chunk_substitution
+        title: 说更有效分享信息
+        chunk: share information more effectively
+        chunkMeaning: 更高效地共享信息
+        direction: zh_to_en
+        items:
+          - zh: 我们需要更有效分享信息。
+            answer: We need to share information more effectively.
+            hint: share information more effectively
+          - zh: 新工具帮助团队跨部门同步资料。
+            answer: The new tool helps teams share information more effectively across departments.
+            hint: across departments
+          - zh: 演练的目的就是练习如何把要点说清楚。
+            answer: The drill is about learning to share information more effectively.
+            hint: learning to share
+      - key: share-your-experience
+        kind: chunk
+        type: chunk_substitution
+        title: 说分享你的经历
+        chunk: share your experience
+        chunkMeaning: 讲述个人经验
+        direction: zh_to_en
+        items:
+          - zh: 请分享一下你的经历。
+            answer: Please share your experience.
+            hint: Please share your experience
+          - zh: 她在座谈会上讲了自己的求职故事。
+            answer: She shared her experience with the group at the forum.
+            hint: shared her experience with the group
+          - zh: 导师鼓励学生彼此交流实习体会。
+            answer: The mentor encouraged students to share their experiences with one another.
+            hint: share their experiences
+      - key: share-the-same-view
+        kind: chunk
+        type: chunk_substitution
+        title: 说看法一致
+        chunk: share the same view
+        chunkMeaning: 持相同观点
+        direction: zh_to_en
+        items:
+          - zh: 我们看法一致。
+            answer: We share the same view.
+            hint: share the same view
+          - zh: 兄弟俩在这个问题上难得意见相同。
+            answer: The brothers share the same view on this issue for once.
+            hint: on this issue
+          - zh: 委员会成员并不都赞同主席的判断。
+            answer: Not every committee member shares the same view as the chair.
+            hint: as the chair
+      - key: share-the-cost
+        kind: chunk
+        type: chunk_substitution
+        title: 说分摊费用
+        chunk: share the cost of the taxi
+        chunkMeaning: 一起付打车钱
+        direction: zh_to_en
+        items:
+          - zh: 我们分摊了打车费。
+            answer: We shared the cost of the taxi.
+            hint: shared the cost of the taxi
+          - zh: 室友平摊了网费。
+            answer: The roommates shared the cost of the internet bill.
+            hint: shared the cost of the internet bill
+          - zh: 同事提议聚餐费用大家均摊。
+            answer: A colleague suggested they share the cost of dinner.
+            hint: share the cost of dinner
+      - key: share-responsibility
+        kind: chunk
+        type: chunk_substitution
+        title: 说共同承担责任
+        chunk: share responsibility for the mistake
+        chunkMeaning: 对错误共担责任
+        direction: zh_to_en
+        items:
+          - zh: 我们对这个失误共同负责。
+            answer: We share responsibility for the mistake.
+            hint: share responsibility for the mistake
+          - zh: 经理强调成功不能一人独揽，失败也要一起扛。
+            answer: The manager said teams should share responsibility for outcomes, good or bad.
+            hint: share responsibility for outcomes
+          - zh: 两位合伙人平分了项目决策权。
+            answer: The two partners share responsibility for major decisions.
+            hint: share responsibility for major decisions
+      - key: share-a-room
+        kind: chunk
+        type: chunk_substitution
+        title: 说合住一间房
+        chunk: shared a room
+        chunkMeaning: 共用房间
+        direction: zh_to_en
+        items:
+          - zh: 我们合住了一间房。
+            answer: We shared a room.
+            hint: shared a room
+          - zh: 弟弟和表姐出去旅行时拼了个双人房。
+            answer: My brother and cousin shared a room on the trip.
+            hint: on the trip
+          - zh: 预算紧，只能跟同事挤一间。
+            answer: With a tight budget, I had to share a room with a colleague.
+            hint: share a room with a colleague
+      - key: not-comfortable-sharing
+        kind: chunk
+        type: chunk_substitution
+        title: 说不愿分享私事
+        chunk: not everyone feels comfortable sharing personal information
+        chunkMeaning: 不是谁都愿意讲私事
+        direction: zh_to_en
+        items:
+          - zh: 不是每个人都愿意分享个人信息。
+            answer: Not everyone feels comfortable sharing personal information.
+            hint: Not everyone feels comfortable sharing personal information
+          - zh: 调查显示不少用户介意共享定位。
+            answer: Surveys show many users don't feel comfortable sharing their location.
+            hint: sharing their location
+          - zh: 治疗师会提醒来访者按自己的节奏开口。
+            answer: Therapists remind clients that not everyone feels comfortable sharing personal information right away.
+            hint: right away
+      - key: share-opinion
+        kind: chunk
+        type: chunk_substitution
+        title: 说持有相同意见
+        chunk: share that opinion
+        chunkMeaning: 认同那种看法
+        direction: zh_to_en
+        items:
+          - zh: 我跟你看法一样。
+            answer: I share that opinion.
+            hint: share that opinion
+          - zh: 许多读者对结局持同样评价。
+            answer: Many readers share that opinion about the ending.
+            hint: about the ending
+          - zh: 他不同意，也不想装作赞同。
+            answer: He doesn't share that opinion and won't pretend he does.
+            hint: won't pretend he does
+      - key: share-listen
+        kind: chunk
+        type: chunk_substitution
+        title: 听懂分享相关的说法
+        chunk: share
+        chunkMeaning: 分享
+        direction: en_to_zh
+        items:
+          - en: Can I share something with you?
+            answer: 我能跟你说件事吗？
+            hint: something with you
+          - en: We share responsibility for the mistake.
+            answer: 这个失误我们要共同负责。
+            hint: for the mistake
+          - en: People were encouraged to openly share their views.
+            answer: 大家被鼓励坦诚分享看法。
+            hint: openly share their views
+      - key: share-state
+        type: vocab_sentence_building
+        title: 说分享信息与分享看法
+        vocabWord: share
+        vocabMeaning: 分享
+        direction: zh_to_en
+        patterns:
+          - chunk: share something with someone
+            items:
+              - zh: 我想跟你分享一个好消息。
+                answer: I want to share some good news with you.
+                hint: some good news
+              - zh: 她把文件分享给全组。
+                answer: She shared the file with the whole team.
+                hint: the file；the whole team
+          - chunk: share information
+            items:
+              - zh: 请及时把进展信息共享给相关同事。
+                answer: Please share updates with colleagues who need them.
+                hint: share updates
+              - zh: 部门之间更要及时互通资料。
+                answer: Departments need to share information more quickly.
+                hint: more quickly
+          - chunk: openly share
+            items:
+              - zh: 在会上他坦率谈了自己的顾虑。
+                answer: In the meeting, he openly shared his concerns.
+                hint: openly shared his concerns
+              - zh: 领导者应先坦诚自己的失误。
+                answer: Leaders should openly share their own mistakes first.
+                hint: their own mistakes
+      - key: share-with-other
+        type: pattern_drill
+        title: 把别的事告诉别人
+        pattern: Can I share [something] with [someone]?
+        patternMeaning: 我能跟……分享……吗
+        direction: zh_to_en
+        items:
+          - zh: 我能跟你讲讲我的顾虑吗？
+            answer: Can I share my concerns with you?
+            hint: my concerns
+          - zh: 孩子想把画分享给奶奶看。
+            answer: The child wants to share her drawing with Grandma.
+            hint: her drawing with Grandma
+          - zh: 分析师能否跟客户分享这份报告？
+            answer: Can the analyst share this report with the client?
+            hint: this report
+      - key: share-information-other
+        type: pattern_drill
+        title: 分享别的信息或资料
+        pattern: share [something]
+        patternMeaning: 分享
+        direction: zh_to_en
+        items:
+          - zh: 请把会议链接转发给缺席的人。
+            answer: Please share the meeting link with those who missed it.
+            hint: the meeting link
+          - zh: 他们在群里共享了行程表。
+            answer: They shared the schedule in the group chat.
+            hint: in the group chat
+          - zh: 别在公开场合泄露客户数据。
+            answer: Don't share client data in public.
+            hint: client data
+      - key: share-experience-other
+        type: pattern_drill
+        title: 分享别的经历或体会
+        pattern: share your experience
+        patternMeaning: 分享经历
+        direction: zh_to_en
+        items:
+          - zh: 退休教师应邀分享从教故事。
+            answer: The retired teacher was asked to share her experience in education.
+            hint: in education
+          - zh: 他在播客里讲了创业失败的教训。
+            answer: On the podcast, he shared his experience of a failed startup.
+            hint: a failed startup
+          - zh: 志愿者轮流讲述山区支教见闻。
+            answer: Volunteers took turns sharing their experiences teaching in rural schools.
+            hint: teaching in rural schools
+      - key: share-view-other
+        type: pattern_drill
+        title: 在别的话题上看法一致
+        pattern: share the same view
+        patternMeaning: 看法相同
+        direction: zh_to_en
+        items:
+          - zh: 我和导师对数据解读一致。
+            answer: My advisor and I share the same view on how to read the data.
+            hint: on how to read the data
+          - zh: 两国在气候目标上仍难得一致。
+            answer: The two countries still share the same view on climate targets.
+            hint: climate targets
+          - zh: 观众未必都跟影评人同一立场。
+            answer: Viewers don't always share the same view as critics.
+            hint: as critics
+      - key: share-responsibility-other
+        type: pattern_drill
+        title: 在别的事上共担责任
+        pattern: share responsibility
+        patternMeaning: 共同负责
+        direction: zh_to_en
+        items:
+          - zh: 育儿责任应该由父母双方分担。
+            answer: Parents should share responsibility for childcare.
+            hint: for childcare
+          - zh: 两个部门对安全漏洞共同问责。
+            answer: Both departments share responsibility for the security gap.
+            hint: the security gap
+          - zh: 合伙人书面约定利润和风险各半。
+            answer: The partners agreed to share responsibility for profits and risks equally.
+            hint: equally
+      - key: share-cost-other
+        type: pattern_drill
+        title: 分摊别的费用
+        pattern: share the cost
+        patternMeaning: 分摊费用
+        direction: zh_to_en
+        items:
+          - zh: 室友平摊水电费。
+            answer: The roommates share the cost of utilities.
+            hint: utilities
+          - zh: 自驾出游油费大家一起出。
+            answer: On the road trip, we shared the cost of gas.
+            hint: gas
+          - zh: 两家公司按合同比例分担宣传开支。
+            answer: The two firms share the cost of marketing under the contract.
+            hint: marketing
+      - key: share-with-you-build
+        type: sentence_decomposition
+        title: 把想跟你说件事说完整
+        sourceKind: chunk
+        sourceText: can I share something with you
+        fullSentence: Can I share something with you? It's about how the team handled the complaint.
+        fullSentenceZh: 我能跟你说件事吗？是关于团队怎么处理那起投诉的。
+        levels:
+          - level: 1
+            label: 核心句
+            en: Can I share something with you?
+            zh: 我能跟你说件事吗？
+            highlight: ''
+            hint: 先问能不能分享
+          - level: 2
+            label: 加铺垫
+            en: Can I share something with you? It's important.
+            zh: 我能跟你说件事吗？挺重要的。
+            highlight: It's important
+            hint: 加上挺重要
+          - level: 3
+            label: 完整句
+            en: Can I share something with you? It's about how the team handled the complaint.
+            zh: 我能跟你说件事吗？是关于团队怎么处理那起投诉的。
+            highlight: how the team handled the complaint
+            hint: 补上具体什么事
+      - key: share-responsibility-build
+        type: sentence_decomposition
+        title: 把共同负责说完整
+        sourceKind: chunk
+        sourceText: share responsibility for the mistake
+        fullSentence: We share responsibility for the mistake, so let's fix it together instead of blaming each other.
+        fullSentenceZh: 这个失误我们都有责任，别互相指责，一起把它修好。
+        levels:
+          - level: 1
+            label: 核心句
+            en: We share responsibility for the mistake.
+            zh: 我们对这个失误共同负责。
+            highlight: ''
+            hint: 先说共同负责
+          - level: 2
+            label: 加所以
+            en: We share responsibility for the mistake, so let's fix it.
+            zh: 我们都有责任，所以一起把它修好。
+            highlight: so let's fix it
+            hint: 加上所以一起修
+          - level: 3
+            label: 完整句
+            en: We share responsibility for the mistake, so let's fix it together instead of blaming each other.
+            zh: 这个失误我们都有责任，别互相指责，一起把它修好。
+            highlight: instead of blaming each other
+            hint: 补上别互相指责

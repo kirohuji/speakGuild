@@ -1,0 +1,35 @@
+learning:
+  exercises:
+    pipeline:
+      - key: 07-drive-forms
+        type: pattern_drill
+        title: drive：三种形式选用
+        pattern: drive / drove / driven
+        patternMeaning: drive
+        direction: zh_to_en
+        items:
+          - zh: "我通常开车上班。（\r）"
+            answer: I usually drive to work.
+            hint: 选用正确的 drive 形式
+          - zh: "她开车送我到车站。（\r）"
+            answer: She drove me to the station.
+            hint: 选用正确的 drive 形式
+          - zh: "这条路我开过很多次了。（## 使用要点\r）"
+            answer: I've driven this road many times.
+            hint: 选用正确的 drive 形式
+      - key: 07-drive-forms-listen
+        type: pattern_drill
+        title: 听辨 drive 的形式
+        pattern: drive / drove / driven
+        patternMeaning: drive
+        direction: en_to_zh
+        items:
+          - en: I usually drive to work.
+            answer: "我通常开车上班。（\r）"
+            hint: 先找时态线索，再判断是 V1 / V2 / V3
+          - en: She drove me to the station.
+            answer: "她开车送我到车站。（\r）"
+            hint: 先找时态线索，再判断是 V1 / V2 / V3
+          - en: I've driven this road many times.
+            answer: "这条路我开过很多次了。（## 使用要点\r）"
+            hint: 先找时态线索，再判断是 V1 / V2 / V3

@@ -1,0 +1,369 @@
+learning:
+  exercises:
+    pipeline:
+      - key: tried-to-comfort-him
+        kind: chunk
+        type: chunk_substitution
+        title: 说试着安慰他
+        chunk: tried to comfort him
+        chunkMeaning: 试着安慰他
+        direction: zh_to_en
+        items:
+          - zh: 面试失败后，我试着安慰他。
+            answer: After the interview, I tried to comfort him.
+            hint: tried to comfort him
+          - zh: 失利那晚，教练一直在劝队员。
+            answer: After the loss, the coach tried to comfort the players.
+            hint: tried to comfort the players
+          - zh: 听闻噩耗，同事第一件事就是稳住他情绪。
+            answer: When they heard the news, coworkers tried to comfort him first.
+            hint: tried to comfort him first
+      - key: comforted-her-after-loss
+        kind: chunk
+        type: chunk_substitution
+        title: 说在她失去至亲后安慰
+        chunk: comforted her after the loss
+        chunkMeaning: 在她遭受损失后安慰她
+        direction: zh_to_en
+        items:
+          - zh: 母亲去世后，姑姑一直陪着她。
+            answer: Her aunt comforted her after the loss.
+            hint: comforted her after the loss
+          - zh: 团队在她项目被砍后陪她散心。
+            answer: The team comforted her after the loss of the project.
+            hint: comforted her after the loss of the project
+          - zh: 朋友在她宠物离开后特意拜访。
+            answer: Friends comforted her after the loss of her dog.
+            hint: comforted her after the loss of her dog
+      - key: comforted-by-what-she-said
+        kind: chunk
+        type: chunk_substitution
+        title: 说因她的话而宽慰
+        chunk: was comforted by what she said
+        chunkMeaning: 被她的话安慰到
+        direction: zh_to_en
+        items:
+          - zh: 她的话让我心里好受些。
+            answer: I was comforted by what she said.
+            hint: was comforted by what she said
+          - zh: 医生的话让他踏实了一点。
+            answer: He was comforted by what she said about the test results.
+            hint: was comforted by what she said about the test results
+          - zh: 领队重申安全第一，大家松了口气。
+            answer: We were comforted by what she said about everyone's safety.
+            hint: were comforted by what she said
+      - key: comforted-by-listening
+        kind: chunk
+        type: chunk_substitution
+        title: 说静静听让人安心
+        chunk: comforted me by listening quietly
+        chunkMeaning: 安静倾听来安慰我
+        direction: zh_to_en
+        items:
+          - zh: 他没多话，只是静静听，我却踏实了。
+            answer: He comforted me by listening quietly.
+            hint: comforted me by listening quietly
+          - zh: 朋友听完诉苦，一句评价都没说。
+            answer: My friend comforted me by listening quietly without judging.
+            hint: without judging
+          - zh: 咨询师用倾听让我慢慢平静下来。
+            answer: The counselor comforted me by listening quietly for twenty minutes.
+            hint: for twenty minutes
+      - key: comforted-with-a-hug
+        kind: chunk
+        type: chunk_substitution
+        title: 说拥抱安慰
+        chunk: comforted her with a hug
+        chunkMeaning: 用拥抱安慰她
+        direction: zh_to_en
+        items:
+          - zh: 她哭了，我抱了她一下。
+            answer: When she cried, I comforted her with a hug.
+            hint: comforted her with a hug
+          - zh: 孩子摔跤，妈妈抱起他哄。
+            answer: After he fell, his mom comforted him with a hug.
+            hint: comforted him with a hug
+          - zh: 重逢时，老同学相拥无言。
+            answer: At the reunion, an old classmate comforted her with a hug.
+            hint: comforted her with a hug
+      - key: know-how-to-comfort
+        kind: chunk
+        type: chunk_substitution
+        title: 说不知道该怎么安慰
+        chunk: didn't know how to comfort her
+        chunkMeaning: 不知怎么安慰她
+        direction: zh_to_en
+        items:
+          - zh: 她哭个不停，我不知该说啥。
+            answer: She kept crying, and I didn't know how to comfort her.
+            hint: didn't know how to comfort her
+          - zh: 噩耗传来，同学们一时语塞。
+            answer: After the news, classmates didn't know how to comfort her.
+            hint: didn't know how to comfort her
+          - zh: 他怕说错话，所以只发了个表情包。
+            answer: He didn't know how to comfort her, so he sent a sticker instead.
+            hint: so he sent a sticker instead
+      - key: comfort-friend-upset
+        kind: chunk
+        type: chunk_substitution
+        title: 说陪着难过的朋友
+        chunk: stayed to comfort a friend who was upset
+        chunkMeaning: 留下来安慰难过的朋友
+        direction: zh_to_en
+        items:
+          - zh: 聚会散了，她留下来陪伤心的闺蜜。
+            answer: After the party, she stayed to comfort a friend who was upset.
+            hint: stayed to comfort a friend who was upset
+          - zh: 他推掉饭局，陪哥们熬到半夜。
+            answer: He skipped dinner to stay and comfort a friend who was upset.
+            hint: stay and comfort a friend who was upset
+          - zh: 雨天地铁停运，她留在公司安慰崩溃的同事。
+            answer: When the subway stopped, she stayed to comfort a friend who was upset about getting home.
+            hint: stayed to comfort a friend who was upset
+      - key: comforted-to-hear-safe
+        kind: chunk
+        type: chunk_substitution
+        title: 说听说大家都平安
+        chunk: was comforted to hear that everyone was safe
+        chunkMeaning: 听说大家都安全了而安心
+        direction: zh_to_en
+        items:
+          - zh: 听说全员平安，我松了口气。
+            answer: I was comforted to hear that everyone was safe.
+            hint: was comforted to hear that everyone was safe
+          - zh: 家长得知孩子没事，当场落泪。
+            answer: Parents were comforted to hear that everyone was safe after the drill.
+            hint: were comforted to hear that everyone was safe
+          - zh: 领队短信确认无人员伤亡，队员安心睡。
+            answer: The team was comforted to hear that everyone was safe that night.
+            hint: was comforted to hear that everyone was safe
+      - key: difficult-to-comfort
+        kind: chunk
+        type: chunk_substitution
+        title: 说难哄、情绪上头
+        chunk: was difficult to comfort
+        chunkMeaning: 很难安慰
+        direction: zh_to_en
+        items:
+          - zh: 他气得太狠，谁劝都不听。
+            answer: He was so upset that he was difficult to comfort.
+            hint: was so upset that he was difficult to comfort
+          - zh: 青少年失踪案里，家属一度难以安抚。
+            answer: In the missing-teen case, relatives were difficult to comfort at first.
+            hint: were difficult to comfort at first
+          - zh: 输球后他关在更衣室，教练也碰壁。
+            answer: After the defeat, he locked himself in and was difficult to comfort.
+            hint: was difficult to comfort
+      - key: comfort-son-after-loss
+        kind: chunk
+        type: chunk_substitution
+        title: 说输球后安慰儿子
+        chunk: tried to comfort his son after the team lost
+        chunkMeaning: 球队输了后安慰儿子
+        direction: zh_to_en
+        items:
+          - zh: 决赛输了，父亲搂着儿子安慰。
+            answer: After the final, he tried to comfort his son after the team lost.
+            hint: tried to comfort his son after the team lost
+          - zh: 少年队惨败，教练陪孩子们坐了很久。
+            answer: When the youth team lost badly, coaches tried to comfort the boys after the team lost.
+            hint: tried to comfort the boys after the team lost
+          - zh: 家长会上，爸爸说起如何陪儿子走出失利。
+            answer: At the meeting, Dad described how he tried to comfort his son after the team lost.
+            hint: tried to comfort his son after the team lost
+      - key: comfort-listen
+        kind: chunk
+        type: chunk_substitution
+        title: 听懂安慰怎么说
+        chunk: comfort
+        chunkMeaning: 安慰
+        direction: en_to_zh
+        items:
+          - en: I was comforted to hear that everyone was safe after the storm.
+            answer: 暴风雨后听说大家都平安，我心里踏实了。
+            hint: after the storm
+          - en: She didn't know how to comfort him, so she just sat beside him.
+            answer: 她不知怎么安慰他，只好坐在旁边陪着。
+            hint: so she just sat beside him
+          - en: He comforted me by listening quietly, without trying to fix everything.
+            answer: 他没急着给办法，只是静静听，却让我好受些。
+            hint: without trying to fix everything
+      - key: comfort-state
+        type: vocab_sentence_building
+        title: 说 comfort 几种常见搭配
+        vocabWord: comfort
+        vocabMeaning: 安慰
+        direction: zh_to_en
+        patterns:
+          - chunk: try to comfort
+            items:
+              - zh: 她一进门就想安慰哭泣的室友。
+                answer: As soon as she walked in, she tried to comfort her crying roommate.
+                hint: tried to comfort her crying roommate
+              - zh: 别光讲道理，先试着安慰。
+                answer: Don't just lecture—try to comfort them first.
+                hint: try to comfort them first
+          - chunk: be comforted by
+            items:
+              - zh: 听到你还有救，我宽心不少。
+                answer: I was comforted by the news that you'd be okay.
+                hint: was comforted by the news
+              - zh: 同样的经历让她觉得不孤单。
+                answer: She was comforted by meeting someone with the same experience.
+                hint: was comforted by meeting someone
+          - chunk: be comforted to hear
+            items:
+              - zh: 听说航班已降落，家属松口气。
+                answer: Relatives were comforted to hear that the flight had landed.
+                hint: were comforted to hear that the flight had landed
+              - zh: 邮件说项目还在，团队安心了。
+                answer: The team was comforted to hear that the project was still funded.
+                hint: was comforted to hear that the project was still funded
+      - key: comfort-someone-other
+        type: pattern_drill
+        title: 说安慰别的人
+        pattern: comfort [someone]
+        patternMeaning: 安慰某人
+        direction: zh_to_en
+        items:
+          - zh: 护士轻声安慰刚做完手术的病人。
+            answer: The nurse gently comforted the patient after surgery.
+            hint: gently comforted the patient after surgery
+          - zh: 老师安慰落选的参赛者。
+            answer: The teacher comforted the students who didn't make the team.
+            hint: comforted the students who didn't make the team
+          - zh: 你来安慰一下吓哭的小孩吧。
+            answer: Could you comfort the child who's crying from fright?
+            hint: comfort the child who's crying from fright
+      - key: comfort-after-other
+        type: pattern_drill
+        title: 说在某事后安慰
+        pattern: comfort [someone] after [something]
+        patternMeaning: 在……之后安慰
+        direction: zh_to_en
+        items:
+          - zh: 裁员后，HR 逐一安慰员工。
+            answer: After the layoffs, HR comforted staff one by one.
+            hint: comforted staff one by one
+          - zh: 庭审结束，律师安慰家属。
+            answer: After the hearing, the lawyer comforted the family.
+            hint: comforted the family
+          - zh: 公布成绩后，家长安慰没考好的孩子。
+            answer: Parents comforted their kids after the grades came out.
+            hint: comforted their kids after the grades came out
+      - key: comfort-by-doing-other
+        type: pattern_drill
+        title: 说用某种方式安慰
+        pattern: comfort [someone] by [doing]
+        patternMeaning: 通过……安慰
+        direction: zh_to_en
+        items:
+          - zh: 她做热汤安慰感冒的同事。
+            answer: She comforted her coworker by making soup when he had a cold.
+            hint: comforted her coworker by making soup
+          - zh: 他讲旧笑话逗伤心的人笑。
+            answer: He comforted his friend by telling an old joke.
+            hint: comforted his friend by telling an old joke
+          - zh: 志愿者牵手安慰排队的人。
+            answer: Volunteers comforted people in line by holding their hands.
+            hint: comforted people in line by holding their hands
+      - key: comforted-by-other
+        type: pattern_drill
+        title: 说因别的事而宽心
+        pattern: be comforted by [something]
+        patternMeaning: 因……得到安慰
+        direction: zh_to_en
+        items:
+          - zh: 街灯亮了，夜归人安心些。
+            answer: Passengers were comforted by the streetlights coming on.
+            hint: were comforted by the streetlights coming on
+          - zh: 熟悉的旋律让老兵想起战友笑脸。
+            answer: He was comforted by a familiar song from his army days.
+            hint: was comforted by a familiar song
+          - zh: 看见老朋友在线，她不那么慌了。
+            answer: She was comforted by seeing her old friend online.
+            hint: was comforted by seeing her old friend online
+      - key: comforted-to-hear-other
+        type: pattern_drill
+        title: 说听到别的消息而安心
+        pattern: be comforted to hear [clause]
+        patternMeaning: 听说……而安心
+        direction: zh_to_en
+        items:
+          - zh: 听说航班只是延误，乘客松口气。
+            answer: Travelers were comforted to hear that the flight was only delayed.
+            hint: were comforted to hear that the flight was only delayed
+          - zh: 听说你没事，我就放心了。
+            answer: I was comforted to hear that you were okay.
+            hint: was comforted to hear that you were okay
+          - zh: 听说调解有进展，双方缓和了。
+            answer: Both sides were comforted to hear that talks had moved forward.
+            hint: were comforted to hear that talks had moved forward
+      - key: difficult-to-comfort-other
+        type: pattern_drill
+        title: 说别人难安慰
+        pattern: be difficult to comfort
+        patternMeaning: 很难安慰
+        direction: zh_to_en
+        items:
+          - zh: 悲痛中的人有时很难安慰。
+            answer: People who are grieving can be difficult to comfort.
+            hint: can be difficult to comfort
+          - zh: 自尊心强的人失败后往往难劝。
+            answer: After a failure, proud people are often difficult to comfort.
+            hint: are often difficult to comfort
+          - zh: 他闷着不说话，谁都近不了身。
+            answer: When he shuts down, he's difficult to comfort.
+            hint: he's difficult to comfort
+      - key: comfort-listen-build
+        type: sentence_decomposition
+        title: 把静静听安慰说完整
+        sourceKind: chunk
+        sourceText: comforted me by listening quietly
+        fullSentence: He didn't offer advice; he comforted me by listening quietly until I calmed down.
+        fullSentenceZh: 他没给建议，只是静静听到我平静下来，却让我好受很多。
+        levels:
+          - level: 1
+            label: 核心句
+            en: He comforted me by listening quietly.
+            zh: 他静静听，安慰了我。
+            highlight: ''
+            hint: 先静静听安慰
+          - level: 2
+            label: 加对比
+            en: He didn't offer advice; he comforted me by listening quietly.
+            zh: 他没给建议，只是静静听来安慰我。
+            highlight: He didn't offer advice
+            hint: 加上没给建议
+          - level: 3
+            label: 完整句
+            en: He didn't offer advice; he comforted me by listening quietly until I calmed down.
+            zh: 他没给建议，只是静静听到我平静下来，却让我好受很多。
+            highlight: until I calmed down
+            hint: 补上到平静为止
+      - key: comfort-safe-build
+        type: sentence_decomposition
+        title: 把听说平安说完整
+        sourceKind: chunk
+        sourceText: was comforted to hear that everyone was safe
+        fullSentence: After the earthquake, I was comforted to hear that everyone was safe, though phones were still down.
+        fullSentenceZh: 地震后手机还打不通，但听说大家都平安，我心里踏实了。
+        levels:
+          - level: 1
+            label: 核心句
+            en: I was comforted to hear that everyone was safe.
+            zh: 听说大家都平安，我安心了。
+            highlight: ''
+            hint: 先听说平安安心
+          - level: 2
+            label: 加时间
+            en: After the earthquake, I was comforted to hear that everyone was safe.
+            zh: 地震后听说大家都平安，我宽心了。
+            highlight: After the earthquake
+            hint: 加上地震后
+          - level: 3
+            label: 完整句
+            en: After the earthquake, I was comforted to hear that everyone was safe, though phones were still down.
+            zh: 地震后手机还打不通，但听说大家都平安，我心里踏实了。
+            highlight: though phones were still down
+            hint: 补上手机仍不通

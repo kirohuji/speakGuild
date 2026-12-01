@@ -1,0 +1,386 @@
+learning:
+  exercises:
+    pipeline:
+      - key: carry-out-plan
+        kind: chunk
+        type: chunk_substitution
+        title: 说按计划执行
+        chunk: we carried out the plan as agreed
+        chunkMeaning: 按约定执行了计划
+        direction: zh_to_en
+        items:
+          - zh: 拆迁队按批复时序完成了拆除。
+            answer: The crew carried out the plan as agreed on the demolition timeline.
+            hint: demolition timeline
+          - zh: 教研组暑期按大纲做完了课改试点。
+            answer: Over summer, curriculum carried out the plan as agreed in the pilot.
+            hint: in the pilot
+          - zh: 创业团队按 OKR 表逐项落地。
+            answer: The startup carried out the plan as agreed on the OKR sheet.
+            hint: OKR sheet
+      - key: team-carried-out-test
+        kind: chunk
+        type: chunk_substitution
+        title: 说团队做了测试
+        chunk: team carried out the test
+        chunkMeaning: 团队执行了测试
+        direction: zh_to_en
+        items:
+          - zh: 凌晨三点自动化班组跑完压测。
+            answer: At three a.m. the automation team carried out the test.
+            hint: At three a.m.
+          - zh: 医械注册前临床组完成生物相容性试。
+            answer: Before registration, clinical carried out the test on biocompatibility.
+            hint: biocompatibility
+          - zh: 新车上市前冬测队做完极寒点火试。
+            answer: Winter test carried out the test on cold starts before launch.
+            hint: cold starts
+      - key: carry-out-instructions
+        kind: chunk
+        type: chunk_substitution
+        title: 说系统自动执行指令
+        chunk: system carries out the instructions automatically
+        chunkMeaning: 系统自动执行指令
+        direction: zh_to_en
+        items:
+          - zh: 机械臂按 PLC 下发的坐标抓取装箱。
+            answer: The arm carries out the instructions automatically from the PLC.
+            hint: from the PLC
+          - zh: 家庭机器人收到场景联动后自主关灯锁门。
+            answer: The hub carries out the instructions automatically for scenes.
+            hint: for scenes
+          - zh: 温室控制器照日序表浇水施肥。
+            answer: The greenhouse controller carries out the instructions automatically from the daily schedule.
+            hint: daily schedule
+      - key: carried-out-research
+        kind: chunk
+        type: chunk_substitution
+        title: 说开展了用户行为研究
+        chunk: carried out research on user behavior
+        chunkMeaning: 开展了用户行为研究
+        direction: zh_to_en
+        items:
+          - zh: 设计部去年对用户点击热图做了研究。
+            answer: Design carried out research on user behavior on heatmaps last year.
+            hint: heatmaps
+          - zh: 银行 App 改版前做了转账路径研究。
+            answer: Before redesign, product carried out research on user behavior on transfers.
+            hint: on transfers
+          - zh: 游戏策划针对留存曲线做了行为研究。
+            answer: Game design carried out research on user behavior around retention curves.
+            hint: retention curves
+      - key: role-carries-responsibility
+        kind: chunk
+        type: chunk_substitution
+        title: 说岗位对预算负责
+        chunk: role carries responsibility for the budget
+        chunkMeaning: 职位承担预算责任
+        direction: zh_to_en
+        items:
+          - zh: 节目制片要对整季制作费签字。
+            answer: The show producer's role carries responsibility for the budget.
+            hint: show producer
+          - zh: 实验室主任对试剂采购担责。
+            answer: The lab director's role carries responsibility for the budget on reagents.
+            hint: on reagents
+          - zh: 区域经理得盯办事处差旅额度。
+            answer: The regional manager's role carries responsibility for the budget on travel.
+            hint: on travel
+      - key: change-carries-risk
+        kind: chunk
+        type: chunk_substitution
+        title: 说改动带有风险
+        chunk: change carries some risk
+        chunkMeaning: 变动有一定风险
+        direction: zh_to_en
+        items:
+          - zh: 贸然切换主数据库厂商要评估迁移风险。
+            answer: Switching DB vendors fast—every change carries some risk.
+            hint: Switching DB vendors
+          - zh: 组织架构调整可能冲击士气。
+            answer: Reorg messaging aside, each change carries some risk to morale.
+            hint: to morale
+          - zh: 校园断网施工要备份线下签到流程。
+            answer: Campus network work—any change carries some risk to attendance flow.
+            hint: attendance flow
+      - key: carried-idea-forward
+        kind: chunk
+        type: chunk_substitution
+        title: 说把想法延续到下一版
+        chunk: carried the idea forward into the next version
+        chunkMeaning: 将创意推进到下一版
+        direction: zh_to_en
+        items:
+          - zh: 产品把语音备忘入口留到 2.0。
+            answer: Product carried the idea forward into the next version for voice memos.
+            hint: voice memos
+          - zh: 剧组把未拍完的支线塞进续季。
+            answer: The writers carried the idea forward into the next version of the story arc.
+            hint: story arc
+          - zh: 开源社区把实验分支并进主线明年发。
+            answer: Maintainers carried the idea forward into the next version on mainline.
+            hint: on mainline
+      - key: carried-out-experiments
+        kind: chunk
+        type: chunk_substitution
+        title: 说选定方案前做了多次实验
+        chunk: carried out several experiments before choosing the final approach
+        chunkMeaning: 定稿前做了多轮实验
+        direction: zh_to_en
+        items:
+          - zh: 烘焙店上新前试配了十二种奶油比例。
+            answer: The bakery carried out several experiments before choosing the final approach for the new cake.
+            hint: new cake
+          - zh: 材料所定型前比对五种合金配比。
+            answer: The lab carried out several experiments before choosing the final approach on alloys.
+            hint: on alloys
+          - zh: 广告团队定视觉稿前三周疯狂 A/B 色彩。
+            answer: Creative carried out several experiments before choosing the final approach on palettes.
+            hint: palettes
+      - key: signal-carries-information
+        kind: chunk
+        type: chunk_substitution
+        title: 说信号承载信息
+        chunk: signal carries information
+        chunkMeaning: 信号携带信息
+        direction: zh_to_en
+        items:
+          - zh: 光纤里的脉冲把订单号传到机房。
+            answer: Pulses on the fiber signal carry information about order IDs to the DC.
+            hint: order IDs
+          - zh: 蜜蜂摇摆舞向同伴报蜜源方位。
+            answer: The waggle dance signal carries information about nectar direction.
+            hint: nectar direction
+          - zh: 二维码把酒店 Wi-Fi 密码嵌进去。
+            answer: The QR signal carries information for the hotel Wi-Fi password.
+            hint: Wi-Fi password
+      - key: carry-out-routine-checks
+        kind: chunk
+        type: chunk_substitution
+        title: 说系统自动做例行检查
+        chunk: system automatically carries out routine checks
+        chunkMeaning: 系统自动完成例行检查
+        direction: zh_to_en
+        items:
+          - zh: 电梯每晚扫一遍钢缆张力。
+            answer: Each night the elevator system automatically carries out routine checks on cable tension.
+            hint: cable tension
+          - zh: 云堡垒机每小时审计特权命令。
+            answer: The bastion automatically carries out routine checks on privileged commands hourly.
+            hint: hourly
+          - zh: 疫苗冷链车路上自查温度探针。
+            answer: Refrigerated trucks automatically carry out routine checks on temperature probes en route.
+            hint: en route
+      - key: company-carried-investigation
+        kind: chunk
+        type: chunk_substitution
+        title: 说公司开展了内部调查
+        chunk: company carried out an internal investigation
+        chunkMeaning: 公司进行了内部调查
+        direction: zh_to_en
+        items:
+          - zh: 泄密传闻后，总部成立专项调查组。
+            answer: After leak rumors, the company carried out an internal investigation.
+            hint: leak rumors
+          - zh: 财务异常举报触发内审部自查。
+            answer: Whistle tips meant the company carried out an internal investigation through internal audit.
+            hint: internal audit
+          - zh: 客户数据疑被爬，法务牵头内查一周。
+            answer: With scrape suspicions, the company carried out an internal investigation led by legal for a week.
+            hint: led by legal
+      - key: carry-listen
+        kind: chunk
+        type: chunk_substitution
+        title: 听懂 carry 与 carry out
+        chunk: carry
+        chunkMeaning: 携带；执行；带有
+        direction: en_to_zh
+        items:
+          - en: We carried out the plan as agreed, even after two key vendors pulled out.
+            answer: 即便两家关键供应商退出，我们仍按约定执行了计划。
+            hint: vendors pulled out
+          - en: The role carries responsibility for the budget, not just tracking spend.
+            answer: 这个职位要对预算负责，不只是盯花销。
+            hint: tracking spend
+          - en: The system automatically carries out routine checks before each batch ships.
+            answer: 每批发货前系统会自动做例行检查。
+            hint: batch ships
+      - key: carry-state
+        type: vocab_sentence_building
+        title: 说执行计划、开展研究与承担风险
+        vocabWord: carry
+        vocabMeaning: 执行；携带；带有
+        direction: zh_to_en
+        patterns:
+          - chunk: carry out a plan
+            items:
+              - zh: 村委按公示方案推进迁坟。
+                answer: The village committee will carry out the plan as published for relocation.
+                hint: as published
+              - zh: 运营按周报复原促销计划。
+                answer: Ops will carry out the plan from last week's memo on promos.
+                hint: promos
+          - chunk: carry out research
+            items:
+              - zh: 研究生要对老年资讯扫盲做调研。
+                answer: Grad students must carry out research on seniors' digital literacy.
+                hint: digital literacy
+              - zh: HR 要调研远程办公对协作的影响。
+                answer: HR should carry out research on remote work and collaboration.
+                hint: collaboration
+          - chunk: carry a risk
+            items:
+              - zh: 单次大额提现可能触发风控。
+                answer: One big withdrawal can carry a risk of fraud flags.
+                hint: fraud flags
+              - zh: 跳过公示流程可能惹舆情。
+                answer: Skipping public notice can carry a risk with regulators and press.
+                hint: regulators and press
+      - key: carried-out-something
+        type: pattern_drill
+        title: 说自己执行了某项工作
+        pattern: I carried out [something].
+        patternMeaning: 我执行了……
+        direction: zh_to_en
+        items:
+          - zh: 我上周单独做完现场勘测。
+            answer: I carried out the site survey alone last week.
+            hint: site survey
+          - zh: 我按 SOP 做完了无菌采样。
+            answer: I carried out the aseptic sampling by SOP.
+            hint: aseptic sampling
+          - zh: 我主持完成了客户满意度回访。
+            answer: I carried out the customer satisfaction callbacks.
+            hint: satisfaction callbacks
+      - key: carry-out-other
+        type: pattern_drill
+        title: 说在别的事上落实执行
+        pattern: carry out [something]
+        patternMeaning: 执行……
+        direction: zh_to_en
+        items:
+          - zh: 消防队按预案做夜间疏散演练。
+            answer: Fire crews carry out evacuation drills at night per plan.
+            hint: evacuation drills
+          - zh: 审计组突击执行库存抽盘。
+            answer: Auditors carry out surprise stock counts.
+            hint: stock counts
+          - zh: NGO 在灾区执行配水任务。
+            answer: The NGO carries out water distribution in disaster zones.
+            hint: disaster zones
+      - key: carry-responsibility-other
+        type: pattern_drill
+        title: 说别的岗位担责
+        pattern: '[role] carries responsibility for [something]'
+        patternMeaning: ……对……负有责任
+        direction: zh_to_en
+        items:
+          - zh: 安全官对全厂合规签字。
+            answer: The safety officer's role carries responsibility for plant-wide compliance.
+            hint: plant-wide compliance
+          - zh: 教导主任对年级升学率背指标。
+            answer: The dean's role carries responsibility for grade placement rates.
+            hint: placement rates
+          - zh: 主编对报错致歉口径负责。
+            answer: The editor-in-chief's role carries responsibility for correction messaging.
+            hint: correction messaging
+      - key: carry-risk-other
+        type: pattern_drill
+        title: 说别的决定带有风险
+        pattern: '[something] carries [some] risk'
+        patternMeaning: ……带有风险
+        direction: zh_to_en
+        items:
+          - zh: 零冷启动可能烧穿广告预算。
+            answer: Cold-start ads carry some risk of overspend.
+            hint: overspend
+          - zh: 外包隐私标注可能泄密。
+            answer: Outsourced labeling carries some risk of data leaks.
+            hint: data leaks
+          - zh: 一次性海外并购有文化整合风险。
+            answer: A single overseas acquisition carries some risk on culture fit.
+            hint: culture fit
+      - key: carry-forward-other
+        type: pattern_drill
+        title: 说把别的东西延续下去
+        pattern: carry [something] forward
+        patternMeaning: 将……延续／推进
+        direction: zh_to_en
+        items:
+          - zh: 董事会让 ESG 议题进下一财年 OKR。
+            answer: The board will carry the ESG theme forward into next fiscal OKRs.
+            hint: next fiscal
+          - zh: 作家把第一本书配角拓展成长篇。
+            answer: The author carries a side character forward into the novel sequel.
+            hint: novel sequel
+          - zh: 奥组委把志愿者精神带入城市长期项目。
+            answer: Organizers carry volunteer spirit forward into civic programs.
+            hint: civic programs
+      - key: carry-information-other
+        type: pattern_drill
+        title: 说别的载体传递信息
+        pattern: '[something] carries information'
+        patternMeaning: ……承载信息
+        direction: zh_to_en
+        items:
+          - zh: 卫星下行链路带着农情光谱数据。
+            answer: The downlink signal carries information on crop spectra.
+            hint: crop spectra
+          - zh: 古琴谱里的减字记着指法信息。
+            answer: Jianzipu notation carries information on fingerings.
+            hint: fingerings
+          - zh: RFID 托盘标签带着批次追溯码。
+            answer: Pallet RFID tags carry information for batch traceability.
+            hint: batch traceability
+      - key: carry-out-plan-build
+        type: sentence_decomposition
+        title: 把执行计划说完整
+        sourceKind: chunk
+        sourceText: we carried out the plan as agreed
+        fullSentence: Two contractors quit midweek, but we carried out the plan as agreed and still handed over the floor on Friday.
+        fullSentenceZh: 周中有两家承包商退出，但我们仍按约定执行了计划，并在周五交房。
+        levels:
+          - level: 1
+            label: 核心句
+            en: We carried out the plan as agreed.
+            zh: 我们按约定执行了计划。
+            highlight: ''
+            hint: 先说按计划执行
+          - level: 2
+            label: 加阻碍
+            en: Contractors quit, but we carried out the plan as agreed.
+            zh: 承包商退出，但我们仍按计划执行。
+            highlight: Contractors quit
+            hint: 补上承包商退出
+          - level: 3
+            label: 完整句
+            en: Two contractors quit midweek, but we carried out the plan as agreed and still handed over the floor on Friday.
+            zh: 周中有两家承包商退出，但我们仍按约定执行了计划，并在周五交房。
+            highlight: handed over the floor on Friday
+            hint: 补上周五交房
+      - key: carry-out-research-build
+        type: sentence_decomposition
+        title: 把开展研究说完整
+        sourceKind: chunk
+        sourceText: carried out research on user behavior
+        fullSentence: Privacy complaints rose, so we carried out research on user behavior before redesigning the consent flow.
+        fullSentenceZh: 隐私投诉增多，所以我们在重做同意流程前做了用户行为研究。
+        levels:
+          - level: 1
+            label: 核心句
+            en: We carried out research on user behavior.
+            zh: 我们开展了用户行为研究。
+            highlight: ''
+            hint: 先说用户行为研究
+          - level: 2
+            label: 加原因
+            en: Complaints rose, so we carried out research on user behavior.
+            zh: 投诉增多，所以我们做了用户行为研究。
+            highlight: Complaints rose
+            hint: 补上投诉增多
+          - level: 3
+            label: 完整句
+            en: Privacy complaints rose, so we carried out research on user behavior before redesigning the consent flow.
+            zh: 隐私投诉增多，所以我们在重做同意流程前做了用户行为研究。
+            highlight: before redesigning the consent flow
+            hint: 补上重做同意流程前

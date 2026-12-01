@@ -1,0 +1,1423 @@
+learning:
+  vocabulary:
+    - choose
+    - prefer
+    - select
+    - accept
+    - refuse
+    - reject
+    - allow
+    - permit
+    - avoid
+    - prevent
+    - encourage
+    - force
+    - enable
+    - require
+    - demand
+    - request
+    - offer
+    - seek
+    - pursue
+    - aim
+    - plan
+    - intend
+    - hope
+    - wish
+    - hesitate
+    - choose between
+    - choose from
+    - choose to
+    - choose wisely
+    - be free to choose
+    - prefer A to B
+    - prefer not to
+    - personally prefer
+    - strongly prefer
+    - select from
+    - select for
+    - be selected as
+    - carefully selected
+    - select at random
+    - accept responsibility
+    - accept an apology
+    - accept reality
+    - widely accepted
+    - gladly accept
+    - fully accept
+    - flatly refuse
+    - politely refuse
+    - refuse access
+    - refuse treatment
+    - completely reject
+    - firmly reject
+    - reject an application
+    - allow for
+    - be allowed to
+    - allow access
+    - allow room for
+    - be permitted to
+    - weather permitting
+    - if circumstances permit
+    - permit access
+    - avoid doing
+    - try to avoid
+    - avoid conflict
+    - avoid the risk of
+    - prevent from
+    - help prevent
+    - effectively prevent
+    - prevent further damage
+    - encourage someone to
+    - strongly encourage
+    - actively encourage
+    - encourage discussion
+    - force someone to
+    - be forced to
+    - force a decision
+    - force yourself to
+    - enable someone to
+    - be enabled by
+    - enable a feature
+    - enable collaboration
+    - require someone to
+    - be required to
+    - require approval
+    - legally required
+    - demand that
+    - demand an answer
+    - demand a refund
+    - demand attention
+    - request that
+    - request permission
+    - formally request
+    - request access
+    - offer to do
+    - offer help
+    - offer a discount
+    - offer someone a lift
+    - seek help
+    - seek advice
+    - seek to do
+    - actively seek
+    - seek approval
+    - pursue a goal
+    - pursue a career
+    - actively pursue
+    - worth pursuing
+    - aim to do
+    - aim at
+    - aim for
+    - aim high
+    - be aimed at
+    - plan to do
+    - plan for
+    - plan on
+    - plan ahead
+    - plan in advance
+    - intend to do
+    - be intended for
+    - be intended to
+    - fully intend
+    - never intended to
+    - hope to do
+    - hope for
+    - I hope so
+    - I hope not
+    - hope for the best
+    - wish someone something
+    - wish to do
+    - wish I could
+    - wish someone well
+    - don't hesitate to
+    - hesitate to do
+    - hesitate before
+    - never hesitate
+    - option
+    - choice
+    - preference
+    - permission
+    - access
+    - opportunity
+    - goal
+    - offer
+    - request
+    - approval
+    - decision
+    - plan
+    - intention
+    - risk
+    - conflict
+    - carefully
+    - wisely
+    - freely
+    - gladly
+    - politely
+    - strongly
+    - actively
+    - immediately
+    - further
+    - originally
+  chunks:
+    - choose any seat
+    - choose between two offers
+    - choose from several options
+    - choose to stay silent
+    - choose her as team leader
+    - choose your words carefully
+    - be free to choose
+    - choose wisely
+    - choose not to respond
+    - choose what to do next
+    - prefer tea to coffee
+    - prefer working alone
+    - prefer to keep things simple
+    - I'd prefer to wait a little longer
+    - I'd prefer you to tell me directly
+    - personally prefer the first version
+    - strongly prefer the simpler layout
+    - prefer not to discuss it now
+    - prefer walking to driving
+    - prefer to call rather than text
+    - select the file
+    - selected from over a hundred applicants
+    - selected for the program
+    - selected him to lead the team
+    - selected as the winner
+    - carefully selected examples
+    - select an option from the menu
+    - select three candidates
+    - select ten entries at random
+    - select multiple items
+    - accept the offer
+    - accept that things have changed
+    - accept responsibility for the mistake
+    - accept him as part of the team
+    - accepted into the program
+    - gladly accept the invitation
+    - fully accept that I was wrong
+    - accept an apology
+    - accept reality
+    - widely accepted idea
+    - refuse the offer
+    - refuse to answer
+    - refuse him entry
+    - refuse permission to film
+    - flatly refuse to cooperate
+    - politely refuse the invitation
+    - simply refuse to listen
+    - refuse access to the building
+    - refuse treatment
+    - refuse a request for more time
+    - reject the proposal
+    - reject the job offer
+    - reject the idea too quickly
+    - reject the claim
+    - application was rejected
+    - completely reject that argument
+    - firmly reject the proposal
+    - reject an application
+    - reject the possibility
+    - reject a hypothesis
+    - allow us to leave early
+    - doesn't allow smoking
+    - allowed to park here
+    - allow for delays
+    - allow enough time for testing
+    - doesn't allow that
+    - allow access to the folder
+    - allows some flexibility
+    - allow yourself enough time
+    - allow room for changes
+    - permit users to make one change
+    - photography is not permitted
+    - not permitted to enter
+    - if circumstances permit
+    - weather permitting
+    - legally permitted activity
+    - outside food not permitted
+    - permit access to the building
+    - only staff permitted entry
+    - permit commercial use
+    - avoid unnecessary stress
+    - avoid making the same mistake
+    - been avoiding me
+    - help avoid problems
+    - avoid all risk
+    - try to avoid checking my phone
+    - carefully avoided the subject
+    - avoid conflict
+    - avoid unnecessary complexity
+    - avoid the risk of data loss
+    - prevent accidents
+    - prevent him from leaving
+    - prevent this from happening again
+    - prevent damage
+    - prevent unauthorized access
+    - help prevent data loss
+    - effectively prevent duplication
+    - prevent further damage
+    - prevent you from trying
+    - prevent a recurrence
+    - always encourages me
+    - encourage users to give feedback
+    - policy encourages saving
+    - encourage growth
+    - encouraged to ask questions
+    - strongly encourage you to try
+    - actively encourages experimentation
+    - encourage discussion
+    - encourages independence
+    - encourage participation
+    - forced him to leave
+    - forced to cancel the trip
+    - force people into quick decisions
+    - forced the door open
+    - forced a change in strategy
+    - physically forced out of the room
+    - forced into a difficult position
+    - force a decision today
+    - force yourself to get up
+    - forced her out of the competition
+    - enables users to work faster
+    - enables the system to recover
+    - enabled by new technology
+    - enables remote access
+    - enables real-time communication
+    - enable notifications in Settings
+    - enables better decisions
+    - enable collaboration across teams
+    - enables offline use
+    - enables faster change
+    - requires experience
+    - require users to verify identity
+    - required to attend
+    - requires updating
+    - requires that records be kept
+    - requires immediate attention
+    - requires consistent effort
+    - requires approval
+    - legally required information
+    - requires further testing
+    - demanded an explanation
+    - demanded that he leave
+    - demanded to speak to the manager
+    - demand perfection from everyone
+    - demands a high level of fitness
+    - demanded better conditions
+    - demanded an immediate answer
+    - demands immediate attention
+    - demanded a full refund
+    - demands concentration
+    - request a refund
+    - requested more information
+    - request that visitors sign in
+    - request permission first
+    - requested to sign in at reception
+    - formally requested an investigation
+    - request access to the folder
+    - request assistance
+    - requested a copy of the receipt
+    - requested a meeting with the manager
+    - offered help
+    - offered me a job
+    - offered the last seat to a passenger
+    - offered to help
+    - offered a higher salary
+    - offers technical support
+    - offers a good opportunity
+    - offered us a discount
+    - offered me a lift home
+    - seeking a solution
+    - seek help
+    - seek professional advice
+    - sought permission to enter
+    - seeks to improve access
+    - actively seek user feedback
+    - seeking opportunities to learn
+    - seeks approval from others
+    - seeks answers to questions
+    - continuously seek improvement
+    - pursue her goals
+    - pursue a career in medicine
+    - pursue her dream
+    - pursue the opportunity
+    - pursuing a different strategy
+    - actively pursuing new opportunities
+    - continued to pursue her goal
+    - pursue other interests
+    - pursue further study
+    - worth pursuing
+    - aim to finish by Friday
+    - aims at improving communication
+    - aiming for a higher score
+    - aimed at advanced learners
+    - aimed the camera at the door
+    - aim high
+    - aim for steady improvement
+    - aim for a balance
+    - aims to reduce costs
+    - aimed directly at the centre
+    - plan to finish this week
+    - planning a trip
+    - plan for delays
+    - plan on staying a few days
+    - planning to move next year
+    - carefully planned project
+    - plan ahead
+    - planned the trip in advance
+    - plan around her work schedule
+    - plan your next move
+    - intend to finish what I started
+    - intended the guide for new members
+    - intended to save time
+    - intended for beginners
+    - intended no harm
+    - fully intend to keep my promise
+    - originally intended to stay one week
+    - never intended to hurt you
+    - intended her to lead the discussion
+    - didn't intend for the meeting to run long
+    - hope to finish soon
+    - hope that everything goes well
+    - hoping for good weather
+    - I hope so
+    - I hope not
+    - really hope it works
+    - still hope we can find a solution
+    - hope for the best
+    - hope to hear from you soon
+    - can only hope the train is on time
+    - wish I had more time
+    - wish I had started earlier
+    - wish you good luck
+    - wish to speak to the manager
+    - wish the neighbours would turn it down
+    - really wish I knew the answer
+    - wish you luck with the interview
+    - wish I could help
+    - wish I'd listened to you
+    - wish him well
+    - hesitated to answer
+    - hesitated before opening the door
+    - don't hesitate to ask questions
+    - hesitated over whether to accept
+    - hesitated for a moment
+    - hesitated briefly before replying
+    - never hesitates to speak his mind
+    - hesitated at first
+    - hesitated before deciding
+    - hesitated for a few seconds
+  patterns:
+    - I chose to [do].
+    - I prefer [A] to [B].
+    - I'd prefer to [do].
+    - You are allowed to [do].
+    - This prevents [someone] from [doing].
+    - I encourage you to [do].
+    - We are required to [do].
+    - I offered to [do].
+    - I plan to [do].
+    - I hope that [clause].
+    - I wish I [past].
+    - Don't hesitate to [do].
+  chunk_models:
+    - structure: choose [noun]
+      meaning: 选择某物
+      examples:
+        - choose any seat
+    - structure: choose between A and B
+      meaning: 在两者之间选择
+      examples:
+        - choose between two offers
+    - structure: choose from [range]
+      meaning: 从若干选项中选
+      examples:
+        - choose from several options
+    - structure: choose to [do]
+      meaning: 选择做某事
+      examples:
+        - choose to stay silent
+    - structure: choose [someone] as [role]
+      meaning: 选某人担任
+      examples:
+        - choose her as team leader
+    - structure: choose carefully
+      meaning: 谨慎选择
+      examples:
+        - choose your words carefully
+    - structure: be free to choose
+      meaning: 可自由选择
+      examples:
+        - be free to choose
+    - structure: choose wisely
+      meaning: 明智选择
+      examples:
+        - choose wisely
+    - structure: choose not to [do]
+      meaning: 选择不做
+      examples:
+        - choose not to respond
+    - structure: choose what to [do]
+      meaning: 选择接下来做什么
+      examples:
+        - choose what to do next
+    - structure: prefer A to B
+      meaning: 比起 B 更喜欢 A
+      examples:
+        - prefer tea to coffee
+    - structure: prefer [doing]
+      meaning: 更喜欢做某事
+      examples:
+        - prefer working alone
+    - structure: prefer to [do]
+      meaning: 更愿意做某事
+      examples:
+        - prefer to keep things simple
+    - structure: would prefer to [do]
+      meaning: 这次更希望做
+      examples:
+        - I'd prefer to wait a little longer
+    - structure: would prefer [someone] to [do]
+      meaning: 希望某人做
+      examples:
+        - I'd prefer you to tell me directly
+    - structure: personally prefer
+      meaning: 个人更喜欢
+      examples:
+        - personally prefer the first version
+    - structure: strongly prefer
+      meaning: 明显更偏好
+      examples:
+        - strongly prefer the simpler layout
+    - structure: prefer not to [do]
+      meaning: 更愿意不做
+      examples:
+        - prefer not to discuss it now
+    - structure: prefer [doing] to [doing]
+      meaning: 比起一项更喜欢另一项
+      examples:
+        - prefer walking to driving
+    - structure: prefer to [do] rather than [do]
+      meaning: 宁愿…也不…
+      examples:
+        - prefer to call rather than text
+    - structure: select [noun]
+      meaning: 选中某物
+      examples:
+        - select the file
+    - structure: select from [range]
+      meaning: 从某范围中选出
+      examples:
+        - selected from over a hundred applicants
+    - structure: select [someone] for [noun]
+      meaning: 被选参加
+      examples:
+        - selected for the program
+    - structure: select [someone] to [do]
+      meaning: 选某人做某事
+      examples:
+        - selected him to lead the team
+    - structure: be selected as
+      meaning: 被选为
+      examples:
+        - selected as the winner
+    - structure: carefully selected
+      meaning: 精心挑选
+      examples:
+        - carefully selected examples
+    - structure: select an option
+      meaning: 选择选项
+      examples:
+        - select an option from the menu
+    - structure: select [candidates]
+      meaning: 挑选候选人
+      examples:
+        - select three candidates
+    - structure: select at random
+      meaning: 随机选取
+      examples:
+        - select ten entries at random
+    - structure: select multiple items
+      meaning: 选中多项
+      examples:
+        - select multiple items
+    - structure: accept [noun]
+      meaning: 接受某物
+      examples:
+        - accept the offer
+    - structure: accept that [clause]
+      meaning: 接受事实
+      examples:
+        - accept that things have changed
+    - structure: accept responsibility
+      meaning: 承担责任
+      examples:
+        - accept responsibility for the mistake
+    - structure: accept [someone] as...
+      meaning: 以某身份接纳
+      examples:
+        - accept him as part of the team
+    - structure: be accepted into
+      meaning: 被录取／接纳
+      examples:
+        - accepted into the program
+    - structure: gladly accept
+      meaning: 欣然接受
+      examples:
+        - gladly accept the invitation
+    - structure: fully accept
+      meaning: 完全接受
+      examples:
+        - fully accept that I was wrong
+    - structure: accept an apology
+      meaning: 接受道歉
+      examples:
+        - accept an apology
+    - structure: accept reality
+      meaning: 接受现实
+      examples:
+        - accept reality
+    - structure: widely accepted
+      meaning: 被广泛接受
+      examples:
+        - widely accepted idea
+    - structure: refuse [noun]
+      meaning: 拒绝某物
+      examples:
+        - refuse the offer
+    - structure: refuse to [do]
+      meaning: 拒绝做
+      examples:
+        - refuse to answer
+    - structure: refuse [someone] [something]
+      meaning: 拒绝给予
+      examples:
+        - refuse him entry
+    - structure: refuse permission
+      meaning: 拒绝许可
+      examples:
+        - refuse permission to film
+    - structure: flatly refuse
+      meaning: 断然拒绝
+      examples:
+        - flatly refuse to cooperate
+    - structure: politely refuse
+      meaning: 礼貌拒绝
+      examples:
+        - politely refuse the invitation
+    - structure: simply refuse
+      meaning: 就是不肯
+      examples:
+        - simply refuse to listen
+    - structure: refuse access
+      meaning: 拒绝进入
+      examples:
+        - refuse access to the building
+    - structure: refuse treatment
+      meaning: 拒绝治疗
+      examples:
+        - refuse treatment
+    - structure: refuse a request
+      meaning: 拒绝请求
+      examples:
+        - refuse a request for more time
+    - structure: reject [noun]
+      meaning: 否决
+      examples:
+        - reject the proposal
+    - structure: reject an offer
+      meaning: 拒绝工作机会
+      examples:
+        - reject the job offer
+    - structure: reject an idea
+      meaning: 否定观点
+      examples:
+        - reject the idea too quickly
+    - structure: reject a claim
+      meaning: 驳回主张
+      examples:
+        - reject the claim
+    - structure: be rejected
+      meaning: 被拒绝
+      examples:
+        - application was rejected
+    - structure: completely reject
+      meaning: 完全否定
+      examples:
+        - completely reject that argument
+    - structure: firmly reject
+      meaning: 坚决否决
+      examples:
+        - firmly reject the proposal
+    - structure: reject an application
+      meaning: 驳回申请
+      examples:
+        - reject an application
+    - structure: reject the possibility
+      meaning: 排除可能性
+      examples:
+        - reject the possibility
+    - structure: reject a hypothesis
+      meaning: 否定假设
+      examples:
+        - reject a hypothesis
+    - structure: allow [someone] to [do]
+      meaning: 允许某人做
+      examples:
+        - allow us to leave early
+    - structure: allow [something/doing]
+      meaning: 允许／禁止某活动
+      examples:
+        - doesn't allow smoking
+    - structure: be allowed to [do]
+      meaning: 被允许做
+      examples:
+        - allowed to park here
+    - structure: allow for [something]
+      meaning: 把…考虑进去
+      examples:
+        - allow for delays
+    - structure: allow time for
+      meaning: 留出时间
+      examples:
+        - allow enough time for testing
+    - structure: not allow
+      meaning: 不允许
+      examples:
+        - doesn't allow that
+    - structure: allow access
+      meaning: 允许访问
+      examples:
+        - allow access to the folder
+    - structure: allow flexibility
+      meaning: 提供灵活性
+      examples:
+        - allows some flexibility
+    - structure: allow yourself [something]
+      meaning: 给自己留足
+      examples:
+        - allow yourself enough time
+    - structure: allow room for
+      meaning: 留出调整余地
+      examples:
+        - allow room for changes
+    - structure: permit [someone] to [do]
+      meaning: 允许某人做
+      examples:
+        - permit users to make one change
+    - structure: permit [something]
+      meaning: 允许／不允许某事
+      examples:
+        - photography is not permitted
+    - structure: be permitted to [do]
+      meaning: 获准／禁止做
+      examples:
+        - not permitted to enter
+    - structure: if circumstances permit
+      meaning: 条件允许的话
+      examples:
+        - if circumstances permit
+    - structure: weather permitting
+      meaning: 天气允许的话
+      examples:
+        - weather permitting
+    - structure: legally permitted
+      meaning: 法律允许
+      examples:
+        - legally permitted activity
+    - structure: not permitted
+      meaning: 不被允许
+      examples:
+        - outside food not permitted
+    - structure: permit access
+      meaning: 允许进入
+      examples:
+        - permit access to the building
+    - structure: permit entry
+      meaning: 获准进入
+      examples:
+        - only staff permitted entry
+    - structure: permit use
+      meaning: 允许使用
+      examples:
+        - permit commercial use
+    - structure: avoid [noun]
+      meaning: 避开某物
+      examples:
+        - avoid unnecessary stress
+    - structure: avoid [doing]
+      meaning: 避免做
+      examples:
+        - avoid making the same mistake
+    - structure: avoid [someone]
+      meaning: 躲着某人
+      examples:
+        - been avoiding me
+    - structure: avoid a problem
+      meaning: 避免问题
+      examples:
+        - help avoid problems
+    - structure: avoid risk
+      meaning: 避免风险
+      examples:
+        - avoid all risk
+    - structure: try to avoid [doing]
+      meaning: 尽量避免
+      examples:
+        - try to avoid checking my phone
+    - structure: carefully avoid
+      meaning: 刻意避开话题
+      examples:
+        - carefully avoided the subject
+    - structure: avoid conflict
+      meaning: 避免冲突
+      examples:
+        - avoid conflict
+    - structure: avoid unnecessary complexity
+      meaning: 避免不必要复杂
+      examples:
+        - avoid unnecessary complexity
+    - structure: avoid the risk of
+      meaning: 避免…风险
+      examples:
+        - avoid the risk of data loss
+    - structure: prevent [noun]
+      meaning: 防止某事
+      examples:
+        - prevent accidents
+    - structure: prevent [someone] from [doing]
+      meaning: 阻止某人做
+      examples:
+        - prevent him from leaving
+    - structure: prevent [something] from [happening]
+      meaning: 防止再次发生
+      examples:
+        - prevent this from happening again
+    - structure: prevent damage
+      meaning: 防止损坏
+      examples:
+        - prevent damage
+    - structure: prevent access
+      meaning: 阻止未授权访问
+      examples:
+        - prevent unauthorized access
+    - structure: help prevent
+      meaning: 帮助预防
+      examples:
+        - help prevent data loss
+    - structure: effectively prevent
+      meaning: 有效防止
+      examples:
+        - effectively prevent duplication
+    - structure: prevent further damage
+      meaning: 防止进一步损害
+      examples:
+        - prevent further damage
+    - structure: prevent [someone] from trying
+      meaning: 阻止尝试
+      examples:
+        - prevent you from trying
+    - structure: prevent a recurrence
+      meaning: 防止再度发生
+      examples:
+        - prevent a recurrence
+    - structure: encourage [someone]
+      meaning: 鼓励某人
+      examples:
+        - always encourages me
+    - structure: encourage [someone] to [do]
+      meaning: 鼓励某人做
+      examples:
+        - encourage users to give feedback
+    - structure: encourage [doing]
+      meaning: 鼓励某种行为
+      examples:
+        - policy encourages saving
+    - structure: encourage growth
+      meaning: 促进增长
+      examples:
+        - encourage growth
+    - structure: be encouraged to [do]
+      meaning: 被鼓励做
+      examples:
+        - encouraged to ask questions
+    - structure: strongly encourage
+      meaning: 强烈鼓励
+      examples:
+        - strongly encourage you to try
+    - structure: actively encourage
+      meaning: 积极鼓励
+      examples:
+        - actively encourages experimentation
+    - structure: encourage discussion
+      meaning: 鼓励讨论
+      examples:
+        - encourage discussion
+    - structure: encourage independence
+      meaning: 鼓励独立
+      examples:
+        - encourages independence
+    - structure: encourage participation
+      meaning: 鼓励参与
+      examples:
+        - encourage participation
+    - structure: force [someone] to [do]
+      meaning: 强迫某人做
+      examples:
+        - forced him to leave
+    - structure: be forced to [do]
+      meaning: 被迫做
+      examples:
+        - forced to cancel the trip
+    - structure: force [someone] into [doing]
+      meaning: 迫使做某事
+      examples:
+        - force people into quick decisions
+    - structure: force [something] open
+      meaning: 强行打开
+      examples:
+        - forced the door open
+    - structure: force a change
+      meaning: 迫使改变
+      examples:
+        - forced a change in strategy
+    - structure: physically force
+      meaning: 强行拖出
+      examples:
+        - physically forced out of the room
+    - structure: force [someone] into a situation
+      meaning: 陷入为难处境
+      examples:
+        - forced into a difficult position
+    - structure: force a decision
+      meaning: 迫使作决定
+      examples:
+        - force a decision today
+    - structure: force yourself to [do]
+      meaning: 逼自己做
+      examples:
+        - force yourself to get up
+    - structure: force [someone] out of
+      meaning: 迫使退出
+      examples:
+        - forced her out of the competition
+    - structure: enable [someone] to [do]
+      meaning: 使某人能够做
+      examples:
+        - enables users to work faster
+    - structure: enable [something] to [do]
+      meaning: 使某物能够
+      examples:
+        - enables the system to recover
+    - structure: be enabled by
+      meaning: 由…实现
+      examples:
+        - enabled by new technology
+    - structure: enable access
+      meaning: 使远程访问成为可能
+      examples:
+        - enables remote access
+    - structure: enable communication
+      meaning: 促进沟通
+      examples:
+        - enables real-time communication
+    - structure: enable a feature
+      meaning: 启用功能
+      examples:
+        - enable notifications in Settings
+    - structure: enable better decisions
+      meaning: 助更好决策
+      examples:
+        - enables better decisions
+    - structure: enable collaboration
+      meaning: 让协作成为可能
+      examples:
+        - enable collaboration across teams
+    - structure: enable offline use
+      meaning: 支持离线使用
+      examples:
+        - enables offline use
+    - structure: enable change
+      meaning: 促成变化
+      examples:
+        - enables faster change
+    - structure: require [noun]
+      meaning: 需要某物
+      examples:
+        - requires experience
+    - structure: require [someone] to [do]
+      meaning: 要求某人做
+      examples:
+        - require users to verify identity
+    - structure: be required to [do]
+      meaning: 被要求做
+      examples:
+        - required to attend
+    - structure: require [doing]
+      meaning: 需要被更新
+      examples:
+        - requires updating
+    - structure: require that [clause]
+      meaning: 要求…
+      examples:
+        - requires that records be kept
+    - structure: require attention
+      meaning: 需要关注
+      examples:
+        - requires immediate attention
+    - structure: require effort
+      meaning: 需要努力
+      examples:
+        - requires consistent effort
+    - structure: require approval
+      meaning: 需要批准
+      examples:
+        - requires approval
+    - structure: legally required
+      meaning: 法律要求
+      examples:
+        - legally required information
+    - structure: require further testing
+      meaning: 需进一步测试
+      examples:
+        - requires further testing
+    - structure: demand [noun]
+      meaning: 强烈要求
+      examples:
+        - demanded an explanation
+    - structure: demand that [clause]
+      meaning: 强烈要求…
+      examples:
+        - demanded that he leave
+    - structure: demand to [do]
+      meaning: 坚持要求做
+      examples:
+        - demanded to speak to the manager
+    - structure: demand [something] from [someone]
+      meaning: 向某人要求
+      examples:
+        - demand perfection from everyone
+    - structure: demand a high level of
+      meaning: 对…要求高
+      examples:
+        - demands a high level of fitness
+    - structure: demand better conditions
+      meaning: 要求改善条件
+      examples:
+        - demanded better conditions
+    - structure: demand an answer
+      meaning: 要求答复
+      examples:
+        - demanded an immediate answer
+    - structure: demand attention
+      meaning: 需立即处理
+      examples:
+        - demands immediate attention
+    - structure: demand a refund
+      meaning: 要求退款
+      examples:
+        - demanded a full refund
+    - structure: demand concentration
+      meaning: 需要专注
+      examples:
+        - demands concentration
+    - structure: request [noun]
+      meaning: 请求某物
+      examples:
+        - request a refund
+    - structure: request information
+      meaning: 请求信息
+      examples:
+        - requested more information
+    - structure: request that [clause]
+      meaning: 请求…
+      examples:
+        - request that visitors sign in
+    - structure: request permission
+      meaning: 请求许可
+      examples:
+        - request permission first
+    - structure: be requested to [do]
+      meaning: 被要求做
+      examples:
+        - requested to sign in at reception
+    - structure: formally request
+      meaning: 正式请求
+      examples:
+        - formally requested an investigation
+    - structure: request access
+      meaning: 请求访问权限
+      examples:
+        - request access to the folder
+    - structure: request assistance
+      meaning: 请求协助
+      examples:
+        - request assistance
+    - structure: request a copy
+      meaning: 索取副本
+      examples:
+        - requested a copy of the receipt
+    - structure: request a meeting
+      meaning: 请求会面
+      examples:
+        - requested a meeting with the manager
+    - structure: offer [noun]
+      meaning: 提供帮助
+      examples:
+        - offered help
+    - structure: offer [someone] [something]
+      meaning: 给某人提供
+      examples:
+        - offered me a job
+    - structure: offer [something] to [someone]
+      meaning: 向某人提供
+      examples:
+        - offered the last seat to a passenger
+    - structure: offer to [do]
+      meaning: 主动提出做
+      examples:
+        - offered to help
+    - structure: be offered [something]
+      meaning: 得到某机会
+      examples:
+        - offered a higher salary
+    - structure: offer support
+      meaning: 提供支持
+      examples:
+        - offers technical support
+    - structure: offer an opportunity
+      meaning: 提供机会
+      examples:
+        - offers a good opportunity
+    - structure: offer a discount
+      meaning: 提供折扣
+      examples:
+        - offered us a discount
+    - structure: offer [someone] a lift
+      meaning: 主动载一程
+      examples:
+        - offered me a lift home
+    - structure: seek [noun]
+      meaning: 寻求某物
+      examples:
+        - seeking a solution
+    - structure: seek help
+      meaning: 寻求帮助
+      examples:
+        - seek help
+    - structure: seek advice
+      meaning: 寻求建议
+      examples:
+        - seek professional advice
+    - structure: seek permission
+      meaning: 申请许可
+      examples:
+        - sought permission to enter
+    - structure: seek to [do]
+      meaning: 力图做某事
+      examples:
+        - seeks to improve access
+    - structure: actively seek
+      meaning: 主动寻找
+      examples:
+        - actively seek user feedback
+    - structure: seek opportunities
+      meaning: 寻找机会
+      examples:
+        - seeking opportunities to learn
+    - structure: seek approval
+      meaning: 寻求认可
+      examples:
+        - seeks approval from others
+    - structure: seek answers
+      meaning: 寻找答案
+      examples:
+        - seeks answers to questions
+    - structure: seek improvement
+      meaning: 寻求改进
+      examples:
+        - continuously seek improvement
+    - structure: pursue a goal
+      meaning: 追求目标
+      examples:
+        - pursue her goals
+    - structure: pursue a career
+      meaning: 从事职业
+      examples:
+        - pursue a career in medicine
+    - structure: pursue a dream
+      meaning: 追逐梦想
+      examples:
+        - pursue her dream
+    - structure: pursue an opportunity
+      meaning: 争取机会
+      examples:
+        - pursue the opportunity
+    - structure: pursue a strategy
+      meaning: 推行策略
+      examples:
+        - pursuing a different strategy
+    - structure: actively pursue
+      meaning: 积极追求
+      examples:
+        - actively pursuing new opportunities
+    - structure: continue to pursue
+      meaning: 继续追求
+      examples:
+        - continued to pursue her goal
+    - structure: pursue an interest
+      meaning: 发展兴趣
+      examples:
+        - pursue other interests
+    - structure: pursue further study
+      meaning: 继续深造
+      examples:
+        - pursue further study
+    - structure: worth pursuing
+      meaning: 值得追求
+      examples:
+        - worth pursuing
+    - structure: aim to [do]
+      meaning: 目标是做
+      examples:
+        - aim to finish by Friday
+    - structure: aim at [doing]
+      meaning: 旨在做
+      examples:
+        - aims at improving communication
+    - structure: aim for [target]
+      meaning: 以…为目标
+      examples:
+        - aiming for a higher score
+    - structure: be aimed at
+      meaning: 面向
+      examples:
+        - aimed at advanced learners
+    - structure: aim [something] at
+      meaning: 对准
+      examples:
+        - aimed the camera at the door
+    - structure: aim high
+      meaning: 目标定高
+      examples:
+        - aim high
+    - structure: aim for improvement
+      meaning: 以进步为目标
+      examples:
+        - aim for steady improvement
+    - structure: aim for a balance
+      meaning: 力求平衡
+      examples:
+        - aim for a balance
+    - structure: aim to reduce costs
+      meaning: 以降本为目标
+      examples:
+        - aims to reduce costs
+    - structure: aim directly at
+      meaning: 直接瞄准
+      examples:
+        - aimed directly at the centre
+    - structure: plan to [do]
+      meaning: 计划做
+      examples:
+        - plan to finish this week
+    - structure: plan [something]
+      meaning: 规划某事
+      examples:
+        - planning a trip
+    - structure: plan for [something]
+      meaning: 为…作准备
+      examples:
+        - plan for delays
+    - structure: plan on [doing]
+      meaning: 打算做
+      examples:
+        - plan on staying a few days
+    - structure: be planning to [do]
+      meaning: 正在计划做
+      examples:
+        - planning to move next year
+    - structure: carefully plan
+      meaning: 仔细规划
+      examples:
+        - carefully planned project
+    - structure: plan ahead
+      meaning: 提前规划
+      examples:
+        - plan ahead
+    - structure: plan in advance
+      meaning: 提前安排
+      examples:
+        - planned the trip in advance
+    - structure: plan around [something]
+      meaning: 围绕限制安排
+      examples:
+        - plan around her work schedule
+    - structure: plan your next move
+      meaning: 规划下一步
+      examples:
+        - plan your next move
+    - structure: intend to [do]
+      meaning: 打算做
+      examples:
+        - intend to finish what I started
+    - structure: intend [something] for [someone]
+      meaning: 为某人准备
+      examples:
+        - intended the guide for new members
+    - structure: be intended to [do]
+      meaning: 旨在／设计用于
+      examples:
+        - intended to save time
+    - structure: be intended for
+      meaning: 面向初学者
+      examples:
+        - intended for beginners
+    - structure: intend no harm
+      meaning: 无恶意
+      examples:
+        - intended no harm
+    - structure: fully intend to
+      meaning: 确实打算
+      examples:
+        - fully intend to keep my promise
+    - structure: originally intend
+      meaning: 原本打算
+      examples:
+        - originally intended to stay one week
+    - structure: never intended to
+      meaning: 从未打算
+      examples:
+        - never intended to hurt you
+    - structure: intend [someone] to [do]
+      meaning: 打算让某人做
+      examples:
+        - intended her to lead the discussion
+    - structure: intend for [something] to [happen]
+      meaning: 没打算让…发生
+      examples:
+        - didn't intend for the meeting to run long
+    - structure: hope to [do]
+      meaning: 希望做
+      examples:
+        - hope to finish soon
+    - structure: hope that [clause]
+      meaning: 希望…
+      examples:
+        - hope that everything goes well
+    - structure: hope for [noun]
+      meaning: 期待某结果
+      examples:
+        - hoping for good weather
+    - structure: I hope so
+      meaning: 希望如此
+      examples:
+        - I hope so
+    - structure: I hope not
+      meaning: 希望不要
+      examples:
+        - I hope not
+    - structure: really hope
+      meaning: 真的希望
+      examples:
+        - really hope it works
+    - structure: still hope
+      meaning: 仍希望
+      examples:
+        - still hope we can find a solution
+    - structure: hope for the best
+      meaning: 往好处想
+      examples:
+        - hope for the best
+    - structure: hope to hear from [someone]
+      meaning: 盼来信
+      examples:
+        - hope to hear from you soon
+    - structure: can only hope
+      meaning: 只能希望
+      examples:
+        - can only hope the train is on time
+    - structure: wish + past simple
+      meaning: 但愿现在不同
+      examples:
+        - wish I had more time
+    - structure: wish + past perfect
+      meaning: 对过去遗憾
+      examples:
+        - wish I had started earlier
+    - structure: wish [someone] [something]
+      meaning: 祝愿某人
+      examples:
+        - wish you good luck
+    - structure: wish to [do]
+      meaning: 希望做（正式）
+      examples:
+        - wish to speak to the manager
+    - structure: wish [someone] would [do]
+      meaning: 盼望情况改变
+      examples:
+        - wish the neighbours would turn it down
+    - structure: really wish
+      meaning: 真希望
+      examples:
+        - really wish I knew the answer
+    - structure: wish you luck
+      meaning: 祝好运
+      examples:
+        - wish you luck with the interview
+    - structure: wish I could
+      meaning: 真希望我能
+      examples:
+        - wish I could help
+    - structure: wish I'd [done]
+      meaning: 后悔没做
+      examples:
+        - wish I'd listened to you
+    - structure: wish [someone] well
+      meaning: 祝一切顺利
+      examples:
+        - wish him well
+    - structure: hesitate to [do]
+      meaning: 犹豫做
+      examples:
+        - hesitated to answer
+    - structure: hesitate before [doing]
+      meaning: 做之前犹豫
+      examples:
+        - hesitated before opening the door
+    - structure: don't hesitate to [do]
+      meaning: 尽管问
+      examples:
+        - don't hesitate to ask questions
+    - structure: hesitate over [something]
+      meaning: 在某事上犹豫
+      examples:
+        - hesitated over whether to accept
+    - structure: hesitate for a moment
+      meaning: 犹豫片刻
+      examples:
+        - hesitated for a moment
+    - structure: hesitate briefly
+      meaning: 短暂犹豫
+      examples:
+        - hesitated briefly before replying
+    - structure: never hesitate
+      meaning: 从不犹豫
+      examples:
+        - never hesitates to speak his mind
+    - structure: hesitate at first
+      meaning: 起初犹豫
+      examples:
+        - hesitated at first
+    - structure: hesitate before deciding
+      meaning: 决定前迟疑
+      examples:
+        - hesitated before deciding
+    - structure: hesitate for a few seconds
+      meaning: 犹豫几秒
+      examples:
+        - hesitated for a few seconds
+  exercises:
+    enabled: true
+    pipeline: []

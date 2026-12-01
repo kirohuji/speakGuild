@@ -1,0 +1,41 @@
+learning:
+  exercises:
+    pipeline:
+      - key: 09-prove-forms
+        type: pattern_drill
+        title: prove：三种形式选用
+        pattern: prove / proved / proved/proven
+        patternMeaning: 证明、证实。
+        direction: zh_to_en
+        items:
+          - zh: 他们证明了这个理论是错误的。（过去式）
+            answer: They proved that the theory was wrong.
+            hint: 过去事件：用过去式 V2
+          - zh: 这种方法已经被证明有效。（过去分词）
+            answer: The method has been proved effective.
+            hint: 完成时或被动：用过去分词 V3
+          - zh: 这种方法已经被证明有效。（过去分词）
+            answer: The method has been proven effective.
+            hint: 完成时或被动：用过去分词 V3
+          - zh: 这是一个经过验证的方法。（proven 作形容词 ）
+            answer: It's a proven method.
+            hint: 选用正确的 prove 形式
+      - key: 09-prove-forms-listen
+        type: pattern_drill
+        title: 听辨 prove 的形式
+        pattern: prove / proved / proved/proven
+        patternMeaning: 证明、证实。
+        direction: en_to_zh
+        items:
+          - en: They proved that the theory was wrong.
+            answer: 他们证明了这个理论是错误的。（过去式）
+            hint: 先找时态线索，再判断是 V1 / V2 / V3
+          - en: The method has been proved effective.
+            answer: 这种方法已经被证明有效。（过去分词）
+            hint: 先找时态线索，再判断是 V1 / V2 / V3
+          - en: The method has been proven effective.
+            answer: 这种方法已经被证明有效。（过去分词）
+            hint: 先找时态线索，再判断是 V1 / V2 / V3
+          - en: It's a proven method.
+            answer: 这是一个经过验证的方法。（proven 作形容词 ）
+            hint: 先找时态线索，再判断是 V1 / V2 / V3

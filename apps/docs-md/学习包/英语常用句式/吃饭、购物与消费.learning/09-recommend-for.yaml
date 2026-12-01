@@ -1,0 +1,41 @@
+learning:
+  exercises:
+    pipeline:
+      - key: recommend-for
+        type: pattern_drill
+        title: recommend for：甜点、饮料、清淡的、夹克
+        pattern: What do you recommend for [something]?
+        patternMeaning: ……你推荐什么？
+        direction: zh_to_en
+        items:
+          - zh: 甜点你推荐什么？
+            answer: What do you recommend for dessert?
+            hint: for 后面是类别
+          - zh: 喝的你推荐什么？
+            answer: What do you recommend for a drink?
+            hint: a drink 是饮料
+          - zh: 他午饭推荐什么？
+            answer: What does he recommend for lunch?
+            hint: 换成 he
+          - zh: 我不要牛排。清淡一点的你推荐什么？
+            answer: I don't want steak. What do you recommend for something lighter?
+            hint: lighter 是更清淡
+          - zh: 夹克你推荐什么？简单一点的。
+            answer: What do you recommend for a jacket? Something simple.
+            hint: something simple 是简单一点的
+      - key: recommend-for-listen
+        type: pattern_drill
+        title: 听懂某一类推荐什么
+        pattern: What do you recommend for [something]?
+        patternMeaning: ……你推荐什么？
+        direction: en_to_zh
+        items:
+          - en: What do you recommend for dessert?
+            answer: 甜点你推荐什么？
+            hint: dessert 是甜点
+          - en: What do you recommend for a first-time visitor?
+            answer: 第一次来的人你推荐什么？
+            hint: first-time visitor 是第一次来的人
+          - en: 'A: What do you recommend for lunch? B: The chicken sandwich.'
+            answer: A：午饭你推荐什么？B：鸡肉三明治。
+            hint: 直接用菜名回答

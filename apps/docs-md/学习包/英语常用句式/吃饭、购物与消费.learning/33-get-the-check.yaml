@@ -1,0 +1,43 @@
+learning:
+  exercises:
+    pipeline:
+      - key: get-the-check
+        kind: chunk
+        type: chunk_substitution
+        title: 买单：bill、check、她、我们好了
+        chunk: Could we get the check, please?
+        chunkMeaning: 麻烦买单。
+        direction: zh_to_en
+        items:
+          - zh: 麻烦买单。
+            answer: Could we get the bill, please?
+            hint: bill 更偏英式，please 放句尾
+          - zh: 我们可以买单了吗？
+            answer: Can we get the check?
+            hint: check 更偏美式
+          - zh: 她可以买单吗？
+            answer: Could she get the check, please?
+            hint: 换成 she
+          - zh: 不用了，谢谢。麻烦买单。
+            answer: No, thanks. Could we get the check, please?
+            hint: 先说不要别的，再买单
+          - zh: 我们好了。可以买单吗？
+            answer: We're ready. Can we get the bill?
+            hint: ready 表示吃完了
+      - key: get-the-check-listen
+        kind: chunk
+        type: chunk_substitution
+        title: 听懂买单
+        chunk: Could we get the check, please?
+        chunkMeaning: 麻烦买单。
+        direction: en_to_zh
+        items:
+          - en: Could we get the bill, please?
+            answer: 麻烦买单。
+            hint: the bill 是账单
+          - en: Can we get the check now?
+            answer: 我们现在可以买单吗？
+            hint: now 是现在
+          - en: 'A: Anything else? B: No, thanks. Could we get the check, please?'
+            answer: A：还需要别的吗？B：不用了，谢谢。麻烦买单。
+            hint: No, thanks 先结束点单

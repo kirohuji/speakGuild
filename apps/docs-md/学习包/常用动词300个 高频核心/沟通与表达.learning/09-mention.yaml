@@ -1,0 +1,386 @@
+learning:
+  exercises:
+    pipeline:
+      - key: mention-the-meeting
+        kind: chunk
+        type: chunk_substitution
+        title: 说提到会议
+        chunk: mention the meeting
+        chunkMeaning: 提到会议
+        direction: zh_to_en
+        items:
+          - zh: 他压根没提那次会议。
+            answer: He didn't mention the meeting at all.
+            hint: didn't；at all
+          - zh: 请你在邮件里提一下明天的会议。
+            answer: Please mention the meeting in your email.
+            hint: in your email
+          - zh: 她随口提了一下周会时间变了。
+            answer: She casually mentioned that the weekly meeting time had changed.
+            hint: casually；had changed
+      - key: mention-that-she-might-leave
+        kind: chunk
+        type: chunk_substitution
+        title: 说提到她可能离职
+        chunk: mention that she might leave
+        chunkMeaning: 提到她可能要离开
+        direction: zh_to_en
+        items:
+          - zh: 他提到她可能会离职。
+            answer: He mentioned that she might leave.
+            hint: He mentioned
+          - zh: 经理私下提到她也许会离开团队。
+            answer: The manager privately mentioned that she might leave the team.
+            hint: privately；the team
+          - zh: 没人正式说她要走，只是有人提过。
+            answer: No one said it officially, but someone mentioned that she might leave.
+            hint: officially；someone
+      - key: mention-moving-abroad
+        kind: chunk
+        type: chunk_substitution
+        title: 说提到要移居国外
+        chunk: mention moving abroad
+        chunkMeaning: 提到移居海外
+        direction: zh_to_en
+        items:
+          - zh: 她提过想搬去国外。
+            answer: She mentioned moving abroad.
+            hint: She mentioned
+          - zh: 他们聊起过移居国外的打算。
+            answer: They mentioned moving abroad during the conversation.
+            hint: during the conversation
+          - zh: 你有没有跟他提过出国生活？
+            answer: Have you mentioned moving abroad to him?
+            hint: Have you；to him
+      - key: mention-him-by-name
+        kind: chunk
+        type: chunk_substitution
+        title: 说点名叫他
+        chunk: mention him by name
+        chunkMeaning: 点名提到他
+        direction: zh_to_en
+        items:
+          - zh: 报告里点出了他的名字。
+            answer: The report mentioned him by name.
+            hint: The report
+          - zh: 她没在会上点他的名字。
+            answer: She didn't mention him by name in the meeting.
+            hint: in the meeting
+          - zh: 评论家点名表扬了这位年轻导演。
+            answer: The critic mentioned him by name in praise of the young director.
+            hint: in praise；the young director
+      - key: not-to-mention
+        kind: chunk
+        type: chunk_substitution
+        title: 说更不用说
+        chunk: not to mention
+        chunkMeaning: 更别提
+        direction: zh_to_en
+        items:
+          - zh: 车票很贵，更别提酒店了。
+            answer: The tickets are expensive, not to mention the hotel.
+            hint: The tickets are
+          - zh: 她很累，更别提还生病了。
+            answer: She's tired, not to mention sick.
+            hint: she's tired
+          - zh: 项目已经延期，更不用说预算超了。
+            answer: The project is already late, not to mention over budget.
+            hint: already late；over budget
+      - key: briefly-mention
+        kind: chunk
+        type: chunk_substitution
+        title: 说简要提及
+        chunk: briefly mention
+        chunkMeaning: 略提一下
+        direction: zh_to_en
+        items:
+          - zh: 他只在结尾略提了预算问题。
+            answer: He only briefly mentioned the budget issue at the end.
+            hint: only；at the end
+          - zh: 请简要提一下安全规定。
+            answer: Please briefly mention the safety rules.
+            hint: the safety rules
+          - zh: 她在开场白里简单提了团队变动。
+            answer: She briefly mentioned the team changes in her opening remarks.
+            hint: opening remarks
+      - key: forget-to-mention
+        kind: chunk
+        type: chunk_substitution
+        title: 说忘了提起
+        chunk: forget to mention
+        chunkMeaning: 忘记提及
+        direction: zh_to_en
+        items:
+          - zh: 我忘了提截止日期变了。
+            answer: I forgot to mention that the deadline had changed.
+            hint: that the deadline had changed
+          - zh: 他差点忘了提名额有限。
+            answer: He almost forgot to mention that spots were limited.
+            hint: almost；spots were limited
+          - zh: 不好意思，我忘了跟你说要带身份证。
+            answer: Sorry, I forgot to mention you need to bring your ID.
+            hint: Sorry；bring your ID
+      - key: worth-mentioning
+        kind: chunk
+        type: chunk_substitution
+        title: 说值得一提
+        chunk: worth mentioning
+        chunkMeaning: 值得一提
+        direction: zh_to_en
+        items:
+          - zh: 有个细节值得一提。
+            answer: There's a detail worth mentioning.
+            hint: There's a detail
+          - zh: 她的进步值得一提。
+            answer: Her progress is worth mentioning.
+            hint: Her progress is
+          - zh: 值得一提的是，他们用了可再生材料。
+            answer: It's worth mentioning that they used renewable materials.
+            hint: It's worth mentioning that
+      - key: as-i-mentioned-earlier
+        kind: chunk
+        type: chunk_substitution
+        title: 说像我先前提到的那样
+        chunk: as I mentioned earlier
+        chunkMeaning: 正如我先前所说
+        direction: zh_to_en
+        items:
+          - zh: 正如我先前所说，预算很紧。
+            answer: As I mentioned earlier, the budget is tight.
+            hint: the budget is tight
+          - zh: 就像我前面提到的，我们需要更多数据。
+            answer: As I mentioned earlier, we need more data.
+            hint: we need more data
+          - zh: 回到我先前提过的那点，时间表还没定。
+            answer: As I mentioned earlier, the schedule isn't fixed yet.
+            hint: the schedule isn't fixed yet
+      - key: dont-mention-it
+        kind: chunk
+        type: chunk_substitution
+        title: 说不用客气
+        chunk: don't mention it
+        chunkMeaning: 别客气
+        direction: zh_to_en
+        items:
+          - zh: 谢谢你的帮助！——不用客气。
+            answer: Thanks for your help!—Don't mention it.
+            hint: Thanks for your help
+          - zh: 他摆手说：「小事，别提了。」
+            answer: He waved and said, "Don't mention it."
+            hint: He waved
+          - zh: 帮个忙而已，真的不用谢。
+            answer: It was nothing—don't mention it.
+            hint: It was nothing
+      - key: mention-listen
+        kind: chunk
+        type: chunk_substitution
+        title: 听懂对方说提到
+        chunk: mention
+        chunkMeaning: 提到；说起
+        direction: en_to_zh
+        items:
+          - en: Did you mention the change to the team?
+            answer: 你跟团队提过这个变动了吗？
+            hint: the change；the team
+          - en: She mentioned it only once in passing.
+            answer: 她只是顺带提过一次。
+            hint: only once in passing
+          - en: I wish he had mentioned the risks sooner.
+            answer: 真希望他早点提到那些风险。
+            hint: the risks sooner
+      - key: not-to-mention-listen
+        kind: chunk
+        type: chunk_substitution
+        title: 听懂更不用说和别提
+        chunk: not to mention / don't mention it
+        chunkMeaning: 更别提；别客气
+        direction: en_to_zh
+        items:
+          - en: The work is hard, not to mention the long hours.
+            answer: 工作本身就很难，更别说工时长了。
+            hint: the long hours
+          - en: Thanks for covering for me—don't mention it.
+            answer: 谢谢你替我顶班——别客气。
+            hint: covering for me
+          - en: He talked about the cost, not to mention the environmental impact.
+            answer: 他谈到了成本，更不用说起对环境的影响了。
+            hint: environmental impact
+      - key: mention-state
+        type: vocab_sentence_building
+        title: 说提到和说起
+        vocabWord: mention
+        vocabMeaning: 提到；说起
+        direction: zh_to_en
+        patterns:
+          - chunk: mention the meeting
+            items:
+              - zh: 记住跟老板提一下会议推迟了。
+                answer: Remember to mention the meeting has been postponed to your boss.
+                hint: has been postponed
+              - zh: 她在纪要里提到了这次会议。
+                answer: She mentioned the meeting in the minutes.
+                hint: in the minutes
+          - chunk: forget to mention
+            items:
+              - zh: 我忘了跟客人提关门时间。
+                answer: I forgot to mention the closing time to the guests.
+                hint: the closing time
+              - zh: 他忘记提需要带护照。
+                answer: He forgot to mention they need passports.
+                hint: they need passports
+          - chunk: worth mentioning
+            items:
+              - zh: 这点对投资者值得一提。
+                answer: This point is worth mentioning to investors.
+                hint: to investors
+              - zh: 他的经验尤其值得一提。
+                answer: His experience is especially worth mentioning.
+                hint: especially
+      - key: mention-that-other
+        type: pattern_drill
+        title: 说提到别的内容
+        pattern: mention that [clause]
+        patternMeaning: 提到……
+        direction: zh_to_en
+        items:
+          - zh: 她提到奖金可能会削减。
+            answer: She mentioned that bonuses might be cut.
+            hint: bonuses might be cut
+          - zh: 邮件里提到办公室下周搬址。
+            answer: The email mentioned that the office would move next week.
+            hint: would move next week
+          - zh: 他随口提到客户很满意。
+            answer: He casually mentioned that the client was very satisfied.
+            hint: casually；very satisfied
+      - key: mention-doing-other
+        type: pattern_drill
+        title: 说提到做某事
+        pattern: mention [doing]
+        patternMeaning: 提到做
+        direction: zh_to_en
+        items:
+          - zh: 他提过辞职念头。
+            answer: He mentioned quitting.
+            hint: quitting
+          - zh: 他们讨论时提到扩招计划。
+            answer: They mentioned hiring more people during the discussion.
+            hint: hiring more people
+          - zh: 你有没有提过转行？
+            answer: Have you mentioned changing careers?
+            hint: changing careers
+      - key: mention-name-other
+        type: pattern_drill
+        title: 说点名提别人
+        pattern: mention [someone] by name
+        patternMeaning: 点名提到
+        direction: zh_to_en
+        items:
+          - zh: 法律禁止在报道中点名未成年人。
+            answer: The law forbids mentioning minors by name in reports.
+            hint: forbids；minors
+          - zh: 她不愿在公开场合点前任的名字。
+            answer: She doesn't want to mention her ex by name in public.
+            hint: in public；her ex
+          - zh: 主持人在颁典礼上点了每位获奖者的名字。
+            answer: The host mentioned each winner by name at the ceremony.
+            hint: each winner；at the ceremony
+      - key: briefly-mention-other
+        type: pattern_drill
+        title: 说略提别的事
+        pattern: briefly mention
+        patternMeaning: 简单提起
+        direction: zh_to_en
+        items:
+          - zh: 指南里只简要提了副作用。
+            answer: The guide only briefly mentions side effects.
+            hint: side effects
+          - zh: 他快速带过下一季度的目标。
+            answer: He briefly mentioned next quarter's goals.
+            hint: next quarter's goals
+          - zh: 育儿书里常会简单提一下睡眠训练。
+            answer: Parenting books often briefly mention sleep training.
+            hint: Parenting books often
+      - key: worth-mention-other
+        type: pattern_drill
+        title: 说别的值得提
+        pattern: worth mentioning
+        patternMeaning: 值得说
+        direction: zh_to_en
+        items:
+          - zh: 票价折扣值得一提。
+            answer: The ticket discount is worth mentioning.
+            hint: The ticket discount
+          - zh: 这里的美食特别值得一提。
+            answer: The local food here is especially worth mentioning.
+            hint: especially；local food
+          - zh: 值得一提的是团队全员远程协作。
+            answer: It's worth mentioning that the whole team works remotely.
+            hint: works remotely
+      - key: as-mentioned-other
+        type: pattern_drill
+        title: 说回到先前的点
+        pattern: as I mentioned
+        patternMeaning: 如我之前所说
+        direction: zh_to_en
+        items:
+          - zh: 如我上次说的，版本还没发布。
+            answer: As I mentioned last time, the release isn't out yet.
+            hint: last time；isn't out yet
+          - zh: 就像我在邮件里提到的，请带上笔记本。
+            answer: As I mentioned in the email, please bring your laptop.
+            hint: in the email；bring your laptop
+          - zh: 正如我开会时提过的，角色分工变了。
+            answer: As I mentioned in the meeting, the roles have changed.
+            hint: in the meeting；roles have changed
+      - key: mention-meeting-build
+        type: sentence_decomposition
+        title: 把提会议说完整
+        sourceKind: chunk
+        sourceText: mention the meeting
+        fullSentence: When you talk to her tomorrow, please mention the meeting so she can prepare the slides.
+        fullSentenceZh: 你明天跟她谈的时候，请提一下会议，好让她准备幻灯片。
+        levels:
+          - level: 1
+            label: 核心句
+            en: Please mention the meeting.
+            zh: 请提一下会议。
+            highlight: ''
+            hint: 先请对方提会议
+          - level: 2
+            label: 加时间场合
+            en: When you talk to her tomorrow, please mention the meeting.
+            zh: 你明天跟她谈时请提一下会议。
+            highlight: When you talk to her tomorrow
+            hint: 补上明天跟她谈时
+          - level: 3
+            label: 完整句
+            en: When you talk to her tomorrow, please mention the meeting so she can prepare the slides.
+            zh: 你明天跟她谈的时候，请提一下会议，好让她准备幻灯片。
+            highlight: so she can prepare the slides
+            hint: 补上好让她准备幻灯片
+      - key: forget-mention-build
+        type: sentence_decomposition
+        title: 把忘了提说完整
+        sourceKind: chunk
+        sourceText: forget to mention
+        fullSentence: I forgot to mention that parking is free after six o'clock, so you can come a bit later.
+        fullSentenceZh: 我忘了提六点后停车免费，所以你可以稍晚一点来。
+        levels:
+          - level: 1
+            label: 核心句
+            en: I forgot to mention the parking.
+            zh: 我忘了提停车的事。
+            highlight: ''
+            hint: 先说忘了提停车
+          - level: 2
+            label: 加具体信息
+            en: I forgot to mention that parking is free after six.
+            zh: 我忘了提六点后停车免费。
+            highlight: that parking is free after six
+            hint: 补上六点后免费
+          - level: 3
+            label: 完整句
+            en: I forgot to mention that parking is free after six o'clock, so you can come a bit later.
+            zh: 我忘了提六点后停车免费，所以你可以稍晚一点来。
+            highlight: so you can come a bit later
+            hint: 补上所以可以晚点到

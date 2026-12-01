@@ -1,0 +1,386 @@
+learning:
+  exercises:
+    pipeline:
+      - key: identified-several-problems
+        kind: chunk
+        type: chunk_substitution
+        title: 说识别出多个问题
+        chunk: identified several problems
+        chunkMeaning: 发现不止一个问题
+        direction: zh_to_en
+        items:
+          - zh: 我们识别出了好几个问题。
+            answer: We identified several problems.
+            hint: We identified several problems
+          - zh: 巡查时他们识别出了多处隐患。
+            answer: During the inspection they identified several problems.
+            hint: During the inspection
+          - zh: 审查报告识别出了若干合规问题。
+            answer: The audit report identified several problems.
+            hint: The audit report
+      - key: identified-cause-of-failure
+        kind: chunk
+        type: chunk_substitution
+        title: 说找到失败原因
+        chunk: team identified the cause of the failure
+        chunkMeaning: 团队定位故障原因
+        direction: zh_to_en
+        items:
+          - zh: 团队找到了失败的原因。
+            answer: The team identified the cause of the failure.
+            hint: the cause of the failure
+          - zh: 连夜排查后，团队终于锁定了失败原因。
+            answer: After working through the night, the team identified the cause of the failure.
+            hint: After working through the night
+          - zh: 没有日志就很难识别失败原因。
+            answer: Without logs, it's hard to identify the cause of the failure.
+            hint: Without logs
+      - key: identified-problem-as-wiring
+        kind: chunk
+        type: chunk_substitution
+        title: 说确认问题是线路故障
+        chunk: identified the problem as a wiring fault
+        chunkMeaning: 把问题定性为线路故障
+        direction: zh_to_en
+        items:
+          - zh: 我们确认问题是线路故障。
+            answer: We identified the problem as a wiring fault.
+            hint: as a wiring fault
+          - zh: 技师检查后把问题认定为线路故障。
+            answer: After checking, the technician identified the problem as a wiring fault.
+            hint: After checking
+          - zh: 起初像软件问题，后来被识别为线路故障。
+            answer: It looked like software at first, but we identified the problem as a wiring fault.
+            hint: looked like software
+      - key: correctly-identified-object
+        kind: chunk
+        type: chunk_substitution
+        title: 说正确识别出对象
+        chunk: system correctly identified the object
+        chunkMeaning: 系统准确认出目标
+        direction: zh_to_en
+        items:
+          - zh: 系统正确识别出了目标。
+            answer: The system correctly identified the object.
+            hint: The system correctly identified
+          - zh: 新算法能正确识别障碍物。
+            answer: The new algorithm can correctly identify obstacles.
+            hint: obstacles
+          - zh: 测试表明相机正确识别了物体。
+            answer: Tests showed the camera correctly identified the object.
+            hint: Tests showed
+      - key: quickly-identified-problem
+        kind: chunk
+        type: chunk_substitution
+        title: 说快速定位问题
+        chunk: quickly identified the problem
+        chunkMeaning: 很快找到问题点
+        direction: zh_to_en
+        items:
+          - zh: 她很快定位了问题。
+            answer: She quickly identified the problem.
+            hint: She quickly identified
+          - zh: 值班工程师迅速识别了报错原因。
+            answer: The on-call engineer quickly identified the problem.
+            hint: The on-call engineer
+          - zh: 有了监控，我们能更快识别问题。
+            answer: With monitoring, we can quickly identify the problem.
+            hint: With monitoring
+      - key: identify-patterns-automatically
+        kind: chunk
+        type: chunk_substitution
+        title: 说自动识别规律
+        chunk: model identifies patterns automatically
+        chunkMeaning: 模型自动发现模式
+        direction: zh_to_en
+        items:
+          - zh: 模型会自动识别规律。
+            answer: The model identifies patterns automatically.
+            hint: identifies patterns automatically
+          - zh: 风控系统能自动识别欺诈规律。
+            answer: The risk system identifies fraud patterns automatically.
+            hint: fraud patterns
+          - zh: 我们训练模型，让它自动识别数据里的规律。
+            answer: We train the model so it identifies patterns in the data automatically.
+            hint: in the data
+      - key: identify-risks-early
+        kind: chunk
+        type: chunk_substitution
+        title: 说尽早识别风险
+        chunk: identify potential risks early
+        chunkMeaning: 提前发现潜在风险
+        direction: zh_to_en
+        items:
+          - zh: 要尽早识别潜在风险。
+            answer: Identify potential risks early.
+            hint: Identify potential risks early
+          - zh: 项目经理习惯在项目初期就识别风险。
+            answer: The project manager likes to identify potential risks early.
+            hint: The project manager likes to
+          - zh: 早发现就能早应对，所以要早识别风险。
+            answer: Early action helps, so identify potential risks early.
+            hint: Early action helps
+      - key: areas-for-improvement
+        kind: chunk
+        type: chunk_substitution
+        title: 说找出改进点
+        chunk: review identified several areas for improvement
+        chunkMeaning: 复盘发现多处可改进
+        direction: zh_to_en
+        items:
+          - zh: 复盘找出了好几处可改进点。
+            answer: The review identified several areas for improvement.
+            hint: The review identified
+          - zh: 客户调研识别出服务上的改进空间。
+            answer: The customer survey identified several areas for improvement in service.
+            hint: in service
+          - zh: 年度评估也指出了改进方向。
+            answer: The annual evaluation identified several areas for improvement.
+            hint: The annual evaluation
+      - key: identified-by-serial
+        kind: chunk
+        type: chunk_substitution
+        title: 说凭序列号识别设备
+        chunk: device can be identified by its serial number
+        chunkMeaning: 可按序列号识别设备
+        direction: zh_to_en
+        items:
+          - zh: 设备可按序列号识别。
+            answer: The device can be identified by its serial number.
+            hint: by its serial number
+          - zh: 仓库靠序列号识别每台机器。
+            answer: The warehouse identifies each machine by its serial number.
+            hint: each machine
+          - zh: 遗失设备时，请用序列号识别是哪一台。
+            answer: If a device is missing, identify it by its serial number.
+            hint: If a device is missing
+      - key: identified-bug-after-logs
+        kind: chunk
+        type: chunk_substitution
+        title: 说分析日志后锁定缺陷
+        chunk: identified the bug after analyzing the logs
+        chunkMeaning: 看日志后确认是缺陷
+        direction: zh_to_en
+        items:
+          - zh: 分析日志后我们锁定了那个缺陷。
+            answer: We identified the bug after analyzing the logs.
+            hint: after analyzing the logs
+          - zh: 她在分析日志后识别出导致崩溃的缺陷。
+            answer: She identified the bug after analyzing the logs.
+            hint: causing the crash
+          - zh: 没有日志就难以在分析后识别缺陷。
+            answer: Without logs, it's hard to identify the bug after analyzing them.
+            hint: Without logs
+      - key: identify-listen
+        kind: chunk
+        type: chunk_substitution
+        title: 听懂对方识别了什么
+        chunk: identify
+        chunkMeaning: 识别；确认
+        direction: en_to_zh
+        items:
+          - en: We identified several problems before the launch.
+            answer: 上线前我们识别出了好几个问题。
+            hint: before the launch
+          - en: The system correctly identified the package on the belt.
+            answer: 系统在传送带上正确识别了包裹。
+            hint: on the belt
+          - en: Identify potential risks early so we can plan ahead.
+            answer: 要尽早识别潜在风险，好提前规划。
+            hint: plan ahead
+      - key: identify-as-listen
+        kind: chunk
+        type: chunk_substitution
+        title: 听懂把某事认定为什么
+        chunk: identify something as
+        chunkMeaning: 确认为……
+        direction: en_to_zh
+        items:
+          - en: We identified the outage as a power issue, not a software bug.
+            answer: 我们把故障认定为电力问题，不是软件缺陷。
+            hint: not a software bug
+          - en: The lab identified the sample as contaminated.
+            answer: 实验室确认样品受到污染。
+            hint: contaminated
+          - en: Police identified the suspect from security footage.
+            answer: 警方从监控中确认了嫌疑人身份。
+            hint: security footage
+      - key: identify-state
+        type: vocab_sentence_building
+        title: 说识别问题、风险与规律
+        vocabWord: identify
+        vocabMeaning: 识别；确认
+        direction: zh_to_en
+        patterns:
+          - chunk: identify the cause
+            items:
+              - zh: 先识别原因再改配置。
+                answer: Identify the cause before you change the configuration.
+                hint: change the configuration
+              - zh: 他们还没识别出根本原因。
+                answer: They haven't identified the root cause yet.
+                hint: root cause；yet
+          - chunk: identify risks
+            items:
+              - zh: 开工前要识别安全风险。
+                answer: Identify safety risks before work starts.
+                hint: before work starts
+              - zh: 法务帮识别了合同风险。
+                answer: Legal helped identify risks in the contract.
+                hint: in the contract
+          - chunk: correctly identify
+            items:
+              - zh: 系统要能正确识别车牌。
+                answer: The system needs to correctly identify license plates.
+                hint: license plates
+              - zh: 她正确识别了声音来源。
+                answer: She correctly identified the source of the sound.
+                hint: source of the sound
+      - key: identify-problem-other
+        type: pattern_drill
+        title: 说识别别的问题
+        pattern: identify a problem
+        patternMeaning: 识别问题
+        direction: zh_to_en
+        items:
+          - zh: 测试帮助我们识别性能问题。
+            answer: Testing helps us identify performance problems.
+            hint: performance problems
+          - zh: 他很快识别了流程里的漏洞。
+            answer: He quickly identified a gap in the process.
+            hint: a gap in the process
+          - zh: 用户反馈帮我们识别界面问题。
+            answer: User feedback helped identify a problem with the interface.
+            hint: with the interface
+      - key: identify-cause-other
+        type: pattern_drill
+        title: 说找出别的原因
+        pattern: identify the cause of [something]
+        patternMeaning: 找出……的原因
+        direction: zh_to_en
+        items:
+          - zh: 医生要找出疼痛的原因。
+            answer: The doctor needs to identify the cause of the pain.
+            hint: the pain
+          - zh: 我们仍在找出延误的原因。
+            answer: We're still trying to identify the cause of the delay.
+            hint: the delay
+          - zh: 团队找出了客户流失的原因。
+            answer: The team identified the cause of customer churn.
+            hint: customer churn
+      - key: identify-as-other
+        type: pattern_drill
+        title: 说把别的情况认定为什么
+        pattern: identify [something] as [something]
+        patternMeaning: 确认为……
+        direction: zh_to_en
+        items:
+          - zh: 他们把差异认定为四舍五入误差。
+            answer: They identified the difference as a rounding error.
+            hint: rounding error
+          - zh: 专家把症状认定为过敏反应。
+            answer: The expert identified the symptoms as an allergic reaction.
+            hint: allergic reaction
+          - zh: 我们认定这是配置错误而非代码错误。
+            answer: We identified it as a configuration mistake, not a code bug.
+            hint: not a code bug
+      - key: identify-by-other
+        type: pattern_drill
+        title: 说凭别的信息识别
+        pattern: be identified by [feature]
+        patternMeaning: 根据……识别
+        direction: zh_to_en
+        items:
+          - zh: 植物常凭叶子形状来识别。
+            answer: Plants are often identified by leaf shape.
+            hint: leaf shape
+          - zh: 账户凭邮箱地址识别。
+            answer: Accounts are identified by email address.
+            hint: email address
+          - zh: 你能凭口音识别他是哪里人吗？
+            answer: Can you identify where he's from by his accent?
+            hint: by his accent
+      - key: identify-patterns-other
+        type: pattern_drill
+        title: 说识别别的规律
+        pattern: identify patterns
+        patternMeaning: 识别规律
+        direction: zh_to_en
+        items:
+          - zh: 分析师识别了消费周期规律。
+            answer: The analyst identified patterns in the spending cycle.
+            hint: spending cycle
+          - zh: 培训教我们如何识别学习规律。
+            answer: The training teaches how to identify learning patterns.
+            hint: learning patterns
+          - zh: 算法识别了网络里的异常规律。
+            answer: The algorithm identified unusual patterns in the network traffic.
+            hint: network traffic
+      - key: identify-improvement-other
+        type: pattern_drill
+        title: 说指出别的改进点
+        pattern: identify areas for improvement
+        patternMeaning: 找出改进之处
+        direction: zh_to_en
+        items:
+          - zh: 同行评议指出了论文改进点。
+            answer: Peer review identified areas for improvement in the paper.
+            hint: in the paper
+          - zh: 教练帮球员识别技术短板。
+            answer: The coach helped players identify areas for improvement in technique.
+            hint: in technique
+          - zh: 自评也要诚实找出改进点。
+            answer: In self-assessment, honestly identify areas for improvement.
+            hint: self-assessment
+      - key: identify-cause-build
+        type: sentence_decomposition
+        title: 把找到失败原因说完整
+        sourceKind: chunk
+        sourceText: identified the cause of the failure
+        fullSentence: Once we identified the cause of the failure, we rolled back the change and notified customers within an hour.
+        fullSentenceZh: 锁定失败原因后，我们一小时内回滚了改动并通知了客户。
+        levels:
+          - level: 1
+            label: 核心句
+            en: We identified the cause of the failure.
+            zh: 我们找到了失败的原因。
+            highlight: ''
+            hint: 先说找到失败原因
+          - level: 2
+            label: 加动作
+            en: After we identified the cause of the failure, we rolled back the change.
+            zh: 找到失败原因后，我们回滚了改动。
+            highlight: rolled back the change
+            hint: 补上回滚改动
+          - level: 3
+            label: 完整句
+            en: Once we identified the cause of the failure, we rolled back the change and notified customers within an hour.
+            zh: 锁定失败原因后，我们一小时内回滚了改动并通知了客户。
+            highlight: notified customers within an hour
+            hint: 补上通知客户
+      - key: identify-risks-build
+        type: sentence_decomposition
+        title: 把尽早识别风险说完整
+        sourceKind: chunk
+        sourceText: identify potential risks early
+        fullSentence: If you identify potential risks early, you can brief stakeholders and adjust the plan before costs spike.
+        fullSentenceZh: 若能尽早识别潜在风险，就能在成本飙升前向干系人说明并调整计划。
+        levels:
+          - level: 1
+            label: 核心句
+            en: Identify potential risks early.
+            zh: 尽早识别潜在风险。
+            highlight: ''
+            hint: 先说尽早识别风险
+          - level: 2
+            label: 加好处
+            en: If you identify potential risks early, you can adjust the plan.
+            zh: 若尽早识别潜在风险，就能调整计划。
+            highlight: adjust the plan
+            hint: 补上调整计划
+          - level: 3
+            label: 完整句
+            en: If you identify potential risks early, you can brief stakeholders and adjust the plan before costs spike.
+            zh: 若能尽早识别潜在风险，就能在成本飙升前向干系人说明并调整计划。
+            highlight: before costs spike
+            hint: 补上成本飙升前

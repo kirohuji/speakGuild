@@ -1,0 +1,70 @@
+learning:
+  exercises:
+    pipeline:
+      - key: 12-broadcast-forms
+        type: pattern_drill
+        title: broadcast：三种形式选用
+        pattern: broadcast / broadcast / broadcast
+        patternMeaning: 广播、播送节目或信息。
+        direction: zh_to_en
+        items:
+          - zh: 他们每天晚上播报新闻。（原形）
+            answer: They broadcast the news every evening.
+            hint: 习惯/现在：用原形 V1
+          - zh: 电台昨晚播出了这场采访。（过去式）
+            answer: The station broadcast the interview last night.
+            hint: 过去事件：用过去式 V2
+          - zh: 这个节目已经在多个国家播出。（过去分词）
+            answer: The programme has been broadcast in several countries.
+            hint: 完成时或被动：用过去分词 V3
+          - zh: 我昨天在那场比赛上押了十英镑。（过去式）
+            answer: I bet £10 on the game yesterday.
+            hint: 过去事件：用过去式 V2
+          - zh: 她上个月辞职了。（`quit` 三态相同的形式很常见，尤其在美式英语中。 ）
+            answer: She quit her job last month.
+            hint: 选用正确的 broadcast 形式
+      - key: 12-broadcast-forms-listen
+        type: pattern_drill
+        title: 听辨 broadcast 的形式
+        pattern: broadcast / broadcast / broadcast
+        patternMeaning: 广播、播送节目或信息。
+        direction: en_to_zh
+        items:
+          - en: They broadcast the news every evening.
+            answer: 他们每天晚上播报新闻。（原形）
+            hint: 先找时态线索，再判断是 V1 / V2 / V3
+          - en: The station broadcast the interview last night.
+            answer: 电台昨晚播出了这场采访。（过去式）
+            hint: 先找时态线索，再判断是 V1 / V2 / V3
+          - en: The programme has been broadcast in several countries.
+            answer: 这个节目已经在多个国家播出。（过去分词）
+            hint: 先找时态线索，再判断是 V1 / V2 / V3
+          - en: I bet £10 on the game yesterday.
+            answer: 我昨天在那场比赛上押了十英镑。（过去式）
+            hint: 先找时态线索，再判断是 V1 / V2 / V3
+      - key: 12-broadcast-form-ladder
+        type: sentence_decomposition
+        title: broadcast：从现在到过去再到完成
+        sourceKind: pattern
+        sourceText: broadcast / broadcast / broadcast
+        fullSentence: The programme has been broadcast in several countries.
+        fullSentenceZh: 这个节目已经在多个国家播出。
+        levels:
+          - level: 1
+            label: 现在/习惯（V1）
+            en: They broadcast the news every evening.
+            zh: 他们每天晚上播报新闻。
+            hint: 习惯/现在：用原形 V1
+            highlight: ''
+          - level: 2
+            label: 过去事件（V2）
+            en: The station broadcast the interview last night.
+            zh: 电台昨晚播出了这场采访。
+            hint: 过去事件：用过去式 V2
+            highlight: ''
+          - level: 3
+            label: 完成/被动（V3）
+            en: The programme has been broadcast in several countries.
+            zh: 这个节目已经在多个国家播出。
+            hint: 完成时或被动：用过去分词 V3
+            highlight: ''

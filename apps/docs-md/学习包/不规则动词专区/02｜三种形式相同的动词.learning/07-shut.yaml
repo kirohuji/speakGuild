@@ -1,0 +1,67 @@
+learning:
+  exercises:
+    pipeline:
+      - key: 07-shut-forms
+        type: pattern_drill
+        title: shut：三种形式选用
+        pattern: shut / shut / shut
+        patternMeaning: 关闭、合上；也可表示停止营业或运行。
+        direction: zh_to_en
+        items:
+          - zh: 离开前请关上窗户。（原形）
+            answer: Please shut the window before leaving.
+            hint: 习惯/现在：用原形 V1
+          - zh: 他轻轻地关上了门。（过去式）
+            answer: He shut the door quietly.
+            hint: 过去事件：用过去式 V2
+          - zh: 我已经关好了所有窗户。（过去分词）
+            answer: I've shut all the windows.
+            hint: 完成时或被动：用过去分词 V3
+          - zh: 这家店已经关了好几个星期。（过去分词（被动））
+            answer: The shop has been shut for weeks.
+            hint: 被动：be + 过去分词 V3
+      - key: 07-shut-forms-listen
+        type: pattern_drill
+        title: 听辨 shut 的形式
+        pattern: shut / shut / shut
+        patternMeaning: 关闭、合上；也可表示停止营业或运行。
+        direction: en_to_zh
+        items:
+          - en: Please shut the window before leaving.
+            answer: 离开前请关上窗户。（原形）
+            hint: 先找时态线索，再判断是 V1 / V2 / V3
+          - en: He shut the door quietly.
+            answer: 他轻轻地关上了门。（过去式）
+            hint: 先找时态线索，再判断是 V1 / V2 / V3
+          - en: I've shut all the windows.
+            answer: 我已经关好了所有窗户。（过去分词）
+            hint: 先找时态线索，再判断是 V1 / V2 / V3
+          - en: The shop has been shut for weeks.
+            answer: 这家店已经关了好几个星期。（过去分词（被动））
+            hint: 先找时态线索，再判断是 V1 / V2 / V3
+      - key: 07-shut-form-ladder
+        type: sentence_decomposition
+        title: shut：从现在到过去再到完成
+        sourceKind: pattern
+        sourceText: shut / shut / shut
+        fullSentence: I've shut all the windows.
+        fullSentenceZh: 我已经关好了所有窗户。
+        levels:
+          - level: 1
+            label: 现在/习惯（V1）
+            en: Please shut the window before leaving.
+            zh: 离开前请关上窗户。
+            hint: 习惯/现在：用原形 V1
+            highlight: ''
+          - level: 2
+            label: 过去事件（V2）
+            en: He shut the door quietly.
+            zh: 他轻轻地关上了门。
+            hint: 过去事件：用过去式 V2
+            highlight: ''
+          - level: 3
+            label: 完成/被动（V3）
+            en: I've shut all the windows.
+            zh: 我已经关好了所有窗户。
+            hint: 完成时或被动：用过去分词 V3
+            highlight: ''

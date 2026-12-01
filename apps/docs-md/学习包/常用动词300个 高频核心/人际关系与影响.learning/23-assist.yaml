@@ -1,0 +1,369 @@
+learning:
+  exercises:
+    pipeline:
+      - key: staff-will-assist-you
+        kind: chunk
+        type: chunk_substitution
+        title: 说工作人员来帮你
+        chunk: a member of staff will assist you
+        chunkMeaning: 工作人员会协助您
+        direction: zh_to_en
+        items:
+          - zh: 工作人员马上来协助您。
+            answer: A member of staff will assist you shortly.
+            hint: will assist you shortly
+          - zh: 柜台没人时，自助屏会提示请找工作人员。
+            answer: If the desk is empty, the screen says a member of staff will assist you.
+            hint: a member of staff will assist you
+          - zh: 先在这边等等，同事一会就来帮你。
+            answer: Wait here—a member of staff will assist you in a moment.
+            hint: in a moment
+      - key: assisted-with-paperwork
+        kind: chunk
+        type: chunk_substitution
+        title: 说帮忙办手续
+        chunk: assisted me with the paperwork
+        chunkMeaning: 帮我处理文书
+        direction: zh_to_en
+        items:
+          - zh: 她帮我办好了入职材料。
+            answer: She assisted me with the paperwork.
+            hint: assisted me with the paperwork
+          - zh: 志愿者帮我填完了救灾登记表。
+            answer: A volunteer assisted me with the paperwork for the relief fund.
+            hint: assisted me with the paperwork for
+          - zh: 前台能否协助我递交报销单？
+            answer: Can reception assist me with the paperwork for my expenses?
+            hint: assist me with the paperwork
+      - key: assist-with-setup
+        kind: chunk
+        type: chunk_substitution
+        title: 说协助安装调试
+        chunk: assist with the setup
+        chunkMeaning: 协助安装／设置
+        direction: zh_to_en
+        items:
+          - zh: 我可以协助你们完成安装。
+            answer: I can assist with the setup.
+            hint: assist with the setup
+          - zh: 工程师明天到现场协助调试。
+            answer: An engineer will come on-site tomorrow to assist with the setup.
+            hint: assist with the setup
+          - zh: 手册写明了谁能协助初次配置。
+            answer: The manual says who can assist with the setup for first-time users.
+            hint: assist with the setup for first-time users
+      - key: happy-to-assist-setup
+        kind: chunk
+        type: chunk_substitution
+        title: 说乐意协助
+        chunk: be happy to assist with the setup
+        chunkMeaning: 乐意协助安装
+        direction: zh_to_en
+        items:
+          - zh: 我很乐意协助这次部署。
+            answer: I'd be happy to assist with the setup.
+            hint: I'd be happy to assist with the setup
+          - zh: 售后表示乐意远程协助装机。
+            answer: Support said they'd be happy to assist with the setup remotely.
+            hint: be happy to assist with the setup remotely
+          - zh: 若时间允许，实习生也乐意帮忙搭环境。
+            answer: If time allows, the intern would be happy to assist with the setup too.
+            hint: would be happy to assist with the setup
+      - key: assist-customers-returns
+        kind: chunk
+        type: chunk_substitution
+        title: 说帮顾客办退货
+        chunk: assist customers with returns
+        chunkMeaning: 协助顾客退货
+        direction: zh_to_en
+        items:
+          - zh: 店员会协助顾客办理退货。
+            answer: Our staff can assist customers with returns.
+            hint: assist customers with returns
+          - zh: 假期人手紧，仍要优先帮客人退货。
+            answer: Even when short-staffed, we still assist customers with returns first.
+            hint: assist customers with returns first
+          - zh: 培训强调如何礼貌协助退货。
+            answer: Training covers how to politely assist customers with returns.
+            hint: how to politely assist customers with returns
+      - key: assisted-in-organizing
+        kind: chunk
+        type: chunk_substitution
+        title: 说协助办活动
+        chunk: assisted in organizing the event
+        chunkMeaning: 协助筹办活动
+        direction: zh_to_en
+        items:
+          - zh: 志愿者们协助筹办了年会。
+            answer: Volunteers assisted in organizing the event.
+            hint: assisted in organizing the event
+          - zh: 学生会协助组织了募捐义演。
+            answer: The student union assisted in organizing the charity show.
+            hint: assisted in organizing the charity show
+          - zh: 几位同事下班后协助布置会场。
+            answer: Several coworkers assisted in organizing the venue after work.
+            hint: assisted in organizing the venue
+      - key: assist-with-tasks
+        kind: chunk
+        type: chunk_substitution
+        title: 说协助日常事务
+        chunk: assist with administrative tasks
+        chunkMeaning: 协助行政杂务
+        direction: zh_to_en
+        items:
+          - zh: 实习生主要协助行政琐事。
+            answer: The intern mainly assists with administrative tasks.
+            hint: assists with administrative tasks
+          - zh: 周末有人能协助收发文件吗？
+            answer: Is anyone available to assist with administrative tasks this weekend?
+            hint: assist with administrative tasks
+          - zh: 自动化后，人只需协助少数任务。
+            answer: After automation, people only assist with a few administrative tasks.
+            hint: assist with a few administrative tasks
+      - key: assist-in-process
+        kind: chunk
+        type: chunk_substitution
+        title: 说协助流程环节
+        chunk: assist in the process
+        chunkMeaning: 在流程中协助
+        direction: zh_to_en
+        items:
+          - zh: 软件协助完成审核流程。
+            answer: The software assists in the review process.
+            hint: assists in the review process
+          - zh: 律师助理全程协助立案流程。
+            answer: A paralegal assisted in the process from filing to court.
+            hint: assisted in the process
+          - zh: 别家工具只协助部分环节。
+            answer: Other tools only assist in the process at certain stages.
+            hint: assist in the process at certain stages
+      - key: be-assisted-by-volunteers
+        kind: chunk
+        type: chunk_substitution
+        title: 说在志愿者帮助下
+        chunk: was assisted by several volunteers
+        chunkMeaning: 由几位志愿者协助
+        direction: zh_to_en
+        items:
+          - zh: 登记工作在几名志愿者协助下完成。
+            answer: Registration was assisted by several volunteers.
+            hint: was assisted by several volunteers
+          - zh: 文物修复在专家与义工共同协助下推进。
+            answer: The restoration was assisted by several volunteers and experts.
+            hint: was assisted by several volunteers and experts
+          - zh: 灾区分发食物，全靠当地志愿者帮手。
+            answer: Food distribution in the disaster zone was assisted by several volunteers from the area.
+            hint: was assisted by several volunteers
+      - key: colleague-assisted-review
+        kind: chunk
+        type: chunk_substitution
+        title: 说同事帮最后把关
+        chunk: a colleague assisted me with the final review
+        chunkMeaning: 同事协助终审
+        direction: zh_to_en
+        items:
+          - zh: 同事帮我做了最后一遍审阅。
+            answer: A colleague assisted me with the final review.
+            hint: assisted me with the final review
+          - zh: 截稿前，搭档协助我把报告顺了一遍。
+            answer: Before the deadline, my partner assisted me with the final review of the report.
+            hint: assisted me with the final review of the report
+          - zh: 新人写得不错，资深同事协助润色终稿。
+            answer: The draft was solid; a senior colleague assisted me with the final review.
+            hint: assisted me with the final review
+      - key: assist-listen
+        kind: chunk
+        type: chunk_substitution
+        title: 听懂协助怎么说
+        chunk: assist
+        chunkMeaning: 协助
+        direction: en_to_zh
+        items:
+          - en: I'd be happy to assist with the setup if you can share the access details.
+            answer: 你能提供访问信息的话，我很乐意协助安装。
+            hint: if you can share the access details
+          - en: Our staff can assist customers with returns within thirty days.
+            answer: 我们的店员可在三十天内协助顾客退货。
+            hint: within thirty days
+          - en: Volunteers assisted in organizing the event, so costs stayed low.
+            answer: 志愿者协助筹办活动，所以费用压得很低。
+            hint: costs stayed low
+      - key: assist-state
+        type: vocab_sentence_building
+        title: 说 assist with 与 assist in
+        vocabWord: assist
+        vocabMeaning: 协助
+        direction: zh_to_en
+        patterns:
+          - chunk: assist someone with
+            items:
+              - zh: 能协助我下载对账单吗？
+                answer: Can you assist me with downloading the statement?
+                hint: assist me with downloading
+              - zh: 她去协助新人熟悉系统。
+                answer: She went to assist the new hire with the system.
+                hint: assist the new hire with the system
+          - chunk: assist in
+            items:
+              - zh: 翻译协助了这次跨国谈判。
+                answer: An interpreter assisted in the cross-border talks.
+                hint: assisted in the cross-border talks
+              - zh: 芯片紧缺时，采购协助找替代料。
+                answer: When chips were short, procurement assisted in sourcing substitutes.
+                hint: assisted in sourcing substitutes
+          - chunk: be happy to assist
+            items:
+              - zh: 客服：乐意为您办理升级。
+                answer: Support said they'd be happy to assist with your upgrade.
+                hint: be happy to assist with your upgrade
+              - zh: 导师说随时可以协助改简历。
+                answer: My mentor said she'd be happy to assist with my résumé anytime.
+                hint: be happy to assist with my résumé
+      - key: assist-with-other
+        type: pattern_drill
+        title: 说协助处理别的事
+        pattern: assist [someone] with [something]
+        patternMeaning: 协助某人……
+        direction: zh_to_en
+        items:
+          - zh: 你能协助经理整理会议材料吗？
+            answer: Could you assist the manager with the meeting materials?
+            hint: assist the manager with the meeting materials
+          - zh: 护士协助病人穿衣洗漱。
+            answer: Nurses assist patients with dressing and washing.
+            hint: assist patients with dressing and washing
+          - zh: IT 协助我们迁移邮箱。
+            answer: IT assisted us with migrating our email.
+            hint: assisted us with migrating our email
+      - key: assist-in-other
+        type: pattern_drill
+        title: 说参与协助别的工作
+        pattern: assist in [doing]
+        patternMeaning: 协助做……
+        direction: zh_to_en
+        items:
+          - zh: 学生协助采访受访者。
+            answer: Students assisted in interviewing participants.
+            hint: assisted in interviewing participants
+          - zh: 算法协助筛简历，人不能省。
+            answer: Algorithms assist in screening résumés, but humans still decide.
+            hint: assist in screening résumés
+          - zh: 律师团队协助起草合同。
+            answer: The legal team assisted in drafting the contract.
+            hint: assisted in drafting the contract
+      - key: can-you-assist-other
+        type: pattern_drill
+        title: 用教材句型请人协助
+        pattern: Can you assist [someone] with [something]?
+        patternMeaning: 能协助……吗？
+        direction: zh_to_en
+        items:
+          - zh: 能协助我核对发票吗？
+            answer: Can you assist me with checking the invoices?
+            hint: assist me with checking the invoices
+          - zh: 能协助新人登录内网吗？
+            answer: Can you assist the new hire with logging into the intranet?
+            hint: assist the new hire with logging into
+          - zh: 前台能协助访客办理临时卡吗？
+            answer: Can reception assist visitors with temporary passes?
+            hint: assist visitors with temporary passes
+      - key: assist-customers-other
+        type: pattern_drill
+        title: 说协助别的客户服务
+        pattern: assist customers with [something]
+        patternMeaning: 协助顾客……
+        direction: zh_to_en
+        items:
+          - zh: 热线协助客户重置密码。
+            answer: The hotline assists customers with resetting passwords.
+            hint: assists customers with resetting passwords
+          - zh: 门店协助顾客比价下单。
+            answer: The store assists customers with comparing prices before they order.
+            hint: assists customers with comparing prices
+          - zh: 机器人先答，答不上再转人工协助保修。
+            answer: The bot answers first, then staff assist customers with warranty claims.
+            hint: assist customers with warranty claims
+      - key: be-assisted-other
+        type: pattern_drill
+        title: 说在谁帮助下完成
+        pattern: be assisted by [someone]
+        patternMeaning: 在……协助下
+        direction: zh_to_en
+        items:
+          - zh: 演讲稿在搭档协助下定稿。
+            answer: The speech was assisted by my co-presenter's edits.
+            hint: was assisted by my co-presenter's edits
+          - zh: 重建在国际组织协助下推进。
+            answer: Rebuilding was assisted by international agencies.
+            hint: was assisted by international agencies
+          - zh: 竞标书在外部顾问协助下完成。
+            answer: The bid was assisted by outside consultants.
+            hint: was assisted by outside consultants
+      - key: assist-rather-than-other
+        type: pattern_drill
+        title: 说技术应协助而非添乱
+        pattern: assist people rather than [negative]
+        patternMeaning: 协助人而非……
+        direction: zh_to_en
+        items:
+          - zh: 好产品应帮人干活，而不是制造焦虑。
+            answer: Good technology should assist people rather than create more stress.
+            hint: assist people rather than create more stress
+          - zh: 界面要协助决策，而不是堆选项吓人。
+            answer: The UI should assist people rather than overwhelm them with choices.
+            hint: assist people rather than overwhelm them
+          - zh: AI 应协助写作，而不是替人撒谎。
+            answer: AI should assist people rather than help them mislead others.
+            hint: assist people rather than help them mislead
+      - key: assist-paperwork-build
+        type: sentence_decomposition
+        title: 把协助办手续说完整
+        sourceKind: chunk
+        sourceText: assisted me with the paperwork
+        fullSentence: She assisted me with the paperwork, so I could submit the visa application on time.
+        fullSentenceZh: 她帮我办完材料，我才按时递交了签证申请。
+        levels:
+          - level: 1
+            label: 核心句
+            en: She assisted me with the paperwork.
+            zh: 她协助我办手续。
+            highlight: ''
+            hint: 先她协助办手续
+          - level: 2
+            label: 加结果
+            en: She assisted me with the paperwork, so I could submit on time.
+            zh: 她帮我办完材料，我才能按时提交。
+            highlight: so I could submit on time
+            hint: 补上因此能按时交
+          - level: 3
+            label: 完整句
+            en: She assisted me with the paperwork, so I could submit the visa application on time.
+            zh: 她帮我办完材料，我才按时递交了签证申请。
+            highlight: the visa application
+            hint: 点明是签证申请
+      - key: assist-setup-build
+        type: sentence_decomposition
+        title: 把乐意协助安装说完整
+        sourceKind: chunk
+        sourceText: be happy to assist with the setup
+        fullSentence: I'd be happy to assist with the setup, but I'll need admin access first.
+        fullSentenceZh: 我很乐意协助安装，但先得要有管理员权限。
+        levels:
+          - level: 1
+            label: 核心句
+            en: I'd be happy to assist with the setup.
+            zh: 我很乐意协助安装。
+            highlight: ''
+            hint: 先说乐意协助
+          - level: 2
+            label: 加条件
+            en: I'd be happy to assist with the setup if you have the license key.
+            zh: 有许可证的话，我很乐意协助安装。
+            highlight: if you have the license key
+            hint: 加上如果有许可证
+          - level: 3
+            label: 完整句
+            en: I'd be happy to assist with the setup, but I'll need admin access first.
+            zh: 我很乐意协助安装，但先得要有管理员权限。
+            highlight: I'll need admin access first
+            hint: 补上要管理员权限

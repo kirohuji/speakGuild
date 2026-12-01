@@ -1,0 +1,385 @@
+learning:
+  exercises:
+    pipeline:
+      - key: intend-to-finish-started
+        kind: chunk
+        type: chunk_substitution
+        title: 说打算做完已开始的事
+        chunk: intend to finish what I started
+        chunkMeaning: 打算把开头的事做完
+        direction: zh_to_en
+        items:
+          - zh: 我打算把这件事做到底。
+            answer: I intend to finish what I started.
+            hint: I intend to finish
+          - zh: 她当众说会做完自己开过的头。
+            answer: She said she intends to finish what she started.
+            hint: she intends to finish
+          - zh: 别半路撂挑子，你得把摊子收好。
+            answer: Don't quit halfway—you intend to finish what you started.
+            hint: Don't quit halfway
+      - key: intended-guide-for-members
+        kind: chunk
+        type: chunk_substitution
+        title: 说指南面向新成员
+        chunk: intended the guide for new members
+        chunkMeaning: 这本指南是给新成员用的
+        direction: zh_to_en
+        items:
+          - zh: 这本手册就是给新成员看的。
+            answer: We intended the guide for new members.
+            hint: We intended the guide
+          - zh: 设计师本意是让手册服务新会员。
+            answer: The designer intended the guide for new members.
+            hint: The designer intended
+          - zh: 若目标读者变了，得重写手册定位。
+            answer: If the audience changes, rethink who you intended the guide for.
+            hint: intended the guide for
+      - key: intended-to-save-time
+        kind: chunk
+        type: chunk_substitution
+        title: 说原本想省时间
+        chunk: intended to save time
+        chunkMeaning: 旨在节省时间
+        direction: zh_to_en
+        items:
+          - zh: 这功能本意是帮大家省时间。
+            answer: This feature was intended to save time.
+            hint: was intended to
+          - zh: 我本来想抄近路，结果更堵了。
+            answer: I intended to save time, but traffic got worse.
+            hint: but traffic got worse
+          - zh: 快捷键的设计就是为了省去重复点击。
+            answer: Shortcuts were intended to save time on repetitive clicks.
+            hint: repetitive clicks
+      - key: intended-for-beginners
+        kind: chunk
+        type: chunk_substitution
+        title: 说面向初学者
+        chunk: intended for beginners
+        chunkMeaning: 供初学者使用
+        direction: zh_to_en
+        items:
+          - zh: 这门课面向零基础学员。
+            answer: The course is intended for beginners.
+            hint: is intended for beginners
+          - zh: 这本语法书不是给专家看的。
+            answer: This grammar book isn't intended for beginners—it targets teachers.
+            hint: isn't intended for
+          - zh: 界面简化版明显是给新手准备的。
+            answer: The simplified UI is clearly intended for beginners.
+            hint: clearly intended for
+      - key: intended-no-harm
+        kind: chunk
+        type: chunk_substitution
+        title: 说没有恶意
+        chunk: intended no harm
+        chunkMeaning: 本意并非伤害
+        direction: zh_to_en
+        items:
+          - zh: 我确实没有恶意。
+            answer: I intended no harm.
+            hint: I intended no harm
+          - zh: 玩笑过头了，但他本无意伤人。
+            answer: The joke went too far, but he intended no harm.
+            hint: The joke went too far
+          - zh: 批评尖锐，可作者本意不是攻击个人。
+            answer: The review was sharp, but the writer intended no harm.
+            hint: the writer intended
+      - key: fully-intend-promise
+        kind: chunk
+        type: chunk_substitution
+        title: 说确实打算守诺
+        chunk: fully intend to keep my promise
+        chunkMeaning: 打定主意兑现承诺
+        direction: zh_to_en
+        items:
+          - zh: 我必定会兑现承诺。
+            answer: I fully intend to keep my promise.
+            hint: I fully intend to keep
+          - zh: 市长公开说会全力履行竞选诺言。
+            answer: The mayor said she fully intends to keep her promise.
+            hint: fully intends to keep her promise
+          - zh: 你可以相信他真打算还钱。
+            answer: You can trust he fully intends to keep his promise.
+            hint: You can trust
+      - key: originally-intended-stay
+        kind: chunk
+        type: chunk_substitution
+        title: 说原本只打算待一周
+        chunk: originally intended to stay one week
+        chunkMeaning: 起初计划只留七天
+        direction: zh_to_en
+        items:
+          - zh: 我们本来只想待一周。
+            answer: We originally intended to stay one week.
+            hint: We originally intended to stay
+          - zh: 旅人原订逗留七天，结果爱上了那座城。
+            answer: The traveler originally intended to stay one week but fell in love with the city.
+            hint: but fell in love with the city
+          - zh: 签证只一周，他原本也打算住满就走。
+            answer: The visa allowed a week, and he originally intended to stay one week.
+            hint: The visa allowed a week
+      - key: never-intended-hurt
+        kind: chunk
+        type: chunk_substitution
+        title: 说从没想过伤害你
+        chunk: never intended to hurt you
+        chunkMeaning: 从未存心让你受伤
+        direction: zh_to_en
+        items:
+          - zh: 我从没想过要伤害你。
+            answer: I never intended to hurt you.
+            hint: I never intended to hurt you
+          - zh: 那句话冲出口，她其实无意伤人。
+            answer: The words slipped out—she never intended to hurt you.
+            hint: The words slipped out
+          - zh: 误会解开后，他说自己绝非故意。
+            answer: After clearing things up, he said he never intended to hurt you.
+            hint: After clearing things up
+      - key: intended-her-lead
+        kind: chunk
+        type: chunk_substitution
+        title: 说打算让她主持讨论
+        chunk: intended her to lead the discussion
+        chunkMeaning: 本意由她带头讨论
+        direction: zh_to_en
+        items:
+          - zh: 我们本来打算让她主持讨论。
+            answer: We intended her to lead the discussion.
+            hint: We intended her to lead
+          - zh: 议程写明了，主持人本该是她。
+            answer: The agenda shows we intended her to lead the discussion.
+            hint: The agenda shows
+          - zh: 临时换人，并非一开始的安排。
+            answer: The swap was last minute—we'd intended her to lead the discussion.
+            hint: we'd intended her to lead
+      - key: didnt-intend-meeting-long
+        kind: chunk
+        type: chunk_substitution
+        title: 说没想让会开这么久
+        chunk: didn't intend for the meeting to run long
+        chunkMeaning: 并非想让会议拖长
+        direction: zh_to_en
+        items:
+          - zh: 我没想让会开这么长时间。
+            answer: I didn't intend for the meeting to run long.
+            hint: I didn't intend for the meeting
+          - zh: 主持人道歉说本不想占用大家一下午。
+            answer: The host apologized—they didn't intend for the meeting to run long.
+            hint: apologized
+          - zh: 议程外议题太多，并非最初设计。
+            answer: Too many side topics—we didn't intend for the meeting to run long.
+            hint: Too many side topics
+      - key: intend-listen
+        kind: chunk
+        type: chunk_substitution
+        title: 听懂对方的本意
+        chunk: intend
+        chunkMeaning: 打算；意指
+        direction: en_to_zh
+        items:
+          - en: I fully intend to keep my promise.
+            answer: 我确实打算信守承诺。
+            hint: keep my promise
+          - en: The tool is intended for beginners.
+            answer: 这个工具是给初学者用的。
+            hint: for beginners
+          - en: I never intended to hurt you.
+            answer: 我从没想过要伤害你。
+            hint: to hurt you
+      - key: intend-state
+        type: vocab_sentence_building
+        title: 说打算、面向谁和有没有恶意
+        vocabWord: intend
+        vocabMeaning: 打算；意指
+        direction: zh_to_en
+        patterns:
+          - chunk: intend to
+            items:
+              - zh: 我打算毕业后留在这座城市。
+                answer: I intend to stay in this city after graduation.
+                hint: after graduation
+              - zh: 公司无意裁员，只是结构调整。
+                answer: The company doesn't intend to lay people off—just restructure.
+                hint: doesn't intend to；restructure
+          - chunk: be intended for
+            items:
+              - zh: 这份问卷仅供内部员工填写。
+                answer: This survey is intended for staff only.
+                hint: staff only
+              - zh: 警示标语是给司机看的，不是行人。
+                answer: The sign is intended for drivers, not pedestrians.
+                hint: drivers；not pedestrians
+          - chunk: never intended to
+            items:
+              - zh: 他从未打算公开你的私人信息。
+                answer: He never intended to share your private details.
+                hint: share your private details
+              - zh: 新规并非要限制创作自由。
+                answer: The rule was never intended to limit creative freedom.
+                hint: limit creative freedom
+      - key: intend-to-other
+        type: pattern_drill
+        title: 打算自己做别的事
+        pattern: intend to [verb]
+        patternMeaning: 打算……
+        direction: zh_to_en
+        items:
+          - zh: 董事会打算明年回购股份。
+            answer: The board intends to buy back shares next year.
+            hint: buy back shares
+          - zh: 我原打算今晚写报告，但累得不行。
+            answer: I intended to write the report tonight, but I'm exhausted.
+            hint: write the report tonight；exhausted
+          - zh: 他们无意公开谈判底价。
+            answer: They don't intend to reveal the floor price.
+            hint: reveal the floor price
+      - key: intended-for-other
+        type: pattern_drill
+        title: 说别的东西面向谁
+        pattern: be intended for [audience]
+        patternMeaning: 面向；供……使用
+        direction: zh_to_en
+        items:
+          - zh: 儿童频道内容必须适龄。
+            answer: Kids' channel content is intended for young viewers.
+            hint: young viewers
+          - zh: 应急包不是给户外发烧友的玩具。
+            answer: Emergency kits are intended for real crises, not hobby camping.
+            hint: real crises
+          - zh: 补丁主要服务企业版客户。
+            answer: The patch is intended for enterprise customers.
+            hint: enterprise customers
+      - key: intended-to-do-other
+        type: pattern_drill
+        title: 说旨在做什么
+        pattern: be intended to [verb]
+        patternMeaning: 旨在……
+        direction: zh_to_en
+        items:
+          - zh: 新标准意在减少塑料浪费。
+            answer: The standard is intended to cut plastic waste.
+            hint: cut plastic waste
+          - zh: 延迟通知功能并非为了催你焦虑。
+            answer: Snooze alerts weren't intended to make you anxious.
+            hint: make you anxious
+          - zh: 教程步骤意在降低上手门槛。
+            answer: The walkthrough is intended to lower the learning curve.
+            hint: lower the learning curve
+      - key: intend-someone-to-other
+        type: pattern_drill
+        title: 打算让某人做别的事
+        pattern: intend [someone] to [verb]
+        patternMeaning: 打算让某人……
+        direction: zh_to_en
+        items:
+          - zh: 主编本想让实习生写导语。
+            answer: The editor intended the intern to write the lede.
+            hint: write the lede
+          - zh: 程序并非要逼用户每天登录。
+            answer: The app wasn't intended to force daily logins.
+            hint: force daily logins
+          - zh: 名单上写明应由她压轴发言。
+            answer: The roster shows they intended her to close the panel.
+            hint: close the panel
+      - key: intend-for-clause-other
+        type: pattern_drill
+        title: 说没打算让某事发生
+        pattern: intend for [something] to [happen]
+        patternMeaning: 本意是让……
+        direction: zh_to_en
+        items:
+          - zh: 我没想让公告引发恐慌。
+            answer: I didn't intend for the alert to cause panic.
+            hint: cause panic
+          - zh: 政策并非要让小企业关门。
+            answer: The policy wasn't intended for shops to shut down.
+            hint: shops to shut down
+          - zh: 玩笑本不想让观众不适。
+            answer: They didn't intend for the sketch to upset viewers.
+            hint: upset viewers
+      - key: fully-intend-other
+        type: pattern_drill
+        title: 说真心打算别的事
+        pattern: fully intend to [verb]
+        patternMeaning: 确实打算
+        direction: zh_to_en
+        items:
+          - zh: 他真心打算戒烟。
+            answer: He fully intends to quit smoking.
+            hint: quit smoking
+          - zh: 我们确实想修复这段关系。
+            answer: We fully intend to repair the relationship.
+            hint: repair the relationship
+          - zh: 委员会声称会彻查舞弊指控。
+            answer: The committee fully intends to investigate the fraud claims.
+            hint: investigate the fraud claims
+      - key: originally-intend-other
+        type: pattern_drill
+        title: 说原先打算别的
+        pattern: originally intend to [verb]
+        patternMeaning: 原本打算
+        direction: zh_to_en
+        items:
+          - zh: 产品原计划在六月发布。
+            answer: The product was originally intended to launch in June.
+            hint: launch in June
+          - zh: 我们本想坐早班火车走。
+            answer: We originally intended to take the morning train.
+            hint: take the morning train
+          - zh: 法案初稿并非为了收紧移民。
+            answer: The draft bill was never originally intended to tighten immigration.
+            hint: tighten immigration
+      - key: intend-finish-build
+        type: sentence_decomposition
+        title: 把打算做完说完整
+        sourceKind: chunk
+        sourceText: intend to finish what I started
+        fullSentence: I intend to finish what I started, even if it takes another month of evenings.
+        fullSentenceZh: 就算再熬一个月晚上，我也要把开头的事做完。
+        levels:
+          - level: 1
+            label: 核心句
+            en: I intend to finish what I started.
+            zh: 我打算把已开始的事做完。
+            highlight: ''
+            hint: 先说打算做完已开始的事
+          - level: 2
+            label: 加坚持
+            en: I intend to finish what I started, no matter how long it takes.
+            zh: 不论多久，我都要做完已开始的事。
+            highlight: no matter how long it takes
+            hint: 加上不论多久
+          - level: 3
+            label: 完整句
+            en: I intend to finish what I started, even if it takes another month of evenings.
+            zh: 就算再熬一个月晚上，我也要把开头的事做完。
+            highlight: another month of evenings
+            hint: 具体成再熬一个月晚上
+      - key: intended-beginners-build
+        type: sentence_decomposition
+        title: 把面向初学者说完整
+        sourceKind: chunk
+        sourceText: intended for beginners
+        fullSentence: This starter kit is intended for beginners who have never touched a soldering iron.
+        fullSentenceZh: 这套入门装备面向从没碰过电烙铁的零基础学员。
+        levels:
+          - level: 1
+            label: 核心句
+            en: This kit is intended for beginners.
+            zh: 这套装备面向初学者。
+            highlight: ''
+            hint: 先说面向初学者
+          - level: 2
+            label: 点明产品
+            en: This starter kit is intended for beginners.
+            zh: 这套入门装备是给初学者用的。
+            highlight: starter kit
+            hint: 换成 starter kit
+          - level: 3
+            label: 完整句
+            en: This starter kit is intended for beginners who have never touched a soldering iron.
+            zh: 这套入门装备面向从没碰过电烙铁的零基础学员。
+            highlight: who have never touched a soldering iron
+            hint: 补上从没碰过电烙铁

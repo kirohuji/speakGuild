@@ -1,0 +1,386 @@
+learning:
+  exercises:
+    pipeline:
+      - key: support-fully-decision
+        kind: chunk
+        type: chunk_substitution
+        title: 说完全支持决定
+        chunk: fully support your decision
+        chunkMeaning: 完全支持你的决定
+        direction: zh_to_en
+        items:
+          - zh: 我完全支持你的决定。
+            answer: I fully support your decision.
+            hint: I fully support your decision
+          - zh: 董事会表态，全体董事完全支持这项任命。
+            answer: The board said it fully supports your decision on the appointment.
+            hint: on the appointment
+          - zh: 妈妈嘴上犹豫，心里其实完全支持你去考研。
+            answer: Mom hesitated out loud, but she fully supports your decision to take the exam.
+            hint: to take the exam
+      - key: support-through-period
+        kind: chunk
+        type: chunk_substitution
+        title: 说陪伴度过难关
+        chunk: supported him through a difficult period
+        chunkMeaning: 陪他熬过一段艰难时期
+        direction: zh_to_en
+        items:
+          - zh: 朋友们在他失业那年一直支持他。
+            answer: Friends supported him through a difficult period after he lost his job.
+            hint: after he lost his job
+          - zh: 导师在施工事故后精神上支撑了这名研究生。
+            answer: The adviser supported him through a difficult period following the site accident.
+            hint: following the site accident
+          - zh: 班级众筹，陪他度过家中变故的低谷。
+            answer: The class raised funds and supported him through a difficult period at home.
+            hint: at home
+      - key: support-in-starting
+        kind: chunk
+        type: chunk_substitution
+        title: 说支持某人创业
+        chunk: supported her in starting her own business
+        chunkMeaning: 支持她自主创业
+        direction: zh_to_en
+        items:
+          - zh: 父母凑了首付，支持她开民宿。
+            answer: Her parents supported her in starting her own business—a guesthouse.
+            hint: a guesthouse
+          - zh: 合伙人离职后，旧同事仍支持她单干咨询。
+            answer: After her partner left, former coworkers supported her in starting her own business.
+            hint: After her partner left
+          - zh: 舅舅教她记账，还支持她办社区烘焙店。
+            answer: Her uncle taught her bookkeeping and supported her in starting her own business.
+            hint: taught her bookkeeping
+      - key: support-friend-hard-time
+        kind: chunk
+        type: chunk_substitution
+        title: 说支持患难朋友
+        chunk: supported a friend through a hard time
+        chunkMeaning: 支持朋友度过难关
+        direction: zh_to_en
+        items:
+          - zh: 她连夜打电话，陪室友熬过分手那周。
+            answer: She stayed on the phone and supported a friend through a hard time after the breakup.
+            hint: after the breakup
+          - zh: 球队集体出摊义卖，帮受伤的守门员撑过复健期。
+            answer: The squad held a bake sale and supported a friend through a hard time during rehab.
+            hint: during rehab
+          - zh: 邻居轮流送饭，帮单亲妈妈撑过化疗。
+            answer: Neighbors took turns cooking and supported a friend through a hard time during chemo.
+            hint: during chemo
+      - key: support-financially
+        kind: chunk
+        type: chunk_substitution
+        title: 说经济上支持
+        chunk: supported him financially
+        chunkMeaning: 在经济上支持他
+        direction: zh_to_en
+        items:
+          - zh: 姐姐打工贴补，供弟弟读完职校。
+            answer: His sister worked part-time and supported him financially through vocational school.
+            hint: through vocational school
+          - zh: 基金会连续两年资助这名驻站摄影师。
+            answer: The foundation supported him financially for two years.
+            hint: for two years
+          - zh: 祖父母出房租，让他在外市安心实习。
+            answer: Grandparents covered rent and supported him financially while he interned in another city.
+            hint: while he interned
+      - key: support-the-project
+        kind: chunk
+        type: chunk_substitution
+        title: 说支持项目
+        chunk: support the project
+        chunkMeaning: 支持该项目
+        direction: zh_to_en
+        items:
+          - zh: 当地政府表态会全力支持老城改造工程。
+            answer: The city government said it will support the project to renovate the old town.
+            hint: to renovate the old town
+          - zh: 居民签字 petition，支持社区建风雨操场。
+            answer: Residents signed a petition to support the project for a covered playground.
+            hint: covered playground
+          - zh: 公司预算收紧，但仍决定继续支持试点。
+            answer: Budgets tightened, but the firm still chose to support the project.
+            hint: still chose to
+      - key: support-idea-principle
+        kind: chunk
+        type: chunk_substitution
+        title: 说原则上支持想法
+        chunk: support the idea in principle
+        chunkMeaning: 原则上赞同这一想法
+        direction: zh_to_en
+        items:
+          - zh: 我原则上支持远程办公，但得先定 KPI。
+            answer: I support the idea in principle, but we need KPIs first.
+            hint: but we need KPIs first
+          - zh: 工会原则上支持涨薪提案，细节还要谈。
+            answer: The union supports the idea in principle; details still need talks.
+            hint: details still need talks
+          - zh: 校长原则上支持跨校选课，学分转换待批。
+            answer: The principal supports the idea in principle while credit rules are pending.
+            hint: credit rules are pending
+      - key: support-throughout-process
+        kind: chunk
+        type: chunk_substitution
+        title: 说全程支持
+        chunk: supported me throughout the process
+        chunkMeaning: 整个过程都支持我
+        direction: zh_to_en
+        items:
+          - zh: 移民顾问从填表到面试一路帮我。
+            answer: The consultant supported me throughout the process—from forms to the interview.
+            hint: from forms to the interview
+          - zh: 老伴在她考研那年全程打气。
+            answer: Her partner supported her throughout the process of preparing for grad school.
+            hint: preparing for grad school
+          - zh: IT 师傅装机、调试、培训一条龙顶着。
+            answer: The technician supported me throughout the process of setting up the lab network.
+            hint: setting up the lab network
+      - key: support-family
+        kind: chunk
+        type: chunk_substitution
+        title: 说养家
+        chunk: support his family
+        chunkMeaning: 养活一家人
+        direction: zh_to_en
+        items:
+          - zh: 他打两份工养家。
+            answer: He works two jobs to support his family.
+            hint: works two jobs
+          - zh: 渔业淡季，叔叔出海补贴家用。
+            answer: In the off-season, my uncle fishes extra trips to support his family.
+            hint: fishes extra trips
+          - zh: 她辞职回家，靠网店收入养家。
+            answer: She quit and runs an online shop to support her family.
+            hint: runs an online shop
+      - key: support-conclusion
+        kind: chunk
+        type: chunk_substitution
+        title: 说数据支持结论
+        chunk: the data support this conclusion
+        chunkMeaning: 数据支持这一结论
+        direction: zh_to_en
+        items:
+          - zh: 对照实验显示，数据支持这个结论。
+            answer: The controlled trial shows the data support this conclusion.
+            hint: The controlled trial shows
+          - zh: 审计复检后，数字仍支持原先的指控。
+            answer: After a re-audit, the data support this conclusion about fraud.
+            hint: about fraud
+          - zh: 三份独立报告都指出，证据支持该判断。
+            answer: Three independent reports say the data support this conclusion.
+            hint: Three independent reports
+      - key: support-even-though
+        kind: chunk
+        type: chunk_substitution
+        title: 说虽不同意仍支持
+        chunk: supported his decision even though I wouldn't have chosen it
+        chunkMeaning: 虽非我所选仍支持他的决定
+        direction: zh_to_en
+        items:
+          - zh: 路线我更喜欢另一条，但我支持他的决定。
+            answer: I would have picked another route, but I supported his decision even though I wouldn't have chosen it.
+            hint: I would have picked another route
+          - zh: 战略偏激进，董事仍力挺 CEO 拍板。
+            answer: The strategy felt risky; the board still supported his decision even though they wouldn't have chosen it.
+            hint: felt risky
+          - zh: 配色我不喜欢，可我还支持设计师定稿。
+            answer: I disliked the palette, yet I supported his decision even though I wouldn't have chosen it.
+            hint: disliked the palette
+      - key: support-listen
+        kind: chunk
+        type: chunk_substitution
+        title: 听懂对方说支持
+        chunk: support
+        chunkMeaning: 支持
+        direction: en_to_zh
+        items:
+          - en: We fully support your decision to postpone the launch.
+            answer: 我们完全支持你推迟上线的决定。
+            hint: postpone the launch
+          - en: She supported me throughout the process, even on weekends.
+            answer: 她整个过程都支持我，周末也不例外。
+            hint: even on weekends
+          - en: The numbers support this conclusion, but context still matters.
+            answer: 数字支持这一结论，但背景仍要考量。
+            hint: context still matters
+      - key: support-state
+        type: vocab_sentence_building
+        title: 说支持谁做事、全力支持与养家
+        vocabWord: support
+        vocabMeaning: 支持
+        direction: zh_to_en
+        patterns:
+          - chunk: support someone in
+            items:
+              - zh: 公司支持她在伦敦读一年硕士。
+                answer: The company supports her in studying for a master's in London for a year.
+                hint: for a year
+              - zh: 我们支持儿子学木工而不是纯刷题。
+                answer: We support our son in learning woodworking instead of only drilling exams.
+                hint: learning woodworking
+          - chunk: fully support
+            items:
+              - zh: 导师完全支持她换题。
+                answer: Her adviser fully supports her changing the thesis topic.
+                hint: changing the thesis topic
+              - zh: 村民完全支持修灌溉渠。
+                answer: Villagers fully support building the irrigation canal.
+                hint: building the irrigation canal
+          - chunk: financially support
+            items:
+              - zh: 奖学金在经济上支持她做田野调查。
+                answer: The scholarship financially supports her doing field research.
+                hint: doing field research
+              - zh: 赞助方三年期资助这支青年队。
+                answer: Sponsors financially support the youth team for three years.
+                hint: for three years
+      - key: support-in-other
+        type: pattern_drill
+        title: 说支持别人做别的事
+        pattern: support [someone] in [doing]
+        patternMeaning: 支持某人做……
+        direction: zh_to_en
+        items:
+          - zh: 室友支持我报名马拉松训练营。
+            answer: My roommate supports me in joining the marathon training camp.
+            hint: marathon training camp
+          - zh: 部门支持新人牵头客户复盘会。
+            answer: The department supports new hires in leading client retrospectives.
+            hint: leading client retrospectives
+          - zh: 奶奶支持孙女学手语去特教实习。
+            answer: Grandma supports her granddaughter in learning sign language for special-ed placements.
+            hint: sign language
+      - key: support-through-other
+        type: pattern_drill
+        title: 说陪别人熬过别的事
+        pattern: support [someone] through [something]
+        patternMeaning: 陪伴支持某人度过……
+        direction: zh_to_en
+        items:
+          - zh: 同事陪她熬过亲人离世的头一个月。
+            answer: Coworkers supported her through the first month after her loss.
+            hint: after her loss
+          - zh: 志愿者支持灾民熬过安置点拥挤的冬天。
+            answer: Volunteers supported families through a crowded winter in the shelter.
+            hint: in the shelter
+          - zh: 心理咨询师支持他熬过证劵爆仓后的低谷。
+            answer: A counselor supported him through the slump after his trading account blew up.
+            hint: after his account blew up
+      - key: support-project-other
+        type: pattern_drill
+        title: 说在别的事上支持项目
+        pattern: support [project / plan]
+        patternMeaning: 支持项目或计划
+        direction: zh_to_en
+        items:
+          - zh: 校友基金支持母校建观测站。
+            answer: Alumni funds support the university building an observatory.
+            hint: building an observatory
+          - zh: 欧盟伙伴支持跨境氢能管道计划。
+            answer: EU partners support the cross-border hydrogen pipeline plan.
+            hint: hydrogen pipeline
+          - zh: 村民反对砍树，但支持修观光栈道。
+            answer: Villagers oppose logging but support the scenic boardwalk project.
+            hint: scenic boardwalk
+      - key: support-idea-other
+        type: pattern_drill
+        title: 说原则上支持别的提案
+        pattern: support the idea in principle
+        patternMeaning: 原则上支持想法
+        direction: zh_to_en
+        items:
+          - zh: 医生原则上支持全民筛查，预算另议。
+            answer: Doctors support the idea in principle for universal screening; budget is separate.
+            hint: universal screening
+          - zh: 租户原则上支持涨保安费，涨幅待谈。
+            answer: Tenants support the idea in principle of higher security fees; the rate is TBD.
+            hint: security fees
+          - zh: 学生会原则上支持夜读灯改造。
+            answer: The student union supports the idea in principle of upgrading dorm reading lights.
+            hint: upgrading dorm reading lights
+      - key: support-family-other
+        type: pattern_drill
+        title: 说用别的方式养家
+        pattern: support [family]
+        patternMeaning: 养家；供养家人
+        direction: zh_to_en
+        items:
+          - zh: 姐姐靠翻译副业养家。
+            answer: My sister supports her family with freelance translation.
+            hint: freelance translation
+          - zh: 灾后他开皮卡送货养家。
+            answer: After the quake, he supports his family driving a pickup for deliveries.
+            hint: driving a pickup
+          - zh: 渔民休渔期打零工养家。
+            answer: During the fishing ban, he does odd jobs to support his family.
+            hint: odd jobs
+      - key: support-conclusion-other
+        type: pattern_drill
+        title: 说别处的证据支持结论
+        pattern: '[data / evidence] support [conclusion]'
+        patternMeaning: 证据支持结论
+        direction: zh_to_en
+        items:
+          - zh: 卫星图支持洪水预警的推论。
+            answer: Satellite images support the conclusion about flood risk.
+            hint: flood risk
+          - zh: 用户日志支持「卡顿来自第三方插件」的判断。
+            answer: User logs support the conclusion that lag came from a third-party plugin.
+            hint: third-party plugin
+          - zh: 质谱结果支持污染物来自上游工厂。
+            answer: Mass-spec results support the conclusion that pollutants came from an upstream plant.
+            hint: upstream plant
+      - key: support-through-build
+        type: sentence_decomposition
+        title: 把陪伴支持说完整
+        sourceKind: chunk
+        sourceText: supported him through a difficult period
+        fullSentence: When his startup failed, coworkers supported him through a difficult period until he landed a stable role.
+        fullSentenceZh: 创业失败后，同事陪他熬过艰难阶段，直到他找到稳定工作。
+        levels:
+          - level: 1
+            label: 核心句
+            en: Coworkers supported him through a difficult period.
+            zh: 同事陪他熬过一段艰难时期。
+            highlight: ''
+            hint: 先说陪伴支持
+          - level: 2
+            label: 加原因
+            en: After his startup failed, coworkers supported him through a difficult period.
+            zh: 创业失败后，同事陪他熬过艰难阶段。
+            highlight: After his startup failed
+            hint: 补上创业失败
+          - level: 3
+            label: 完整句
+            en: When his startup failed, coworkers supported him through a difficult period until he landed a stable role.
+            zh: 创业失败后，同事陪他熬过艰难阶段，直到他找到稳定工作。
+            highlight: until he landed a stable role
+            hint: 补上直到找到工作
+      - key: support-fully-build
+        type: sentence_decomposition
+        title: 把完全支持说完整
+        sourceKind: chunk
+        sourceText: fully support your decision
+        fullSentence: "I've read the risk memo, and I fully support your decision to ship the patch tonight."
+        fullSentenceZh: 我看过风险备忘录了，完全支持你今晚发布补丁的决定。
+        levels:
+          - level: 1
+            label: 核心句
+            en: I fully support your decision.
+            zh: 我完全支持你的决定。
+            highlight: ''
+            hint: 先说完完全支持
+          - level: 2
+            label: 加动作
+            en: I fully support your decision to ship the patch tonight.
+            zh: 我完全支持你今晚发布补丁的决定。
+            highlight: to ship the patch tonight
+            hint: 加上今晚发补丁
+          - level: 3
+            label: 完整句
+            en: "I've read the risk memo, and I fully support your decision to ship the patch tonight."
+            zh: 我看过风险备忘录了，完全支持你今晚发布补丁的决定。
+            highlight: I've read the risk memo
+            hint: 补上已读风险备忘

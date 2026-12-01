@@ -1,0 +1,43 @@
+learning:
+  exercises:
+    pipeline:
+      - key: its-up-to-you
+        kind: chunk
+        type: chunk_substitution
+        title: It's up to you：你决定、Alex 决定、不是我定
+        chunk: It's up to you.
+        chunkMeaning: 你决定吧。
+        direction: zh_to_en
+        items:
+          - zh: 你决定吧。
+            answer: It's up to you.
+            hint: 让对方做选择
+          - zh: Alex，你决定吧。
+            answer: It's up to you, Alex.
+            hint: 人名可以跟在后面
+          - zh: 咖啡还是茶？你决定吧。
+            answer: 'A: Coffee or tea? B: It''s up to you.'
+            hint: Coffee or tea 是对方在问
+          - zh: 不是我决定。你决定吧。
+            answer: It's not up to me. It's up to you.
+            hint: not up to me 是不是我定
+          - zh: 哪个都行，你来定。
+            answer: Either is fine. It's up to you.
+            hint: Either is fine 先说都行
+      - key: its-up-to-you-listen
+        kind: chunk
+        type: chunk_substitution
+        title: 听懂你决定吧
+        chunk: It's up to you.
+        chunkMeaning: 你决定吧。
+        direction: en_to_zh
+        items:
+          - en: It's up to her.
+            answer: 她决定吧。
+            hint: her 是她
+          - en: It's up to you guys.
+            answer: 你们决定吧。
+            hint: you guys 是你们
+          - en: 'A: Coffee or tea? B: It''s up to you.'
+            answer: A：咖啡还是茶？B：你决定吧。
+            hint: Coffee or tea 是咖啡还是茶

@@ -1,0 +1,386 @@
+learning:
+  exercises:
+    pipeline:
+      - key: wish-had-more-time
+        kind: chunk
+        type: chunk_substitution
+        title: 说但愿时间更多（虚拟）
+        chunk: wish I had more time
+        chunkMeaning: 真希望此刻能有更多时间（与事实相反）
+        direction: zh_to_en
+        items:
+          - zh: 我真希望时间能多点儿。
+            answer: I wish I had more time.
+            hint: I wish I had more time
+          - zh: 截止日前夜，人人都叹时间不够。
+            answer: On the eve of the deadline, everyone wishes they had more time.
+            hint: wishes they had
+          - zh: 陪娃时还在回邮件，妈妈恨不得一天四十八小时。
+            answer: Answering email while with the kids, she wishes she had more time.
+            hint: while with the kids
+      - key: wish-had-started-earlier
+        kind: chunk
+        type: chunk_substitution
+        title: 说但愿早点开始（过去虚拟）
+        chunk: wish I had started earlier
+        chunkMeaning: 后悔没更早动手
+        direction: zh_to_en
+        items:
+          - zh: 我真希望早点开始做。
+            answer: I wish I had started earlier.
+            hint: I wish I had started earlier
+          - zh: 体检报告出来，他才懊悔没早锻炼。
+            answer: After the report, he wishes he had started earlier.
+            hint: After the report
+          - zh: 项目延期后，团队都后悔筹备晚了。
+            answer: After the delay, the team wishes it had started earlier.
+            hint: wishes it had started
+      - key: wish-you-good-luck
+        kind: chunk
+        type: chunk_substitution
+        title: 说祝你顺利／祝好运
+        chunk: wish you good luck
+        chunkMeaning: 祝你成功（祝愿，非虚拟）
+        direction: zh_to_en
+        items:
+          - zh: 祝你好运！
+            answer: I wish you good luck.
+            hint: I wish you good luck
+          - zh: 上台前队友拍肩：祝你发挥顺利。
+            answer: Before going on stage, a teammate said, "I wish you good luck."
+            hint: Before going on stage
+          - zh: 邮件结尾常用一句：祝投标成功。
+            answer: Emails often end with "We wish you good luck on the bid."
+            hint: on the bid
+      - key: wish-luck-interview
+        kind: chunk
+        type: chunk_substitution
+        title: 说祝面试顺利
+        chunk: wish you luck with the interview
+        chunkMeaning: 祝你在面试中好运
+        direction: zh_to_en
+        items:
+          - zh: 祝你面试顺利！
+            answer: I wish you luck with the interview.
+            hint: I wish you luck with the interview
+          - zh: HR 在电话里说："面试加油。"
+            answer: HR said on the call, "We wish you luck with the interview."
+            hint: on the call
+          - zh: 室友早起只为跟你说一声保重。
+            answer: My roommate got up early to wish me luck with the interview.
+            hint: got up early
+      - key: wish-past-vs-luck
+        kind: chunk
+        type: chunk_substitution
+        title: 分清遗憾 wish 与祝愿 wish
+        chunk: wish + past / wish someone luck
+        chunkMeaning: 虚拟遗憾 vs 当面祝愿
+        direction: zh_to_en
+        items:
+          - zh: 我没去参加，但愿我当时在场。（遗憾）
+            answer: I didn't go—I wish I had been there.
+            hint: I wish I had been there
+          - zh: 你去比赛吧，我祝你赢。（祝愿）
+            answer: You go compete—I wish you good luck.
+            hint: I wish you good luck
+          - zh: 她没去派对，只发了条祝玩得开心。（祝愿，不是虚拟）
+            answer: She skipped the party but wished everyone a good time.
+            hint: wished everyone a good time
+      - key: wish-to-speak-manager
+        kind: chunk
+        type: chunk_substitution
+        title: 说正式要求见经理
+        chunk: wish to speak to the manager
+        chunkMeaning: 希望与经理通话（正式用语）
+        direction: zh_to_en
+        items:
+          - zh: 我想和经理谈一下。
+            answer: I wish to speak to the manager.
+            hint: I wish to speak to the manager
+          - zh: 前台记录：客人要求见值班经理。
+            answer: The desk logged that the guest wishes to speak to the manager.
+            hint: The desk logged
+          - zh: 投诉信开头往往很正式。
+            answer: Complaint letters open with "We wish to speak to the manager."
+            hint: Complaint letters open
+      - key: wish-neighbours-would
+        kind: chunk
+        type: chunk_substitution
+        title: 说但愿邻居能小声点
+        chunk: wish the neighbours would turn it down
+        chunkMeaning: 希望他们能把声音关小（wish + would）
+        direction: zh_to_en
+        items:
+          - zh: 真希望邻居能把音乐关小声。
+            answer: I wish the neighbours would turn it down.
+            hint: I wish the neighbours would
+          - zh: 午夜还在装修，住户只能叹气。
+            answer: Renovation at midnight—everyone wishes the neighbours would turn it down.
+            hint: Renovation at midnight
+          - zh: 她没说出口，心里却盼对方自觉。
+            answer: She didn't say it, but wishes the neighbours would turn it down.
+            hint: didn't say it
+      - key: really-wish-knew-answer
+        kind: chunk
+        type: chunk_substitution
+        title: 说真希望知道答案
+        chunk: really wish I knew the answer
+        chunkMeaning: 恨不得此刻就知道答案
+        direction: zh_to_en
+        items:
+          - zh: 我真希望我知道答案。
+            answer: I really wish I knew the answer.
+            hint: I really wish I knew
+          - zh: 考场上多空题，学生心里都念叨这句。
+            answer: With blanks on the test, students really wish they knew the answer.
+            hint: With blanks on the test
+          - zh: 侦探盯着证物，恨不得立刻破案。
+            answer: Staring at the clue, the detective really wishes he knew the answer.
+            hint: Staring at the clue
+      - key: wish-could-help
+        kind: chunk
+        type: chunk_substitution
+        title: 说但愿我能帮上忙
+        chunk: wish I could help
+        chunkMeaning: 可惜现在帮不上
+        direction: zh_to_en
+        items:
+          - zh: 我真希望我能帮忙。
+            answer: I wish I could help.
+            hint: I wish I could help
+          - zh: 他在国外，只能电话里表达歉意。
+            answer: He's abroad and can only say, "I wish I could help."
+            hint: He's abroad
+          - zh: 护士加班到极限，仍对家属说力不从心。
+            answer: Exhausted, the nurse says, "I wish I could help more."
+            hint: I wish I could help more
+      - key: wish-id-listened
+        kind: chunk
+        type: chunk_substitution
+        title: 说后悔没听你的
+        chunk: wish I'd listened to you
+        chunkMeaning: 要是当初听你的就好了
+        direction: zh_to_en
+        items:
+          - zh: 我真希望我当初听你的。
+            answer: I wish I'd listened to you.
+            hint: I wish I'd listened to you
+          - zh: 股票腰斩后，他夜夜后悔没早卖。
+            answer: After the crash, he wishes he'd listened to you.
+            hint: After the crash
+          - zh: 合同签了才发现坑，团队异口同声。
+            answer: Once the contract trapped them, the team wished they'd listened to you.
+            hint: Once the contract trapped them
+      - key: wish-him-well
+        kind: chunk
+        type: chunk_substitution
+        title: 说祝他一切顺利
+        chunk: wish him well
+        chunkMeaning: 祝愿他过得好
+        direction: zh_to_en
+        items:
+          - zh: 我祝他一切顺利。
+            answer: I wish him well.
+            hint: I wish him well
+          - zh: 离职欢送会上，同事纷纷告别祝福。
+            answer: At the send-off, coworkers wish him well.
+            hint: At the send-off
+          - zh: 即便分手，她仍短信说希望他好。
+            answer: Even after the breakup, she texts to wish him well.
+            hint: Even after the breakup
+      - key: wish-listen
+        kind: chunk
+        type: chunk_substitution
+        title: 听懂 wish 是遗憾还是祝愿
+        chunk: wish
+        chunkMeaning: 但愿；祝愿
+        direction: en_to_zh
+        items:
+          - en: I wish I had more time, but the meeting starts now.
+            answer: 我真希望时间多些，但会议现在要开始了。
+            hint: but the meeting starts now
+          - en: We wish you good luck on the interview tomorrow.
+            answer: 祝你明天面试好运。
+            hint: on the interview tomorrow
+          - en: I wish the neighbours would turn it down at night.
+            answer: 我希望邻居晚上能把声音关小。
+            hint: at night
+      - key: wish-state
+        type: vocab_sentence_building
+        title: 区分虚拟 wish、祝愿与 wish to
+        vocabWord: wish
+        vocabMeaning: 但愿；祝愿
+        direction: zh_to_en
+        patterns:
+          - chunk: wish I had / wish I'd
+            items:
+              - zh: 钱包还在就好了。（与现在相反）
+                answer: I wish I had my wallet right now.
+                hint: right now
+              - zh: 当时听你就好了。（过去遗憾）
+                answer: I wish I'd listened to you back then.
+                hint: back then
+          - chunk: wish you good luck
+            items:
+              - zh: 决赛加油，祝你们夺冠。
+                answer: Good luck in the final—we wish you good luck.
+                hint: in the final
+              - zh: 爷爷挥手说：好好考。
+                answer: Grandpa waved and wished you good luck on the exam.
+                hint: on the exam
+          - chunk: wish to
+            items:
+              - zh: 我希望能书面确认条款。
+                answer: I wish to confirm the terms in writing.
+                hint: in writing
+              - zh: 来访者正式提出约见负责人。
+                answer: The visitor wishes to meet the person in charge.
+                hint: meet the person in charge
+      - key: wish-past-other
+        type: pattern_drill
+        title: 对别的事表示虚拟遗憾
+        pattern: wish + past (simple / perfect)
+        patternMeaning: 但愿现在不同／后悔过去
+        direction: zh_to_en
+        items:
+          - zh: 她真希望自己会说日语。
+            answer: She wishes she spoke Japanese.
+            hint: spoke Japanese
+          - zh: 后悔没把合同多核一遍。
+            answer: I wish I'd double-checked the contract.
+            hint: double-checked the contract
+          - zh: 天气好就好了，我们能去远足。
+            answer: I wish the weather were better so we could hike.
+            hint: were better；could hike
+      - key: wish-someone-luck-other
+        type: pattern_drill
+        title: 给别人别的好祝愿
+        pattern: wish [someone] [good luck / well]
+        patternMeaning: 祝某人顺利
+        direction: zh_to_en
+        items:
+          - zh: 全体同事祝你晋升成功。
+            answer: The whole team wishes you good luck with the promotion.
+            hint: with the promotion
+          - zh: 分手后仍祝前任幸福。
+            answer: After splitting, they still wish each other well.
+            hint: wish each other well
+          - zh: 选手上场前，教练只说一句保重。
+            answer: Before the match, the coach wishes them good luck and nothing more.
+            hint: good luck and nothing more
+      - key: wish-would-other
+        type: pattern_drill
+        title: 但愿别人会做某事
+        pattern: wish [someone] would [verb]
+        patternMeaning: 盼望对方改变行为
+        direction: zh_to_en
+        items:
+          - zh: 但愿老板能早点回邮件。
+            answer: I wish the boss would reply to emails sooner.
+            hint: reply to emails sooner
+          - zh: 室友总忘关灯，真希望他能记得。
+            answer: I wish my roommate would remember to turn off the lights.
+            hint: remember to turn off the lights
+          - zh: 客户盼供应商主动更新进度。
+            answer: Clients wish vendors would send progress updates.
+            hint: send progress updates
+      - key: wish-to-other
+        type: pattern_drill
+        title: 正式表示想做某事
+        pattern: wish to [verb]
+        patternMeaning: 意欲（正式）
+        direction: zh_to_en
+        items:
+          - zh: 本人希望撤回先前声明。
+            answer: I wish to withdraw my earlier statement.
+            hint: withdraw my earlier statement
+          - zh: 董事会意欲重组管理层。
+            answer: The board wishes to reshuffle management.
+            hint: reshuffle management
+          - zh: 申请人正式请求查阅档案。
+            answer: The applicant wishes to inspect the file.
+            hint: inspect the file
+      - key: wish-could-other
+        type: pattern_drill
+        title: 但愿能力允许做别的事
+        pattern: wish I could [verb]
+        patternMeaning: 恨不能……
+        direction: zh_to_en
+        items:
+          - zh: 真希望我能飞过去陪你。
+            answer: I wish I could fly over and be with you.
+            hint: fly over and be with you
+          - zh: 预算不够，经理只能口头支持。
+            answer: Budget's tight—the manager wishes she could fund it.
+            hint: fund it
+          - zh: 医生想多留一会儿，但下一台手术在等。
+            answer: The doctor wishes he could stay longer, but another surgery waits.
+            hint: another surgery waits
+      - key: wish-regret-other
+        type: pattern_drill
+        title: 对别的过去后悔
+        pattern: wish I'd [past participle]
+        patternMeaning: 后悔当时没……
+        direction: zh_to_en
+        items:
+          - zh: 后悔没备份硬盘。
+            answer: I wish I'd backed up the hard drive.
+            hint: backed up the hard drive
+          - zh: 她懊悔没趁低价买房。
+            answer: She wishes she'd bought the flat when prices were low.
+            hint: when prices were low
+          - zh: 团队都但愿早点发现漏洞。
+            answer: The team wishes they'd spotted the bug earlier.
+            hint: spotted the bug earlier
+      - key: wish-had-time-build
+        type: sentence_decomposition
+        title: 把但愿时间够说完整
+        sourceKind: chunk
+        sourceText: wish I had more time
+        fullSentence: I wish I had more time to proofread, but the editor needs the draft in ten minutes.
+        fullSentenceZh: 我真希望多点时间校对，但编辑十分钟内就要稿。
+        levels:
+          - level: 1
+            label: 核心句
+            en: I wish I had more time.
+            zh: 我真希望时间多些。
+            highlight: ''
+            hint: 先说但愿时间更多
+          - level: 2
+            label: 加用途
+            en: I wish I had more time to proofread.
+            zh: 我真希望有时间再校对一遍。
+            highlight: to proofread
+            hint: 加上校对
+          - level: 3
+            label: 完整句
+            en: I wish I had more time to proofread, but the editor needs the draft in ten minutes.
+            zh: 我真希望多点时间校对，但编辑十分钟内就要稿。
+            highlight: in ten minutes
+            hint: 补上十分钟交稿的压力
+      - key: wish-luck-build
+        type: sentence_decomposition
+        title: 把祝好运说完整
+        sourceKind: chunk
+        sourceText: wish you good luck
+        fullSentence: Before you walk into the room, I wish you good luck and mean every word of it.
+        fullSentenceZh: 进考场前，我真心祝你一切顺利。
+        levels:
+          - level: 1
+            label: 核心句
+            en: I wish you good luck.
+            zh: 祝你好运。
+            highlight: ''
+            hint: 先说祝好运
+          - level: 2
+            label: 加时机
+            en: Before you walk in, I wish you good luck.
+            zh: 你进去前，我祝你顺利。
+            highlight: Before you walk in
+            hint: 加上进去之前
+          - level: 3
+            label: 完整句
+            en: Before you walk into the room, I wish you good luck and mean every word of it.
+            zh: 进考场前，我真心祝你一切顺利。
+            highlight: mean every word of it
+            hint: 强调是真心祝愿

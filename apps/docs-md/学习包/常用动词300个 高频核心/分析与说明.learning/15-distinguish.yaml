@@ -1,0 +1,386 @@
+learning:
+  exercises:
+    pipeline:
+      - key: distinguish-fact-from-opinion
+        kind: chunk
+        type: chunk_substitution
+        title: 说把事实和观点分开
+        chunk: distinguish fact from opinion
+        chunkMeaning: 区分事实与看法
+        direction: zh_to_en
+        items:
+          - zh: 写作时要能区分事实和观点。
+            answer: In writing, you need to distinguish fact from opinion.
+            hint: In writing
+          - zh: 老师要求学生区分事实和观点。
+            answer: The teacher asked students to distinguish fact from opinion.
+            hint: asked students to
+          - zh: 混着听新闻时，先学会区分事实和观点。
+            answer: When you follow the news, learn to distinguish fact from opinion first.
+            hint: follow the news
+      - key: distinguish-between-cause-correlation
+        kind: chunk
+        type: chunk_substitution
+        title: 说区分因果与相关
+        chunk: distinguish between cause and correlation
+        chunkMeaning: 分清因果关系与相关关系
+        direction: zh_to_en
+        items:
+          - zh: 读数据时要区分因果关系和相关关系。
+            answer: When you read data, distinguish between cause and correlation.
+            hint: When you read data
+          - zh: 这门课强调要区分因果与相关。
+            answer: This course emphasizes that you must distinguish between cause and correlation.
+            hint: emphasizes
+          - zh: 他不擅长区分因果和相关，结论容易偏。
+            answer: He is not good at distinguishing between cause and correlation, so his conclusions drift.
+            hint: conclusions drift
+      - key: clearly-distinguish-two-meanings
+        kind: chunk
+        type: chunk_substitution
+        title: 说把两个意思分清
+        chunk: clearly distinguish the two meanings
+        chunkMeaning: 清楚区分两种含义
+        direction: zh_to_en
+        items:
+          - zh: 例句要能清楚区分这两个意思。
+            answer: The examples should clearly distinguish the two meanings.
+            hint: The examples should
+          - zh: 词典条目清楚区分了两种用法。
+            answer: The entry clearly distinguishes the two meanings.
+            hint: The entry
+          - zh: 没上下文时，很难清楚区分这两个意思。
+            answer: Without context, it is hard to clearly distinguish the two meanings.
+            hint: Without context
+      - key: carefully-distinguish-intention-prediction
+        kind: chunk
+        type: chunk_substitution
+        title: 说把意图和预测分开
+        chunk: carefully distinguish intention from prediction
+        chunkMeaning: 细辨意图与预测
+        direction: zh_to_en
+        items:
+          - zh: 分析措辞时要仔细区分意图和预测。
+            answer: When you analyze wording, carefully distinguish intention from prediction.
+            hint: analyze wording
+          - zh: 评审时我们要仔细区分意图与预测。
+            answer: In review, we carefully distinguish intention from prediction.
+            hint: In review
+          - zh: 把计划和预言混了，就没仔细区分意图和预测。
+            answer: If you mix plans with prophecies, you did not carefully distinguish intention from prediction.
+            hint: mix plans with prophecies
+      - key: framework-distinguishes-three-types
+        kind: chunk
+        type: chunk_substitution
+        title: 说框架分出三类
+        chunk: framework distinguishes three types of change
+        chunkMeaning: 框架划出三种变化类型
+        direction: zh_to_en
+        items:
+          - zh: 这个框架区分了三种变化类型。
+            answer: This framework distinguishes three types of change.
+            hint: This framework
+          - zh: 教材里的框架区分三类变化。
+            answer: The framework in the textbook distinguishes three types of change.
+            hint: in the textbook
+          - zh: 用新框架能否区分三种变化？
+            answer: Can the new framework distinguish three types of change?
+            hint: Can the new framework
+      - key: distinguish-grammatical-natural
+        kind: chunk
+        type: chunk_substitution
+        title: 说分清语法可能和日常用法
+        chunk: distinguish grammatical possibility from natural everyday usage
+        chunkMeaning: 分清语法上可行与自然口语
+        direction: zh_to_en
+        items:
+          - zh: 学英语要区分语法可能性和自然日常用法。
+            answer: In English learning, distinguish grammatical possibility from natural everyday usage.
+            hint: In English learning
+          - zh: 这类例子帮助区分语法可行与地道说法。
+            answer: These examples help distinguish grammatical possibility from natural everyday usage.
+            hint: help
+          - zh: 只背规则的人常常分不清语法可能和自然用法。
+            answer: People who only memorize rules often fail to distinguish grammatical possibility from natural everyday usage.
+            hint: fail to
+      - key: distinguish-yourself-round
+        kind: chunk
+        type: chunk_substitution
+        title: 说表现出色
+        chunk: distinguished herself in the final round
+        chunkMeaning: 决赛中脱颖而出
+        direction: zh_to_en
+        items:
+          - zh: 她在决赛中表现出色。
+            answer: She distinguished herself in the final round.
+            hint: She distinguished herself
+          - zh: 他在最后一轮答辩中脱颖而出。
+            answer: He distinguished himself in the final round of the defense.
+            hint: the defense
+          - zh: 团队希望有人在决赛里脱颖而出。
+            answer: The team hopes someone will distinguish themselves in the final round.
+            hint: hopes someone will
+      - key: easy-to-distinguish-sounds
+        kind: chunk
+        type: chunk_substitution
+        title: 说两个音不好分辨
+        chunk: two sounds are not always easy to distinguish
+        chunkMeaning: 两种读音未必好辨
+        direction: zh_to_en
+        items:
+          - zh: 这两个音不总是好区分。
+            answer: These two sounds are not always easy to distinguish.
+            hint: These two sounds
+          - zh: 背景噪音下，两个音更难分辨。
+            answer: With background noise, the two sounds are not always easy to distinguish.
+            hint: background noise
+          - zh: 新人觉得这两个音不容易区分。
+            answer: Beginners find that the two sounds are not always easy to distinguish.
+            hint: Beginners find
+      - key: distinguish-shape-dark
+        kind: chunk
+        type: chunk_substitution
+        title: 说在暗处辨出轮廓
+        chunk: could just distinguish a shape in the dark
+        chunkMeaning: 黑暗中勉强看出形状
+        direction: zh_to_en
+        items:
+          - zh: 他在黑暗中只能勉强看出一个轮廓。
+            answer: He could just distinguish a shape in the dark.
+            hint: He could just
+          - zh: 雾太大，我只能在暗处辨出一个形状。
+            answer: In the fog I could just distinguish a shape in the dark.
+            hint: In the fog
+          - zh: 离得远了，很难在暗处辨出形状。
+            answer: From far away, you could barely distinguish a shape in the dark.
+            hint: From far away
+      - key: carefully-distinguish-chunk
+        kind: chunk
+        type: chunk_substitution
+        title: 说仔细区分
+        chunk: carefully distinguish
+        chunkMeaning: 仔细辨别
+        direction: zh_to_en
+        items:
+          - zh: 答题前请仔细区分相近选项。
+            answer: Before answering, carefully distinguish the similar options.
+            hint: similar options
+          - zh: 编辑会仔细区分语气差异。
+            answer: The editor will carefully distinguish differences in tone.
+            hint: differences in tone
+          - zh: 我们得仔细区分两个版本的含义。
+            answer: We need to carefully distinguish the meanings of the two versions.
+            hint: the two versions
+      - key: distinguish-listen
+        kind: chunk
+        type: chunk_substitution
+        title: 听懂区分什么
+        chunk: distinguish
+        chunkMeaning: 区分
+        direction: en_to_zh
+        items:
+          - en: You must distinguish fact from opinion before you quote the article.
+            answer: 引用文章前，你必须把事实和观点分开。
+            hint: quote the article
+          - en: The guide clearly distinguishes the two meanings with fresh examples.
+            answer: 指南用新例子清楚区分了两种含义。
+            hint: fresh examples
+          - en: She distinguished herself in the final round and won the scholarship.
+            answer: 她在决赛中脱颖而出，拿到了奖学金。
+            hint: won the scholarship
+      - key: distinguish-between-listen
+        kind: chunk
+        type: chunk_substitution
+        title: 听懂区分两者之间
+        chunk: distinguish between
+        chunkMeaning: 区分……之间
+        direction: en_to_zh
+        items:
+          - en: Can you distinguish between cause and correlation in this chart?
+            answer: 你能在这张图里分清因果和相关吗？
+            hint: in this chart
+          - en: Learners should distinguish between grammatical possibility and everyday usage.
+            answer: 学习者应区分语法上的可能性和日常用法。
+            hint: grammatical possibility
+          - en: The framework distinguishes between three types of change.
+            answer: 该框架区分了三种变化类型。
+            hint: three types of change
+      - key: distinguish-state
+        type: vocab_sentence_building
+        title: 说区分事实、因果与含义
+        vocabWord: distinguish
+        vocabMeaning: 区分
+        direction: zh_to_en
+        patterns:
+          - chunk: distinguish fact from opinion
+            items:
+              - zh: 评论里要区分事实和观点。
+                answer: In comments, distinguish fact from opinion.
+                hint: In comments
+              - zh: 孩子也得慢慢学会区分事实与观点。
+                answer: Kids also need to learn to distinguish fact from opinion over time.
+                hint: over time
+          - chunk: distinguish between cause and correlation
+            items:
+              - zh: 统计课教我们区分因果与相关。
+                answer: Statistics class teaches us to distinguish between cause and correlation.
+                hint: Statistics class
+              - zh: 他仍分不清因果和相关。
+                answer: He still cannot distinguish between cause and correlation.
+                hint: still cannot
+          - chunk: clearly distinguish the two meanings
+            items:
+              - zh: 讲义应清楚区分这两种意思。
+                answer: The handout should clearly distinguish the two meanings.
+                hint: handout
+              - zh: 你能用一句话清楚区分两个含义吗？
+                answer: Can you clearly distinguish the two meanings in one sentence?
+                hint: in one sentence
+      - key: distinguish-from-other
+        type: pattern_drill
+        title: 说把别的事物区分开
+        pattern: distinguish [something] from [something]
+        patternMeaning: 把A和B区分开
+        direction: zh_to_en
+        items:
+          - zh: 要区分产品与营销话术。
+            answer: Distinguish the product from the marketing hype.
+            hint: marketing hype
+          - zh: 她在区分原件与复印件。
+            answer: She is distinguishing the original from the copy.
+            hint: original；copy
+          - zh: 医生区分过敏与感染症状。
+            answer: Doctors distinguish allergy symptoms from infection symptoms.
+            hint: allergy symptoms
+      - key: distinguish-between-other
+        type: pattern_drill
+        title: 说区分别的两者
+        pattern: distinguish between [something] and [something]
+        patternMeaning: 区分A与B
+        direction: zh_to_en
+        items:
+          - zh: 合同里要区分责任与权利。
+            answer: In the contract, distinguish between liability and rights.
+            hint: liability
+          - zh: 经理要求区分短期波动与长期趋势。
+            answer: The manager asked us to distinguish between short-term noise and long-term trends.
+            hint: short-term noise
+          - zh: 你能区分假设与证据吗？
+            answer: Can you distinguish between assumptions and evidence?
+            hint: assumptions
+      - key: distinguish-types-other
+        type: pattern_drill
+        title: 说区分别的类型
+        pattern: distinguish [types/categories]
+        patternMeaning: 区分类型
+        direction: zh_to_en
+        items:
+          - zh: 标签应区分正式与非正式语体。
+            answer: Labels should distinguish formal and informal registers.
+            hint: registers
+          - zh: 系统要能区分人工流量与机器人流量。
+            answer: The system must distinguish human traffic from bot traffic.
+            hint: bot traffic
+          - zh: 教材区分四种错误类型。
+            answer: The textbook distinguishes four types of errors.
+            hint: four types of errors
+      - key: clearly-distinguish-other
+        type: pattern_drill
+        title: 在别的话题上清楚区分
+        pattern: clearly distinguish [something]
+        patternMeaning: 清楚区分
+        direction: zh_to_en
+        items:
+          - zh: 图例应清楚区分各数据系列。
+            answer: The legend should clearly distinguish each data series.
+            hint: data series
+          - zh: 演讲者清楚区分了两种政策路径。
+            answer: The speaker clearly distinguished the two policy paths.
+            hint: policy paths
+          - zh: 请清楚区分用户可见错误与内部日志。
+            answer: Please clearly distinguish user-facing errors from internal logs.
+            hint: user-facing errors
+      - key: distinguish-yourself-other
+        type: pattern_drill
+        title: 说在别的场合脱颖而出
+        pattern: distinguish yourself
+        patternMeaning: 表现出色
+        direction: zh_to_en
+        items:
+          - zh: 他希望在客户演示中脱颖而出。
+            answer: He wants to distinguish himself in the client demo.
+            hint: client demo
+          - zh: 新人靠细节在项目中脱颖而出。
+            answer: The newcomer distinguished herself on the project through attention to detail.
+            hint: attention to detail
+          - zh: 别只靠口号，用结果脱颖而出。
+            answer: Do not rely on slogans—distinguish yourself with results.
+            hint: with results
+      - key: distinguish-one-from-another-other
+        type: pattern_drill
+        title: 说辨别彼此不同
+        pattern: distinguish one thing from another
+        patternMeaning: 将一物与另一物区分开
+        direction: zh_to_en
+        items:
+          - zh: 这些特征把新产品和旧款区分开。
+            answer: These features distinguish the new product from the older model.
+            hint: older model
+          - zh: 颜色帮助用户把按钮彼此区分开。
+            answer: Color helps users distinguish one button from another.
+            hint: one button from another
+          - zh: 培训教我们如何区分相似但不同的结构。
+            answer: Training teaches us how to distinguish one structure from another when they look similar.
+            hint: when they look similar
+      - key: distinguish-fact-build
+        type: sentence_decomposition
+        title: 把区分事实和观点说完整
+        sourceKind: chunk
+        sourceText: distinguish fact from opinion
+        fullSentence: Before you share the post, distinguish fact from opinion and cite sources for anything you present as fact.
+        fullSentenceZh: 转发前先区分事实与观点；凡当作事实写的，都要注明出处。
+        levels:
+          - level: 1
+            label: 核心句
+            en: Distinguish fact from opinion.
+            zh: 区分事实与观点。
+            highlight: ''
+            hint: 先说区分事实和观点
+          - level: 2
+            label: 加时间
+            en: Before you share the post, distinguish fact from opinion.
+            zh: 转发前先区分事实与观点。
+            highlight: Before you share the post
+            hint: 补上转发前
+          - level: 3
+            label: 完整句
+            en: Before you share the post, distinguish fact from opinion and cite sources for anything you present as fact.
+            zh: 转发前先区分事实与观点；凡当作事实写的，都要注明出处。
+            highlight: cite sources
+            hint: 补上注明出处
+      - key: distinguish-between-build
+        type: sentence_decomposition
+        title: 把区分因果与相关说完整
+        sourceKind: chunk
+        sourceText: distinguish between cause and correlation
+        fullSentence: When you read the headline, distinguish between cause and correlation before you change your habits.
+        fullSentenceZh: 看到标题时，先分清因果与相关，再决定是否改习惯。
+        levels:
+          - level: 1
+            label: 核心句
+            en: Distinguish between cause and correlation.
+            zh: 区分因果关系与相关关系。
+            highlight: ''
+            hint: 先说区分因果与相关
+          - level: 2
+            label: 加情境
+            en: When you read the headline, distinguish between cause and correlation.
+            zh: 看标题时要区分因果与相关。
+            highlight: When you read the headline
+            hint: 加上看标题时
+          - level: 3
+            label: 完整句
+            en: When you read the headline, distinguish between cause and correlation before you change your habits.
+            zh: 看到标题时，先分清因果与相关，再决定是否改习惯。
+            highlight: before you change your habits
+            hint: 补上再改习惯

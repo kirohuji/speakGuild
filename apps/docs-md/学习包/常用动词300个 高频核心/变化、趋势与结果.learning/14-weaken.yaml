@@ -1,0 +1,386 @@
+learning:
+  exercises:
+    pipeline:
+      - key: change-weakened-security
+        kind: chunk
+        type: chunk_substitution
+        title: 说改动削弱了安全
+        chunk: change weakened security
+        chunkMeaning: 改动削弱了安全性
+        direction: zh_to_en
+        items:
+          - zh: 这次改动把安全削弱了。
+            answer: The change weakened security.
+            hint: The change weakened security
+          - zh: 为方便调试默认开了匿名上传，风险陡增。
+            answer: Anonymous uploads for debugging show the change weakened security.
+            hint: Anonymous uploads
+          - zh: 回滚失败把双因子校验也一起关掉了。
+            answer: A botched rollback meant the change weakened security badly.
+            hint: botched rollback
+      - key: demand-began-weaken
+        kind: chunk
+        type: chunk_substitution
+        title: 说需求开始走弱
+        chunk: demand began to weaken
+        chunkMeaning: 需求开始减弱
+        direction: zh_to_en
+        items:
+          - zh: 需求开始往下走了。
+            answer: Demand began to weaken.
+            hint: Demand began to weaken
+          - zh: 补贴政策到期后，电动车咨询量降温。
+            answer: After subsidies ended, demand began to weaken for EVs.
+            hint: for EVs
+          - zh: 暑假结束，海滨民宿询价电话变少。
+            answer: Post-summer, demand began to weaken at seaside rentals.
+            hint: seaside rentals
+      - key: evidence-weakens-argument
+        kind: chunk
+        type: chunk_substitution
+        title: 说证据削弱论点
+        chunk: this evidence weakens their argument
+        chunkMeaning: 这份证据削弱了他们的论点
+        direction: zh_to_en
+        items:
+          - zh: 这份证据让他们的话站不住脚了。
+            answer: This evidence weakens their argument.
+            hint: This evidence weakens their argument
+          - zh: 对照组没显著差异，药企推广声称被戳穿。
+            answer: A flat control arm shows this evidence weakens their argument.
+            hint: flat control arm
+          - zh: 邮件往来揭露数据 cherry-pick，听证会上风起。
+            answer: Leaked emails prove this evidence weakens their argument in the hearing.
+            hint: in the hearing
+      - key: failure-weakened-confidence
+        kind: chunk
+        type: chunk_substitution
+        title: 说失败打击信心
+        chunk: repeated failure weakened his confidence
+        chunkMeaning: 反复失败削弱了他的信心
+        direction: zh_to_en
+        items:
+          - zh: 一次次失败把他的自信磨没了。
+            answer: Repeated failure weakened his confidence.
+            hint: Repeated failure weakened
+          - zh: 创业三次倒闭，他暂时不敢再拉投资。
+            answer: Three failed startups mean repeated failure weakened his confidence.
+            hint: Three failed startups
+          - zh: 选拔考了四轮都没进，他开始怀疑自己路线。
+            answer: Four rounds of auditions show repeated failure weakened his confidence.
+            hint: auditions
+      - key: effect-weakens-over-time
+        kind: chunk
+        type: chunk_substitution
+        title: 说效果随时间减弱
+        chunk: effect weakens over time
+        chunkMeaning: 效果随时间减弱
+        direction: zh_to_en
+        items:
+          - zh: 效果会随着时间慢慢变差。
+            answer: The effect weakens over time.
+            hint: The effect weakens over time
+          - zh: 止痛药药效四小时后明显退潮。
+            answer: After four hours, the effect weakens over time for the painkiller.
+            hint: painkiller
+          - zh: 促销补贴停掉，用户留存曲线又下滑。
+            answer: Once promos stop, the effect weakens over time on retention.
+            hint: on retention
+      - key: delay-weakened-demand
+        kind: chunk
+        type: chunk_substitution
+        title: 说延误显著削弱需求
+        chunk: delay significantly weakened demand
+        chunkMeaning: 延误显著削弱需求
+        direction: zh_to_en
+        items:
+          - zh: 延误让需求大幅下滑。
+            answer: The delay significantly weakened demand.
+            hint: The delay significantly weakened demand
+          - zh: 新机跳票半年，预订退款比例破纪录。
+            answer: A six-month slip shows the delay significantly weakened demand.
+            hint: six-month slip
+          - zh: 演唱会连改期，铁杆粉也捂紧钱包了。
+            answer: Endless reschedules mean the delay significantly weakened demand for tickets.
+            hint: for tickets
+      - key: signal-gradually-weakened
+        kind: chunk
+        type: chunk_substitution
+        title: 说信号逐渐变弱
+        chunk: signal gradually weakened
+        chunkMeaning: 信号逐渐减弱
+        direction: zh_to_en
+        items:
+          - zh: 信号一点点弱下去了。
+            answer: The signal gradually weakened.
+            hint: The signal gradually weakened
+          - zh: 进隧道前手机还有两格，开进去就断流。
+            answer: Entering the tunnel, the signal gradually weakened until it dropped.
+            hint: until it dropped
+          - zh: 老路由器离卧室越远，视频越卡。
+            answer: Farther from the bedroom, the signal gradually weakened on video calls.
+            hint: video calls
+      - key: behavior-weakens-trust
+        kind: chunk
+        type: chunk_substitution
+        title: 说不一致行为损信任
+        chunk: inconsistent behavior weakens trust
+        chunkMeaning: 言行不一削弱信任
+        direction: zh_to_en
+        items:
+          - zh: 反复无常会让人不再信你。
+            answer: Inconsistent behavior weakens trust.
+            hint: Inconsistent behavior weakens trust
+          - zh: 领导口号喊环保却坐私人飞机，团队心寒。
+            answer: The jet habit shows inconsistent behavior weakens trust in leadership.
+            hint: in leadership
+          - zh: 客服承诺回电却总超时， NPS 一路跌。
+            answer: Missed callbacks prove inconsistent behavior weakens trust with customers.
+            hint: with customers
+      - key: costs-may-weaken-economy
+        kind: chunk
+        type: chunk_substitution
+        title: 说高成本可能削弱经济
+        chunk: higher costs may weaken the economy
+        chunkMeaning: 成本上升可能削弱经济
+        direction: zh_to_en
+        items:
+          - zh: 成本涨太高可能拖累经济。
+            answer: Higher costs may weaken the economy.
+            hint: Higher costs may weaken
+          - zh: 油气价格飙升让制造业停工讨论升温。
+            answer: Soaring fuel prices show higher costs may weaken the economy.
+            hint: fuel prices
+          - zh: 进口物料关税上调，出口商会缩减招聘。
+            answer: Tariffs on inputs mean higher costs may weaken the economy through hiring cuts.
+            hint: hiring cuts
+      - key: time-weakened-effect
+        kind: chunk
+        type: chunk_substitution
+        title: 说时间冲淡效果
+        chunk: time weakened the effect
+        chunkMeaning: 时间削弱了效果
+        direction: zh_to_en
+        items:
+          - zh: 时间让效果淡下去了。
+            answer: Time weakened the effect.
+            hint: Time weakened the effect
+          - zh: 培训热潮过后，新员工依旧靠老员工带。
+            answer: Months later, time weakened the effect of the onboarding sprint.
+            hint: onboarding sprint
+          - zh: 危机公关后的品牌好感逐步回落均值。
+            answer: Brand favor slowly mean-reverted—time weakened the effect of the apology tour.
+            hint: apology tour
+      - key: promises-weaken-trust-quickly
+        kind: chunk
+        type: chunk_substitution
+        title: 说失信快速毁信任
+        chunk: repeated broken promises can weaken trust very quickly
+        chunkMeaning: 反复失信会很快削弱信任
+        direction: zh_to_en
+        items:
+          - zh: 一次次食言，信任很快就没了。
+            answer: Repeated broken promises can weaken trust very quickly.
+            hint: Repeated broken promises can weaken
+          - zh: 快递员连丢两次包裹，小区群开始抵制某平台。
+            answer: Two lost parcels show repeated broken promises can weaken trust very quickly.
+            hint: Two lost parcels
+          - zh: 经理连续三次错过加薪承诺，骨干提离职。
+            answer: Three missed raise promises mean repeated broken promises can weaken trust very quickly.
+            hint: raise promises
+      - key: weaken-listen
+        kind: chunk
+        type: chunk_substitution
+        title: 听懂 weaken 相关表达
+        chunk: weaken
+        chunkMeaning: 削弱
+        direction: en_to_zh
+        items:
+          - en: Lack of practice gradually weakens skills you once had.
+            answer: 缺乏练习会逐渐削弱你曾经拥有的技能。
+            hint: skills you once had
+          - en: This evidence weakens their argument without attacking them personally.
+            answer: 这份证据削弱了他们的论点，但并非人身攻击。
+            hint: without attacking them
+          - en: Higher costs may weaken the economy if firms stop hiring.
+            answer: 若企业停止招聘，更高成本可能削弱经济。
+            hint: stop hiring
+      - key: weaken-state
+        type: vocab_sentence_building
+        title: 说显著削弱、逐渐减弱与削弱信任
+        vocabWord: weaken
+        vocabMeaning: 削弱
+        direction: zh_to_en
+        patterns:
+          - chunk: significantly weaken
+            items:
+              - zh: 一边倒舆论可能显著削弱被告的可信度。
+                answer: One-sided media can significantly weaken the defendant's credibility.
+                hint: defendant's credibility
+              - zh: 连续加息若过猛，会显著削弱购房需求。
+                answer: Aggressive rate hikes can significantly weaken home-buying demand.
+                hint: home-buying demand
+          - chunk: gradually weaken
+            items:
+              - zh: 久坐不动会慢慢削弱核心肌力量。
+                answer: Sitting all day can gradually weaken core strength.
+                hint: core strength
+              - zh: 蓄电池循环次数增加，续航逐渐退步。
+                answer: More charge cycles gradually weaken battery range.
+                hint: battery range
+          - chunk: weaken trust
+            items:
+              - zh: 删改聊天记录会削弱商业伙伴信任。
+                answer: Editing chat logs can weaken trust among partners.
+                hint: among partners
+              - zh: 领导偏袒亲戚岗，团队互信滑坡。
+                answer: Nepotism at work can weaken trust on the team.
+                hint: on the team
+      - key: weaken-something-other
+        type: pattern_drill
+        title: 说削弱别的事物
+        pattern: weaken [something]
+        patternMeaning: 削弱……
+        direction: zh_to_en
+        items:
+          - zh: 噪音条例放宽可能削弱居民区安宁。
+            answer: Looser noise rules could weaken calm in residential zones.
+            hint: residential zones
+          - zh: 短款礼盒设计削弱品牌高端感。
+            answer: A cheap-looking box can weaken the brand's premium feel.
+            hint: premium feel
+          - zh: 过多弹窗广告削弱了应用专业形象。
+            answer: Popup ads weaken the app's professional image.
+            hint: professional image
+      - key: something-weakens-other
+        type: pattern_drill
+        title: 说别处变弱
+        pattern: "[something] weakens"
+        patternMeaning: ……变弱
+        direction: zh_to_en
+        items:
+          - zh: 南风天到来，无线电回传质量下降。
+            answer: Southern damp winds weaken radio relay quality.
+            hint: radio relay quality
+          - zh: 年岁增长，夜视能力自然减退。
+            answer: Night vision weakens with age for many drivers.
+            hint: with age
+          - zh: 人民币走强时，出口价格竞争力受压。
+            answer: A stronger yuan weakens export price competitiveness.
+            hint: price competitiveness
+      - key: weaken-over-time-other
+        type: pattern_drill
+        title: 说别处随时间减弱
+        pattern: weaken over time
+        patternMeaning: 随时间减弱
+        direction: zh_to_en
+        items:
+          - zh: 防晒涂层经海水冲刷会慢慢失效。
+            answer: UV coatings weaken over time with saltwater wear.
+            hint: saltwater wear
+          - zh: 如果不复习，口语句式记忆会褪色。
+            answer: Spoken patterns weaken over time without review.
+            hint: without review
+          - zh: 立法松动后，禁烟宣传效力逐年降低。
+            answer: Anti-smoking messaging weakens over time after lax enforcement.
+            hint: lax enforcement
+      - key: weaken-argument-other
+        type: pattern_drill
+        title: 说在别处削弱论点
+        pattern: weaken the argument
+        patternMeaning: 削弱论证
+        direction: zh_to_en
+        items:
+          - zh: 样本量过小让论文结论站不稳。
+            answer: A tiny sample can weaken the argument in the paper.
+            hint: in the paper
+          - zh: 被告提供不在场证明动摇起诉叙事。
+            answer: An alibi weakens the argument for the prosecution.
+            hint: for the prosecution
+          - zh: 指标定义悄悄改动，比较失去公平性。
+            answer: Shifting metric definitions weaken the argument across years.
+            hint: across years
+      - key: weaken-economy-other
+        type: pattern_drill
+        title: 说在别处拖累经济
+        pattern: weaken the economy
+        patternMeaning: 削弱经济
+        direction: zh_to_en
+        items:
+          - zh: 长期罢工若蔓延，消费信心会降温。
+            answer: A spreading strike may weaken the economy via consumer confidence.
+            hint: consumer confidence
+          - zh: 过度紧缩信贷让中小企业现金流断裂。
+            answer: Tight credit can weaken the economy as SMEs run out of cash.
+            hint: SMEs run out of cash
+          - zh: 港口堵塞推高物价，家庭实际收入缩水。
+            answer: Port jams weaken the economy by raising prices on imports.
+            hint: prices on imports
+      - key: weaken-effect-other
+        type: pattern_drill
+        title: 说在别处减弱效果
+        pattern: weaken the effect
+        patternMeaning: 减弱效果
+        direction: zh_to_en
+        items:
+          - zh: 药物与葡萄柚同服会削弱疗效。
+            answer: Grapefruit can weaken the effect of the medication.
+            hint: of the medication
+          - zh: 背景噪音太大，正念练习被打断。
+            answer: Loud background noise can weaken the effect of mindfulness practice.
+            hint: mindfulness practice
+          - zh: 滤镜过度让环保宣传显得虚伪。
+            answer: Heavy filters weaken the effect of the sustainability campaign.
+            hint: sustainability campaign
+      - key: weaken-trust-build
+        type: sentence_decomposition
+        title: 把失信损信任说完整
+        sourceKind: chunk
+        sourceText: repeated broken promises can weaken trust very quickly
+        fullSentence: After the courier missed three delivery windows, repeated broken promises can weaken trust very quickly, and the neighborhood chat switched couriers.
+        fullSentenceZh: 快递连续三次错过时间窗后，反复失信很快摧毁了信任，小区群开始换平台。
+        levels:
+          - level: 1
+            label: 核心句
+            en: Repeated broken promises can weaken trust very quickly.
+            zh: 反复失信会很快削弱信任。
+            highlight: ''
+            hint: 先说反复失信毁信任
+          - level: 2
+            label: 加事例
+            en: After three missed delivery windows, repeated broken promises can weaken trust very quickly.
+            zh: 连续三次错过投递时间窗后，反复失信会很快削弱信任。
+            highlight: three missed delivery windows
+            hint: 加上三次错过时间窗
+          - level: 3
+            label: 完整句
+            en: After the courier missed three delivery windows, repeated broken promises can weaken trust very quickly, and the neighborhood chat switched couriers.
+            zh: 快递连续三次错过时间窗后，反复失信很快摧毁了信任，小区群开始换平台。
+            highlight: the neighborhood chat switched couriers
+            hint: 补上小区群换平台
+      - key: weaken-demand-build
+        type: sentence_decomposition
+        title: 把延误削弱需求说完整
+        sourceKind: chunk
+        sourceText: delay significantly weakened demand
+        fullSentence: When the console launch slipped two quarters, the delay significantly weakened demand, and preorders fell below last year's holiday peak.
+        fullSentenceZh: 主机发售推迟两个季度后，延误显著削弱了需求，预订量低于去年假日峰值。
+        levels:
+          - level: 1
+            label: 核心句
+            en: The delay significantly weakened demand.
+            zh: 延误显著削弱了需求。
+            highlight: ''
+            hint: 先说延误削弱需求
+          - level: 2
+            label: 加对象
+            en: When the console launch slipped, the delay significantly weakened demand.
+            zh: 主机发售跳票时，延误显著削弱了需求。
+            highlight: When the console launch slipped
+            hint: 加上主机跳票
+          - level: 3
+            label: 完整句
+            en: When the console launch slipped two quarters, the delay significantly weakened demand, and preorders fell below last year's holiday peak.
+            zh: 主机发售推迟两个季度后，延误显著削弱了需求，预订量低于去年假日峰值。
+            highlight: below last year's holiday peak
+            hint: 补上低于去年假日峰值

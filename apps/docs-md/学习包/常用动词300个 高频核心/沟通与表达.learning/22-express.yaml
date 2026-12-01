@@ -1,0 +1,402 @@
+learning:
+  exercises:
+    pipeline:
+      - key: express-an-opinion
+        kind: chunk
+        type: chunk_substitution
+        title: 说表达观点
+        chunk: express an opinion
+        chunkMeaning: 表达观点
+        direction: zh_to_en
+        items:
+          - zh: 每个人都可以表达观点。
+            answer: Everyone can express an opinion.
+            hint: Everyone can
+          - zh: 会上请踊跃发表意见。
+            answer: Please feel free to express an opinion at the meeting.
+            hint: feel free to；at the meeting
+          - zh: 她很少在公开场合表达看法。
+            answer: She rarely expresses an opinion in public.
+            hint: rarely；in public
+      - key: express-his-feelings
+        kind: chunk
+        type: chunk_substitution
+        title: 说表露他的感受
+        chunk: express his feelings
+        chunkMeaning: 表达他的感受
+        direction: zh_to_en
+        items:
+          - zh: 他终于把心里的感受说出来了。
+            answer: He finally expressed his feelings.
+            hint: finally
+          - zh: 音乐帮他表达平时说不出口的情绪。
+            answer: Music helps him express his feelings he can't say aloud.
+            hint: helps him；can't say aloud
+          - zh: 男孩不太会表达自己的感受。
+            answer: The boy doesn't know how to express his feelings well.
+            hint: doesn't know how to；well
+      - key: express-concern
+        kind: chunk
+        type: chunk_substitution
+        title: 说表示担忧
+        chunk: express concern
+        chunkMeaning: 表达担忧
+        direction: zh_to_en
+        items:
+          - zh: 家长对安全表示担忧。
+            answer: Parents express concern about safety.
+            hint: about safety
+          - zh: 委员公开表达了对预算的担忧。
+            answer: The member publicly expressed concern about the budget.
+            hint: publicly；about the budget
+          - zh: 医生对患者恢复缓慢表示关切。
+            answer: The doctor expressed concern about the patient's slow recovery.
+            hint: about the patient's；slow recovery
+      - key: express-yourself
+        kind: chunk
+        type: chunk_substitution
+        title: 说自由表达自己
+        chunk: express yourself
+        chunkMeaning: 表达自己
+        direction: zh_to_en
+        items:
+          - zh: 在这里你可以做真实的自己。
+            answer: Here you can express yourself freely.
+            hint: Here you can；freely
+          - zh: 画画是她表达自己的方式。
+            answer: Painting is how she expresses herself.
+            hint: is how；expresses herself
+          - zh: 别拘束，用你喜欢的方式表达自己。
+            answer: Don't hold back—express yourself the way you like.
+            hint: Don't hold back；the way you like
+      - key: express-idea-clearly
+        kind: chunk
+        type: chunk_substitution
+        title: 说把想法说清楚
+        chunk: express the idea clearly
+        chunkMeaning: 清楚地表达想法
+        direction: zh_to_en
+        items:
+          - zh: 请你把核心想法说清楚。
+            answer: Please express the idea clearly.
+            hint: Please；the core
+          - zh: 他很难用英语清楚表达这个概念。
+            answer: He finds it hard to express the idea clearly in English.
+            hint: finds it hard；in English
+          - zh: 大纲帮她把主张表达得更清楚。
+            answer: The outline helped her express the idea more clearly.
+            hint: The outline；more clearly
+      - key: freely-express
+        kind: chunk
+        type: chunk_substitution
+        title: 说畅所欲言
+        chunk: freely express
+        chunkMeaning: 自由表达
+        direction: zh_to_en
+        items:
+          - zh: 论坛鼓励大家自由发言。
+            answer: The forum encourages people to freely express their views.
+            hint: encourages people；their views
+          - zh: 只有在安全的环境里才能自由表达。
+            answer: You can only freely express yourself in a safe environment.
+            hint: only；safe environment
+          - zh: 学生有权在课堂上自由表达不同意见。
+            answer: Students have the right to freely express different opinions in class.
+            hint: have the right to；in class
+      - key: clearly-express
+        kind: chunk
+        type: chunk_substitution
+        title: 说把意思表达清楚
+        chunk: clearly express
+        chunkMeaning: 清楚表达
+        direction: zh_to_en
+        items:
+          - zh: 写邮件时要清楚表达需求。
+            answer: Clearly express your needs when you write an email.
+            hint: your needs；when you write an email
+          - zh: 她总能把复杂问题讲明白。
+            answer: She can always clearly express complex issues.
+            hint: always；complex issues
+          - zh: 如果担心误解，就清楚地把立场说出来。
+            answer: If you're worried about misunderstanding, clearly express your position.
+            hint: worried about misunderstanding；your position
+      - key: express-my-gratitude
+        kind: chunk
+        type: chunk_substitution
+        title: 说表达感谢
+        chunk: express my gratitude
+        chunkMeaning: 表达我的感激
+        direction: zh_to_en
+        items:
+          - zh: 我想对你表达由衷的感谢。
+            answer: I want to express my gratitude to you.
+            hint: I want to；to you
+          - zh: 他在致辞里向志愿者表达了感谢。
+            answer: In his speech he expressed his gratitude to the volunteers.
+            hint: In his speech；to the volunteers
+          - zh: 请允许我向大家表示感谢。
+            answer: Please allow me to express my gratitude to everyone.
+            hint: allow me to；to everyone
+      - key: express-interest
+        kind: chunk
+        type: chunk_substitution
+        title: 说表示有兴趣
+        chunk: express interest
+        chunkMeaning: 表达兴趣
+        direction: zh_to_en
+        items:
+          - zh: 已有十几家公司表达了合作兴趣。
+            answer: More than a dozen companies have expressed interest in partnering.
+            hint: have expressed；in partnering
+          - zh: 她对这门课表现出浓厚兴趣。
+            answer: She expressed strong interest in the course.
+            hint: strong interest；in the course
+          - zh: 欢迎有意向的读者来信接洽。
+            answer: Interested readers are welcome to express interest by email.
+            hint: Interested readers；by email
+      - key: express-frustration
+        kind: chunk
+        type: chunk_substitution
+        title: 说发泄不满
+        chunk: express frustration
+        chunkMeaning: 表达沮丧/不满
+        direction: zh_to_en
+        items:
+          - zh: 顾客在网上表达了对迟到的失望。
+            answer: The customer expressed frustration about the delay online.
+            hint: about the delay；online
+          - zh: 队友用苦笑表达了挫败感。
+            answer: Teammates expressed frustration with a wry smile.
+            hint: with a wry smile
+          - zh: 他不必用吼叫来表达不满。
+            answer: He doesn't have to shout to express frustration.
+            hint: doesn't have to shout
+      - key: express-opinion-listen
+        kind: chunk
+        type: chunk_substitution
+        title: 听懂对方在发表看法
+        chunk: express an opinion
+        chunkMeaning: 表达观点
+        direction: en_to_zh
+        items:
+          - en: She's not afraid to express an opinion, even when it's unpopular.
+            answer: 她不怕发表观点，就算不受欢迎也一样。
+            hint: not afraid；even when it's unpopular
+          - en: Everyone was invited to express an opinion on the draft.
+            answer: 大家都被邀请对草案发表意见。
+            hint: on the draft
+          - en: He expressed an opinion that surprised the room.
+            answer: 他说了一个让全场意外的看法。
+            hint: surprised the room
+      - key: express-concern-listen
+        kind: chunk
+        type: chunk_substitution
+        title: 听懂对方在表示担忧
+        chunk: express concern
+        chunkMeaning: 表达担忧
+        direction: en_to_zh
+        items:
+          - en: Shareholders expressed concern about falling profits.
+            answer: 股东对利润下滑表示担忧。
+            hint: falling profits
+          - en: Neighbors expressed concern that traffic would increase.
+            answer: 邻居担心交通会变得更拥堵。
+            hint: traffic would increase
+          - en: The doctor expressed concern and ordered more tests.
+            answer: 医生表示担忧并安排了更多检查。
+            hint: ordered more tests
+      - key: express-state
+        type: vocab_sentence_building
+        title: 说表达态度与情绪
+        vocabWord: express
+        vocabMeaning: 表达
+        direction: zh_to_en
+        patterns:
+          - chunk: express yourself
+            items:
+              - zh: 写作是她表达自己的出口。
+                answer: Writing is her outlet to express herself.
+                hint: outlet to
+              - zh: 别害怕，勇敢表达自己。
+                answer: Don't be afraid—express yourself boldly.
+                hint: Don't be afraid；boldly
+          - chunk: express concern
+            items:
+              - zh: 老师对学生压力表示关切。
+                answer: The teacher expressed concern about student stress.
+                hint: about student stress
+              - zh: 我们已对延迟公开表示担忧。
+                answer: We have publicly expressed concern about the delay.
+                hint: publicly；about the delay
+          - chunk: express gratitude
+            items:
+              - zh: 请允许我向团队致谢。
+                answer: Allow me to express my gratitude to the team.
+                hint: Allow me to；to the team
+              - zh: 他写信向导师表达了感谢。
+                answer: He wrote to express his gratitude to his mentor.
+                hint: wrote to；his mentor
+      - key: express-opinion-other
+        type: pattern_drill
+        title: 在别的话题上表达观点
+        pattern: express an opinion
+        patternMeaning: 表达观点
+        direction: zh_to_en
+        items:
+          - zh: 评审鼓励选手大胆发表看法。
+            answer: Judges encourage contestants to express an opinion boldly.
+            hint: Judges；contestants
+          - zh: 记者获准对政策公开发表意见。
+            answer: Reporters were allowed to express an opinion on the policy openly.
+            hint: on the policy openly
+          - zh: 孩子有权对家庭决定发表意见。
+            answer: Children have the right to express an opinion on family decisions.
+            hint: family decisions
+      - key: express-feelings-other
+        type: pattern_drill
+        title: 表达别的感受
+        pattern: express feelings
+        patternMeaning: 表达感受
+        direction: zh_to_en
+        items:
+          - zh: 诗歌帮她把悲伤表达出来。
+            answer: Poetry helps her express feelings of grief.
+            hint: feelings of grief
+          - zh: 情侣应该学着温和地表达情绪。
+            answer: Couples should learn to express feelings gently.
+            hint: learn to；gently
+          - zh: 他通过运动释放积压的感受。
+            answer: He uses sports to express feelings he's been holding in.
+            hint: holding in
+      - key: express-yourself-other
+        type: pattern_drill
+        title: 在别的场合表达自己
+        pattern: express yourself
+        patternMeaning: 表达自己
+        direction: zh_to_en
+        items:
+          - zh: 社交平台让人更容易表达自己。
+            answer: Social media makes it easier to express yourself.
+            hint: makes it easier
+          - zh: 面试时也要自然表达自己。
+            answer: In interviews you should express yourself naturally too.
+            hint: naturally too
+          - zh: 艺术节鼓励青年艺术家自由表达。
+            answer: The arts festival encourages young artists to express themselves freely.
+            hint: young artists；freely
+      - key: express-clearly-other
+        type: pattern_drill
+        title: 把别的内容说清楚
+        pattern: express [something] clearly / clearly express
+        patternMeaning: 清楚表达
+        direction: zh_to_en
+        items:
+          - zh: 提案要把收益风险说清楚。
+            answer: The proposal must clearly express the risks and benefits.
+            hint: risks and benefits
+          - zh: 导游用简单英语清楚讲解历史。
+            answer: The guide clearly expressed the history in simple English.
+            hint: in simple English
+          - zh: 请清楚表达你对我们产品的期待。
+            answer: Please express your expectations for our product clearly.
+            hint: your expectations；clearly
+      - key: express-gratitude-interest-other
+        type: pattern_drill
+        title: 表达感谢或兴趣
+        pattern: express gratitude / express interest
+        patternMeaning: 表达感谢；表达兴趣
+        direction: zh_to_en
+        items:
+          - zh: 获奖者在台上向支持者致谢。
+            answer: The winner expressed gratitude to supporters on stage.
+            hint: on stage；to supporters
+          - zh: 多家高校对交换项目表示兴趣。
+            answer: Several universities expressed interest in the exchange program.
+            hint: in the exchange program
+          - zh: 客户发邮件表达对新品的好奇。
+            answer: The client emailed to express interest in the new product.
+            hint: emailed；new product
+      - key: express-frustration-other
+        type: pattern_drill
+        title: 在别的情况表达不满
+        pattern: express frustration
+        patternMeaning: 表达沮丧
+        direction: zh_to_en
+        items:
+          - zh: 员工在调查里表达了对加班的不满。
+            answer: Staff expressed frustration about overtime in the survey.
+            hint: about overtime；in the survey
+          - zh: 球迷用嘘声表达失望。
+            answer: Fans expressed frustration with boos.
+            hint: with boos
+          - zh: 她写信冷静地表达了不满。
+            answer: She wrote a letter to express frustration calmly.
+            hint: wrote a letter；calmly
+      - key: freely-express-other
+        type: pattern_drill
+        title: 在别的议题上自由发言
+        pattern: freely express
+        patternMeaning: 自由表达
+        direction: zh_to_en
+        items:
+          - zh: 俱乐部章程保障会员自由发声。
+            answer: The club bylaws protect members' right to freely express views.
+            hint: protect members' right
+          - zh: 孩子需要空间自由表达情绪。
+            answer: Children need space to freely express emotions.
+            hint: need space；emotions
+          - zh: 主持人请嘉宾畅所欲言。
+            answer: The host asked guests to freely express themselves.
+            hint: asked guests
+      - key: express-concern-build
+        type: sentence_decomposition
+        title: 把表达担忧说完整
+        sourceKind: chunk
+        sourceText: express concern
+        fullSentence: Many residents expressed concern about the new highway because it would pass near schools.
+        fullSentenceZh: 许多居民担心新公路会途经学校附近，因此表示担忧。
+        levels:
+          - level: 1
+            label: 核心句
+            en: Residents expressed concern about the new highway.
+            zh: 居民对新公路表示担忧。
+            highlight: ''
+            hint: 先说居民对公路担忧
+          - level: 2
+            label: 加原因
+            en: Residents expressed concern because it would pass near schools.
+            zh: 居民表示担忧，因为公路会经过学校附近。
+            highlight: because it would pass near schools
+            hint: 补上因为会经过学校
+          - level: 3
+            label: 完整句
+            en: Many residents expressed concern about the new highway because it would pass near schools.
+            zh: 许多居民担心新公路会途经学校附近，因此表示担忧。
+            highlight: Many residents
+            hint: 把主语说成许多居民
+      - key: express-yourself-build
+        type: sentence_decomposition
+        title: 把表达自己说完整
+        sourceKind: chunk
+        sourceText: express yourself
+        fullSentence: The workshop helps teens express themselves through drama when words are hard to find.
+        fullSentenceZh: 这个工作坊帮青少年在找不到词时通过戏剧表达自己。
+        levels:
+          - level: 1
+            label: 核心句
+            en: The workshop helps teens express themselves.
+            zh: 这个工作坊帮助青少年表达自己。
+            highlight: ''
+            hint: 先说帮助青少年表达自己
+          - level: 2
+            label: 加方式
+            en: The workshop helps teens express themselves through drama.
+            zh: 这个工作坊帮青少年通过戏剧表达自己。
+            highlight: through drama
+            hint: 补上通过戏剧
+          - level: 3
+            label: 完整句
+            en: The workshop helps teens express themselves through drama when words are hard to find.
+            zh: 这个工作坊帮青少年在找不到词时通过戏剧表达自己。
+            highlight: when words are hard to find
+            hint: 补上找不到词的时候

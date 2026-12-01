@@ -1,0 +1,41 @@
+learning:
+  exercises:
+    pipeline:
+      - key: i-dont-think
+        type: pattern_drill
+        title: I don't think：没必要、不会来、下雨不好玩
+        pattern: I don't think [clause].
+        patternMeaning: 我觉得……不……
+        direction: zh_to_en
+        items:
+          - zh: 我觉得没必要。
+            answer: I don't think it's necessary.
+            hint: 否定放在 don't think
+          - zh: 我觉得他不会来了。
+            answer: I don't think he's coming.
+            hint: he's coming 是他会来
+          - zh: 她觉得我们不必等。
+            answer: She doesn't think we need to wait.
+            hint: 换成 she
+          - zh: 别说 I think it isn't。说 I don't think it is。
+            answer: Don't say I think it isn't. Say I don't think it is.
+            hint: 英语更常否定 think
+          - zh: 我们要等吗？我觉得没必要。
+            answer: 'A: Should we wait? B: I don''t think we need to.'
+            hint: we need to 后面可省略
+      - key: i-dont-think-listen
+        type: pattern_drill
+        title: 听懂 I don't think
+        pattern: I don't think [clause].
+        patternMeaning: 我觉得……不……
+        direction: en_to_zh
+        items:
+          - en: I don't think walking around in the rain would be much fun.
+            answer: 我觉得下雨天到处走应该不会太有意思。
+            hint: in the rain 是下雨天
+          - en: I don't think he's right.
+            answer: 我觉得他不对。
+            hint: he's right 是他对
+          - en: 'A: Should we wait? B: I don''t think we need to.'
+            answer: A：我们要等吗？B：我觉得没必要。
+            hint: don't think 是否定看法

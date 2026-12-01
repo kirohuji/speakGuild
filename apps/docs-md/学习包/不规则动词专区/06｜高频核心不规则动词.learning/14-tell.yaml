@@ -1,0 +1,61 @@
+learning:
+  exercises:
+    pipeline:
+      - key: 14-tell-forms
+        type: pattern_drill
+        title: tell：三种形式选用
+        pattern: tell / told / told
+        patternMeaning: 告诉；指示。
+        direction: zh_to_en
+        items:
+          - zh: 告诉我真相。（原形）
+            answer: Tell me the truth.
+            hint: 习惯/现在：用原形 V1
+          - zh: 她把一切都告诉了我。（过去式）
+            answer: She told me everything.
+            hint: 过去事件：用过去式 V2
+          - zh: 我以前就告诉过你。（过去分词）
+            answer: I have told you before.
+            hint: 完成时或被动：用过去分词 V3
+      - key: 14-tell-forms-listen
+        type: pattern_drill
+        title: 听辨 tell 的形式
+        pattern: tell / told / told
+        patternMeaning: 告诉；指示。
+        direction: en_to_zh
+        items:
+          - en: Tell me the truth.
+            answer: 告诉我真相。（原形）
+            hint: 先找时态线索，再判断是 V1 / V2 / V3
+          - en: She told me everything.
+            answer: 她把一切都告诉了我。（过去式）
+            hint: 先找时态线索，再判断是 V1 / V2 / V3
+          - en: I have told you before.
+            answer: 我以前就告诉过你。（过去分词）
+            hint: 先找时态线索，再判断是 V1 / V2 / V3
+      - key: 14-tell-form-ladder
+        type: sentence_decomposition
+        title: tell：从现在到过去再到完成
+        sourceKind: pattern
+        sourceText: tell / told / told
+        fullSentence: I have told you before.
+        fullSentenceZh: 我以前就告诉过你。
+        levels:
+          - level: 1
+            label: 现在/习惯（V1）
+            en: Tell me the truth.
+            zh: 告诉我真相。
+            hint: 习惯/现在：用原形 V1
+            highlight: ''
+          - level: 2
+            label: 过去事件（V2）
+            en: She told me everything.
+            zh: 她把一切都告诉了我。
+            hint: 过去事件：用过去式 V2
+            highlight: ''
+          - level: 3
+            label: 完成/被动（V3）
+            en: I have told you before.
+            zh: 我以前就告诉过你。
+            hint: 完成时或被动：用过去分词 V3
+            highlight: ''

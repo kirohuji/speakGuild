@@ -1,0 +1,385 @@
+learning:
+  exercises:
+    pipeline:
+      - key: recommend-a-good-book
+        kind: chunk
+        type: chunk_substitution
+        title: 说推荐一本好书
+        chunk: recommend a good book
+        chunkMeaning: 推荐好书
+        direction: zh_to_en
+        items:
+          - zh: 你能给我推荐一本入门书吗？
+            answer: Can you recommend a good book for beginners?
+            hint: Can you；for beginners
+          - zh: 老师向我们推荐了几本好书。
+            answer: The teacher recommended a good book to us.
+            hint: recommended；to us
+          - zh: 这家店以推荐好书出名。
+            answer: This shop is known for recommending good books.
+            hint: is known for
+      - key: recommend-booking-early
+        kind: chunk
+        type: chunk_substitution
+        title: 说建议早点订
+        chunk: recommend booking early
+        chunkMeaning: 建议提早预订
+        direction: zh_to_en
+        items:
+          - zh: 我强烈建议早点订票。
+            answer: I recommend booking early.
+            hint: I recommend
+          - zh: 官网建议节假日早点预订。
+            answer: The website recommends booking early for holidays.
+            hint: for holidays
+          - zh: 旅行社建议大家尽早订酒店。
+            answer: The agency recommends booking early for hotels.
+            hint: The agency；for hotels
+      - key: recommend-that-you-wait
+        kind: chunk
+        type: chunk_substitution
+        title: 说建议你再等等
+        chunk: recommend that you wait
+        chunkMeaning: 建议你等待
+        direction: zh_to_en
+        items:
+          - zh: 客服建议你等确认邮件再出行。
+            answer: Customer service recommends that you wait for the confirmation email before you travel.
+            hint: wait for the confirmation email
+          - zh: 医生建议你等抗体结果出来。
+            answer: The doctor recommends that you wait for the antibody results.
+            hint: for the antibody results
+          - zh: 我真心建议你再等两天看看。
+            answer: I honestly recommend that you wait another two days.
+            hint: I honestly；another two days
+      - key: recommend-this-restaurant-to-me
+        kind: chunk
+        type: chunk_substitution
+        title: 说向我推荐这家餐厅
+        chunk: recommend this restaurant to me
+        chunkMeaning: 给我推荐这家餐馆
+        direction: zh_to_en
+        items:
+          - zh: 你能把这家餐厅推荐给我吗？
+            answer: Can you recommend this restaurant to me?
+            hint: Can you
+          - zh: 同事向我推荐了这家越南菜馆。
+            answer: A colleague recommended this restaurant to me.
+            hint: A colleague recommended
+          - zh: 多篇攻略都把这家店推给我。
+            answer: Several guides recommended this restaurant to me.
+            hint: Several guides
+      - key: highly-recommend
+        kind: chunk
+        type: chunk_substitution
+        title: 说强烈推荐
+        chunk: highly recommend
+        chunkMeaning: 强烈推荐
+        direction: zh_to_en
+        items:
+          - zh: 我强烈推荐这部纪录片。
+            answer: I highly recommend this documentary.
+            hint: this documentary
+          - zh: 访客评价里多人强烈推荐这位导游。
+            answer: Many reviews highly recommend this guide.
+            hint: Many reviews
+          - zh: 用过的人都说值得强烈推荐。
+            answer: People who used it say it's highly recommended.
+            hint: it's highly recommended
+      - key: personally-recommend
+        kind: chunk
+        type: chunk_substitution
+        title: 说个人推荐
+        chunk: personally recommend
+        chunkMeaning: 我个人推荐
+        direction: zh_to_en
+        items:
+          - zh: 我个人推荐走这条徒步线。
+            answer: I personally recommend this hiking route.
+            hint: this hiking route
+          - zh: 店主亲自推荐招牌汤。
+            answer: The owner personally recommends the signature soup.
+            hint: The owner；signature soup
+          - zh: 如果你问我，我会个人推荐这款耳机。
+            answer: If you ask me, I personally recommend these headphones.
+            hint: If you ask me
+      - key: recommend-against-doing-that
+        kind: chunk
+        type: chunk_substitution
+        title: 说建议别那么做
+        chunk: recommend against doing that
+        chunkMeaning: 不建议那样做
+        direction: zh_to_en
+        items:
+          - zh: 律师建议你别在社交媒体上发表。
+            answer: The lawyer recommends against doing that on social media.
+            hint: on social media
+          - zh: 说明书明确建议不要那样操作。
+            answer: The manual clearly recommends against doing that.
+            hint: The manual clearly
+          - zh: 专家建议不要在暴风雨中出门。
+            answer: Experts recommend against doing that during a storm.
+            hint: during a storm
+      - key: strongly-recommended
+        kind: chunk
+        type: chunk_substitution
+        title: 说被大力推荐
+        chunk: strongly recommended
+        chunkMeaning: 强烈推荐；备受推荐
+        direction: zh_to_en
+        items:
+          - zh: 这款疫苗被大力推荐给高风险人群。
+            answer: This vaccine is strongly recommended for high-risk groups.
+            hint: is strongly recommended；for high-risk groups
+          - zh: 提前备份被官方强烈推荐。
+            answer: Backing up early is strongly recommended by the vendor.
+            hint: Backing up early；by the vendor
+          - zh: 这部电影口碑上属于强烈推荐级别。
+            answer: This film is strongly recommended in reviews.
+            hint: in reviews
+      - key: recommended-for-beginners
+        kind: chunk
+        type: chunk_substitution
+        title: 说适合新手
+        chunk: recommended for beginners
+        chunkMeaning: 推荐给初学者
+        direction: zh_to_en
+        items:
+          - zh: 这套教程被推荐给小白的。
+            answer: This course is recommended for beginners.
+            hint: This course is
+          - zh: 导游说这条线特别适合新手。
+            answer: The guide said this trail is recommended for beginners.
+            hint: this trail
+          - zh: 榜单上这款手机被评为新手推荐。
+            answer: This phone is recommended for beginners on the list.
+            hint: on the list
+      - key: recommend-listen
+        kind: chunk
+        type: chunk_substitution
+        title: 听懂对方的推荐
+        chunk: recommend
+        chunkMeaning: 推荐；建议
+        direction: en_to_zh
+        items:
+          - en: I recommend taking the train because parking is limited downtown.
+            answer: 我推荐坐火车，因为市中心停车位很紧张。
+            hint: taking the train；parking is limited
+          - en: The app recommends updating your password every three months.
+            answer: 应用建议每三个月更新一次密码。
+            hint: updating your password；every three months
+          - en: Which hotel would you recommend for a family trip?
+            answer: 家庭出游你会推荐哪家酒店？
+            hint: Which hotel；family trip
+      - key: recommend-that-listen
+        kind: chunk
+        type: chunk_substitution
+        title: 听懂建议你怎么做
+        chunk: recommended that
+        chunkMeaning: 建议……
+        direction: en_to_zh
+        items:
+          - en: The consultant recommended that we hire another developer.
+            answer: 顾问建议我们再招一名开发。
+            hint: hire another developer
+          - en: She recommended that I apply before the end of the month.
+            answer: 她建议我在月底前递交申请。
+            hint: apply before the end of the month
+          - en: Authorities recommended that residents stay indoors.
+            answer: 有关部门建议居民待在室内。
+            hint: stay indoors
+      - key: recommend-state
+        type: vocab_sentence_building
+        title: 说推荐与预订
+        vocabWord: recommend
+        vocabMeaning: 推荐；建议
+        direction: zh_to_en
+        patterns:
+          - chunk: I recommend
+            items:
+              - zh: 我推荐你先读这篇综述。
+                answer: I recommend reading the review article first.
+                hint: reading the review article
+              - zh: 我一般不推荐熬夜赶工。
+                answer: I don't usually recommend pulling all-nighters.
+                hint: pulling all-nighters
+          - chunk: recommend to
+            items:
+              - zh: 我把这家诊所推荐给朋友了。
+                answer: I recommended this clinic to my friend.
+                hint: this clinic
+              - zh: 你能把这门课推荐给学生吗？
+                answer: Can you recommend this course to the students?
+                hint: this course to the students
+          - chunk: highly recommend
+            items:
+              - zh: 我们高度推荐这款开源工具。
+                answer: We highly recommend this open-source tool.
+                hint: this open-source tool
+              - zh: 评论者高度推荐现场演出。
+                answer: Reviewers highly recommend the live show.
+                hint: the live show
+      - key: recommend-noun-other
+        type: pattern_drill
+        title: 推荐别的东西
+        pattern: recommend [noun]
+        patternMeaning: 推荐某物
+        direction: zh_to_en
+        items:
+          - zh: 店主推荐了本地咖啡豆。
+            answer: The shop owner recommended local coffee beans.
+            hint: local coffee beans
+          - zh: 能否推荐一家安静的咖啡馆？
+            answer: Could you recommend a quiet café?
+            hint: a quiet café
+          - zh: 同事推荐了几款笔记软件。
+            answer: Colleagues recommended several note-taking apps.
+            hint: several note-taking apps
+      - key: recommend-doing-other
+        type: pattern_drill
+        title: 建议做别的安排
+        pattern: recommend [doing]
+        patternMeaning: 建议做某事
+        direction: zh_to_en
+        items:
+          - zh: 医生建议术后多散步。
+            answer: The doctor recommends walking more after the surgery.
+            hint: walking more；after the surgery
+          - zh: 机场建议提前两小时到。
+            answer: The airport recommends arriving two hours early.
+            hint: arriving two hours early
+          - zh: 论坛网友建议换新路由器。
+            answer: Users on the forum recommend replacing the router.
+            hint: replacing the router
+      - key: recommend-that-other
+        type: pattern_drill
+        title: 在别的事情上提建议
+        pattern: recommend that [clause]
+        patternMeaning: 建议……
+        direction: zh_to_en
+        items:
+          - zh: 委员会建议公司披露更多数据。
+            answer: The committee recommends that the company disclose more data.
+            hint: disclose more data
+          - zh: 教材建议学生先预习词汇。
+            answer: The textbook recommends that students preview the vocabulary.
+            hint: preview the vocabulary
+          - zh: 专家建议各国加强海上巡逻。
+            answer: Experts recommend that nations strengthen maritime patrols.
+            hint: strengthen maritime patrols
+      - key: recommend-to-other
+        type: pattern_drill
+        title: 向别人推荐别的
+        pattern: recommend [something] to [someone]
+        patternMeaning: 向某人推荐
+        direction: zh_to_en
+        items:
+          - zh: 我向客户推荐了升级版套餐。
+            answer: I recommended the upgraded package to the client.
+            hint: the upgraded package
+          - zh: 导游把小吃街推给了游客。
+            answer: The guide recommended the snack street to the tourists.
+            hint: the snack street
+          - zh: 请把那位牙医推荐给我太太。
+            answer: Please recommend that dentist to my wife.
+            hint: that dentist；my wife
+      - key: recommend-against-other
+        type: pattern_drill
+        title: 建议别做别的事
+        pattern: recommend against [doing]
+        patternMeaning: 不建议做
+        direction: zh_to_en
+        items:
+          - zh: 政府建议不要在汛期下水。
+            answer: The government recommends against swimming during the flood season.
+            hint: swimming during the flood season
+          - zh: 厂商不建议自行拆开电池。
+            answer: The maker recommends against opening the battery yourself.
+            hint: opening the battery yourself
+          - zh: 顾问不建议此时大幅举债。
+            answer: The consultant recommends against borrowing heavily right now.
+            hint: borrowing heavily right now
+      - key: strongly-recommended-other
+        type: pattern_drill
+        title: 说别的东西备受推荐
+        pattern: strongly recommended
+        patternMeaning: 强烈推荐
+        direction: zh_to_en
+        items:
+          - zh: 戴口罩在流感季被大力推荐。
+            answer: Wearing masks is strongly recommended in flu season.
+            hint: Wearing masks；in flu season
+          - zh: 这条安全带使用指南被强力推荐。
+            answer: This seatbelt guide is strongly recommended.
+            hint: This seatbelt guide
+          - zh: 双人入住套餐在官网上属于强烈推荐。
+            answer: The double occupancy deal is strongly recommended on the site.
+            hint: double occupancy deal
+      - key: recommended-for-other
+        type: pattern_drill
+        title: 推荐给别的人群
+        pattern: recommended for [group]
+        patternMeaning: 推荐给……
+        direction: zh_to_en
+        items:
+          - zh: 这款游戏推荐给喜欢策略的人。
+            answer: This game is recommended for strategy fans.
+            hint: strategy fans
+          - zh: 软椅被推荐给腰背不好的乘客。
+            answer: Soft seats are recommended for passengers with back issues.
+            hint: passengers with back issues
+          - zh: 浓缩课推荐给时间紧的上班族。
+            answer: The crash course is recommended for busy office workers.
+            hint: busy office workers
+      - key: recommend-book-build
+        type: sentence_decomposition
+        title: 把推荐好书说完整
+        sourceKind: chunk
+        sourceText: recommend a good book
+        fullSentence: If you're new to economics, I'd recommend a good book that uses plain examples.
+        fullSentenceZh: 如果你刚学经济学，我会推荐一本用通俗例子讲的好书。
+        levels:
+          - level: 1
+            label: 核心句
+            en: I'd recommend a good book.
+            zh: 我会推荐一本好书。
+            highlight: ''
+            hint: 先说我会推荐好书
+          - level: 2
+            label: 加对象
+            en: If you're new to economics, I'd recommend a good book.
+            zh: 如果你刚学经济学，我会推荐一本好书。
+            highlight: If you're new to economics
+            hint: 加上如果你刚学经济学
+          - level: 3
+            label: 完整句
+            en: If you're new to economics, I'd recommend a good book that uses plain examples.
+            zh: 如果你刚学经济学，我会推荐一本用通俗例子讲的好书。
+            highlight: that uses plain examples
+            hint: 补充这本书的特点是例子通俗
+      - key: recommend-early-build
+        type: sentence_decomposition
+        title: 把建议早订说完整
+        sourceKind: chunk
+        sourceText: recommend booking early
+        fullSentence: For the summer festival, we recommend booking early because rooms sell out within hours.
+        fullSentenceZh: 夏日音乐节期间，我们建议早点预订，因为房间几小时内就会订满。
+        levels:
+          - level: 1
+            label: 核心句
+            en: We recommend booking early.
+            zh: 我们建议早点预订。
+            highlight: ''
+            hint: 先说我建议早点订
+          - level: 2
+            label: 加场合
+            en: For the summer festival, we recommend booking early.
+            zh: 夏日音乐节期间，我们建议早点预订。
+            highlight: For the summer festival
+            hint: 加上夏日音乐节
+          - level: 3
+            label: 完整句
+            en: For the summer festival, we recommend booking early because rooms sell out within hours.
+            zh: 夏日音乐节期间，我们建议早点预订，因为房间几小时内就会订满。
+            highlight: because rooms sell out within hours
+            hint: 补上原因是很快订满

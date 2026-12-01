@@ -1,0 +1,43 @@
+learning:
+  exercises:
+    pipeline:
+      - key: its-on-me
+        kind: chunk
+        type: chunk_substitution
+        title: It's on me：不用、这杯、你付三明治
+        chunk: It's on me.
+        chunkMeaning: 我请客。
+        direction: zh_to_en
+        items:
+          - zh: 我请客。
+            answer: It's on me.
+            hint: on me 是记在我账上
+          - zh: 不用了，我请客。
+            answer: No, it's on me.
+            hint: No 先拒绝分账
+          - zh: 这杯我请。
+            answer: This one's on me.
+            hint: this one 只请这一份
+          - zh: 别分了。我请客。
+            answer: Don't split it. It's on me.
+            hint: Don't split it 是别分账
+          - zh: 咖啡我请，三明治你自己付。
+            answer: The coffee is on me. You pay for the sandwich.
+            hint: 只请其中一样
+      - key: its-on-me-listen
+        kind: chunk
+        type: chunk_substitution
+        title: 听懂我请客
+        chunk: It's on me.
+        chunkMeaning: 我请客。
+        direction: en_to_zh
+        items:
+          - en: It's on me.
+            answer: 我请客。
+            hint: on me 不是在我身上
+          - en: Dinner is on her tonight.
+            answer: 今晚晚饭她请。
+            hint: on her 是她请
+          - en: 'A: Should I pay? B: No, it''s on me.'
+            answer: A：要我付吗？B：不用，我请客。
+            hint: No 先拦住对方

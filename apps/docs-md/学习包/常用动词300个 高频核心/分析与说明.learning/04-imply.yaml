@@ -1,0 +1,369 @@
+learning:
+  exercises:
+    pipeline:
+      - key: tone-implied-doubt
+        kind: chunk
+        type: chunk_substitution
+        title: 说语气暗示怀疑
+        chunk: tone implied doubt
+        chunkMeaning: 语气里带着怀疑
+        direction: zh_to_en
+        items:
+          - zh: 他的语气暗示着怀疑。
+            answer: His tone implied doubt.
+            hint: His tone implied
+          - zh: 她扬眉一笑，话里透着不信。
+            answer: Her raised brow implied doubt in her voice.
+            hint: in her voice
+          - zh: 回答拖长音，显然在质疑结论。
+            answer: The drawn-out reply implied doubt about the conclusion.
+            hint: about the conclusion
+      - key: wording-implies-temporary
+        kind: chunk
+        type: chunk_substitution
+        title: 说措辞暗示短暂
+        chunk: wording implies that the change is temporary
+        chunkMeaning: 措辞暗示变化是暂时的
+        direction: zh_to_en
+        items:
+          - zh: 措辞暗示这次变动是暂时的。
+            answer: The wording implies that the change is temporary.
+            hint: The wording implies
+          - zh: 公告用词让人以为试点不会长久。
+            answer: The notice wording implies that the pilot is temporary.
+            hint: the pilot is temporary
+          - zh: 合同条文暗示优惠期有限。
+            answer: The contract language implies that the discount is temporary.
+            hint: the discount is temporary
+      - key: results-seem-imply-connection
+        kind: chunk
+        type: chunk_substitution
+        title: 说结果似乎暗示关联
+        chunk: results seem to imply a connection
+        chunkMeaning: 结果似乎暗示存在联系
+        direction: zh_to_en
+        items:
+          - zh: 结果似乎暗示存在某种联系。
+            answer: The results seem to imply a connection.
+            hint: The results seem to imply
+          - zh: 曲线初步看来将销量与天气挂钩。
+            answer: The curve seems to imply a connection between sales and weather.
+            hint: between sales and weather
+          - zh: 零散证据像是在把两件事扯在一起。
+            answer: The scattered evidence seems to imply a connection.
+            hint: scattered evidence
+      - key: meaning-implied-by-context
+        kind: chunk
+        type: chunk_substitution
+        title: 说意思由语境暗示
+        chunk: meaning is implied by the context
+        chunkMeaning: 意义由上下文暗示
+        direction: zh_to_en
+        items:
+          - zh: 意思是由上下文暗示出来的。
+            answer: The meaning is implied by the context.
+            hint: The meaning is implied
+          - zh: 讽刺只能靠语境才能听出来。
+            answer: The sarcasm is implied by the context.
+            hint: The sarcasm is implied
+          - zh: 礼节用语的实际含义得靠场景领会。
+            answer: The real sense of the phrase is implied by the context.
+            hint: The real sense
+      - key: correlation-not-imply-causation
+        kind: chunk
+        type: chunk_substitution
+        title: 说相关不等于因果
+        chunk: correlation does not necessarily imply causation
+        chunkMeaning: 相关未必意味着因果
+        direction: zh_to_en
+        items:
+          - zh: 相关并不必然意味着因果关系。
+            answer: Correlation does not necessarily imply causation.
+            hint: Correlation does not necessarily imply
+          - zh: 老师提醒学生：并列不等于因果。
+            answer: The teacher reminded us that correlation does not necessarily imply causation.
+            hint: reminded us
+          - zh: 图表只能说明同步变化，不能证明谁导致谁。
+            answer: The chart shows co-movement, but correlation does not necessarily imply causation.
+            hint: co-movement
+      - key: answer-strongly-implied
+        kind: chunk
+        type: chunk_substitution
+        title: 说回答强烈暗示已知
+        chunk: answer strongly implied that he already knew
+        chunkMeaning: 回答强烈暗示他早知道
+        direction: zh_to_en
+        items:
+          - zh: 他的回答强烈暗示他早就知道。
+            answer: His answer strongly implied that he already knew.
+            hint: His answer strongly implied
+          - zh: 她开门见山的说法显然在暗示内幕消息。
+            answer: Her blunt reply strongly implied that she already knew the inside story.
+            hint: the inside story
+          - zh: 他一句「果然如此」让人怀疑他早有准备。
+            answer: 'Saying "I knew it" strongly implied that he already knew.'
+            hint: I knew it
+      - key: silence-not-imply-consent
+        kind: chunk
+        type: chunk_substitution
+        title: 说沉默不等于同意
+        chunk: silence does not necessarily imply consent
+        chunkMeaning: 沉默未必表示同意
+        direction: zh_to_en
+        items:
+          - zh: 沉默不一定代表同意。
+            answer: Silence does not necessarily imply consent.
+            hint: Silence does not necessarily imply
+          - zh: 律师指出未表态不等于默许。
+            answer: The lawyer noted that silence does not necessarily imply consent.
+            hint: The lawyer noted
+          - zh: 没回复邮件不能当作默认接收条款。
+            answer: No reply does not necessarily imply consent to the terms.
+            hint: to the terms
+      - key: question-seemed-imply-criticism
+        kind: chunk
+        type: chunk_substitution
+        title: 说问题仿佛暗含批评
+        chunk: question seemed to imply criticism
+        chunkMeaning: 问题似乎带有批评意味
+        direction: zh_to_en
+        items:
+          - zh: 这个问题似乎是在批评。
+            answer: The question seemed to imply criticism.
+            hint: The question seemed to imply
+          - zh: 记者追问像是在质疑管理能力。
+            answer: The follow-up seemed to imply criticism of leadership.
+            hint: of leadership
+          - zh: 「你又迟到了？」听着像在指责。
+            answer: "\"You're late again?\" seemed to imply criticism."
+            hint: "\"You're late again?\""
+      - key: wording-implied-responsible
+        kind: chunk
+        type: chunk_substitution
+        title: 说措辞暗示有责任
+        chunk: wording implied that she was responsible
+        chunkMeaning: 措辞暗示她负有责任
+        direction: zh_to_en
+        items:
+          - zh: 措辞暗示她要负责任。
+            answer: The wording implied that she was responsible.
+            hint: The wording implied
+          - zh: 声明的措辞把失误悄悄推到她身上。
+            answer: The statement wording implied that she was responsible for the error.
+            hint: for the error
+          - zh: 公告模糊地带让她看起来像替罪羊。
+            answer: The vague bulletin implied that she was responsible.
+            hint: vague bulletin
+      - key: never-meant-to-imply
+        kind: chunk
+        type: chunk_substitution
+        title: 说从未有意暗示
+        chunk: never meant to imply that you were careless
+        chunkMeaning: 从没想暗示你粗心
+        direction: zh_to_en
+        items:
+          - zh: 我从未想暗示你粗心。
+            answer: "I never meant to imply that you were careless."
+            hint: I never meant to imply
+          - zh: 她连忙澄清不是在指责同事怠慢。
+            answer: "She quickly said she never meant to imply that you were careless."
+            hint: quickly said
+          - zh: 邮件附注称绝无质疑你的专业度之意。
+            answer: "The note said I never meant to imply that you were careless about safety."
+            hint: about safety
+      - key: imply-listen
+        kind: chunk
+        type: chunk_substitution
+        title: 听懂暗示含义
+        chunk: imply
+        chunkMeaning: 暗示；意味着
+        direction: en_to_zh
+        items:
+          - en: Her smile implied she agreed with the plan.
+            answer: 她的笑容暗示她赞同这个计划。
+            hint: agreed with the plan
+          - en: Does your silence imply that you accept the terms?
+            answer: 你的沉默是否意味着你接受这些条款？
+            hint: accept the terms
+          - en: The headline implies more than the article actually says.
+            answer: 标题暗示的内容比正文实际说的更多。
+            hint: more than the article
+      - key: imply-state
+        type: vocab_sentence_building
+        title: 说 imply 与常见搭配
+        vocabWord: imply
+        vocabMeaning: 暗示；意味着
+        direction: zh_to_en
+        patterns:
+          - chunk: strongly imply
+            items:
+              - zh: 数据强烈暗示需求在降温。
+                answer: The figures strongly imply that demand is cooling.
+                hint: demand is cooling
+              - zh: 措辞强烈暗示内部有分歧。
+                answer: The phrasing strongly implies internal disagreement.
+                hint: internal disagreement
+          - chunk: imply consent
+            items:
+              - zh: 点头可能被误解为默许。
+                answer: A nod might be read as implying consent.
+                hint: might be read as
+              - zh: 沿用旧流程并不等于暗示同意新规。
+                answer: Keeping the old workflow does not imply consent to the new policy.
+                hint: to the new policy
+          - chunk: imply criticism
+            items:
+              - zh: 这般比较难免带有批评意味。
+                answer: That kind of comparison tends to imply criticism.
+                hint: tends to imply
+              - zh: 反问句常常暗中批评对方。
+                answer: Rhetorical questions often imply criticism.
+                hint: Rhetorical questions
+      - key: imply-that-other
+        type: pattern_drill
+        title: 说别的情况暗示从句
+        pattern: Does [something] imply that [clause]?
+        patternMeaning: 是否暗示……
+        direction: zh_to_en
+        items:
+          - zh: 延迟发布是不是暗示产品有问题？
+            answer: Does the delayed launch imply that the product has issues?
+            hint: the product has issues
+          - zh: 撤稿是否意味着研究不站得住脚？
+            answer: Does the retraction imply that the study is flawed?
+            hint: the study is flawed
+          - zh: 预算削减是否暗示项目要下马？
+            answer: Does the budget cut imply that the project will be canceled?
+            hint: will be canceled
+      - key: seem-to-imply-other
+        type: pattern_drill
+        title: 说似乎暗示别的关联
+        pattern: seem to imply
+        patternMeaning: 似乎暗示
+        direction: zh_to_en
+        items:
+          - zh: 图表似乎暗示利润率在收窄。
+            answer: The chart seems to imply that margins are shrinking.
+            hint: margins are shrinking
+          - zh: 他的回避好像在暗示不愿合作。
+            answer: His evasion seems to imply unwillingness to cooperate.
+            hint: unwillingness to cooperate
+          - zh: 零星投诉似乎暗示系统性问题。
+            answer: Scattered complaints seem to imply a systemic issue.
+            hint: a systemic issue
+      - key: not-necessarily-imply-other
+        type: pattern_drill
+        title: 说不一定意味着别的事
+        pattern: not necessarily imply
+        patternMeaning: 不一定意味着
+        direction: zh_to_en
+        items:
+          - zh: 成绩下滑不一定意味着能力不足。
+            answer: A grade drop does not necessarily imply lack of ability.
+            hint: lack of ability
+          - zh: 使用缩写不一定表示语气随便。
+            answer: Using abbreviations does not necessarily imply casual tone.
+            hint: casual tone
+          - zh: 选择远程办公不等于暗示不信任。
+            answer: Choosing remote work does not necessarily imply distrust.
+            hint: distrust
+      - key: imply-responsibility-other
+        type: pattern_drill
+        title: 说暗示别的责任
+        pattern: imply responsibility
+        patternMeaning: 暗示负有责任
+        direction: zh_to_en
+        items:
+          - zh: 备忘录措辞暗示管理层应担责。
+            answer: The memo wording implies management responsibility.
+            hint: management responsibility
+          - zh: 标题暗示志愿者有过失。
+            answer: The headline implies volunteer responsibility for the mix-up.
+            hint: for the mix-up
+          - zh: 调查问卷问题暗示家长该多监督。
+            answer: The survey questions imply parental responsibility.
+            hint: parental responsibility
+      - key: never-mean-imply-other
+        type: pattern_drill
+        title: 说无意暗示别的意思
+        pattern: never mean to imply
+        patternMeaning: 从未想暗示
+        direction: zh_to_en
+        items:
+          - zh: 我没想暗示你不专业。
+            answer: "I never meant to imply that you were unprofessional."
+            hint: that you were unprofessional
+          - zh: 发言者澄清并非质疑团队努力。
+            answer: "The speaker said she never meant to imply the team wasn't trying."
+            hint: wasn't trying
+          - zh: 他道歉称绝无意暗示性别偏见。
+            answer: "He apologized and said he never meant to imply gender bias."
+            hint: gender bias
+      - key: imply-criticism-other
+        type: pattern_drill
+        title: 用别的方式暗含批评
+        pattern: imply criticism
+        patternMeaning: 暗含批评
+        direction: zh_to_en
+        items:
+          - zh: 那句「有趣的选择」暗讽决策草率。
+            answer: "\"Interesting choice\" can imply criticism of the decision."
+            hint: Interesting choice
+          - zh: 对比旧版难免会批评新设计。
+            answer: Contrasting with the old version can imply criticism of the redesign.
+            hint: of the redesign
+          - zh: 耸肩可能暗示对成果不满。
+            answer: A shrug may imply criticism of the outcome.
+            hint: of the outcome
+      - key: imply-that-build
+        type: sentence_decomposition
+        title: 把措辞暗示说完整
+        sourceKind: chunk
+        sourceText: wording implies that the change is temporary
+        fullSentence: Read the footnote carefully—the wording implies that the change is temporary until the board votes again.
+        fullSentenceZh: 脚注要仔细看——措辞暗示这次变动是暂时的，要等董事会再次表决。
+        levels:
+          - level: 1
+            label: 核心句
+            en: The wording implies that the change is temporary.
+            zh: 措辞暗示变动是暂时的。
+            highlight: ''
+            hint: 先说措辞暗示暂时
+          - level: 2
+            label: 加提醒
+            en: Read the footnote—the wording implies that the change is temporary.
+            zh: 看脚注——措辞暗示变动是暂时的。
+            highlight: Read the footnote
+            hint: 加上看脚注
+          - level: 3
+            label: 完整句
+            en: Read the footnote carefully—the wording implies that the change is temporary until the board votes again.
+            zh: 脚注要仔细看——措辞暗示这次变动是暂时的，要等董事会再次表决。
+            highlight: until the board votes again
+            hint: 补上等到再次表决
+      - key: correlation-build
+        type: sentence_decomposition
+        title: 把相关不等于因果说完整
+        sourceKind: chunk
+        sourceText: correlation does not necessarily imply causation
+        fullSentence: When you teach statistics, stress that correlation does not necessarily imply causation, even when the chart looks convincing.
+        fullSentenceZh: 教统计时要强调：就算图表看着很有说服力，相关也未必意味着因果。
+        levels:
+          - level: 1
+            label: 核心句
+            en: Correlation does not necessarily imply causation.
+            zh: 相关不一定意味着因果。
+            highlight: ''
+            hint: 先说一句经典提醒
+          - level: 2
+            label: 加场景
+            en: In statistics class, correlation does not necessarily imply causation.
+            zh: 统计课上要记住相关不等于因果。
+            highlight: In statistics class
+            hint: 加上统计课场景
+          - level: 3
+            label: 完整句
+            en: When you teach statistics, stress that correlation does not necessarily imply causation, even when the chart looks convincing.
+            zh: 教统计时要强调：就算图表看着很有说服力，相关也未必意味着因果。
+            highlight: even when the chart looks convincing
+            hint: 补上就算图表有说服力

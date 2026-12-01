@@ -1,0 +1,369 @@
+learning:
+  exercises:
+    pipeline:
+      - key: line-represents-average
+        kind: chunk
+        type: chunk_substitution
+        title: 说线条表示平均
+        chunk: line represents average performance
+        chunkMeaning: 线条代表平均表现
+        direction: zh_to_en
+        items:
+          - zh: 这条线代表平均表现。
+            answer: The line represents average performance.
+            hint: The line represents
+          - zh: 虚线说明历次测试的均值走向。
+            answer: The dashed line represents average performance over trials.
+            hint: over trials
+          - zh: 图上横线对应该班历年平均分。
+            answer: The horizontal line represents average performance for the cohort.
+            hint: for the cohort
+      - key: report-represents-change-temporary
+        kind: chunk
+        type: chunk_substitution
+        title: 说报道把变化说成暂时
+        chunk: report represents the change as temporary
+        chunkMeaning: 报道将变化描绘为暂时
+        direction: zh_to_en
+        items:
+          - zh: 报道把这一变化说成是暂时的。
+            answer: The report represents the change as temporary.
+            hint: The report represents
+          - zh: 通稿将裁员包装成短期调整。
+            answer: The press release represents the layoffs as a temporary change.
+            hint: layoffs
+          - zh: 摘要把新政描绘成过渡性举措。
+            answer: The summary represents the policy shift as temporary.
+            hint: policy shift
+      - key: category-represented-by-symbol
+        kind: chunk
+        type: chunk_substitution
+        title: 说类别由符号表示
+        chunk: each category is represented by a different symbol
+        chunkMeaning: 各类别用不同符号表示
+        direction: zh_to_en
+        items:
+          - zh: 每个类别用不同符号表示。
+            answer: Each category is represented by a different symbol.
+            hint: Each category is represented
+          - zh: 地图上红黄蓝点区分风险等级。
+            answer: On the map, each risk level is represented by a different symbol.
+            hint: each risk level
+          - zh: 图例说明每一种状态对应一种图标。
+            answer: The legend shows each status represented by a different symbol.
+            hint: The legend shows
+      - key: update-represents-shift
+        kind: chunk
+        type: chunk_substitution
+        title: 说更新标志战略转变
+        chunk: update represents a major shift in strategy
+        chunkMeaning: 此次更新标志着战略重大转变
+        direction: zh_to_en
+        items:
+          - zh: 这次更新标志着战略的重大转变。
+            answer: The update represents a major shift in strategy.
+            hint: The update represents
+          - zh: 新版本说明公司重心转向订阅制。
+            answer: The new release represents a major shift in strategy toward subscriptions.
+            hint: toward subscriptions
+          - zh: 组织架构调整意味着从扩张转为精细化运营。
+            answer: The reorg represents a major shift in strategy.
+            hint: The reorg
+      - key: not-accurately-represent-users
+        kind: chunk
+        type: chunk_substitution
+        title: 说样本未必代表全体用户
+        chunk: sample may not accurately represent all users
+        chunkMeaning: 样本未必准确代表所有用户
+        direction: zh_to_en
+        items:
+          - zh: 样本未必能准确代表所有用户。
+            answer: The sample may not accurately represent all users.
+            hint: The sample may not
+          - zh: 只采一线城市数据，内陆用户可能被忽略。
+            answer: Big-city-only data may not accurately represent all users.
+            hint: Big-city-only data
+          - zh: 试点人群偏年轻，结论外推要谨慎。
+            answer: A young skewed pilot may not accurately represent all users.
+            hint: A young skewed pilot
+      - key: represent-majority
+        kind: chunk
+        type: chunk_substitution
+        title: 说代表大多数听众
+        chunk: these users represent the majority of the audience
+        chunkMeaning: 这些用户占听众大多数
+        direction: zh_to_en
+        items:
+          - zh: 这些用户代表了大多数听众。
+            answer: These users represent the majority of the audience.
+            hint: These users represent
+          - zh: 付费订阅者占收听人群的大头。
+            answer: Paying subscribers represent the majority of the audience.
+            hint: Paying subscribers
+          - zh: 核心粉丝群体构成观众主力军。
+            answer: Core fans represent the majority of the audience.
+            hint: Core fans
+      - key: figure-represents-proportion
+        kind: chunk
+        type: chunk_substitution
+        title: 说数字代表占比
+        chunk: figure represents 20% of total sales
+        chunkMeaning: 该数字占总销售两成
+        direction: zh_to_en
+        items:
+          - zh: 这个数字占总销售额的20%。
+            answer: The figure represents 20% of total sales.
+            hint: The figure represents
+          - zh: 线上渠道在总销量中约占两成。
+            answer: Online channels represent about 20% of total sales.
+            hint: Online channels
+          - zh: 亚太地区贡献图上所示的销售份额。
+            answer: The APAC bar represents 20% of total sales on the chart.
+            hint: on the chart
+      - key: committee-represents-interests
+        kind: chunk
+        type: chunk_substitution
+        title: 说委员会代表居民利益
+        chunk: committee represents the interests of local residents
+        chunkMeaning: 委员会代表当地居民利益
+        direction: zh_to_en
+        items:
+          - zh: 委员会代表当地居民的利益。
+            answer: The committee represents the interests of local residents.
+            hint: The committee represents
+          - zh: 业主协会为住户发声反对施工噪音。
+            answer: The homeowners association represents the interests of local residents.
+            hint: homeowners association
+          - zh: 学区内委员会替家长争取拨款。
+            answer: The district board represents the interests of local residents.
+            hint: district board
+      - key: symbol-represents-idea
+        kind: chunk
+        type: chunk_substitution
+        title: 说符号表示平衡理念
+        chunk: symbol represents balance
+        chunkMeaning: 符号象征平衡
+        direction: zh_to_en
+        items:
+          - zh: 这个符号表示平衡。
+            answer: The symbol represents balance.
+            hint: The symbol represents balance
+          - zh: 天平图案寓意公正与均衡。
+            answer: The scales represent balance in the logo.
+            hint: scales
+          - zh: 阴阳图体现对立统一的观念。
+            answer: The yin-yang symbol represents balance between opposites.
+            hint: between opposites
+      - key: change-represents-shift-learning
+        kind: chunk
+        type: chunk_substitution
+        title: 说变化代表学习方式转变
+        chunk: change represents a shift from passive learning toward
+        chunkMeaning: 变化标志着从被动学习转向……
+        direction: zh_to_en
+        items:
+          - zh: 这一变化代表从被动学习转向主动输出。
+            answer: The change represents a shift from passive learning toward active output.
+            hint: toward active output
+          - zh: 课程改革意味着从听讲为主到练习为主。
+            answer: The curriculum change represents a shift from passive learning toward practice.
+            hint: toward practice
+          - zh: 新平台标志教学重心从输入转向表达。
+            answer: The platform represents a shift from passive learning toward expression.
+            hint: toward expression
+      - key: represent-listen
+        kind: chunk
+        type: chunk_substitution
+        title: 听懂代表与表示
+        chunk: represent
+        chunkMeaning: 代表；表示
+        direction: en_to_zh
+        items:
+          - en: Each bar represents one quarter of revenue.
+            answer: 每一根柱子代表一个季度的收入。
+            hint: one quarter of revenue
+          - en: I don't think the sample accurately represents our user base.
+            answer: 我认为样本没有准确反映我们的用户群。
+            hint: our user base
+          - en: The logo represents our values more than our products.
+            answer: 这个标志更多体现的是我们的价值观，而不是产品。
+            hint: our values
+      - key: represent-state
+        type: vocab_sentence_building
+        title: 说 represent 与常见搭配
+        vocabWord: represent
+        vocabMeaning: 代表；表示
+        direction: zh_to_en
+        patterns:
+          - chunk: accurately represent
+            items:
+              - zh: 问卷要尽量真实覆盖目标客户。
+                answer: The survey should accurately represent the target customers.
+                hint: target customers
+              - zh: 缩略图应如实反映页面布局。
+                answer: The thumbnail should accurately represent the page layout.
+                hint: the page layout
+          - chunk: represent the majority
+            items:
+              - zh: 移动端用户占活跃用户大多数。
+                answer: Mobile users represent the majority of active users.
+                hint: active users
+              - zh: 复诊病人构成门诊主体。
+                answer: Return visits represent the majority of clinic traffic.
+                hint: clinic traffic
+          - chunk: represent an idea
+            items:
+              - zh: 绿灯象征通行与安全。
+                answer: The green light represents an idea of safety and permission to go.
+                hint: safety and permission
+              - zh: 鸽子常被用来表示和平。
+                answer: The dove often represents an idea of peace.
+                hint: an idea of peace
+      - key: represents-something-other
+        type: pattern_drill
+        title: 说别的事物代表什么
+        pattern: "[Something] represents [something]."
+        patternMeaning: ……代表……
+        direction: zh_to_en
+        items:
+          - zh: 深色区块代表高负荷时段。
+            answer: Dark blocks represent peak load periods.
+            hint: peak load periods
+          - zh: 这座雕像象征城市的创新精神。
+            answer: The statue represents the city's spirit of innovation.
+            hint: spirit of innovation
+          - zh: 折线拐点表示政策调整时刻。
+            answer: The kink in the line represents the moment of policy change.
+            hint: moment of policy change
+      - key: represent-as-other
+        type: pattern_drill
+        title: 说把别的事描绘成
+        pattern: represent [something] as [something]
+        patternMeaning: 把A描绘成B
+        direction: zh_to_en
+        items:
+          - zh: 广告把产品塑造成生活必需品。
+            answer: The ad represents the product as essential.
+            hint: as essential
+          - zh: 历史叙事常把战争浪漫化。
+            answer: Some narratives represent war as glorious.
+            hint: war as glorious
+          - zh: 摘要将波动描绘成暂时现象。
+            answer: The abstract represents volatility as temporary.
+            hint: volatility as temporary
+      - key: represent-proportion-other
+        type: pattern_drill
+        title: 说代表别的比例
+        pattern: represent a proportion
+        patternMeaning: 表示比例
+        direction: zh_to_en
+        items:
+          - zh: 阴影面积显示市场份额占比。
+            answer: The shaded area represents a proportion of market share.
+            hint: market share
+          - zh: 小圆点表示出错样本的比例。
+            answer: Dots represent a proportion of faulty samples.
+            hint: faulty samples
+          - zh: 楔形图各块对应费用结构份额。
+            answer: Each wedge represents a proportion of the cost structure.
+            hint: cost structure
+      - key: accurately-represent-other
+        type: pattern_drill
+        title: 说准确反映别的人群
+        pattern: accurately represent
+        patternMeaning: 准确代表
+        direction: zh_to_en
+        items:
+          - zh: 陪审团选拔要尽量反映社区构成。
+            answer: Jury selection should accurately represent the community.
+            hint: the community
+          - zh: 语料库应如实覆盖口语变体。
+            answer: The corpus should accurately represent spoken variation.
+            hint: spoken variation
+          - zh: 民意调查需要匹配选民结构。
+            answer: The poll must accurately represent the electorate.
+            hint: the electorate
+      - key: represent-majority-other
+        type: pattern_drill
+        title: 说在别处占多数
+        pattern: represent the majority
+        patternMeaning: 占大多数
+        direction: zh_to_en
+        items:
+          - zh: 即食餐在主菜单中占大头。
+            answer: Ready meals represent the majority of the main menu.
+            hint: the main menu
+          - zh: 可再生能源在新增装机里已是主流。
+            answer: Renewables represent the majority of new capacity.
+            hint: new capacity
+          - zh: 首次购房者占本期成交多数。
+            answer: First-time buyers represent the majority of deals this quarter.
+            hint: this quarter
+      - key: represent-idea-other
+        type: pattern_drill
+        title: 用别的方式表示概念
+        pattern: represent an idea
+        patternMeaning: 表示某种理念
+        direction: zh_to_en
+        items:
+          - zh: 火炬传递象征团结协作的精神。
+            answer: The torch relay represents an idea of unity.
+            hint: an idea of unity
+          - zh: 留白常被用来表达克制与余地。
+            answer: White space can represent an idea of restraint.
+            hint: an idea of restraint
+          - zh: 循环箭头体现可持续理念。
+            answer: The loop arrow represents an idea of sustainability.
+            hint: an idea of sustainability
+      - key: represent-average-build
+        type: sentence_decomposition
+        title: 把线条表均分说完整
+        sourceKind: chunk
+        sourceText: line represents average performance
+        fullSentence: On the dashboard, the gray line represents average performance, while bright colors show your daily scores.
+        fullSentenceZh: 仪表盘上灰线表示平均表现，亮色则是你每天的得分。
+        levels:
+          - level: 1
+            label: 核心句
+            en: The line represents average performance.
+            zh: 这条线表示平均表现。
+            highlight: ''
+            hint: 先说线表示平均
+          - level: 2
+            label: 加位置
+            en: On the dashboard, the line represents average performance.
+            zh: 仪表盘上这条线表示平均表现。
+            highlight: On the dashboard
+            hint: 加上在仪表盘上
+          - level: 3
+            label: 完整句
+            en: On the dashboard, the gray line represents average performance, while bright colors show your daily scores.
+            zh: 仪表盘上灰线表示平均表现，亮色则是你每天的得分。
+            highlight: while bright colors show your daily scores
+            hint: 补上亮色显示每日得分
+      - key: represent-shift-build
+        type: sentence_decomposition
+        title: 把战略转变说完整
+        sourceKind: chunk
+        sourceText: update represents a major shift in strategy
+        fullSentence: Announced at the town hall, the update represents a major shift in strategy toward services instead of one-off sales.
+        fullSentenceZh: 在全员会上宣布的这次更新，标志着战略转向以服务为主、不再依赖一次性销售。
+        levels:
+          - level: 1
+            label: 核心句
+            en: The update represents a major shift in strategy.
+            zh: 这次更新代表战略重大转变。
+            highlight: ''
+            hint: 先说更新标志战略转变
+          - level: 2
+            label: 加方向
+            en: The update represents a major shift in strategy toward services.
+            zh: 更新意味着战略转向服务。
+            highlight: toward services
+            hint: 加上转向服务
+          - level: 3
+            label: 完整句
+            en: Announced at the town hall, the update represents a major shift in strategy toward services instead of one-off sales.
+            zh: 在全员会上宣布的这次更新，标志着战略转向以服务为主、不再依赖一次性销售。
+            highlight: instead of one-off sales
+            hint: 补上不再依赖一次性销售

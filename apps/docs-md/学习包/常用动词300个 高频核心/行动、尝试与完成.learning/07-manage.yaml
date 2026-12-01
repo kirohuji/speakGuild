@@ -1,0 +1,386 @@
+learning:
+  exercises:
+    pipeline:
+      - key: managed-finish-on-time
+        kind: chunk
+        type: chunk_substitution
+        title: 说总算按时做完了
+        chunk: managed to finish on time
+        chunkMeaning: 设法按时完成
+        direction: zh_to_en
+        items:
+          - zh: 机器故障频发，我们还是卡点交稿了。
+            answer: Despite constant breakdowns, we managed to finish on time.
+            hint: constant breakdowns
+          - zh: 人手砍半，项目经理仍按期收尾。
+            answer: With half the staff gone, the PM managed to finish on time.
+            hint: half the staff
+          - zh: 堵车三小时，她仍按时到了礼堂主持。
+            answer: After three hours stuck in traffic, she managed to finish on time—hosting on schedule.
+            hint: hosting on schedule
+      - key: manage-everything-yourself
+        kind: chunk
+        type: chunk_substitution
+        title: 说凡事自己扛
+        chunk: manage everything yourself
+        chunkMeaning: 自己应付一切
+        direction: zh_to_en
+        items:
+          - zh: 初创期老板常常采购财务全包。
+            answer: In the early days, founders often have to manage everything themselves.
+            hint: manage everything themselves
+          - zh: 民宿只有一间房时，房东啥都自己干。
+            answer: With one room, the host has to manage everything alone.
+            hint: manage everything alone
+          - zh: 驻外代办处人手少，只能事事亲为。
+            answer: At the small overseas office, you have to manage everything yourself.
+            hint: have to manage everything yourself
+      - key: manages-team-ten
+        kind: chunk
+        type: chunk_substitution
+        title: 说带十人团队
+        chunk: manages a team of ten people
+        chunkMeaning: 管理十人团队
+        direction: zh_to_en
+        items:
+          - zh: 她现任研发主管，底下十个工程师。
+            answer: As R&D lead, she manages a team of ten people.
+            hint: As R&D lead
+          - zh: 客服中心升级后，他接管了十人小组。
+            answer: After the call-center upgrade, he manages a team of ten people.
+            hint: call-center upgrade
+          - zh: 纪录片摄制部由他带十人班底跑片。
+            answer: On the documentary crew, he manages a team of ten people.
+            hint: documentary crew
+      - key: barely-managed-train
+        kind: chunk
+        type: chunk_substitution
+        title: 说勉强赶上火车
+        chunk: barely managed to catch the train
+        chunkMeaning: 勉强赶上火车
+        direction: zh_to_en
+        items:
+          - zh: 检票口差点关门，他冲刺才上车。
+            answer: The gate was closing—he barely managed to catch the train.
+            hint: gate was closing
+          - zh: 行李箱轮子卡缝，她仍踩着汽笛声进站。
+            answer: Her suitcase wheel jammed, but she barely managed to catch the train.
+            hint: suitcase wheel jammed
+          - zh: 早高峰堵车，我们卡点冲进车厢。
+            answer: In rush-hour traffic, we barely managed to catch the train.
+            hint: rush-hour traffic
+      - key: finally-managed-fix
+        kind: chunk
+        type: chunk_substitution
+        title: 说总算修好了
+        chunk: finally managed to fix it
+        chunkMeaning: 终于设法修好
+        direction: zh_to_en
+        items:
+          - zh: 反复拆装三次，老收音机又响了。
+            answer: After three teardowns, I finally managed to fix it—the old radio.
+            hint: the old radio
+          - zh: 远程指导两小时，奶奶的手机网恢复了。
+            answer: After two hours on video call, Grandma finally managed to fix it.
+            hint: video call
+          - zh: 换过四根线材，投影终于不闪了。
+            answer: After four cable swaps, we finally managed to fix it—the projector flicker.
+            hint: projector flicker
+      - key: managing-very-well
+        kind: chunk
+        type: chunk_substitution
+        title: 说她应付得很好
+        chunk: 'she''s managing very well'
+        chunkMeaning: 她处理得不错
+        direction: zh_to_en
+        items:
+          - zh: 双胞胎满月，她说自己挺得住。
+            answer: With month-old twins, she's managing very well.
+            hint: month-old twins
+          - zh: 新岗位压力更大，但同事夸她稳。
+            answer: The new role is tougher, but she's managing very well, coworkers say.
+            hint: coworkers say
+          - zh: 化疗期间她仍远程带项目，大家都说敬佩。
+            answer: During chemo she still leads remotely—she's managing very well, everyone says.
+            hint: leads remotely
+      - key: manage-time-better
+        kind: chunk
+        type: chunk_substitution
+        title: 说更管好时间
+        chunk: need to manage your time better
+        chunkMeaning: 需要更好地管理时间
+        direction: zh_to_en
+        items:
+          - zh: 多线并行时你得把日程切更细。
+            answer: With parallel threads, you need to manage your time better.
+            hint: parallel threads
+          - zh: 导师提醒备赛生别刷手机拖到半夜。
+            answer: The coach told contestants they need to manage your time better before the finals.
+            hint: before the finals
+          - zh: 自由职业收入不稳，更要会分配工时。
+            answer: Freelance income is uneven—you need to manage your time better.
+            hint: Freelance income
+      - key: manage-expectations-carefully
+        kind: chunk
+        type: chunk_substitution
+        title: 说小心管预期
+        chunk: need to manage expectations carefully
+        chunkMeaning: 需要谨慎管理预期
+        direction: zh_to_en
+        items:
+          - zh: 产品 Demo 别吹太满，得控预期。
+            answer: Don't oversell the demo—you need to manage expectations carefully.
+            hint: Don't oversell the demo
+          - zh: 灾后重建沟通要特别克制承诺。
+            answer: In post-disaster comms, you need to manage expectations carefully.
+            hint: post-disaster comms
+          - zh: 新人培训第一天就要讲清成长节奏。
+            answer: On day one of onboarding, you need to manage expectations carefully about growth pace.
+            hint: growth pace
+      - key: finally-managed-explain
+        kind: chunk
+        type: chunk_substitution
+        title: 说总算把想法讲清楚了
+        chunk: finally managed to explain the idea clearly
+        chunkMeaning: 终于把观点说清楚
+        direction: zh_to_en
+        items:
+          - zh: 换了三张白板，他才让董事会听懂方案。
+            answer: After three whiteboards, he finally managed to explain the idea clearly.
+            hint: three whiteboards
+          - zh: 用类比讲垃圾分类，孩子终于点头了。
+            answer: With an analogy about sorting trash, she finally managed to explain the idea clearly.
+            hint: sorting trash
+          - zh: 全程用慢速英语，对外宾总算讲明白流程。
+            answer: Speaking slowly in English throughout, I finally managed to explain the idea clearly to the guests.
+            hint: to the guests
+      - key: manage-without-car
+        kind: chunk
+        type: chunk_substitution
+        title: 说没车也能过
+        chunk: manage without a car
+        chunkMeaning: 没有汽车也能应付
+        direction: zh_to_en
+        items:
+          - zh: 老城区停车贵，两口子靠地铁过日子。
+            answer: Parking is costly downtown—they manage without a car.
+            hint: Parking is costly
+          - zh: 留学头一年，她骑共享单车通勤。
+            answer: Her first study year abroad, she manages without a car—bike-share daily.
+            hint: bike-share daily
+          - zh: 环保家庭刻意不卖第二辆车。
+            answer: For the environment, the family chooses to manage without a car.
+            hint: For the environment
+      - key: manage-on-salary
+        kind: chunk
+        type: chunk_substitution
+        title: 说靠这点工资凑合过
+        chunk: manage on that salary
+        chunkMeaning: 靠那份薪水勉强度日
+        direction: zh_to_en
+        items:
+          - zh: 实习津贴不高，他仍租房独居。
+            answer: The intern stipend is low, but he manages on that salary living alone.
+            hint: intern stipend
+          - zh: 税后到手不多，夫妻俩精打细算计开销。
+            answer: After tax there's not much, yet they manage on that salary.
+            hint: After tax
+          - zh: 降薪后她缩短通勤、自己带饭熬过去。
+            answer: After the pay cut, she manages on that salary by brown-bagging and biking.
+            hint: brown-bagging
+      - key: manage-listen
+        kind: chunk
+        type: chunk_substitution
+        title: 听懂对方说 manage
+        chunk: manage
+        chunkMeaning: 设法做到；管理
+        direction: en_to_zh
+        items:
+          - en: We barely managed to catch the train after the taxi broke down.
+            answer: 出租车抛锚后，我们勉强赶上了火车。
+            hint: taxi broke down
+          - en: You need to manage expectations carefully when you announce the beta date.
+            answer: 公布内测日期时，你得小心管理预期。
+            hint: announce the beta date
+          - en: She manages a team of ten people across three time zones.
+            answer: 她带一个十人团队，跨越三个时区。
+            hint: three time zones
+      - key: manage-state
+        type: vocab_sentence_building
+        title: 说设法做到、管时间与管预期
+        vocabWord: manage
+        vocabMeaning: 设法；管理
+        direction: zh_to_en
+        patterns:
+          - chunk: manage to
+            items:
+              - zh: 停电前我们总算把数据导出来了。
+                answer: Before the blackout we managed to export the data.
+                hint: export the data
+              - zh: 他法语一般，仍设法用客户的语言讲完方案。
+                answer: His French is basic, but he managed to present the plan in the client's language.
+                hint: in the client's language
+          - chunk: manage your time
+            items:
+              - zh: 带孩子又写论文，她得用番茄钟切块时间。
+                answer: With kids and a thesis, she needs to manage her time with Pomodoro blocks.
+                hint: manage her time
+              - zh: 多项目并行时别让所有会议占满日历。
+                answer: With parallel projects, learn to manage your time—don't let meetings fill the calendar.
+                hint: fill the calendar
+          - chunk: manage expectations
+            items:
+              - zh: 首发功能少，公关得提前把范围讲清。
+                answer: The launch is small—PR must manage expectations about scope early.
+                hint: about scope
+              - zh: 艺考老师让学生别幻想一夜成名。
+                answer: The arts coach tells students to manage expectations about overnight fame.
+                hint: overnight fame
+      - key: managed-to-other
+        type: pattern_drill
+        title: 说在别的事上勉强做成
+        pattern: 'I managed to [do].'
+        patternMeaning: 我设法……
+        direction: zh_to_en
+        items:
+          - zh: 护照临期，我赶在周末 renew 成功。
+            answer: With a near-expired passport, I managed to renew it over the weekend.
+            hint: renew it
+          - zh: 噪音太大，他仍把婴儿哄睡了。
+            answer: With all the noise, he managed to get the baby asleep.
+            hint: get the baby asleep
+          - zh: 预算紧，她仍订到了海景房。
+            answer: On a tight budget, she managed to book a sea-view room.
+            hint: book a sea-view room
+      - key: manage-team-other
+        type: pattern_drill
+        title: 说管别的团队或事务
+        pattern: manage [a team / something]
+        patternMeaning: 管理……
+        direction: zh_to_en
+        items:
+          - zh: 新任店长要管三十人三班倒。
+            answer: The new store manager will manage a team of thirty across three shifts.
+            hint: three shifts
+          - zh: 她远程管理欧洲区销售预算。
+            answer: She manages the European sales budget remotely.
+            hint: European sales budget
+          - zh: 志愿者组长负责排班和物资。
+            answer: The volunteer lead manages schedules and supplies.
+            hint: schedules and supplies
+      - key: manage-without-other
+        type: pattern_drill
+        title: 说没有别的东西也能扛
+        pattern: manage without [something]
+        patternMeaning: 没有……也能应付
+        direction: zh_to_en
+        items:
+          - zh: 露营断了燃气，我们用炉头凑合做饭。
+            answer: Gas was out at camp—we managed without a proper stove.
+            hint: proper stove
+          - zh: 断网一周，编辑部靠 U 盘传稿。
+            answer: A week offline, the desk managed without email.
+            hint: without email
+          - zh: 实习生没工位，在茶水间角落办公。
+            answer: With no desk, the intern managed without a fixed workspace—in the pantry corner.
+            hint: fixed workspace
+      - key: barely-manage-other
+        type: pattern_drill
+        title: 说在别的事上勉强度过
+        pattern: barely manage to [do]
+        patternMeaning: 勉强做到
+        direction: zh_to_en
+        items:
+          - zh: 高烧三十九度，他还勉强讲完四十分钟课。
+            answer: At thirty-nine degrees fever, he barely managed to finish the forty-minute class.
+            hint: thirty-nine degrees
+          - zh: 财报当天系统宕机，财务卡点出表。
+            answer: On earnings day the system died—they barely managed to publish the report.
+            hint: publish the report
+          - zh: 轮胎漏气，她勉强把车挪到路边。
+            answer: With a flat tire, she barely managed to pull the car aside.
+            hint: pull the car aside
+      - key: manage-time-other
+        type: pattern_drill
+        title: 说在别的安排上管好时间
+        pattern: manage your time
+        patternMeaning: 管理时间
+        direction: zh_to_en
+        items:
+          - zh: 考研二战得把社交软件限时。
+            answer: Retaking the exam, you need to manage your time—cap social apps.
+            hint: cap social apps
+          - zh: 三孩爸妈靠共享日历错开接送。
+            answer: With three kids, parents manage their time using a shared family calendar.
+            hint: manage their time
+          - zh: 赛季中运动员要严格分配康复和训练。
+            answer: In season, athletes manage their time between rehab and training blocks.
+            hint: manage their time
+      - key: manage-expectations-other
+        type: pattern_drill
+        title: 说在别的话题上控预期
+        pattern: manage expectations
+        patternMeaning: 管理预期
+        direction: zh_to_en
+        items:
+          - zh: 种子轮路演别承诺明年盈利。
+            answer: In seed pitches, manage expectations about profit next year.
+            hint: profit next year
+          - zh: 手术前要跟家属讲清恢复周期。
+            answer: Before surgery, manage expectations about recovery timelines with families.
+            hint: recovery timelines
+          - zh: 开放世界游戏早期别吹地图全开放。
+            answer: For the open-world game early on, manage expectations about map size.
+            hint: map size
+      - key: managed-to-build
+        type: sentence_decomposition
+        title: 把设法按时做完说完整
+        sourceKind: chunk
+        sourceText: managed to finish on time
+        fullSentence: We lost two reviewers, but we managed to finish on time because the client accepted a lighter appendix.
+        fullSentenceZh: 少了两位审稿人，但我们仍按时交稿，因为客户接受了精简附录。
+        levels:
+          - level: 1
+            label: 核心句
+            en: We managed to finish on time.
+            zh: 我们设法按时完成了。
+            highlight: ''
+            hint: 先说设法按时完成
+          - level: 2
+            label: 加困难
+            en: We lost two reviewers, but we managed to finish on time.
+            zh: 少了两位审稿人，但我们仍按时完成了。
+            highlight: We lost two reviewers
+            hint: 补上少了审稿人
+          - level: 3
+            label: 完整句
+            en: We lost two reviewers, but we managed to finish on time because the client accepted a lighter appendix.
+            zh: 少了两位审稿人，但我们仍按时交稿，因为客户接受了精简附录。
+            highlight: because the client accepted a lighter appendix
+            hint: 补上因为客户接受精简附录
+      - key: manage-explain-build
+        type: sentence_decomposition
+        title: 把终于讲清楚说完整
+        sourceKind: chunk
+        sourceText: finally managed to explain the idea clearly
+        fullSentence: After three diagrams, I finally managed to explain the idea clearly enough for the committee to vote yes.
+        fullSentenceZh: 画了三张示意图后，我终于把想法讲得足够清楚，委员会也投了赞成票。
+        levels:
+          - level: 1
+            label: 核心句
+            en: I finally managed to explain the idea clearly.
+            zh: 我终于把想法讲清楚了。
+            highlight: ''
+            hint: 先说终于讲清楚
+          - level: 2
+            label: 加方式
+            en: After three diagrams, I finally managed to explain the idea clearly.
+            zh: 画了三张图后，我终于把想法讲清楚了。
+            highlight: After three diagrams
+            hint: 补上画了三张图
+          - level: 3
+            label: 完整句
+            en: After three diagrams, I finally managed to explain the idea clearly enough for the committee to vote yes.
+            zh: 画了三张示意图后，我终于把想法讲得足够清楚，委员会也投了赞成票。
+            highlight: enough for the committee to vote yes
+            hint: 补上足够清楚委员会赞成

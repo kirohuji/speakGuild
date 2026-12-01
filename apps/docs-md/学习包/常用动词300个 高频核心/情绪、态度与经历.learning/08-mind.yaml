@@ -1,0 +1,386 @@
+learning:
+  exercises:
+    pipeline:
+      - key: mind-would-close-door
+        kind: chunk
+        type: chunk_substitution
+        title: 礼貌请人关门
+        chunk: would you mind closing the door
+        chunkMeaning: 你介意关一下门吗
+        direction: zh_to_en
+        items:
+          - zh: 你介意把门关上吗？有点冷。
+            answer: Would you mind closing the door? It's a bit cold.
+            hint: It's a bit cold
+          - zh: 进会议室前，助理请同事顺手关门。
+            answer: Before the meeting, the assistant asked, 'Would you mind closing the door?'
+            hint: Before the meeting
+          - zh: 夜班护士轻声问家属能不能关门降噪。
+            answer: The night nurse whispered, 'Would you mind closing the door?'
+            hint: whispered
+      - key: mind-if-i-sit
+        kind: chunk
+        type: chunk_substitution
+        title: 问能不能坐这儿
+        chunk: do you mind if I sit here
+        chunkMeaning: 你介意我坐这里吗
+        direction: zh_to_en
+        items:
+          - zh: 你介意我坐这儿吗？别的位子满了。
+            answer: Do you mind if I sit here? The other seats are taken.
+            hint: The other seats are taken
+          - zh: 高铁进站前，旅客问旁边的人能否占位。
+            answer: Before boarding, a traveler asked, 'Do you mind if I sit here?'
+            hint: Before boarding
+          - zh: 图书馆复习周，她低声问空椅能否拼桌。
+            answer: During finals week, she asked quietly, 'Do you mind if I sit here?'
+            hint: asked quietly
+      - key: mind-me-sitting
+        kind: chunk
+        type: chunk_substitution
+        title: 问介不介意我坐着
+        chunk: do you mind me sitting here
+        chunkMeaning: 你介意我坐在这里吗
+        direction: zh_to_en
+        items:
+          - zh: 你介意我坐在这儿陪你等结果吗？
+            answer: Do you mind me sitting here while we wait for the results?
+            hint: while we wait for the results
+          - zh: 实习生问导师能不能旁听我打电话。
+            answer: The intern asked, 'Do you mind me sitting here during your call?'
+            hint: during your call
+          - zh: 店里只剩高脚凳，孩子问妈妈能否一起坐。
+            answer: With only bar stools left, the kid asked, 'Do you mind me sitting here with you?'
+            hint: with you
+      - key: mind-waiting
+        kind: chunk
+        type: chunk_substitution
+        title: 说不介意等一下
+        chunk: don't mind waiting
+        chunkMeaning: 不介意等一会儿
+        direction: zh_to_en
+        items:
+          - zh: 我不介意等，你先忙完手头的事。
+            answer: I don't mind waiting—finish what you're doing first.
+            hint: finish what you're doing first
+          - zh: 外卖迟到十分钟，他说不介意再等。
+            answer: The delivery was ten minutes late, but he said he didn't mind waiting.
+            hint: ten minutes late
+          - zh: 签证窗口拥挤，大爷摆手说不急可以多等。
+            answer: The line was long; the old man said he didn't mind waiting.
+            hint: The line was long
+      - key: mind-cup-coffee
+        kind: chunk
+        type: chunk_substitution
+        title: 说不介意来杯咖啡
+        chunk: wouldn't mind a cup of coffee
+        chunkMeaning: 挺想来一杯咖啡
+        direction: zh_to_en
+        items:
+          - zh: 熬了一夜，我不介意来杯咖啡。
+            answer: After pulling an all-nighter, I wouldn't mind a cup of coffee.
+            hint: After pulling an all-nighter
+          - zh: 阴天登山归来，向导说喝点热的挺好。
+            answer: Back from the hike in the rain, the guide said he wouldn't mind a cup of coffee.
+            hint: Back from the hike
+          - zh: 火车晚点，候车室里她笑说现在来杯咖啡正好。
+            answer: With the train delayed, she smiled and said she wouldn't mind a cup of coffee.
+            hint: With the train delayed
+      - key: mind-never-mind
+        kind: chunk
+        type: chunk_substitution
+        title: 说算了没关系
+        chunk: never mind
+        chunkMeaning: 算了；没事
+        direction: zh_to_en
+        items:
+          - zh: 算了，不重要，别放在心上。
+            answer: Never mind—it's not important.
+            hint: it's not important
+          - zh: 他问错人了才想起说没事不用麻烦。
+            answer: He realized he'd asked the wrong person and said, 'Never mind, I'll handle it.'
+            hint: I'll handle it
+          - zh: 忘带伞时邻居要借，他摇头说算了。
+            answer: When a neighbor offered an umbrella, he shook his head and said, 'Never mind.'
+            hint: shook his head
+      - key: mind-your-own-business
+        kind: chunk
+        type: chunk_substitution
+        title: 说管好你自己的事
+        chunk: mind your own business
+        chunkMeaning: 别多管闲事
+        direction: zh_to_en
+        items:
+          - zh: 管好你自己的事，别打听我工资。
+            answer: Mind your own business and stop asking about my salary.
+            hint: stop asking about my salary
+          - zh: 群里有人指点别人感情，他被回了一句别多管。
+            answer: In the group chat, someone told a busybody to mind your own business.
+            hint: busybody
+          - zh: 邻居贴条告诫爱窥探的人少插手。
+            answer: A note on the door said, 'Mind your own business.'
+            hint: on the door
+      - key: mind-the-gap
+        kind: chunk
+        type: chunk_substitution
+        title: 提醒大家注意站台缝隙
+        chunk: mind the gap
+        chunkMeaning: 小心站台缝隙
+        direction: zh_to_en
+        items:
+          - zh: 广播一直提醒乘客小心站台缝隙。
+            answer: The announcement keeps telling passengers to mind the gap.
+            hint: telling passengers
+          - zh: 孩子第一次坐地铁，妈妈拉着他说看脚下。
+            answer: On his first subway ride, Mom held his hand and said, 'Mind the gap.'
+            hint: On his first subway ride
+          - zh: 雨天地面湿，站务员喊大家注意空隙。
+            answer: On the wet platform, staff shouted, 'Mind the gap!'
+            hint: On the wet platform
+      - key: mind-working-alone
+        kind: chunk
+        type: chunk_substitution
+        title: 说不介意单独干活
+        chunk: don't mind working alone
+        chunkMeaning: 不介意独自工作
+        direction: zh_to_en
+        items:
+          - zh: 只要目标清楚，我不介意一个人干活。
+            answer: I don't mind working alone as long as the goals are clear.
+            hint: as long as the goals are clear
+          - zh: 远程同事说不介意独自写稿，只要定时同步。
+            answer: The remote teammate said he didn't mind working alone with regular check-ins.
+            hint: regular check-ins
+          - zh: 夜班维护员习惯没人打扰地排查故障。
+            answer: The night engineer doesn't mind working alone when troubleshooting outages.
+            hint: when troubleshooting outages
+      - key: mind-explain-again
+        kind: chunk
+        type: chunk_substitution
+        title: 请对方再讲一遍
+        chunk: would you mind explaining that again
+        chunkMeaning: 你介意再解释一次吗
+        direction: zh_to_en
+        items:
+          - zh: 你介意再讲一遍吗？我刚才走神了。
+            answer: Would you mind explaining that again? I zoned out for a second.
+            hint: I zoned out
+          - zh: 新规则太绕，员工怯生生请主管复述。
+            answer: The new policy was confusing, so staff asked, 'Would you mind explaining that again?'
+            hint: The new policy was confusing
+          - zh: 听力课没跟上，她举手请老师慢点重说。
+            answer: She missed part of the listening drill and asked, 'Would you mind explaining that again?'
+            hint: missed part of the listening drill
+      - key: mind-the-noise
+        kind: chunk
+        type: chunk_substitution
+        title: 问介不介意噪音
+        chunk: do you mind the noise
+        chunkMeaning: 你介意这噪音吗
+        direction: zh_to_en
+        items:
+          - zh: 你在楼上装修，楼下住户问介不介意声响。
+            answer: With renovation upstairs, the neighbor downstairs asked, 'Do you mind the noise from drilling?'
+            hint: from drilling
+          - zh: 合租室友开空调，她问大家能否接受嗡鸣。
+            answer: She turned on the AC and asked, 'Do you mind the noise?'
+            hint: turned on the AC
+          - zh: 咖啡馆磨豆机响，客人朝邻桌耸肩询问。
+            answer: When the grinder started, a customer asked, 'Do you mind the noise?'
+            hint: When the grinder started
+      - key: mind-listen
+        kind: chunk
+        type: chunk_substitution
+        title: 听懂介意与不介意
+        chunk: mind
+        chunkMeaning: 介意；当心
+        direction: en_to_zh
+        items:
+          - en: Would you mind if I opened the window? The room is stuffy.
+            answer: 你介意我开窗吗？屋里有点闷。
+            hint: stuffy
+          - en: "I wouldn't mind a quiet evening after this week."
+            answer: 这周忙完后，我不介意安安静静过个晚上。
+            hint: quiet evening
+          - en: "Never mind the typo—nobody noticed on the slide."
+            answer: 打错字别管了——幻灯片上没人看出来。
+            hint: on the slide
+      - key: mind-state
+        type: vocab_sentence_building
+        title: 说介意、不介意与礼貌请人做
+        vocabWord: mind
+        vocabMeaning: 介意；当心
+        direction: zh_to_en
+        patterns:
+          - chunk: Would you mind
+            items:
+              - zh: 你介意帮我们拍张合影吗？
+                answer: Would you mind taking a group photo for us?
+                hint: taking a group photo
+              - zh: 你介意把音乐小声一点吗？
+                answer: Would you mind turning the music down a bit?
+                hint: turning the music down
+          - chunk: Do you mind if
+            items:
+              - zh: 你介意我先用一下打印机吗？
+                answer: Do you mind if I use the printer first?
+                hint: use the printer first
+              - zh: 你介意我们改到周三碰头吗？
+                answer: Do you mind if we move the meetup to Wednesday?
+                hint: move the meetup to Wednesday
+          - chunk: don't mind
+            items:
+              - zh: 我不介意坐靠过道的位子。
+                answer: I don't mind sitting in an aisle seat.
+                hint: aisle seat
+              - zh: 她不介意晚一点吃晚饭。
+                answer: She doesn't mind eating dinner a bit later.
+                hint: a bit later
+      - key: mind-would-you-other
+        type: pattern_drill
+        title: 礼貌请人做别的事
+        pattern: Would you mind [doing]?
+        patternMeaning: 你介意……吗
+        direction: zh_to_en
+        items:
+          - zh: 你介意帮我看一下行李吗？
+            answer: Would you mind watching my luggage for a minute?
+            hint: watching my luggage
+          - zh: 你介意把会议链接转发给新同事吗？
+            answer: Would you mind forwarding the meeting link to the new hire?
+            hint: forwarding the meeting link
+          - zh: 你介意稍后回我那条语音吗？
+            answer: Would you mind replying to my voice note later?
+            hint: replying to my voice note
+      - key: mind-if-clause-other
+        type: pattern_drill
+        title: 问能不能做别的事
+        pattern: Do you mind if [clause]?
+        patternMeaning: 你介意我……吗
+        direction: zh_to_en
+        items:
+          - zh: 你介意我关一下百叶窗吗？阳光刺眼。
+            answer: Do you mind if I close the blinds? The sun's in my eyes.
+            hint: close the blinds
+          - zh: 你介意我们提前五分钟结束吗？
+            answer: Do you mind if we wrap up five minutes early?
+            hint: wrap up five minutes early
+          - zh: 你介意他旁听这次复盘吗？
+            answer: Do you mind if he sits in on this retrospective?
+            hint: sits in on this retrospective
+      - key: mind-dont-other
+        type: pattern_drill
+        title: 说不介意别的情况
+        pattern: don't mind [doing]
+        patternMeaning: 不介意做……
+        direction: zh_to_en
+        items:
+          - zh: 我不介意周末加班把报告收尾。
+            answer: I don't mind working this weekend to finish the report.
+            hint: finish the report
+          - zh: 他不介意步行穿过公园去公司。
+            answer: He doesn't mind walking through the park to get to the office.
+            hint: walking through the park
+          - zh: 我们不在意多等一班地铁。
+            answer: We don't mind waiting for the next train.
+            hint: waiting for the next train
+      - key: mind-wouldnt-other
+        type: pattern_drill
+        title: 说挺想要别的东西
+        pattern: wouldn't mind [noun]
+        patternMeaning: 不妨来一点……
+        direction: zh_to_en
+        items:
+          - zh: 淋雨后他不介意来碗热汤。
+            answer: After getting soaked, he wouldn't mind a bowl of hot soup.
+            hint: a bowl of hot soup
+          - zh: 长途飞行后，乘客挺想来杯冰水。
+            answer: After a long flight, passengers wouldn't mind a glass of ice water.
+            hint: a glass of ice water
+          - zh: 讨论到晚上，大家都不介意来点零食。
+            answer: By evening, no one would mind a few snacks.
+            hint: a few snacks
+      - key: mind-never-other
+        type: pattern_drill
+        title: 用算了回应别的话题
+        pattern: Never mind.
+        patternMeaning: 算了；没关系
+        direction: zh_to_en
+        items:
+          - zh: 你要找的文件？算了，我自己去柜子里翻。
+            answer: The file you wanted? Never mind—I'll dig through the cabinet myself.
+            hint: dig through the cabinet
+          - zh: 本想问你借笔，算了，我用手机记。
+            answer: I was going to ask for a pen, but never mind—I'll note it on my phone.
+            hint: note it on my phone
+          - zh: 折扣码不用了，算了，原价也行。
+            answer: Forget the coupon—never mind, full price is fine.
+            hint: full price is fine
+      - key: mind-own-business-other
+        type: pattern_drill
+        title: 叫别人别管别的事
+        pattern: Mind your own business.
+        patternMeaning: 管好你自己的事
+        direction: zh_to_en
+        items:
+          - zh: 别问我和谁吃饭，管好你自己的事。
+            answer: Stop asking who I dine with—mind your own business.
+            hint: who I dine with
+          - zh: 同事在茶水间八卦，她冷冷回了一句别插手。
+            answer: When coworkers gossiped in the pantry, she said, 'Mind your own business.'
+            hint: in the pantry
+          - zh: 网上陌生人点评她育儿，她回复少管闲事。
+            answer: A stranger critiqued her parenting online; she replied, 'Mind your own business.'
+            hint: critiqued her parenting
+      - key: mind-if-sit-build
+        type: sentence_decomposition
+        title: 把「介意我坐这儿」说完整
+        sourceKind: chunk
+        sourceText: Do you mind if I sit here
+        fullSentence: The café was packed, so I leaned over and asked, 'Do you mind if I sit here while you finish your latte?'
+        fullSentenceZh: 咖啡馆人满为患，我凑过去问：「你介意我坐这儿吗，等你喝完这杯拿铁？」
+        levels:
+          - level: 1
+            label: 核心句
+            en: Do you mind if I sit here?
+            zh: 你介意我坐这里吗？
+            highlight: ''
+            hint: 先问介意我坐这儿
+          - level: 2
+            label: 加原因
+            en: The café was packed, so I asked, 'Do you mind if I sit here?'
+            zh: 咖啡馆挤爆了，我问你介意我坐这儿吗？
+            highlight: The café was packed
+            hint: 加上店里很挤
+          - level: 3
+            label: 完整句
+            en: The café was packed, so I leaned over and asked, 'Do you mind if I sit here while you finish your latte?'
+            zh: 咖啡馆人满为患，我凑过去问：「你介意我坐这儿吗，等你喝完这杯拿铁？」
+            highlight: while you finish your latte
+            hint: 补上等喝完拿铁
+      - key: mind-would-close-build
+        type: sentence_decomposition
+        title: 把礼貌请人关门说完整
+        sourceKind: chunk
+        sourceText: Would you mind closing the door
+        fullSentence: A draft came in from the hallway, so I whispered, 'Would you mind closing the door before the recording starts?'
+        fullSentenceZh: 走廊漏风，我低声说：「录音开始前，你介意把门关上吗？」
+        levels:
+          - level: 1
+            label: 核心句
+            en: Would you mind closing the door?
+            zh: 你介意关一下门吗？
+            highlight: ''
+            hint: 先请对方关门
+          - level: 2
+            label: 加情境
+            en: A draft came in, so I asked, 'Would you mind closing the door?'
+            zh: 漏风了，我问你介意关门吗？
+            highlight: A draft came in
+            hint: 加上漏风
+          - level: 3
+            label: 完整句
+            en: A draft came in from the hallway, so I whispered, 'Would you mind closing the door before the recording starts?'
+            zh: 走廊漏风，我低声说：「录音开始前，你介意把门关上吗？」
+            highlight: before the recording starts
+            hint: 补上录音开始前

@@ -1,0 +1,386 @@
+learning:
+  exercises:
+    pipeline:
+      - key: miss-you
+        kind: chunk
+        type: chunk_substitution
+        title: 说想念你
+        chunk: miss you
+        chunkMeaning: 想你
+        direction: zh_to_en
+        items:
+          - zh: 我想你了，什么时候能见面？
+            answer: I miss you—when can we meet?
+            hint: when can we meet
+          - zh: 视频通话最后，他们同声说想念彼此。
+            answer: At the end of the video call, they both said, 'I miss you.'
+            hint: At the end of the video call
+          - zh: 明信片上就三个字想你。
+            answer: The postcard just said, 'Miss you.'
+            hint: The postcard
+      - key: miss-living-by-sea
+        kind: chunk
+        type: chunk_substitution
+        title: 说怀念海边生活
+        chunk: miss living by the sea
+        chunkMeaning: 怀念住在海边
+        direction: zh_to_en
+        items:
+          - zh: 我怀念住在海边听潮的日子。
+            answer: I miss living by the sea and hearing the tides.
+            hint: hearing the tides
+          - zh: 搬进内陆后，她最念海边的晨跑。
+            answer: After moving inland, she misses living by the sea.
+            hint: After moving inland
+          - zh: 退休教师常说想念海滨小城慢节奏。
+            answer: The retired teacher often says he misses living by the sea.
+            hint: often says
+      - key: miss-really-place
+        kind: chunk
+        type: chunk_substitution
+        title: 说非常想念那个地方
+        chunk: really miss that place
+        chunkMeaning: 真的很想念那里
+        direction: zh_to_en
+        items:
+          - zh: 我真的很想念我们住过的那座城市。
+            answer: I really miss that place where we used to live.
+            hint: where we used to live
+          - zh: 留学回国三年，他依旧很想那条老街。
+            answer: Three years after returning, he still really misses that place—the old street in Kyoto.
+            hint: the old street
+          - zh: 营地拆了，队员群里都在说想念那块草地。
+            answer: After the camp closed, everyone said they really miss that place.
+            hint: After the camp closed
+      - key: miss-missed-bus
+        kind: chunk
+        type: chunk_substitution
+        title: 说错过了公交
+        chunk: missed the bus
+        chunkMeaning: 没赶上公交车
+        direction: zh_to_en
+        items:
+          - zh: 我错过了公交，只能打车。
+            answer: I missed the bus and had to grab a ride.
+            hint: grab a ride
+          - zh: 闹钟没响，他狂奔到站仍错过班车。
+            answer: The alarm failed; he sprinted to the stop but still missed the bus.
+            hint: sprinted to the stop
+          - zh: 行李安检太久，全家错过机场大巴。
+            answer: Security took so long the family missed the bus to the airport.
+            hint: to the airport
+      - key: miss-out-on
+        kind: chunk
+        type: chunk_substitution
+        title: 说不想错过机会
+        chunk: don't want to miss out on the opportunity
+        chunkMeaning: 不想错过这个机会
+        direction: zh_to_en
+        items:
+          - zh: 我不想错过这次志愿者机会。
+            answer: I don't want to miss out on the opportunity to volunteer.
+            hint: to volunteer
+          - zh: 初创团队怕错过融资窗口，连夜改 pitch。
+            answer: The startup didn't want to miss out on the opportunity and revised the pitch overnight.
+            hint: revised the pitch overnight
+          - zh: 学生担心休学错过交换项目。
+            answer: Students fear they'll miss out on the opportunity to study abroad.
+            hint: study abroad
+      - key: miss-deadline
+        kind: chunk
+        type: chunk_substitution
+        title: 说不能错过截止日
+        chunk: can't afford to miss the deadline
+        chunkMeaning: 决不能错过截止日期
+        direction: zh_to_en
+        items:
+          - zh: 我们决不能错过投标截止日期。
+            answer: We can't afford to miss the deadline for the bid.
+            hint: for the bid
+          - zh: 奖学金材料今晚零点截止，耽误不起。
+            answer: Scholarship forms are due at midnight—we can't afford to miss the deadline.
+            hint: are due at midnight
+          - zh: 印厂排期紧，出版方一再强调不能拖稿。
+            answer: The printer is booked solid, so the publisher says we can't afford to miss the deadline.
+            hint: The printer is booked solid
+      - key: miss-the-point
+        kind: chunk
+        type: chunk_substitution
+        title: 说对方没抓住重点
+        chunk: you're missing the point
+        chunkMeaning: 你没抓住重点
+        direction: zh_to_en
+        items:
+          - zh: 你没抓住重点，问题不在预算而在信任。
+            answer: You're missing the point—the issue isn't budget, it's trust.
+            hint: it's trust
+          - zh: 辩论里他打断说队友跑题了。
+            answer: Mid-debate he cut in and said, 'You're missing the point.'
+            hint: Mid-debate
+          - zh: 复盘会上经理提醒别盯细枝末节。
+            answer: In the retrospective, the manager said the team was missing the point.
+            hint: In the retrospective
+      - key: miss-chance-questions
+        kind: chunk
+        type: chunk_substitution
+        title: 说错过提问机会
+        chunk: missed the chance to ask questions
+        chunkMeaning: 错过了提问的机会
+        direction: zh_to_en
+        items:
+          - zh: 我错过了提问的机会，讲座就结束了。
+            answer: I missed the chance to ask questions before the talk ended.
+            hint: before the talk ended
+          - zh: 直播节奏太快，观众弹幕说没来得及问。
+            answer: The stream moved too fast, and viewers said they missed the chance to ask questions.
+            hint: moved too fast
+          - zh: 签证官语速快，她出门才懊恼没问到关键。
+            answer: The officer spoke quickly, and she missed the chance to ask questions about the waiver.
+            hint: about the waiver
+      - key: miss-call
+        kind: chunk
+        type: chunk_substitution
+        title: 说没接到电话
+        chunk: missed your call
+        chunkMeaning: 没接到你的电话
+        direction: zh_to_en
+        items:
+          - zh: 抱歉，刚才在开会，没接到你的电话。
+            answer: Sorry, I was in a meeting and missed your call.
+            hint: was in a meeting
+          - zh: 语音信箱留言写着培训时未接来电。
+            answer: The voicemail said, 'Sorry I missed your call during training.'
+            hint: during training
+          - zh: 夜班医生交班时手机静音，错过家属来电。
+            answer: With phones on silent during handoff, the doctor missed your call.
+            hint: during handoff
+      - key: miss-cant-miss-building
+        kind: chunk
+        type: chunk_substitution
+        title: 说建筑很显眼不会错过
+        chunk: can't miss the building
+        chunkMeaning: 那栋楼很显眼，不会找不到
+        direction: zh_to_en
+        items:
+          - zh: 认蓝色玻璃幕墙就行，不会错过那栋楼。
+            answer: Look for the blue glass facade—you can't miss the building.
+            hint: blue glass facade
+          - zh: 导游指路口说大红招牌那栋楼，一抬头就看见。
+            answer: The guide said you can't miss the building with the giant red sign on the corner.
+            hint: giant red sign
+          - zh: 导航语音提醒过了桥整个街区最亮的塔楼就是。
+            answer: After the bridge, the GPS says you can't miss the building—it's the brightest tower on the block.
+            hint: brightest tower
+      - key: miss-having-free-time
+        kind: chunk
+        type: chunk_substitution
+        title: 说怀念有空阅读的日子
+        chunk: miss having more free time to read
+        chunkMeaning: 怀念有更多闲暇阅读
+        direction: zh_to_en
+        items:
+          - zh: 我怀念以前有空慢慢读书的日子。
+            answer: I miss having more free time to read.
+            hint: I miss having more free time to read
+          - zh: 升职后加班多，她常念叨想念空档看书。
+            answer: After the promotion, she often says she misses having more free time to read.
+            hint: After the promotion
+          - zh: 双胞胎上幼儿园前，他还能午休读小说。
+            answer: Before the twins started school, he missed having more free time to read less—now he barely has any.
+            hint: Before the twins started school
+      - key: miss-listen
+        kind: chunk
+        type: chunk_substitution
+        title: 听懂想念与错过
+        chunk: miss
+        chunkMeaning: 想念；错过
+        direction: en_to_zh
+        items:
+          - en: I really miss that place where we watched the fireworks every summer.
+            answer: 我真的很想念我们每年夏天看烟花的那地方。
+            hint: watched the fireworks
+          - en: We can't afford to miss the deadline after the client moved it up.
+            answer: 客户提前截止日后，我们更不能拖过截止日期。
+            hint: moved it up
+          - en: "You're missing the point: the policy isn't about cost, it's about fairness."
+            answer: 你没抓住重点：政策谈的不是成本，是公平。
+            hint: about fairness
+      - key: miss-state
+        type: vocab_sentence_building
+        title: 说想念人、怀念做事与错过某事
+        vocabWord: miss
+        vocabMeaning: 想念；错过
+        direction: zh_to_en
+        patterns:
+          - chunk: miss someone
+            items:
+              - zh: 出差一个月，我特别想念妈妈做的汤。
+                answer: On a month-long trip, I really miss the soup Mom makes.
+                hint: the soup Mom makes
+              - zh: 孩子们想念寄宿学校的室友。
+                answer: The kids miss their roommates at boarding school.
+                hint: at boarding school
+          - chunk: miss doing
+            items:
+              - zh: 她想念周末清晨独自慢跑。
+                answer: She misses jogging alone on quiet weekend mornings.
+                hint: quiet weekend mornings
+              - zh: 我们想念夏天在阳台聊天到深夜。
+                answer: We miss talking on the balcony late into summer nights.
+                hint: late into summer nights
+          - chunk: miss something
+            items:
+              - zh: 他差点错过末班地铁。
+                answer: He almost missed the last subway.
+                hint: the last subway
+              - zh: 记者担心错过独家画面的几秒。
+                answer: The reporter worries she'll miss the shot by a few seconds.
+                hint: the shot
+      - key: miss-doing-other
+        type: pattern_drill
+        title: 说怀念别的生活方式
+        pattern: I miss [doing].
+        patternMeaning: 我怀念……
+        direction: zh_to_en
+        items:
+          - zh: 我怀念饭后和同事散步聊天。
+            answer: I miss walking and chatting with coworkers after lunch.
+            hint: after lunch
+          - zh: 他怀念女儿还爱睡前听故事的时候。
+            answer: He misses reading bedtime stories when his daughter still asked for them.
+            hint: bedtime stories
+          - zh: 她怀念考研前在图书馆占座的日常。
+            answer: She misses claiming a study carrel at the library before grad-school exams.
+            hint: study carrel
+      - key: miss-someone-other
+        type: pattern_drill
+        title: 说想念别的人
+        pattern: I miss [someone].
+        patternMeaning: 我想念……
+        direction: zh_to_en
+        items:
+          - zh: 驻外工程师想念家里赖床的小狗。
+            answer: The engineer abroad misses the dog that sleeps in on weekends.
+            hint: sleeps in on weekends
+          - zh: 留学生想念高中乐队伙伴。
+            answer: The exchange student misses her high-school bandmates.
+            hint: bandmates
+          - zh: 奶奶总说想念在国外孙女。
+            answer: Grandma often says she misses her granddaughter abroad.
+            hint: granddaughter abroad
+      - key: miss-chance-other
+        type: pattern_drill
+        title: 说错过别的机会
+        pattern: miss the chance to
+        patternMeaning: 错过做……的机会
+        direction: zh_to_en
+        items:
+          - zh: 我们错过了当面道歉的机会。
+            answer: We missed the chance to apologize in person.
+            hint: apologize in person
+          - zh: 他错过旁听院士讲座的机会。
+            answer: He missed the chance to attend the fellow's lecture.
+            hint: attend the fellow's lecture
+          - zh: 团队错过在展会上演示原型的机会。
+            answer: The team missed the chance to demo the prototype at the expo.
+            hint: demo the prototype
+      - key: miss-out-other
+        type: pattern_drill
+        title: 说不想错过别的体验
+        pattern: miss out on
+        patternMeaning: 错过（体验或机会）
+        direction: zh_to_en
+        items:
+          - zh: 别因为害羞错过认识新朋友的机会。
+            answer: Don't miss out on meeting new friends because you're shy.
+            hint: because you're shy
+          - zh: 她不想错过家乡十年一度的庙会。
+            answer: She doesn't want to miss out on the hometown temple fair that happens every decade.
+            hint: temple fair
+          - zh: 远程同事怕错过线下团建的默契训练。
+            answer: Remote coworkers fear missing out on the trust exercises at the offsite.
+            hint: trust exercises
+      - key: miss-deadline-other
+        type: pattern_drill
+        title: 说别的任务不能拖过截止日
+        pattern: can't afford to miss the deadline
+        patternMeaning: 决不能错过截止日
+        direction: zh_to_en
+        items:
+          - zh: 专利申请不能拖过国际优先权日。
+            answer: We can't afford to miss the deadline for international priority on the patent.
+            hint: international priority
+          - zh: 毕业论文盲审日期不能误。
+            answer: Grad students can't afford to miss the deadline for thesis blind review.
+            hint: thesis blind review
+          - zh: 税务申报截止前系统常宕机更要提前交。
+            answer: We can't afford to miss the tax filing deadline, especially when the portal crashes near the date.
+            hint: tax filing deadline
+      - key: miss-point-other
+        type: pattern_drill
+        title: 说别人忽略别的重点
+        pattern: you're missing the point
+        patternMeaning: 你没抓住重点
+        direction: zh_to_en
+        items:
+          - zh: 你没抓住重点，并购谈的是人才不是厂房。
+            answer: You're missing the point—the merger is about talent, not factories.
+            hint: about talent
+          - zh: 评论家写电影只盯票房，读者留言说你跑偏了。
+            answer: Comments said the critic was missing the point by focusing only on box office.
+            hint: focusing only on box office
+          - zh: 辩论对手揪字眼，主持人提醒双方别跑题。
+            answer: The moderator warned both sides they were missing the point by nitpicking wording.
+            hint: nitpicking wording
+      - key: miss-you-build
+        type: sentence_decomposition
+        title: 把「想你」说完整
+        sourceKind: chunk
+        sourceText: miss you
+        fullSentence: It's been months since we hugged goodbye, and honestly—I miss you more on rainy evenings like this.
+        fullSentenceZh: 自从拥抱道别已数月，老实说——像今晚这样的雨夜我更想你。
+        levels:
+          - level: 1
+            label: 核心句
+            en: I miss you.
+            zh: 我想你。
+            highlight: ''
+            hint: 先说我想你
+          - level: 2
+            label: 加时间
+            en: It's been months, and I miss you.
+            zh: 好几个月了，我想你。
+            highlight: It's been months
+            hint: 加上好几个月
+          - level: 3
+            label: 完整句
+            en: It's been months since we hugged goodbye, and honestly—I miss you more on rainy evenings like this.
+            zh: 自从拥抱道别已数月，老实说——像今晚这样的雨夜我更想你。
+            highlight: on rainy evenings like this
+            hint: 补上雨夜更想
+      - key: miss-deadline-build
+        type: sentence_decomposition
+        title: 把不能错过截止日说完整
+        sourceKind: chunk
+        sourceText: can't afford to miss the deadline
+        fullSentence: The grant officer warned we can't afford to miss the deadline because reimbursements stop the next day.
+        fullSentenceZh: 资助办提醒我们绝不能错过截止日期，因为次日就不再受理报销。
+        levels:
+          - level: 1
+            label: 核心句
+            en: We can't afford to miss the deadline.
+            zh: 我们不能错过截止日期。
+            highlight: ''
+            hint: 先说不能错过截止日
+          - level: 2
+            label: 加警告
+            en: The officer warned we can't afford to miss the deadline.
+            zh: 官员警告我们不能错过截止日。
+            highlight: The officer warned
+            hint: 加上官员警告
+          - level: 3
+            label: 完整句
+            en: The grant officer warned we can't afford to miss the deadline because reimbursements stop the next day.
+            zh: 资助办提醒我们绝不能错过截止日期，因为次日就不再受理报销。
+            highlight: reimbursements stop the next day
+            hint: 补上报销次日截止

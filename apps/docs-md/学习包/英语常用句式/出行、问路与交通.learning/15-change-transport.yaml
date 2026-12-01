@@ -1,0 +1,41 @@
+learning:
+  exercises:
+    pipeline:
+      - key: change-transport
+        type: pattern_drill
+        title: Do I need to change：火车、公交、不用换
+        pattern: Do I need to change [transport]?
+        patternMeaning: 我需要换乘吗？
+        direction: zh_to_en
+        items:
+          - zh: 我需要换火车吗？
+            answer: Do I need to change trains?
+            hint: change trains 是换乘火车
+          - zh: 我需要换公交吗？
+            answer: Do I need to change buses?
+            hint: buses 用复数
+          - zh: 不用换乘。
+            answer: You don't need to change.
+            hint: 否定用 don't need to change
+          - zh: 他要在市政厅站换乘吗？
+            answer: Does he need to change at City Hall?
+            hint: at City Hall 是换乘站
+          - zh: 我需要换地铁线吗？要的，在中央车站换。
+            answer: Do I need to change lines? Yes, change at Central Station.
+            hint: lines 是线路
+      - key: change-transport-listen
+        type: pattern_drill
+        title: 听懂要不要换乘
+        pattern: Do I need to change [transport]?
+        patternMeaning: 我需要换乘吗？
+        direction: en_to_zh
+        items:
+          - en: Do I need to change subway lines?
+            answer: 我需要换地铁线吗？
+            hint: subway lines 是地铁线
+          - en: Yes, change at City Hall.
+            answer: 需要，在市政厅站换。
+            hint: change at 后面是换乘站
+          - en: 'A: Do I need to change trains? B: Yes, change at City Hall.'
+            answer: A：我需要换火车吗？B：需要，在市政厅站换。
+            hint: Yes 先回答需要

@@ -1,0 +1,61 @@
+learning:
+  exercises:
+    pipeline:
+      - key: 15-leave-forms
+        type: pattern_drill
+        title: leave：三种形式选用
+        pattern: leave / left / left
+        patternMeaning: 离开；留下。
+        direction: zh_to_en
+        items:
+          - zh: 我八点出门。（原形）
+            answer: I leave home at eight.
+            hint: 习惯/现在：用原形 V1
+          - zh: 我把手机落在家里了。（过去式）
+            answer: I left my phone at home.
+            hint: 过去事件：用过去式 V2
+          - zh: 我把门开着。（过去分词）
+            answer: I have left the door open.
+            hint: 完成时或被动：用过去分词 V3
+      - key: 15-leave-forms-listen
+        type: pattern_drill
+        title: 听辨 leave 的形式
+        pattern: leave / left / left
+        patternMeaning: 离开；留下。
+        direction: en_to_zh
+        items:
+          - en: I leave home at eight.
+            answer: 我八点出门。（原形）
+            hint: 先找时态线索，再判断是 V1 / V2 / V3
+          - en: I left my phone at home.
+            answer: 我把手机落在家里了。（过去式）
+            hint: 先找时态线索，再判断是 V1 / V2 / V3
+          - en: I have left the door open.
+            answer: 我把门开着。（过去分词）
+            hint: 先找时态线索，再判断是 V1 / V2 / V3
+      - key: 15-leave-form-ladder
+        type: sentence_decomposition
+        title: leave：从现在到过去再到完成
+        sourceKind: pattern
+        sourceText: leave / left / left
+        fullSentence: I have left the door open.
+        fullSentenceZh: 我把门开着。
+        levels:
+          - level: 1
+            label: 现在/习惯（V1）
+            en: I leave home at eight.
+            zh: 我八点出门。
+            hint: 习惯/现在：用原形 V1
+            highlight: ''
+          - level: 2
+            label: 过去事件（V2）
+            en: I left my phone at home.
+            zh: 我把手机落在家里了。
+            hint: 过去事件：用过去式 V2
+            highlight: ''
+          - level: 3
+            label: 完成/被动（V3）
+            en: I have left the door open.
+            zh: 我把门开着。
+            hint: 完成时或被动：用过去分词 V3
+            highlight: ''

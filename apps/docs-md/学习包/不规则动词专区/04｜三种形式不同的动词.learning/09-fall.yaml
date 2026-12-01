@@ -1,0 +1,35 @@
+learning:
+  exercises:
+    pipeline:
+      - key: 09-fall-forms
+        type: pattern_drill
+        title: fall：三种形式选用
+        pattern: fall / fell / fallen
+        patternMeaning: fall
+        direction: zh_to_en
+        items:
+          - zh: "秋天树叶会落下。（\r）"
+            answer: Leaves fall in autumn.
+            hint: 选用正确的 fall 形式
+          - zh: "他从楼梯上摔了下来。（\r）"
+            answer: He fell down the stairs.
+            hint: 选用正确的 fall 形式
+          - zh: "价格已大幅下降。（## 使用要点\r）"
+            answer: Prices have fallen sharply.
+            hint: 选用正确的 fall 形式
+      - key: 09-fall-forms-listen
+        type: pattern_drill
+        title: 听辨 fall 的形式
+        pattern: fall / fell / fallen
+        patternMeaning: fall
+        direction: en_to_zh
+        items:
+          - en: Leaves fall in autumn.
+            answer: "秋天树叶会落下。（\r）"
+            hint: 先找时态线索，再判断是 V1 / V2 / V3
+          - en: He fell down the stairs.
+            answer: "他从楼梯上摔了下来。（\r）"
+            hint: 先找时态线索，再判断是 V1 / V2 / V3
+          - en: Prices have fallen sharply.
+            answer: "价格已大幅下降。（## 使用要点\r）"
+            hint: 先找时态线索，再判断是 V1 / V2 / V3

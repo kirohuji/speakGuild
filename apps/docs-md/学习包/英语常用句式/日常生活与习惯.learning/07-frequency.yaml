@@ -1,0 +1,41 @@
+learning:
+  exercises:
+    pipeline:
+      - key: frequency
+        type: pattern_drill
+        title: I ... [frequency]：一周三次、每天、两次
+        pattern: I [verb phrase] [frequency].
+        patternMeaning: 我……（频率）。
+        direction: zh_to_en
+        items:
+          - zh: 我一周锻炼三次。
+            answer: I exercise three times a week.
+            hint: three times a week 是一周三次
+          - zh: 我一周去两次健身房。
+            answer: I go to the gym twice a week.
+            hint: twice a week 是一周两次
+          - zh: 她每天读书。
+            answer: She reads every day.
+            hint: every day 是每天
+          - zh: 我不每天锻炼。我通常晚饭后去散步。
+            answer: I don't exercise every day. I usually go for a walk after dinner.
+            hint: after dinner 是晚饭后
+          - zh: 你多久读一次书？我每天都读。
+            answer: 'A: How often do you read? B: I read every day.'
+            hint: I read every day 是每天都读
+      - key: frequency-listen
+        type: pattern_drill
+        title: 听懂频率
+        pattern: I [verb phrase] [frequency].
+        patternMeaning: 我……（频率）。
+        direction: en_to_zh
+        items:
+          - en: I cook twice a week.
+            answer: 我一周做两次饭。
+            hint: twice 是两次
+          - en: I usually go for a walk after dinner.
+            answer: 我通常晚饭后去散步。
+            hint: after dinner 是晚饭后
+          - en: 'A: How often do you exercise? B: I exercise three times a week.'
+            answer: A：你多久锻炼一次？B：我一周锻炼三次。
+            hint: three times a week 是一周三次

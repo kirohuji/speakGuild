@@ -1,0 +1,41 @@
+learning:
+  exercises:
+    pipeline:
+      - key: 07-keep-forms
+        type: pattern_drill
+        title: keep：三种形式选用
+        pattern: keep / kept / kept
+        patternMeaning: 保留、保持
+        direction: zh_to_en
+        items:
+          - zh: "我通常留着收据。（\r）"
+            answer: I usually keep my receipts.
+            hint: 选用正确的 keep 形式
+          - zh: "那封信我保存了很多年。（\r）"
+            answer: I kept the letter for years.
+            hint: 选用正确的 keep 形式
+          - zh: "你的信我一直保存着。（\r）"
+            answer: I've kept all your letters.
+            hint: 选用正确的 keep 形式
+          - zh: 房间一直保持整洁。（过去分词（被动））
+            answer: The room has been kept clean.
+            hint: 被动：be + 过去分词 V3
+      - key: 07-keep-forms-listen
+        type: pattern_drill
+        title: 听辨 keep 的形式
+        pattern: keep / kept / kept
+        patternMeaning: 保留、保持
+        direction: en_to_zh
+        items:
+          - en: I usually keep my receipts.
+            answer: "我通常留着收据。（\r）"
+            hint: 先找时态线索，再判断是 V1 / V2 / V3
+          - en: I kept the letter for years.
+            answer: "那封信我保存了很多年。（\r）"
+            hint: 先找时态线索，再判断是 V1 / V2 / V3
+          - en: I've kept all your letters.
+            answer: "你的信我一直保存着。（\r）"
+            hint: 先找时态线索，再判断是 V1 / V2 / V3
+          - en: The room has been kept clean.
+            answer: 房间一直保持整洁。（过去分词（被动））
+            hint: 先找时态线索，再判断是 V1 / V2 / V3

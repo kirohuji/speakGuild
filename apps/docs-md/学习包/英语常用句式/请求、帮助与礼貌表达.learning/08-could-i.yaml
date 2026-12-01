@@ -1,0 +1,41 @@
+learning:
+  exercises:
+    pipeline:
+      - key: could-i
+        type: pattern_drill
+        title: Could I：问问题、要水、看菜单、她
+        pattern: Could I [verb phrase]?
+        patternMeaning: 我可以……吗？
+        direction: zh_to_en
+        items:
+          - zh: 我可以问你一个问题吗？
+            answer: Could I ask you a question?
+            hint: Could I 更礼貌
+          - zh: 可以给我一些水吗？
+            answer: Could I have some water?
+            hint: have some water 是要一些水
+          - zh: 她可以看一下菜单吗？
+            answer: Could she see the menu, please?
+            hint: please 可放句尾
+          - zh: 别用 Can I。对工作人员用 Could I。
+            answer: Don't use Can I. Use Could I with staff.
+            hint: Could I 更适合正式场合
+          - zh: 我可以看一下菜单吗？当然。
+            answer: 'A: Could I see the menu, please? B: Of course.'
+            hint: see the menu 是看菜单
+      - key: could-i-listen
+        type: pattern_drill
+        title: 听懂 Could I
+        pattern: Could I [verb phrase]?
+        patternMeaning: 我可以……吗？
+        direction: en_to_zh
+        items:
+          - en: Could I ask you a question?
+            answer: 我可以问你一个问题吗？
+            hint: ask you a question 是问问题
+          - en: Could I have some water?
+            answer: 可以给我一些水吗？
+            hint: some water 是一些水
+          - en: 'A: Could I see the menu, please? B: Of course.'
+            answer: A：我可以看一下菜单吗？B：当然。
+            hint: Of course 是当然

@@ -1,0 +1,43 @@
+learning:
+  exercises:
+    pipeline:
+      - key: pay-in-cash
+        kind: chunk
+        type: chunk_substitution
+        title: pay in cash：他、只有卡、改付现金
+        chunk: Can I pay in cash?
+        chunkMeaning: 我可以付现金吗？
+        direction: zh_to_en
+        items:
+          - zh: 我可以付现金吗？
+            answer: Can I pay in cash?
+            hint: 现金用 in cash，不用 by cash
+          - zh: 他可以付现金吗？
+            answer: Can he pay in cash?
+            hint: 换成 he
+          - zh: 我们付不了现金，只有卡。
+            answer: We can't pay in cash. We only have a card.
+            hint: only have a card 是只有卡
+          - zh: 可以改付现金吗？
+            answer: Can I pay in cash instead?
+            hint: instead 是改成这种方式
+          - zh: 别刷卡。我可以付现金吗？
+            answer: Don't charge the card. Can I pay in cash?
+            hint: charge the card 是扣卡
+      - key: pay-in-cash-listen
+        kind: chunk
+        type: chunk_substitution
+        title: 听懂付现金
+        chunk: Can I pay in cash?
+        chunkMeaning: 我可以付现金吗？
+        direction: en_to_zh
+        items:
+          - en: Can I pay in cash?
+            answer: 我可以付现金吗？
+            hint: in cash 是现金
+          - en: She'd rather pay in cash.
+            answer: 她更想付现金。
+            hint: would rather 是更想
+          - en: 'A: Card or cash? B: Cash, please. Can I pay in cash?'
+            answer: A：刷卡还是现金？B：现金。我可以付现金吗？
+            hint: Cash, please 是选现金

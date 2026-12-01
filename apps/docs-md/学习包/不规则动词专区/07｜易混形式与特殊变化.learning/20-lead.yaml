@@ -1,0 +1,44 @@
+learning:
+  exercises:
+    pipeline:
+      - key: 20-lead-forms
+        type: pattern_drill
+        title: lead：三种形式选用
+        pattern: lead / led / led
+        patternMeaning: 带领、领导；也可表示导致或通向。
+        direction: zh_to_en
+        items:
+          - zh: 她带领团队取得了胜利。（过去式）
+            answer: She led the team to victory.
+            hint: 过去事件：用过去式 V2
+          - zh: 他负责这个项目已经两年了。（过去分词）
+            answer: He has led the project for two years.
+            hint: 完成时或被动：用过去分词 V3
+          - zh: "那天晚上，我在床上躺了将近两个小时。（\r）"
+            answer: I lay in bed for nearly two hours that night.
+            hint: 选用正确的 lead 形式
+          - zh: "窗外的风越来越大，于是我拿起一本书读了几页。（\r）"
+            answer: The wind outside was growing stronger, so I read a few pages of a book.
+            hint: 选用正确的 lead 形式
+          - zh: "大概十一点，我听见楼下传来一声巨响。（\r）"
+            answer: At around eleven, I heard a loud crash downstairs.
+            hint: 选用正确的 lead 形式
+      - key: 20-lead-forms-listen
+        type: pattern_drill
+        title: 听辨 lead 的形式
+        pattern: lead / led / led
+        patternMeaning: 带领、领导；也可表示导致或通向。
+        direction: en_to_zh
+        items:
+          - en: She led the team to victory.
+            answer: 她带领团队取得了胜利。（过去式）
+            hint: 先找时态线索，再判断是 V1 / V2 / V3
+          - en: He has led the project for two years.
+            answer: 他负责这个项目已经两年了。（过去分词）
+            hint: 先找时态线索，再判断是 V1 / V2 / V3
+          - en: I lay in bed for nearly two hours that night.
+            answer: "那天晚上，我在床上躺了将近两个小时。（\r）"
+            hint: 先找时态线索，再判断是 V1 / V2 / V3
+          - en: The wind outside was growing stronger, so I read a few pages of a book.
+            answer: "窗外的风越来越大，于是我拿起一本书读了几页。（\r）"
+            hint: 先找时态线索，再判断是 V1 / V2 / V3

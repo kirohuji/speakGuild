@@ -1,0 +1,386 @@
+learning:
+  exercises:
+    pipeline:
+      - key: remind-of-school
+        kind: chunk
+        type: chunk_substitution
+        title: 说勾起校园回忆
+        chunk: this song reminds me of school
+        chunkMeaning: 这首歌让我想起上学时光
+        direction: zh_to_en
+        items:
+          - zh: 这首老歌让我想起中学晨跑。
+            answer: This song reminds me of school and morning runs.
+            hint: morning runs
+          - zh: 食堂铃声一响，我就想起小学。
+            answer: The lunch bell reminds me of school.
+            hint: lunch bell
+          - zh: 粉笔灰味道让他想起乡村小学。
+            answer: Chalk dust reminds him of school in the village.
+            hint: in the village
+      - key: remind-about-meeting
+        kind: chunk
+        type: chunk_substitution
+        title: 说提醒会议的事
+        chunk: remind me about the meeting later
+        chunkMeaning: 晚点提醒我开会的事
+        direction: zh_to_en
+        items:
+          - zh: 下午晚点提醒我评审会的事。
+            answer: Remind me about the review meeting later this afternoon.
+            hint: review meeting
+          - zh: 下班后提醒我董事早餐会改期了。
+            answer: Remind me about the board breakfast reschedule after work.
+            hint: after work
+          - zh: 睡前提醒我晨会要穿正装。
+            answer: Remind me about the dress code before the morning meeting tonight.
+            hint: dress code
+      - key: remind-to-call
+        kind: chunk
+        type: chunk_substitution
+        title: 说提醒打电话
+        chunk: remind me to call him
+        chunkMeaning: 提醒我给他打电话
+        direction: zh_to_en
+        items:
+          - zh: 三点提醒我打电话给牙医改预约。
+            answer: At three, remind me to call him to move the dental appointment.
+            hint: dental appointment
+          - zh: 过斑马线前提醒我打电话给外婆。
+            answer: Remind me to call him before we cross the street.
+            hint: before we cross
+          - zh: 上高铁前提醒我给导师回电话。
+            answer: Remind me to call him before we board the train.
+            hint: before we board
+      - key: remind-deadline
+        kind: chunk
+        type: chunk_substitution
+        title: 说提醒有截止日期
+        chunk: reminded me that we had a deadline
+        chunkMeaning: 提醒我有截止时间
+        direction: zh_to_en
+        items:
+          - zh: 她一句「周五零点」提醒我有截止期。
+            answer: Her text reminded me that we had a deadline on Friday.
+            hint: on Friday
+          - zh: 日历弹窗提醒我这周要交伦理审查。
+            answer: The calendar alert reminded me that we had a deadline for ethics review.
+            hint: ethics review
+          - zh: 法务邮件提醒我这日前得签保密协议。
+            answer: Legal mail reminded me that we had a deadline to sign the NDA.
+            hint: sign the NDA
+      - key: remind-something-said
+        kind: chunk
+        type: chunk_substitution
+        title: 说让人想起曾说过的话
+        chunk: was reminded of something he once said
+        chunkMeaning: 想起他曾说过的话
+        direction: zh_to_en
+        items:
+          - zh: 那条旧推让我想起他曾说过的警告。
+            answer: That old tweet reminded me of something he once said.
+            hint: old tweet
+          - zh: 雨声让我想起爷爷雨天说过的话。
+            answer: Rain on the roof reminded me of something he once said.
+            hint: Rain on the roof
+          - zh: 大班讨论让我想起导师首次开会时的提醒。
+            answer: Seminar noise reminded me of something he once said at our first meeting.
+            hint: first meeting
+      - key: remind-gently-deadline
+        kind: chunk
+        type: chunk_substitution
+        title: 说委婉提醒期限
+        chunk: gently reminded him that the deadline was tomorrow
+        chunkMeaning: 委婉提醒他截止就在明天
+        direction: zh_to_en
+        items:
+          - zh: 她轻声提醒他申报明天截止。
+            answer: She gently reminded him that the deadline was tomorrow.
+            hint: She gently
+          - zh: 助理递便条，委婉说合同明日到期。
+            answer: The aide slipped a note and gently reminded him that the deadline was tomorrow.
+            hint: slipped a note
+          - zh: 社群机器人私信，客气提醒作业明早起算迟交。
+            answer: The bot DM gently reminded him that the deadline was tomorrow.
+            hint: bot DM
+      - key: remind-constantly-slow
+        kind: chunk
+        type: chunk_substitution
+        title: 说不断提醒自己慢下来
+        chunk: have to constantly remind myself to slow down
+        chunkMeaning: 得不断提醒自己放慢节奏
+        direction: zh_to_en
+        items:
+          - zh: 育儿季我得不断提醒自己慢下来。
+            answer: During baby season, I have to constantly remind myself to slow down.
+            hint: baby season
+          - zh: 赶毕设时他老提醒自己别熬太狠。
+            answer: While finishing the thesis, he has to constantly remind himself to slow down.
+            hint: finishing the thesis
+          - zh: 攀岩馆里我得不断提醒呼吸放慢。
+            answer: At the climbing gym, I have to constantly remind myself to slow down.
+            hint: climbing gym
+      - key: remind-yourself-why
+        kind: chunk
+        type: chunk_substitution
+        title: 说提醒自己为何开始
+        chunk: remind yourself why you started
+        chunkMeaning: 提醒自己当初为什么开始
+        direction: zh_to_en
+        items:
+          - zh: 倦怠时提醒自己当初为何学师范。
+            answer: When you're burnt out, remind yourself why you started teacher training.
+            hint: teacher training
+          - zh: 练到第三圈，他默念当初为何跑步。
+            answer: On lap three, he reminds himself why he started running.
+            hint: lap three
+          - zh: 创业低谷时，她帖墙上一行字提醒自己为何出发。
+            answer: In a slump, she posts a note to remind herself why she started the startup.
+            hint: the startup
+      - key: remind-need-break
+        kind: chunk
+        type: chunk_substitution
+        title: 说需要人提醒休息
+        chunk: sometimes need to be reminded to take a break
+        chunkMeaning: 有时需要别人提醒歇一歇
+        direction: zh_to_en
+        items:
+          - zh: 我真写嗨了，需要人提醒喝水休息。
+            answer: I get carried away writing and sometimes need to be reminded to take a break.
+            hint: get carried away writing
+          - zh: 夜班护士也需要同事提醒去吃饭。
+            answer: Night nurses sometimes need to be reminded to take a break.
+            hint: Night nurses
+          - zh: 赶展的陈师傅常说需人喊他歇口气。
+            answer: Uncle Chen, prepping a show, sometimes needs to be reminded to take a break.
+            hint: prepping a show
+      - key: remind-send-file
+        kind: chunk
+        type: chunk_substitution
+        title: 说提醒发文件
+        chunk: remind me to send the file this afternoon
+        chunkMeaning: 提醒我今天下午发文件
+        direction: zh_to_en
+        items:
+          - zh: 午饭前提醒我下午把合同扫描件发出。
+            answer: Before lunch, remind me to send the file this afternoon.
+            hint: Before lunch
+          - zh: 晨会结束提醒我把预算表发给审计。
+            answer: After standup, remind me to send the file this afternoon to audit.
+            hint: to audit
+          - zh: 客户挂断后提醒我发修订版 slides。
+            answer: After the client hung up, remind me to send the file this afternoon.
+            hint: revised slides
+      - key: remind-progress-takes-time
+        kind: chunk
+        type: chunk_substitution
+        title: 说提醒自己进步要时间
+        chunk: sometimes need to remind myself that progress doesn't happen overnight
+        chunkMeaning: 有时要提醒自己进步不会一夜之间发生
+        direction: zh_to_en
+        items:
+          - zh: 学琴几个月后我常提醒自己进步急不得。
+            answer: Months into piano, I sometimes need to remind myself that progress doesn't happen overnight.
+            hint: Months into piano
+          - zh: 减肥平台期我得提醒自己别幻想速瘦。
+            answer: On a plateau, I sometimes need to remind myself that progress doesn't happen overnight.
+            hint: On a plateau
+          - zh: 转岗头季度他要提醒自己技能积累慢是正常的。
+            answer: In his first quarter after switching roles, he sometimes needs to remind himself that progress doesn't happen overnight.
+            hint: switching roles
+      - key: remind-listen
+        kind: chunk
+        type: chunk_substitution
+        title: 听懂对方说提醒
+        chunk: remind
+        chunkMeaning: 提醒
+        direction: en_to_zh
+        items:
+          - en: Please remind me to send the file this afternoon before the client pings again.
+            answer: 客户再催之前，请提醒我今天下午发文件。
+            hint: before the client pings
+          - en: She gently reminded him that the deadline was tomorrow, not next week.
+            answer: 她委婉提醒他截止是明天，不是下周。
+            hint: not next week
+          - en: I sometimes need to remind myself that progress doesn't happen overnight.
+            answer: 我有时要提醒自己，进步不会一夜之间发生。
+            hint: doesn't happen overnight
+      - key: remind-state
+        type: vocab_sentence_building
+        title: 说提醒做、想起往事与委婉提醒
+        vocabWord: remind
+        vocabMeaning: 提醒
+        direction: zh_to_en
+        patterns:
+          - chunk: remind someone to
+            items:
+              - zh: 助理提醒我明早带护照原件。
+                answer: The assistant reminds me to bring the passport original tomorrow morning.
+                hint: passport original
+              - zh: 闹钟提醒房东十点收租。
+                answer: The alarm reminds the landlord to collect rent at ten.
+                hint: collect rent at ten
+          - chunk: remind someone of
+            items:
+              - zh: 老照片让我想起第一次上台演讲。
+                answer: Old photos remind me of my first speech on stage.
+                hint: first speech
+              - zh: 雨后天晴的气味让她想起故乡夏天。
+                answer: The after-rain scent reminds her of summers back home.
+                hint: summers back home
+          - chunk: gently remind
+            items:
+              - zh: 班主任委婉提醒学生鞋带松了。
+                answer: The homeroom teacher gently reminds the student that his shoelace is loose.
+                hint: shoelace is loose
+              - zh: 护士轻声提醒家属别围太近。
+                answer: The nurse gently reminds family not to crowd the bedside.
+                hint: crowd the bedside
+      - key: remind-to-other
+        type: pattern_drill
+        title: 说提醒去做别的事
+        pattern: remind [someone] to [do]
+        patternMeaning: 提醒某人去做……
+        direction: zh_to_en
+        items:
+          - zh: 健身搭子提醒我带护腕。
+            answer: My gym buddy reminds me to bring wrist wraps.
+            hint: wrist wraps
+          - zh: 前台提醒访客刷身份证。
+            answer: Reception reminds visitors to swipe their ID cards.
+            hint: swipe their ID cards
+          - zh: 日历提醒我见牙医前禁食。
+            answer: The calendar reminds me to fast before the dentist.
+            hint: fast before the dentist
+      - key: remind-about-other
+        type: pattern_drill
+        title: 说提醒别的待办事项
+        pattern: remind [someone] about [something]
+        patternMeaning: 提醒某人某事
+        direction: zh_to_en
+        items:
+          - zh: 妹妹提醒我妈妈的理疗预约改周四了。
+            answer: My sister reminds me about Mom's physio reschedule on Thursday.
+            hint: physio reschedule
+          - zh: Slack bot 提醒我 sprint 复盘改线上。
+            answer: The Slack bot reminds us about the sprint retro going virtual.
+            hint: sprint retro
+          - zh: 邻居提醒社区停水通知贴门口了。
+            answer: The neighbor reminds me about the water shutoff notice on the door.
+            hint: water shutoff notice
+      - key: remind-that-other
+        type: pattern_drill
+        title: 说提醒别的事实
+        pattern: remind [someone] that [clause]
+        patternMeaning: 提醒某人……
+        direction: zh_to_en
+        items:
+          - zh: 教授提醒班里参考文献要用最新版。
+            answer: The professor reminds the class that references must use the latest edition.
+            hint: latest edition
+          - zh: 领导提醒团队预算已批到季末。
+            answer: The lead reminds the team that budget is approved through quarter-end.
+            hint: through quarter-end
+          - zh: 广播提醒乘客车门即将关闭。
+            answer: The PA reminds passengers that doors are closing.
+            hint: doors are closing
+      - key: remind-of-other
+        type: pattern_drill
+        title: 说勾起关于别处的回忆
+        pattern: remind [someone] of [something]
+        patternMeaning: 使某人想起……
+        direction: zh_to_en
+        items:
+          - zh: 胡椒味让他想起巴塞罗那那家小馆。
+            answer: Black pepper reminds him of that tiny restaurant in Barcelona.
+            hint: tiny restaurant
+          - zh: 地铁撕票声让我想起东京通勤。
+            answer: Ticket tearing reminds me of Tokyo commutes.
+            hint: Tokyo commutes
+          - zh: 奶奶织的围巾颜色让她想起北大荒的秋。
+            answer: Grandma's scarf color reminds her of autumn on the farm.
+            hint: autumn on the farm
+      - key: remind-yourself-other
+        type: pattern_drill
+        title: 说在别的事上提醒自己
+        pattern: remind yourself to / that
+        patternMeaning: 提醒自己
+        direction: zh_to_en
+        items:
+          - zh: 考前一周我提醒自己每天复述一遍大纲。
+            answer: A week before exams, I remind myself to recite the outline daily.
+            hint: recite the outline
+          - zh: 夜班前他提醒自己别靠浓茶扛。
+            answer: Before night shifts, he reminds himself not to lean on strong tea.
+            hint: lean on strong tea
+          - zh: 上镜前她提醒自己肩膀放松。
+            answer: Before filming, she reminds herself to relax her shoulders.
+            hint: relax her shoulders
+      - key: remind-need-other
+        type: pattern_drill
+        title: 说需要别人提醒别的事
+        pattern: need to be reminded to
+        patternMeaning: 需要被提醒去……
+        direction: zh_to_en
+        items:
+          - zh: 自由职业者常需人提醒交季度税。
+            answer: Freelancers often need to be reminded to file quarterly taxes.
+            hint: quarterly taxes
+          - zh: 住院老人需要护士提醒喝水。
+            answer: Elderly inpatients need to be reminded to drink water.
+            hint: drink water
+          - zh: 新手司机需要乘客提醒看盲区摩托。
+            answer: New drivers need to be reminded to check blind spots for scooters.
+            hint: blind spots
+      - key: remind-call-build
+        type: sentence_decomposition
+        title: 把提醒打电话说完整
+        sourceKind: chunk
+        sourceText: remind me to call him
+        fullSentence: Before the pharmacy closes, remind me to call him about switching Mom's prescription to the nearer branch.
+        fullSentenceZh: 药房关门前请提醒我打电话给他，把妈妈的处方转到更近那家分店。
+        levels:
+          - level: 1
+            label: 核心句
+            en: Remind me to call him.
+            zh: 提醒我给他打电话。
+            highlight: ''
+            hint: 先说提醒打电话
+          - level: 2
+            label: 加内容
+            en: Remind me to call him about Mom's prescription.
+            zh: 提醒我打电话给他谈妈妈的处方。
+            highlight: about Mom's prescription
+            hint: 加上处方话题
+          - level: 3
+            label: 完整句
+            en: Before the pharmacy closes, remind me to call him about switching Mom's prescription to the nearer branch.
+            zh: 药房关门前请提醒我打电话给他，把妈妈的处方转到更近那家分店。
+            highlight: Before the pharmacy closes
+            hint: 补上药房关门前
+      - key: remind-deadline-build
+        type: sentence_decomposition
+        title: 把委婉提醒期限说完整
+        sourceKind: chunk
+        sourceText: gently reminded him that the deadline was tomorrow
+        fullSentence: Over coffee, she gently reminded him that the deadline was tomorrow and the legal team was already waiting.
+        fullSentenceZh: 喝咖啡时她委婉提醒他，截止就在明天，法务同事已经在等了。
+        levels:
+          - level: 1
+            label: 核心句
+            en: She gently reminded him that the deadline was tomorrow.
+            zh: 她委婉提醒他截止是明天。
+            highlight: ''
+            hint: 先说委婉提醒
+          - level: 2
+            label: 加场合
+            en: Over coffee, she gently reminded him that the deadline was tomorrow.
+            zh: 喝咖啡时她委婉提醒他明天截止。
+            highlight: Over coffee
+            hint: 加上喝咖啡时
+          - level: 3
+            label: 完整句
+            en: Over coffee, she gently reminded him that the deadline was tomorrow and the legal team was already waiting.
+            zh: 喝咖啡时她委婉提醒他，截止就在明天，法务同事已经在等了。
+            highlight: legal team was already waiting
+            hint: 补上法务在等

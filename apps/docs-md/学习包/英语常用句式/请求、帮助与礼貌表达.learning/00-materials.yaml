@@ -1,0 +1,41 @@
+learning:
+  vocabulary:
+    - door
+    - file
+    - window
+    - keys
+    - charger
+    - pen
+    - menu
+    - music
+    - numbers
+    - help
+    - please
+    - today
+    - water
+    - phone
+  chunks:
+    - Sure.
+    - Of course.
+    - No problem.
+    - Sorry, I can't.
+    - I'm afraid I can't.
+    - Thanks, I really appreciate it.
+  patterns:
+    - Can you [verb phrase]?
+    - Could you [verb phrase]?
+    - Would you [verb phrase]?
+    - Can you help me [verb phrase]?
+    - Can you help me with [something]?
+    - Would you mind [V-ing phrase]?
+    - Do you mind if I [verb phrase]?
+    - Can I [verb phrase]?
+    - Could I [verb phrase]?
+    - Is it okay if I [verb phrase]?
+    - Could you please [verb phrase]?
+    - Could you [verb phrase] a little?
+    - Thanks for [noun / V-ing phrase].
+    - I really appreciate [something].
+  exercises:
+    enabled: true
+    pipeline: []

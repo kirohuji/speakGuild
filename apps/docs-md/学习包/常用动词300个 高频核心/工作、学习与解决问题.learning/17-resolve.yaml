@@ -1,0 +1,386 @@
+learning:
+  exercises:
+    pipeline:
+      - key: update-resolved-issue
+        kind: chunk
+        type: chunk_substitution
+        title: 说更新解决了问题
+        chunk: update resolved the issue
+        chunkMeaning: 一次更新把问题解决了
+        direction: zh_to_en
+        items:
+          - zh: 这次更新解决了那个问题。
+            answer: The update resolved the issue.
+            hint: The update resolved the issue
+          - zh: 补丁上线后，更新终于解决了问题。
+            answer: After the patch went live, the update resolved the issue.
+            hint: After the patch went live
+          - zh: 客户说最新更新解决了他们的报错。
+            answer: The client said the latest update resolved the issue for them.
+            hint: for them
+      - key: resolved-the-conflict
+        kind: chunk
+        type: chunk_substitution
+        title: 说解决了冲突
+        chunk: managed to resolve the conflict
+        chunkMeaning: 设法化解冲突
+        direction: zh_to_en
+        items:
+          - zh: 我们设法解决了冲突。
+            answer: We managed to resolve the conflict.
+            hint: We managed to resolve the conflict
+          - zh: 调解员帮他们解决了团队冲突。
+            answer: The mediator helped them resolve the conflict.
+            hint: The mediator helped them
+          - zh: 面对面谈了很久，总算解决了冲突。
+            answer: After a long face-to-face talk, they managed to resolve the conflict.
+            hint: face-to-face talk
+      - key: dispute-resolved-peacefully
+        kind: chunk
+        type: chunk_substitution
+        title: 说争端和平解决
+        chunk: dispute was resolved peacefully
+        chunkMeaning: 争端以和平方式收场
+        direction: zh_to_en
+        items:
+          - zh: 争端和平解决了。
+            answer: The dispute was resolved peacefully.
+            hint: The dispute was resolved peacefully
+          - zh: 双方律师称争端已和平解决。
+            answer: Both sides' lawyers said the dispute was resolved peacefully.
+            hint: Both sides' lawyers
+          - zh: 社区希望租赁纠纷能和平解决。
+            answer: The community hopes the rental dispute will be resolved peacefully.
+            hint: rental dispute
+      - key: resolve-problem-quickly
+        kind: chunk
+        type: chunk_substitution
+        title: 说尽快解决问题
+        chunk: resolve this problem quickly
+        chunkMeaning: 赶快把这事解决掉
+        direction: zh_to_en
+        items:
+          - zh: 请尽快解决这个问题。
+            answer: Resolve this problem quickly.
+            hint: Resolve this problem quickly
+          - zh: 客服承诺会尽快解决客户的问题。
+            answer: Support promised to resolve this problem quickly for the customer.
+            hint: for the customer
+          - zh: 上线前我们必须尽快解决这个缺陷。
+            answer: Before launch we must resolve this problem quickly.
+            hint: Before launch
+      - key: issue-has-been-resolved
+        kind: chunk
+        type: chunk_substitution
+        title: 说问题已解决
+        chunk: issue has now been resolved
+        chunkMeaning: 事情现已处理好
+        direction: zh_to_en
+        items:
+          - zh: 问题现在已经解决了。
+            answer: The issue has now been resolved.
+            hint: The issue has now been resolved
+          - zh: 工单显示问题已被解决。
+            answer: The ticket shows the issue has now been resolved.
+            hint: The ticket shows
+          - zh: 邮件通知用户问题已解决。
+            answer: The email tells users the issue has now been resolved.
+            hint: tells users
+      - key: not-fully-resolved
+        kind: chunk
+        type: chunk_substitution
+        title: 说尚未彻底解决
+        chunk: problem has not been fully resolved
+        chunkMeaning: 问题还没完全搞定
+        direction: zh_to_en
+        items:
+          - zh: 问题还没彻底解决。
+            answer: The problem has not been fully resolved.
+            hint: has not been fully resolved
+          - zh: 经理承认投诉尚未完全解决。
+            answer: The manager admitted the complaint has not been fully resolved.
+            hint: The manager admitted
+          - zh: 表面好了，但根因并未彻底解决。
+            answer: It looks fine on the surface, but the problem has not been fully resolved.
+            hint: on the surface
+      - key: quickly-resolved-issue
+        kind: chunk
+        type: chunk_substitution
+        title: 说团队快速解决了问题
+        chunk: team quickly resolved the issue
+        chunkMeaning: 团队很快把事摆平
+        direction: zh_to_en
+        items:
+          - zh: 团队很快解决了那个问题。
+            answer: The team quickly resolved the issue.
+            hint: The team quickly resolved
+          - zh: 夜班同事迅速解决了故障。
+            answer: The night shift quickly resolved the issue.
+            hint: The night shift
+          - zh: 有了 playbook，团队能更快解决问题。
+            answer: With a playbook, the team can quickly resolve the issue.
+            hint: With a playbook
+      - key: resolved-disagreement-in-person
+        kind: chunk
+        type: chunk_substitution
+        title: 说当面解决分歧
+        chunk: met in person to resolve the disagreement
+        chunkMeaning: 见面把分歧谈开
+        direction: zh_to_en
+        items:
+          - zh: 他们当面见面解决了分歧。
+            answer: They met in person to resolve the disagreement.
+            hint: met in person to resolve
+          - zh: 两位负责人约在线下解决分歧。
+            answer: The two leads met in person to resolve the disagreement.
+            hint: The two leads
+          - zh: 邮件吵不出结果，只能当面解决分歧。
+            answer: Email wasn't working—they met in person to resolve the disagreement.
+            hint: Email wasn't working
+      - key: resolved-to-finish-course
+        kind: chunk
+        type: chunk_substitution
+        title: 说决心学完课程
+        chunk: resolved to finish the course by June
+        chunkMeaning: 下定决心六月前修完课
+        direction: zh_to_en
+        items:
+          - zh: 她决心六月前学完这门课。
+            answer: She resolved to finish the course by June.
+            hint: by June
+          - zh: 升职后他更下决心要在六月前完成课程。
+            answer: After the promotion, he resolved to finish the course by June.
+            hint: After the promotion
+          - zh: 小组都下定决心六月前结课。
+            answer: The study group resolved to finish the course by June.
+            hint: The study group
+      - key: resolve-underlying-problem
+        kind: chunk
+        type: chunk_substitution
+        title: 说解决根本问题
+        chunk: should resolve the underlying problem
+        chunkMeaning: 应处理根源而非表象
+        direction: zh_to_en
+        items:
+          - zh: 我们应该解决根本问题。
+            answer: We should resolve the underlying problem.
+            hint: underlying problem
+          - zh: 补丁只能顶一阵，得解决根本问题。
+            answer: A patch only buys time—we should resolve the underlying problem.
+            hint: only buys time
+          - zh: 顾问建议别一再救火，要解决根本问题。
+            answer: The consultant said stop firefighting and resolve the underlying problem.
+            hint: stop firefighting
+      - key: resolve-listen
+        kind: chunk
+        type: chunk_substitution
+        title: 听懂问题是否已解决
+        chunk: resolve
+        chunkMeaning: 解决
+        direction: en_to_zh
+        items:
+          - en: The update resolved the issue for most users.
+            answer: 这次更新为大多数用户解决了问题。
+            hint: for most users
+          - en: Has the billing issue been fully resolved?
+            answer: 账单问题彻底解决了吗？
+            hint: billing issue
+          - en: We need to resolve this problem quickly before the demo.
+            answer: 演示前得尽快解决这个问题。
+            hint: before the demo
+      - key: resolve-to-listen
+        kind: chunk
+        type: chunk_substitution
+        title: 听懂下定决心做什么
+        chunk: resolve to do
+        chunkMeaning: 决心做
+        direction: en_to_zh
+        items:
+          - en: After the setback, she resolved to speak up earlier next time.
+            answer: 受挫后她下决心下次要早点发声。
+            hint: speak up earlier
+          - en: They resolved to meet every Friday until the project ships.
+            answer: 他们决心每周五碰头直到项目交付。
+            hint: until the project ships
+          - en: He resolved to finish the course by June despite the workload.
+            answer: 尽管工作忙，他仍决心六月前修完课。
+            hint: despite the workload
+      - key: resolve-state
+        type: vocab_sentence_building
+        title: 说解决争议、缺陷与分歧
+        vocabWord: resolve
+        vocabMeaning: 解决；决心
+        direction: zh_to_en
+        patterns:
+          - chunk: quickly resolve
+            items:
+              - zh: 支持团队要快速解决工单。
+                answer: Support must quickly resolve tickets.
+                hint: tickets
+              - zh: 他们快速解决了支付故障。
+                answer: They quickly resolved the payment outage.
+                hint: payment outage
+          - chunk: fully resolve
+            items:
+              - zh: 客户要求彻底解决问题。
+                answer: The client wants the problem fully resolved.
+                hint: fully resolved
+              - zh: 我们尚未完全解决数据不同步。
+                answer: We haven't fully resolved the data sync issue yet.
+                hint: data sync issue
+          - chunk: resolve a disagreement
+            items:
+              - zh: 管理者帮双方解决了分歧。
+                answer: The manager helped resolve a disagreement between them.
+                hint: between them
+              - zh: 最好当面解决分歧。
+                answer: It's better to resolve a disagreement in person.
+                hint: in person
+      - key: resolve-issue-other
+        type: pattern_drill
+        title: 说解决别的问题
+        pattern: resolve an issue
+        patternMeaning: 解决问题
+        direction: zh_to_en
+        items:
+          - zh: 运维连夜解决了网络问题。
+            answer: Ops resolved the network issue overnight.
+            hint: network issue
+          - zh: 新流程有助于解决重复投诉。
+            answer: The new process helps resolve recurring issues.
+            hint: recurring issues
+          - zh: 能否今天内解决这个阻塞问题？
+            answer: Can we resolve this blocking issue today?
+            hint: blocking issue
+      - key: resolve-conflict-other
+        type: pattern_drill
+        title: 说化解别的冲突
+        pattern: resolve a conflict
+        patternMeaning: 解决冲突
+        direction: zh_to_en
+        items:
+          - zh: 教练帮队员化解了冲突。
+            answer: The coach helped resolve a conflict among players.
+            hint: among players
+          - zh: 调解旨在和平解决冲突。
+            answer: Mediation aims to resolve the conflict peacefully.
+            hint: peacefully
+          - zh: 他们通过妥协解决了部门冲突。
+            answer: They resolved the departmental conflict through compromise.
+            hint: through compromise
+      - key: resolve-dispute-other
+        type: pattern_drill
+        title: 说解决别的争议
+        pattern: resolve a dispute
+        patternMeaning: 解决争端
+        direction: zh_to_en
+        items:
+          - zh: 仲裁庭解决了劳资争议。
+            answer: The tribunal resolved the labor dispute.
+            hint: labor dispute
+          - zh: 双方同意通过谈判解决争议。
+            answer: Both sides agreed to resolve the dispute through negotiation.
+            hint: through negotiation
+          - zh: 保险理赔专员正在解决索赔争议。
+            answer: The claims adjuster is resolving the dispute over coverage.
+            hint: over coverage
+      - key: resolve-by-other
+        type: pattern_drill
+        title: 说用别的办法解决
+        pattern: resolve [something] by [doing]
+        patternMeaning: 通过……解决
+        direction: zh_to_en
+        items:
+          - zh: 我们通过改配置解决了报错。
+            answer: We resolved the error by changing the configuration.
+            hint: changing the configuration
+          - zh: 她用道歉解决了误会。
+            answer: She resolved the misunderstanding by apologizing.
+            hint: by apologizing
+          - zh: 团队靠分工解决了进度僵局。
+            answer: The team resolved the schedule deadlock by splitting tasks.
+            hint: splitting tasks
+      - key: resolve-successfully-other
+        type: pattern_drill
+        title: 说成功处理别的事
+        pattern: resolve [something] successfully
+        patternMeaning: 成功解决
+        direction: zh_to_en
+        items:
+          - zh: 合作伙伴成功解决了交付争议。
+            answer: The partner successfully resolved the delivery dispute.
+            hint: delivery dispute
+          - zh: 工程师成功解决了内存泄漏。
+            answer: The engineer successfully resolved the memory leak.
+            hint: memory leak
+          - zh: 学校成功化解了家长与教师的矛盾。
+            answer: The school successfully resolved tensions between parents and teachers.
+            hint: between parents and teachers
+      - key: resolve-to-other
+        type: pattern_drill
+        title: 说下决心做别的事
+        pattern: resolve to [do]
+        patternMeaning: 下决心……
+        direction: zh_to_en
+        items:
+          - zh: 失败后他决心更认真备考。
+            answer: After failing, he resolved to prepare more seriously.
+            hint: prepare more seriously
+          - zh: 团队决心年底前还清技术债。
+            answer: The team resolved to clear technical debt by year-end.
+            hint: technical debt
+          - zh: 她下决心每周练口语。
+            answer: She resolved to practice speaking every week.
+            hint: practice speaking
+      - key: resolve-issue-build
+        type: sentence_decomposition
+        title: 把更新解决问题说完整
+        sourceKind: chunk
+        sourceText: update resolved the issue
+        fullSentence: After we deployed the update, it resolved the issue within minutes and error rates dropped to normal.
+        fullSentenceZh: 部署更新后，问题几分钟内就解决了，错误率也回到正常水平。
+        levels:
+          - level: 1
+            label: 核心句
+            en: The update resolved the issue.
+            zh: 更新解决了问题。
+            highlight: ''
+            hint: 先说更新解决问题
+          - level: 2
+            label: 加速度
+            en: The update resolved the issue within minutes.
+            zh: 更新几分钟内解决了问题。
+            highlight: within minutes
+            hint: 补上几分钟内
+          - level: 3
+            label: 完整句
+            en: After we deployed the update, it resolved the issue within minutes and error rates dropped to normal.
+            zh: 部署更新后，问题几分钟内就解决了，错误率也回到正常水平。
+            highlight: error rates dropped to normal
+            hint: 补上错误率恢复正常
+      - key: resolve-conflict-build
+        type: sentence_decomposition
+        title: 把解决冲突说完整
+        sourceKind: pattern
+        sourceText: resolve a conflict
+        fullSentence: With a neutral facilitator, they managed to resolve the conflict and agreed on shared ground rules.
+        fullSentenceZh: 在中立调解人帮助下，他们化解了冲突并约定共同守则。
+        levels:
+          - level: 1
+            label: 核心句
+            en: They managed to resolve the conflict.
+            zh: 他们设法解决了冲突。
+            highlight: ''
+            hint: 先说解决冲突
+          - level: 2
+            label: 加方式
+            en: With a facilitator, they managed to resolve the conflict.
+            zh: 有调解人帮忙，他们解决了冲突。
+            highlight: With a facilitator
+            hint: 补上有调解人
+          - level: 3
+            label: 完整句
+            en: With a neutral facilitator, they managed to resolve the conflict and agreed on shared ground rules.
+            zh: 在中立调解人帮助下，他们化解了冲突并约定共同守则。
+            highlight: agreed on shared ground rules
+            hint: 补上约定守则

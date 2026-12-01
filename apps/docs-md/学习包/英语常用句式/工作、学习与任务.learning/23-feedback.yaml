@@ -1,0 +1,43 @@
+learning:
+  exercises:
+    pipeline:
+      - key: feedback
+        kind: chunk
+        type: chunk_substitution
+        title: Could you give me some feedback：这个、她、报告、有空时
+        chunk: Could you give me some feedback?
+        chunkMeaning: 你能给我一些反馈吗？
+        direction: zh_to_en
+        items:
+          - zh: 你能给我一些反馈吗？
+            answer: Could you give me some feedback?
+            hint: feedback 是反馈
+          - zh: 你能对这个给我一些反馈吗？
+            answer: Could you give me some feedback on this?
+            hint: on this 是针对这个
+          - zh: 她能给我一些反馈吗？
+            answer: Could she give me some feedback?
+            hint: 换成 she
+          - zh: 幻灯片不用反馈。你能对报告给我一些反馈吗？
+            answer: I don't need feedback on the slides. Could you give me some feedback on the report?
+            hint: on the report 是针对报告
+          - zh: 我第一版写完了。好。你有时间的时候能给我一些反馈吗？
+            answer: 'A: I''ve finished the first draft. B: Great. A: Could you give me some feedback when you have time?'
+            hint: the first draft 是第一版
+      - key: feedback-listen
+        kind: chunk
+        type: chunk_substitution
+        title: 听懂要反馈
+        chunk: Could you give me some feedback?
+        chunkMeaning: 你能给我一些反馈吗？
+        direction: en_to_zh
+        items:
+          - en: Could you give me some feedback on the presentation?
+            answer: 你能对演示文稿给我一些反馈吗？
+            hint: on the presentation 是针对演示
+          - en: And could you give me some feedback?
+            answer: 也可以给我一些反馈吗？
+            hint: And 是在前一个请求之后再加上
+          - en: 'A: I''ve finished the first draft. B: Could you give me some feedback when you have time?'
+            answer: A：我第一版写完了。B：你有时间的时候能给我一些反馈吗？
+            hint: when you have time 是有时间的时候

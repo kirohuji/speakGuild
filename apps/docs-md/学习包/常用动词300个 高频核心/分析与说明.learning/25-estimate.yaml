@@ -1,0 +1,401 @@
+learning:
+  exercises:
+    pipeline:
+      - key: estimate-the-cost
+        kind: chunk
+        type: chunk_substitution
+        title: 说估算成本
+        chunk: estimate the cost
+        chunkMeaning: 估算费用
+        direction: zh_to_en
+        items:
+          - zh: 估算一下成本。
+            answer: Estimate the cost.
+            hint: Estimate the cost
+          - zh: 装修前先让工长估价。
+            answer: Before renovation, ask the foreman to estimate the cost.
+            hint: the foreman
+          - zh: 客户要我们在本周内给出费用预估。
+            answer: The client wants us to estimate the cost by Friday.
+            hint: by Friday
+      - key: estimate-work-two-weeks
+        kind: chunk
+        type: chunk_substitution
+        title: 说估计工期两周
+        chunk: estimate that the work will take two weeks
+        chunkMeaning: 估计工作要两周
+        direction: zh_to_en
+        items:
+          - zh: 估计这项工作要花两周。
+            answer: We estimate that the work will take two weeks.
+            hint: will take two weeks
+          - zh: 项目经理估计迁移需两周完成。
+            answer: The PM estimates that the migration will take two weeks.
+            hint: the migration
+          - zh: 初步判断修复漏洞大约两周能收尾。
+            answer: Initially we estimate that the work will take two weeks to fix the flaw.
+            hint: to fix the flaw
+      - key: total-estimated-around-500
+        kind: chunk
+        type: chunk_substitution
+        title: 说总额估约五百
+        chunk: total is estimated to be around 500
+        chunkMeaning: 总额估计在五百左右
+        direction: zh_to_en
+        items:
+          - zh: 总额估计在五百左右。
+            answer: The total is estimated to be around 500.
+            hint: estimated to be around 500
+          - zh: 主办方称参会人数约五百人。
+            answer: Organizers say attendance is estimated to be around 500.
+            hint: attendance
+          - zh: 预算报告显示全年支出约五百万元。
+            answer: The budget report says spending is estimated to be around 500 million.
+            hint: 500 million
+      - key: estimate-how-long-repair
+        kind: chunk
+        type: chunk_substitution
+        title: 说估计维修要多久
+        chunk: estimate how long the repair will take
+        chunkMeaning: 估一估修理要多久
+        direction: zh_to_en
+        items:
+          - zh: 估计一下修理需要多长时间。
+            answer: Estimate how long the repair will take.
+            hint: how long the repair will take
+          - zh: 技师上门前先电话里粗估工时。
+            answer: Before the visit, the technician asked us to estimate how long the repair will take.
+            hint: the technician
+          - zh: 业主想晓得翻新要拖几天。
+            answer: The owner wants to estimate how long the repair will take for the remodel.
+            hint: for the remodel
+      - key: roughly-estimated-work
+        kind: chunk
+        type: chunk_substitution
+        title: 说粗略估过工作量
+        chunk: roughly estimated the amount of work involved
+        chunkMeaning: 粗算了涉及的工作量
+        direction: zh_to_en
+        items:
+          - zh: 我们粗略估计了涉及的工作量。
+            answer: We roughly estimated the amount of work involved.
+            hint: roughly estimated the amount of work
+          - zh: 排期前团队先毛估了人天。
+            answer: Before scheduling, the team roughly estimated the amount of work involved.
+            hint: Before scheduling
+          - zh: 他凭经验粗算了一遍迁移规模。
+            answer: From experience, he roughly estimated the amount of work involved in the migration.
+            hint: in the migration
+      - key: difficult-accurately-estimate-demand
+        kind: chunk
+        type: chunk_substitution
+        title: 说难准确估需求
+        chunk: it's difficult to accurately estimate demand
+        chunkMeaning: 很难精确预测需求
+        direction: zh_to_en
+        items:
+          - zh: 很难准确估算需求。
+            answer: It's difficult to accurately estimate demand.
+            hint: accurately estimate demand
+          - zh: 新品上市前需求往往不好精确预测。
+            answer: Before a launch, it is difficult to accurately estimate demand.
+            hint: Before a launch
+          - zh: 市场动荡时更难精确估订单量。
+            answer: In volatile markets, it is difficult to accurately estimate demand.
+            hint: volatile markets
+      - key: estimate-costs-before-deciding
+        kind: chunk
+        type: chunk_substitution
+        title: 说决定前先估成本
+        chunk: estimate costs before deciding
+        chunkMeaning: 做决定前先算清成本
+        direction: zh_to_en
+        items:
+          - zh: 做决定前先估算成本。
+            answer: Estimate costs before deciding.
+            hint: Estimate costs before deciding
+          - zh: 采购流程要求比价前先做成本预估。
+            answer: Procurement rules say to estimate costs before deciding on a vendor.
+            hint: on a vendor
+          - zh: 别看热闹就签合同，先算钱。
+            answer: Do not sign on hype—estimate costs before deciding.
+            hint: Do not sign on hype
+      - key: expert-estimated-value
+        kind: chunk
+        type: chunk_substitution
+        title: 说专家估了画的价值
+        chunk: an expert estimated the value of the painting
+        chunkMeaning: 专家估过这幅画的价值
+        direction: zh_to_en
+        items:
+          - zh: 一位专家估计了这幅画的价值。
+            answer: An expert estimated the value of the painting.
+            hint: the value of the painting
+          - zh: 拍卖行前请鉴定师估价。
+            answer: Before the auction, an expert estimated the value of the painting.
+            hint: Before the auction
+          - zh: 保险索赔需要专业人士评估藏品市值。
+            answer: For insurance claims, an expert estimated the value of the painting.
+            hint: insurance claims
+      - key: estimated-demand-before-ordering
+        kind: chunk
+        type: chunk_substitution
+        title: 说订货前先估需求
+        chunk: estimated demand before ordering supplies
+        chunkMeaning: 进货前估过需求量
+        direction: zh_to_en
+        items:
+          - zh: 我们在订货前估计了需求。
+            answer: We estimated demand before ordering supplies.
+            hint: before ordering supplies
+          - zh: 餐厅每周一根据预订估采购量。
+            answer: The restaurant estimates demand before ordering supplies each Monday.
+            hint: each Monday
+          - zh: 旺季前仓储团队先预测囤货规模。
+            answer: Before peak season, warehousing estimated demand before ordering supplies.
+            hint: peak season
+      - key: initially-estimated-two-days
+        kind: chunk
+        type: chunk_substitution
+        title: 说起初估两天能做完
+        chunk: initially estimated the task would take two days
+        chunkMeaning: 一开始以为两天能搞定
+        direction: zh_to_en
+        items:
+          - zh: 我们起初估计这项任务两天能做完。
+            answer: We initially estimated the task would take two days.
+            hint: initially estimated the task
+          - zh: 他以为小修补两天就够，结果拖了一周。
+            answer: He initially estimated the task would take two days, but it took a week.
+            hint: took a week
+          - zh: 排期表显示最初规划两天完工。
+            answer: The schedule shows we initially estimated the task would take two days.
+            hint: The schedule shows
+      - key: estimate-listen
+        kind: chunk
+        type: chunk_substitution
+        title: 听懂估算与预估
+        chunk: estimate
+        chunkMeaning: 估计；估算
+        direction: en_to_zh
+        items:
+          - en: Estimate the cost before you approve the purchase order.
+            answer: 批准采购单前先估算成本。
+            hint: approve the purchase order
+          - en: It is difficult to accurately estimate demand for a brand-new category.
+            answer: 全新品类很难准确估需求。
+            hint: brand-new category
+          - en: We initially estimated the task would take two days, not five.
+            answer: 我们起初估计任务两天能做完，不是五天。
+            hint: not five
+      - key: estimate-state
+        type: vocab_sentence_building
+        title: 说估成本、工期与需求
+        vocabWord: estimate
+        vocabMeaning: 估计；估算
+        direction: zh_to_en
+        patterns:
+          - chunk: estimate the cost
+            items:
+              - zh: 班会前先把活动经费估一估。
+                answer: Before the class meeting, estimate the cost of the event.
+                hint: of the event
+              - zh: 报价单应写明如何估算总成本。
+                answer: The quote should show how we estimate the cost.
+                hint: how we estimate
+          - chunk: estimate costs
+            items:
+              - zh: 拍板前先估算各项成本。
+                answer: Estimate costs before you sign off.
+                hint: sign off
+              - zh: 财务要求分阶段估算成本。
+                answer: Finance asks us to estimate costs phase by phase.
+                hint: phase by phase
+          - chunk: estimate demand
+            items:
+              - zh: 促销前要估一下销量。
+                answer: Before the sale, estimate demand.
+                hint: Before the sale
+              - zh: 工厂按预测需求排产。
+                answer: The plant schedules production after it estimates demand.
+                hint: schedules production
+      - key: estimate-cost-other
+        type: pattern_drill
+        title: 说估算别的费用
+        pattern: estimate [cost/costs]
+        patternMeaning: 估算成本
+        direction: zh_to_en
+        items:
+          - zh: 请估算培训项目的总费用。
+            answer: Please estimate the total cost of the training program.
+            hint: training program
+          - zh: 工程师估算服务器扩容成本。
+            answer: Engineers estimate server scaling costs.
+            hint: server scaling costs
+          - zh: 旅行社帮客人粗算差旅开销。
+            answer: The agency estimates travel costs for clients.
+            hint: travel costs
+      - key: estimate-that-other
+        type: pattern_drill
+        title: 说估计别的情况
+        pattern: estimate that [clause]
+        patternMeaning: 估计……
+        direction: zh_to_en
+        items:
+          - zh: 分析师估计明年利润会回升。
+            answer: Analysts estimate that profits will recover next year.
+            hint: will recover
+          - zh: 我们估计观众约有八百人。
+            answer: We estimate that attendance will be around eight hundred.
+            hint: around eight hundred
+          - zh: 气象局估计今夜有大雨。
+            answer: The bureau estimates that heavy rain will arrive tonight.
+            hint: heavy rain
+      - key: estimated-to-be-other
+        type: pattern_drill
+        title: 说据估为别的数量
+        pattern: be estimated to be
+        patternMeaning: 据估计为
+        direction: zh_to_en
+        items:
+          - zh: 损失据估超过百万。
+            answer: Losses are estimated to be over a million.
+            hint: over a million
+          - zh: 观众人数据估约两千。
+            answer: The audience is estimated to be about two thousand.
+            hint: about two thousand
+          - zh: 项目工期据估三个月左右。
+            answer: The project duration is estimated to be about three months.
+            hint: about three months
+      - key: estimate-how-long-other
+        type: pattern_drill
+        title: 说估计别的耗时
+        pattern: estimate how long
+        patternMeaning: 估计需要多久
+        direction: zh_to_en
+        items:
+          - zh: 估一下签证要等多久。
+            answer: Estimate how long the visa will take.
+            hint: the visa
+          - zh: 客户想知道数据迁移要多久。
+            answer: The client wants us to estimate how long the data migration will take.
+            hint: data migration
+          - zh: 老师让学生估算读完一章的时间。
+            answer: The teacher asked students to estimate how long reading a chapter will take.
+            hint: reading a chapter
+      - key: roughly-estimate-other
+        type: pattern_drill
+        title: 说粗略估计别的工作量
+        pattern: roughly estimate
+        patternMeaning: 粗略估算
+        direction: zh_to_en
+        items:
+          - zh: 我们先粗估翻译字数。
+            answer: We roughly estimate the word count for translation.
+            hint: word count
+          - zh: 现场经理毛估了土方量。
+            answer: The site manager roughly estimated the earthwork volume.
+            hint: earthwork volume
+          - zh: 志愿者粗算了捐赠物资重量。
+            answer: Volunteers roughly estimated the weight of donated goods.
+            hint: donated goods
+      - key: accurately-estimate-other
+        type: pattern_drill
+        title: 说准确估计别的指标
+        pattern: accurately estimate
+        patternMeaning: 准确估算
+        direction: zh_to_en
+        items:
+          - zh: 缺少历史数据时很难准确估销量。
+            answer: Without history, it is hard to accurately estimate sales.
+            hint: sales
+          - zh: 模型帮助我们更准确估点击率。
+            answer: The model helps us accurately estimate click-through rates.
+            hint: click-through rates
+          - zh: 噪声环境下难以准确估计距离。
+            answer: In noisy environments we cannot accurately estimate distance.
+            hint: estimate distance
+      - key: estimate-value-other
+        type: pattern_drill
+        title: 说估计别的价值
+        pattern: estimate the value of
+        patternMeaning: 估算……的价值
+        direction: zh_to_en
+        items:
+          - zh: 评估师估算这块地市值。
+            answer: Appraisers estimate the value of the land.
+            hint: the land
+          - zh: 会计师估算无形资产价值。
+            answer: Accountants estimate the value of intangible assets.
+            hint: intangible assets
+          - zh: 收藏家请行家估古籍价钱。
+            answer: Collectors ask specialists to estimate the value of rare books.
+            hint: rare books
+      - key: estimate-fluency-time-other
+        type: pattern_drill
+        title: 说难以估多久能真流利
+        pattern: it's difficult to estimate how long real fluency takes
+        patternMeaning: 很难估计多久能达到真正流利
+        direction: zh_to_en
+        items:
+          - zh: 很难估计多久才能真流利。
+            answer: It's difficult to estimate how long real fluency takes.
+            hint: real fluency takes
+          - zh: 因人而异，谁也说不准流利要几年。
+            answer: It varies—it's difficult to estimate how long real fluency takes.
+            hint: It varies
+          - zh: 没有稳定输出练习时，更难估达到流利的时间。
+            answer: Without steady output practice, it's difficult to estimate how long real fluency takes.
+            hint: steady output practice
+      - key: estimate-cost-build
+        type: sentence_decomposition
+        title: 把估算成本说完整
+        sourceKind: chunk
+        sourceText: estimate the cost
+        fullSentence: Before we sign the lease, we need to estimate the cost, including deposits, utilities, and moving fees.
+        fullSentenceZh: 签租约前我们要估算成本，含押金、水电和搬家费。
+        levels:
+          - level: 1
+            label: 核心句
+            en: Estimate the cost.
+            zh: 估算成本。
+            highlight: ''
+            hint: 先说估算成本
+          - level: 2
+            label: 加时机
+            en: Before we sign the lease, estimate the cost.
+            zh: 签租约前先估算成本。
+            highlight: Before we sign the lease
+            hint: 补上签租约前
+          - level: 3
+            label: 完整句
+            en: Before we sign the lease, we need to estimate the cost, including deposits, utilities, and moving fees.
+            zh: 签租约前我们要估算成本，含押金、水电和搬家费。
+            highlight: deposits, utilities, and moving fees
+            hint: 补上各项费用
+      - key: estimate-demand-build
+        type: sentence_decomposition
+        title: 把估需求说完整
+        sourceKind: chunk
+        sourceText: estimated demand before ordering supplies
+        fullSentence: We estimated demand before ordering supplies, but the festival brought twice as many visitors as we expected.
+        fullSentenceZh: 我们在订货前估过需求，但节庆带来的人流是预期的两倍。
+        levels:
+          - level: 1
+            label: 核心句
+            en: We estimated demand before ordering supplies.
+            zh: 我们在订货前估计了需求。
+            highlight: ''
+            hint: 先说订货前估需求
+          - level: 2
+            label: 加转折
+            en: We estimated demand before ordering supplies, but sales surprised us.
+            zh: 我们在订货前估过需求，但销量出乎意料。
+            highlight: sales surprised us
+            hint: 补上销量意外
+          - level: 3
+            label: 完整句
+            en: We estimated demand before ordering supplies, but the festival brought twice as many visitors as we expected.
+            zh: 我们在订货前估过需求，但节庆带来的人流是预期的两倍。
+            highlight: twice as many visitors
+            hint: 补上人流量翻倍

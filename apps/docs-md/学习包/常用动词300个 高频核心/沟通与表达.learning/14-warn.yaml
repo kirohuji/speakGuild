@@ -1,0 +1,386 @@
+learning:
+  exercises:
+    pipeline:
+      - key: warn-us-about-the-weather
+        kind: chunk
+        type: chunk_substitution
+        title: 说提醒关注天气
+        chunk: warn us about the weather
+        chunkMeaning: 提醒我们注意天气
+        direction: zh_to_en
+        items:
+          - zh: 电台提醒听众留意恶劣天气。
+            answer: The radio warned us about the weather.
+            hint: The radio warned
+          - zh: 房东昨晚提醒我们明天有大风。
+            answer: The landlord warned us about the weather last night.
+            hint: last night
+          - zh: App 会就极端天气推送提醒。
+            answer: The app warns us about the weather when it's extreme.
+            hint: when it's extreme
+      - key: warn-us-of-serious-risks
+        kind: chunk
+        type: chunk_substitution
+        title: 说警示严重风险
+        chunk: warn us of serious risks
+        chunkMeaning: 向我们警告严重风险
+        direction: zh_to_en
+        items:
+          - zh: 报告向我们警示了严重风险。
+            answer: The report warned us of serious risks.
+            hint: The report warned
+          - zh: 审计师当场向我们提示了重大隐患。
+            answer: The auditor warned us of serious risks on the spot.
+            hint: on the spot
+          - zh: 科学家一再向我们说明潜在危害。
+            answer: Scientists keep warning us of serious risks.
+            hint: keep warning
+      - key: warn-him-not-to-go-alone
+        kind: chunk
+        type: chunk_substitution
+        title: 说劝他别单独去
+        chunk: warn him not to go alone
+        chunkMeaning: 警告他不要独自前往
+        direction: zh_to_en
+        items:
+          - zh: 妈妈告诫他晚上别一个人出门。
+            answer: His mother warned him not to go alone at night.
+            hint: at night
+          - zh: 向导警告他别独自进入洞穴。
+            answer: The guide warned him not to go alone into the cave.
+            hint: into the cave
+          - zh: 朋友再三劝他徒步别独行。
+            answer: Friends repeatedly warned him not to go alone hiking.
+            hint: repeatedly warned
+      - key: warn-me-that-the-road-was-dangerous
+        kind: chunk
+        type: chunk_substitution
+        title: 说告诉我路很危险
+        chunk: warn me that the road was dangerous
+        chunkMeaning: 警告我那条路很危险
+        direction: zh_to_en
+        items:
+          - zh: 村民告诉我那段路很危险。
+            answer: Villagers warned me that the road was dangerous.
+            hint: Villagers warned
+          - zh: 导航语音提醒我前方路况险恶。
+            answer: The GPS warned me that the road was dangerous ahead.
+            hint: ahead
+          - zh: 交警曾警告我结冰路段危险。
+            answer: Traffic police had warned me that the road was dangerous when icy.
+            hint: when icy
+      - key: clearly-warn
+        kind: chunk
+        type: chunk_substitution
+        title: 说明确警告
+        chunk: clearly warn
+        chunkMeaning: 清楚地警告
+        direction: zh_to_en
+        items:
+          - zh: 经理明确警告员工不得泄密。
+            answer: The manager clearly warned staff not to leak information.
+            hint: not to leak information
+          - zh: 标牌清楚警告禁止游泳。
+            answer: The sign clearly warns against swimming.
+            hint: clearly warns against swimming
+          - zh: 合同里清楚写明违约后果。
+            answer: The contract clearly warns about penalties for breach.
+            hint: penalties for breach
+      - key: repeatedly-warn
+        kind: chunk
+        type: chunk_substitution
+        title: 说反复警告
+        chunk: repeatedly warn
+        chunkMeaning: 一再警告
+        direction: zh_to_en
+        items:
+          - zh: 家长反复警告孩子别碰插座。
+            answer: Parents repeatedly warn children not to touch outlets.
+            hint: not to touch outlets
+          - zh: 监管机构多次警告该平台违规。
+            answer: Regulators repeatedly warn the platform about violations.
+            hint: about violations
+          - zh: 历史一再警告轻视供应链的风险。
+            answer: History repeatedly warns against underestimating supply chains.
+            hint: against underestimating
+      - key: warn-against-leaving-the-path
+        kind: chunk
+        type: chunk_substitution
+        title: 说警告别离开步道
+        chunk: warn against leaving the path
+        chunkMeaning: 警告不要偏离小路
+        direction: zh_to_en
+        items:
+          - zh: 公园告示警告游客勿离开主路。
+            answer: Park signs warn against leaving the path.
+            hint: Park signs
+          - zh: 护林员告诫我们别偏离步道。
+            answer: Rangers warn against leaving the path.
+            hint: Rangers warn
+          - zh: 导游强调雾天更不能离开主径。
+            answer: The guide warns against leaving the path in fog.
+            hint: in fog
+      - key: warn-in-advance
+        kind: chunk
+        type: chunk_substitution
+        title: 说提前预警
+        chunk: warn in advance
+        chunkMeaning: 事先警告
+        direction: zh_to_en
+        items:
+          - zh: 请提前通知我们可能的停水。
+            answer: Please warn us in advance about possible water cuts.
+            hint: about possible water cuts
+          - zh: 系统会提前两小时推送断电提醒。
+            answer: The system warns in advance two hours before a blackout.
+            hint: two hours before a blackout
+          - zh: 管理层会就裁员提前发出预警。
+            answer: Management will warn in advance about layoffs.
+            hint: Management will warn
+      - key: warn-of-possible-delays
+        kind: chunk
+        type: chunk_substitution
+        title: 说提醒可能延误
+        chunk: warn of possible delays
+        chunkMeaning: 警告可能有延误
+        direction: zh_to_en
+        items:
+          - zh: 公告提醒可能出现航班延误。
+            answer: The notice warns of possible delays.
+            hint: The notice warns
+          - zh: 调度中心警告列车或许晚点。
+            answer: The control center warns of possible delays on trains.
+            hint: on trains
+          - zh: 客服邮件提示物流可能拖慢。
+            answer: Support email warns of possible delays in shipping.
+            hint: in shipping
+      - key: youve-been-warned
+        kind: chunk
+        type: chunk_substitution
+        title: 说已经警告过了
+        chunk: you've been warned
+        chunkMeaning: 我已警告过你
+        direction: zh_to_en
+        items:
+          - zh: 别碰红线——我可警告过你。
+            answer: Don't cross the line—you've been warned.
+            hint: Don't cross the line
+          - zh: 再迟到后果自负，说好了啊。
+            answer: If you're late again, you've been warned.
+            hint: If you're late again
+          - zh: 再泄露资料，别怪我没提醒。
+            answer: Leak the files again and you've been warned.
+            hint: Leak the files again
+      - key: warn-listen
+        kind: chunk
+        type: chunk_substitution
+        title: 听懂对方的警告
+        chunk: warn
+        chunkMeaning: 警告；提醒
+        direction: en_to_zh
+        items:
+          - en: Officials warned residents to stay away from the riverbank.
+            answer: 官员警告居民远离河岸。
+            hint: stay away from the riverbank
+          - en: The label warns that the product may cause skin irritation.
+            answer: 标签警告该产品可能刺激皮肤。
+            hint: may cause skin irritation
+          - en: Did anyone warn you about the steep fees?
+            answer: 有人跟你说过手续费很高吗？
+            hint: steep fees
+      - key: warn-that-listen
+        kind: chunk
+        type: chunk_substitution
+        title: 听懂警告内容
+        chunk: warned that
+        chunkMeaning: 警告说……
+        direction: en_to_zh
+        items:
+          - en: Meteorologists warned that the storm would intensify overnight.
+            answer: 气象学家警告暴风雨夜间会加剧。
+            hint: intensify overnight
+          - en: She warned me that the stairs were slippery.
+            answer: 她提醒我楼梯很滑。
+            hint: the stairs were slippery
+          - en: Auditors warned that reserves were running low.
+            answer: 审计人员警告储备正在见底。
+            hint: reserves were running low
+      - key: warn-state
+        type: vocab_sentence_building
+        title: 说警告与提醒
+        vocabWord: warn
+        vocabMeaning: 警告；提醒
+        direction: zh_to_en
+        patterns:
+          - chunk: warn someone not to
+            items:
+              - zh: 教练警告队员别在水池边奔跑。
+                answer: The coach warns players not to run by the pool.
+                hint: run by the pool
+              - zh: 银行警告客户别向陌生人转账。
+                answer: The bank warns customers not to transfer money to strangers.
+                hint: transfer money to strangers
+          - chunk: warn about
+            items:
+              - zh: 邻居提醒我们家猫可能会抓沙发。
+                answer: The neighbor warned us about the cat scratching the sofa.
+                hint: scratching the sofa
+              - zh: 医生提醒我们这种药会犯困。
+                answer: The doctor warned us about drowsiness from this medicine.
+                hint: drowsiness from this medicine
+          - chunk: warn of
+            items:
+              - zh: 研究员警告可能出现粮食短缺。
+                answer: Researchers warn of possible food shortages.
+                hint: possible food shortages
+              - zh: 哨兵向营地示警有野兽靠近。
+                answer: Sentries warn the camp of wild animals nearby.
+                hint: wild animals nearby
+      - key: warn-about-other
+        type: pattern_drill
+        title: 提醒注意别的事
+        pattern: warn [someone] about [something]
+        patternMeaning: 提醒注意
+        direction: zh_to_en
+        items:
+          - zh: 学长提醒新生注意选课截止时间。
+            answer: Seniors warn freshmen about registration deadlines.
+            hint: registration deadlines
+          - zh: IT 提醒我们注意钓鱼邮件。
+            answer: IT warns us about phishing emails.
+            hint: phishing emails
+          - zh: 旅行社提醒客人注意签证有效期。
+            answer: Agencies warn travelers about visa validity.
+            hint: visa validity
+      - key: warn-of-other
+        type: pattern_drill
+        title: 警示别的风险
+        pattern: warn [someone] of [risk]
+        patternMeaning: 警示……
+        direction: zh_to_en
+        items:
+          - zh: 智库警告政府债务危机临近。
+            answer: Think tanks warn the government of a looming debt crisis.
+            hint: looming debt crisis
+          - zh: 消防队向社区警示火灾隐患。
+            answer: Firefighters warn the community of fire hazards.
+            hint: fire hazards
+          - zh: 分析师向董事会警示现金流断裂。
+            answer: Analysts warn the board of a cash crunch.
+            hint: cash crunch
+      - key: warn-not-to-other
+        type: pattern_drill
+        title: 劝别人别做别的事
+        pattern: warn [someone] not to [do]
+        patternMeaning: 警告别做
+        direction: zh_to_en
+        items:
+          - zh: 主持人告诫嘉宾别剧透结局。
+            answer: The host warned the guest not to spoil the ending.
+            hint: spoil the ending
+          - zh: 潜水教练警告学员别单独下潜。
+            answer: The instructor warned students not to dive alone.
+            hint: dive alone
+          - zh: 保安警告游客别翻越护栏。
+            answer: Guards warn visitors not to climb over the railings.
+            hint: climb over the railings
+      - key: warn-that-other
+        type: pattern_drill
+        title: 在别的事上发出警告
+        pattern: warn [someone] that [clause]
+        patternMeaning: 警告说……
+        direction: zh_to_en
+        items:
+          - zh: 同事警告我服务器快要满载。
+            answer: A colleague warned me that the server was almost full.
+            hint: the server was almost full
+          - zh: 律师警告客户合同存在陷阱条款。
+            answer: The lawyer warned the client that the contract had trap clauses.
+            hint: trap clauses
+          - zh: 研究员警告公众变异株传播更快。
+            answer: Researchers warn the public that the variant spreads faster.
+            hint: spreads faster
+      - key: warn-against-other
+        type: pattern_drill
+        title: 警告不要做别的事
+        pattern: warn against [doing]
+        patternMeaning: 警告不要
+        direction: zh_to_en
+        items:
+          - zh: 健康网站警告不要滥用止痛药。
+            answer: Health sites warn against abusing painkillers.
+            hint: abusing painkillers
+          - zh: 制造商警告不要拆解锂电池。
+            answer: Makers warn against opening lithium batteries.
+            hint: opening lithium batteries
+          - zh: 外交部门警告不要前往冲突区。
+            answer: The foreign office warns against travel to conflict zones.
+            hint: travel to conflict zones
+      - key: clearly-warn-other
+        type: pattern_drill
+        title: 在别的场合明确警告
+        pattern: clearly warn
+        patternMeaning: 明确警告
+        direction: zh_to_en
+        items:
+          - zh: 演讲者清楚警告听众别忽视心理卫生。
+            answer: The speaker clearly warns the audience not to ignore mental health.
+            hint: ignore mental health
+          - zh: 通知清楚警告违规将被封号。
+            answer: The notice clearly warns that violations lead to bans.
+            hint: violations lead to bans
+          - zh: 教练清楚告诫球员别抗议裁判。
+            answer: The coach clearly warns players against arguing with referees.
+            hint: arguing with referees
+      - key: warn-delays-build
+        type: sentence_decomposition
+        title: 把可能延误的警告说完整
+        sourceKind: chunk
+        sourceText: warn of possible delays
+        fullSentence: Due to road work, we warn of possible delays on buses serving the airport route.
+        fullSentenceZh: 因道路施工，我们警告往返机场的巴士可能出现延误。
+        levels:
+          - level: 1
+            label: 核心句
+            en: We warn of possible delays.
+            zh: 我们警告可能会有延误。
+            highlight: ''
+            hint: 先说我方警告可能延误
+          - level: 2
+            label: 加原因
+            en: Due to road work, we warn of possible delays.
+            zh: 因道路施工，我们警告可能会有延误。
+            highlight: Due to road work
+            hint: 加上因道路施工
+          - level: 3
+            label: 完整句
+            en: Due to road work, we warn of possible delays on buses serving the airport route.
+            zh: 因道路施工，我们警告往返机场的巴士可能出现延误。
+            highlight: on buses serving the airport route
+            hint: 补充受影响的是机场线路巴士
+      - key: warn-alone-build
+        type: sentence_decomposition
+        title: 把别独行警告说完整
+        sourceKind: chunk
+        sourceText: warn him not to go alone
+        fullSentence: Rangers warned him not to go alone after dark because bears had been spotted nearby.
+        fullSentenceZh: 护林员警告他天黑后别独自行动，因为附近有熊出没。
+        levels:
+          - level: 1
+            label: 核心句
+            en: Rangers warned him not to go alone.
+            zh: 护林员警告他别独自前往。
+            highlight: ''
+            hint: 先说护林员警告他别独行
+          - level: 2
+            label: 加时间
+            en: Rangers warned him not to go alone after dark.
+            zh: 护林员警告他天黑后别独自行动。
+            highlight: after dark
+            hint: 加上天黑后
+          - level: 3
+            label: 完整句
+            en: Rangers warned him not to go alone after dark because bears had been spotted nearby.
+            zh: 护林员警告他天黑后别独自行动，因为附近有熊出没。
+            highlight: because bears had been spotted nearby
+            hint: 补充原因是附近有熊

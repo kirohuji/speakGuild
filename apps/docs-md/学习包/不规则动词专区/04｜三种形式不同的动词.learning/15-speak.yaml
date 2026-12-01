@@ -1,0 +1,35 @@
+learning:
+  exercises:
+    pipeline:
+      - key: 15-speak-forms
+        type: pattern_drill
+        title: speak：三种形式选用
+        pattern: speak / spoke / spoken
+        patternMeaning: speak
+        direction: zh_to_en
+        items:
+          - zh: "你会说英语吗？（\r）"
+            answer: Do you speak English?
+            hint: 选用正确的 speak 形式
+          - zh: "我昨天和他谈过。（\r）"
+            answer: I spoke to him yesterday.
+            hint: 选用正确的 speak 形式
+          - zh: "这件事我们已经谈过了。（## 使用要点\r）"
+            answer: We've already spoken about it.
+            hint: 选用正确的 speak 形式
+      - key: 15-speak-forms-listen
+        type: pattern_drill
+        title: 听辨 speak 的形式
+        pattern: speak / spoke / spoken
+        patternMeaning: speak
+        direction: en_to_zh
+        items:
+          - en: Do you speak English?
+            answer: "你会说英语吗？（\r）"
+            hint: 先找时态线索，再判断是 V1 / V2 / V3
+          - en: I spoke to him yesterday.
+            answer: "我昨天和他谈过。（\r）"
+            hint: 先找时态线索，再判断是 V1 / V2 / V3
+          - en: We've already spoken about it.
+            answer: "这件事我们已经谈过了。（## 使用要点\r）"
+            hint: 先找时态线索，再判断是 V1 / V2 / V3

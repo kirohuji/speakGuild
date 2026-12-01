@@ -1,0 +1,43 @@
+learning:
+  exercises:
+    pipeline:
+      - key: how-are-you
+        kind: chunk
+        type: chunk_substitution
+        title: How are you：挺好、还行有点累、她怎么样
+        chunk: How are you?
+        chunkMeaning: 你好吗？
+        direction: zh_to_en
+        items:
+          - zh: 嗨，你好吗？
+            answer: Hi, how are you?
+            hint: 最常见的日常寒暄
+          - zh: 你最近怎么样？挺好的，你呢？
+            answer: 'A: How are you? B: Pretty good. How about you?'
+            hint: Pretty good 是挺好的
+          - zh: 她怎么样？
+            answer: How is she?
+            hint: 换成 she，用 How is she
+          - zh: 我不太好。就是有点累。
+            answer: I'm not great. Just a little tired.
+            hint: Just a little tired 是有点累
+          - zh: 你怎么样？挺好的，就是有点忙。
+            answer: 'A: How are you? B: Pretty good. Just a little busy.'
+            hint: Just a little busy 是有点忙
+      - key: how-are-you-listen
+        kind: chunk
+        type: chunk_substitution
+        title: 听懂 How are you
+        chunk: How are you?
+        chunkMeaning: 你好吗？
+        direction: en_to_zh
+        items:
+          - en: How are you?
+            answer: 你好吗？
+            hint: 很多时候只是友好问候
+          - en: How are they?
+            answer: 他们怎么样？
+            hint: 换成 they
+          - en: 'A: How are you today? B: Pretty good.'
+            answer: A：你今天怎么样？B：挺好的。
+            hint: today 是今天

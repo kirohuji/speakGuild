@@ -1,0 +1,67 @@
+learning:
+  exercises:
+    pipeline:
+      - key: end-up
+        type: pattern_drill
+        title: I end up：点外卖、熬夜、没吃早餐
+        pattern: I end up [V-ing].
+        patternMeaning: 我结果……
+        direction: zh_to_en
+        items:
+          - zh: 我结果点了外卖。
+            answer: I end up ordering takeout.
+            hint: end up + V-ing
+          - zh: 我尽量十一点前睡觉，但结果还是熬夜了。
+            answer: I try to go to bed before eleven, but I end up staying up late.
+            hint: but 连接结果
+          - zh: 她累的时候结果总是点外卖。
+            answer: She always ends up ordering takeout when she is tired.
+            hint: 换成 she，end 变 ends
+          - zh: 计划不是点外卖。我不想做饭，结果点了外卖。
+            answer: I wasn't planning to order takeout. I don't feel like cooking, so I end up ordering takeout.
+            hint: so 引出结果
+          - zh: 今晚做饭了吗？没有。不想做，结果点了外卖。
+            answer: 'A: Did you cook tonight? B: No. I didn''t feel like it, so I end up ordering takeout.'
+            hint: didn't feel like it 是不想做
+      - key: end-up-listen
+        type: pattern_drill
+        title: 听懂结果怎样
+        pattern: I end up [V-ing].
+        patternMeaning: 我结果……
+        direction: en_to_zh
+        items:
+          - en: I'm busy in the morning, so I end up skipping breakfast.
+            answer: 我早上很忙，结果没吃早餐。
+            hint: skipping breakfast 是没吃早餐
+          - en: I often stay up late, so I end up feeling tired the next day.
+            answer: 我经常熬夜，结果第二天很累。
+            hint: the next day 是第二天
+          - en: 'A: Did you cook tonight? B: No. I end up ordering takeout.'
+            answer: A：今晚做饭了吗？B：没有。结果点了外卖。
+            hint: ordering takeout 是点外卖
+      - key: end-up-expand
+        type: sentence_decomposition
+        title: 从不想做饭扩到结果点外卖
+        sourceKind: pattern
+        sourceText: I end up [V-ing].
+        fullSentence: I don't feel like cooking tonight, so I end up ordering takeout. I always end up ordering takeout when I'm tired.
+        fullSentenceZh: 我今晚不想做饭，结果就点了外卖。我累的时候最后总是点外卖。
+        levels:
+          - level: 1
+            label: 先说不想做
+            en: I don't feel like cooking tonight.
+            zh: 我今晚不想做饭。
+            hint: 用 I don't feel like cooking tonight
+            highlight: ''
+          - level: 2
+            label: 接上结果
+            en: I don't feel like cooking tonight, so I end up ordering takeout.
+            zh: 我今晚不想做饭，结果就点了外卖。
+            hint: so I end up ordering takeout
+            highlight: so I end up ordering takeout
+          - level: 3
+            label: 补上总是这样
+            en: I don't feel like cooking tonight, so I end up ordering takeout. I always end up ordering takeout when I'm tired.
+            zh: 我今晚不想做饭，结果就点了外卖。我累的时候最后总是点外卖。
+            hint: when I'm tired 是累的时候
+            highlight: I always end up ordering takeout when I'm tired

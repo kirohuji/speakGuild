@@ -1,0 +1,386 @@
+learning:
+  exercises:
+    pipeline:
+      - key: configured-system-yesterday
+        kind: chunk
+        type: chunk_substitution
+        title: 说昨天配置好系统
+        chunk: configured the system yesterday
+        chunkMeaning: 昨天配置了系统
+        direction: zh_to_en
+        items:
+          - zh: 运维昨天下班前把系统参数调好。
+            answer: Ops configured the system yesterday.
+            hint: configured the system yesterday
+          - zh: 交付清单显示环境已于昨日完成配置。
+            answer: The handoff shows we configured the system yesterday.
+            hint: The handoff shows
+          - zh: 客户来电追问进度，工程师说昨晚已搞定。
+            answer: The engineer said they configured the system yesterday.
+            hint: they configured
+      - key: configure-settings-manually
+        kind: chunk
+        type: chunk_substitution
+        title: 说手动改设置
+        chunk: configure the settings manually
+        chunkMeaning: 手动配置设置项
+        direction: zh_to_en
+        items:
+          - zh: 向导向导关不掉时，只能进高级面板手调。
+            answer: If the wizard won't close, configure the settings manually.
+            hint: configure the settings manually
+          - zh: 文档提醒量产机不要靠默认模板。
+            answer: The doc says to configure the settings manually on production units.
+            hint: on production units
+          - zh: 老兵演示如何逐项打开暗色模式选项。
+            answer: The veteran showed how to configure the settings manually.
+            hint: showed how to
+      - key: configured-server-restart
+        kind: chunk
+        type: chunk_substitution
+        title: 说设成自动重启
+        chunk: configured the server to restart automatically
+        chunkMeaning: 把服务器设为自动重启
+        direction: zh_to_en
+        items:
+          - zh: 我们把服务器设成补丁后自动重启。
+            answer: We configured the server to restart automatically.
+            hint: configured the server to restart automatically
+          - zh: 容灾演练要求主机崩溃后自己起来。
+            answer: For DR drills, they configured the server to restart automatically.
+            hint: For DR drills
+          - zh: 变更记录写着凌晨会自动拉起服务。
+            answer: The change log notes we configured the server to restart automatically.
+            hint: The change log notes
+      - key: configured-for-high-performance
+        kind: chunk
+        type: chunk_substitution
+        title: 说按高性能模式配置
+        chunk: configured for high performance
+        chunkMeaning: 为高性能而配置
+        direction: zh_to_en
+        items:
+          - zh: 渲染农场节点都开了高性能档位。
+            answer: Render nodes are configured for high performance.
+            hint: configured for high performance
+          - zh: 赛车模拟器出厂即设为竞技模式。
+            answer: The rig ships configured for high performance.
+            hint: ships
+          - zh: 云账单暴涨后，团队把测试集群改成性能档。
+            answer: After bills spiked, tests were configured for high performance briefly.
+            hint: briefly
+      - key: configured-send-alerts
+        kind: chunk
+        type: chunk_substitution
+        title: 说设成自动发警报
+        chunk: configured to send alerts automatically
+        chunkMeaning: 配置为自动发送警报
+        direction: zh_to_en
+        items:
+          - zh: 监控已设好，异常会主动推短信。
+            answer: The monitor is configured to send alerts automatically.
+            hint: configured to send alerts automatically
+          - zh: 药房冷库探头连到值班护士手机。
+            answer: Cold-chain sensors are configured to send alerts automatically.
+            hint: Cold-chain sensors
+          - zh: 合规审计要看告警规则是否无人值守。
+            answer: Auditors check systems configured to send alerts automatically.
+            hint: Auditors check
+      - key: network-properly-configured
+        kind: chunk
+        type: chunk_substitution
+        title: 说网络要配正确
+        chunk: network is properly configured
+        chunkMeaning: 网络已正确配置
+        direction: zh_to_en
+        items:
+          - zh: 上线前务必确认 VLAN 和路由写对。
+            answer: Make sure the network is properly configured before go-live.
+            hint: the network is properly configured
+          - zh: 现场测试表明交换机 ACL 已生效。
+            answer: Field tests show the network is properly configured.
+            hint: Field tests show
+          - zh: 甲方监理抽查三层架构文档与实况一致。
+            answer: Inspectors verified the network is properly configured on site.
+            hint: on site
+      - key: manually-configure-connection
+        kind: chunk
+        type: chunk_substitution
+        title: 说手动配连接
+        chunk: manually configure the connection
+        chunkMeaning: 手动配置连接
+        direction: zh_to_en
+        items:
+          - zh: 自动发现失败时，请手工填 VPN 参数。
+            answer: If auto-discovery fails, manually configure the connection.
+            hint: manually configure the connection
+          - zh: 远征科考队靠纸质表逐项敲入卫星链路。
+            answer: The team must manually configure the connection in the field.
+            hint: in the field
+          - zh: 热线脚本指导用户改 DNS 与代理端口。
+            answer: Support walks users through how to manually configure the connection.
+            hint: walks users through
+      - key: configured-laptop-classroom
+        kind: chunk
+        type: chunk_substitution
+        title: 说把笔电配成课堂用
+        chunk: configured the laptop for classroom use
+        chunkMeaning: 为课堂使用配置笔记本电脑
+        direction: zh_to_en
+        items:
+          - zh: 技术员把这几台笔电设成教学镜像。
+            answer: IT configured the laptop for classroom use.
+            hint: configured the laptop for classroom use
+          - zh: 开学前夜，志愿者批量装投影和触控驱动。
+            answer: Before term, volunteers configured the laptop for classroom use.
+            hint: Before term
+          - zh: 捐赠机入库流程包含统一课堂配置。
+            answer: Donated laptops are configured for classroom use during intake.
+            hint: during intake
+      - key: administrator-configured-access
+        kind: chunk
+        type: chunk_substitution
+        title: 说管理员配好权限
+        chunk: administrator configured access for the new team
+        chunkMeaning: 管理员为新团队配置了访问权限
+        direction: zh_to_en
+        items:
+          - zh: 新组入职当天，网管就开了账号权限。
+            answer: The administrator configured access for the new team on day one.
+            hint: configured access for the new team
+          - zh: 合规要求外包人员权限按最小化原则分配。
+            answer: Per policy, an administrator configured access for the new team of contractors.
+            hint: contractors
+          - zh: 审计邮件确认仓库钥匙和 SSO 角色已同步。
+            answer: Audit mail shows the administrator configured access for the new team.
+            hint: Audit mail shows
+      - key: printer-configured-incorrectly
+        kind: chunk
+        type: chunk_substitution
+        title: 说打印机配错了
+        chunk: printer was configured incorrectly
+        chunkMeaning: 打印机配置有误
+        direction: zh_to_en
+        items:
+          - zh: 彩色打出来发黄，原来是驱动选错纸型。
+            answer: The printer was configured incorrectly for paper type.
+            hint: The printer was configured incorrectly
+          - zh: 前台投诉双面打印老卡纸，IT 发现纸盒方向反了。
+            answer: Support found the printer was configured incorrectly.
+            hint: Support found
+          - zh: 验收环节打印测试页发现边距参数离谱。
+            answer: During acceptance, the printer was configured incorrectly on margins.
+            hint: on margins
+      - key: configured-save-backups
+        kind: chunk
+        type: chunk_substitution
+        title: 说设成自动存备份
+        chunk: configured the system to save backups automatically
+        chunkMeaning: 将系统配置为自动保存备份
+        direction: zh_to_en
+        items:
+          - zh: 我们把备份策略设成每晚增量上云。
+            answer: We configured the system to save backups automatically.
+            hint: configured the system to save backups automatically
+          - zh: 勒索事件后，财务要求账套必须无人值守备份。
+            answer: After the attack, finance wants the system configured to save backups automatically.
+            hint: finance wants
+          - zh: 新合同写明 RPO 一小时，供应商照此调参。
+            answer: Under the SLA, vendors configured the system to save backups automatically.
+            hint: Under the SLA
+      - key: configure-listen
+        kind: chunk
+        type: chunk_substitution
+        title: 听懂对方的配置
+        chunk: configure
+        chunkMeaning: 配置
+        direction: en_to_zh
+        items:
+          - en: Make sure the network is properly configured before you run the load test.
+            answer: 跑压测前请确认网络配置正确。
+            hint: before you run the load test
+          - en: An administrator configured access for the new team this morning.
+            answer: 管理员今天上午给新团队配好了访问权限。
+            hint: this morning
+          - en: The printer was configured incorrectly, so colors look washed out.
+            answer: 打印机配错了，所以颜色发虚。
+            hint: colors look washed out
+      - key: configure-state
+        type: vocab_sentence_building
+        title: 说正确配置、手动配置与配权限
+        vocabWord: configure
+        vocabMeaning: 配置
+        direction: zh_to_en
+        patterns:
+          - chunk: properly configured
+            items:
+              - zh: 消防演练前喷淋阀必须由持证人员复核。
+                answer: Sprinkler valves must be properly configured before drills.
+                hint: before drills
+              - zh: 并购后两套 ERP 要按统一科目表对齐。
+                answer: Finance must properly configure both ERPs after the merger.
+                hint: after the merger
+          - chunk: manually configure
+            items:
+              - zh: 老机床没有 OPC 接口，只能人工录点位。
+                answer: Operators manually configure tags on legacy machines.
+                hint: legacy machines
+              - zh: 电台通讯员夜间手工切换频率表。
+                answer: Radio staff manually configure frequency maps at night.
+                hint: frequency maps
+          - chunk: configure access
+            items:
+              - zh: 学期开始教务系统要给助教开只读权限。
+                answer: Registrars configure access for teaching assistants each term.
+                hint: teaching assistants
+              - zh: 承包商离场当天必须收回仓库门禁角色。
+                answer: Security configure access removals on contractor exit days.
+                hint: removals
+      - key: configure-system-other
+        type: pattern_drill
+        title: 说配置别的系统
+        pattern: configure [system]
+        patternMeaning: 配置……
+        direction: zh_to_en
+        items:
+          - zh: 冷库工程师 summer 前调好温控 PLC。
+            answer: Engineers configure chillers before summer peaks.
+            hint: chillers
+          - zh: 播控室同事为直播重装切换台路由。
+            answer: Crew configure switchers for each live stream.
+            hint: each live stream
+          - zh: 书店自助结账要按税率表设扫码枪。
+            answer: Staff configure scanners to match local tax tables.
+            hint: tax tables
+      - key: configure-to-do-other
+        type: pattern_drill
+        title: 说设成执行别的动作
+        pattern: configure [something] to [do]
+        patternMeaning: 把……配置成……
+        direction: zh_to_en
+        items:
+          - zh: 园丁把喷灌定时在清晨六点启动。
+            answer: They configure sprinklers to start at six a.m.
+            hint: at six a.m.
+          - zh: 律师所邮件网关被设成自动加密附件。
+            answer: IT configure the gateway to encrypt attachments automatically.
+            hint: encrypt attachments
+          - zh: 健身房门禁在闭馆后半小时自动落锁。
+            answer: Gyms configure doors to lock thirty minutes after close.
+            hint: after close
+      - key: configured-for-other
+        type: pattern_drill
+        title: 说为别的场景配置
+        pattern: be configured for
+        patternMeaning: 为……而配置
+        direction: zh_to_en
+        items:
+          - zh: 深海机器人按耐压标准出厂调试。
+            answer: ROVs are configured for deep-sea pressure ratings.
+            hint: pressure ratings
+          - zh: 舞台灯控台为巡演存档了多套预设。
+            answer: Desks are configured for touring show presets.
+            hint: show presets
+          - zh: 医用 PCR 仪按不同试剂盒切换程序档。
+            answer: PCR units are configured for specific reagent kits.
+            hint: reagent kits
+      - key: properly-configured-other
+        type: pattern_drill
+        title: 说别的设备要配妥
+        pattern: properly configured
+        patternMeaning: 配置正确
+        direction: zh_to_en
+        items:
+          - zh: 飞机加油软管接头必须扭矩达标才放行。
+            answer: Fuel hoses must be properly configured before dispatch.
+            hint: before dispatch
+          - zh: 手术室麻醉机年检不过关不准使用。
+            answer: Anesthesia machines must be properly configured each annual check.
+            hint: each annual check
+          - zh: 小区门禁未及时同步白名单会误拦住户。
+            answer: Gates must be properly configured with resident lists.
+            hint: resident lists
+      - key: manually-configure-other
+        type: pattern_drill
+        title: 说在别处手工配置
+        pattern: manually configure
+        patternMeaning: 手动配置
+        direction: zh_to_en
+        items:
+          - zh: 考古队没有云同步，只能离线录坐标。
+            answer: Diggers manually configure GPS waypoints offline.
+            hint: waypoints offline
+          - zh: 电台突发切换备用塔要手工改功率。
+            answer: Engineers manually configure backup tower power levels.
+            hint: power levels
+          - zh: 婚庆灯光师根据场地手调每束颜色。
+            answer: Lighting techs manually configure colors per venue.
+            hint: per venue
+      - key: configure-access-other
+        type: pattern_drill
+        title: 说给别的人配权限
+        pattern: configure access
+        patternMeaning: 配置访问权限
+        direction: zh_to_en
+        items:
+          - zh: 暑期实习生只允许进只读数据沙箱。
+            answer: HR configure access for interns to read-only sandboxes.
+            hint: read-only sandboxes
+          - zh: 并购过渡期要给顾问限时查看财务模型。
+            answer: IT configure access for advisors during integration.
+            hint: during integration
+          - zh: 博物馆数字档案对新研究员开放低分辩预览。
+            answer: Archivists configure access for scholars to low-res previews.
+            hint: low-res previews
+      - key: configure-server-build
+        type: sentence_decomposition
+        title: 把设成自动重启说完整
+        sourceKind: chunk
+        sourceText: configured the server to restart automatically
+        fullSentence: After the kernel patch, we configured the server to restart automatically at 3 a.m. so traders in Asia would not notice downtime.
+        fullSentenceZh: 打好内核补丁后，我们把服务器设在凌晨三点自动重启，亚洲交易员才不会察觉停机。
+        levels:
+          - level: 1
+            label: 核心句
+            en: We configured the server to restart automatically.
+            zh: 我们把服务器设为自动重启。
+            highlight: ''
+            hint: 先说自动重启
+          - level: 2
+            label: 加时间
+            en: We configured the server to restart automatically at 3 a.m.
+            zh: 我们把服务器设在凌晨三点自动重启。
+            highlight: at 3 a.m.
+            hint: 加上凌晨三点
+          - level: 3
+            label: 完整句
+            en: After the kernel patch, we configured the server to restart automatically at 3 a.m. so traders in Asia would not notice downtime.
+            zh: 打好内核补丁后，我们把服务器设在凌晨三点自动重启，亚洲交易员才不会察觉停机。
+            highlight: so traders in Asia would not notice downtime
+            hint: 补上亚洲交易员无感
+      - key: configure-access-build
+        type: sentence_decomposition
+        title: 把配访问权限说完整
+        sourceKind: chunk
+        sourceText: administrator configured access for the new team
+        fullSentence: Before the sprint demo, an administrator configured access for the new team so they could deploy to staging without touching production.
+        fullSentenceZh: 冲刺演示前，管理员给新团队开了权限，让他们能上预发环境而不碰生产。
+        levels:
+          - level: 1
+            label: 核心句
+            en: An administrator configured access for the new team.
+            zh: 管理员为新团队配置了访问权限。
+            highlight: ''
+            hint: 先说配权限
+          - level: 2
+            label: 加时间
+            en: Before the sprint demo, an administrator configured access for the new team.
+            zh: 冲刺演示前，管理员给新团队配了权限。
+            highlight: Before the sprint demo
+            hint: 加上冲刺演示前
+          - level: 3
+            label: 完整句
+            en: Before the sprint demo, an administrator configured access for the new team so they could deploy to staging without touching production.
+            zh: 冲刺演示前，管理员给新团队开了权限，让他们能上预发环境而不碰生产。
+            highlight: without touching production
+            hint: 补上不碰生产

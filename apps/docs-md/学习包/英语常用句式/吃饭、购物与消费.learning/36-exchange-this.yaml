@@ -1,0 +1,43 @@
+learning:
+  exercises:
+    pipeline:
+      - key: exchange-this
+        kind: chunk
+        type: chunk_substitution
+        title: Can I exchange this：鞋、他、不要退款
+        chunk: Can I exchange this?
+        chunkMeaning: 这个可以换吗？
+        direction: zh_to_en
+        items:
+          - zh: 这个可以换吗？
+            answer: Can I exchange this?
+            hint: exchange 是换货，不是退款
+          - zh: 这双鞋可以换吗？
+            answer: Can I exchange these shoes?
+            hint: these shoes 是这双
+          - zh: 他可以换这件夹克吗？
+            answer: Can he exchange the jacket?
+            hint: 换成 he
+          - zh: 我不要退款。这个可以换吗？
+            answer: I don't want a refund. Can I exchange this?
+            hint: refund 是退款
+          - zh: 这个可以换吗？太小了。
+            answer: Can I exchange this? It's too small.
+            hint: 说出原因
+      - key: exchange-this-listen
+        kind: chunk
+        type: chunk_substitution
+        title: 听懂换货
+        chunk: Can I exchange this?
+        chunkMeaning: 这个可以换吗？
+        direction: en_to_zh
+        items:
+          - en: Can I exchange these shoes?
+            answer: 这双鞋可以换吗？
+            hint: exchange these 是换这些
+          - en: She doesn't want a refund. She wants to exchange this.
+            answer: 她不要退款。她想换货。
+            hint: wants to exchange 是想换
+          - en: 'A: What''s wrong with it? B: It''s too small. Can I exchange this?'
+            answer: A：有什么问题吗？B：太小了。这个可以换吗？
+            hint: What's wrong with it 是有什么问题

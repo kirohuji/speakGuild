@@ -1,0 +1,41 @@
+learning:
+  exercises:
+    pipeline:
+      - key: dont-understand
+        type: pattern_drill
+        title: I don't understand：这一部分、什么意思、她、数字
+        pattern: I don't understand [something].
+        patternMeaning: 我不明白……
+        direction: zh_to_en
+        items:
+          - zh: 我不明白这一部分。
+            answer: I don't understand this part.
+            hint: this part 是这一部分
+          - zh: 我不明白这是什么意思。
+            answer: I don't understand what this means.
+            hint: what this means 是这是什么意思
+          - zh: 她没理解最后一部分。
+            answer: She doesn't understand the last part.
+            hint: 换成 she
+          - zh: 第一部分我懂。数字我不明白。
+            answer: I understand the first part. I don't understand the numbers.
+            hint: 先说懂的，再说不懂的
+          - zh: 这样能理解吗？不太能，我没理解最后一部分。
+            answer: 'A: Does that make sense? B: Not really. I don''t understand the last part.'
+            hint: Not really 是不太能
+      - key: dont-understand-listen
+        type: pattern_drill
+        title: 听懂 I don't understand
+        pattern: I don't understand [something].
+        patternMeaning: 我不明白……
+        direction: en_to_zh
+        items:
+          - en: I'm not sure I understand.
+            answer: 我不太确定自己理解了。
+            hint: not sure 比直接说不懂更软
+          - en: He doesn't understand this part.
+            answer: 他不明白这一部分。
+            hint: 换成 he
+          - en: 'A: Does that make sense? B: Not really. I don''t understand what they mean.'
+            answer: A：这样能理解吗？B：不太能。我不明白它们是什么意思。
+            hint: what they mean 是它们的意思

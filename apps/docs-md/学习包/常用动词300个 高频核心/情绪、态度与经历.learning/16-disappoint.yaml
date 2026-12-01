@@ -1,0 +1,386 @@
+learning:
+  exercises:
+    pipeline:
+      - key: disappointed-with-result
+        kind: chunk
+        type: chunk_substitution
+        title: 说对结果失望
+        chunk: I'm disappointed with the result
+        chunkMeaning: 对结果不满意
+        direction: zh_to_en
+        items:
+          - zh: 我对结果感到失望。
+            answer: I'm disappointed with the result.
+            hint: I'm disappointed with the result
+          - zh: 终稿和 brief 差太多，客户直说接受不了。
+            answer: The client said they're disappointed with the result versus the brief.
+            hint: versus the brief
+          - zh: 赛后采访里她没掩饰失落。
+            answer: In the post-game interview, she said she's disappointed with the result.
+            hint: post-game interview
+      - key: disappointed-by-reaction
+        kind: chunk
+        type: chunk_substitution
+        title: 说对他的反应失望
+        chunk: was disappointed by his reaction
+        chunkMeaning: 他的反应让人扫兴
+        direction: zh_to_en
+        items:
+          - zh: 我对他的反应感到失望。
+            answer: I was disappointed by his reaction.
+            hint: I was disappointed by his reaction
+          - zh: 庆祝时他只看手机，同事都看不下去了。
+            answer: At the toast, we were disappointed by his reaction on his phone.
+            hint: on his phone
+          - zh: 家长在群里写下这句反馈给老师。
+            answer: A parent wrote that they were disappointed by his reaction to the award.
+            hint: to the award
+      - key: disappointed-that-couldnt-finish
+        kind: chunk
+        type: chunk_substitution
+        title: 说失望于没做完
+        chunk: I'm disappointed that we couldn't finish
+        chunkMeaning: 没做完，挺遗憾
+        direction: zh_to_en
+        items:
+          - zh: 我很失望我们没能做完。
+            answer: I'm disappointed that we couldn't finish.
+            hint: I'm disappointed that we couldn't finish
+          - zh: 断电前还差两页，项目经理当场叹气。
+            answer: Before the outage, we were disappointed that we couldn't finish the deck.
+            hint: the deck
+          - zh: 她在复盘邮件里坦诚团队时间不够。
+            answer: In the retro email, she said she's disappointed that we couldn't finish on time.
+            hint: on time
+      - key: disappointed-to-find-closed
+        kind: chunk
+        type: chunk_substitution
+        title: 说发现关店而失望
+        chunk: was disappointed to find the store closed
+        chunkMeaning: 店门关了，白跑一趟
+        direction: zh_to_en
+        items:
+          - zh: 我发现店关了，很失望。
+            answer: I was disappointed to find the store closed.
+            hint: I was disappointed to find the store closed
+          - zh: 驱车四十分钟只为买限量款，却扑空。
+            answer: After a long drive, I was disappointed to find the store closed.
+            hint: After a long drive
+          - zh: 游记里他写节日提早打烊。
+            answer: In the travelogue, he says he was disappointed to find the store closed on the holiday.
+            hint: on the holiday
+      - key: deeply-disappointed
+        kind: chunk
+        type: chunk_substitution
+        title: 说 deeply disappointed
+        chunk: was deeply disappointed
+        chunkMeaning: 非常失望
+        direction: zh_to_en
+        items:
+          - zh: 她非常失望。
+            answer: She was deeply disappointed.
+            hint: She was deeply disappointed
+          - zh: 终审没过，整个实验室一夜没睡。
+            answer: After the final review failed, the lab was deeply disappointed.
+            hint: final review failed
+          - zh: 声明里董事会承认让股东失望了。
+            answer: The statement said the board was deeply disappointed in itself.
+            hint: in itself
+      - key: slightly-disappointed-ending
+        kind: chunk
+        type: chunk_substitution
+        title: 说对结局有点失望
+        chunk: was slightly disappointed with the ending
+        chunkMeaning: 结局略让人失落
+        direction: zh_to_en
+        items:
+          - zh: 我对结局有点失望。
+            answer: I was slightly disappointed with the ending.
+            hint: I was slightly disappointed with the ending
+          - zh: 剧集大部分精彩，最后五分钟却仓促。
+            answer: Most of the series worked, but I was slightly disappointed with the ending.
+            hint: Most of the series worked
+          - zh: 影评人给三星半，吐槽收尾拖拉。
+            answer: The critic was slightly disappointed with the ending despite strong acting.
+            hint: despite strong acting
+      - key: never-disappoints
+        kind: chunk
+        type: chunk_substitution
+        title: 说这家从不让人失望
+        chunk: this place never disappoints
+        chunkMeaning: 一向靠谱
+        direction: zh_to_en
+        items:
+          - zh: 这家从不让人失望。
+            answer: This place never disappoints.
+            hint: This place never disappoints
+          - zh: 出差回来我俩总去那家小馆子庆祝。
+            answer: After every trip, we say this place never disappoints.
+            hint: After every trip
+          - zh: 导游跟游客夸那家面包房十年如一。
+            answer: The guide told tourists this place never disappoints for morning coffee.
+            hint: for morning coffee
+      - key: disappointing-result
+        kind: chunk
+        type: chunk_substitution
+        title: 说结果令人失望
+        chunk: the result was disappointing
+        chunkMeaning: 结果不达标
+        direction: zh_to_en
+        items:
+          - zh: 结果令人失望。
+            answer: The result was disappointing.
+            hint: The result was disappointing
+          - zh: 退款率涨了三倍，高层当晚开会。
+            answer: When refunds tripled, the result was disappointing for leadership.
+            hint: refunds tripled
+          - zh: 校报标题直说赛季收官惨淡。
+            answer: The school paper said the result was disappointing for the team.
+            hint: for the team
+      - key: hate-to-disappoint
+        kind: chunk
+        type: chunk_substitution
+        title: 说不想让你失望
+        chunk: hate to disappoint you, but we're fully booked
+        chunkMeaning: 不好意思，要让你失望了
+        direction: zh_to_en
+        items:
+          - zh: 不想让你失望，但我们已订满了。
+            answer: I hate to disappoint you, but we're fully booked.
+            hint: I hate to disappoint you, but we're fully booked
+          - zh: 前台接电话时温柔回绝周末加座。
+            answer: On the phone, she said she hates to disappoint guests, but they're fully booked.
+            hint: hates to disappoint guests
+          - zh: 导师回信：须拒邀请，不愿伤和气。
+            answer: In the reply, he wrote he hates to disappoint them, but he can't take the invite.
+            hint: can't take the invite
+      - key: disappointed-conversation-ended
+        kind: chunk
+        type: chunk_substitution
+        title: 说对话收场太糟而失望
+        chunk: was disappointed that the conversation ended so badly
+        chunkMeaning: 谈话收场很难看，挺遗憾
+        direction: zh_to_en
+        items:
+          - zh: 我很失望谈话收场这么糟。
+            answer: I was disappointed that the conversation ended so badly.
+            hint: I was disappointed that the conversation ended so badly
+          - zh: 本可私了，却在群里吵开，她事后懊悔。
+            answer: After the public fight, she was disappointed that the conversation ended so badly.
+            hint: public fight
+          - zh: 调解员报告里提到双方都没收住。
+            answer: The mediator noted they were disappointed that the conversation ended so badly.
+            hint: mediator noted
+      - key: version-disappointed-users
+        kind: chunk
+        type: chunk_substitution
+        title: 说初版让用户失望
+        chunk: the first version disappointed users because it felt unfinished
+        chunkMeaning: 第一版半成品感太强
+        direction: zh_to_en
+        items:
+          - zh: 第一版让用户失望，因为像没做完。
+            answer: The first version disappointed users because it felt unfinished.
+            hint: The first version disappointed users because it felt unfinished
+          - zh: 商店评论一星刷屏，团队连夜写公告。
+            answer: After one-star reviews, they admitted the first version disappointed users because it felt unfinished.
+            hint: one-star reviews
+          - zh: 播客里 PM 复盘过早上市的教训。
+            answer: On the podcast, the PM said the first version disappointed users because it felt unfinished.
+            hint: prematurely shipped
+      - key: disappoint-listen
+        kind: chunk
+        type: chunk_substitution
+        title: 听懂失望
+        chunk: disappoint
+        chunkMeaning: 使失望；失望
+        direction: en_to_zh
+        items:
+          - en: I hate to disappoint you, but we're fully booked this weekend and can't squeeze in a table for six.
+            answer: 很不想让你失望，但周末订满了，挤不下六人桌。
+            hint: table for six
+          - en: She was slightly disappointed with the ending, even though she praised the acting throughout.
+            answer: 尽管她一路夸演技，对结局还是有点失望。
+            hint: praised the acting
+          - en: The first version disappointed users because it felt unfinished, so we paused new sign-ups for a week.
+            answer: 第一版像半成品，让用户失望，所以我们停了一周新注册。
+            hint: paused new sign-ups
+      - key: disappoint-state
+        type: vocab_sentence_building
+        title: 说让人失望与 be disappointed
+        vocabWord: disappoint
+        vocabMeaning: 使失望；失望
+        direction: zh_to_en
+        patterns:
+          - chunk: disappoint someone
+            items:
+              - zh: 缺席发布会让粉丝大失所望。
+                answer: Skipping the launch disappointed the fans.
+                hint: Skipping the launch
+              - zh: 涨价消息惊到忠实客户。
+                answer: The price hike disappointed loyal customers.
+                hint: price hike
+          - chunk: be disappointed with
+            items:
+              - zh: 他对服务质量不满意。
+                answer: He's disappointed with the service quality.
+                hint: service quality
+              - zh: 委员会对进度落后于表。
+                answer: The committee is disappointed with the lag behind schedule.
+                hint: lag behind schedule
+          - chunk: be disappointed that
+            items:
+              - zh: 她失望于没人提前通知改期。
+                answer: She's disappointed that nobody warned about the reschedule.
+                hint: warned about the reschedule
+              - zh: 我们失望于条款悄悄改了。
+                answer: We're disappointed that the terms changed quietly.
+                hint: changed quietly
+      - key: disappoint-someone-other
+        type: pattern_drill
+        title: 在别的事上让人失望
+        pattern: disappoint [someone]
+        patternMeaning: 让某人失望
+        direction: zh_to_en
+        items:
+          - zh: 临时换主讲让学员失落。
+            answer: The last-minute speaker swap disappointed the trainees.
+            hint: speaker swap
+          - zh: 空货架让周年顾客扫兴。
+            answer: Empty shelves disappointed anniversary shoppers.
+            hint: anniversary shoppers
+          - zh: 缺席彩排让导演火大又心寒。
+            answer: Missing rehearsal disappointed the director.
+            hint: Missing rehearsal
+      - key: be-disappointed-with-other
+        type: pattern_drill
+        title: 对别的事失望
+        pattern: be disappointed with [something]
+        patternMeaning: 对……失望
+        direction: zh_to_en
+        items:
+          - zh: 读者对译本删节不满。
+            answer: Readers are disappointed with the cuts in the translation.
+            hint: cuts in the translation
+          - zh: 球员对自己下半场表现懊恼。
+            answer: The player was disappointed with his second-half form.
+            hint: second-half form
+          - zh: 理事会对透明度报告皱眉。
+            answer: The board was disappointed with the transparency report.
+            hint: transparency report
+      - key: be-disappointed-by-other
+        type: pattern_drill
+        title: 因别的事失望
+        pattern: be disappointed by [something]
+        patternMeaning: 因……失望
+        direction: zh_to_en
+        items:
+          - zh: 居民对迟来的救灾物资失望。
+            answer: Residents were disappointed by the late relief supplies.
+            hint: relief supplies
+          - zh: 她对评委的冷场反应失望。
+            answer: She was disappointed by the judges' silence.
+            hint: judges' silence
+          - zh: 粉丝对巡演取消公告心碎。
+            answer: Fans were disappointed by the tour cancellation notice.
+            hint: cancellation notice
+      - key: be-disappointed-that-other
+        type: pattern_drill
+        title: 失望于别的事实
+        pattern: be disappointed that [clause]
+        patternMeaning: 失望于……
+        direction: zh_to_en
+        items:
+          - zh: 他失望于承诺的奖金没到账。
+            answer: He was disappointed that the promised bonus never arrived.
+            hint: promised bonus
+          - zh: 志愿者失望于登记处提前关门。
+            answer: Volunteers were disappointed that registration closed early.
+            hint: closed early
+          - zh: 我失望于会前没收到议程。
+            answer: I was disappointed that we got no agenda before the meeting.
+            hint: got no agenda
+      - key: be-disappointed-to-other
+        type: pattern_drill
+        title: 发现某事而失望
+        pattern: be disappointed to [verb]
+        patternMeaning: 失望地发现……
+        direction: zh_to_en
+        items:
+          - zh: 他失望地发现名额已满。
+            answer: He was disappointed to learn the slots were full.
+            hint: slots were full
+          - zh: 她失望地发现录音被删了。
+            answer: She was disappointed to find the recording deleted.
+            hint: recording deleted
+          - zh: 我们失望地听说合作告吹。
+            answer: We were disappointed to hear the partnership fell through.
+            hint: fell through
+      - key: never-disappoint-other
+        type: pattern_drill
+        title: 别的事物从不让人失望
+        pattern: '[Something] never disappoints'
+        patternMeaning: ……从不让人失望
+        direction: zh_to_en
+        items:
+          - zh: 这条徒步线四季都靠谱。
+            answer: This trail never disappoints in any season.
+            hint: in any season
+          - zh: 那家冰淇淋店的芒果口味一贯惊艳。
+            answer: The mango flavor there never disappoints.
+            hint: mango flavor
+          - zh: 这位鼓手现场从来稳。
+            answer: This drummer never disappoints live.
+            hint: live
+      - key: disappointed-result-build
+        type: sentence_decomposition
+        title: 把对结果的失望说完整
+        sourceKind: chunk
+        sourceText: I'm disappointed with the result
+        fullSentence: I'm disappointed with the result because we checked every requirement twice and still missed the one metric the client cared about most.
+        fullSentenceZh: 我们对照需求查了两遍，却还是漏了客户最在意的指标，我对结果很失望。
+        levels:
+          - level: 1
+            label: 核心句
+            en: I'm disappointed with the result.
+            zh: 我对结果感到失望。
+            highlight: ''
+            hint: 先说对结果失望
+          - level: 2
+            label: 加原因开头
+            en: I'm disappointed with the result because we missed the key metric.
+            zh: 我们漏了关键指标，我对结果失望。
+            highlight: missed the key metric
+            hint: 加上漏了关键指标
+          - level: 3
+            label: 完整句
+            en: I'm disappointed with the result because we checked every requirement twice and still missed the one metric the client cared about most.
+            zh: 我们对照需求查了两遍，却还是漏了客户最在意的指标，我对结果很失望。
+            highlight: checked every requirement twice
+            hint: 补上看两遍仍漏指标
+      - key: hate-disappoint-build
+        type: sentence_decomposition
+        title: 把 hate to disappoint 说完整
+        sourceKind: chunk
+        sourceText: hate to disappoint you
+        fullSentence: I hate to disappoint you, but we're fully booked tonight, and the only table that opened just went to a party of eight.
+        fullSentenceZh: 真不想让你失望，但今晚订满了，刚空出来的桌子也被八人聚会订走了。
+        levels:
+          - level: 1
+            label: 核心句
+            en: I hate to disappoint you, but we're fully booked.
+            zh: 不想让你失望，但我们订满了。
+            highlight: ''
+            hint: 先说不忍让你失望
+          - level: 2
+            label: 加时间
+            en: I hate to disappoint you, but we're fully booked tonight.
+            zh: 今晚订满了，我真不想让你失望。
+            highlight: tonight
+            hint: 加上今晚
+          - level: 3
+            label: 完整句
+            en: I hate to disappoint you, but we're fully booked tonight, and the only table that opened just went to a party of eight.
+            zh: 真不想让你失望，但今晚订满了，刚空出来的桌子也被八人聚会订走了。
+            highlight: party of eight
+            hint: 补上八人聚会订走

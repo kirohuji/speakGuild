@@ -1,0 +1,385 @@
+learning:
+  exercises:
+    pipeline:
+      - key: carefully-prepare
+        kind: chunk
+        type: chunk_substitution
+        title: 说仔细准备
+        chunk: carefully prepare
+        chunkMeaning: 认真筹备
+        direction: zh_to_en
+        items:
+          - zh: 她认真准备了演讲稿。
+            answer: She carefully prepared her talk.
+            hint: carefully prepared
+          - zh: 我们要仔细准备这次谈判材料。
+            answer: We need to carefully prepare the materials for this negotiation.
+            hint: for this negotiation
+          - zh: 仔细准备能避免临场慌乱。
+            answer: Carefully preparing ahead can stop last-minute panic.
+            hint: last-minute panic
+      - key: prepare-in-advance
+        kind: chunk
+        type: chunk_substitution
+        title: 说提前准备
+        chunk: prepare in advance
+        chunkMeaning: 事先准备
+        direction: zh_to_en
+        items:
+          - zh: 请提前准备好护照复印件。
+            answer: Please prepare passport copies in advance.
+            hint: in advance
+          - zh: 讲师习惯提前备好案例。
+            answer: The trainer prepares case studies in advance.
+            hint: case studies
+          - zh: 没有提前准备，庭审会很被动。
+            answer: Without preparing in advance, the hearing will go badly.
+            hint: Without preparing
+      - key: well-prepared
+        kind: chunk
+        type: chunk_substitution
+        title: 说准备充分
+        chunk: well prepared
+        chunkMeaning: 准备到位
+        direction: zh_to_en
+        items:
+          - zh: 他为面试准备得很充分。
+            answer: He was well prepared for the interview.
+            hint: well prepared for
+          - zh: 团队对上线已准备充分。
+            answer: The team is well prepared for the launch.
+            hint: for the launch
+          - zh: 考生若准备充分会更自信。
+            answer: Candidates feel more confident when they're well prepared.
+            hint: when they're well prepared
+      - key: prepare-yourself
+        kind: chunk
+        type: chunk_substitution
+        title: 说做好心理准备
+        chunk: prepare yourself
+        chunkMeaning: 为自己做准备
+        direction: zh_to_en
+        items:
+          - zh: 请为漫长流程做好心理准备。
+            answer: Please prepare yourself for a long process.
+            hint: for a long process
+          - zh: 她让自己准备好接受批评。
+            answer: She prepared herself to accept criticism.
+            hint: to accept criticism
+          - zh: 出发前先给自己留出缓冲时间。
+            answer: Prepare yourself with buffer time before you leave.
+            hint: buffer time
+      - key: prepare-a-meal
+        kind: chunk
+        type: chunk_substitution
+        title: 说做饭
+        chunk: prepare a meal
+        chunkMeaning: 准备一餐
+        direction: zh_to_en
+        items:
+          - zh: 他为大家做了简单的一餐。
+            answer: He prepared a simple meal for everyone.
+            hint: a simple meal
+          - zh: 周末我会在家准备饭菜。
+            answer: I'll prepare meals at home on weekends.
+            hint: on weekends
+          - zh: 能否请你准备一顿素食餐？
+            answer: Could you prepare a vegetarian meal?
+            hint: vegetarian meal
+      - key: preparing-for-launch
+        kind: chunk
+        type: chunk_substitution
+        title: 说为上线做准备
+        chunk: we're preparing for the launch
+        chunkMeaning: 筹备发布
+        direction: zh_to_en
+        items:
+          - zh: 我们正为产品上线做准备。
+            answer: We're preparing for the launch.
+            hint: We're preparing for the launch
+          - zh: 市场部整个季度都在筹备发布。
+            answer: Marketing spent the quarter preparing for the launch.
+            hint: spent the quarter
+          - zh: 你还不够格参与发布筹备吗？
+            answer: Aren't you involved in preparing for the launch yet?
+            hint: involved in
+      - key: prepare-to-leave
+        kind: chunk
+        type: chunk_substitution
+        title: 说准备离开
+        chunk: prepare to leave
+        chunkMeaning: 整装待发
+        direction: zh_to_en
+        items:
+          - zh: 他们正准备离开旅馆。
+            answer: They were preparing to leave the hotel.
+            hint: preparing to leave
+          - zh: 我收拾包时电话响了。
+            answer: I was preparing to leave when the phone rang.
+            hint: when the phone rang
+          - zh: 宣布散会前，主持人让大家准备离场。
+            answer: Before dismissing, the host asked everyone to prepare to leave.
+            hint: Before dismissing
+      - key: prepares-students-for
+        kind: chunk
+        type: chunk_substitution
+        title: 说帮学生做好准备
+        chunk: prepares students for real conversations
+        chunkMeaning: 为学生真实对话做准备
+        direction: zh_to_en
+        items:
+          - zh: 课程帮学生准备好真实对话。
+            answer: The course prepares students for real conversations.
+            hint: prepares students for
+          - zh: 角色扮演能为学生真实交流铺路。
+            answer: Role-plays prepare students for real conversations.
+            hint: Role-plays
+          - zh: 导师不只教语法，还帮学生应对真实沟通。
+            answer: The mentor doesn't just teach grammar—she prepares students for real conversations.
+            hint: doesn't just teach grammar
+      - key: be-prepared-to-make-mistakes
+        kind: chunk
+        type: chunk_substitution
+        title: 说做好犯错准备
+        chunk: be prepared to make mistakes
+        chunkMeaning: 愿意并接受会出错
+        direction: zh_to_en
+        items:
+          - zh: 学口语要准备好会犯错。
+            answer: Be prepared to make mistakes when speaking.
+            hint: when speaking
+          - zh: 创新团队必须能接受试错。
+            answer: Innovation teams must be prepared to make mistakes.
+            hint: must be prepared
+          - zh: 如果你怕出错，就很难开口。
+            answer: If you're not prepared to make mistakes, you'll stay silent.
+            hint: you'll stay silent
+      - key: usually-prepare-key-points
+        kind: chunk
+        type: chunk_substitution
+        title: 说通常先列要点
+        chunk: usually prepare a few key points
+        chunkMeaning: 习惯性准备几个要点
+        direction: zh_to_en
+        items:
+          - zh: 开会前我通常会列几个要点。
+            answer: I usually prepare a few key points before meetings.
+            hint: before meetings
+          - zh: 她做访谈前习惯准备核心提问。
+            answer: She usually prepares a few key points before interviews.
+            hint: before interviews
+          - zh: 没列要点就容易跑题。
+            answer: Without preparing a few key points, you drift off topic.
+            hint: drift off topic
+      - key: prepare-listen
+        kind: chunk
+        type: chunk_substitution
+        title: 听懂 prepare 相关说法
+        chunk: prepare
+        chunkMeaning: 准备
+        direction: en_to_zh
+        items:
+          - en: We were preparing to leave when the phone rang.
+            answer: 我们正准备离开，电话响了。
+            hint: when the phone rang
+          - en: She carefully prepared her presentation the night before.
+            answer: 她前一晚认真准备了演讲。
+            hint: the night before
+          - en: You can't prepare for every possible problem.
+            answer: 你没法为每一种可能的问题都做好准备。
+            hint: every possible problem
+      - key: prepare-state
+        type: vocab_sentence_building
+        title: 说清楚为谁、为什么准备
+        vocabWord: prepare
+        vocabMeaning: 准备
+        direction: zh_to_en
+        patterns:
+          - chunk: prepare in advance
+            items:
+              - zh: 签证材料务必提前备齐。
+                answer: Please prepare visa documents in advance.
+                hint: visa documents
+              - zh: 我们还没提前准备备用方案。
+                answer: We haven't prepared a backup plan in advance yet.
+                hint: backup plan
+          - chunk: well prepared
+            items:
+              - zh: 旁听者也应做到心里有数。
+                answer: Observers should be well prepared too.
+                hint: Observers should
+              - zh: 他对问答环节准备得不够充分。
+                answer: He wasn't well prepared for the Q&A.
+                hint: for the Q&A
+          - chunk: prepare yourself
+            items:
+              - zh: 晋级赛前，先给自己减压。
+                answer: Prepare yourself mentally before the playoffs.
+                hint: mentally
+              - zh: 第一次上台前，我让自己深呼吸三次。
+                answer: Before my first talk, I prepared myself with three deep breaths.
+                hint: three deep breaths
+      - key: prepare-for-other
+        type: pattern_drill
+        title: 说为别的事做准备
+        pattern: prepare for [something]
+        patternMeaning: 为……做准备
+        direction: zh_to_en
+        items:
+          - zh: 运动员为决赛调整饮食。
+            answer: Athletes prepare for the final by adjusting their diet.
+            hint: by adjusting
+          - zh: 我们为停电准备了发电机。
+            answer: We prepared for outages with a generator.
+            hint: with a generator
+          - zh: 你们都为期中准备好了？。
+            answer: Are you all prepared for the midterm?
+            hint: prepared for the midterm
+      - key: prepare-to-do-other
+        type: pattern_drill
+        title: 说准备做别的事
+        pattern: prepare to [do]
+        patternMeaning: 准备做……
+        direction: zh_to_en
+        items:
+          - zh: 工程师准备部署补丁。
+            answer: Engineers are preparing to deploy the patch.
+            hint: deploy the patch
+          - zh: 我先准备回答访客提问。
+            answer: I'm preparing to answer visitors' questions.
+            hint: visitors' questions
+          - zh: 全队准备开赴客场。
+            answer: The squad is preparing to travel for the away game.
+            hint: away game
+      - key: prepare-someone-for-other
+        type: pattern_drill
+        title: 说帮别人做准备
+        pattern: prepare someone for
+        patternMeaning: 让某人为……做好准备
+        direction: zh_to_en
+        items:
+          - zh: 模拟面试帮新人适应节奏。
+            answer: Mock interviews prepare newcomers for real screenings.
+            hint: real screenings
+          - zh: 纪录片为观众铺垫历史背景。
+            answer: The documentary prepares viewers for the debate.
+            hint: for the debate
+          - zh: 妈妈在教孩子自己收拾书包。
+            answer: Mom is preparing the kids for school by packing bags together.
+            hint: packing bags
+      - key: be-prepared-to-other
+        type: pattern_drill
+        title: 说愿意做别的事
+        pattern: be prepared to [do]
+        patternMeaning: 做好准备做……
+        direction: zh_to_en
+        items:
+          - zh: 投资人愿为增长暂缓分红。
+            answer: Investors are prepared to delay dividends for growth.
+            hint: delay dividends
+          - zh: 她愿意加班把洞补上。
+            answer: She's prepared to work late to fix the gap.
+            hint: to fix the gap
+          - zh: 我们需要做好接受反馈的准备。
+            answer: We need to be prepared to accept feedback.
+            hint: accept feedback
+      - key: carefully-prepare-other
+        type: pattern_drill
+        title: 说认真准备别的事项
+        pattern: carefully prepare
+        patternMeaning: 仔细准备
+        direction: zh_to_en
+        items:
+          - zh: 医生仔细准备手术方案。
+            answer: The surgeon carefully prepared the operation plan.
+            hint: operation plan
+          - zh: 请仔细准备报关单据。
+            answer: Please carefully prepare the customs documents.
+            hint: customs documents
+          - zh: 主持人仔细准备过渡话术。
+            answer: The host carefully prepared transition lines.
+            hint: transition lines
+      - key: prepare-meal-other
+        type: pattern_drill
+        title: 说准备别的餐食
+        pattern: prepare a meal
+        patternMeaning: 做饭
+        direction: zh_to_en
+        items:
+          - zh: 志愿者为避难者准备热餐。
+            answer: Volunteers prepared hot meals for evacuees.
+            hint: for evacuees
+          - zh: 餐厅今晚准备国宴级菜单。
+            answer: The restaurant is preparing a state-dinner menu tonight.
+            hint: state-dinner menu
+          - zh: 孩子第一次独自做饭。
+            answer: The kid prepared a meal on his own for the first time.
+            hint: on his own
+      - key: prepare-documents-other
+        type: pattern_drill
+        title: 说准备别的材料
+        pattern: prepare something
+        patternMeaning: 准备某物
+        direction: zh_to_en
+        items:
+          - zh: 法务准备好了合同附件。
+            answer: Legal prepared the contract attachments.
+            hint: contract attachments
+          - zh: 我夜里赶工准备幻灯片。
+            answer: I stayed up preparing the slides.
+            hint: preparing the slides
+          - zh: 收银员正在准备零钱。
+            answer: The cashier is preparing change for the morning rush.
+            hint: for the morning rush
+      - key: prepare-launch-build
+        type: sentence_decomposition
+        title: 把筹备发布说完整
+        sourceKind: chunk
+        sourceText: we're preparing for the launch
+        fullSentence: We're preparing for the launch next month, so every team is rehearsing its handoff scripts.
+        fullSentenceZh: 我们在为下月的上线做准备，所以各组都在排练交接话术。
+        levels:
+          - level: 1
+            label: 核心句
+            en: We're preparing for the launch.
+            zh: 我们在为上线做准备。
+            highlight: ''
+            hint: 先说我们在为上线准备
+          - level: 2
+            label: 加时间
+            en: We're preparing for the launch next month.
+            zh: 我们在为下月的上线做准备。
+            highlight: next month
+            hint: 加上下月
+          - level: 3
+            label: 完整句
+            en: We're preparing for the launch next month, so every team is rehearsing its handoff scripts.
+            zh: 我们在为下月的上线做准备，所以各组都在排练交接话术。
+            highlight: rehearsing its handoff scripts
+            hint: 补上所以在排练交接话术
+      - key: well-prepared-build
+        type: sentence_decomposition
+        title: 把准备充分说完整
+        sourceKind: chunk
+        sourceText: well prepared
+        fullSentence: She was well prepared for the interview because she had listed likely questions and drafted answers.
+        fullSentenceZh: 她为面试准备得很充分，因为她列出了可能的问题并写好答案草稿。
+        levels:
+          - level: 1
+            label: 核心句
+            en: She was well prepared for the interview.
+            zh: 她为面试准备得很充分。
+            highlight: ''
+            hint: 先说她面试准备充分
+          - level: 2
+            label: 加做法
+            en: She was well prepared for the interview because she listed likely questions.
+            zh: 她为面试准备得很充分，因为她列出了可能的问题。
+            highlight: because she listed likely questions
+            hint: 加上因为她列了可能问题
+          - level: 3
+            label: 完整句
+            en: She was well prepared for the interview because she had listed likely questions and drafted answers.
+            zh: 她为面试准备得很充分，因为她列出了可能的问题并写好答案草稿。
+            highlight: drafted answers
+            hint: 补上并写好答案草稿

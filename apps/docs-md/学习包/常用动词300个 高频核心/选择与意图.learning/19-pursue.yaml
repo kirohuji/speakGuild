@@ -1,0 +1,418 @@
+learning:
+  exercises:
+    pipeline:
+      - key: pursue-her-goals
+        kind: chunk
+        type: chunk_substitution
+        title: 说她追求自己的目标
+        chunk: pursue her goals
+        chunkMeaning: 追求她的目标
+        direction: zh_to_en
+        items:
+          - zh: 休息一年后，她再次全力追寻自己的目标。
+            answer: After a year off, she returned to pursue her goals in full.
+            hint: After a year off；in full
+          - zh: 导师鼓励她不要因为挫折就放弃目标。
+            answer: Her mentor urged her not to stop pursuing her goals after setbacks.
+            hint: mentor；setbacks
+          - zh: 家人支持她在外地追求职业目标。
+            answer: Her family supports her as she pursues her goals in another city.
+            hint: in another city；supports
+      - key: pursue-career-medicine
+        kind: chunk
+        type: chunk_substitution
+        title: 说从事医学事业
+        chunk: pursue a career in medicine
+        chunkMeaning: 追求医学职业道路
+        direction: zh_to_en
+        items:
+          - zh: 从小他就想行医救人。
+            answer: Since childhood, he wanted to pursue a career in medicine.
+            hint: Since childhood
+          - zh: 奖学金让她得以攻读医学专业。
+            answer: The scholarship let her pursue a career in medicine.
+            hint: scholarship
+          - zh: 父母起初反对她走从医这条路。
+            answer: At first her parents opposed her decision to pursue a career in medicine.
+            hint: At first；opposed
+      - key: pursue-her-dream
+        kind: chunk
+        type: chunk_substitution
+        title: 说追逐她的梦想
+        chunk: pursue her dream
+        chunkMeaning: 追求她的梦想
+        direction: zh_to_en
+        items:
+          - zh: 辞职后她全身心去追逐舞台梦想。
+            answer: After quitting, she pursued her dream on stage full-time.
+            hint: on stage full-time；After quitting
+          - zh: 纪录片记录她如何一步步实现梦想。
+            answer: The documentary shows how she pursued her dream step by step.
+            hint: documentary；step by step
+          - zh: 朋友劝她趁年轻大胆追梦。
+            answer: Friends told her to pursue her dream while she's still young.
+            hint: while she's still young
+      - key: pursue-the-opportunity
+        kind: chunk
+        type: chunk_substitution
+        title: 说抓住那个机会
+        chunk: pursue the opportunity
+        chunkMeaning: 争取该机会
+        direction: zh_to_en
+        items:
+          - zh: 看到内推名额，他立刻决定争取。
+            answer: When he saw the referral slot, he decided to pursue the opportunity right away.
+            hint: referral slot；right away
+          - zh: 团队一致同意应全力争取海外合作契机。
+            answer: The team agreed they should pursue the opportunity for overseas partnership.
+            hint: overseas partnership
+          - zh: 她犹豫很久，最终还是选择抢抓机会。
+            answer: She hesitated for a long time, then chose to pursue the opportunity.
+            hint: hesitated for a long time
+      - key: pursuing-different-strategy
+        kind: chunk
+        type: chunk_substitution
+        title: 说改走另一套策略
+        chunk: pursuing a different strategy
+        chunkMeaning: 采取不同策略
+        direction: zh_to_en
+        items:
+          - zh: 试点失败后，公司改走差异化路线。
+            answer: After the pilot failed, the company is pursuing a different strategy.
+            hint: After the pilot failed
+          - zh: 竞选团队发现选民不买账，于是调整打法。
+            answer: The campaign found voters weren't buying it, so it's pursuing a different strategy.
+            hint: campaign；weren't buying it
+          - zh: 竞品降价后，我们转而深耕企业客户。
+            answer: When rivals cut prices, we started pursuing a different strategy focused on enterprise clients.
+            hint: enterprise clients；cut prices
+      - key: actively-pursuing-opportunities
+        kind: chunk
+        type: chunk_substitution
+        title: 说积极争取新机会
+        chunk: actively pursuing new opportunities
+        chunkMeaning: 积极追寻新机遇
+        direction: zh_to_en
+        items:
+          - zh: 裁员潮中，许多工程师主动寻找新的机会。
+            answer: During layoffs, many engineers are actively pursuing new opportunities.
+            hint: During layoffs；engineers
+          - zh: 城市招商部门正在积极对接投资项目。
+            answer: The city's investment office is actively pursuing new opportunities abroad.
+            hint: investment office；abroad
+          - zh: 她离职后一直在积极寻找下一份挑战。
+            answer: Since leaving her job, she has been actively pursuing new opportunities.
+            hint: Since leaving her job
+      - key: continued-pursue-goal
+        kind: chunk
+        type: chunk_substitution
+        title: 说继续朝目标努力
+        chunk: continued to pursue her goal
+        chunkMeaning: 继续追求她的目标
+        direction: zh_to_en
+        items:
+          - zh: 尽管落榜，她仍坚持备战明年考研。
+            answer: Even after failing the exam, she continued to pursue her goal.
+            hint: Even after failing
+          - zh: 伤愈后他恢复训练，继续冲击奥运名额。
+            answer: After recovery, he continued to pursue his goal of making the Olympic team.
+            hint: After recovery；Olympic team
+          - zh: 资金链紧张时，创始人仍坚持公司愿景。
+            answer: When cash was tight, the founder continued to pursue her goal for the company.
+            hint: cash was tight；founder
+      - key: pursue-other-interests
+        kind: chunk
+        type: chunk_substitution
+        title: 说发展其他兴趣
+        chunk: pursue other interests
+        chunkMeaning: 追求其他爱好/方向
+        direction: zh_to_en
+        items:
+          - zh: 退休后他有更多时间培养兴趣爱好。
+            answer: In retirement, he has more time to pursue other interests.
+            hint: In retirement
+          - zh: 她决定减少加班，去发展摄影爱好。
+            answer: She cut back on overtime to pursue other interests in photography.
+            hint: photography；cut back on overtime
+          - zh: 间隔年让她有机会探索别的领域。
+            answer: Her gap year let her pursue other interests outside her major.
+            hint: gap year；outside her major
+      - key: pursue-further-study
+        kind: chunk
+        type: chunk_substitution
+        title: 说继续深造
+        chunk: pursue further study
+        chunkMeaning: 攻读更高学位/进修
+        direction: zh_to_en
+        items:
+          - zh: 工作三年后，他选择回校读研。
+            answer: After three years at work, he chose to pursue further study.
+            hint: After three years at work
+          - zh: 奖学金鼓励优秀教师在职进修。
+            answer: The grant encourages excellent teachers to pursue further study while working.
+            hint: grant；while working
+          - zh: 她想出国攻读更高的学位。
+            answer: She wants to pursue further study abroad for an advanced degree.
+            hint: abroad；advanced degree
+      - key: worth-pursuing
+        kind: chunk
+        type: chunk_substitution
+        title: 说这件事值得去追求
+        chunk: worth pursuing
+        chunkMeaning: 值得去追求
+        direction: zh_to_en
+        items:
+          - zh: 如果回报一般，这项目就不值得投入精力了。
+            answer: If the payoff is modest, the project isn't worth pursuing.
+            hint: payoff is modest
+          - zh: 导师觉得这条研究路线还有价值。
+            answer: The advisor thinks this research line is still worth pursuing.
+            hint: advisor；research line
+          - zh: 长期看，低碳转型是值得坚持的方向。
+            answer: In the long run, the low-carbon shift is worth pursuing.
+            hint: In the long run；low-carbon shift
+      - key: pursue-goal-listen
+        kind: chunk
+        type: chunk_substitution
+        title: 听懂对方在说追求目标
+        chunk: pursue a goal
+        chunkMeaning: 追求目标
+        direction: en_to_zh
+        items:
+          - en: She moved to Berlin to pursue a goal she'd had for years.
+            answer: 她搬到柏林去追求多年的目标。
+            hint: moved to Berlin
+          - en: Don't let one failure stop you from pursuing your goal.
+            answer: 别让一次失败阻止你继续追求目标。
+            hint: one failure
+          - en: They split the work so each could pursue a different goal.
+            answer: 他们分工以便各自追求不同的目标。
+            hint: split the work
+      - key: actively-pursue-listen
+        kind: chunk
+        type: chunk_substitution
+        title: 听懂对方在积极争取
+        chunk: actively pursuing
+        chunkMeaning: 积极推进；积极追求
+        direction: en_to_zh
+        items:
+          - en: The sales team is actively pursuing leads in Southeast Asia.
+            answer: 销售团队正在东南亚积极跟进线索。
+            hint: leads；Southeast Asia
+          - en: She's actively pursuing certification before the deadline.
+            answer: 她正在截止日期前积极考取认证。
+            hint: certification；deadline
+          - en: Investors are actively pursuing deals in renewable energy.
+            answer: 投资者正在积极布局可再生能源交易。
+            hint: renewable energy；deals
+      - key: pursue-state
+        type: vocab_sentence_building
+        title: 说追求与坚持方向
+        vocabWord: pursue
+        vocabMeaning: 追求；从事；追赶
+        direction: zh_to_en
+        patterns:
+          - chunk: pursue a
+            items:
+              - zh: 他打算追求法学硕士学位。
+                answer: He plans to pursue a master's degree in law.
+                hint: master's degree in law
+              - zh: 公司仍在追求可观的市场份额。
+                answer: The company is still pursuing a sizable market share.
+                hint: sizable market share
+          - chunk: pursue an
+            items:
+              - zh: 她决定追求独奏音乐事业。
+                answer: She decided to pursue a solo music career.
+                hint: solo music career
+              - zh: 董事会授权 CEO 追求战略合作。
+                answer: The board authorized the CEO to pursue a strategic partnership.
+                hint: strategic partnership
+          - chunk: continue to pursue
+            items:
+              - zh: 我们会继续追求更高的安全标准。
+                answer: We will continue to pursue higher safety standards.
+                hint: higher safety standards
+              - zh: 尽管阻力，团队仍继续推进改革目标。
+                answer: Despite pushback, the team continues to pursue reform goals.
+                hint: reform goals；pushback
+      - key: pursue-goal-other
+        type: pattern_drill
+        title: 说追求别的目标
+        pattern: pursue a goal
+        patternMeaning: 追求目标
+        direction: zh_to_en
+        items:
+          - zh: 运动员为奥运金牌训练多年。
+            answer: The athlete pursued a goal of Olympic gold for years.
+            hint: Olympic gold
+          - zh: 初创公司以三年内盈利为目标。
+            answer: The startup pursues a goal of profitability within three years.
+            hint: profitability within three years
+          - zh: 班级设定了人均阅读量目标。
+            answer: The class pursues a goal of higher reading volume per student.
+            hint: reading volume per student
+      - key: pursue-career-other
+        type: pattern_drill
+        title: 说从事别的职业道路
+        pattern: pursue a career
+        patternMeaning: 从事职业
+        direction: zh_to_en
+        items:
+          - zh: 她赴欧攻读设计，走上创意行业道路。
+            answer: She studied design in Europe to pursue a career in the creative industry.
+            hint: creative industry
+          - zh: 他决定转业追求警队生涯。
+            answer: He left his old job to pursue a career in law enforcement.
+            hint: law enforcement
+          - zh: 许多人离职后探索自由职业之路。
+            answer: Many people pursue a career as freelancers after quitting.
+            hint: as freelancers
+      - key: pursue-opportunity-other
+        type: pattern_drill
+        title: 说争取别的机会
+        pattern: pursue an opportunity
+        patternMeaning: 追求机会
+        direction: zh_to_en
+        items:
+          - zh: 供应商想争取政府招标项目。
+            answer: Vendors pursue an opportunity in the government tender.
+            hint: government tender
+          - zh: 她看到并购传闻，考虑入局投资。
+            answer: Hearing M&A rumors, she pursued an opportunity to invest.
+            hint: M&A rumors
+          - zh: 毕业生到国庆档前争取实习名额。
+            answer: Graduates pursue an opportunity for internships before National Day.
+            hint: before National Day
+      - key: pursue-strategy-other
+        type: pattern_drill
+        title: 说推行别的策略
+        pattern: pursue a strategy
+        patternMeaning: 采取策略
+        direction: zh_to_en
+        items:
+          - zh: 落后球队改打防守反击战术。
+            answer: The underdog pursued a strategy built on counterattacks.
+            hint: counterattacks
+          - zh: 平台调整算法，追求用户留存为先。
+            answer: The platform pursued a strategy that puts retention first.
+            hint: retention first
+          - zh: 外交上，政府奉行多边合作方针。
+            answer: Diplomatically, the government pursued a strategy of multilateral cooperation.
+            hint: multilateral cooperation
+      - key: actively-pursue-other
+        type: pattern_drill
+        title: 说积极追求别的事
+        pattern: actively pursue
+        patternMeaning: 积极推进
+        direction: zh_to_en
+        items:
+          - zh: 公关团队积极澄清谣言。
+            answer: The PR team actively pursued clarifications on rumors.
+            hint: clarifications on rumors
+          - zh: 学校积极引进双语教师。
+            answer: The school actively pursued hiring bilingual teachers.
+            hint: bilingual teachers
+          - zh: 侦探全力追踪新线索。
+            answer: Detectives actively pursued fresh leads.
+            hint: fresh leads
+      - key: pursue-interest-other
+        type: pattern_drill
+        title: 说发展别的兴趣
+        pattern: pursue an interest
+        patternMeaning: 发展兴趣
+        direction: zh_to_en
+        items:
+          - zh: 他在业余钻研天体摄影。
+            answer: In his spare time, he pursued an interest in astrophotography.
+            hint: astrophotography
+          - zh: 孩子放学后去学木工。
+            answer: After school, the child pursued an interest in woodworking.
+            hint: woodworking
+          - zh: 她休假期间学烘焙。
+            answer: On leave, she pursued an interest in baking.
+            hint: On leave；baking
+      - key: pursue-study-other
+        type: pattern_drill
+        title: 说在别的方面继续学习
+        pattern: pursue further study
+        patternMeaning: 继续深造
+        direction: zh_to_en
+        items:
+          - zh: 护士利用夜班间隙读在职研究生。
+            answer: Nurses pursued further study in graduate programs between night shifts.
+            hint: graduate programs；night shifts
+          - zh: 政府资助乡村教师进修。
+            answer: The government funded rural teachers to pursue further study.
+            hint: rural teachers
+          - zh: 他希望赴美攻读博士。
+            answer: He hopes to pursue further study for a PhD in the US.
+            hint: PhD in the US
+      - key: worth-pursuing-other
+        type: pattern_drill
+        title: 说别的事值不值得做
+        pattern: worth pursuing
+        patternMeaning: 值得追求
+        direction: zh_to_en
+        items:
+          - zh: 若客户太小，这笔生意可能不值得做。
+            answer: If the client is too small, the deal may not be worth pursuing.
+            hint: client is too small
+          - zh: 这项专利 litigation 成本高，需谨慎评估值不值得。
+            answer: Patent litigation is costly—judge whether it's worth pursuing.
+            hint: Patent litigation；costly
+          - zh: 志愿服务虽无薪，但对成长值得投入。
+            answer: Volunteering pays nothing, but it's worth pursuing for growth.
+            hint: for growth
+      - key: pursue-goal-build
+        type: sentence_decomposition
+        title: 把追求目标说完整
+        sourceKind: chunk
+        sourceText: pursue her goals
+        fullSentence: Even after moving abroad alone, she continued to pursue her goals in animation despite tight deadlines.
+        fullSentenceZh: 即使独自出国，她仍在赶工期的压力下坚持追求动画事业的目标。
+        levels:
+          - level: 1
+            label: 核心句
+            en: She continued to pursue her goals.
+            zh: 她继续追求自己的目标。
+            highlight: ''
+            hint: 先说继续追求目标
+          - level: 2
+            label: 加背景
+            en: Even after moving abroad alone, she continued to pursue her goals.
+            zh: 即使独自出国，她仍继续追求自己的目标。
+            highlight: Even after moving abroad alone
+            hint: 补上独自出国
+          - level: 3
+            label: 完整句
+            en: Even after moving abroad alone, she continued to pursue her goals in animation despite tight deadlines.
+            zh: 即使独自出国，她仍在赶工期的压力下坚持追求动画事业的目标。
+            highlight: in animation despite tight deadlines
+            hint: 补上动画领域与赶工期
+      - key: pursue-opportunity-build
+        type: sentence_decomposition
+        title: 把抓住机会说完整
+        sourceKind: chunk
+        sourceText: pursue the opportunity
+        fullSentence: When the mentor offered an introduction, I decided to pursue the opportunity and send my portfolio the same night.
+        fullSentenceZh: 导师愿意引荐时，我决定抓住机会，当晚就发作品集。
+        levels:
+          - level: 1
+            label: 核心句
+            en: I decided to pursue the opportunity.
+            zh: 我决定抓住那个机会。
+            highlight: ''
+            hint: 先说决定抓住机会
+          - level: 2
+            label: 加触发条件
+            en: When the mentor offered an introduction, I decided to pursue the opportunity.
+            zh: 导师愿意引荐时，我决定抓住机会。
+            highlight: When the mentor offered an introduction
+            hint: 补上导师引荐
+          - level: 3
+            label: 完整句
+            en: When the mentor offered an introduction, I decided to pursue the opportunity and send my portfolio the same night.
+            zh: 导师愿意引荐时，我决定抓住机会，当晚就发作品集。
+            highlight: send my portfolio the same night
+            hint: 补上当晚发作品集

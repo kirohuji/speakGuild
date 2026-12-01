@@ -1,0 +1,43 @@
+learning:
+  exercises:
+    pipeline:
+      - key: that-should-be-enough
+        kind: chunk
+        type: chunk_substitution
+        title: That should be enough：三个例子、不够、还要文件
+        chunk: That should be enough.
+        chunkMeaning: 这样应该够了。
+        direction: zh_to_en
+        items:
+          - zh: 这样应该够了。
+            answer: That should be enough.
+            hint: should 是比较有把握的判断
+          - zh: 三个例子应该够了。
+            answer: Three examples should be enough.
+            hint: Three examples 是三个例子
+          - zh: 这样应该不够。我们还需要那个文件。
+            answer: That shouldn't be enough. We need the file too.
+            hint: shouldn't 是觉得不够
+          - zh: 一个例子不够。
+            answer: One example isn't enough.
+            hint: isn't enough 是不够
+          - zh: 我们还需要别的吗？不用了，我觉得这些应该够了。
+            answer: 'A: Do we need anything else? B: No, I think that should be enough.'
+            hint: I think 让判断更缓一点
+      - key: that-should-be-enough-listen
+        kind: chunk
+        type: chunk_substitution
+        title: 听懂这样够了
+        chunk: That should be enough.
+        chunkMeaning: 这样应该够了。
+        direction: en_to_zh
+        items:
+          - en: This should be enough.
+            answer: 这个应该够了。
+            hint: This 指手头这些
+          - en: Four examples should be enough.
+            answer: 四个例子应该够了。
+            hint: Four 是四个
+          - en: 'A: Do we need anything else? B: No, that should be enough.'
+            answer: A：我们还需要别的吗？B：不用了，这样应该够了。
+            hint: No 先说不用

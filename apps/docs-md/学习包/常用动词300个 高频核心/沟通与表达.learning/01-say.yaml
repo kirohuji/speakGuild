@@ -1,0 +1,402 @@
+learning:
+  exercises:
+    pipeline:
+      - key: say-something
+        kind: chunk
+        type: chunk_substitution
+        title: 说有话要说
+        chunk: say something
+        chunkMeaning: 说某事
+        direction: zh_to_en
+        items:
+          - zh: 他说什么了吗？
+            answer: Did he say anything?
+            hint: Did he；anything
+          - zh: 我当时不知道该说什么。
+            answer: I didn't know what to say at the time.
+            hint: didn't know what to say；at the time
+          - zh: 你有什么想说的就直说。
+            answer: If you want to say something, just say it.
+            hint: If you want to；just say it
+      - key: say-that-she-was-tired
+        kind: chunk
+        type: chunk_substitution
+        title: 转述她说累了
+        chunk: say that she was tired
+        chunkMeaning: 说她累了
+        direction: zh_to_en
+        items:
+          - zh: 她说她累了。
+            answer: She said that she was tired.
+            hint: said that；that 可省
+          - zh: 他只说他今天太累了。
+            answer: He just said that he was too tired today.
+            hint: just said；too tired today
+          - zh: 别再说你累了，先歇一会儿。
+            answer: Stop saying that you're tired and take a break first.
+            hint: Stop saying；take a break
+      - key: say-something-to-you
+        kind: chunk
+        type: chunk_substitution
+        title: 说有事要跟对方说
+        chunk: say something to you
+        chunkMeaning: 对你说某事
+        direction: zh_to_en
+        items:
+          - zh: 我有件事要跟你说。
+            answer: I need to say something to you.
+            hint: need to
+          - zh: 有件事我一直想跟你说。
+            answer: There's something I've been meaning to say to you.
+            hint: I've been meaning to
+          - zh: 你能私下跟他说几句吗？
+            answer: Can you say something to him in private?
+            hint: in private
+      - key: be-said-to-be-wealthy
+        kind: chunk
+        type: chunk_substitution
+        title: 说据说他很有钱
+        chunk: be said to be wealthy
+        chunkMeaning: 据说很有钱
+        direction: zh_to_en
+        items:
+          - zh: 据说他很有钱。
+            answer: He is said to be very wealthy.
+            hint: is said to be
+          - zh: 这家公司据说扩张很快。
+            answer: The company is said to be expanding quickly.
+            hint: is said to be expanding
+          - zh: 据说那个项目已经取消了。
+            answer: The project is said to have been cancelled.
+            hint: is said to have been
+      - key: say-hello-to-parents
+        kind: chunk
+        type: chunk_substitution
+        title: 说替我问好
+        chunk: say hello to your parents
+        chunkMeaning: 向你父母问好
+        direction: zh_to_en
+        items:
+          - zh: 替我向你父母问好。
+            answer: Say hello to your parents for me.
+            hint: for me
+          - zh: 见到她时记得替我打个招呼。
+            answer: Remember to say hello to her for me when you see her.
+            hint: Remember to；when you see her
+          - zh: 我昨天已经向邻居问好了。
+            answer: I already said hello to the neighbors yesterday.
+            hint: already；yesterday
+      - key: say-sorry-to-her
+        kind: chunk
+        type: chunk_substitution
+        title: 说向她道歉
+        chunk: say sorry to her
+        chunkMeaning: 向她道歉
+        direction: zh_to_en
+        items:
+          - zh: 你应该向她道歉。
+            answer: You should say sorry to her.
+            hint: should
+          - zh: 他还没向我道歉。
+            answer: He still hasn't said sorry to me.
+            hint: still hasn't
+          - zh: 我昨天已经向她道歉了。
+            answer: I already said sorry to her yesterday.
+            hint: already；yesterday
+      - key: say-yes
+        kind: chunk
+        type: chunk_substitution
+        title: 说答应了
+        chunk: say yes
+        chunkMeaning: 答应
+        direction: zh_to_en
+        items:
+          - zh: 她最后答应了。
+            answer: She finally said yes.
+            hint: finally
+          - zh: 你要是答应，我们就马上开始。
+            answer: If you say yes, we'll start right away.
+            hint: If；right away
+          - zh: 我还没准备好说答应。
+            answer: I'm not ready to say yes yet.
+            hint: not ready to；yet
+      - key: say-no
+        kind: chunk
+        type: chunk_substitution
+        title: 说拒绝了
+        chunk: say no
+        chunkMeaning: 拒绝
+        direction: zh_to_en
+        items:
+          - zh: 他直接拒绝了。
+            answer: He just said no.
+            hint: just
+          - zh: 有时候你得学会说不。
+            answer: Sometimes you have to learn to say no.
+            hint: have to learn to
+          - zh: 我不太好意思当面拒绝。
+            answer: I find it hard to say no to someone's face.
+            hint: find it hard；to someone's face
+      - key: say-it-more-clearly
+        kind: chunk
+        type: chunk_substitution
+        title: 说讲得更清楚一点
+        chunk: say it more clearly
+        chunkMeaning: 说得更清楚
+        direction: zh_to_en
+        items:
+          - zh: 你需要说得更清楚一点。
+            answer: You need to say it more clearly.
+            hint: need to
+          - zh: 能不能把重点再说清楚一点？
+            answer: Can you say the main point more clearly?
+            hint: the main point
+          - zh: 他这次总算说清楚了。
+            answer: He finally said it clearly this time.
+            hint: finally；this time
+      - key: needless-to-say
+        kind: chunk
+        type: chunk_substitution
+        title: 说不用说大家都很震惊
+        chunk: needless to say
+        chunkMeaning: 不用说
+        direction: zh_to_en
+        items:
+          - zh: 不用说，大家都很震惊。
+            answer: Needless to say, everyone was shocked.
+            hint: Needless to say；everyone was shocked
+          - zh: 不用说，这个决定并不容易。
+            answer: Needless to say, the decision wasn't easy.
+            hint: the decision wasn't easy
+          - zh: 不用说，我们都会支持你。
+            answer: Needless to say, we'll all support you.
+            hint: we'll all support you
+      - key: say-that-listen
+        kind: chunk
+        type: chunk_substitution
+        title: 听懂对方转述说的内容
+        chunk: say that
+        chunkMeaning: 说……
+        direction: en_to_zh
+        items:
+          - en: She said that she would call me later.
+            answer: 她说她晚点会给我打电话。
+            hint: would call；later
+          - en: He said he wasn't interested in the offer.
+            answer: 他说他对这个机会不感兴趣。
+            hint: wasn't interested；the offer
+          - en: They said that the meeting had been cancelled.
+            answer: 他们说会议已经取消了。
+            hint: had been cancelled
+      - key: say-to-listen
+        kind: chunk
+        type: chunk_substitution
+        title: 听懂对某人说的话
+        chunk: say to
+        chunkMeaning: 对……说
+        direction: en_to_zh
+        items:
+          - en: What did you say to him yesterday?
+            answer: 你昨天跟他说了什么？
+            hint: What did you say；yesterday
+          - en: I didn't know what to say to her at the time.
+            answer: 我当时不知道该跟她说什么。
+            hint: didn't know what to say；at the time
+          - en: Please say hello to your parents for me.
+            answer: 请替我向你父母问好。
+            hint: say hello；for me
+      - key: say-state
+        type: vocab_sentence_building
+        title: 说清楚说了什么、对谁说
+        vocabWord: say
+        vocabMeaning: 说出内容
+        direction: zh_to_en
+        patterns:
+          - chunk: say that
+            items:
+              - zh: 她说她会晚点到。
+                answer: She said that she would be late.
+                hint: would be late
+              - zh: 别再说这不可能了。
+                answer: Stop saying that it's impossible.
+                hint: Stop saying
+          - chunk: say something to someone
+            items:
+              - zh: 我想私下跟你说几句。
+                answer: I'd like to say something to you in private.
+                hint: I'd like to；in private
+              - zh: 你最好当面跟他说清楚。
+                answer: You'd better say it to him face to face.
+                hint: You'd better；face to face
+          - chunk: say sorry
+            items:
+              - zh: 你至少该向他们道歉。
+                answer: You should at least say sorry to them.
+                hint: at least
+              - zh: 道个歉并不难。
+                answer: It's not hard to say sorry.
+                hint: It's not hard
+      - key: say-that-other
+        type: pattern_drill
+        title: 转述别的内容
+        pattern: say that [clause]
+        patternMeaning: 说……
+        direction: zh_to_en
+        items:
+          - zh: 他说路堵了。
+            answer: He said that the road was blocked.
+            hint: the road was blocked
+          - zh: 她说她已经把文件发出去了。
+            answer: She said that she had already sent the file.
+            hint: had already sent
+          - zh: 他们说下周才能给答复。
+            answer: They said that they couldn't reply until next week.
+            hint: couldn't reply；until next week
+      - key: say-to-other
+        type: pattern_drill
+        title: 对别人说别的话
+        pattern: say [something] to [someone]
+        patternMeaning: 对某人说
+        direction: zh_to_en
+        items:
+          - zh: 你跟客户说了什么？
+            answer: What did you say to the client?
+            hint: the client
+          - zh: 我想跟团队再说几句。
+            answer: I want to say a few more words to the team.
+            hint: a few more words；the team
+          - zh: 别对他那么说。
+            answer: Don't say that to him.
+            hint: Don't
+      - key: say-hello-other
+        type: pattern_drill
+        title: 向别人问好
+        pattern: say hello to [someone]
+        patternMeaning: 向某人问好
+        direction: zh_to_en
+        items:
+          - zh: 替我向你姐姐问好。
+            answer: Say hello to your sister for me.
+            hint: your sister；for me
+          - zh: 见到老师时记得打招呼。
+            answer: Remember to say hello to the teacher when you see her.
+            hint: Remember to；when you see her
+          - zh: 他进门连招呼都没打。
+            answer: He walked in without saying hello.
+            hint: without saying hello
+      - key: say-sorry-other
+        type: pattern_drill
+        title: 向别人道歉
+        pattern: say sorry to [someone]
+        patternMeaning: 向某人道歉
+        direction: zh_to_en
+        items:
+          - zh: 你得向客户道歉。
+            answer: You need to say sorry to the client.
+            hint: need to；the client
+          - zh: 她已经向全组道过歉了。
+            answer: She has already said sorry to the whole team.
+            hint: already；the whole team
+          - zh: 光道歉还不够，你得改。
+            answer: Saying sorry isn't enough—you need to change.
+            hint: Saying sorry isn't enough
+      - key: say-yes-no-other
+        type: pattern_drill
+        title: 说答应或拒绝别的事
+        pattern: say yes / no
+        patternMeaning: 答应／拒绝
+        direction: zh_to_en
+        items:
+          - zh: 他犹豫了很久才答应。
+            answer: He hesitated for a long time before he said yes.
+            hint: hesitated；before he said yes
+          - zh: 这次我得拒绝。
+            answer: I have to say no this time.
+            hint: have to；this time
+          - zh: 她很少当面拒绝别人。
+            answer: She rarely says no to people face to face.
+            hint: rarely；face to face
+      - key: needless-to-say-other
+        type: pattern_drill
+        title: 用不言自明带出别的结论
+        pattern: needless to say
+        patternMeaning: 不用说
+        direction: zh_to_en
+        items:
+          - zh: 不用说，截止日期不能再改了。
+            answer: Needless to say, the deadline can't be changed again.
+            hint: the deadline can't be changed
+          - zh: 不用说，大家都希望早点结束。
+            answer: Needless to say, everyone wants to finish early.
+            hint: everyone wants to finish early
+          - zh: 不用说，这个错误代价很大。
+            answer: Needless to say, the mistake was costly.
+            hint: the mistake was costly
+      - key: be-said-to-other
+        type: pattern_drill
+        title: 说据说别的情况
+        pattern: be said to [do]
+        patternMeaning: 据说……
+        direction: zh_to_en
+        items:
+          - zh: 据说他已经搬走了。
+            answer: He is said to have already moved away.
+            hint: is said to have；moved away
+          - zh: 据说新版本更快。
+            answer: The new version is said to be faster.
+            hint: is said to be faster
+          - zh: 据说会议推迟到周五了。
+            answer: The meeting is said to have been postponed to Friday.
+            hint: postponed to Friday
+      - key: say-to-you-build
+        type: sentence_decomposition
+        title: 把有事想跟你说说完整
+        sourceKind: chunk
+        sourceText: say something to you
+        fullSentence: There's something I've been meaning to say to you about the project.
+        fullSentenceZh: 关于这个项目，有件事我一直想跟你说。
+        levels:
+          - level: 1
+            label: 核心句
+            en: I need to say something to you.
+            zh: 我有事要跟你说。
+            highlight: ''
+            hint: 先说有事要跟你说
+          - level: 2
+            label: 加一直想说
+            en: There's something I've been meaning to say to you.
+            zh: 有件事我一直想跟你说。
+            highlight: I've been meaning to
+            hint: 补上一直想说
+          - level: 3
+            label: 完整句
+            en: There's something I've been meaning to say to you about the project.
+            zh: 关于这个项目，有件事我一直想跟你说。
+            highlight: about the project
+            hint: 补上关于这个项目
+      - key: say-sorry-build
+        type: sentence_decomposition
+        title: 把向她道歉说完整
+        sourceKind: chunk
+        sourceText: say sorry to her
+        fullSentence: You should say sorry to her before the meeting starts.
+        fullSentenceZh: 开会前你应该先向她道歉。
+        levels:
+          - level: 1
+            label: 核心句
+            en: You should say sorry to her.
+            zh: 你应该向她道歉。
+            highlight: ''
+            hint: 先说应该向她道歉
+          - level: 2
+            label: 加时间
+            en: You should say sorry to her before the meeting.
+            zh: 开会前你应该向她道歉。
+            highlight: before the meeting
+            hint: 补上开会前
+          - level: 3
+            label: 完整句
+            en: You should say sorry to her before the meeting starts.
+            zh: 开会前你应该先向她道歉。
+            highlight: starts
+            hint: 把时间说完整

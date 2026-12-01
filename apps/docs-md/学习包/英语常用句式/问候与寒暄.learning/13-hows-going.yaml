@@ -1,0 +1,67 @@
+learning:
+  exercises:
+    pipeline:
+      - key: hows-going
+        type: pattern_drill
+        title: How's ... going：工作、新工作、项目、学校
+        pattern: How's [noun] going?
+        patternMeaning: ……最近怎么样？
+        direction: zh_to_en
+        items:
+          - zh: 工作最近怎么样？
+            answer: How's work going?
+            hint: work 前通常不加 your
+          - zh: 你的新工作怎么样？
+            answer: How's your new job going?
+            hint: new job 是新工作
+          - zh: 项目进展怎么样？挺顺利的，我们快完成了。
+            answer: 'A: How''s the project going? B: Pretty well. We''re almost done.'
+            hint: the project 是这个项目
+          - zh: 学校最近怎么样？
+            answer: How's school going?
+            hint: school 是学校
+          - zh: 项目进展怎么样？目前挺顺利的。
+            answer: 'A: How''s the project going? B: Pretty good so far.'
+            hint: so far 是目前
+      - key: hows-going-listen
+        type: pattern_drill
+        title: 听懂 How's ... going
+        pattern: How's [noun] going?
+        patternMeaning: ……最近怎么样？
+        direction: en_to_zh
+        items:
+          - en: How's everything going at work?
+            answer: 工作上一切都好吗？
+            hint: at work 是工作上
+          - en: How's your new job going?
+            answer: 你的新工作怎么样？
+            hint: new job 是新工作
+          - en: 'A: How''s the project going? B: Pretty well. We''re almost done.'
+            answer: A：项目进展怎么样？B：挺顺利的，我们快完成了。
+            hint: almost done 是快完成
+      - key: hows-going-expand
+        type: sentence_decomposition
+        title: 从问项目进展扩到挺顺利，再说快完成了
+        sourceKind: pattern
+        sourceText: How's [noun] going?
+        fullSentence: How's the project going? Pretty well. We're almost done.
+        fullSentenceZh: 项目进展怎么样？挺顺利的，我们快完成了。
+        levels:
+          - level: 1
+            label: 先问项目
+            en: How's the project going?
+            zh: 项目进展怎么样？
+            hint: 用 How's the project going
+            highlight: ''
+          - level: 2
+            label: 回答挺顺利
+            en: How's the project going? Pretty well.
+            zh: 项目进展怎么样？挺顺利的。
+            hint: Pretty well 是挺顺利
+            highlight: Pretty well
+          - level: 3
+            label: 补上快完成
+            en: How's the project going? Pretty well. We're almost done.
+            zh: 项目进展怎么样？挺顺利的，我们快完成了。
+            hint: We're almost done
+            highlight: We're almost done

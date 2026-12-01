@@ -1,0 +1,369 @@
+learning:
+  exercises:
+    pipeline:
+      - key: admit-a-mistake
+        kind: chunk
+        type: chunk_substitution
+        title: 说承认犯了错
+        chunk: admit a mistake
+        chunkMeaning: 承认错误
+        direction: zh_to_en
+        items:
+          - zh: 他终于在会上承认了自己的错误。
+            answer: He finally admitted a mistake at the meeting.
+            hint: finally；at the meeting
+          - zh: 成熟的人会愿意承认错误。
+            answer: Mature people are willing to admit a mistake.
+            hint: willing to；Mature people
+          - zh: 别等证据摆出来才肯认错。
+            answer: Don't wait for evidence before you admit a mistake.
+            hint: Don't wait for evidence
+      - key: admit-that-she-was-wrong
+        kind: chunk
+        type: chunk_substitution
+        title: 说承认她错了
+        chunk: admit that she was wrong
+        chunkMeaning: 承认她错了
+        direction: zh_to_en
+        items:
+          - zh: 争论了半天，她终于承认自己错了。
+            answer: After arguing for a while, she admitted that she was wrong.
+            hint: After arguing for a while
+          - zh: 她到现在还不肯承认自己错了。
+            answer: She still won't admit that she was wrong.
+            hint: still won't
+          - zh: 一旦你承认她错了，语气就会软下来。
+            answer: Once you admit that she was wrong, the tone will soften.
+            hint: Once；the tone will soften
+      - key: admit-lying
+        kind: chunk
+        type: chunk_substitution
+        title: 说承认撒了谎
+        chunk: admit lying
+        chunkMeaning: 承认说谎
+        direction: zh_to_en
+        items:
+          - zh: 录音曝光后，他被迫承认撒谎。
+            answer: After the recording leaked, he was forced to admit lying.
+            hint: After the recording leaked；was forced to
+          - zh: 她再三否认，最后还是承认了说谎。
+            answer: She denied it again and again, then finally admitted lying.
+            hint: denied it again and again；finally
+          - zh: 孩子迟早会承认自己对父母撒了谎。
+            answer: The child will admit lying to his parents sooner or later.
+            hint: to his parents；sooner or later
+      - key: admit-to-taking-the-money
+        kind: chunk
+        type: chunk_substitution
+        title: 说承认拿了那笔钱
+        chunk: admit to taking the money
+        chunkMeaning: 承认拿了钱
+        direction: zh_to_en
+        items:
+          - zh: 调查期间，他始终不承认拿了那笔钱。
+            answer: During the investigation, he never admitted to taking the money.
+            hint: During the investigation；never
+          - zh: 面对监控，她只好承认拿了客户的钱。
+            answer: Faced with the footage, she had to admit to taking the money from the client.
+            hint: Faced with the footage；from the client
+          - zh: 只有在律师在场时，他才肯承认拿了公款。
+            answer: He only admitted to taking the money when his lawyer was present.
+            hint: only when his lawyer was present
+      - key: be-admitted-to-hospital
+        kind: chunk
+        type: chunk_substitution
+        title: 说被送进了医院
+        chunk: be admitted to hospital
+        chunkMeaning: 被收治入院
+        direction: zh_to_en
+        items:
+          - zh: 事故后，他被紧急送进医院。
+            answer: After the accident, he was admitted to hospital as an emergency.
+            hint: After the accident；as an emergency
+          - zh: 她因高烧昨晚入院治疗。
+            answer: She was admitted to hospital last night with a high fever.
+            hint: last night；with a high fever
+          - zh: 医生还没决定要不要收他住院观察。
+            answer: Doctors haven't decided whether to admit him to hospital for observation.
+            hint: whether；for observation
+      - key: openly-admit
+        kind: chunk
+        type: chunk_substitution
+        title: 说公开承认
+        chunk: openly admit
+        chunkMeaning: 公开承认
+        direction: zh_to_en
+        items:
+          - zh: 公司首次公开承认数据有误。
+            answer: The company openly admitted that the data was wrong for the first time.
+            hint: for the first time；the data was wrong
+          - zh: 很少有人会公开承认自己怕了。
+            answer: Few people openly admit that they are afraid.
+            hint: Few people；they are afraid
+          - zh: 他在采访里公开承认对该政策持保留态度。
+            answer: In the interview, he openly admitted having doubts about the policy.
+            hint: In the interview；having doubts about the policy
+      - key: reluctantly-admit
+        kind: chunk
+        type: chunk_substitution
+        title: 说勉强承认
+        chunk: reluctantly admit
+        chunkMeaning: 不情愿地承认
+        direction: zh_to_en
+        items:
+          - zh: 她勉强承认新方案确实省了不少成本。
+            answer: She reluctantly admitted that the new plan really saved a lot of costs.
+            hint: the new plan；saved a lot of costs
+          - zh: 对手赛后勉强承认我们踢得更拼。
+            answer: After the match, the rival reluctantly admitted that we played harder.
+            hint: After the match；played harder
+          - zh: 他别过脸，勉强承认自己也需要帮助。
+            answer: He looked away and reluctantly admitted that he needed help too.
+            hint: looked away；needed help too
+      - key: have-to-admit
+        kind: chunk
+        type: chunk_substitution
+        title: 说不得不承认
+        chunk: have to admit
+        chunkMeaning: 不得不承认
+        direction: zh_to_en
+        items:
+          - zh: 我得承认，这次是我判断失误。
+            answer: I have to admit that I misjudged this time.
+            hint: misjudged；this time
+          - zh: 尽管不喜欢他，你不得不承认他说得有道理。
+            answer: Even if you dislike him, you have to admit he has a point.
+            hint: Even if you dislike him；has a point
+          - zh: 观众不得不承认这场演出超出预期。
+            answer: The audience had to admit the show exceeded expectations.
+            hint: The audience；exceeded expectations
+      - key: admit-defeat
+        kind: chunk
+        type: chunk_substitution
+        title: 说认输
+        chunk: admit defeat
+        chunkMeaning: 承认失败；认输
+        direction: zh_to_en
+        items:
+          - zh: 三轮投票后，反对党只好认输。
+            answer: After three rounds of voting, the opposition had to admit defeat.
+            hint: After three rounds of voting；the opposition
+          - zh: 他知道再争辩也没用，只能认输。
+            answer: He knew arguing was useless and could only admit defeat.
+            hint: arguing was useless；could only
+          - zh: 她很晚才肯承认失败，但终于签了和解协议。
+            answer: She admitted defeat only late, but finally signed the settlement.
+            hint: only late；signed the settlement
+      - key: admit-responsibility
+        kind: chunk
+        type: chunk_substitution
+        title: 说承担责任
+        chunk: admit responsibility
+        chunkMeaning: 承认负有责任
+        direction: zh_to_en
+        items:
+          - zh: 总经理公开承认对事故负有责任。
+            answer: The CEO openly admitted responsibility for the accident.
+            hint: The CEO；for the accident
+          - zh: 若属实，你必须承认个人责任。
+            answer: If it's true, you must admit personal responsibility.
+            hint: If it's true；personal
+          - zh: 团队一起讨论后承认对延误负有集体责任。
+            answer: After a team discussion, they admitted collective responsibility for the delay.
+            hint: collective；for the delay
+      - key: admit-outcome-listen
+        kind: chunk
+        type: chunk_substitution
+        title: 听懂对方在承认什么
+        chunk: admit
+        chunkMeaning: 承认；供认
+        direction: en_to_zh
+        items:
+          - en: He refused to admit that the figures were wrong.
+            answer: 他拒绝承认那些数字有误。
+            hint: the figures were wrong
+          - en: She was admitted to hospital early this morning.
+            answer: 她今天一大早被送进了医院。
+            hint: early this morning
+          - en: I have to admit, the result surprised me.
+            answer: 我不得不服，这结果让我很意外。
+            hint: the result surprised me
+      - key: admit-state
+        type: vocab_sentence_building
+        title: 说认错、入院和担责
+        vocabWord: admit
+        vocabMeaning: 承认；获准进入
+        direction: zh_to_en
+        patterns:
+          - chunk: admit that
+            items:
+              - zh: 他最后承认路线选错了。
+                answer: He finally admitted that they had chosen the wrong route.
+                hint: finally；the wrong route
+              - zh: 她不愿承认自己紧张了。
+                answer: She didn't want to admit that she was nervous.
+                hint: didn't want to；nervous
+          - chunk: admit to
+            items:
+              - zh: 他私下承认对同事态度不好。
+                answer: He privately admitted to treating his colleague badly.
+                hint: privately；treating his colleague badly
+              - zh: 你有没有向老师承认抄袭作业？
+                answer: Did you admit to copying the homework to your teacher?
+                hint: copying the homework
+          - chunk: admit responsibility
+            items:
+              - zh: 公司承认对泄露事件负责。
+                answer: The company admitted responsibility for the leak.
+                hint: for the leak
+              - zh: 谁都不愿意独自承担全部责任。
+                answer: Nobody wanted to admit full responsibility alone.
+                hint: full responsibility；alone
+      - key: admit-noun-other
+        type: pattern_drill
+        title: 承认别的事
+        pattern: admit [a mistake/failure]
+        patternMeaning: 承认……
+        direction: zh_to_en
+        items:
+          - zh: 领导在会上承认了战略失误。
+            answer: The leader admitted a strategic failure at the meeting.
+            hint: strategic failure
+          - zh: 她愿意承认自己的局限。
+            answer: She is willing to admit her limitations.
+            hint: her limitations
+          - zh: 报告没有承认系统存在缺陷。
+            answer: The report did not admit flaws in the system.
+            hint: flaws in the system
+      - key: admit-that-other
+        type: pattern_drill
+        title: 承认别的情况
+        pattern: admit that [clause]
+        patternMeaning: 承认……
+        direction: zh_to_en
+        items:
+          - zh: 他承认当初低估了风险。
+            answer: He admitted that he had underestimated the risk at first.
+            hint: had underestimated；at first
+          - zh: 我们不得不承认计划偏离了目标。
+            answer: We had to admit that the plan had drifted off target.
+            hint: had drifted off target
+          - zh: 她悄悄承认那次玩笑开过头了。
+            answer: She quietly admitted that the joke had gone too far.
+            hint: quietly；gone too far
+      - key: admit-doing-other
+        type: pattern_drill
+        title: 承认做过别的事
+        pattern: admit [doing]
+        patternMeaning: 承认做过某事
+        direction: zh_to_en
+        items:
+          - zh: 他承认删了那份邮件。
+            answer: He admitted deleting that email.
+            hint: deleting that email
+          - zh: 两名员工承认泄露了机密文件。
+            answer: Two employees admitted leaking confidential files.
+            hint: leaking confidential files
+          - zh: 孩子终于承认昨晚没做完作业。
+            answer: The child finally admitted not finishing the homework last night.
+            hint: not finishing；last night
+      - key: admit-to-other
+        type: pattern_drill
+        title: 用 admit to 说别的事
+        pattern: admit to [doing]
+        patternMeaning: 承认（做过）……
+        direction: zh_to_en
+        items:
+          - zh: 她承认自己有时说话太冲。
+            answer: She admitted to speaking too harshly sometimes.
+            hint: speaking too harshly sometimes
+          - zh: 被告不承认参与策划袭击。
+            answer: The defendant did not admit to planning the attack.
+            hint: planning the attack
+          - zh: 经理被迫承认向供应商索贿。
+            answer: The manager was forced to admit to taking bribes from suppliers.
+            hint: taking bribes；from suppliers
+      - key: admit-modifier-other
+        type: pattern_drill
+        title: 用副词说承认的态度
+        pattern: '[adverb] admit'
+        patternMeaning: ……地承认
+        direction: zh_to_en
+        items:
+          - zh: 他坦率承认团队士气低落。
+            answer: He frankly admitted that team morale was low.
+            hint: frankly；team morale was low
+          - zh: 发言人谨慎承认谈判陷入僵局。
+            answer: The spokesperson cautiously admitted that talks were stuck.
+            hint: cautiously；talks were stuck
+          - zh: 她含泪承认再也撑不住了。
+            answer: In tears, she admitted she could not hold on any longer.
+            hint: In tears；hold on any longer
+      - key: admit-defeat-other
+        type: pattern_drill
+        title: 在别的场合说认输
+        pattern: admit defeat
+        patternMeaning: 认输
+        direction: zh_to_en
+        items:
+          - zh: 竞标失败后，小公司只能认输离场。
+            answer: After losing the bid, the small firm had to admit defeat and leave.
+            hint: losing the bid；leave
+          - zh: 他一认输，全场起哄。
+            answer: The crowd jeered the moment he admitted defeat.
+            hint: The crowd jeered；the moment
+          - zh: 承认自己输了并不等于放弃改进。
+            answer: Admitting defeat does not mean giving up on improvement.
+            hint: does not mean；giving up on improvement
+      - key: admit-mistake-build
+        type: sentence_decomposition
+        title: 把承认错误说完整
+        sourceKind: chunk
+        sourceText: admit a mistake
+        fullSentence: After reviewing the report, he openly admitted a mistake and apologized to the team.
+        fullSentenceZh: 看完报告后，他公开承认犯了错，并向团队道歉。
+        levels:
+          - level: 1
+            label: 核心句
+            en: He admitted a mistake.
+            zh: 他承认犯了错。
+            highlight: ''
+            hint: 先说他承认犯错
+          - level: 2
+            label: 加方式
+            en: He openly admitted a mistake.
+            zh: 他公开承认犯了错。
+            highlight: openly
+            hint: 加上公开
+          - level: 3
+            label: 完整句
+            en: After reviewing the report, he openly admitted a mistake and apologized to the team.
+            zh: 看完报告后，他公开承认犯了错，并向团队道歉。
+            highlight: apologized to the team
+            hint: 加背景并补上向团队道歉
+      - key: admit-responsibility-build
+        type: sentence_decomposition
+        title: 把承认责任说完整
+        sourceKind: chunk
+        sourceText: admit responsibility
+        fullSentence: Faced with the evidence, the manager reluctantly admitted responsibility and promised a full review.
+        fullSentenceZh: 面对证据，经理勉强承认负有责任，并承诺全面复查。
+        levels:
+          - level: 1
+            label: 核心句
+            en: The manager admitted responsibility.
+            zh: 经理承认了责任。
+            highlight: ''
+            hint: 先说经理承认责任
+          - level: 2
+            label: 加态度
+            en: The manager reluctantly admitted responsibility.
+            zh: 经理勉强承认了责任。
+            highlight: reluctantly
+            hint: 加上勉强
+          - level: 3
+            label: 完整句
+            en: Faced with the evidence, the manager reluctantly admitted responsibility and promised a full review.
+            zh: 面对证据，经理勉强承认负有责任，并承诺全面复查。
+            highlight: promised a full review
+            hint: 加面对证据并承诺全面复查

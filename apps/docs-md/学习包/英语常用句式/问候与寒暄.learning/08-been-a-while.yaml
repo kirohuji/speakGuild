@@ -1,0 +1,43 @@
+learning:
+  exercises:
+    pipeline:
+      - key: been-a-while
+        kind: chunk
+        type: chunk_substitution
+        title: It's been a while：哇、真的有一阵子、没那么久
+        chunk: It's been a while.
+        chunkMeaning: 有一阵子没见了。
+        direction: zh_to_en
+        items:
+          - zh: 有一阵子没见了。
+            answer: It's been a while.
+            hint: 比 Long time no see 更中性
+          - zh: 哇，有一阵子没见了。
+            answer: Wow, it's been a while.
+            hint: Wow 加强语气
+          - zh: 真的有一阵子了。你最近怎么样？
+            answer: It's really been a while. How have you been?
+            hint: really 强调真的
+          - zh: 没那么久。也就是几周。
+            answer: It hasn't been that long. Just a few weeks.
+            hint: hasn't been that long 是否定
+          - zh: 哇，有一阵子没见了。最近过得怎么样？
+            answer: 'A: Wow, it''s been a while. B: How have you been?'
+            hint: 两边都能接问近况
+      - key: been-a-while-listen
+        kind: chunk
+        type: chunk_substitution
+        title: 听懂有一阵子没见
+        chunk: It's been a while.
+        chunkMeaning: 有一阵子没见了。
+        direction: en_to_zh
+        items:
+          - en: It's been a while.
+            answer: 有一阵子没见了。
+            hint: a while 是一段时间
+          - en: Wow, it's been a while since we last met.
+            answer: 哇，我们有一阵子没见了。
+            hint: since 说明从什么时候算起
+          - en: 'A: Wow, it''s been a while. B: Yeah, it has.'
+            answer: A：哇，有一阵子没见了。B：是啊。
+            hint: it has 是同意

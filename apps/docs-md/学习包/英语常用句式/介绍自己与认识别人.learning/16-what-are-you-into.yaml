@@ -1,0 +1,43 @@
+learning:
+  exercises:
+    pipeline:
+      - key: what-into
+        kind: chunk
+        type: chunk_substitution
+        title: 问兴趣：工作之外、换人
+        chunk: What are you into?
+        chunkMeaning: 你对什么感兴趣？
+        direction: zh_to_en
+        items:
+          - zh: 你平时喜欢什么？
+            answer: What are you into?
+            hint: into 表示感兴趣，不是走进去
+          - zh: 工作之外你喜欢什么？
+            answer: What are you into outside of work?
+            hint: 范围放在句尾，outside of work
+          - zh: 她对什么感兴趣？
+            answer: What is she into?
+            hint: 换成她，用 is she into
+          - zh: 他们平时喜欢什么？
+            answer: What are they into?
+            hint: 换成他们，用 are they into
+          - zh: 我在科技行业工作。你平时喜欢什么？
+            answer: I work in tech. What are you into?
+            hint: 说完工作，转去问兴趣
+      - key: what-into-listen
+        kind: chunk
+        type: chunk_substitution
+        title: 听懂别人问兴趣
+        chunk: What are you into?
+        chunkMeaning: 你对什么感兴趣？
+        direction: en_to_zh
+        items:
+          - en: What are you into?
+            answer: 你平时喜欢什么？
+            hint: into 在这里是喜欢
+          - en: What are they into outside of work?
+            answer: 他们工作之余喜欢什么？
+            hint: outside of work 是工作之外
+          - en: 'A: What are you into? B: Mostly hiking.'
+            answer: A：你平时喜欢什么？B：主要是徒步。
+            hint: Mostly 用来概括兴趣

@@ -1,0 +1,67 @@
+learning:
+  exercises:
+    pipeline:
+      - key: lets
+        type: pattern_drill
+        title: Let's：明天见、喝咖啡、吃晚饭
+        pattern: Let's [verb phrase].
+        patternMeaning: 我们……吧。
+        direction: zh_to_en
+        items:
+          - zh: 我们明天见吧。
+            answer: Let's meet tomorrow.
+            hint: meet tomorrow 是明天见
+          - zh: 我们改天一起喝杯咖啡吧。
+            answer: Let's grab coffee sometime.
+            hint: grab coffee 是一起喝咖啡
+          - zh: 我们下班后去吃晚饭吧。
+            answer: Let's get dinner after work.
+            hint: get dinner 是去吃晚饭
+          - zh: 今晚别见了。我们明天上午见吧。
+            answer: Let's not meet tonight. Let's meet tomorrow morning.
+            hint: Let's not 是提议别这么做
+          - zh: 你下班后有空吗？有。那我们去吃晚饭吧。
+            answer: 'A: Are you free after work? B: Yeah. A: Let''s get dinner.'
+            hint: Yeah 先答应有空
+      - key: lets-listen
+        type: pattern_drill
+        title: 听懂 Let's
+        pattern: Let's [verb phrase].
+        patternMeaning: 我们……吧。
+        direction: en_to_zh
+        items:
+          - en: Let's grab lunch this weekend.
+            answer: 我们这个周末一起吃午饭吧。
+            hint: grab lunch 是吃午饭
+          - en: Let's meet sometime this week.
+            answer: 我们这周找个时间见吧。
+            hint: sometime this week 是这周找个时间
+          - en: 'A: Are you free on Friday? B: Yeah. A: Let''s meet in the afternoon.'
+            answer: A：你周五有空吗？B：有。A：那我们下午见吧。
+            hint: in the afternoon 是下午
+      - key: lets-expand
+        type: sentence_decomposition
+        title: 从明天见扩到明天下午，再到车站附近
+        sourceKind: pattern
+        sourceText: Let's [verb phrase].
+        fullSentence: Let's meet at the café near the station tomorrow afternoon.
+        fullSentenceZh: 我们明天下午在车站附近的咖啡店见吧。
+        levels:
+          - level: 1
+            label: 先约明天
+            en: Let's meet tomorrow.
+            zh: 我们明天见吧。
+            hint: 用 Let's meet tomorrow
+            highlight: ''
+          - level: 2
+            label: 加上下午
+            en: Let's meet tomorrow afternoon.
+            zh: 我们明天下午见吧。
+            hint: afternoon 放在 tomorrow 后面
+            highlight: afternoon
+          - level: 3
+            label: 加上地点
+            en: Let's meet at the café near the station tomorrow afternoon.
+            zh: 我们明天下午在车站附近的咖啡店见吧。
+            hint: near the station 是车站附近
+            highlight: at the café near the station

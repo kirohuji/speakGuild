@@ -1,0 +1,43 @@
+learning:
+  exercises:
+    pipeline:
+      - key: have-fun
+        kind: chunk
+        type: chunk_substitution
+        title: Have fun：玩得开心、玩得愉快、她去海边
+        chunk: Have fun!
+        chunkMeaning: 玩得开心！
+        direction: zh_to_en
+        items:
+          - zh: 玩得开心！
+            answer: Have fun!
+            hint: 别人去玩时这样说
+          - zh: 玩得愉快。
+            answer: Have a good time.
+            hint: Have a good time 也是祝福
+          - zh: 你们玩得开心！
+            answer: Have fun, you guys!
+            hint: you guys 是你们
+          - zh: 我去不了了。你们玩得开心！
+            answer: I can't make it. Have fun!
+            hint: 先说去不了，再祝福对方
+          - zh: 我们明天要去海边。不错，玩得开心！
+            answer: 'A: We''re going to the beach tomorrow. B: Nice. Have fun!'
+            hint: the beach 是海边
+      - key: have-fun-listen
+        kind: chunk
+        type: chunk_substitution
+        title: 听懂玩得开心
+        chunk: Have fun!
+        chunkMeaning: 玩得开心！
+        direction: en_to_zh
+        items:
+          - en: Have fun!
+            answer: 玩得开心！
+            hint: fun 是开心
+          - en: Have a good time at the party.
+            answer: 聚会上玩得愉快。
+            hint: at the party 是在聚会
+          - en: 'A: We''re going to the beach tomorrow. B: Nice. Have fun!'
+            answer: A：我们明天要去海边。B：不错，玩得开心！
+            hint: Nice 是不错

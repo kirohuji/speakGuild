@@ -1,0 +1,41 @@
+learning:
+  exercises:
+    pipeline:
+      - key: 03-catch-forms
+        type: pattern_drill
+        title: catch：三种形式选用
+        pattern: catch / caught / caught
+        patternMeaning: 抓住、赶上
+        direction: zh_to_en
+        items:
+          - zh: "我有时赶早班火车。（\r）"
+            answer: I sometimes catch the early train.
+            hint: 选用正确的 catch 形式
+          - zh: "昨天我赶上了末班火车。（\r）"
+            answer: I caught the last train yesterday.
+            hint: 选用正确的 catch 形式
+          - zh: "我感冒了。（\r）"
+            answer: I've caught a cold.
+            hint: 选用正确的 catch 形式
+          - zh: "他偷东西时被抓住了。（**形式与使用：**caught 的拼写与 taught 相似；be caught doing 表示被发现正在做某事。\r）"
+            answer: He was caught stealing.
+            hint: 选用正确的 catch 形式
+      - key: 03-catch-forms-listen
+        type: pattern_drill
+        title: 听辨 catch 的形式
+        pattern: catch / caught / caught
+        patternMeaning: 抓住、赶上
+        direction: en_to_zh
+        items:
+          - en: I sometimes catch the early train.
+            answer: "我有时赶早班火车。（\r）"
+            hint: 先找时态线索，再判断是 V1 / V2 / V3
+          - en: I caught the last train yesterday.
+            answer: "昨天我赶上了末班火车。（\r）"
+            hint: 先找时态线索，再判断是 V1 / V2 / V3
+          - en: I've caught a cold.
+            answer: "我感冒了。（\r）"
+            hint: 先找时态线索，再判断是 V1 / V2 / V3
+          - en: He was caught stealing.
+            answer: "他偷东西时被抓住了。（**形式与使用：**caught 的拼写与 taught 相似；be caught doing 表示被发现正在做某事。\r）"
+            hint: 先找时态线索，再判断是 V1 / V2 / V3

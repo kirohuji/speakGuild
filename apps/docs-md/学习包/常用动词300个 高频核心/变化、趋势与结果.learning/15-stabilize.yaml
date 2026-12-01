@@ -1,0 +1,386 @@
+learning:
+  exercises:
+    pipeline:
+      - key: prices-eventually-stabilized
+        kind: chunk
+        type: chunk_substitution
+        title: 说价格终于稳住
+        chunk: prices eventually stabilized
+        chunkMeaning: 价格最终趋稳
+        direction: zh_to_en
+        items:
+          - zh: 折腾了几周，价格总算稳住了。
+            answer: Prices eventually stabilized.
+            hint: Prices eventually stabilized
+          - zh: 干预之后，原油市场不再疯涨疯跌。
+            answer: After intervention, oil prices eventually stabilized.
+            hint: After intervention
+          - zh: 旺季过去，房租涨幅慢慢平复。
+            answer: Once peak season ended, rents eventually stabilized.
+            hint: Once peak season ended
+      - key: update-helped-stabilize-system
+        kind: chunk
+        type: chunk_substitution
+        title: 说更新帮系统稳定下来
+        chunk: update helped stabilize the system
+        chunkMeaning: 更新有助于稳定系统
+        direction: zh_to_en
+        items:
+          - zh: 这次更新终于把系统稳住了。
+            answer: The update helped stabilize the system.
+            hint: The update helped stabilize the system
+          - zh: 补丁打上去后，核心服务不再随机重启。
+            answer: After the patch, the update helped stabilize the system.
+            hint: After the patch
+          - zh: 运维说新驱动配合热修复，才把集群拉回正常。
+            answer: Ops said the new driver plus a hotfix helped stabilize the system.
+            hint: hotfix
+      - key: rate-stabilized-at
+        kind: chunk
+        type: chunk_substitution
+        title: 说汇率稳定在某一水平
+        chunk: rate stabilized at around 5%
+        chunkMeaning: 利率稳定在约5%
+        direction: zh_to_en
+        items:
+          - zh: 加息后，基准利率稳在百分之五左右。
+            answer: The rate stabilized at around 5%.
+            hint: The rate stabilized at around 5%
+          - zh: 波动了一整月，收益率总算落在区间中点。
+            answer: After a month of swings, the rate stabilized at around 5%.
+            hint: After a month of swings
+          - zh: 央行口头干预后，同业拆借价不再上蹿下跳。
+            answer: Following jawboning, the rate stabilized at around 5%.
+            hint: Following jawboning
+      - key: demand-beginning-stabilize
+        kind: chunk
+        type: chunk_substitution
+        title: 说需求开始趋稳
+        chunk: demand is beginning to stabilize
+        chunkMeaning: 需求开始稳定下来
+        direction: zh_to_en
+        items:
+          - zh: 需求总算开始走稳了。
+            answer: Demand is beginning to stabilize.
+            hint: Demand is beginning to stabilize
+          - zh: 去库存见效后，批发订单不再断崖下滑。
+            answer: As inventory cleared, demand is beginning to stabilize.
+            hint: As inventory cleared
+          - zh: 假期后客流量回落，但抵店率持平。
+            answer: Post-holiday traffic cooled, but demand is beginning to stabilize.
+            hint: Post-holiday traffic cooled
+      - key: stabilize-situation-first
+        kind: chunk
+        type: chunk_substitution
+        title: 说先稳住局面
+        chunk: stabilize the situation first
+        chunkMeaning: 先把局面稳定下来
+        direction: zh_to_en
+        items:
+          - zh: 先稳住局面，再谈长远方案。
+            answer: Stabilize the situation first.
+            hint: Stabilize the situation first
+          - zh: 校长要求老师在停课传闻平息前别刺激家长群。
+            answer: The principal told staff to stabilize the situation first.
+            hint: The principal told staff to
+          - zh: 谈判代表说，签字前得先止住挤兑。
+            answer: Negotiators said they must stabilize the situation first.
+            hint: they must
+      - key: performance-gradually-stabilized
+        kind: chunk
+        type: chunk_substitution
+        title: 说表现逐渐稳定
+        chunk: performance gradually stabilized
+        chunkMeaning: 表现逐步趋于稳定
+        direction: zh_to_en
+        items:
+          - zh: 磨合期过后，表现慢慢稳住了。
+            answer: Performance gradually stabilized.
+            hint: Performance gradually stabilized
+          - zh: 新引擎上线头两周抖动，现在帧率平稳多了。
+            answer: After two shaky weeks, performance gradually stabilized.
+            hint: After two shaky weeks
+          - zh: 运动员调整训练负荷后，成绩曲线不再大起大落。
+            answer: Once training load eased, performance gradually stabilized.
+            hint: Once training load eased
+      - key: policy-intended-stabilize-prices
+        kind: chunk
+        type: chunk_substitution
+        title: 说政策意在稳定物价
+        chunk: policy was intended to stabilize prices
+        chunkMeaning: 政策旨在稳定价格
+        direction: zh_to_en
+        items:
+          - zh: 这套政策本来就是为了稳住物价。
+            answer: The policy was intended to stabilize prices.
+            hint: The policy was intended to stabilize prices
+          - zh: 补贴泡面和液化气，政府想压住通胀预期。
+            answer: Subsidies on staples showed the policy was intended to stabilize prices.
+            hint: Subsidies on staples
+          - zh: 央行逆回购加码，市场解读为防价格失控。
+            answer: Larger reverse repos signaled the policy was intended to stabilize prices.
+            hint: Larger reverse repos
+      - key: patch-stabilized-performance
+        kind: chunk
+        type: chunk_substitution
+        title: 说补丁稳住性能
+        chunk: patch stabilized performance
+        chunkMeaning: 补丁使性能稳定
+        direction: zh_to_en
+        items:
+          - zh: 打上补丁后，性能就稳了。
+            answer: The patch stabilized performance.
+            hint: The patch stabilized performance
+          - zh: 内存泄漏修掉，游戏终于不卡顿了。
+            answer: Fixing the leak meant the patch stabilized performance.
+            hint: Fixing the leak
+          - zh: 夜里有批用户回报：更新后帧时间不再飙红。
+            answer: Overnight reports said the patch stabilized performance.
+            hint: Overnight reports
+      - key: restart-service-stabilize-system
+        kind: chunk
+        type: chunk_substitution
+        title: 说重启服务以稳定系统
+        chunk: restarted the service to stabilize the system
+        chunkMeaning: 重启服务来稳定系统
+        direction: zh_to_en
+        items:
+          - zh: 他们重启了服务，好把整个系统稳住。
+            answer: They restarted the service to stabilize the system.
+            hint: They restarted the service to stabilize the system
+          - zh: 连接池打满，值班同学生起了网关进程。
+            answer: With the pool saturated, on-call restarted the service to stabilize the system.
+            hint: With the pool saturated
+          - zh: 发布说明写得很直白：若指标飘红，请先滚动重启。
+            answer: The runbook says to restart the service to stabilize the system.
+            hint: The runbook says
+      - key: temperature-took-stabilize
+        kind: chunk
+        type: chunk_substitution
+        title: 说温度要一段时间才稳定
+        chunk: temperature took several minutes to stabilize
+        chunkMeaning: 温度花了几分钟才稳定
+        direction: zh_to_en
+        items:
+          - zh: 温度过了好几分钟才稳住。
+            answer: Temperature took several minutes to stabilize.
+            hint: Temperature took several minutes to stabilize
+          - zh: 烤箱预热灯灭了，但腔内还要等读数平下来。
+            answer: After the preheat light, temperature took several minutes to stabilize.
+            hint: After the preheat light
+          - zh: 实验室水浴开机后，技术员盯着曲线别过早取样。
+            answer: Techs wait because temperature took several minutes to stabilize.
+            hint: Techs wait because
+      - key: workload-stabilized-schedule
+        kind: chunk
+        type: chunk_substitution
+        title: 说工作量稳了排班好管
+        chunk: schedule became easier to manage once my workload stabilized
+        chunkMeaning: 工作量稳下来后排班就好管了
+        direction: zh_to_en
+        items:
+          - zh: 工作量稳住之后，排班就好管多了。
+            answer: My schedule became easier to manage once my workload stabilized.
+            hint: once my workload stabilized
+          - zh: 新人熬过旺季，日历上终于能留白休息。
+            answer: Her schedule became easier to manage once her workload stabilized after peak season.
+            hint: after peak season
+          - zh: 护士长说减了夜班后，值班表不再天天改。
+            answer: The charge nurse said schedules became easier to manage once workload stabilized.
+            hint: schedules became easier
+      - key: stabilize-listen
+        kind: chunk
+        type: chunk_substitution
+        title: 听懂稳定相关的说法
+        chunk: stabilize
+        chunkMeaning: 稳定；使稳定
+        direction: en_to_zh
+        items:
+          - en: Demand is beginning to stabilize after the promotion ended.
+            answer: 促销结束后，需求开始趋于稳定。
+            hint: after the promotion ended
+          - en: We restarted the service to stabilize the system before the audit.
+            answer: 审计前我们重启了服务，好让系统稳定下来。
+            hint: before the audit
+          - en: Performance gradually stabilized once we rolled back the bad config.
+            answer: 回滚错误配置后，性能逐渐稳定了。
+            hint: rolled back the bad config
+      - key: stabilize-state
+        type: vocab_sentence_building
+        title: 说逐渐稳定、稳价与稳系统
+        vocabWord: stabilize
+        vocabMeaning: 稳定；使稳定
+        direction: zh_to_en
+        patterns:
+          - chunk: gradually stabilize
+            items:
+              - zh: 市场恐慌过后，股指慢慢稳住了。
+                answer: After the panic, indexes gradually stabilized.
+                hint: After the panic
+              - zh: 新算法跑了一周，误差带才收窄。
+                answer: The new algorithm gradually stabilized over the first week.
+                hint: over the first week
+          - chunk: stabilize prices
+            items:
+              - zh: 政府放储备粮，想压住主粮批发价。
+                answer: The government released reserves to stabilize prices.
+                hint: released reserves
+              - zh: 连锁超市跟供应商锁价三个月。
+                answer: The chain signed contracts to stabilize prices for three months.
+                hint: for three months
+          - chunk: stabilize the system
+            items:
+              - zh: 请在扩容前先稳住现有集群。
+                answer: Please stabilize the system before you scale out.
+                hint: before you scale out
+              - zh: 事故复盘强调：熔断比盲目重启更重要。
+                answer: The postmortem said you must stabilize the system with circuit breakers.
+                hint: circuit breakers
+      - key: something-stabilizes-other
+        type: pattern_drill
+        title: 说别的东西趋于稳定
+        pattern: '[Something] stabilizes'
+        patternMeaning: 某物稳定下来
+        direction: zh_to_en
+        items:
+          - zh: 休假归来，她的睡眠节律终于正常。
+            answer: Her sleep rhythm stabilized after the break.
+            hint: Her sleep rhythm
+          - zh: 雨季过后，河道水位保持在警戒线以下。
+            answer: River levels stabilized once the rains stopped.
+            hint: River levels
+          - zh: 换代机型卖了一阵，二手价不再腰斩。
+            answer: Resale prices stabilized after the launch hype faded.
+            hint: Resale prices
+      - key: stabilize-something-other
+        type: pattern_drill
+        title: 说稳住别的东西
+        pattern: stabilize [something]
+        patternMeaning: 使……稳定
+        direction: zh_to_en
+        items:
+          - zh: 护士按住伤口，等凝血止住。
+            answer: The nurse held pressure to stabilize the wound.
+            hint: the wound
+          - zh: 工程师加阻尼，抑制桥梁摆动。
+            answer: Engineers added dampers to stabilize the bridge deck.
+            hint: the bridge deck
+          - zh: 主持人插话，把辩论拉回议程。
+            answer: The host stepped in to stabilize the debate.
+            hint: the debate
+      - key: stabilize-at-other
+        type: pattern_drill
+        title: 说稳定在别的水平
+        pattern: stabilize at [amount]
+        patternMeaning: 稳定在某水平
+        direction: zh_to_en
+        items:
+          - zh: 体脂率练了两个月，卡在百分之十八。
+            answer: Body fat stabilized at eighteen percent after two months.
+            hint: eighteen percent
+          - zh: 日活创下新高后，用户数停在八十万左右。
+            answer: Daily users stabilized at around eight hundred thousand.
+            hint: eight hundred thousand
+          - zh: 今年降水偏少，水库蓄水量维持在中位。
+            answer: Reservoir storage stabilized at mid-level this year.
+            hint: mid-level
+      - key: gradually-stabilize-other
+        type: pattern_drill
+        title: 说别处逐渐稳定
+        pattern: gradually stabilize
+        patternMeaning: 逐渐稳定
+        direction: zh_to_en
+        items:
+          - zh: 火药味散去，两岸通话频次慢慢回到常态。
+            answer: Cross-strait calls gradually stabilized as tensions cooled.
+            hint: as tensions cooled
+          - zh: 助听器调了四次，耳鸣才不再忽大忽小。
+            answer: The ringing gradually stabilized after four tuning sessions.
+            hint: after four tuning sessions
+          - zh: 合作社规范采摘后，绿茶收购价不再暴跌。
+            answer: Leaf prices gradually stabilized once picking was regulated.
+            hint: once picking was regulated
+      - key: stabilize-prices-other
+        type: pattern_drill
+        title: 说在别的市场稳价
+        pattern: stabilize prices
+        patternMeaning: 稳定价格
+        direction: zh_to_en
+        items:
+          - zh: 欧佩克减产，想托住国际油价。
+            answer: OPEC cuts were meant to stabilize prices for crude.
+            hint: for crude
+          - zh: 书店会员卡送券，避免教材涨价吓跑学生。
+            answer: The loyalty program helped stabilize prices on textbooks.
+            hint: on textbooks
+          - zh: 同城拼车补贴退出前，平台用算法限价。
+            answer: The app used caps to stabilize prices before subsidies ended.
+            hint: before subsidies ended
+      - key: stabilize-system-other
+        type: pattern_drill
+        title: 说稳住别的系统
+        pattern: stabilize the system
+        patternMeaning: 稳定系统
+        direction: zh_to_en
+        items:
+          - zh: 电厂切备用线路，别让整片城区再停电。
+            answer: Operators switched lines to stabilize the system for the grid.
+            hint: for the grid
+          - zh: 灌溉总阀坏了，农民连夜修涵闸保水位。
+            answer: Farmers repaired gates overnight to stabilize the system.
+            hint: overnight
+          - zh: 医院血库告急，调度中心先稳住供血节奏。
+            answer: Dispatch acted fast to stabilize the system for blood supply.
+            hint: for blood supply
+      - key: stabilize-prices-build
+        type: sentence_decomposition
+        title: 把稳住价格说完整
+        sourceKind: chunk
+        sourceText: stabilize prices
+        fullSentence: Fearing panic buying, the city released strategic reserves because the policy was intended to stabilize prices through the winter.
+        fullSentenceZh: 担心抢购，市里动用储备，因为政策就是要用过冬储备把价格稳住。
+        levels:
+          - level: 1
+            label: 核心句
+            en: The policy was intended to stabilize prices.
+            zh: 政策旨在稳定价格。
+            highlight: ''
+            hint: 先说意在稳价
+          - level: 2
+            label: 加时间
+            en: The policy was intended to stabilize prices through the winter.
+            zh: 政策旨在整个冬天把价格稳住。
+            highlight: through the winter
+            hint: 加上整个冬天
+          - level: 3
+            label: 完整句
+            en: Fearing panic buying, the city released strategic reserves because the policy was intended to stabilize prices through the winter.
+            zh: 担心抢购，市里动用储备，因为政策就是要用过冬储备把价格稳住。
+            highlight: Fearing panic buying
+            hint: 补上担心抢购
+      - key: stabilize-situation-build
+        type: sentence_decomposition
+        title: 把先稳住局面说完整
+        sourceKind: chunk
+        sourceText: stabilize the situation first
+        fullSentence: "Protesters blocked the gate, so security asked leaders to stabilize the situation first before announcing any concessions."
+        fullSentenceZh: 抗议者堵了大门，安保请领导先稳住局面，再宣布任何让步。
+        levels:
+          - level: 1
+            label: 核心句
+            en: Stabilize the situation first.
+            zh: 先稳住局面。
+            highlight: ''
+            hint: 先说先稳住局面
+          - level: 2
+            label: 加请求者
+            en: Security asked leaders to stabilize the situation first.
+            zh: 安保请领导先稳住局面。
+            highlight: Security asked leaders
+            hint: 加上安保请领导
+          - level: 3
+            label: 完整句
+            en: "Protesters blocked the gate, so security asked leaders to stabilize the situation first before announcing any concessions."
+            zh: 抗议者堵了大门，安保请领导先稳住局面，再宣布任何让步。
+            highlight: before announcing any concessions
+            hint: 补上再宣布让步

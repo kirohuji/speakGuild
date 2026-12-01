@@ -1,0 +1,43 @@
+learning:
+  exercises:
+    pipeline:
+      - key: let-you-know
+        kind: chunk
+        type: chunk_substitution
+        title: I'll let you know：今晚、还不确定、她、有变化
+        chunk: I'll let you know.
+        chunkMeaning: 我确定后告诉你。
+        direction: zh_to_en
+        items:
+          - zh: 我确定后告诉你。
+            answer: I'll let you know.
+            hint: 现在还不能定
+          - zh: 我今晚告诉你。
+            answer: I'll let you know tonight.
+            hint: tonight 是今晚再确认
+          - zh: 我还不确定，确定后告诉你。
+            answer: I'm not sure yet. I'll let you know.
+            hint: not sure yet 是还不确定
+          - zh: 她明天告诉我。
+            answer: She'll let me know tomorrow.
+            hint: let me know 是告诉我
+          - zh: 好，如果有变化我会告诉你。
+            answer: Great. I'll let you know if anything changes.
+            hint: if anything changes 是如果有变化
+      - key: let-you-know-listen
+        kind: chunk
+        type: chunk_substitution
+        title: 听懂回头告诉你
+        chunk: I'll let you know.
+        chunkMeaning: 我确定后告诉你。
+        direction: en_to_zh
+        items:
+          - en: I'll let you know this weekend.
+            answer: 我这个周末告诉你。
+            hint: this weekend 是这个周末
+          - en: He'll let us know tonight.
+            answer: 他今晚告诉我们。
+            hint: us 是我们
+          - en: 'A: Can you come this weekend? B: I''m not sure yet. I''ll let you know.'
+            answer: A：你这个周末能来吗？B：我还不确定，到时候告诉你。
+            hint: come this weekend 是这个周末来

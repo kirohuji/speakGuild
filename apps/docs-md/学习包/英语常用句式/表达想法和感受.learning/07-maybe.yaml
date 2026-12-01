@@ -1,0 +1,41 @@
+learning:
+  exercises:
+    pipeline:
+      - key: maybe
+        type: pattern_drill
+        title: Maybe：他累了、早点走、下次、备用方案
+        pattern: Maybe [clause].
+        patternMeaning: 也许……
+        direction: zh_to_en
+        items:
+          - zh: 也许他只是累了。
+            answer: Maybe he's just tired.
+            hint: Maybe 放在句首
+          - zh: 也许我们应该早点走。
+            answer: Maybe we should leave early.
+            hint: leave early 是早点走
+          - zh: 也许下次吧。
+            answer: Maybe next time.
+            hint: next time 是下次
+          - zh: 不是一定。也许我们得准备个备用方案。
+            answer: It's not for sure. Maybe we need a backup plan.
+            hint: a backup plan 是备用方案
+          - zh: 你今晚想去吗？下次吧。
+            answer: 'A: Do you want to go tonight? B: Maybe next time.'
+            hint: Maybe next time 是委婉拒绝
+      - key: maybe-listen
+        type: pattern_drill
+        title: 听懂 Maybe
+        pattern: Maybe [clause].
+        patternMeaning: 也许……
+        direction: en_to_zh
+        items:
+          - en: Maybe we could just go somewhere nearby.
+            answer: 也许我们可以就去附近转转。
+            hint: somewhere nearby 是附近
+          - en: Maybe she's busy.
+            answer: 也许她很忙。
+            hint: 换成 she
+          - en: 'A: Do you want to go tonight? B: Maybe next time.'
+            answer: A：你今晚想去吗？B：下次吧。
+            hint: Maybe next time 是下次吧

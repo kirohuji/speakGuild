@@ -2,6 +2,7 @@ import { UpdateMembershipDto } from './dto/update-membership.dto';
 import { Injectable, NotFoundException, ForbiddenException, BadRequestException } from '@nestjs/common';
 import { PrismaService } from '../../common/prisma/prisma.service';
 import { PaginationDto, toPageResult } from '../../common/dto/pagination.dto';
+import { LearningStatisticsService } from '../../common/learning-statistics/learning-statistics.service';
 import { UpdateUserRoleDto } from './dto/update-user-role.dto';
 import { UpdateUserOtaTestDto } from './dto/update-user-ota-test.dto';
 import { NotificationGateway } from '../notification/notification.gateway';
@@ -13,6 +14,7 @@ export class AdminService {
     private readonly prisma: PrismaService,
     private readonly notificationGateway: NotificationGateway,
     private readonly revenueCatService: RevenueCatService,
+    private readonly learningStatistics: LearningStatisticsService,
   ) {}
 
   // ─── 用户管理 ──────────────────────────────────────────────
@@ -233,6 +235,7 @@ export class AdminService {
       warmupAttempts,
       practiceSessions,
       storyRecords,
+      learningStats,
     ] = await Promise.all([
       this.prisma.userSceneProgress.findMany({
         where: { userId },
@@ -295,6 +298,7 @@ export class AdminService {
         orderBy: { createdAt: 'desc' },
         take: 10,
       }),
+      this.learningStatistics.get(userId),
     ]);
 
     const today = new Date();
@@ -410,6 +414,12 @@ export class AdminService {
         passedCount: storyPassedCount,
         xpEarned: storyXpAgg._sum.xpEarned ?? 0,
         recentRecords: storyRecords,
+      },
+      statistics: {
+        activeSeconds: Number(learningStats.activeSeconds) || 0,
+        activeDays: Number(learningStats.activeDays) || 0,
+        currentStreakDays: Number(learningStats.currentStreakDays) || 0,
+        uniqueQuestionsAnswered: Number(learningStats.uniqueQuestionsAnswered) || 0,
       },
     };
   }

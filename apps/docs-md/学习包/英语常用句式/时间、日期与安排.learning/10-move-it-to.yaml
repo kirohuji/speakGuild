@@ -1,0 +1,41 @@
+learning:
+  exercises:
+    pipeline:
+      - key: move-it-to
+        type: pattern_drill
+        title: move it to：周五、晚一点、四点、明天
+        pattern: Can we move it to [time]?
+        patternMeaning: 我们可以改到……吗？
+        direction: zh_to_en
+        items:
+          - zh: 我们可以改到周五吗？
+            answer: Can we move it to Friday?
+            hint: move it to 是改到另一个时间
+          - zh: 我们可以改到晚一点吗？
+            answer: Can we move it to later in the day?
+            hint: later in the day 是当天晚一点
+          - zh: 我们可以改到四点吗？
+            answer: Can we move it to four?
+            hint: four 是四点
+          - zh: 改不到周五。可以改到周六吗？
+            answer: We can't move it to Friday. Can we move it to Saturday?
+            hint: can't move it 是改不了
+          - zh: 临时有点事，我们可以改到明天吗？可以。
+            answer: 'A: Something came up. Can we move it to tomorrow? B: Sure.'
+            hint: Something came up 是临时有事
+      - key: move-it-to-listen
+        type: pattern_drill
+        title: 听懂改到某个时间
+        pattern: Can we move it to [time]?
+        patternMeaning: 我们可以改到……吗？
+        direction: en_to_zh
+        items:
+          - en: Can they move it to next week?
+            answer: 他们可以改到下周吗？
+            hint: 换成 they
+          - en: Can we move it to tomorrow afternoon?
+            answer: 我们可以改到明天下午吗？
+            hint: tomorrow afternoon 是明天下午
+          - en: 'A: Something came up. Can we move it to four? B: Yeah, four is fine.'
+            answer: A：临时有点事。我们可以改到四点吗？B：可以，四点没问题。
+            hint: four is fine 是四点可以

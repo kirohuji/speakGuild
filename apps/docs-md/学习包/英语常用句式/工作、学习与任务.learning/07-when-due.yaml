@@ -1,0 +1,41 @@
+learning:
+  exercises:
+    pipeline:
+      - key: when-due
+        type: pattern_drill
+        title: When is it due：报告、作业、她的演示、不是今天
+        pattern: When is [something] due?
+        patternMeaning: ……什么时候截止？
+        direction: zh_to_en
+        items:
+          - zh: 报告什么时候截止？
+            answer: When is the report due?
+            hint: due 是到该交的时候
+          - zh: 这个作业什么时候交？
+            answer: When is this assignment due?
+            hint: this assignment 是这个作业
+          - zh: 她的演示什么时候截止？
+            answer: When is her presentation due?
+            hint: her presentation 是她的演示
+          - zh: 报告不是今天交。那什么时候截止？
+            answer: The report isn't due today. When is it due?
+            hint: isn't due today 是今天不截止
+          - zh: 这个什么时候截止？周五下午之前。
+            answer: 'A: When is this due? B: By Friday afternoon.'
+            hint: By Friday afternoon 是周五下午之前
+      - key: when-due-listen
+        type: pattern_drill
+        title: 听懂什么时候截止
+        pattern: When is [something] due?
+        patternMeaning: ……什么时候截止？
+        direction: en_to_zh
+        items:
+          - en: When is the homework due?
+            answer: 作业什么时候交？
+            hint: homework 是作业
+          - en: It's due tomorrow.
+            answer: 明天截止。
+            hint: due tomorrow 是明天截止
+          - en: 'A: When is the assignment due? B: Tomorrow morning.'
+            answer: A：这个作业什么时候交？B：明天早上。
+            hint: Tomorrow morning 是明天早上

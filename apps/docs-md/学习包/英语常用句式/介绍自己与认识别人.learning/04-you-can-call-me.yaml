@@ -1,0 +1,41 @@
+learning:
+  exercises:
+    pipeline:
+      - key: call-me
+        type: pattern_drill
+        title: You can call me：换称呼、否定和别人的称呼
+        pattern: You can call me [name].
+        patternMeaning: 你可以叫我……
+        direction: zh_to_en
+        items:
+          - zh: 你可以叫我 Sam。
+            answer: You can call me Sam.
+            hint: 直接给对方一个称呼
+          - zh: 我的朋友都叫我 Alex。
+            answer: My friends call me Alex.
+            hint: 换成朋友怎么叫我，不必加 can
+          - zh: 别叫我 Alexander，你可以叫我 Alex。
+            answer: Don't call me Alexander. You can call me Alex.
+            hint: 先否定全名，再给简称
+          - zh: 当然可以，不过你可以叫我 Dan。
+            answer: Sure, but you can call me Dan.
+            hint: 先答应，再用 but 改称呼
+          - zh: 你可以叫她 Lisa，不用叫陈小姐。
+            answer: You can call her Lisa, not Miss Chen.
+            hint: 换成她，用 call her
+      - key: call-me-listen
+        type: pattern_drill
+        title: 听懂别人希望怎么被称呼
+        pattern: You can call me [name].
+        patternMeaning: 你可以叫我……
+        direction: en_to_zh
+        items:
+          - en: You can call me Fang.
+            answer: 你可以叫我芳。
+            hint: Fang 是希望被使用的称呼
+          - en: My name is Wang Fang, but you can call me Fang.
+            answer: 我叫王芳，不过你可以叫我芳。
+            hint: 全名在前，简称在 but 后面
+          - en: 'A: Is Daniel okay? B: Sure, but you can call me Dan.'
+            answer: A：叫你 Daniel 可以吗？B：当然，不过你可以叫我 Dan。
+            hint: okay 是在确认称呼

@@ -1,0 +1,41 @@
+learning:
+  exercises:
+    pipeline:
+      - key: pretty
+        type: pattern_drill
+        title: Pretty：挺好、挺忙、挺累、挺安静
+        pattern: Pretty [adjective].
+        patternMeaning: 挺……的。
+        direction: zh_to_en
+        items:
+          - zh: 挺好的。
+            answer: Pretty good.
+            hint: pretty 是程度副词，不是漂亮
+          - zh: 我今天挺累的。
+            answer: I'm pretty tired today.
+            hint: I'm pretty + 形容词
+          - zh: 挺忙的。
+            answer: Pretty busy.
+            hint: 可单独回答
+          - zh: 不太好。挺累的。
+            answer: Not great. I'm pretty tired.
+            hint: Not great 先否定
+          - zh: 周末过得怎么样？挺好的。
+            answer: 'A: How was your weekend? B: Pretty good.'
+            hint: Pretty good 可单独回答
+      - key: pretty-listen
+        type: pattern_drill
+        title: 听懂 Pretty
+        pattern: Pretty [adjective].
+        patternMeaning: 挺……的。
+        direction: en_to_zh
+        items:
+          - en: I'm pretty busy today.
+            answer: 我今天挺忙的。
+            hint: today 是今天
+          - en: Pretty quiet.
+            answer: 挺安静的。
+            hint: quiet 是安静
+          - en: 'A: How was your day? B: Pretty good.'
+            answer: A：你今天过得怎么样？B：挺好的。
+            hint: Pretty good 是挺好

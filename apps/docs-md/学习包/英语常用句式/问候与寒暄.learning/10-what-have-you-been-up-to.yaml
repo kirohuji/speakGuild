@@ -1,0 +1,43 @@
+learning:
+  exercises:
+    pipeline:
+      - key: what-up-to
+        kind: chunk
+        type: chunk_substitution
+        title: What have you been up to：最近、工作很多、老样子
+        chunk: What have you been up to?
+        chunkMeaning: 你最近都在忙什么？
+        direction: zh_to_en
+        items:
+          - zh: 你最近都在忙什么？
+            answer: What have you been up to lately?
+            hint: lately 是最近
+          - zh: 最近都在忙什么？最近一直工作挺多的。
+            answer: 'A: What have you been up to? B: I''ve been working a lot lately.'
+            hint: working a lot 是工作很多
+          - zh: 最近在忙什么？没什么，还是老样子。
+            answer: 'A: What have you been up to? B: Not much. Just the usual.'
+            hint: Just the usual 是老样子
+          - zh: 别问我现在在做什么。问最近在忙什么。
+            answer: Don't ask what I'm doing. Ask what I've been up to.
+            hint: What are you doing 是现在
+          - zh: 是吗？最近都在忙什么？
+            answer: Really? What have you been up to?
+            hint: Really 是承接对方说忙
+      - key: what-up-to-listen
+        kind: chunk
+        type: chunk_substitution
+        title: 听懂最近在忙什么
+        chunk: What have you been up to?
+        chunkMeaning: 你最近都在忙什么？
+        direction: en_to_zh
+        items:
+          - en: What have you been up to?
+            answer: 你最近都在忙什么？
+            hint: up to 是在忙、在做
+          - en: What has she been up to lately?
+            answer: 她最近都在忙什么？
+            hint: 换成 she
+          - en: 'A: What have you been up to? B: I''ve been working on a new project.'
+            answer: A：最近都在忙什么？B：我最近一直在做一个新项目。
+            hint: working on a new project 是做新项目

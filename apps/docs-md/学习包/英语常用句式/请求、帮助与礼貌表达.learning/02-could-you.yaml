@@ -1,0 +1,41 @@
+learning:
+  exercises:
+    pipeline:
+      - key: could-you
+        type: pattern_drill
+        title: Could you：发文件、演示、看文件、修格式
+        pattern: Could you [verb phrase]?
+        patternMeaning: 可以麻烦你……吗？
+        direction: zh_to_en
+        items:
+          - zh: 你可以把文件发给我吗？
+            answer: Could you send me the file?
+            hint: Could you 比 Can you 更柔和
+          - zh: 你能给我演示一下这个怎么用吗？
+            answer: Could you show me how this works?
+            hint: show me how this works 是演示怎么用
+          - zh: 她可以帮我看一下这个文件吗？
+            answer: Could she take a look at this file?
+            hint: take a look at 是看一下
+          - zh: 别用 Can you。对不太熟的人用 Could you。
+            answer: Don't use Can you. Use Could you with people you don't know well.
+            hint: Could you 更礼貌
+          - zh: 你能给我演示一下这个怎么用吗？当然。
+            answer: 'A: Could you show me how this works? B: Of course.'
+            hint: Of course 是当然
+      - key: could-you-listen
+        type: pattern_drill
+        title: 听懂 Could you
+        pattern: Could you [verb phrase]?
+        patternMeaning: 可以麻烦你……吗？
+        direction: en_to_zh
+        items:
+          - en: Could you take a look at this file?
+            answer: 你可以帮我看一下这个文件吗？
+            hint: take a look at 是看一下
+          - en: Could you fix the formatting?
+            answer: 你可以把格式调整一下吗？
+            hint: fix the formatting 是调整格式
+          - en: 'A: Could you show me how this works? B: Of course.'
+            answer: A：你能给我演示一下这个怎么用吗？B：当然。
+            hint: Of course 是当然

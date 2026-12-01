@@ -1,0 +1,386 @@
+learning:
+  exercises:
+    pipeline:
+      - key: reduce-costs
+        kind: chunk
+        type: chunk_substitution
+        title: 说降低成本
+        chunk: reduce costs
+        chunkMeaning: 削减开支
+        direction: zh_to_en
+        items:
+          - zh: 我们要降低成本。
+            answer: We need to reduce costs.
+            hint: We need to
+          - zh: 换云厂商谈判，财务希望能把运营成本压下去。
+            answer: Finance hopes to reduce costs by renegotiating with the cloud vendor.
+            hint: cloud vendor
+          - zh: 远程办公推广后，公司办公场地费明显少了。
+            answer: After remote work expanded, the company managed to reduce costs on office space.
+            hint: office space
+      - key: reduce-processing-by
+        kind: chunk
+        type: chunk_substitution
+        title: 说把处理时间缩短百分之三十
+        chunk: change reduced processing time by 30%
+        chunkMeaning: 改动让处理快三成
+        direction: zh_to_en
+        items:
+          - zh: 这次改动把处理时间缩短了百分之三十。
+            answer: The change reduced processing time by 30%.
+            hint: reduced processing time by
+          - zh: 批处理脚本重写后，对账速度一下子快了三成。
+            answer: Rewriting the batch script reduced processing time by 30%.
+            hint: batch script
+          - zh: 并行跑任务以后，渲染耗时比原来少了三成。
+            answer: Running tasks in parallel reduced processing time by 30%.
+            hint: in parallel
+      - key: reduced-number-to-five
+        kind: chunk
+        type: chunk_substitution
+        title: 说把数量减到五个
+        chunk: reduced the number to five
+        chunkMeaning: 将数目降到五
+        direction: zh_to_en
+        items:
+          - zh: 我们把数量减少到了五个。
+            answer: We reduced the number to five.
+            hint: reduced the number to
+          - zh: 评审太冗长，主持人把发言名额压到五人。
+            answer: The host reduced the number of speakers to five.
+            hint: speakers
+          - zh: 为了控风险，项目组把并行试验减到五个版本。
+            answer: To control risk, the team reduced the number of trials to five.
+            hint: trials
+      - key: reduce-risk-of-loss
+        kind: chunk
+        type: chunk_substitution
+        title: 说降低数据丢失风险
+        chunk: backups reduce the risk of data loss
+        chunkMeaning: 备份降低丢数风险
+        direction: zh_to_en
+        items:
+          - zh: 备份能降低数据丢失的风险。
+            answer: Backups reduce the risk of data loss.
+            hint: Backups reduce
+          - zh: 双机热备加上定时快照，事故概率会小很多。
+            answer: Hot standby plus snapshots reduce the risk of data loss.
+            hint: snapshots
+          - zh: 异地容灾不便宜，但真出故障时你会庆幸做过。
+            answer: Off-site disaster recovery reduces the risk of data loss when things fail.
+            hint: disaster recovery
+      - key: workload-has-been-reduced
+        kind: chunk
+        type: chunk_substitution
+        title: 说工作量已被减轻
+        chunk: workload has been reduced
+        chunkMeaning: 工作量已被削减
+        direction: zh_to_en
+        items:
+          - zh: 工作量已经减少了。
+            answer: The workload has been reduced.
+            hint: has been reduced
+          - zh: 自动化报表上线后，分析师加班明显少了。
+            answer: After automated reports shipped, the workload has been reduced for analysts.
+            hint: analysts
+          - zh: 新人接手重复活之后，老员工的负担终于轻了。
+            answer: Once juniors took over repetitive tasks, senior staff's workload has been reduced.
+            hint: senior staff
+      - key: significantly-reduce-memory
+        kind: chunk
+        type: chunk_substitution
+        title: 说显著降低内存占用
+        chunk: this significantly reduces memory usage
+        chunkMeaning: 这能明显省内存
+        direction: zh_to_en
+        items:
+          - zh: 这样能显著减少内存占用。
+            answer: This significantly reduces memory usage.
+            hint: memory usage
+          - zh: 改用流式解析后，大文件导入不再吃满内存。
+            answer: Streaming parse significantly reduces memory usage on large imports.
+            hint: large imports
+          - zh: 删掉冗余缓存层，监控图上的内存曲线立马好看多了。
+            answer: Removing the redundant cache layer significantly reduces memory usage.
+            hint: redundant cache layer
+      - key: reduce-costs-not-quality
+        kind: chunk
+        type: chunk_substitution
+        title: 说不降质的情况下省钱
+        chunk: reduce costs without reducing quality
+        chunkMeaning: 降低成本但不损质量
+        direction: zh_to_en
+        items:
+          - zh: 我们要在不影响质量的前提下降低成本。
+            answer: We need to reduce costs without reducing quality.
+            hint: without reducing quality
+          - zh: 采购换了更便宜的包材，但品控指标一点没动。
+            answer: Procurement cut packaging spend but reduced costs without reducing quality.
+            hint: packaging spend
+          - zh: 优化物流路线能省钱，顾客收到的货不能变差。
+            answer: Optimizing routes can reduce costs without reducing quality for customers.
+            hint: Optimizing routes
+      - key: reduce-complexity
+        kind: chunk
+        type: chunk_substitution
+        title: 说降低复杂度
+        chunk: new design reduces complexity
+        chunkMeaning: 新设计更简单
+        direction: zh_to_en
+        items:
+          - zh: 新设计降低了复杂度。
+            answer: The new design reduces complexity.
+            hint: The new design
+          - zh: 把五个微服务并成两个，维护轻松多了。
+            answer: Merging five microservices into two reduces complexity.
+            hint: microservices
+          - zh: 表单字段砍一半，用户填起来也没那么费劲了。
+            answer: Cutting form fields in half reduces complexity for users.
+            hint: form fields
+      - key: reduce-stress
+        kind: chunk
+        type: chunk_substitution
+        title: 说减轻压力
+        chunk: exercise may help reduce stress
+        chunkMeaning: 运动有助减压
+        direction: zh_to_en
+        items:
+          - zh: 锻炼可能有助于减压。
+            answer: Exercise may help reduce stress.
+            hint: may help
+          - zh: 散步二十分钟，常常比刷手机更能让人松一口气。
+            answer: A twenty-minute walk may help reduce stress more than scrolling.
+            hint: twenty-minute walk
+          - zh: 把待办拆小步，心理上压力会小一些。
+            answer: Breaking todos into small steps may help reduce stress.
+            hint: small steps
+      - key: reduce-dependence-manual
+        kind: chunk
+        type: chunk_substitution
+        title: 说减少对人工的依赖
+        chunk: system reduces dependence on manual work
+        chunkMeaning: 系统少靠人手
+        direction: zh_to_en
+        items:
+          - zh: 这套系统减少了对人工操作的依赖。
+            answer: The system reduces dependence on manual work.
+            hint: manual work
+          - zh: RPA 跑通审批后，文员重复点鼠标的日子少了。
+            answer: RPA on approvals reduces dependence on manual work in the office.
+            hint: RPA
+          - zh: 自助查询上线，柜台前排队的人自然就少了。
+            answer: Self-service lookup reduces dependence on manual work at the counter.
+            hint: Self-service lookup
+      - key: reduce-hesitation-speaking
+        kind: chunk
+        type: chunk_substitution
+        title: 说练习能减少开口犹豫
+        chunk: practicing common structures can reduce hesitation when speaking
+        chunkMeaning: 练熟结构少卡顿
+        direction: zh_to_en
+        items:
+          - zh: 练习常用结构能减少说话时的犹豫。
+            answer: Practicing common structures can reduce hesitation when speaking.
+            hint: when speaking
+          - zh: 把 chunk 跟读到脱口而出，卡顿会少很多。
+            answer: Drilling chunks until automatic can reduce hesitation when speaking.
+            hint: Drilling chunks
+          - zh: 先想好主干再补细节，嘴上就不那么容易打结。
+            answer: Planning the main clause first can reduce hesitation when speaking English.
+            hint: main clause
+      - key: reduce-listen
+        kind: chunk
+        type: chunk_substitution
+        title: 听懂 reduce 相关表达
+        chunk: reduce
+        chunkMeaning: 减少；降低
+        direction: en_to_zh
+        items:
+          - en: Backups reduce the risk of data loss, but they don't eliminate it.
+            answer: 备份能降低数据丢失的风险，但不能完全消除。
+            hint: don't eliminate
+          - en: We reduced costs without reducing quality last quarter.
+            answer: 上季度我们在不降质量的前提下降低了成本。
+            hint: last quarter
+          - en: The new design reduces complexity, so onboarding is faster.
+            answer: 新设计降低了复杂度，上手因此更快。
+            hint: onboarding is faster
+      - key: reduce-state
+        type: vocab_sentence_building
+        title: 说 reduce 与 by、to、without
+        vocabWord: reduce
+        vocabMeaning: 减少；降低
+        direction: zh_to_en
+        patterns:
+          - chunk: reduce by
+            items:
+              - zh: 我们把损耗降低了百分之十二。
+                answer: We reduced waste by 12%.
+                hint: waste
+              - zh: 培训把误操作率减了两成。
+                answer: Training reduced error rates by 20%.
+                hint: error rates
+          - chunk: reduce to
+            items:
+              - zh: 审批环节从七步减到三步。
+                answer: We reduced approval steps to three.
+                hint: approval steps
+              - zh: 团队把可选套餐压到两种。
+                answer: The team reduced plan choices to two.
+                hint: plan choices
+          - chunk: reduce without
+            items:
+              - zh: 我们想减人手但不砍服务质量。
+                answer: We want to reduce headcount without cutting service quality.
+                hint: headcount
+              - zh: 优化算法能省电而不牺牲速度。
+                answer: Better algorithms reduce power use without sacrificing speed.
+                hint: power use
+      - key: reduced-by-other
+        type: pattern_drill
+        title: 说把某物减少了多少
+        pattern: We reduced [something] by [amount].
+        patternMeaning: 将……减少了……
+        direction: zh_to_en
+        items:
+          - zh: 我们把运费砍了百分之十八。
+            answer: We reduced shipping fees by 18%.
+            hint: shipping fees
+          - zh: 运维把发布窗口从两小时缩到四十分钟。
+            answer: Ops reduced release windows from two hours to forty minutes.
+            hint: release windows
+          - zh: 设计把配色从十二种减到六种。
+            answer: Design reduced the color palette by half.
+            hint: color palette
+      - key: reduced-to-other
+        type: pattern_drill
+        title: 说把某物减到某水平
+        pattern: We reduced [something] to [amount].
+        patternMeaning: 把……减至……
+        direction: zh_to_en
+        items:
+          - zh: 他们把在制品库存压到三天用量。
+            answer: They reduced WIP inventory to a three-day supply.
+            hint: WIP inventory
+          - zh: 学校把班级人数上限降到二十五人。
+            answer: The school reduced class caps to twenty-five students.
+            hint: class caps
+          - zh: 客户要求把回复 SLA 降到四小时内。
+            answer: The client asked us to reduce response SLA to within four hours.
+            hint: response SLA
+      - key: reduce-risk-other
+        type: pattern_drill
+        title: 说降低某种风险
+        pattern: reduce the risk of
+        patternMeaning: 降低……风险
+        direction: zh_to_en
+        items:
+          - zh: 戴口罩能降低感染风险。
+            answer: Masks reduce the risk of infection.
+            hint: infection
+          - zh: 分阶段上线能降低生产事故风险。
+            answer: Phased rollouts reduce the risk of production incidents.
+            hint: production incidents
+          - zh: 签合同前尽职能降低法律风险。
+            answer: Due diligence reduces the risk of legal disputes before signing.
+            hint: legal disputes
+      - key: significantly-reduce-other
+        type: pattern_drill
+        title: 说显著减少某事物
+        pattern: significantly reduce
+        patternMeaning: 显著降低
+        direction: zh_to_en
+        items:
+          - zh: 新滤镜显著减少了噪点。
+            answer: The new filter significantly reduces noise.
+            hint: noise
+          - zh: 弹性作息显著减少了通勤焦虑。
+            answer: Flexible hours significantly reduce commute stress.
+            hint: commute stress
+          - zh: 合并接口显著减少了维护工作量。
+            answer: Merging APIs significantly reduces maintenance work.
+            hint: maintenance work
+      - key: reduce-complexity-other
+        type: pattern_drill
+        title: 说在别处降低复杂度
+        pattern: reduce complexity
+        patternMeaning: 降低复杂度
+        direction: zh_to_en
+        items:
+          - zh: 统一错误码能降低对接复杂度。
+            answer: Unified error codes reduce integration complexity.
+            hint: integration
+          - zh: 用模板写邮件能减少措辞上的纠结。
+            answer: Email templates reduce complexity when wording messages.
+            hint: wording messages
+          - zh: 把配置收敛到一个面板，新人更好上手。
+            answer: One settings panel reduces complexity for newcomers.
+            hint: newcomers
+      - key: reduce-stress-other
+        type: pattern_drill
+        title: 说用别的方式减压
+        pattern: reduce stress
+        patternMeaning: 减轻压力
+        direction: zh_to_en
+        items:
+          - zh: 早点睡真的能减轻压力。
+            answer: Sleeping earlier can reduce stress.
+            hint: Sleeping earlier
+          - zh: 跟朋友说清楚Deadline，心理负担会轻点。
+            answer: Being honest about deadlines can reduce stress with friends.
+            hint: about deadlines
+          - zh: 整理桌面有时比喝咖啡更能让人平静。
+            answer: Tidying the desk can reduce stress better than more coffee.
+            hint: Tidying the desk
+      - key: reduce-costs-build
+        type: sentence_decomposition
+        title: 把降低成本说完整
+        sourceKind: chunk
+        sourceText: reduce costs
+        fullSentence: To stay competitive, we must reduce costs without reducing quality, so every team is reviewing waste this quarter.
+        fullSentenceZh: 为保持竞争力，我们必须在不降质的前提下压成本，所以各部门本季都在查浪费。
+        levels:
+          - level: 1
+            label: 核心句
+            en: We must reduce costs.
+            zh: 我们必须降低成本。
+            highlight: ''
+            hint: 先说压成本
+          - level: 2
+            label: 加条件
+            en: We must reduce costs without reducing quality.
+            zh: 我们必须在不降质的前提下降低成本。
+            highlight: without reducing quality
+            hint: 加上不降质
+          - level: 3
+            label: 完整句
+            en: To stay competitive, we must reduce costs without reducing quality, so every team is reviewing waste this quarter.
+            zh: 为保持竞争力，我们必须在不降质的前提下压成本，所以各部门本季都在查浪费。
+            highlight: reviewing waste this quarter
+            hint: 补上竞争力和查浪费
+      - key: reduced-by-build
+        type: sentence_decomposition
+        title: 把 reduced by 说完整
+        sourceKind: chunk
+        sourceText: change reduced processing time by 30%
+        fullSentence: After we parallelized the job, the change reduced processing time by 30%, and finance finally met the month-end close deadline.
+        fullSentenceZh: 任务并行化后，改动把处理时间缩短三成，财务终于在月底前关账了。
+        levels:
+          - level: 1
+            label: 核心句
+            en: The change reduced processing time by 30%.
+            zh: 改动把处理时间缩短了百分之三十。
+            highlight: ''
+            hint: 先说缩短三成
+          - level: 2
+            label: 加背景
+            en: After we parallelized the job, the change reduced processing time by 30%.
+            zh: 任务并行化后，改动把处理时间缩短了百分之三十。
+            highlight: parallelized the job
+            hint: 加上并行化
+          - level: 3
+            label: 完整句
+            en: After we parallelized the job, the change reduced processing time by 30%, and finance finally met the month-end close deadline.
+            zh: 任务并行化后，改动把处理时间缩短三成，财务终于在月底前关账了。
+            highlight: month-end close deadline
+            hint: 补上财务关账

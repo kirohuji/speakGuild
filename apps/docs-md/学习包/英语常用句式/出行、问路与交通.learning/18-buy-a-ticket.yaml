@@ -1,0 +1,41 @@
+learning:
+  exercises:
+    pipeline:
+      - key: buy-a-ticket
+        type: pattern_drill
+        title: Where can I buy a ticket：这里、车上、售票处
+        pattern: Where can I buy a ticket?
+        patternMeaning: 我在哪里可以买票？
+        direction: zh_to_en
+        items:
+          - zh: 我在哪里可以买票？
+            answer: Where can I buy a ticket?
+            hint: buy a ticket 是买票
+          - zh: 我可以在这里买票吗？
+            answer: Can I buy a ticket here?
+            hint: here 是这里
+          - zh: 她可以在公交车上买票吗？
+            answer: Can she buy a ticket on the bus?
+            hint: on the bus 是在车上
+          - zh: 别在网上买。在售票处买。
+            answer: Don't buy it online. Buy a ticket at the ticket office.
+            hint: ticket office 是售票处
+          - zh: 那边有台机器。我可以在那儿买票吗？
+            answer: There's a machine over there. Can I buy a ticket there?
+            hint: there 指那台机器
+      - key: buy-a-ticket-listen
+        type: pattern_drill
+        title: 听懂在哪里买票
+        pattern: Where can I buy a ticket?
+        patternMeaning: 我在哪里可以买票？
+        direction: en_to_zh
+        items:
+          - en: Can I buy a ticket on the train?
+            answer: 我可以在火车上买票吗？
+            hint: on the train 是在火车上
+          - en: You can use the machine over there.
+            answer: 你可以用那边的售票机。
+            hint: machine 这里是售票机
+          - en: 'A: Where can I buy a ticket? B: There''s a machine over there.'
+            answer: A：我在哪里可以买票？B：那边有一台售票机。
+            hint: over there 是那边

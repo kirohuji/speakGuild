@@ -1,0 +1,386 @@
+learning:
+  exercises:
+    pipeline:
+      - key: determine-the-cause
+        kind: chunk
+        type: chunk_substitution
+        title: 说查明原因
+        chunk: determine the cause
+        chunkMeaning: 确定原因
+        direction: zh_to_en
+        items:
+          - zh: 我们还在查根因。
+            answer: We still haven't determined the cause.
+            hint: We still haven't
+          - zh: 质检第一步就是锁定事故源头。
+            answer: Step one is to determine the cause.
+            hint: Step one is to
+          - zh: 风向仪坏了，师傅赶去判因。
+            answer: With the anemometer down, the tech went to determine the cause.
+            hint: With the anemometer down
+      - key: determine-whether-stable
+        kind: chunk
+        type: chunk_substitution
+        title: 说测系统稳不稳
+        chunk: test determines whether the system is stable
+        chunkMeaning: 测试判定系统是否稳定
+        direction: zh_to_en
+        items:
+          - zh: 压测报告写清：还要再看稳态。
+            answer: The stress test determines whether the system is stable.
+            hint: stress test
+          - zh: 今晚跑完全套病例才知道扛不扛得住。
+            answer: After tonight's cases run, the test determines whether the system is stable.
+            hint: After tonight's cases run
+          - zh: 发版门禁就一条：稳态过关才准上线。
+            answer: Release gating means the test determines whether the system is stable before go-live.
+            hint: before go-live
+      - key: determine-how-quickly-recover
+        kind: chunk
+        type: chunk_substitution
+        title: 说定恢复快慢
+        chunk: several factors determine how quickly you recover
+        chunkMeaning: 多因素决定恢复速度
+        direction: zh_to_en
+        items:
+          - zh: 睡眠、营养、心理都能左右康复节奏。
+            answer: Several factors determine how quickly you recover.
+            hint: Several factors determine
+          - zh: 教练在计划里写：负荷与拉伸天数同样关键。
+            answer: In the plan, several factors determine how quickly you recover from strain.
+            hint: from strain
+          - zh: 失陷后要多久重新站稳，看补丁级别和备份。
+            answer: After a breach, several factors determine how quickly you recover.
+            hint: After a breach
+      - key: determined-by-demand
+        kind: chunk
+        type: chunk_substitution
+        title: 说价格由需求定
+        chunk: price is determined by demand
+        chunkMeaning: 价格由需求决定
+        direction: zh_to_en
+        items:
+          - zh: 淡旺季房间价，全看客流。
+            answer: Price is determined by demand.
+            hint: Price is determined by
+          - zh: 黄牛票也是同一套逻辑。
+            answer: Scalper pricing is determined by demand, too.
+            hint: Scalper pricing
+          - zh: 做市商解释：挂单价随盘口深浅跳动。
+            answer: The market maker said price is determined by demand on each side of the book.
+            hint: on each side of the book
+      - key: determine-the-outcome
+        kind: chunk
+        type: chunk_substitution
+        title: 说一念定输赢
+        chunk: one decision may determine the outcome
+        chunkMeaning: 一个决定可左右结局
+        direction: zh_to_en
+        items:
+          - zh: 临门一脚的阵容调整可能就定胜负。
+            answer: One decision may determine the outcome.
+            hint: One decision may
+          - zh: 陪审团曾提醒：关键证据只呈一次。
+            answer: The jury was told one decision may determine the outcome of the trial.
+            hint: of the trial
+          - zh: 创始人回想：那天拒投资，公司命运就改写。
+            answer: The founder recalled how one decision may determine the outcome of the company.
+            hint: of the company
+      - key: largely-determine-structure
+        kind: chunk
+        type: chunk_substitution
+        title: 说早期选型定结构
+        chunk: early decisions largely determine the final structure
+        chunkMeaning: 早决策大体框定最终结构
+        direction: zh_to_en
+        items:
+          - zh: 脚手架一旦立错，后面全得绕路。
+            answer: Early decisions largely determine the final structure.
+            hint: Early decisions largely determine
+          - zh: 架构评审提醒：语言与分库方案要慎重。
+            answer: Architects warn that early decisions largely determine the final structure.
+            hint: Architects warn
+          - zh: 城市规划里，首期路网往往锁死百年格局。
+            answer: In urban plans, early decisions largely determine the final structure of the district.
+            hint: of the district
+      - key: determine-the-value
+        kind: chunk
+        type: chunk_substitution
+        title: 说估值看谁说了算
+        chunk: several factors determine the value
+        chunkMeaning: 多因素决定价值
+        direction: zh_to_en
+        items:
+          - zh: 估值不只贴 P/E，现金、团队都算分。
+            answer: Several factors determine the value.
+            hint: Several factors determine the value
+          - zh: 艺术品拍卖前，专家列六条指标。
+            answer: Before the auction, several factors determine the value of the piece.
+            hint: of the piece
+          - zh: 无形资产更吃品牌和合约年限。
+            answer: For intangibles, several factors determine the value on the balance sheet.
+            hint: on the balance sheet
+      - key: determine-success
+        kind: chunk
+        type: chunk_substitution
+        title: 说毅力定长远成败
+        chunk: consistency may determine long-term success
+        chunkMeaning: 坚持或可决定长期成功
+        direction: zh_to_en
+        items:
+          - zh: 语言输出里，日课比天赋更杀。
+            answer: Consistency may determine long-term success.
+            hint: Consistency may determine
+          - zh: 教练台上只写了一句：别断更。
+            answer: On the slide, consistency may determine long-term success in any craft.
+            hint: in any craft
+          - zh: 复购率数据表明：稳定交付就是护城河。
+            answer: Retention data suggest consistency may determine long-term success.
+            hint: Retention data suggest
+      - key: determine-how-much
+        kind: chunk
+        type: chunk_substitution
+        title: 说算清要多少料
+        chunk: determine how much material we'll need
+        chunkMeaning: 确定需要多少物料
+        direction: zh_to_en
+        items:
+          - zh: 下单前得算清钢筋吨数。
+            answer: We need to determine how much material we'll need.
+            hint: We need to determine
+          - zh: 烘焙师称完模具才敢开烤箱。
+            answer: The baker will determine how much material we'll need for the batch.
+            hint: for the batch
+          - zh: 仓库要盘点后才能报采购量。
+            answer: After counting stock, we'll determine how much material we'll need.
+            hint: After counting stock
+      - key: first-attempt-not-final
+        kind: chunk
+        type: chunk_substitution
+        title: 说首试不定义水平
+        chunk: your first attempt doesn't determine your final ability
+        chunkMeaning: 初次表现不决定最终能力
+        direction: zh_to_en
+        items:
+          - zh: 首测挂科不等于你没天赋。
+            answer: Your first attempt doesn't determine your final ability.
+            hint: Your first attempt doesn't
+          - zh: 导师在复盘会上反复强调这一点。
+            answer: In the review, your mentor said your first attempt doesn't determine your final ability.
+            hint: your mentor said
+          - zh: 口语破冰卡壳，多练几周会翻身。
+            answer: If you froze on day one, remember your first attempt doesn't determine your final ability.
+            hint: froze on day one
+      - key: factors-determine-behavior
+        kind: chunk
+        type: chunk_substitution
+        title: 说多因素定系统行为
+        chunk: several factors together determine how the system behaves
+        chunkMeaning: 多因素共同决定系统表现
+        direction: zh_to_en
+        items:
+          - zh: 负载、版本、缓存策略叠在一起才形塑表现。
+            answer: Several factors together determine how the system behaves.
+            hint: Several factors together determine
+          - zh: SRE 文档里写了温度、湿度、风扇转速三条。
+            answer: In the runbook, several factors together determine how the system behaves under heat.
+            hint: under heat
+          - zh: 模拟沙盘显示：规则一改，轨迹全变。
+            answer: The sandbox shows several factors together determine how the system behaves each run.
+            hint: each run
+      - key: determine-listen
+        kind: chunk
+        type: chunk_substitution
+        title: 听懂查明与决定
+        chunk: determine
+        chunkMeaning: 确定；决定
+        direction: en_to_zh
+        items:
+          - en: We need more data to determine whether the change helped.
+            answer: 还需要更多数据才能判断这次改动有没有用。
+            hint: whether the change helped
+          - en: Price is determined by demand, not by cost alone.
+            answer: 价格由需求决定，不只看成本。
+            hint: not by cost alone
+          - en: Early decisions largely determine the final structure of the product.
+            answer: 早期决策在很大程度上决定了产品的最终结构。
+            hint: final structure
+      - key: determine-state
+        type: vocab_sentence_building
+        title: 说 determine 常见用法
+        vocabWord: determine
+        vocabMeaning: 确定；决定
+        direction: zh_to_en
+        patterns:
+          - chunk: determine the cause
+            items:
+              - zh: 消防队连夜调查起火点。
+                answer: Fire crews worked overnight to determine the cause.
+                hint: worked overnight
+              - zh: 记者追问：谁该给公众交代？
+                answer: Reporters asked who would determine the cause for the public.
+                hint: for the public
+          - chunk: largely determine
+            items:
+              - zh: 童年阅读量很大程度塑造词汇量。
+                answer: Childhood reading largely determines vocabulary size.
+                hint: vocabulary size
+              - zh: 文化底色常框定谈判姿态。
+                answer: Cultural norms largely determine negotiation style.
+                hint: negotiation style
+          - chunk: determine whether
+            items:
+              - zh: 探针要回答：服务还能不能接流量。
+                answer: The probe must determine whether the service can take traffic.
+                hint: can take traffic
+              - zh: 分析师还没判断趋势是不是假突破。
+                answer: Analysts haven't determined whether the trend is a false breakout.
+                hint: false breakout
+      - key: determine-something-other
+        type: pattern_drill
+        title: 在别的事上查清
+        pattern: determine [something]
+        patternMeaning: 查明；确定
+        direction: zh_to_en
+        items:
+          - zh: 气象员要判断台风会不会登陆。
+            answer: Forecasters must determine the landfall window.
+            hint: landfall window
+          - zh: HR 正在核实薪资带宽。
+            answer: HR is determining the pay band.
+            hint: the pay band
+          - zh: 医生测量瞳孔反应来评估意识。
+            answer: Doctors determine consciousness by pupil response.
+            hint: by pupil response
+      - key: determine-whether-other
+        type: pattern_drill
+        title: 说别的真假之争
+        pattern: determine whether [clause]
+        patternMeaning: 判断是否
+        direction: zh_to_en
+        items:
+          - zh: 实验室要验这种菌耐不耐药。
+            answer: The lab must determine whether the strain is drug-resistant.
+            hint: drug-resistant
+          - zh: 审计还在看折扣有没有违规。
+            answer: Auditors are determining whether the discount breached policy.
+            hint: breached policy
+          - zh: 家长想弄清孩子是不是被欺负。
+            answer: Parents want to determine whether their child was bullied.
+            hint: was bullied
+      - key: determine-how-other
+        type: pattern_drill
+        title: 说别的做法怎么定
+        pattern: determine how [clause]
+        patternMeaning: 决定如何
+        direction: zh_to_en
+        items:
+          - zh: 委员会将定如何分账。
+            answer: The committee will determine how revenue is split.
+            hint: revenue is split
+          - zh: 班主任协商放学路队怎么走。
+            answer: The homeroom teacher will determine how students line up after school.
+            hint: line up after school
+          - zh: 算法决定推送多激进。
+            answer: The algorithm determines how aggressively content is promoted.
+            hint: aggressively
+      - key: be-determined-by-other
+        type: pattern_drill
+        title: 说别的结局被什么左右
+        pattern: be determined by [something]
+        patternMeaning: 由……决定
+        direction: zh_to_en
+        items:
+          - zh: 奖杯归属看净胜球。
+            answer: The trophy is determined by goal difference.
+            hint: goal difference
+          - zh: 硕士录取看综合评分。
+            answer: Admission is determined by composite scores.
+            hint: composite scores
+          - zh: 水电费随阶梯价浮动。
+            answer: Utility bills are determined by tiered rates.
+            hint: tiered rates
+      - key: largely-determine-other
+        type: pattern_drill
+        title: 说别的长期走向
+        pattern: largely determine [something]
+        patternMeaning: 大体决定
+        direction: zh_to_en
+        items:
+          - zh: 早教投入多半框定阅读习惯。
+            answer: Early literacy largely determines later reading habits.
+            hint: later reading habits
+          - zh: 选址基本锁死物流成本曲线。
+            answer: Site choice largely determines logistics costs.
+            hint: logistics costs
+          - zh: 章程条款主导分红节奏。
+            answer: Charter clauses largely determine dividend timing.
+            hint: dividend timing
+      - key: determine-success-other
+        type: pattern_drill
+        title: 在别的领域谈成败关键
+        pattern: determine success
+        patternMeaning: 决定成败
+        direction: zh_to_en
+        items:
+          - zh: 执行细节常决定创业生死。
+            answer: Execution details often determine success for startups.
+            hint: for startups
+          - zh: 水下沟通能力决定海豹突防输赢。
+            answer: Underwater comms can determine success on the mission.
+            hint: on the mission
+          - zh: 选角有时比剧本更定票房口碑。
+            answer: Casting can determine success at the box office.
+            hint: at the box office
+      - key: determine-cause-build
+        type: sentence_decomposition
+        title: 把查原因说完整
+        sourceKind: chunk
+        sourceText: determine the cause
+        fullSentence: Before we reopen the line, engineers must determine the cause of the vibration that shut it down last shift.
+        fullSentenceZh: 复产前，工程师必须查明上次班次停车的那次振动的成因。
+        levels:
+          - level: 1
+            label: 核心句
+            en: Engineers must determine the cause.
+            zh: 工程师必须查明原因。
+            highlight: ''
+            hint: 先说必须查原因
+          - level: 2
+            label: 加目的
+            en: Before we reopen the line, engineers must determine the cause.
+            zh: 复产前，工程师得查原因。
+            highlight: Before we reopen the line
+            hint: 补上复产前
+          - level: 3
+            label: 完整句
+            en: Before we reopen the line, engineers must determine the cause of the vibration that shut it down last shift.
+            zh: 复产前，工程师必须查明上次班次停车那次振动的成因。
+            highlight: of the vibration that shut it down last shift
+            hint: 补上那次振动与停车
+      - key: determine-outcome-build
+        type: sentence_decomposition
+        title: 把定结局说完整
+        sourceKind: chunk
+        sourceText: determine the outcome
+        fullSentence: In overtime, one penalty call may determine the outcome of a season fans waited years for.
+        fullSentenceZh: 加时赛里，一次点球判罚可能就决定了球迷等了几年的那个赛季结局。
+        levels:
+          - level: 1
+            label: 核心句
+            en: One call may determine the outcome.
+            zh: 一次判罚可能定结局。
+            highlight: ''
+            hint: 先说一次判罚可能定结局
+          - level: 2
+            label: 加时段
+            en: In overtime, one call may determine the outcome.
+            zh: 加时里，一次判罚可能定结局。
+            highlight: In overtime
+            hint: 补上在加时
+          - level: 3
+            label: 完整句
+            en: In overtime, one penalty call may determine the outcome of a season fans waited years for.
+            zh: 加时里，一次点球判罚可能就决定了球迷等了几年的赛季结局。
+            highlight: of a season fans waited years for
+            hint: 补上球迷等了几年的赛季

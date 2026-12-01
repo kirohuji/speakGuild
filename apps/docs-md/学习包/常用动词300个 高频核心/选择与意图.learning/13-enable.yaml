@@ -1,0 +1,402 @@
+learning:
+  exercises:
+    pipeline:
+      - key: enables-users-work-faster
+        kind: chunk
+        type: chunk_substitution
+        title: 说让用户工作更快
+        chunk: enables users to work faster
+        chunkMeaning: 使用户能更快工作
+        direction: zh_to_en
+        items:
+          - zh: 新工具能让用户更快完成工作。
+            answer: The new tool enables users to work faster.
+            hint: The new tool enables
+          - zh: 快捷键旨在让用户工作得更快。
+            answer: Shortcuts are designed to enable users to work faster.
+            hint: are designed to
+          - zh: 自动化只有用对了，才能让用户工作更快。
+            answer: Automation only enables users to work faster when it's used well.
+            hint: only；when it's used well
+      - key: enables-system-recover
+        kind: chunk
+        type: chunk_substitution
+        title: 说让系统能恢复
+        chunk: enables the system to recover
+        chunkMeaning: 使系统得以恢复
+        direction: zh_to_en
+        items:
+          - zh: 备份机制能让系统恢复。
+            answer: The backup mechanism enables the system to recover.
+            hint: The backup mechanism
+          - zh: 冗余设计使系统在故障后恢复。
+            answer: Redundancy enables the system to recover after a failure.
+            hint: after a failure
+          - zh: 快速回滚让系统几分钟内恢复。
+            answer: Fast rollback enables the system to recover within minutes.
+            hint: within minutes
+      - key: enabled-by-new-technology
+        kind: chunk
+        type: chunk_substitution
+        title: 说得益于新技术
+        chunk: enabled by new technology
+        chunkMeaning: 由新技术实现/促成
+        direction: zh_to_en
+        items:
+          - zh: 远程医疗由新技术所实现。
+            answer: Telemedicine is enabled by new technology.
+            hint: Telemedicine is enabled
+          - zh: 实时翻译由新技术促成。
+            answer: Live translation is enabled by new technology.
+            hint: Live translation is
+          - zh: 这种体验只有靠新技术才能实现。
+            answer: This experience is enabled by new technology alone.
+            hint: This experience is
+      - key: enables-remote-access
+        kind: chunk
+        type: chunk_substitution
+        title: 说实现远程访问
+        chunk: enables remote access
+        chunkMeaning: 使远程访问成为可能
+        direction: zh_to_en
+        items:
+          - zh: VPN 能实现远程访问。
+            answer: A VPN enables remote access.
+            hint: A VPN enables
+          - zh: 云平台为企业实现远程访问。
+            answer: The cloud platform enables remote access for enterprises.
+            hint: for enterprises
+          - zh: 双因素认证下也能安全实现远程访问。
+            answer: With two-factor auth, you can still enable remote access safely.
+            hint: With two-factor auth；safely
+      - key: enable-notifications-settings
+        kind: chunk
+        type: chunk_substitution
+        title: 说在设置里开启通知
+        chunk: enable notifications in Settings
+        chunkMeaning: 在设置中启用通知
+        direction: zh_to_en
+        items:
+          - zh: 请在设置里开启通知。
+            answer: Please enable notifications in Settings.
+            hint: Please enable notifications
+          - zh: 你需要在设置中启用通知才能收到提醒。
+            answer: You need to enable notifications in Settings to get alerts.
+            hint: to get alerts
+          - zh: 换手机后别忘了在设置里重新开启通知。
+            answer: After changing phones, don't forget to enable notifications in Settings again.
+            hint: After changing phones；again
+      - key: enable-collaboration-teams
+        kind: chunk
+        type: chunk_substitution
+        title: 说让跨团队协作
+        chunk: enable collaboration across teams
+        chunkMeaning: 让各团队能协作
+        direction: zh_to_en
+        items:
+          - zh: 共享文档让跨团队协作成为可能。
+            answer: Shared docs enable collaboration across teams.
+            hint: Shared docs enable
+          - zh: 新内线旨在促进团队间协作。
+            answer: The new intranet is meant to enable collaboration across teams.
+            hint: is meant to
+          - zh: 打破信息孤岛才能促进跨团队协作。
+            answer: Breaking silos enables collaboration across teams.
+            hint: Breaking silos
+      - key: enables-offline-use
+        kind: chunk
+        type: chunk_substitution
+        title: 说支持离线使用
+        chunk: enables offline use
+        chunkMeaning: 支持离线使用
+        direction: zh_to_en
+        items:
+          - zh: 缓存功能支持离线使用。
+            answer: Caching enables offline use.
+            hint: Caching enables
+          - zh: 这个版本首次支持离线使用。
+            answer: This release enables offline use for the first time.
+            hint: for the first time
+          - zh: 你得先下载地图，才能离线使用导航。
+            answer: You have to download maps first to enable offline use of navigation.
+            hint: download maps first
+      - key: enables-better-decisions
+        kind: chunk
+        type: chunk_substitution
+        title: 说帮助更好决策
+        chunk: enables better decisions
+        chunkMeaning: 有助于做出更好决策
+        direction: zh_to_en
+        items:
+          - zh: 可靠数据有助于更好决策。
+            answer: Reliable data enables better decisions.
+            hint: Reliable data enables
+          - zh: 透明报表让管理层更好决策。
+            answer: Transparent reports enable better decisions by leadership.
+            hint: by leadership
+          - zh: 模拟练习能帮助团队更好决策。
+            answer: Simulation drills enable better decisions for the team.
+            hint: Simulation drills
+      - key: enables-realtime-communication
+        kind: chunk
+        type: chunk_substitution
+        title: 说实现实时沟通
+        chunk: enables real-time communication
+        chunkMeaning: 实现实时交流
+        direction: zh_to_en
+        items:
+          - zh: 视频会议实现实时沟通。
+            answer: Video meetings enable real-time communication.
+            hint: Video meetings enable
+          - zh: 低延迟网络对实时沟通至关重要。
+            answer: Low-latency networks are vital for enabling real-time communication.
+            hint: are vital for enabling
+          - zh: 聊天工具让分布式团队实时沟通。
+            answer: Chat tools enable real-time communication for distributed teams.
+            hint: for distributed teams
+      - key: enables-faster-change
+        kind: chunk
+        type: chunk_substitution
+        title: 说促成更快变革
+        chunk: enables faster change
+        chunkMeaning: 使变革来得更快
+        direction: zh_to_en
+        items:
+          - zh: 敏捷流程能促成更快变革。
+            answer: Agile processes enable faster change.
+            hint: Agile processes enable
+          - zh: 放权有助于组织更快变革。
+            answer: Empowerment enables faster change in organizations.
+            hint: in organizations
+          - zh: 开放 API 让生态更快演进。
+            answer: Open APIs enable faster change across the ecosystem.
+            hint: across the ecosystem
+      - key: enable-listen
+        kind: chunk
+        type: chunk_substitution
+        title: 听懂使能够和启用
+        chunk: enable someone to
+        chunkMeaning: 使某人能够……
+        direction: en_to_zh
+        items:
+          - en: The update enables users to work faster without extra training.
+            answer: 这次更新让用户无需额外培训就能更快工作。
+            hint: without extra training
+          - en: This role enables you to learn from senior engineers every day.
+            answer: 这个岗位让你每天都能向资深工程师学习。
+            hint: learn from senior engineers
+          - en: Savings from the cut enable us to hire two more designers.
+            answer: 缩减省下的钱使我们能再招两名设计师。
+            hint: hire two more designers
+      - key: enable-feature-listen
+        kind: chunk
+        type: chunk_substitution
+        title: 听懂启用功能和远程能力
+        chunk: enable a feature
+        chunkMeaning: 启用功能；实现能力
+        direction: en_to_zh
+        items:
+          - en: Enable notifications in Settings if you want live updates.
+            answer: 若要实时更新，请在设置中开启通知。
+            hint: if you want live updates
+          - en: The VPN enables remote access to internal files.
+            answer: VPN 可实现对内部文件的远程访问。
+            hint: internal files
+          - en: Cloud sync enables offline use on your phone.
+            answer: 云同步让手机支持离线使用。
+            hint: on your phone
+      - key: enable-state
+        type: vocab_sentence_building
+        title: 分清使人能够和开启功能
+        vocabWord: enable
+        vocabMeaning: 使能够；启用（功能）
+        direction: zh_to_en
+        patterns:
+          - chunk: enable someone to
+            items:
+              - zh: 奖学金让她能够上大学。
+                answer: The scholarship enables her to attend university.
+                hint: attend university
+              - zh: 导师制度帮助新人更快上手。
+                answer: Mentorship enables newcomers to ramp up faster.
+                hint: ramp up faster
+          - chunk: enable a feature
+            items:
+              - zh: 在隐私设置里启用位置共享。
+                answer: Enable location sharing in privacy settings.
+                hint: location sharing
+              - zh: 升级后记得启用双重验证。
+                answer: After upgrading, remember to enable two-factor authentication.
+                hint: two-factor authentication
+          - chunk: be enabled by
+            items:
+              - zh: 这种商业模式由平台技术所支撑。
+                answer: This business model is enabled by platform technology.
+                hint: platform technology
+              - zh: 网购普及由移动支付促成。
+                answer: Online shopping growth is enabled by mobile payments.
+                hint: mobile payments
+      - key: enable-someone-to-other
+        type: pattern_drill
+        title: 让别人能够做别的事
+        pattern: enable [someone] to [do]
+        patternMeaning: 使能够做
+        direction: zh_to_en
+        items:
+          - zh: 翻译软件让游客能与当地人交流。
+            answer: Translation apps enable tourists to talk with locals.
+            hint: talk with locals
+          - zh: 灵活工时让员工能够接送孩子。
+            answer: Flexible hours enable employees to pick up their kids.
+            hint: pick up their kids
+          - zh: 额外资金使研究团队能够扩大实验。
+            answer: Extra funding enables the research team to scale up experiments.
+            hint: scale up experiments
+      - key: enable-something-to-other
+        type: pattern_drill
+        title: 让系统或事物能够做别的事
+        pattern: enable [something] to [do]
+        patternMeaning: 使……能够
+        direction: zh_to_en
+        items:
+          - zh: 补丁让旧设备能够运行新系统。
+            answer: The patch enables old devices to run the new OS.
+            hint: run the new OS
+          - zh: 传感器让机器能够自动调节温度。
+            answer: Sensors enable the machine to adjust temperature automatically.
+            hint: adjust temperature automatically
+          - zh: 新协议让不同应用能够互通数据。
+            answer: The new protocol enables apps to exchange data.
+            hint: exchange data
+      - key: enable-access-other
+        type: pattern_drill
+        title: 实现别的访问或沟通
+        pattern: enable access / communication
+        patternMeaning: 实现访问；促进沟通
+        direction: zh_to_en
+        items:
+          - zh: 单点登录实现对各子系统的访问。
+            answer: Single sign-on enables access to all subsystems.
+            hint: to all subsystems
+          - zh: 开放办公促进非正式沟通。
+            answer: Open offices enable informal communication.
+            hint: informal communication
+          - zh: 双语标签帮助旅客顺利出入关卡。
+            answer: Bilingual signs enable smoother access through checkpoints.
+            hint: smoother access
+      - key: enable-feature-other
+        type: pattern_drill
+        title: 启用别的功能
+        pattern: enable a feature / offline use
+        patternMeaning: 启用功能；支持离线
+        direction: zh_to_en
+        items:
+          - zh: 在实验室模式下启用实验性功能。
+            answer: Enable experimental features in lab mode.
+            hint: experimental features
+          - zh: 付费版才支持离线下载。
+            answer: Offline download is enabled in the paid tier.
+            hint: Offline download is enabled
+          - zh: 管理员可以批量启用协作工具。
+            answer: Admins can enable collaboration tools in bulk.
+            hint: in bulk
+      - key: enabled-by-other
+        type: pattern_drill
+        title: 说靠别的东西才得以实现
+        pattern: be enabled by [noun]
+        patternMeaning: 由……实现/促成
+        direction: zh_to_en
+        items:
+          - zh: 灵活用工由 Gig 经济平台所推动。
+            answer: Gig work is enabled by platform economics.
+            hint: platform economics
+          - zh: 精准医疗由基因测序技术所实现。
+            answer: Precision medicine is enabled by DNA sequencing.
+            hint: DNA sequencing
+          - zh: 跨境支付由区块链网络所支撑。
+            answer: Cross-border payments are enabled by blockchain networks.
+            hint: blockchain networks
+      - key: enable-collaboration-other
+        type: pattern_drill
+        title: 促进别的协作或决策
+        pattern: enable collaboration / better decisions
+        patternMeaning: 促进协作；助更好决策
+        direction: zh_to_en
+        items:
+          - zh: 共同目标促进部门间协作。
+            answer: Shared goals enable collaboration across departments.
+            hint: across departments
+          - zh: 事后复盘有助于团队更好决策。
+            answer: Post-mortems enable better decisions for the team.
+            hint: Post-mortems
+          - zh: 可视化看板促进更快调整。
+            answer: Dashboards enable faster change in priorities.
+            hint: faster change in priorities
+      - key: enable-change-other
+        type: pattern_drill
+        title: 说促成别的变革或效率
+        pattern: enable faster change / work faster
+        patternMeaning: 促成更快变化；提高效率
+        direction: zh_to_en
+        items:
+          - zh: 模块化设计让产品更快迭代。
+            answer: Modular design enables faster change in the product.
+            hint: in the product
+          - zh: 模板让员工写报告更快。
+            answer: Templates enable staff to write reports faster.
+            hint: write reports faster
+          - zh: 政策支持绿色转型更迅速。
+            answer: Policy support enables faster change toward green energy.
+            hint: toward green energy
+      - key: enable-users-build
+        type: sentence_decomposition
+        title: 把让用户更快工作说完整
+        sourceKind: chunk
+        sourceText: enables users to work faster
+        fullSentence: The new dashboard enables users to work faster by cutting repetitive clicks.
+        fullSentenceZh: 新仪表盘减少重复点击，让用户工作更快。
+        levels:
+          - level: 1
+            label: 核心句
+            en: The new dashboard enables users to work faster.
+            zh: 新仪表盘让用户工作更快。
+            highlight: ''
+            hint: 先说新仪表盘让用户更快
+          - level: 2
+            label: 加方式
+            en: The new dashboard enables users to work faster with fewer steps.
+            zh: 新仪表盘用更少步骤让用户工作更快。
+            highlight: with fewer steps
+            hint: 加上用更少步骤
+          - level: 3
+            label: 完整句
+            en: The new dashboard enables users to work faster by cutting repetitive clicks.
+            zh: 新仪表盘减少重复点击，让用户工作更快。
+            highlight: cutting repetitive clicks
+            hint: 把方式具体成减少重复点击
+      - key: enable-collaboration-build
+        type: sentence_decomposition
+        title: 把促进跨团队协作说完整
+        sourceKind: chunk
+        sourceText: enable collaboration across teams
+        fullSentence: Shared goals and clear channels enable collaboration across teams, even remotely.
+        fullSentenceZh: 共同目标和清晰渠道让各团队即使远程也能协作。
+        levels:
+          - level: 1
+            label: 核心句
+            en: Clear channels enable collaboration across teams.
+            zh: 清晰渠道促进跨团队协作。
+            highlight: ''
+            hint: 先说清晰渠道促进协作
+          - level: 2
+            label: 加条件
+            en: Shared goals enable collaboration across teams more easily.
+            zh: 共同目标让跨团队协作更容易。
+            highlight: Shared goals；more easily
+            hint: 加上共同目标、更容易
+          - level: 3
+            label: 完整句
+            en: Shared goals and clear channels enable collaboration across teams, even remotely.
+            zh: 共同目标和清晰渠道让各团队即使远程也能协作。
+            highlight: even remotely
+            hint: 补上即使远程

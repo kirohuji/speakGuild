@@ -1,0 +1,386 @@
+learning:
+  exercises:
+    pipeline:
+      - key: respect-her-a-lot
+        kind: chunk
+        type: chunk_substitution
+        title: 说很尊重她
+        chunk: respect her a lot
+        chunkMeaning: 非常敬重她
+        direction: zh_to_en
+        items:
+          - zh: 我很尊重她。
+            answer: I respect her a lot.
+            hint: respect her a lot
+          - zh: 学生因为坦诚信赖导师。
+            answer: Students respect her a lot because she's honest with them.
+            hint: because she's honest
+          - zh: 记者百忙中仍佩服她直面质疑。
+            answer: The reporter respects her a lot for facing tough questions.
+            hint: for facing tough questions
+      - key: respect-peoples-privacy
+        kind: chunk
+        type: chunk_substitution
+        title: 说尊重他人隐私
+        chunk: respect people's privacy
+        chunkMeaning: 不侵犯隐私
+        direction: zh_to_en
+        items:
+          - zh: 我们必须尊重别人的隐私。
+            answer: We must respect people's privacy.
+            hint: respect people's privacy
+          - zh: 新政策要求员工不得偷拍客户资料。
+            answer: The new policy requires staff to respect people's privacy.
+            hint: requires staff to
+          - zh: 记者发誓不曝光受害者姓名。
+            answer: The journalist pledged to respect people's privacy in the story.
+            hint: in the story
+      - key: respect-the-rules
+        kind: chunk
+        type: chunk_substitution
+        title: 说大家都得守规矩
+        chunk: everyone has to respect the rules
+        chunkMeaning: 人人须遵守规则
+        direction: zh_to_en
+        items:
+          - zh: 大家都必须遵守规矩。
+            answer: Everyone has to respect the rules.
+            hint: Everyone has to respect the rules
+          - zh: 场馆公示来访者同样受安保约束。
+            answer: Signs say visitors also have to respect the rules.
+            hint: visitors also have to
+          - zh: 教练强调青训营没有特权可言。
+            answer: The coach stressed that even stars have to respect the rules.
+            hint: even stars have to
+      - key: respected-for-honesty
+        kind: chunk
+        type: chunk_substitution
+        title: 说因诚实受尊敬
+        chunk: she's respected for her honesty
+        chunkMeaning: 以诚实赢得敬重
+        direction: zh_to_en
+        items:
+          - zh: 她因为诚实而受人尊敬。
+            answer: She's respected for her honesty.
+            hint: She's respected for her honesty
+          - zh: 导师在学界因其正直著称。
+            answer: The professor is respected for her honesty in academia.
+            hint: in academia
+          - zh: 虽然结果惨淡，CEO 仍因坦白获一定尊重。
+            answer: Though results were poor, the CEO is respected for her honesty about failures.
+            hint: about failures
+      - key: deeply-respect-achievement
+        kind: chunk
+        type: chunk_substitution
+        title: 说深深敬佩她的成就
+        chunk: deeply respect what she has achieved
+        chunkMeaning: 由衷钦佩其所为
+        direction: zh_to_en
+        items:
+          - zh: 我深深敬佩她取得的成就。
+            answer: I deeply respect what she has achieved.
+            hint: deeply respect what she has achieved
+          - zh: 队友对她带伤坚持训练心怀敬意。
+            answer: Teammates deeply respect what she has achieved this season.
+            hint: this season
+          - zh: 公众对基层医护的坚守深表敬重。
+            answer: The public deeply respects what front-line nurses have achieved.
+            hint: front-line nurses have achieved
+      - key: respect-my-boundaries
+        kind: chunk
+        type: chunk_substitution
+        title: 说感谢你尊重我的界限
+        chunk: appreciate that you respect my boundaries
+        chunkMeaning: 感激对方守边界
+        direction: zh_to_en
+        items:
+          - zh: 谢谢你尊重我的界限。
+            answer: I appreciate that you respect my boundaries.
+            hint: appreciate that you respect my boundaries
+          - zh: 室友不擅自翻我东西，我很感激。
+            answer: I appreciate that you respect my boundaries and don't go through my things.
+            hint: don't go through my things
+          - zh: 客户没在非工作时间打扰，让人松口气。
+            answer: I appreciate that you respect my boundaries and don't call after hours.
+            hint: don't call after hours
+      - key: respect-her-for-admitting
+        kind: chunk
+        type: chunk_substitution
+        title: 说敬重她承认错误
+        chunk: respect her for admitting the mistake
+        chunkMeaning: 因认错而敬重
+        direction: zh_to_en
+        items:
+          - zh: 我敬重她敢于承认错误。
+            answer: I respect her for admitting the mistake.
+            hint: respect her for admitting the mistake
+          - zh: 董事因为她公开担责而刮目相看。
+            answer: The board respects her for admitting the mistake publicly.
+            hint: publicly
+          - zh: 粉丝虽失望，仍佩服偶像道歉的速度。
+            answer: Fans still respect her for admitting the mistake quickly.
+            hint: quickly
+      - key: respect-her-wishes
+        kind: chunk
+        type: chunk_substitution
+        title: 说尊重她的意愿
+        chunk: respect her wishes
+        chunkMeaning: 照她的意愿办
+        direction: zh_to_en
+        items:
+          - zh: 我们会尊重她的意愿。
+            answer: We'll respect her wishes.
+            hint: respect her wishes
+          - zh: 家属坚持按病人遗嘱处理遗产。
+            answer: The family chose to respect her wishes in the will.
+            hint: in the will
+          - zh: 朋友分手后就尊重对方不想再见的决定。
+            answer: After the breakup, he respected her wishes and stayed away.
+            hint: and stayed away
+      - key: respect-right-to-disagree
+        kind: chunk
+        type: chunk_substitution
+        title: 说尊重你反对的权利
+        chunk: respect your right to disagree
+        chunkMeaning: 允许持不同意见
+        direction: zh_to_en
+        items:
+          - zh: 我尊重你反对的权利。
+            answer: I respect your right to disagree.
+            hint: respect your right to disagree
+          - zh: 主持人在辩论里强调彼此可不同意但要礼貌。
+            answer: The moderator said we should respect each other's right to disagree.
+            hint: each other's right to disagree
+          - zh: 即使投票输了，少数派权利仍受保护。
+            answer: Even after the vote, we respect your right to disagree.
+            hint: Even after the vote
+      - key: respecting-boundaries-part-of-respect
+        kind: chunk
+        type: chunk_substitution
+        title: 说守边界也是尊重人
+        chunk: respecting someone's boundaries is part of respecting the person
+        chunkMeaning: 边界感是尊重的一部分
+        direction: zh_to_en
+        items:
+          - zh: 尊重别人的界限，也是尊重这个人本身。
+            answer: Respecting someone's boundaries is part of respecting the person.
+            hint: Respecting someone's boundaries is part of respecting the person
+          - zh: 培训里讲边界不是冷漠，而是基本礼貌。
+            answer: The training says respecting someone's boundaries is part of respecting the person.
+            hint: The training says
+          - zh: 理解界限才能真正共事。
+            answer: You can't work well together until you see that respecting someone's boundaries is part of respecting the person.
+            hint: until you see that
+      - key: may-disagree-still-respect
+        kind: chunk
+        type: chunk_substitution
+        title: 说看法不同仍敬重
+        chunk: may disagree with his decision
+        chunkMeaning: 可以不赞同他的决定
+        direction: zh_to_en
+        items:
+          - zh: 我可以不认同他的决定，但仍敬重他。
+            answer: I may disagree with his decision, but I still respect him.
+            hint: may disagree with his decision；still respect him
+          - zh: 委员会成员投票反对后仍承认主席的专业。
+            answer: Members may disagree with his decision yet still respect his experience.
+            hint: yet still respect his experience
+          - zh: 伴侣理财观不同，却彼此尊重选择权。
+            answer: Partners may disagree with each other's choices but still respect each other.
+            hint: still respect each other
+      - key: respect-listen
+        kind: chunk
+        type: chunk_substitution
+        title: 听懂尊重相关的说法
+        chunk: respect
+        chunkMeaning: 尊重
+        direction: en_to_zh
+        items:
+          - en: Everyone has to respect the rules.
+            answer: 大家都必须遵守规矩。
+            hint: the rules
+          - en: I respect her for admitting the mistake.
+            answer: 我敬重她承认错误。
+            hint: admitting the mistake
+          - en: I respect your right to disagree.
+            answer: 我尊重你反对的权利。
+            hint: your right to disagree
+      - key: respect-state
+        type: vocab_sentence_building
+        title: 说尊重人与尊重规则
+        vocabWord: respect
+        vocabMeaning: 尊重
+        direction: zh_to_en
+        patterns:
+          - chunk: respect someone for doing
+            items:
+              - zh: 我敬重她顶住压力说真话。
+                answer: I respect her for speaking up under pressure.
+                hint: speaking up under pressure
+              - zh: 同事佩服他主动承担失误。
+                answer: Coworkers respect him for taking responsibility for the error.
+                hint: taking responsibility
+          - chunk: respect someone's privacy
+            items:
+              - zh: App 必须保护用户隐私。
+                answer: The app must respect users' privacy.
+                hint: users' privacy
+              - zh: 别在群里转发别人聊天记录。
+                answer: Don't share private chats—respect people's privacy.
+                hint: respect people's privacy
+          - chunk: deeply respect
+            items:
+              - zh: 我由衷钦佩她的坚韧。
+                answer: I deeply respect her resilience.
+                hint: her resilience
+              - zh: 球迷深深敬重老将的职业态度。
+                answer: Fans deeply respect the veteran's professionalism.
+                hint: the veteran's professionalism
+      - key: respect-for-doing-other
+        type: pattern_drill
+        title: 因别的做法而敬重某人
+        pattern: I respect [someone] for [doing].
+        patternMeaning: 因……尊重某人
+        direction: zh_to_en
+        items:
+          - zh: 我敬重他拒绝收贿。
+            answer: I respect him for refusing the bribe.
+            hint: refusing the bribe
+          - zh: 学生佩服老师熬夜改作业。
+            answer: Students respect her for staying up to grade papers.
+            hint: staying up to grade papers
+          - zh: 邻居敬重她独自照顾失能父母。
+            answer: Neighbors respect her for caring for her parents alone.
+            hint: caring for her parents alone
+      - key: respect-privacy-other
+        type: pattern_drill
+        title: 在别的场合保护隐私
+        pattern: respect [someone]'s privacy
+        patternMeaning: 尊重隐私
+        direction: zh_to_en
+        items:
+          - zh: 医院不得泄露病人病历。
+            answer: Hospitals must respect patients' privacy.
+            hint: patients' privacy
+          - zh: 采访前请先征得同意。
+            answer: Respect the subject's privacy before you record.
+            hint: before you record
+          - zh: 孩子长大了就该有自己的空间。
+            answer: Teens need you to respect their privacy as they grow up.
+            hint: as they grow up
+      - key: respect-rules-other
+        type: pattern_drill
+        title: 遵守别的规则或约定
+        pattern: respect the rules
+        patternMeaning: 尊重规则
+        direction: zh_to_en
+        items:
+          - zh: 参赛者须服从赛场纪律。
+            answer: Competitors have to respect the rules of the venue.
+            hint: the rules of the venue
+          - zh: 租客要遵守大楼消防规定。
+            answer: Tenants must respect the building's fire-safety rules.
+            hint: fire-safety rules
+          - zh: 网暴不能成为不守法借口。
+            answer: Online anger is no reason not to respect the rules.
+            hint: not to respect the rules
+      - key: respect-wishes-other
+        type: pattern_drill
+        title: 尊重别的人意愿
+        pattern: respect [someone]'s wishes
+        patternMeaning: 尊重意愿
+        direction: zh_to_en
+        items:
+          - zh: 丧事按老人生前安排操办。
+            answer: The funeral respected the elder's wishes.
+            hint: the elder's wishes
+          - zh: 她不希望被拜访，我们就别去打扰。
+            answer: She didn't want visitors, so we respected her wishes.
+            hint: respected her wishes
+          - zh: 孩子选专业父母最终放手。
+            answer: Her parents respected her wishes about her major.
+            hint: about her major
+      - key: respect-right-other
+        type: pattern_drill
+        title: 尊重别的权利
+        pattern: respect [someone]'s right to [do]
+        patternMeaning: 尊重做某事的权利
+        direction: zh_to_en
+        items:
+          - zh: 我尊重你拒答的权利。
+            answer: I respect your right to refuse to answer.
+            hint: refuse to answer
+          - zh: 宪法保障信仰自由应被尊重。
+            answer: We should respect everyone's right to believe.
+            hint: right to believe
+          - zh: 工会尊重雇员罢工的权利。
+            answer: The union respects workers' right to strike.
+            hint: right to strike
+      - key: deeply-respect-other
+        type: pattern_drill
+        title: 在别的成就上深表敬重
+        pattern: deeply respect
+        patternMeaning: 深深敬重
+        direction: zh_to_en
+        items:
+          - zh: 我由衷钦佩她白手起家。
+            answer: I deeply respect how she built the business from scratch.
+            hint: built the business from scratch
+          - zh: 观众深深敬佩演员的舞台功底。
+            answer: The audience deeply respects the actor's stage craft.
+            hint: stage craft
+          - zh: 历史学者敬佩档案保管人的坚守。
+            answer: Historians deeply respect what archivists have preserved.
+            hint: what archivists have preserved
+      - key: respect-for-admitting-build
+        type: sentence_decomposition
+        title: 把因认错而敬重说完整
+        sourceKind: chunk
+        sourceText: respect her for admitting the mistake
+        fullSentence: I may disagree with her decision, but I respect her for admitting the mistake before the audit report came out.
+        fullSentenceZh: 我不一定认同她的决定，但在审计报告出来前她就认错，我敬重这一点。
+        levels:
+          - level: 1
+            label: 核心句
+            en: I respect her for admitting the mistake.
+            zh: 我敬重她承认错误。
+            highlight: ''
+            hint: 先说因认错而敬重
+          - level: 2
+            label: 加转折
+            en: I may disagree with her decision, but I respect her for admitting the mistake.
+            zh: 我不一定认同她的决定，但我敬重她认错。
+            highlight: I may disagree with her decision
+            hint: 加上可能不同意
+          - level: 3
+            label: 完整句
+            en: I may disagree with her decision, but I respect her for admitting the mistake before the audit report came out.
+            zh: 我不一定认同她的决定，但在审计报告出来前她就认错，我敬重这一点。
+            highlight: before the audit report came out
+            hint: 补上在报告出来前
+      - key: respect-boundaries-build
+        type: sentence_decomposition
+        title: 把守边界也是尊重说完整
+        sourceKind: chunk
+        sourceText: respecting someone's boundaries is part of respecting the person
+        fullSentence: Remember that respecting someone's boundaries is part of respecting the person, even when you think you are only joking.
+        fullSentenceZh: 记住，尊重别人的界限也是尊重这个人，就算你觉得自己只是在开玩笑。
+        levels:
+          - level: 1
+            label: 核心句
+            en: Respecting someone's boundaries is part of respecting the person.
+            zh: 尊重别人的界限也是尊重这个人。
+            highlight: ''
+            hint: 先说边界是尊重的一部分
+          - level: 2
+            label: 加记住
+            en: Remember that respecting someone's boundaries is part of respecting the person.
+            zh: 记住，尊重界限也是尊重这个人。
+            highlight: Remember that
+            hint: 加上记住
+          - level: 3
+            label: 完整句
+            en: Remember that respecting someone's boundaries is part of respecting the person, even when you think you are only joking.
+            zh: 记住，尊重别人的界限也是尊重这个人，就算你觉得自己只是在开玩笑。
+            highlight: even when you think you are only joking
+            hint: 补上就算以为只是在开玩笑

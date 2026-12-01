@@ -1,0 +1,41 @@
+learning:
+  exercises:
+    pipeline:
+      - key: havent-finished
+        type: pattern_drill
+        title: I haven't finished：报告、还没看完、她、进度落后
+        pattern: I haven't finished [something] yet.
+        patternMeaning: 我还没完成……
+        direction: zh_to_en
+        items:
+          - zh: 我还没写完报告。
+            answer: I haven't finished the report yet.
+            hint: yet 放在否定句句尾
+          - zh: 我还没看完。
+            answer: I haven't finished reading it yet.
+            hint: reading it 是看完它
+          - zh: 她还没做完作业。
+            answer: She hasn't finished the assignment yet.
+            hint: 换成 she
+          - zh: 我进度落后了。报告还没写完。
+            answer: I'm behind schedule. I haven't finished the report yet.
+            hint: behind schedule 是进度落后
+          - zh: 作业做完了吗？还没有，最后一部分还没做完。
+            answer: 'A: Did you finish the assignment? B: Not yet. I haven''t finished the last part.'
+            hint: Not yet 是还没有
+      - key: havent-finished-listen
+        type: pattern_drill
+        title: 听懂还没做完
+        pattern: I haven't finished [something] yet.
+        patternMeaning: 我还没完成……
+        direction: en_to_zh
+        items:
+          - en: I fell behind. I haven't finished the assignment yet.
+            answer: 我落后了。作业还没做完。
+            hint: fell behind 是进度落下了
+          - en: He hasn't finished the presentation yet.
+            answer: 他还没做完演示文稿。
+            hint: 换成 he
+          - en: 'A: Did you finish the homework? B: Not yet.'
+            answer: A：作业做完了吗？B：还没有。
+            hint: homework 是作业

@@ -1,0 +1,386 @@
+learning:
+  exercises:
+    pipeline:
+      - key: server-processes-data
+        kind: chunk
+        type: chunk_substitution
+        title: 说服务器处理大量数据
+        chunk: server processes large amounts of data
+        chunkMeaning: 服务器吞吐海量数据
+        direction: zh_to_en
+        items:
+          - zh: 服务器要处理大量数据。
+            answer: The server processes large amounts of data.
+            hint: large amounts of data
+          - zh: 夜间批处理时，服务器会处理大量数据。
+            answer: During nightly batches, the server processes large amounts of data.
+            hint: During nightly batches
+          - zh: 扩容后，单台服务器仍能处理大量数据。
+            answer: After scaling, a single server still processes large amounts of data.
+            hint: After scaling
+      - key: process-new-information
+        kind: chunk
+        type: chunk_substitution
+        title: 说需要时间消化信息
+        chunk: takes time to process new information
+        chunkMeaning: 新信息需要时间理解
+        direction: zh_to_en
+        items:
+          - zh: 消化新信息需要时间。
+            answer: It takes time to process new information.
+            hint: It takes time to process
+          - zh: 实习生常常需要时间才能理解新规。
+            answer: Interns often need time to process new information about the rules.
+            hint: about the rules
+          - zh: 坏消息后，她独处了一会儿消化信息。
+            answer: After the bad news, she stepped away to process new information.
+            hint: stepped away
+      - key: request-being-processed
+        kind: chunk
+        type: chunk_substitution
+        title: 说请求正在处理
+        chunk: your request is being processed
+        chunkMeaning: 你的申请在处理中
+        direction: zh_to_en
+        items:
+          - zh: 您的请求正在处理中。
+            answer: Your request is being processed.
+            hint: Your request is being processed
+          - zh: 页面提示：请求正在处理，请稍候。
+            answer: The page says your request is being processed—please wait.
+            hint: please wait
+          - zh: 客服说退款请求仍在处理。
+            answer: Support said your refund request is still being processed.
+            hint: refund request
+      - key: payment-processed-successfully
+        kind: chunk
+        type: chunk_substitution
+        title: 说付款处理成功
+        chunk: payment was processed successfully
+        chunkMeaning: 支付顺利完成
+        direction: zh_to_en
+        items:
+          - zh: 付款已成功处理。
+            answer: The payment was processed successfully.
+            hint: The payment was processed successfully
+          - zh: 收据显示昨晚的付款处理成功。
+            answer: The receipt shows the payment was processed successfully last night.
+            hint: last night
+          - zh: 若付款处理成功，我们会发确认邮件。
+            answer: If the payment was processed successfully, we'll send a confirmation email.
+            hint: confirmation email
+      - key: automatically-processes-files
+        kind: chunk
+        type: chunk_substitution
+        title: 说系统自动处理文件
+        chunk: system automatically processes incoming files
+        chunkMeaning: 系统自处理新进文件
+        direction: zh_to_en
+        items:
+          - zh: 系统会自动处理新进文件。
+            answer: The system automatically processes incoming files.
+            hint: incoming files
+          - zh: 上传后，系统会自动处理文件。
+            answer: After upload, the system automatically processes incoming files.
+            hint: After upload
+          - zh: 我们配置系统，让它自动处理新进文件。
+            answer: We configured the system to automatically process incoming files.
+            hint: configured the system
+      - key: process-requests-quickly
+        kind: chunk
+        type: chunk_substitution
+        title: 说快速处理请求
+        chunk: model can process requests quickly
+        chunkMeaning: 模型能飞快响应请求
+        direction: zh_to_en
+        items:
+          - zh: 这个模型能快速处理请求。
+            answer: This model can process requests quickly.
+            hint: process requests quickly
+          - zh: 负载低时，网关处理请求很快。
+            answer: When load is low, the gateway can process requests quickly.
+            hint: When load is low
+          - zh: 我们优化后，API 能快速处理请求。
+            answer: After optimization, the API can process requests quickly.
+            hint: After optimization
+      - key: process-files-in-batches
+        kind: chunk
+        type: chunk_substitution
+        title: 说分批处理文件
+        chunk: process the files in batches overnight
+        chunkMeaning: 夜里分批处理文件
+        direction: zh_to_en
+        items:
+          - zh: 我们夜里分批处理这些文件。
+            answer: We process the files in batches overnight.
+            hint: in batches overnight
+          - zh: 数据管道会在夜里分批处理文件。
+            answer: The data pipeline processes the files in batches overnight.
+            hint: The data pipeline
+          - zh: 别一次塞太多，分批处理文件更稳。
+            answer: Don't push everything at once—process the files in batches overnight.
+            hint: Don't push everything at once
+      - key: process-step-by-step
+        kind: chunk
+        type: chunk_substitution
+        title: 说按步骤处理信息
+        chunk: information is processed step by step
+        chunkMeaning: 信息逐步处理
+        direction: zh_to_en
+        items:
+          - zh: 信息是逐步处理的。
+            answer: The information is processed step by step.
+            hint: step by step
+          - zh: 入门课把新概念按步骤带着学员处理。
+            answer: The onboarding course processes new concepts step by step.
+            hint: new concepts
+          - zh: 审核流程要求信息分步处理。
+            answer: The review workflow requires information to be processed step by step.
+            hint: review workflow
+      - key: process-each-file-before-storing
+        kind: chunk
+        type: chunk_substitution
+        title: 说存盘前先处理文件
+        chunk: system processes each file before storing it
+        chunkMeaning: 落盘前逐文件处理
+        direction: zh_to_en
+        items:
+          - zh: 系统在存储前先处理每个文件。
+            answer: The system processes each file before storing it.
+            hint: before storing it
+          - zh: 备份服务会在入库前处理每个文件。
+            answer: The backup service processes each file before storing it.
+            hint: The backup service
+          - zh: 为防病毒，存盘前要先处理文件。
+            answer: To block malware, we process each file before storing it.
+            hint: To block malware
+      - key: time-to-process-news
+        kind: chunk
+        type: chunk_substitution
+        title: 说需要时间消化消息
+        chunk: needed some time to process the news
+        chunkMeaning: 需要时间接受消息
+        direction: zh_to_en
+        items:
+          - zh: 他需要一点时间消化这个消息。
+            answer: He needed some time to process the news.
+            hint: needed some time to process
+          - zh: 重组公布后，员工都需要时间消化消息。
+            answer: After the reorg announcement, staff needed some time to process the news.
+            hint: After the reorg announcement
+          - zh: 别太催他回复，他还在消化消息。
+            answer: Don't push for an answer yet—he needs time to process the news.
+            hint: Don't push for an answer
+      - key: process-listen
+        kind: chunk
+        type: chunk_substitution
+        title: 听懂处理进度
+        chunk: process
+        chunkMeaning: 处理
+        direction: en_to_zh
+        items:
+          - en: Your request is being processed—thanks for your patience.
+            answer: 您的请求正在处理，感谢耐心等待。
+            hint: thanks for your patience
+          - en: The payment was processed successfully on the second attempt.
+            answer: 第二次尝试时付款已成功处理。
+            hint: on the second attempt
+          - en: We process the files in batches overnight to avoid timeouts.
+            answer: 为避免超时，我们夜里分批处理文件。
+            hint: to avoid timeouts
+      - key: process-batch-listen
+        kind: chunk
+        type: chunk_substitution
+        title: 听懂批量与自动处理
+        chunk: automatically process
+        chunkMeaning: 自动处理
+        direction: en_to_zh
+        items:
+          - en: The system automatically processes incoming files from partners.
+            answer: 系统会自动处理合作方发来的文件。
+            hint: from partners
+          - en: OCR can automatically process scanned forms.
+            answer: OCR 能自动处理扫描表格。
+            hint: scanned forms
+          - en: If we automatically process refunds, fraud checks must run first.
+            answer: 若自动处理退款，必须先跑欺诈检测。
+            hint: fraud checks
+      - key: process-state
+        type: vocab_sentence_building
+        title: 说处理请求、付款与数据
+        vocabWord: process
+        vocabMeaning: 处理
+        direction: zh_to_en
+        patterns:
+          - chunk: process a request
+            items:
+              - zh: 高峰时我们难以及时处理请求。
+                answer: At peak times we struggle to process each request on time.
+                hint: on time
+              - zh: 机器人可自动处理简单请求。
+                answer: The bot can automatically process simple requests.
+                hint: simple requests
+          - chunk: process quickly
+            items:
+              - zh: 新队列能快速处理订单。
+                answer: The new queue can process orders quickly.
+                hint: orders
+              - zh: 请升级系统以更快处理数据。
+                answer: Please upgrade the system to process data more quickly.
+                hint: more quickly
+          - chunk: process files in batches
+            items:
+              - zh: 今晚分批处理这批文件。
+                answer: Process this batch of files in batches tonight.
+                hint: tonight
+              - zh: 大批量导入必须分批处理。
+                answer: Large imports must be processed in batches.
+                hint: Large imports
+      - key: process-data-other
+        type: pattern_drill
+        title: 说处理别的数据
+        pattern: process [data]
+        patternMeaning: 处理数据
+        direction: zh_to_en
+        items:
+          - zh: 管道每小时处理遥测数据。
+            answer: The pipeline processes telemetry data every hour.
+            hint: telemetry data
+          - zh: 他们在处理匿名化的调查结果。
+            answer: They're processing anonymized survey results.
+            hint: anonymized survey results
+          - zh: 本地工具可离线处理地图数据。
+            answer: The desktop tool can process map data offline.
+            hint: offline
+      - key: process-payment-other
+        type: pattern_drill
+        title: 说处理别的付款
+        pattern: process a payment
+        patternMeaning: 处理付款
+        direction: zh_to_en
+        items:
+          - zh: 柜台可以处理现金付款。
+            answer: The counter can process cash payments.
+            hint: cash payments
+          - zh: 系统自动处理续费付款。
+            answer: The system automatically processes renewal payments.
+            hint: renewal payments
+          - zh: 银行拒绝了处理这笔跨境付款。
+            answer: The bank refused to process this cross-border payment.
+            hint: cross-border payment
+      - key: process-request-other
+        type: pattern_drill
+        title: 说处理别的申请
+        pattern: process a request
+        patternMeaning: 处理申请／请求
+        direction: zh_to_en
+        items:
+          - zh: 法务正在处理信息公开申请。
+            answer: Legal is processing a freedom-of-information request.
+            hint: freedom-of-information
+          - zh: 平均两天处理一次权限申请。
+            answer: They process access requests in about two days on average.
+            hint: on average
+          - zh: 机器人无法处理复杂售后申请。
+            answer: The bot can't process complex support requests.
+            hint: complex support requests
+      - key: process-image-other
+        type: pattern_drill
+        title: 说处理别的图像
+        pattern: process an image
+        patternMeaning: 处理图像
+        direction: zh_to_en
+        items:
+          - zh: 应用会自动处理用户头像。
+            answer: The app automatically processes profile images.
+            hint: profile images
+          - zh: 摄影师用软件处理 RAW 图像。
+            answer: The photographer uses software to process RAW images.
+            hint: RAW images
+          - zh: 卫星下传后要先处理图像。
+            answer: After downlink, we need to process the images first.
+            hint: After downlink
+      - key: process-information-other
+        type: pattern_drill
+        title: 说处理别的信息
+        pattern: process information
+        patternMeaning: 处理信息
+        direction: zh_to_en
+        items:
+          - zh: 大脑需要时间处理复杂信息。
+            answer: The brain needs time to process complex information.
+            hint: complex information
+          - zh: 顾问帮客户梳理并处理市场信息。
+            answer: The consultant helps clients process market information.
+            hint: market information
+          - zh: 课间给学生时间处理新信息。
+            answer: Give students breaks to process new information.
+            hint: breaks
+      - key: process-step-by-step-other
+        type: pattern_drill
+        title: 说别的事分步处理
+        pattern: process [something] step by step
+        patternMeaning: 分步处理
+        direction: zh_to_en
+        items:
+          - zh: 向导带游客分步处理申报表。
+            answer: The guide processes the customs form step by step with travelers.
+            hint: customs form
+          - zh: 修复脚本分步处理每个字段。
+            answer: The repair script processes each field step by step.
+            hint: each field
+          - zh: 别一次灌太多，分步处理新技能更好。
+            answer: Don't overload them—process new skills step by step.
+            hint: new skills
+      - key: process-request-build
+        type: sentence_decomposition
+        title: 把请求处理中说完整
+        sourceKind: chunk
+        sourceText: your request is being processed
+        fullSentence: Your request is being processed, and we'll email you as soon as the approval is complete.
+        fullSentenceZh: 您的请求正在处理，批准完成后我们会立刻发邮件通知您。
+        levels:
+          - level: 1
+            label: 核心句
+            en: Your request is being processed.
+            zh: 您的请求正在处理中。
+            highlight: ''
+            hint: 先说请求在处理
+          - level: 2
+            label: 加提醒
+            en: Your request is being processed—please wait.
+            zh: 请求正在处理，请稍候。
+            highlight: please wait
+            hint: 补上请稍候
+          - level: 3
+            label: 完整句
+            en: Your request is being processed, and we'll email you as soon as the approval is complete.
+            zh: 您的请求正在处理，批准完成后我们会立刻发邮件通知您。
+            highlight: as soon as the approval is complete
+            hint: 补上批准后发邮件
+      - key: process-batches-build
+        type: sentence_decomposition
+        title: 把分批处理文件说完整
+        sourceKind: chunk
+        sourceText: process the files in batches overnight
+        fullSentence: To stay within memory limits, we process the files in batches overnight and archive the logs at dawn.
+        fullSentenceZh: 为不超出内存上限，我们夜里分批处理文件，清晨再归档日志。
+        levels:
+          - level: 1
+            label: 核心句
+            en: We process the files in batches overnight.
+            zh: 我们夜里分批处理文件。
+            highlight: ''
+            hint: 先说夜里分批处理
+          - level: 2
+            label: 加原因
+            en: To avoid timeouts, we process the files in batches overnight.
+            zh: 为避免超时，我们夜里分批处理文件。
+            highlight: To avoid timeouts
+            hint: 补上避免超时
+          - level: 3
+            label: 完整句
+            en: To stay within memory limits, we process the files in batches overnight and archive the logs at dawn.
+            zh: 为不超出内存上限，我们夜里分批处理文件，清晨再归档日志。
+            highlight: archive the logs at dawn
+            hint: 补上清晨归档日志

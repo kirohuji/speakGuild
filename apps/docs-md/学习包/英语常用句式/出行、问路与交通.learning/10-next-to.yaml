@@ -1,0 +1,67 @@
+learning:
+  exercises:
+    pipeline:
+      - key: next-to
+        type: pattern_drill
+        title: It's next to：旁边、对面、中间和街角
+        pattern: It's next to [place].
+        patternMeaning: 它在……旁边。
+        direction: zh_to_en
+        items:
+          - zh: 它在银行旁边。
+            answer: It's next to the bank.
+            hint: next to 是紧挨着
+          - zh: 咖啡店在书店旁边。
+            answer: The café is next to the bookstore.
+            hint: 主语可以换成具体的店
+          - zh: 它不在银行旁边，在车站对面。
+            answer: It's not next to the bank. It's across from the station.
+            hint: across from 是对面
+          - zh: 酒店在博物馆和车站之间。
+            answer: The hotel is between the museum and the station.
+            hint: between A and B 是在两者之间
+          - zh: 入口在街角，咖啡店对面。
+            answer: The entrance is on the corner, across from the café.
+            hint: on the corner 是在街角
+      - key: next-to-listen
+        type: pattern_drill
+        title: 听懂位置关系
+        pattern: It's next to [place].
+        patternMeaning: 它在……旁边。
+        direction: en_to_zh
+        items:
+          - en: It's across from the station.
+            answer: 它在车站对面。
+            hint: across from 不是旁边
+          - en: It's next to the bookstore, near the entrance.
+            answer: 它在书店旁边，入口附近。
+            hint: near 是在附近
+          - en: 'A: Where''s the café? B: It''s next to the bookstore.'
+            answer: A：咖啡店在哪里？B：在书店旁边。
+            hint: bookstore 是书店
+      - key: next-to-expand
+        type: sentence_decomposition
+        title: 从旁边扩到对面
+        sourceKind: pattern
+        sourceText: It's next to [place].
+        fullSentence: The entrance is next to the bank, across from the café.
+        fullSentenceZh: 入口在银行旁边，咖啡店对面。
+        levels:
+          - level: 1
+            label: 先说在旁边
+            en: It's next to the bank.
+            zh: 它在银行旁边。
+            hint: 用 next to the bank
+            highlight: ''
+          - level: 2
+            label: 补上对面是什么
+            en: It's next to the bank, across from the café.
+            zh: 它在银行旁边，咖啡店对面。
+            hint: 用 across from 再加一个参照物
+            highlight: across from the café
+          - level: 3
+            label: 说清是入口
+            en: The entrance is next to the bank, across from the café.
+            zh: 入口在银行旁边，咖啡店对面。
+            hint: 把 it 换成 the entrance
+            highlight: The entrance

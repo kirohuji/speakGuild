@@ -1,0 +1,402 @@
+learning:
+  exercises:
+    pipeline:
+      - key: require-users-verify-identity
+        kind: chunk
+        type: chunk_substitution
+        title: 说要求用户验证身份
+        chunk: require users to verify identity
+        chunkMeaning: 要求用户验证身份
+        direction: zh_to_en
+        items:
+          - zh: 规定要求用户验证身份。
+            answer: The policy requires users to verify identity.
+            hint: The policy requires
+          - zh: 银行应用会要求用户验证身份才能转账。
+            answer: Banking apps require users to verify identity before transfers.
+            hint: before transfers
+          - zh: 为加强安全，我们必须要求用户验证身份。
+            answer: For security, we must require users to verify identity.
+            hint: For security；we must
+      - key: required-to-attend
+        kind: chunk
+        type: chunk_substitution
+        title: 说被要求出席
+        chunk: required to attend
+        chunkMeaning: 被要求参加/出席
+        direction: zh_to_en
+        items:
+          - zh: 所有员工都被要求出席培训。
+            answer: All staff are required to attend the training.
+            hint: All staff are required
+          - zh: 证人被法庭要求出庭。
+            answer: Witnesses are required to attend court.
+            hint: Witnesses are
+          - zh: 新生按规定必须参加迎新会。
+            answer: Freshmen are required to attend orientation.
+            hint: Freshmen are
+      - key: requires-approval
+        kind: chunk
+        type: chunk_substitution
+        title: 说需要审批
+        chunk: requires approval
+        chunkMeaning: 需要批准
+        direction: zh_to_en
+        items:
+          - zh: 大额报销需要审批。
+            answer: Large reimbursements require approval.
+            hint: Large reimbursements require
+          - zh: 任何对外发布都需要审批。
+            answer: Any public release requires approval.
+            hint: Any public release
+          - zh: 合同变更通常需要上级审批。
+            answer: Contract changes usually require approval from management.
+            hint: from management
+      - key: requires-immediate-attention
+        kind: chunk
+        type: chunk_substitution
+        title: 说需要立即处理
+        chunk: requires immediate attention
+        chunkMeaning: 需要立刻关注
+        direction: zh_to_en
+        items:
+          - zh: 这个漏洞需要立即处理。
+            answer: This vulnerability requires immediate attention.
+            hint: This vulnerability requires
+          - zh: 客户投诉需要立即关注。
+            answer: The customer complaint requires immediate attention.
+            hint: The customer complaint
+          - zh: 医生说她的症状需要马上重视。
+            answer: The doctor said her symptoms require immediate attention.
+            hint: The doctor said
+      - key: legally-required-information
+        kind: chunk
+        type: chunk_substitution
+        title: 说法定必须提供的信息
+        chunk: legally required information
+        chunkMeaning: 法律要求的信息
+        direction: zh_to_en
+        items:
+          - zh: 表格上须填写法律要求的信息。
+            answer: The form asks for legally required information.
+            hint: The form asks for
+          - zh: 公司必须披露法律要求的信息。
+            answer: The company must disclose legally required information.
+            hint: must disclose
+          - zh: 缺少法律要求的信息，申请会被驳回。
+            answer: Applications are rejected without legally required information.
+            hint: Applications are rejected
+      - key: requires-consistent-effort
+        kind: chunk
+        type: chunk_substitution
+        title: 说需要持续努力
+        chunk: requires consistent effort
+        chunkMeaning: 需要持之以恒的努力
+        direction: zh_to_en
+        items:
+          - zh: 学语言需要持续努力。
+            answer: Learning a language requires consistent effort.
+            hint: Learning a language requires
+          - zh: 保持健康需要长期坚持。
+            answer: Staying healthy requires consistent effort.
+            hint: Staying healthy
+          - zh: 养家卫国都需要踏实付出。
+            answer: Supporting a family requires consistent effort.
+            hint: Supporting a family
+      - key: requires-records-kept
+        kind: chunk
+        type: chunk_substitution
+        title: 说要求保存记录
+        chunk: requires that records be kept
+        chunkMeaning: 要求存档
+        direction: zh_to_en
+        items:
+          - zh: 法规要求保存记录。
+            answer: The regulation requires that records be kept.
+            hint: The regulation requires
+          - zh: 审计规定须保存所有交易记录。
+            answer: Audit rules require that records of all transactions be kept.
+            hint: of all transactions
+          - zh: 合同条款要求相关电邮须存档。
+            answer: The contract requires that relevant emails be kept on file.
+            hint: relevant emails；on file
+      - key: requires-experience
+        kind: chunk
+        type: chunk_substitution
+        title: 说需要经验
+        chunk: requires experience
+        chunkMeaning: 需要工作经验
+        direction: zh_to_en
+        items:
+          - zh: 这个职位需要相关经验。
+            answer: This role requires experience.
+            hint: This role requires
+          - zh: 主持大型活动需要经验。
+            answer: Hosting large events requires experience.
+            hint: Hosting large events
+          - zh: 招聘写明需要至少三年经验。
+            answer: The job ad states it requires experience of at least three years.
+            hint: of at least three years
+      - key: requires-further-testing
+        kind: chunk
+        type: chunk_substitution
+        title: 说需要进一步测试
+        chunk: requires further testing
+        chunkMeaning: 需要更多测试
+        direction: zh_to_en
+        items:
+          - zh: 新配方需要进一步测试。
+            answer: The new formula requires further testing.
+            hint: The new formula requires
+          - zh: 医生建议药物还需继续试验。
+            answer: The doctor said the drug requires further testing.
+            hint: The doctor said
+          - zh: 在量产前，原型必须经过更多测试。
+            answer: Before mass production, the prototype requires further testing.
+            hint: Before mass production
+      - key: requires-updating
+        kind: chunk
+        type: chunk_substitution
+        title: 说需要更新
+        chunk: requires updating
+        chunkMeaning: 需要被更新
+        direction: zh_to_en
+        items:
+          - zh: 手册需要更新。
+            answer: The manual requires updating.
+            hint: The manual requires
+          - zh: 过时的安全策略需要尽快更新。
+            answer: Outdated security policies require updating as soon as possible.
+            hint: as soon as possible
+          - zh: 数据库索引需要定期更新维护。
+            answer: Database indexes require updating on a regular basis.
+            hint: on a regular basis
+      - key: require-listen
+        kind: chunk
+        type: chunk_substitution
+        title: 听懂要求和必须做
+        chunk: be required to
+        chunkMeaning: 被要求做……
+        direction: en_to_zh
+        items:
+          - en: All employees are required to attend the safety briefing.
+            answer: 所有员工都必须参加安全简报。
+            hint: the safety briefing
+          - en: You're required to verify identity before accessing payroll data.
+            answer: 访问工资数据前须先验证身份。
+            hint: before accessing payroll data
+          - en: Interns aren't required to work weekends unless they volunteer.
+            answer: 实习生不必周末上班，除非自愿。
+            hint: unless they volunteer
+      - key: require-needs-listen
+        kind: chunk
+        type: chunk_substitution
+        title: 听懂需要和审批
+        chunk: require
+        chunkMeaning: 需要；要求
+        direction: en_to_zh
+        items:
+          - en: This bug requires immediate attention from the on-call engineer.
+            answer: 这个 Bug 需要值班工程师立即处理。
+            hint: the on-call engineer
+          - en: Any change to the contract requires approval from legal.
+            answer: 合同任何变更都须法务批准。
+            hint: from legal
+          - en: The form asks for legally required information only.
+            answer: 表格只索取法律要求的信息。
+            hint: only
+      - key: require-state
+        type: vocab_sentence_building
+        title: 分清需要某物和要求某人
+        vocabWord: require
+        vocabMeaning: 需要；要求（规定）
+        direction: zh_to_en
+        patterns:
+          - chunk: require someone to
+            items:
+              - zh: 校方要求学生穿校服。
+                answer: The school requires students to wear uniforms.
+                hint: wear uniforms
+              - zh: 法律要求雇主提供安全环境。
+                answer: The law requires employers to provide a safe workplace.
+                hint: a safe workplace
+          - chunk: be required to
+            items:
+              - zh: 参观者须提前登记。
+                answer: Visitors are required to register in advance.
+                hint: register in advance
+              - zh: 司机按规定必须系安全带。
+                answer: Drivers are required to wear seat belts.
+                hint: wear seat belts
+          - chunk: require approval
+            items:
+              - zh: 海外出差需要主管批准。
+                answer: Overseas trips require approval from your manager.
+                hint: from your manager
+              - zh: 预算超支须财务审批。
+                answer: Budget overruns require approval from finance.
+                hint: from finance
+      - key: require-someone-to-other
+        type: pattern_drill
+        title: 要求别人做别的事
+        pattern: require [someone] to [do]
+        patternMeaning: 要求某人做
+        direction: zh_to_en
+        items:
+          - zh: 平台要求卖家公开退货政策。
+            answer: The platform requires sellers to publish return policies.
+            hint: publish return policies
+          - zh: 合同要求承包商按期完工。
+            answer: The contract requires contractors to finish on schedule.
+            hint: finish on schedule
+          - zh: 法规要求医院报告传染病。
+            answer: Regulations require hospitals to report infectious diseases.
+            hint: report infectious diseases
+      - key: required-to-other
+        type: pattern_drill
+        title: 说被要求做别的事
+        pattern: be required to [do]
+        patternMeaning: 被要求做
+        direction: zh_to_en
+        items:
+          - zh: 旅客须接受安检。
+            answer: Travelers are required to go through security screening.
+            hint: go through security screening
+          - zh: 董事须披露利益冲突。
+            answer: Directors are required to disclose conflicts of interest.
+            hint: disclose conflicts of interest
+          - zh: 申请人被要求自己带笔记本电脑。
+            answer: Applicants are required to bring their own laptops.
+            hint: bring their own laptops
+      - key: require-noun-other
+        type: pattern_drill
+        title: 说需要别的东西
+        pattern: require [noun]
+        patternMeaning: 需要某物/条件
+        direction: zh_to_en
+        items:
+          - zh: 驾驶需要专注力。
+            answer: Driving requires concentration.
+            hint: concentration
+          - zh: 该岗位需要流利英语。
+            answer: The position requires fluent English.
+            hint: fluent English
+          - zh: 修复可能还需要几周时间。
+            answer: The repair may require another few weeks.
+            hint: another few weeks
+      - key: require-that-other
+        type: pattern_drill
+        title: 说规定别的事项
+        pattern: require that [clause]
+        patternMeaning: 规定须……
+        direction: zh_to_en
+        items:
+          - zh: 条例要求所有访客登记。
+            answer: The ordinance requires that all visitors sign in.
+            hint: sign in
+          - zh: 标准规定测试须由第三方执行。
+            answer: The standard requires that testing be done by a third party.
+            hint: be done by a third party
+          - zh: 政策要求离职员工交还设备。
+            answer: Policy requires that departing staff return equipment.
+            hint: departing staff；return equipment
+      - key: require-attention-other
+        type: pattern_drill
+        title: 说别的事需立刻关注
+        pattern: require immediate attention / effort
+        patternMeaning: 需立即关注；需持续努力
+        direction: zh_to_en
+        items:
+          - zh: 漏水需要马上处理。
+            answer: The leak requires immediate attention.
+            hint: The leak
+          - zh: 团队士气问题不能拖，须尽快关注。
+            answer: Morale issues require immediate attention.
+            hint: Morale issues
+          - zh: 演奏家生涯需要长期苦练。
+            answer: A concert career requires consistent effort.
+            hint: A concert career
+      - key: legally-required-other
+        type: pattern_drill
+        title: 说别的法定要求
+        pattern: legally required
+        patternMeaning: 法律上要求的
+        direction: zh_to_en
+        items:
+          - zh: 包装上须有法律规定的警示语。
+            answer: Packages must carry legally required warnings.
+            hint: legally required warnings
+          - zh: 薪资单须含法定扣税明细。
+            answer: Pay slips must show legally required tax details.
+            hint: tax details
+          - zh: 网站须公布法律要求的隐私条款。
+            answer: Websites must post legally required privacy terms.
+            hint: privacy terms
+      - key: require-approval-other
+        type: pattern_drill
+        title: 说别的审批与测试
+        pattern: require approval / further testing
+        patternMeaning: 须批准；须再测
+        direction: zh_to_en
+        items:
+          - zh: 新供应商引入需要采购审批。
+            answer: Onboarding a new vendor requires approval from procurement.
+            hint: from procurement
+          - zh: 软件大版本升级需要进一步测试。
+            answer: Major software upgrades require further testing.
+            hint: Major software upgrades
+          - zh: 任何筹款方案都需要董事会批准。
+            answer: Any fundraising plan requires approval from the board.
+            hint: from the board
+      - key: require-verify-build
+        type: sentence_decomposition
+        title: 把要求验证身份说完整
+        sourceKind: chunk
+        sourceText: require users to verify identity
+        fullSentence: For compliance, we require users to verify identity before they can export data.
+        fullSentenceZh: 为符合合规，用户导出数据前须先验证身份。
+        levels:
+          - level: 1
+            label: 核心句
+            en: We require users to verify identity.
+            zh: 我们要求用户验证身份。
+            highlight: ''
+            hint: 先说要求用户验证身份
+          - level: 2
+            label: 加时机
+            en: We require users to verify identity before exporting data.
+            zh: 导出数据前我们要求用户验证身份。
+            highlight: before exporting data
+            hint: 加上导出数据前
+          - level: 3
+            label: 完整句
+            en: For compliance, we require users to verify identity before they can export data.
+            zh: 为符合合规，用户导出数据前须先验证身份。
+            highlight: For compliance
+            hint: 补上为符合合规
+      - key: require-attend-build
+        type: sentence_decomposition
+        title: 把要求出席说完整
+        sourceKind: chunk
+        sourceText: required to attend
+        fullSentence: All managers are required to attend the quarterly review, even if they travel often.
+        fullSentenceZh: 所有经理都必须参加季度复盘，哪怕经常出差。
+        levels:
+          - level: 1
+            label: 核心句
+            en: All managers are required to attend the quarterly review.
+            zh: 所有经理都必须参加季度复盘。
+            highlight: ''
+            hint: 先说经理须参加季度复盘
+          - level: 2
+            label: 加例外语气
+            en: Managers are required to attend, even when they're busy.
+            zh: 经理们必须参加，哪怕很忙。
+            highlight: even when they're busy
+            hint: 加上哪怕很忙
+          - level: 3
+            label: 完整句
+            en: All managers are required to attend the quarterly review, even if they travel often.
+            zh: 所有经理都必须参加季度复盘，哪怕经常出差。
+            highlight: even if they travel often
+            hint: 把忙具体成经常出差

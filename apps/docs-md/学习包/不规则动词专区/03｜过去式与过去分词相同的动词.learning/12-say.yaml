@@ -1,0 +1,41 @@
+learning:
+  exercises:
+    pipeline:
+      - key: 12-say-forms
+        type: pattern_drill
+        title: say：三种形式选用
+        pattern: say / said / said
+        patternMeaning: 说、表达
+        direction: zh_to_en
+        items:
+          - zh: "我经常对朋友这么说。（\r）"
+            answer: I often say that to my friends.
+            hint: 选用正确的 say 形式
+          - zh: "她说她累了。（\r）"
+            answer: She said she was tired.
+            hint: 选用正确的 say 形式
+          - zh: "这件事我以前说过。（\r）"
+            answer: I've said this before.
+            hint: 选用正确的 say 形式
+          - zh: "据说那条路不安全。（**形式与使用：**said 的发音是 /sed/；say 通常先接说话内容，而 tell 常直接接人。\r）"
+            answer: It was said that the road was unsafe.
+            hint: 选用正确的 say 形式
+      - key: 12-say-forms-listen
+        type: pattern_drill
+        title: 听辨 say 的形式
+        pattern: say / said / said
+        patternMeaning: 说、表达
+        direction: en_to_zh
+        items:
+          - en: I often say that to my friends.
+            answer: "我经常对朋友这么说。（\r）"
+            hint: 先找时态线索，再判断是 V1 / V2 / V3
+          - en: She said she was tired.
+            answer: "她说她累了。（\r）"
+            hint: 先找时态线索，再判断是 V1 / V2 / V3
+          - en: I've said this before.
+            answer: "这件事我以前说过。（\r）"
+            hint: 先找时态线索，再判断是 V1 / V2 / V3
+          - en: It was said that the road was unsafe.
+            answer: "据说那条路不安全。（**形式与使用：**said 的发音是 /sed/；say 通常先接说话内容，而 tell 常直接接人。\r）"
+            hint: 先找时态线索，再判断是 V1 / V2 / V3

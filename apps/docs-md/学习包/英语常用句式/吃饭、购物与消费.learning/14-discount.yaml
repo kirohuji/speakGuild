@@ -1,0 +1,43 @@
+learning:
+  exercises:
+    pipeline:
+      - key: discount
+        kind: chunk
+        type: chunk_substitution
+        title: Is there a discount：买两个、学生、今天
+        chunk: Is there a discount?
+        chunkMeaning: 有折扣吗？
+        direction: zh_to_en
+        items:
+          - zh: 有折扣吗？
+            answer: Is there a discount?
+            hint: discount 是折扣
+          - zh: 买两个有折扣吗？
+            answer: Is there a discount if I buy two?
+            hint: if I buy two 是买两个的条件
+          - zh: 这件夹克没有折扣。
+            answer: There isn't a discount on this jacket.
+            hint: 否定用 There isn't
+          - zh: 有学生折扣吗？
+            answer: Is there a student discount?
+            hint: student discount 是学生折扣
+          - zh: 今天有折扣吗？减 20%。
+            answer: Is there a discount today? It's 20% off.
+            hint: today 问的是今天
+      - key: discount-listen
+        kind: chunk
+        type: chunk_substitution
+        title: 听懂有没有折扣
+        chunk: Is there a discount?
+        chunkMeaning: 有折扣吗？
+        direction: en_to_zh
+        items:
+          - en: Is there a discount if I buy two?
+            answer: 买两个有折扣吗？
+            hint: buy two 是买两个
+          - en: There isn't a student discount.
+            answer: 没有学生折扣。
+            hint: student 是学生
+          - en: 'A: Is there a discount? B: Yes, it''s 20% off.'
+            answer: A：有折扣吗？B：有，减 20%。
+            hint: Yes 先回答有

@@ -1,0 +1,386 @@
+learning:
+  exercises:
+    pipeline:
+      - key: refer-to-as-retrieval
+        kind: chunk
+        type: chunk_substitution
+        title: 说把这个过程称作检索
+        chunk: refer to this process as retrieval
+        chunkMeaning: 将此过程称为检索
+        direction: zh_to_en
+        items:
+          - zh: 我们把这一过程叫作「检索」。
+            answer: We refer to this process as retrieval.
+            hint: refer to this process as retrieval
+          - zh: 论文里将该算法命名为对比学习。
+            answer: The paper refers to this process as contrastive learning.
+            hint: refers to this process as contrastive learning
+          - zh: 团队习惯把第二轮访谈说成回访。
+            answer: The team refers to the second round as a follow-up interview.
+            hint: refers to the second round as a follow-up interview
+      - key: referred-to-as-active-recall
+        kind: chunk
+        type: chunk_substitution
+        title: 说常被称为主动回忆
+        chunk: this is often referred to as active recall
+        chunkMeaning: 这常被称作主动回忆
+        direction: zh_to_en
+        items:
+          - zh: 这常被称作主动回忆。
+            answer: This is often referred to as active recall.
+            hint: is often referred to as active recall
+          - zh: 该现象在学界多叫作启动效应。
+            answer: The phenomenon is often referred to as priming.
+            hint: is often referred to as priming
+          - zh: 口误老被段子手戏称为「Freudian slip」。
+            answer: Slips of the tongue are often referred to as Freudian slips.
+            hint: are often referred to as Freudian slips
+      - key: referred-him-to-specialist
+        kind: chunk
+        type: chunk_substitution
+        title: 说转诊专科医生
+        chunk: doctor referred him to a specialist
+        chunkMeaning: 医生把他转介给专科
+        direction: zh_to_en
+        items:
+          - zh: 医生把他转介给了专科医生。
+            answer: The doctor referred him to a specialist.
+            hint: referred him to a specialist
+          - zh: 全科建议她去眼科做进一步检查。
+            answer: The GP referred her to an eye specialist.
+            hint: referred her to an eye specialist
+          - zh: 校方把学生转介给心理咨询中心。
+            answer: The school referred the student to the counseling center.
+            hint: referred the student to the counseling center
+      - key: refer-back-to-example
+        kind: chunk
+        type: chunk_substitution
+        title: 说回头再提这个例子
+        chunk: I'll refer back to this example later
+        chunkMeaning: 回头还会提到这个例子
+        direction: zh_to_en
+        items:
+          - zh: 我待会儿还会回到这个例子。
+            answer: I'll refer back to this example later.
+            hint: I'll refer back to this example later
+          - zh: 演讲者承诺稍后引用 slide 7。
+            answer: The speaker will refer back to slide 7 later.
+            hint: will refer back to slide 7 later
+          - zh: 正文略过细节，附录会再谈。
+            answer: The main text skips the details, but the appendix will refer back to them later.
+            hint: will refer back to them later
+      - key: specifically-refers-to-spoken
+        kind: chunk
+        type: chunk_substitution
+        title: 说术语特指口语输出
+        chunk: term specifically refers to spoken output
+        chunkMeaning: 该术语特指口语产出
+        direction: zh_to_en
+        items:
+          - zh: 这个术语专指口头表达。
+            answer: The term specifically refers to spoken output.
+            hint: specifically refers to spoken output
+          - zh: 在这里「输出」明确指说话，而非写作。
+            answer: Here, output specifically refers to speech, not writing.
+            hint: specifically refers to speech
+          - zh: 绩效指标中的 completion 专指按时交付。
+            answer: In the metrics, completion specifically refers to on-time delivery.
+            hint: specifically refers to on-time delivery
+      - key: generally-refers-to-change
+        kind: chunk
+        type: chunk_substitution
+        title: 说短语泛指状态变化
+        chunk: phrase generally refers to a change in state
+        chunkMeaning: 短语泛指状态改变
+        direction: zh_to_en
+        items:
+          - zh: 这个短语一般泛指状态变化。
+            answer: The phrase generally refers to a change in state.
+            hint: generally refers to a change in state
+          - zh: 「升级」在口语里常泛指任何改进。
+            answer: Upgrade generally refers to any improvement in casual speech.
+            hint: generally refers to any improvement
+          - zh: 在这个学科里 growth 泛指规模扩张。
+            answer: In this field, growth generally refers to expansion in scale.
+            hint: generally refers to expansion in scale
+      - key: refer-to-example-above
+        kind: chunk
+        type: chunk_substitution
+        title: 说参考上面的例子
+        chunk: refer to the example above
+        chunkMeaning: 参考上文例子
+        direction: zh_to_en
+        items:
+          - zh: 请参考上面的例子。
+            answer: Refer to the example above.
+            hint: Refer to the example above
+          - zh: 若忘记结构，可回看上一段示范。
+            answer: If you forget the pattern, refer to the example above.
+            hint: refer to the example above
+          - zh: 作业说明让读者对照表 2。
+            answer: The instructions tell readers to refer to the example above in Table 2.
+            hint: refer to the example above in Table 2
+      - key: refer-to-notes-during-talk
+        kind: chunk
+        type: chunk_substitution
+        title: 说演讲时可看笔记
+        chunk: can refer to your notes during the presentation
+        chunkMeaning: 演讲过程中可查阅笔记
+        direction: zh_to_en
+        items:
+          - zh: 演讲时你可以看笔记。
+            answer: You can refer to your notes during the presentation.
+            hint: can refer to your notes during the presentation
+          - zh: 答辩允许抬头看提纲卡片。
+            answer: You can refer to your outline cards during the defense.
+            hint: can refer to your outline cards during
+          - zh: 主持人在口播时可翻看串词。
+            answer: The host can refer to the cue sheet during the broadcast.
+            hint: can refer to the cue sheet during
+      - key: referred-question-to-team
+        kind: chunk
+        type: chunk_substitution
+        title: 说把问题转给技术组
+        chunk: referred the question to our technical team
+        chunkMeaning: 把问题转交技术团队
+        direction: zh_to_en
+        items:
+          - zh: 他们把问题转给了技术团队。
+            answer: They referred the question to our technical team.
+            hint: referred the question to our technical team
+          - zh: 客服把退款诉求转给财务。
+            answer: Support referred the refund request to finance.
+            hint: referred the refund request to finance
+          - zh: 记者追问被捕细节，发言人转给警方发言人。
+            answer: The spokesperson referred the arrest details question to the police press office.
+            hint: referred the arrest details question to
+      - key: when-people-refer-to-fluency
+        kind: chunk
+        type: chunk_substitution
+        title: 说当人们提到流利度时
+        chunk: when people refer to fluency
+        chunkMeaning: 当人们说「流利」时
+        direction: zh_to_en
+        items:
+          - zh: 当人们说到「流利」时，往往不只指说得快。
+            answer: When people refer to fluency, they often mean more than speaking fast.
+            hint: When people refer to fluency
+          - zh: 提到敏捷，很多人想到的是短迭代而非混乱赶工。
+            answer: When people refer to agility, they often think of short cycles, not chaos.
+            hint: When people refer to agility
+          - zh: 说到性价比，消费者常联想到耐用度。
+            answer: When people refer to value for money, they often link it to durability.
+            hint: When people refer to value for money
+      - key: refer-to-process-as
+        kind: chunk
+        type: chunk_substitution
+        title: 说把做法称为某名称
+        chunk: refer to this process as retrieval
+        chunkMeaning: 把该过程称作检索
+        direction: zh_to_en
+        items:
+          - zh: 请把这一步骤称为 retrieval。
+            answer: Please refer to this process as retrieval.
+            hint: refer to this process as retrieval
+          - zh: 讲师让我们把这种练习叫作 shadowing。
+            answer: The instructor asked us to refer to this exercise as shadowing.
+            hint: refer to this exercise as shadowing
+          - zh: 内部文档把 onboarding 称作「启航周」。
+            answer: Internal docs refer to onboarding as Launch Week.
+            hint: refer to onboarding as Launch Week
+      - key: refer-listen
+        kind: chunk
+        type: chunk_substitution
+        title: 听懂对方说指的是什么
+        chunk: refer to
+        chunkMeaning: 指的是；查阅
+        direction: en_to_zh
+        items:
+          - en: The term specifically refers to spoken output.
+            answer: 这个术语专指口头表达。
+            hint: specifically refers to spoken output
+          - en: Refer to the example above if you get stuck.
+            answer: 卡住时请参考上面的例子。
+            hint: Refer to the example above
+          - en: The doctor referred him to a specialist.
+            answer: 医生把他转介给了专科医生。
+            hint: referred him to a specialist
+      - key: refer-state
+        type: vocab_sentence_building
+        title: 说 refer to 与转介
+        vocabWord: refer
+        vocabMeaning: 指；提及；转介
+        direction: zh_to_en
+        patterns:
+          - chunk: refer to
+            items:
+              - zh: 这篇文章里的「平台」指的就是 App。
+                answer: In this article, the platform refers to the app.
+                hint: refers to the app
+              - zh: 括号里的缩写请参阅脚注。
+                answer: For the abbreviation in brackets, refer to the footnote.
+                hint: refer to the footnote
+          - chunk: specifically refer to
+            items:
+              - zh: 本指标特指完成率而非质量分。
+                answer: This metric specifically refers to completion rate, not quality score.
+                hint: specifically refers to completion rate
+              - zh: 「全职」在此专指合同制员工。
+                answer: Full-time here specifically refers to employees on contracts.
+                hint: specifically refers to employees on contracts
+          - chunk: refer to your notes
+            items:
+              - zh: 口译时可以看术语表吗？
+                answer: Can interpreters refer to their glossaries during sessions?
+                hint: refer to their glossaries during sessions
+              - zh: 开卷考试允许翻教材。
+                answer: Open-book exams let you refer to your notes and textbooks.
+                hint: refer to your notes and textbooks
+      - key: what-refer-to-other
+        type: pattern_drill
+        title: 问别的东西指的是什么
+        pattern: What does [something] refer to?
+        patternMeaning: ……指的是什么
+        direction: zh_to_en
+        items:
+          - zh: 这里的「活跃用户」究竟指什么？
+            answer: What does active user refer to here?
+            hint: What does active user refer to
+          - zh: 标题里的 Legacy 说的是哪个系统？
+            answer: What does Legacy in the title refer to?
+            hint: What does Legacy in the title refer to
+          - zh: 脚注符号 * 指的是免责声明吗？
+            answer: What does the asterisk refer to?
+            hint: What does the asterisk refer to
+      - key: refer-to-something-other
+        type: pattern_drill
+        title: 说提到或查阅别的东西
+        pattern: refer to [something]
+        patternMeaning: 提到；参考
+        direction: zh_to_en
+        items:
+          - zh: 论文多次引用 2019 年那份研究。
+            answer: The paper refers to the 2019 study several times.
+            hint: refers to the 2019 study
+          - zh: 演讲者提到童年老师的故事。
+            answer: The speaker referred to a story about her childhood teacher.
+            hint: referred to a story about
+          - zh: 读者可查阅附录里的术语表。
+            answer: Readers can refer to the glossary in the appendix.
+            hint: can refer to the glossary
+      - key: referred-to-as-other
+        type: pattern_drill
+        title: 说别的事被称作什么
+        pattern: be referred to as
+        patternMeaning: 被称为
+        direction: zh_to_en
+        items:
+          - zh: 这种云部署方式常被叫作无服务器架构。
+            answer: This cloud setup is often referred to as serverless architecture.
+            hint: is often referred to as serverless architecture
+          - zh: 那片湿地在当地人口中是「城市之肺」。
+            answer: The wetland is referred to as the city's lungs.
+            hint: is referred to as the city's lungs
+          - zh: 该条款被外界视作霸王条款。
+            answer: The clause is widely referred to as an unfair term.
+            hint: is widely referred to as
+      - key: refer-someone-to-other
+        type: pattern_drill
+        title: 说把别人转介到别处
+        pattern: refer someone to
+        patternMeaning: 把某人转介给
+        direction: zh_to_en
+        items:
+          - zh: 前台把我转给法务部处理合同。
+            answer: Reception referred me to legal for the contract.
+            hint: referred me to legal
+          - zh: 导游建议我们把丢物问题转给景区管理处。
+            answer: The guide referred us to the park office for the lost item.
+            hint: referred us to the park office
+          - zh: HR 让她去员工援助计划咨询。
+            answer: HR referred her to the employee assistance program.
+            hint: referred her to the employee assistance program
+      - key: refer-back-other
+        type: pattern_drill
+        title: 说回头再提别的事
+        pattern: refer back to
+        patternMeaning: 回头提及
+        direction: zh_to_en
+        items:
+          - zh: 下节课我们会再谈这个实验设计。
+            answer: We'll refer back to this experiment design next class.
+            hint: refer back to this experiment design
+          - zh: 合同第 8 条在后文被多次回引。
+            answer: Clause 8 is referred back to several times later in the contract.
+            hint: is referred back to several times
+          - zh: 他写信说会再提及上次未结的款项。
+            answer: He wrote that he would refer back to the unpaid amount from last time.
+            hint: refer back to the unpaid amount
+      - key: generally-refer-other
+        type: pattern_drill
+        title: 说泛指别的情况
+        pattern: generally refer to
+        patternMeaning: 泛指
+        direction: zh_to_en
+        items:
+          - zh: 在日常用语里 AI 往往泛指一切自动化。
+            answer: In everyday talk, AI generally refers to any automation.
+            hint: generally refers to any automation
+          - zh: 南方人口中的「裤」有时泛指下装。
+            answer: In some southern dialects, pants generally refers to all lower garments.
+            hint: generally refers to all lower garments
+          - zh: 媒体报道里的危机常泛指任何负面舆论。
+            answer: In media, crisis generally refers to any negative publicity.
+            hint: generally refers to any negative publicity
+      - key: refer-example-build
+        type: sentence_decomposition
+        title: 把参考例子说完整
+        sourceKind: chunk
+        sourceText: Refer to the example above.
+        fullSentence: Refer to the example above if the pattern still feels unclear after the lecture.
+        fullSentenceZh: 如果听完讲座仍觉得不清楚，请参考上面的例子。
+        levels:
+          - level: 1
+            label: 核心句
+            en: Refer to the example above.
+            zh: 请参考上面的例子。
+            highlight: ''
+            hint: 先说参考上面的例子
+          - level: 2
+            label: 加条件
+            en: Refer to the example above if it still feels unclear.
+            zh: 如果仍觉得不清楚，请参考上面的例子。
+            highlight: if it still feels unclear
+            hint: 加上如果仍觉得不清楚
+          - level: 3
+            label: 完整句
+            en: Refer to the example above if the pattern still feels unclear after the lecture.
+            zh: 如果听完讲座仍觉得不清楚，请参考上面的例子。
+            highlight: after the lecture
+            hint: 明确是听完讲座后
+      - key: refer-to-fluency-build
+        type: sentence_decomposition
+        title: 把提到流利度说完整
+        sourceKind: chunk
+        sourceText: When people refer to fluency
+        fullSentence: When people refer to fluency, they often mean being able to speak smoothly without long pauses.
+        fullSentenceZh: 当人们说到「流利」时，往往指的是能顺畅说话、少有长时间停顿。
+        levels:
+          - level: 1
+            label: 核心句
+            en: When people refer to fluency,
+            zh: 当人们说到「流利」时，
+            highlight: ''
+            hint: 先说起头当人们说到流利
+          - level: 2
+            label: 加他们往往指
+            en: When people refer to fluency, they often mean smooth speech.
+            zh: 当人们说到「流利」时，他们往往指顺畅的口语。
+            highlight: they often mean smooth speech
+            hint: 加上他们往往指顺畅口语
+          - level: 3
+            label: 完整句
+            en: When people refer to fluency, they often mean being able to speak smoothly without long pauses.
+            zh: 当人们说到「流利」时，往往指的是能顺畅说话、少有长时间停顿。
+            highlight: without long pauses
+            hint: 补充少有长时间停顿

@@ -1,0 +1,386 @@
+learning:
+  exercises:
+    pipeline:
+      - key: enjoy-really-enjoyed-movie
+        kind: chunk
+        type: chunk_substitution
+        title: 说真的很喜欢这部电影
+        chunk: really enjoyed the movie
+        chunkMeaning: 非常喜欢那部电影
+        direction: zh_to_en
+        items:
+          - zh: 我真的很喜欢这部电影。
+            answer: I really enjoyed the movie.
+            hint: I really enjoyed the movie
+          - zh: 散场后大家还在聊，说明大家都看得很过瘾。
+            answer: After the credits, we kept talking—we all really enjoyed the movie.
+            hint: After the credits
+          - zh: 本以为会无聊，结果女儿特别爱看。
+            answer: I thought it might be boring, but my daughter really enjoyed the movie.
+            hint: might be boring
+      - key: enjoy-reading-at-night
+        kind: chunk
+        type: chunk_substitution
+        title: 说喜欢夜里读书
+        chunk: enjoy reading at night
+        chunkMeaning: 享受夜间阅读
+        direction: zh_to_en
+        items:
+          - zh: 我喜欢夜里读书。
+            answer: I enjoy reading at night.
+            hint: I enjoy reading at night
+          - zh: 宿舍关灯后，他仍借着台灯享受夜读。
+            answer: After lights-out, he still enjoys reading at night by his desk lamp.
+            hint: by his desk lamp
+          - zh: 安静的环境让我更愿意晚上翻几页书。
+            answer: The quiet helps me enjoy reading at night more.
+            hint: The quiet helps me
+      - key: enjoy-yourself
+        kind: chunk
+        type: chunk_substitution
+        title: 问玩得开心吗
+        chunk: did you enjoy yourself
+        chunkMeaning: 玩得开心吗
+        direction: zh_to_en
+        items:
+          - zh: 你玩得开心吗？
+            answer: Did you enjoy yourself?
+            hint: Did you enjoy yourself
+          - zh: 派对结束时主人问每位来宾是否尽兴。
+            answer: At the end, the host asked everyone if they enjoyed themselves.
+            hint: At the end
+          - zh: 旅行回来同事关心地问，周末过得好不好。
+            answer: When she got back, a coworker asked whether she enjoyed herself over the weekend.
+            hint: over the weekend
+      - key: enjoy-being-alone
+        kind: chunk
+        type: chunk_substitution
+        title: 说有时喜欢独处
+        chunk: enjoy being alone sometimes
+        chunkMeaning: 偶尔享受一个人待着
+        direction: zh_to_en
+        items:
+          - zh: 我有时喜欢独处。
+            answer: I enjoy being alone sometimes.
+            hint: I enjoy being alone sometimes
+          - zh: 外向的人也会需要独处充电。
+            answer: Even outgoing people enjoy being alone sometimes.
+            hint: Even outgoing people
+          - zh: 周末没人约时，他并不觉得孤单，反而很自在。
+            answer: With no plans on Saturday, he enjoys being alone sometimes.
+            hint: With no plans on Saturday
+      - key: enjoy-the-experience
+        kind: chunk
+        type: chunk_substitution
+        title: 说尽量享受这段经历
+        chunk: try to enjoy the experience
+        chunkMeaning: 试着享受整个过程
+        direction: zh_to_en
+        items:
+          - zh: 尽量享受这段经历吧。
+            answer: Try to enjoy the experience.
+            hint: Try to enjoy the experience
+          - zh: 第一次上台难免紧张，教练让大家把注意力放在过程上。
+            answer: First time on stage is nerve-racking—the coach told us to try to enjoy the experience.
+            hint: First time on stage
+          - zh: 实习累，但导师说值得用心去感受。
+            answer: The internship is tiring, but my mentor says we should try to enjoy the experience.
+            hint: my mentor says
+      - key: really-enjoy-this-work
+        kind: chunk
+        type: chunk_substitution
+        title: 说很喜欢这类工作
+        chunk: really enjoy this kind of work
+        chunkMeaning: 非常享受这类活儿
+        direction: zh_to_en
+        items:
+          - zh: 我真的很喜欢这类工作。
+            answer: I really enjoy this kind of work.
+            hint: I really enjoy this kind of work
+          - zh: 虽然加班多，设计师仍乐在其中。
+            answer: Despite long hours, the designer really enjoys this kind of work.
+            hint: Despite long hours
+          - zh: 转岗后才发现，数据分析正是她想做的。
+            answer: After switching roles, she found she really enjoys this kind of work.
+            hint: After switching roles
+      - key: thoroughly-enjoyed-book
+        kind: chunk
+        type: chunk_substitution
+        title: 说 thoroughly 享受一本书
+        chunk: thoroughly enjoyed the book
+        chunkMeaning: 把书读得非常过瘾
+        direction: zh_to_en
+        items:
+          - zh: 我把这本书读得特别过瘾。
+            answer: I thoroughly enjoyed the book.
+            hint: I thoroughly enjoyed the book
+          - zh: 书评写作者从头到尾都读得很投入。
+            answer: In the review, she wrote that she thoroughly enjoyed the book.
+            hint: In the review
+          - zh: 通勤两周读完，仍意犹未尽。
+            answer: I finished it over two weeks of commuting, and I thoroughly enjoyed the book.
+            hint: two weeks of commuting
+      - key: enjoy-your-time-here
+        kind: chunk
+        type: chunk_substitution
+        title: 说愿你在这儿过得愉快
+        chunk: hope you enjoy your time here
+        chunkMeaning: 希望你在此玩得开心
+        direction: zh_to_en
+        items:
+          - zh: 希望你在这儿过得愉快。
+            answer: Hope you enjoy your time here.
+            hint: Hope you enjoy your time here
+          - zh: 迎新会上主持人笑着对新生说这句话。
+            answer: At orientation, the host smiled and said, "Hope you enjoy your time here."
+            hint: At orientation
+          - zh: 民宿房东在钥匙交接时总会这么祝福客人。
+            answer: When handing over the keys, the host always hopes guests enjoy their time here.
+            hint: When handing over the keys
+      - key: enjoy-walking-alone
+        kind: chunk
+        type: chunk_substitution
+        title: 说喜欢独自散步
+        chunk: enjoy walking alone
+        chunkMeaning: 享受一个人走路
+        direction: zh_to_en
+        items:
+          - zh: 我喜欢独自散步。
+            answer: I enjoy walking alone.
+            hint: I enjoy walking alone
+          - zh: 河畔步道傍晚人少，正适合一个人慢慢走。
+            answer: The riverside path is quiet in the evening—perfect if you enjoy walking alone.
+            hint: in the evening
+          - zh: 她用手机播客配夜走，说这样最能放松。
+            answer: She listens to podcasts on night walks because she enjoys walking alone.
+            hint: listens to podcasts
+      - key: enjoy-every-moment
+        kind: chunk
+        type: chunk_substitution
+        title: 说珍惜每一刻
+        chunk: try to enjoy every moment
+        chunkMeaning: 尽量享受每个瞬间
+        direction: zh_to_en
+        items:
+          - zh: 尽量享受每一刻吧。
+            answer: Try to enjoy every moment.
+            hint: Try to enjoy every moment
+          - zh: 难得全家出游，妈妈提醒别只顾拍照。
+            answer: It's a rare family trip, so Mom said to try to enjoy every moment.
+            hint: It's a rare family trip
+          - zh: 产假不长，她想放下工作全心陪宝宝。
+            answer: Maternity leave is short, so she wants to try to enjoy every moment with the baby.
+            hint: with the baby
+      - key: enjoy-doing-nothing
+        kind: chunk
+        type: chunk_substitution
+        title: 说享受一下午什么都不做
+        chunk: enjoy doing nothing for an entire afternoon
+        chunkMeaning: 乐得一下午放空
+        direction: zh_to_en
+        items:
+          - zh: 有时候我喜欢整个下午无所事事。
+            answer: Sometimes I enjoy doing nothing for an entire afternoon.
+            hint: Sometimes I enjoy doing nothing
+          - zh: 休假最后一天他不想排行程，就想发呆。
+            answer: On his last day off, he enjoys doing nothing for an entire afternoon.
+            hint: On his last day off
+          - zh: 退休后他终于能心安理得地虚度光阴。
+            answer: After retiring, he finally enjoys doing nothing for an entire afternoon.
+            hint: After retiring
+      - key: enjoy-listen
+        kind: chunk
+        type: chunk_substitution
+        title: 听懂 enjoy 相关表达
+        chunk: enjoy
+        chunkMeaning: 享受、喜欢
+        direction: en_to_zh
+        items:
+          - en: I didn't expect to enjoy the trip as much as I did.
+            answer: 我没料到会这么喜欢这次旅行。
+            hint: as much as I did
+          - en: Did you enjoy yourself at the party last night?
+            answer: 昨晚派对你玩得开心吗？
+            hint: last night
+          - en: She thoroughly enjoyed the book and recommended it to everyone.
+            answer: 她把这本书读得特别过瘾，并推荐给所有人。
+            hint: recommended it to everyone
+      - key: enjoy-state
+        type: vocab_sentence_building
+        title: 说 enjoy doing 与 enjoy yourself
+        vocabWord: enjoy
+        vocabMeaning: 享受、喜欢
+        direction: zh_to_en
+        patterns:
+          - chunk: I enjoy [doing]
+            items:
+              - zh: 我享受学能马上用得上的东西。
+                answer: I enjoy learning things when I can actually use them.
+                hint: when I can actually use them
+              - zh: 我喜欢把每天的安排提前规划好。
+                answer: I enjoy planning my day in advance.
+                hint: planning my day in advance
+          - chunk: Did you enjoy yourself?
+            items:
+              - zh: 年会玩得尽兴吗？
+                answer: Did you enjoy yourself at the annual party?
+                hint: at the annual party
+              - zh: 度假回来朋友问，旅途愉快吗。
+                answer: When you got back, your friend asked if you enjoyed yourself on the trip.
+                hint: on the trip
+          - chunk: really enjoy
+            items:
+              - zh: 我们团队真的很喜欢这种协作方式。
+                answer: Our team really enjoys working this way.
+                hint: working this way
+              - zh: 孩子特别爱看这种科普动画片。
+                answer: Kids really enjoy this kind of science cartoon.
+                hint: science cartoon
+      - key: enjoy-doing-other
+        type: pattern_drill
+        title: 说自己还喜欢做别的事
+        pattern: I enjoy [doing]
+        patternMeaning: 我喜欢做……
+        direction: zh_to_en
+        items:
+          - zh: 我享受练完能用上的口语表达。
+            answer: I enjoy practicing phrases I can use right away.
+            hint: right away
+          - zh: 她喜欢周末早起慢跑。
+            answer: She enjoys going for a run early on weekends.
+            hint: early on weekends
+          - zh: 他们喜欢一起做饭而不是点外卖。
+            answer: They enjoy cooking together instead of ordering takeout.
+            hint: instead of ordering takeout
+      - key: enjoy-noun-other
+        type: pattern_drill
+        title: 说享受别的事物
+        pattern: enjoy + noun
+        patternMeaning: 享受、喜欢某物
+        direction: zh_to_en
+        items:
+          - zh: 我们都很享受那次工作坊。
+            answer: We all enjoyed the workshop.
+            hint: the workshop
+          - zh: 游客很享受老城漫步的氛围。
+            answer: Visitors enjoy the atmosphere of walking through the old town.
+            hint: the atmosphere
+          - zh: 学员享受小班课带来的互动。
+            answer: Learners enjoy the interaction that small classes bring.
+            hint: small classes bring
+      - key: really-enjoy-other
+        type: pattern_drill
+        title: 说真的很喜欢别的内容
+        pattern: really enjoy
+        patternMeaning: 非常喜欢
+        direction: zh_to_en
+        items:
+          - zh: 他真的很喜欢远程办公的灵活性。
+            answer: He really enjoys the flexibility of working remotely.
+            hint: working remotely
+          - zh: 读者真的很喜欢作者讲故事的方式。
+            answer: Readers really enjoy the way the author tells stories.
+            hint: tells stories
+          - zh: 同事们真的很喜欢午餐一起讨论项目。
+            answer: Coworkers really enjoy talking through projects over lunch.
+            hint: over lunch
+      - key: thoroughly-enjoy-other
+        type: pattern_drill
+        title: 说把别的活动享受透
+        pattern: thoroughly enjoy
+        patternMeaning: 彻底享受
+        direction: zh_to_en
+        items:
+          - zh: 他们彻底享受了整场音乐会。
+            answer: They thoroughly enjoyed the whole concert.
+            hint: the whole concert
+          - zh: 嘉宾彻底享受了当地美食之旅。
+            answer: The guests thoroughly enjoyed the local food tour.
+            hint: food tour
+          - zh: 我彻底享受了无日程的一天。
+            answer: I thoroughly enjoyed a day with no schedule.
+            hint: with no schedule
+      - key: enjoy-yourself-other
+        type: pattern_drill
+        title: 在别场合问是否尽兴
+        pattern: enjoy yourself
+        patternMeaning: 玩得开心
+        direction: zh_to_en
+        items:
+          - zh: 露营玩得开心吗？
+            answer: Did you enjoy yourself on the camping trip?
+            hint: on the camping trip
+          - zh: 希望你们在婚礼上尽兴。
+            answer: Hope you enjoy yourselves at the wedding.
+            hint: at the wedding
+          - zh: 孩子们在水上乐园玩得很开心。
+            answer: The kids enjoyed themselves at the water park.
+            hint: at the water park
+      - key: enjoy-learning-other
+        type: pattern_drill
+        title: 说享受学习别的事物
+        pattern: enjoy learning
+        patternMeaning: 享受学习
+        direction: zh_to_en
+        items:
+          - zh: 她享受学习如何用英语解释语法。
+            answer: She enjoys learning how to explain grammar in English.
+            hint: explain grammar in English
+          - zh: 我享受学习不同文化里的礼貌用语。
+            answer: I enjoy learning polite expressions in different cultures.
+            hint: polite expressions
+          - zh: 他们享受学习边做边改进的方法。
+            answer: They enjoy learning how to improve while doing the work.
+            hint: improve while doing
+      - key: enjoy-yourself-build
+        type: sentence_decomposition
+        title: 把玩得开心问完整
+        sourceKind: chunk
+        sourceText: Did you enjoy yourself?
+        fullSentence: After the team dinner, my manager pulled me aside and asked, "Did you enjoy yourself tonight?"
+        fullSentenceZh: 团队聚餐后经理把我拉到一边问：「今晚玩得开心吗？」
+        levels:
+          - level: 1
+            label: 核心句
+            en: Did you enjoy yourself?
+            zh: 你玩得开心吗？
+            highlight: ''
+            hint: 先问玩得是否尽兴
+          - level: 2
+            label: 加场合
+            en: Did you enjoy yourself at dinner?
+            zh: 晚饭吃得开心吗？
+            highlight: at dinner
+            hint: 加上在晚饭
+          - level: 3
+            label: 完整句
+            en: After the team dinner, my manager pulled me aside and asked, "Did you enjoy yourself tonight?"
+            zh: 团队聚餐后经理把我拉到一边问：「今晚玩得开心吗？」
+            highlight: After the team dinner
+            hint: 补上聚餐后的场景
+      - key: enjoy-reading-build
+        type: sentence_decomposition
+        title: 把喜欢夜读说完整
+        sourceKind: chunk
+        sourceText: I enjoy reading at night
+        fullSentence: When the apartment finally goes quiet, I enjoy reading at night with just a small lamp on.
+        fullSentenceZh: 等公寓终于安静下来，我只开一盏小灯，享受夜里读书。
+        levels:
+          - level: 1
+            label: 核心句
+            en: I enjoy reading at night.
+            zh: 我喜欢夜里读书。
+            highlight: ''
+            hint: 先说喜欢夜读
+          - level: 2
+            label: 加条件
+            en: When it's quiet, I enjoy reading at night.
+            zh: 安静的时候我特别喜欢夜里读书。
+            highlight: When it's quiet
+            hint: 加上安静的时候
+          - level: 3
+            label: 完整句
+            en: When the apartment finally goes quiet, I enjoy reading at night with just a small lamp on.
+            zh: 等公寓终于安静下来，我只开一盏小灯，享受夜里读书。
+            highlight: with just a small lamp on
+            hint: 补上只开一盏灯

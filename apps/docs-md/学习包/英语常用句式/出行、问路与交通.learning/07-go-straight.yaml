@@ -1,0 +1,69 @@
+learning:
+  exercises:
+    pipeline:
+      - key: go-straight
+        kind: chunk
+        type: chunk_substitution
+        title: Go straight：加时间、加街区、别转弯
+        chunk: Go straight.
+        chunkMeaning: 直走。
+        direction: zh_to_en
+        items:
+          - zh: 直走。
+            answer: Go straight.
+            hint: 最简短的指路
+          - zh: 直走大约五分钟。
+            answer: Go straight for about five minutes.
+            hint: for 后面接时间
+          - zh: 直走两个街区。
+            answer: Go straight for two blocks.
+            hint: blocks 是街区
+          - zh: 别转弯，继续直走。
+            answer: Don't turn. Keep going straight.
+            hint: keep going straight 是继续直走
+          - zh: 银行在哪里？直走两个街区。
+            answer: Where's the bank? Go straight for two blocks.
+            hint: 先接问题，再指路
+      - key: go-straight-listen
+        kind: chunk
+        type: chunk_substitution
+        title: 听懂直走
+        chunk: Go straight.
+        chunkMeaning: 直走。
+        direction: en_to_zh
+        items:
+          - en: Go straight ahead.
+            answer: 一直往前走。
+            hint: ahead 是往前
+          - en: Keep going straight for two blocks.
+            answer: 继续直走两个街区。
+            hint: keep going 是别停、继续走
+          - en: 'A: Where''s the bank? B: Go straight for two blocks.'
+            answer: A：银行在哪里？B：直走两个街区。
+            hint: two blocks 是两个街区
+      - key: go-straight-expand
+        type: sentence_decomposition
+        title: 从直走扩到街区，再加左转
+        sourceKind: chunk
+        sourceText: Go straight.
+        fullSentence: Go straight for two blocks, then turn left at the traffic light.
+        fullSentenceZh: 直走两个街区，然后在红绿灯处左转。
+        levels:
+          - level: 1
+            label: 先说直走
+            en: Go straight.
+            zh: 直走。
+            hint: 用 Go straight
+            highlight: ''
+          - level: 2
+            label: 加上几个街区
+            en: Go straight for two blocks.
+            zh: 直走两个街区。
+            hint: 用 for two blocks
+            highlight: for two blocks
+          - level: 3
+            label: 再加转弯
+            en: Go straight for two blocks, then turn left at the traffic light.
+            zh: 直走两个街区，然后在红绿灯处左转。
+            hint: then turn left at 接转弯的地方
+            highlight: then turn left at the traffic light

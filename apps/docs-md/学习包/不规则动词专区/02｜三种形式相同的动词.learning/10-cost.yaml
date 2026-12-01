@@ -1,0 +1,61 @@
+learning:
+  exercises:
+    pipeline:
+      - key: 10-cost-forms
+        type: pattern_drill
+        title: cost：三种形式选用
+        pattern: cost / cost / cost
+        patternMeaning: 花费、使付出代价。
+        direction: zh_to_en
+        items:
+          - zh: 这些票大约要50英镑。（原形）
+            answer: These tickets cost about fifty pounds.
+            hint: 习惯/现在：用原形 V1
+          - zh: 这次维修花了我很多钱。（过去式）
+            answer: The repair cost me a lot of money.
+            hint: 过去事件：用过去式 V2
+          - zh: 这个项目已经花费了我们数百万。（过去分词）
+            answer: The project has cost us millions.
+            hint: 完成时或被动：用过去分词 V3
+      - key: 10-cost-forms-listen
+        type: pattern_drill
+        title: 听辨 cost 的形式
+        pattern: cost / cost / cost
+        patternMeaning: 花费、使付出代价。
+        direction: en_to_zh
+        items:
+          - en: These tickets cost about fifty pounds.
+            answer: 这些票大约要50英镑。（原形）
+            hint: 先找时态线索，再判断是 V1 / V2 / V3
+          - en: The repair cost me a lot of money.
+            answer: 这次维修花了我很多钱。（过去式）
+            hint: 先找时态线索，再判断是 V1 / V2 / V3
+          - en: The project has cost us millions.
+            answer: 这个项目已经花费了我们数百万。（过去分词）
+            hint: 先找时态线索，再判断是 V1 / V2 / V3
+      - key: 10-cost-form-ladder
+        type: sentence_decomposition
+        title: cost：从现在到过去再到完成
+        sourceKind: pattern
+        sourceText: cost / cost / cost
+        fullSentence: The project has cost us millions.
+        fullSentenceZh: 这个项目已经花费了我们数百万。
+        levels:
+          - level: 1
+            label: 现在/习惯（V1）
+            en: These tickets cost about fifty pounds.
+            zh: 这些票大约要50英镑。
+            hint: 习惯/现在：用原形 V1
+            highlight: ''
+          - level: 2
+            label: 过去事件（V2）
+            en: The repair cost me a lot of money.
+            zh: 这次维修花了我很多钱。
+            hint: 过去事件：用过去式 V2
+            highlight: ''
+          - level: 3
+            label: 完成/被动（V3）
+            en: The project has cost us millions.
+            zh: 这个项目已经花费了我们数百万。
+            hint: 完成时或被动：用过去分词 V3
+            highlight: ''

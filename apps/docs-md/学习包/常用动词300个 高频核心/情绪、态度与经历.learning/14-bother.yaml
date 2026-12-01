@@ -1,0 +1,386 @@
+learning:
+  exercises:
+    pipeline:
+      - key: bother-noise-you
+        kind: chunk
+        type: chunk_substitution
+        title: 问噪音会不会烦到你
+        chunk: does the noise bother you
+        chunkMeaning: 这噪音烦你吗
+        direction: zh_to_en
+        items:
+          - zh: 这噪音会烦到你吗？我可以关窗。
+            answer: Does the noise bother you? I can close the window.
+            hint: I can close the window
+          - zh: 合租室友熬夜剪片，轻声问隔壁能否忍受。
+            answer: Editing late, she asked, 'Does the noise bother you?'
+            hint: Editing late
+          - zh: 工地午休打桩，监工问沿街商铺意见。
+            answer: During lunch, the foreman asked shop owners, 'Does the noise bother you?'
+            hint: shop owners
+      - key: bother-didnt-reply
+        kind: chunk
+        type: chunk_substitution
+        title: 说连回复都懒得写
+        chunk: didn't bother to reply
+        chunkMeaning: 连回复都懒得回
+        direction: zh_to_en
+        items:
+          - zh: 他连回复都懒得写。
+            answer: He didn't bother to reply.
+            hint: He didn't bother to reply
+          - zh: HR 群发录取，落选者自嘲已读不回都懒得。
+            answer: After the bulk email, rejects joked he didn't bother to reply to anyone.
+            hint: joked
+          - zh: 顾客投诉外卖洒了，店长说骑手直接已读不回。
+            answer: The manager said the rider didn't bother to reply about the spill.
+            hint: about the spill
+      - key: bother-doesnt-me
+        kind: chunk
+        type: chunk_substitution
+        title: 说完全不会烦我
+        chunk: doesn't bother me at all
+        chunkMeaning: 一点也不烦我
+        direction: zh_to_en
+        items:
+          - zh: 这点小错一点也不烦我。
+            answer: That little mistake doesn't bother me at all.
+            hint: little mistake
+          - zh: 实习生担心标点，主编笑说无妨。
+            answer: Worried about commas, the intern heard, 'It doesn't bother me at all.'
+            hint: Worried about commas
+          - zh: 夜猫子邻居说楼上脚步早习惯。
+            answer: The night owl says upstairs footsteps don't bother him at all.
+            hint: upstairs footsteps
+      - key: bother-really-interrupt
+        kind: chunk
+        type: chunk_substitution
+        title: 说被打断真烦人
+        chunk: really bothers me when people interrupt
+        chunkMeaning: 别人打断时我很烦
+        direction: zh_to_en
+        items:
+          - zh: 别人说话总打断，我真受不了。
+            answer: It really bothers me when people interrupt.
+            hint: It really bothers me when people interrupt
+          - zh: 主持人在复盘里强调频繁插话让他火大。
+            answer: In the debrief, the host said it really bothers him when people interrupt.
+            hint: debrief
+          - zh: 教师问卷写最怕家长会上被抢话。
+            answer: On the survey, the teacher wrote it really bothers her when people interrupt.
+            hint: parent meetings
+      - key: bother-dont-let
+        kind: chunk
+        type: chunk_substitution
+        title: 说别太在意
+        chunk: don't let it bother you
+        chunkMeaning: 别让它影响你
+        direction: zh_to_en
+        items:
+          - zh: 别太在意，网上骂声很快过去。
+            answer: Don't let it bother you—the online heat will pass.
+            hint: online heat will pass
+          - zh: 姐姐安慰弟弟落选校队说还有明年。
+            answer: After he missed the team, his sister said, 'Don't let it bother you.'
+            hint: missed the team
+          - zh: 导师拍拍实习生肩说审稿意见别往心里去。
+            answer: The mentor said, 'Don't let it bother you—reviews are harsh this week.'
+            hint: reviews are harsh
+      - key: bother-cant-cook
+        kind: chunk
+        type: chunk_substitution
+        title: 说懒得做饭
+        chunk: can't be bothered to cook tonight
+        chunkMeaning: 今晚懒得做饭
+        direction: zh_to_en
+        items:
+          - zh: 我今晚懒得做饭，点外卖吧。
+            answer: I can't be bothered to cook tonight—let's order in.
+            hint: let's order in
+          - zh: 加班回家九点半，他直接瘫沙发叫披萨。
+            answer: Home at nine-thirty after overtime, he couldn't be bothered to cook tonight.
+            hint: after overtime
+          - zh: 周末徒步归来，全家一致懒得下厨。
+            answer: After the hike, nobody could be bothered to cook tonight.
+            hint: After the hike
+      - key: bother-lack-communication
+        kind: chunk
+        type: chunk_substitution
+        title: 说真正烦的是沟通缺失
+        chunk: What bothers me is the lack of communication
+        chunkMeaning: 让我烦的是缺乏沟通
+        direction: zh_to_en
+        items:
+          - zh: 让我烦的是缺乏沟通，不是结果本身。
+            answer: What bothers me is the lack of communication, not the outcome.
+            hint: not the outcome
+          - zh: 项目复盘里工程师强调信息黑洞最要命。
+            answer: In the postmortem, the engineer said, 'What bothers me is the lack of communication.'
+            hint: postmortem
+          - zh: 市民听证会上居民抱怨政策变来变去不通知。
+            answer: At the hearing, a resident said, 'What bothers me is the lack of communication.'
+            hint: At the hearing
+      - key: bother-sorry-you
+        kind: chunk
+        type: chunk_substitution
+        title: 说抱歉打扰一下
+        chunk: sorry to bother you
+        chunkMeaning: 抱歉打扰你
+        direction: zh_to_en
+        items:
+          - zh: 抱歉打扰一下，请问打印机在哪？
+            answer: Sorry to bother you—where's the printer?
+            hint: where's the printer
+          - zh: 夜班护士敲值班室，轻声问纱布在哪。
+            answer: Sorry to bother you, but where are the gauze packs?
+            hint: gauze packs
+          - zh: 访客在机场问路先道歉开口。
+            answer: Sorry to bother you, could you tell me which gate is B12?
+            hint: gate is B12
+      - key: bother-dont-bother
+        kind: chunk
+        type: chunk_substitution
+        title: 说不用麻烦了
+        chunk: don't bother
+        chunkMeaning: 别麻烦了；不用费心
+        direction: zh_to_en
+        items:
+          - zh: 不用麻烦了，我自己来。
+            answer: Don't bother—I'll do it myself.
+            hint: I'll do it myself
+          - zh: 朋友要送他登机口，他摆手说自己走。
+            answer: When his friend offered a ride to the gate, he said, 'Don't bother.'
+            hint: offered a ride
+          - zh: 实习生要重印资料，主管说错一处无所谓。
+            answer: She started to reprint, and the lead said, 'Don't bother—it's one typo.'
+            hint: one typo
+      - key: bother-him-small
+        kind: chunk
+        type: chunk_substitution
+        title: 说不想为小事打扰他
+        chunk: didn't want to bother him about something so small
+        chunkMeaning: 不想为小事打扰他
+        direction: zh_to_en
+        items:
+          - zh: 不想为这点小事打扰他。
+            answer: I didn't want to bother him about something so small.
+            hint: something so small
+          - zh: 发票号错一位，采购犹豫要不要半夜call总监。
+            answer: With one digit wrong on the invoice, she didn't want to bother him about something so small.
+            hint: one digit wrong
+          - zh: 租客发现灯泡闪，先自己换不想麻烦房东。
+            answer: The bulb flickered, but the tenant didn't want to bother him about something so small.
+            hint: The bulb flickered
+      - key: bother-noise-less
+        kind: chunk
+        type: chunk_substitution
+        title: 说噪音没以前那么烦
+        chunk: the noise doesn't bother me as much as it used to
+        chunkMeaning: 噪音不像以前那么烦我
+        direction: zh_to_en
+        items:
+          - zh: 这噪音不像以前那么烦我了。
+            answer: The noise doesn't bother me as much as it used to.
+            hint: as much as it used to
+          - zh: 机场搬家住了一年，她说已习惯引擎声。
+            answer: A year by the runway, she says the noise doesn't bother her as much as it used to.
+            hint: by the runway
+          - zh: 新降噪耳机让地铁啸叫没那么刺耳朵。
+            answer: With new headphones, subway screech doesn't bother me as much as it used to.
+            hint: subway screech
+      - key: bother-listen
+        kind: chunk
+        type: chunk_substitution
+        title: 听懂烦人与懒得费心
+        chunk: bother
+        chunkMeaning: 烦；费心做
+        direction: en_to_zh
+        items:
+          - en: Sorry to bother you, but do you know where the charging lockers are?
+            answer: 抱歉打扰一下，你知道充电储物柜在哪吗？
+            hint: charging lockers
+          - en: I can't be bothered to cook tonight after that three-hour meeting.
+            answer: 开完三小时会后，我今晚懒得做饭。
+            hint: three-hour meeting
+          - en: What bothers me is the lack of communication, not your honest mistake.
+            answer: 让我烦的是缺乏沟通，不是你诚实的失误。
+            hint: honest mistake
+      - key: bother-state
+        type: vocab_sentence_building
+        title: 说烦到我、懒得做与抱歉打扰
+        vocabWord: bother
+        vocabMeaning: 烦扰；费心
+        direction: zh_to_en
+        patterns:
+          - chunk: It bothers me when
+            items:
+              - zh: 开会不带笔让我烦，大家各自记东西乱套。
+                answer: It bothers me when people join meetings without pens.
+                hint: without pens
+              - zh: 不回短信拖好几天真正让我烦。
+                answer: It bothers me when texts sit unanswered for days.
+                hint: unanswered for days
+          - chunk: can't be bothered to
+            items:
+              - zh: 他懒得收拾车库，车一直停路边。
+                answer: He can't be bothered to clean the garage, so the car stays on the street.
+                hint: stays on the street
+              - zh: 她懒得解释，只发表情完事。
+                answer: She can't be bothered to explain and just sends emojis.
+                hint: sends emojis
+          - chunk: sorry to bother you
+            items:
+              - zh: 抱歉打扰，能帮我照看下行李吗？
+                answer: Sorry to bother you—could you watch my bag for a minute?
+                hint: watch my bag
+              - zh: 抱歉打扰，最后一班 bus 是几点？
+                answer: Sorry to bother you, what time is the last bus?
+                hint: last bus
+      - key: bother-when-other
+        type: pattern_drill
+        title: 说别的事烦到自己
+        pattern: It bothers me when [clause].
+        patternMeaning: ……的时候很烦我
+        direction: zh_to_en
+        items:
+          - zh: 有人会议室吃味道大的外卖让我很烦。
+            answer: It bothers me when people eat smelly takeout in the meeting room.
+            hint: smelly takeout
+          - zh: 公园长椅被占做堆放杂物令我烦。
+            answer: It bothers me when park benches get used as storage.
+            hint: used as storage
+          - zh: 客户把合同条款截图外传又问我报名字时我抓狂。
+            answer: It bothers me when clients leak clauses then ask me to initial them.
+            hint: leak clauses
+      - key: bother-to-other
+        type: pattern_drill
+        title: 说连别的事都懒得做
+        pattern: didn't bother to
+        patternMeaning: 连……都懒得
+        direction: zh_to_en
+        items:
+          - zh: 他连核对时间表都懒得，直接错过火车。
+            answer: He didn't bother to check the timetable and missed the train.
+            hint: missed the train
+          - zh: 厂商连发勘误都懒得，用户自己找补丁。
+            answer: The vendor didn't bother to publish an errata—users hunted patches themselves.
+            hint: hunted patches
+          - zh: 邻居漏水后连敲门都懒得，只贴条。
+            answer: After the leak, they didn't bother to knock and left a note instead.
+            hint: left a note
+      - key: bother-dont-let-other
+        type: pattern_drill
+        title: 劝别人别为别的事在意
+        pattern: don't let it bother you
+        patternMeaning: 别让它影响你
+        direction: zh_to_en
+        items:
+          - zh: 演示卡了一下，别往心里去。
+            answer: The demo glitched—don't let it bother you.
+            hint: The demo glitched
+          - zh: 差评里有一条恶意留言，别太在意。
+            answer: One nasty review showed up—don't let it bother you.
+            hint: One nasty review
+          - zh: 分数不低却被刷下来，教练说过程更重要。
+            answer: You scored well but got cut—don't let it bother you; the process counts.
+            hint: the process counts
+      - key: bother-cant-other
+        type: pattern_drill
+        title: 说懒得做别的事
+        pattern: can't be bothered to
+        patternMeaning: 懒得去做……
+        direction: zh_to_en
+        items:
+          - zh: 我懒得 ironing，直接买免烫衬衫。
+            answer: I can't be bothered to iron, so I buy wrinkle-free shirts.
+            hint: wrinkle-free shirts
+          - zh: 他懒得排队取票，改看线上首映。
+            answer: He can't be bothered to queue for tickets and watches the online premiere.
+            hint: online premiere
+          - zh: 孩子懒得收拾乐高，干脆装在可搬箱里。
+            answer: The kid can't be bothered to sort Lego and keeps them in rolling bins.
+            hint: rolling bins
+      - key: bother-what-other
+        type: pattern_drill
+        title: 说真正烦的是别的问题
+        pattern: What bothers me is
+        patternMeaning: 真正让我烦的是……
+        direction: zh_to_en
+        items:
+          - zh: 真正让我烦的是没人对账，不是金额大小。
+            answer: What bothers me is nobody reconciles the books, not the amount.
+            hint: reconciles the books
+          - zh: 让我烦的是延期没预警，不是延期本身。
+            answer: What bothers me is the delay came without warning, not the delay itself.
+            hint: without warning
+          - zh: 我怕的是敷衍回复模板，不是拒绝。
+            answer: What bothers me is the copy-paste rejection, not hearing no.
+            hint: copy-paste rejection
+      - key: bother-sorry-other
+        type: pattern_drill
+        title: 为别的事抱歉打扰
+        pattern: Sorry to bother you,
+        patternMeaning: 抱歉打扰，
+        direction: zh_to_en
+        items:
+          - zh: 抱歉打扰，借过一下，我赶换乘。
+            answer: Sorry to bother you—excuse me, I'm rushing for a connection.
+            hint: rushing for a connection
+          - zh: 抱歉打扰，这Wi-Fi密码是多少？
+            answer: Sorry to bother you, what's the Wi-Fi password?
+            hint: Wi-Fi password
+          - zh: 抱歉打扰，急救箱是放在前台吗？
+            answer: Sorry to bother you, is the first-aid kit kept at the front desk?
+            hint: first-aid kit
+      - key: bother-noise-build
+        type: sentence_decomposition
+        title: 把问噪音是否烦人说完整
+        sourceKind: chunk
+        sourceText: does the noise bother you
+        fullSentence: The drilling started again upstairs, so I knocked and asked, 'Does the noise bother you, or should we swap study rooms?'
+        fullSentenceZh: 楼上又开始钻墙，我敲门问：「这噪音烦你吗，还是我们该换自习室？」
+        levels:
+          - level: 1
+            label: 核心句
+            en: Does the noise bother you?
+            zh: 这噪音烦你吗？
+            highlight: ''
+            hint: 先问噪音烦不烦
+          - level: 2
+            label: 加情境
+            en: The drilling started again, so I asked, 'Does the noise bother you?'
+            zh: 又开始钻墙了，我问噪音烦你吗。
+            highlight: The drilling started again
+            hint: 加上又开始钻墙
+          - level: 3
+            label: 完整句
+            en: The drilling started again upstairs, so I knocked and asked, 'Does the noise bother you, or should we swap study rooms?'
+            zh: 楼上又开始钻墙，我敲门问：「这噪音烦你吗，还是我们该换自习室？」
+            highlight: swap study rooms
+            hint: 补上要不要换自习室
+      - key: bother-communication-build
+        type: sentence_decomposition
+        title: 把真正烦的是沟通缺失说完整
+        sourceKind: chunk
+        sourceText: What bothers me is the lack of communication
+        fullSentence: What bothers me is the lack of communication—we found out about the schedule change from a screenshot, not from our lead.
+        fullSentenceZh: 让我烦的是缺乏沟通——我们是通过截图才知道排期变的，不是负责人亲口说的。
+        levels:
+          - level: 1
+            label: 核心句
+            en: What bothers me is the lack of communication.
+            zh: 让我烦的是缺乏沟通。
+            highlight: ''
+            hint: 先说烦的是缺沟通
+          - level: 2
+            label: 加例子
+            en: What bothers me is the lack of communication about the schedule change.
+            zh: 让我烦的是排期变动缺乏沟通。
+            highlight: about the schedule change
+            hint: 加上排期变动
+          - level: 3
+            label: 完整句
+            en: What bothers me is the lack of communication—we found out about the schedule change from a screenshot, not from our lead.
+            zh: 让我烦的是缺乏沟通——我们是通过截图才知道排期变的，不是负责人亲口说的。
+            highlight: from a screenshot, not from our lead
+            hint: 补上靠截图而非负责人

@@ -1,0 +1,69 @@
+learning:
+  exercises:
+    pipeline:
+      - key: how-have-you-been
+        kind: chunk
+        type: chunk_substitution
+        title: How have you been：挺好、最近忙、缩略
+        chunk: How have you been?
+        chunkMeaning: 你最近过得怎么样？
+        direction: zh_to_en
+        items:
+          - zh: 嘿，你最近过得怎么样？
+            answer: Hey, how have you been?
+            hint: 一段时间没见后常用
+          - zh: 好久不见，你最近怎么样？我最近挺好的。
+            answer: 'A: Long time no see. How have you been? B: I''ve been pretty good.'
+            hint: I've been pretty good 是最近挺好
+          - zh: 最近过得怎么样？最近挺忙的。
+            answer: 'A: How''ve you been? B: Pretty busy lately.'
+            hint: How've 是口语缩略
+          - zh: 她最近过得怎么样？
+            answer: How has she been?
+            hint: 换成 she，用 How has she
+          - zh: 我最近不太好。你呢？
+            answer: I haven't been great. How have you been?
+            hint: haven't been great 是否定
+      - key: how-have-you-been-listen
+        kind: chunk
+        type: chunk_substitution
+        title: 听懂最近过得怎么样
+        chunk: How have you been?
+        chunkMeaning: 你最近过得怎么样？
+        direction: en_to_zh
+        items:
+          - en: How have you been?
+            answer: 你最近过得怎么样？
+            hint: 强调这段时间
+          - en: How have they been?
+            answer: 他们最近过得怎么样？
+            hint: 换成 they
+          - en: 'A: How have you been? B: I''ve been good.'
+            answer: A：最近过得怎么样？B：最近挺好的。
+            hint: I've been good 是最近挺好
+      - key: how-have-you-been-expand
+        type: sentence_decomposition
+        title: 从好久不见问到近况，再说最近挺忙
+        sourceKind: chunk
+        sourceText: How have you been?
+        fullSentence: Long time no see. How have you been? I've been pretty busy lately.
+        fullSentenceZh: 好久不见。你最近过得怎么样？我最近挺忙的。
+        levels:
+          - level: 1
+            label: 先说好久不见
+            en: Long time no see.
+            zh: 好久不见。
+            hint: 用 Long time no see
+            highlight: ''
+          - level: 2
+            label: 问近况
+            en: Long time no see. How have you been?
+            zh: 好久不见。你最近过得怎么样？
+            hint: 接上 How have you been
+            highlight: How have you been?
+          - level: 3
+            label: 回答挺忙
+            en: Long time no see. How have you been? I've been pretty busy lately.
+            zh: 好久不见。你最近过得怎么样？我最近挺忙的。
+            hint: I've been pretty busy lately
+            highlight: I've been pretty busy lately

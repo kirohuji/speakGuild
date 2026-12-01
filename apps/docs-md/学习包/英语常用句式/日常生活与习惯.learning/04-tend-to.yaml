@@ -1,0 +1,41 @@
+learning:
+  exercises:
+    pipeline:
+      - key: tend-to
+        type: pattern_drill
+        title: I tend to：周末熬夜、待在家、午夜学习
+        pattern: I tend to [verb phrase].
+        patternMeaning: 我往往……
+        direction: zh_to_en
+        items:
+          - zh: 我周末往往熬夜。
+            answer: I tend to stay up late on weekends.
+            hint: tend to 是往往会
+          - zh: 我周末往往待在家里。
+            answer: I tend to stay at home on weekends.
+            hint: stay at home 是待在家
+          - zh: 她往往午夜才睡觉。
+            answer: She tends to go to bed at midnight.
+            hint: 换成 she，动词加 s
+          - zh: 我不太出门。我往往待在家里。
+            answer: I don't go out much. I tend to stay in.
+            hint: stay in 是待在家里
+          - zh: 你经常出门吗？不太。我往往待在家里。
+            answer: 'A: Do you go out much? B: Not really. I tend to stay in.'
+            hint: Not really 是不太
+      - key: tend-to-listen
+        type: pattern_drill
+        title: 听懂往往怎样
+        pattern: I tend to [verb phrase].
+        patternMeaning: 我往往……
+        direction: en_to_zh
+        items:
+          - en: I tend to study at midnight.
+            answer: 我往往午夜还在学习。
+            hint: at midnight 是午夜
+          - en: He tends to stay up late on weekends.
+            answer: 他周末往往熬夜。
+            hint: 换成 he
+          - en: 'A: Do you go out much? B: Not really. I tend to stay in.'
+            answer: A：你经常出门吗？B：不太。我往往待在家里。
+            hint: stay in 是待在家

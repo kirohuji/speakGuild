@@ -1,0 +1,386 @@
+learning:
+  exercises:
+    pipeline:
+      - key: indicate-clear-trend
+        kind: chunk
+        type: chunk_substitution
+        title: 说数据亮出趋势
+        chunk: data indicates a clear trend
+        chunkMeaning: 数据显示明显趋势
+        direction: zh_to_en
+        items:
+          - zh: 三个月追踪，低碳 SKU 在抬头。
+            answer: The data indicates a clear trend.
+            hint: The data indicates a clear trend
+          - zh: 宏观组简报首页就画上升箭头。
+            answer: On slide one, the data indicates a clear trend toward services.
+            hint: toward services
+          - zh: 快递员里程表也证明同城单在涨。
+            answer: Even courier logs show the data indicates a clear trend in same-city orders.
+            hint: in same-city orders
+      - key: indicate-change-worked
+        kind: chunk
+        type: chunk_substitution
+        title: 说结果证明改动有效
+        chunk: results indicate that the change worked
+        chunkMeaning: 结果表明改动奏效
+        direction: zh_to_en
+        items:
+          - zh: 转化率回升说明新流程靠谱。
+            answer: The results indicate that the change worked.
+            hint: indicate that the change worked
+          - zh: PM 在周报复盘里写下这句原话。
+            answer: In the retro, the results indicate that the change worked for onboarding.
+            hint: for onboarding
+          - zh: 学生平均分抬升，教研组松口气。
+            answer: Rising averages mean the results indicate that the change worked in class.
+            hint: in class
+      - key: indicate-whether-available
+        kind: chunk
+        type: chunk_substitution
+        title: 说测试判服务在不在
+        chunk: test indicates whether the service is available
+        chunkMeaning: 测试显示服务是否可用
+        direction: zh_to_en
+        items:
+          - zh: 探针每分钟回答：在线吗？
+            answer: The test indicates whether the service is available.
+            hint: indicates whether the service is available
+          - zh: 仪表盘绿点取决于这组探活脚本。
+            answer: The dashboard dot means the test indicates whether the service is available from three regions.
+            hint: from three regions
+          - zh: 值班手册强调：别只看 HTTP 200，还要看体。
+            answer: The runbook says the test indicates whether the service is available with valid payloads.
+            hint: valid payloads
+      - key: indicated-by-red-line
+        kind: chunk
+        type: chunk_substitution
+        title: 说红线示高用量
+        chunk: high usage is indicated by the red line
+        chunkMeaning: 高用量以红线标示
+        direction: zh_to_en
+        items:
+          - zh: 运维图里，峰段一眼看红线。
+            answer: High usage is indicated by the red line.
+            hint: High usage is indicated by the red line
+          - zh: 培训新同事：别盯蓝柱，盯阈值以上那段。
+            answer: During onboarding, high usage is indicated by the red line above the cap.
+            hint: above the cap
+          - zh: 车间屏幕闪红时主管会巡线。
+            answer: On the shop floor, high usage is indicated by the red line on the power chart.
+            hint: on the power chart
+      - key: clearly-indicate-problem
+        kind: chunk
+        type: chunk_substitution
+        title: 说证据指明问题
+        chunk: evidence clearly indicates a problem
+        chunkMeaning: 证据清楚表明有问题
+        direction: zh_to_en
+        items:
+          - zh: 泄漏化验单不再是猜测。
+            answer: The evidence clearly indicates a problem.
+            hint: clearly indicates a problem
+          - zh: 审计员指着凭证缺口说：该立项了。
+            answer: The auditor said the evidence clearly indicates a problem with revenue recognition.
+            hint: revenue recognition
+          - zh: 桥梁裂缝监测曲线连续超阈。
+            answer: Strain sensors show the evidence clearly indicates a problem in span three.
+            hint: in span three
+      - key: strongly-indicate-effective
+        kind: chunk
+        type: chunk_substitution
+        title: 说强烈显示有效
+        chunk: results strongly indicate that the approach is effective
+        chunkMeaning: 结果强烈表明此法有效
+        direction: zh_to_en
+        items:
+          - zh: 随机试验终点，治疗组优势明显。
+            answer: The results strongly indicate that the approach is effective.
+            hint: strongly indicate that the approach is effective
+          - zh: 首席研究员在发布会上口气很笃定。
+            answer: At the briefing, the results strongly indicate that the approach is effective against relapse.
+            hint: against relapse
+          - zh: 班级试点后，阅读速度分布整体右移。
+            answer: Post-pilot charts show the results strongly indicate that the approach is effective for literacy.
+            hint: for literacy
+      - key: indicate-direction-travel
+        kind: chunk
+        type: chunk_substitution
+        title: 说箭头指示方向
+        chunk: arrow indicates the direction of travel
+        chunkMeaning: 箭头指示行进方向
+        direction: zh_to_en
+        items:
+          - zh: 机场导视牌靠箭头分流。
+            answer: The arrow indicates the direction of travel.
+            hint: indicates the direction of travel
+          - zh: 地铁换乘通道荧光绿箭头贴墙。
+            answer: In the tunnel, the arrow indicates the direction of travel to Terminal B.
+            hint: to Terminal B
+          - zh: 越野赛路书：红漆箭头别走错支道。
+            answer: On the trail, the arrow indicates the direction of travel through the pass.
+            hint: through the pass
+      - key: indicate-gradual-increase
+        kind: chunk
+        type: chunk_substitution
+        title: 说数字显示缓升
+        chunk: numbers indicate a gradual increase
+        chunkMeaning: 数字显示逐步上升
+        direction: zh_to_en
+        items:
+          - zh: 四个季度缓慢爬坡，没有暴涨。
+            answer: The numbers indicate a gradual increase.
+            hint: indicate a gradual increase
+          - zh: 公共卫生公报用折线强调斜率温和。
+            answer: The bulletin says the numbers indicate a gradual increase in vaccination uptake.
+            hint: vaccination uptake
+          - zh: 仓库周转同比没有跳，但逐月抬高。
+            answer: Inventory turns show the numbers indicate a gradual increase since spring.
+            hint: since spring
+      - key: indicate-network-problem
+        kind: chunk
+        type: chunk_substitution
+        title: 说高延迟或告警
+        chunk: high latency may indicate a network problem
+        chunkMeaning: 高延迟可能意味网络故障
+        direction: zh_to_en
+        items:
+          - zh: 持续高 ping，先查链路别怪代码。
+            answer: High latency may indicate a network problem.
+            hint: High latency may indicate
+          - zh: SRE 值班口诀写在便签上。
+            answer: The sticky note warns high latency may indicate a network problem upstream.
+            hint: upstream
+          - zh: 游戏掉帧若全网同步，多半是骨干抖。
+            answer: When lag hits every shard, high latency may indicate a network problem.
+            hint: every shard
+      - key: indicate-your-preference
+        kind: chunk
+        type: chunk_substitution
+        title: 说在表上勾选偏好
+        chunk: indicate your preference on the form
+        chunkMeaning: 在表格中标明偏好
+        direction: zh_to_en
+        items:
+          - zh: 请在表中打钩标明座位偏好。
+            answer: Indicate your preference on the form.
+            hint: Indicate your preference on the form
+          - zh: HR 邮件：填 dietary 那栏别留空。
+            answer: HR asked everyone to indicate your preference on the form before Friday.
+            hint: before Friday
+          - zh: 会前资料让代表勾选 breakout 主题。
+            answer: In the packet, delegates should indicate your preference on the form for sessions.
+            hint: for sessions
+      - key: indicate-simpler-version
+        kind: chunk
+        type: chunk_substitution
+        title: 说用户偏简版
+        chunk: results indicate that users prefer the simpler version
+        chunkMeaning: 结果表明用户更爱简版
+        direction: zh_to_en
+        items:
+          - zh: A/B 结束后，简洁界面胜选。
+            answer: The results indicate that users prefer the simpler version.
+            hint: prefer the simpler version
+          - zh: 设计师虽不舍动效，数据站极简。
+            answer: Despite flashy mocks, the results indicate that users prefer the simpler version.
+            hint: Despite flashy mocks
+          - zh: 奶爸群访谈佐证：按钮越少越愿意点。
+            answer: Interviews back it up—the results indicate that users prefer the simpler version for checkout.
+            hint: for checkout
+      - key: indicate-listen
+        kind: chunk
+        type: chunk_substitution
+        title: 听懂表明与趋势
+        chunk: indicate
+        chunkMeaning: 表明；显示
+        direction: en_to_zh
+        items:
+          - en: A gradual decline in engagement may indicate users are losing interest.
+            answer: 参与度缓降可能表明用户兴趣在流失。
+            hint: losing interest
+          - en: One mistake doesn't necessarily indicate a deeper problem.
+            answer: 一次失误未必说明有更深的问题。
+            hint: doesn't necessarily
+          - en: The warming stripe chart indicates that temperatures keep climbing decade by decade.
+            answer: 警示条纹图表明气温逐十年攀升。
+            hint: decade by decade
+      - key: indicate-state
+        type: vocab_sentence_building
+        title: 说 indicate 表迹象与趋势
+        vocabWord: indicate
+        vocabMeaning: 表明；指示
+        direction: zh_to_en
+        patterns:
+          - chunk: indicate a trend
+            items:
+              - zh: 期权偏度暗示资金在防御。
+                answer: Skew may indicate a trend toward hedging.
+                hint: toward hedging
+              - zh: 搜索指数抬头显示副业热潮。
+                answer: Rising search volume may indicate a trend in side hustles.
+                hint: side hustles
+          - chunk: strongly indicate
+            items:
+              - zh: 双盲结果强力支持新疗法。
+                answer: Blinded outcomes strongly indicate that the therapy helps.
+                hint: that the therapy helps
+              - zh: 红牌频率说明判罚收紧。
+                answer: Card counts strongly indicate stricter refereeing.
+                hint: stricter refereeing
+          - chunk: indicate a problem
+            items:
+              - zh: 异响往往先出声后出大事。
+                answer: Strange noise may indicate a problem early.
+                hint: early
+              - zh: 课堂沉默过多可能藏厌学。
+                answer: Long silences can indicate a problem with motivation.
+                hint: with motivation
+      - key: indicate-something-other
+        type: pattern_drill
+        title: 说别的迹象冒出来
+        pattern: indicate [something]
+        patternMeaning: 表明
+        direction: zh_to_en
+        items:
+          - zh: 候鸟提前南飞示寒潮将至。
+            answer: Early migration may indicate a cold front.
+            hint: a cold front
+          - zh: 树轮变密示当年干旱。
+            answer: Dense rings indicate drought that year.
+            hint: drought that year
+          - zh: 购物车放弃率示定价疑虑。
+            answer: Cart abandonment may indicate pricing doubts.
+            hint: pricing doubts
+      - key: indicate-that-other
+        type: pattern_drill
+        title: 说别的从句结论
+        pattern: indicate that [clause]
+        patternMeaning: 表明……
+        direction: zh_to_en
+        items:
+          - zh: 民调显示中间选民在摇摆。
+            answer: Polls indicate that centrist voters are wavering.
+            hint: centrist voters
+          - zh: 冰层钻孔表明甲烷在释放。
+            answer: Core samples indicate that methane is escaping.
+            hint: methane is escaping
+          - zh: 日志表明攻击来自同一 C 段。
+            answer: Logs indicate that the attack came from one subnet.
+            hint: one subnet
+      - key: indicate-whether-other
+        type: pattern_drill
+        title: 在别的事上判是非
+        pattern: indicate whether [clause]
+        patternMeaning: 表明是否
+        direction: zh_to_en
+        items:
+          - zh: 尿检要看有没有感染。
+            answer: The test indicates whether there is an infection.
+            hint: an infection
+          - zh: LED 颜色告知门锁没关严。
+            answer: The LED indicates whether the latch seated.
+            hint: the latch seated
+          - zh: 心跳告警判断病人是否苏醒。
+            answer: The alarm indicates whether the patient is waking.
+            hint: the patient is waking
+      - key: be-indicated-by-other
+        type: pattern_drill
+        title: 说迹象从哪儿露出来
+        pattern: be indicated by [something]
+        patternMeaning: 由……显示
+        direction: zh_to_en
+        items:
+          - zh: 饥饿感由胃鸣显示。
+            answer: Hunger may be indicated by stomach growls.
+            hint: stomach growls
+          - zh: 胜任力从项目交付节奏露出。
+            answer: Competence is indicated by steady delivery cadence.
+            hint: delivery cadence
+          - zh: 泄漏由压力表缓降暴露。
+            answer: A leak is indicated by a slow pressure drop.
+            hint: slow pressure drop
+      - key: strongly-indicate-other
+        type: pattern_drill
+        title: 在别处强调有力信号
+        pattern: strongly indicate [clause]
+        patternMeaning: 强烈表明
+        direction: zh_to_en
+        items:
+          - zh: 同位素比值强力示海外走私。
+            answer: Ratios strongly indicate smuggling from abroad.
+            hint: smuggling from abroad
+          - zh: 复购骤升强力说明口碑转向。
+            answer: Repeat buys strongly indicate a turnaround in word of mouth.
+            hint: word of mouth
+          - zh: 花粉浓度飙高强力示过敏季已开。
+            answer: Pollen counts strongly indicate allergy season has begun.
+            hint: allergy season
+      - key: indicate-trend-other
+        type: pattern_drill
+        title: 说别的趋势露头
+        pattern: indicate a trend
+        patternMeaning: 显示趋势
+        direction: zh_to_en
+        items:
+          - zh: 夜班公交刷卡数据示通勤外溢。
+            answer: Night bus taps may indicate a trend of longer commutes.
+            hint: longer commutes
+          - zh: 短剧完播曲线示注意力碎片化。
+            answer: Completion curves indicate a trend toward shorter focus.
+            hint: shorter focus
+          - zh: 二手奢侈挂牌增速示消费降级。
+            answer: Luxury resale listings indicate a trend of trading down.
+            hint: trading down
+      - key: indicate-trend-build
+        type: sentence_decomposition
+        title: 把显趋势说完整
+        sourceKind: chunk
+        sourceText: data indicates a clear trend
+        fullSentence: Before we scale the pilot, review how the data indicates a clear trend toward mobile sign-ups in smaller cities.
+        fullSentenceZh: 扩试点前先审：数据如何清晰显示小城移动端注册在抬头。
+        levels:
+          - level: 1
+            label: 核心句
+            en: The data indicates a clear trend.
+            zh: 数据显示明显趋势。
+            highlight: ''
+            hint: 先说数据显趋势
+          - level: 2
+            label: 加方向
+            en: The data indicates a clear trend toward mobile sign-ups.
+            zh: 数据显移动端注册走强的趋势。
+            highlight: toward mobile sign-ups
+            hint: 补上朝移动端注册
+          - level: 3
+            label: 完整句
+            en: Before we scale the pilot, review how the data indicates a clear trend toward mobile sign-ups in smaller cities.
+            zh: 扩试点前审阅：数据如何在小城显示移动端注册明显走强。
+            highlight: Before we scale the pilot
+            hint: 补上扩试点之前
+      - key: indicate-problem-build
+        type: sentence_decomposition
+        title: 把示警说完整
+        sourceKind: chunk
+        sourceText: evidence clearly indicates a problem
+        fullSentence: When auditors open the annex, the evidence clearly indicates a problem that finance missed in the main ledger.
+        fullSentenceZh: 审计翻到附件时，证据清楚表明主账本漏掉的问题。
+        levels:
+          - level: 1
+            label: 核心句
+            en: The evidence clearly indicates a problem.
+            zh: 证据清楚表明有问题。
+            highlight: ''
+            hint: 先说证据示警
+          - level: 2
+            label: 加动作
+            en: When auditors open the annex, the evidence clearly indicates a problem.
+            zh: 审计打开附件，证据示问题。
+            highlight: When auditors open the annex
+            hint: 补上审计打开附件
+          - level: 3
+            label: 完整句
+            en: When auditors open the annex, the evidence clearly indicates a problem that finance missed in the main ledger.
+            zh: 审计打开附件，证据清楚表明主账本漏报的问题。
+            highlight: that finance missed in the main ledger
+            hint: 补上主账本漏报
