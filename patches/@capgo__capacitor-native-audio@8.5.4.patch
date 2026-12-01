@@ -1,0 +1,3016 @@
+diff --git a/dist/esm/definitions.d.ts b/dist/esm/definitions.d.ts
+index 9ae793f3d8c3fcb5ae7c310c093a645f522c6aac..4b0260de295a818a42d7d8d502819b71954d84ee 100644
+--- a/dist/esm/definitions.d.ts
++++ b/dist/esm/definitions.d.ts
+@@ -430,6 +430,22 @@ export interface SetQueueOptions {
+      */
+     autoPlay?: boolean;
+ }
++/**
++ * NP-only pre-arm during trailing silence (MANYU patch). Does not stop the current player.
++ */
++export interface PreArmNowPlayingOptions {
++    assetId: string;
++    assetPath?: string;
++    isUrl?: boolean;
++    /** Fallback when the asset is not yet loaded. */
++    duration?: number;
++    notificationMetadata?: {
++        title?: string;
++        artist?: string;
++        album?: string;
++        artworkUrl?: string;
++    };
++}
+ export interface QueueState {
+     /**
+      * Asset Id of the currently selected queue item, or empty when the queue is cleared.
+@@ -639,6 +655,14 @@ export interface NativeAudio {
+      * @since 8.5.0
+      */
+     setQueue(options: SetQueueOptions): Promise<QueueState>;
++    /**
++     * Write Now Playing at elapsed=0 rate=0 without changing the active queue/player.
++     * Used during trailing silence gaps to move the cross-item scrubber jump into silence.
++     *
++     * @platform iOS
++     * @since 8.5.4 (MANYU patch)
++     */
++    preArmNowPlaying(options: PreArmNowPlayingOptions): Promise<void>;
+     /**
+      * @since 8.5.0
+      */
+diff --git a/dist/esm/web.d.ts b/dist/esm/web.d.ts
+index 1478370272e26a1da923e71289ec4f117c0bb636..d00276938b8f1a0bccd8310e4fbc7e550a89acd9 100644
+--- a/dist/esm/web.d.ts
++++ b/dist/esm/web.d.ts
+@@ -1,5 +1,5 @@
+ import { WebPlugin } from '@capacitor/core';
+-import type { Assets, AssetPauseOptions, AssetPlayOptions, AssetRate, AssetResumeOptions, AssetSetTime, AssetStopOptions, AssetVolume, AudioRouteValue, ConfigureOptions, GetPlaybackStateOptions, PlaybackStateEvent, PlayOnceOptions, PlayOnceResult, PreloadOptions, QueueState, SetQueueOptions } from './definitions';
++import type { Assets, AssetPauseOptions, AssetPlayOptions, AssetRate, AssetResumeOptions, AssetSetTime, AssetStopOptions, AssetVolume, AudioRouteValue, ConfigureOptions, GetPlaybackStateOptions, PlaybackStateEvent, PlayOnceOptions, PlayOnceResult, PreArmNowPlayingOptions, PreloadOptions, QueueState, SetQueueOptions } from './definitions';
+ import { NativeAudio } from './definitions';
+ export declare class NativeAudioWeb extends WebPlugin implements NativeAudio {
+     private static readonly LOG_TAG;
+@@ -64,6 +64,7 @@ export declare class NativeAudioWeb extends WebPlugin implements NativeAudio {
+     }>;
+     getPlaybackState(options?: GetPlaybackStateOptions): Promise<PlaybackStateEvent>;
+     setQueue(options: SetQueueOptions): Promise<QueueState>;
++    preArmNowPlaying(options: PreArmNowPlayingOptions): Promise<void>;
+     clearQueue(): Promise<void>;
+     getQueueState(): Promise<QueueState>;
+     queueNext(): Promise<QueueState>;
+diff --git a/dist/esm/web.js b/dist/esm/web.js
+index d9a8beebb76de62e850dd7073b117e30cb1e36c8..720ab62c0f44cfc01402321f513d495f27fb758a 100644
+--- a/dist/esm/web.js
++++ b/dist/esm/web.js
+@@ -475,6 +475,9 @@ export class NativeAudioWeb extends WebPlugin {
+         }
+         return this.buildQueueState();
+     }
++    async preArmNowPlaying(_options) {
++        // Web has no lock-screen Now Playing; no-op.
++    }
+     async clearQueue() {
+         this.playbackQueue = [];
+         this.playbackQueueIndex = -1;
+diff --git a/ios/Sources/NativeAudioPlugin/AudioAsset+Fade.swift b/ios/Sources/NativeAudioPlugin/AudioAsset+Fade.swift
+index 6635ab0777c4832aedfb08c3c68954b9dad7a5d9..d3bc3688950dc4e7bff456318fb64148e673b405 100644
+--- a/ios/Sources/NativeAudioPlugin/AudioAsset+Fade.swift
++++ b/ios/Sources/NativeAudioPlugin/AudioAsset+Fade.swift
+@@ -8,8 +8,21 @@ extension AudioAsset {
+             if self.dispatchedCompleteMap[self.assetId] == true {
+                 return
+             }
+-            self.owner?.notifyListeners("complete", data: ["assetId": self.assetId])
++            // Seek-to-position can spuriously fire EOT — do not mark complete yet.
++            if self.owner?.seekInFlightAssetId == self.assetId {
++                print("[MANYU_IMMERSIVE] native.complete.suppressSeekInFlight assetId=\(self.assetId) note=dispatchComplete")
++                return
++            }
++            // Drag still active: mark complete but never advance the queue.
++            if self.owner?.isScrubHoldingPlayback == true {
++                self.dispatchedCompleteMap[self.assetId] = true
++                self.owner?.scheduleCancellableCompleteNotify(assetId: self.assetId)
++                print("[MANYU_IMMERSIVE] native.complete.suppressScrub assetId=\(self.assetId) note=dispatchComplete")
++                return
++            }
+             self.dispatchedCompleteMap[self.assetId] = true
++            // Defer JS notify so an immediate scrub can cancel queue advance.
++            self.owner?.scheduleCancellableCompleteNotify(assetId: self.assetId)
+         }
+     }
+ 
+diff --git a/ios/Sources/NativeAudioPlugin/AudioAsset.swift b/ios/Sources/NativeAudioPlugin/AudioAsset.swift
+index dce80b5cf9c8f17eb7d09a4b4bb2a9e9d8ac4637..28fb86c7f464ea00c051fe3974bf618adee6c61e 100644
+--- a/ios/Sources/NativeAudioPlugin/AudioAsset.swift
++++ b/ios/Sources/NativeAudioPlugin/AudioAsset.swift
+@@ -242,6 +242,12 @@ public class AudioAsset: NSObject, AVAudioPlayerDelegate {
+     }
+ 
+     func stop() {
++        stop(emitComplete: true)
++    }
++
++    /// - Parameter emitComplete: false when switching queue tracks so JS does not
++    ///   treat the interrupted asset as finished and call queueNext.
++    func stop(emitComplete: Bool) {
+         owner?.executeOnAudioQueue { [weak self] in
+             guard let self else { return }
+             cancelFade()
+@@ -254,7 +260,12 @@ public class AudioAsset: NSObject, AVAudioPlayerDelegate {
+                 player.numberOfLoops = 0
+             }
+             playIndex = 0
+-            dispatchComplete()
++            if emitComplete {
++                dispatchComplete()
++            } else {
++                // Suppress a late natural complete from the interrupted player.
++                dispatchedCompleteMap[assetId] = true
++            }
+         }
+     }
+ 
+diff --git a/ios/Sources/NativeAudioPlugin/NativeAudio+Queue.swift b/ios/Sources/NativeAudioPlugin/NativeAudio+Queue.swift
+index 4351b75330dd9bcd3a01e5c3a4aebba1022d4a10..5113cc9a032fed9cdaf6892ef7557e24a37f658f 100644
+--- a/ios/Sources/NativeAudioPlugin/NativeAudio+Queue.swift
++++ b/ios/Sources/NativeAudioPlugin/NativeAudio+Queue.swift
+@@ -32,6 +32,19 @@ extension NativeAudio {
+                 return
+             }
+ 
++            // MANYU: setQueue always reloads listed assets. Arm may have preloaded the
++            // same assetId with an unpadded path; without this, trailing silence never plays.
++            for assetId in self.playbackQueueIds {
++                if let existing = self.audioList[assetId] as? AudioAsset {
++                    print("[MANYU_IMMERSIVE] native.queue.reloadAsset assetId=\(assetId) reason=setQueue")
++                    existing.stop()
++                    existing.unload()
++                    self.audioList.removeValue(forKey: assetId)
++                }
++                self.notificationMetadataMap.removeValue(forKey: assetId)
++                self.audioAssetData.removeValue(forKey: assetId)
++            }
++
+             let cappedStart = min(startIndex, self.playbackQueueIds.count - 1)
+             self.preloadQueueItemIfNeeded(assetId: self.playbackQueueIds[cappedStart]) { [weak self] success in
+                 guard let self else { return }
+@@ -43,8 +56,57 @@ extension NativeAudio {
+                 let assetId = self.playbackQueueIds[cappedStart]
+                 self.refreshQueueRemoteCommands()
+                 if autoPlay {
++                    print("[MANYU_IMMERSIVE] native.queue.autoPlay assetId=\(assetId) index=\(cappedStart) count=\(self.playbackQueueIds.count)")
+                     self.playQueueAsset(assetId: assetId, reason: "setQueue")
+                 } else {
++                    // Arm path (docs §3.1). If we already have an ended/holding card from the
++                    // previous clip, do NOT showArmed@0 — that flashes 100%→0 before play.
++                    // keepEndedUntilArm holds the end pin until play → armPlaying.atZero.
++                    self.currentlyPlayingAssetId = assetId
++                    if self.showNotification, let asset = self.audioList[assetId] as? AudioAsset {
++                        let armDuration = asset.getDuration()
++                        let preserveEnd = self.npClock.state == .ended
++                            || self.npClock.state == .holding
++                            || self.npClock.state == .frozen
++                        if preserveEnd {
++                            print(
++                                "[MANYU_IMMERSIVE] native.queue.armHold assetId=\(assetId) " +
++                                "duration=\(armDuration) keepElapsed=\(self.npClock.lastElapsed) " +
++                                "note=preserve_end_until_play"
++                            )
++                            _ = self.npClock.beginTrack(
++                                assetId: assetId,
++                                duration: armDuration,
++                                metadata: self.npMeta(for: assetId),
++                                policy: .keepEndedUntilArm,
++                                reason: "setQueue.armHold"
++                            )
++                        } else {
++                            let armElapsed = asset.getCurrentTime()
++                            var data = self.audioAssetData[assetId] ?? [:]
++                            data["timeBeforePause"] = armElapsed
++                            self.audioAssetData[assetId] = data
++                            print("[MANYU_IMMERSIVE] native.queue.arm assetId=\(assetId) elapsed=\(armElapsed) duration=\(armDuration) rate=0")
++                            _ = self.npClock.showArmed(
++                                assetId: assetId,
++                                duration: armDuration,
++                                metadata: self.npMeta(for: assetId),
++                                elapsed: armElapsed
++                            )
++                        }
++                        if let artworkUrl = self.notificationMetadataMap[assetId]?["artworkUrl"] {
++                            let targetId = assetId
++                            self.loadArtwork(from: artworkUrl) { [weak self] image in
++                                guard let self, let image else { return }
++                                self.audioQueue.async {
++                                    guard self.currentlyPlayingAssetId == targetId else { return }
++                                    DispatchQueue.main.async {
++                                        self.npClock.mergeArtwork(image, forAssetId: targetId)
++                                    }
++                                }
++                            }
++                        }
++                    }
+                     self.notifyQueueChange(assetId: assetId, index: cappedStart, reason: "setQueue")
+                 }
+                 call.resolve(self.buildQueueStateDictionary())
+@@ -52,12 +114,124 @@ extension NativeAudio {
+         }
+     }
+ 
++    /// Publish a Now Playing card at elapsed=0 rate=0 for `assetId` without changing the
++    /// active queue or stopping the current player. Used by JS during the *trailing*
++    /// silence gap (no next content in the native window) so the end→0 scrubber jump
++    /// happens in silence; the following `setQueue` then hits `reusePreArm` / rateOnly.
++    @objc func preArmNowPlaying(_ call: CAPPluginCall) {
++        guard let assetId = call.getString("assetId"), !assetId.isEmpty else {
++            call.reject("assetId required")
++            return
++        }
++        let assetPath = call.getString("assetPath") ?? ""
++        let isUrl = call.getBool("isUrl") ?? true
++        let durationHint = call.getDouble("duration") ?? 0
++        var metadataDict: [String: String] = [:]
++        if let metadata = call.getObject("notificationMetadata") {
++            for key in ["title", "artist", "album", "artworkUrl"] {
++                if let value = metadata[key] as? String, !value.isEmpty {
++                    metadataDict[key] = value
++                }
++            }
++        }
++
++        executeOnAudioQueue {
++            guard self.showNotification else {
++                call.resolve()
++                return
++            }
++
++            let publish: (TimeInterval) -> Void = { duration in
++                if !metadataDict.isEmpty {
++                    self.notificationMetadataMap[assetId] = metadataDict
++                }
++                let resolvedDuration = duration > 0 ? duration : max(0, durationHint)
++                _ = self.npClock.beginTrack(
++                    assetId: assetId,
++                    duration: resolvedDuration,
++                    metadata: self.npMeta(for: assetId),
++                    // In-place: avoid blanking the whole lock-screen card (visible 闪).
++                    policy: .replaceAtZeroInPlace,
++                    reason: "preArmNowPlaying"
++                )
++                print(
++                    "[MANYU_IMMERSIVE] native.preArmNowPlaying assetId=\(assetId) " +
++                    "duration=\(resolvedDuration) note=cross_item_trailing_gap"
++                )
++                if let artworkUrl = metadataDict["artworkUrl"] {
++                    let targetId = assetId
++                    self.loadArtwork(from: artworkUrl) { [weak self] image in
++                        guard let self, let image else { return }
++                        self.audioQueue.async {
++                            guard self.npClock.assetId == targetId else { return }
++                            DispatchQueue.main.async {
++                                self.npClock.mergeArtwork(image, forAssetId: targetId)
++                            }
++                        }
++                    }
++                }
++                call.resolve()
++            }
++
++            if let existing = self.audioList[assetId] as? AudioAsset {
++                publish(existing.getDuration())
++                return
++            }
++
++            if !assetPath.isEmpty {
++                // Register for preload without appending to playbackQueueIds — gap keeps playing.
++                var item: [String: Any] = [
++                    "assetId": assetId,
++                    "assetPath": assetPath,
++                    "isUrl": isUrl
++                ]
++                if !metadataDict.isEmpty {
++                    item["notificationMetadata"] = metadataDict
++                }
++                self.playbackQueueItemById[assetId] = item
++                self.preloadQueueItemIfNeeded(assetId: assetId) { [weak self] success in
++                    guard let self else { return }
++                    let loaded = (self.audioList[assetId] as? AudioAsset)?.getDuration() ?? 0
++                    if !success && loaded <= 0 && durationHint <= 0 {
++                        print("[MANYU_IMMERSIVE] native.preArmNowPlaying.fail assetId=\(assetId) note=preload_failed")
++                        call.reject("Failed to preload asset for preArmNowPlaying")
++                        return
++                    }
++                    publish(loaded)
++                }
++                return
++            }
++
++            if durationHint > 0 {
++                publish(durationHint)
++                return
++            }
++
++            call.reject("assetPath or duration required")
++        }
++    }
++
+     @objc func clearQueue(_ call: CAPPluginCall) {
++        // Optional: only Immersive *close* may wipe the lock-screen card.
++        // Window / item swaps must NOT clear NP — that caused 100%→blank→0 flash.
++        let clearNowPlaying = call.getBool("clearNowPlaying") ?? false
+         executeOnAudioQueue {
++            print(
++                "[MANYU_IMMERSIVE] native.queue.clear wasIndex=\(self.playbackQueueIndex) " +
++                "count=\(self.playbackQueueIds.count) clearNowPlaying=\(clearNowPlaying)"
++            )
++            self.playbackEpoch += 1
++            self.cancelAllPendingCompleteNotify(reason: "clearQueue")
++            self.cancelScrubResume(reason: "clearQueue")
++            self.seekInFlightAssetId = nil
+             self.playbackQueueIds = []
+             self.playbackQueueItemById = [:]
+             self.playbackQueueIndex = -1
++            self.currentlyPlayingAssetId = nil
+             self.refreshQueueRemoteCommands()
++            if clearNowPlaying && self.showNotification {
++                self.clearNowPlayingInfo()
++            }
+             call.resolve()
+         }
+     }
+@@ -171,18 +345,45 @@ extension NativeAudio {
+     }
+ 
+     internal func refreshQueueRemoteCommands() {
+-        let hasQueue = playbackQueueIds.count > 1 && showNotification
++        // MANYU: enable prev/next even for a single-track window so lock screen can
++        // cross learning items via Engine (boundary notify below).
++        let hasQueue = !playbackQueueIds.isEmpty && showNotification
+         let commandCenter = MPRemoteCommandCenter.shared()
+         commandCenter.nextTrackCommand.isEnabled = hasQueue
+         commandCenter.previousTrackCommand.isEnabled = hasQueue
+     }
+ 
++    /// Lock-screen prev/next should land on content, not silence gap tracks.
++    private func nearestContentQueueIndex(from index: Int, delta: Int) -> Int? {
++        var cursor = index + delta
++        while cursor >= 0 && cursor < playbackQueueIds.count {
++            if !playbackQueueIds[cursor].hasPrefix("immersive:gap:") {
++                return cursor
++            }
++            cursor += delta
++        }
++        return nil
++    }
++
+     private func advanceQueueFromRemote(delta: Int) {
+         executeOnAudioQueue {
+             guard !self.playbackQueueIds.isEmpty else { return }
+-            let nextIndex = self.playbackQueueIndex + delta
+-            guard nextIndex >= 0, nextIndex < self.playbackQueueIds.count else { return }
+-            self.selectQueueIndex(nextIndex, call: nil, reason: delta > 0 ? "remoteNext" : "remotePrevious")
++            let reason = delta > 0 ? "remoteNext" : "remotePrevious"
++            // Skip immersive:gap:* so previous from example lands on main, not the 1s pad.
++            guard let nextIndex = self.nearestContentQueueIndex(from: self.playbackQueueIndex, delta: delta) else {
++                // MANYU R5: notify JS at window edge so Engine.next/prev can swap items
++                // without leaving a blank Now Playing card.
++                let index = self.playbackQueueIndex
++                let assetId = (index >= 0 && index < self.playbackQueueIds.count)
++                    ? self.playbackQueueIds[index] : ""
++                print("[MANYU_IMMERSIVE] native.queue.\(reason).edge assetId=\(assetId) index=\(index) count=\(self.playbackQueueIds.count)")
++                self.notifyQueueChange(assetId: assetId, index: index, reason: reason)
++                return
++            }
++            print(
++                "[MANYU_IMMERSIVE] native.queue.\(reason) from=\(self.playbackQueueIndex) to=\(nextIndex) note=skip_gaps"
++            )
++            self.selectQueueIndex(nextIndex, call: nil, reason: reason)
+         }
+     }
+ 
+@@ -194,9 +395,11 @@ extension NativeAudio {
+             }
+             let nextIndex = self.playbackQueueIndex + delta
+             guard nextIndex >= 0, nextIndex < self.playbackQueueIds.count else {
++                print("[MANYU_IMMERSIVE] native.queue.\(reason).boundary index=\(self.playbackQueueIndex) count=\(self.playbackQueueIds.count)")
+                 call.reject("Queue boundary reached")
+                 return
+             }
++            print("[MANYU_IMMERSIVE] native.queue.\(reason) from=\(self.playbackQueueIndex) to=\(nextIndex)")
+             self.selectQueueIndex(nextIndex, call: call, reason: reason)
+         }
+     }
+@@ -210,28 +413,162 @@ extension NativeAudio {
+                 return
+             }
+             self.playbackQueueIndex = index
++            // Notify JS before stopping the previous asset so trackWaiter retargets
++            // and does not treat stop→complete as end-of-track → queueNext.
++            self.notifyQueueChange(assetId: assetId, index: index, reason: reason)
+             self.playQueueAsset(assetId: assetId, reason: reason)
+             call?.resolve(self.buildQueueStateDictionary())
+         }
+     }
+ 
+     private func playQueueAsset(assetId: String, reason: String) {
++        // Invalidate any deferred complete from a prior clip (same assetId can replay).
++        playbackEpoch += 1
++        cancelAllPendingCompleteNotify(reason: "playAsset.\(reason)")
++        cancelScrubResume(reason: "playAsset.\(reason)")
++        seekInFlightAssetId = nil
++
+         if let previousId = currentlyPlayingAssetId,
+            previousId != assetId,
+            let previous = audioList[previousId] as? AudioAsset {
+-            previous.stop()
++            // Queue switch is not natural EOT — do not emit complete (that races JS
++            // into queueNext and fights remotePrevious/remoteNext).
++            previous.stop(emitComplete: false)
+         }
+         guard let asset = audioList[assetId] as? AudioAsset else { return }
+         currentlyPlayingAssetId = assetId
++        // Fresh play may emit a real EOT later.
++        asset.dispatchedCompleteMap[assetId] = false
++        let duration = asset.getDuration()
++        print("[MANYU_IMMERSIVE] native.queue.playAsset reason=\(reason) assetId=\(assetId) duration=\(duration) index=\(playbackQueueIndex)")
++
++        // Silence gap: keep playing silence, but PRE-PUBLISH the next content card @0
++        // during the pause. That moves the end→0 scrubber jump into silence time so the
++        // following content play only flips rate (armPlaying.rateOnly) — no flash with audio.
++        // Next content is often not in audioList yet (setQueue only preloads startIndex),
++        // so preload it before gapPreArm — otherwise prePublish silently no-ops.
++        if assetId.hasPrefix("immersive:gap:") {
++            let gapIndex = playbackQueueIndex
++            let startGapAudio: () -> Void = { [weak self] in
++                guard let self else { return }
++                guard self.currentlyPlayingAssetId == assetId else { return }
++                print("[MANYU_IMMERSIVE] native.queue.playAsset.gapSkipNp assetId=\(assetId) duration=\(duration) reason=\(reason)")
++                asset.play(time: 0)
++                self.notifyPlaybackState(assetId: assetId, reason: reason, state: .playing, audioAsset: asset)
++                self.notifyQueueChange(assetId: assetId, index: self.playbackQueueIndex, reason: reason)
++            }
++            if showNotification, let nextContentId = nextContentAssetId(afterIndex: gapIndex) {
++                preloadQueueItemIfNeeded(assetId: nextContentId) { [weak self] success in
++                    guard let self else { return }
++                    if success {
++                        self.prePublishNextContentCardDuringGap(afterIndex: gapIndex)
++                    } else {
++                        print("[MANYU_IMMERSIVE] native.queue.gapPreArm.skip next=\(nextContentId) note=preload_failed")
++                    }
++                    startGapAudio()
++                }
++            } else {
++                if showNotification {
++                    prePublishNextContentCardDuringGap(afterIndex: gapIndex)
++                }
++                startGapAudio()
++            }
++            return
++        }
++
++        if showNotification {
++            // Reuse gap pre-arm when the card is already holding @0 for this asset.
++            let preArmed = npClock.assetId == assetId
++                && (npClock.state == .holding || npClock.state == .armed)
++                && npClock.lastElapsed <= 0.02
++            let gen: UInt64
++            if preArmed {
++                gen = npClock.generation
++                print("[MANYU_IMMERSIVE] native.queue.playAsset.reusePreArm assetId=\(assetId) gen=\(gen)")
++            } else {
++                // First content / setQueue: keep previous end until the play frame, then @0.
++                gen = self.npClock.beginTrack(
++                    assetId: assetId,
++                    duration: duration,
++                    metadata: self.npMeta(for: assetId),
++                    policy: .keepEndedUntilArm,
++                    reason: reason
++                )
++            }
++            let delay = trackSwitchPlayDelay(reason: reason)
++            print("[MANYU_IMMERSIVE] native.queue.playAsset.schedule reason=\(reason) delay=\(delay) gen=\(gen) preArmed=\(preArmed) clip=\(duration)")
++            let start: () -> Void = { [weak self] in
++                guard let self else { return }
++                guard self.currentlyPlayingAssetId == assetId else { return }
++                if !preArmed, gen != self.npClock.generation {
++                    print("[MANYU_IMMERSIVE] native.queue.playAsset.dropStale gen=\(gen) current=\(self.npClock.generation)")
++                    return
++                }
++                self.bindNpClockPlayerSample(assetId: assetId)
++                asset.play(time: 0)
++                _ = self.npClock.armPlaying(
++                    liveElapsed: 0,
++                    metadata: self.npMeta(for: assetId),
++                    resumePinFloor: 0
++                )
++                self.notifyPlaybackState(assetId: assetId, reason: reason, state: .playing, audioAsset: asset)
++                self.notifyQueueChange(assetId: assetId, index: self.playbackQueueIndex, reason: reason)
++            }
++            if delay > 0 {
++                audioQueue.asyncAfter(deadline: .now() + delay, execute: start)
++            } else {
++                start()
++            }
++            return
++        }
++
+         asset.play(time: 0)
+         notifyPlaybackState(assetId: assetId, reason: reason, state: .playing, audioAsset: asset)
+         notifyQueueChange(assetId: assetId, index: playbackQueueIndex, reason: reason)
+-        if showNotification {
+-            updateNowPlayingInfo(audioId: assetId, audioAsset: asset)
++    }
++
++    /// First non-gap asset id after `afterIndex`, if any.
++    internal func nextContentAssetId(afterIndex: Int) -> String? {
++        var i = afterIndex + 1
++        while i < playbackQueueIds.count {
++            let nextId = playbackQueueIds[i]
++            if !nextId.hasPrefix("immersive:gap:") {
++                return nextId
++            }
++            i += 1
++        }
++        return nil
++    }
++
++    /// Publish the *next content* Now Playing card at elapsed=0 rate=0.
++    /// Used during silence gaps and on complete→next when there is no gap track —
++    /// moves the end→0 scrubber jump into the await-advance window so content play
++    /// only flips rate (`armPlaying.rateOnly`).
++    internal func prePublishNextContentCardDuringGap(afterIndex: Int) {
++        guard let nextId = nextContentAssetId(afterIndex: afterIndex) else {
++            print("[MANYU_IMMERSIVE] native.queue.gapPreArm.skip fromGapIndex=\(afterIndex) note=no_next_content")
++            return
+         }
++        guard let nextAsset = audioList[nextId] as? AudioAsset else {
++            print("[MANYU_IMMERSIVE] native.queue.gapPreArm.skip next=\(nextId) note=not_loaded")
++            return
++        }
++        let nextDuration = nextAsset.getDuration()
++        _ = npClock.beginTrack(
++            assetId: nextId,
++            duration: nextDuration,
++            metadata: npMeta(for: nextId),
++            // In-place: end→0 during silence without wiping the card dictionary.
++            policy: .replaceAtZeroInPlace,
++            reason: "gapPreArm"
++        )
++        print(
++            "[MANYU_IMMERSIVE] native.queue.gapPreArm next=\(nextId) " +
++            "duration=\(nextDuration) fromGapIndex=\(afterIndex)"
++        )
+     }
+ 
+-    private func notifyQueueChange(assetId: String, index: Int, reason: String) {
++    internal func notifyQueueChange(assetId: String, index: Int, reason: String) {
+         notifyListeners("queueChange", data: [
+             "assetId": assetId,
+             "index": index,
+@@ -253,7 +590,7 @@ extension NativeAudio {
+         return result
+     }
+ 
+-    private func preloadQueueItemIfNeeded(assetId: String, completion: @escaping (Bool) -> Void) {
++    internal func preloadQueueItemIfNeeded(assetId: String, completion: @escaping (Bool) -> Void) {
+         if audioList[assetId] != nil {
+             completion(true)
+             return
+diff --git a/ios/Sources/NativeAudioPlugin/NowPlayingClock.swift b/ios/Sources/NativeAudioPlugin/NowPlayingClock.swift
+new file mode 100644
+index 0000000000000000000000000000000000000000..e83e4422363ad0361e2594252c479bed20e2b190
+--- /dev/null
++++ b/ios/Sources/NativeAudioPlugin/NowPlayingClock.swift
+@@ -0,0 +1,611 @@
++import Foundation
++import MediaPlayer
++import UIKit
++
++/// Single writer for iOS Now Playing elapsed + playbackRate.
++///
++/// All scrubber updates go through `commit`. Plugin / Queue only send intents.
++/// Visual clock (`anchorElapsed + rate * age`) is authoritative while rate > 0;
++/// AVAudioPlayer.currentTime is only used to seed `armPlaying` and to ignore EOT rewind.
++final class NowPlayingClock {
++    enum State: String {
++        case idle
++        case armed
++        case holding
++        case playing
++        case frozen
++        case ended
++    }
++
++    enum BeginTrackPolicy: CustomStringConvertible {
++        /// Replace card with new title/duration at elapsed=0 (setQueue / remote skip).
++        /// Wipes MPNowPlayingInfo first — can blink the whole lock-screen card.
++        case replaceAtZero
++        /// Same as replaceAtZero but updates the existing info dict in place.
++        /// Used for gap / trailing pre-arm so end→0 does not blank the card.
++        case replaceAtZeroInPlace
++        /// Keep previous ended card until armPlaying (same-title segment next).
++        case keepEndedUntilArm
++
++        var description: String {
++            switch self {
++            case .replaceAtZero: return "replaceAtZero"
++            case .replaceAtZeroInPlace: return "replaceAtZeroInPlace"
++            case .keepEndedUntilArm: return "keepEndedUntilArm"
++            }
++        }
++    }
++
++    struct Meta {
++        var title: String?
++        var artist: String?
++        var album: String?
++        var artwork: UIImage?
++    }
++
++    private(set) var state: State = .idle
++    private(set) var generation: UInt64 = 0
++    private(set) var assetId: String?
++    private(set) var duration: TimeInterval = 0
++    private(set) var lastElapsed: TimeInterval = 0
++    private(set) var lastRate: Double = 0
++    private(set) var lastWallTime: CFAbsoluteTime = 0
++    /// Active playback rate for wall-clock (setRate).
++    var playingRate: Double = 1.0
++
++    private let tickInterval: TimeInterval = 0.1
++    private var tickScheduled = false
++    /// Optional sample of player time while playing (for EOT rewind detection).
++    var playerTimeSample: (() -> (playing: Bool, time: TimeInterval))?
++    /// Stashed by `keepEndedUntilArm` — applied atomically in `armPlaying`.
++    private var pendingArmDuration: TimeInterval?
++    private var pendingArmReplaceCard = false
++
++    private func bumpGeneration() -> UInt64 {
++        generation += 1
++        return generation
++    }
++
++    private func effectivePlayingRate() -> Double {
++        let rate = playingRate
++        if rate.isFinite && rate > 0.01 { return rate }
++        return 1.0
++    }
++
++    /// What Control Center is interpolating right now.
++    func visualElapsed(fallback: TimeInterval? = nil) -> TimeInterval {
++        let fb = fallback ?? lastElapsed
++        guard lastRate > 0, lastWallTime > 0 else { return max(0, fb) }
++        let visual = lastElapsed + lastRate * (CFAbsoluteTimeGetCurrent() - lastWallTime)
++        let capped = (duration.isFinite && duration > 0) ? min(duration, visual) : visual
++        return max(0, capped)
++    }
++
++    // MARK: - Single commit (ONLY writer of elapsed/rate)
++
++    @discardableResult
++    private func commit(
++        elapsed: TimeInterval,
++        rate: Double,
++        duration newDuration: TimeInterval? = nil,
++        metadata: Meta? = nil,
++        glyphPlaying: Bool?,
++        reason: String,
++        replaceCard: Bool = false,
++        to toState: State? = nil
++    ) -> UInt64 {
++        let from = state
++        if let toState {
++            state = toState
++        }
++        let gen = bumpGeneration()
++        var elapsedPinned = max(0, elapsed)
++        if let d = newDuration, d.isFinite, d > 0 {
++            duration = d
++        }
++        if duration.isFinite && duration > 0 {
++            elapsedPinned = min(duration, elapsedPinned)
++        }
++
++        let to = state
++        let apply: () -> Void = { [weak self] in
++            guard let self else { return }
++            guard gen == self.generation else {
++                print("[MANYU_IMMERSIVE] native.np.commit.dropStale gen=\(gen) current=\(self.generation) reason=\(reason)")
++                return
++            }
++
++            var info: [String: Any]
++            if replaceCard {
++                info = [String: Any]()
++            } else {
++                info = MPNowPlayingInfoCenter.default().nowPlayingInfo ?? [String: Any]()
++            }
++
++            if let metadata {
++                if let title = metadata.title { info[MPMediaItemPropertyTitle] = title }
++                if let artist = metadata.artist { info[MPMediaItemPropertyArtist] = artist }
++                if let album = metadata.album { info[MPMediaItemPropertyAlbumTitle] = album }
++                if let image = metadata.artwork {
++                    info[MPMediaItemPropertyArtwork] = MPMediaItemArtwork(boundsSize: image.size) { _ in image }
++                }
++            }
++
++            if self.duration.isFinite && self.duration > 0 {
++                info[MPMediaItemPropertyPlaybackDuration] = self.duration
++            }
++            info[MPNowPlayingInfoPropertyElapsedPlaybackTime] = elapsedPinned
++            info[MPNowPlayingInfoPropertyPlaybackRate] = rate
++            MPNowPlayingInfoCenter.default().nowPlayingInfo = info
++
++            if let glyph = glyphPlaying, #available(iOS 13.0, *) {
++                MPNowPlayingInfoCenter.default().playbackState = glyph ? .playing : .paused
++            }
++
++            self.lastElapsed = elapsedPinned
++            self.lastRate = rate
++            self.lastWallTime = CFAbsoluteTimeGetCurrent()
++
++            print(
++                "[MANYU_IMMERSIVE] native.np.commit reason=\(reason) from=\(from.rawValue) to=\(to.rawValue) " +
++                "assetId=\(self.assetId ?? "nil") elapsed=\(String(format: "%.4f", elapsedPinned)) " +
++                "rate=\(rate) duration=\(String(format: "%.4f", self.duration)) gen=\(gen)"
++            )
++        }
++
++        if Thread.isMainThread {
++            apply()
++        } else {
++            DispatchQueue.main.async(execute: apply)
++        }
++        return gen
++    }
++
++    // MARK: - Intents
++
++    /// Paused card before any play (setQueue autoPlay:false).
++    @discardableResult
++    func showArmed(assetId: String, duration: TimeInterval, metadata: Meta, elapsed: TimeInterval = 0) -> UInt64 {
++        stopTick()
++        self.assetId = assetId
++        return commit(
++            elapsed: elapsed,
++            rate: 0,
++            duration: duration,
++            metadata: metadata,
++            glyphPlaying: false,
++            reason: "showArmed",
++            replaceCard: true,
++            to: .armed
++        )
++    }
++
++    /// Start of a track switch. Returns generation for later armPlaying.
++    @discardableResult
++    func beginTrack(
++        assetId: String,
++        duration: TimeInterval,
++        metadata: Meta,
++        policy: BeginTrackPolicy,
++        reason: String
++    ) -> UInt64 {
++        stopTick()
++        self.assetId = assetId
++        switch policy {
++        case .replaceAtZero, .replaceAtZeroInPlace:
++            let wipe = policy == .replaceAtZero
++            return commit(
++                elapsed: 0,
++                rate: 0,
++                duration: duration,
++                metadata: metadata,
++                glyphPlaying: true,
++                reason: "beginTrack.\(policy).\(reason)",
++                replaceCard: wipe,
++                to: .holding
++            )
++        case .keepEndedUntilArm:
++            // Do NOT write @0 and do NOT touch the system dictionary. Keep the previous
++            // ended pin on screen until armPlaying publishes the new card in one commit.
++            // (Previously this zeroed lastElapsed + swapped duration early → flash to front.)
++            let gen = bumpGeneration()
++            state = .holding
++            lastRate = 0
++            lastWallTime = CFAbsoluteTimeGetCurrent()
++            pendingArmDuration = duration
++            // New learning item / title change: replace card on arm. Segment next too —
++            // one atomic jump from previous end → new live elapsed (no intermediate @0).
++            pendingArmReplaceCard = true
++            print(
++                "[MANYU_IMMERSIVE] native.np.commit reason=beginTrack.keepEndedUntilArm.\(reason) " +
++                "from=ended to=holding assetId=\(assetId) elapsed=keep " +
++                "keepElapsed=\(String(format: "%.4f", lastElapsed)) " +
++                "pendingDuration=\(String(format: "%.4f", duration)) gen=\(gen)"
++            )
++            return gen
++        }
++    }
++
++    /// First rate>0 write. Fresh content play must arm @0 (per-clip card), never catch-up to live t.
++    /// If the card is already holding @0 (gap pre-arm), only flip rate — no elapsed rewrite.
++    @discardableResult
++    func armPlaying(
++        liveElapsed: TimeInterval,
++        metadata: Meta? = nil,
++        resumePinFloor: TimeInterval? = nil
++    ) -> UInt64 {
++        stopTick()
++        let replaceCard = pendingArmReplaceCard
++        pendingArmReplaceCard = false
++        let armDuration = pendingArmDuration
++        pendingArmDuration = nil
++        if let armDuration, armDuration.isFinite, armDuration > 0 {
++            duration = armDuration
++        }
++        var pinned: TimeInterval
++        if let floor = resumePinFloor {
++            pinned = max(0, floor)
++        } else {
++            pinned = max(0, liveElapsed)
++        }
++        if duration.isFinite && duration > 0 {
++            pinned = min(duration, pinned)
++        }
++        // Gap already published this card @0: only start the clock (no scrubber jump).
++        let alreadyAtZero = (state == .holding || state == .armed)
++            && lastElapsed <= 0.02
++            && pinned <= 0.02
++            && !replaceCard
++        let armReason: String
++        if alreadyAtZero {
++            armReason = "armPlaying.rateOnly"
++        } else if let floor = resumePinFloor, floor <= 0, pinned <= 0 {
++            armReason = "armPlaying.atZero"
++        } else if resumePinFloor != nil {
++            armReason = "armPlaying.resumePin"
++        } else {
++            armReason = "armPlaying.live"
++        }
++        let gen = commit(
++            elapsed: alreadyAtZero ? 0 : pinned,
++            rate: effectivePlayingRate(),
++            duration: alreadyAtZero ? nil : armDuration,
++            metadata: alreadyAtZero ? nil : metadata,
++            glyphPlaying: true,
++            reason: armReason,
++            replaceCard: alreadyAtZero ? false : replaceCard,
++            to: .playing
++        )
++        startTick()
++        return gen
++    }
++
++    /// Resume: rate at pin first, then caller starts audio.
++    @discardableResult
++    func resume(pin: TimeInterval) -> UInt64 {
++        stopTick()
++        var pinned = max(0, pin)
++        if duration.isFinite && duration > 0 {
++            pinned = min(duration, pinned)
++        }
++        let gen = commit(
++            elapsed: pinned,
++            rate: effectivePlayingRate(),
++            glyphPlaying: true,
++            reason: "resume",
++            to: .playing
++        )
++        startTick()
++        return gen
++    }
++
++    /// Pause: freeze the scrubber where it already is (visual). Never pull it back to
++    /// the player — that caused the "pause jumps backward" regression. Do not seek the
++    /// player forward on pause either; resume may catch audio up to the frozen pin.
++    @discardableResult
++    func pause(playerElapsed: TimeInterval) -> (gen: UInt64, pin: TimeInterval, willSeek: Bool) {
++        stopTick()
++        let visual = visualElapsed(fallback: max(lastElapsed, playerElapsed))
++        // Prefer the higher of last committed / visual so we never rewind the bar.
++        var pin = max(lastElapsed, visual)
++        // If player is slightly ahead of visual, meet it (no backward jump).
++        if playerElapsed > pin {
++            pin = playerElapsed
++        }
++        let pinClamped: TimeInterval
++        if duration.isFinite && duration > 0 {
++            pinClamped = min(duration, max(0, pin))
++        } else {
++            pinClamped = max(0, pin)
++        }
++
++        // Never seek on pause. Forward catch-up (if any) happens on resume.
++        let willSeek = false
++        _ = playerElapsed
++
++        let gen = commit(
++            elapsed: pinClamped,
++            rate: 0,
++            glyphPlaying: false,
++            reason: "pause.freeze",
++            to: .frozen
++        )
++        return (gen, pinClamped, willSeek)
++    }
++
++    /// Track complete: pin to this clip's duration.
++    @discardableResult
++    func complete(durationOverride: TimeInterval? = nil, keepPlayingGlyph: Bool) -> UInt64 {
++        stopTick()
++        if let d = durationOverride, d.isFinite, d > 0 {
++            duration = d
++        }
++        let pin: TimeInterval
++        if duration.isFinite && duration > 0 {
++            pin = duration
++        } else {
++            pin = max(lastElapsed, visualElapsed())
++        }
++        // Sync pin immediately so a racing reader/tick cannot observe player≈0 as elapsed
++        // before the main-queue dictionary commit lands.
++        lastElapsed = pin
++        lastRate = 0
++        lastWallTime = CFAbsoluteTimeGetCurrent()
++        pendingArmDuration = nil
++        pendingArmReplaceCard = false
++        return commit(
++            elapsed: pin,
++            rate: 0,
++            glyphPlaying: keepPlayingGlyph,
++            reason: "complete",
++            to: .ended
++        )
++    }
++
++    /// Rate change while playing — rebase near the player so wall-clock cannot race ahead.
++    @discardableResult
++    func setRate(_ rate: Double) -> UInt64? {
++        playingRate = rate
++        guard state == .playing, lastRate > 0 else {
++            print("[MANYU_IMMERSIVE] native.np.commit reason=setRate.skip state=\(state.rawValue) note=await_arm")
++            return nil
++        }
++        var elapsed = visualElapsed()
++        if let sample = playerTimeSample?() {
++            let nearEnd = duration.isFinite && duration > 0
++                && max(elapsed, lastElapsed) > max(0.15, duration * 0.35)
++            // EOT: AVAudioPlayer rewinds to ≈0 before complete() pins duration.
++            // Writing that 0 here is the "闪到前面 → 又闪回100%" flash.
++            if nearEnd && sample.time < 0.08 {
++                elapsed = duration
++                print("[MANYU_IMMERSIVE] native.np.setRate.eotPin elapsed=\(String(format: "%.4f", elapsed)) note=ignore_player_rewind")
++            } else if sample.playing {
++                let maxLead: TimeInterval = 0.05
++                elapsed = max(sample.time, min(elapsed, sample.time + maxLead))
++                if duration.isFinite && duration > 0 {
++                    elapsed = min(duration, elapsed)
++                }
++            }
++        }
++        let gen = commit(
++            elapsed: elapsed,
++            rate: effectivePlayingRate(),
++            glyphPlaying: true,
++            reason: "setRate",
++            to: .playing
++        )
++        startTick()
++        return gen
++    }
++
++    /// Scrubber seek — update elapsed without changing play/pause intent.
++    /// Caller seeks AVAudioPlayer; this only updates the Now Playing dictionary + pin baseline.
++    @discardableResult
++    func seek(to elapsed: TimeInterval, playing: Bool) -> UInt64 {
++        stopTick()
++        var pinned = max(0, elapsed)
++        if duration.isFinite && duration > 0 {
++            pinned = min(duration, pinned)
++        }
++        if playing {
++            let gen = commit(
++                elapsed: pinned,
++                rate: effectivePlayingRate(),
++                glyphPlaying: true,
++                reason: "seek.playing",
++                to: .playing
++            )
++            startTick()
++            return gen
++        }
++        let toState: State = (state == .armed) ? .armed : .frozen
++        return commit(
++            elapsed: pinned,
++            rate: 0,
++            glyphPlaying: false,
++            reason: "seek.paused",
++            to: toState
++        )
++    }
++
++    /// Artwork only — never change elapsed/rate (re-use last committed values).
++    func mergeArtwork(_ image: UIImage, forAssetId expectedId: String) {
++        guard assetId == expectedId else { return }
++        let gen = generation
++        let elapsed = lastElapsed
++        let rate = lastRate
++        let dur = duration
++        let apply: () -> Void = {
++            guard gen == self.generation else { return }
++            var info = MPNowPlayingInfoCenter.default().nowPlayingInfo ?? [String: Any]()
++            info[MPMediaItemPropertyArtwork] = MPMediaItemArtwork(boundsSize: image.size) { _ in image }
++            // Keep same elapsed/rate so iOS does not restart from a drifted visual.
++            info[MPNowPlayingInfoPropertyElapsedPlaybackTime] = elapsed
++            info[MPNowPlayingInfoPropertyPlaybackRate] = rate
++            if dur.isFinite && dur > 0 {
++                info[MPMediaItemPropertyPlaybackDuration] = dur
++            }
++            MPNowPlayingInfoCenter.default().nowPlayingInfo = info
++            print(
++                "[MANYU_IMMERSIVE] native.np.commit reason=artworkOnly assetId=\(expectedId) " +
++                "elapsed=\(String(format: "%.4f", elapsed)) rate=\(rate) gen=\(gen)"
++            )
++        }
++        if Thread.isMainThread {
++            apply()
++        } else {
++            DispatchQueue.main.async(execute: apply)
++        }
++    }
++
++    /// Bump generation to drop in-flight arm/tick without rewriting the card.
++    @discardableResult
++    func cancelPending(reason: String) -> UInt64 {
++        stopTick()
++        let gen = bumpGeneration()
++        print("[MANYU_IMMERSIVE] native.np.commit reason=cancelPending.\(reason) state=\(state.rawValue) gen=\(gen)")
++        return gen
++    }
++
++    func clear() {
++        stopTick()
++        let gen = bumpGeneration()
++        state = .idle
++        assetId = nil
++        duration = 0
++        lastElapsed = 0
++        lastRate = 0
++        lastWallTime = CFAbsoluteTimeGetCurrent()
++        DispatchQueue.main.async {
++            if #available(iOS 13.0, *) {
++                MPNowPlayingInfoCenter.default().playbackState = .stopped
++            }
++            MPNowPlayingInfoCenter.default().nowPlayingInfo = nil
++            print("[MANYU_IMMERSIVE] native.np.commit reason=clear gen=\(gen)")
++        }
++    }
++
++    /// Generic elapsed/rate patch for fade/stop leftovers — routes through commit.
++    @discardableResult
++    func patchPlayback(isPlaying: Bool, elapsed: TimeInterval?, duration newDuration: TimeInterval?) -> UInt64 {
++        stopTick()
++        if let d = newDuration, d.isFinite, d > 0 {
++            duration = d
++        }
++        let el = elapsed ?? lastElapsed
++        if isPlaying {
++            let gen = commit(
++                elapsed: el,
++                rate: effectivePlayingRate(),
++                glyphPlaying: true,
++                reason: "patch.playing",
++                to: .playing
++            )
++            startTick()
++            return gen
++        } else {
++            return commit(
++                elapsed: el,
++                rate: 0,
++                glyphPlaying: false,
++                reason: "patch.paused",
++                to: .frozen
++            )
++        }
++    }
++
++    // MARK: - Tick (quiet rebase owned by clock)
++
++    private func startTick() {
++        tickScheduled = true
++        let gen = generation
++        let trackedId = assetId
++        DispatchQueue.main.asyncAfter(deadline: .now() + tickInterval) { [weak self] in
++            self?.tick(expectedGen: gen, expectedAssetId: trackedId)
++        }
++    }
++
++    private func stopTick() {
++        tickScheduled = false
++    }
++
++    private func tick(expectedGen: UInt64, expectedAssetId: String?) {
++        guard tickScheduled else { return }
++        guard expectedGen == generation, state == .playing, lastRate > 0 else { return }
++        guard assetId == expectedAssetId else { return }
++
++        var writeElapsed = visualElapsed()
++        var writeRate = effectivePlayingRate()
++        var stopAfterWrite = false
++        if let sample = playerTimeSample?() {
++            let nearEnd = duration.isFinite && duration > 0
++                && max(writeElapsed, lastElapsed) > max(0.15, duration * 0.35)
++            // EOT: player rewinds to ≈0 (and often isPlaying=false) before complete().
++            // Pin duration + rate=0 immediately — do NOT return early with rate still 1,
++            // and never publish player≈0 (that is 闪到前面 → complete 再闪回100%).
++            if nearEnd && (sample.time < 0.08 || !sample.playing) {
++                writeElapsed = duration
++                writeRate = 0
++                stopAfterWrite = true
++                print(
++                    "[MANYU_IMMERSIVE] native.np.tick.eotPin assetId=\(assetId ?? "nil") " +
++                    "elapsed=\(String(format: "%.4f", writeElapsed)) player=\(String(format: "%.4f", sample.time)) " +
++                    "playing=\(sample.playing)"
++                )
++            } else if !sample.playing {
++                // Mid-track pause/stop — complete/pause intent owns the next write.
++                return
++            } else {
++                // Keep visual near player for all clip lengths — wall clock races ahead
++                // otherwise, and pause used to snap back (往回闪).
++                let maxLead: TimeInterval = 0.05
++                writeElapsed = max(sample.time, min(writeElapsed, sample.time + maxLead))
++                if duration.isFinite && duration > 0 {
++                    writeElapsed = min(duration, writeElapsed)
++                }
++            }
++        }
++
++        // Tick does NOT bump generation — pause/complete cancel by bumping.
++        var info = MPNowPlayingInfoCenter.default().nowPlayingInfo ?? [String: Any]()
++        if duration.isFinite && duration > 0 {
++            info[MPMediaItemPropertyPlaybackDuration] = duration
++        }
++        info[MPNowPlayingInfoPropertyElapsedPlaybackTime] = writeElapsed
++        info[MPNowPlayingInfoPropertyPlaybackRate] = writeRate
++        MPNowPlayingInfoCenter.default().nowPlayingInfo = info
++        lastElapsed = writeElapsed
++        lastRate = writeRate
++        lastWallTime = CFAbsoluteTimeGetCurrent()
++        print(
++            "[MANYU_IMMERSIVE] native.np.commit reason=tick assetId=\(assetId ?? "nil") " +
++            "elapsed=\(String(format: "%.4f", writeElapsed)) rate=\(writeRate) gen=\(generation)"
++        )
++
++        if stopAfterWrite {
++            // Stay in playing until complete() flips to ended; just stop interpolating.
++            tickScheduled = false
++            return
++        }
++
++        let nextGen = generation
++        let nextId = assetId
++        DispatchQueue.main.asyncAfter(deadline: .now() + tickInterval) { [weak self] in
++            self?.tick(expectedGen: nextGen, expectedAssetId: nextId)
++        }
++    }
++}
++
++extension NowPlayingClock {
++    static func meta(
++        from map: [String: String]?,
++        artwork: UIImage?
++    ) -> Meta {
++        Meta(
++            title: map?["title"],
++            artist: map?["artist"],
++            album: map?["album"],
++            artwork: artwork
++        )
++    }
++}
+diff --git a/ios/Sources/NativeAudioPlugin/Plugin.swift b/ios/Sources/NativeAudioPlugin/Plugin.swift
+index 471e7718b6b978f58f8d15505e7891d698925e12..8e211656ab6d5bf5305774c123aebea52c60857b 100644
+--- a/ios/Sources/NativeAudioPlugin/Plugin.swift
++++ b/ios/Sources/NativeAudioPlugin/Plugin.swift
+@@ -50,6 +50,8 @@ public class NativeAudio: CAPPlugin, AVAudioPlayerDelegate, CAPBridgedPlugin {
+         CAPPluginMethod(name: "queueNext", returnType: CAPPluginReturnPromise),
+         CAPPluginMethod(name: "queuePrevious", returnType: CAPPluginReturnPromise),
+         CAPPluginMethod(name: "queueSelect", returnType: CAPPluginReturnPromise),
++        // MANYU: NP-only write @0 during trailing silence (cross-item); does not touch queue/player.
++        CAPPluginMethod(name: "preArmNowPlaying", returnType: CAPPluginReturnPromise),
+         CAPPluginMethod(name: "setSpeaker", returnType: CAPPluginReturnPromise),
+         CAPPluginMethod(name: "setEarpiece", returnType: CAPPluginReturnPromise),
+         CAPPluginMethod(name: "getAudioRoute", returnType: CAPPluginReturnPromise)
+@@ -96,7 +98,7 @@ public class NativeAudio: CAPPlugin, AVAudioPlayerDelegate, CAPBridgedPlugin {
+     internal var playOnceAssets: Set<String> = []
+ 
+     private var pendingPlayTasks: [String: DispatchWorkItem] = [:]
+-    private var audioAssetData: [String: [String: Any]] = [:]
++    internal var audioAssetData: [String: [String: Any]] = [:]
+     var isRunningTests = false
+     internal var playbackQueueIds: [String] = []
+     internal var playbackQueueIndex: Int = -1
+@@ -104,6 +106,67 @@ public class NativeAudio: CAPPlugin, AVAudioPlayerDelegate, CAPBridgedPlugin {
+     internal var configuredProgressInterval: Double = 0.5
+     private var lastProgressEmitByAsset: [String: TimeInterval] = [:]
+ 
++    /// MANYU: single writer for Now Playing elapsed/rate (see NowPlayingClock.swift).
++    internal let npClock = NowPlayingClock()
++    /// Compatibility mirrors — prefer npClock.*; kept for logClock / legacy call sites.
++    internal var lastNpElapsed: TimeInterval { npClock.lastElapsed }
++    internal var lastNpRate: Double { npClock.lastRate }
++    internal var lastNpWallTime: CFAbsoluteTime { npClock.lastWallTime }
++    internal var npWriteGeneration: UInt64 {
++        get { npClock.generation }
++        set { /* generation only advances via npClock intents */ }
++    }
++    /// Lock-screen play/pause serialization. Rapid taps coalesce into `remoteDesiredPlaying`
++    /// instead of stacking freeze/bridge/arm races (scrubber flash).
++    private var remotePauseSettling = false
++    private var remoteResumeSettling = false
++    /// Latest user intent while a settle is in flight. `nil` = no pending coalesce.
++    private var remoteDesiredPlaying: Bool?
++    /// Scrub/seek in flight — suppress EOT `complete` so short clips cannot advance
++    /// to the next queue item (e.g. word→example) while the user is seeking.
++    internal var seekInFlightAssetId: String?
++    /// Lock-screen scrub: pause on each position event; resume after events stop (finger up).
++    /// iOS may fire continuously while dragging, or once on release — debounce covers both.
++    private var scrubSessionActive = false
++    private var scrubShouldResume = false
++    private var scrubResumeAssetId: String?
++    private var scrubResumeElapsed: TimeInterval = 0
++    private var scrubResumeWork: DispatchWorkItem?
++    private let scrubResumeDebounce: TimeInterval = 0.18
++    /// EOT arrived while user was scrubbing — must NOT advance the queue; stay stopped.
++    private var completedDuringScrub = false
++    private var completedDuringScrubAssetId: String?
++    /// Debounced JS `complete` notify — cancelled if a scrub lands right after EOT.
++    private var pendingCompleteNotify: DispatchWorkItem?
++    private var pendingCompleteNotifyAssetId: String?
++    private var pendingCompleteNotifyEpoch: UInt64 = 0
++    /// Bumped on every playAsset / clearQueue so deferred complete cannot fire into a new play.
++    internal var playbackEpoch: UInt64 = 0
++    /// Last rate applied via setRate / play — used for Now Playing wall-clock interpolation.
++    internal var activePlaybackRate: Double = 1.0 {
++        didSet { npClock.playingRate = activePlaybackRate }
++    }
++    /// Cached logo artwork so publishPlaying meta can attach UIImage synchronously.
++    private var cachedArtworkImage: UIImage?
++    private var cachedArtworkUrl: String?
++
++    /// Rate written to MPNowPlayingInfoCenter while playing (respects setRate).
++    internal func playingNpRate() -> Double {
++        npClock.playingRate = activePlaybackRate
++        return npClock.playingRate.isFinite && npClock.playingRate > 0.01 ? npClock.playingRate : 1.0
++    }
++
++    internal func npMeta(for assetId: String) -> NowPlayingClock.Meta {
++        NowPlayingClock.meta(
++            from: notificationMetadataMap[assetId],
++            artwork: {
++                guard let url = notificationMetadataMap[assetId]?["artworkUrl"],
++                      url == cachedArtworkUrl else { return nil }
++                return cachedArtworkImage
++            }()
++        )
++    }
++
+     /// Initialize plugin state and audio-related handlers, and register background behavior for session management.
+     ///
+     /// Performs initial plugin setup after the plugin is loaded.
+@@ -217,7 +280,13 @@ public class NativeAudio: CAPPlugin, AVAudioPlayerDelegate, CAPBridgedPlugin {
+         return .stopped
+     }
+ 
+-    internal func notifyPlaybackState(assetId: String, reason: String, state: PlaybackStateValue? = nil, audioAsset: AudioAsset? = nil) {
++    internal func notifyPlaybackState(
++        assetId: String,
++        reason: String,
++        state: PlaybackStateValue? = nil,
++        audioAsset: AudioAsset? = nil,
++        currentTimeOverride: TimeInterval? = nil
++    ) {
+         let emit = {
+             let asset = audioAsset ?? self.audioList[assetId] as? AudioAsset
+             let resolvedState = state ?? self.resolvePlaybackState(assetId: assetId, audioAsset: asset)
+@@ -228,7 +297,17 @@ public class NativeAudio: CAPPlugin, AVAudioPlayerDelegate, CAPBridgedPlugin {
+                 "isPlaying": resolvedState == .playing
+             ]
+             if let asset {
+-                data["currentTime"] = asset.getCurrentTime()
++                // AVAudioPlayer often reports 0 after pause/stop at end-of-track.
++                // Prefer explicit sample / freeze pin so JS does not reset to 0.
++                var t = currentTimeOverride ?? asset.getCurrentTime()
++                if currentTimeOverride == nil,
++                   resolvedState == .paused,
++                   t < 0.05,
++                   let pinned = self.audioAssetData[assetId]?["timeBeforePause"] as? TimeInterval,
++                   pinned > 0.05 {
++                    t = pinned
++                }
++                data["currentTime"] = t
+                 let duration = asset.getDuration()
+                 if duration.isFinite {
+                     data["duration"] = duration
+@@ -244,10 +323,261 @@ public class NativeAudio: CAPPlugin, AVAudioPlayerDelegate, CAPBridgedPlugin {
+         }
+     }
+ 
++    /// Whether lock-screen scrub is holding the timeline (drag or seek-in-flight).
++    internal var isScrubHoldingPlayback: Bool {
++        scrubSessionActive || seekInFlightAssetId != nil
++    }
++
++    /// JS queueNext is driven by the `complete` listener. While scrubbing, never notify —
++    /// finishing mid-drag must stay stopped on this item (no advance to gap/example).
++    internal func scheduleCancellableCompleteNotify(assetId: String) {
++        if isScrubHoldingPlayback || completedDuringScrub {
++            completedDuringScrub = true
++            completedDuringScrubAssetId = assetId
++            cancelPendingCompleteNotify(for: assetId)
++            print(
++                "[MANYU_IMMERSIVE] native.complete.holdForScrub assetId=\(assetId) " +
++                "note=no_queue_advance_while_scrubbing"
++            )
++            return
++        }
++        pendingCompleteNotify?.cancel()
++        let epoch = playbackEpoch
++        // Brief defer so an in-flight scrub can cancel advance; do NOT use a long
++        // delay — that made "paused" feel like it auto-resumed after ~1s.
++        let delay: TimeInterval = assetId.hasPrefix("immersive:gap:") ? 0.08 : 0.28
++        let work = DispatchWorkItem { [weak self] in
++            guard let self else { return }
++            guard self.pendingCompleteNotifyAssetId == assetId else { return }
++            guard self.pendingCompleteNotifyEpoch == epoch, self.playbackEpoch == epoch else {
++                print("[MANYU_IMMERSIVE] native.complete.jsNotify.dropStale assetId=\(assetId) epoch=\(epoch) current=\(self.playbackEpoch)")
++                self.pendingCompleteNotifyAssetId = nil
++                self.pendingCompleteNotify = nil
++                return
++            }
++            self.pendingCompleteNotifyAssetId = nil
++            self.pendingCompleteNotify = nil
++            if self.isScrubHoldingPlayback || self.completedDuringScrub {
++                self.completedDuringScrub = true
++                self.completedDuringScrubAssetId = assetId
++                print("[MANYU_IMMERSIVE] native.complete.jsNotify.skipScrub assetId=\(assetId)")
++                return
++            }
++            if self.seekInFlightAssetId == assetId {
++                print("[MANYU_IMMERSIVE] native.complete.jsNotify.skipSeekInFlight assetId=\(assetId)")
++                return
++            }
++            print("[MANYU_IMMERSIVE] native.complete.jsNotify assetId=\(assetId)")
++            self.notifyListeners("complete", data: ["assetId": assetId])
++        }
++        pendingCompleteNotify = work
++        pendingCompleteNotifyAssetId = assetId
++        pendingCompleteNotifyEpoch = epoch
++        audioQueue.asyncAfter(deadline: .now() + delay, execute: work)
++    }
++
++    @discardableResult
++    internal func cancelPendingCompleteNotify(for assetId: String) -> Bool {
++        guard pendingCompleteNotifyAssetId == assetId else { return false }
++        pendingCompleteNotify?.cancel()
++        pendingCompleteNotify = nil
++        pendingCompleteNotifyAssetId = nil
++        print("[MANYU_IMMERSIVE] native.complete.cancelPending assetId=\(assetId) note=scrub_rescued")
++        return true
++    }
++
++    internal func cancelAllPendingCompleteNotify(reason: String) {
++        guard pendingCompleteNotify != nil || pendingCompleteNotifyAssetId != nil else { return }
++        let assetId = pendingCompleteNotifyAssetId ?? "?"
++        pendingCompleteNotify?.cancel()
++        pendingCompleteNotify = nil
++        pendingCompleteNotifyAssetId = nil
++        print("[MANYU_IMMERSIVE] native.complete.cancelAll assetId=\(assetId) note=\(reason)")
++    }
++
++    internal func cancelScrubResume(reason: String) {
++        guard scrubSessionActive || scrubResumeWork != nil || completedDuringScrub else { return }
++        scrubResumeWork?.cancel()
++        scrubResumeWork = nil
++        scrubSessionActive = false
++        scrubShouldResume = false
++        scrubResumeAssetId = nil
++        completedDuringScrub = false
++        completedDuringScrubAssetId = nil
++        print("[MANYU_IMMERSIVE] native.np.scrub.cancel reason=\(reason)")
++    }
++
++    private func scheduleScrubResume(assetId: String, elapsed: TimeInterval, shouldResume: Bool) {
++        // Entering scrub cancels any pending queue advance from a racing EOT.
++        // Track already ended → stay stopped on finger-up (never auto-resume / queueNext).
++        if let pendingId = pendingCompleteNotifyAssetId {
++            completedDuringScrub = true
++            completedDuringScrubAssetId = pendingId
++        }
++        cancelAllPendingCompleteNotify(reason: "scrub_begin")
++        scrubResumeWork?.cancel()
++        scrubSessionActive = true
++        // Never latch resume across an already-finished track.
++        if completedDuringScrub {
++            scrubShouldResume = false
++        } else {
++            scrubShouldResume = scrubShouldResume || shouldResume
++        }
++        scrubResumeAssetId = assetId
++        scrubResumeElapsed = elapsed
++        let work = DispatchWorkItem { [weak self] in
++            guard let self else { return }
++            self.finishScrubResume()
++        }
++        scrubResumeWork = work
++        audioQueue.asyncAfter(deadline: .now() + scrubResumeDebounce, execute: work)
++    }
++
++    private func finishScrubResume() {
++        scrubResumeWork = nil
++        let assetId = scrubResumeAssetId
++        let elapsed = scrubResumeElapsed
++        let shouldResume = scrubShouldResume
++        let finishedWhileScrubbing = completedDuringScrub
++            && (completedDuringScrubAssetId == nil || completedDuringScrubAssetId == assetId)
++        scrubSessionActive = false
++        scrubShouldResume = false
++        scrubResumeAssetId = nil
++        seekInFlightAssetId = nil
++        completedDuringScrub = false
++        completedDuringScrubAssetId = nil
++
++        guard let assetId else {
++            print("[MANYU_IMMERSIVE] native.np.scrub.end assetId=nil resume=false")
++            return
++        }
++        guard currentlyPlayingAssetId == assetId || finishedWhileScrubbing,
++              let asset = audioList[assetId] as? AudioAsset else {
++            print("[MANYU_IMMERSIVE] native.np.scrub.end assetId=\(assetId) resume=skip_missing")
++            return
++        }
++
++        currentlyPlayingAssetId = assetId
++        let duration = asset.getDuration()
++
++        // Track already ended (during or just before scrub): stay stopped — no resume, no next.
++        if finishedWhileScrubbing {
++            asset.dispatchedCompleteMap[assetId] = true
++            let pin = duration.isFinite && duration > 0 ? min(elapsed, duration) : elapsed
++            if showNotification {
++                _ = npClock.seek(to: pin, playing: false)
++            }
++            notifyPlaybackState(
++                assetId: assetId,
++                reason: "remotePause",
++                state: .paused,
++                audioAsset: asset,
++                currentTimeOverride: pin
++            )
++            print(
++                "[MANYU_IMMERSIVE] native.np.scrub.end assetId=\(assetId) " +
++                "elapsed=\(String(format: "%.4f", pin)) note=eot_during_scrub_stay_stopped"
++            )
++            return
++        }
++
++        guard shouldResume else {
++            print("[MANYU_IMMERSIVE] native.np.scrub.end assetId=\(assetId) resume=false")
++            return
++        }
++
++        print(
++            "[MANYU_IMMERSIVE] native.np.scrub.end assetId=\(assetId) " +
++            "elapsed=\(String(format: "%.4f", elapsed)) note=finger_up_resume"
++        )
++        asset.dispatchedCompleteMap[assetId] = false
++        if showNotification {
++            _ = npClock.seek(to: elapsed, playing: true)
++        }
++        if !asset.isPlaying() {
++            asset.play(time: elapsed)
++        } else {
++            asset.resume()
++        }
++        notifyPlaybackState(
++            assetId: assetId,
++            reason: "remotePlay",
++            state: .playing,
++            audioAsset: asset,
++            currentTimeOverride: elapsed
++        )
++    }
++
+     internal func handlePlaybackCompletion(assetId: String, audioAsset: AudioAsset? = nil) {
++        if seekInFlightAssetId == assetId || scrubSessionActive {
++            completedDuringScrub = true
++            completedDuringScrubAssetId = assetId
++            cancelPendingCompleteNotify(for: assetId)
++            print(
++                "[MANYU_IMMERSIVE] native.complete.suppressScrub assetId=\(assetId) " +
++                "note=eot_while_scrub_no_advance"
++            )
++            // Still freeze the card at end so the scrubber does not keep interpolating.
++            if showNotification, currentlyPlayingAssetId == assetId || currentlyPlayingAssetId == nil {
++                let duration = audioAsset?.getDuration() ?? npClock.duration
++                _ = npClock.complete(durationOverride: duration, keepPlayingGlyph: false)
++            }
++            return
++        }
++        let inQueue = playbackQueueIds.contains(assetId)
++        let queueCount = playbackQueueIds.count
++        let idx = playbackQueueIds.firstIndex(of: assetId) ?? playbackQueueIndex
++        print("[MANYU_IMMERSIVE] native.complete assetId=\(assetId) inQueue=\(inQueue) idx=\(idx) queueCount=\(queueCount) current=\(currentlyPlayingAssetId ?? "nil")")
++
++        // Drop pause pin so a late NP write cannot flash back to the mid-track pause point.
++        if var data = audioAssetData[assetId] {
++            data.removeValue(forKey: "timeBeforePause")
++            audioAssetData[assetId] = data
++        }
++
+         if currentlyPlayingAssetId == assetId {
+-            currentlyPlayingAssetId = nil
+-            clearNowPlayingInfo()
++            if showNotification {
++                // Gap never owns the Now Playing card (see gapSkipNp on play). Completing a
++                // gap must NOT call npClock.complete(durationOverride: 1s) — that rewrote the
++                // still-visible content card to elapsed=1.0 and looked like a flash-back,
++                // then the next word started.
++                if assetId.hasPrefix("immersive:gap:") {
++                    print(
++                        "[MANYU_IMMERSIVE] native.complete.gapSkipNp assetId=\(assetId) " +
++                        "endPin=\(npClock.lastElapsed) note=keep_content_end_pin"
++                    )
++                } else if !playbackQueueIds.isEmpty {
++                    // Freeze at this clip's duration (per-track card).
++                    let duration = audioAsset?.getDuration() ?? 0
++                    let player = audioAsset?.getCurrentTime() ?? 0
++                    let hasNextInNativeQueue = (idx + 1) < queueCount
++                    _ = npClock.complete(
++                        durationOverride: duration,
++                        keepPlayingGlyph: hasNextInNativeQueue
++                    )
++                    print(
++                        "[MANYU_IMMERSIVE] native.complete.skipLeaveCard assetId=\(assetId) " +
++                        "idx=\(idx) queueCount=\(queueCount) hasNext=\(hasNextInNativeQueue) " +
++                        "endPin=\(npClock.lastElapsed) player=\(player)"
++                    )
++                    // Do NOT gapPreArm(replaceAtZero) here. Without a silence track the
++                    // end→0 write is visible (and with gapSeconds=0 it lands on the next
++                    // audible frame). Next content play uses keepEndedUntilArm → armPlaying.atZero
++                    // in one commit; silence gaps still pre-arm in playQueueAsset.
++                    if hasNextInNativeQueue,
++                       let nextId = nextContentAssetId(afterIndex: idx),
++                       !nextId.hasPrefix("immersive:gap:") {
++                        // Warm the next asset so queueNext does not stall, but keep end pin.
++                        if audioList[nextId] as? AudioAsset == nil {
++                            preloadQueueItemIfNeeded(assetId: nextId) { _ in }
++                        }
++                    }
++                } else {
++                    currentlyPlayingAssetId = nil
++                    clearNowPlayingInfo()
++                    print("[MANYU_IMMERSIVE] native.complete.clearCard assetId=\(assetId)")
++                }
++            }
+         }
+         notifyPlaybackState(assetId: assetId, reason: "complete", state: .stopped, audioAsset: audioAsset)
+     }
+@@ -255,6 +585,18 @@ public class NativeAudio: CAPPlugin, AVAudioPlayerDelegate, CAPBridgedPlugin {
+     /// Must be called on `audioQueue`. If `timeBeforePause` is stored, clears it and seeks (async for remote) before running `resume` + Now Playing refresh.
+     /// Mirrors `resume(_:)` (non–fade-in path): restores `volumeBeforePause` via `setVolume`, clears that key from `audioAssetData`, then `resume()`.
+     private func resumeAssetFromStoredPausePositionIfNeeded(assetId: String, asset: AudioAsset, reason: String = "resume") {
++        remoteResumeSettling = true
++        // Pause won the coalesce race while we were about to resume.
++        if remoteDesiredPlaying == false {
++            remoteResumeSettling = false
++            immersiveLog("native.remote.resume.abort", [
++                "assetId": assetId,
++                "note": "desired_paused_before_resume_start"
++            ])
++            applyRemoteDesiredIfNeeded()
++            return
++        }
++
+         var restoredTime: TimeInterval?
+         if var data = audioAssetData[assetId],
+            let time = data["timeBeforePause"] as? TimeInterval {
+@@ -268,8 +610,20 @@ public class NativeAudio: CAPPlugin, AVAudioPlayerDelegate, CAPBridgedPlugin {
+             restoredVolume = volume
+         }
+ 
++        // MANYU: pin Now Playing to the paused sample — getCurrentTime() after seek/resume
++        // often undershoots (~0.2s) and flashes the scrubber backward.
++        let elapsedForCard = restoredTime
+         let resumeAndRefreshNowPlaying: () -> Void = { [weak self] in
+             guard let self else { return }
++            if self.remoteDesiredPlaying == false {
++                self.remoteResumeSettling = false
++                self.immersiveLog("native.remote.resume.abort", [
++                    "assetId": assetId,
++                    "note": "desired_paused_after_seek"
++                ])
++                self.applyRemoteDesiredIfNeeded()
++                return
++            }
+             if let volume = restoredVolume {
+                 asset.setVolume(volume: NSNumber(value: volume), fadeDuration: 0)
+             }
+@@ -277,12 +631,46 @@ public class NativeAudio: CAPPlugin, AVAudioPlayerDelegate, CAPBridgedPlugin {
+                 data.removeValue(forKey: "volumeBeforePause")
+                 self.audioAssetData[assetId] = data
+             }
+-            asset.resume()
++            // Silence gap: resume audio only — NP card still shows previous content and
++            // must stay frozen (same as gapSkipNp on play). Never npClock.resume here or
++            // the bar runs on the content duration while silence plays, then EOT→example.
++            if assetId.hasPrefix("immersive:gap:") {
++                print(
++                    "[MANYU_IMMERSIVE] native.play.\(reason).gapSkipNp assetId=\(assetId) " +
++                    "note=resume_silence_keep_np_frozen"
++                )
++                asset.resume()
++                self.remoteResumeSettling = false
++                self.notifyPlaybackState(assetId: assetId, reason: reason, state: .playing, audioAsset: asset)
++                self.applyRemoteDesiredIfNeeded()
++                return
++            }
++            // Do NOT resume audio before NP arm. Old order: resume → hold rate=0 → arm
++            // let audio run ~20ms ahead of the bar (deltaVP≈-0.02 forever) and felt like
++            // "play flashes forward". Seek already landed — arm rate=1 @ pin, then resume.
+             if self.showNotification {
+                 self.currentlyPlayingAssetId = assetId
+-                self.updateNowPlayingInfo(audioId: assetId, audioAsset: asset)
++                let duration = asset.getDuration()
++                let elapsed = elapsedForCard ?? asset.getCurrentTime()
++                self.logClock("native.play.\(reason)", assetId: assetId, player: elapsed, duration: duration, extra: [
++                    "mode": "armThenResume",
++                    "fromPause": elapsedForCard != nil,
++                    "writeRate": self.playingNpRate(),
++                    "note": "np_rate_at_pin_then_audio_resume"
++                ])
++                self.publishResumeArmThenPlay(
++                    assetId: assetId,
++                    pinnedElapsed: elapsed,
++                    duration: duration,
++                    asset: asset,
++                    reason: reason
++                )
++            } else {
++                asset.resume()
++                self.remoteResumeSettling = false
++                self.notifyPlaybackState(assetId: assetId, reason: reason, state: .playing, audioAsset: asset)
++                self.applyRemoteDesiredIfNeeded()
+             }
+-            self.notifyPlaybackState(assetId: assetId, reason: reason, state: .playing, audioAsset: asset)
+         }
+         if let resumeTime = restoredTime {
+             asset.setCurrentTime(time: resumeTime) { [weak self] in
+@@ -294,50 +682,213 @@ public class NativeAudio: CAPPlugin, AVAudioPlayerDelegate, CAPBridgedPlugin {
+         }
+     }
+ 
+-    // swiftlint:disable function_body_length
+-    private func setupRemoteCommandCenter() {
+-        let commandCenter = MPRemoteCommandCenter.shared()
++    /// Apply coalesced lock-screen intent after pause/resume settle.
++    private func applyRemoteDesiredIfNeeded() {
++        guard let want = remoteDesiredPlaying else { return }
++        guard !remotePauseSettling, !remoteResumeSettling else { return }
++        guard let assetId = currentlyPlayingAssetId else {
++            remoteDesiredPlaying = nil
++            return
++        }
++        audioQueue.async { [weak self] in
++            guard let self else { return }
++            guard let wantNow = self.remoteDesiredPlaying else { return }
++            guard !self.remotePauseSettling, !self.remoteResumeSettling else { return }
++            guard let asset = self.audioList[assetId] as? AudioAsset else {
++                self.remoteDesiredPlaying = nil
++                return
++            }
++            let playing = asset.isPlaying()
++            if wantNow && !playing {
++                self.immersiveLog("native.remote.coalesce.play", [
++                    "assetId": assetId,
++                    "note": "apply_desired_play_after_settle"
++                ])
++                self.remoteDesiredPlaying = nil
++                self.resumeAssetFromStoredPausePositionIfNeeded(assetId: assetId, asset: asset, reason: "remotePlay")
++            } else if !wantNow && playing {
++                self.immersiveLog("native.remote.coalesce.pause", [
++                    "assetId": assetId,
++                    "note": "apply_desired_pause_after_settle"
++                ])
++                self.remoteDesiredPlaying = nil
++                let player = asset.getCurrentTime()
++                let duration = asset.getDuration()
++                self.remotePauseSettling = true
++                self.freezeNowPlayingThenPause(
++                    assetId: assetId,
++                    playerElapsed: player,
++                    duration: duration,
++                    reason: "remotePause"
++                )
++            } else {
++                self.remoteDesiredPlaying = nil
++            }
++        }
++    }
+ 
+-        // Play command
+-        commandCenter.playCommand.addTarget { [weak self] _ in
+-            guard let self = self, let assetId = self.currentlyPlayingAssetId else {
+-                return .noSuchContent
++    /// Lock-screen / headset play. Coalesces while pause is still settling.
++    private func handleRemotePlayCommand() -> MPRemoteCommandHandlerStatus {
++        guard let assetId = currentlyPlayingAssetId else { return .noSuchContent }
++        remoteDesiredPlaying = true
++        if remotePauseSettling {
++            immersiveLog("native.remote.play.coalesce", [
++                "assetId": assetId,
++                "note": "pause_settling_will_play_after"
++            ])
++            return .success
++        }
++        if remoteResumeSettling {
++            immersiveLog("native.remote.play.ignore", [
++                "assetId": assetId,
++                "note": "resume_already_settling"
++            ])
++            return .success
++        }
++        audioQueue.sync {
++            guard let asset = self.audioList[assetId] as? AudioAsset else { return }
++            if asset.isPlaying() {
++                self.remoteDesiredPlaying = nil
++                self.immersiveLog("native.remote.play.ignore", [
++                    "assetId": assetId,
++                    "note": "already_playing"
++                ])
++                return
++            }
++            self.immersiveLog("native.remote.play.enter", [
++                "assetId": assetId,
++                "note": "will_resume_then_hold_np"
++            ])
++            self.remoteDesiredPlaying = nil
++            self.resumeAssetFromStoredPausePositionIfNeeded(assetId: assetId, asset: asset, reason: "remotePlay")
++        }
++        return .success
++    }
++
++    /// Lock-screen / headset pause. Coalesces while resume is still settling.
++    private func handleRemotePauseCommand(source: String) -> MPRemoteCommandHandlerStatus {
++        guard let assetId = currentlyPlayingAssetId else { return .noSuchContent }
++        cancelScrubResume(reason: "remotePause")
++        remoteDesiredPlaying = false
++        if remotePauseSettling {
++            immersiveLog("native.remote.pause.ignore", [
++                "assetId": assetId,
++                "source": source,
++                "note": "pause_already_settling"
++            ])
++            return .success
++        }
++        if remoteResumeSettling {
++            // Cancel in-flight arm/hold; pause once player is actually running or after abort.
++            let gen = npClock.cancelPending(reason: "remotePauseCoalesce")
++            immersiveLog("native.remote.pause.coalesce", [
++                "assetId": assetId,
++                "source": source,
++                "note": "resume_settling_will_pause_after",
++                "gen": gen
++            ])
++            // If already audible, freeze now; else resume abort path will apply desired pause.
++            var samplePlayer: TimeInterval?
++            var sampleDuration: TimeInterval?
++            audioQueue.sync {
++                guard let asset = self.audioList[assetId] as? AudioAsset, asset.isPlaying() else { return }
++                samplePlayer = asset.getCurrentTime()
++                sampleDuration = asset.getDuration()
++                self.remoteResumeSettling = false
++            }
++            if let playerElapsed = samplePlayer, let duration = sampleDuration {
++                remoteDesiredPlaying = nil
++                remotePauseSettling = true
++                logClock("native.remote.pause", assetId: assetId, player: playerElapsed, duration: duration, extra: [
++                    "source": source,
++                    "note": "freeze_during_resume_settle"
++                ])
++                freezeNowPlayingThenPause(
++                    assetId: assetId,
++                    playerElapsed: playerElapsed,
++                    duration: duration,
++                    reason: "remotePause"
++                )
+             }
++            return .success
++        }
+ 
+-            self.audioQueue.sync {
+-                guard let asset = self.audioList[assetId] as? AudioAsset else {
+-                    return
++        // Gap never owns the Now Playing card. Pausing mid-gap must NOT rewrite the
++        // content end pin with gap.currentTime (log flash: endPin=0.86 → elapsed=0.44).
++        if assetId.hasPrefix("immersive:gap:") {
++            remoteDesiredPlaying = nil
++            remotePauseSettling = true
++            audioQueue.sync {
++                if let asset = self.audioList[assetId] as? AudioAsset, asset.isPlaying() {
++                    asset.pause()
+                 }
+-
+-                if !asset.isPlaying() {
+-                    self.resumeAssetFromStoredPausePositionIfNeeded(assetId: assetId, asset: asset, reason: "remotePlay")
++                // Keep content NP frozen at its end pin; only stop the silence track.
++                if self.showNotification, self.npClock.state == .ended || self.npClock.state == .holding {
++                    let pin = self.npClock.lastElapsed
++                    _ = self.npClock.seek(to: pin, playing: false)
+                 }
++                self.notifyPlaybackState(
++                    assetId: assetId,
++                    reason: "remotePause",
++                    state: .paused,
++                    audioAsset: self.audioList[assetId] as? AudioAsset
++                )
++                print(
++                    "[MANYU_IMMERSIVE] native.remote.pause.gapSkipNp assetId=\(assetId) " +
++                    "endPin=\(self.npClock.lastElapsed) note=pause_gap_keep_content_pin"
++                )
++                self.remotePauseSettling = false
++                self.applyRemoteDesiredIfNeeded()
+             }
+             return .success
+         }
+ 
+-        // Pause command
+-        commandCenter.pauseCommand.addTarget { [weak self] _ in
+-            guard let self = self, let assetId = self.currentlyPlayingAssetId else {
+-                return .noSuchContent
++        var samplePlayer: TimeInterval?
++        var sampleDuration: TimeInterval?
++        audioQueue.sync {
++            guard let asset = self.audioList[assetId] as? AudioAsset else { return }
++            guard asset.isPlaying() else {
++                self.remoteDesiredPlaying = nil
++                self.logClock("native.remote.pause.ignore", assetId: assetId, player: asset.getCurrentTime(), duration: asset.getDuration(), extra: [
++                    "source": source,
++                    "reason": "notPlaying"
++                ])
++                return
+             }
++            samplePlayer = asset.getCurrentTime()
++            sampleDuration = asset.getDuration()
++            self.logClock("native.remote.pause", assetId: assetId, player: samplePlayer!, duration: sampleDuration!, extra: [
++                "source": source,
++                "note": "freeze_np_then_pause_player"
++            ])
++        }
++        if let playerElapsed = samplePlayer, let duration = sampleDuration {
++            remoteDesiredPlaying = nil
++            remotePauseSettling = true
++            freezeNowPlayingThenPause(
++                assetId: assetId,
++                playerElapsed: playerElapsed,
++                duration: duration,
++                reason: "remotePause"
++            )
++        }
++        return .success
++    }
+ 
+-            self.audioQueue.sync {
+-                guard let asset = self.audioList[assetId] as? AudioAsset else {
+-                    return
+-                }
++    // swiftlint:disable function_body_length
++    private func setupRemoteCommandCenter() {
++        let commandCenter = MPRemoteCommandCenter.shared()
+ 
+-                // Persist the paused position for the next resume.
+-                let timeBeforePause = asset.getCurrentTime()
+-                var data = self.audioAssetData[assetId] ?? [:]
+-                data["timeBeforePause"] = timeBeforePause
+-                self.audioAssetData[assetId] = data
++        // Play command
++        commandCenter.playCommand.addTarget { [weak self] _ in
++            guard let self else { return .commandFailed }
++            return self.handleRemotePlayCommand()
++        }
+ 
+-                asset.pause()
+-                self.updatePlaybackState(isPlaying: false, elapsedTime: timeBeforePause, duration: asset.getDuration())
+-                self.notifyPlaybackState(assetId: assetId, reason: "remotePause", state: .paused, audioAsset: asset)
+-            }
+-            return .success
++        // Pause command — sample only; freeze NP before pausing the player.
++        commandCenter.pauseCommand.addTarget { [weak self] _ in
++            guard let self else { return .commandFailed }
++            return self.handleRemotePauseCommand(source: "lockscreen")
+         }
+ 
+         // Stop command
+@@ -370,51 +921,29 @@ public class NativeAudio: CAPPlugin, AVAudioPlayerDelegate, CAPBridgedPlugin {
+             return .success
+         }
+ 
+-        // Toggle play/pause command
++        // Toggle play/pause — honor settle flags so headset spam doesn't race NP writes.
+         commandCenter.togglePlayPauseCommand.addTarget { [weak self] _ in
+-            guard let self = self, let assetId = self.currentlyPlayingAssetId else {
+-                return .noSuchContent
++            guard let self else { return .commandFailed }
++            guard let assetId = self.currentlyPlayingAssetId else { return .noSuchContent }
++            if self.remotePauseSettling {
++                return self.handleRemotePlayCommand()
+             }
+-
++            if self.remoteResumeSettling {
++                return self.handleRemotePauseCommand(source: "toggle")
++            }
++            var playing = false
+             self.audioQueue.sync {
+-                guard let asset = self.audioList[assetId] as? AudioAsset else {
+-                    return
+-                }
+-
+-                if asset.isPlaying() {
+-                    // Persist the paused position for the next resume.
+-                    let timeBeforePause = asset.getCurrentTime()
+-                    var data = self.audioAssetData[assetId] ?? [:]
+-                    data["timeBeforePause"] = timeBeforePause
+-                    self.audioAssetData[assetId] = data
+-
+-                    asset.pause()
+-                    self.updatePlaybackState(isPlaying: false, elapsedTime: timeBeforePause, duration: asset.getDuration())
+-                    self.notifyPlaybackState(assetId: assetId, reason: "remotePause", state: .paused, audioAsset: asset)
+-                } else {
+-                    self.resumeAssetFromStoredPausePositionIfNeeded(assetId: assetId, asset: asset, reason: "remotePlay")
+-                }
++                playing = (self.audioList[assetId] as? AudioAsset)?.isPlaying() ?? false
+             }
+-            return .success
++            if playing {
++                return self.handleRemotePauseCommand(source: "toggle")
++            }
++            return self.handleRemotePlayCommand()
+         }
+ 
+-        // Skip forward command
+-        commandCenter.skipForwardCommand.preferredIntervals = [NSNumber(value: 15)]
+-        commandCenter.skipForwardCommand.isEnabled = true
+-        commandCenter.skipForwardCommand.addTarget { [weak self] event in
+-            guard let self else { return .commandFailed }
+-            guard let skipEvent = event as? MPSkipIntervalCommandEvent else { return .commandFailed }
+-            return self.handleSeekCommand(delta: skipEvent.interval)
+-        }
+-
+-        // Skip backward command
+-        commandCenter.skipBackwardCommand.preferredIntervals = [NSNumber(value: 15)]
+-        commandCenter.skipBackwardCommand.isEnabled = true
+-        commandCenter.skipBackwardCommand.addTarget { [weak self] event in
+-            guard let self else { return .commandFailed }
+-            guard let skipEvent = event as? MPSkipIntervalCommandEvent else { return .commandFailed }
+-            return self.handleSeekCommand(delta: -skipEvent.interval)
+-        }
++        // MANYU: hide ±15 skip — lock screen uses previous/next track (learning items).
++        commandCenter.skipForwardCommand.isEnabled = false
++        commandCenter.skipBackwardCommand.isEnabled = false
+ 
+         // Scrub / change position command
+         commandCenter.changePlaybackPositionCommand.isEnabled = true
+@@ -426,20 +955,84 @@ public class NativeAudio: CAPPlugin, AVAudioPlayerDelegate, CAPBridgedPlugin {
+     }
+     // swiftlint:enable function_body_length
+ 
++    /// Content track before a silence gap (scrubber still shows that content card).
++    private func previousContentQueueIndex(from index: Int) -> Int? {
++        var cursor = index
++        while cursor >= 0 {
++            if cursor < playbackQueueIds.count,
++               !playbackQueueIds[cursor].hasPrefix("immersive:gap:") {
++                return cursor
++            }
++            cursor -= 1
++        }
++        return nil
++    }
++
+     private func handleSeekCommand(delta: TimeInterval? = nil, targetTime: TimeInterval? = nil) -> MPRemoteCommandHandlerStatus {
+-        guard let assetId = currentlyPlayingAssetId else {
++        guard var assetId = currentlyPlayingAssetId else {
+             return .noSuchContent
+         }
+ 
++        var wasPlayingOnGap = false
++        // Lock-screen card stays on content during gaps — scrub must not seek silence
++        // (that resumes the gap and EOT→example while the user thinks they scrubbed the word).
++        if assetId.hasPrefix("immersive:gap:") {
++            let gapId = assetId
++            var redirected: (id: String, index: Int, asset: AudioAsset)?
++            audioQueue.sync {
++                wasPlayingOnGap = (self.audioList[gapId] as? AudioAsset)?.isPlaying() ?? false
++                guard let contentIndex = self.previousContentQueueIndex(from: self.playbackQueueIndex),
++                      contentIndex < self.playbackQueueIds.count,
++                      let contentAsset = self.audioList[self.playbackQueueIds[contentIndex]] as? AudioAsset
++                else { return }
++                if let gapAsset = self.audioList[gapId] as? AudioAsset {
++                    gapAsset.stop(emitComplete: false)
++                }
++                _ = self.cancelPendingCompleteNotify(for: gapId)
++                self.playbackQueueIndex = contentIndex
++                self.currentlyPlayingAssetId = self.playbackQueueIds[contentIndex]
++                redirected = (self.playbackQueueIds[contentIndex], contentIndex, contentAsset)
++            }
++            guard let redirected else { return .commandFailed }
++            assetId = redirected.id
++            print(
++                "[MANYU_IMMERSIVE] native.np.seek.gapRedirect from=\(gapId) to=\(assetId) " +
++                "index=\(redirected.index) note=scrub_content_not_silence"
++            )
++            notifyQueueChange(assetId: assetId, index: redirected.index, reason: "seek")
++            // Fall through seeking the content asset (card the user actually dragged).
++            return seekResolvedAsset(
++                assetId: assetId,
++                audioAsset: redirected.asset,
++                delta: delta,
++                targetTime: targetTime,
++                forceWasPlaying: wasPlayingOnGap || pendingCompleteNotifyAssetId == gapId
++            )
++        }
++
+         var asset: AudioAsset?
+         audioQueue.sync {
+             asset = audioList[assetId] as? AudioAsset
+         }
+-
+         guard let audioAsset = asset else {
+             return .noSuchContent
+         }
++        return seekResolvedAsset(
++            assetId: assetId,
++            audioAsset: audioAsset,
++            delta: delta,
++            targetTime: targetTime,
++            forceWasPlaying: false
++        )
++    }
+ 
++    private func seekResolvedAsset(
++        assetId: String,
++        audioAsset: AudioAsset,
++        delta: TimeInterval?,
++        targetTime: TimeInterval?,
++        forceWasPlaying: Bool
++    ) -> MPRemoteCommandHandlerStatus {
+         let duration = audioAsset.getDuration()
+         let currentTime = audioAsset.getCurrentTime()
+         let requestedTime: TimeInterval
+@@ -459,26 +1052,50 @@ public class NativeAudio: CAPPlugin, AVAudioPlayerDelegate, CAPBridgedPlugin {
+             clampedTime = max(requestedTime, 0)
+         }
+ 
++        // Scrub UX: pause while dragging; resume after finger-up ONLY if audio was
++        // actually playing. Do NOT treat a pending EOT notify as "was playing" — that
++        // caused auto-resume after the track had already ended / user had paused.
++        let rescuedComplete = pendingCompleteNotifyAssetId == assetId
++        if rescuedComplete {
++            completedDuringScrub = true
++            completedDuringScrubAssetId = assetId
++            _ = cancelPendingCompleteNotify(for: assetId)
++        }
++        let wasPlaying = (forceWasPlaying || audioAsset.isPlaying() || scrubShouldResume) && !rescuedComplete && !completedDuringScrub
++        seekInFlightAssetId = assetId
++        audioAsset.dispatchedCompleteMap[assetId] = false
++        if audioAsset.isPlaying() {
++            audioAsset.pause()
++        }
++        audioQueue.async {
++            var data = self.audioAssetData[assetId] ?? [:]
++            data["timeBeforePause"] = clampedTime
++            self.audioAssetData[assetId] = data
++        }
++        if showNotification {
++            currentlyPlayingAssetId = assetId
++            _ = npClock.seek(to: clampedTime, playing: false)
++            print(
++                "[MANYU_IMMERSIVE] native.np.seek assetId=\(assetId) to=\(String(format: "%.4f", clampedTime)) " +
++                "wasPlaying=\(wasPlaying) rescuedComplete=\(rescuedComplete) note=scrub_pause_debounce_resume"
++            )
++        }
++
+         audioAsset.setCurrentTime(time: clampedTime) { [weak self, weak audioAsset] in
+             guard let self else { return }
+-            let isPlaying = audioAsset?.isPlaying() ?? false
+-            let durationValue = duration.isFinite && duration > 0 ? duration : nil
+-
+-            if self.showNotification,
+-               self.currentlyPlayingAssetId == assetId {
+-                self.updatePlaybackState(
+-                    isPlaying: isPlaying,
+-                    elapsedTime: clampedTime,
+-                    duration: durationValue
+-                )
++            audioAsset?.dispatchedCompleteMap[assetId] = false
++            self.currentlyPlayingAssetId = assetId
++            // Keep paused for the rest of the scrub gesture.
++            if audioAsset?.isPlaying() == true {
++                audioAsset?.pause()
+             }
+-
+-            // Emit a currentTime event so JS can sync UI immediately after remote seek.
+             let roundedTime = round(clampedTime * 10) / 10
+             self.notifyListeners("currentTime", data: [
+                 "currentTime": roundedTime,
+                 "assetId": assetId
+             ])
++            // Debounce: finger-up resumes only when wasPlaying; EOT-rescued stays stopped.
++            self.scheduleScrubResume(assetId: assetId, elapsed: clampedTime, shouldResume: wasPlaying)
+         }
+ 
+         return .success
+@@ -820,8 +1437,12 @@ public class NativeAudio: CAPPlugin, AVAudioPlayerDelegate, CAPBridgedPlugin {
+                 // Update notification center if enabled
+                 if self.showNotification {
+                     self.currentlyPlayingAssetId = assetId
+-                    self.updateNowPlayingInfo(audioId: assetId, audioAsset: asset)
+-                    self.updatePlaybackState(isPlaying: true)
++                    self.updateNowPlayingInfo(
++                        audioId: assetId,
++                        audioAsset: asset,
++                        forceElapsed: asset.getCurrentTime(),
++                        forcePlaying: true
++                    )
+                 }
+                 self.notifyPlaybackState(assetId: assetId, reason: "playOnce", state: .playing, audioAsset: asset)
+             }
+@@ -915,14 +1536,20 @@ public class NativeAudio: CAPPlugin, AVAudioPlayerDelegate, CAPBridgedPlugin {
+                 return false
+             }
+ 
+-            // Only end the session if no more assets are playing
++            // Only end the session if no more assets are playing.
++            // Keep session alive while a queue remains — JS may queueNext / setQueue
++            // the next learning item; deactivating here makes Control Center glitch
++            // (often flashing an old pause pin) before the next track arms.
+             if !hasPlayingAssets {
+-                // If we didn't find the asset above (e.g. playOnce already removed it), clear notification when nothing is playing
+                 if completedAssetId == nil, self.currentlyPlayingAssetId != nil {
+                     self.currentlyPlayingAssetId = nil
+                     self.clearNowPlayingInfo()
+                 }
+-                self.endSession()
++                if self.playbackQueueIds.isEmpty {
++                    self.endSession()
++                } else {
++                    print("[MANYU_IMMERSIVE] native.complete.keepSession queueCount=\(self.playbackQueueIds.count) note=await_js_advance")
++                }
+             }
+         }
+     }
+@@ -982,8 +1609,9 @@ public class NativeAudio: CAPPlugin, AVAudioPlayerDelegate, CAPBridgedPlugin {
+ 
+                         if self.showNotification {
+                             self.currentlyPlayingAssetId = audioId
+-                            self.updateNowPlayingInfo(audioId: audioId, audioAsset: audioAsset)
+-                            self.updatePlaybackState(isPlaying: true)
++                            self.resetNowPlayingClockForNewTrack(assetId: audioId)
++                            // Same path as queue next — publishPlaying (rate=1 after player ready).
++                            self.publishPlayingNowPlaying(assetId: audioId, asset: audioAsset)
+                         }
+                         self.notifyPlaybackState(assetId: audioId, reason: "play", state: .playing, audioAsset: audioAsset)
+                         call.resolve()
+@@ -1029,9 +1657,36 @@ public class NativeAudio: CAPPlugin, AVAudioPlayerDelegate, CAPBridgedPlugin {
+             }
+ 
+             cancelPendingPlay(for: audioAsset.assetId)
+-            clearAudioAssetData(for: audioAsset.assetId)
+             let time = max(call.getDouble(Constant.Time) ?? 0, 0)
+-            audioAsset.setCurrentTime(time: time) {
++            let wasPlaying = audioAsset.isPlaying()
++            // Keep other pause metadata; pin scrubbed time so resume lands here.
++            var data = self.audioAssetData[audioAsset.assetId] ?? [:]
++            data["timeBeforePause"] = time
++            self.audioAssetData[audioAsset.assetId] = data
++            let assetId = audioAsset.assetId
++            self.seekInFlightAssetId = assetId
++            if wasPlaying {
++                audioAsset.pause()
++            }
++            // Pin NP frozen during seek (same as handleSeekCommand).
++            if self.showNotification, self.currentlyPlayingAssetId == assetId {
++                _ = self.npClock.seek(to: time, playing: false)
++            }
++            audioAsset.setCurrentTime(time: time) { [weak self, weak audioAsset] in
++                guard let self else {
++                    call.resolve()
++                    return
++                }
++                if self.seekInFlightAssetId == assetId {
++                    self.seekInFlightAssetId = nil
++                }
++                audioAsset?.dispatchedCompleteMap[assetId] = false
++                if wasPlaying, self.currentlyPlayingAssetId == assetId {
++                    audioAsset?.resume()
++                    if self.showNotification {
++                        _ = self.npClock.seek(to: time, playing: true)
++                    }
++                }
+                 call.resolve()
+             }
+         }
+@@ -1096,6 +1751,59 @@ public class NativeAudio: CAPPlugin, AVAudioPlayerDelegate, CAPBridgedPlugin {
+ 
+             let finishResume: () -> Void = { [weak self] in
+                 guard let self else { return }
++                if var data = self.audioAssetData[audioAsset.assetId] {
++                    data.removeValue(forKey: "volumeBeforePause")
++                    self.audioAssetData[audioAsset.assetId] = data
++                }
++                // Silence gap never owns Now Playing. JS foregroundResume often hits
++                // during gap (visual still idle after complete) — npClock.resume would
++                // restart the content card from 0 and tick toward 100% during silence.
++                if audioId.hasPrefix("immersive:gap:") {
++                    if let volume = restoredVolume {
++                        audioAsset.setVolume(volume: NSNumber(value: volume), fadeDuration: 0)
++                    }
++                    print(
++                        "[MANYU_IMMERSIVE] native.resume.gapSkipNp assetId=\(audioId) " +
++                        "note=resume_silence_keep_np"
++                    )
++                    if fadeIn {
++                        let targetVolume = restoredVolume ?? (audioAsset.channels.first?.volume ?? audioAsset.initialVolume)
++                        audioAsset.setVolume(volume: 0, fadeDuration: 0)
++                        audioAsset.resume()
++                        audioAsset.setVolume(volume: NSNumber(value: targetVolume), fadeDuration: fadeInDuration)
++                    } else {
++                        audioAsset.resume()
++                    }
++                    self.notifyPlaybackState(assetId: audioId, reason: "resume", state: .playing, audioAsset: audioAsset)
++                    call.resolve()
++                    return
++                }
++                // Immersive / Now Playing: arm rate=1 @ pin first, then resume audio
++                // (same as remote play — avoids scrubber flash from audio running during hold).
++                if self.showNotification && !fadeIn {
++                    if let volume = restoredVolume {
++                        audioAsset.setVolume(volume: NSNumber(value: volume), fadeDuration: 0)
++                    }
++                    self.currentlyPlayingAssetId = audioId
++                    self.remoteResumeSettling = true
++                    let duration = audioAsset.getDuration()
++                    let elapsed = restoredTime ?? audioAsset.getCurrentTime()
++                    self.logClock("native.resume", assetId: audioId, player: elapsed, duration: duration, extra: [
++                        "mode": "armThenResume",
++                        "fromPause": restoredTime != nil,
++                        "writeRate": self.playingNpRate(),
++                        "note": "js_np_rate_at_pin_then_audio_resume"
++                    ])
++                    self.publishResumeArmThenPlay(
++                        assetId: audioId,
++                        pinnedElapsed: elapsed,
++                        duration: duration,
++                        asset: audioAsset,
++                        reason: "resume"
++                    )
++                    call.resolve()
++                    return
++                }
+                 if fadeIn {
+                     let targetVolume = restoredVolume ?? (audioAsset.channels.first?.volume ?? audioAsset.initialVolume)
+                     audioAsset.setVolume(volume: 0, fadeDuration: 0)
+@@ -1107,14 +1815,6 @@ public class NativeAudio: CAPPlugin, AVAudioPlayerDelegate, CAPBridgedPlugin {
+                     }
+                     audioAsset.resume()
+                 }
+-                if var data = self.audioAssetData[audioAsset.assetId] {
+-                    data.removeValue(forKey: "volumeBeforePause")
+-                    self.audioAssetData[audioAsset.assetId] = data
+-                }
+-                if self.showNotification {
+-                    self.currentlyPlayingAssetId = audioId
+-                    self.updateNowPlayingInfo(audioId: audioId, audioAsset: audioAsset)
+-                }
+                 self.notifyPlaybackState(assetId: audioId, reason: "resume", state: .playing, audioAsset: audioAsset)
+                 call.resolve()
+             }
+@@ -1131,6 +1831,10 @@ public class NativeAudio: CAPPlugin, AVAudioPlayerDelegate, CAPBridgedPlugin {
+     }
+ 
+     @objc func pause(_ call: CAPPluginCall) {
++        var freezePlayer: TimeInterval?
++        var freezeDuration: TimeInterval?
++        var freezeAssetId: String?
++        var didFade = false
+         audioQueue.sync {
+             self.audioQueue.setSpecific(key: self.audioQueueContextKey, value: true)
+             defer { self.audioQueue.setSpecific(key: self.audioQueueContextKey, value: nil) }
+@@ -1145,28 +1849,65 @@ public class NativeAudio: CAPPlugin, AVAudioPlayerDelegate, CAPBridgedPlugin {
+             var data = audioAssetData[audioAsset.assetId] ?? [:]
+             data["volumeBeforePause"] = currentVolume
+ 
+-            // Without fade: store position now. With fade: `recordPausePositionAfterFade` runs when the fade finishes.
+-            if !fadeOut {
+-                data["timeBeforePause"] = audioAsset.getCurrentTime()
+-            }
++            let pauseDuration = audioAsset.getDuration()
++            let actual = audioAsset.getCurrentTime()
++            data["timeBeforePause"] = actual
+             audioAssetData[audioAsset.assetId] = data
+ 
+             if fadeOut {
++                didFade = true
++                print("[MANYU_IMMERSIVE] native.pause.fadeStart assetId=\(audioAsset.assetId) actual=\(actual) duration=\(pauseDuration)")
+                 audioAsset.stopWithFade(fadeOutDuration: fadeOutDuration, toPause: true)
++                self.endSession()
++                call.resolve()
++            } else if audioAsset.assetId.hasPrefix("immersive:gap:") {
++                // Gap does not own NP — pause silence only; leave content card as-is.
++                print(
++                    "[MANYU_IMMERSIVE] native.pause.gapSkipNp assetId=\(audioAsset.assetId) " +
++                    "note=pause_silence_keep_np"
++                )
++                audioAsset.pause()
++                self.notifyPlaybackState(
++                    assetId: audioAsset.assetId,
++                    reason: "pause",
++                    state: .paused,
++                    audioAsset: audioAsset,
++                    currentTimeOverride: actual
++                )
++                call.resolve()
++            } else if self.showNotification {
++                // Freeze NP first (on main), then pause player — see freezeNowPlayingThenPause.
++                freezePlayer = actual
++                freezeDuration = pauseDuration
++                freezeAssetId = audioAsset.assetId
++                self.logClock("native.pause", assetId: audioAsset.assetId, player: actual, duration: pauseDuration, extra: [
++                    "source": "js",
++                    "note": "freeze_np_then_pause_player"
++                ])
++                call.resolve()
+             } else {
+                 audioAsset.pause()
++                self.endSession()
++                self.notifyPlaybackState(
++                    assetId: audioAsset.assetId,
++                    reason: "pause",
++                    state: .paused,
++                    audioAsset: audioAsset,
++                    currentTimeOverride: actual
++                )
++                call.resolve()
+             }
+-
+-            // Fade-out: `recordPausePositionAfterFade` updates Now Playing when fade-to-pause completes.
+-            if self.showNotification && !fadeOut {
+-                self.updatePlaybackState(isPlaying: false, elapsedTime: audioAsset.getCurrentTime(), duration: audioAsset.getDuration())
+-            }
+-
+-            self.endSession()
+-            if !fadeOut {
+-                self.notifyPlaybackState(assetId: audioAsset.assetId, reason: "pause", state: .paused, audioAsset: audioAsset)
+-            }
+-            call.resolve()
++        }
++        if !didFade,
++           let playerElapsed = freezePlayer,
++           let duration = freezeDuration,
++           let assetId = freezeAssetId {
++            freezeNowPlayingThenPause(
++                assetId: assetId,
++                playerElapsed: playerElapsed,
++                duration: duration,
++                reason: "pause"
++            )
+         }
+     }
+ 
+@@ -1248,8 +1989,12 @@ public class NativeAudio: CAPPlugin, AVAudioPlayerDelegate, CAPBridgedPlugin {
+             audioAsset.loop()
+             if self.showNotification {
+                 self.currentlyPlayingAssetId = audioAsset.assetId
+-                self.updateNowPlayingInfo(audioId: audioAsset.assetId, audioAsset: audioAsset)
+-                self.updatePlaybackState(isPlaying: true)
++                self.updateNowPlayingInfo(
++                    audioId: audioAsset.assetId,
++                    audioAsset: audioAsset,
++                    forceElapsed: audioAsset.getCurrentTime(),
++                    forcePlaying: true
++                )
+             }
+             self.notifyPlaybackState(assetId: audioAsset.assetId, reason: "loop", state: .playing, audioAsset: audioAsset)
+             call.resolve()
+@@ -1337,7 +2082,20 @@ public class NativeAudio: CAPPlugin, AVAudioPlayerDelegate, CAPBridgedPlugin {
+             }
+ 
+             let rate = min(max(call.getFloat(Constant.Rate) ?? Constant.DefaultRate, Constant.MinRate), Constant.MaxRate)
++            self.activePlaybackRate = Double(rate)
+             audioAsset.setRate(rate: rate as NSNumber)
++            if self.showNotification,
++               self.currentlyPlayingAssetId == audioAsset.assetId,
++               audioAsset.isPlaying() {
++                if self.npClock.setRate(Double(rate)) == nil {
++                    self.immersiveLog("native.np.setRate.skipArmHold", [
++                        "assetId": audioAsset.assetId,
++                        "player": self.fmtTime(audioAsset.getCurrentTime()),
++                        "rate": self.activePlaybackRate,
++                        "note": "asset_rate_only_await_armPlaying"
++                    ])
++                }
++            }
+             call.resolve()
+         }
+     }
+@@ -1640,6 +2398,8 @@ public class NativeAudio: CAPPlugin, AVAudioPlayerDelegate, CAPBridgedPlugin {
+                     "duration": duration
+                 ])
+             }
++            // Do NOT rewrite Now Playing elapsed while playing — iOS rate=1 interpolates
++            // (same as Music/Spotify). Fighting it causes stepped/flashy scrubber.
+ 
+             if let fadeData = audioAssetData[asset.assetId],
+                let fadeOut = fadeData["fadeOut"] as? Bool, fadeOut,
+@@ -1695,78 +2455,406 @@ public class NativeAudio: CAPPlugin, AVAudioPlayerDelegate, CAPBridgedPlugin {
+         call.resolve()
+     }
+ 
+-    // swiftlint:disable cyclomatic_complexity
+-    /// Updates the system Now Playing information for the specified audio asset.
+-    ///
+-    /// Looks up stored metadata for `audioId` and publishes title, artist, album, artwork (if provided),
+-    /// playback duration, elapsed time, and playback rate to MPNowPlayingInfoCenter. Artwork, when present,
+-    /// is loaded asynchronously and applied when available.
+-    /// - Parameters:
+-    ///   - audioId: The asset identifier used to retrieve Now Playing metadata.
+-    ///   - audioAsset: The audio asset used to obtain current playback time and duration.
++    /// Legacy hook — NP writes go through `npClock` only. Kept for log callers.
++    internal func noteNowPlayingClock(elapsed: TimeInterval, rate: Double, reason: String? = nil) {
++        if let reason {
++            immersiveLog("native.clock.write", [
++                "elapsed": fmtTime(elapsed),
++                "rate": rate,
++                "reason": reason,
++                "gen": npClock.generation,
++                "assetId": currentlyPlayingAssetId ?? "nil",
++                "note": "legacy_note_clock_no_dict_write"
++            ])
++        }
++    }
+ 
+-    internal func updateNowPlayingInfo(audioId: String, audioAsset: AudioAsset) {
+-        DispatchQueue.main.async { [weak self] in
+-            guard let self = self else { return }
++    /// Unified immersive log — same prefix as JS (`[MANYU_IMMERSIVE]`). Filter Xcode with that token.
++    /// Events are `native.*`; JS emits `js.*`. Clock fields: player/visual/deltaVP/lastNp/npRate/npAge.
++    internal func immersiveLog(_ event: String, _ fields: [String: Any] = [:]) {
++        var parts: [String] = ["[MANYU_IMMERSIVE]", event]
++        for key in fields.keys.sorted() {
++            guard let value = fields[key] else { continue }
++            parts.append("\(key)=\(fmtLogValue(value))")
++        }
++        print(parts.joined(separator: " "))
++    }
+ 
+-            var nowPlayingInfo = [String: Any]()
++    internal func fmtTime(_ t: TimeInterval) -> String {
++        String(format: "%.4f", t)
++    }
+ 
+-            // Get metadata from the map (read on audioQueue for thread safety)
+-            let metadata = self.audioQueue.sync { self.notificationMetadataMap[audioId] }
+-            if let metadata = metadata {
+-                if let title = metadata["title"] {
+-                    nowPlayingInfo[MPMediaItemPropertyTitle] = title
+-                }
+-                if let artist = metadata["artist"] {
+-                    nowPlayingInfo[MPMediaItemPropertyArtist] = artist
++    internal func fmtLogValue(_ value: Any) -> String {
++        switch value {
++        case let v as String: return v
++        case let v as Bool: return v ? "true" : "false"
++        case let v as Int: return String(v)
++        case let v as UInt64: return String(v)
++        case let v as Double:
++            if v.rounded() == v && abs(v) < 1_000_000 { return String(Int(v)) }
++            return String(format: "%.4f", v)
++        case let v as TimeInterval:
++            return fmtTime(v)
++        default:
++            return String(describing: value)
++        }
++    }
++
++    /// Dump both clocks. deltaVP>0 means scrubber bar is ahead of AVAudioPlayer.
++    internal func logClock(
++        _ event: String,
++        assetId: String,
++        player: TimeInterval,
++        duration: TimeInterval,
++        extra: [String: Any] = [:]
++    ) {
++        let visual = nowPlayingVisualElapsed(duration: duration, fallback: player)
++        let npAge = lastNpWallTime > 0 ? (CFAbsoluteTimeGetCurrent() - lastNpWallTime) : -1
++        var fields: [String: Any] = [
++            "assetId": assetId,
++            "player": fmtTime(player),
++            "visual": fmtTime(visual),
++            "deltaVP": String(format: "%+.4f", visual - player),
++            "lastNp": fmtTime(lastNpElapsed),
++            "npRate": lastNpRate,
++            "npAge": String(format: "%.3f", npAge),
++            "duration": fmtTime(duration),
++            "gen": npClock.generation,
++            "npState": npClock.state.rawValue
++        ]
++        if duration.isFinite && duration > 0 {
++            fields["playerPct"] = String(format: "%.1f", player / duration * 100)
++            fields["visualPct"] = String(format: "%.1f", visual / duration * 100)
++        }
++        fields["flashRisk"] = abs(visual - player) > 0.05
++        for (k, v) in extra {
++            fields[k] = v
++        }
++        immersiveLog(event, fields)
++    }
++
++    internal func resetNowPlayingClockForNewTrack(assetId: String) {
++        _ = npClock.beginTrack(
++            assetId: assetId,
++            duration: npClock.duration,
++            metadata: npMeta(for: assetId),
++            policy: .keepEndedUntilArm,
++            reason: "resetLocal"
++        )
++    }
++
++    @discardableResult
++    internal func publishTrackSwitchCard(assetId: String, asset: AudioAsset, reason: String) -> UInt64 {
++        let duration = asset.getDuration()
++        return npClock.beginTrack(
++            assetId: assetId,
++            duration: duration,
++            metadata: npMeta(for: assetId),
++            policy: .replaceAtZero,
++            reason: reason
++        )
++    }
++
++    @discardableResult
++    internal func beginSilentTrackClockReset(assetId: String, reason: String) -> UInt64 {
++        let duration: TimeInterval
++        if let asset = audioList[assetId] as? AudioAsset {
++            duration = asset.getDuration()
++        } else {
++            duration = npClock.duration
++        }
++        return npClock.beginTrack(
++            assetId: assetId,
++            duration: duration,
++            metadata: npMeta(for: assetId),
++            policy: .keepEndedUntilArm,
++            reason: reason
++        )
++    }
++
++    internal func trackSwitchPlayDelay(reason: String) -> TimeInterval {
++        switch reason {
++        case "remoteNext", "remotePrevious":
++            return 0.16
++        default:
++            return 0
++        }
++    }
++
++    internal func shouldPublishTrackSwitchCard(reason: String) -> Bool {
++        switch reason {
++        case "next", "previous":
++            return false
++        default:
++            return true
++        }
++    }
++
++    internal func nowPlayingVisualElapsed(duration: TimeInterval, fallback: TimeInterval) -> TimeInterval {
++        _ = duration
++        return npClock.visualElapsed(fallback: fallback)
++    }
++
++    internal func setNowPlayingPlaybackState(playing: Bool) {
++        if #available(iOS 13.0, *) {
++            MPNowPlayingInfoCenter.default().playbackState = playing ? .playing : .paused
++        }
++    }
++
++    internal func publishPlayingNowPlaying(assetId: String, asset: AudioAsset) {
++        let duration = asset.getDuration()
++        _ = npClock.beginTrack(
++            assetId: assetId,
++            duration: duration,
++            metadata: npMeta(for: assetId),
++            policy: .keepEndedUntilArm,
++            reason: "play"
++        )
++        bindNpClockPlayerSample(assetId: assetId)
++        _ = npClock.armPlaying(
++            liveElapsed: 0,
++            metadata: npMeta(for: assetId),
++            resumePinFloor: 0
++        )
++    }
++
++    internal func publishResumeArmThenPlay(
++        assetId: String,
++        pinnedElapsed: TimeInterval,
++        duration: TimeInterval,
++        asset: AudioAsset,
++        reason: String
++    ) {
++        _ = duration
++        // Prefer frozen NP pin (already where the bar sits) over raw player sample.
++        let pin: TimeInterval
++        if npClock.state == .frozen {
++            pin = npClock.lastElapsed
++        } else {
++            pin = max(0, pinnedElapsed)
++        }
++        bindNpClockPlayerSample(assetId: assetId)
++        _ = npClock.resume(pin: pin)
++        audioQueue.async { [weak self] in
++            guard let self else { return }
++            if self.remoteDesiredPlaying == false {
++                self.remoteResumeSettling = false
++                self.immersiveLog("native.remote.resume.abort", [
++                    "assetId": assetId,
++                    "note": "desired_paused_before_audio_resume"
++                ])
++                self.applyRemoteDesiredIfNeeded()
++                return
++            }
++            asset.resume()
++            self.remoteResumeSettling = false
++            self.notifyPlaybackState(
++                assetId: assetId,
++                reason: reason,
++                state: .playing,
++                audioAsset: asset,
++                currentTimeOverride: pinnedElapsed
++            )
++            self.applyRemoteDesiredIfNeeded()
++        }
++    }
++
++    internal func publishResumeNowPlaying(assetId: String, pinnedElapsed: TimeInterval, duration: TimeInterval) {
++        _ = duration
++        let pin: TimeInterval
++        if npClock.state == .frozen {
++            pin = npClock.lastElapsed
++        } else {
++            pin = max(0, pinnedElapsed)
++        }
++        let gen = npClock.resume(pin: pin)
++        scheduleArmPlayingRate(assetId: assetId, generation: gen, attempt: 0, resumePin: pinnedElapsed)
++    }
++
++    internal func scheduleArmPlayingRate(
++        assetId: String,
++        generation: UInt64,
++        attempt: Int,
++        resumePin: TimeInterval?
++    ) {
++        bindNpClockPlayerSample(assetId: assetId)
++        let maxAttempts = resumePin != nil ? 30 : 10
++        let startThreshold: TimeInterval = 0.015
++        audioQueue.asyncAfter(deadline: .now() + 0.016) { [weak self] in
++            guard let self else { return }
++            guard generation == self.npClock.generation else { return }
++            guard self.showNotification,
++                  self.currentlyPlayingAssetId == assetId,
++                  let asset = self.audioList[assetId] as? AudioAsset,
++                  asset.isPlaying() else { return }
++
++            let t = asset.getCurrentTime()
++            let duration = asset.getDuration()
++            let ready: Bool
++            if let pin = resumePin {
++                ready = t >= pin - 0.02 || attempt >= maxAttempts
++            } else {
++                ready = t >= startThreshold || attempt >= maxAttempts
++            }
++            if ready {
++                let armElapsed: TimeInterval
++                if let pin = resumePin {
++                    armElapsed = max(t, pin)
++                } else {
++                    armElapsed = t
+                 }
+-                if let album = metadata["album"] {
+-                    nowPlayingInfo[MPMediaItemPropertyAlbumTitle] = album
++                self.logClock("native.np.arm", assetId: assetId, player: t, duration: duration, extra: [
++                    "writeElapsed": self.fmtTime(max(0, armElapsed)),
++                    "floor": resumePin.map { self.fmtTime($0) } ?? "nil",
++                    "attempt": attempt,
++                    "note": "clock_armPlaying"
++                ])
++                _ = self.npClock.armPlaying(
++                    liveElapsed: max(0, armElapsed),
++                    metadata: self.npMeta(for: assetId),
++                    resumePinFloor: resumePin
++                )
++                if resumePin != nil {
++                    self.remoteResumeSettling = false
++                    self.applyRemoteDesiredIfNeeded()
+                 }
++            } else {
++                self.scheduleArmPlayingRate(
++                    assetId: assetId,
++                    generation: generation,
++                    attempt: attempt + 1,
++                    resumePin: resumePin
++                )
++            }
++        }
++    }
+ 
+-                // Load artwork if provided
+-                if let artworkUrl = metadata["artworkUrl"] {
+-                    let targetAudioId = audioId
+-                    self.loadArtwork(from: artworkUrl) { [weak self] image in
+-                        guard let self = self, let image = image else { return }
+-                        self.audioQueue.async { [weak self] in
+-                            guard let self = self else { return }
+-                            guard self.currentlyPlayingAssetId == targetAudioId else { return }
+-
+-                            DispatchQueue.main.async { [weak self] in
+-                                guard let self = self else { return }
+-                                let stillCurrent = self.audioQueue.sync { self.currentlyPlayingAssetId == targetAudioId }
+-                                guard stillCurrent else { return }
+-
+-                                var merged = MPNowPlayingInfoCenter.default().nowPlayingInfo ?? [String: Any]()
+-                                merged[MPMediaItemPropertyArtwork] = MPMediaItemArtwork(boundsSize: image.size) { _ in
+-                                    image
+-                                }
+-                                MPNowPlayingInfoCenter.default().nowPlayingInfo = merged
+-                            }
+-                        }
+-                    }
++    internal func bindNpClockPlayerSample(assetId: String) {
++        npClock.playerTimeSample = { [weak self] in
++            guard let self else { return (false, 0) }
++            return self.audioQueue.sync {
++                guard self.currentlyPlayingAssetId == assetId,
++                      let asset = self.audioList[assetId] as? AudioAsset else {
++                    return (false, 0)
+                 }
++                return (asset.isPlaying(), asset.getCurrentTime())
+             }
++        }
++    }
+ 
+-            // Add playback info
+-            nowPlayingInfo[MPMediaItemPropertyPlaybackDuration] = audioAsset.getDuration()
+-            nowPlayingInfo[MPNowPlayingInfoPropertyElapsedPlaybackTime] = audioAsset.getCurrentTime()
+-            nowPlayingInfo[MPNowPlayingInfoPropertyPlaybackRate] = 1.0
++    /// Freeze scrubber via npClock, then pause/seek player.
++    internal func freezeNowPlayingThenPause(
++        assetId: String,
++        playerElapsed: TimeInterval,
++        duration: TimeInterval,
++        reason: String
++    ) {
++        let result = npClock.pause(playerElapsed: playerElapsed)
++        let pin = result.pin
++        let willSeek = result.willSeek
++        logClock("native.np.freeze", assetId: assetId, player: playerElapsed, duration: duration, extra: [
++            "pin": fmtTime(pin),
++            "willSeek": willSeek,
++            "note": "clock_pause_then_player"
++        ])
+ 
+-            MPNowPlayingInfoCenter.default().nowPlayingInfo = nowPlayingInfo
++        audioQueue.async { [weak self] in
++            guard let self else { return }
++            var data = self.audioAssetData[assetId] ?? [:]
++            data["timeBeforePause"] = pin
++            self.audioAssetData[assetId] = data
++            guard let asset = self.audioList[assetId] as? AudioAsset else {
++                self.remotePauseSettling = false
++                self.applyRemoteDesiredIfNeeded()
++                return
++            }
++            if asset.isPlaying() {
++                asset.pause()
++            }
++            if willSeek {
++                self.logClock("native.np.freeze.seek", assetId: assetId, player: playerElapsed, duration: duration, extra: [
++                    "from": self.fmtTime(playerElapsed),
++                    "to": self.fmtTime(pin),
++                    "note": "align_player_to_frozen_bar"
++                ])
++                asset.setCurrentTime(time: pin, completion: nil)
++            }
++            if reason == "pause" {
++                self.endSession()
++            }
++            self.notifyPlaybackState(
++                assetId: assetId,
++                reason: reason,
++                state: .paused,
++                audioAsset: asset,
++                currentTimeOverride: pin
++            )
++            self.immersiveLog("native.np.freeze.playerPaused", [
++                "assetId": assetId,
++                "pin": self.fmtTime(pin),
++                "reason": reason,
++                "note": "player_paused_after_np_freeze"
++            ])
++            self.remotePauseSettling = false
++            self.applyRemoteDesiredIfNeeded()
+         }
+     }
+-    // swiftlint:enable cyclomatic_complexity
+ 
+-    /// Clears the Now Playing info when the plugin is no longer the active notifier.
+-    private func clearNowPlayingInfo() {
+-        DispatchQueue.main.async {
+-            MPNowPlayingInfoCenter.default().nowPlayingInfo = nil
++    internal func applyPausedNowPlaying(assetId: String, playerElapsed: TimeInterval, duration: TimeInterval) {
++        freezeNowPlayingThenPause(
++            assetId: assetId,
++            playerElapsed: playerElapsed,
++            duration: duration,
++            reason: "pause"
++        )
++    }
++
++    internal func updateNowPlayingInfo(
++        audioId: String,
++        audioAsset: AudioAsset,
++        forceElapsed: TimeInterval? = nil,
++        forcePlaying: Bool? = nil
++    ) {
++        let duration = audioAsset.getDuration()
++        let elapsed = forceElapsed ?? audioAsset.getCurrentTime()
++        let playing = forcePlaying ?? audioAsset.isPlaying()
++        print("[MANYU_IMMERSIVE] native.np.update assetId=\(audioId) elapsed=\(elapsed) duration=\(duration) playing=\(playing) title=\(notificationMetadataMap[audioId]?["title"] ?? "nil")")
++
++        if playing {
++            bindNpClockPlayerSample(assetId: audioId)
++            _ = npClock.armPlaying(
++                liveElapsed: elapsed,
++                metadata: npMeta(for: audioId),
++                resumePinFloor: nil
++            )
++        } else {
++            _ = npClock.showArmed(
++                assetId: audioId,
++                duration: duration,
++                metadata: npMeta(for: audioId),
++                elapsed: elapsed
++            )
++            // Async artwork — artwork-only merge (no elapsed/rate rewrite).
++            if let artworkUrl = notificationMetadataMap[audioId]?["artworkUrl"] {
++                let targetAudioId = audioId
++                loadArtwork(from: artworkUrl) { [weak self] image in
++                    guard let self, let image else { return }
++                    self.audioQueue.async {
++                        guard self.currentlyPlayingAssetId == targetAudioId else { return }
++                        DispatchQueue.main.async {
++                            self.npClock.mergeArtwork(image, forAssetId: targetAudioId)
++                        }
++                    }
++                }
++            }
+         }
+     }
+ 
+-    /// Persists `timeBeforePause` and refreshes Now Playing after fade-out-to-pause completes.
++    internal func clearNowPlayingInfo() {
++        print("[MANYU_IMMERSIVE] native.np.clear current=\(currentlyPlayingAssetId ?? "nil")")
++        npClock.clear()
++    }
++
+     internal func recordPausePositionAfterFade(assetId: String, elapsedTime: TimeInterval, duration: TimeInterval) {
+         audioQueue.async { [weak self] in
+             guard let self else { return }
+@@ -1774,6 +2862,7 @@ public class NativeAudio: CAPPlugin, AVAudioPlayerDelegate, CAPBridgedPlugin {
+             data["timeBeforePause"] = elapsedTime
+             self.audioAssetData[assetId] = data
+             if self.showNotification && self.currentlyPlayingAssetId == assetId {
++                print("[MANYU_IMMERSIVE] native.pause.fadeDone assetId=\(assetId) elapsed=\(elapsedTime) duration=\(duration) rate=0")
+                 self.updatePlaybackState(isPlaying: false, elapsedTime: elapsedTime, duration: duration)
+             }
+             if let audioAsset = self.audioList[assetId] as? AudioAsset {
+@@ -1784,7 +2873,6 @@ public class NativeAudio: CAPPlugin, AVAudioPlayerDelegate, CAPBridgedPlugin {
+         }
+     }
+ 
+-    /// Refreshes Now Playing to a stopped state after fade-out-to-stop completes (or zero-volume stop-with-fade).
+     internal func recordStoppedPlaybackStateAfterFade(assetId: String, elapsedTime: TimeInterval, duration: TimeInterval) {
+         audioQueue.async { [weak self] in
+             guard let self else { return }
+@@ -1799,25 +2887,20 @@ public class NativeAudio: CAPPlugin, AVAudioPlayerDelegate, CAPBridgedPlugin {
+         }
+     }
+ 
+-    private func updatePlaybackState(isPlaying: Bool, elapsedTime: TimeInterval? = nil, duration: TimeInterval? = nil) {
+-        DispatchQueue.main.async {
+-            var nowPlayingInfo = MPNowPlayingInfoCenter.default().nowPlayingInfo ?? [String: Any]()
+-            nowPlayingInfo[MPNowPlayingInfoPropertyPlaybackRate] = isPlaying ? 1.0 : 0.0
+-            if let elapsed = elapsedTime {
+-                nowPlayingInfo[MPNowPlayingInfoPropertyElapsedPlaybackTime] = elapsed
+-            }
+-            if let dur = duration {
+-                nowPlayingInfo[MPMediaItemPropertyPlaybackDuration] = dur
+-            }
+-            MPNowPlayingInfoCenter.default().nowPlayingInfo = nowPlayingInfo
+-        }
++    internal func updatePlaybackState(isPlaying: Bool, elapsedTime: TimeInterval? = nil, duration: TimeInterval? = nil) {
++        print("[MANYU_IMMERSIVE] native.np.playbackState current=\(currentlyPlayingAssetId ?? "nil") elapsed=\(elapsedTime.map(String.init(describing:)) ?? "keep") duration=\(duration.map(String.init(describing:)) ?? "keep") playing=\(isPlaying)")
++        _ = npClock.patchPlayback(isPlaying: isPlaying, elapsed: elapsedTime, duration: duration)
+     }
+ 
+     /// Loads an image from a local file path or a remote URL and delivers it to the completion handler.
+     /// - Parameters:
+     ///   - urlString: A string representing either a local file path (plain path or `file://` URL) or a remote URL (e.g., `http://` or `https://`).
+     ///   - completion: Called with the loaded `UIImage` on success, or `nil` if the image could not be loaded.
+-    private func loadArtwork(from urlString: String, completion: @escaping (UIImage?) -> Void) {
++    internal func loadArtwork(from urlString: String, completion: @escaping (UIImage?) -> Void) {
++        if cachedArtworkUrl == urlString, let image = cachedArtworkImage {
++            completion(image)
++            return
++        }
+         // Check if it's a local file path or URL
+         if let url = URL(string: urlString) {
+             if url.scheme == nil || url.isFileURL {
+@@ -1825,14 +2908,18 @@ public class NativeAudio: CAPPlugin, AVAudioPlayerDelegate, CAPBridgedPlugin {
+                 let path = url.path
+                 if FileManager.default.fileExists(atPath: path) {
+                     if let image = UIImage(contentsOfFile: path) {
++                        self.cachedArtworkUrl = urlString
++                        self.cachedArtworkImage = image
+                         completion(image)
+                         return
+                     }
+                 }
+             } else {
+-                // Remote URL
+-                URLSession.shared.dataTask(with: url) { data, _, _ in
++                // Remote URL — prefer file:// for immersive; still cache if it loads.
++                URLSession.shared.dataTask(with: url) { [weak self] data, _, _ in
+                     if let data = data, let image = UIImage(data: data) {
++                        self?.cachedArtworkUrl = urlString
++                        self?.cachedArtworkImage = image
+                         completion(image)
+                     } else {
+                         completion(nil)
+diff --git a/ios/Sources/NativeAudioPlugin/RemoteAudioAsset.swift b/ios/Sources/NativeAudioPlugin/RemoteAudioAsset.swift
+index 6f164ad47c70253bb8baec00588dc08ae848e509..5f3c753145595cd0bbb60f70da0fa302f71fcfec 100644
+--- a/ios/Sources/NativeAudioPlugin/RemoteAudioAsset.swift
++++ b/ios/Sources/NativeAudioPlugin/RemoteAudioAsset.swift
+@@ -88,9 +88,15 @@ public class RemoteAudioAsset: AudioAsset {
+     func playerDidFinishPlaying(player: AVPlayer) {
+         owner?.executeOnAudioQueue { [weak self] in
+             guard let self else { return }
+-            self.owner?.notifyListeners("complete", data: ["assetId": self.assetId])
++            // Seek-to-position can spuriously fire EOT — ignore without marking complete.
++            if self.owner?.seekInFlightAssetId == self.assetId {
++                print("[MANYU_IMMERSIVE] native.complete.suppressSeekInFlight assetId=\(self.assetId) note=remoteEOT")
++                return
++            }
+             self.dispatchedCompleteMap[self.assetId] = true
++            // handle + schedule both no-op-advance while scrubSessionActive.
+             self.owner?.handlePlaybackCompletion(assetId: self.assetId, audioAsset: self)
++            self.owner?.scheduleCancellableCompleteNotify(assetId: self.assetId)
+             self.onComplete?()
+         }
+     }
+@@ -201,6 +207,10 @@ public class RemoteAudioAsset: AudioAsset {
+     }
+ 
+     override func stop() {
++        stop(emitComplete: true)
++    }
++
++    override func stop(emitComplete: Bool) {
+         owner?.executeOnAudioQueue { [weak self] in
+             guard let self else { return }
+             stopCurrentTimeUpdates()
+@@ -212,7 +222,9 @@ public class RemoteAudioAsset: AudioAsset {
+                 })
+             }
+             playIndex = 0
+-            self.owner?.notifyListeners("complete", data: ["assetId": self.assetId as Any])
++            if emitComplete {
++                self.owner?.notifyListeners("complete", data: ["assetId": self.assetId as Any])
++            }
+             self.dispatchedCompleteMap[self.assetId] = true
+         }
+     }

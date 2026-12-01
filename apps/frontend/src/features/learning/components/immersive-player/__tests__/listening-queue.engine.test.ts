@@ -4,32 +4,6 @@ import { ListeningQueueEngine, type QueueScheduler } from '../listening-queue.en
 import { DEFAULT_IMMERSIVE_PLAYBACK_SETTINGS } from '../immersive-player.store'
 import type { ImmersivePlaybackSettings, ImmersivePlayerItem } from '../immersive-player.types'
 
-const mediaSessionMock = vi.hoisted(() => ({
-  ensureMediaSessionHandlers: vi.fn(async () => undefined),
-  setMediaSessionMeta: vi.fn(async () => undefined),
-  setMediaSessionPlaying: vi.fn(async () => undefined),
-  setMediaSessionPaused: vi.fn(async () => undefined),
-  clearMediaSession: vi.fn(async () => undefined),
-  handlers: null as null | {
-    play: () => void
-    pause: () => void
-    next: () => void
-    prev: () => void
-    seekTo: (seconds: number) => void
-  },
-}))
-
-vi.mock('../immersive-media-session', () => ({
-  ensureMediaSessionHandlers: vi.fn(async (handlers: typeof mediaSessionMock.handlers) => {
-    mediaSessionMock.handlers = handlers
-    return mediaSessionMock.ensureMediaSessionHandlers(handlers)
-  }),
-  setMediaSessionMeta: mediaSessionMock.setMediaSessionMeta,
-  setMediaSessionPlaying: mediaSessionMock.setMediaSessionPlaying,
-  setMediaSessionPaused: mediaSessionMock.setMediaSessionPaused,
-  clearMediaSession: mediaSessionMock.clearMediaSession,
-}))
-
 vi.mock('../immersive-audio.transport', async () => {
   const actual = await vi.importActual<typeof import('../immersive-audio.transport')>('../immersive-audio.transport')
   return {
@@ -90,7 +64,15 @@ function createFakeTransport(options?: { resumeResult?: boolean }) {
 
   const calls = {
     resolve: [] as string[],
-    playQueue: [] as Array<{ count: number; startIndex: number; assetIds: string[] }>,
+    armQueue: [] as Array<{ count: number; startIndex: number; assetIds: string[] }>,
+    preArmCard: [] as string[],
+    playQueue: [] as Array<{
+      count: number
+      startIndex: number
+      assetIds: string[]
+      fileUrls: string[]
+      playbackRate?: number
+    }>,
     queueNext: 0,
     queuePrevious: 0,
     stop: 0,
@@ -116,6 +98,20 @@ function createFakeTransport(options?: { resumeResult?: boolean }) {
       }
       return segment.audioUrl
     },
+    async armQueue(items, options) {
+      const startIndex = options?.startIndex ?? 0
+      queue = items
+      queueIndex = startIndex
+      activeAssetId = items[startIndex]?.assetId ?? null
+      calls.armQueue.push({
+        count: items.length,
+        startIndex,
+        assetIds: items.map((entry) => entry.assetId),
+      })
+    },
+    async preArmCard(item) {
+      calls.preArmCard.push(item.assetId)
+    },
     async playQueue(items, options) {
       const startIndex = options?.startIndex ?? 0
       queue = items
@@ -124,6 +120,8 @@ function createFakeTransport(options?: { resumeResult?: boolean }) {
         count: items.length,
         startIndex,
         assetIds: items.map((entry) => entry.assetId),
+        fileUrls: items.map((entry) => entry.fileUrl),
+        playbackRate: options?.playbackRate,
       })
       const start = items[startIndex]
       if (!start) throw new Error('empty queue')
@@ -205,6 +203,21 @@ function createFakeTransport(options?: { resumeResult?: boolean }) {
       resolve()
       return true
     },
+    /** Simulate native remote skip (gap-aware) without resolving the current wait. */
+    jumpTo(index: number, reason: 'remotePrevious' | 'remoteNext') {
+      if (index < 0 || index >= queue.length) return false
+      queueIndex = index
+      activeAssetId = queue[index]?.assetId ?? null
+      const assetId = activeAssetId ?? ''
+      eventHandler?.({ type: 'queueChange', reason, assetId, index })
+      eventHandler?.({
+        type: 'playbackState',
+        reason,
+        assetId,
+        state: 'playing',
+      })
+      return true
+    },
     emit(event: ImmersiveNativeEvent) {
       eventHandler?.(event)
     },
@@ -222,12 +235,6 @@ describe('ListeningQueueEngine', () => {
   let loadMoreCount: number
 
   beforeEach(() => {
-    mediaSessionMock.handlers = null
-    mediaSessionMock.ensureMediaSessionHandlers.mockClear()
-    mediaSessionMock.setMediaSessionMeta.mockClear()
-    mediaSessionMock.setMediaSessionPlaying.mockClear()
-    mediaSessionMock.setMediaSessionPaused.mockClear()
-    mediaSessionMock.clearMediaSession.mockClear()
     settings = {
       ...DEFAULT_IMMERSIVE_PLAYBACK_SETTINGS,
       pauseGapSeconds: 2,
@@ -247,8 +254,8 @@ describe('ListeningQueueEngine', () => {
       getSettings: () => settings,
       scheduler: fakeScheduler.scheduler,
       isBackground: () => background,
-      // Deterministic silence tracks — exercises official-queue gap path (not timer fallback).
-      resolveSilenceUrl: async (seconds) => `silence://gap-${seconds}s.wav`,
+      // Deterministic silence-file gaps (lock-screen safe; no WebView decode pad).
+      resolveSilenceUrl: async (seconds) => `silence://${seconds}`,
     })
   })
 
@@ -293,20 +300,29 @@ describe('ListeningQueueEngine', () => {
 
     const playPromise = engine.play()
     await vi.waitFor(() => expect(fakeTransport.calls.playQueue.length).toBe(1))
-    // main + silence gap + example (no trailing gap when not advancing)
+    // main → 1s gap → example (no trailing when not advancing)
     expect(fakeTransport.calls.playQueue[0].count).toBe(3)
+    expect(fakeTransport.calls.playQueue[0].assetIds[0]).toBe('immersive:w1:main:0')
     expect(fakeTransport.calls.playQueue[0].assetIds[1]).toContain('immersive:gap:')
+    expect(fakeTransport.calls.playQueue[0].assetIds[2]).toBe('immersive:w1:example:0')
+    expect(fakeTransport.calls.playQueue[0].fileUrls[0]).toBe('file://w1.mp3')
+    expect(fakeTransport.calls.playQueue[0].fileUrls[1]).toContain('silence://')
+    expect(fakeTransport.calls.playQueue[0].fileUrls[2]).toBe('file://example.mp3')
     fakeTransport.complete() // main
     await vi.waitFor(() => expect(fakeTransport.calls.queueNext).toBe(1))
     expect(fakeScheduler.pending()).toEqual([])
-    expect(engine.getState().gapActive).toBe(true)
-    fakeTransport.complete() // silence
+    fakeTransport.complete() // 1s gap
     await vi.waitFor(() => expect(fakeTransport.calls.queueNext).toBe(2))
+    expect(engine.getState().gapActive).toBe(false)
     fakeTransport.complete() // example
     await playPromise
 
-    expect(engine.getState().status).toBe('ended')
-    expect(indexChanges).toEqual([])
+    // Queue done without loop → rewind to first item and arm paused (keep NP card).
+    expect(engine.getState().status).toBe('paused')
+    expect(engine.getState().absoluteIndex).toBe(0)
+    expect(fakeTransport.calls.clearSession).toBe(0)
+    expect(fakeTransport.calls.armQueue.length).toBeGreaterThan(0)
+    expect(indexChanges).toEqual([0])
   })
 
   it('autoNext requests index change and continues after bind', async () => {
@@ -315,16 +331,23 @@ describe('ListeningQueueEngine', () => {
 
     void engine.play()
     await vi.waitFor(() => expect(fakeTransport.calls.playQueue.length).toBe(1))
-    // single main + trailing silence before advance
+    // main + trailing X gap before advance
     expect(fakeTransport.calls.playQueue[0].count).toBe(2)
+    expect(fakeTransport.calls.playQueue[0].assetIds[0]).toBe('immersive:w1:main:0')
     expect(fakeTransport.calls.playQueue[0].assetIds[1]).toContain('immersive:gap:')
+    expect(fakeTransport.calls.playQueue[0].fileUrls[1]).toContain('silence://')
     fakeTransport.complete() // main
     await vi.waitFor(() => expect(fakeTransport.calls.queueNext).toBe(1))
-    fakeTransport.complete() // trailing silence
+    // Trailing gap: pre-arm next item's first segment during silence (cross-item flash fix).
+    await vi.waitFor(() => expect(fakeTransport.calls.preArmCard).toContain('immersive:w2:main:0'))
+    fakeTransport.complete() // trailing gap
     await vi.waitFor(() => expect(indexChanges[0]).toBe(1))
     await vi.waitFor(() => expect(fakeTransport.calls.playQueue.length).toBe(2))
     fakeTransport.complete()
-    await vi.waitFor(() => expect(engine.getState().status).toBe('ended'))
+    await vi.waitFor(() => expect(engine.getState().status).toBe('paused'))
+    expect(engine.getState().absoluteIndex).toBe(0)
+    expect(indexChanges).toContain(0)
+    expect(fakeTransport.calls.clearSession).toBe(0)
   })
 
   it('loopQueue wraps to 0 at end', async () => {
@@ -336,11 +359,13 @@ describe('ListeningQueueEngine', () => {
     await vi.waitFor(() => expect(fakeTransport.calls.playQueue.length).toBe(1))
     fakeTransport.complete() // main
     await vi.waitFor(() => expect(fakeTransport.calls.queueNext).toBe(1))
-    fakeTransport.complete() // trailing silence
+    fakeTransport.complete() // trailing gap
     await vi.waitFor(() => expect(indexChanges).toContain(0))
+    await vi.waitFor(() => expect(fakeTransport.calls.playQueue.length).toBe(2))
+    expect(engine.getState().status).not.toBe('paused')
   })
 
-  it('uses zero gap when background', async () => {
+  it('inserts silence gap for word→example when background (lock screen)', async () => {
     background = true
     settings.autoNext = false
     settings.playExample = true
@@ -350,12 +375,36 @@ describe('ListeningQueueEngine', () => {
 
     void engine.play()
     await vi.waitFor(() => expect(fakeTransport.calls.playQueue.length).toBe(1))
-    expect(fakeTransport.calls.playQueue[0].count).toBe(2)
-    expect(fakeTransport.calls.playQueue[0].assetIds.every((id) => !id.includes(':gap:'))).toBe(true)
+    expect(fakeTransport.calls.playQueue[0].count).toBe(3)
+    expect(fakeTransport.calls.playQueue[0].fileUrls[0]).toBe('file://w1.mp3')
+    expect(fakeTransport.calls.playQueue[0].assetIds[1]).toContain('immersive:gap:')
+    expect(fakeTransport.calls.playQueue[0].fileUrls[2]).toBe('file://ex.mp3')
     fakeTransport.complete()
     await vi.waitFor(() => expect(fakeTransport.calls.queueNext).toBe(1))
     expect(fakeScheduler.pending()).toEqual([])
-    fakeTransport.complete()
+    fakeTransport.complete() // gap
+    await vi.waitFor(() => expect(fakeTransport.calls.queueNext).toBe(2))
+    fakeTransport.complete() // example
+  })
+
+  it('inserts trailing X gap between words while background', async () => {
+    background = true
+    settings.autoNext = true
+    const items = [item('w1', 'one'), item('w2', 'two'), item('w3', 'three')]
+    bind(items)
+
+    void engine.play()
+    await vi.waitFor(() => expect(fakeTransport.calls.playQueue.length).toBe(1))
+    expect(fakeTransport.calls.playQueue[0].count).toBe(2)
+    expect(fakeTransport.calls.playQueue[0].assetIds[1]).toContain('immersive:gap:')
+    fakeTransport.complete() // main
+    await vi.waitFor(() => expect(fakeTransport.calls.queueNext).toBe(1))
+    fakeTransport.complete() // trailing gap
+    await vi.waitFor(() => expect(indexChanges[0]).toBe(1))
+    await vi.waitFor(() => expect(fakeTransport.calls.playQueue.length).toBe(2))
+    // Second word still needs gap before third — even while lock-screen background.
+    expect(fakeTransport.calls.playQueue[1].count).toBe(2)
+    expect(fakeTransport.calls.playQueue[1].assetIds[1]).toContain('immersive:gap:')
   })
 
   it('skips segments without audio when background (no TTS)', async () => {
@@ -369,7 +418,9 @@ describe('ListeningQueueEngine', () => {
     bind([word])
     await engine.play()
     expect(fakeTransport.calls.playQueue).toEqual([])
-    expect(engine.getState().status).toBe('ended')
+    // No playable audio → still rewind to first and stay paused (no clearSession).
+    expect(engine.getState().status).toBe('paused')
+    expect(engine.getState().absoluteIndex).toBe(0)
   })
 
   it('expands repeatPerItem=2 into two plays of main', async () => {
@@ -378,15 +429,19 @@ describe('ListeningQueueEngine', () => {
     bind([item('w1', 'hello')])
     void engine.play()
     await vi.waitFor(() => expect(fakeTransport.calls.playQueue.length).toBe(1))
-    // two mains with silence between (no trailing — not advancing / not infinite)
+    // main0 → gap X → main1 (no trailing on last when not advancing)
     expect(fakeTransport.calls.playQueue[0].count).toBe(3)
+    expect(fakeTransport.calls.playQueue[0].assetIds[0]).toBe('immersive:w1:main:0')
     expect(fakeTransport.calls.playQueue[0].assetIds[1]).toContain('immersive:gap:')
+    expect(fakeTransport.calls.playQueue[0].assetIds[2]).toBe('immersive:w1:main:1')
+    expect(fakeTransport.calls.playQueue[0].fileUrls[2]).toBe('file://w1.mp3')
     fakeTransport.complete()
     await vi.waitFor(() => expect(fakeTransport.calls.queueNext).toBe(1))
-    fakeTransport.complete() // silence
+    fakeTransport.complete() // gap
     await vi.waitFor(() => expect(fakeTransport.calls.queueNext).toBe(2))
     fakeTransport.complete() // second main
-    await vi.waitFor(() => expect(engine.getState().status).toBe('ended'))
+    await vi.waitFor(() => expect(engine.getState().status).toBe('paused'))
+    expect(engine.getState().absoluteIndex).toBe(0)
   })
 
   it('next cancels current play via generation', async () => {
@@ -462,7 +517,7 @@ describe('ListeningQueueEngine', () => {
     await vi.waitFor(() => expect(fakeTransport.calls.playQueue.length).toBe(1))
     fakeTransport.complete() // main
     await vi.waitFor(() => expect(fakeTransport.calls.queueNext).toBe(1))
-    fakeTransport.complete() // silence gap
+    fakeTransport.complete() // 1s gap before example
     await vi.waitFor(() => expect(fakeTransport.calls.queueNext).toBe(2))
     expect(engine.getState().currentSegment?.role).toBe('example')
     expect(engine.getState().currentSegment?.text).toBe('ex-a')
@@ -497,7 +552,7 @@ describe('ListeningQueueEngine', () => {
     await vi.waitFor(() => expect(fakeTransport.calls.playQueue.length).toBe(1))
     fakeTransport.complete() // main
     await vi.waitFor(() => expect(fakeTransport.calls.queueNext).toBe(1))
-    fakeTransport.complete() // silence
+    fakeTransport.complete() // 1s gap before example
     await vi.waitFor(() => expect(fakeTransport.calls.queueNext).toBe(2))
     const locked = engine.getItemSegmentSnapshot()
     expect(locked[1]).toBe('w1:example:0')
@@ -548,15 +603,20 @@ describe('ListeningQueueEngine', () => {
     expect(engine.getItemSegmentSnapshot()).toEqual(firstSnapshot)
     fakeTransport.complete() // restart main
     await vi.waitFor(() => expect(fakeTransport.calls.queueNext).toBeGreaterThan(0))
-    fakeTransport.complete() // silence after main
+    // Skip silence gap between main and example if present.
+    const ids = fakeTransport.calls.playQueue.at(-1)?.assetIds ?? []
+    if (ids.some((id) => id.includes('immersive:gap:'))) {
+      fakeTransport.complete()
+      await vi.waitFor(() => expect(fakeTransport.calls.queueNext).toBeGreaterThan(1))
+    }
     await vi.waitFor(() => expect(engine.getState().currentSegment?.role).toBe('example'))
     expect(engine.getState().currentSegment?.text).toBe('alpha')
-    expect(fakeTransport.calls.playQueue.at(-1)?.assetIds.some((id) => id.includes('example'))).toBe(true)
+    expect(ids.some((id) => id.includes('example'))).toBe(true)
     fakeTransport.complete()
     randomSpy.mockRestore()
   })
 
-  it('advances with queueNext through silence gap tracks', async () => {
+  it('advances with queueNext through content and silence gap tracks', async () => {
     settings.autoNext = false
     settings.playExample = true
     const word = item('w1', 'hello')
@@ -564,22 +624,39 @@ describe('ListeningQueueEngine', () => {
     bind([word])
     void engine.play()
     await vi.waitFor(() => expect(fakeTransport.calls.playQueue.length).toBe(1))
-    expect(fakeTransport.calls.playQueue[0].assetIds).toEqual([
-      'immersive:w1:main:0',
-      'immersive:gap:2s:after:w1:main:0',
-      'immersive:w1:example:0',
-    ])
+    expect(fakeTransport.calls.playQueue[0].assetIds[0]).toBe('immersive:w1:main:0')
+    expect(fakeTransport.calls.playQueue[0].assetIds[1]).toContain('immersive:gap:')
+    expect(fakeTransport.calls.playQueue[0].assetIds[2]).toBe('immersive:w1:example:0')
+    expect(fakeTransport.calls.playQueue[0].fileUrls[0]).toBe('file://w1.mp3')
+    expect(fakeTransport.calls.playQueue[0].fileUrls[1]).toContain('silence://')
     fakeTransport.complete()
     await vi.waitFor(() => expect(fakeTransport.calls.queueNext).toBe(1))
     expect(engine.getState().gapActive).toBe(true)
     expect(fakeScheduler.pending()).toEqual([])
-    fakeTransport.complete()
+    fakeTransport.complete() // gap
     await vi.waitFor(() => expect(fakeTransport.calls.queueNext).toBe(2))
     expect(engine.getState().gapActive).toBe(false)
-    fakeTransport.complete()
+    fakeTransport.complete() // example
   })
 
-  it('falls back to timer gap when silence URL is unavailable', async () => {
+  it('skips transport.resume during an already-playing native silence gap', async () => {
+    settings.autoNext = false
+    settings.playExample = true
+    const word = item('w1', 'hello')
+    word.examples = [{ en: 'ex', audioUrl: 'file://ex.mp3' }]
+    bind([word])
+    void engine.play()
+    await vi.waitFor(() => expect(fakeTransport.calls.playQueue.length).toBe(1))
+    fakeTransport.complete() // main → gap
+    await vi.waitFor(() => expect(engine.getState().gapActive).toBe(true))
+    expect(engine.getState().status).toBe('playing')
+    const resumesBefore = fakeTransport.calls.resume
+    const ok = await engine.resume()
+    expect(ok).toBe(true)
+    expect(fakeTransport.calls.resume).toBe(resumesBefore)
+  })
+
+  it('falls back to timer gap when silence file is missing', async () => {
     await engine.dispose()
     engine = new ListeningQueueEngine({
       transport: fakeTransport.transport,
@@ -596,8 +673,14 @@ describe('ListeningQueueEngine', () => {
     void engine.play()
     await vi.waitFor(() => expect(fakeTransport.calls.playQueue.length).toBe(1))
     expect(fakeTransport.calls.playQueue[0].count).toBe(2)
+    expect(fakeTransport.calls.playQueue[0].fileUrls[0]).toBe('file://w1.mp3')
+    expect(fakeTransport.calls.playQueue[0].fileUrls[1]).toBe('file://ex.mp3')
+    expect(fakeTransport.calls.playQueue[0].assetIds[0]).toBe('immersive:w1:main:0')
+    expect(fakeTransport.calls.playQueue[0].assetIds[1]).toBe('immersive:w1:example:0')
     fakeTransport.complete()
+    // word→example 1s — timer before queueNext when silence file missing
     await vi.waitFor(() => expect(fakeScheduler.pending().length).toBe(1))
+    expect(fakeScheduler.pending()[0]).toBe(1000)
     fakeScheduler.flush()
     await vi.waitFor(() => expect(fakeTransport.calls.queueNext).toBe(1))
     fakeTransport.complete()
@@ -608,23 +691,118 @@ describe('ListeningQueueEngine', () => {
     bind(items)
     void engine.play()
     await vi.waitFor(() => expect(fakeTransport.calls.playQueue.length).toBe(1))
-    // Window is [main, trailing silence]. Move to last slot then remoteNext again.
+    // Advance onto trailing gap (last native slot), then remoteNext edge
+    // (native keeps the same index when skip_gaps finds no next content).
+    fakeTransport.complete() // main
+    await vi.waitFor(() => expect(fakeTransport.calls.queueNext).toBe(1))
+    const gapIndex = fakeTransport.getQueueIndex()
     fakeTransport.emit({
       type: 'queueChange',
       reason: 'remoteNext',
-      assetId: 'immersive:gap:2s:after:w1:main:0',
-      index: 1,
-    })
-    fakeTransport.emit({
-      type: 'queueChange',
-      reason: 'remoteNext',
-      assetId: 'immersive:gap:2s:after:w1:main:0',
-      index: 1,
+      assetId: 'immersive:gap:2s:r1:after:w1:main:0',
+      index: gapIndex,
     })
     await vi.waitFor(() => expect(indexChanges).toContain(1))
   })
 
-  it('remotePause / remotePlay only sync state and do not call transport pause/resume', async () => {
+  it('remoteNext on last content (before trailing gap) seeks next learning item', async () => {
+    settings.playExample = true
+    const w1 = item('w1', 'one')
+    w1.examples = [{ en: 'ex1', audioUrl: 'file://ex1.mp3' }]
+    const w2 = item('w2', 'two')
+    w2.examples = [{ en: 'ex2', audioUrl: 'file://ex2.mp3' }]
+    bind([w1, w2])
+    void engine.play()
+    await vi.waitFor(() => expect(fakeTransport.calls.playQueue.length).toBe(1))
+    // main → gap → example (last content; trailing gap is index 3)
+    fakeTransport.complete()
+    await vi.waitFor(() => expect(fakeTransport.calls.queueNext).toBe(1))
+    fakeTransport.complete()
+    await vi.waitFor(() => expect(fakeTransport.calls.queueNext).toBe(2))
+    expect(engine.getState().currentSegment?.role).toBe('example')
+    const exampleIndex = fakeTransport.getQueueIndex()
+    expect(exampleIndex).toBe(2)
+
+    // Native edge: on example, skip_gaps finds only trailing gap → no content → same index.
+    fakeTransport.emit({
+      type: 'queueChange',
+      reason: 'remoteNext',
+      assetId: 'immersive:w1:example:0',
+      index: exampleIndex,
+    })
+    await vi.waitFor(() => expect(indexChanges).toContain(1))
+  })
+
+  it('remotePrevious mid-example follows live index and does not fight with queueNext', async () => {
+    settings.autoNext = false
+    settings.playExample = true
+    const word = item('w1', 'hello')
+    word.examples = [{ en: 'ex', audioUrl: 'file://ex.mp3' }]
+    bind([word])
+    void engine.play()
+    await vi.waitFor(() => expect(fakeTransport.calls.playQueue.length).toBe(1))
+    const ids = fakeTransport.calls.playQueue[0].assetIds
+    expect(ids[0]).toBe('immersive:w1:main:0')
+    expect(ids[1]).toContain('immersive:gap:')
+    expect(ids[2]).toBe('immersive:w1:example:0')
+
+    fakeTransport.complete() // main
+    await vi.waitFor(() => expect(fakeTransport.calls.queueNext).toBe(1))
+    fakeTransport.complete() // gap
+    await vi.waitFor(() => expect(fakeTransport.calls.queueNext).toBe(2))
+    expect(engine.getState().currentSegment?.role).toBe('example')
+
+    const queueNextBefore = fakeTransport.calls.queueNext
+    // Native skip_gaps: example (2) → main (0), waiter stays open until new track ends.
+    expect(fakeTransport.jumpTo(0, 'remotePrevious')).toBe(true)
+    expect(fakeTransport.getQueueIndex()).toBe(0)
+    expect(engine.getState().currentSegment?.role).toBe('main')
+
+    fakeTransport.complete() // main finished after remote previous
+    // Engine must resume the window from live index 0 (main→gap→example), not jump ahead.
+    await vi.waitFor(() => expect(fakeTransport.calls.queueNext).toBeGreaterThan(queueNextBefore))
+    expect(fakeTransport.getQueueIndex()).toBeGreaterThanOrEqual(0)
+    expect(indexChanges).not.toContain(1) // did not cross to next learning item
+    fakeTransport.complete() // gap
+    await vi.waitFor(() => expect(engine.getState().currentSegment?.role).toBe('example'))
+  })
+
+  it('remotePrevious while windowLength is 0 does not seek previous learning item', async () => {
+    const items = [item('w1', 'one'), item('w2', 'two')]
+    bind(items)
+    void engine.play()
+    await vi.waitFor(() => expect(fakeTransport.calls.playQueue.length).toBe(1))
+    // Force empty window metadata (rebuild / advanceAfterItem race).
+    ;(engine as unknown as { windowLength: number }).windowLength = 0
+    const playCount = fakeTransport.calls.playQueue.length
+    fakeTransport.emit({
+      type: 'queueChange',
+      reason: 'remotePrevious',
+      assetId: 'immersive:w1:main:0',
+      index: 0,
+    })
+    await Promise.resolve()
+    expect(fakeTransport.calls.playQueue.length).toBe(playCount)
+    expect(indexChanges).not.toContain(0)
+  })
+
+  it('remotePrevious at first content seeks previous learning item', async () => {
+    const items = [item('w1', 'one'), item('w2', 'two')]
+    bind(items, 1)
+    void engine.play()
+    await vi.waitFor(() => expect(fakeTransport.calls.playQueue.length).toBe(1))
+    expect(engine.getState().absoluteIndex).toBe(1)
+    // Edge: already on first content, native keeps index 0.
+    fakeTransport.emit({
+      type: 'queueChange',
+      reason: 'remotePrevious',
+      assetId: 'immersive:w2:main:0',
+      index: 0,
+    })
+    await vi.waitFor(() => expect(indexChanges).toContain(0))
+  })
+
+  it('remotePause / remotePlay sync Engine state without double transport pause/resume', async () => {
     settings.autoNext = false
     bind([item('w1', 'hello')])
     void engine.play()
@@ -637,20 +815,9 @@ describe('ListeningQueueEngine', () => {
       assetId: 'immersive:w1:main:0',
       state: 'paused',
     })
-    expect(engine.getState().status).toBe('paused')
-    expect(fakeTransport.calls.resume).toBe(0)
-    // transport.pause must not be invoked — native already paused
-    expect(fakeTransport.calls.stop).toBe(0)
-
-    const pauseSpy = vi.spyOn(fakeTransport.transport, 'pause')
-    const resumeSpy = vi.spyOn(fakeTransport.transport, 'resume')
-    fakeTransport.emit({
-      type: 'playbackState',
-      reason: 'remotePause',
-      assetId: 'immersive:w1:main:0',
-      state: 'paused',
-    })
-    expect(pauseSpy).not.toHaveBeenCalled()
+    await vi.waitFor(() => expect(engine.getState().status).toBe('paused'))
+    // Capgo remote handler already paused — Engine must not call transport.pause again.
+    expect(fakeTransport.calls.pause).toBe(0)
 
     fakeTransport.emit({
       type: 'playbackState',
@@ -658,35 +825,37 @@ describe('ListeningQueueEngine', () => {
       assetId: 'immersive:w1:main:0',
       state: 'playing',
     })
-    expect(engine.getState().status).toBe('playing')
-    expect(resumeSpy).not.toHaveBeenCalled()
+    await vi.waitFor(() => expect(engine.getState().status).toBe('playing'))
+    // Capgo remote handler already resumed — Engine must not call transport.resume again.
+    expect(fakeTransport.calls.resume).toBe(0)
     expect(fakeTransport.calls.playQueue.length).toBe(1)
-    pauseSpy.mockRestore()
-    resumeSpy.mockRestore()
     fakeTransport.complete()
   })
 
-  it('MediaSession handlers drive pause/resume/next/prev/seekTo', async () => {
-    settings.autoNext = false
-    const items = [item('w1', 'one'), item('w2', 'two')]
-    bind(items)
-    void engine.play()
-    await vi.waitFor(() => expect(fakeTransport.calls.playQueue.length).toBe(1))
-    await vi.waitFor(() => expect(mediaSessionMock.handlers).toBeTruthy())
-
-    mediaSessionMock.handlers!.pause()
-    await vi.waitFor(() => expect(fakeTransport.calls.pause).toBe(1))
+  it('armSession resolves first segment and arms paused queue', async () => {
+    bind([item('w1', 'hello')])
+    await engine.armSession()
+    expect(fakeTransport.calls.armQueue.length).toBe(1)
+    expect(fakeTransport.calls.armQueue[0].assetIds[0]).toContain('immersive:w1')
     expect(engine.getState().status).toBe('paused')
+    expect(fakeTransport.calls.playQueue.length).toBe(0)
+  })
 
-    mediaSessionMock.handlers!.play()
-    await vi.waitFor(() => expect(fakeTransport.calls.resume).toBe(1))
+  it('remotePlay while armed starts Engine play loop', async () => {
+    settings.autoNext = false
+    bind([item('w1', 'hello')])
+    await engine.armSession()
+    expect(fakeTransport.calls.armQueue.length).toBe(1)
+
+    fakeTransport.emit({
+      type: 'playbackState',
+      reason: 'remotePlay',
+      assetId: 'immersive:w1:main:0',
+      state: 'playing',
+    })
+    await vi.waitFor(() => expect(fakeTransport.calls.playQueue.length).toBe(1))
     expect(engine.getState().status).toBe('playing')
-
-    mediaSessionMock.handlers!.seekTo(1.5)
-    await vi.waitFor(() => expect(fakeTransport.calls.seekTo).toEqual([1.5]))
-
-    mediaSessionMock.handlers!.next()
-    await vi.waitFor(() => expect(indexChanges).toContain(1))
+    fakeTransport.complete()
   })
 })
 
