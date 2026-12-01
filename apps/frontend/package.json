@@ -24,6 +24,7 @@
     "test:e2e:mobile": "playwright test --project=iPhone15 --project=Pixel7 --project=iPadPro129Portrait --project=iPadPro129Landscape"
   },
   "dependencies": {
+    "@manyu/learning-audio": "workspace:*",
     "@capacitor-community/sqlite": "^8.1.0",
     "@capacitor/app": "^8.1.0",
     "@capacitor/clipboard": "^8.0.1",

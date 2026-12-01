@@ -576,6 +576,8 @@ export const assetCacheService = {
     const cached = await localDb.get<LocalAsset>('local_assets', assetId)
     if (!cached) return
     if (isNative() && cached.localPath) {
+      const { assertLearningAudioPathNotInUse } = await import('../native/learning-audio-resource-lease')
+      await assertLearningAudioPathNotInUse(cached.localPath)
       try {
         await Filesystem.deleteFile({ path: cached.localPath, directory: Directory.Data })
       } catch {

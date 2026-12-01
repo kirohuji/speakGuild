@@ -36,6 +36,8 @@ export function prepareAccountData(userId: string, legacy: { ownerId: string | n
         transition = { id: TRANSITION_KEY, targetUserId: userId }
       }
       if (transition) {
+        const { stopNativeLearningAudio } = await import('../native/learning-audio-resource-lease')
+        await stopNativeLearningAudio()
         // Persist before touching data; an interrupted/failed clear must be retried.
         await localDb.put('kv', transition)
         if (transition.archiveId) await offlineStorageService.archiveUserData(transition.archiveId)
@@ -53,6 +55,8 @@ export function prepareAccountData(userId: string, legacy: { ownerId: string | n
 export async function clearAccountDataForLogout(clear: () => Promise<void>) {
   return serializeAccountData(async () => {
     try {
+      const { stopNativeLearningAudio } = await import('../native/learning-audio-resource-lease')
+      await stopNativeLearningAudio()
       await localDb.put('kv', { id: TRANSITION_KEY, targetUserId: null })
       await clear()
       await localDb.commitLocalWrites([

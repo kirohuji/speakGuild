@@ -18,6 +18,8 @@ import { CellularDownloadConfirmDialog } from '@/components/common/cellular-down
 import { BgmRouteSuppressor } from '@/components/common/bgm-route-suppressor'
 import { installMediaPlaybackTracking, stopTransientMediaPlayback } from '@/lib/media-playback-lifecycle'
 import { ScriptVideoTaskMonitor } from '@/features/scripts/components/script-video-task-monitor'
+import { LearningAudioSessionBridge } from '@/features/learning/audio/learning-audio-session-bridge'
+import { nativeLearningAudioDevEnabled } from '@/features/learning/audio/config'
 // ── 首屏必需：静态导入 ──
 import { EnglishHomePage } from '@/features/home/pages/english-home-page'
 import { DesktopLegacyLearningRedirect } from '@/features/home/components/desktop-section-redirect'
@@ -65,6 +67,8 @@ const ScriptPackagePage = lazy(() => import('@/features/scripts/pages/script-pac
 const ScriptEpisodePage = lazy(() => import('@/features/scripts/pages/script-episode-page').then(m => ({ default: m.ScriptEpisodePage })))
 const ScriptPlayerPage = lazy(() => import('@/features/scripts/pages/script-player-page').then(m => ({ default: m.ScriptPlayerPage })))
 const NqtrPlayPage = lazy(() => import('@/features/nqtr/pages/nqtr-play-page').then(m => ({ default: m.NqtrPlayPage })))
+const ImmersivePlayerRedirect = lazy(() => import('@/features/learning/audio/immersive-player-redirect').then(m => ({ default: m.ImmersivePlayerRedirect })))
+const LearningAudioDevPage = lazy(() => import('@/features/learning/audio/learning-audio-dev-page').then(m => ({ default: m.LearningAudioDevPage })))
 
 function PageLoader() {
   return <div className="flex min-h-[100dvh] items-center justify-center bg-background text-sm text-muted-foreground">Loading...</div>
@@ -118,6 +122,7 @@ export default function App() {
           <AuthProvider>
             <ThemePresetProvider>
             <HashRouter>
+            <LearningAudioSessionBridge />
             <BgmRouteSuppressor />
             <MediaPlaybackLifecycle />
             <CellularDownloadConfirmDialog />
@@ -154,8 +159,10 @@ export default function App() {
                 <Route path="/learning/writing/:topicId" element={<WritingSessionPage />} />
                 <Route path="/learning/reading/:topicId" element={<ReadingSessionPage />} />
                 <Route path="/learning/listening/:topicId" element={<ListeningSessionPage />} />
+                <Route path="/learning/audio" element={<ImmersivePlayerRedirect />} />
                 <Route path="/expressions" element={<DesktopLegacyLearningRedirect><LearningNotebooksPage /></DesktopLegacyLearningRedirect>} />
                 <Route path="/expressions/:notebookId" element={<ExpressionLibraryPage />} />
+                {nativeLearningAudioDevEnabled && <Route path="/dev/learning-audio" element={<LearningAudioDevPage />} />}
                 <Route path="/growth" element={<AchievementHallPage />} />
                 <Route path="/achievements" element={<AchievementHallPage />} />
                 <Route path="/leaderboard" element={<LeaderboardPage />} />

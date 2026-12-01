@@ -4,9 +4,11 @@
 > 专项文档：学习本沉浸式 Immersive 在 **iOS** 上的锁屏 / 控制中心 Now Playing。  
 > 产品面差异与通用音频排障见 [听力与音频播放排障手册](./听力与音频播放排障手册.md)；存播总览见 [离线学习与沉浸式播放器手册](./离线学习与沉浸式播放器手册.md)。
 
-> **状态：目标架构（文档已定，代码未迁）。**  
-> 仓库里沉浸式仍是 **双插件**：`showNotification: false` + `@capgo/capacitor-media-session`（见 `immersive-media-session.ts`）。  
-> 本文描述的是下一阶段设计：**仅** `@capgo/capacitor-native-audio` + `showNotification: true`，并支持 **打开 Immersive 即出暂停态锁屏卡**。实现前勿按本文改配置误开双写。
+> **状态：历史方案，已由自研原生队列替代（2026-12-01）。**
+>
+> iOS 学习本「练听力」保留原界面，底层由 `ManyuLearningAudio` 统一负责播放、Now Playing 和遥控；单词、静音与例句编入一个不可变组合，文件来自本地缓存或本地 ZIP 按需提取。
+>
+> 当前代码、离线文件链路和验收边界见 [iOS 原生听力队列播放器重建设计](./iOS原生听力队列播放器重建设计.md)。下文保留旧 Capgo 方案，排查当前 iOS 新内核时以新版文档为准。
 
 ---
 

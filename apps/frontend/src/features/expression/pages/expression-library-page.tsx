@@ -59,6 +59,8 @@ type LibraryTab = 'words' | 'chunk' | 'pattern'
 type LibraryReviewState = MasteryStatus | 'all'
 const LIBRARY_TABS: LibraryTab[] = ['words', 'chunk', 'pattern']
 const TAB_SWIPE_DISTANCE = 70
+/** Keep the original immersive dialog entry available. */
+const IMMERSIVE_ENTRY_ENABLED = true
 
 interface Expression {
   id: string; type: string; original: string | null; corrected: string | null
@@ -413,7 +415,12 @@ function ExpressionLibraryPageContent() {
   const onboardingCompletedSegments = useOnboardingStore((s) => s.completedSegments)
   useEffect(() => {
     if (loading || result.items.length === 0) return
-    if (libraryTab === 'words' && !onboardingCompletedSegments['expression-immersive']) {
+    if (
+      IMMERSIVE_ENTRY_ENABLED
+      && isMobile
+      && libraryTab === 'words'
+      && !onboardingCompletedSegments['expression-immersive']
+    ) {
       useOnboardingStore.getState().tryStartSegment('expression-immersive')
       return
     }
@@ -994,7 +1001,7 @@ function ExpressionLibraryPageContent() {
   const listHintHeader = (immersiveClassName: string) => (
     <div className="mx-2 mb-2 flex items-center justify-between px-0 pt-0">
       <span className="text-xs text-muted-foreground">{t('expressionLib.tapToExpand')}</span>
-      {libraryTab === 'words' && isMobile && (
+      {IMMERSIVE_ENTRY_ENABLED && libraryTab === 'words' && isMobile && (
         <button
           type="button"
           onClick={() => openImmersivePlayer(visibleDialogItems, 0)}

@@ -41,7 +41,9 @@ import {
   warmupImmersiveArtwork,
   type ImmersivePlaybackVisualState,
 } from './immersive-playback.service'
-import { createTimerScheduler, ListeningQueueEngine, type ListeningQueueEngineState } from './listening-queue.engine'
+import { createTimerScheduler, type ListeningQueueEngineState } from './listening-queue.engine'
+import { createImmersivePlaybackEngine, type ImmersivePlaybackEngine } from '@/features/learning/audio/create-immersive-engine'
+import { playbackFailureMessage } from '@/features/learning/audio/playback-failure'
 import { useImmersivePlayerPreferences } from './immersive-player.store'
 import { IMMERSIVE_PAUSE_GAP_SECONDS, type ImmersivePlaybackSettings, type ImmersivePlayerExample, type ImmersivePlayerItem, type ImmersivePlayerStatus } from './immersive-player.types'
 import { InsightListLoadMoreSentinel, insightLoadMoreAfterIndex } from '@/features/practice/components/insight-list-load-more'
@@ -164,11 +166,17 @@ export function ImmersivePlayerDialog({
   const [status, setStatus] = useState<ImmersivePlayerStatus>('idle')
   const [insightExpanded, setInsightExpanded] = useState(false)
   const [visualPlayback, setVisualPlayback] = useState<ImmersivePlaybackVisualState>({ state: 'idle', media: null })
-  const { play: playExampleAudio, activeUrl: playingExampleUrl, stop: stopExampleAudio } = useCachedAudio()
+  const { play: playExampleAudio, activeUrl: legacyPlayingExampleUrl, stop: stopLegacyExampleAudio } = useCachedAudio()
+  const [nativePlayingExampleUrl, setNativePlayingExampleUrl] = useState<string | null>(null)
+  const playingExampleUrl = isIOS() ? nativePlayingExampleUrl : legacyPlayingExampleUrl
   const statusRef = useRef<ImmersivePlayerStatus>('idle')
   const visualPlaybackRef = useRef<ImmersivePlaybackVisualState>({ state: 'idle', media: null })
   const resumeQueueAfterExampleRef = useRef(false)
-  const engineRef = useRef<ListeningQueueEngine | null>(null)
+  const engineRef = useRef<ImmersivePlaybackEngine | null>(null)
+  const stopExampleAudio = useCallback(() => {
+    stopLegacyExampleAudio()
+    void engineRef.current?.cancelExample?.()
+  }, [stopLegacyExampleAudio])
   const onOpenChangeRef = useRef(onOpenChange)
   onOpenChangeRef.current = onOpenChange
 
@@ -188,7 +196,7 @@ export function ImmersivePlayerDialog({
   }, [onIndexChange, usesAbsoluteIndex, windowOffset])
 
   useEffect(() => {
-    const engine = new ListeningQueueEngine({
+    const engine = createImmersivePlaybackEngine({
       transport: immersivePlaybackService,
       getSettings: () => useImmersivePlayerPreferences.getState().settings,
       scheduler: createTimerScheduler(),
@@ -196,16 +204,19 @@ export function ImmersivePlayerDialog({
       mediaLabels: mediaMetadataLabels,
       onSleepEnd: () => onOpenChangeRef.current(false),
       onEmptySegments: () => toast.warning(t('immersivePlayer.noPlayableSegments')),
-      onPlayFailed: () => toast.error(t('immersivePlayer.playFailed')),
+      onPlayFailed: (error) => toast.error(t('immersivePlayer.playFailed'), {
+        id: 'immersive-playback-error', description: playbackFailureMessage(error),
+      }),
     })
     engineRef.current = engine
     const unsubEngine = engine.subscribe((state: ListeningQueueEngineState) => {
       statusRef.current = state.status
       setStatus(state.status)
     })
-    const unsubVisual = immersivePlaybackService.subscribeVisualState((next) => {
+    const unsubVisual = engine.subscribeVisualState((next) => {
       visualPlaybackRef.current = next
       setVisualPlayback(next)
+      setNativePlayingExampleUrl(engine.getPlayingExampleUrl?.() ?? null)
     })
     return () => {
       unsubEngine()
@@ -240,6 +251,10 @@ export function ImmersivePlayerDialog({
     const engine = engineRef.current
     if (!engine || !open) return
     void (async () => {
+      if (engine.backend === 'native') {
+        await engine.armSession()
+        return
+      }
       await warmupImmersiveArtwork()
       if (immersivePlaybackService.hasResumableAsset()) {
         const resumed = await engine.resume()
@@ -259,6 +274,11 @@ export function ImmersivePlayerDialog({
      * with reason "resume" during an already-playing track).
      */
     const tryResumeAfterForeground = () => {
+      const nativeEngine = engineRef.current
+      if (nativeEngine?.backend === 'native') {
+        void nativeEngine.refresh()
+        return
+      }
       const currentStatus = statusRef.current
       if (currentStatus !== 'playing' && currentStatus !== 'loading') return
       if (visualPlaybackRef.current.state === 'playing') {
@@ -484,6 +504,10 @@ export function ImmersivePlayerDialog({
                       const playing = Boolean(example.audioUrl && playingExampleUrl === example.audioUrl)
                       const playExample = () => {
                         if (!example.audioUrl) return
+                        if (engineRef.current?.backend === 'native') {
+                          void engineRef.current.previewExample?.(example)
+                          return
+                        }
                         const wasQueuePlaying = statusRef.current === 'playing' || statusRef.current === 'loading'
                         resumeQueueAfterExampleRef.current = wasQueuePlaying
                         void engineRef.current?.pause()
