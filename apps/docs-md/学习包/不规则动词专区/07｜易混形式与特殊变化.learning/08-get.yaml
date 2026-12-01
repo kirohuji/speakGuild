@@ -1,0 +1,44 @@
+learning:
+  exercises:
+    pipeline:
+      - key: 08-get-forms
+        type: pattern_drill
+        title: get：三种形式选用
+        pattern: get / got / got/gotten
+        patternMeaning: 得到、获得、变得；也可用于表达拥有。
+        direction: zh_to_en
+        items:
+          - zh: 我有一辆车。（have got：表示拥有 ）
+            answer: I've got a car.
+            hint: 选用正确的 get 形式
+          - zh: 我有个问题。（have got：表示当前状态 ）
+            answer: I've got a problem.
+            hint: 选用正确的 get 形式
+          - zh: 我的英语已经进步了很多。（gotten：表示变化 ）
+            answer: I've gotten much better at English.
+            hint: 选用正确的 get 形式
+          - zh: 情况变得更糟了。（gotten：表示变化 ）
+            answer: Things have gotten worse.
+            hint: 选用正确的 get 形式
+          - zh: 他找到了一份新工作。（gotten：表示获得 ）
+            answer: He's gotten a new job.
+            hint: 选用正确的 get 形式
+      - key: 08-get-forms-listen
+        type: pattern_drill
+        title: 听辨 get 的形式
+        pattern: get / got / got/gotten
+        patternMeaning: 得到、获得、变得；也可用于表达拥有。
+        direction: en_to_zh
+        items:
+          - en: I've got a car.
+            answer: 我有一辆车。（have got：表示拥有 ）
+            hint: 先找时态线索，再判断是 V1 / V2 / V3
+          - en: I've got a problem.
+            answer: 我有个问题。（have got：表示当前状态 ）
+            hint: 先找时态线索，再判断是 V1 / V2 / V3
+          - en: I've gotten much better at English.
+            answer: 我的英语已经进步了很多。（gotten：表示变化 ）
+            hint: 先找时态线索，再判断是 V1 / V2 / V3
+          - en: Things have gotten worse.
+            answer: 情况变得更糟了。（gotten：表示变化 ）
+            hint: 先找时态线索，再判断是 V1 / V2 / V3

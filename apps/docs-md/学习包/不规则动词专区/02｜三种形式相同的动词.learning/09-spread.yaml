@@ -1,0 +1,67 @@
+learning:
+  exercises:
+    pipeline:
+      - key: 09-spread-forms
+        type: pattern_drill
+        title: spread：三种形式选用
+        pattern: spread / spread / spread
+        patternMeaning: 铺开、涂抹、传播、蔓延。
+        direction: zh_to_en
+        items:
+          - zh: 先别传播这个消息。（原形）
+            answer: Don't spread the news yet.
+            hint: 习惯/现在：用原形 V1
+          - zh: 昨晚火势迅速蔓延。（过去式）
+            answer: The fire spread quickly last night.
+            hint: 过去事件：用过去式 V2
+          - zh: 消息已经传得到处都是。（过去分词）
+            answer: The news has spread everywhere.
+            hint: 完成时或被动：用过去分词 V3
+          - zh: 这种疾病通过密切接触传播。（过去分词（被动））
+            answer: The disease was spread through close contact.
+            hint: 被动：be + 过去分词 V3
+      - key: 09-spread-forms-listen
+        type: pattern_drill
+        title: 听辨 spread 的形式
+        pattern: spread / spread / spread
+        patternMeaning: 铺开、涂抹、传播、蔓延。
+        direction: en_to_zh
+        items:
+          - en: Don't spread the news yet.
+            answer: 先别传播这个消息。（原形）
+            hint: 先找时态线索，再判断是 V1 / V2 / V3
+          - en: The fire spread quickly last night.
+            answer: 昨晚火势迅速蔓延。（过去式）
+            hint: 先找时态线索，再判断是 V1 / V2 / V3
+          - en: The news has spread everywhere.
+            answer: 消息已经传得到处都是。（过去分词）
+            hint: 先找时态线索，再判断是 V1 / V2 / V3
+          - en: The disease was spread through close contact.
+            answer: 这种疾病通过密切接触传播。（过去分词（被动））
+            hint: 先找时态线索，再判断是 V1 / V2 / V3
+      - key: 09-spread-form-ladder
+        type: sentence_decomposition
+        title: spread：从现在到过去再到完成
+        sourceKind: pattern
+        sourceText: spread / spread / spread
+        fullSentence: The news has spread everywhere.
+        fullSentenceZh: 消息已经传得到处都是。
+        levels:
+          - level: 1
+            label: 现在/习惯（V1）
+            en: Don't spread the news yet.
+            zh: 先别传播这个消息。
+            hint: 习惯/现在：用原形 V1
+            highlight: ''
+          - level: 2
+            label: 过去事件（V2）
+            en: The fire spread quickly last night.
+            zh: 昨晚火势迅速蔓延。
+            hint: 过去事件：用过去式 V2
+            highlight: ''
+          - level: 3
+            label: 完成/被动（V3）
+            en: The news has spread everywhere.
+            zh: 消息已经传得到处都是。
+            hint: 完成时或被动：用过去分词 V3
+            highlight: ''

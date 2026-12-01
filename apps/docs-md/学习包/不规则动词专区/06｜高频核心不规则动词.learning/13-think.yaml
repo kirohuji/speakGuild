@@ -1,0 +1,61 @@
+learning:
+  exercises:
+    pipeline:
+      - key: 13-think-forms
+        type: pattern_drill
+        title: think：三种形式选用
+        pattern: think / thought / thought
+        patternMeaning: 思考；认为。
+        direction: zh_to_en
+        items:
+          - zh: 我觉得他是对的。（原形）
+            answer: I think he is right.
+            hint: 习惯/现在：用原形 V1
+          - zh: 我原以为你知道。（过去式）
+            answer: I thought you knew.
+            hint: 过去事件：用过去式 V2
+          - zh: 这件事我想了很多。（过去分词）
+            answer: I have thought about it a lot.
+            hint: 完成时或被动：用过去分词 V3
+      - key: 13-think-forms-listen
+        type: pattern_drill
+        title: 听辨 think 的形式
+        pattern: think / thought / thought
+        patternMeaning: 思考；认为。
+        direction: en_to_zh
+        items:
+          - en: I think he is right.
+            answer: 我觉得他是对的。（原形）
+            hint: 先找时态线索，再判断是 V1 / V2 / V3
+          - en: I thought you knew.
+            answer: 我原以为你知道。（过去式）
+            hint: 先找时态线索，再判断是 V1 / V2 / V3
+          - en: I have thought about it a lot.
+            answer: 这件事我想了很多。（过去分词）
+            hint: 先找时态线索，再判断是 V1 / V2 / V3
+      - key: 13-think-form-ladder
+        type: sentence_decomposition
+        title: think：从现在到过去再到完成
+        sourceKind: pattern
+        sourceText: think / thought / thought
+        fullSentence: I have thought about it a lot.
+        fullSentenceZh: 这件事我想了很多。
+        levels:
+          - level: 1
+            label: 现在/习惯（V1）
+            en: I think he is right.
+            zh: 我觉得他是对的。
+            hint: 习惯/现在：用原形 V1
+            highlight: ''
+          - level: 2
+            label: 过去事件（V2）
+            en: I thought you knew.
+            zh: 我原以为你知道。
+            hint: 过去事件：用过去式 V2
+            highlight: ''
+          - level: 3
+            label: 完成/被动（V3）
+            en: I have thought about it a lot.
+            zh: 这件事我想了很多。
+            hint: 完成时或被动：用过去分词 V3
+            highlight: ''

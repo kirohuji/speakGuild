@@ -1,0 +1,41 @@
+learning:
+  exercises:
+    pipeline:
+      - key: 10-make-forms
+        type: pattern_drill
+        title: make：三种形式选用
+        pattern: make / made / made
+        patternMeaning: 制作、使得
+        direction: zh_to_en
+        items:
+          - zh: "我在家做早餐。（\r）"
+            answer: I make breakfast at home.
+            hint: 选用正确的 make 形式
+          - zh: "我昨晚做了晚饭。（\r）"
+            answer: I made dinner last night.
+            hint: 选用正确的 make 形式
+          - zh: "我已经做了决定。（\r）"
+            answer: I've made my decision.
+            hint: 选用正确的 make 形式
+          - zh: "这张桌子是木头做的。（**形式与使用：**made 不是 maked；be made of 常用于说明材料。\r）"
+            answer: The table was made of wood.
+            hint: 选用正确的 make 形式
+      - key: 10-make-forms-listen
+        type: pattern_drill
+        title: 听辨 make 的形式
+        pattern: make / made / made
+        patternMeaning: 制作、使得
+        direction: en_to_zh
+        items:
+          - en: I make breakfast at home.
+            answer: "我在家做早餐。（\r）"
+            hint: 先找时态线索，再判断是 V1 / V2 / V3
+          - en: I made dinner last night.
+            answer: "我昨晚做了晚饭。（\r）"
+            hint: 先找时态线索，再判断是 V1 / V2 / V3
+          - en: I've made my decision.
+            answer: "我已经做了决定。（\r）"
+            hint: 先找时态线索，再判断是 V1 / V2 / V3
+          - en: The table was made of wood.
+            answer: "这张桌子是木头做的。（**形式与使用：**made 不是 maked；be made of 常用于说明材料。\r）"
+            hint: 先找时态线索，再判断是 V1 / V2 / V3

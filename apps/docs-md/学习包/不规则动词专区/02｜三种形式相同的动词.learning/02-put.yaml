@@ -1,0 +1,67 @@
+learning:
+  exercises:
+    pipeline:
+      - key: 02-put-forms
+        type: pattern_drill
+        title: put：三种形式选用
+        pattern: put / put / put
+        patternMeaning: 把某物放到某处，或使其处于某种状态。
+        direction: zh_to_en
+        items:
+          - zh: 我通常把手机放在床边。（原形）
+            answer: I usually put my phone beside my bed.
+            hint: 习惯/现在：用原形 V1
+          - zh: 她昨天把文件放在了我的桌上。（过去式）
+            answer: She put the documents on my desk yesterday.
+            hint: 过去事件：用过去式 V2
+          - zh: 我已经把所有东西都收好了。（过去分词）
+            answer: I've already put everything away.
+            hint: 完成时或被动：用过去分词 V3
+          - zh: 椅子被搬到了外面。（过去分词（被动））
+            answer: The chairs were put outside.
+            hint: 被动：be + 过去分词 V3
+      - key: 02-put-forms-listen
+        type: pattern_drill
+        title: 听辨 put 的形式
+        pattern: put / put / put
+        patternMeaning: 把某物放到某处，或使其处于某种状态。
+        direction: en_to_zh
+        items:
+          - en: I usually put my phone beside my bed.
+            answer: 我通常把手机放在床边。（原形）
+            hint: 先找时态线索，再判断是 V1 / V2 / V3
+          - en: She put the documents on my desk yesterday.
+            answer: 她昨天把文件放在了我的桌上。（过去式）
+            hint: 先找时态线索，再判断是 V1 / V2 / V3
+          - en: I've already put everything away.
+            answer: 我已经把所有东西都收好了。（过去分词）
+            hint: 先找时态线索，再判断是 V1 / V2 / V3
+          - en: The chairs were put outside.
+            answer: 椅子被搬到了外面。（过去分词（被动））
+            hint: 先找时态线索，再判断是 V1 / V2 / V3
+      - key: 02-put-form-ladder
+        type: sentence_decomposition
+        title: put：从现在到过去再到完成
+        sourceKind: pattern
+        sourceText: put / put / put
+        fullSentence: I've already put everything away.
+        fullSentenceZh: 我已经把所有东西都收好了。
+        levels:
+          - level: 1
+            label: 现在/习惯（V1）
+            en: I usually put my phone beside my bed.
+            zh: 我通常把手机放在床边。
+            hint: 习惯/现在：用原形 V1
+            highlight: ''
+          - level: 2
+            label: 过去事件（V2）
+            en: She put the documents on my desk yesterday.
+            zh: 她昨天把文件放在了我的桌上。
+            hint: 过去事件：用过去式 V2
+            highlight: ''
+          - level: 3
+            label: 完成/被动（V3）
+            en: I've already put everything away.
+            zh: 我已经把所有东西都收好了。
+            hint: 完成时或被动：用过去分词 V3
+            highlight: ''

@@ -1,0 +1,61 @@
+learning:
+  exercises:
+    pipeline:
+      - key: 05-outrun-forms
+        type: pattern_drill
+        title: outrun：三种形式选用
+        pattern: outrun / outran / outrun
+        patternMeaning: '`outrun` 由 `out-` 和 `run` 构成，表示跑得比别人快、甩开追赶者，也可描述需求或增长速度超过另一方。'
+        direction: zh_to_en
+        items:
+          - zh: 很少有跑者能跑赢她。（原形）
+            answer: Few runners can outrun her.
+            hint: 习惯/现在：用原形 V1
+          - zh: 他跑赢了其他参赛者。（过去式）
+            answer: He outran the other competitors.
+            hint: 过去事件：用过去式 V2
+          - zh: 今年需求已经超过了供应。（过去分词）
+            answer: Demand has outrun supply this year.
+            hint: 完成时或被动：用过去分词 V3
+      - key: 05-outrun-forms-listen
+        type: pattern_drill
+        title: 听辨 outrun 的形式
+        pattern: outrun / outran / outrun
+        patternMeaning: '`outrun` 由 `out-` 和 `run` 构成，表示跑得比别人快、甩开追赶者，也可描述需求或增长速度超过另一方。'
+        direction: en_to_zh
+        items:
+          - en: Few runners can outrun her.
+            answer: 很少有跑者能跑赢她。（原形）
+            hint: 先找时态线索，再判断是 V1 / V2 / V3
+          - en: He outran the other competitors.
+            answer: 他跑赢了其他参赛者。（过去式）
+            hint: 先找时态线索，再判断是 V1 / V2 / V3
+          - en: Demand has outrun supply this year.
+            answer: 今年需求已经超过了供应。（过去分词）
+            hint: 先找时态线索，再判断是 V1 / V2 / V3
+      - key: 05-outrun-form-ladder
+        type: sentence_decomposition
+        title: outrun：从现在到过去再到完成
+        sourceKind: pattern
+        sourceText: outrun / outran / outrun
+        fullSentence: Demand has outrun supply this year.
+        fullSentenceZh: 今年需求已经超过了供应。
+        levels:
+          - level: 1
+            label: 现在/习惯（V1）
+            en: Few runners can outrun her.
+            zh: 很少有跑者能跑赢她。
+            hint: 习惯/现在：用原形 V1
+            highlight: ''
+          - level: 2
+            label: 过去事件（V2）
+            en: He outran the other competitors.
+            zh: 他跑赢了其他参赛者。
+            hint: 过去事件：用过去式 V2
+            highlight: ''
+          - level: 3
+            label: 完成/被动（V3）
+            en: Demand has outrun supply this year.
+            zh: 今年需求已经超过了供应。
+            hint: 完成时或被动：用过去分词 V3
+            highlight: ''

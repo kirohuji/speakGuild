@@ -1,0 +1,67 @@
+learning:
+  exercises:
+    pipeline:
+      - key: 03-hit-forms
+        type: pattern_drill
+        title: hit：三种形式选用
+        pattern: hit / hit / hit
+        patternMeaning: 击中、撞击；也可表示达到某个数值或目标。
+        direction: zh_to_en
+        items:
+          - zh: 别敲桌子。（原形）
+            answer: Don't hit the table.
+            hint: 习惯/现在：用原形 V1
+          - zh: 昨天球击中了窗户。（过去式）
+            answer: The ball hit the window yesterday.
+            hint: 过去事件：用过去式 V2
+          - zh: 这一地区受到了暴雨影响。（过去分词）
+            answer: The area has been hit by heavy rain.
+            hint: 完成时或被动：用过去分词 V3
+          - zh: 窗户被石头击中了。（过去分词（被动））
+            answer: The window was hit by a stone.
+            hint: 被动：be + 过去分词 V3
+      - key: 03-hit-forms-listen
+        type: pattern_drill
+        title: 听辨 hit 的形式
+        pattern: hit / hit / hit
+        patternMeaning: 击中、撞击；也可表示达到某个数值或目标。
+        direction: en_to_zh
+        items:
+          - en: Don't hit the table.
+            answer: 别敲桌子。（原形）
+            hint: 先找时态线索，再判断是 V1 / V2 / V3
+          - en: The ball hit the window yesterday.
+            answer: 昨天球击中了窗户。（过去式）
+            hint: 先找时态线索，再判断是 V1 / V2 / V3
+          - en: The area has been hit by heavy rain.
+            answer: 这一地区受到了暴雨影响。（过去分词）
+            hint: 先找时态线索，再判断是 V1 / V2 / V3
+          - en: The window was hit by a stone.
+            answer: 窗户被石头击中了。（过去分词（被动））
+            hint: 先找时态线索，再判断是 V1 / V2 / V3
+      - key: 03-hit-form-ladder
+        type: sentence_decomposition
+        title: hit：从现在到过去再到完成
+        sourceKind: pattern
+        sourceText: hit / hit / hit
+        fullSentence: The area has been hit by heavy rain.
+        fullSentenceZh: 这一地区受到了暴雨影响。
+        levels:
+          - level: 1
+            label: 现在/习惯（V1）
+            en: Don't hit the table.
+            zh: 别敲桌子。
+            hint: 习惯/现在：用原形 V1
+            highlight: ''
+          - level: 2
+            label: 过去事件（V2）
+            en: The ball hit the window yesterday.
+            zh: 昨天球击中了窗户。
+            hint: 过去事件：用过去式 V2
+            highlight: ''
+          - level: 3
+            label: 完成/被动（V3）
+            en: The area has been hit by heavy rain.
+            zh: 这一地区受到了暴雨影响。
+            hint: 完成时或被动：用过去分词 V3
+            highlight: ''

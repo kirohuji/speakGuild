@@ -1,0 +1,61 @@
+learning:
+  exercises:
+    pipeline:
+      - key: 09-see-forms
+        type: pattern_drill
+        title: see：三种形式选用
+        pattern: see / saw / seen
+        patternMeaning: 看见；理解。
+        direction: zh_to_en
+        items:
+          - zh: 我从这里能看到大海。（原形）
+            answer: I can see the sea from here.
+            hint: 习惯/现在：用原形 V1
+          - zh: 我昨天见到了他。（过去式）
+            answer: I saw him yesterday.
+            hint: 过去事件：用过去式 V2
+          - zh: 这部电影我以前看过。（过去分词）
+            answer: I have seen this film before.
+            hint: 完成时或被动：用过去分词 V3
+      - key: 09-see-forms-listen
+        type: pattern_drill
+        title: 听辨 see 的形式
+        pattern: see / saw / seen
+        patternMeaning: 看见；理解。
+        direction: en_to_zh
+        items:
+          - en: I can see the sea from here.
+            answer: 我从这里能看到大海。（原形）
+            hint: 先找时态线索，再判断是 V1 / V2 / V3
+          - en: I saw him yesterday.
+            answer: 我昨天见到了他。（过去式）
+            hint: 先找时态线索，再判断是 V1 / V2 / V3
+          - en: I have seen this film before.
+            answer: 这部电影我以前看过。（过去分词）
+            hint: 先找时态线索，再判断是 V1 / V2 / V3
+      - key: 09-see-form-ladder
+        type: sentence_decomposition
+        title: see：从现在到过去再到完成
+        sourceKind: pattern
+        sourceText: see / saw / seen
+        fullSentence: I have seen this film before.
+        fullSentenceZh: 这部电影我以前看过。
+        levels:
+          - level: 1
+            label: 现在/习惯（V1）
+            en: I can see the sea from here.
+            zh: 我从这里能看到大海。
+            hint: 习惯/现在：用原形 V1
+            highlight: ''
+          - level: 2
+            label: 过去事件（V2）
+            en: I saw him yesterday.
+            zh: 我昨天见到了他。
+            hint: 过去事件：用过去式 V2
+            highlight: ''
+          - level: 3
+            label: 完成/被动（V3）
+            en: I have seen this film before.
+            zh: 这部电影我以前看过。
+            hint: 完成时或被动：用过去分词 V3
+            highlight: ''

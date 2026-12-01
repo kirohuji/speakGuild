@@ -1,0 +1,61 @@
+learning:
+  exercises:
+    pipeline:
+      - key: 01-come-forms
+        type: pattern_drill
+        title: come：三种形式选用
+        pattern: come / came / come
+        patternMeaning: '`come` 表示向说话者、听话者或谈话中选定的参照地点移动，也可以表示季节、事件或某种情况的到来。'
+        direction: zh_to_en
+        items:
+          - zh: 我通常六点左右到家。（原形）
+            answer: I usually come home around six.
+            hint: 习惯/现在：用原形 V1
+          - zh: 昨天没人来开会。（过去式）
+            answer: Nobody came to the meeting yesterday.
+            hint: 过去事件：用过去式 V2
+          - zh: 已经有很多人来看过她。（过去分词）
+            answer: A lot of people have come to see her.
+            hint: 完成时或被动：用过去分词 V3
+      - key: 01-come-forms-listen
+        type: pattern_drill
+        title: 听辨 come 的形式
+        pattern: come / came / come
+        patternMeaning: '`come` 表示向说话者、听话者或谈话中选定的参照地点移动，也可以表示季节、事件或某种情况的到来。'
+        direction: en_to_zh
+        items:
+          - en: I usually come home around six.
+            answer: 我通常六点左右到家。（原形）
+            hint: 先找时态线索，再判断是 V1 / V2 / V3
+          - en: Nobody came to the meeting yesterday.
+            answer: 昨天没人来开会。（过去式）
+            hint: 先找时态线索，再判断是 V1 / V2 / V3
+          - en: A lot of people have come to see her.
+            answer: 已经有很多人来看过她。（过去分词）
+            hint: 先找时态线索，再判断是 V1 / V2 / V3
+      - key: 01-come-form-ladder
+        type: sentence_decomposition
+        title: come：从现在到过去再到完成
+        sourceKind: pattern
+        sourceText: come / came / come
+        fullSentence: A lot of people have come to see her.
+        fullSentenceZh: 已经有很多人来看过她。
+        levels:
+          - level: 1
+            label: 现在/习惯（V1）
+            en: I usually come home around six.
+            zh: 我通常六点左右到家。
+            hint: 习惯/现在：用原形 V1
+            highlight: ''
+          - level: 2
+            label: 过去事件（V2）
+            en: Nobody came to the meeting yesterday.
+            zh: 昨天没人来开会。
+            hint: 过去事件：用过去式 V2
+            highlight: ''
+          - level: 3
+            label: 完成/被动（V3）
+            en: A lot of people have come to see her.
+            zh: 已经有很多人来看过她。
+            hint: 完成时或被动：用过去分词 V3
+            highlight: ''

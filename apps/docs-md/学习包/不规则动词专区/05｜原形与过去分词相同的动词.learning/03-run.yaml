@@ -1,0 +1,61 @@
+learning:
+  exercises:
+    pipeline:
+      - key: 03-run-forms
+        type: pattern_drill
+        title: run：三种形式选用
+        pattern: run / ran / run
+        patternMeaning: '`run` 可以表示跑步、程序或机器运行，也可以表示经营、管理。不同意义下，它都采用同一组变化：`run – ran – run`。'
+        direction: zh_to_en
+        items:
+          - zh: 我大多数时候早餐前跑步。（原形）
+            answer: I run before breakfast most days.
+            hint: 习惯/现在：用原形 V1
+          - zh: 昨晚我们又运行了一遍程序。（过去式）
+            answer: We ran the program again last night.
+            hint: 过去事件：用过去式 V2
+          - zh: 团队已经把测试运行了三遍。（过去分词）
+            answer: The team has run the test three times.
+            hint: 完成时或被动：用过去分词 V3
+      - key: 03-run-forms-listen
+        type: pattern_drill
+        title: 听辨 run 的形式
+        pattern: run / ran / run
+        patternMeaning: '`run` 可以表示跑步、程序或机器运行，也可以表示经营、管理。不同意义下，它都采用同一组变化：`run – ran – run`。'
+        direction: en_to_zh
+        items:
+          - en: I run before breakfast most days.
+            answer: 我大多数时候早餐前跑步。（原形）
+            hint: 先找时态线索，再判断是 V1 / V2 / V3
+          - en: We ran the program again last night.
+            answer: 昨晚我们又运行了一遍程序。（过去式）
+            hint: 先找时态线索，再判断是 V1 / V2 / V3
+          - en: The team has run the test three times.
+            answer: 团队已经把测试运行了三遍。（过去分词）
+            hint: 先找时态线索，再判断是 V1 / V2 / V3
+      - key: 03-run-form-ladder
+        type: sentence_decomposition
+        title: run：从现在到过去再到完成
+        sourceKind: pattern
+        sourceText: run / ran / run
+        fullSentence: The team has run the test three times.
+        fullSentenceZh: 团队已经把测试运行了三遍。
+        levels:
+          - level: 1
+            label: 现在/习惯（V1）
+            en: I run before breakfast most days.
+            zh: 我大多数时候早餐前跑步。
+            hint: 习惯/现在：用原形 V1
+            highlight: ''
+          - level: 2
+            label: 过去事件（V2）
+            en: We ran the program again last night.
+            zh: 昨晚我们又运行了一遍程序。
+            hint: 过去事件：用过去式 V2
+            highlight: ''
+          - level: 3
+            label: 完成/被动（V3）
+            en: The team has run the test three times.
+            zh: 团队已经把测试运行了三遍。
+            hint: 完成时或被动：用过去分词 V3
+            highlight: ''

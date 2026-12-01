@@ -1,0 +1,29 @@
+learning:
+  exercises:
+    pipeline:
+      - key: 12-awake-forms
+        type: pattern_drill
+        title: awake：三种形式选用
+        pattern: awake / awoke / awoken
+        patternMeaning: 醒来、唤醒。
+        direction: zh_to_en
+        items:
+          - zh: 我半夜突然醒了。（过去式）
+            answer: I awoke suddenly in the middle of the night.
+            hint: 过去事件：用过去式 V2
+          - zh: 他天亮前就醒了。（过去分词）
+            answer: He had awoken before dawn.
+            hint: 完成时或被动：用过去分词 V3
+      - key: 12-awake-forms-listen
+        type: pattern_drill
+        title: 听辨 awake 的形式
+        pattern: awake / awoke / awoken
+        patternMeaning: 醒来、唤醒。
+        direction: en_to_zh
+        items:
+          - en: I awoke suddenly in the middle of the night.
+            answer: 我半夜突然醒了。（过去式）
+            hint: 先找时态线索，再判断是 V1 / V2 / V3
+          - en: He had awoken before dawn.
+            answer: 他天亮前就醒了。（过去分词）
+            hint: 先找时态线索，再判断是 V1 / V2 / V3

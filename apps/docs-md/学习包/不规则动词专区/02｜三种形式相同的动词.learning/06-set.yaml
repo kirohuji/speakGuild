@@ -1,0 +1,67 @@
+learning:
+  exercises:
+    pipeline:
+      - key: 06-set-forms
+        type: pattern_drill
+        title: set：三种形式选用
+        pattern: set / set / set
+        patternMeaning: 设定、确定、摆放。
+        direction: zh_to_en
+        items:
+          - zh: 我通常把闹钟设在七点。（原形）
+            answer: I usually set the alarm for seven.
+            hint: 习惯/现在：用原形 V1
+          - zh: 我们上周确定了截止日期。（过去式）
+            answer: We set a deadline last week.
+            hint: 过去事件：用过去式 V2
+          - zh: 我已经设置了提醒。（过去分词）
+            answer: I've already set a reminder.
+            hint: 完成时或被动：用过去分词 V3
+          - zh: 日期已经确定了。（过去分词（被动））
+            answer: The date has been set.
+            hint: 被动：be + 过去分词 V3
+      - key: 06-set-forms-listen
+        type: pattern_drill
+        title: 听辨 set 的形式
+        pattern: set / set / set
+        patternMeaning: 设定、确定、摆放。
+        direction: en_to_zh
+        items:
+          - en: I usually set the alarm for seven.
+            answer: 我通常把闹钟设在七点。（原形）
+            hint: 先找时态线索，再判断是 V1 / V2 / V3
+          - en: We set a deadline last week.
+            answer: 我们上周确定了截止日期。（过去式）
+            hint: 先找时态线索，再判断是 V1 / V2 / V3
+          - en: I've already set a reminder.
+            answer: 我已经设置了提醒。（过去分词）
+            hint: 先找时态线索，再判断是 V1 / V2 / V3
+          - en: The date has been set.
+            answer: 日期已经确定了。（过去分词（被动））
+            hint: 先找时态线索，再判断是 V1 / V2 / V3
+      - key: 06-set-form-ladder
+        type: sentence_decomposition
+        title: set：从现在到过去再到完成
+        sourceKind: pattern
+        sourceText: set / set / set
+        fullSentence: I've already set a reminder.
+        fullSentenceZh: 我已经设置了提醒。
+        levels:
+          - level: 1
+            label: 现在/习惯（V1）
+            en: I usually set the alarm for seven.
+            zh: 我通常把闹钟设在七点。
+            hint: 习惯/现在：用原形 V1
+            highlight: ''
+          - level: 2
+            label: 过去事件（V2）
+            en: We set a deadline last week.
+            zh: 我们上周确定了截止日期。
+            hint: 过去事件：用过去式 V2
+            highlight: ''
+          - level: 3
+            label: 完成/被动（V3）
+            en: I've already set a reminder.
+            zh: 我已经设置了提醒。
+            hint: 完成时或被动：用过去分词 V3
+            highlight: ''

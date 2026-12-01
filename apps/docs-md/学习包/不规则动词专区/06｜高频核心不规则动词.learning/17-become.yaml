@@ -1,0 +1,61 @@
+learning:
+  exercises:
+    pipeline:
+      - key: 17-become-forms
+        type: pattern_drill
+        title: become：三种形式选用
+        pattern: become / became / become
+        patternMeaning: 变成；成为。
+        direction: zh_to_en
+        items:
+          - zh: 事情可能很快变得复杂。（原形）
+            answer: Things can become complicated quickly.
+            hint: 习惯/现在：用原形 V1
+          - zh: 他年轻时就出名了。（过去式）
+            answer: He became famous at a young age.
+            hint: 过去事件：用过去式 V2
+          - zh: 我们已经成为了好朋友。（过去分词）
+            answer: We have become good friends.
+            hint: 完成时或被动：用过去分词 V3
+      - key: 17-become-forms-listen
+        type: pattern_drill
+        title: 听辨 become 的形式
+        pattern: become / became / become
+        patternMeaning: 变成；成为。
+        direction: en_to_zh
+        items:
+          - en: Things can become complicated quickly.
+            answer: 事情可能很快变得复杂。（原形）
+            hint: 先找时态线索，再判断是 V1 / V2 / V3
+          - en: He became famous at a young age.
+            answer: 他年轻时就出名了。（过去式）
+            hint: 先找时态线索，再判断是 V1 / V2 / V3
+          - en: We have become good friends.
+            answer: 我们已经成为了好朋友。（过去分词）
+            hint: 先找时态线索，再判断是 V1 / V2 / V3
+      - key: 17-become-form-ladder
+        type: sentence_decomposition
+        title: become：从现在到过去再到完成
+        sourceKind: pattern
+        sourceText: become / became / become
+        fullSentence: We have become good friends.
+        fullSentenceZh: 我们已经成为了好朋友。
+        levels:
+          - level: 1
+            label: 现在/习惯（V1）
+            en: Things can become complicated quickly.
+            zh: 事情可能很快变得复杂。
+            hint: 习惯/现在：用原形 V1
+            highlight: ''
+          - level: 2
+            label: 过去事件（V2）
+            en: He became famous at a young age.
+            zh: 他年轻时就出名了。
+            hint: 过去事件：用过去式 V2
+            highlight: ''
+          - level: 3
+            label: 完成/被动（V3）
+            en: We have become good friends.
+            zh: 我们已经成为了好朋友。
+            hint: 完成时或被动：用过去分词 V3
+            highlight: ''

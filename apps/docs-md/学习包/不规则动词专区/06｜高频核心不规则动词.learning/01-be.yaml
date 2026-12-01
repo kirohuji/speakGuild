@@ -1,0 +1,61 @@
+learning:
+  exercises:
+    pipeline:
+      - key: 01-be-forms
+        type: pattern_drill
+        title: be：三种形式选用
+        pattern: be / was/were / been
+        patternMeaning: 是；处于某种状态；构成进行式与被动式。
+        direction: zh_to_en
+        items:
+          - zh: 我累了，但她仍然精力充沛。（原形）
+            answer: I am tired, but she is still energetic.
+            hint: 习惯/现在：用原形 V1
+          - zh: 开始下雨时我们在家。（过去式）
+            answer: We were at home when it started raining.
+            hint: 过去事件：用过去式 V2
+          - zh: 我整个上午都很忙。（过去分词）
+            answer: I have been busy all morning.
+            hint: 完成时或被动：用过去分词 V3
+      - key: 01-be-forms-listen
+        type: pattern_drill
+        title: 听辨 be 的形式
+        pattern: be / was/were / been
+        patternMeaning: 是；处于某种状态；构成进行式与被动式。
+        direction: en_to_zh
+        items:
+          - en: I am tired, but she is still energetic.
+            answer: 我累了，但她仍然精力充沛。（原形）
+            hint: 先找时态线索，再判断是 V1 / V2 / V3
+          - en: We were at home when it started raining.
+            answer: 开始下雨时我们在家。（过去式）
+            hint: 先找时态线索，再判断是 V1 / V2 / V3
+          - en: I have been busy all morning.
+            answer: 我整个上午都很忙。（过去分词）
+            hint: 先找时态线索，再判断是 V1 / V2 / V3
+      - key: 01-be-form-ladder
+        type: sentence_decomposition
+        title: be：从现在到过去再到完成
+        sourceKind: pattern
+        sourceText: be / was/were / been
+        fullSentence: I have been busy all morning.
+        fullSentenceZh: 我整个上午都很忙。
+        levels:
+          - level: 1
+            label: 现在/习惯（V1）
+            en: I am tired, but she is still energetic.
+            zh: 我累了，但她仍然精力充沛。
+            hint: 习惯/现在：用原形 V1
+            highlight: ''
+          - level: 2
+            label: 过去事件（V2）
+            en: We were at home when it started raining.
+            zh: 开始下雨时我们在家。
+            hint: 过去事件：用过去式 V2
+            highlight: ''
+          - level: 3
+            label: 完成/被动（V3）
+            en: I have been busy all morning.
+            zh: 我整个上午都很忙。
+            hint: 完成时或被动：用过去分词 V3
+            highlight: ''

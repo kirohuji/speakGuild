@@ -1,0 +1,44 @@
+learning:
+  exercises:
+    pipeline:
+      - key: 18-wear-forms
+        type: pattern_drill
+        title: wear：三种形式选用
+        pattern: wear / wore / worn
+        patternMeaning: wear
+        direction: zh_to_en
+        items:
+          - zh: "我阅读时戴眼镜。（\r）"
+            answer: I wear glasses when I read.
+            hint: 选用正确的 wear 形式
+          - zh: "他面试时穿了西装。（\r）"
+            answer: He wore a suit to the interview.
+            hint: 选用正确的 wear 形式
+          - zh: "这双靴子我穿了好多年。（## 使用要点\r）"
+            answer: I've worn these boots for years.
+            hint: 选用正确的 wear 形式
+          - zh: "Daniel，你看见我的婚戒了吗？我到处都找不到！（\r）"
+            answer: Daniel, have you seen my wedding ring? I can't find it anywhere!
+            hint: 选用正确的 wear 形式
+          - zh: "你的婚戒？你最后一次看见它是什么时候？（\r）"
+            answer: Your wedding ring? When did you last see it?
+            hint: 选用正确的 wear 形式
+      - key: 18-wear-forms-listen
+        type: pattern_drill
+        title: 听辨 wear 的形式
+        pattern: wear / wore / worn
+        patternMeaning: wear
+        direction: en_to_zh
+        items:
+          - en: I wear glasses when I read.
+            answer: "我阅读时戴眼镜。（\r）"
+            hint: 先找时态线索，再判断是 V1 / V2 / V3
+          - en: He wore a suit to the interview.
+            answer: "他面试时穿了西装。（\r）"
+            hint: 先找时态线索，再判断是 V1 / V2 / V3
+          - en: I've worn these boots for years.
+            answer: "这双靴子我穿了好多年。（## 使用要点\r）"
+            hint: 先找时态线索，再判断是 V1 / V2 / V3
+          - en: Daniel, have you seen my wedding ring? I can't find it anywhere!
+            answer: "Daniel，你看见我的婚戒了吗？我到处都找不到！（\r）"
+            hint: 先找时态线索，再判断是 V1 / V2 / V3

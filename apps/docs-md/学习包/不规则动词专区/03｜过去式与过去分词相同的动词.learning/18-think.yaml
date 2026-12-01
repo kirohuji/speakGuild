@@ -1,0 +1,44 @@
+learning:
+  exercises:
+    pipeline:
+      - key: 18-think-forms
+        type: pattern_drill
+        title: think：三种形式选用
+        pattern: think / thought / thought
+        patternMeaning: 思考、认为
+        direction: zh_to_en
+        items:
+          - zh: "我觉得这是个好主意。（\r）"
+            answer: I think this is a good idea.
+            hint: 选用正确的 think 形式
+          - zh: "我原以为你在家。（\r）"
+            answer: I thought you were at home.
+            hint: 选用正确的 think 形式
+          - zh: "我已经认真考虑过这件事。（\r）"
+            answer: I've thought about it a lot.
+            hint: 选用正确的 think 形式
+          - zh: "这个计划经过了周密考虑。（**形式与使用：**think → thought；I thought ... 常暗示过去的判断与现在知道的情况不同。\r）"
+            answer: The plan was thought through carefully.
+            hint: 选用正确的 think 形式
+          - zh: "嘿，Daniel！你周末的旅行怎么样？（\r）"
+            answer: Hey, Daniel! How was your weekend trip?
+            hint: 选用正确的 think 形式
+      - key: 18-think-forms-listen
+        type: pattern_drill
+        title: 听辨 think 的形式
+        pattern: think / thought / thought
+        patternMeaning: 思考、认为
+        direction: en_to_zh
+        items:
+          - en: I think this is a good idea.
+            answer: "我觉得这是个好主意。（\r）"
+            hint: 先找时态线索，再判断是 V1 / V2 / V3
+          - en: I thought you were at home.
+            answer: "我原以为你在家。（\r）"
+            hint: 先找时态线索，再判断是 V1 / V2 / V3
+          - en: I've thought about it a lot.
+            answer: "我已经认真考虑过这件事。（\r）"
+            hint: 先找时态线索，再判断是 V1 / V2 / V3
+          - en: The plan was thought through carefully.
+            answer: "这个计划经过了周密考虑。（**形式与使用：**think → thought；I thought ... 常暗示过去的判断与现在知道的情况不同。\r）"
+            hint: 先找时态线索，再判断是 V1 / V2 / V3

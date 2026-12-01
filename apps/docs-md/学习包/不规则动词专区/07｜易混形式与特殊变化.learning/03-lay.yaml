@@ -1,0 +1,67 @@
+learning:
+  exercises:
+    pipeline:
+      - key: 03-lay-forms
+        type: pattern_drill
+        title: lay：三种形式选用
+        pattern: lay / laid / laid
+        patternMeaning: 把某样东西放下、摆放。
+        direction: zh_to_en
+        items:
+          - zh: 把书放在桌上。（原形）
+            answer: Lay the book on the table.
+            hint: 习惯/现在：用原形 V1
+          - zh: 她把婴儿放到了床上。（过去式）
+            answer: She laid the baby on the bed.
+            hint: 过去事件：用过去式 V2
+          - zh: 我把文件放在了他的桌上。（过去式）
+            answer: I laid the papers on his desk.
+            hint: 过去事件：用过去式 V2
+          - zh: 晚餐的餐桌已经摆好了。（过去分词（被动））
+            answer: The table had already been laid for dinner.
+            hint: 被动：be + 过去分词 V3
+      - key: 03-lay-forms-listen
+        type: pattern_drill
+        title: 听辨 lay 的形式
+        pattern: lay / laid / laid
+        patternMeaning: 把某样东西放下、摆放。
+        direction: en_to_zh
+        items:
+          - en: Lay the book on the table.
+            answer: 把书放在桌上。（原形）
+            hint: 先找时态线索，再判断是 V1 / V2 / V3
+          - en: She laid the baby on the bed.
+            answer: 她把婴儿放到了床上。（过去式）
+            hint: 先找时态线索，再判断是 V1 / V2 / V3
+          - en: I laid the papers on his desk.
+            answer: 我把文件放在了他的桌上。（过去式）
+            hint: 先找时态线索，再判断是 V1 / V2 / V3
+          - en: The table had already been laid for dinner.
+            answer: 晚餐的餐桌已经摆好了。（过去分词（被动））
+            hint: 先找时态线索，再判断是 V1 / V2 / V3
+      - key: 03-lay-form-ladder
+        type: sentence_decomposition
+        title: lay：从现在到过去再到完成
+        sourceKind: pattern
+        sourceText: lay / laid / laid
+        fullSentence: The table had already been laid for dinner.
+        fullSentenceZh: 晚餐的餐桌已经摆好了。
+        levels:
+          - level: 1
+            label: 现在/习惯（V1）
+            en: Lay the book on the table.
+            zh: 把书放在桌上。
+            hint: 习惯/现在：用原形 V1
+            highlight: ''
+          - level: 2
+            label: 过去事件（V2）
+            en: She laid the baby on the bed.
+            zh: 她把婴儿放到了床上。
+            hint: 过去事件：用过去式 V2
+            highlight: ''
+          - level: 3
+            label: 完成/被动（V3）
+            en: The table had already been laid for dinner.
+            zh: 晚餐的餐桌已经摆好了。
+            hint: 完成时或被动：用过去分词 V3
+            highlight: ''

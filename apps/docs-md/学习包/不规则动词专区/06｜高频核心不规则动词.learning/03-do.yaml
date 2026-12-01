@@ -1,0 +1,61 @@
+learning:
+  exercises:
+    pipeline:
+      - key: 03-do-forms
+        type: pattern_drill
+        title: do：三种形式选用
+        pattern: do / did / done
+        patternMeaning: 做；执行；疑问、否定与强调的助动词。
+        direction: zh_to_en
+        items:
+          - zh: 我今晚需要做点工作。（原形）
+            answer: I need to do some work tonight.
+            hint: 习惯/现在：用原形 V1
+          - zh: 我已经尽力了。（过去式）
+            answer: I did everything I could.
+            hint: 过去事件：用过去式 V2
+          - zh: 我已经做完了。（过去分词）
+            answer: I have done it already.
+            hint: 完成时或被动：用过去分词 V3
+      - key: 03-do-forms-listen
+        type: pattern_drill
+        title: 听辨 do 的形式
+        pattern: do / did / done
+        patternMeaning: 做；执行；疑问、否定与强调的助动词。
+        direction: en_to_zh
+        items:
+          - en: I need to do some work tonight.
+            answer: 我今晚需要做点工作。（原形）
+            hint: 先找时态线索，再判断是 V1 / V2 / V3
+          - en: I did everything I could.
+            answer: 我已经尽力了。（过去式）
+            hint: 先找时态线索，再判断是 V1 / V2 / V3
+          - en: I have done it already.
+            answer: 我已经做完了。（过去分词）
+            hint: 先找时态线索，再判断是 V1 / V2 / V3
+      - key: 03-do-form-ladder
+        type: sentence_decomposition
+        title: do：从现在到过去再到完成
+        sourceKind: pattern
+        sourceText: do / did / done
+        fullSentence: I have done it already.
+        fullSentenceZh: 我已经做完了。
+        levels:
+          - level: 1
+            label: 现在/习惯（V1）
+            en: I need to do some work tonight.
+            zh: 我今晚需要做点工作。
+            hint: 习惯/现在：用原形 V1
+            highlight: ''
+          - level: 2
+            label: 过去事件（V2）
+            en: I did everything I could.
+            zh: 我已经尽力了。
+            hint: 过去事件：用过去式 V2
+            highlight: ''
+          - level: 3
+            label: 完成/被动（V3）
+            en: I have done it already.
+            zh: 我已经做完了。
+            hint: 完成时或被动：用过去分词 V3
+            highlight: ''

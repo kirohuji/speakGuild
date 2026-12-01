@@ -1,0 +1,70 @@
+learning:
+  exercises:
+    pipeline:
+      - key: 06-bear-forms
+        type: pattern_drill
+        title: bear：三种形式选用
+        pattern: bear / bore / borne/born
+        patternMeaning: 承受、承担、携带、产生；`born` 主要用于出生相关表达。
+        direction: zh_to_en
+        items:
+          - zh: 我受不了这个声音。（原形）
+            answer: I can't bear the noise.
+            hint: 习惯/现在：用原形 V1
+          - zh: 他忍受着疼痛，没有抱怨。（过去式）
+            answer: He bore the pain without complaining.
+            hint: 过去事件：用过去式 V2
+          - zh: 费用由公司承担。（过去分词）
+            answer: The cost has been borne by the company.
+            hint: 完成时或被动：用过去分词 V3
+          - zh: 我出生在上海。（固定结构：be born ）
+            answer: I was born in Shanghai.
+            hint: 选用正确的 bear 形式
+          - zh: 她出生于2001年。（固定结构：be born ）
+            answer: She was born in 2001.
+            hint: 选用正确的 bear 形式
+      - key: 06-bear-forms-listen
+        type: pattern_drill
+        title: 听辨 bear 的形式
+        pattern: bear / bore / borne/born
+        patternMeaning: 承受、承担、携带、产生；`born` 主要用于出生相关表达。
+        direction: en_to_zh
+        items:
+          - en: I can't bear the noise.
+            answer: 我受不了这个声音。（原形）
+            hint: 先找时态线索，再判断是 V1 / V2 / V3
+          - en: He bore the pain without complaining.
+            answer: 他忍受着疼痛，没有抱怨。（过去式）
+            hint: 先找时态线索，再判断是 V1 / V2 / V3
+          - en: The cost has been borne by the company.
+            answer: 费用由公司承担。（过去分词）
+            hint: 先找时态线索，再判断是 V1 / V2 / V3
+          - en: I was born in Shanghai.
+            answer: 我出生在上海。（固定结构：be born ）
+            hint: 先找时态线索，再判断是 V1 / V2 / V3
+      - key: 06-bear-form-ladder
+        type: sentence_decomposition
+        title: bear：从现在到过去再到完成
+        sourceKind: pattern
+        sourceText: bear / bore / borne/born
+        fullSentence: The cost has been borne by the company.
+        fullSentenceZh: 费用由公司承担。
+        levels:
+          - level: 1
+            label: 现在/习惯（V1）
+            en: I can't bear the noise.
+            zh: 我受不了这个声音。
+            hint: 习惯/现在：用原形 V1
+            highlight: ''
+          - level: 2
+            label: 过去事件（V2）
+            en: He bore the pain without complaining.
+            zh: 他忍受着疼痛，没有抱怨。
+            hint: 过去事件：用过去式 V2
+            highlight: ''
+          - level: 3
+            label: 完成/被动（V3）
+            en: The cost has been borne by the company.
+            zh: 费用由公司承担。
+            hint: 完成时或被动：用过去分词 V3
+            highlight: ''

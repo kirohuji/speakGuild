@@ -1,0 +1,61 @@
+learning:
+  exercises:
+    pipeline:
+      - key: 05-let-forms
+        type: pattern_drill
+        title: let：三种形式选用
+        pattern: let / let / let
+        patternMeaning: 允许、让某人做某事。
+        direction: zh_to_en
+        items:
+          - zh: 到达后请告诉我。（原形）
+            answer: Please let me know when you arrive.
+            hint: 习惯/现在：用原形 V1
+          - zh: 她昨天让我借用了笔记本电脑。（过去式）
+            answer: She let me borrow her laptop yesterday.
+            hint: 过去事件：用过去式 V2
+          - zh: 这套公寓已经出租给一位新租客。（过去分词）
+            answer: The apartment has been let to a new tenant.
+            hint: 完成时或被动：用过去分词 V3
+      - key: 05-let-forms-listen
+        type: pattern_drill
+        title: 听辨 let 的形式
+        pattern: let / let / let
+        patternMeaning: 允许、让某人做某事。
+        direction: en_to_zh
+        items:
+          - en: Please let me know when you arrive.
+            answer: 到达后请告诉我。（原形）
+            hint: 先找时态线索，再判断是 V1 / V2 / V3
+          - en: She let me borrow her laptop yesterday.
+            answer: 她昨天让我借用了笔记本电脑。（过去式）
+            hint: 先找时态线索，再判断是 V1 / V2 / V3
+          - en: The apartment has been let to a new tenant.
+            answer: 这套公寓已经出租给一位新租客。（过去分词）
+            hint: 先找时态线索，再判断是 V1 / V2 / V3
+      - key: 05-let-form-ladder
+        type: sentence_decomposition
+        title: let：从现在到过去再到完成
+        sourceKind: pattern
+        sourceText: let / let / let
+        fullSentence: The apartment has been let to a new tenant.
+        fullSentenceZh: 这套公寓已经出租给一位新租客。
+        levels:
+          - level: 1
+            label: 现在/习惯（V1）
+            en: Please let me know when you arrive.
+            zh: 到达后请告诉我。
+            hint: 习惯/现在：用原形 V1
+            highlight: ''
+          - level: 2
+            label: 过去事件（V2）
+            en: She let me borrow her laptop yesterday.
+            zh: 她昨天让我借用了笔记本电脑。
+            hint: 过去事件：用过去式 V2
+            highlight: ''
+          - level: 3
+            label: 完成/被动（V3）
+            en: The apartment has been let to a new tenant.
+            zh: 这套公寓已经出租给一位新租客。
+            hint: 完成时或被动：用过去分词 V3
+            highlight: ''

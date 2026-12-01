@@ -1,0 +1,41 @@
+learning:
+  exercises:
+    pipeline:
+      - key: 01-build-forms
+        type: pattern_drill
+        title: build：三种形式选用
+        pattern: build / built / built
+        patternMeaning: 建造、建立
+        direction: zh_to_en
+        items:
+          - zh: "团队建造小型住宅。（\r）"
+            answer: The team builds small houses.
+            hint: 选用正确的 build 形式
+          - zh: "他们在 1998 年建造了这座桥。（\r）"
+            answer: They built the bridge in 1998.
+            hint: 选用正确的 build 形式
+          - zh: "他们已经建了三座桥。（\r）"
+            answer: They have built three bridges.
+            hint: 选用正确的 build 形式
+          - zh: 这座桥建于 1998 年。（过去式）
+            answer: The bridge was built in 1998.
+            hint: 过去事件：用过去式 V2
+      - key: 01-build-forms-listen
+        type: pattern_drill
+        title: 听辨 build 的形式
+        pattern: build / built / built
+        patternMeaning: 建造、建立
+        direction: en_to_zh
+        items:
+          - en: The team builds small houses.
+            answer: "团队建造小型住宅。（\r）"
+            hint: 先找时态线索，再判断是 V1 / V2 / V3
+          - en: They built the bridge in 1998.
+            answer: "他们在 1998 年建造了这座桥。（\r）"
+            hint: 先找时态线索，再判断是 V1 / V2 / V3
+          - en: They have built three bridges.
+            answer: "他们已经建了三座桥。（\r）"
+            hint: 先找时态线索，再判断是 V1 / V2 / V3
+          - en: The bridge was built in 1998.
+            answer: 这座桥建于 1998 年。（过去式）
+            hint: 先找时态线索，再判断是 V1 / V2 / V3

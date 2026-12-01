@@ -1,0 +1,41 @@
+learning:
+  exercises:
+    pipeline:
+      - key: 11-meet-forms
+        type: pattern_drill
+        title: meet：三种形式选用
+        pattern: meet / met / met
+        patternMeaning: 遇见、见面、满足
+        direction: zh_to_en
+        items:
+          - zh: "我们经常在车站见面。（\r）"
+            answer: We often meet at the station.
+            hint: 选用正确的 meet 形式
+          - zh: "我在大学认识了她。（\r）"
+            answer: I met her at university.
+            hint: 选用正确的 meet 形式
+          - zh: "我们以前见过。（\r）"
+            answer: We've met before.
+            hint: 选用正确的 meet 形式
+          - zh: "团队在车站被迎接。（**形式与使用：**meet → met，形式简短；met 可表示遇见。\r）"
+            answer: The team was met at the station.
+            hint: 选用正确的 meet 形式
+      - key: 11-meet-forms-listen
+        type: pattern_drill
+        title: 听辨 meet 的形式
+        pattern: meet / met / met
+        patternMeaning: 遇见、见面、满足
+        direction: en_to_zh
+        items:
+          - en: We often meet at the station.
+            answer: "我们经常在车站见面。（\r）"
+            hint: 先找时态线索，再判断是 V1 / V2 / V3
+          - en: I met her at university.
+            answer: "我在大学认识了她。（\r）"
+            hint: 先找时态线索，再判断是 V1 / V2 / V3
+          - en: We've met before.
+            answer: "我们以前见过。（\r）"
+            hint: 先找时态线索，再判断是 V1 / V2 / V3
+          - en: The team was met at the station.
+            answer: "团队在车站被迎接。（**形式与使用：**meet → met，形式简短；met 可表示遇见。\r）"
+            hint: 先找时态线索，再判断是 V1 / V2 / V3

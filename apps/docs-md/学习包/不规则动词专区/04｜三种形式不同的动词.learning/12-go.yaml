@@ -1,0 +1,35 @@
+learning:
+  exercises:
+    pipeline:
+      - key: 12-go-forms
+        type: pattern_drill
+        title: go：三种形式选用
+        pattern: go / went / gone
+        patternMeaning: go
+        direction: zh_to_en
+        items:
+          - zh: "我每周末都去那里。（\r）"
+            answer: I go there every weekend.
+            hint: 选用正确的 go 形式
+          - zh: "我们昨天去了博物馆。（\r）"
+            answer: We went to the museum yesterday.
+            hint: 选用正确的 go 形式
+          - zh: "他已经回家了。（## 使用要点\r）"
+            answer: He has gone home.
+            hint: 选用正确的 go 形式
+      - key: 12-go-forms-listen
+        type: pattern_drill
+        title: 听辨 go 的形式
+        pattern: go / went / gone
+        patternMeaning: go
+        direction: en_to_zh
+        items:
+          - en: I go there every weekend.
+            answer: "我每周末都去那里。（\r）"
+            hint: 先找时态线索，再判断是 V1 / V2 / V3
+          - en: We went to the museum yesterday.
+            answer: "我们昨天去了博物馆。（\r）"
+            hint: 先找时态线索，再判断是 V1 / V2 / V3
+          - en: He has gone home.
+            answer: "他已经回家了。（## 使用要点\r）"
+            hint: 先找时态线索，再判断是 V1 / V2 / V3

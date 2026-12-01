@@ -1,0 +1,61 @@
+learning:
+  exercises:
+    pipeline:
+      - key: 06-overrun-forms
+        type: pattern_drill
+        title: overrun：三种形式选用
+        pattern: overrun / overran / overrun
+        patternMeaning: '`overrun` 可以表示超过预定时间、预算或范围，也可以表示某地被大量人员、植物等占据。'
+        direction: zh_to_en
+        items:
+          - zh: 议程过长时，会议有时会超时。（原形）
+            answer: Meetings sometimes overrun when the agenda is too long.
+            hint: 习惯/现在：用原形 V1
+          - zh: 会议超时了三十分钟。（过去式）
+            answer: The meeting overran by thirty minutes.
+            hint: 过去事件：用过去式 V2
+          - zh: 这个项目已经超出了预算。（过去分词）
+            answer: The project has overrun its budget.
+            hint: 完成时或被动：用过去分词 V3
+      - key: 06-overrun-forms-listen
+        type: pattern_drill
+        title: 听辨 overrun 的形式
+        pattern: overrun / overran / overrun
+        patternMeaning: '`overrun` 可以表示超过预定时间、预算或范围，也可以表示某地被大量人员、植物等占据。'
+        direction: en_to_zh
+        items:
+          - en: Meetings sometimes overrun when the agenda is too long.
+            answer: 议程过长时，会议有时会超时。（原形）
+            hint: 先找时态线索，再判断是 V1 / V2 / V3
+          - en: The meeting overran by thirty minutes.
+            answer: 会议超时了三十分钟。（过去式）
+            hint: 先找时态线索，再判断是 V1 / V2 / V3
+          - en: The project has overrun its budget.
+            answer: 这个项目已经超出了预算。（过去分词）
+            hint: 先找时态线索，再判断是 V1 / V2 / V3
+      - key: 06-overrun-form-ladder
+        type: sentence_decomposition
+        title: overrun：从现在到过去再到完成
+        sourceKind: pattern
+        sourceText: overrun / overran / overrun
+        fullSentence: The project has overrun its budget.
+        fullSentenceZh: 这个项目已经超出了预算。
+        levels:
+          - level: 1
+            label: 现在/习惯（V1）
+            en: Meetings sometimes overrun when the agenda is too long.
+            zh: 议程过长时，会议有时会超时。
+            hint: 习惯/现在：用原形 V1
+            highlight: ''
+          - level: 2
+            label: 过去事件（V2）
+            en: The meeting overran by thirty minutes.
+            zh: 会议超时了三十分钟。
+            hint: 过去事件：用过去式 V2
+            highlight: ''
+          - level: 3
+            label: 完成/被动（V3）
+            en: The project has overrun its budget.
+            zh: 这个项目已经超出了预算。
+            hint: 完成时或被动：用过去分词 V3
+            highlight: ''

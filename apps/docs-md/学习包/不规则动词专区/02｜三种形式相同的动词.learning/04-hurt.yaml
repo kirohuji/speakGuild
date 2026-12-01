@@ -1,0 +1,67 @@
+learning:
+  exercises:
+    pipeline:
+      - key: 04-hurt-forms
+        type: pattern_drill
+        title: hurt：三种形式选用
+        pattern: hurt / hurt / hurt
+        patternMeaning: 使受伤、感到疼痛；也可指情感受到伤害。
+        direction: zh_to_en
+        items:
+          - zh: 小心别伤到自己。（原形）
+            answer: Be careful not to hurt yourself.
+            hint: 习惯/现在：用原形 V1
+          - zh: 我跑步时伤到了腿。（过去式）
+            answer: I hurt my leg while running.
+            hint: 过去事件：用过去式 V2
+          - zh: 我又弄伤了肩膀。（过去分词）
+            answer: I've hurt my shoulder again.
+            hint: 完成时或被动：用过去分词 V3
+          - zh: 有几个人在事故中受伤。（过去分词（被动））
+            answer: Several people were hurt in the accident.
+            hint: 被动：be + 过去分词 V3
+      - key: 04-hurt-forms-listen
+        type: pattern_drill
+        title: 听辨 hurt 的形式
+        pattern: hurt / hurt / hurt
+        patternMeaning: 使受伤、感到疼痛；也可指情感受到伤害。
+        direction: en_to_zh
+        items:
+          - en: Be careful not to hurt yourself.
+            answer: 小心别伤到自己。（原形）
+            hint: 先找时态线索，再判断是 V1 / V2 / V3
+          - en: I hurt my leg while running.
+            answer: 我跑步时伤到了腿。（过去式）
+            hint: 先找时态线索，再判断是 V1 / V2 / V3
+          - en: I've hurt my shoulder again.
+            answer: 我又弄伤了肩膀。（过去分词）
+            hint: 先找时态线索，再判断是 V1 / V2 / V3
+          - en: Several people were hurt in the accident.
+            answer: 有几个人在事故中受伤。（过去分词（被动））
+            hint: 先找时态线索，再判断是 V1 / V2 / V3
+      - key: 04-hurt-form-ladder
+        type: sentence_decomposition
+        title: hurt：从现在到过去再到完成
+        sourceKind: pattern
+        sourceText: hurt / hurt / hurt
+        fullSentence: I've hurt my shoulder again.
+        fullSentenceZh: 我又弄伤了肩膀。
+        levels:
+          - level: 1
+            label: 现在/习惯（V1）
+            en: Be careful not to hurt yourself.
+            zh: 小心别伤到自己。
+            hint: 习惯/现在：用原形 V1
+            highlight: ''
+          - level: 2
+            label: 过去事件（V2）
+            en: I hurt my leg while running.
+            zh: 我跑步时伤到了腿。
+            hint: 过去事件：用过去式 V2
+            highlight: ''
+          - level: 3
+            label: 完成/被动（V3）
+            en: I've hurt my shoulder again.
+            zh: 我又弄伤了肩膀。
+            hint: 完成时或被动：用过去分词 V3
+            highlight: ''

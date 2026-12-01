@@ -1,0 +1,29 @@
+learning:
+  exercises:
+    pipeline:
+      - key: 13-dream-forms
+        type: pattern_drill
+        title: dream：三种形式选用
+        pattern: dream / dreamed/dreamt / dreamed/dreamt
+        patternMeaning: 做梦、梦见；也可表示梦想。
+        direction: zh_to_en
+        items:
+          - zh: 我昨晚梦到你了。（过去式）
+            answer: I dreamed about you last night.
+            hint: 过去事件：用过去式 V2
+          - zh: 我昨晚梦到你了。（过去式）
+            answer: I dreamt about you last night.
+            hint: 过去事件：用过去式 V2
+      - key: 13-dream-forms-listen
+        type: pattern_drill
+        title: 听辨 dream 的形式
+        pattern: dream / dreamed/dreamt / dreamed/dreamt
+        patternMeaning: 做梦、梦见；也可表示梦想。
+        direction: en_to_zh
+        items:
+          - en: I dreamed about you last night.
+            answer: 我昨晚梦到你了。（过去式）
+            hint: 先找时态线索，再判断是 V1 / V2 / V3
+          - en: I dreamt about you last night.
+            answer: 我昨晚梦到你了。（过去式）
+            hint: 先找时态线索，再判断是 V1 / V2 / V3

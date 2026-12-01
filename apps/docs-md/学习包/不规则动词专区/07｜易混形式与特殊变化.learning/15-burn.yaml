@@ -1,0 +1,35 @@
+learning:
+  exercises:
+    pipeline:
+      - key: 15-burn-forms
+        type: pattern_drill
+        title: burn：三种形式选用
+        pattern: burn / burned/burnt / burned/burnt
+        patternMeaning: 燃烧、烧毁；也可表示烧坏或耗尽。
+        direction: zh_to_en
+        items:
+          - zh: 那座房子被烧毁了。（过去式）
+            answer: The house burned down.
+            hint: 过去事件：用过去式 V2
+          - zh: 那座房子被烧毁了。（过去式）
+            answer: The house burnt down.
+            hint: 过去事件：用过去式 V2
+          - zh: 我把吐司烤焦了。（burnt 作形容词 ）
+            answer: I made some burnt toast.
+            hint: 选用正确的 burn 形式
+      - key: 15-burn-forms-listen
+        type: pattern_drill
+        title: 听辨 burn 的形式
+        pattern: burn / burned/burnt / burned/burnt
+        patternMeaning: 燃烧、烧毁；也可表示烧坏或耗尽。
+        direction: en_to_zh
+        items:
+          - en: The house burned down.
+            answer: 那座房子被烧毁了。（过去式）
+            hint: 先找时态线索，再判断是 V1 / V2 / V3
+          - en: The house burnt down.
+            answer: 那座房子被烧毁了。（过去式）
+            hint: 先找时态线索，再判断是 V1 / V2 / V3
+          - en: I made some burnt toast.
+            answer: 我把吐司烤焦了。（burnt 作形容词 ）
+            hint: 先找时态线索，再判断是 V1 / V2 / V3

@@ -1,0 +1,35 @@
+learning:
+  exercises:
+    pipeline:
+      - key: 11-give-forms
+        type: pattern_drill
+        title: give：三种形式选用
+        pattern: give / gave / given
+        patternMeaning: give
+        direction: zh_to_en
+        items:
+          - zh: "给我一分钟。（\r）"
+            answer: Give me a minute.
+            hint: 选用正确的 give 形式
+          - zh: "她给了我一些有用的建议。（\r）"
+            answer: She gave me some useful advice.
+            hint: 选用正确的 give 形式
+          - zh: "他获得了又一次机会。（## 使用要点\r）"
+            answer: He has been given another chance.
+            hint: 选用正确的 give 形式
+      - key: 11-give-forms-listen
+        type: pattern_drill
+        title: 听辨 give 的形式
+        pattern: give / gave / given
+        patternMeaning: give
+        direction: en_to_zh
+        items:
+          - en: Give me a minute.
+            answer: "给我一分钟。（\r）"
+            hint: 先找时态线索，再判断是 V1 / V2 / V3
+          - en: She gave me some useful advice.
+            answer: "她给了我一些有用的建议。（\r）"
+            hint: 先找时态线索，再判断是 V1 / V2 / V3
+          - en: He has been given another chance.
+            answer: "他获得了又一次机会。（## 使用要点\r）"
+            hint: 先找时态线索，再判断是 V1 / V2 / V3

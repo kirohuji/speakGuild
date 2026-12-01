@@ -1,0 +1,41 @@
+learning:
+  exercises:
+    pipeline:
+      - key: 14-sleep-forms
+        type: pattern_drill
+        title: sleep：三种形式选用
+        pattern: sleep / slept / slept
+        patternMeaning: 睡觉
+        direction: zh_to_en
+        items:
+          - zh: "我通常睡七个小时。（\r）"
+            answer: I usually sleep for seven hours.
+            hint: 选用正确的 sleep 形式
+          - zh: "我昨晚没睡好。（\r）"
+            answer: I slept badly last night.
+            hint: 选用正确的 sleep 形式
+          - zh: "我最近一直没睡好。（\r）"
+            answer: I haven't slept well lately.
+            hint: 选用正确的 sleep 形式
+          - zh: 闹钟响时我已经睡了九个小时。（过去式）
+            answer: I'd slept for nine hours when the alarm rang.
+            hint: 过去事件：用过去式 V2
+      - key: 14-sleep-forms-listen
+        type: pattern_drill
+        title: 听辨 sleep 的形式
+        pattern: sleep / slept / slept
+        patternMeaning: 睡觉
+        direction: en_to_zh
+        items:
+          - en: I usually sleep for seven hours.
+            answer: "我通常睡七个小时。（\r）"
+            hint: 先找时态线索，再判断是 V1 / V2 / V3
+          - en: I slept badly last night.
+            answer: "我昨晚没睡好。（\r）"
+            hint: 先找时态线索，再判断是 V1 / V2 / V3
+          - en: I haven't slept well lately.
+            answer: "我最近一直没睡好。（\r）"
+            hint: 先找时态线索，再判断是 V1 / V2 / V3
+          - en: I'd slept for nine hours when the alarm rang.
+            answer: 闹钟响时我已经睡了九个小时。（过去式）
+            hint: 先找时态线索，再判断是 V1 / V2 / V3

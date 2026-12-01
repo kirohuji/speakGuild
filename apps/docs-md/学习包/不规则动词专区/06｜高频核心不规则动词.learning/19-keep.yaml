@@ -1,0 +1,61 @@
+learning:
+  exercises:
+    pipeline:
+      - key: 19-keep-forms
+        type: pattern_drill
+        title: keep：三种形式选用
+        pattern: keep / kept / kept
+        patternMeaning: 保持；保留；继续。
+        direction: zh_to_en
+        items:
+          - zh: 请让门开着。（原形）
+            answer: Please keep the door open.
+            hint: 习惯/现在：用原形 V1
+          - zh: 他不停地说了一个小时。（过去式）
+            answer: He kept talking for an hour.
+            hint: 过去事件：用过去式 V2
+          - zh: 你的信我一直都留着。（过去分词）
+            answer: I have kept all your letters.
+            hint: 完成时或被动：用过去分词 V3
+      - key: 19-keep-forms-listen
+        type: pattern_drill
+        title: 听辨 keep 的形式
+        pattern: keep / kept / kept
+        patternMeaning: 保持；保留；继续。
+        direction: en_to_zh
+        items:
+          - en: Please keep the door open.
+            answer: 请让门开着。（原形）
+            hint: 先找时态线索，再判断是 V1 / V2 / V3
+          - en: He kept talking for an hour.
+            answer: 他不停地说了一个小时。（过去式）
+            hint: 先找时态线索，再判断是 V1 / V2 / V3
+          - en: I have kept all your letters.
+            answer: 你的信我一直都留着。（过去分词）
+            hint: 先找时态线索，再判断是 V1 / V2 / V3
+      - key: 19-keep-form-ladder
+        type: sentence_decomposition
+        title: keep：从现在到过去再到完成
+        sourceKind: pattern
+        sourceText: keep / kept / kept
+        fullSentence: I have kept all your letters.
+        fullSentenceZh: 你的信我一直都留着。
+        levels:
+          - level: 1
+            label: 现在/习惯（V1）
+            en: Please keep the door open.
+            zh: 请让门开着。
+            hint: 习惯/现在：用原形 V1
+            highlight: ''
+          - level: 2
+            label: 过去事件（V2）
+            en: He kept talking for an hour.
+            zh: 他不停地说了一个小时。
+            hint: 过去事件：用过去式 V2
+            highlight: ''
+          - level: 3
+            label: 完成/被动（V3）
+            en: I have kept all your letters.
+            zh: 你的信我一直都留着。
+            hint: 完成时或被动：用过去分词 V3
+            highlight: ''

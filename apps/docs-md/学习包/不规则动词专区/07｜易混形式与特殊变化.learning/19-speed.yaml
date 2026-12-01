@@ -1,0 +1,70 @@
+learning:
+  exercises:
+    pipeline:
+      - key: 19-speed-forms
+        type: pattern_drill
+        title: speed：三种形式选用
+        pattern: speed / sped/speeded / sped/speeded
+        patternMeaning: 加速、快速移动。
+        direction: zh_to_en
+        items:
+          - zh: 那辆车飞快开走了。（过去式）
+            answer: The car sped away.
+            hint: 过去事件：用过去式 V2
+          - zh: 这个流程被加快了。（过去分词）
+            answer: The process was speeded up.
+            hint: 完成时或被动：用过去分词 V3
+          - zh: "我找到了钥匙。（\r）"
+            answer: I found my keys.
+            hint: 选用正确的 speed 形式
+          - zh: 这家公司成立于1998年。（原形）
+            answer: The company was founded in 1998.
+            hint: 习惯/现在：用原形 V1
+          - zh: "那棵树在暴风雨中倒下了。（\r）"
+            answer: The tree fell during the storm.
+            hint: 选用正确的 speed 形式
+      - key: 19-speed-forms-listen
+        type: pattern_drill
+        title: 听辨 speed 的形式
+        pattern: speed / sped/speeded / sped/speeded
+        patternMeaning: 加速、快速移动。
+        direction: en_to_zh
+        items:
+          - en: The car sped away.
+            answer: 那辆车飞快开走了。（过去式）
+            hint: 先找时态线索，再判断是 V1 / V2 / V3
+          - en: The process was speeded up.
+            answer: 这个流程被加快了。（过去分词）
+            hint: 先找时态线索，再判断是 V1 / V2 / V3
+          - en: I found my keys.
+            answer: "我找到了钥匙。（\r）"
+            hint: 先找时态线索，再判断是 V1 / V2 / V3
+          - en: The company was founded in 1998.
+            answer: 这家公司成立于1998年。（原形）
+            hint: 先找时态线索，再判断是 V1 / V2 / V3
+      - key: 19-speed-form-ladder
+        type: sentence_decomposition
+        title: speed：从现在到过去再到完成
+        sourceKind: pattern
+        sourceText: speed / sped/speeded / sped/speeded
+        fullSentence: The process was speeded up.
+        fullSentenceZh: 这个流程被加快了。
+        levels:
+          - level: 1
+            label: 现在/习惯（V1）
+            en: The company was founded in 1998.
+            zh: 这家公司成立于1998年。
+            hint: 习惯/现在：用原形 V1
+            highlight: ''
+          - level: 2
+            label: 过去事件（V2）
+            en: The car sped away.
+            zh: 那辆车飞快开走了。
+            hint: 过去事件：用过去式 V2
+            highlight: ''
+          - level: 3
+            label: 完成/被动（V3）
+            en: The process was speeded up.
+            zh: 这个流程被加快了。
+            hint: 完成时或被动：用过去分词 V3
+            highlight: ''

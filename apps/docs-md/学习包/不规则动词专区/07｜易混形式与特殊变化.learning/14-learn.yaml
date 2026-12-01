@@ -1,0 +1,29 @@
+learning:
+  exercises:
+    pipeline:
+      - key: 14-learn-forms
+        type: pattern_drill
+        title: learn：三种形式选用
+        pattern: learn / learned/learnt / learned/learnt
+        patternMeaning: 学习、学会、得知。
+        direction: zh_to_en
+        items:
+          - zh: 我从他那里学到了很多。（过去式）
+            answer: I learned a lot from him.
+            hint: 过去事件：用过去式 V2
+          - zh: 我从他那里学到了很多。（过去式）
+            answer: I learnt a lot from him.
+            hint: 过去事件：用过去式 V2
+      - key: 14-learn-forms-listen
+        type: pattern_drill
+        title: 听辨 learn 的形式
+        pattern: learn / learned/learnt / learned/learnt
+        patternMeaning: 学习、学会、得知。
+        direction: en_to_zh
+        items:
+          - en: I learned a lot from him.
+            answer: 我从他那里学到了很多。（过去式）
+            hint: 先找时态线索，再判断是 V1 / V2 / V3
+          - en: I learnt a lot from him.
+            answer: 我从他那里学到了很多。（过去式）
+            hint: 先找时态线索，再判断是 V1 / V2 / V3

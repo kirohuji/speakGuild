@@ -1,0 +1,35 @@
+learning:
+  exercises:
+    pipeline:
+      - key: 04-come-forms
+        type: pattern_drill
+        title: come：三种形式选用
+        pattern: come / came / come
+        patternMeaning: come
+        direction: zh_to_en
+        items:
+          - zh: "我经常下班后来这里。（\r）"
+            answer: I often come here after work.
+            hint: 选用正确的 come 形式
+          - zh: "她昨晚很晚才回家。（\r）"
+            answer: She came home late last night.
+            hint: 选用正确的 come 形式
+          - zh: "他已经来到办公室了。（## 使用要点\r）"
+            answer: He has come to the office.
+            hint: 选用正确的 come 形式
+      - key: 04-come-forms-listen
+        type: pattern_drill
+        title: 听辨 come 的形式
+        pattern: come / came / come
+        patternMeaning: come
+        direction: en_to_zh
+        items:
+          - en: I often come here after work.
+            answer: "我经常下班后来这里。（\r）"
+            hint: 先找时态线索，再判断是 V1 / V2 / V3
+          - en: She came home late last night.
+            answer: "她昨晚很晚才回家。（\r）"
+            hint: 先找时态线索，再判断是 V1 / V2 / V3
+          - en: He has come to the office.
+            answer: "他已经来到办公室了。（## 使用要点\r）"
+            hint: 先找时态线索，再判断是 V1 / V2 / V3

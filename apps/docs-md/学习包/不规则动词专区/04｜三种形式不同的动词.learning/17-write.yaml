@@ -1,0 +1,35 @@
+learning:
+  exercises:
+    pipeline:
+      - key: 17-write-forms
+        type: pattern_drill
+        title: write：三种形式选用
+        pattern: write / wrote / written
+        patternMeaning: write
+        direction: zh_to_en
+        items:
+          - zh: "我每天晚上写日记。（\r）"
+            answer: I write in my journal every evening.
+            hint: 选用正确的 write 形式
+          - zh: "她上周写了这篇文章。（\r）"
+            answer: She wrote the article last week.
+            hint: 选用正确的 write 形式
+          - zh: "我今天已经写了三页。（## 使用要点\r）"
+            answer: I've written three pages today.
+            hint: 选用正确的 write 形式
+      - key: 17-write-forms-listen
+        type: pattern_drill
+        title: 听辨 write 的形式
+        pattern: write / wrote / written
+        patternMeaning: write
+        direction: en_to_zh
+        items:
+          - en: I write in my journal every evening.
+            answer: "我每天晚上写日记。（\r）"
+            hint: 先找时态线索，再判断是 V1 / V2 / V3
+          - en: She wrote the article last week.
+            answer: "她上周写了这篇文章。（\r）"
+            hint: 先找时态线索，再判断是 V1 / V2 / V3
+          - en: I've written three pages today.
+            answer: "我今天已经写了三页。（## 使用要点\r）"
+            hint: 先找时态线索，再判断是 V1 / V2 / V3
