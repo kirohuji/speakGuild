@@ -37,7 +37,7 @@
 
 2026-12-01 播放失败定位：实际错误出在 `manifest.export`，请求每页 500 条触发 SQLite 的 100 条限制，尚未进入音频读取。已将清单导出与 repository 全量读取改为 100，并通过真实 SQLite 读取 505 条的跨页回归；页面与命令 ID 不再直接依赖 `crypto.randomUUID()`。界面保留原布局，错误提示补充实际原因，日志以 `[MANYU_LEARNING_AUDIO] failure` 给出阶段和错误码。
 
-2026-12-01 锁屏暂停进度时钟调整：前一版虽然把词、例句和静音合为一个媒体项，仍在播放／暂停和 transport 回调中手动采样并重写系统的 elapsed／rate。普通播放快照及“暂停后音频位置冻结”不能证明系统卡没有瞬时跳变。iOS 16+ 已改用 `MPNowPlayingSession.automaticallyPublishesNowPlayingInfo`，但真机反馈仍有跳动，因此继续改为上述本地成品文件方案。当前能力日志应包含 `build=local-file-v2-20261201 nowPlaying=playerClock`；iOS 15 保留 `legacyManual` 兼容路径。
+2026-12-02 锁屏进度：`playerAnchored`——关闭自动发布；播放中 ~10Hz 用 AVPlayer.currentTime 重锚定（限制墙钟超前）；暂停钉精确 player 时间；遥控同步；pause 后 550ms 禁用 playCommand。能力日志：`build=local-file-v2-player-anchored-20261202 nowPlaying=playerAnchored`。
 
 ## 1 如何控制复杂度
 

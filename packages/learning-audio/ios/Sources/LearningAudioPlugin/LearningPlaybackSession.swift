@@ -40,13 +40,24 @@ final class LearningPlaybackSession {
     private var seekRevision = 0
     private var seekInProgress = false
     private var interrupted = false
-    private var lastNowPlayingKey: String?
-    // iOS 16+ publishes elapsed/rate directly from AVPlayer's timebase. Never
-    // write a second elapsed/rate dictionary while automatic publishing is on.
+    // Now Playing = AVPlayer only. Auto-publish still lets Control Center
+    // wall-clock interpolate between updates (flash on pause). We publish
+    // elapsed from currentTime ourselves: ~10Hz while playing, exact player
+    // freeze on pause. Never a leading "visual" clock.
+    private enum NowPlayingEvent: String {
+        case play, pause, seek, item, transport, interrupt, preview, tick
+    }
     private var systemNowPlayingSession: AnyObject?
     private var activatingNowPlayingSession = false
     private var nowPlayingTransport: AVPlayer?
     private var currentItemObservation: NSKeyValueObservation?
+    private var lastPublishedElapsedMs: Double = -1
+    private var lastPublishedRate: Double = -1
+    private var lastNowPlayingPublishUptime: TimeInterval = 0
+    private var nowPlayingTick: Timer?
+    private var remoteToggleCooldownUntil: TimeInterval = 0
+    private var remoteIgnorePlayUntil: TimeInterval = 0
+    private var remotePlayCommandResumeAt: TimeInterval = 0
     private(set) var manualNowPlayingWriteCount = 0
     private var replacingCurrent = false
     private var completedRunId: String?
@@ -103,7 +114,9 @@ final class LearningPlaybackSession {
                                                        queue: .main) { [weak self] _ in
             Task { @MainActor in
                 guard let self, self.manifest != nil else { return }
-                // Progress never writes Now Playing and never drives the queue.
+                // Do not republish Now Playing on the progress timer — rewriting
+                // elapsed while rate=1 resets the system interpolator and jitters
+                // the lock-screen scrubber. Pause/play publish the player clock.
                 if UIApplication.shared.applicationState == .active { self.emit() }
                 if ProcessInfo.processInfo.systemUptime - self.lastCheckpointUptime >= 5 { self.saveBookmark() }
             }
@@ -329,12 +342,7 @@ final class LearningPlaybackSession {
 
     func waitForCleanup() async { await cleanupTask?.value }
 
-    var usesSystemNowPlayingClock: Bool {
-        if #available(iOS 16.0, *), let session = systemNowPlayingSession as? MPNowPlayingSession {
-            return session.automaticallyPublishesNowPlayingInfo
-        }
-        return false
-    }
+    var usesSystemNowPlayingClock: Bool { false }
 
     var systemNowPlayingIsActive: Bool {
         if #available(iOS 16.0, *), let session = systemNowPlayingSession as? MPNowPlayingSession { return session.isActive }
@@ -369,8 +377,7 @@ final class LearningPlaybackSession {
             previewWantedPlaying = true
             try activateAudioSession()
             previewPlayer?.play()
-            publishNowPlaying(force: true)
-            logNowPlayingTransport("playPreview")
+            syncNowPlaying(.play)
             emit()
             return
         }
@@ -387,19 +394,18 @@ final class LearningPlaybackSession {
         } else if player.currentItem != nil, !seekInProgress, !replacingCurrent { player.play() }
         else { status = "waiting"; scheduleFill() }
         schedulePrefetch()
-        publishNowPlaying(force: true)
-        logNowPlayingTransport("play")
+        syncNowPlaying(.play)
         emit()
     }
 
     private func pause(reason: String) {
+        stopNowPlayingTick()
         if previewAssetId != nil {
             previewWantedPlaying = false
             previewPlayer?.pause()
             if reason != "user" { previewResumeMain = false }
             self.reason = reason
-            publishNowPlaying(force: true)
-            logNowPlayingTransport("pausePreview")
+            publishNowPlaying(.pause, rate: 0)
             emit()
             return
         }
@@ -409,8 +415,8 @@ final class LearningPlaybackSession {
         if manifest != nil, status != "ended", status != "failed" {
             status = player.currentItem == nil && lastRun == nil ? "preparing" : "paused"
         }
-        publishNowPlaying(force: true)
-        logNowPlayingTransport("pause")
+        // Exact player time + rate=0 together. Tick kept wall-clock lead ≤100ms.
+        publishNowPlaying(.pause, rate: 0)
         saveBookmark()
         emit()
     }
@@ -427,7 +433,7 @@ final class LearningPlaybackSession {
         prefetchTask?.cancel()
         prefetchTask = nil
         player.pause()
-        publishNowPlaying(force: true)
+        syncNowPlaying(.seek)
         for item in player.items() where item !== player.currentItem { player.remove(item) }
         replacingCurrent = player.currentItem != nil
         completedRunId = nil
@@ -457,7 +463,7 @@ final class LearningPlaybackSession {
         player.pause()
         status = "paused"
         reason = "seek"
-        publishNowPlaying(force: true)
+        syncNowPlaying(.seek)
         let target = min(run.prepared.durationMs, max(0, positionMs))
         player.seek(to: CMTime(seconds: target / 1000, preferredTimescale: 48000),
                     toleranceBefore: .zero, toleranceAfter: .zero) { [weak self] finished in
@@ -472,7 +478,7 @@ final class LearningPlaybackSession {
                     do { try self.activateAudioSession(); self.player.play() }
                     catch { self.fail(error) }
                 }
-                self.publishNowPlaying(force: true)
+                self.syncNowPlaying(.seek)
                 self.saveBookmark()
                 self.emit()
             }
@@ -604,7 +610,7 @@ final class LearningPlaybackSession {
             runs = runs.filter { live.contains($0.key) }
             if restorePositionMs == nil {
                 status = !desiredPlaying ? "paused" : (player.timeControlStatus == .playing ? "playing" : "waiting")
-                publishNowPlaying(force: true)
+                syncNowPlaying(.item)
                 saveBookmark()
             }
         }
@@ -628,7 +634,7 @@ final class LearningPlaybackSession {
             status = desiredPlaying ? "waiting" : "paused"
             scheduleFill()
         }
-        publishNowPlaying(force: true)
+        syncNowPlaying(.item)
         emit()
     }
 
@@ -647,15 +653,30 @@ final class LearningPlaybackSession {
         guard manifest != nil, !seekInProgress, restorePositionMs == nil,
               status != "ended", status != "failed" else { return }
         switch player.timeControlStatus {
-        case .playing: status = "playing"; reason = nil
-        case .waitingToPlayAtSpecifiedRate: status = desiredPlaying ? "waiting" : "paused"
+        case .playing:
+            status = "playing"
+            reason = nil
+        case .waitingToPlayAtSpecifiedRate:
+            status = desiredPlaying ? "waiting" : "paused"
         case .paused:
             if status != "ended" && status != "failed" && status != "preparing" {
                 status = desiredPlaying ? "waiting" : "paused"
             }
         @unknown default: break
         }
-        publishNowPlaying()
+        // User pause already froze the card — do not rewrite elapsed.
+        if !desiredPlaying && player.timeControlStatus == .paused {
+            emit()
+            return
+        }
+        if player.timeControlStatus == .playing {
+            publishNowPlaying(.transport, rate: 1)
+            startNowPlayingTick()
+        } else {
+            // Waiting/stall: rate=0 at the real player time so the bar cannot run.
+            stopNowPlayingTick()
+            publishNowPlaying(.transport, rate: 0)
+        }
         emit()
     }
 
@@ -667,12 +688,14 @@ final class LearningPlaybackSession {
         try audio.setActive(true)
         if #available(iOS 16.0, *), systemNowPlayingSession == nil {
             let session = MPNowPlayingSession(players: [player])
+            // We own elapsed/rate so wall-clock lead stays inside one tick.
+            session.automaticallyPublishesNowPlayingInfo = false
             systemNowPlayingSession = session
             nowPlayingTransport = player
         }
         if #available(iOS 16.0, *), let session = systemNowPlayingSession as? MPNowPlayingSession,
-           !session.automaticallyPublishesNowPlayingInfo {
-            session.automaticallyPublishesNowPlayingInfo = true
+           session.automaticallyPublishesNowPlayingInfo {
+            session.automaticallyPublishesNowPlayingInfo = false
         }
         if remoteTargets.isEmpty { registerRemoteCommands() }
         UIApplication.shared.beginReceivingRemoteControlEvents()
@@ -688,8 +711,7 @@ final class LearningPlaybackSession {
     private func setNowPlayingMetadata(_ item: AVPlayerItem, entry: LearningEntry, runId: String) {
         guard let manifest else { return }
         if #available(iOS 16.0, *) {
-            // Static content only. AVPlayer owns duration, elapsed, rate and
-            // progress; pause/resume must never rewrite these keys manually.
+            // Static identity only. Elapsed/rate/duration come from AVPlayer.
             item.nowPlayingInfo = [
                 MPMediaItemPropertyTitle: entry.title,
                 MPMediaItemPropertyArtist: manifest.title,
@@ -720,62 +742,210 @@ final class LearningPlaybackSession {
                 let active = await session.becomeActiveIfPossible()
                 guard let self, self.systemNowPlayingSession === session else { return }
                 self.activatingNowPlayingSession = false
-                NSLog("%@", "[MANYU_LEARNING_AUDIO] nowPlaying.active mode=playerClock active=\(active)")
+                NSLog("%@", "[MANYU_LEARNING_AUDIO] nowPlaying.active mode=playerAnchored active=\(active)")
             }
         }
     }
 
-    private func publishNowPlaying(force: Bool = false) {
-        guard let run = lastRun, let manifest, restorePositionMs == nil else { return }
-        if #available(iOS 16.0, *) {
-            setRemoteEnabled(true)
-            activateSystemNowPlayingSession()
-            return
-        }
+    private func rawPlayerMs() -> Double {
         let transport = previewPlayer ?? player
-        let wantsPlaying = previewAssetId == nil ? desiredPlaying : previewWantedPlaying
-        let rate = wantsPlaying && !interrupted && (previewAssetId != nil || (status != "ended" && status != "failed"))
-            && transport.timeControlStatus == .playing && !seekInProgress ? 1.0 : 0.0
-        let key = run.id + ":" + (previewAssetId ?? "main") + ":" + String(rate)
-        guard force || key != lastNowPlayingKey else { return }
-        lastNowPlayingKey = key
-        manualNowPlayingWriteCount += 1
-        MPNowPlayingInfoCenter.default().nowPlayingInfo = [
-            MPMediaItemPropertyTitle: run.prepared.entry.title,
-            MPMediaItemPropertyArtist: manifest.title,
-            MPMediaItemPropertyAlbumTitle: "漫语町",
-            MPMediaItemPropertyPlaybackDuration: (previewPrepared ?? run.prepared).durationMs / 1000,
-            MPNowPlayingInfoPropertyElapsedPlaybackTime: previewPlayer.map { max(0, $0.currentTime().seconds.isFinite ? $0.currentTime().seconds : 0) } ?? positionMs / 1000,
-            MPNowPlayingInfoPropertyPlaybackRate: rate,
-            MPNowPlayingInfoPropertyDefaultPlaybackRate: 1.0
-        ]
-        setRemoteEnabled(true)
+        let value = transport.currentTime().seconds
+        return value.isFinite ? max(0, value * 1000) : 0
     }
 
-    private func logNowPlayingTransport(_ action: String) {
-        let info = nowPlayingInfoSnapshot
-        let transport = previewPlayer ?? player
-        let time = transport.currentTime().seconds
-        let fields: [String: Any] = [
-            "action": action, "mode": usesSystemNowPlayingClock ? "playerClock" : "legacyManual",
-            "assetType": (previewPrepared ?? lastRun?.prepared)?.playbackURL == nil ? "composition" : "localM4A",
-            "runId": lastRun?.id ?? "none", "positionMs": time.isFinite ? time * 1000 : 0,
-            "systemElapsedMs": ((info?[MPNowPlayingInfoPropertyElapsedPlaybackTime] as? NSNumber)?.doubleValue ?? 0) * 1000,
-            "systemRate": (info?[MPNowPlayingInfoPropertyPlaybackRate] as? NSNumber)?.doubleValue ?? 0,
-            "systemDurationMs": ((info?[MPMediaItemPropertyPlaybackDuration] as? NSNumber)?.doubleValue ?? 0) * 1000,
-            "systemProgress": (info?[MPNowPlayingInfoPropertyPlaybackProgress] as? NSNumber)?.doubleValue ?? -1,
-            "manualClockWrites": manualNowPlayingWriteCount,
-        ]
-        if let data = try? JSONSerialization.data(withJSONObject: fields, options: [.sortedKeys]),
-           let value = String(data: data, encoding: .utf8) {
-            NSLog("%@", "[MANYU_LEARNING_AUDIO] nowPlaying.transport " + value)
+    private func startNowPlayingTick() {
+        guard nowPlayingTick == nil else { return }
+        let timer = Timer(timeInterval: 0.1, repeats: true) { [weak self] _ in
+            Task { @MainActor in self?.nowPlayingTickFired() }
         }
+        RunLoop.main.add(timer, forMode: .common)
+        nowPlayingTick = timer
+    }
+
+    private func stopNowPlayingTick() {
+        nowPlayingTick?.invalidate()
+        nowPlayingTick = nil
+    }
+
+    private func nowPlayingTickFired() {
+        let wantsPlaying = previewAssetId == nil ? desiredPlaying : previewWantedPlaying
+        let transport = previewPlayer ?? player
+        guard wantsPlaying, !interrupted, !seekInProgress, transport.timeControlStatus == .playing else {
+            stopNowPlayingTick()
+            if lastPublishedRate != 0 { publishNowPlaying(.tick, rate: 0) }
+            return
+        }
+        publishNowPlaying(.tick, rate: 1)
+    }
+
+    private func syncNowPlaying(_ event: NowPlayingEvent) {
+        let wantsPlaying = previewAssetId == nil ? desiredPlaying : previewWantedPlaying
+        let transport = previewPlayer ?? player
+        let playing = wantsPlaying && !interrupted && !seekInProgress
+            && transport.timeControlStatus == .playing
+            && (previewAssetId != nil || (status != "ended" && status != "failed"))
+        if playing {
+            publishNowPlaying(event, rate: 1)
+            startNowPlayingTick()
+        } else {
+            stopNowPlayingTick()
+            // play() often lands in .waiting first. Do not rewrite rate=0 on an
+            // already-frozen pause card — the following transport rate=1 is enough.
+            if event == .play {
+                setRemoteEnabled(true)
+                activateSystemNowPlayingSession()
+                return
+            }
+            publishNowPlaying(event, rate: 0)
+        }
+    }
+
+    /// Always publishes raw AVPlayer time. Never a wall-clock visual lead.
+    private func publishNowPlaying(_ event: NowPlayingEvent, rate: Double) {
+        guard let run = lastRun, let manifest, restorePositionMs == nil else { return }
+        let transport = previewPlayer ?? player
+        let playerMs = rawPlayerMs()
+        let durationMs = (previewPrepared ?? run.prepared).durationMs
+        let durationSeconds = durationMs / 1000
+        let clampedMs = min(max(0, playerMs), max(0, durationMs))
+        let wallLeadMs = lastPublishedRate > 0
+            ? lastPublishedElapsedMs + (ProcessInfo.processInfo.systemUptime - lastNowPlayingPublishUptime) * 1000 - playerMs
+            : 0
+        if event == .transport || event == .tick,
+           abs(clampedMs - lastPublishedElapsedMs) < 12, abs(rate - lastPublishedRate) < 0.01 {
+            return
+        }
+        lastPublishedElapsedMs = clampedMs
+        lastPublishedRate = rate
+        lastNowPlayingPublishUptime = ProcessInfo.processInfo.systemUptime
+        manualNowPlayingWriteCount += 1
+        var info: [String: Any]
+        if #available(iOS 16.0, *), let session = systemNowPlayingSession as? MPNowPlayingSession {
+            info = session.nowPlayingInfoCenter.nowPlayingInfo ?? [:]
+        } else {
+            info = MPNowPlayingInfoCenter.default().nowPlayingInfo ?? [:]
+        }
+        info[MPMediaItemPropertyTitle] = (previewPrepared ?? run.prepared).entry.title
+        info[MPMediaItemPropertyArtist] = manifest.title
+        info[MPMediaItemPropertyAlbumTitle] = "漫语町"
+        info[MPNowPlayingInfoPropertyExternalContentIdentifier] = manifest.id + ":" + run.id
+        info[MPMediaItemPropertyPlaybackDuration] = durationSeconds
+        info[MPNowPlayingInfoPropertyElapsedPlaybackTime] = clampedMs / 1000
+        info[MPNowPlayingInfoPropertyPlaybackRate] = rate
+        info[MPNowPlayingInfoPropertyDefaultPlaybackRate] = 1.0
+        if #available(iOS 16.0, *), let session = systemNowPlayingSession as? MPNowPlayingSession {
+            session.nowPlayingInfoCenter.nowPlayingInfo = info
+        } else {
+            MPNowPlayingInfoCenter.default().nowPlayingInfo = info
+        }
+        setRemoteEnabled(true)
+        activateSystemNowPlayingSession()
+        if event != .tick {
+            let fields: [String: Any] = [
+                "event": event.rawValue,
+                "mode": "playerAnchored",
+                "runId": run.id,
+                "timeControl": transport.timeControlStatus.rawValue,
+                "playerMs": playerMs,
+                "publishedMs": clampedMs,
+                "publishedRate": rate,
+                "wallLeadBeforeMs": wallLeadMs,
+                "desiredPlaying": desiredPlaying,
+                "writes": manualNowPlayingWriteCount,
+            ]
+            if let data = try? JSONSerialization.data(withJSONObject: fields, options: [.sortedKeys]),
+               let value = String(data: data, encoding: .utf8) {
+                NSLog("%@", "[MANYU_LEARNING_AUDIO] nowPlaying.publish " + value)
+            }
+        }
+    }
+
+    /// Lock-screen remotes finish play/pause/seek before returning .success.
+    nonisolated private static func onSessionMain<T>(_ body: () throws -> T) rethrows -> T {
+        if Thread.isMainThread {
+            return try MainActor.assumeIsolated(body)
+        }
+        return try DispatchQueue.main.sync {
+            try MainActor.assumeIsolated(body)
+        }
+    }
+
+    private func handleRemoteCommandSync(_ type: String) -> MPRemoteCommandHandlerStatus {
+        guard let session = sessionId else { return .commandFailed }
+        let now = ProcessInfo.processInfo.systemUptime
+        let wantsPlaying = previewAssetId == nil ? desiredPlaying : previewWantedPlaying
+        // One lock-screen tap can deliver pause then play (or toggle) within ms.
+        // Playing again undoes the freeze and the scrubber jumps.
+        let action: String
+        if type == "toggle" {
+            if now < remoteToggleCooldownUntil {
+                NSLog("%@", String(format: "[MANYU_LEARNING_AUDIO] nowPlaying remote=toggle suppressed remain=%.0fms",
+                                   (remoteToggleCooldownUntil - now) * 1000))
+                return .success
+            }
+            action = wantsPlaying ? "pause" : "play"
+        } else {
+            action = type
+        }
+        if action == "play", now < remoteIgnorePlayUntil {
+            NSLog("%@", String(format: "[MANYU_LEARNING_AUDIO] nowPlaying remote=%@->play suppressed after pause remain=%.0fms player=%.0f",
+                               type, (remoteIgnorePlayUntil - now) * 1000, rawPlayerMs()))
+            return .success
+        }
+        let beforePlayer = rawPlayerMs()
+        NSLog("%@", String(format: "[MANYU_LEARNING_AUDIO] nowPlaying remote=%@->%@ desiredPlaying=%@ player=%.0f",
+                           type, action, String(desiredPlaying), beforePlayer))
+        // Arm bounce guards before pause so a follow-up play/toggle cannot race.
+        if action == "pause" {
+            remoteIgnorePlayUntil = now + 0.55
+            remotePlayCommandResumeAt = now + 0.55
+            remoteToggleCooldownUntil = now + 0.55
+            if remoteCommandCenter.playCommand.isEnabled {
+                remoteCommandCenter.playCommand.isEnabled = false
+                NSLog("%@", "[MANYU_LEARNING_AUDIO] nowPlaying playCommand disabled before pause")
+            }
+        }
+        do {
+            _ = try command(requestId: UUID().uuidString, expectedSessionId: session, action: ["type": action])
+            let done = ProcessInfo.processInfo.systemUptime
+            if action == "play" || action == "pause" {
+                remoteToggleCooldownUntil = max(remoteToggleCooldownUntil, done + 0.35)
+            }
+            if action == "play" {
+                remoteIgnorePlayUntil = 0
+                remotePlayCommandResumeAt = 0
+                if !remoteCommandCenter.playCommand.isEnabled {
+                    remoteCommandCenter.playCommand.isEnabled = true
+                }
+            }
+            if action == "pause" {
+                setRemoteEnabled(true) // schedules playCommand re-enable
+            }
+            NSLog("%@", String(format: "[MANYU_LEARNING_AUDIO] nowPlaying remote.done %@->%@ player=%.0f published=%.0f rate=%.0f",
+                               type, action, rawPlayerMs(), lastPublishedElapsedMs, lastPublishedRate))
+            return .success
+        } catch {
+            return .commandFailed
+        }
+    }
+
+    private func handleRemoteSeekSync(positionMs: Double) -> MPRemoteCommandHandlerStatus {
+        if let preview = previewPlayer {
+            preview.seek(to: CMTime(seconds: positionMs / 1000, preferredTimescale: 48000))
+            syncNowPlaying(.seek)
+            return .success
+        }
+        guard let run = lastRun else { return .noActionableNowPlayingItem }
+        seek(positionMs: positionMs, run: run)
+        return .success
     }
 
     private func registerRemoteCommands() {
         let center = remoteCommandCenter
         center.skipForwardCommand.isEnabled = false
         center.skipBackwardCommand.isEnabled = false
+        // Keep toggle registered but ignored: some routes still deliver it alongside
+        // pause/play. Handling it as play/pause double-fires and flashes the scrubber.
         let actions: [(MPRemoteCommand, String)] = [
             (center.playCommand, "play"), (center.pauseCommand, "pause"),
             (center.togglePlayPauseCommand, "toggle"),
@@ -783,29 +953,18 @@ final class LearningPlaybackSession {
         ]
         for (command, type) in actions {
             let target = command.addTarget { [weak self] _ in
-                Task { @MainActor in
-                    guard let self, let session = self.sessionId else { return }
-                    let wantsPlaying = self.previewAssetId == nil ? self.desiredPlaying : self.previewWantedPlaying
-                    let action = type == "toggle" ? (wantsPlaying ? "pause" : "play") : type
-                    _ = try? self.command(requestId: UUID().uuidString, expectedSessionId: session, action: ["type": action])
-                }
-                return .success
+                guard let self else { return .commandFailed }
+                return Self.onSessionMain { self.handleRemoteCommandSync(type) }
             }
             remoteTargets.append((command, target))
         }
         let target = center.changePlaybackPositionCommand.addTarget { [weak self] event in
-            guard let event = event as? MPChangePlaybackPositionCommandEvent else { return .commandFailed }
-            let position = event.positionTime * 1000
-            Task { @MainActor in
-                guard let self, let run = self.lastRun else { return }
-                if let preview = self.previewPlayer {
-                    preview.seek(to: CMTime(seconds: position / 1000, preferredTimescale: 48000))
-                    self.publishNowPlaying(force: true)
-                    return
-                }
-                self.seek(positionMs: position, run: run)
+            guard let event = event as? MPChangePlaybackPositionCommandEvent else {
+                return .commandFailed
             }
-            return .success
+            let position = event.positionTime * 1000
+            guard let self else { return .commandFailed }
+            return Self.onSessionMain { self.handleRemoteSeekSync(positionMs: position) }
         }
         remoteTargets.append((center.changePlaybackPositionCommand, target))
         setRemoteEnabled(false)
@@ -814,16 +973,27 @@ final class LearningPlaybackSession {
     private func setRemoteEnabled(_ enabled: Bool) {
         let center = remoteCommandCenter
         func update(_ command: MPRemoteCommand, _ value: Bool) {
-            // Pause/resume do not change available commands. Avoid sending an
-            // identical command list update alongside the automatic clock.
             if command.isEnabled != value { command.isEnabled = value }
         }
-        update(center.playCommand, enabled)
+        // Keep play disabled for the post-pause bounce window.
+        let playEnabled = enabled && ProcessInfo.processInfo.systemUptime >= remotePlayCommandResumeAt
+        update(center.playCommand, playEnabled)
         update(center.pauseCommand, enabled)
         update(center.togglePlayPauseCommand, enabled)
         update(center.nextTrackCommand, enabled && (lastRun?.index ?? 0) + 1 < (manifest?.entries.count ?? 0))
         update(center.previousTrackCommand, enabled && (lastRun?.index ?? 0) > 0)
         update(center.changePlaybackPositionCommand, enabled)
+        if enabled, !playEnabled, remotePlayCommandResumeAt > 0 {
+            let resumeAt = remotePlayCommandResumeAt
+            DispatchQueue.main.asyncAfter(deadline: .now() + max(0, resumeAt - ProcessInfo.processInfo.systemUptime)) { [weak self] in
+                guard let self else { return }
+                guard ProcessInfo.processInfo.systemUptime >= self.remotePlayCommandResumeAt else { return }
+                if self.sessionId != nil, !self.remoteCommandCenter.playCommand.isEnabled {
+                    self.remoteCommandCenter.playCommand.isEnabled = true
+                    NSLog("%@", "[MANYU_LEARNING_AUDIO] nowPlaying playCommand re-enabled")
+                }
+            }
+        }
     }
 
     private func handleInterruption(type: UInt?, options: UInt) {
@@ -834,7 +1004,7 @@ final class LearningPlaybackSession {
             previewPlayer?.pause()
             status = "paused"
             reason = "interruption"
-            publishNowPlaying(force: true)
+            syncNowPlaying(.interrupt)
             saveBookmark()
             emit()
         } else if type == AVAudioSession.InterruptionType.ended.rawValue {
@@ -882,7 +1052,7 @@ final class LearningPlaybackSession {
         player.pause()
         status = "failed"
         reason = "error"
-        publishNowPlaying(force: true)
+        syncNowPlaying(.pause)
         emit()
     }
 
@@ -939,7 +1109,13 @@ final class LearningPlaybackSession {
         failure = nil
         reason = nil
         status = "idle"
-        lastNowPlayingKey = nil
+        stopNowPlayingTick()
+        lastPublishedElapsedMs = -1
+        lastPublishedRate = -1
+        lastNowPlayingPublishUptime = 0
+        remoteToggleCooldownUntil = 0
+        remoteIgnorePlayUntil = 0
+        remotePlayCommandResumeAt = 0
         cachedCommands.removeAll()
         commandOrder.removeAll()
         if clearCard {
@@ -984,7 +1160,7 @@ final class LearningPlaybackSession {
         var recipe = run.prepared.settings
         recipe.contentMode = .example
         recipe.repeatCount = 1
-        publishNowPlaying(force: true)
+        syncNowPlaying(.preview)
         saveBookmark()
         emit()
         previewTask = Task { [weak self] in
@@ -1002,7 +1178,7 @@ final class LearningPlaybackSession {
                 self.previewObservations.append(preview.observe(\.timeControlStatus, options: [.new]) { [weak self, weak preview] _, _ in
                     Task { @MainActor in
                         guard let self, let preview, self.previewPlayer === preview else { return }
-                        self.publishNowPlaying()
+                        self.syncNowPlaying(.transport)
                         self.emit()
                     }
                 })
@@ -1015,7 +1191,7 @@ final class LearningPlaybackSession {
                 })
                 try self.activateAudioSession()
                 if self.previewWantedPlaying && !self.interrupted && !self.checkSleep() { preview.play() }
-                self.publishNowPlaying(force: true)
+                self.syncNowPlaying(.preview)
                 self.emit()
             } catch {
                 guard let self, !Task.isCancelled, self.previewRevision == ticket, self.sessionId == session else { return }
@@ -1049,7 +1225,7 @@ final class LearningPlaybackSession {
         if shouldResume && !interrupted && !checkSleep() {
             do { try play() } catch { fail(error) }
         } else {
-            publishNowPlaying(force: true)
+            syncNowPlaying(.preview)
             emit()
         }
     }

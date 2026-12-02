@@ -93,7 +93,7 @@ export interface LearningAudioPlugin {
     supported: boolean
     protocolVersion: number
     nativeBuild: string
-    nowPlayingMode?: 'playerClock' | 'legacyManual'
+    nowPlayingMode?: 'playerAnchored' | 'scrubberLocked' | 'playerClock' | 'playerTimeline' | 'boundaryClock' | 'legacyManual'
   }>
   loadSession(input: {
     requestId: string

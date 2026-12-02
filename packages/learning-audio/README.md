@@ -33,11 +33,11 @@ pnpm --filter @manyu/frontend exec cap open ios
 
 语速写入组合中的语音区间，真实静音不缩放，播放器以 1 倍播放整个组合。word、example、gap 只有区间标记，暂停、恢复和定位共用同一套 AVPlayer 操作。修改设置只清除未来项；重听会立即按新设置重建当前词。
 
-iOS 16+ 的锁屏进度由 `MPNowPlayingSession.automaticallyPublishesNowPlayingInfo` 直接跟随 AVPlayer 维护；应用仅给 AVPlayerItem 设置静态标题等信息，播放／暂停不再手工写 elapsed、rate 或 duration。遥控使用 session 自己的 command center。主播放器和系统 session 都由进程长期持有，结束听力只停播、清卡与关闭发布，下一次复用同一个系统 session。iOS 15 保留手工发布兼容分支。
+iOS 16+ 仍用 `MPNowPlayingSession` 接管遥控与系统卡，但关闭自动发布。唯一时钟是 `AVPlayer.currentTime`：play／pause／seek 边界立即发布；播放中约每秒把同一时钟写给系统（不是两套时钟对齐）。锁屏遥控在主线程同步跑完该时钟上的 pause／play 后再返回成功。主播放器和系统 session 进程内长期复用。
 
-队列项结束后保持在原生播放器中，由唯一的原生完成处理推进下一项；没有后续项时保留结束进度。切词准备期间保留旧项，目标组合构建完成才替换，旧资源租约也在替换后释放。这样自动发布不会在这些边界看到“先清播放器、再补文件”的空窗。
+队列项结束后保持在原生播放器中，由唯一的原生完成处理推进下一项；没有后续项时保留结束进度。切词准备期间保留旧项，目标组合构建完成才替换，旧资源租约也在替换后释放，避免边界上出现空窗。
 
-当前构建能力日志为 `build=local-file-v2-20261201 nowPlaying=playerClock`。暂停日志 `[MANYU_LEARNING_AUDIO] nowPlaying.transport` 应包含 `assetType=localM4A`，并记录播放器位置、系统 elapsed／duration／progress／rate 及 `manualClockWrites`。此改动在 Swift 中，必须通过 Xcode 重新构建运行，页面热更新不会替换已安装插件。
+当前构建能力日志为 `build=local-file-v2-player-anchored-20261202c nowPlaying=playerAnchored`。锁屏 elapsed 取自 AVPlayer（约 10Hz 重锚定）；暂停钉精确 currentTime；play 在 waiting 时不重写已冻结卡片（等 transport.playing 再开 rate=1）。pause 后约 550ms 忽略/禁用误发 play。必须通过 Xcode 重新构建运行。
 
 M4A 只按附近队列和试听需求生成，保留 6 个配方缓存；排队或仍在播放器中的文件由媒体项额外持有，释放后删除，不能在 LRU 淘汰时删掉正在播放的文件。缓存身份包含词条、设置、所用源文件及其修改时间／大小。切词取消会取消导出，进程重启清理未完成的派生文件。代价是首次播放与新配方需要一次本地编码，尚未测量真机耗时。
 

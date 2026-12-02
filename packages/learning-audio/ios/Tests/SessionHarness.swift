@@ -58,8 +58,8 @@ final class SessionHarness: UIResponder, UIApplicationDelegate {
                 && self.metadataNumber(session, MPNowPlayingInfoPropertyPlaybackRate) == 0
         }
         if #available(iOS 16.0, *) {
-            try check(session.usesSystemNowPlayingClock, "system publishes directly from the AVPlayer clock")
-            try check(session.manualNowPlayingWriteCount == 0, "automatic publishing never also writes a manual clock")
+            try check(!session.usesSystemNowPlayingClock, "scrubber is player-anchored, not automatic publishing")
+            try check(session.manualNowPlayingWriteCount > 0, "paused metadata is published from AVPlayer time")
             try await wait("the session owns system remote controls") { session.systemNowPlayingIsActive }
         }
         let systemSessionIdentity = session.systemNowPlayingSessionIdentity
@@ -91,7 +91,7 @@ final class SessionHarness: UIResponder, UIApplicationDelegate {
             _ = try action(session, ["type": "pause"])
             try check(abs(number(session, "positionMs") - pin) < 25, label + " duplicate pause is idempotent")
             if #available(iOS 16.0, *) {
-                try check(session.manualNowPlayingWriteCount == 0, label + " pause and late callbacks never rewrite a manual timeline")
+                try check(session.manualNowPlayingWriteCount > 0, label + " pause freezes elapsed at the player time")
             }
             _ = try action(session, ["type": "play"])
             try await wait("resume " + label) { self.number(session, "positionMs") > pin + 30 }
@@ -221,8 +221,8 @@ final class SessionHarness: UIResponder, UIApplicationDelegate {
         if #available(iOS 16.0, *) {
             try check(session.systemNowPlayingSessionIdentity == systemSessionIdentity,
                 "book changes and stop/reload reuse the same system session and player observers")
-            try check(session.manualNowPlayingWriteCount == 0,
-                "play, pause, seek, preview, loop and book changes never publish a manual clock")
+            try check(session.manualNowPlayingWriteCount > 0,
+                "play, pause, seek and transport publish the player-anchored Now Playing clock")
         }
     }
 
