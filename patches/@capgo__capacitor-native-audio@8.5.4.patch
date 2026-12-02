@@ -1194,7 +1194,7 @@ index 0000000000000000000000000000000000000000..e83e4422363ad0361e2594252c479bed
 +    }
 +}
 diff --git a/ios/Sources/NativeAudioPlugin/Plugin.swift b/ios/Sources/NativeAudioPlugin/Plugin.swift
-index 471e7718b6b978f58f8d15505e7891d698925e12..8e211656ab6d5bf5305774c123aebea52c60857b 100644
+index 471e7718b6b978f58f8d15505e7891d698925e12..54fa7f68a45dec973838f8d8d9607ec4dd065f2f 100644
 --- a/ios/Sources/NativeAudioPlugin/Plugin.swift
 +++ b/ios/Sources/NativeAudioPlugin/Plugin.swift
 @@ -50,6 +50,8 @@ public class NativeAudio: CAPPlugin, AVAudioPlayerDelegate, CAPBridgedPlugin {
@@ -1283,7 +1283,38 @@ index 471e7718b6b978f58f8d15505e7891d698925e12..8e211656ab6d5bf5305774c123aebea5
      /// Initialize plugin state and audio-related handlers, and register background behavior for session management.
      ///
      /// Performs initial plugin setup after the plugin is loaded.
-@@ -217,7 +280,13 @@ public class NativeAudio: CAPPlugin, AVAudioPlayerDelegate, CAPBridgedPlugin {
+@@ -124,26 +187,10 @@ public class NativeAudio: CAPPlugin, AVAudioPlayerDelegate, CAPBridgedPlugin {
+         setupRemoteCommandCenter()
+         setupQueueRemoteCommandsIfNeeded()
+ 
+-        NotificationCenter.default.addObserver(forName: UIApplication.didEnterBackgroundNotification, object: nil, queue: .main) { [weak self] _ in
+-            guard let strongSelf = self else { return }
+-
+-            // When entering background, automatically deactivate audio session if not playing any audio
+-            strongSelf.audioQueue.sync {
+-                // Check if there are any playing assets
+-                let hasPlayingAssets = strongSelf.audioList.values.contains { asset in
+-                    if let audioAsset = asset as? AudioAsset {
+-                        return audioAsset.isPlaying()
+-                    }
+-                    return false
+-                }
+-
+-                // Only deactivate if we have no playing assets AND no other audio is active
+-                // This prevents interfering with VoIP calls or other audio sessions
+-                if !hasPlayingAssets && !strongSelf.session.isOtherAudioPlaying && strongSelf.session.secondaryAudioShouldBeSilencedHint == false {
+-                    strongSelf.endSession()
+-                }
+-            }
+-        }
++        // MANYU: removed didEnterBackground → endSession. That stole the shared
++        // AVAudioSession from LearningAudio (same-app AVPlayer is not "other audio")
++        // and paused lock-screen listening. Capgo still ends its own session when
++        // assets finish / stop.
+     }
+ 
+     // Clean up on deinit
+@@ -217,7 +264,13 @@ public class NativeAudio: CAPPlugin, AVAudioPlayerDelegate, CAPBridgedPlugin {
          return .stopped
      }
  
@@ -1298,7 +1329,7 @@ index 471e7718b6b978f58f8d15505e7891d698925e12..8e211656ab6d5bf5305774c123aebea5
          let emit = {
              let asset = audioAsset ?? self.audioList[assetId] as? AudioAsset
              let resolvedState = state ?? self.resolvePlaybackState(assetId: assetId, audioAsset: asset)
-@@ -228,7 +297,17 @@ public class NativeAudio: CAPPlugin, AVAudioPlayerDelegate, CAPBridgedPlugin {
+@@ -228,7 +281,17 @@ public class NativeAudio: CAPPlugin, AVAudioPlayerDelegate, CAPBridgedPlugin {
                  "isPlaying": resolvedState == .playing
              ]
              if let asset {
@@ -1317,7 +1348,7 @@ index 471e7718b6b978f58f8d15505e7891d698925e12..8e211656ab6d5bf5305774c123aebea5
                  let duration = asset.getDuration()
                  if duration.isFinite {
                      data["duration"] = duration
-@@ -244,10 +323,261 @@ public class NativeAudio: CAPPlugin, AVAudioPlayerDelegate, CAPBridgedPlugin {
+@@ -244,10 +307,261 @@ public class NativeAudio: CAPPlugin, AVAudioPlayerDelegate, CAPBridgedPlugin {
          }
      }
  
@@ -1581,7 +1612,7 @@ index 471e7718b6b978f58f8d15505e7891d698925e12..8e211656ab6d5bf5305774c123aebea5
          }
          notifyPlaybackState(assetId: assetId, reason: "complete", state: .stopped, audioAsset: audioAsset)
      }
-@@ -255,6 +585,18 @@ public class NativeAudio: CAPPlugin, AVAudioPlayerDelegate, CAPBridgedPlugin {
+@@ -255,6 +569,18 @@ public class NativeAudio: CAPPlugin, AVAudioPlayerDelegate, CAPBridgedPlugin {
      /// Must be called on `audioQueue`. If `timeBeforePause` is stored, clears it and seeks (async for remote) before running `resume` + Now Playing refresh.
      /// Mirrors `resume(_:)` (non–fade-in path): restores `volumeBeforePause` via `setVolume`, clears that key from `audioAssetData`, then `resume()`.
      private func resumeAssetFromStoredPausePositionIfNeeded(assetId: String, asset: AudioAsset, reason: String = "resume") {
@@ -1600,7 +1631,7 @@ index 471e7718b6b978f58f8d15505e7891d698925e12..8e211656ab6d5bf5305774c123aebea5
          var restoredTime: TimeInterval?
          if var data = audioAssetData[assetId],
             let time = data["timeBeforePause"] as? TimeInterval {
-@@ -268,8 +610,20 @@ public class NativeAudio: CAPPlugin, AVAudioPlayerDelegate, CAPBridgedPlugin {
+@@ -268,8 +594,20 @@ public class NativeAudio: CAPPlugin, AVAudioPlayerDelegate, CAPBridgedPlugin {
              restoredVolume = volume
          }
  
@@ -1621,7 +1652,7 @@ index 471e7718b6b978f58f8d15505e7891d698925e12..8e211656ab6d5bf5305774c123aebea5
              if let volume = restoredVolume {
                  asset.setVolume(volume: NSNumber(value: volume), fadeDuration: 0)
              }
-@@ -277,12 +631,46 @@ public class NativeAudio: CAPPlugin, AVAudioPlayerDelegate, CAPBridgedPlugin {
+@@ -277,12 +615,46 @@ public class NativeAudio: CAPPlugin, AVAudioPlayerDelegate, CAPBridgedPlugin {
                  data.removeValue(forKey: "volumeBeforePause")
                  self.audioAssetData[assetId] = data
              }
@@ -1671,7 +1702,7 @@ index 471e7718b6b978f58f8d15505e7891d698925e12..8e211656ab6d5bf5305774c123aebea5
          }
          if let resumeTime = restoredTime {
              asset.setCurrentTime(time: resumeTime) { [weak self] in
-@@ -294,50 +682,213 @@ public class NativeAudio: CAPPlugin, AVAudioPlayerDelegate, CAPBridgedPlugin {
+@@ -294,50 +666,213 @@ public class NativeAudio: CAPPlugin, AVAudioPlayerDelegate, CAPBridgedPlugin {
          }
      }
  
@@ -1754,7 +1785,7 @@ index 471e7718b6b978f58f8d15505e7891d698925e12..8e211656ab6d5bf5305774c123aebea5
 +                    "note": "already_playing"
 +                ])
 +                return
-+            }
+             }
 +            self.immersiveLog("native.remote.play.enter", [
 +                "assetId": assetId,
 +                "note": "will_resume_then_hold_np"
@@ -1764,7 +1795,11 @@ index 471e7718b6b978f58f8d15505e7891d698925e12..8e211656ab6d5bf5305774c123aebea5
 +        }
 +        return .success
 +    }
-+
+ 
+-            self.audioQueue.sync {
+-                guard let asset = self.audioList[assetId] as? AudioAsset else {
+-                    return
+-                }
 +    /// Lock-screen / headset pause. Coalesces while resume is still settling.
 +    private func handleRemotePauseCommand(source: String) -> MPRemoteCommandHandlerStatus {
 +        guard let assetId = currentlyPlayingAssetId else { return .noSuchContent }
@@ -1809,13 +1844,12 @@ index 471e7718b6b978f58f8d15505e7891d698925e12..8e211656ab6d5bf5305774c123aebea5
 +                    duration: duration,
 +                    reason: "remotePause"
 +                )
-             }
++            }
 +            return .success
 +        }
  
--            self.audioQueue.sync {
--                guard let asset = self.audioList[assetId] as? AudioAsset else {
--                    return
+-                if !asset.isPlaying() {
+-                    self.resumeAssetFromStoredPausePositionIfNeeded(assetId: assetId, asset: asset, reason: "remotePlay")
 +        // Gap never owns the Now Playing card. Pausing mid-gap must NOT rewrite the
 +        // content end pin with gap.currentTime (log flash: endPin=0.86 → elapsed=0.44).
 +        if assetId.hasPrefix("immersive:gap:") {
@@ -1824,10 +1858,7 @@ index 471e7718b6b978f58f8d15505e7891d698925e12..8e211656ab6d5bf5305774c123aebea5
 +            audioQueue.sync {
 +                if let asset = self.audioList[assetId] as? AudioAsset, asset.isPlaying() {
 +                    asset.pause()
-                 }
--
--                if !asset.isPlaying() {
--                    self.resumeAssetFromStoredPausePositionIfNeeded(assetId: assetId, asset: asset, reason: "remotePlay")
++                }
 +                // Keep content NP frozen at its end pin; only stop the silence track.
 +                if self.showNotification, self.npClock.state == .ended || self.npClock.state == .holding {
 +                    let pin = self.npClock.lastElapsed
@@ -1916,7 +1947,7 @@ index 471e7718b6b978f58f8d15505e7891d698925e12..8e211656ab6d5bf5305774c123aebea5
          }
  
          // Stop command
-@@ -370,51 +921,29 @@ public class NativeAudio: CAPPlugin, AVAudioPlayerDelegate, CAPBridgedPlugin {
+@@ -370,51 +905,29 @@ public class NativeAudio: CAPPlugin, AVAudioPlayerDelegate, CAPBridgedPlugin {
              return .success
          }
  
@@ -1956,12 +1987,8 @@ index 471e7718b6b978f58f8d15505e7891d698925e12..8e211656ab6d5bf5305774c123aebea5
 +                playing = (self.audioList[assetId] as? AudioAsset)?.isPlaying() ?? false
              }
 -            return .success
-+            if playing {
-+                return self.handleRemotePauseCommand(source: "toggle")
-+            }
-+            return self.handleRemotePlayCommand()
-         }
- 
+-        }
+-
 -        // Skip forward command
 -        commandCenter.skipForwardCommand.preferredIntervals = [NSNumber(value: 15)]
 -        commandCenter.skipForwardCommand.isEnabled = true
@@ -1969,8 +1996,12 @@ index 471e7718b6b978f58f8d15505e7891d698925e12..8e211656ab6d5bf5305774c123aebea5
 -            guard let self else { return .commandFailed }
 -            guard let skipEvent = event as? MPSkipIntervalCommandEvent else { return .commandFailed }
 -            return self.handleSeekCommand(delta: skipEvent.interval)
--        }
--
++            if playing {
++                return self.handleRemotePauseCommand(source: "toggle")
++            }
++            return self.handleRemotePlayCommand()
+         }
+ 
 -        // Skip backward command
 -        commandCenter.skipBackwardCommand.preferredIntervals = [NSNumber(value: 15)]
 -        commandCenter.skipBackwardCommand.isEnabled = true
@@ -1985,7 +2016,7 @@ index 471e7718b6b978f58f8d15505e7891d698925e12..8e211656ab6d5bf5305774c123aebea5
  
          // Scrub / change position command
          commandCenter.changePlaybackPositionCommand.isEnabled = true
-@@ -426,20 +955,84 @@ public class NativeAudio: CAPPlugin, AVAudioPlayerDelegate, CAPBridgedPlugin {
+@@ -426,20 +939,84 @@ public class NativeAudio: CAPPlugin, AVAudioPlayerDelegate, CAPBridgedPlugin {
      }
      // swiftlint:enable function_body_length
  
@@ -2072,7 +2103,7 @@ index 471e7718b6b978f58f8d15505e7891d698925e12..8e211656ab6d5bf5305774c123aebea5
          let duration = audioAsset.getDuration()
          let currentTime = audioAsset.getCurrentTime()
          let requestedTime: TimeInterval
-@@ -459,26 +1052,50 @@ public class NativeAudio: CAPPlugin, AVAudioPlayerDelegate, CAPBridgedPlugin {
+@@ -459,26 +1036,50 @@ public class NativeAudio: CAPPlugin, AVAudioPlayerDelegate, CAPBridgedPlugin {
              clampedTime = max(requestedTime, 0)
          }
  
@@ -2135,7 +2166,7 @@ index 471e7718b6b978f58f8d15505e7891d698925e12..8e211656ab6d5bf5305774c123aebea5
          }
  
          return .success
-@@ -820,8 +1437,12 @@ public class NativeAudio: CAPPlugin, AVAudioPlayerDelegate, CAPBridgedPlugin {
+@@ -820,8 +1421,12 @@ public class NativeAudio: CAPPlugin, AVAudioPlayerDelegate, CAPBridgedPlugin {
                  // Update notification center if enabled
                  if self.showNotification {
                      self.currentlyPlayingAssetId = assetId
@@ -2150,7 +2181,7 @@ index 471e7718b6b978f58f8d15505e7891d698925e12..8e211656ab6d5bf5305774c123aebea5
                  }
                  self.notifyPlaybackState(assetId: assetId, reason: "playOnce", state: .playing, audioAsset: asset)
              }
-@@ -915,14 +1536,20 @@ public class NativeAudio: CAPPlugin, AVAudioPlayerDelegate, CAPBridgedPlugin {
+@@ -915,14 +1520,20 @@ public class NativeAudio: CAPPlugin, AVAudioPlayerDelegate, CAPBridgedPlugin {
                  return false
              }
  
@@ -2174,7 +2205,7 @@ index 471e7718b6b978f58f8d15505e7891d698925e12..8e211656ab6d5bf5305774c123aebea5
              }
          }
      }
-@@ -982,8 +1609,9 @@ public class NativeAudio: CAPPlugin, AVAudioPlayerDelegate, CAPBridgedPlugin {
+@@ -982,8 +1593,9 @@ public class NativeAudio: CAPPlugin, AVAudioPlayerDelegate, CAPBridgedPlugin {
  
                          if self.showNotification {
                              self.currentlyPlayingAssetId = audioId
@@ -2186,7 +2217,7 @@ index 471e7718b6b978f58f8d15505e7891d698925e12..8e211656ab6d5bf5305774c123aebea5
                          }
                          self.notifyPlaybackState(assetId: audioId, reason: "play", state: .playing, audioAsset: audioAsset)
                          call.resolve()
-@@ -1029,9 +1657,36 @@ public class NativeAudio: CAPPlugin, AVAudioPlayerDelegate, CAPBridgedPlugin {
+@@ -1029,9 +1641,36 @@ public class NativeAudio: CAPPlugin, AVAudioPlayerDelegate, CAPBridgedPlugin {
              }
  
              cancelPendingPlay(for: audioAsset.assetId)
@@ -2225,7 +2256,7 @@ index 471e7718b6b978f58f8d15505e7891d698925e12..8e211656ab6d5bf5305774c123aebea5
                  call.resolve()
              }
          }
-@@ -1096,6 +1751,59 @@ public class NativeAudio: CAPPlugin, AVAudioPlayerDelegate, CAPBridgedPlugin {
+@@ -1096,6 +1735,59 @@ public class NativeAudio: CAPPlugin, AVAudioPlayerDelegate, CAPBridgedPlugin {
  
              let finishResume: () -> Void = { [weak self] in
                  guard let self else { return }
@@ -2285,7 +2316,7 @@ index 471e7718b6b978f58f8d15505e7891d698925e12..8e211656ab6d5bf5305774c123aebea5
                  if fadeIn {
                      let targetVolume = restoredVolume ?? (audioAsset.channels.first?.volume ?? audioAsset.initialVolume)
                      audioAsset.setVolume(volume: 0, fadeDuration: 0)
-@@ -1107,14 +1815,6 @@ public class NativeAudio: CAPPlugin, AVAudioPlayerDelegate, CAPBridgedPlugin {
+@@ -1107,14 +1799,6 @@ public class NativeAudio: CAPPlugin, AVAudioPlayerDelegate, CAPBridgedPlugin {
                      }
                      audioAsset.resume()
                  }
@@ -2300,7 +2331,7 @@ index 471e7718b6b978f58f8d15505e7891d698925e12..8e211656ab6d5bf5305774c123aebea5
                  self.notifyPlaybackState(assetId: audioId, reason: "resume", state: .playing, audioAsset: audioAsset)
                  call.resolve()
              }
-@@ -1131,6 +1831,10 @@ public class NativeAudio: CAPPlugin, AVAudioPlayerDelegate, CAPBridgedPlugin {
+@@ -1131,6 +1815,10 @@ public class NativeAudio: CAPPlugin, AVAudioPlayerDelegate, CAPBridgedPlugin {
      }
  
      @objc func pause(_ call: CAPPluginCall) {
@@ -2311,7 +2342,7 @@ index 471e7718b6b978f58f8d15505e7891d698925e12..8e211656ab6d5bf5305774c123aebea5
          audioQueue.sync {
              self.audioQueue.setSpecific(key: self.audioQueueContextKey, value: true)
              defer { self.audioQueue.setSpecific(key: self.audioQueueContextKey, value: nil) }
-@@ -1145,28 +1849,65 @@ public class NativeAudio: CAPPlugin, AVAudioPlayerDelegate, CAPBridgedPlugin {
+@@ -1145,28 +1833,65 @@ public class NativeAudio: CAPPlugin, AVAudioPlayerDelegate, CAPBridgedPlugin {
              var data = audioAssetData[audioAsset.assetId] ?? [:]
              data["volumeBeforePause"] = currentVolume
  
@@ -2392,7 +2423,7 @@ index 471e7718b6b978f58f8d15505e7891d698925e12..8e211656ab6d5bf5305774c123aebea5
          }
      }
  
-@@ -1248,8 +1989,12 @@ public class NativeAudio: CAPPlugin, AVAudioPlayerDelegate, CAPBridgedPlugin {
+@@ -1248,8 +1973,12 @@ public class NativeAudio: CAPPlugin, AVAudioPlayerDelegate, CAPBridgedPlugin {
              audioAsset.loop()
              if self.showNotification {
                  self.currentlyPlayingAssetId = audioAsset.assetId
@@ -2407,7 +2438,7 @@ index 471e7718b6b978f58f8d15505e7891d698925e12..8e211656ab6d5bf5305774c123aebea5
              }
              self.notifyPlaybackState(assetId: audioAsset.assetId, reason: "loop", state: .playing, audioAsset: audioAsset)
              call.resolve()
-@@ -1337,7 +2082,20 @@ public class NativeAudio: CAPPlugin, AVAudioPlayerDelegate, CAPBridgedPlugin {
+@@ -1337,7 +2066,20 @@ public class NativeAudio: CAPPlugin, AVAudioPlayerDelegate, CAPBridgedPlugin {
              }
  
              let rate = min(max(call.getFloat(Constant.Rate) ?? Constant.DefaultRate, Constant.MinRate), Constant.MaxRate)
@@ -2428,7 +2459,7 @@ index 471e7718b6b978f58f8d15505e7891d698925e12..8e211656ab6d5bf5305774c123aebea5
              call.resolve()
          }
      }
-@@ -1640,6 +2398,8 @@ public class NativeAudio: CAPPlugin, AVAudioPlayerDelegate, CAPBridgedPlugin {
+@@ -1640,6 +2382,8 @@ public class NativeAudio: CAPPlugin, AVAudioPlayerDelegate, CAPBridgedPlugin {
                      "duration": duration
                  ])
              }
@@ -2437,7 +2468,7 @@ index 471e7718b6b978f58f8d15505e7891d698925e12..8e211656ab6d5bf5305774c123aebea5
  
              if let fadeData = audioAssetData[asset.assetId],
                 let fadeOut = fadeData["fadeOut"] as? Bool, fadeOut,
-@@ -1695,78 +2455,406 @@ public class NativeAudio: CAPPlugin, AVAudioPlayerDelegate, CAPBridgedPlugin {
+@@ -1695,78 +2439,406 @@ public class NativeAudio: CAPPlugin, AVAudioPlayerDelegate, CAPBridgedPlugin {
          call.resolve()
      }
  
@@ -2900,7 +2931,7 @@ index 471e7718b6b978f58f8d15505e7891d698925e12..8e211656ab6d5bf5305774c123aebea5
      internal func recordPausePositionAfterFade(assetId: String, elapsedTime: TimeInterval, duration: TimeInterval) {
          audioQueue.async { [weak self] in
              guard let self else { return }
-@@ -1774,6 +2862,7 @@ public class NativeAudio: CAPPlugin, AVAudioPlayerDelegate, CAPBridgedPlugin {
+@@ -1774,6 +2846,7 @@ public class NativeAudio: CAPPlugin, AVAudioPlayerDelegate, CAPBridgedPlugin {
              data["timeBeforePause"] = elapsedTime
              self.audioAssetData[assetId] = data
              if self.showNotification && self.currentlyPlayingAssetId == assetId {
@@ -2908,7 +2939,7 @@ index 471e7718b6b978f58f8d15505e7891d698925e12..8e211656ab6d5bf5305774c123aebea5
                  self.updatePlaybackState(isPlaying: false, elapsedTime: elapsedTime, duration: duration)
              }
              if let audioAsset = self.audioList[assetId] as? AudioAsset {
-@@ -1784,7 +2873,6 @@ public class NativeAudio: CAPPlugin, AVAudioPlayerDelegate, CAPBridgedPlugin {
+@@ -1784,7 +2857,6 @@ public class NativeAudio: CAPPlugin, AVAudioPlayerDelegate, CAPBridgedPlugin {
          }
      }
  
@@ -2916,7 +2947,7 @@ index 471e7718b6b978f58f8d15505e7891d698925e12..8e211656ab6d5bf5305774c123aebea5
      internal func recordStoppedPlaybackStateAfterFade(assetId: String, elapsedTime: TimeInterval, duration: TimeInterval) {
          audioQueue.async { [weak self] in
              guard let self else { return }
-@@ -1799,25 +2887,20 @@ public class NativeAudio: CAPPlugin, AVAudioPlayerDelegate, CAPBridgedPlugin {
+@@ -1799,25 +2871,20 @@ public class NativeAudio: CAPPlugin, AVAudioPlayerDelegate, CAPBridgedPlugin {
          }
      }
  
@@ -2950,7 +2981,7 @@ index 471e7718b6b978f58f8d15505e7891d698925e12..8e211656ab6d5bf5305774c123aebea5
          // Check if it's a local file path or URL
          if let url = URL(string: urlString) {
              if url.scheme == nil || url.isFileURL {
-@@ -1825,14 +2908,18 @@ public class NativeAudio: CAPPlugin, AVAudioPlayerDelegate, CAPBridgedPlugin {
+@@ -1825,14 +2892,18 @@ public class NativeAudio: CAPPlugin, AVAudioPlayerDelegate, CAPBridgedPlugin {
                  let path = url.path
                  if FileManager.default.fileExists(atPath: path) {
                      if let image = UIImage(contentsOfFile: path) {

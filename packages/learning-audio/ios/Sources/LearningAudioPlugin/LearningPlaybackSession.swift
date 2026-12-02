@@ -60,6 +60,10 @@ final class LearningPlaybackSession {
     private var remoteToggleCooldownUntil: TimeInterval = 0
     private var remoteIgnorePlayUntil: TimeInterval = 0
     private var remotePlayCommandResumeAt: TimeInterval = 0
+    /// Lock/resign often delivers a spurious MPRemoteCommand pause. Ignore those
+    /// briefly so listening keeps playing; real lock-screen pause still works after.
+    private var ignoreRemotePauseUntil: TimeInterval = 0
+    private var lastTransportResumeUptime: TimeInterval = 0
     private(set) var manualNowPlayingWriteCount = 0
     private var replacingCurrent = false
     private var completedRunId: String?
@@ -159,11 +163,14 @@ final class LearningPlaybackSession {
                 if raw == AVAudioSession.RouteChangeReason.oldDeviceUnavailable.rawValue { self?.pause(reason: "headphonesDisconnected") }
             }
         })
-        for name in [UIApplication.didEnterBackgroundNotification, UIApplication.willEnterForegroundNotification] {
-            notificationTokens.append(NotificationCenter.default.addObserver(forName: name, object: nil, queue: .main) { [weak self] _ in
+        for name in [
+            UIApplication.willResignActiveNotification,
+            UIApplication.didEnterBackgroundNotification,
+            UIApplication.willEnterForegroundNotification,
+        ] {
+            notificationTokens.append(NotificationCenter.default.addObserver(forName: name, object: nil, queue: .main) { [weak self] note in
                 Task { @MainActor in
-                    guard let self else { return }
-                    if !self.checkSleep() { self.saveBookmark(); self.emit() }
+                    self?.handleAppLifecycle(note.name)
                 }
             })
         }
@@ -671,11 +678,35 @@ final class LearningPlaybackSession {
             emit()
             return
         }
-        if player.timeControlStatus == .playing {
+        // desiredPlaying is the user intent. If the player spontaneously pauses
+        // (session steal, lock transition) while we still want audio, resume —
+        // do not leave Now Playing stuck at rate=0 with desiredPlaying=true.
+        // Skip while an example preview owns playback.
+        if desiredPlaying && !interrupted && !replacingCurrent && completedRunId == nil,
+           previewAssetId == nil,
+           player.timeControlStatus == .paused,
+           let item = player.currentItem, item.status == .readyToPlay {
+            let now = ProcessInfo.processInfo.systemUptime
+            let t = item.currentTime().seconds
+            let d = item.duration.seconds
+            let nearEnd = d.isFinite && t.isFinite && t >= d - 0.05
+            if !nearEnd, now - lastTransportResumeUptime >= 0.35 {
+                lastTransportResumeUptime = now
+                do { try activateAudioSession() } catch {
+                    NSLog("%@", "[MANYU_LEARNING_AUDIO] transport.resume.sessionFailed \(error.localizedDescription)")
+                }
+                player.play()
+                NSLog("%@", String(format: "[MANYU_LEARNING_AUDIO] transport.resume desiredPlaying while paused playerMs=%.0f", t * 1000))
+                return
+            }
+        }
+        if player.timeControlStatus == .playing || desiredPlaying {
+            // Never publish rate=0 while the user still wants audio. rate=0 makes the
+            // lock screen show paused and can inject a remote pause while AVPlayer is
+            // only waiting / swapping items. Tick rebases elapsed so the bar stays put.
             publishNowPlaying(.transport, rate: 1)
             startNowPlayingTick()
         } else {
-            // Waiting/stall: rate=0 at the real player time so the bar cannot run.
             stopNowPlayingTick()
             publishNowPlaying(.transport, rate: 0)
         }
@@ -684,8 +715,11 @@ final class LearningPlaybackSession {
 
     private func activateAudioSession() throws {
         let audio = AVAudioSession.sharedInstance()
-        if audio.category != .playback || audio.mode != .spokenAudio {
-            try audio.setCategory(.playback, mode: .spokenAudio)
+        // Always pin exclusive playback (empty options). Capgo / AppDelegate may
+        // have left mixWithOthers on the shared session, which weakens lock-screen
+        // ownership for Now Playing listening.
+        if audio.category != .playback || audio.mode != .spokenAudio || !audio.categoryOptions.isEmpty {
+            try audio.setCategory(.playback, mode: .spokenAudio, options: [])
         }
         try audio.setActive(true)
         if #available(iOS 16.0, *), systemNowPlayingSession == nil {
@@ -776,14 +810,22 @@ final class LearningPlaybackSession {
     }
 
     private func bindNowPlayingTransport(_ transport: AVPlayer) {
+        // Only the long-lived main queue player belongs in MPNowPlayingSession.
+        // Example preview uses a separate AVPlayer for audio/time only — swapping
+        // players via add/remove raced becomeActiveIfPossible and crashed on tap.
+        guard transport === player else {
+            nowPlayingTransport = transport
+            return
+        }
         if #available(iOS 16.0, *), let session = systemNowPlayingSession as? MPNowPlayingSession,
            nowPlayingTransport !== transport {
-            // Always retain one player in the session. Preview uses its own
-            // actual timebase, then returns to the untouched main player.
-            session.addPlayer(transport)
-            if let previous = nowPlayingTransport { session.removePlayer(previous) }
+            if !session.players.contains(where: { $0 === transport }) {
+                session.addPlayer(transport)
+            }
             nowPlayingTransport = transport
             activateSystemNowPlayingSession()
+        } else {
+            nowPlayingTransport = transport
         }
     }
 
@@ -823,10 +865,10 @@ final class LearningPlaybackSession {
 
     private func nowPlayingTickFired() {
         let wantsPlaying = previewAssetId == nil ? desiredPlaying : previewWantedPlaying
-        let transport = previewPlayer ?? player
-        guard wantsPlaying, !interrupted, !seekInProgress, transport.timeControlStatus == .playing else {
+        guard wantsPlaying, !interrupted, !seekInProgress else {
             stopNowPlayingTick()
-            if lastPublishedRate != 0 { publishNowPlaying(.tick, rate: 0) }
+            // Only freeze the card when the user no longer wants playback.
+            if !wantsPlaying, lastPublishedRate != 0 { publishNowPlaying(.tick, rate: 0) }
             return
         }
         publishNowPlaying(.tick, rate: 1)
@@ -835,16 +877,20 @@ final class LearningPlaybackSession {
     private func syncNowPlaying(_ event: NowPlayingEvent) {
         let wantsPlaying = previewAssetId == nil ? desiredPlaying : previewWantedPlaying
         let transport = previewPlayer ?? player
+        let ended = previewAssetId == nil && (status == "ended" || status == "failed")
+        if wantsPlaying && !interrupted && !ended && event != .pause && event != .interrupt {
+            // Intend to play: always rate=1 (including waiting / item handoff).
+            publishNowPlaying(event, rate: 1)
+            startNowPlayingTick()
+            return
+        }
         let playing = wantsPlaying && !interrupted && !seekInProgress
-            && transport.timeControlStatus == .playing
-            && (previewAssetId != nil || (status != "ended" && status != "failed"))
+            && transport.timeControlStatus == .playing && !ended
         if playing {
             publishNowPlaying(event, rate: 1)
             startNowPlayingTick()
         } else {
             stopNowPlayingTick()
-            // play() often lands in .waiting first. Do not rewrite rate=0 on an
-            // already-frozen pause card — the following transport rate=1 is enough.
             if event == .play {
                 setRemoteEnabled(true)
                 activateSystemNowPlayingSession()
@@ -959,10 +1005,18 @@ final class LearningPlaybackSession {
                                type, (remoteIgnorePlayUntil - now) * 1000, rawPlayerMs()))
             return .success
         }
+        // Lock can inject a remote pause. Do not return .success without pausing —
+        // that desyncs lock-screen UI (paused) from audio (still playing). Refuse
+        // the command during the lock transition window instead.
+        if action == "pause", wantsPlaying, now < ignoreRemotePauseUntil {
+            NSLog("%@", String(format: "[MANYU_LEARNING_AUDIO] nowPlaying remote=%@->pause rejected lock transition remain=%.0fms player=%.0f",
+                               type, (ignoreRemotePauseUntil - now) * 1000, rawPlayerMs()))
+            keepPlayingThroughBackground(reason: "remotePauseRejected")
+            return .commandFailed
+        }
         let beforePlayer = rawPlayerMs()
         NSLog("%@", String(format: "[MANYU_LEARNING_AUDIO] nowPlaying remote=%@->%@ desiredPlaying=%@ player=%.0f",
                            type, action, String(desiredPlaying), beforePlayer))
-        // Arm bounce guards before pause so a follow-up play/toggle cannot race.
         if action == "pause" {
             remoteIgnorePlayUntil = now + 0.55
             remotePlayCommandResumeAt = now + 0.55
@@ -986,7 +1040,7 @@ final class LearningPlaybackSession {
                 }
             }
             if action == "pause" {
-                setRemoteEnabled(true) // schedules playCommand re-enable
+                setRemoteEnabled(true)
             }
             NSLog("%@", String(format: "[MANYU_LEARNING_AUDIO] nowPlaying remote.done %@->%@ player=%.0f published=%.0f rate=%.0f",
                                type, action, rawPlayerMs(), lastPublishedElapsedMs, lastPublishedRate))
@@ -1063,9 +1117,56 @@ final class LearningPlaybackSession {
         }
     }
 
+    private func handleAppLifecycle(_ name: Notification.Name) {
+        guard manifest != nil, !checkSleep() else { return }
+        saveBookmark()
+        emit()
+        if name == UIApplication.willResignActiveNotification
+            || name == UIApplication.didEnterBackgroundNotification {
+            // Spurious remote pause arrives in this window when the screen locks.
+            ignoreRemotePauseUntil = ProcessInfo.processInfo.systemUptime + 2.0
+            keepPlayingThroughBackground(reason: name == UIApplication.willResignActiveNotification
+                ? "resignActive" : "enterBackground")
+        }
+    }
+
+    /// Exclusive playback must continue when the screen locks. Re-pin the session
+    /// and play if the user still wants audio — do not treat lock as pause.
+    private func keepPlayingThroughBackground(reason: String) {
+        let wantsPlaying = previewAssetId == nil ? desiredPlaying : previewWantedPlaying
+        guard wantsPlaying else { return }
+        if AVAudioSession.sharedInstance().isOtherAudioPlaying {
+            NSLog("%@", "[MANYU_LEARNING_AUDIO] background.keepPlaying.skip reason=\(reason) otherAudio=1")
+            return
+        }
+        do {
+            try activateAudioSession()
+            interrupted = false
+            if previewAssetId != nil {
+                previewPlayer?.play()
+            } else if completedRunId == nil, player.currentItem != nil, !seekInProgress, !replacingCurrent {
+                player.play()
+            }
+            syncNowPlaying(.play)
+            NSLog("%@", String(format: "[MANYU_LEARNING_AUDIO] background.keepPlaying reason=%@ timeControl=%d",
+                               reason, (previewPlayer ?? player).timeControlStatus.rawValue))
+        } catch {
+            NSLog("%@", "[MANYU_LEARNING_AUDIO] background.keepPlaying.failed reason=\(reason) \(error.localizedDescription)")
+        }
+    }
+
     private func handleInterruption(type: UInt?, options: UInt) {
         guard manifest != nil else { return }
         if type == AVAudioSession.InterruptionType.began.rawValue {
+            // Soft session loss during lock often posts interruption without another
+            // app. If we still want to play and nothing else owns audio, keep going.
+            let soft = !AVAudioSession.sharedInstance().isOtherAudioPlaying
+                && (desiredPlaying || previewWantedPlaying)
+            if soft {
+                NSLog("%@", "[MANYU_LEARNING_AUDIO] interruption.began soft — keep playing desiredPlaying=\(desiredPlaying)")
+                keepPlayingThroughBackground(reason: "interruptionBeganSoft")
+                return
+            }
             interrupted = true
             player.pause()
             previewPlayer?.pause()
@@ -1074,12 +1175,23 @@ final class LearningPlaybackSession {
             syncNowPlaying(.interrupt)
             saveBookmark()
             emit()
+            NSLog("%@", "[MANYU_LEARNING_AUDIO] interruption.began hard desiredPlaying=\(desiredPlaying) otherAudio=\(AVAudioSession.sharedInstance().isOtherAudioPlaying)")
         } else if type == AVAudioSession.InterruptionType.ended.rawValue {
             interrupted = false
             let wantsPlaying = previewAssetId == nil ? desiredPlaying : previewWantedPlaying
-            if AVAudioSession.InterruptionOptions(rawValue: options).contains(.shouldResume), wantsPlaying, !checkSleep() {
+            let shouldResume = AVAudioSession.InterruptionOptions(rawValue: options).contains(.shouldResume)
+            NSLog("%@", "[MANYU_LEARNING_AUDIO] interruption.ended shouldResume=\(shouldResume) desiredPlaying=\(wantsPlaying)")
+            if wantsPlaying, !checkSleep(), shouldResume || !AVAudioSession.sharedInstance().isOtherAudioPlaying {
                 do { try play() } catch { fail(error) }
-            } else { pause(reason: "interruptionEnded") }
+            } else if wantsPlaying {
+                // Keep intent; do not pause() which clears desiredPlaying after a soft session loss.
+                status = "paused"
+                reason = "interruptionEnded"
+                syncNowPlaying(.interrupt)
+                emit()
+            } else {
+                pause(reason: "interruptionEnded")
+            }
         }
     }
 
@@ -1216,8 +1328,9 @@ final class LearningPlaybackSession {
         let resumeMain = previewAssetId == nil ? desiredPlaying : previewResumeMain
         let mainStatus = previewAssetId == nil ? status : previewMainStatus
         clearPreview()
-        player.pause()
+        // Clear intent before pause so transport.resume cannot revive the queue.
         desiredPlaying = false
+        player.pause()
         status = "paused"
         previewResumeMain = resumeMain
         previewMainStatus = mainStatus
@@ -1225,7 +1338,16 @@ final class LearningPlaybackSession {
         previewAssetId = assetId
         let ticket = previewRevision
         let session = sessionId
-        let entry = LearningEntry(id: run.prepared.entry.id, title: run.prepared.entry.title, exampleAssetId: assetId)
+        // Keep example English on the lock-screen subtitle while previewing.
+        let entry = LearningEntry(
+            id: run.prepared.entry.id,
+            title: run.prepared.entry.title,
+            meaning: run.prepared.entry.meaning,
+            exampleText: run.prepared.entry.exampleText,
+            wordUsAssetId: run.prepared.entry.wordUsAssetId,
+            wordUkAssetId: run.prepared.entry.wordUkAssetId,
+            exampleAssetId: assetId
+        )
         var recipe = run.prepared.settings
         recipe.contentMode = .example
         recipe.repeatCount = 1
@@ -1243,7 +1365,9 @@ final class LearningPlaybackSession {
                 self.setNowPlayingMetadata(item, entry: entry, runId: "preview:" + assetId)
                 let preview = AVPlayer(playerItem: item)
                 self.previewPlayer = preview
-                self.bindNowPlayingTransport(preview)
+                // Do not add/remove players on MPNowPlayingSession for preview —
+                // publish elapsed from previewPlayer while the main player stays bound.
+                self.nowPlayingTransport = preview
                 self.previewObservations.append(preview.observe(\.timeControlStatus, options: [.new]) { [weak self, weak preview] _, _ in
                     Task { @MainActor in
                         guard let self, let preview, self.previewPlayer === preview else { return }
@@ -1274,7 +1398,6 @@ final class LearningPlaybackSession {
         previewRevision += 1
         previewTask?.cancel(); previewTask = nil
         previewObservations.removeAll()
-        if previewPlayer != nil { bindNowPlayingTransport(player) }
         previewPlayer?.pause()
         previewPlayer?.replaceCurrentItem(with: nil)
         previewPlayer = nil
@@ -1283,6 +1406,7 @@ final class LearningPlaybackSession {
         previewResumeMain = false
         previewWantedPlaying = false
         previewMainStatus = "paused"
+        nowPlayingTransport = player
     }
 
     private func finishPreview(resumeMain: Bool) {

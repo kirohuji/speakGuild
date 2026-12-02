@@ -9,7 +9,7 @@ overrides:
 
 patchedDependencies:
   '@capgo/capacitor-native-audio@8.5.4':
-    hash: 798ec2fbfa0b3ada8290242e5dfb350bf49e5e812368e61baa5d409b79146f2a
+    hash: 5954d58de3c19be2d08427a04debee45780ff590e0b2da835d66bdc3f7d19ba7
     path: patches/@capgo__capacitor-native-audio@8.5.4.patch
   '@capgo/capacitor-wechat@8.0.32':
     hash: 643906a9ef3a7af4556b2c68af41c9bb36f8f69637556eaa5fdc206a772fd1e5
@@ -24,7 +24,7 @@ importers:
     dependencies:
       '@capgo/capacitor-native-audio':
         specifier: ^8.5.4
-        version: 8.5.4(patch_hash=798ec2fbfa0b3ada8290242e5dfb350bf49e5e812368e61baa5d409b79146f2a)(@capacitor/core@8.3.1)
+        version: 8.5.4(patch_hash=5954d58de3c19be2d08427a04debee45780ff590e0b2da835d66bdc3f7d19ba7)(@capacitor/core@8.3.1)
     devDependencies:
       typescript:
         specifier: ^5.9.0
@@ -348,7 +348,7 @@ importers:
         version: 8.1.11(@capacitor/core@8.3.1)
       '@capgo/capacitor-native-audio':
         specifier: ^8.5.4
-        version: 8.5.4(patch_hash=798ec2fbfa0b3ada8290242e5dfb350bf49e5e812368e61baa5d409b79146f2a)(@capacitor/core@8.3.1)
+        version: 8.5.4(patch_hash=5954d58de3c19be2d08427a04debee45780ff590e0b2da835d66bdc3f7d19ba7)(@capacitor/core@8.3.1)
       '@capgo/capacitor-social-login':
         specifier: ^8.3.22
         version: 8.3.22(@capacitor/core@8.3.1)
@@ -8036,7 +8036,7 @@ snapshots:
     dependencies:
       '@capacitor/core': 8.3.1
 
-  '@capgo/capacitor-native-audio@8.5.4(patch_hash=798ec2fbfa0b3ada8290242e5dfb350bf49e5e812368e61baa5d409b79146f2a)(@capacitor/core@8.3.1)':
+  '@capgo/capacitor-native-audio@8.5.4(patch_hash=5954d58de3c19be2d08427a04debee45780ff590e0b2da835d66bdc3f7d19ba7)(@capacitor/core@8.3.1)':
     dependencies:
       '@capacitor/core': 8.3.1
 
