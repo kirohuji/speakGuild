@@ -55,6 +55,8 @@ final class LearningPlaybackSession {
     private var lastPublishedRate: Double = -1
     private var lastNowPlayingPublishUptime: TimeInterval = 0
     private var nowPlayingTick: Timer?
+    private var cachedNowPlayingArtwork: MPMediaItemArtwork?
+    private var lastPublishedArtist: String = ""
     private var remoteToggleCooldownUntil: TimeInterval = 0
     private var remoteIgnorePlayUntil: TimeInterval = 0
     private var remotePlayCommandResumeAt: TimeInterval = 0
@@ -711,14 +713,66 @@ final class LearningPlaybackSession {
     private func setNowPlayingMetadata(_ item: AVPlayerItem, entry: LearningEntry, runId: String) {
         guard let manifest else { return }
         if #available(iOS 16.0, *) {
-            // Static identity only. Elapsed/rate/duration come from AVPlayer.
-            item.nowPlayingInfo = [
+            // Static identity + brand art. Elapsed/rate still come from publishNowPlaying.
+            var info: [String: Any] = [
                 MPMediaItemPropertyTitle: entry.title,
-                MPMediaItemPropertyArtist: manifest.title,
+                MPMediaItemPropertyArtist: nowPlayingSubtitle(entry: entry, phase: .word, bookTitle: manifest.title),
                 MPMediaItemPropertyAlbumTitle: "漫语町",
                 MPNowPlayingInfoPropertyExternalContentIdentifier: manifest.id + ":" + runId,
             ]
+            if let artwork = nowPlayingArtwork() {
+                info[MPMediaItemPropertyArtwork] = artwork
+            }
+            item.nowPlayingInfo = info
         }
+    }
+
+    /// Lock-screen second line: example English while the example span plays.
+    private func nowPlayingSubtitle(entry: LearningEntry, phase: TimelineSpan.Kind?, bookTitle: String) -> String {
+        let example = entry.exampleText?.trimmingCharacters(in: .whitespacesAndNewlines) ?? ""
+        if phase == .example, !example.isEmpty { return example }
+        if previewAssetId != nil, !example.isEmpty { return example }
+        let meaning = entry.meaning?.trimmingCharacters(in: .whitespacesAndNewlines) ?? ""
+        if !meaning.isEmpty { return meaning }
+        return bookTitle
+    }
+
+    private func nowPlayingArtwork() -> MPMediaItemArtwork? {
+        if let cachedNowPlayingArtwork { return cachedNowPlayingArtwork }
+        guard let image = loadBrandLogoImage() else { return nil }
+        let artwork = MPMediaItemArtwork(boundsSize: CGSize(width: 512, height: 512)) { size in
+            let format = UIGraphicsImageRendererFormat.default()
+            format.scale = 1
+            return UIGraphicsImageRenderer(size: size, format: format).image { _ in
+                image.draw(in: CGRect(origin: .zero, size: size))
+            }
+        }
+        cachedNowPlayingArtwork = artwork
+        return artwork
+    }
+
+    private func loadBrandLogoImage() -> UIImage? {
+        if let named = UIImage(named: "logo") ?? UIImage(named: "AppIcon-512") { return named }
+        let candidates: [URL?] = [
+            Bundle.main.url(forResource: "logo", withExtension: "png"),
+            Bundle.main.resourceURL?.appendingPathComponent("public/logo.png"),
+            Bundle.main.bundleURL.appendingPathComponent("public/logo.png"),
+            Bundle.main.bundleURL.appendingPathComponent("logo.png"),
+        ]
+        for url in candidates {
+            guard let url, FileManager.default.fileExists(atPath: url.path),
+                  let data = try? Data(contentsOf: url),
+                  let image = UIImage(data: data) else { continue }
+            return image
+        }
+        if let icons = Bundle.main.infoDictionary?["CFBundleIcons"] as? [String: Any],
+           let primary = icons["CFBundlePrimaryIcon"] as? [String: Any],
+           let files = primary["CFBundleIconFiles"] as? [String] {
+            for name in files.reversed() {
+                if let image = UIImage(named: name) { return image }
+            }
+        }
+        return nil
     }
 
     private func bindNowPlayingTransport(_ transport: AVPlayer) {
@@ -805,18 +859,24 @@ final class LearningPlaybackSession {
         guard let run = lastRun, let manifest, restorePositionMs == nil else { return }
         let transport = previewPlayer ?? player
         let playerMs = rawPlayerMs()
-        let durationMs = (previewPrepared ?? run.prepared).durationMs
+        let prepared = previewPrepared ?? run.prepared
+        let durationMs = prepared.durationMs
         let durationSeconds = durationMs / 1000
         let clampedMs = min(max(0, playerMs), max(0, durationMs))
+        let phase = prepared.phase(at: clampedMs)
+        let title = prepared.entry.title
+        let artist = nowPlayingSubtitle(entry: prepared.entry, phase: phase, bookTitle: manifest.title)
         let wallLeadMs = lastPublishedRate > 0
             ? lastPublishedElapsedMs + (ProcessInfo.processInfo.systemUptime - lastNowPlayingPublishUptime) * 1000 - playerMs
             : 0
         if event == .transport || event == .tick,
-           abs(clampedMs - lastPublishedElapsedMs) < 12, abs(rate - lastPublishedRate) < 0.01 {
+           abs(clampedMs - lastPublishedElapsedMs) < 12, abs(rate - lastPublishedRate) < 0.01,
+           artist == lastPublishedArtist {
             return
         }
         lastPublishedElapsedMs = clampedMs
         lastPublishedRate = rate
+        lastPublishedArtist = artist
         lastNowPlayingPublishUptime = ProcessInfo.processInfo.systemUptime
         manualNowPlayingWriteCount += 1
         var info: [String: Any]
@@ -825,14 +885,17 @@ final class LearningPlaybackSession {
         } else {
             info = MPNowPlayingInfoCenter.default().nowPlayingInfo ?? [:]
         }
-        info[MPMediaItemPropertyTitle] = (previewPrepared ?? run.prepared).entry.title
-        info[MPMediaItemPropertyArtist] = manifest.title
+        info[MPMediaItemPropertyTitle] = title
+        info[MPMediaItemPropertyArtist] = artist
         info[MPMediaItemPropertyAlbumTitle] = "漫语町"
         info[MPNowPlayingInfoPropertyExternalContentIdentifier] = manifest.id + ":" + run.id
         info[MPMediaItemPropertyPlaybackDuration] = durationSeconds
         info[MPNowPlayingInfoPropertyElapsedPlaybackTime] = clampedMs / 1000
         info[MPNowPlayingInfoPropertyPlaybackRate] = rate
         info[MPNowPlayingInfoPropertyDefaultPlaybackRate] = 1.0
+        if let artwork = nowPlayingArtwork() {
+            info[MPMediaItemPropertyArtwork] = artwork
+        }
         if #available(iOS 16.0, *), let session = systemNowPlayingSession as? MPNowPlayingSession {
             session.nowPlayingInfoCenter.nowPlayingInfo = info
         } else {
@@ -845,6 +908,10 @@ final class LearningPlaybackSession {
                 "event": event.rawValue,
                 "mode": "playerAnchored",
                 "runId": run.id,
+                "phase": phase?.rawValue ?? "none",
+                "title": title,
+                "artist": artist,
+                "hasArtwork": info[MPMediaItemPropertyArtwork] != nil,
                 "timeControl": transport.timeControlStatus.rawValue,
                 "playerMs": playerMs,
                 "publishedMs": clampedMs,
@@ -1112,7 +1179,9 @@ final class LearningPlaybackSession {
         stopNowPlayingTick()
         lastPublishedElapsedMs = -1
         lastPublishedRate = -1
+        lastPublishedArtist = ""
         lastNowPlayingPublishUptime = 0
+        // Keep cachedNowPlayingArtwork across sessions — logo does not change.
         remoteToggleCooldownUntil = 0
         remoteIgnorePlayUntil = 0
         remotePlayCommandResumeAt = 0

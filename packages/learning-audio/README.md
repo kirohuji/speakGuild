@@ -37,7 +37,7 @@ iOS 16+ 仍用 `MPNowPlayingSession` 接管遥控与系统卡，但关闭自动�
 
 队列项结束后保持在原生播放器中，由唯一的原生完成处理推进下一项；没有后续项时保留结束进度。切词准备期间保留旧项，目标组合构建完成才替换，旧资源租约也在替换后释放，避免边界上出现空窗。
 
-当前构建能力日志为 `build=local-file-v2-player-anchored-20261202c nowPlaying=playerAnchored`。锁屏 elapsed 取自 AVPlayer（约 10Hz 重锚定）；暂停钉精确 currentTime；play 在 waiting 时不重写已冻结卡片（等 transport.playing 再开 rate=1）。pause 后约 550ms 忽略/禁用误发 play。必须通过 Xcode 重新构建运行。
+当前构建能力日志为 `build=local-file-v2-player-anchored-20261202d nowPlaying=playerAnchored`。锁屏 elapsed 取自 AVPlayer（约 10Hz 重锚定）；封面用 App `logo.png`／图标；播例句时副标题显示英文例句。pause 后约 550ms 忽略/禁用误发 play。必须通过 Xcode 重新构建运行。
 
 M4A 只按附近队列和试听需求生成，保留 6 个配方缓存；排队或仍在播放器中的文件由媒体项额外持有，释放后删除，不能在 LRU 淘汰时删掉正在播放的文件。缓存身份包含词条、设置、所用源文件及其修改时间／大小。切词取消会取消导出，进程重启清理未完成的派生文件。代价是首次播放与新配方需要一次本地编码，尚未测量真机耗时。
 

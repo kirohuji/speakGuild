@@ -24,7 +24,7 @@ public class LearningAudioPlugin: CAPPlugin, CAPBridgedPlugin {
 
     @objc public func getCapabilities(_ call: CAPPluginCall) {
         let mode = "playerAnchored"
-        let build = "local-file-v2-player-anchored-20261202c"
+        let build = "local-file-v2-player-anchored-20261202d"
         NSLog("%@", "[MANYU_LEARNING_AUDIO] bridge.ready protocol=2 build=\(build) nowPlaying=\(mode)")
         call.resolve(["supported": true, "protocolVersion": 2, "nativeBuild": build, "nowPlayingMode": mode])
     }
