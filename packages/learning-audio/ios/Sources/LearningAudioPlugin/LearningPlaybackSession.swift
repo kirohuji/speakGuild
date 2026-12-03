@@ -235,6 +235,11 @@ final class LearningPlaybackSession {
             throw LearningAudioError("STALE_SESSION", "收听会话已变化")
         }
         guard let type = action["type"] as? String else { throw LearningAudioError("INVALID_COMMAND", "缺少操作类型") }
+        if type == "play" || type == "pause" {
+            NSLog("%@", String(format: "[MANYU_LEARNING_AUDIO] command.%@ interrupted=%@ desiredPlaying=%@ status=%@ otherAudio=%@",
+                               type, String(interrupted), String(desiredPlaying), status,
+                               String(AVAudioSession.sharedInstance().isOtherAudioPlaying)))
+        }
         if checkSleep() { return snapshot() }
         switch type {
         case "play": try play()
@@ -377,13 +382,30 @@ final class LearningPlaybackSession {
     }
 
     private func play() throws {
-        guard !interrupted else { return }
+        let audio = AVAudioSession.sharedInstance()
+        NSLog("%@", String(format: "[MANYU_LEARNING_AUDIO] play.enter interrupted=%@ desiredPlaying=%@ status=%@ otherAudio=%@ secondaryHint=%@ category=%@ opts=%lu timeControl=%d hasItem=%@ seek=%@ replacing=%@ preview=%@",
+                           String(interrupted), String(desiredPlaying), status,
+                           String(audio.isOtherAudioPlaying),
+                           String(audio.secondaryAudioShouldBeSilencedHint),
+                           audio.category.rawValue, UInt(audio.categoryOptions.rawValue),
+                           player.timeControlStatus.rawValue,
+                           String(player.currentItem != nil), String(seekInProgress),
+                           String(replacingCurrent), String(previewAssetId != nil)))
+        // Explicit play() (UI / lock-screen) must reclaim even if interruption.ended never arrived.
+        // Keep `!interrupted` on auto fill/advance paths so they don't start without user intent.
+        if interrupted {
+            NSLog("%@", "[MANYU_LEARNING_AUDIO] play.clearInterrupted — user/remote play reclaiming session")
+            interrupted = false
+        }
         if previewAssetId != nil {
             previewWantedPlaying = true
             try activateAudioSession()
             previewPlayer?.play()
             syncNowPlaying(.play)
             emit()
+            NSLog("%@", String(format: "[MANYU_LEARNING_AUDIO] play.previewDone otherAudio=%@ timeControl=%d",
+                               String(AVAudioSession.sharedInstance().isOtherAudioPlaying),
+                               (previewPlayer ?? player).timeControlStatus.rawValue))
             return
         }
         let wasFailed = status == "failed"
@@ -392,15 +414,29 @@ final class LearningPlaybackSession {
         if status == "ended" { select(index: desiredSettings.autoNext == false ? (lastRun?.index ?? 0) : 0); return }
         if wasFailed { select(index: lastRun?.index ?? max(0, nextIndex), positionMs: positionMs); return }
         try activateAudioSession()
+        let path: String
         if completedRunId != nil {
             status = "waiting"
             advanceCompletedRunIfReady()
             scheduleFill()
-        } else if player.currentItem != nil, !seekInProgress, !replacingCurrent { player.play() }
-        else { status = "waiting"; scheduleFill() }
+            path = "advanceOrFill"
+        } else if player.currentItem != nil, !seekInProgress, !replacingCurrent {
+            player.play()
+            path = "player.play"
+        } else {
+            status = "waiting"
+            scheduleFill()
+            path = "waitingFill"
+        }
         schedulePrefetch()
         syncNowPlaying(.play)
         emit()
+        NSLog("%@", String(format: "[MANYU_LEARNING_AUDIO] play.exit path=%@ otherAudio=%@ timeControl=%d rate=%.2f desiredPlaying=%@",
+                           path,
+                           String(AVAudioSession.sharedInstance().isOtherAudioPlaying),
+                           player.timeControlStatus.rawValue,
+                           player.rate,
+                           String(desiredPlaying)))
     }
 
     private func pause(reason: String) {
@@ -614,7 +650,10 @@ final class LearningPlaybackSession {
             let live = Set(player.items().map(ObjectIdentifier.init))
             runs = runs.filter { live.contains($0.key) }
             if restorePositionMs == nil {
-                status = !desiredPlaying ? "paused" : (player.timeControlStatus == .playing ? "playing" : "waiting")
+                // interrupted → paused (not waiting): UI maps waiting to spinner
+                status = (!desiredPlaying || interrupted)
+                    ? "paused"
+                    : (player.timeControlStatus == .playing ? "playing" : "waiting")
                 syncNowPlaying(.item)
                 saveBookmark()
             }
@@ -662,15 +701,17 @@ final class LearningPlaybackSession {
             status = "playing"
             reason = nil
         case .waitingToPlayAtSpecifiedRate:
-            status = desiredPlaying ? "waiting" : "paused"
+            // interrupted stays paused — frontend maps waiting → loading spinner
+            status = (!interrupted && desiredPlaying) ? "waiting" : "paused"
         case .paused:
             if status != "ended" && status != "failed" && status != "preparing" {
-                status = desiredPlaying ? "waiting" : "paused"
+                status = (!interrupted && desiredPlaying) ? "waiting" : "paused"
             }
         @unknown default: break
         }
-        // User pause already froze the card — do not rewrite elapsed.
-        if !desiredPlaying && player.timeControlStatus == .paused {
+        // User pause / audio interruption: freeze UI as paused, do not look like buffering.
+        if player.timeControlStatus != .playing && (!desiredPlaying || interrupted) {
+            if interrupted, reason == nil { reason = "interruption" }
             emit()
             return
         }
@@ -688,13 +729,28 @@ final class LearningPlaybackSession {
 
     private func activateAudioSession() throws {
         let audio = AVAudioSession.sharedInstance()
+        let needCategory = audio.category != .playback || audio.mode != .spokenAudio || !audio.categoryOptions.isEmpty
+        NSLog("%@", String(format: "[MANYU_LEARNING_AUDIO] session.activate.enter otherAudio=%@ secondaryHint=%@ category=%@ mode=%@ opts=%lu needCategory=%@",
+                           String(audio.isOtherAudioPlaying),
+                           String(audio.secondaryAudioShouldBeSilencedHint),
+                           audio.category.rawValue, audio.mode.rawValue,
+                           UInt(audio.categoryOptions.rawValue), String(needCategory)))
         // Exclusive .playback (no mixWithOthers) is required for Now Playing /
         // lock-screen ownership (WWDC22). Only setCategory when wrong — changing
         // category while already playing can itself interrupt AVPlayer.
-        if audio.category != .playback || audio.mode != .spokenAudio || !audio.categoryOptions.isEmpty {
+        if needCategory {
             try audio.setCategory(.playback, mode: .spokenAudio, options: [])
+            NSLog("%@", "[MANYU_LEARNING_AUDIO] session.setCategory playback/spokenAudio opts=0")
         }
-        try audio.setActive(true)
+        do {
+            try audio.setActive(true)
+            NSLog("%@", String(format: "[MANYU_LEARNING_AUDIO] session.setActive(true) ok otherAudio=%@ secondaryHint=%@",
+                               String(audio.isOtherAudioPlaying),
+                               String(audio.secondaryAudioShouldBeSilencedHint)))
+        } catch {
+            NSLog("%@", "[MANYU_LEARNING_AUDIO] session.setActive(true) FAILED \(error.localizedDescription)")
+            throw error
+        }
         if #available(iOS 16.0, *), systemNowPlayingSession == nil {
             let session = MPNowPlayingSession(players: [player])
             // We own elapsed/rate so wall-clock lead stays inside one tick.
@@ -1087,19 +1143,23 @@ final class LearningPlaybackSession {
         // Re-setCategory / setActive while already playing is what creates the
         // pause-then-resume hitch. Exclusive .playback + UIBackgroundModes audio
         // is enough for AVPlayer to continue through the lock screen.
+        let audio = AVAudioSession.sharedInstance()
+        let label: String
+        if name == UIApplication.willResignActiveNotification { label = "resignActive" }
+        else if name == UIApplication.didEnterBackgroundNotification { label = "enterBackground" }
+        else if name == UIApplication.willEnterForegroundNotification { label = "enterForeground" }
+        else { label = name.rawValue }
+        NSLog("%@", String(format: "[MANYU_LEARNING_AUDIO] lifecycle.%@ interrupted=%@ desiredPlaying=%@ status=%@ otherAudio=%@ timeControl=%d",
+                           label, String(interrupted), String(desiredPlaying || previewWantedPlaying),
+                           status, String(audio.isOtherAudioPlaying),
+                           (previewPlayer ?? player).timeControlStatus.rawValue))
         saveBookmark()
         emit()
-        if name == UIApplication.willResignActiveNotification
-            || name == UIApplication.didEnterBackgroundNotification {
-            NSLog("%@", String(format: "[MANYU_LEARNING_AUDIO] lifecycle.%@ desiredPlaying=%@ timeControl=%d",
-                               name == UIApplication.willResignActiveNotification ? "resignActive" : "enterBackground",
-                               String(desiredPlaying || previewWantedPlaying),
-                               (previewPlayer ?? player).timeControlStatus.rawValue))
-        }
     }
 
     private func handleInterruption(type: UInt?, options: UInt) {
         guard manifest != nil else { return }
+        let audio = AVAudioSession.sharedInstance()
         if type == AVAudioSession.InterruptionType.began.rawValue {
             interrupted = true
             player.pause()
@@ -1109,22 +1169,32 @@ final class LearningPlaybackSession {
             syncNowPlaying(.interrupt)
             saveBookmark()
             emit()
-            NSLog("%@", "[MANYU_LEARNING_AUDIO] interruption.began desiredPlaying=\(desiredPlaying) otherAudio=\(AVAudioSession.sharedInstance().isOtherAudioPlaying)")
+            NSLog("%@", String(format: "[MANYU_LEARNING_AUDIO] interruption.began desiredPlaying=%@ otherAudio=%@ secondaryHint=%@ timeControl=%d",
+                               String(desiredPlaying), String(audio.isOtherAudioPlaying),
+                               String(audio.secondaryAudioShouldBeSilencedHint),
+                               player.timeControlStatus.rawValue))
         } else if type == AVAudioSession.InterruptionType.ended.rawValue {
             interrupted = false
             let wantsPlaying = previewAssetId == nil ? desiredPlaying : previewWantedPlaying
             let shouldResume = AVAudioSession.InterruptionOptions(rawValue: options).contains(.shouldResume)
-            NSLog("%@", "[MANYU_LEARNING_AUDIO] interruption.ended shouldResume=\(shouldResume) desiredPlaying=\(wantsPlaying)")
+            NSLog("%@", String(format: "[MANYU_LEARNING_AUDIO] interruption.ended shouldResume=%@ desiredPlaying=%@ wantsPlaying=%@ otherAudio=%@ opts=%lu",
+                               String(shouldResume), String(desiredPlaying), String(wantsPlaying),
+                               String(audio.isOtherAudioPlaying), UInt(options)))
             if wantsPlaying, !checkSleep(), shouldResume {
+                NSLog("%@", "[MANYU_LEARNING_AUDIO] interruption.ended → auto play()")
                 do { try play() } catch { fail(error) }
             } else if !wantsPlaying {
+                NSLog("%@", "[MANYU_LEARNING_AUDIO] interruption.ended → pause(interruptionEnded)")
                 pause(reason: "interruptionEnded")
             } else {
+                NSLog("%@", "[MANYU_LEARNING_AUDIO] interruption.ended → stay paused (no shouldResume); user must tap play")
                 status = "paused"
                 reason = "interruptionEnded"
                 syncNowPlaying(.interrupt)
                 emit()
             }
+        } else {
+            NSLog("%@", "[MANYU_LEARNING_AUDIO] interruption.unknown type=\(String(describing: type)) opts=\(options)")
         }
     }
 
