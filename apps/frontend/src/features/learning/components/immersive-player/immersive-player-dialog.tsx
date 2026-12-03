@@ -338,9 +338,11 @@ export function ImmersivePlayerDialog({
     setVisualPlayback((currentVisual) => currentVisual.state === 'idle' ? currentVisual : { state: 'idle', media: null })
   }, [status])
 
+  const examplePreviewActive = Boolean(playingExampleUrl)
+
   const togglePlay = useCallback(async () => {
     const engine = engineRef.current
-    if (!engine) return
+    if (!engine || examplePreviewActive) return
     stopExampleAudio()
     resumeQueueAfterExampleRef.current = false
     if (status === 'playing') {
@@ -359,7 +361,7 @@ export function ImmersivePlayerDialog({
       return
     }
     await engine.play()
-  }, [status, stopExampleAudio])
+  }, [examplePreviewActive, status, stopExampleAudio])
 
   const handleSettingsChange = useCallback((nextSettings: Partial<ImmersivePlaybackSettings>) => {
     updateSettings(nextSettings)
@@ -585,7 +587,8 @@ export function ImmersivePlayerDialog({
                   variant="default"
                   size="icon"
                   onClick={togglePlay}
-                  className="size-12 rounded-full shadow-sm"
+                  disabled={examplePreviewActive}
+                  className="size-12 rounded-full shadow-sm disabled:opacity-40"
                   aria-label={status === 'playing' ? t('immersivePlayer.pause') : t('immersivePlayer.play')}
                 >
                   {status === 'loading' ? <Loader2 className="size-5 animate-spin" /> : status === 'playing' ? <Pause className="size-5" /> : <Play className="size-5" />}
