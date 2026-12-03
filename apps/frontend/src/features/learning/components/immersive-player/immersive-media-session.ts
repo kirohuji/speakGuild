@@ -1,7 +1,6 @@
 /**
- * @deprecated Immersive Now Playing is owned solely by `@capgo/capacitor-native-audio`
- * (`showNotification: true` + `notificationMetadata`). See docs/沉浸式iOS锁屏播放器.md.
- * This stub remains only so accidental imports fail loudly in tests / typecheck.
+ * @deprecated iOS Now Playing is owned by `@manyu/learning-audio`.
+ * Capgo media-session / native-audio have been removed. Stub kept for old imports.
  */
 
 export type ImmersiveMediaSessionHandlers = {

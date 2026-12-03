@@ -37,7 +37,7 @@
 
 2026-12-01 播放失败定位：实际错误出在 `manifest.export`，请求每页 500 条触发 SQLite 的 100 条限制，尚未进入音频读取。已将清单导出与 repository 全量读取改为 100，并通过真实 SQLite 读取 505 条的跨页回归；页面与命令 ID 不再直接依赖 `crypto.randomUUID()`。界面保留原布局，错误提示补充实际原因，日志以 `[MANYU_LEARNING_AUDIO] failure` 给出阶段和错误码。
 
-2026-12-02 锁屏进度：`playerAnchored`——关闭自动发布；播放中 ~10Hz 用 AVPlayer.currentTime 重锚定（限制墙钟超前）；暂停钉精确 player 时间；遥控同步；pause 后 550ms 禁用 playCommand。能力日志：`build=local-file-v2-player-anchored-20261202k nowPlaying=playerAnchored`。锁屏自动暂停：`desiredPlaying` 时绝不向系统发 `playbackRate=0`（缓冲／切词也保持 rate=1 并用 tick 重锚定），避免锁屏显示暂停并回灌 remote pause；灭屏过渡窗内拒绝伪 pause（`.commandFailed`，禁止先 success 再继续播造成音画分裂）。另删 Capgo 进后台 `endSession`、去掉 `mixWithOthers`。
+2026-12-02 锁屏进度：`playerAnchored`；能力日志 `build=local-file-v2-player-anchored-20261202l`。iOS 听力已只用 `@manyu/learning-audio`；已移除 `@capgo/capacitor-native-audio` / `capacitor-media-session` 及对应 patch——不再与 LearningAudio 抢共享 `AVAudioSession` / remote。AppDelegate／LearningAudio 独占 `.playback`；灭屏不做 keepPlaying／transport.resume。`desiredPlaying` 时不发 `playbackRate=0`。
 
 ## 1 如何控制复杂度
 

@@ -9,7 +9,7 @@ import {
 } from '../immersive-media-session'
 
 describe('immersive-media-session stub', () => {
-  it('is a no-op after Immersive moved to NativeAudio showNotification', async () => {
+  it('is a no-op after Capgo media-session removal', async () => {
     await setMediaSessionMeta({ title: 'x' })
     await setMediaSessionPosition({ position: 1, duration: 2 })
     await setMediaSessionPlaying()

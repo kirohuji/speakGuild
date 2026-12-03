@@ -269,7 +269,7 @@ export function ImmersivePlayerDialog({
     /**
      * iOS may pause the native session while the UI still thinks we are playing.
      * Only re-assert resume when transport visual state is NOT already playing —
-     * otherwise lock-screen / brief appState flaps double-call NativeAudio.resume
+     * otherwise lock-screen / brief appState flaps double-call resume
      * and the Now Playing scrubber jumps backward (see [MANYU_IMMERSIVE] engine.resume
      * with reason "resume" during an already-playing track).
      */

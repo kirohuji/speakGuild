@@ -25,13 +25,14 @@ export function toNativePlaybackSettings(settings: ImmersivePlaybackSettings): P
 
 let handoff: Promise<void> | null = null
 
-/** One migration barrier: old Capgo must finish clearing its card before the new session writes one. */
-async function claimNativeTransport(options: ListeningQueueEngineOptions) {
-  if (!handoff) handoff = (async () => {
-    await learningAudioClient.connect()
-    await learningAudioClient.refresh()
-    if (!learningAudioClient.getSnapshot()?.sessionId) await options.transport.stop({ clearSession: true })
-  })().catch(error => { handoff = null; throw error })
+/** Connect LearningAudio once before the first session write. */
+async function claimNativeTransport(_options: ListeningQueueEngineOptions) {
+  if (!handoff) {
+    handoff = (async () => {
+      await learningAudioClient.connect()
+      await learningAudioClient.refresh()
+    })().catch(error => { handoff = null; throw error })
+  }
   await handoff
 }
 

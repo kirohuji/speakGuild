@@ -60,10 +60,6 @@ final class LearningPlaybackSession {
     private var remoteToggleCooldownUntil: TimeInterval = 0
     private var remoteIgnorePlayUntil: TimeInterval = 0
     private var remotePlayCommandResumeAt: TimeInterval = 0
-    /// Lock/resign often delivers a spurious MPRemoteCommand pause. Ignore those
-    /// briefly so listening keeps playing; real lock-screen pause still works after.
-    private var ignoreRemotePauseUntil: TimeInterval = 0
-    private var lastTransportResumeUptime: TimeInterval = 0
     private(set) var manualNowPlayingWriteCount = 0
     private var replacingCurrent = false
     private var completedRunId: String?
@@ -678,32 +674,9 @@ final class LearningPlaybackSession {
             emit()
             return
         }
-        // desiredPlaying is the user intent. If the player spontaneously pauses
-        // (session steal, lock transition) while we still want audio, resume —
-        // do not leave Now Playing stuck at rate=0 with desiredPlaying=true.
-        // Skip while an example preview owns playback.
-        if desiredPlaying && !interrupted && !replacingCurrent && completedRunId == nil,
-           previewAssetId == nil,
-           player.timeControlStatus == .paused,
-           let item = player.currentItem, item.status == .readyToPlay {
-            let now = ProcessInfo.processInfo.systemUptime
-            let t = item.currentTime().seconds
-            let d = item.duration.seconds
-            let nearEnd = d.isFinite && t.isFinite && t >= d - 0.05
-            if !nearEnd, now - lastTransportResumeUptime >= 0.35 {
-                lastTransportResumeUptime = now
-                do { try activateAudioSession() } catch {
-                    NSLog("%@", "[MANYU_LEARNING_AUDIO] transport.resume.sessionFailed \(error.localizedDescription)")
-                }
-                player.play()
-                NSLog("%@", String(format: "[MANYU_LEARNING_AUDIO] transport.resume desiredPlaying while paused playerMs=%.0f", t * 1000))
-                return
-            }
-        }
         if player.timeControlStatus == .playing || desiredPlaying {
-            // Never publish rate=0 while the user still wants audio. rate=0 makes the
-            // lock screen show paused and can inject a remote pause while AVPlayer is
-            // only waiting / swapping items. Tick rebases elapsed so the bar stays put.
+            // Intent is play: keep rate=1 even while waiting/buffering so the lock
+            // screen never shows a paused glyph for a transient AVPlayer pause.
             publishNowPlaying(.transport, rate: 1)
             startNowPlayingTick()
         } else {
@@ -715,9 +688,9 @@ final class LearningPlaybackSession {
 
     private func activateAudioSession() throws {
         let audio = AVAudioSession.sharedInstance()
-        // Always pin exclusive playback (empty options). Capgo / AppDelegate may
-        // have left mixWithOthers on the shared session, which weakens lock-screen
-        // ownership for Now Playing listening.
+        // Exclusive .playback (no mixWithOthers) is required for Now Playing /
+        // lock-screen ownership (WWDC22). Only setCategory when wrong — changing
+        // category while already playing can itself interrupt AVPlayer.
         if audio.category != .playback || audio.mode != .spokenAudio || !audio.categoryOptions.isEmpty {
             try audio.setCategory(.playback, mode: .spokenAudio, options: [])
         }
@@ -1005,15 +978,6 @@ final class LearningPlaybackSession {
                                type, (remoteIgnorePlayUntil - now) * 1000, rawPlayerMs()))
             return .success
         }
-        // Lock can inject a remote pause. Do not return .success without pausing —
-        // that desyncs lock-screen UI (paused) from audio (still playing). Refuse
-        // the command during the lock transition window instead.
-        if action == "pause", wantsPlaying, now < ignoreRemotePauseUntil {
-            NSLog("%@", String(format: "[MANYU_LEARNING_AUDIO] nowPlaying remote=%@->pause rejected lock transition remain=%.0fms player=%.0f",
-                               type, (ignoreRemotePauseUntil - now) * 1000, rawPlayerMs()))
-            keepPlayingThroughBackground(reason: "remotePauseRejected")
-            return .commandFailed
-        }
         let beforePlayer = rawPlayerMs()
         NSLog("%@", String(format: "[MANYU_LEARNING_AUDIO] nowPlaying remote=%@->%@ desiredPlaying=%@ player=%.0f",
                            type, action, String(desiredPlaying), beforePlayer))
@@ -1119,54 +1083,24 @@ final class LearningPlaybackSession {
 
     private func handleAppLifecycle(_ name: Notification.Name) {
         guard manifest != nil, !checkSleep() else { return }
+        // Lock / background must not re-activate the session or call play().
+        // Re-setCategory / setActive while already playing is what creates the
+        // pause-then-resume hitch. Exclusive .playback + UIBackgroundModes audio
+        // is enough for AVPlayer to continue through the lock screen.
         saveBookmark()
         emit()
         if name == UIApplication.willResignActiveNotification
             || name == UIApplication.didEnterBackgroundNotification {
-            // Spurious remote pause arrives in this window when the screen locks.
-            ignoreRemotePauseUntil = ProcessInfo.processInfo.systemUptime + 2.0
-            keepPlayingThroughBackground(reason: name == UIApplication.willResignActiveNotification
-                ? "resignActive" : "enterBackground")
-        }
-    }
-
-    /// Exclusive playback must continue when the screen locks. Re-pin the session
-    /// and play if the user still wants audio — do not treat lock as pause.
-    private func keepPlayingThroughBackground(reason: String) {
-        let wantsPlaying = previewAssetId == nil ? desiredPlaying : previewWantedPlaying
-        guard wantsPlaying else { return }
-        if AVAudioSession.sharedInstance().isOtherAudioPlaying {
-            NSLog("%@", "[MANYU_LEARNING_AUDIO] background.keepPlaying.skip reason=\(reason) otherAudio=1")
-            return
-        }
-        do {
-            try activateAudioSession()
-            interrupted = false
-            if previewAssetId != nil {
-                previewPlayer?.play()
-            } else if completedRunId == nil, player.currentItem != nil, !seekInProgress, !replacingCurrent {
-                player.play()
-            }
-            syncNowPlaying(.play)
-            NSLog("%@", String(format: "[MANYU_LEARNING_AUDIO] background.keepPlaying reason=%@ timeControl=%d",
-                               reason, (previewPlayer ?? player).timeControlStatus.rawValue))
-        } catch {
-            NSLog("%@", "[MANYU_LEARNING_AUDIO] background.keepPlaying.failed reason=\(reason) \(error.localizedDescription)")
+            NSLog("%@", String(format: "[MANYU_LEARNING_AUDIO] lifecycle.%@ desiredPlaying=%@ timeControl=%d",
+                               name == UIApplication.willResignActiveNotification ? "resignActive" : "enterBackground",
+                               String(desiredPlaying || previewWantedPlaying),
+                               (previewPlayer ?? player).timeControlStatus.rawValue))
         }
     }
 
     private func handleInterruption(type: UInt?, options: UInt) {
         guard manifest != nil else { return }
         if type == AVAudioSession.InterruptionType.began.rawValue {
-            // Soft session loss during lock often posts interruption without another
-            // app. If we still want to play and nothing else owns audio, keep going.
-            let soft = !AVAudioSession.sharedInstance().isOtherAudioPlaying
-                && (desiredPlaying || previewWantedPlaying)
-            if soft {
-                NSLog("%@", "[MANYU_LEARNING_AUDIO] interruption.began soft — keep playing desiredPlaying=\(desiredPlaying)")
-                keepPlayingThroughBackground(reason: "interruptionBeganSoft")
-                return
-            }
             interrupted = true
             player.pause()
             previewPlayer?.pause()
@@ -1175,22 +1109,21 @@ final class LearningPlaybackSession {
             syncNowPlaying(.interrupt)
             saveBookmark()
             emit()
-            NSLog("%@", "[MANYU_LEARNING_AUDIO] interruption.began hard desiredPlaying=\(desiredPlaying) otherAudio=\(AVAudioSession.sharedInstance().isOtherAudioPlaying)")
+            NSLog("%@", "[MANYU_LEARNING_AUDIO] interruption.began desiredPlaying=\(desiredPlaying) otherAudio=\(AVAudioSession.sharedInstance().isOtherAudioPlaying)")
         } else if type == AVAudioSession.InterruptionType.ended.rawValue {
             interrupted = false
             let wantsPlaying = previewAssetId == nil ? desiredPlaying : previewWantedPlaying
             let shouldResume = AVAudioSession.InterruptionOptions(rawValue: options).contains(.shouldResume)
             NSLog("%@", "[MANYU_LEARNING_AUDIO] interruption.ended shouldResume=\(shouldResume) desiredPlaying=\(wantsPlaying)")
-            if wantsPlaying, !checkSleep(), shouldResume || !AVAudioSession.sharedInstance().isOtherAudioPlaying {
+            if wantsPlaying, !checkSleep(), shouldResume {
                 do { try play() } catch { fail(error) }
-            } else if wantsPlaying {
-                // Keep intent; do not pause() which clears desiredPlaying after a soft session loss.
+            } else if !wantsPlaying {
+                pause(reason: "interruptionEnded")
+            } else {
                 status = "paused"
                 reason = "interruptionEnded"
                 syncNowPlaying(.interrupt)
                 emit()
-            } else {
-                pause(reason: "interruptionEnded")
             }
         }
     }
@@ -1328,7 +1261,6 @@ final class LearningPlaybackSession {
         let resumeMain = previewAssetId == nil ? desiredPlaying : previewResumeMain
         let mainStatus = previewAssetId == nil ? status : previewMainStatus
         clearPreview()
-        // Clear intent before pause so transport.resume cannot revive the queue.
         desiredPlaying = false
         player.pause()
         status = "paused"
