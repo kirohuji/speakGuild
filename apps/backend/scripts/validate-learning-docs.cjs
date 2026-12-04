@@ -224,7 +224,7 @@ function allItems(group) {
 }
 
 function createReport(file) {
-  return {
+  const r = {
     file,
     issues: [],
     metrics: {
@@ -241,10 +241,14 @@ function createReport(file) {
       duplicates: { answers: [], prompts: [] },
     },
   }
+  // validateItems / validateGroup 以 report.error(message, code, where) 形式调用
+  r.error = (message, code, where) => r.issues.push({ level: 'error', code, where, message })
+  r.warn = (message, code, where) => r.issues.push({ level: 'warn', code, where, message })
+  return r
 }
 
-function report(report, level, code, where, message) {
-  report.issues.push({ level, code, where, message })
+function report(reportObj, level, code, where, message) {
+  reportObj.issues.push({ level, code, where, message })
 }
 
 function verbBucket(metrics, verb) {

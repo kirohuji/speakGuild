@@ -157,9 +157,9 @@ learning:
       - key: finally-managed-fix
         kind: chunk
         type: chunk_substitution
-        title: 说终于修好了
+        title: 说总算修好了
         chunk: finally managed to fix it
-        chunkMeaning: 总算把它弄好了
+        chunkMeaning: 终于设法修好
         direction: zh_to_en
         items:
           - zh: 我终于把它修好了。
