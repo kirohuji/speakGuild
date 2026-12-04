@@ -1,0 +1,19 @@
+{
+  "name": "@manyu/learning-audio",
+  "version": "0.1.0",
+  "private": true,
+  "type": "module",
+  "main": "./src/index.ts",
+  "module": "./src/index.ts",
+  "types": "./src/index.ts",
+  "exports": { ".": "./src/index.ts", "./package.json": "./package.json" },
+  "files": ["src/", "ios/", "Core/", "Package.swift"],
+  "scripts": {
+    "typecheck": "tsc --noEmit",
+    "test:native": "swift test --package-path Core",
+    "test:ios-session": "python3 tools/test-ios-session.py"
+  },
+  "peerDependencies": { "@capacitor/core": "^8.3.1" },
+  "devDependencies": { "typescript": "^5.9.0" },
+  "capacitor": { "ios": { "src": "ios" } }
+}

@@ -190,7 +190,7 @@ export const learningNotebookRepository = {
     // Export and playback use exactly the same dataset as visible pagination.
     const rows: LocalNotebookExpression[] = []
     while (true) {
-      const page = await this.listCachedExpressionPage({ ...request, limit: 500, offset: rows.length })
+      const page = await this.listCachedExpressionPage({ ...request, limit: 100, offset: rows.length })
       rows.push(...page.items)
       if (rows.length >= page.total || page.items.length === 0) break
     }
@@ -198,7 +198,7 @@ export const learningNotebookRepository = {
   },
 
   async listCachedExpressionPage(
-    request: LocalExpressionListRequest & { limit: number; offset?: number },
+    request: LocalExpressionListRequest & { limit: number; offset?: number; pinAudio?: boolean },
   ): Promise<LocalExpressionPageResult> {
     const page = await localDb.listNotebookExpressionPage({
       notebookId: request.notebookId,
@@ -212,9 +212,11 @@ export const learningNotebookRepository = {
     const hydrated = await learningContentRepository.hydrateExpressionSnapshots(
       page.items.map(({ entry }) => entry as ExpressionEntry),
     )
-    void import('./favorite-audio-pin.service')
-      .then((mod) => mod.favoriteAudioPinService?.pinMany(hydrated))
-      .catch(() => undefined)
+    if (request.pinAudio !== false) {
+      void import('./favorite-audio-pin.service')
+        .then((mod) => mod.favoriteAudioPinService?.pinMany(hydrated))
+        .catch(() => undefined)
+    }
     return {
       total: page.total,
       items: page.items.map(({ item }, index) => toLibraryExpression(

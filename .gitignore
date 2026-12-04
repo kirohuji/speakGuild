@@ -14,6 +14,12 @@ uploads/
 ssl/
 hope-front-main
 ios/
+!packages/learning-audio/ios/
+!packages/learning-audio/ios/**
+packages/learning-audio/.build/
+packages/learning-audio/Core/.build/
+packages/learning-audio/.swiftpm/
+packages/learning-audio/Core/.swiftpm/
 !apps/frontend/ios/
 apps/frontend/ios/*
 !apps/frontend/ios/App/

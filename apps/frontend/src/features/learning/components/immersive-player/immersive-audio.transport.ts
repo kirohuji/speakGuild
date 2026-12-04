@@ -53,7 +53,7 @@ export type ImmersivePlaybackVisualState = {
   media: HTMLAudioElement | null
 }
 
-/** One ready-to-play track for NativeAudio.setQueue / Web sequential play. */
+/** One ready-to-play track for HTML / legacy queue playback. */
 export type QueuePlayItem = {
   assetId: string
   fileUrl: string
@@ -95,10 +95,7 @@ export function normalizeImmersivePlaybackRate(rate: number | undefined): Immers
 
 export type ImmersiveAudioTransport = {
   resolve(segment: PlaybackSegment, options?: { allowTts?: boolean }): Promise<string | null>
-  /**
-   * Arm Now Playing with a paused card before the user presses play (docs §3).
-   * Uses setQueue({ autoPlay: false }) + notificationMetadata; native patch writes rate=0.
-   */
+  /** Arm the queue at startIndex without starting playback. */
   armQueue(
     items: QueuePlayItem[],
     options?: { startIndex?: number },
@@ -111,11 +108,7 @@ export type ImmersiveAudioTransport = {
     items: QueuePlayItem[],
     options?: { startIndex?: number; playbackRate?: number },
   ): Promise<void>
-  /**
-   * During trailing silence (no next content in the native window), write the
-   * next learning-item card @0 without stopping gap audio. Next setQueue then
-   * reuses the pre-arm (rateOnly) so end→0 does not flash with new speech.
-   */
+  /** Legacy Capgo pre-arm; no-op now that LearningAudio owns iOS Now Playing. */
   preArmCard(item: QueuePlayItem): Promise<void>
   /**
    * Advance to the next queue item and wait for it to complete.
@@ -193,8 +186,7 @@ async function materializeLogoFileUri(): Promise<string> {
 }
 
 /**
- * iOS NativeAudio artwork must be file://.
- * Capacitor WebView / bare http(s) URLs often fail in MPNowPlayingInfoCenter loaders.
+ * Materialize app logo as file:// for native artwork loaders.
  * Retries materialization; throws if no file:// URI (caller omits artworkUrl).
  */
 export async function resolveAppLogoArtworkUri(): Promise<string> {
@@ -235,9 +227,8 @@ export function toQueueAssetId(segmentId: string) {
 }
 
 /**
- * Capgo caches AudioAsset by assetId and will not reload when only assetPath
- * changes. Arm uses the bare id (unpadded); play must use a distinct id whenever
- * leading/trailing silence is baked, or the padded file never reaches the player.
+ * Distinct id when leading/trailing silence is baked into the file, so a later
+ * play does not reuse a stale unpadded cached asset path.
  */
 export function toPaddedQueueAssetId(
   segmentId: string,

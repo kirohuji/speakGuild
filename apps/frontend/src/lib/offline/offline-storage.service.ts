@@ -172,6 +172,9 @@ async function clearTables(tableNames: TableName[]): Promise<void> {
 
 async function clearAssetFiles(): Promise<void> {
   if (!isNative()) return
+  const { assertLearningAudioPathNotInUse } = await import('../native/learning-audio-resource-lease')
+  await assertLearningAudioPathNotInUse('offline-assets/')
+  await assertLearningAudioPathNotInUse('learning-packs/')
 
   try {
     await Filesystem.rmdir({ path: 'offline-assets', directory: Directory.Data, recursive: true })
@@ -449,6 +452,11 @@ export const offlineStorageService = {
   },
 
   async clearCategory(category: OfflineCacheCategory): Promise<void> {
+    if (category === 'all' || category === 'packs' || category === 'assets') {
+      const { assertLearningAudioPathNotInUse } = await import('../native/learning-audio-resource-lease')
+      await assertLearningAudioPathNotInUse('offline-assets/')
+      await assertLearningAudioPathNotInUse('learning-packs/')
+    }
     if (category === 'all') {
       await this.clearCategory('packs')
       await this.clearCategory('assets')

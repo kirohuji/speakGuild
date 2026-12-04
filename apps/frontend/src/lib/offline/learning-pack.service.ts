@@ -630,6 +630,8 @@ async function ensurePackGcJobFromUninstallJournal(packId: string): Promise<void
 let packGcDrainPromise: Promise<void> | null = null
 
 async function runPackGcJob(job: PackGcJob): Promise<void> {
+  const { assertLearningAudioPathNotInUse } = await import('../native/learning-audio-resource-lease')
+  await assertLearningAudioPathNotInUse(`learning-packs/${job.packId}/`)
   const timer = createTimer(`learning-pack:gc:${job.packId}`)
   logger.info(`[gc:${job.packId}] start`, {
     files: job.filesToRemove.length,
@@ -1009,6 +1011,8 @@ export const learningPackService = {
   },
 
   async installUnit(unitId: string, onProgress?: LearningPackInstallProgressHandler, signal?: AbortSignal): Promise<InstalledLearningPack> {
+    const { assertLearningAudioPathNotInUse } = await import('../native/learning-audio-resource-lease')
+    await assertLearningAudioPathNotInUse('learning-packs/' + unitId + '/')
     logger.info('installUnit start zip-only mode', {
       unitId,
       platform: Capacitor.getPlatform(),
@@ -1686,6 +1690,8 @@ export const learningPackService = {
     signal?: AbortSignal,
     onProgress?: LearningPackInstallProgressHandler,
   ): Promise<InstalledLearningPack> {
+    const { assertLearningAudioPathNotInUse } = await import('../native/learning-audio-resource-lease')
+    await assertLearningAudioPathNotInUse('learning-packs/' + packId + '/')
     const startTime = performance.now()
     logger.info(`📦 开始安装增量包 v${fromVersion} → v${toVersion}`, { packId })
 
@@ -1915,6 +1921,8 @@ export const learningPackService = {
     packId: string,
     onProgress?: LearningPackInstallProgressHandler,
   ): Promise<void> {
+    const { assertLearningAudioPathNotInUse } = await import('../native/learning-audio-resource-lease')
+    await assertLearningAudioPathNotInUse('learning-packs/' + packId + '/')
     const report = (step: string, progress: number, detail?: LearningPackInstallProgress) => {
       onProgress?.(step, Math.min(99, Math.round(progress)), { label: step, ...detail })
     }
