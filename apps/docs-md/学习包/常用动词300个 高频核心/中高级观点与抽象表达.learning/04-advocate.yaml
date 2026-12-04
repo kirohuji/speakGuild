@@ -11,7 +11,7 @@ learning:
         items:
           - zh: 报告主张采用渐进式方法。
             answer: The report advocates a gradual approach.
-            hint: The report advocates a gradual approach
+            hint: The report
           - zh: 白皮书建议改革分阶段推进。
             answer: The white paper advocates a gradual approach to reform.
             hint: to reform
@@ -28,7 +28,7 @@ learning:
         items:
           - zh: 很多老师主张使用真实材料。
             answer: Many teachers advocate using real-world materials.
-            hint: Many teachers advocate using
+            hint: Many teachers
           - zh: 培训师常主张用新闻做口语练习。
             answer: Trainers often advocate using real-world materials in speaking practice.
             hint: in speaking practice
@@ -45,7 +45,7 @@ learning:
         items:
           - zh: 她积极倡导平等教育机会。
             answer: She advocates for equal access to education.
-            hint: She advocates for equal access to education
+            hint: for equal access to education
           - zh: 非营利组织为残障学生争取公平入学。
             answer: The nonprofit advocates for equal access to education for disabled students.
             hint: for disabled students
@@ -62,7 +62,7 @@ learning:
         items:
           - zh: 我非常主张规律复习。
             answer: I strongly advocate regular review.
-            hint: I strongly advocate regular review
+            hint: I strongly
           - zh: 教研组强烈建议学生每天回顾错词。
             answer: The faculty strongly advocate regular review of error words.
             hint: of error words
@@ -79,7 +79,7 @@ learning:
         items:
           - zh: 这种方法得到广泛提倡。
             answer: The approach is widely advocated.
-            hint: The approach is widely advocated
+            hint: The approach is widely
           - zh: 同伴互评在高校里已被广泛提倡。
             answer: Peer review is widely advocated in higher education.
             hint: in higher education
@@ -96,7 +96,7 @@ learning:
         items:
           - zh: 他们主张对系统进行重大改革。
             answer: They advocate major changes to the system.
-            hint: They advocate major changes to the system
+            hint: to the system
           - zh: 工会要求医疗体系深度调整。
             answer: The union advocates major changes to the health system.
             hint: to the health system
@@ -113,7 +113,7 @@ learning:
         items:
           - zh: 这个组织主张教育改革。
             answer: The group advocates education reform.
-            hint: The group advocates education reform
+            hint: The group
           - zh: 专栏作者持续呼吁课程改革。
             answer: The columnist advocates education reform through curriculum updates.
             hint: through curriculum updates
@@ -130,7 +130,7 @@ learning:
         items:
           - zh: 她强烈支持用户隐私保护。
             answer: She advocates strongly for user privacy.
-            hint: She advocates strongly for user privacy
+            hint: for user privacy
           - zh: 隐私团体在国会前力挺用户隐私。
             answer: Privacy groups advocate strongly for user privacy on Capitol Hill.
             hint: on Capitol Hill
@@ -147,7 +147,7 @@ learning:
         items:
           - zh: 这个组织代表残障人士发声。
             answer: The organization advocates on behalf of people with disabilities.
-            hint: advocates on behalf of people with disabilities
+            hint: on behalf of people with
           - zh: 律师在东岸为视障群体维权。
             answer: The lawyer advocates on behalf of people with disabilities on the East Coast.
             hint: on the East Coast
@@ -164,7 +164,7 @@ learning:
         items:
           - zh: 起初很少有公司公开支持这一改变。
             answer: Few companies publicly advocated the change at first.
-            hint: Few companies publicly advocated the change at first
+            hint: at first
           - zh: 多数车企迟迟不愿公开力挺禁燃时间表。
             answer: Most automakers were slow to publicly advocate the change on combustion bans.
             hint: on combustion bans
@@ -181,10 +181,10 @@ learning:
         items:
           - zh: 我主张通过反复使用和对比来学习语法。
             answer: I advocate learning grammar through repeated use and comparison.
-            hint: I advocate learning grammar through
+            hint: through repeated use and comparison
           - zh: 培训师同样推崇在语境中对比学语法。
             answer: Trainers also advocate learning grammar through repeated use and comparison.
-            hint: Trainers also advocate
+            hint: through repeated use and comparison
           - zh: 工作坊材料鼓励学员边用边比较句式。
             answer: Workshop materials advocate learning grammar through repeated use and comparison.
             hint: Workshop materials

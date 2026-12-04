@@ -11,7 +11,7 @@ learning:
         items:
           - zh: 这个项目推动主动学习。
             answer: The program promotes active learning.
-            hint: The program promotes active learning
+            hint: The program
           - zh: 翻转课堂设计意在促进主动学习。
             answer: The flipped class design promotes active learning.
             hint: flipped class design
@@ -28,7 +28,7 @@ learning:
         items:
           - zh: 玛雅工作满一年后，公司提拔了她。
             answer: The company promoted Maya after her first year.
-            hint: The company promoted Maya after her first year
+            hint: after her first year
           - zh: 人事在试用期满后晋升了优秀新人。
             answer: HR promoted Maya after her first year for strong results.
             hint: for strong results
@@ -45,7 +45,7 @@ learning:
         items:
           - zh: 这项活动提升网络安全意识。
             answer: The campaign promotes awareness of online safety.
-            hint: The campaign promotes awareness of online safety
+            hint: The campaign
           - zh: 校园周系列活动普及防诈常识。
             answer: The campus week promotes awareness of online safety.
             hint: campus week
@@ -62,7 +62,7 @@ learning:
         items:
           - zh: 该政策旨在促进经济增长。
             answer: The policy is intended to promote economic growth.
-            hint: is intended to promote economic growth
+            hint: 被动语态
           - zh: 减税法案意在刺激经济扩张。
             answer: The tax cut is intended to promote economic growth.
             hint: The tax cut
@@ -79,7 +79,7 @@ learning:
         items:
           - zh: 他被晋升为经理。
             answer: He was promoted to manager.
-            hint: He was promoted to manager
+            hint: to manager
           - zh: 她通过内部竞聘升任经理。
             answer: She was promoted to manager after the internal bid.
             hint: after the internal bid
@@ -96,7 +96,7 @@ learning:
         items:
           - zh: 学校积极推动自主学习。
             answer: The school actively promotes independent learning.
-            hint: The school actively promotes independent learning
+            hint: The school actively
           - zh: 图书馆项目鼓励学生独立检索资料。
             answer: The library program actively promotes independent learning.
             hint: library program
@@ -113,7 +113,7 @@ learning:
         items:
           - zh: 这项活动促进语言能力发展。
             answer: The activity promotes language development.
-            hint: The activity promotes language development
+            hint: The activity
           - zh: 亲子共读计划助力幼儿语言成长。
             answer: The reading plan promotes language development in toddlers.
             hint: in toddlers
@@ -130,7 +130,7 @@ learning:
         items:
           - zh: 这个系统促进团队之间更好的合作。
             answer: The system promotes better cooperation between teams.
-            hint: promotes better cooperation between teams
+            hint: between teams
           - zh: 共享看板工具有助于跨组协同。
             answer: The shared kanban promotes better cooperation between teams.
             hint: shared kanban
@@ -147,7 +147,7 @@ learning:
         items:
           - zh: 他们通过社交媒体推广产品。
             answer: They used social media to promote the product.
-            hint: used social media to promote the product
+            hint: 注意时态与搭配
           - zh: 初创团队靠短视频带货新款耳机。
             answer: The startup used social media to promote the product launch.
             hint: product launch
@@ -164,7 +164,7 @@ learning:
         items:
           - zh: 学校通过午餐项目倡导健康习惯。
             answer: The school promotes healthy habits through its lunch program.
-            hint: promotes healthy habits through its lunch program
+            hint: through its lunch program
           - zh: 企业食堂推行低脂菜单以培养健康饮食习惯。
             answer: The cafeteria promotes healthy habits through its lunch program.
             hint: cafeteria
@@ -181,7 +181,7 @@ learning:
         items:
           - zh: 这个设计应该促进主动使用，而不是停留在被动识别。
             answer: The design should promote active use rather than passive recognition.
-            hint: The design should promote active use
+            hint: The design should
           - zh: 词汇 App 应鼓励学生开口而非只认读。
             answer: The vocab app should promote active use rather than passive recognition.
             hint: vocab app

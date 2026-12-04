@@ -28,7 +28,7 @@ learning:
         items:
           - zh: 产品正在接受测试。
             answer: The product is undergoing testing.
-            hint: is undergoing testing
+            hint: The product is
           - zh: 封闭 Beta 已有两千名志愿者在试用。
             answer: In closed beta, the product is undergoing testing.
             hint: In closed beta
@@ -62,7 +62,7 @@ learning:
         items:
           - zh: 这个行业已经经历了重大转型。
             answer: The industry has undergone a major transformation.
-            hint: has undergone a major transformation
+            hint: The industry has
           - zh: 流媒体取代 DVD 租售，只花了一个十年。
             answer: In one decade, the industry has undergone a major transformation.
             hint: In one decade
@@ -79,7 +79,7 @@ learning:
         items:
           - zh: 这项提案将接受进一步审议。
             answer: The proposal will undergo further review.
-            hint: will undergo further review
+            hint: The proposal will
           - zh: 预算处打回后，须过法务与安全双签。
             answer: After finance sent it back, the proposal will undergo further review.
             hint: After finance sent it back
@@ -96,7 +96,7 @@ learning:
         items:
           - zh: 这个平台已经发生重大变化。
             answer: The platform has undergone significant changes.
-            hint: has undergone significant changes
+            hint: The platform has
           - zh: 推荐算法改版后，创作者曝光规则全变。
             answer: After the recommender overhaul, the platform has undergone significant changes.
             hint: After the recommender overhaul
@@ -181,7 +181,7 @@ learning:
         items:
           - zh: 语言能力会因反复使用而逐渐变化。
             answer: Language ability undergoes gradual change through repeated use.
-            hint: undergoes gradual change through repeated use
+            hint: through repeated use
           - zh: 移民社区第二代口语往往更本土。
             answer: In immigrant communities, language ability undergoes gradual change through repeated use.
             hint: In immigrant communities
@@ -216,7 +216,7 @@ learning:
             items:
               - zh: 市场结构正经历深刻变化。
                 answer: Market structure is undergoing significant change.
-                hint: is undergoing significant change
+                hint: Market structure is
               - zh: 课程标准去年经历过一次大修。
                 answer: The curriculum underwent significant change last year.
                 hint: underwent significant change last year
@@ -224,7 +224,7 @@ learning:
             items:
               - zh: 患者将接受靶向治疗。
                 answer: The patient will undergo targeted treatment.
-                hint: will undergo targeted treatment
+                hint: The patient will
               - zh: 灼伤面积小，只做了门诊处理。
                 answer: With a minor burn, she underwent outpatient treatment.
                 hint: underwent outpatient treatment
@@ -232,7 +232,7 @@ learning:
             items:
               - zh: 新疫苗须经历严格临床试验。
                 answer: The new vaccine must undergo extensive testing in trials.
-                hint: must undergo extensive testing
+                hint: in trials
               - zh: 桥梁通车前经历载荷试验。
                 answer: The bridge underwent extensive testing before opening.
                 hint: underwent extensive testing before opening
@@ -245,13 +245,13 @@ learning:
         items:
           - zh: 城市天际线随旧城改造而变。
             answer: The skyline undergoes change with old-town renewal.
-            hint: undergoes change with old-town renewal
+            hint: with old-town renewal
           - zh: 团队文化在远程办公后悄然转变。
             answer: Team culture underwent change after going remote.
             hint: underwent change after going remote
           - zh: 河流生态在禁渔后缓慢恢复。
             answer: River ecology undergoes change under fishing bans.
-            hint: undergoes change under fishing bans
+            hint: under fishing bans
       - key: undergo-testing-other
         type: pattern_drill
         title: 说接受别的测试或审核
@@ -261,13 +261,13 @@ learning:
         items:
           - zh: 新药须先过动物实验再上人体。
             answer: New drugs undergo animal testing before human trials.
-            hint: undergo animal testing before human trials
+            hint: before human trials
           - zh: 飞行员每年接受模拟器考核。
             answer: Pilots undergo simulator testing each year.
-            hint: undergo simulator testing each year
+            hint: Pilots
           - zh: 教材送审前须过内部可读性检测。
             answer: Textbooks undergo readability testing before submission.
-            hint: undergo readability testing before submission
+            hint: before submission
       - key: undergo-treatment-other
         type: pattern_drill
         title: 说接受别的治疗或处理
@@ -277,13 +277,13 @@ learning:
         items:
           - zh: 地下水污染地块正接受化学氧化处理。
             answer: Contaminated groundwater undergoes chemical oxidation treatment.
-            hint: undergoes chemical oxidation treatment
+            hint: Contaminated groundwater
           - zh: 古籍经脱酸处理以延长寿命。
             answer: Ancient books undergo deacidification treatment.
-            hint: undergo deacidification treatment
+            hint: Ancient books
           - zh: 污水厂升级后接受更严排放标准检测。
             answer: The plant undergoes treatment process upgrades under stricter limits.
-            hint: undergoes treatment process upgrades
+            hint: under stricter limits
       - key: undergo-development-other
         type: pattern_drill
         title: 说经历别的开发阶段
@@ -296,10 +296,10 @@ learning:
             hint: underwent development over a decade
           - zh: 开源库在基金会托管下继续演进。
             answer: The library undergoes development under foundation stewardship.
-            hint: undergoes development under foundation stewardship
+            hint: under foundation stewardship
           - zh: 儿童语言在互动中逐步成熟。
             answer: Child language undergoes development through interaction.
-            hint: undergoes development through interaction
+            hint: through interaction
       - key: undergo-surgery-other
         type: pattern_drill
         title: 说接受别的手术
@@ -309,13 +309,13 @@ learning:
         items:
           - zh: 白内障患者当天微创手术后出院。
             answer: Cataract patients undergo minimally invasive surgery and go home the same day.
-            hint: undergo minimally invasive surgery
+            hint: Cataract patients
           - zh: 运动员为半月板撕裂接受关节镜手术。
             answer: The athlete underwent surgery for a torn meniscus.
             hint: underwent surgery for a torn meniscus
           - zh: 宠物在兽医站接受绝育手术。
             answer: Pets undergo surgery at the veterinary clinic.
-            hint: undergo surgery at the veterinary clinic
+            hint: at the veterinary clinic
       - key: undergo-revision-other
         type: pattern_drill
         title: 说经历别的修订
@@ -328,10 +328,10 @@ learning:
             hint: underwent revision across several parliaments
           - zh: 教材每五年强制复审一次。
             answer: Textbooks undergo mandatory revision every five years.
-            hint: undergo mandatory revision every five years
+            hint: Textbooks
           - zh: 软件的许可证条款将再改版。
             answer: The software license will undergo revision again.
-            hint: will undergo revision again
+            hint: The software license will
       - key: undergo-further-testing-build
         type: sentence_decomposition
         title: 把须进一步测试说完整

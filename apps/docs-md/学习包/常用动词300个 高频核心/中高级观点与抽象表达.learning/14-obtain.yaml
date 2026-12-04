@@ -11,7 +11,7 @@ learning:
         items:
           - zh: 我从公开记录中获取了这些信息。
             answer: I obtained the information from public records.
-            hint: obtained the information from public records
+            hint: from public records
           - zh: 记者翻档案馆证明公司早年股权变动。
             answer: The reporter obtained the information from public records at the archive.
             hint: at the archive
@@ -28,7 +28,7 @@ learning:
         items:
           - zh: 请先获得许可。
             answer: Obtain permission first.
-            hint: Obtain permission first
+            hint: 注意时态与搭配
           - zh: 无人机飞行前先向空管申报。
             answer: For drones, obtain permission first from air traffic control.
             hint: from air traffic control
@@ -45,7 +45,7 @@ learning:
         items:
           - zh: 后续测试取得了类似的结果。
             answer: Similar results were obtained in later tests.
-            hint: were obtained in later tests
+            hint: in later tests
           - zh: 复现实验室独立重做，曲线几乎重合。
             answer: At the replication lab, similar results were obtained in later tests.
             hint: replication lab
@@ -62,7 +62,7 @@ learning:
         items:
           - zh: 用户必须注册才能获得访问权限。
             answer: Users must register to obtain access.
-            hint: must register to obtain access
+            hint: Users must register to
           - zh: 数据库只对实名账号开放查询。
             answer: For the database, users must register to obtain access.
             hint: For the database
@@ -79,7 +79,7 @@ learning:
         items:
           - zh: 这些数据来自多个来源。
             answer: The data was obtained from multiple sources.
-            hint: obtained from multiple sources
+            hint: from multiple sources
           - zh: 研报综合问卷、访谈与第三方统计。
             answer: The report says the data was obtained from multiple sources.
             hint: The report says
@@ -96,7 +96,7 @@ learning:
         items:
           - zh: 我们成功获得了批准。
             answer: We successfully obtained approval.
-            hint: successfully obtained approval
+            hint: We successfully
           - zh: 苦等三月，伦理委员会终于盖章。
             answer: After three months, we successfully obtained approval from the ethics board.
             hint: from the ethics board
@@ -113,7 +113,7 @@ learning:
         items:
           - zh: 调查人员获得了新证据。
             answer: Investigators obtained new evidence.
-            hint: Investigators obtained
+            hint: Investigators
           - zh: 二次搜查在阁楼找到烧毁的账本残页。
             answer: On a second search, investigators obtained new evidence in the attic.
             hint: in the attic
@@ -130,7 +130,7 @@ learning:
         items:
           - zh: 你可以从网站获取报告副本。
             answer: You can obtain a copy of the report from the website.
-            hint: obtain a copy of the report
+            hint: from the website
           - zh: 市民服务中心也提供纸质版领取。
             answer: You can obtain a copy of the report from the website or city hall.
             hint: or city hall
@@ -147,7 +147,7 @@ learning:
         items:
           - zh: 研究人员必须取得知情同意。
             answer: Researchers must obtain informed consent.
-            hint: must obtain informed consent
+            hint: Researchers must
           - zh: 伦理培训强调用母语解释风险再签字。
             answer: Ethics training says researchers must obtain informed consent in plain language.
             hint: in plain language
@@ -164,7 +164,7 @@ learning:
         items:
           - zh: 该项目获得了额外资金。
             answer: The project obtained additional funding.
-            hint: obtained additional funding
+            hint: The project
           - zh: 中期评估过关，基金会决定加码。
             answer: After review, the project obtained additional funding from the foundation.
             hint: from the foundation
@@ -309,7 +309,7 @@ learning:
         items:
           - zh: 下结论之前我们需要取得更可靠的数据。
             answer: We need to obtain more reliable data before drawing a conclusion.
-            hint: obtain more reliable data before drawing a conclusion
+            hint: before drawing a conclusion
           - zh: 记者拒绝写标题党，除非能拿到独立信源。
             answer: The reporter won't file the story until we obtain more reliable data before drawing a conclusion.
             hint: won't file the story

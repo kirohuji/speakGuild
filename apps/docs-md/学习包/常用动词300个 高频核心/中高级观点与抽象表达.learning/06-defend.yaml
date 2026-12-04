@@ -11,7 +11,7 @@ learning:
         items:
           - zh: 她为他回应了这些批评。
             answer: She defended him against the criticism.
-            hint: She defended him against the criticism
+            hint: against the criticism
           - zh: 律师在记者会上替他抵挡质疑。
             answer: The lawyer defended him against the criticism at the briefing.
             hint: at the briefing
@@ -28,7 +28,7 @@ learning:
         items:
           - zh: 你需要用证据为自己的立场辩护。
             answer: You need to defend your position with evidence.
-            hint: defend your position with evidence
+            hint: with evidence
           - zh: 辩论选手被要求用数据护住论点。
             answer: Debaters must defend their position with evidence.
             hint: Debaters must
@@ -45,7 +45,7 @@ learning:
         items:
           - zh: 他公开为这个决定辩护。
             answer: He defended the decision publicly.
-            hint: He defended the decision publicly
+            hint: He
           - zh: 校长在家长会上为停课决定辩护。
             answer: The principal defended the decision publicly at the PTA meeting.
             hint: at the PTA meeting
@@ -62,10 +62,10 @@ learning:
         items:
           - zh: 他只是想保护自己。
             answer: He was only trying to defend himself.
-            hint: He was only trying to defend himself
+            hint: 注意时态与搭配
           - zh: 被告称言行只是自卫式辩解。
             answer: The defendant said he was only trying to defend himself.
-            hint: The defendant said
+            hint: The
           - zh: 发言者强调并非攻击他人，只是自保。
             answer: The speaker insisted he was only trying to defend himself.
             hint: The speaker insisted
@@ -79,7 +79,7 @@ learning:
         items:
           - zh: 这个系统用于防御攻击。
             answer: The system is designed to defend against attacks.
-            hint: is designed to defend against attacks
+            hint: against attacks
           - zh: 防火墙专为抵御 DDoS 而建。
             answer: The firewall is designed to defend against attacks at scale.
             hint: at scale
@@ -96,7 +96,7 @@ learning:
         items:
           - zh: 她坚决为自己的方法辩护。
             answer: She strongly defended her approach.
-            hint: She strongly defended her approach
+            hint: She strongly
           - zh: 作家在访谈里力挺自己的叙事结构。
             answer: In the interview, she strongly defended her approach to structure.
             hint: to structure
@@ -113,7 +113,7 @@ learning:
         items:
           - zh: 你能为这个主张提供有力辩护吗？
             answer: Can you defend that claim?
-            hint: Can you defend that claim
+            hint: Can you；疑问句
           - zh: 记者要求候选人为减税主张辩护。
             answer: Reporters asked the candidate to defend that claim on tax cuts.
             hint: on tax cuts
@@ -130,7 +130,7 @@ learning:
         items:
           - zh: 工人们成立工会来维护自己的权利。
             answer: The workers formed a union to defend their rights.
-            hint: formed a union to defend their rights
+            hint: 注意时态与搭配
           - zh: 租户协会为居住权集体维权。
             answer: Tenants organize to defend their rights.
             hint: Tenants organize to
@@ -147,7 +147,7 @@ learning:
         items:
           - zh: 她坚决为团队的决定辩护。
             answer: She vigorously defended the team's decision.
-            hint: She vigorously defended the team's decision
+            hint: She vigorously
           - zh: 项目经理在董事会前力挺发布时点。
             answer: The PM vigorously defended the team's decision on the release date.
             hint: on the release date
@@ -164,7 +164,7 @@ learning:
         items:
           - zh: 他不得不为自己辩护，以回应作弊指控。
             answer: He had to defend himself against an accusation of cheating.
-            hint: had to defend himself against an accusation of cheating
+            hint: against an accusation of cheating
           - zh: 选手在听证会上否认舞弊指控。
             answer: At the hearing, he defended himself against an accusation of cheating.
             hint: At the hearing
@@ -219,7 +219,7 @@ learning:
                 hint: hiring freeze；survey data
               - zh: 她在答辩会上为方法论辩护。
                 answer: She defended her position on methodology at the defense.
-                hint: at the defense
+                hint: She
           - chunk: defend yourself
             items:
               - zh: 他在舆论场上为自己辩解。

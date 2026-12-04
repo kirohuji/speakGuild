@@ -219,7 +219,7 @@ learning:
                 hint: Shared KPIs
               - zh: 轮换主持人能促进小组合作。
                 answer: Rotating facilitators facilitate cooperation in the group.
-                hint: Rotating facilitators
+                hint: in the group
           - chunk: facilitate understanding
             items:
               - zh: 类比能促进对抽象概念的理解。

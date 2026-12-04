@@ -11,10 +11,10 @@ learning:
         items:
           - zh: 这项研究挑战了传统观点。
             answer: The study challenges the traditional view.
-            hint: The study challenges
+            hint: The study
           - zh: 新数据一再挑战传统看法。
             answer: Fresh data keeps challenging the traditional view.
-            hint: keeps challenging
+            hint: Fresh data keeps
           - zh: 论文质疑关于天赋决定论的老说法。
             answer: The paper challenges the traditional view on talent determinism.
             hint: on talent determinism
@@ -28,13 +28,13 @@ learning:
         items:
           - zh: 我们需要重新质疑一些假设。
             answer: We need to challenge some of our assumptions.
-            hint: We need to challenge
+            hint: We need to
           - zh: 工作坊鼓励学员质疑惯常前提。
             answer: The workshop invites us to challenge some of our assumptions.
             hint: invites us to
           - zh: 设计评审前先检查哪些假设该被挑战。
             answer: Before design review, check which assumptions we should challenge.
-            hint: should challenge
+            hint: Before design review
       - key: challenged-in-court
         kind: chunk
         type: chunk_substitution
@@ -45,10 +45,10 @@ learning:
         items:
           - zh: 这项裁决在法庭上受到质疑。
             answer: The ruling was challenged in court.
-            hint: was challenged in court
+            hint: in court
           - zh: 环保组织在法庭挑战这项禁令。
             answer: Environmental groups challenged the ban in court.
-            hint: challenged the ban in court
+            hint: in court
           - zh: 去年有三项判决在法庭上被推翻前遭质疑。
             answer: Three verdicts were challenged in court before they were overturned last year.
             hint: before they were overturned
@@ -62,7 +62,7 @@ learning:
         items:
           - zh: 我挑战你用一句话解释清楚。
             answer: I challenge you to explain it in one sentence.
-            hint: I challenge you to
+            hint: to explain it in one
           - zh: 导师让学生用一句话概括核心论点。
             answer: The mentor challenged them to explain the thesis in one sentence.
             hint: the thesis
@@ -79,7 +79,7 @@ learning:
         items:
           - zh: 这个理论受到新证据的挑战。
             answer: The theory has been challenged by new evidence.
-            hint: has been challenged by new evidence
+            hint: by new evidence
           - zh: 旧模型因最新实验数据而站不住脚。
             answer: The old model has been challenged by new evidence.
             hint: The old model
@@ -96,7 +96,7 @@ learning:
         items:
           - zh: 这些发现直接挑战了先前结论。
             answer: The findings directly challenge the earlier conclusion.
-            hint: The findings directly challenge
+            hint: The findings directly
           - zh: 第二组数据直接反驳早前推断。
             answer: The second dataset directly challenges the earlier conclusion.
             hint: The second dataset
@@ -113,7 +113,7 @@ learning:
         items:
           - zh: 这本书挑战传统观念。
             answer: The book challenges conventional wisdom.
-            hint: The book challenges conventional wisdom
+            hint: The book
           - zh: 纪录片质疑关于勤奋万能的旧观念。
             answer: The documentary challenges conventional wisdom about hard work alone.
             hint: about hard work alone
@@ -130,7 +130,7 @@ learning:
         items:
           - zh: 他愿意质疑权威。
             answer: He was willing to challenge authority.
-            hint: was willing to challenge authority
+            hint: He was willing to
           - zh: 年轻人更敢于挑战权威指令。
             answer: Younger staff are more willing to challenge authority.
             hint: more willing to
@@ -147,7 +147,7 @@ learning:
         items:
           - zh: 你偶尔需要挑战自己。
             answer: You need to challenge yourself occasionally.
-            hint: You need to challenge yourself occasionally
+            hint: You need to
           - zh: 教练建议每月给自己设一道难题。
             answer: The coach says to challenge yourself occasionally with a harder task.
             hint: with a harder task
@@ -164,7 +164,7 @@ learning:
         items:
           - zh: 审查人员质疑了这些结果的有效性。
             answer: The reviewers challenged the validity of the results.
-            hint: The reviewers challenged the validity of
+            hint: The reviewers
           - zh: 同行评审质疑试点数据是否有效。
             answer: Peer review challenged the validity of the pilot results.
             hint: pilot results
@@ -181,7 +181,7 @@ learning:
         items:
           - zh: 好的分析应该质疑假设，而不是只是重复它们。
             answer: Good analysis should challenge assumptions rather than simply repeat them.
-            hint: Good analysis should challenge assumptions
+            hint: Good analysis should
           - zh: 课堂讨论要求学生质疑前提，不能复述讲义。
             answer: Class discussion should challenge assumptions rather than simply repeat the slides.
             hint: the slides

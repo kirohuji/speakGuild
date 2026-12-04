@@ -11,7 +11,7 @@ learning:
         items:
           - zh: 你从不使用的信息很难记住。
             answer: It's difficult to retain information you never use.
-            hint: retain information you never use
+            hint: It's difficult to
           - zh: 背了又忘的术语，大多工作中没碰过。
             answer: Terms you forget are information you never use—hard to retain.
             hint: Terms you forget
@@ -28,7 +28,7 @@ learning:
         items:
           - zh: 定期复习有助于保留知识。
             answer: Regular review helps retain knowledge.
-            hint: helps retain knowledge
+            hint: Regular review helps
           - zh: 间隔重复软件就是靠这点设计。
             answer: Spaced-repetition apps rely on review to retain knowledge.
             hint: Spaced-repetition apps
@@ -45,7 +45,7 @@ learning:
         items:
           - zh: 公司保留了对项目的控制权。
             answer: The company retained control of the project.
-            hint: retained control of the project
+            hint: The company
           - zh: 合作方注资但技术路线仍我方拍板。
             answer: With the investor in, the company retained control of the project.
             hint: With the investor in
@@ -62,7 +62,7 @@ learning:
         items:
           - zh: 优质服务有助于留住客户。
             answer: Good service helps retain customers.
-            hint: helps retain customers
+            hint: Good service helps
           - zh: 售后响应快，复购率明显上去。
             answer: Fast after-sales support helps retain customers.
             hint: Fast after-sales support
@@ -79,7 +79,7 @@ learning:
         items:
           - zh: 这张图片仍保持了大部分原始质量。
             answer: The image retains most of its original quality.
-            hint: retains most of its original quality
+            hint: The image
           - zh: 压缩后放大看，细节还在八成。
             answer: After compression, the image retains most of its original quality.
             hint: After compression
@@ -96,7 +96,7 @@ learning:
         items:
           - zh: 人们主动运用信息时记得更牢。
             answer: People retain information better when they use it actively.
-            hint: retain information better when they use it actively
+            hint: People
           - zh: 让学生互教比光听老师讲有效。
             answer: Teaching peers—people retain information better when they use it actively.
             hint: Teaching peers
@@ -113,7 +113,7 @@ learning:
         items:
           - zh: 缩短版本保留了原意。
             answer: The shorter version retains the original meaning.
-            hint: retains the original meaning
+            hint: The shorter version
           - zh: 主编删了两段例子，论点没动。
             answer: The editor cut examples, but the shorter version retains the original meaning.
             hint: The editor cut
@@ -130,7 +130,7 @@ learning:
         items:
           - zh: 该系统保留了足够的灵活性。
             answer: The system retains enough flexibility.
-            hint: retains enough flexibility
+            hint: The system
           - zh: 标准化流程下，团队还能自选工具链。
             answer: Under standards, the system retains enough flexibility for tool choice.
             hint: for tool choice
@@ -147,7 +147,7 @@ learning:
         items:
           - zh: 弹性工作时间帮助公司留住了员工。
             answer: Flexible hours helped the company retain staff.
-            hint: helped the company retain staff
+            hint: 注意时态与搭配
           - zh: 育儿员工说能调早晚班就不跳槽。
             answer: Parents said flexible hours helped the company retain staff like them.
             hint: like them
@@ -164,7 +164,7 @@ learning:
         items:
           - zh: 居民保留对该决定上诉的权利。
             answer: Residents retain the right to appeal the decision.
-            hint: retain the right to appeal
+            hint: to appeal the decision
           - zh: 听证会上法务确认复议窗口仍开着。
             answer: At the hearing, counsel said residents retain the right to appeal the decision.
             hint: At the hearing
@@ -247,10 +247,10 @@ learning:
             hint: using it a week later
           - zh: 词背得快不代表长久不忘。
             answer: You can acquire words quickly but still fail to retain them.
-            hint: fail to retain
+            hint: 注意时态与搭配
           - zh: 测评应同时看学了多少、留了多少。
             answer: Tests should measure what you acquire and what you retain.
-            hint: what you retain
+            hint: 注意时态与搭配
       - key: retain-right-other
         type: pattern_drill
         title: 说保留做别事的权利
@@ -309,7 +309,7 @@ learning:
         items:
           - zh: 反复使用能帮你把词汇记得牢得多。
             answer: Repeated use helps you retain vocabulary far better.
-            hint: retain vocabulary far better
+            hint: Repeated use helps you
           - zh: 口语圈友发现每周用起来就不易忘。
             answer: In the speaking club, repeated use helps you retain vocabulary far better.
             hint: In the speaking club

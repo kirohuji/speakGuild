@@ -11,7 +11,7 @@ learning:
         items:
           - zh: 你能说明这个成本是合理的吗？
             answer: Can you justify the cost?
-            hint: Can you justify the cost
+            hint: Can you；疑问句
           - zh: 采购部要你证明升级费用值得。
             answer: Procurement wants you to justify the upgrade cost.
             hint: upgrade cost
@@ -28,7 +28,7 @@ learning:
         items:
           - zh: 这些证据不足以支持更换整个系统。
             answer: The evidence does not justify changing the entire system.
-            hint: does not justify changing the entire system
+            hint: The evidence does not
           - zh: 试点结果还不足以证明要全面替换平台。
             answer: The pilot does not justify changing the entire system yet.
             hint: The pilot；yet
@@ -45,7 +45,7 @@ learning:
         items:
           - zh: 他很难为自己的决定给出充分理由。
             answer: He struggled to justify his decision.
-            hint: He struggled to justify his decision
+            hint: He struggled to
           - zh: 经理在会上难以解释为何裁掉该组。
             answer: The manager struggled to justify his decision to cut the team.
             hint: to cut the team
@@ -62,7 +62,7 @@ learning:
         items:
           - zh: 这个改变有数据作为合理依据。
             answer: The change is justified by the data.
-            hint: is justified by the data
+            hint: by the data
           - zh: 新费率靠用量统计显得站得住脚。
             answer: The new pricing is justified by the data on usage.
             hint: on usage
@@ -79,7 +79,7 @@ learning:
         items:
           - zh: 我们有充分理由推迟发布。
             answer: We were justified in delaying the release.
-            hint: We were justified in delaying the release
+            hint: in delaying the release
           - zh: 开发组因安全漏洞而延期合情合理。
             answer: The dev team was justified in delaying the release after the security flaw.
             hint: after the security flaw
@@ -96,7 +96,7 @@ learning:
         items:
           - zh: 这些收益不足以完全证明成本是合理的。
             answer: The benefits don't fully justify the cost.
-            hint: The benefits don't fully justify the cost
+            hint: The benefits don't fully
           - zh: 短期销量撑不起这笔广告费。
             answer: Short-term sales don't fully justify the cost.
             hint: Short-term sales
@@ -113,7 +113,7 @@ learning:
         items:
           - zh: 这种提升可能值得这笔支出。
             answer: The improvement may justify the expense.
-            hint: The improvement may justify the expense
+            hint: The improvement may
           - zh: 若故障率减半，维护费或许说得通。
             answer: Halving failures may justify the expense.
             hint: Halving failures
@@ -130,7 +130,7 @@ learning:
         items:
           - zh: 你需要证据支持这个主张。
             answer: You need evidence to justify the claim.
-            hint: You need evidence to justify the claim
+            hint: You need evidence to
           - zh: 记者要求数据支撑疗效说法。
             answer: Reporters need evidence to justify the claim about the cure rate.
             hint: about the cure rate
@@ -147,7 +147,7 @@ learning:
         items:
           - zh: 潜在收益不足以说明这个风险值得冒。
             answer: The potential benefits don't justify the risk.
-            hint: The potential benefits don't justify the risk
+            hint: The potential benefits don't
           - zh: 市场份额增速撑不起合规罚款的可能。
             answer: Market share gains don't justify the risk of heavy fines.
             hint: heavy fines
@@ -164,7 +164,7 @@ learning:
         items:
           - zh: 出于安全考虑，推迟开放是合理的。
             answer: Safety concerns justified delaying the opening.
-            hint: Safety concerns justified delaying the opening
+            hint: Safety concerns
           - zh: 结构隐患让商场延期开业说得通。
             answer: Structural issues justified delaying the opening of the mall.
             hint: of the mall
@@ -181,13 +181,13 @@ learning:
         items:
           - zh: 只有收益足够大时，更高的复杂度才值得。
             answer: More complexity is only useful when the benefits justify it.
-            hint: when the benefits justify it
+            hint: 注意时态与搭配
           - zh: 额外模块仅在转化提升够大时才该上。
             answer: Add the module only when the benefits justify it.
             hint: only when
           - zh: 新流程要证明能省钱才值得推行。
             answer: Adopt the new process when the benefits justify it.
-            hint: when the benefits justify it
+            hint: 注意时态与搭配
       - key: justify-listen
         kind: chunk
         type: chunk_substitution
@@ -309,7 +309,7 @@ learning:
         items:
           - zh: 董事会质疑新产品上市风险是否值得。
             answer: The board asked whether the launch justified the risk.
-            hint: whether the launch justified the risk
+            hint: 注意时态与搭配
           - zh: 探险队需证明极地行程的风险合理。
             answer: The expedition must justify the risk of the polar trek.
             hint: of the polar trek

@@ -11,7 +11,7 @@ learning:
         items:
           - zh: 很多员工反对这个改变。
             answer: Many employees opposed the change.
-            hint: Many employees opposed the change
+            hint: Many employees
           - zh: 居民集会反对拓宽马路计划。
             answer: Residents opposed the change to widen the road.
             hint: to widen the road
@@ -28,7 +28,7 @@ learning:
         items:
           - zh: 他们反对削减预算。
             answer: They opposed reducing the budget.
-            hint: They opposed reducing the budget
+            hint: They
           - zh: 教师工会反对削减教研经费。
             answer: The teachers' union opposed reducing the budget for research.
             hint: for research
@@ -39,13 +39,13 @@ learning:
         kind: chunk
         type: chunk_substitution
         title: 说反对用恐惧教学
-        chunk: "I'm opposed to using fear as a teaching method"
+        chunk: I'm opposed to using fear as a teaching method
         chunkMeaning: 反对把恐惧当作教学方法
         direction: zh_to_en
         items:
           - zh: 我反对把恐惧作为教学方法。
-            answer: "I'm opposed to using fear as a teaching method."
-            hint: I'm opposed to using fear as a teaching method
+            answer: I'm opposed to using fear as a teaching method.
+            hint: to using fear as a
           - zh: 家长反对用羞辱督促孩子作业。
             answer: Parents are opposed to using shame to push homework.
             hint: using shame
@@ -62,7 +62,7 @@ learning:
         items:
           - zh: 这个提议遭到强烈反对。
             answer: The proposal was strongly opposed.
-            hint: The proposal was strongly opposed
+            hint: The proposal was strongly
           - zh: 关税方案在工会中引发强烈反对。
             answer: The tariff plan was strongly opposed by unions.
             hint: by unions
@@ -79,7 +79,7 @@ learning:
         items:
           - zh: 几名成员反对这个计划。
             answer: Several members opposed the plan.
-            hint: Several members opposed the plan
+            hint: Several members
           - zh: 三位董事反对外包客服计划。
             answer: Three directors opposed the plan to outsource support.
             hint: to outsource support
@@ -96,7 +96,7 @@ learning:
         items:
           - zh: 这个团体积极反对该政策。
             answer: The group actively opposed the policy.
-            hint: The group actively opposed the policy
+            hint: The group actively
           - zh: 学生组织上街反对学费政策。
             answer: Student groups actively opposed the tuition policy.
             hint: tuition policy
@@ -113,7 +113,7 @@ learning:
         items:
           - zh: 她公开反对这个决定。
             answer: She publicly opposed the decision.
-            hint: She publicly opposed the decision
+            hint: She publicly
           - zh: 两位市级官员公开反对关闭游泳馆。
             answer: Two city officials publicly opposed the decision to close the pool.
             hint: to close the pool
@@ -130,7 +130,7 @@ learning:
         items:
           - zh: 当地店主反对禁止路边停车的规定。
             answer: Local shop owners opposed the ban on street parking.
-            hint: Local shop owners opposed the ban on
+            hint: on street parking
           - zh: 餐馆老板联名反对夜间路边停车禁令。
             answer: Restaurant owners opposed the ban on overnight street parking.
             hint: overnight street parking
@@ -147,7 +147,7 @@ learning:
         items:
           - zh: 有些人天生比较抗拒改变。
             answer: Some people are naturally opposed to change.
-            hint: are naturally opposed to change
+            hint: to change
           - zh: 老设备用户往往抵触界面改版。
             answer: Long-time users are often opposed to change in the UI.
             hint: in the UI
@@ -164,7 +164,7 @@ learning:
         items:
           - zh: 几位股东反对合并。
             answer: Several shareholders opposed the merger.
-            hint: Several shareholders opposed the merger
+            hint: Several shareholders
           - zh: 工会反对两家航空公司合并。
             answer: The union opposed the merger of the two airlines.
             hint: of the two airlines
@@ -181,7 +181,7 @@ learning:
         items:
           - zh: 我支持这个想法，但反对这么快就把它付诸实践。
             answer: I support the idea, but I oppose putting it into practice so soon.
-            hint: I support the idea, but I oppose putting it into practice so soon
+            hint: I support the idea
           - zh: 委员会赞同远程办公理念，却反对立即全员执行。
             answer: The committee supports the idea, but opposes putting it into practice so soon.
             hint: The committee supports
@@ -223,7 +223,7 @@ learning:
           - chunk: be opposed to
             items:
               - zh: 我反对用这个软件监控员工。
-                answer: "I'm opposed to using this software to monitor staff."
+                answer: I'm opposed to using this software to monitor staff.
                 hint: to monitor staff
               - zh: 团队反对在周会里点名批评个人。
                 answer: The team is opposed to naming individuals in weekly reviews.
@@ -336,25 +336,25 @@ learning:
         type: sentence_decomposition
         title: 把 be opposed to 说完整
         sourceKind: chunk
-        sourceText: "I'm opposed to using fear as a teaching method"
-        fullSentence: "I'm opposed to using fear as a teaching method, because learners shut down when they feel humiliated."
+        sourceText: I'm opposed to using fear as a teaching method
+        fullSentence: I'm opposed to using fear as a teaching method, because learners shut down when they feel humiliated.
         fullSentenceZh: 我反对把恐惧当教学方法，因为学习者一旦感到羞辱就会封闭自己。
         levels:
           - level: 1
             label: 核心句
-            en: "I'm opposed to using fear as a teaching method."
+            en: I'm opposed to using fear as a teaching method.
             zh: 我反对把恐惧当教学方法。
             highlight: ''
             hint: 先说反对用恐惧教学
           - level: 2
             label: 加原因从句
-            en: "I'm opposed to using fear as a teaching method because it shuts learners down."
+            en: I'm opposed to using fear as a teaching method because it shuts learners down.
             zh: 我反对把恐惧当教学方法，因为它会让学习者封闭。
             highlight: because it shuts learners down
             hint: 加上因为它让人封闭
           - level: 3
             label: 完整句
-            en: "I'm opposed to using fear as a teaching method, because learners shut down when they feel humiliated."
+            en: I'm opposed to using fear as a teaching method, because learners shut down when they feel humiliated.
             zh: 我反对把恐惧当教学方法，因为学习者一旦感到羞辱就会封闭自己。
             highlight: when they feel humiliated
             hint: 补上感到羞辱时

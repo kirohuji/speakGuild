@@ -11,7 +11,7 @@ learning:
         items:
           - zh: 我们从语境中获得意义。
             answer: We derive meaning from context.
-            hint: derive meaning from context
+            hint: from context
           - zh: 生词没注解，读者就靠前后句猜。
             answer: Without glosses, readers derive meaning from context.
             hint: Without glosses
@@ -28,13 +28,13 @@ learning:
         items:
           - zh: 这个词源自拉丁语。
             answer: The word derives from Latin.
-            hint: derives from Latin
+            hint: from Latin
           - zh: 「data」一词可追溯到拉丁「datum」。
             answer: The term data derives from Latin.
-            hint: The term data derives
+            hint: from Latin
           - zh: 法律术语多从罗马法系借入。
             answer: Many legal terms derive from Latin.
-            hint: Many legal terms derive from Latin
+            hint: from Latin
       - key: data-derived-from-activity
         kind: chunk
         type: chunk_substitution
@@ -45,13 +45,13 @@ learning:
         items:
           - zh: 这些数据来源于用户活动。
             answer: The data are derived from user activity.
-            hint: are derived from user activity
+            hint: from user activity
           - zh: 推荐列表全靠点击与停留时长训练。
             answer: Recommendations are derived from user activity logs.
-            hint: derived from user activity logs
+            hint: from user activity logs
           - zh: 热力图根据鼠标轨迹生成。
             answer: Heatmaps are derived from user activity on the page.
-            hint: derived from user activity on the page
+            hint: from user activity on the
       - key: derive-benefit-active-use
         kind: chunk
         type: chunk_substitution
@@ -62,13 +62,13 @@ learning:
         items:
           - zh: 学习者从主动使用中获益更多。
             answer: Learners derive more benefit from active use.
-            hint: derive more benefit from active use
+            hint: from active use
           - zh: 开口练习比光看视频更能巩固记忆。
             answer: Speaking practice helps learners derive more benefit from active use.
-            hint: Speaking practice helps learners derive
+            hint: from active use
           - zh: 错题重做让用户比被动刷题进步快。
             answer: Retaking missed items lets learners derive more benefit from active use.
-            hint: Retaking missed items lets learners derive
+            hint: from active use
       - key: cannot-derive-conclusion-alone
         kind: chunk
         type: chunk_substitution
@@ -79,7 +79,7 @@ learning:
         items:
           - zh: 单凭这份证据推不出这个结论。
             answer: You cannot derive that conclusion from this evidence alone.
-            hint: cannot derive that conclusion from this evidence alone
+            hint: from this evidence alone
           - zh: 样本只有十二人，统计功效不足。
             answer: With only twelve subjects, you cannot derive that conclusion from this evidence alone.
             hint: With only twelve subjects
@@ -96,13 +96,13 @@ learning:
         items:
           - zh: 这个问题很大程度上源于糟糕的设计。
             answer: The problem largely derives from poor design.
-            hint: largely derives from poor design
+            hint: from poor design
           - zh: 三键同色的遥控器让用户频频误触。
             answer: With three identical buttons, the problem largely derives from poor design.
             hint: three identical buttons
           - zh: 表单没有进度条，弃填率飙升。
             answer: Without a progress bar, abandonment largely derives from poor design.
-            hint: abandonment largely derives from poor design
+            hint: Without a progress bar
       - key: derive-meaning-context-words
         kind: chunk
         type: chunk_substitution
@@ -113,7 +113,7 @@ learning:
         items:
           - zh: 听者不仅从词语，也从语境中获取意义。
             answer: Listeners derive meaning from context as well as words.
-            hint: derive meaning from context as well as words
+            hint: from context as well as
           - zh: 讽刺常靠语调，不靠字面义。
             answer: For sarcasm, listeners derive meaning from context as well as words.
             hint: For sarcasm
@@ -130,7 +130,7 @@ learning:
         items:
           - zh: 用户从简洁中获得价值。
             answer: Users derive value from simplicity.
-            hint: derive value from simplicity
+            hint: from simplicity
           - zh: 一键结账比多层菜单更受欢迎。
             answer: With one-click checkout, users derive value from simplicity.
             hint: With one-click checkout
@@ -147,10 +147,10 @@ learning:
         items:
           - zh: 我们根据去年的销售数据得出了这一估算。
             answer: We derived the estimate from last year's sales data.
-            hint: derived the estimate from last year's sales data
+            hint: from last year's sales data
           - zh: 财务部用同比曲线外推明年营收。
             answer: Finance derived the estimate from last year's sales data.
-            hint: Finance derived the estimate
+            hint: from last year's sales data
           - zh: 审计师交叉核对了发票与 POS 明细。
             answer: Auditors derived the estimate from last year's sales data and POS logs.
             hint: and POS logs
@@ -164,7 +164,7 @@ learning:
         items:
           - zh: 他从教学中获得很大满足感。
             answer: He derives a lot of satisfaction from teaching.
-            hint: derives a lot of satisfaction from teaching
+            hint: from teaching
           - zh: 看到学生头一次用英语辩论，她特别欣慰。
             answer: When students debate in English for the first time, she derives a lot of satisfaction from teaching.
             hint: When students debate in English
@@ -181,7 +181,7 @@ learning:
         items:
           - zh: 我们能从这些例子中归纳出几个有用的模式。
             answer: We can derive several useful patterns from these examples.
-            hint: derive several useful patterns from these examples
+            hint: from these examples
           - zh: 语料库对比后，搭配规则一目了然。
             answer: After comparing corpora, we can derive several useful patterns from these examples.
             hint: After comparing corpora
@@ -216,26 +216,26 @@ learning:
             items:
               - zh: 许多成语源自历史典故。
                 answer: Many idioms derive from historical anecdotes.
-                hint: derive from historical anecdotes
+                hint: from historical anecdotes
               - zh: 该漏洞很大程度上源自配置错误。
                 answer: The flaw largely derives from a configuration error.
-                hint: largely derives from a configuration error
+                hint: from a configuration error
           - chunk: derive meaning from
             items:
               - zh: 诗歌读者从隐喻中获取意义。
                 answer: Poetry readers derive meaning from metaphor.
-                hint: derive meaning from metaphor
+                hint: from metaphor
               - zh: 同声传译员从语境和手势读义。
                 answer: Interpreters derive meaning from context and gesture.
-                hint: derive meaning from context and gesture
+                hint: from context and gesture
           - chunk: derive value from
             items:
               - zh: 企业从数据互通中获得价值。
                 answer: Firms derive value from interconnected data.
-                hint: derive value from interconnected data
+                hint: from interconnected data
               - zh: 读者从脚注里得到深度信息。
                 answer: Readers derive value from detailed footnotes.
-                hint: derive value from detailed footnotes
+                hint: from detailed footnotes
       - key: derive-from-other
         type: pattern_drill
         title: 说别的事物源自什么
@@ -245,13 +245,13 @@ learning:
         items:
           - zh: 该习俗源自沿海渔村的祭海节。
             answer: The custom derives from a coastal fishing village festival.
-            hint: derives from a coastal fishing village festival
+            hint: from a coastal fishing village
           - zh: 算法参数大量源自公开论文。
             answer: Many parameters derive from published papers.
-            hint: derive from published papers
+            hint: from published papers
           - zh: 民族认同感部分源自共同语言。
             answer: National identity partly derives from a shared language.
-            hint: partly derives from a shared language
+            hint: from a shared language
       - key: be-derived-from-other
         type: pattern_drill
         title: 说被认定源自什么
@@ -261,13 +261,13 @@ learning:
         items:
           - zh: 该指标源自客户净推荐值模型。
             answer: The metric is derived from the Net Promoter model.
-            hint: is derived from the Net Promoter model
+            hint: from the Net Promoter model
           - zh: 训练语料源自开源新闻库。
             answer: The training corpus is derived from open news archives.
-            hint: is derived from open news archives
+            hint: from open news archives
           - zh: 新版本功能清单源自用户投票。
             answer: The feature list is derived from user votes.
-            hint: is derived from user votes
+            hint: from user votes
       - key: derive-conclusion-other
         type: pattern_drill
         title: 说从别的证据推出结论
@@ -277,13 +277,13 @@ learning:
         items:
           - zh: 无法从单次实验推出普遍规律。
             answer: You cannot derive a general conclusion from a single experiment.
-            hint: derive a general conclusion from a single experiment
+            hint: from a single experiment
           - zh: 陪审团试图从供词矛盾中推出真相。
             answer: Jurors tried to derive a conclusion from conflicting testimonies.
-            hint: derive a conclusion from conflicting testimonies
+            hint: from conflicting testimonies
           - zh: 分析师从四分位数据推断趋势。
             answer: Analysts derived a conclusion from quarterly quartile data.
-            hint: derived a conclusion from quarterly quartile data
+            hint: from quarterly quartile data
       - key: largely-derive-other
         type: pattern_drill
         title: 说很大程度上源于别处
@@ -293,13 +293,13 @@ learning:
         items:
           - zh: 延误很大程度源于审批链条过长。
             answer: Delays largely derive from an overlong approval chain.
-            hint: largely derive from an overlong approval chain
+            hint: from an overlong approval chain
           - zh: 文化误解常源自翻译中的词义丢失。
             answer: Cultural misunderstandings largely derive from lost nuance in translation.
-            hint: largely derive from lost nuance
+            hint: from lost nuance in translation
           - zh: 客户流失多数源自响应慢。
             answer: Churn largely derives from slow response times.
-            hint: largely derives from slow response times
+            hint: from slow response times
       - key: derive-estimate-other
         type: pattern_drill
         title: 说根据别的数据推算
@@ -309,13 +309,13 @@ learning:
         items:
           - zh: 人口学家根据普查抽样推算迁移率。
             answer: Demographers derive an estimate from census samples.
-            hint: derive an estimate from census samples
+            hint: from census samples
           - zh: 工程师用传感器读数推算磨损寿命。
             answer: Engineers derive an estimate from sensor readings.
-            hint: derive an estimate from sensor readings
+            hint: from sensor readings
           - zh: 经济学家据采购经理人指数推测 GDP。
             answer: Economists derive an estimate from PMI figures.
-            hint: derive an estimate from PMI figures
+            hint: from PMI figures
       - key: derive-satisfaction-other
         type: pattern_drill
         title: 说从别的事获得满足
@@ -325,13 +325,13 @@ learning:
         items:
           - zh: 她从志愿服务中获得成就感。
             answer: She derives satisfaction from volunteer work.
-            hint: derives satisfaction from volunteer work
+            hint: from volunteer work
           - zh: 工匠从手工细节中获得乐趣。
             answer: Craftsmen derive satisfaction from fine handwork.
-            hint: derive satisfaction from fine handwork
+            hint: from fine handwork
           - zh: 研究者从可重复实验中获得安心。
             answer: Researchers derive satisfaction from reproducible experiments.
-            hint: derive satisfaction from reproducible experiments
+            hint: from reproducible experiments
       - key: derive-meaning-build
         type: sentence_decomposition
         title: 把从语境获义说完整

@@ -11,13 +11,13 @@ learning:
         items:
           - zh: 我们得先承认问题。
             answer: We need to acknowledge the problem first.
-            hint: We need to acknowledge the problem first
+            hint: We need to
           - zh: 启动改革前，管理层强调要先承认问题。
             answer: Before reform, management stressed that we must acknowledge the problem first.
-            hint: Before reform；must acknowledge
+            hint: Before reform
           - zh: 好的诊断总是先承认问题，再谈方案。
             answer: A good diagnosis always acknowledges the problem first.
-            hint: always acknowledges
+            hint: A good diagnosis always
       - key: acknowledge-that-plan-failed
         kind: chunk
         type: chunk_substitution
@@ -28,7 +28,7 @@ learning:
         items:
           - zh: 他承认原来的计划失败了。
             answer: He acknowledged that the original plan had failed.
-            hint: He acknowledged that
+            hint: He
           - zh: 会上负责人坦白原计划没走通。
             answer: At the meeting, the lead acknowledged that the original plan had failed.
             hint: At the meeting
@@ -45,7 +45,7 @@ learning:
         items:
           - zh: 公司公开承认了错误。
             answer: The company openly acknowledged the mistake.
-            hint: The company openly acknowledged
+            hint: The company openly
           - zh: 校长公开承认校园设施不足。
             answer: The principal openly acknowledged the lack of facilities.
             hint: lack of facilities
@@ -62,7 +62,7 @@ learning:
         items:
           - zh: 这个问题已经得到广泛承认。
             answer: The problem is widely acknowledged.
-            hint: is widely acknowledged
+            hint: The problem is widely
           - zh: 偏见普遍存在，已是公认事实。
             answer: Bias is widely acknowledged across the industry.
             hint: across the industry
@@ -79,7 +79,7 @@ learning:
         items:
           - zh: 他承认对这个决定负有责任。
             answer: He acknowledged responsibility for the decision.
-            hint: acknowledged responsibility for
+            hint: for the decision
           - zh: 机长事发后第一时间承认指挥责任。
             answer: After the incident, the captain acknowledged responsibility for the decision.
             hint: After the incident
@@ -96,7 +96,7 @@ learning:
         items:
           - zh: 好的分析应该承认自身局限。
             answer: Good analysis should acknowledge its limitations.
-            hint: Good analysis should acknowledge its limitations
+            hint: Good analysis should
           - zh: 论文结尾坦承模型只适用于小样本。
             answer: The paper acknowledges its limitations in small-sample settings.
             hint: small-sample settings
@@ -113,13 +113,13 @@ learning:
         items:
           - zh: 请确认收到这封邮件。
             answer: Please acknowledge receipt of this email.
-            hint: Please acknowledge receipt of
+            hint: Please
           - zh: 系统自动回复已确认收到申请。
             answer: The auto-reply acknowledges receipt of the application.
-            hint: acknowledges receipt of the application
+            hint: The auto-reply
           - zh: 合同要求乙方三天内书面确认收讫。
             answer: The contract requires written acknowledgement of receipt within three days.
-            hint: written acknowledgement；within three days
+            hint: within three days
       - key: acknowledged-as-expert
         kind: chunk
         type: chunk_substitution
@@ -130,7 +130,7 @@ learning:
         items:
           - zh: 她被广泛认为是这个领域的专家。
             answer: She is widely acknowledged as an expert in the field.
-            hint: She is widely acknowledged as
+            hint: in the field
           - zh: 他在东亚经济史方面被公认为权威。
             answer: He is widely acknowledged as an expert in East Asian economic history.
             hint: East Asian economic history
@@ -147,7 +147,7 @@ learning:
         items:
           - zh: 报告认可了团队的贡献。
             answer: The report acknowledges the team's contribution.
-            hint: The report acknowledges
+            hint: The report
           - zh: 颁奖词特别感谢志愿者付出。
             answer: The ceremony speech acknowledges the volunteers' contribution.
             hint: volunteers' contribution
@@ -164,13 +164,13 @@ learning:
         items:
           - zh: 我们应该承认，没有任何一种方法对所有学习者都同样有效。
             answer: We should acknowledge that no single method works equally well for every learner.
-            hint: We should acknowledge that
+            hint: for every learner
           - zh: 培训师先承认教学法因人而异，再介绍选项。
             answer: The trainer first acknowledges that no single method works equally well for every learner.
-            hint: first acknowledges
+            hint: for every learner
           - zh: 政策文件写明学习路径必须多样化。
             answer: The policy acknowledges that no single method works equally well for every learner.
-            hint: The policy acknowledges
+            hint: for every learner
       - key: acknowledge-problem-but-disagree
         kind: chunk
         type: chunk_substitution
@@ -181,7 +181,7 @@ learning:
         items:
           - zh: 他承认问题存在，但不同意提出的解决方案。
             answer: He acknowledged the problem but disagreed with the proposed solution.
-            hint: acknowledged the problem but disagreed with
+            hint: with the proposed solution
           - zh: 议员承认交通拥堵，却反对新建收费路段。
             answer: The lawmaker acknowledged the problem but disagreed with the proposed solution on toll lanes.
             hint: on toll lanes
@@ -235,7 +235,7 @@ learning:
                 hint: the attached contract
               - zh: 系统已确认收到你的付款。
                 answer: The system has acknowledged receipt of your payment.
-                hint: has acknowledged receipt
+                hint: The system has
       - key: acknowledge-that-other
         type: pattern_drill
         title: 用 acknowledge that 承认别的情况
@@ -325,7 +325,7 @@ learning:
         items:
           - zh: 承认不确定性让你的结论更站得住脚。
             answer: Acknowledging uncertainty makes your conclusion more credible.
-            hint: Acknowledging uncertainty；more credible
+            hint: 注意时态与搭配
           - zh: 研究者坦然承认模型仍有盲区。
             answer: The researchers acknowledge uncertainty in the model's blind spots.
             hint: blind spots

@@ -11,7 +11,7 @@ learning:
         items:
           - zh: 学生通过实践获得知识。
             answer: Students acquire knowledge through experience.
-            hint: acquire knowledge through experience
+            hint: through experience
           - zh: 实习生说最有用的课都在客户现场。
             answer: Interns acquire knowledge through experience on client sites.
             hint: on client sites
@@ -28,7 +28,7 @@ learning:
         items:
           - zh: 掌握一项新技能需要时间。
             answer: It takes time to acquire a new skill.
-            hint: It takes time to acquire
+            hint: It takes time to
           - zh: 她说剪辑节奏是靠一年练习慢慢上手的。
             answer: She said it takes time to acquire a new skill like video pacing.
             hint: like video pacing
@@ -45,7 +45,7 @@ learning:
         items:
           - zh: 儿童通过接触自然习得语言。
             answer: Children acquire language naturally through exposure.
-            hint: acquire language naturally through exposure
+            hint: through exposure
           - zh: 双语家庭往往让孩子在两语环境里成长。
             answer: In bilingual homes, children acquire language naturally through exposure daily.
             hint: daily
@@ -62,7 +62,7 @@ learning:
         items:
           - zh: 该公司收购了一家较小的竞争对手。
             answer: The company acquired a smaller competitor.
-            hint: acquired a smaller competitor
+            hint: The company
           - zh: 传半年谈判后，本地快递被物流巨头吞并。
             answer: After months of talks, the company acquired a smaller competitor in delivery.
             hint: in delivery
@@ -79,7 +79,7 @@ learning:
         items:
           - zh: 流利程度是通过反复使用习得的。
             answer: Fluency is acquired through repeated use.
-            hint: is acquired through repeated use
+            hint: through repeated use
           - zh: 口语教练要求学生每天开口哪怕五分钟。
             answer: Fluency is acquired through repeated use, her coach repeats.
             hint: her coach repeats
@@ -96,7 +96,7 @@ learning:
         items:
           - zh: 学习者会逐渐掌握自然措辞的感觉。
             answer: Learners gradually acquire a feel for natural phrasing.
-            hint: gradually acquire a feel for
+            hint: for natural phrasing
           - zh: 对照母语素材几周后，搭配顺口多了。
             answer: After weeks of models, learners gradually acquire a feel for natural phrasing.
             hint: After weeks of models
@@ -113,7 +113,7 @@ learning:
         items:
           - zh: 我养成了开会前查看笔记的习惯。
             answer: I acquired the habit of checking my notes before meetings.
-            hint: acquired the habit of checking
+            hint: before meetings
           - zh: 两年客户跟进让我会前必过一遍纪要。
             answer: Two years with clients—I acquired the habit of checking my notes before meetings.
             hint: Two years with clients
@@ -130,7 +130,7 @@ learning:
         items:
           - zh: 我逐渐喜欢上了黑咖啡。
             answer: I acquired a taste for black coffee.
-            hint: acquired a taste for black coffee
+            hint: for black coffee
           - zh: 夜班熬久了，加糖反而不舒服。
             answer: After night shifts, I acquired a taste for black coffee.
             hint: After night shifts
@@ -147,7 +147,7 @@ learning:
         items:
           - zh: 公司获得了几项宝贵资产。
             answer: The company acquired several valuable assets.
-            hint: acquired several valuable assets
+            hint: The company
           - zh: 并购交割后专利组合归新东家。
             answer: After closing, the company acquired several valuable assets, including patents.
             hint: including patents
@@ -309,7 +309,7 @@ learning:
         items:
           - zh: 许多语法结构要靠反复接触才能逐渐习得。
             answer: Many grammatical patterns are acquired gradually through repeated exposure.
-            hint: acquired gradually through repeated exposure
+            hint: through repeated exposure
           - zh: 儿歌和绘本让孩子默默记住疑问句语序。
             answer: Rhymes show many grammatical patterns are acquired gradually through repeated exposure.
             hint: Rhymes show

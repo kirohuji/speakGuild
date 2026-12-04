@@ -6,7 +6,7 @@ learning:
         type: chunk_substitution
         title: 说经历塑造行为
         chunk: experience shapes behavior
-        chunkMeaning: 阅历定行为方式
+        chunkMeaning: 经历塑造行为
         direction: zh_to_en
         items:
           - zh: 经历会塑造行为。
@@ -23,12 +23,12 @@ learning:
         type: chunk_substitution
         title: 说语言塑造表述方式
         chunk: language shapes the way we describe experience
-        chunkMeaning: 语言框定我们怎么讲经历
+        chunkMeaning: 语言塑造我们描述经历的方式
         direction: zh_to_en
         items:
           - zh: 语言塑造我们描述经历的方式。
             answer: Language shapes the way we describe experience.
-            hint: Language shapes
+            hint: Language
           - zh: 母语往往塑造我们回忆往事的角度。
             answer: Our first language shapes the way we describe experience and memory.
             hint: first language
@@ -40,7 +40,7 @@ learning:
         type: chunk_substitution
         title: 说习惯靠重复养成
         chunk: our habits are shaped by repetition
-        chunkMeaning: 重复塑习惯
+        chunkMeaning: 习惯由重复塑造
         direction: zh_to_en
         items:
           - zh: 我们的习惯由重复塑造。
@@ -57,7 +57,7 @@ learning:
         type: chunk_substitution
         title: 说书改变了我的思考
         chunk: book shaped my thinking about work
-        chunkMeaning: 书重塑对工作看法
+        chunkMeaning: 书塑造了我对工作的思考
         direction: zh_to_en
         items:
           - zh: 这本书塑造了我对工作的思考。
@@ -74,7 +74,7 @@ learning:
         type: chunk_substitution
         title: 说今天的决定塑造未来
         chunk: today's decisions shape the future
-        chunkMeaning: 当下抉择定前路
+        chunkMeaning: 今天的决定塑造未来
         direction: zh_to_en
         items:
           - zh: 今天的决定塑造未来。
@@ -91,7 +91,7 @@ learning:
         type: chunk_substitution
         title: 说早年经历塑期待
         chunk: early experiences strongly shape expectations
-        chunkMeaning: 童年经验定预期
+        chunkMeaning: 早年经历强烈塑造期待
         direction: zh_to_en
         items:
           - zh: 早年经历强烈塑造了人们的期待。
@@ -106,9 +106,9 @@ learning:
       - key: rewards-shape-behavior
         kind: chunk
         type: chunk_substitution
-        title: 说奖惩塑形为
+        title: 说奖励可以塑造行为
         chunk: rewards can shape behavior
-        chunkMeaning: 奖励能改行为
+        chunkMeaning: 奖励可以塑造行为
         direction: zh_to_en
         items:
           - zh: 奖励可以塑造行为。
@@ -164,7 +164,7 @@ learning:
         items:
           - zh: 她把面团搓成小圆球。
             answer: She shaped the dough into small balls.
-            hint: She shaped
+            hint: She
           - zh: 助手把发酵好的面团塑成小丸子。
             answer: The assistant shaped the risen dough into small balls.
             hint: risen dough

@@ -11,7 +11,7 @@ learning:
         items:
           - zh: 访问权限仅限授权用户。
             answer: Access is restricted to authorized users.
-            hint: Access is restricted to
+            hint: to authorized users
           - zh: 涉密档案只对持证研究员开放。
             answer: For the classified files, access is restricted to licensed researchers.
             hint: For the classified files
@@ -28,7 +28,7 @@ learning:
         items:
           - zh: 这项政策限制数据采集。
             answer: The policy restricts data collection.
-            hint: The policy restricts
+            hint: The policy
           - zh: 新版隐私规章收紧了能收集哪些用户信息。
             answer: The revised privacy rules restrict data collection more tightly.
             hint: more tightly
@@ -45,7 +45,7 @@ learning:
         items:
           - zh: 内存不足严重限制了性能。
             answer: Lack of memory severely restricts performance.
-            hint: Lack of memory severely restricts
+            hint: Lack of memory severely
           - zh: 带宽瓶颈让整个集群跑不动。
             answer: A bandwidth bottleneck severely restricts performance.
             hint: bandwidth bottleneck
@@ -62,7 +62,7 @@ learning:
         items:
           - zh: 这条规则限制了个人自由。
             answer: The rule restricts individual freedom.
-            hint: The rule restricts
+            hint: The rule
           - zh: 批评者称宵禁过严，压制基本自由。
             answer: Critics say the curfew restricts individual freedom too much.
             hint: too much
@@ -79,7 +79,7 @@ learning:
         items:
           - zh: 该许可证限制商业使用。
             answer: The license restricts commercial usage.
-            hint: The license restricts
+            hint: The license
           - zh: 字体协议写明不得用于印刷销售。
             answer: The font agreement restricts commercial usage of the typeface.
             hint: of the typeface
@@ -96,7 +96,7 @@ learning:
         items:
           - zh: 伤势限制了他的活动。
             answer: The injury restricted his movement.
-            hint: The injury restricted
+            hint: The injury
           - zh: 踝扭伤后，他好几天只能拄拐。
             answer: After the sprained ankle, the injury restricted his movement for days.
             hint: for days
@@ -113,7 +113,7 @@ learning:
         items:
           - zh: 这家店把这些产品的销售限制在成年人。
             answer: The store restricts sales of these products to adults.
-            hint: restricts sales of these products to adults
+            hint: to adults
           - zh: 法规要求电子烟必须对未成年人禁售。
             answer: Regulations require stores to restrict sales of e-cigarettes to adults.
             hint: e-cigarettes
@@ -130,7 +130,7 @@ learning:
         items:
           - zh: 规则限制公司分享这些数据。
             answer: The rules restrict companies from sharing the data.
-            hint: restrict companies from sharing
+            hint: from sharing the data
           - zh: 合同条款禁止乙方把客户名单转给第三方。
             answer: The contract restricts the vendor from sharing the data with third parties.
             hint: with third parties
@@ -147,7 +147,7 @@ learning:
         items:
           - zh: 该功能仅限付费用户。
             answer: The feature is restricted to paid users.
-            hint: is restricted to paid users
+            hint: to paid users
           - zh: 高清导出要订阅后才解锁。
             answer: HD export is restricted to paid users.
             hint: HD export
@@ -164,7 +164,7 @@ learning:
         items:
           - zh: 用户被限制为只能尝试三次。
             answer: Users are restricted to three attempts.
-            hint: Users are restricted to
+            hint: to three attempts
           - zh: 验证码输错三次账户会临时锁定。
             answer: After three wrong codes, users are restricted to three attempts per hour.
             hint: per hour

@@ -11,7 +11,7 @@ learning:
         items:
           - zh: 人们对风险的感知各不相同。
             answer: People perceive risk differently.
-            hint: perceive risk differently
+            hint: People
           - zh: 同一则疫情通报，老少反应迥异。
             answer: After the same health bulletin, people perceive risk differently.
             hint: After the same health bulletin
@@ -28,13 +28,13 @@ learning:
         items:
           - zh: 用户觉得流程太复杂。
             answer: Users perceived the process as too complicated.
-            hint: perceived the process as too complicated
+            hint: Users
           - zh: 注册要十步，受访者一致吐槽难用。
             answer: With ten signup steps, users perceived the process as too complicated.
             hint: With ten signup steps
           - zh: 退税表格冗长，纳税人普遍喊烦。
             answer: Tax filers perceived the process as too complicated.
-            hint: Tax filers perceived
+            hint: Tax filers
       - key: change-perceived-unfair
         kind: chunk
         type: chunk_substitution
@@ -45,7 +45,7 @@ learning:
         items:
           - zh: 这项变动被认为不公平。
             answer: The change was perceived as unfair.
-            hint: was perceived as unfair
+            hint: The change was；被动语态
           - zh: 裁员只动基层，员工士气瞬间坍塌。
             answer: When only frontline staff were cut, the change was perceived as unfair.
             hint: When only frontline staff were cut
@@ -62,7 +62,7 @@ learning:
         items:
           - zh: 他察觉到情况不对。
             answer: He perceived that something was wrong.
-            hint: perceived that something was wrong
+            hint: He
           - zh: 账目小数点对不上，会计心里一紧。
             answer: When the decimals did not line up, she perceived that something was wrong.
             hint: When the decimals did not line up
@@ -79,7 +79,7 @@ learning:
         items:
           - zh: 他察觉到房间里的气氛变了。
             answer: He perceived how the mood in the room had changed.
-            hint: perceived how the mood in the room had changed
+            hint: in the room had changed
           - zh: 老板进门后，笑声戛然而止，她看在眼里。
             answer: When the boss walked in, she perceived how the mood in the room had changed.
             hint: When the boss walked in
@@ -96,7 +96,7 @@ learning:
         items:
           - zh: 这个系统被广泛认为可靠。
             answer: The system is widely perceived as reliable.
-            hint: widely perceived as reliable
+            hint: The system is widely
           - zh: 十年无重大事故，口碑自然稳。
             answer: With a decade of uptime, the system is widely perceived as reliable.
             hint: With a decade of uptime
@@ -113,7 +113,7 @@ learning:
         items:
           - zh: 大多数用户能感知到差别。
             answer: Most users could perceive the difference.
-            hint: could perceive the difference
+            hint: Most users could
           - zh: 高刷新屏一对比，玩家立刻分辨。
             answer: Gamers could perceive the difference on the high-refresh screen.
             hint: on the high-refresh screen
@@ -130,7 +130,7 @@ learning:
         items:
           - zh: 人们常会高估那些容易感知的风险。
             answer: People often overestimate risks they can easily perceive.
-            hint: risks they can easily perceive
+            hint: 注意时态与搭配
           - zh: 空难新闻刷屏，驾车危险却被忽视。
             answer: After plane crashes dominate headlines, people overestimate risks they can easily perceive.
             hint: plane crashes dominate headlines
@@ -147,13 +147,13 @@ learning:
         items:
           - zh: 狗察觉到威胁时就叫了起来。
             answer: The dog barked when it perceived a threat.
-            hint: when it perceived a threat
+            hint: 注意时态与搭配
           - zh: 陌生人靠近围栏，牧羊犬立即示警。
             answer: When a stranger neared the fence, the dog barked—it had perceived a threat.
             hint: neared the fence
           - zh: 雷雨将至，马匹不安，仿佛感到危险。
             answer: Before the storm, the horses stirred as if they perceived a threat.
-            hint: as if they perceived a threat
+            hint: Before the storm
       - key: perceived-feedback-differently
         kind: chunk
         type: chunk_substitution
@@ -164,10 +164,10 @@ learning:
         items:
           - zh: 两个团队对同一条反馈理解不同。
             answer: Two teams perceived the same feedback differently.
-            hint: perceived the same feedback differently
+            hint: Two teams
           - zh: 设计组听成鼓励，工程组听成批评。
             answer: Design and engineering perceived the same feedback differently.
-            hint: Design and engineering perceived
+            hint: Design and engineering
           - zh: 经销商与总部对退货率解读南辕北辙。
             answer: Dealers and HQ perceived the same feedback differently on returns.
             hint: on returns
@@ -181,7 +181,7 @@ learning:
         items:
           - zh: 学习者常把长句看成更难。
             answer: Learners often perceive long sentences as more difficult.
-            hint: perceive long sentences as more difficult
+            hint: Learners often
           - zh: 没有停顿标记时，朗读信心骤降。
             answer: Without pause cues, learners perceive long sentences as more difficult.
             hint: Without pause cues
@@ -216,26 +216,26 @@ learning:
             items:
               - zh: 观众把沉默解读为同意。
                 answer: The audience perceived the silence as agreement.
-                hint: perceived the silence as agreement
+                hint: The audience
               - zh: 员工把改革看作机会而非威胁。
                 answer: Staff perceived the reform as an opportunity, not a threat.
-                hint: perceived the reform as an opportunity
+                hint: not a threat
           - chunk: widely perceived as
             items:
               - zh: 这款疫苗被广泛认为安全有效。
                 answer: The vaccine is widely perceived as safe and effective.
-                hint: widely perceived as safe and effective
+                hint: The vaccine is widely
               - zh: 该学者被广泛视为领域权威。
                 answer: The scholar is widely perceived as an authority in the field.
-                hint: widely perceived as an authority
+                hint: in the field
           - chunk: perceive a difference
             items:
               - zh: 几乎没人分辨出两种配色的差别。
                 answer: Almost no one could perceive a difference between the two color schemes.
-                hint: perceive a difference between
+                hint: between the two color schemes
               - zh: 训练有素的耳朵能听出压缩失真。
                 answer: Trained ears can perceive a difference in compression artifacts.
-                hint: perceive a difference in compression
+                hint: in compression artifacts
       - key: perceive-as-other
         type: pattern_drill
         title: 说把别的事物看作什么
@@ -245,13 +245,13 @@ learning:
         items:
           - zh: 投资者把加息看作收缩信号。
             answer: Investors perceive rate hikes as tightening signals.
-            hint: perceive rate hikes as tightening signals
+            hint: Investors
           - zh: 用户把加载动画看作卡顿。
             answer: Users perceive the spinner as lag.
-            hint: perceive the spinner as lag
+            hint: Users
           - zh: 学生把红批注看作否定。
             answer: Students perceive red markup as rejection.
-            hint: perceive red markup as rejection
+            hint: Students
       - key: be-perceived-as-other
         type: pattern_drill
         title: 说被认为具有某种性质
@@ -261,13 +261,13 @@ learning:
         items:
           - zh: 延迟上线被视为管理层失信。
             answer: The delayed launch was perceived as a breach of trust.
-            hint: was perceived as a breach of trust
+            hint: The delayed launch was；被动语态
           - zh: 夸大的广告语被视作误导。
             answer: Inflated ad claims were perceived as misleading.
-            hint: were perceived as misleading
+            hint: Inflated ad claims were；被动语态
           - zh: 自助流程被病人觉得冷漠。
             answer: Self-check-in was perceived as cold by patients.
-            hint: was perceived as cold
+            hint: by patients
       - key: perceive-that-other
         type: pattern_drill
         title: 说意识到别的情况
@@ -277,13 +277,13 @@ learning:
         items:
           - zh: 经理意识到团队士气走低。
             answer: The manager perceived that team morale was slipping.
-            hint: perceived that team morale was slipping
+            hint: The manager
           - zh: 评委察觉选手紧张过头。
             answer: Judges perceived that the contestant was overly nervous.
-            hint: perceived that the contestant was overly nervous
+            hint: Judges
           - zh: 读者感到叙事立场偏颇。
             answer: Readers perceived that the narrative was biased.
-            hint: perceived that the narrative was biased
+            hint: Readers；被动语态
       - key: perceive-how-other
         type: pattern_drill
         title: 说察觉某种变化方式
@@ -293,13 +293,13 @@ learning:
         items:
           - zh: 导师看出学生如何应对批评。
             answer: The mentor perceived how the student handled criticism.
-            hint: perceived how the student handled criticism
+            hint: The mentor
           - zh: 分析师看清价格如何随情绪摇摆。
             answer: Analysts perceived how prices swung with sentiment.
-            hint: perceived how prices swung
+            hint: with sentiment
           - zh: 旁听者留意语气如何软化立场。
             answer: Observers perceived how tone softened positions.
-            hint: perceived how tone softened positions
+            hint: Observers
       - key: perceive-risk-other
         type: pattern_drill
         title: 说感知别的风险
@@ -309,13 +309,13 @@ learning:
         items:
           - zh: 潜水员对暗流格外敏感。
             answer: Divers perceive risk in hidden currents.
-            hint: perceive risk in hidden currents
+            hint: in hidden currents
           - zh: 普通用户很难感知云端单点故障。
             answer: Everyday users do not easily perceive risk in cloud single points of failure.
-            hint: do not easily perceive risk
+            hint: in cloud single points of
           - zh: 借款人低估违约概率。
             answer: Borrowers often fail to perceive risk in default scenarios.
-            hint: fail to perceive risk
+            hint: in default scenarios
       - key: perceive-threat-other
         type: pattern_drill
         title: 说察觉别的威胁
@@ -325,13 +325,13 @@ learning:
         items:
           - zh: 邻国把军演视为安全威胁。
             answer: Neighbors perceived a threat in the joint military drills.
-            hint: perceived a threat in the joint military drills
+            hint: in the joint military drills
           - zh: 算法嗅到账户异常登录。
             answer: The algorithm perceived a threat from an unusual login pattern.
-            hint: perceived a threat from an unusual login
+            hint: from an unusual login pattern
           - zh: 移民社群感到政策风向趋紧。
             answer: Immigrant communities perceived a threat in the tighter policy signals.
-            hint: perceived a threat in the tighter policy
+            hint: in the tighter policy signals
       - key: perceive-unfair-build
         type: sentence_decomposition
         title: 把变动被认为不公说完整

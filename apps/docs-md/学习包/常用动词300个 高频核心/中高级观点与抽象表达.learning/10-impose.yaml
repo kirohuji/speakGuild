@@ -11,7 +11,7 @@ learning:
         items:
           - zh: 政府实施了新的限制措施。
             answer: The government imposed new restrictions.
-            hint: The government imposed
+            hint: The government
           - zh: 疫情反弹后当局再度收紧跨境政策。
             answer: After the surge, authorities imposed new restrictions on travel.
             hint: on travel
@@ -28,7 +28,7 @@ learning:
         items:
           - zh: 这条规定给小企业带来额外成本。
             answer: The rule imposes extra costs on small businesses.
-            hint: imposes extra costs on small businesses
+            hint: on small businesses
           - zh: 新环保标准让街边小店也要请人做检测。
             answer: New green standards impose extra costs on small businesses downtown.
             hint: downtown
@@ -45,7 +45,7 @@ learning:
         items:
           - zh: 系统对文件大小设置了限制。
             answer: The system imposes a limit on file size.
-            hint: imposes a limit on file size
+            hint: on file size
           - zh: 免费版上传单份文档不得超过二十兆。
             answer: The free tier imposes a limit on file size at twenty megabytes.
             hint: twenty megabytes
@@ -62,7 +62,7 @@ learning:
         items:
           - zh: 公司可能会处以罚款。
             answer: The company may impose a penalty.
-            hint: may impose a penalty
+            hint: The company may
           - zh: 合同写明迟交货将按日加收费用。
             answer: The contract says the company may impose a penalty for late delivery.
             hint: for late delivery
@@ -79,7 +79,7 @@ learning:
         items:
           - zh: 严厉管控被强加在该行业上。
             answer: Strict controls were imposed on the industry.
-            hint: were imposed on the industry
+            hint: on the industry
           - zh: 财务丑闻后更紧的监管落到了全行业。
             answer: After the scandal, tighter controls were imposed on the industry.
             hint: tighter controls
@@ -96,13 +96,13 @@ learning:
         items:
           - zh: 市政府对短租住房征税。
             answer: The city imposed a tax on short-term rentals.
-            hint: imposed a tax on short-term rentals
+            hint: on short-term rentals
           - zh: 议会通过议案对民宿每晚加收清洁费税。
             answer: Council imposed a tax on short-term rentals and cleaning fees.
             hint: cleaning fees
           - zh: 游客发现预订价里多了一项地方短租税。
             answer: Travelers noticed the city had imposed a tax on short-term rentals.
-            hint: had imposed
+            hint: on short-term rentals
       - key: impose-restrictions-access
         kind: chunk
         type: chunk_substitution
@@ -113,7 +113,7 @@ learning:
         items:
           - zh: 该政策对访问实施了限制。
             answer: The policy imposed restrictions on access.
-            hint: imposed restrictions on access
+            hint: on access
           - zh: 泄密后管理层收紧了研发区刷卡权限。
             answer: After the leak, management imposed restrictions on access to R&D floors.
             hint: R&D floors
@@ -130,7 +130,7 @@ learning:
         items:
           - zh: 这一改动给用户带来额外成本。
             answer: The change imposes additional costs on users.
-            hint: imposes additional costs on users
+            hint: on users
           - zh: 订阅涨价意味着老用户每月多付一笔。
             answer: The price hike imposes additional costs on users who renew.
             hint: who renew
@@ -147,7 +147,7 @@ learning:
         items:
           - zh: 这一流程给员工带来沉重负担。
             answer: The process imposes a heavy burden on staff.
-            hint: imposes a heavy burden on staff
+            hint: on staff
           - zh: 双重审批让柜台人员加班到闭店。
             answer: Dual approvals impose a heavy burden on staff at the counter.
             hint: at the counter
@@ -164,7 +164,7 @@ learning:
         items:
           - zh: 他分享自己的看法，但不强加给别人。
             answer: He shares his views without imposing them on others.
-            hint: without imposing them on others
+            hint: on others
           - zh: 导师鼓励学生辩论，而不是灌输单一答案。
             answer: The mentor shares his views without imposing them on others in class.
             hint: in class
@@ -218,7 +218,7 @@ learning:
                 hint: Good discussions avoid
               - zh: 他讲信仰时坦诚但不咄咄逼人。
                 answer: He talks about faith without imposing his views on others.
-                hint: without imposing
+                hint: on others
       - key: imposed-on-other
         type: pattern_drill
         title: 说把某事强加给别人
@@ -309,7 +309,7 @@ learning:
         items:
           - zh: 截止日期给团队施加了额外压力。
             answer: The deadline imposed additional pressure on the team.
-            hint: imposed additional pressure on the team
+            hint: on the team
           - zh: 发布会定死在展会开幕前，大家通宵赶工。
             answer: With launch set before the expo, the deadline imposed additional pressure on the team.
             hint: before the expo

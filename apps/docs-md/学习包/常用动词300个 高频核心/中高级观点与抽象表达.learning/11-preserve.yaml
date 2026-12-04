@@ -11,7 +11,7 @@ learning:
         items:
           - zh: 目标是保留原文的含义。
             answer: The goal is to preserve the original meaning.
-            hint: preserve the original meaning
+            hint: The goal is to
           - zh: 译者在删节时仍要尽量守住作者本意。
             answer: When cutting, the translator still aims to preserve the original meaning.
             hint: When cutting
@@ -28,7 +28,7 @@ learning:
         items:
           - zh: 这种方法能保持图像质量。
             answer: The method preserves image quality.
-            hint: preserves image quality
+            hint: The method
           - zh: 新压缩算法在缩小体积时尽量不损细节。
             answer: The new codec preserves image quality when shrinking file size.
             hint: when shrinking file size
@@ -45,7 +45,7 @@ learning:
         items:
           - zh: 该格式保留所有元数据。
             answer: The format preserves all metadata.
-            hint: preserves all metadata
+            hint: The format
           - zh: 导出到开放标准时作者与拍摄信息仍完整。
             answer: Exporting to the open standard preserves all metadata from the camera.
             hint: from the camera
@@ -62,7 +62,7 @@ learning:
         items:
           - zh: 社区努力保护当地传统。
             answer: The community works to preserve local traditions.
-            hint: works to preserve local traditions
+            hint: The community works to
           - zh: 节庆由志愿者办，就是为了留住老手艺。
             answer: Volunteers run the festival to preserve local traditions.
             hint: run the festival
@@ -79,7 +79,7 @@ learning:
         items:
           - zh: 原有结构被保存了下来。
             answer: The original structure has been preserved.
-            hint: has been preserved
+            hint: 被动语态
           - zh: 修缮后老教堂的木梁仍是十九世纪的。
             answer: After restoration, the original structure has been preserved inside.
             hint: inside
@@ -96,7 +96,7 @@ learning:
         items:
           - zh: 这些记录被仔细保存了下来。
             answer: The records were carefully preserved.
-            hint: were carefully preserved
+            hint: The records were carefully
           - zh: 家族把战役日记藏在防潮柜里几十年。
             answer: For decades the records were carefully preserved in a dry cabinet.
             hint: dry cabinet
@@ -113,7 +113,7 @@ learning:
         items:
           - zh: 重新设计保留了产品的特色。
             answer: The redesign preserved the product's identity.
-            hint: preserved the product's identity
+            hint: The redesign
           - zh: 包装换新了，但标志性橙色还在。
             answer: New packaging still preserved the product's identity with the orange stripe.
             hint: orange stripe
@@ -147,7 +147,7 @@ learning:
         items:
           - zh: 调查人员保存了证据。
             answer: Investigators preserved the evidence.
-            hint: Investigators preserved
+            hint: Investigators
           - zh: 警方对硬盘做镜像，防止数据被改。
             answer: Police preserved the evidence by cloning the drives.
             hint: cloning the drives
@@ -164,7 +164,7 @@ learning:
         items:
           - zh: 人们用盐来保存鱼。
             answer: People used salt to preserve fish.
-            hint: used salt to preserve fish
+            hint: People used salt to
           - zh: 沿海农家把腌鱼挂在屋檐下过冬。
             answer: Coastal families used salt to preserve fish for winter stores.
             hint: winter stores
@@ -309,7 +309,7 @@ learning:
         items:
           - zh: 数字档案有助于长期保存信息。
             answer: Digital archives help preserve information over long periods.
-            hint: preserve information over long periods
+            hint: Digital archives help
           - zh: 国家级图书馆把民国报纸扫描入库防朽。
             answer: National libraries use digital archives to preserve information over long periods.
             hint: National libraries

@@ -11,7 +11,7 @@ learning:
         items:
           - zh: 政府监管金融行业。
             answer: The government regulates the financial industry.
-            hint: The government regulates
+            hint: The government
           - zh: 新设机构将加大对加密交易的监管。
             answer: The new agency will regulate the financial industry more closely.
             hint: more closely
@@ -28,7 +28,7 @@ learning:
         items:
           - zh: 社会规范约束人的行为。
             answer: Social rules regulate behavior.
-            hint: Social rules regulate
+            hint: Social rules
           - zh: 职场礼仪也在无形中规范同事互动。
             answer: Workplace etiquette also regulates behavior among coworkers.
             hint: among coworkers
@@ -45,7 +45,7 @@ learning:
         items:
           - zh: 系统会自动调节温度。
             answer: The system automatically regulates temperature.
-            hint: automatically regulates temperature
+            hint: The system automatically
           - zh: 恒温箱整夜维持细胞培养所需温度。
             answer: The incubator regulates temperature automatically overnight.
             hint: incubator
@@ -62,7 +62,7 @@ learning:
         items:
           - zh: 市政府管制出租车费用。
             answer: The city regulates taxi fares.
-            hint: The city regulates taxi fares
+            hint: The city
           - zh: 物价局拟对网约车起步价设上限。
             answer: The pricing bureau plans to regulate taxi fares and ride-hail rates.
             hint: ride-hail rates
@@ -79,7 +79,7 @@ learning:
         items:
           - zh: 该系统规范对敏感数据的访问。
             answer: The system regulates access to sensitive data.
-            hint: regulates access to sensitive data
+            hint: to sensitive data
           - zh: 零信任架构按角色动态管控机密文件。
             answer: Zero-trust architecture regulates access to sensitive data by role.
             hint: by role
@@ -96,7 +96,7 @@ learning:
         items:
           - zh: 政策规范大楼里摄像头的使用。
             answer: The policy regulates the use of cameras in the building.
-            hint: regulates the use of cameras
+            hint: in the building
           - zh: 物业新规要求监控只覆盖公共走廊。
             answer: New property rules regulate the use of cameras in common areas.
             hint: common areas
@@ -113,7 +113,7 @@ learning:
         items:
           - zh: 她停下来调整呼吸。
             answer: She paused to regulate her breathing.
-            hint: paused to regulate her breathing
+            hint: She paused to
           - zh: 冲刺后他扶着膝盖，努力稳住气息。
             answer: After the sprint, he paused to regulate his breathing.
             hint: After the sprint
@@ -130,7 +130,7 @@ learning:
         items:
           - zh: 该机构监管工厂的排放。
             answer: The agency regulates emissions from factories.
-            hint: regulates emissions from factories
+            hint: from factories
           - zh: 欧盟收紧对船舶硫排放的上限。
             answer: The EU regulates emissions from shipping more strictly now.
             hint: from shipping
@@ -147,7 +147,7 @@ learning:
         items:
           - zh: 该市场由多个机构监管。
             answer: The market is regulated by several agencies.
-            hint: is regulated by several agencies
+            hint: by several agencies
           - zh: 跨境支付同时受央行与外汇局约束。
             answer: Cross-border payments are regulated by several agencies.
             hint: Cross-border payments
@@ -164,7 +164,7 @@ learning:
         items:
           - zh: 这项活动受到严格监管。
             answer: The activity is strictly regulated.
-            hint: is strictly regulated
+            hint: The activity is strictly
           - zh: 无人机商业航拍在市中心被严管。
             answer: Commercial drone filming downtown is strictly regulated.
             hint: Commercial drone filming
@@ -309,7 +309,7 @@ learning:
         items:
           - zh: 该市出台新规监管短租住房。
             answer: The city introduced new rules to regulate short-term rentals.
-            hint: introduced new rules to regulate
+            hint: 注意时态与搭配
           - zh: 民宿平台被要求登记房源并接受检查。
             answer: Platforms must follow new rules the city introduced to regulate short-term rentals.
             hint: Platforms must follow

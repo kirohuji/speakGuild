@@ -11,7 +11,7 @@ learning:
         items:
           - zh: 调查暴露了严重问题。
             answer: The investigation exposed serious problems.
-            hint: exposed serious problems
+            hint: The investigation
           - zh: 独立审计后，内控漏洞被点名。
             answer: After an independent audit, the investigation exposed serious problems.
             hint: After an independent audit
@@ -28,7 +28,7 @@ learning:
         items:
           - zh: 交流项目让学生接触不同的生活方式。
             answer: The exchange program exposes students to different ways of life.
-            hint: exposes students to different ways of life
+            hint: to different ways of life
           - zh: 寄宿家庭安排，帮孩子见识本地日常。
             answer: Homestays in the exchange program expose students to different ways of life.
             hint: Homestays in the exchange program
@@ -45,7 +45,7 @@ learning:
         items:
           - zh: 孩子们每天都接触语言。
             answer: Children are exposed to language every day.
-            hint: are exposed to language every day
+            hint: to language every day
           - zh: 播客和绘本让幼儿浸润在英语环境里。
             answer: Podcasts and picture books mean children are exposed to language every day.
             hint: Podcasts and picture books
@@ -62,7 +62,7 @@ learning:
         items:
           - zh: 测试暴露了系统里的一处弱点。
             answer: The test exposed a weakness in the system.
-            hint: exposed a weakness in the system
+            hint: in the system
           - zh: 渗透演练让鉴权漏洞无所遁形。
             answer: The penetration drill exposed a weakness in the system.
             hint: penetration drill
@@ -79,7 +79,7 @@ learning:
         items:
           - zh: 报道揭露了真实发生的事。
             answer: The report exposed what had really happened.
-            hint: exposed what had really happened
+            hint: The report
           - zh: 调查记者公布录音，还原事故经过。
             answer: The investigative report exposed what had really happened.
             hint: investigative report
@@ -96,7 +96,7 @@ learning:
         items:
           - zh: 样本被反复暴露在高温下。
             answer: The samples were repeatedly exposed to heat.
-            hint: repeatedly exposed to heat
+            hint: to heat
           - zh: 耐久实验循环烘烤一百次。
             answer: In durability tests, samples were repeatedly exposed to heat.
             hint: In durability tests
@@ -113,7 +113,7 @@ learning:
         items:
           - zh: 实际使用会迅速暴露设计上的缺陷。
             answer: Real use quickly exposes flaws in the design.
-            hint: exposes flaws in the design
+            hint: in the design
           - zh: 上线两周，用户就揪出了导航死角。
             answer: Within two weeks of launch, real use quickly exposed flaws in the design.
             hint: Within two weeks of launch
@@ -130,13 +130,13 @@ learning:
         items:
           - zh: 这个决定让公司承担了不必要的风险。
             answer: The decision exposed the company to unnecessary risk.
-            hint: exposed the company to unnecessary risk
+            hint: to unnecessary risk
           - zh: 跳过合规审查，就等于把牌照赌上。
             answer: Skipping compliance reviews exposed the company to unnecessary risk.
-            hint: Skipping compliance reviews exposed
+            hint: to unnecessary risk
           - zh: 匆忙签约使财务敞口放大。
             answer: Rushing the contract exposed the company to unnecessary risk.
-            hint: Rushing the contract exposed
+            hint: to unnecessary risk
       - key: publicly-exposed-corruption
         kind: chunk
         type: chunk_substitution
@@ -147,7 +147,7 @@ learning:
         items:
           - zh: 调查公开揭露了腐败行为。
             answer: The investigation publicly exposed the corruption.
-            hint: publicly exposed the corruption
+            hint: The investigation publicly
           - zh: 议会听证直播，公款挪用细节全亮相。
             answer: During the televised hearings, the investigation publicly exposed the corruption.
             hint: televised hearings
@@ -164,7 +164,7 @@ learning:
         items:
           - zh: 一个错误泄露了客户的联系方式。
             answer: An error exposed customers' contact details.
-            hint: exposed customers' contact details
+            hint: An error
           - zh: 配置失误让导出文件含手机号。
             answer: A config mistake exposed customers' contact details in the export file.
             hint: in the export file
@@ -184,7 +184,7 @@ learning:
             hint: gaps that passive study can hide
           - zh: 上台即兴问答，背书派立刻露怯。
             answer: Impromptu Q&A exposes gaps that passive study can hide.
-            hint: Impromptu Q&A exposes
+            hint: Impromptu Q&A
           - zh: 跨国会议一开口，语调短板藏不住。
             answer: In cross-border meetings, real conversation exposes gaps that passive study can hide.
             hint: cross-border meetings
@@ -216,26 +216,26 @@ learning:
             items:
               - zh: 海外实习让学生接触多元文化。
                 answer: Overseas internships expose students to diverse cultures.
-                hint: expose students to diverse cultures
+                hint: to diverse cultures
               - zh: 工业现场让新人直面安全风险。
                 answer: The factory floor exposes newcomers to safety risks.
-                hint: exposes newcomers to safety risks
+                hint: to safety risks
           - chunk: expose flaws
             items:
               - zh: 用户测试很快暴露流程缺陷。
                 answer: User testing quickly exposes flaws in the process.
-                hint: exposes flaws in the process
+                hint: in the process
               - zh: 同行评审能暴露论证漏洞。
                 answer: Peer review exposes flaws in the argument.
-                hint: exposes flaws in the argument
+                hint: in the argument
           - chunk: publicly expose
             items:
               - zh: 听证会公开揭露滥用权力。
                 answer: The hearings publicly exposed the abuse of power.
-                hint: publicly exposed the abuse of power
+                hint: The hearings publicly
               - zh: 记者联名报道揭穿洗钱网络。
                 answer: Reporters publicly exposed the money-laundering network.
-                hint: publicly exposed the money-laundering network
+                hint: Reporters publicly
       - key: expose-to-other
         type: pattern_drill
         title: 说让别人接触别的事物
@@ -245,13 +245,13 @@ learning:
         items:
           - zh: 博物馆策展让孩子接触古代文物。
             answer: Museum curation exposes children to ancient artifacts.
-            hint: exposes children to ancient artifacts
+            hint: to ancient artifacts
           - zh: 轮岗制度让员工接触不同业务线。
             answer: Rotation programs expose staff to different business lines.
-            hint: expose staff to different business lines
+            hint: to different business lines
           - zh: 播客清单帮助学生接触真实口语。
             answer: Curated podcasts expose learners to real spoken English.
-            hint: expose learners to real spoken English
+            hint: to real spoken English
       - key: be-exposed-to-other
         type: pattern_drill
         title: 说接触到别的环境或信息
@@ -261,13 +261,13 @@ learning:
         items:
           - zh: 医护人员长期暴露在高压环境。
             answer: Medical staff are exposed to high-pressure environments.
-            hint: are exposed to high-pressure environments
+            hint: to high-pressure environments
           - zh: 城市居民每天都接触各类广告。
             answer: Urban residents are exposed to advertising every day.
-            hint: are exposed to advertising every day
+            hint: to advertising every day
           - zh: 实验鼠反复暴露在高浓度颗粒物里。
             answer: Lab mice were repeatedly exposed to dense particulate matter.
-            hint: repeatedly exposed to dense particulate matter
+            hint: to dense particulate matter
       - key: expose-flaws-other
         type: pattern_drill
         title: 说暴露别的缺陷
@@ -277,13 +277,13 @@ learning:
         items:
           - zh: 现场演示暴露培训材料的不足。
             answer: The demo exposed flaws in the training materials.
-            hint: exposed flaws in the training materials
+            hint: in the training materials
           - zh: 红队演练暴露防火墙规则纰漏。
             answer: The red-team drill exposed flaws in the firewall rules.
-            hint: exposed flaws in the firewall rules
+            hint: in the firewall rules
           - zh: 对照实验暴露统计方法的偏差。
             answer: The controlled comparison exposed flaws in the statistical method.
-            hint: exposed flaws in the statistical method
+            hint: in the statistical method
       - key: expose-to-risk-other
         type: pattern_drill
         title: 说使某事物面临风险
@@ -293,13 +293,13 @@ learning:
         items:
           - zh: 明文存储会把用户数据置于险境。
             answer: Plain-text storage exposes user data to unnecessary risk.
-            hint: exposes user data to unnecessary risk
+            hint: to unnecessary risk
           - zh: 过度杠杆使基金暴露在波动里。
             answer: Excessive leverage exposes the fund to market swings.
-            hint: exposes the fund to market swings
+            hint: to market swings
           - zh: 缺位备份让档案面临丢失风险。
             answer: Missing backups expose the archives to loss.
-            hint: expose the archives to loss
+            hint: to loss
       - key: publicly-expose-other
         type: pattern_drill
         title: 说公开揭露别的问题
@@ -309,13 +309,13 @@ learning:
         items:
           - zh: 纪录片公开揭露供应链剥削。
             answer: The documentary publicly exposed exploitation in the supply chain.
-            hint: publicly exposed exploitation
+            hint: in the supply chain
           - zh: 吹哨人让数据造假见诸报端。
             answer: The whistleblower publicly exposed the data fraud.
-            hint: publicly exposed the data fraud
+            hint: The whistleblower publicly
           - zh: 庭审直播揭开了影子账户。
             answer: The televised trial publicly exposed the shadow accounts.
-            hint: publicly exposed the shadow accounts
+            hint: The televised trial publicly
       - key: expose-contact-other
         type: pattern_drill
         title: 说泄露别的敏感信息
@@ -325,13 +325,13 @@ learning:
         items:
           - zh: API 漏洞泄露志愿者手机号。
             answer: An API flaw exposed volunteers' contact details.
-            hint: exposed volunteers' contact details
+            hint: An API flaw
           - zh: 邮件误发使参会者邮箱外泄。
             answer: A misdirected email exposed attendees' contact details.
-            hint: exposed attendees' contact details
+            hint: A misdirected email
           - zh: 日志级别过高，把客户住址打进日志。
             answer: Verbose logging exposed customers' contact details.
-            hint: exposed customers' contact details
+            hint: Verbose logging
       - key: expose-problems-build
         type: sentence_decomposition
         title: 把调查暴露问题说完整
