@@ -8,6 +8,7 @@ import { useUserStore } from '@/stores/user.store'
 import { useAuth } from '@/providers/auth-provider'
 import { useIsMobile } from '@/hooks/use-mobile'
 import { MembershipPurchaseDrawer } from '@/features/membership/components/membership-purchase-drawer'
+import { MOBILE_SCRIPTS_NAV_ENABLED } from '@/features/scripts/scripts-feature'
 
 export function BottomNav() {
   const { t } = useTranslation()
@@ -26,7 +27,9 @@ export function BottomNav() {
     { label: t('nav.home'), path: '/', icon: Home },
     { label: t('nav.todayTask'), path: '/today', icon: ListChecks },
     { label: t('nav.learningPlan'), path: '/learning', icon: BookOpen },
-    { label: t('nav.scripts'), path: '/scripts', icon: Clapperboard, locked: !canUseScripts },
+    ...(MOBILE_SCRIPTS_NAV_ENABLED
+      ? [{ label: t('nav.scripts'), path: '/scripts', icon: Clapperboard, locked: !canUseScripts }]
+      : []),
     { label: t('nav.myLibrary'), path: '/expressions', icon: Library },
   ]
 
