@@ -777,7 +777,7 @@ function getSimplePromptReference(prompt: SimplePromptItem, direction: 'zh_to_en
       {/* 题目列表：移动 Drawer / 桌面 Dialog */}
       {(() => {
         const playlistInner = (
-          <ScrollArea className={cn('min-h-0 min-w-0 max-w-full flex-1 overflow-x-hidden px-4 pb-8', isMobile && isIOS() && 'pb-safe')}>
+          <ScrollArea className={cn('min-h-0 min-w-0 max-w-full flex-1 overflow-x-hidden px-4 pb-8 pt-2', isMobile && isIOS() && 'pb-safe')}>
             <div className="w-full max-w-full min-w-0 space-y-1 overflow-hidden">
               {flatSteps.map((step, i) => {
                 const isDone = doneIds.has(step.id)
@@ -855,8 +855,8 @@ function getSimplePromptReference(prompt: SimplePromptItem, direction: 'zh_to_en
               overlayClassName="!z-[10001]"
               className="!z-[10001] flex h-[min(80vh,720px)] max-w-lg flex-col gap-0 overflow-hidden p-0 sm:rounded-2xl"
             >
-              <div className="flex shrink-0 items-center justify-between border-b border-border/60 px-5 py-3">
-                <DialogTitle className="text-lg">{t('todayTask.questionList')}</DialogTitle>
+              <div className="relative z-10 flex shrink-0 items-center justify-between gap-3 border-b border-border/60 bg-background px-5 py-3 pr-14">
+                <DialogTitle className="min-w-0 truncate text-lg">{t('todayTask.questionList')}</DialogTitle>
               </div>
               {playlistInner}
             </DialogContent>

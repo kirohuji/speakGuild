@@ -506,6 +506,9 @@ learning:
     - practice speaking
     - practice until
     - practice out loud
+    - produce little effect
+    - mass-produce
+    - the detective solved the case after finding
   patterns:
     - I started [doing].
     - I began to [do].
@@ -548,7 +551,7 @@ learning:
     - structure: start over
       meaning: 重新开始
       examples:
-        - made a mistake, so I had to start over
+        - start over
     - structure: start again
       meaning: 再次开始
       examples:
@@ -816,7 +819,7 @@ learning:
     - structure: be attempted
       meaning: 被尝试
       examples:
-        - the rescue was attempted twice before the weather improved
+        - attempt the climb alone
     - structure: first attempt to do
       meaning: 最初尝试做某事
       examples:
@@ -868,7 +871,7 @@ learning:
     - structure: achieve the desired effect
       meaning: 达到预期效果
       examples:
-        - the lighting achieved the desired effect
+        - achieve the desired effect
     - structure: achieve long-term goals
       meaning: 实现长期目标
       examples:
@@ -904,11 +907,11 @@ learning:
     - structure: finally succeed
       meaning: 最终成功
       examples:
-        - after several attempts, they finally succeeded
+        - eventually succeed
     - structure: eventually succeed
       meaning: 最终成功
       examples:
-        - if you keep trying, you may eventually succeed
+        - eventually succeed
     - structure: succeed in life
       meaning: 人生成功
       examples:
@@ -940,7 +943,7 @@ learning:
     - structure: something fails
       meaning: 某物失效
       examples:
-        - the system failed unexpectedly
+        - completely failed
     - structure: never fail to do
       meaning: 总能……
       examples:
@@ -952,7 +955,7 @@ learning:
     - structure: fail badly
       meaning: 惨败
       examples:
-        - the first version failed badly
+        - fail badly
     - structure: fail to understand
       meaning: 没能理解
       examples:
@@ -960,7 +963,7 @@ learning:
     - structure: fail to meet
       meaning: 未达到标准
       examples:
-        - the product failed to meet expectations
+        - fail to meet
     - structure: fail someone
       meaning: 辜负某人
       examples:
@@ -980,15 +983,15 @@ learning:
     - structure: improve on something
       meaning: 在原基础上改进
       examples:
-        - the second version improves on the first
+        - each project builds on what we learned before
     - structure: continue to improve
       meaning: 持续改善
       examples:
-        - the system continues to improve
+        - continues to grow
     - structure: greatly improve
       meaning: 大幅改善
       examples:
-        - the update greatly improved performance
+        - greatly improve
     - structure: gradually improve
       meaning: 逐渐改善
       examples:
@@ -1004,7 +1007,7 @@ learning:
     - structure: improve your chances
       meaning: 提高成功的可能性
       examples:
-        - preparing a few examples can improve your chances
+        - improve your chances
     - structure: develop a skill
       meaning: 发展技能
       examples:
@@ -1036,7 +1039,7 @@ learning:
     - structure: develop a habit
       meaning: 养成习惯
       examples:
-        - 'I''ve developed a habit of reviewing every evening'
+        - develop a habit
     - structure: develop a system
       meaning: 开发系统
       examples:
@@ -1044,7 +1047,7 @@ learning:
     - structure: further develop
       meaning: 进一步发展
       examples:
-        - the idea needs to be further developed
+        - further develop
     - structure: build + noun
       meaning: 建造、建立
       examples:
@@ -1056,7 +1059,7 @@ learning:
     - structure: build on something
       meaning: 在……基础上继续发展
       examples:
-        - the new version builds on the original idea
+        - each project builds on what we learned before
     - structure: build up + noun
       meaning: 逐渐积累
       examples:
@@ -1092,15 +1095,15 @@ learning:
     - structure: create an opportunity
       meaning: 创造机会
       examples:
-        - the change created new opportunities
+        - created hundreds of jobs
     - structure: create a problem
       meaning: 造成问题
       examples:
-        - the update created another problem
+        - this created a difficult situation
     - structure: create value
       meaning: 创造价值
       examples:
-        - the product needs to create real value
+        - good products can create demand
     - structure: create a situation
       meaning: 形成局面
       examples:
@@ -1120,7 +1123,7 @@ learning:
     - structure: create pressure
       meaning: 造成压力
       examples:
-        - the deadline created unnecessary pressure
+        - create pressure
     - structure: create something from scratch
       meaning: 从零做出某物
       examples:
@@ -1128,11 +1131,11 @@ learning:
     - structure: produce + noun
       meaning: 生产、制造某物
       examples:
-        - the factory produces medical equipment
+        - produces educational videos
     - structure: produce results
       meaning: 产生结果
       examples:
-        - the change produced better results
+        - consistently produces high-quality work
     - structure: produce evidence
       meaning: 提供证据
       examples:
@@ -1140,7 +1143,7 @@ learning:
     - structure: produce an effect
       meaning: 产生影响
       examples:
-        - the treatment produced little effect
+        - produce little effect
     - structure: produce content
       meaning: 制作内容
       examples:
@@ -1148,19 +1151,19 @@ learning:
     - structure: mass-produce
       meaning: 大规模生产
       examples:
-        - the device can be mass-produced cheaply
+        - mass-produce
     - structure: produce electricity
       meaning: 发电
       examples:
-        - the panels produce electricity during the day
+        - produce electricity
     - structure: produce enough
       meaning: 产出足够数量
       examples:
-        - 'the system can''t produce enough power'
+        - produce enough
     - structure: produce consistently
       meaning: 稳定产出
       examples:
-        - the model produces good results consistently
+        - produce consistently
     - structure: produce high-quality work
       meaning: 产出高质量的作品
       examples:
@@ -1216,7 +1219,7 @@ learning:
     - structure: organize information
       meaning: 整理信息
       examples:
-        - the table helps organize the information
+        - organize my notes
     - structure: organize something by + criterion
       meaning: 按某标准整理
       examples:
@@ -1228,7 +1231,7 @@ learning:
     - structure: well organized
       meaning: 组织良好
       examples:
-        - the document is well organized
+        - well organized
     - structure: organize your thoughts
       meaning: 整理思路
       examples:
@@ -1244,7 +1247,7 @@ learning:
     - structure: organize into groups
       meaning: 分组整理
       examples:
-        - the examples are organized into five groups
+        - organize into groups
     - structure: solve a problem
       meaning: 解决问题
       examples:
@@ -1252,7 +1255,7 @@ learning:
     - structure: solve an issue
       meaning: 解决问题
       examples:
-        - the update solved the issue
+        - attempted to solve the issue manually
     - structure: solve a puzzle
       meaning: 解谜
       examples:
@@ -1264,11 +1267,11 @@ learning:
     - structure: solve a mystery
       meaning: 解开谜团
       examples:
-        - the detective solved the mystery
+        - solve this puzzle
     - structure: completely solve
       meaning: 彻底解决
       examples:
-        - 'the update didn''t completely solve the problem'
+        - completely solve
     - structure: solve quickly
       meaning: 快速解决
       examples:
@@ -1280,11 +1283,11 @@ learning:
     - structure: solve a problem by doing
       meaning: 通过某个办法解决问题
       examples:
-        - solved the problem by changing how the
+        - solve the problem
     - structure: be hard to solve
       meaning: 难以解决
       examples:
-        - the problem was hard to solve with the
+        - be hard to solve
     - structure: handle a problem
       meaning: 处理问题
       examples:
@@ -1324,7 +1327,7 @@ learning:
     - structure: too much to handle
       meaning: 难以应付
       examples:
-        - the workload became too much to handle
+        - too much to handle
     - structure: deal with a problem
       meaning: 处理问题
       examples:
@@ -1352,7 +1355,7 @@ learning:
     - structure: hard to deal with
       meaning: 难处理
       examples:
-        - the problem is difficult to deal with
+        - hard to deal with
     - structure: deal effectively with
       meaning: 有效处理
       examples:
@@ -1372,7 +1375,7 @@ learning:
     - structure: fix a bug
       meaning: 修复 bug
       examples:
-        - the update fixed the bug
+        - fixed the error in the code
     - structure: fix something
       meaning: 修理某物
       examples:
@@ -1408,11 +1411,11 @@ learning:
     - structure: repair a car
       meaning: 修车
       examples:
-        - the mechanic repaired the car
+        - repair it yourself
     - structure: repair equipment
       meaning: 修理设备
       examples:
-        - the equipment needs to be repaired
+        - repair the broken hinge on this cupboard
     - structure: repair damage
       meaning: 修复损坏
       examples:
@@ -1420,7 +1423,7 @@ learning:
     - structure: be repaired
       meaning: 被修复
       examples:
-        - the road is being repaired
+        - took months to repair the damage
     - structure: repair something yourself
       meaning: 自己修
       examples:
@@ -1436,7 +1439,7 @@ learning:
     - structure: repair at your own expense
       meaning: 自费维修
       examples:
-        - the owner agreed to repair the fence at
+        - repair at your own expense
     - structure: repair a broken hinge
       meaning: 修好坏掉的铰链
       examples:
@@ -1444,7 +1447,7 @@ learning:
     - structure: repair under warranty
       meaning: 保修期内维修
       examples:
-        - the shop repaired the laptop under warranty
+        - repair under warranty
     - structure: check + noun
       meaning: 检查某物
       examples:
@@ -1476,7 +1479,7 @@ learning:
     - structure: check again
       meaning: 再检查
       examples:
-        - checked again, but everything looked fine
+        - check again
     - structure: check your work
       meaning: 检查自己的工作
       examples:
@@ -1504,11 +1507,11 @@ learning:
     - structure: practice for something
       meaning: 为某事练习
       examples:
-        - the band is practicing for a concert
+        - practice English every day
     - structure: practice every day
       meaning: 每天练习
       examples:
-        - practice every day, even if it’s only
+        - practice every day
     - structure: practice on your own
       meaning: 独自练习
       examples:

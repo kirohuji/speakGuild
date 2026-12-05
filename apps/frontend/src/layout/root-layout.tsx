@@ -57,6 +57,7 @@ export function RootLayout() {
   const isDesktopLearningShell = !isMobile && (
     pathname === '/'
     || pathname.startsWith('/learning/units/')
+    || pathname.startsWith('/learning/writing/')
     || pathname.startsWith('/practice/session/')
     || /^\/expressions\/[^/]+$/.test(pathname)
   )

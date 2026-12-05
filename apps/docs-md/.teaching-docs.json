@@ -1,6 +1,6 @@
 {
   "version": 2,
-  "generatedAt": "2026-11-16T06:57:51.568Z",
+  "generatedAt": "2026-12-04T13:29:20.390Z",
   "documents": [
     {
       "topicId": "cmu296m4h000b15lcpn4zp30w",
@@ -22,7 +22,7 @@
       "path": "学习包/常用动词300个 高频核心/核心动作与日常表达.md",
       "exportedSha256": "3a377e6884f54f1f08ffae5d780cfd04f4d8da8440370c1c3459f856657665df",
       "learningPath": "学习包/常用动词300个 高频核心/核心动作与日常表达.learning.md",
-      "exportedLearningSha256": "a6d5305fd618cde0670f08ec4d4b020a28dd8ddb48b04e89bc5d5e76566116be"
+      "exportedLearningSha256": "8f2b65de678d55185876a6fefb54dc785209945fdee36067a3507bf052305776"
     },
     {
       "topicId": "cmuz4bd4424e13e54e608843f",
@@ -99,7 +99,7 @@
       "path": "学习包/常用动词300个 高频核心/移动、位置与变化.md",
       "exportedSha256": "fae685f06c98e9e2d9edc0b1f9257f6cf46d48a8a4b3d8033ea12c112685eca6",
       "learningPath": "学习包/常用动词300个 高频核心/移动、位置与变化.learning.md",
-      "exportedLearningSha256": "0ff20a58b321c3b7b7c9719517e9ce101abb434964dc253f3f32eea8a6ff6d7f"
+      "exportedLearningSha256": "c67caf227f0bb61bcf420903652c9b75b8908fab207c11e029fafd932e075607"
     },
     {
       "topicId": "cmuza06210493e94472b97dc5",
@@ -165,7 +165,7 @@
       "path": "学习包/常用动词300个 高频核心/思考与判断.md",
       "exportedSha256": "3b06c88238244e5b58b8602f7d718a83b738c2a7b72fd92b62d0a3cf8e85236d",
       "learningPath": "学习包/常用动词300个 高频核心/思考与判断.learning.md",
-      "exportedLearningSha256": "4cdd1363c2410dfd1df1b5571925ba58611a7672f44a1eee8e3f4b9c7d598f5a"
+      "exportedLearningSha256": "cb8a1718461c0e1008dd5647592eb202ba9475fdb150af5037b2fea0306c1a67"
     },
     {
       "topicId": "cmuzhyuck002msbr091n3b9iq",
@@ -231,7 +231,7 @@
       "path": "学习包/常用动词300个 高频核心/沟通与表达.md",
       "exportedSha256": "1a48a23e28afc019bdb857c6029059808451364a3b5b5a8f3a3d23d18c12d023",
       "learningPath": "学习包/常用动词300个 高频核心/沟通与表达.learning.md",
-      "exportedLearningSha256": "b2fb186c48a2a372cf1defd47d76903bb700aa043535348c4981692612d29352"
+      "exportedLearningSha256": "744a89d7cad3a994600d69e01c518821905e9b2786db41975a855c11e5568c54"
     },
     {
       "topicId": "cmuza742db284c924669a9ffe",
@@ -297,7 +297,7 @@
       "path": "学习包/常用动词300个 高频核心/选择与意图.md",
       "exportedSha256": "c003f8536ab20949e5471a0e00c5023b8d918659d2316d462b545f0d41f7180d",
       "learningPath": "学习包/常用动词300个 高频核心/选择与意图.learning.md",
-      "exportedLearningSha256": "0433eff3c565cbbb3ffbadc786687defa71119b1921919a944d5e9eb71d16d39"
+      "exportedLearningSha256": "4f79ee99160c4d440a9e29d913a2f4c2b27514f33164596973fc46231e79a066"
     },
     {
       "topicId": "cmuz355004a32ad143bdad13c",
@@ -374,7 +374,7 @@
       "path": "学习包/常用动词300个 高频核心/行动、尝试与完成.md",
       "exportedSha256": "751f9e8a75b095fca328980b262107283ebd746aaa147c634b56cdb000bc6883",
       "learningPath": "学习包/常用动词300个 高频核心/行动、尝试与完成.learning.md",
-      "exportedLearningSha256": "0b744fb908b28c6a19f3b1ccde2af9d0442ebb2f223afef9eb4360dc2848ea33"
+      "exportedLearningSha256": "745f3f2505884fc3da606bf4fffcb8312fc254f6ad960c0bcd3340ee01bad621"
     },
     {
       "topicId": "cmuzhys8r0026sbr0kw8mjn48",
@@ -429,7 +429,7 @@
       "path": "学习包/常用动词300个 高频核心/人际关系与影响.md",
       "exportedSha256": "70f27568db417966d7d1b542f395e1e92be89e44ae6fc27126c05315f2882b84",
       "learningPath": "学习包/常用动词300个 高频核心/人际关系与影响.learning.md",
-      "exportedLearningSha256": "9717020fb14bd3a5cfbdf6939bc913910da7b72ba895228fe436f098ce493e7d"
+      "exportedLearningSha256": "77f521283b2e4c1f083fe34cb6dcfe1513e26db224186e268e71dd995bf15c4c"
     },
     {
       "topicId": "cmuz07fea02e4198450db8daf",
@@ -484,7 +484,7 @@
       "path": "学习包/常用动词300个 高频核心/情绪、态度与经历.md",
       "exportedSha256": "d283a222239c9f36cec1d7ea8da8c0e26afc0ac67a4acfaaca8cbad0cb4f26b3",
       "learningPath": "学习包/常用动词300个 高频核心/情绪、态度与经历.learning.md",
-      "exportedLearningSha256": "d06c5cc46693d45ad57115ee0ab0cd0429825f734b7d25fcf2c912c4f99f40eb"
+      "exportedLearningSha256": "e85aba5c899e86e9ce73c8653c248864317440cdf20e125897f5cb80ca8796c8"
     },
     {
       "topicId": "cmuz973af08d24d54fe3909e1",
@@ -539,7 +539,7 @@
       "path": "学习包/常用动词300个 高频核心/工作、学习与解决问题.md",
       "exportedSha256": "83591f46207be158c3f0d1e117027795c24261d6eb579564432ad30b6dc31e43",
       "learningPath": "学习包/常用动词300个 高频核心/工作、学习与解决问题.learning.md",
-      "exportedLearningSha256": "41078c5fdb03d2e94079314651111f87845b3673323027bbaaa6bf272b575119"
+      "exportedLearningSha256": "ee6afbcbf999424d70a65a41497bf5d1a8bdc9376b89fbbb8f15e02cf0c91d2f"
     },
     {
       "topicId": "cmuz32d5ef8ffb64426786949",
@@ -594,7 +594,7 @@
       "path": "学习包/常用动词300个 高频核心/变化、趋势与结果.md",
       "exportedSha256": "5e66a32317e4cfa1c2067084f67fc2a6e628f3b4a79340a81a53432e43556e0b",
       "learningPath": "学习包/常用动词300个 高频核心/变化、趋势与结果.learning.md",
-      "exportedLearningSha256": "fe32d0b445aa1d6f74531772b51e70625e9295bc680eb892c8d6aff9a46b5dda"
+      "exportedLearningSha256": "6a52263a2f3b1db188121b4ac10adb9a66809fe066f9ba3487584c70eeb8c332"
     },
     {
       "topicId": "cmuz59214264675e4be4bd1d7",
@@ -660,7 +660,7 @@
       "path": "学习包/常用动词300个 高频核心/分析与说明.md",
       "exportedSha256": "2840335bb5de07a0f9928e4b3b80e0873ae2ad9f8146b6cd8f17cfbe27372d8c",
       "learningPath": "学习包/常用动词300个 高频核心/分析与说明.learning.md",
-      "exportedLearningSha256": "4baf6398154e5fa2f1b4f72c9db6571c7cc351bfabae25f727bdbfe37ca7d13a"
+      "exportedLearningSha256": "922427b9c14c79c2673fbd4187e985daeaee5780918ad0d5a3c1a975bba22889"
     },
     {
       "topicId": "cmuzhyt07002csbr0w8ev2sd0",
@@ -726,7 +726,7 @@
       "path": "学习包/常用动词300个 高频核心/中高级观点与抽象表达.md",
       "exportedSha256": "15afc9be17a2288883470c05373ed479ec71576c4cf4315df1d2e2cc6b20033f",
       "learningPath": "学习包/常用动词300个 高频核心/中高级观点与抽象表达.learning.md",
-      "exportedLearningSha256": "235fcee851fe931b27d00139119f33caa0ec31fcbcd4b90569a2f0ae9eecc2d8"
+      "exportedLearningSha256": "babf680a419a705de5f5bb05bbd7a7cb9bfba0eafaebd8495d99b06dca6fce2a"
     },
     {
       "topicId": "cmuz007312f4902c4c909d4e5",
@@ -2442,7 +2442,7 @@
       "path": "学习包/不规则动词专区/02｜三种形式相同的动词.md",
       "exportedSha256": "d232f0f56fb3826606a62a4ae7791c05174c5fd6a09ba18d9da1aa68f8849a8f",
       "learningPath": "学习包/不规则动词专区/02｜三种形式相同的动词.learning.md",
-      "exportedLearningSha256": "e0df6fef23d0a34328635483fad2a810b2c91325c043e56a2ddb6d4133814114"
+      "exportedLearningSha256": "e9b5de9b8ae122b2b41f242416d4ebcf2191ed0812b25e16945d4c6409bd4fb3"
     },
     {
       "topicId": "cmuwlyifn000dsbeecb64nrt2",
@@ -2453,7 +2453,7 @@
       "path": "学习包/不规则动词专区/03｜过去式与过去分词相同的动词.md",
       "exportedSha256": "f92b23742c887383a4eb75ff783474d666623bdcb74e7b84e83fb3420963ef18",
       "learningPath": "学习包/不规则动词专区/03｜过去式与过去分词相同的动词.learning.md",
-      "exportedLearningSha256": "329325538d02a8c89513d4ad37e90eb0c2c03631268212aa8a6177a90aeaef45"
+      "exportedLearningSha256": "f78f7f7870f9c837d48cc3758885ac4db21bda347f0fb1b38ffee729c7ce7c21"
     },
     {
       "topicId": "cmuwlzk83000fsbee0igqm71u",
@@ -2464,7 +2464,7 @@
       "path": "学习包/不规则动词专区/04｜三种形式不同的动词.md",
       "exportedSha256": "183d50b0377d05ef5bdad3dcfe80e29400cd7db2d4a952d2b95f5042f7faff55",
       "learningPath": "学习包/不规则动词专区/04｜三种形式不同的动词.learning.md",
-      "exportedLearningSha256": "e9a702d94800f11887988b2ed463e9f593eaf25ea8d405ad78696ef3617ddcb8"
+      "exportedLearningSha256": "c0a54a816dcda662f9eab04b2055eb3ff6a53d28d42c3652ae73e056bb6aa2f1"
     },
     {
       "topicId": "cmuwmcnad000hsbeeqxggtdda",
@@ -2475,7 +2475,7 @@
       "path": "学习包/不规则动词专区/05｜原形与过去分词相同的动词.md",
       "exportedSha256": "8011c0c0ca41e0f2adcf68fcb88e843a5bd7bfc46acc9b8c4bd275ce2fa5d426",
       "learningPath": "学习包/不规则动词专区/05｜原形与过去分词相同的动词.learning.md",
-      "exportedLearningSha256": "6258700cf5bc17715817a531fc271a2f0f06ddf696ae9fa59915e2b23a59cf0e"
+      "exportedLearningSha256": "99f77891fcc309ea67f4cfd1fb6479fa37c6779d3a4f03f1703e6b297fe513b8"
     },
     {
       "topicId": "cmuwme4lr000jsbee5v345diy",
@@ -2486,7 +2486,7 @@
       "path": "学习包/不规则动词专区/06｜高频核心不规则动词.md",
       "exportedSha256": "e39e66060627c82b58abdfe134971dc9083efe9b4e60f2a73902082d11f9caa8",
       "learningPath": "学习包/不规则动词专区/06｜高频核心不规则动词.learning.md",
-      "exportedLearningSha256": "81263ea86ac202102016ba08aa3bde09360cccaf7e4787e00ab71eae23e4df81"
+      "exportedLearningSha256": "f2ba5e9542519e5d148e53f95bc7c7b8af5dec0164da1bca7a2676d1c9f7fe31"
     },
     {
       "topicId": "cmuwmevon000lsbeeijmh3d4f",
@@ -2497,7 +2497,7 @@
       "path": "学习包/不规则动词专区/07｜易混形式与特殊变化.md",
       "exportedSha256": "09a6dc48e603d3598a624256081b1e73f45e58b242aa1cf7c62f8c49db9be0b4",
       "learningPath": "学习包/不规则动词专区/07｜易混形式与特殊变化.learning.md",
-      "exportedLearningSha256": "c84f263dc0efea5a3b3bda15fe923f0fffffdde44f1d348985218a63ddd17120"
+      "exportedLearningSha256": "c50800f7f32fc56008f6f9d2fca913f135582e3861deb874e8884a945d8aec6e"
     },
     {
       "topicId": "cmuwmfxt4000nsbeenmauaea1",
@@ -4488,7 +4488,7 @@
       "path": "学习包/英语常用句式/问候与寒暄.md",
       "exportedSha256": "a6b3a650b667e13200d03c1e8186bfe207e24c33a91fd9aa4b9c259835f1a04d",
       "learningPath": "学习包/英语常用句式/问候与寒暄.learning.md",
-      "exportedLearningSha256": "d940a9a1d397f66e01dd9ddf5137b252910c6b143252fe193faf8750c0b2ef73"
+      "exportedLearningSha256": "c3b8dd12a8352cbdcad935084d4293cd07b3ccd70180e060b3c9a792cba6bb0e"
     },
     {
       "topicId": "cmuzhyr5l0020sbr0e6oemt5i",
@@ -4521,7 +4521,7 @@
       "path": "学习包/英语常用句式/介绍自己与认识别人.md",
       "exportedSha256": "5c76f7f6d198b24091d7debe63924f3cee28a6b9f164c5e7231393ceb6a789ff",
       "learningPath": "学习包/英语常用句式/介绍自己与认识别人.learning.md",
-      "exportedLearningSha256": "e04209b35bbda9fa6cb7e7cc8043fbea5f2da83d883bba0e808df6d435c3877a"
+      "exportedLearningSha256": "0e9ed7c3e0baa5e214120edb3105165b0541fd36f776fd5bbd0f509f35df9bf7"
     },
     {
       "topicId": "cmuze38a2c6331b142a3b88c9",
@@ -4554,7 +4554,7 @@
       "path": "学习包/英语常用句式/日常生活与习惯.md",
       "exportedSha256": "ab274ece56121909752876e1be0f5bbd20554c9f500e3b9ecadc41bd2bf07e44",
       "learningPath": "学习包/英语常用句式/日常生活与习惯.learning.md",
-      "exportedLearningSha256": "081922b35c98e4d49d355603a23e2d58dd553e4abaa427315f7b907bba984afe"
+      "exportedLearningSha256": "dba9ae96ece03f2a09ee0e35617b7538f2bd4a75f8204d887f0386f6a3de088c"
     },
     {
       "topicId": "cmuzf96c5572a6e948f588ff2",
@@ -4587,7 +4587,7 @@
       "path": "学习包/英语常用句式/表达想法和感受.md",
       "exportedSha256": "c8117f5b974cfdf37a400eb4937aa9f7087c97fb6122c6e4ac3d72bfd6ffa93e",
       "learningPath": "学习包/英语常用句式/表达想法和感受.learning.md",
-      "exportedLearningSha256": "0362726ad3f1aadabbe352ca0f75d1ccc05126d91fa7ba820a19a7805cd42ad4"
+      "exportedLearningSha256": "b5b4991ec372c1a09e1f831dcbe4af4d6dacb79c41abe9bdc144f262f092da0a"
     },
     {
       "topicId": "cmuzc2df0698e068486685a00",
@@ -4620,7 +4620,7 @@
       "path": "学习包/英语常用句式/请求、帮助与礼貌表达.md",
       "exportedSha256": "c134ee0b4691df7f03f9eee406a6118c74cda651a3af56db91e3068bc9e6ae54",
       "learningPath": "学习包/英语常用句式/请求、帮助与礼貌表达.learning.md",
-      "exportedLearningSha256": "5b32d382b45b7493616ffa00b45ed789060a54839a31003f26fa6d782e608a08"
+      "exportedLearningSha256": "8cfdf11f8a4ba8644dad2be4000f12bca0b8b7359504f077062073d7622dd3ed"
     },
     {
       "topicId": "cmuz4e30925984ac40b88c67a",
@@ -4653,7 +4653,7 @@
       "path": "学习包/英语常用句式/吃饭、购物与消费.md",
       "exportedSha256": "e59749fa9ed303f8466641d1eb1f7ace66a92c2074768267670524feef888663",
       "learningPath": "学习包/英语常用句式/吃饭、购物与消费.learning.md",
-      "exportedLearningSha256": "34858ffdcfe3f2e87c1e432ad0cb400e6140d5cdeb45e492f9d487f3c8eea390"
+      "exportedLearningSha256": "40fd48dc37f1cd9998c6909789c809ea62eaf3fa83d9dfd0d0fa434267a621cb"
     },
     {
       "topicId": "cmuzhytsz002isbr0ur3k76dx",
@@ -4686,7 +4686,7 @@
       "path": "学习包/英语常用句式/时间、日期与安排.md",
       "exportedSha256": "8f6b08d940da8289dca15c84bbc64352b9512c68cc036e3c5b42cb7f82240ff3",
       "learningPath": "学习包/英语常用句式/时间、日期与安排.learning.md",
-      "exportedLearningSha256": "76668ec56776fd158643afed24361faa873cfba5a811a03b9ddbd032b9a87bd4"
+      "exportedLearningSha256": "29c2ae87e05a20b6a31623c63526b2f92740a7751b89317b8f520275c1b8131a"
     },
     {
       "topicId": "cmuzc885e8f31df94cbfaf211",
@@ -4719,7 +4719,7 @@
       "path": "学习包/英语常用句式/出行、问路与交通.md",
       "exportedSha256": "403e2b1eb9999be28dc1a3f2b9649839545382d1fff8dc2607b5a6ddd2e9af00",
       "learningPath": "学习包/英语常用句式/出行、问路与交通.learning.md",
-      "exportedLearningSha256": "af299a4fcf13bec39fd58d588f61345d261b39266e24485c677f77eaccd52826"
+      "exportedLearningSha256": "ed63f40d2aa58f7ea2b18f9b35bd54dfc7196463ec29c3923f47f5bf2df9f15d"
     },
     {
       "topicId": "cmuz1ffd326a78374573b023f",
@@ -4752,7 +4752,7 @@
       "path": "学习包/英语常用句式/工作、学习与任务.md",
       "exportedSha256": "29cdc4d3b2e837630ad84a91a15a6980948bb1ce173fe43b539ed12255c101d1",
       "learningPath": "学习包/英语常用句式/工作、学习与任务.learning.md",
-      "exportedLearningSha256": "6a260060f1361d70ed1de3defb7259087438fe7f8e3ee2182bd13931f17ce531"
+      "exportedLearningSha256": "c6357237a0b98ced7a8fec9e64bee15e00e5e5506cf502ff8f473fe07e8c4538"
     },
     {
       "topicId": "cmuz7dbcc61a8bf24636b87e0",
@@ -4785,7 +4785,7 @@
       "path": "学习包/英语常用句式/社交、邀请与日常应对.md",
       "exportedSha256": "63b144725e181745a4f95750ba5d33cc02fbe05830212f46d44285c5c4619e88",
       "learningPath": "学习包/英语常用句式/社交、邀请与日常应对.learning.md",
-      "exportedLearningSha256": "eedadfafa2f572c29cac7badfd31b9405cdd57117f065711879bee2f3bd31008"
+      "exportedLearningSha256": "6b69e920a47ea3d51e5ecc8ff392adbccff7d540c215d4250989d05ec951b711"
     },
     {
       "topicId": "cmuzb943899e51484b47b9beb",

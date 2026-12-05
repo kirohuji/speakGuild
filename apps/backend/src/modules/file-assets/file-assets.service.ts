@@ -148,10 +148,16 @@ export class FileAssetsService {
       if (typeof current === 'string') {
         const reference = this.getPersistentAssetParts(current);
         const cosKey = this.getOwnCosKey(current);
+        // Own COS signed URLs are transient. Prefer rewriting to asset:// when
+        // the FileAsset is known; never persist the signed URL itself.
         if (cosKey) {
-          throw new BadRequestException(
-            'Direct COS URLs cannot be persisted; save the FileAsset reference instead',
-          );
+          const asset = await findCached(current);
+          if (!asset) {
+            throw new BadRequestException(
+              'Direct COS URLs cannot be persisted; save the FileAsset reference instead',
+            );
+          }
+          return this.getAssetReference(asset.id);
         }
         if (!reference) return current;
 

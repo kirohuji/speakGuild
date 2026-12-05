@@ -503,7 +503,7 @@ export function LearningInsightDialog({
   if (!open || !current) return null
 
   const playlistBody = (
-    <ScrollArea className="min-h-0 min-w-0 max-w-full flex-1 overflow-x-hidden px-4 pb-8">
+    <ScrollArea className="min-h-0 min-w-0 max-w-full flex-1 overflow-x-hidden px-4 pb-8 pt-2">
       <div className="w-full max-w-full min-w-0 space-y-1 overflow-hidden">
         {items.map((item, i) => {
           const Icon = item.kind === 'word' ? BookText : item.kind === 'chunk' ? MessageSquareText : TextQuote
@@ -648,8 +648,11 @@ export function LearningInsightDialog({
         </Drawer>
       ) : (
         <Dialog open={playlistOpen} onOpenChange={setPlaylistOpen}>
-          <DialogContent className="flex h-[min(80vh,720px)] max-w-lg flex-col gap-0 overflow-hidden p-0 sm:rounded-2xl">
-            <div className="flex min-w-0 items-center justify-between gap-3 border-b border-border/60 px-5 py-3">
+          <DialogContent
+            overlayClassName="!z-[10001]"
+            className="!z-[10001] flex h-[min(80vh,720px)] max-w-lg flex-col gap-0 overflow-hidden p-0 sm:rounded-2xl"
+          >
+            <div className="relative z-10 flex shrink-0 items-center justify-between gap-3 border-b border-border/60 bg-background px-5 py-3 pr-14">
               <DialogTitle className="min-w-0 truncate text-lg">{t('insight.playlist')}</DialogTitle>
             </div>
             {playlistBody}

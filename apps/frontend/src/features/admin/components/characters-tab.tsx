@@ -21,6 +21,11 @@ import type { TtsProviderKey } from '@/lib/tts-api'
 import { ImageUploadField } from './image-upload-field'
 import { VnPlayer } from '@/features/vn-engine/vn-player'
 import { cn } from '@/lib/cn'
+import {
+  createFileAssetReference,
+  fileAssetIdFromUrl,
+  resolveFileAssetUrl,
+} from '@/lib/file-asset-reference'
 import { AdminPagination } from './admin-pagination'
 import { useAuth } from '@/providers/auth-provider'
 
@@ -31,6 +36,25 @@ interface ExpressionEntry {
   name: string
   spriteUrl: string
   avatarUrl: string
+}
+
+/**
+ * 持久化只允许 asset://（或外链）。
+ * 列表接口会把 asset:// 解析成 /file-assets/.../content 便于预览；
+ * 旧数据里可能还残留带签名的 COS URL —— 两者都不能原样写回。
+ */
+function toPersistentAssetUrl(value?: string | null): string {
+  if (!value?.trim()) return ''
+  const assetId = fileAssetIdFromUrl(value)
+  if (assetId) return createFileAssetReference(assetId)
+  if (
+    /myqcloud\.com/i.test(value)
+    || /[?&]q-sign-/i.test(value)
+    || /[?&]q-signature=/i.test(value)
+  ) {
+    return ''
+  }
+  return value.trim()
 }
 
 function buildCharacterKey(displayName: string, existingNames: string[]) {
@@ -115,21 +139,29 @@ export function CharactersTab({ onCharactersChange }: CharactersTabProps) {
     setName(item.name)
     setDisplayName(item.displayName)
     setRole(item.role)
-    setAvatarUrl(item.avatarUrl ?? '')
-    // Parse expressions from JSON
+    setAvatarUrl(toPersistentAssetUrl(item.avatarUrl))
+    // Parse expressions from JSON — always keep durable asset:// in form state.
     const exps: ExpressionEntry[] = []
     if (item.expressions && typeof item.expressions === 'object') {
       for (const [k, value] of Object.entries(item.expressions as Record<string, unknown>)) {
         if (typeof value === 'string') {
-          exps.push({ name: k, spriteUrl: value, avatarUrl: '' })
+          exps.push({ name: k, spriteUrl: toPersistentAssetUrl(value), avatarUrl: '' })
         } else if (value && typeof value === 'object') {
           const state = value as { spriteUrl?: string; avatarUrl?: string }
-          exps.push({ name: k, spriteUrl: state.spriteUrl ?? '', avatarUrl: state.avatarUrl ?? '' })
+          exps.push({
+            name: k,
+            spriteUrl: toPersistentAssetUrl(state.spriteUrl),
+            avatarUrl: toPersistentAssetUrl(state.avatarUrl),
+          })
         }
       }
     }
     if (!exps.some((exp) => exp.name === 'default')) {
-      exps.unshift({ name: 'default', spriteUrl: item.spriteBaseUrl ?? '', avatarUrl: item.avatarUrl ?? '' })
+      exps.unshift({
+        name: 'default',
+        spriteUrl: toPersistentAssetUrl(item.spriteBaseUrl),
+        avatarUrl: toPersistentAssetUrl(item.avatarUrl),
+      })
     }
     setExpressions(exps)
 
@@ -162,21 +194,27 @@ export function CharactersTab({ onCharactersChange }: CharactersTabProps) {
     }
     setSaving(true)
     try {
-      // Convert expressions array to JSON object
+      // Align with docs: persist asset:// only (never signed COS URLs).
+      const persistentAvatarUrl = toPersistentAssetUrl(avatarUrl)
       const expressionsObj: Record<string, { spriteUrl: string; avatarUrl?: string }> = {}
       for (const exp of expressions) {
-        if (exp.name && (exp.spriteUrl || exp.avatarUrl)) {
+        const spriteUrl = toPersistentAssetUrl(exp.spriteUrl)
+        const expressionAvatarUrl = toPersistentAssetUrl(exp.avatarUrl)
+        if (exp.name && (spriteUrl || expressionAvatarUrl)) {
           expressionsObj[exp.name] = {
-            spriteUrl: exp.spriteUrl,
-            ...(exp.avatarUrl ? { avatarUrl: exp.avatarUrl } : {}),
+            spriteUrl,
+            ...(expressionAvatarUrl ? { avatarUrl: expressionAvatarUrl } : {}),
           }
         }
       }
       const resolvedName = editItem?.name || name || buildCharacterKey(displayName, items.map((item) => item.name))
       const data = {
-        name: resolvedName, displayName, role, avatarUrl,
+        name: resolvedName,
+        displayName,
+        role,
+        avatarUrl: persistentAvatarUrl || null,
         // Keep the legacy field in sync for clients that still use it as a fallback.
-        spriteBaseUrl: expressionsObj.default?.spriteUrl ?? null,
+        spriteBaseUrl: expressionsObj.default?.spriteUrl || null,
         expressions: expressionsObj,
       }
       let savedCharacter: GameCharacter
@@ -192,8 +230,9 @@ export function CharactersTab({ onCharactersChange }: CharactersTabProps) {
       }
       setDialogOpen(false)
       load()
-    } catch { toast.error('保存失败') }
-    finally { setSaving(false) }
+    } catch (e: any) {
+      toast.error(e?.message || '保存失败')
+    } finally { setSaving(false) }
   }
 
   const testVoice = async () => {
@@ -300,7 +339,7 @@ export function CharactersTab({ onCharactersChange }: CharactersTabProps) {
                 <div className="flex items-start justify-between">
                   <div className="flex min-w-0 items-center gap-3">
                     {item.avatarUrl ? (
-                      <img src={item.avatarUrl} alt={item.displayName} className="size-12 shrink-0 rounded-xl object-cover" />
+                      <img src={resolveFileAssetUrl(item.avatarUrl)} alt={item.displayName} className="size-12 shrink-0 rounded-xl object-cover" />
                     ) : (
                       <div className="flex size-12 shrink-0 items-center justify-center rounded-xl bg-primary/10 text-lg font-bold text-primary">
                         {item.displayName.charAt(0)}
@@ -367,7 +406,7 @@ export function CharactersTab({ onCharactersChange }: CharactersTabProps) {
               <div className="min-h-0 flex-1 space-y-5 overflow-y-auto px-5 py-5">
                 <div className="flex items-start gap-4">
                   <div className="flex size-16 shrink-0 items-center justify-center overflow-hidden rounded-2xl bg-primary/10 text-primary">
-                    {avatarUrl ? <img src={avatarUrl} alt="角色头像预览" className="size-full object-cover" /> : <UserCircle className="size-8" />}
+                    {avatarUrl ? <img src={resolveFileAssetUrl(avatarUrl)} alt="角色头像预览" className="size-full object-cover" /> : <UserCircle className="size-8" />}
                   </div>
                   <div className="min-w-0 flex-1 pt-1">
                     <p className="truncate text-lg font-semibold">{displayName || '未命名角色'}</p>
@@ -562,7 +601,7 @@ export function CharactersTab({ onCharactersChange }: CharactersTabProps) {
                         <button key={`${state.name}-${index}`} type="button" onClick={() => setPreviewStateIndex(index)} className={cn('relative flex w-full items-center gap-3 rounded-lg border px-2.5 py-2.5 text-left transition-colors', index === activeIndex ? 'border-primary/40 bg-primary/10' : 'border-transparent hover:bg-background')}>
                           <span className={cn('relative z-10 size-2.5 shrink-0 rounded-full ring-4', index === activeIndex ? 'bg-primary ring-primary/15' : 'bg-muted-foreground/35 ring-muted')} />
                           <div className="flex size-9 shrink-0 items-center justify-center overflow-hidden rounded-md bg-muted">
-                            {state.avatarUrl || state.spriteUrl ? <img src={state.avatarUrl || state.spriteUrl} alt="" className="size-full object-cover" /> : <Layers3 className="size-4 text-muted-foreground/40" />}
+                            {state.avatarUrl || state.spriteUrl ? <img src={resolveFileAssetUrl(state.avatarUrl || state.spriteUrl)} alt="" className="size-full object-cover" /> : <Layers3 className="size-4 text-muted-foreground/40" />}
                           </div>
                           <div className="min-w-0 flex-1"><p className="truncate text-sm font-medium">{state.name || `状态 ${index + 1}`}</p><p className="mt-0.5 text-[10px] text-muted-foreground">{state.spriteUrl ? '有立绘' : '无立绘'} · {state.avatarUrl ? '有头像' : '默认头像'}</p></div>
                         </button>
@@ -583,10 +622,10 @@ export function CharactersTab({ onCharactersChange }: CharactersTabProps) {
                       backgroundUrl={previewBackgroundUrl || undefined}
                       currentLine={previewLine}
                       history={[previewLine]}
-                      currentSpriteUrl={activeState.spriteUrl || undefined}
+                      currentSpriteUrl={resolveFileAssetUrl(activeState.spriteUrl) || undefined}
                       spriteAlt={displayName || '角色立绘'}
                       spritePosition="center"
-                      currentAvatarUrl={activeState.avatarUrl || avatarUrl || undefined}
+                      currentAvatarUrl={resolveFileAssetUrl(activeState.avatarUrl || avatarUrl) || undefined}
                       currentAvatarAlt={displayName || '角色头像'}
                       showHistoryButton={false}
                     />

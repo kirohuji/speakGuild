@@ -1,4 +1,5 @@
 import { showRequestError } from '@/lib/request-feedback'
+import { createPortal } from 'react-dom'
 import { useCallback, useEffect, useMemo, useRef, useState } from 'react'
 import { useTranslation } from 'react-i18next'
 import { useNavigate, useParams, useSearchParams } from 'react-router-dom'
@@ -7,6 +8,7 @@ import { toast } from 'sonner'
 import { Badge } from '@/components/ui/badge'
 import { Button } from '@/components/ui/button'
 import { Card, CardContent } from '@/components/ui/card'
+import { Dialog, DialogContent, DialogDescription, DialogTitle } from '@/components/ui/dialog'
 import { Progress } from '@/components/ui/progress'
 import { Drawer, DrawerContent, DrawerHeader, DrawerTitle } from '@/components/ui/drawer'
 import { Tabs, TabsContent, TabsList, TabsTrigger } from '@/components/ui/tabs'
@@ -15,13 +17,15 @@ import { MarkdownRenderer } from '@/components/common/markdown-renderer'
 import { MarkdownContent } from '@/features/system/components/markdown-content'
 import { cn } from '@/lib/cn'
 import { extractCoreUsage } from '@/lib/markdown-utils'
+import { useIsMobile } from '@/hooks/use-mobile'
+import { DesktopLearningShell, useDesktopAsideSlot } from '@/layout/desktop-learning-shell'
 import { useLayoutStore } from '@/stores/layout.store'
 import { useLearningStore } from '@/stores/learning.store'
 import { PracticeVnDrawer } from '@/features/practice/components/practice-vn-drawer'
 import { LearningInsightDialog, type LearningInsightItem } from '@/features/practice/components/learning-insight-dialog'
 import { SaveToNotebookDrawer } from '@/features/expression/components/save-to-notebook-drawer'
 import { learningContentRepository } from '@/lib/offline'
-import { type ChunkItem, type SentencePattern, type TrainingTopicItem, type VocabItem } from '../api/learning-api'
+import { type TrainingTopicItem } from '../api/learning-api'
 import { withoutWritingRequirements, WritingTaskCard } from '../components/writing-task-card'
 import { WordMeaningInline } from '../components/word-meaning-lines'
 import { patternSlotDescription, patternSlotLabel } from '../lib/pattern-slot'
@@ -55,7 +59,20 @@ export function WritingSessionReview({
 }
 
 export function WritingSessionPage() {
+  const isMobile = useIsMobile()
+  if (!isMobile) {
+    return (
+      <DesktopLearningShell section="learning" asideMode="slot">
+        <WritingSessionPageContent />
+      </DesktopLearningShell>
+    )
+  }
+  return <WritingSessionPageContent />
+}
+
+function WritingSessionPageContent() {
   const { t } = useTranslation()
+  const isMobile = useIsMobile()
   const navigate = useNavigate()
   const { topicId } = useParams<{ topicId: string }>()
   const [searchParams] = useSearchParams()
@@ -115,39 +132,58 @@ export function WritingSessionPage() {
     )
   }
 
+  const closeWrite = () => setPhase('prepare')
+  const openGuide = () => setGuideOpen(true)
+  const prepare = (
+    <WritingPreparePage
+      topic={topic}
+      unitTitle={unit.title}
+      onBack={() => navigate(-1)}
+      onOpenGuide={openGuide}
+      onStart={() => setPhase('write')}
+    />
+  )
+  const editorProps = {
+    topic,
+    unitTitle: unit.title,
+    onClose: closeWrite,
+    onOpenGuide: openGuide,
+  }
+
+  // 移动端 / iPad：保持原全屏层，不走桌面壳与 Dialog
+  if (isMobile) {
+    return (
+      <>
+        {phase === 'prepare' ? prepare : isDialogue ? (
+          <DialogueEditor {...editorProps} />
+        ) : isTranslation ? (
+          <TranslationEditor {...editorProps} />
+        ) : (
+          <WritingEditor {...editorProps} />
+        )}
+        <WritingGuide open={guideOpen} onOpenChange={setGuideOpen} topic={topic} unitId={unitId} />
+      </>
+    )
+  }
+
+  const desktopEditor = isDialogue
+    ? <DialogueEditor {...editorProps} embedded />
+    : isTranslation
+      ? <TranslationEditor {...editorProps} embedded />
+      : <WritingEditor {...editorProps} embedded />
+
   return (
     <>
-      {phase === 'prepare' ? (
-        <WritingPreparePage
-          topic={topic}
-          unitTitle={unit.title}
-          onBack={() => navigate(-1)}
-          onOpenGuide={() => setGuideOpen(true)}
-          onStart={() => setPhase('write')}
-        />
-      ) : isDialogue ? (
-        <DialogueEditor
-          topic={topic}
-          unitTitle={unit.title}
-          onClose={() => setPhase('prepare')}
-          onOpenGuide={() => setGuideOpen(true)}
-        />
-      ) : isTranslation ? (
-        <TranslationEditor
-          topic={topic}
-          unitTitle={unit.title}
-          onClose={() => setPhase('prepare')}
-          onOpenGuide={() => setGuideOpen(true)}
-        />
-      ) : (
-        <WritingEditor
-          topic={topic}
-          unitTitle={unit.title}
-          onClose={() => setPhase('prepare')}
-          onOpenGuide={() => setGuideOpen(true)}
-        />
-      )}
-
+      {prepare}
+      <Dialog open={phase === 'write'} onOpenChange={(open) => { if (!open) closeWrite() }}>
+        <DialogContent
+          className="app-surface drawer-surface left-0 top-0 !z-[10000] flex h-[100dvh] w-screen max-w-none translate-x-0 translate-y-0 flex-col gap-0 overflow-hidden rounded-none p-0 md:left-[50%] md:top-[50%] md:h-[min(76vh,680px)] md:max-w-3xl md:translate-x-[-50%] md:translate-y-[-50%] md:rounded-2xl [&>button]:hidden"
+        >
+          <DialogTitle className="sr-only">{topic.title}</DialogTitle>
+          <DialogDescription className="sr-only">{t('learning.writingPractice')}</DialogDescription>
+          {desktopEditor}
+        </DialogContent>
+      </Dialog>
       <WritingGuide open={guideOpen} onOpenChange={setGuideOpen} topic={topic} unitId={unitId} />
     </>
   )
@@ -167,6 +203,8 @@ function WritingPreparePage({
   onStart: () => void
 }) {
   const { t } = useTranslation()
+  const isMobile = useIsMobile()
+  const asideSlot = useDesktopAsideSlot()
   const config = topic.contentConfig?.writing ?? {}
   const requirements: string[] = config.requirements ?? []
   const durationMinutes = Math.max(1, Math.round(topic.suggestedDurationSec / 60))
@@ -235,9 +273,72 @@ function WritingPreparePage({
     toast.success(t('learning.addedToLibrary'))
   }
 
+  const prepRail = (
+    <section className={cn(!isMobile && 'flex h-full min-h-0 flex-col')}>
+      <div className={cn('mb-3 flex items-end justify-between gap-3 px-1', !isMobile && 'shrink-0')}>
+        <div>
+          <h2 className="text-base font-semibold text-foreground">{t('learning.writingPrep')}</h2>
+          <p className="mt-0.5 text-xs text-muted-foreground">{t('learning.writingPrepHint')}</p>
+        </div>
+        <Badge variant="secondary" className="rounded-full border-0 text-[11px] shadow-none">
+          {t('learning.supportCount', { count: visibleVocabularies.length + visibleChunks.length + visiblePatterns.length })}
+        </Badge>
+      </div>
+
+      <div className={cn(!isMobile && 'min-h-0 flex-1 overflow-y-auto overscroll-contain scrollbar-hide')}>
+        <Tabs defaultValue={visibleVocabularies.length > 0 ? 'vocab' : visibleChunks.length > 0 ? 'chunk' : 'pattern'} className="w-full" data-mobile-route-swipe>
+          <TabsList className="grid h-10 w-full grid-cols-3 rounded-lg bg-muted/70 p-1">
+            <TabsTrigger value="vocab" className="rounded-md text-xs">
+              {t('learning.vocab')} {visibleVocabularies.length}
+            </TabsTrigger>
+            <TabsTrigger value="chunk" className="rounded-md text-xs">
+              {t('learning.coreChunks')} {visibleChunks.length}
+            </TabsTrigger>
+            <TabsTrigger value="pattern" className="rounded-md text-xs">
+              {t('learning.patterns')} {visiblePatterns.length}
+            </TabsTrigger>
+          </TabsList>
+          <TabsContent value="vocab" className="mt-3" data-mobile-gesture-allow>
+            <WritingKnowledgeList
+              items={visibleVocabularies.map((item) => ({ ...item, kind: 'vocab' as const, title: item.word, subtitle: item.meaning }))}
+              emptyText={t('learning.noTopicVocab')}
+              collectedTexts={collectedTexts}
+              onInspect={openInsight}
+              onCollect={requestSave}
+            />
+          </TabsContent>
+          <TabsContent value="chunk" className="mt-3" data-mobile-gesture-allow>
+            <WritingKnowledgeList
+              items={visibleChunks.map((item) => ({ ...item, kind: 'chunk' as const, title: item.text, subtitle: item.meaning }))}
+              emptyText={t('learning.noTopicChunks')}
+              collectedTexts={collectedTexts}
+              onInspect={openInsight}
+              onCollect={requestSave}
+            />
+          </TabsContent>
+          <TabsContent value="pattern" className="mt-3" data-mobile-gesture-allow>
+            <WritingKnowledgeList
+              items={visiblePatterns.map((item, index) => ({ ...item, kind: 'pattern' as const, id: item.id ?? `pattern-${index}`, title: item.pattern, subtitle: item.meaning }))}
+              emptyText={t('learning.noTopicPatterns')}
+              collectedTexts={collectedTexts}
+              onInspect={openInsight}
+              onCollect={requestSave}
+            />
+          </TabsContent>
+        </Tabs>
+      </div>
+    </section>
+  )
+  const desktopPrepPortal = !isMobile && asideSlot
+    ? createPortal(
+      <div className="flex h-full min-h-0 flex-col px-4 py-4">{prepRail}</div>,
+      asideSlot,
+    )
+    : null
+
   return (
-    <div className="mx-auto max-w-2xl px-4 pb-24 pt-3 md:pt-4">
-      <header className="mb-4 flex min-h-10 items-center gap-3 md:hidden">
+    <div className={cn(isMobile ? 'mx-auto max-w-2xl px-4 pb-24 pt-3 md:pt-4' : 'flex h-full min-h-0 flex-col')}>
+      <header className={cn('mb-4 flex min-h-10 items-center gap-3', !isMobile ? 'shrink-0' : 'md:hidden')}>
         <button
           type="button"
           onClick={onBack}
@@ -252,18 +353,20 @@ function WritingPreparePage({
         </div>
         <Badge variant="secondary" className="shrink-0">{topic.difficulty}</Badge>
       </header>
-      <header className="mb-4 hidden items-center gap-3 md:flex">
-        <Button variant="ghost" size="icon" onClick={onBack}>
-          <ArrowLeft className="size-5" />
-        </Button>
-        <div className="flex-1">
-          <p className="text-xs text-muted-foreground">{unitTitle}</p>
-          <h1 className="text-lg font-bold text-foreground">{topic.title}</h1>
-        </div>
-        <Badge variant="secondary">{topic.difficulty}</Badge>
-      </header>
+      {isMobile && (
+        <header className="mb-4 hidden items-center gap-3 md:flex">
+          <Button variant="ghost" size="icon" onClick={onBack}>
+            <ArrowLeft className="size-5" />
+          </Button>
+          <div className="flex-1">
+            <p className="text-xs text-muted-foreground">{unitTitle}</p>
+            <h1 className="text-lg font-bold text-foreground">{topic.title}</h1>
+          </div>
+          <Badge variant="secondary">{topic.difficulty}</Badge>
+        </header>
+      )}
 
-      <main className="space-y-5">
+      <div className={cn('space-y-5', !isMobile && 'min-h-0 flex-1 overflow-y-auto overscroll-contain scrollbar-hide')}>
         {(topic.description?.trim() || topic.teachingMarkdown?.trim()) && (
           <section className="rounded-lg bg-muted/30 p-4">
             <div className="mb-3 flex items-center gap-2">
@@ -284,58 +387,7 @@ function WritingPreparePage({
           </section>
         )}
 
-        <section>
-          <div className="mb-3 flex items-end justify-between gap-3 px-1">
-            <div>
-              <h2 className="text-base font-semibold text-foreground">{t('learning.writingPrep')}</h2>
-              <p className="mt-0.5 text-xs text-muted-foreground">{t('learning.writingPrepHint')}</p>
-            </div>
-            <Badge variant="secondary" className="rounded-full border-0 text-[11px] shadow-none">
-              {t('learning.supportCount', { count: visibleVocabularies.length + visibleChunks.length + visiblePatterns.length })}
-            </Badge>
-          </div>
-
-          <Tabs defaultValue={visibleVocabularies.length > 0 ? 'vocab' : visibleChunks.length > 0 ? 'chunk' : 'pattern'} className="w-full" data-mobile-route-swipe>
-            <TabsList className="grid h-10 w-full grid-cols-3 rounded-lg bg-muted/70 p-1">
-              <TabsTrigger value="vocab" className="rounded-md text-xs">
-                {t('learning.vocab')} {visibleVocabularies.length}
-              </TabsTrigger>
-              <TabsTrigger value="chunk" className="rounded-md text-xs">
-                {t('learning.coreChunks')} {visibleChunks.length}
-              </TabsTrigger>
-              <TabsTrigger value="pattern" className="rounded-md text-xs">
-                {t('learning.patterns')} {visiblePatterns.length}
-              </TabsTrigger>
-            </TabsList>
-            <TabsContent value="vocab" className="mt-3" data-mobile-gesture-allow>
-              <WritingKnowledgeList
-                items={visibleVocabularies.map((item) => ({ ...item, kind: 'vocab' as const, title: item.word, subtitle: item.meaning }))}
-                emptyText={t('learning.noTopicVocab')}
-                collectedTexts={collectedTexts}
-                onInspect={openInsight}
-                onCollect={requestSave}
-              />
-            </TabsContent>
-            <TabsContent value="chunk" className="mt-3" data-mobile-gesture-allow>
-              <WritingKnowledgeList
-                items={visibleChunks.map((item) => ({ ...item, kind: 'chunk' as const, title: item.text, subtitle: item.meaning }))}
-                emptyText={t('learning.noTopicChunks')}
-                collectedTexts={collectedTexts}
-                onInspect={openInsight}
-                onCollect={requestSave}
-              />
-            </TabsContent>
-            <TabsContent value="pattern" className="mt-3" data-mobile-gesture-allow>
-              <WritingKnowledgeList
-                items={visiblePatterns.map((item, index) => ({ ...item, kind: 'pattern' as const, id: item.id ?? `pattern-${index}`, title: item.pattern, subtitle: item.meaning }))}
-                emptyText={t('learning.noTopicPatterns')}
-                collectedTexts={collectedTexts}
-                onInspect={openInsight}
-                onCollect={requestSave}
-              />
-            </TabsContent>
-          </Tabs>
-        </section>
+        {isMobile ? prepRail : desktopPrepPortal}
 
         <WritingTaskCard
           questionMarkdown={config.genre === 'translation' ? undefined : config.questionMarkdown}
@@ -349,7 +401,7 @@ function WritingPreparePage({
           hasDraft={hasDraft}
           onStart={onStart}
         />
-      </main>
+      </div>
       <LearningInsightDialog
         items={insightItems[insightKind]}
         index={Math.min(insightIndex, Math.max(insightItems[insightKind].length - 1, 0))}
@@ -654,6 +706,7 @@ function WritingEditor({
   onOpenGuide,
   review,
   hideRetry = false,
+  embedded = false,
 }: {
   topic: TrainingTopicItem
   unitTitle: string
@@ -661,6 +714,8 @@ function WritingEditor({
   onOpenGuide?: () => void
   review?: TopicSessionReviewSnapshot
   hideRetry?: boolean
+  /** 桌面 Dialog 内嵌：填满容器，不用 fixed 全屏壳 */
+  embedded?: boolean
 }) {
   const { t } = useTranslation()
   const config = topic.contentConfig?.writing ?? {}
@@ -709,9 +764,12 @@ function WritingEditor({
 
   return (
     <div
-      data-keyboard-overlay="writing"
+      {...(!embedded ? { 'data-keyboard-overlay': 'writing' as const } : {})}
       data-writing-compose
-      className="app-surface drawer-surface fixed inset-0 z-[10000] flex h-[100dvh] w-screen flex-col overflow-hidden pt-safe"
+      className={cn(
+        'app-surface drawer-surface flex flex-col overflow-hidden',
+        embedded ? 'h-full min-h-0 w-full' : 'fixed inset-0 z-[10000] h-[100dvh] w-screen pt-safe',
+      )}
     >
       <header data-writing-compose-header className="shrink-0 px-4 pb-2.5 pt-3 sm:px-6 sm:pt-4">
         <div className="mx-auto flex w-full max-w-3xl min-w-0 items-center gap-3">
@@ -817,6 +875,7 @@ function TranslationEditor({
   onOpenGuide,
   review,
   hideRetry = false,
+  embedded = false,
 }: {
   topic: TrainingTopicItem
   unitTitle: string
@@ -824,11 +883,14 @@ function TranslationEditor({
   onOpenGuide?: () => void
   review?: TopicSessionReviewSnapshot
   hideRetry?: boolean
+  embedded?: boolean
 }) {
   const { t } = useTranslation()
+  const isMobile = useIsMobile()
   const config = topic.contentConfig?.writing ?? {}
   const direction = config.direction === 'en_to_zh' ? 'en_to_zh' : 'zh_to_en'
   const scope = config.scope === 'article' ? 'article' : 'sentence'
+  const listTitle = scope === 'article' ? t('learning.segmentList') : t('learning.sentenceList')
   const segments: TranslationSegment[] = useMemo(() => {
     const configured = Array.isArray(config.segments) ? config.segments : []
     if (configured.length) return configured.map((segment: any, index: number) => ({ id: String(segment.id || `s${index + 1}`), source: String(segment.source ?? ''), reference: String(segment.reference ?? ''), hint: String(segment.hint ?? ''), referenceExplanation: String(segment.referenceExplanation ?? '') }))
@@ -929,7 +991,14 @@ function TranslationEditor({
   const answerLanguage = direction === 'zh_to_en' ? t('learning.answerWriteEn') : t('learning.answerWriteZh')
 
   return (
-    <div data-keyboard-overlay="writing" data-writing-translation className="app-surface drawer-surface fixed inset-0 z-[10000] flex h-[100dvh] w-screen flex-col overflow-hidden pt-safe">
+    <div
+      {...(!embedded ? { 'data-keyboard-overlay': 'writing' as const } : {})}
+      data-writing-translation
+      className={cn(
+        'app-surface drawer-surface flex flex-col overflow-hidden',
+        embedded ? 'h-full min-h-0 w-full' : 'fixed inset-0 z-[10000] h-[100dvh] w-screen pt-safe',
+      )}
+    >
       <header data-writing-translation-header className="shrink-0 px-4 pb-2.5 pt-3 sm:px-6 sm:pt-4">
         <div className="mx-auto flex max-w-3xl items-center gap-3">
           <span className="flex size-8 shrink-0 items-center justify-center rounded-lg bg-primary/10 text-primary"><Languages className="size-4" /></span>
@@ -945,7 +1014,17 @@ function TranslationEditor({
       {session.readOnly && view === 'analysis' ? (
         <main className="min-h-0 flex-1 overflow-y-auto overscroll-contain"><div className="mx-auto max-w-3xl px-4 py-5 pb-safe"><WritingAnalysisPanel analysis={session.analysis} error={session.analysisError} onRetry={hideRetry ? undefined : session.retryAnalysis} /></div></main>
       ) : (
-        <main data-writing-translation-main className="grid min-h-0 flex-1 grid-rows-[minmax(0,1fr)_minmax(20rem,55dvh)]" data-writing-scroll-region>
+        <main
+          data-writing-translation-main
+          className={cn(
+            'grid min-h-0 flex-1',
+            // Dialog 内不能用 55dvh / 20rem 硬下限，否则会把原文区挤没
+            embedded
+              ? 'grid-rows-[minmax(0,0.9fr)_minmax(0,1.1fr)]'
+              : 'grid-rows-[minmax(0,1fr)_minmax(20rem,55dvh)]',
+          )}
+          data-writing-scroll-region
+        >
           <section data-writing-translation-source className="min-h-0 overflow-y-auto overscroll-contain" aria-label={sourceLanguage}>
             <article data-writing-translation-source-content className="mx-auto flex min-h-full w-full max-w-3xl flex-col justify-center px-5 py-6 sm:px-8">
               <p className="mb-3 text-[11px] font-semibold uppercase tracking-[0.16em] text-primary">{sourceLanguage}</p>
@@ -983,9 +1062,89 @@ function TranslationEditor({
         </DrawerContent>
       </Drawer>
 
-      <Drawer open={listOpen} onOpenChange={setListOpen}>
-        <DrawerContent showHandle={false} className="h-[100dvh] rounded-none pt-safe !z-[10001]" overlayClassName="!z-[10001]"><div className="flex items-center justify-between px-5 pb-2 pt-1"><DrawerTitle className="text-lg">{scope === 'article' ? t('learning.segmentList') : t('learning.sentenceList')}</DrawerTitle><button type="button" onClick={() => setListOpen(false)} className="flex size-8 items-center justify-center rounded-full bg-muted text-muted-foreground"><ChevronDown className="size-5" /></button></div><div className="min-h-0 flex-1 overflow-y-auto px-4 pb-8"><div className="space-y-1">{segments.map((segment, index) => <button key={segment.id} type="button" onClick={() => selectSegment(index)} className={cn('flex w-full items-center gap-3 rounded-xl px-3 py-3 text-left transition-colors', activeIndex === index ? 'bg-primary/10 text-primary' : 'text-foreground hover:bg-muted')}><span className={cn('flex size-7 shrink-0 items-center justify-center rounded-full text-xs font-semibold', activeIndex === index ? 'bg-primary text-primary-foreground' : 'bg-muted text-muted-foreground')}>{index + 1}</span><p className="line-clamp-2 min-w-0 flex-1 text-sm leading-5">{segment.source}</p>{(answers[segment.id] ?? '').trim() && <CheckCircle2 className="size-4 shrink-0 text-emerald-600" />}</button>)}</div></div></DrawerContent>
-      </Drawer>
+      {(() => {
+        const listInner = (
+          <div className="min-h-0 flex-1 overflow-y-auto overscroll-contain px-4 pb-8 pt-2">
+            <div className="w-full min-w-0 space-y-1 overflow-hidden">
+              {segments.map((segment, index) => {
+                const isCurrent = index === activeIndex
+                const isDone = Boolean((answers[segment.id] ?? '').trim())
+                const statusLabel = isCurrent
+                  ? t('todayTask.current')
+                  : isDone
+                    ? t('todayTask.completed')
+                    : t('todayTask.pendingItems')
+                return (
+                  <button
+                    key={segment.id}
+                    type="button"
+                    onClick={() => selectSegment(index)}
+                    className={cn(
+                      'grid w-full min-w-0 grid-cols-[1.25rem_minmax(0,1fr)_auto] items-center gap-2.5 overflow-hidden rounded-lg px-2.5 py-2 text-left text-sm transition-colors',
+                      isCurrent ? 'bg-primary/10 text-primary' : 'text-foreground hover:bg-muted',
+                    )}
+                  >
+                    <span className={cn(
+                      'flex size-5 shrink-0 items-center justify-center rounded-full text-[10px] font-medium',
+                      isCurrent ? 'bg-primary/15 text-primary' : 'bg-muted text-muted-foreground',
+                    )}>
+                      {index + 1}
+                    </span>
+                    <span className="line-clamp-2 min-w-0 overflow-hidden break-all leading-5 [overflow-wrap:anywhere]">
+                      {segment.source}
+                    </span>
+                    <span className={cn(
+                      'max-w-[4.5rem] shrink-0 truncate rounded-full px-2 py-0.5 text-[10px] font-medium',
+                      isCurrent
+                        ? 'bg-primary/15 text-primary'
+                        : isDone
+                          ? 'bg-emerald-500/10 text-emerald-700 dark:text-emerald-300'
+                          : 'bg-muted text-muted-foreground',
+                    )}>
+                      {statusLabel}
+                    </span>
+                  </button>
+                )
+              })}
+            </div>
+          </div>
+        )
+
+        // 句子/段落列表：移动 Drawer / 桌面 Dialog（对齐热身 & 今日任务）
+        if (isMobile) {
+          return (
+            <Drawer open={listOpen} onOpenChange={setListOpen}>
+              <DrawerContent showHandle={false} className="flex h-[100dvh] flex-col rounded-none pt-safe !z-[10001]" overlayClassName="!z-[10001]">
+                <div className="flex shrink-0 items-center justify-between px-5 pb-2 pt-1">
+                  <DrawerTitle className="text-lg">{listTitle}</DrawerTitle>
+                  <button
+                    type="button"
+                    onClick={() => setListOpen(false)}
+                    className="flex size-8 items-center justify-center rounded-full bg-muted text-muted-foreground"
+                  >
+                    <ChevronDown className="size-5" />
+                  </button>
+                </div>
+                {listInner}
+              </DrawerContent>
+            </Drawer>
+          )
+        }
+
+        return (
+          <Dialog open={listOpen} onOpenChange={setListOpen}>
+            <DialogContent
+              overlayClassName="!z-[10001]"
+              className="!z-[10001] flex h-[min(80vh,720px)] max-w-lg flex-col gap-0 overflow-hidden p-0 sm:rounded-2xl"
+            >
+              <div className="relative z-10 flex shrink-0 items-center justify-between gap-3 border-b border-border/60 bg-background px-5 py-3 pr-14">
+                <DialogTitle className="min-w-0 truncate text-lg">{listTitle}</DialogTitle>
+              </div>
+              {listInner}
+            </DialogContent>
+          </Dialog>
+        )
+      })()}
     </div>
   )
 }
@@ -1016,6 +1175,7 @@ function DialogueEditor({
   onOpenGuide,
   review,
   hideRetry = false,
+  embedded = false,
 }: {
   topic: TrainingTopicItem
   unitTitle: string
@@ -1023,6 +1183,7 @@ function DialogueEditor({
   onOpenGuide?: () => void
   review?: TopicSessionReviewSnapshot
   hideRetry?: boolean
+  embedded?: boolean
 }) {
   const { t } = useTranslation()
   const keyboard = useKeyboard()
@@ -1057,10 +1218,10 @@ function DialogueEditor({
     if (session.readOnly) setView('analysis')
   }, [session.readOnly])
 
-  // 键盘打开：inline !important 缩壳（压过 writing 全局 100dvh !important）。
+  // 键盘打开：inline !important 缩壳（压过 writing 全局 100dvh !important）。桌面 Dialog 内嵌不需要。
   useEffect(() => {
     const shell = shellRef.current
-    if (!shell) return
+    if (!shell || embedded) return
     if (keyboard.open) {
       shell.style.setProperty('height', `${keyboard.availableHeight}px`, 'important')
       shell.style.setProperty('max-height', `${keyboard.availableHeight}px`, 'important')
@@ -1072,7 +1233,7 @@ function DialogueEditor({
     shell.style.removeProperty('max-height')
     shell.style.removeProperty('bottom')
     delete shell.dataset.keyboardActive
-  }, [keyboard.open, keyboard.availableHeight])
+  }, [embedded, keyboard.open, keyboard.availableHeight])
 
   // footer / 语音条卸掉后再滚，保证输入框落在键盘上方安全区。
   useEffect(() => {
@@ -1173,9 +1334,12 @@ function DialogueEditor({
   return (
     <div
       ref={shellRef}
-      data-keyboard-overlay="writing"
+      {...(!embedded ? { 'data-keyboard-overlay': 'writing' as const } : {})}
       data-writing-dialogue
-      className="app-surface drawer-surface fixed inset-x-0 top-0 z-[10000] flex h-[100dvh] w-screen flex-col overflow-hidden pt-safe"
+      className={cn(
+        'app-surface drawer-surface flex flex-col overflow-hidden',
+        embedded ? 'h-full min-h-0 w-full' : 'fixed inset-x-0 top-0 z-[10000] h-[100dvh] w-screen pt-safe',
+      )}
     >
       {/* Header — 与段落/论文一致：键盘时只收紧 padding、隐藏 meta，保留图标/徽章/标题/操作 */}
       <header

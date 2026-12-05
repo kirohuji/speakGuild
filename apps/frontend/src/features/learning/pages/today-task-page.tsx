@@ -1860,7 +1860,7 @@ export function TodayTaskPage() {
       {(() => {
         const playlistTitle = plan.mode === 'review' ? t('todayTask.todayReviewQuestions') : t('todayTask.todayPracticeQuestions')
         const playlistInner = (
-          <ScrollArea className="min-h-0 flex-1 px-4 pb-8">
+          <ScrollArea className="min-h-0 flex-1 px-4 pb-8 pt-2">
             <div className="space-y-5">
               {playlistGroups.map((group) => {
                 const Icon = group.meta.icon
@@ -1941,8 +1941,8 @@ export function TodayTaskPage() {
               overlayClassName="!z-[10001]"
               className="!z-[10001] flex h-[min(80vh,720px)] max-w-lg flex-col gap-0 overflow-hidden p-0 sm:rounded-2xl"
             >
-              <div className="flex items-center justify-between border-b border-border/60 px-5 py-3">
-                <DialogTitle className="text-lg">{playlistTitle}</DialogTitle>
+              <div className="relative z-10 flex shrink-0 items-center justify-between gap-3 border-b border-border/60 bg-background px-5 py-3 pr-14">
+                <DialogTitle className="min-w-0 truncate text-lg">{playlistTitle}</DialogTitle>
               </div>
               {playlistInner}
             </DialogContent>

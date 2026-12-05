@@ -531,7 +531,8 @@ export function PracticeVnDrawer({ teachingMarkdown, loading = false, onOpen, hi
       <Dialog open={open} onOpenChange={onDrawerOpenChange}>
         <DialogContent
           onPointerDownOutside={keepDrawerOpenForToc}
-          className="flex h-[min(88vh,900px)] max-w-5xl flex-col gap-0 overflow-hidden p-0 sm:rounded-2xl [&>button]:hidden"
+          overlayClassName="!z-[10001]"
+          className="!z-[10002] flex h-[min(88vh,900px)] max-w-5xl flex-col gap-0 overflow-hidden p-0 sm:rounded-2xl [&>button]:hidden"
         >
           <DialogTitle className="sr-only">{t('practiceVn.teaching')}</DialogTitle>
           {teachingBody}
@@ -542,7 +543,7 @@ export function PracticeVnDrawer({ teachingMarkdown, loading = false, onOpen, hi
       <SheetContent
         side="left"
         data-teaching-toc=""
-        className="!z-[10002] flex h-[100dvh] w-[min(20rem,86vw)] max-w-none flex-col gap-0 border-0 p-0 text-foreground shadow-none [&>button]:hidden"
+        className="!z-[10003] flex h-[100dvh] w-[min(20rem,86vw)] max-w-none flex-col gap-0 border-0 p-0 text-foreground shadow-none [&>button]:hidden"
         style={{
           paddingTop: 'env(safe-area-inset-top, 0px)',
           paddingBottom: 'env(safe-area-inset-bottom, 0px)',
