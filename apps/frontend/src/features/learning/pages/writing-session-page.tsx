@@ -75,13 +75,13 @@ function WritingSessionPageContent() {
   const isMobile = useIsMobile()
   const navigate = useNavigate()
   const { topicId } = useParams<{ topicId: string }>()
-  const [searchParams] = useSearchParams()
+  const [searchParams, setSearchParams] = useSearchParams()
   const unitId = searchParams.get('unitId')
   const unit = useLearningStore((state) => state.unitDetail)
   const loading = useLearningStore((state) => state.unitDetailLoading)
   const fetchUnitDetail = useLearningStore((state) => state.fetchUnitDetail)
   const setImmersiveMode = useLayoutStore((state) => state.setImmersiveMode)
-  const [phase, setPhase] = useState<WritingPhase>('prepare')
+  const [phase, setPhase] = useState<WritingPhase>(() => searchParams.get('mode') === 'write' ? 'write' : 'prepare')
   const [guideOpen, setGuideOpen] = useState(false)
 
   useEffect(() => {
@@ -89,10 +89,33 @@ function WritingSessionPageContent() {
     void fetchUnitDetail(unitId)
   }, [fetchUnitDetail, unit?.id, unitId])
 
+  // 互译题目列表切主题时带 mode=write，保持练习态不退回准备页
+  useEffect(() => {
+    if (searchParams.get('mode') === 'write') setPhase('write')
+  }, [topicId, searchParams])
+
   useEffect(() => {
     setImmersiveMode(phase === 'write')
     return () => setImmersiveMode(false)
   }, [phase, setImmersiveMode])
+
+  const enterWrite = useCallback(() => {
+    setPhase('write')
+    setSearchParams((current) => {
+      const next = new URLSearchParams(current)
+      next.set('mode', 'write')
+      return next
+    }, { replace: true })
+  }, [setSearchParams])
+
+  const exitWrite = useCallback(() => {
+    setPhase('prepare')
+    setSearchParams((current) => {
+      const next = new URLSearchParams(current)
+      next.delete('mode')
+      return next
+    }, { replace: true })
+  }, [setSearchParams])
 
   const baseTopic = useMemo(
     () => unit?.trainingTopics.find((item) => item.id === topicId) ?? null,
@@ -132,7 +155,6 @@ function WritingSessionPageContent() {
     )
   }
 
-  const closeWrite = () => setPhase('prepare')
   const openGuide = () => setGuideOpen(true)
   const prepare = (
     <WritingPreparePage
@@ -140,14 +162,19 @@ function WritingSessionPageContent() {
       unitTitle={unit.title}
       onBack={() => navigate(-1)}
       onOpenGuide={openGuide}
-      onStart={() => setPhase('write')}
+      onStart={enterWrite}
     />
   )
   const editorProps = {
     topic,
     unitTitle: unit.title,
-    onClose: closeWrite,
+    onClose: exitWrite,
     onOpenGuide: openGuide,
+  }
+  const translationProps = {
+    ...editorProps,
+    unitId: unitId!,
+    unitTopics: unit.trainingTopics,
   }
 
   // 移动端 / iPad：保持原全屏层，不走桌面壳与 Dialog
@@ -157,7 +184,7 @@ function WritingSessionPageContent() {
         {phase === 'prepare' ? prepare : isDialogue ? (
           <DialogueEditor {...editorProps} />
         ) : isTranslation ? (
-          <TranslationEditor {...editorProps} />
+          <TranslationEditor {...translationProps} />
         ) : (
           <WritingEditor {...editorProps} />
         )}
@@ -169,13 +196,13 @@ function WritingSessionPageContent() {
   const desktopEditor = isDialogue
     ? <DialogueEditor {...editorProps} embedded />
     : isTranslation
-      ? <TranslationEditor {...editorProps} embedded />
+      ? <TranslationEditor {...translationProps} embedded />
       : <WritingEditor {...editorProps} embedded />
 
   return (
     <>
       {prepare}
-      <Dialog open={phase === 'write'} onOpenChange={(open) => { if (!open) closeWrite() }}>
+      <Dialog open={phase === 'write'} onOpenChange={(open) => { if (!open) exitWrite() }}>
         <DialogContent
           className="app-surface drawer-surface left-0 top-0 !z-[10000] flex h-[100dvh] w-screen max-w-none translate-x-0 translate-y-0 flex-col gap-0 overflow-hidden rounded-none p-0 md:left-[50%] md:top-[50%] md:h-[min(76vh,680px)] md:max-w-3xl md:translate-x-[-50%] md:translate-y-[-50%] md:rounded-2xl [&>button]:hidden"
         >
@@ -868,6 +895,22 @@ function WritingEditor({
 
 type TranslationSegment = { id: string; source: string; reference?: string; hint?: string; referenceExplanation?: string }
 
+/** 互译一题一主题：列表展示原文句子，便于在同包主题间快切 */
+function translationTopicLabel(item: TrainingTopicItem) {
+  const writing = item.contentConfig?.writing ?? {}
+  const segments = Array.isArray(writing.segments) ? writing.segments : []
+  const firstSource = String(segments[0]?.source ?? '').trim()
+  if (firstSource) return firstSource
+  const sourceText = String(writing.sourceText ?? '').trim()
+  if (sourceText) return sourceText
+  return item.title
+}
+
+function isWritingTopicDone(item: TrainingTopicItem) {
+  const status = item.latestSubmission?.status
+  return status === 'reviewed' || status === 'completed' || status === 'submitted'
+}
+
 function TranslationEditor({
   topic,
   unitTitle,
@@ -876,6 +919,8 @@ function TranslationEditor({
   review,
   hideRetry = false,
   embedded = false,
+  unitId,
+  unitTopics = [],
 }: {
   topic: TrainingTopicItem
   unitTitle: string
@@ -884,13 +929,25 @@ function TranslationEditor({
   review?: TopicSessionReviewSnapshot
   hideRetry?: boolean
   embedded?: boolean
+  unitId?: string
+  unitTopics?: TrainingTopicItem[]
 }) {
   const { t } = useTranslation()
   const isMobile = useIsMobile()
+  const navigate = useNavigate()
   const config = topic.contentConfig?.writing ?? {}
   const direction = config.direction === 'en_to_zh' ? 'en_to_zh' : 'zh_to_en'
   const scope = config.scope === 'article' ? 'article' : 'sentence'
-  const listTitle = scope === 'article' ? t('learning.segmentList') : t('learning.sentenceList')
+  // 练习态：同包其他互译主题（一题一主题）；回看多段文时仍用段落列表
+  const topicPlaylist = useMemo(() => {
+    if (review || !unitId) return []
+    const translations = unitTopics.filter((item) => item.contentConfig?.writing?.genre === 'translation')
+    return translations.length > 0 ? translations : unitTopics
+  }, [review, unitId, unitTopics])
+  const useTopicPlaylist = topicPlaylist.length > 0
+  const listTitle = useTopicPlaylist
+    ? t('todayTask.questionList')
+    : scope === 'article' ? t('learning.segmentList') : t('learning.sentenceList')
   const segments: TranslationSegment[] = useMemo(() => {
     const configured = Array.isArray(config.segments) ? config.segments : []
     if (configured.length) return configured.map((segment: any, index: number) => ({ id: String(segment.id || `s${index + 1}`), source: String(segment.source ?? ''), reference: String(segment.reference ?? ''), hint: String(segment.hint ?? ''), referenceExplanation: String(segment.referenceExplanation ?? '') }))
@@ -958,6 +1015,15 @@ function TranslationEditor({
     setActiveIndex(index)
     setHintOpen(false)
     setListOpen(false)
+  }
+
+  const selectTopic = (nextTopicId: string) => {
+    if (!unitId || nextTopicId === topic.id) {
+      setListOpen(false)
+      return
+    }
+    setListOpen(false)
+    navigate(`/learning/writing/${nextTopicId}?unitId=${unitId}&mode=write`, { replace: true })
   }
 
   const setSegmentRecording = useCallback((segmentId: string, url: string | null) => {
@@ -1038,7 +1104,9 @@ function TranslationEditor({
               <span className="min-w-0 flex-1 truncate text-center text-xs tabular-nums text-muted-foreground">{t('learning.completedCount', { count: answeredCount, total: segments.length })}</span>
               <div className="flex shrink-0 items-center gap-1.5">
                 {activeIndex < segments.length - 1 ? <Button variant="ghost" size="sm" className="h-8 border-0 bg-primary/10 px-2.5 text-primary shadow-none hover:bg-primary/16 hover:text-primary" onClick={() => selectSegment(activeIndex + 1)}>{scope === 'article' ? t('learning.nextParagraph') : t('learning.nextSentence')}<ChevronRight className="size-4" /></Button> : <Button size="sm" className="h-8 px-3" onClick={() => save(true)} disabled={saving || !session.sessionId || answeredCount !== segments.length || !segments.length}>{saving ? <Loader2 className="size-4 animate-spin" /> : <Sparkles className="size-4" />}{t('learning.submitShort')}</Button>}
-                <Button variant="ghost" size="icon" className="size-8" onClick={() => setListOpen(true)} title={scope === 'article' ? t('learning.segmentList') : t('learning.sentenceList')}><ListMusic className="size-4" /></Button>
+                {(useTopicPlaylist ? topicPlaylist.length > 1 : segments.length > 1) && (
+                  <Button variant="ghost" size="icon" className="size-8" onClick={() => setListOpen(true)} title={listTitle}><ListMusic className="size-4" /></Button>
+                )}
               </div>
             </div>
             <div data-writing-translation-answer-scroll className="min-h-0 flex-1 overflow-y-auto overscroll-contain"><div data-writing-translation-input className="mx-auto flex min-h-full w-full max-w-3xl flex-col px-5 py-4 sm:px-8"><div className="mb-3 flex shrink-0 items-center justify-between gap-3"><p className="text-[11px] font-semibold uppercase tracking-[0.16em] text-primary">{answerLanguage}</p><Button type="button" size="sm" variant="ghost" onClick={() => setHintOpen(true)} disabled={!active?.hint} className="h-7 shrink-0 gap-1 px-2 text-primary" aria-label={t('learning.hint')}><Lightbulb className="size-3.5" />{t('learning.hint')}</Button></div><div className="relative min-h-[132px] flex-1"><textarea ref={translationInputRef} data-writing-caret-scroll data-writing-translation-textarea value={active ? answers[active.id] ?? '' : ''} onChange={(event) => active && setAnswers((current) => ({ ...current, [active.id]: event.target.value }))} readOnly={session.readOnly} onFocus={scheduleTranslationCaretScroll} onClick={scheduleTranslationCaretScroll} className={cn('min-h-[132px] w-full flex-1 resize-y bg-transparent p-0 text-[16px] leading-8 text-foreground outline-none placeholder:text-muted-foreground/45 focus:ring-0', direction === 'zh_to_en' && (!session.readOnly || (active && recordedAudios[active.id])) && 'pb-16')} placeholder={direction === 'zh_to_en' ? t('learning.translationPlaceholderEn') : t('learning.translationPlaceholderZh')} autoCapitalize="sentences" autoCorrect="on" spellCheck={direction === 'zh_to_en'} />{direction === 'zh_to_en' && active && (!session.readOnly || recordedAudios[active.id]) && <div className="absolute inset-x-0 bottom-0"><AssessmentAnswerInput key={active.id} hideTextarea value={answers[active.id] ?? ''} onChange={(text) => setAnswers((current) => ({ ...current, [active.id]: text }))} disabled={session.readOnly} readOnly={session.readOnly} recordedAudioUrl={recordedAudios[active.id] ?? null} onRecordedAudioUrlChange={(url) => setSegmentRecording(active.id, url)} /></div>}</div></div></div>
@@ -1063,54 +1131,97 @@ function TranslationEditor({
       </Drawer>
 
       {(() => {
+        const listItems = useTopicPlaylist
+          ? topicPlaylist.map((item, index) => {
+              const isCurrent = item.id === topic.id
+              const isDone = isWritingTopicDone(item)
+              const statusLabel = isCurrent
+                ? t('todayTask.current')
+                : isDone
+                  ? t('todayTask.completed')
+                  : t('todayTask.pendingItems')
+              return (
+                <button
+                  key={item.id}
+                  type="button"
+                  onClick={() => selectTopic(item.id)}
+                  className={cn(
+                    'grid w-full min-w-0 grid-cols-[1.25rem_minmax(0,1fr)_auto] items-center gap-2.5 overflow-hidden rounded-lg px-2.5 py-2 text-left text-sm transition-colors',
+                    isCurrent ? 'bg-primary/10 text-primary' : 'text-foreground hover:bg-muted',
+                  )}
+                >
+                  <span className={cn(
+                    'flex size-5 shrink-0 items-center justify-center rounded-full text-[10px] font-medium',
+                    isCurrent ? 'bg-primary/15 text-primary' : 'bg-muted text-muted-foreground',
+                  )}>
+                    {index + 1}
+                  </span>
+                  <span className="line-clamp-2 min-w-0 overflow-hidden break-all leading-5 [overflow-wrap:anywhere]">
+                    {translationTopicLabel(item)}
+                  </span>
+                  <span className={cn(
+                    'max-w-[4.5rem] shrink-0 truncate rounded-full px-2 py-0.5 text-[10px] font-medium',
+                    isCurrent
+                      ? 'bg-primary/15 text-primary'
+                      : isDone
+                        ? 'bg-emerald-500/10 text-emerald-700 dark:text-emerald-300'
+                        : 'bg-muted text-muted-foreground',
+                  )}>
+                    {statusLabel}
+                  </span>
+                </button>
+              )
+            })
+          : segments.map((segment, index) => {
+              const isCurrent = index === activeIndex
+              const isDone = Boolean((answers[segment.id] ?? '').trim())
+              const statusLabel = isCurrent
+                ? t('todayTask.current')
+                : isDone
+                  ? t('todayTask.completed')
+                  : t('todayTask.pendingItems')
+              return (
+                <button
+                  key={segment.id}
+                  type="button"
+                  onClick={() => selectSegment(index)}
+                  className={cn(
+                    'grid w-full min-w-0 grid-cols-[1.25rem_minmax(0,1fr)_auto] items-center gap-2.5 overflow-hidden rounded-lg px-2.5 py-2 text-left text-sm transition-colors',
+                    isCurrent ? 'bg-primary/10 text-primary' : 'text-foreground hover:bg-muted',
+                  )}
+                >
+                  <span className={cn(
+                    'flex size-5 shrink-0 items-center justify-center rounded-full text-[10px] font-medium',
+                    isCurrent ? 'bg-primary/15 text-primary' : 'bg-muted text-muted-foreground',
+                  )}>
+                    {index + 1}
+                  </span>
+                  <span className="line-clamp-2 min-w-0 overflow-hidden break-all leading-5 [overflow-wrap:anywhere]">
+                    {segment.source}
+                  </span>
+                  <span className={cn(
+                    'max-w-[4.5rem] shrink-0 truncate rounded-full px-2 py-0.5 text-[10px] font-medium',
+                    isCurrent
+                      ? 'bg-primary/15 text-primary'
+                      : isDone
+                        ? 'bg-emerald-500/10 text-emerald-700 dark:text-emerald-300'
+                        : 'bg-muted text-muted-foreground',
+                  )}>
+                    {statusLabel}
+                  </span>
+                </button>
+              )
+            })
+
         const listInner = (
           <div className="min-h-0 flex-1 overflow-y-auto overscroll-contain px-4 pb-8 pt-2">
             <div className="w-full min-w-0 space-y-1 overflow-hidden">
-              {segments.map((segment, index) => {
-                const isCurrent = index === activeIndex
-                const isDone = Boolean((answers[segment.id] ?? '').trim())
-                const statusLabel = isCurrent
-                  ? t('todayTask.current')
-                  : isDone
-                    ? t('todayTask.completed')
-                    : t('todayTask.pendingItems')
-                return (
-                  <button
-                    key={segment.id}
-                    type="button"
-                    onClick={() => selectSegment(index)}
-                    className={cn(
-                      'grid w-full min-w-0 grid-cols-[1.25rem_minmax(0,1fr)_auto] items-center gap-2.5 overflow-hidden rounded-lg px-2.5 py-2 text-left text-sm transition-colors',
-                      isCurrent ? 'bg-primary/10 text-primary' : 'text-foreground hover:bg-muted',
-                    )}
-                  >
-                    <span className={cn(
-                      'flex size-5 shrink-0 items-center justify-center rounded-full text-[10px] font-medium',
-                      isCurrent ? 'bg-primary/15 text-primary' : 'bg-muted text-muted-foreground',
-                    )}>
-                      {index + 1}
-                    </span>
-                    <span className="line-clamp-2 min-w-0 overflow-hidden break-all leading-5 [overflow-wrap:anywhere]">
-                      {segment.source}
-                    </span>
-                    <span className={cn(
-                      'max-w-[4.5rem] shrink-0 truncate rounded-full px-2 py-0.5 text-[10px] font-medium',
-                      isCurrent
-                        ? 'bg-primary/15 text-primary'
-                        : isDone
-                          ? 'bg-emerald-500/10 text-emerald-700 dark:text-emerald-300'
-                          : 'bg-muted text-muted-foreground',
-                    )}>
-                      {statusLabel}
-                    </span>
-                  </button>
-                )
-              })}
+              {listItems}
             </div>
           </div>
         )
 
-        // 句子/段落列表：移动 Drawer / 桌面 Dialog（对齐热身 & 今日任务）
+        // 主题/段落列表：移动 Drawer / 桌面 Dialog（对齐热身 & 今日任务）
         if (isMobile) {
           return (
             <Drawer open={listOpen} onOpenChange={setListOpen}>

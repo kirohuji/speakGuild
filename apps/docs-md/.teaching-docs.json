@@ -1,6 +1,6 @@
 {
   "version": 2,
-  "generatedAt": "2026-12-04T13:29:20.390Z",
+  "generatedAt": "2026-12-05T10:27:36.519Z",
   "documents": [
     {
       "topicId": "cmu296m4h000b15lcpn4zp30w",
@@ -73,11 +73,11 @@
       "sceneId": "cmvhb8u6a0002sba46d9zr13e",
       "contentMode": "writing",
       "packageTitle": "中文翻译题集",
-      "topicTitle": "01｜错过的末班车",
-      "path": "写作包/中文翻译题集/01｜错过的末班车.md",
-      "exportedSha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
-      "learningPath": "写作包/中文翻译题集/01｜错过的末班车.learning.md",
-      "exportedLearningSha256": "6012602695f0e562b757e6091c76af46c67fb1e47428232591ea5baec81a7c99"
+      "topicTitle": "半夜叫的狗",
+      "path": "写作包/中文翻译题集/半夜叫的狗.md",
+      "exportedSha256": "37591274c5532c14436063c5066c6307cc9225e161a3770213501cd82325f37c",
+      "learningPath": "写作包/中文翻译题集/半夜叫的狗.learning.md",
+      "exportedLearningSha256": "9239abfec8cb0bbb4f59bc3c894cfa7f1a3518dc9f49f0db464847e89678f217"
     },
     {
       "topicId": "cmu29gm8g000d15lccex6r63j",
@@ -139,11 +139,11 @@
       "sceneId": "cmvhb8u6a0002sba46d9zr13e",
       "contentMode": "writing",
       "packageTitle": "中文翻译题集",
-      "topicTitle": "02｜改变计划的电话",
-      "path": "写作包/中文翻译题集/02｜改变计划的电话.md",
-      "exportedSha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
-      "learningPath": "写作包/中文翻译题集/02｜改变计划的电话.learning.md",
-      "exportedLearningSha256": "6012602695f0e562b757e6091c76af46c67fb1e47428232591ea5baec81a7c99"
+      "topicTitle": "偏僻却好吃的面馆",
+      "path": "写作包/中文翻译题集/偏僻却好吃的面馆.md",
+      "exportedSha256": "38e78477a58d4687a1121b048e4329c2598389709d387c2dc40a255ef106631e",
+      "learningPath": "写作包/中文翻译题集/偏僻却好吃的面馆.learning.md",
+      "exportedLearningSha256": "9239abfec8cb0bbb4f59bc3c894cfa7f1a3518dc9f49f0db464847e89678f217"
     },
     {
       "topicId": "cmu29ohg3000f15lctu6fs8yc",
@@ -205,11 +205,11 @@
       "sceneId": "cmvhb8u6a0002sba46d9zr13e",
       "contentMode": "writing",
       "packageTitle": "中文翻译题集",
-      "topicTitle": "03｜迟来的决定",
-      "path": "写作包/中文翻译题集/03｜迟来的决定.md",
-      "exportedSha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
-      "learningPath": "写作包/中文翻译题集/03｜迟来的决定.learning.md",
-      "exportedLearningSha256": "6012602695f0e562b757e6091c76af46c67fb1e47428232591ea5baec81a7c99"
+      "topicTitle": "营业到凌晨的便利店",
+      "path": "写作包/中文翻译题集/营业到凌晨的便利店.md",
+      "exportedSha256": "a1ab2317a099a1124c1fda768aaf4e0d7139843a7c7c9d43bd14090e602b7585",
+      "learningPath": "写作包/中文翻译题集/营业到凌晨的便利店.learning.md",
+      "exportedLearningSha256": "9239abfec8cb0bbb4f59bc3c894cfa7f1a3518dc9f49f0db464847e89678f217"
     },
     {
       "topicId": "cmu29p0a4000h15lcad8c32ra",
@@ -271,11 +271,11 @@
       "sceneId": "cmvhb8u6a0002sba46d9zr13e",
       "contentMode": "writing",
       "packageTitle": "中文翻译题集",
-      "topicTitle": "04｜雨中的约定",
-      "path": "写作包/中文翻译题集/04｜雨中的约定.md",
-      "exportedSha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
-      "learningPath": "写作包/中文翻译题集/04｜雨中的约定.learning.md",
-      "exportedLearningSha256": "6012602695f0e562b757e6091c76af46c67fb1e47428232591ea5baec81a7c99"
+      "topicTitle": "地铁上的陌生人",
+      "path": "写作包/中文翻译题集/地铁上的陌生人.md",
+      "exportedSha256": "cb0f83571ef3b6ebdd983b397db58dcc71c8720480928f4aa4edadaa3f519b66",
+      "learningPath": "写作包/中文翻译题集/地铁上的陌生人.learning.md",
+      "exportedLearningSha256": "9239abfec8cb0bbb4f59bc3c894cfa7f1a3518dc9f49f0db464847e89678f217"
     },
     {
       "topicId": "cmu29q1ie000j15lcn4t3lhvr",
@@ -348,11 +348,11 @@
       "sceneId": "cmvhb8u6a0002sba46d9zr13e",
       "contentMode": "writing",
       "packageTitle": "中文翻译题集",
-      "topicTitle": "05｜重新开始的项目",
-      "path": "写作包/中文翻译题集/05｜重新开始的项目.md",
-      "exportedSha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
-      "learningPath": "写作包/中文翻译题集/05｜重新开始的项目.learning.md",
-      "exportedLearningSha256": "6012602695f0e562b757e6091c76af46c67fb1e47428232591ea5baec81a7c99"
+      "topicTitle": "能坐一下午的咖啡馆",
+      "path": "写作包/中文翻译题集/能坐一下午的咖啡馆.md",
+      "exportedSha256": "80ca7af5c951886060286c6e43e5a81a8a9bed56fd787956c727b0e4cacceb14",
+      "learningPath": "写作包/中文翻译题集/能坐一下午的咖啡馆.learning.md",
+      "exportedLearningSha256": "9239abfec8cb0bbb4f59bc3c894cfa7f1a3518dc9f49f0db464847e89678f217"
     },
     {
       "topicId": "cmu29rrop000l15lcmk80fw5y",
@@ -414,11 +414,11 @@
       "sceneId": "cmvhb8u6a0002sba46d9zr13e",
       "contentMode": "writing",
       "packageTitle": "中文翻译题集",
-      "topicTitle": "06｜第一次独自旅行",
-      "path": "写作包/中文翻译题集/06｜第一次独自旅行.md",
-      "exportedSha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
-      "learningPath": "写作包/中文翻译题集/06｜第一次独自旅行.learning.md",
-      "exportedLearningSha256": "6012602695f0e562b757e6091c76af46c67fb1e47428232591ea5baec81a7c99"
+      "topicTitle": "闹钟设成周末模式",
+      "path": "写作包/中文翻译题集/闹钟设成周末模式.md",
+      "exportedSha256": "c0bec951258aee6b5e3c903ed64d0e3eacd050a19d47a06cc30f333d6e600098",
+      "learningPath": "写作包/中文翻译题集/闹钟设成周末模式.learning.md",
+      "exportedLearningSha256": "9239abfec8cb0bbb4f59bc3c894cfa7f1a3518dc9f49f0db464847e89678f217"
     },
     {
       "topicId": "cmu2gl7da000p152occ7lu1pv",
@@ -469,11 +469,11 @@
       "sceneId": "cmvhb8u6a0002sba46d9zr13e",
       "contentMode": "writing",
       "packageTitle": "中文翻译题集",
-      "topicTitle": "07｜一次不完美的汇报",
-      "path": "写作包/中文翻译题集/07｜一次不完美的汇报.md",
-      "exportedSha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
-      "learningPath": "写作包/中文翻译题集/07｜一次不完美的汇报.learning.md",
-      "exportedLearningSha256": "6012602695f0e562b757e6091c76af46c67fb1e47428232591ea5baec81a7c99"
+      "topicTitle": "公共场合外放视频",
+      "path": "写作包/中文翻译题集/公共场合外放视频.md",
+      "exportedSha256": "392c4a4920326a4e19e7a8248d58713b6e4527794f36aff12fb5890aaf109f3a",
+      "learningPath": "写作包/中文翻译题集/公共场合外放视频.learning.md",
+      "exportedLearningSha256": "9239abfec8cb0bbb4f59bc3c894cfa7f1a3518dc9f49f0db464847e89678f217"
     },
     {
       "topicId": "cmu2glnyl000t152orakmoimk",
@@ -524,11 +524,11 @@
       "sceneId": "cmvhb8u6a0002sba46d9zr13e",
       "contentMode": "writing",
       "packageTitle": "中文翻译题集",
-      "topicTitle": "08｜延误后的抵达",
-      "path": "写作包/中文翻译题集/08｜延误后的抵达.md",
-      "exportedSha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
-      "learningPath": "写作包/中文翻译题集/08｜延误后的抵达.learning.md",
-      "exportedLearningSha256": "6012602695f0e562b757e6091c76af46c67fb1e47428232591ea5baec81a7c99"
+      "topicTitle": "打动人的普通故事",
+      "path": "写作包/中文翻译题集/打动人的普通故事.md",
+      "exportedSha256": "b3603220b543a3917c65303b0dfb942985ad046904cdaa78458f4650dba4d8e8",
+      "learningPath": "写作包/中文翻译题集/打动人的普通故事.learning.md",
+      "exportedLearningSha256": "9239abfec8cb0bbb4f59bc3c894cfa7f1a3518dc9f49f0db464847e89678f217"
     },
     {
       "topicId": "cmu2gldyk000r152of8r4ezqp",
@@ -579,11 +579,11 @@
       "sceneId": "cmvhb8u6a0002sba46d9zr13e",
       "contentMode": "writing",
       "packageTitle": "中文翻译题集",
-      "topicTitle": "09｜安静的工作角",
-      "path": "写作包/中文翻译题集/09｜安静的工作角.md",
-      "exportedSha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
-      "learningPath": "写作包/中文翻译题集/09｜安静的工作角.learning.md",
-      "exportedLearningSha256": "6012602695f0e562b757e6091c76af46c67fb1e47428232591ea5baec81a7c99"
+      "topicTitle": "愿意主动道歉的人",
+      "path": "写作包/中文翻译题集/愿意主动道歉的人.md",
+      "exportedSha256": "d6c3fab421672f7533715bd75c4dd66e921cb62beaa727dbe55d8b5741478752",
+      "learningPath": "写作包/中文翻译题集/愿意主动道歉的人.learning.md",
+      "exportedLearningSha256": "9239abfec8cb0bbb4f59bc3c894cfa7f1a3518dc9f49f0db464847e89678f217"
     },
     {
       "topicId": "cmu2gluvw000v152o69aoktgh",
@@ -645,11 +645,11 @@
       "sceneId": "cmvhb8u6a0002sba46d9zr13e",
       "contentMode": "writing",
       "packageTitle": "中文翻译题集",
-      "topicTitle": "10｜值得保留的习惯",
-      "path": "写作包/中文翻译题集/10｜值得保留的习惯.md",
-      "exportedSha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
-      "learningPath": "写作包/中文翻译题集/10｜值得保留的习惯.learning.md",
-      "exportedLearningSha256": "6012602695f0e562b757e6091c76af46c67fb1e47428232591ea5baec81a7c99"
+      "topicTitle": "上周去过的火锅店",
+      "path": "写作包/中文翻译题集/上周去过的火锅店.md",
+      "exportedSha256": "24567652641a501280f02d8990cc74199127c0644f231771865cf8229e2520ab",
+      "learningPath": "写作包/中文翻译题集/上周去过的火锅店.learning.md",
+      "exportedLearningSha256": "9239abfec8cb0bbb4f59bc3c894cfa7f1a3518dc9f49f0db464847e89678f217"
     },
     {
       "topicId": "cmu2gk9le000h152oisk7eet8",
@@ -711,11 +711,11 @@
       "sceneId": "cmvhb8u6a0002sba46d9zr13e",
       "contentMode": "writing",
       "packageTitle": "中文翻译题集",
-      "topicTitle": "11｜一座不断变化的城市",
-      "path": "写作包/中文翻译题集/11｜一座不断变化的城市.md",
-      "exportedSha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
-      "learningPath": "写作包/中文翻译题集/11｜一座不断变化的城市.learning.md",
-      "exportedLearningSha256": "6012602695f0e562b757e6091c76af46c67fb1e47428232591ea5baec81a7c99"
+      "topicTitle": "雨中赶到机场",
+      "path": "写作包/中文翻译题集/雨中赶到机场.md",
+      "exportedSha256": "a0da97451df8121226f0107c903760e6f0c6eade5a7c451b180d05f2b880334e",
+      "learningPath": "写作包/中文翻译题集/雨中赶到机场.learning.md",
+      "exportedLearningSha256": "9239abfec8cb0bbb4f59bc3c894cfa7f1a3518dc9f49f0db464847e89678f217"
     },
     {
       "topicId": "cmu2gm6p5000x152olh8q7vhj",
@@ -777,11 +777,11 @@
       "sceneId": "cmvhb8u6a0002sba46d9zr13e",
       "contentMode": "writing",
       "packageTitle": "中文翻译题集",
-      "topicTitle": "12｜真正有用的反馈",
-      "path": "写作包/中文翻译题集/12｜真正有用的反馈.md",
-      "exportedSha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
-      "learningPath": "写作包/中文翻译题集/12｜真正有用的反馈.learning.md",
-      "exportedLearningSha256": "6012602695f0e562b757e6091c76af46c67fb1e47428232591ea5baec81a7c99"
+      "topicTitle": "提前说一声带早餐",
+      "path": "写作包/中文翻译题集/提前说一声带早餐.md",
+      "exportedSha256": "f541db80cf8475695c42f07afb1e286ddce18b97fb6ff5f71d58c8b4be3f7c61",
+      "learningPath": "写作包/中文翻译题集/提前说一声带早餐.learning.md",
+      "exportedLearningSha256": "9239abfec8cb0bbb4f59bc3c894cfa7f1a3518dc9f49f0db464847e89678f217"
     },
     {
       "topicId": "cmuz90ecea91eed14699ab3a4",
@@ -832,11 +832,11 @@
       "sceneId": "cmvhb8u6a0002sba46d9zr13e",
       "contentMode": "writing",
       "packageTitle": "中文翻译题集",
-      "topicTitle": "13｜不容易替代的物品",
-      "path": "写作包/中文翻译题集/13｜不容易替代的物品.md",
-      "exportedSha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
-      "learningPath": "写作包/中文翻译题集/13｜不容易替代的物品.learning.md",
-      "exportedLearningSha256": "6012602695f0e562b757e6091c76af46c67fb1e47428232591ea5baec81a7c99"
+      "topicTitle": "天热夜散步的人多了",
+      "path": "写作包/中文翻译题集/天热夜散步的人多了.md",
+      "exportedSha256": "94a97f004e5930f2999ab319aee4f4c4adceb33e140999b7ef05aee21b1a9ad6",
+      "learningPath": "写作包/中文翻译题集/天热夜散步的人多了.learning.md",
+      "exportedLearningSha256": "9239abfec8cb0bbb4f59bc3c894cfa7f1a3518dc9f49f0db464847e89678f217"
     },
     {
       "topicId": "cmuz856b8a5a1bbf41dea91d9",
@@ -887,11 +887,11 @@
       "sceneId": "cmvhb8u6a0002sba46d9zr13e",
       "contentMode": "writing",
       "packageTitle": "中文翻译题集",
-      "topicTitle": "14｜社区花园",
-      "path": "写作包/中文翻译题集/14｜社区花园.md",
-      "exportedSha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
-      "learningPath": "写作包/中文翻译题集/14｜社区花园.learning.md",
-      "exportedLearningSha256": "6012602695f0e562b757e6091c76af46c67fb1e47428232591ea5baec81a7c99"
+      "topicTitle": "除非亲自去一趟",
+      "path": "写作包/中文翻译题集/除非亲自去一趟.md",
+      "exportedSha256": "2f8c11c0d4d766480ca191b7fe333a4def3ce9edec2094dd14ccd5edd1709415",
+      "learningPath": "写作包/中文翻译题集/除非亲自去一趟.learning.md",
+      "exportedLearningSha256": "9239abfec8cb0bbb4f59bc3c894cfa7f1a3518dc9f49f0db464847e89678f217"
     },
     {
       "topicId": "cmuz83791f73f6804decb2c46",
@@ -931,11 +931,11 @@
       "sceneId": "cmvhb8u6a0002sba46d9zr13e",
       "contentMode": "writing",
       "packageTitle": "中文翻译题集",
-      "topicTitle": "15｜一间好教室",
-      "path": "写作包/中文翻译题集/15｜一间好教室.md",
-      "exportedSha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
-      "learningPath": "写作包/中文翻译题集/15｜一间好教室.learning.md",
-      "exportedLearningSha256": "6012602695f0e562b757e6091c76af46c67fb1e47428232591ea5baec81a7c99"
+      "topicTitle": "排队再长也解释清楚",
+      "path": "写作包/中文翻译题集/排队再长也解释清楚.md",
+      "exportedSha256": "29f7ec5c93f4d034d32a2edae203749e5009d38384612df99d40b6bda64ea743",
+      "learningPath": "写作包/中文翻译题集/排队再长也解释清楚.learning.md",
+      "exportedLearningSha256": "9239abfec8cb0bbb4f59bc3c894cfa7f1a3518dc9f49f0db464847e89678f217"
     },
     {
       "topicId": "cmuzfc582da202484254af73c",
@@ -986,11 +986,11 @@
       "sceneId": "cmvhb8u6a0002sba46d9zr13e",
       "contentMode": "writing",
       "packageTitle": "中文翻译题集",
-      "topicTitle": "16｜一本反复阅读的书",
-      "path": "写作包/中文翻译题集/16｜一本反复阅读的书.md",
-      "exportedSha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
-      "learningPath": "写作包/中文翻译题集/16｜一本反复阅读的书.learning.md",
-      "exportedLearningSha256": "6012602695f0e562b757e6091c76af46c67fb1e47428232591ea5baec81a7c99"
+      "topicTitle": "手机没电路问找店",
+      "path": "写作包/中文翻译题集/手机没电路问找店.md",
+      "exportedSha256": "0878c5b46202e222b3097f6c17beadb80e2afb08e4a66eb706a1b32d14d75ec7",
+      "learningPath": "写作包/中文翻译题集/手机没电路问找店.learning.md",
+      "exportedLearningSha256": "9239abfec8cb0bbb4f59bc3c894cfa7f1a3518dc9f49f0db464847e89678f217"
     },
     {
       "topicId": "cmuz1e3a3d6827fa430f9dcce",
@@ -1030,11 +1030,11 @@
       "sceneId": "cmvhb8u6a0002sba46d9zr13e",
       "contentMode": "writing",
       "packageTitle": "中文翻译题集",
-      "topicTitle": "17｜通勤时间的取舍",
-      "path": "写作包/中文翻译题集/17｜通勤时间的取舍.md",
-      "exportedSha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
-      "learningPath": "写作包/中文翻译题集/17｜通勤时间的取舍.learning.md",
-      "exportedLearningSha256": "6012602695f0e562b757e6091c76af46c67fb1e47428232591ea5baec81a7c99"
+      "topicTitle": "习惯早起状态不同",
+      "path": "写作包/中文翻译题集/习惯早起状态不同.md",
+      "exportedSha256": "55ef35459bd2712fbadaf643c20bb5dbf651f3a9d54a601d6c66c8457d7d10b2",
+      "learningPath": "写作包/中文翻译题集/习惯早起状态不同.learning.md",
+      "exportedLearningSha256": "9239abfec8cb0bbb4f59bc3c894cfa7f1a3518dc9f49f0db464847e89678f217"
     },
     {
       "topicId": "cmuzhyvjh002usbr0z2hwbzeb",
@@ -1085,11 +1085,11 @@
       "sceneId": "cmvhb8u6a0002sba46d9zr13e",
       "contentMode": "writing",
       "packageTitle": "中文翻译题集",
-      "topicTitle": "18｜共享资料的价值",
-      "path": "写作包/中文翻译题集/18｜共享资料的价值.md",
-      "exportedSha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
-      "learningPath": "写作包/中文翻译题集/18｜共享资料的价值.learning.md",
-      "exportedLearningSha256": "6012602695f0e562b757e6091c76af46c67fb1e47428232591ea5baec81a7c99"
+      "topicTitle": "没拿到名次也学到很多",
+      "path": "写作包/中文翻译题集/没拿到名次也学到很多.md",
+      "exportedSha256": "fb3e23f596f6c53364dbe740257e1841e40295f5f9719a61231e51b06d271b8d",
+      "learningPath": "写作包/中文翻译题集/没拿到名次也学到很多.learning.md",
+      "exportedLearningSha256": "9239abfec8cb0bbb4f59bc3c894cfa7f1a3518dc9f49f0db464847e89678f217"
     },
     {
       "topicId": "cmuzb3a47dd148934f8db629a",
@@ -1140,11 +1140,11 @@
       "sceneId": "cmvhb8u6a0002sba46d9zr13e",
       "contentMode": "writing",
       "packageTitle": "中文翻译题集",
-      "topicTitle": "19｜减少一次性用品",
-      "path": "写作包/中文翻译题集/19｜减少一次性用品.md",
-      "exportedSha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
-      "learningPath": "写作包/中文翻译题集/19｜减少一次性用品.learning.md",
-      "exportedLearningSha256": "6012602695f0e562b757e6091c76af46c67fb1e47428232591ea5baec81a7c99"
+      "topicTitle": "提前标记路线",
+      "path": "写作包/中文翻译题集/提前标记路线.md",
+      "exportedSha256": "52347c148c2ceb992f295f187e6acbc5afa21be383fe0707634dab05eeb9fb66",
+      "learningPath": "写作包/中文翻译题集/提前标记路线.learning.md",
+      "exportedLearningSha256": "9239abfec8cb0bbb4f59bc3c894cfa7f1a3518dc9f49f0db464847e89678f217"
     },
     {
       "topicId": "cmuz152dc18e3e424d8f9eceb",
@@ -1195,11 +1195,11 @@
       "sceneId": "cmvhb8u6a0002sba46d9zr13e",
       "contentMode": "writing",
       "packageTitle": "中文翻译题集",
-      "topicTitle": "20｜为什么要记录过程",
-      "path": "写作包/中文翻译题集/20｜为什么要记录过程.md",
-      "exportedSha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
-      "learningPath": "写作包/中文翻译题集/20｜为什么要记录过程.learning.md",
-      "exportedLearningSha256": "6012602695f0e562b757e6091c76af46c67fb1e47428232591ea5baec81a7c99"
+      "topicTitle": "妈觉得我穿得太少",
+      "path": "写作包/中文翻译题集/妈觉得我穿得太少.md",
+      "exportedSha256": "c496c0cd50b4c674c9cb73d2e7fd1a61ded24799aa577954ba353666103ea79d",
+      "learningPath": "写作包/中文翻译题集/妈觉得我穿得太少.learning.md",
+      "exportedLearningSha256": "9239abfec8cb0bbb4f59bc3c894cfa7f1a3518dc9f49f0db464847e89678f217"
     },
     {
       "topicId": "cmuz76a7b91a1f974806bf361",
@@ -1250,11 +1250,11 @@
       "sceneId": "cmvhb8u6a0002sba46d9zr13e",
       "contentMode": "writing",
       "packageTitle": "中文翻译题集",
-      "topicTitle": "21｜小改动的大影响",
-      "path": "写作包/中文翻译题集/21｜小改动的大影响.md",
-      "exportedSha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
-      "learningPath": "写作包/中文翻译题集/21｜小改动的大影响.learning.md",
-      "exportedLearningSha256": "6012602695f0e562b757e6091c76af46c67fb1e47428232591ea5baec81a7c99"
+      "topicTitle": "要不要带孩子旅行",
+      "path": "写作包/中文翻译题集/要不要带孩子旅行.md",
+      "exportedSha256": "f0e1238a5211d55f524a5be608200af52f14aeaad1ee51294f8b9cfbfefe0d26",
+      "learningPath": "写作包/中文翻译题集/要不要带孩子旅行.learning.md",
+      "exportedLearningSha256": "9239abfec8cb0bbb4f59bc3c894cfa7f1a3518dc9f49f0db464847e89678f217"
     },
     {
       "topicId": "cmuzb0cbc31de9454be3baea6",
@@ -1305,11 +1305,11 @@
       "sceneId": "cmvhb8u6a0002sba46d9zr13e",
       "contentMode": "writing",
       "packageTitle": "中文翻译题集",
-      "topicTitle": "22｜远程协作的边界",
-      "path": "写作包/中文翻译题集/22｜远程协作的边界.md",
-      "exportedSha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
-      "learningPath": "写作包/中文翻译题集/22｜远程协作的边界.learning.md",
-      "exportedLearningSha256": "6012602695f0e562b757e6091c76af46c67fb1e47428232591ea5baec81a7c99"
+      "topicTitle": "为何突然改变主意",
+      "path": "写作包/中文翻译题集/为何突然改变主意.md",
+      "exportedSha256": "46eb57ac6f0dc0318f34a2770e62c339d31def3574285d44c9b5dc45ea29a8f2",
+      "learningPath": "写作包/中文翻译题集/为何突然改变主意.learning.md",
+      "exportedLearningSha256": "9239abfec8cb0bbb4f59bc3c894cfa7f1a3518dc9f49f0db464847e89678f217"
     },
     {
       "topicId": "cmuzbc38044c4be1421badc1d",
@@ -1360,11 +1360,11 @@
       "sceneId": "cmvhb8u6a0002sba46d9zr13e",
       "contentMode": "writing",
       "packageTitle": "中文翻译题集",
-      "topicTitle": "23｜阅读纸质书还是电子书",
-      "path": "写作包/中文翻译题集/23｜阅读纸质书还是电子书.md",
-      "exportedSha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
-      "learningPath": "写作包/中文翻译题集/23｜阅读纸质书还是电子书.learning.md",
-      "exportedLearningSha256": "6012602695f0e562b757e6091c76af46c67fb1e47428232591ea5baec81a7c99"
+      "topicTitle": "说的话和对不上",
+      "path": "写作包/中文翻译题集/说的话和对不上.md",
+      "exportedSha256": "6f5b9146001703eb8d6f526c2bd53a9fc53a69f5fa589d53835b67a4d025e918",
+      "learningPath": "写作包/中文翻译题集/说的话和对不上.learning.md",
+      "exportedLearningSha256": "9239abfec8cb0bbb4f59bc3c894cfa7f1a3518dc9f49f0db464847e89678f217"
     },
     {
       "topicId": "cmuzhyv34002ssbr0kudn0qao",
@@ -1415,11 +1415,11 @@
       "sceneId": "cmvhb8u6a0002sba46d9zr13e",
       "contentMode": "writing",
       "packageTitle": "中文翻译题集",
-      "topicTitle": "24｜选择公共交通",
-      "path": "写作包/中文翻译题集/24｜选择公共交通.md",
-      "exportedSha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
-      "learningPath": "写作包/中文翻译题集/24｜选择公共交通.learning.md",
-      "exportedLearningSha256": "6012602695f0e562b757e6091c76af46c67fb1e47428232591ea5baec81a7c99"
+      "topicTitle": "排队两小时买奶茶",
+      "path": "写作包/中文翻译题集/排队两小时买奶茶.md",
+      "exportedSha256": "c6b113ed58382d2c5b28a27ab2adafe454bb2565745efb49cc4e6c66ecb1c3b2",
+      "learningPath": "写作包/中文翻译题集/排队两小时买奶茶.learning.md",
+      "exportedLearningSha256": "9239abfec8cb0bbb4f59bc3c894cfa7f1a3518dc9f49f0db464847e89678f217"
     },
     {
       "topicId": "cmuzhysoi002asbr0wz7ng3qi",
@@ -1459,11 +1459,11 @@
       "sceneId": "cmvhb8u6a0002sba46d9zr13e",
       "contentMode": "writing",
       "packageTitle": "中文翻译题集",
-      "topicTitle": "25｜比价格更重要的因素",
-      "path": "写作包/中文翻译题集/25｜比价格更重要的因素.md",
-      "exportedSha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
-      "learningPath": "写作包/中文翻译题集/25｜比价格更重要的因素.learning.md",
-      "exportedLearningSha256": "6012602695f0e562b757e6091c76af46c67fb1e47428232591ea5baec81a7c99"
+      "topicTitle": "熬夜影响情绪记忆",
+      "path": "写作包/中文翻译题集/熬夜影响情绪记忆.md",
+      "exportedSha256": "e74aceef1763a86aa21b727f80695c4fffde2354a4047c6e043da708728e1c02",
+      "learningPath": "写作包/中文翻译题集/熬夜影响情绪记忆.learning.md",
+      "exportedLearningSha256": "9239abfec8cb0bbb4f59bc3c894cfa7f1a3518dc9f49f0db464847e89678f217"
     },
     {
       "topicId": "cmuz042bf94b29b6433fb242a",
@@ -1503,11 +1503,11 @@
       "sceneId": "cmvhb8u6a0002sba46d9zr13e",
       "contentMode": "writing",
       "packageTitle": "中文翻译题集",
-      "topicTitle": "26｜线上与线下会议",
-      "path": "写作包/中文翻译题集/26｜线上与线下会议.md",
-      "exportedSha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
-      "learningPath": "写作包/中文翻译题集/26｜线上与线下会议.learning.md",
-      "exportedLearningSha256": "6012602695f0e562b757e6091c76af46c67fb1e47428232591ea5baec81a7c99"
+      "topicTitle": "谁来组织同学聚会",
+      "path": "写作包/中文翻译题集/谁来组织同学聚会.md",
+      "exportedSha256": "e20192dfc1f094e5fa92200be7ecd9ac549e95945a31780557db4ac1f664b8e7",
+      "learningPath": "写作包/中文翻译题集/谁来组织同学聚会.learning.md",
+      "exportedLearningSha256": "9239abfec8cb0bbb4f59bc3c894cfa7f1a3518dc9f49f0db464847e89678f217"
     },
     {
       "topicId": "cmuz1572e66471be4a8f84a2f",
@@ -1547,11 +1547,11 @@
       "sceneId": "cmvhb8u6a0002sba46d9zr13e",
       "contentMode": "writing",
       "packageTitle": "中文翻译题集",
-      "topicTitle": "27｜效率不等于质量",
-      "path": "写作包/中文翻译题集/27｜效率不等于质量.md",
-      "exportedSha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
-      "learningPath": "写作包/中文翻译题集/27｜效率不等于质量.learning.md",
-      "exportedLearningSha256": "6012602695f0e562b757e6091c76af46c67fb1e47428232591ea5baec81a7c99"
+      "topicTitle": "他们还记得生日",
+      "path": "写作包/中文翻译题集/他们还记得生日.md",
+      "exportedSha256": "2782e118a0938f98b31c3128575115297e3c937ccebefebacbf8a9d642979d39",
+      "learningPath": "写作包/中文翻译题集/他们还记得生日.learning.md",
+      "exportedLearningSha256": "9239abfec8cb0bbb4f59bc3c894cfa7f1a3518dc9f49f0db464847e89678f217"
     },
     {
       "topicId": "cmvgncs0y001fsbrpn25p63ji",
@@ -1569,11 +1569,11 @@
       "sceneId": "cmvhb8u6a0002sba46d9zr13e",
       "contentMode": "writing",
       "packageTitle": "中文翻译题集",
-      "topicTitle": "28｜保留传统的理由",
-      "path": "写作包/中文翻译题集/28｜保留传统的理由.md",
-      "exportedSha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
-      "learningPath": "写作包/中文翻译题集/28｜保留传统的理由.learning.md",
-      "exportedLearningSha256": "6012602695f0e562b757e6091c76af46c67fb1e47428232591ea5baec81a7c99"
+      "topicTitle": "孩子适应新学校",
+      "path": "写作包/中文翻译题集/孩子适应新学校.md",
+      "exportedSha256": "204bcc24e36a32cde5c1b4c542331fa145567155d757cec4fbf0c5087764b2c5",
+      "learningPath": "写作包/中文翻译题集/孩子适应新学校.learning.md",
+      "exportedLearningSha256": "9239abfec8cb0bbb4f59bc3c894cfa7f1a3518dc9f49f0db464847e89678f217"
     },
     {
       "topicId": "cmvgncs1s001hsbrpgnt73gcp",
@@ -1591,11 +1591,11 @@
       "sceneId": "cmvhb8u6a0002sba46d9zr13e",
       "contentMode": "writing",
       "packageTitle": "中文翻译题集",
-      "topicTitle": "29｜选择合作者",
-      "path": "写作包/中文翻译题集/29｜选择合作者.md",
-      "exportedSha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
-      "learningPath": "写作包/中文翻译题集/29｜选择合作者.learning.md",
-      "exportedLearningSha256": "6012602695f0e562b757e6091c76af46c67fb1e47428232591ea5baec81a7c99"
+      "topicTitle": "周末去哪而不是出不出",
+      "path": "写作包/中文翻译题集/周末去哪而不是出不出.md",
+      "exportedSha256": "25c413e2488ed3274ecb1d195b4fe7f4b45234dc6d690320b6b21b561ab8af56",
+      "learningPath": "写作包/中文翻译题集/周末去哪而不是出不出.learning.md",
+      "exportedLearningSha256": "9239abfec8cb0bbb4f59bc3c894cfa7f1a3518dc9f49f0db464847e89678f217"
     },
     {
       "topicId": "cmvgbbtof000s15jsuz4f1tio",
@@ -1624,11 +1624,11 @@
       "sceneId": "cmvhb8u6a0002sba46d9zr13e",
       "contentMode": "writing",
       "packageTitle": "中文翻译题集",
-      "topicTitle": "30｜两种学习方式",
-      "path": "写作包/中文翻译题集/30｜两种学习方式.md",
-      "exportedSha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
-      "learningPath": "写作包/中文翻译题集/30｜两种学习方式.learning.md",
-      "exportedLearningSha256": "6012602695f0e562b757e6091c76af46c67fb1e47428232591ea5baec81a7c99"
+      "topicTitle": "低估每天散步的好处",
+      "path": "写作包/中文翻译题集/低估每天散步的好处.md",
+      "exportedSha256": "342283045f2fb114d09bc0b4381c6bad8f9c91fc5c57e42e20bd129ebc239cd0",
+      "learningPath": "写作包/中文翻译题集/低估每天散步的好处.learning.md",
+      "exportedLearningSha256": "9239abfec8cb0bbb4f59bc3c894cfa7f1a3518dc9f49f0db464847e89678f217"
     },
     {
       "topicId": "cmvgncs2q001lsbrp8to66ttc",
@@ -1646,11 +1646,11 @@
       "sceneId": "cmvhb8u6a0002sba46d9zr13e",
       "contentMode": "writing",
       "packageTitle": "中文翻译题集",
-      "topicTitle": "31｜城市中心与郊区",
-      "path": "写作包/中文翻译题集/31｜城市中心与郊区.md",
-      "exportedSha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
-      "learningPath": "写作包/中文翻译题集/31｜城市中心与郊区.learning.md",
-      "exportedLearningSha256": "6012602695f0e562b757e6091c76af46c67fb1e47428232591ea5baec81a7c99"
+      "topicTitle": "躲进路边书店",
+      "path": "写作包/中文翻译题集/躲进路边书店.md",
+      "exportedSha256": "f78400f242e99c7d588bcbef92191e46435057b091367cf43179c1af982369a9",
+      "learningPath": "写作包/中文翻译题集/躲进路边书店.learning.md",
+      "exportedLearningSha256": "9239abfec8cb0bbb4f59bc3c894cfa7f1a3518dc9f49f0db464847e89678f217"
     },
     {
       "topicId": "cmvgbbtof000u15jsbh7223tp",
@@ -1679,11 +1679,11 @@
       "sceneId": "cmvhb8u6a0002sba46d9zr13e",
       "contentMode": "writing",
       "packageTitle": "中文翻译题集",
-      "topicTitle": "32｜独处和社交",
-      "path": "写作包/中文翻译题集/32｜独处和社交.md",
-      "exportedSha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
-      "learningPath": "写作包/中文翻译题集/32｜独处和社交.learning.md",
-      "exportedLearningSha256": "6012602695f0e562b757e6091c76af46c67fb1e47428232591ea5baec81a7c99"
+      "topicTitle": "朋友推荐的早餐店",
+      "path": "写作包/中文翻译题集/朋友推荐的早餐店.md",
+      "exportedSha256": "444c3e12fcd551cc1911c4eebe3b714d8ed70b7b003147b17dcdb3399bde2a21",
+      "learningPath": "写作包/中文翻译题集/朋友推荐的早餐店.learning.md",
+      "exportedLearningSha256": "9239abfec8cb0bbb4f59bc3c894cfa7f1a3518dc9f49f0db464847e89678f217"
     },
     {
       "topicId": "cmvgbbtof000v15js5abrux41",
@@ -1712,11 +1712,11 @@
       "sceneId": "cmvhb8u6a0002sba46d9zr13e",
       "contentMode": "writing",
       "packageTitle": "中文翻译题集",
-      "topicTitle": "33｜提前说明风险",
-      "path": "写作包/中文翻译题集/33｜提前说明风险.md",
-      "exportedSha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
-      "learningPath": "写作包/中文翻译题集/33｜提前说明风险.learning.md",
-      "exportedLearningSha256": "6012602695f0e562b757e6091c76af46c67fb1e47428232591ea5baec81a7c99"
+      "topicTitle": "五点半赶头班地铁",
+      "path": "写作包/中文翻译题集/五点半赶头班地铁.md",
+      "exportedSha256": "4862a3f9470344a5b018ca2a887b6957b24bbd49b001af2706e91e9aa93fe30d",
+      "learningPath": "写作包/中文翻译题集/五点半赶头班地铁.learning.md",
+      "exportedLearningSha256": "9239abfec8cb0bbb4f59bc3c894cfa7f1a3518dc9f49f0db464847e89678f217"
     },
     {
       "topicId": "cmv104wgj0009sbxf1gx5bbdf",
@@ -1745,11 +1745,11 @@
       "sceneId": "cmvhb8u6a0002sba46d9zr13e",
       "contentMode": "writing",
       "packageTitle": "中文翻译题集",
-      "topicTitle": "34｜假如时间再多一点",
-      "path": "写作包/中文翻译题集/34｜假如时间再多一点.md",
-      "exportedSha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
-      "learningPath": "写作包/中文翻译题集/34｜假如时间再多一点.learning.md",
-      "exportedLearningSha256": "6012602695f0e562b757e6091c76af46c67fb1e47428232591ea5baec81a7c99"
+      "topicTitle": "旅行就是想放松",
+      "path": "写作包/中文翻译题集/旅行就是想放松.md",
+      "exportedSha256": "8f4c1754a9a9ed1e34140b7fcd8786500593ce783e157502916888c1274d450d",
+      "learningPath": "写作包/中文翻译题集/旅行就是想放松.learning.md",
+      "exportedLearningSha256": "9239abfec8cb0bbb4f59bc3c894cfa7f1a3518dc9f49f0db464847e89678f217"
     },
     {
       "topicId": "cmvgbbtof000x15jsck9tzjzx",
@@ -1778,11 +1778,11 @@
       "sceneId": "cmvhb8u6a0002sba46d9zr13e",
       "contentMode": "writing",
       "packageTitle": "中文翻译题集",
-      "topicTitle": "35｜不是所有建议都要照做",
-      "path": "写作包/中文翻译题集/35｜不是所有建议都要照做.md",
-      "exportedSha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
-      "learningPath": "写作包/中文翻译题集/35｜不是所有建议都要照做.learning.md",
-      "exportedLearningSha256": "6012602695f0e562b757e6091c76af46c67fb1e47428232591ea5baec81a7c99"
+      "topicTitle": "考虑到明天上班就散了",
+      "path": "写作包/中文翻译题集/考虑到明天上班就散了.md",
+      "exportedSha256": "4fe70ce0fb179baea611a5af7c60972c160394e5d825904be05138ef4c9396b2",
+      "learningPath": "写作包/中文翻译题集/考虑到明天上班就散了.learning.md",
+      "exportedLearningSha256": "9239abfec8cb0bbb4f59bc3c894cfa7f1a3518dc9f49f0db464847e89678f217"
     },
     {
       "topicId": "cmvgbbtof000y15jso6vtxnz7",
@@ -1811,11 +1811,11 @@
       "sceneId": "cmvhb8u6a0002sba46d9zr13e",
       "contentMode": "writing",
       "packageTitle": "中文翻译题集",
-      "topicTitle": "36｜为突发情况留余地",
-      "path": "写作包/中文翻译题集/36｜为突发情况留余地.md",
-      "exportedSha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
-      "learningPath": "写作包/中文翻译题集/36｜为突发情况留余地.learning.md",
-      "exportedLearningSha256": "6012602695f0e562b757e6091c76af46c67fb1e47428232591ea5baec81a7c99"
+      "topicTitle": "承认忘了约定时间",
+      "path": "写作包/中文翻译题集/承认忘了约定时间.md",
+      "exportedSha256": "3eb0ffffd331198ba25606a5eb4baa40c4c6315210b0e6a05588418c003af7ba",
+      "learningPath": "写作包/中文翻译题集/承认忘了约定时间.learning.md",
+      "exportedLearningSha256": "9239abfec8cb0bbb4f59bc3c894cfa7f1a3518dc9f49f0db464847e89678f217"
     },
     {
       "topicId": "cmvgbbtof000z15jsr6o2na9e",
@@ -1844,11 +1844,11 @@
       "sceneId": "cmvhb8u6a0002sba46d9zr13e",
       "contentMode": "writing",
       "packageTitle": "中文翻译题集",
-      "topicTitle": "37｜如果选择另一条路",
-      "path": "写作包/中文翻译题集/37｜如果选择另一条路.md",
-      "exportedSha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
-      "learningPath": "写作包/中文翻译题集/37｜如果选择另一条路.learning.md",
-      "exportedLearningSha256": "6012602695f0e562b757e6091c76af46c67fb1e47428232591ea5baec81a7c99"
+      "topicTitle": "自己做饭更划算",
+      "path": "写作包/中文翻译题集/自己做饭更划算.md",
+      "exportedSha256": "24aed72b4b93d81011d13aec01ca1ffa6a7906959d3f68cef929fd246255f6b0",
+      "learningPath": "写作包/中文翻译题集/自己做饭更划算.learning.md",
+      "exportedLearningSha256": "9239abfec8cb0bbb4f59bc3c894cfa7f1a3518dc9f49f0db464847e89678f217"
     },
     {
       "topicId": "cmvgbbtog001015jsk8dw99zt",
@@ -1877,11 +1877,11 @@
       "sceneId": "cmvhb8u6a0002sba46d9zr13e",
       "contentMode": "writing",
       "packageTitle": "中文翻译题集",
-      "topicTitle": "38｜应急方案",
-      "path": "写作包/中文翻译题集/38｜应急方案.md",
-      "exportedSha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
-      "learningPath": "写作包/中文翻译题集/38｜应急方案.learning.md",
-      "exportedLearningSha256": "6012602695f0e562b757e6091c76af46c67fb1e47428232591ea5baec81a7c99"
+      "topicTitle": "自动清洗扫地机器人",
+      "path": "写作包/中文翻译题集/自动清洗扫地机器人.md",
+      "exportedSha256": "386c528f27291318013d52e9b664b83c9481be7cda170cdbb2b445eb61590f88",
+      "learningPath": "写作包/中文翻译题集/自动清洗扫地机器人.learning.md",
+      "exportedLearningSha256": "9239abfec8cb0bbb4f59bc3c894cfa7f1a3518dc9f49f0db464847e89678f217"
     },
     {
       "topicId": "cmvgbbtog001115jscjg814x0",
@@ -1910,11 +1910,11 @@
       "sceneId": "cmvhb8u6a0002sba46d9zr13e",
       "contentMode": "writing",
       "packageTitle": "中文翻译题集",
-      "topicTitle": "39｜一次可能的改进",
-      "path": "写作包/中文翻译题集/39｜一次可能的改进.md",
-      "exportedSha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
-      "learningPath": "写作包/中文翻译题集/39｜一次可能的改进.learning.md",
-      "exportedLearningSha256": "6012602695f0e562b757e6091c76af46c67fb1e47428232591ea5baec81a7c99"
+      "topicTitle": "反复商量改到周末",
+      "path": "写作包/中文翻译题集/反复商量改到周末.md",
+      "exportedSha256": "ea4d77c58ca1430eae6f6c4365bd9597770b46164210af38ba29d8f1a4e7388a",
+      "learningPath": "写作包/中文翻译题集/反复商量改到周末.learning.md",
+      "exportedLearningSha256": "9239abfec8cb0bbb4f59bc3c894cfa7f1a3518dc9f49f0db464847e89678f217"
     },
     {
       "topicId": "cmv104wr3001jsbxfx36rw20w",
@@ -1943,11 +1943,11 @@
       "sceneId": "cmvhb8u6a0002sba46d9zr13e",
       "contentMode": "writing",
       "packageTitle": "中文翻译题集",
-      "topicTitle": "40｜是否延期开会",
-      "path": "写作包/中文翻译题集/40｜是否延期开会.md",
-      "exportedSha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
-      "learningPath": "写作包/中文翻译题集/40｜是否延期开会.learning.md",
-      "exportedLearningSha256": "6012602695f0e562b757e6091c76af46c67fb1e47428232591ea5baec81a7c99"
+      "topicTitle": "戴耳机练琴不打扰",
+      "path": "写作包/中文翻译题集/戴耳机练琴不打扰.md",
+      "exportedSha256": "529704205b653a369e04f121928aa37cd781559a249be5d0ebacfef8c8f41c2b",
+      "learningPath": "写作包/中文翻译题集/戴耳机练琴不打扰.learning.md",
+      "exportedLearningSha256": "9239abfec8cb0bbb4f59bc3c894cfa7f1a3518dc9f49f0db464847e89678f217"
     },
     {
       "topicId": "cmvgncuy60077sbrpgk13y14w",
@@ -1965,11 +1965,11 @@
       "sceneId": "cmvhb8u6a0002sba46d9zr13e",
       "contentMode": "writing",
       "packageTitle": "中文翻译题集",
-      "topicTitle": "41｜使用新系统的第一步",
-      "path": "写作包/中文翻译题集/41｜使用新系统的第一步.md",
-      "exportedSha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
-      "learningPath": "写作包/中文翻译题集/41｜使用新系统的第一步.learning.md",
-      "exportedLearningSha256": "6012602695f0e562b757e6091c76af46c67fb1e47428232591ea5baec81a7c99"
+      "topicTitle": "快递柜塞满了",
+      "path": "写作包/中文翻译题集/快递柜塞满了.md",
+      "exportedSha256": "ec1933a9573c3c6195944ae845c0cf41ef1e006d59c9dfc2643365ee807b1111",
+      "learningPath": "写作包/中文翻译题集/快递柜塞满了.learning.md",
+      "exportedLearningSha256": "9239abfec8cb0bbb4f59bc3c894cfa7f1a3518dc9f49f0db464847e89678f217"
     },
     {
       "topicId": "cmvgncuyp0079sbrp6pvkknhm",
@@ -1987,11 +1987,11 @@
       "sceneId": "cmvhb8u6a0002sba46d9zr13e",
       "contentMode": "writing",
       "packageTitle": "中文翻译题集",
-      "topicTitle": "42｜如何提出清楚的问题",
-      "path": "写作包/中文翻译题集/42｜如何提出清楚的问题.md",
-      "exportedSha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
-      "learningPath": "写作包/中文翻译题集/42｜如何提出清楚的问题.learning.md",
-      "exportedLearningSha256": "6012602695f0e562b757e6091c76af46c67fb1e47428232591ea5baec81a7c99"
+      "topicTitle": "据说周末要排两小时",
+      "path": "写作包/中文翻译题集/据说周末要排两小时.md",
+      "exportedSha256": "3cff53997188abecc2c9d927e7482c55bacaf6fcd2ccc28524a5526fdc7af259",
+      "learningPath": "写作包/中文翻译题集/据说周末要排两小时.learning.md",
+      "exportedLearningSha256": "9239abfec8cb0bbb4f59bc3c894cfa7f1a3518dc9f49f0db464847e89678f217"
     },
     {
       "topicId": "cmvgncuz6007bsbrp70qtv7zl",
@@ -2009,418 +2009,418 @@
       "sceneId": "cmvhb8u6a0002sba46d9zr13e",
       "contentMode": "writing",
       "packageTitle": "中文翻译题集",
-      "topicTitle": "43｜解释一张图表",
-      "path": "写作包/中文翻译题集/43｜解释一张图表.md",
-      "exportedSha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
-      "learningPath": "写作包/中文翻译题集/43｜解释一张图表.learning.md",
-      "exportedLearningSha256": "6012602695f0e562b757e6091c76af46c67fb1e47428232591ea5baec81a7c99"
+      "topicTitle": "借书月底前必须还",
+      "path": "写作包/中文翻译题集/借书月底前必须还.md",
+      "exportedSha256": "b808610a7e4e3f145a26058b429ece53b9a858ae9707164abd624544bd6ddb8f",
+      "learningPath": "写作包/中文翻译题集/借书月底前必须还.learning.md",
+      "exportedLearningSha256": "9239abfec8cb0bbb4f59bc3c894cfa7f1a3518dc9f49f0db464847e89678f217"
     },
     {
       "topicId": "cmvhb8ubf001csba4kmomj3o3",
       "sceneId": "cmvhb8u6a0002sba46d9zr13e",
       "contentMode": "writing",
       "packageTitle": "中文翻译题集",
-      "topicTitle": "44｜安排一次访谈",
-      "path": "写作包/中文翻译题集/44｜安排一次访谈.md",
-      "exportedSha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
-      "learningPath": "写作包/中文翻译题集/44｜安排一次访谈.learning.md",
-      "exportedLearningSha256": "6012602695f0e562b757e6091c76af46c67fb1e47428232591ea5baec81a7c99"
+      "topicTitle": "刚开业就不达标",
+      "path": "写作包/中文翻译题集/刚开业就不达标.md",
+      "exportedSha256": "364115e5cd690080b04ad88665562930e7d9b98e3ecbf803922b01205298b917",
+      "learningPath": "写作包/中文翻译题集/刚开业就不达标.learning.md",
+      "exportedLearningSha256": "9239abfec8cb0bbb4f59bc3c894cfa7f1a3518dc9f49f0db464847e89678f217"
     },
     {
       "topicId": "cmvhb8ubg001dsba460ikysln",
       "sceneId": "cmvhb8u6a0002sba46d9zr13e",
       "contentMode": "writing",
       "packageTitle": "中文翻译题集",
-      "topicTitle": "45｜整理资料而非堆积资料",
-      "path": "写作包/中文翻译题集/45｜整理资料而非堆积资料.md",
-      "exportedSha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
-      "learningPath": "写作包/中文翻译题集/45｜整理资料而非堆积资料.learning.md",
-      "exportedLearningSha256": "6012602695f0e562b757e6091c76af46c67fb1e47428232591ea5baec81a7c99"
+      "topicTitle": "早睡早起对身体好",
+      "path": "写作包/中文翻译题集/早睡早起对身体好.md",
+      "exportedSha256": "bd7034a73d6538dabf37f40e7f03f13d409f82a4266fa4cf608bfaefc372ddd0",
+      "learningPath": "写作包/中文翻译题集/早睡早起对身体好.learning.md",
+      "exportedLearningSha256": "9239abfec8cb0bbb4f59bc3c894cfa7f1a3518dc9f49f0db464847e89678f217"
     },
     {
       "topicId": "cmvhb8ubg001esba463p5n4r9",
       "sceneId": "cmvhb8u6a0002sba46d9zr13e",
       "contentMode": "writing",
       "packageTitle": "中文翻译题集",
-      "topicTitle": "46｜一份会议纪要",
-      "path": "写作包/中文翻译题集/46｜一份会议纪要.md",
-      "exportedSha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
-      "learningPath": "写作包/中文翻译题集/46｜一份会议纪要.learning.md",
-      "exportedLearningSha256": "6012602695f0e562b757e6091c76af46c67fb1e47428232591ea5baec81a7c99"
+      "topicTitle": "照片该好好保存",
+      "path": "写作包/中文翻译题集/照片该好好保存.md",
+      "exportedSha256": "504c547e41b2aa6c5e22cb692527d76eac04bcb885ff44ce458d725a66c1a2a9",
+      "learningPath": "写作包/中文翻译题集/照片该好好保存.learning.md",
+      "exportedLearningSha256": "9239abfec8cb0bbb4f59bc3c894cfa7f1a3518dc9f49f0db464847e89678f217"
     },
     {
       "topicId": "cmvhb8ubg001fsba4oa4k0ebl",
       "sceneId": "cmvhb8u6a0002sba46d9zr13e",
       "contentMode": "writing",
       "packageTitle": "中文翻译题集",
-      "topicTitle": "47｜阅读研究结果",
-      "path": "写作包/中文翻译题集/47｜阅读研究结果.md",
-      "exportedSha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
-      "learningPath": "写作包/中文翻译题集/47｜阅读研究结果.learning.md",
-      "exportedLearningSha256": "6012602695f0e562b757e6091c76af46c67fb1e47428232591ea5baec81a7c99"
+      "topicTitle": "新地铁线预计开通",
+      "path": "写作包/中文翻译题集/新地铁线预计开通.md",
+      "exportedSha256": "8586bc17153abb3ef854d6ff785a2c5f25a9cc7fe2020ca202147370f446ccbc",
+      "learningPath": "写作包/中文翻译题集/新地铁线预计开通.learning.md",
+      "exportedLearningSha256": "9239abfec8cb0bbb4f59bc3c894cfa7f1a3518dc9f49f0db464847e89678f217"
     },
     {
       "topicId": "cmvhb8ubg001gsba4zn06a3bm",
       "sceneId": "cmvhb8u6a0002sba46d9zr13e",
       "contentMode": "writing",
       "packageTitle": "中文翻译题集",
-      "topicTitle": "48｜改进一项服务",
-      "path": "写作包/中文翻译题集/48｜改进一项服务.md",
-      "exportedSha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
-      "learningPath": "写作包/中文翻译题集/48｜改进一项服务.learning.md",
-      "exportedLearningSha256": "6012602695f0e562b757e6091c76af46c67fb1e47428232591ea5baec81a7c99"
+      "topicTitle": "会上反复提起没答案",
+      "path": "写作包/中文翻译题集/会上反复提起没答案.md",
+      "exportedSha256": "af020c509e44b0f1ac7962bf9882dad744d8c638a7b458ecef367da07f9f0865",
+      "learningPath": "写作包/中文翻译题集/会上反复提起没答案.learning.md",
+      "exportedLearningSha256": "9239abfec8cb0bbb4f59bc3c894cfa7f1a3518dc9f49f0db464847e89678f217"
     },
     {
       "topicId": "cmvhb8ubg001hsba49ti5a8nm",
       "sceneId": "cmvhb8u6a0002sba46d9zr13e",
       "contentMode": "writing",
       "packageTitle": "中文翻译题集",
-      "topicTitle": "49｜预约时间调整",
-      "path": "写作包/中文翻译题集/49｜预约时间调整.md",
-      "exportedSha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
-      "learningPath": "写作包/中文翻译题集/49｜预约时间调整.learning.md",
-      "exportedLearningSha256": "6012602695f0e562b757e6091c76af46c67fb1e47428232591ea5baec81a7c99"
+      "topicTitle": "超市因价格欺诈被罚",
+      "path": "写作包/中文翻译题集/超市因价格欺诈被罚.md",
+      "exportedSha256": "534d8818368a86c278d7f2f8c3d78445b116b73a90ee84a59158a96f52e63a9e",
+      "learningPath": "写作包/中文翻译题集/超市因价格欺诈被罚.learning.md",
+      "exportedLearningSha256": "9239abfec8cb0bbb4f59bc3c894cfa7f1a3518dc9f49f0db464847e89678f217"
     },
     {
       "topicId": "cmvhb8ubg001isba49pinzumw",
       "sceneId": "cmvhb8u6a0002sba46d9zr13e",
       "contentMode": "writing",
       "packageTitle": "中文翻译题集",
-      "topicTitle": "50｜询问课程细节",
-      "path": "写作包/中文翻译题集/50｜询问课程细节.md",
-      "exportedSha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
-      "learningPath": "写作包/中文翻译题集/50｜询问课程细节.learning.md",
-      "exportedLearningSha256": "6012602695f0e562b757e6091c76af46c67fb1e47428232591ea5baec81a7c99"
+      "topicTitle": "老手艺面临失传",
+      "path": "写作包/中文翻译题集/老手艺面临失传.md",
+      "exportedSha256": "88b99dd53610cefb90d83bf6890ce4a649922bff80b21e14278c12bca80b5be8",
+      "learningPath": "写作包/中文翻译题集/老手艺面临失传.learning.md",
+      "exportedLearningSha256": "9239abfec8cb0bbb4f59bc3c894cfa7f1a3518dc9f49f0db464847e89678f217"
     },
     {
       "topicId": "cmvhb8ubg001jsba414xwp2r2",
       "sceneId": "cmvhb8u6a0002sba46d9zr13e",
       "contentMode": "writing",
       "packageTitle": "中文翻译题集",
-      "topicTitle": "51｜确认收到文件",
-      "path": "写作包/中文翻译题集/51｜确认收到文件.md",
-      "exportedSha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
-      "learningPath": "写作包/中文翻译题集/51｜确认收到文件.learning.md",
-      "exportedLearningSha256": "6012602695f0e562b757e6091c76af46c67fb1e47428232591ea5baec81a7c99"
+      "topicTitle": "今年电费涨了近一半",
+      "path": "写作包/中文翻译题集/今年电费涨了近一半.md",
+      "exportedSha256": "d1150e1ade95524ae3c010df90a95fe337f1cb115b4d1df2e4ab8fe23c48d811",
+      "learningPath": "写作包/中文翻译题集/今年电费涨了近一半.learning.md",
+      "exportedLearningSha256": "9239abfec8cb0bbb4f59bc3c894cfa7f1a3518dc9f49f0db464847e89678f217"
     },
     {
       "topicId": "cmvhb8ubh001ksba423amqdu8",
       "sceneId": "cmvhb8u6a0002sba46d9zr13e",
       "contentMode": "writing",
       "packageTitle": "中文翻译题集",
-      "topicTitle": "52｜提出合理的异议",
-      "path": "写作包/中文翻译题集/52｜提出合理的异议.md",
-      "exportedSha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
-      "learningPath": "写作包/中文翻译题集/52｜提出合理的异议.learning.md",
-      "exportedLearningSha256": "6012602695f0e562b757e6091c76af46c67fb1e47428232591ea5baec81a7c99"
+      "topicTitle": "远比想象麻烦",
+      "path": "写作包/中文翻译题集/远比想象麻烦.md",
+      "exportedSha256": "f62e2b2ce48308343ca6523f98a021c5be435e29a93d57e45fac56c9905db515",
+      "learningPath": "写作包/中文翻译题集/远比想象麻烦.learning.md",
+      "exportedLearningSha256": "9239abfec8cb0bbb4f59bc3c894cfa7f1a3518dc9f49f0db464847e89678f217"
     },
     {
       "topicId": "cmvhb8ubh001lsba4skggxy0s",
       "sceneId": "cmvhb8u6a0002sba46d9zr13e",
       "contentMode": "writing",
       "packageTitle": "中文翻译题集",
-      "topicTitle": "53｜表达感谢并保留边界",
-      "path": "写作包/中文翻译题集/53｜表达感谢并保留边界.md",
-      "exportedSha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
-      "learningPath": "写作包/中文翻译题集/53｜表达感谢并保留边界.learning.md",
-      "exportedLearningSha256": "6012602695f0e562b757e6091c76af46c67fb1e47428232591ea5baec81a7c99"
+      "topicTitle": "越早准备越不慌",
+      "path": "写作包/中文翻译题集/越早准备越不慌.md",
+      "exportedSha256": "357ad93cdbe3815c7729d1a5f415f7d6661ca83ca09cf89852dfeae659b0576a",
+      "learningPath": "写作包/中文翻译题集/越早准备越不慌.learning.md",
+      "exportedLearningSha256": "9239abfec8cb0bbb4f59bc3c894cfa7f1a3518dc9f49f0db464847e89678f217"
     },
     {
       "topicId": "cmvhb8ubh001msba40ago8bb9",
       "sceneId": "cmvhb8u6a0002sba46d9zr13e",
       "contentMode": "writing",
       "packageTitle": "中文翻译题集",
-      "topicTitle": "54｜投诉后期待的解决方案",
-      "path": "写作包/中文翻译题集/54｜投诉后期待的解决方案.md",
-      "exportedSha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
-      "learningPath": "写作包/中文翻译题集/54｜投诉后期待的解决方案.learning.md",
-      "exportedLearningSha256": "6012602695f0e562b757e6091c76af46c67fb1e47428232591ea5baec81a7c99"
+      "topicTitle": "东西差不多价格差一截",
+      "path": "写作包/中文翻译题集/东西差不多价格差一截.md",
+      "exportedSha256": "ba800822d203d65189a1fd1e065ce1504cd79b806ccbc52771d11b8b7e3e8a61",
+      "learningPath": "写作包/中文翻译题集/东西差不多价格差一截.learning.md",
+      "exportedLearningSha256": "9239abfec8cb0bbb4f59bc3c894cfa7f1a3518dc9f49f0db464847e89678f217"
     },
     {
       "topicId": "cmvhb8ubh001nsba4izdjrs36",
       "sceneId": "cmvhb8u6a0002sba46d9zr13e",
       "contentMode": "writing",
       "packageTitle": "中文翻译题集",
-      "topicTitle": "55｜项目进度更新",
-      "path": "写作包/中文翻译题集/55｜项目进度更新.md",
-      "exportedSha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
-      "learningPath": "写作包/中文翻译题集/55｜项目进度更新.learning.md",
-      "exportedLearningSha256": "6012602695f0e562b757e6091c76af46c67fb1e47428232591ea5baec81a7c99"
+      "topicTitle": "游泳最适合我",
+      "path": "写作包/中文翻译题集/游泳最适合我.md",
+      "exportedSha256": "8dae878f707d843fa0658eb307729c225d299389e8a99f91d0bbd957b13bee50",
+      "learningPath": "写作包/中文翻译题集/游泳最适合我.learning.md",
+      "exportedLearningSha256": "9239abfec8cb0bbb4f59bc3c894cfa7f1a3518dc9f49f0db464847e89678f217"
     },
     {
       "topicId": "cmvhb8ubh001osba46zjvlcgx",
       "sceneId": "cmvhb8u6a0002sba46d9zr13e",
       "contentMode": "writing",
       "packageTitle": "中文翻译题集",
-      "topicTitle": "56｜请求更具体的反馈",
-      "path": "写作包/中文翻译题集/56｜请求更具体的反馈.md",
-      "exportedSha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
-      "learningPath": "写作包/中文翻译题集/56｜请求更具体的反馈.learning.md",
-      "exportedLearningSha256": "6012602695f0e562b757e6091c76af46c67fb1e47428232591ea5baec81a7c99"
+      "topicTitle": "工资不是唯一标准",
+      "path": "写作包/中文翻译题集/工资不是唯一标准.md",
+      "exportedSha256": "2360098735b2c7e453a9bd95c1f7c4d55adf7730edcea203c764397d9d931554",
+      "learningPath": "写作包/中文翻译题集/工资不是唯一标准.learning.md",
+      "exportedLearningSha256": "9239abfec8cb0bbb4f59bc3c894cfa7f1a3518dc9f49f0db464847e89678f217"
     },
     {
       "topicId": "cmvhb8ubh001psba4dodd4qk3",
       "sceneId": "cmvhb8u6a0002sba46d9zr13e",
       "contentMode": "writing",
       "packageTitle": "中文翻译题集",
-      "topicTitle": "57｜报告中的客观语气",
-      "path": "写作包/中文翻译题集/57｜报告中的客观语气.md",
-      "exportedSha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
-      "learningPath": "写作包/中文翻译题集/57｜报告中的客观语气.learning.md",
-      "exportedLearningSha256": "6012602695f0e562b757e6091c76af46c67fb1e47428232591ea5baec81a7c99"
+      "topicTitle": "新家方便大于搬家辛苦",
+      "path": "写作包/中文翻译题集/新家方便大于搬家辛苦.md",
+      "exportedSha256": "b803e193cbf95b71ecb22d5b44c8dc1b6584c7449e747f469e035b7c4257bf29",
+      "learningPath": "写作包/中文翻译题集/新家方便大于搬家辛苦.learning.md",
+      "exportedLearningSha256": "9239abfec8cb0bbb4f59bc3c894cfa7f1a3518dc9f49f0db464847e89678f217"
     },
     {
       "topicId": "cmvhb8ubh001qsba4rjrbyjvt",
       "sceneId": "cmvhb8u6a0002sba46d9zr13e",
       "contentMode": "writing",
       "packageTitle": "中文翻译题集",
-      "topicTitle": "58｜说明数据限制",
-      "path": "写作包/中文翻译题集/58｜说明数据限制.md",
-      "exportedSha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
-      "learningPath": "写作包/中文翻译题集/58｜说明数据限制.learning.md",
-      "exportedLearningSha256": "6012602695f0e562b757e6091c76af46c67fb1e47428232591ea5baec81a7c99"
+      "topicTitle": "练习越多球技越稳",
+      "path": "写作包/中文翻译题集/练习越多球技越稳.md",
+      "exportedSha256": "c6a218cd265d6fb86ad83bd9158077d0f6726f431cca715f4f92551b16fc302b",
+      "learningPath": "写作包/中文翻译题集/练习越多球技越稳.learning.md",
+      "exportedLearningSha256": "9239abfec8cb0bbb4f59bc3c894cfa7f1a3518dc9f49f0db464847e89678f217"
     },
     {
       "topicId": "cmvhb8ubh001rsba4szvmubm5",
       "sceneId": "cmvhb8u6a0002sba46d9zr13e",
       "contentMode": "writing",
       "packageTitle": "中文翻译题集",
-      "topicTitle": "59｜提出建议",
-      "path": "写作包/中文翻译题集/59｜提出建议.md",
-      "exportedSha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
-      "learningPath": "写作包/中文翻译题集/59｜提出建议.learning.md",
-      "exportedLearningSha256": "6012602695f0e562b757e6091c76af46c67fb1e47428232591ea5baec81a7c99"
+      "topicTitle": "打电话比微信说得清",
+      "path": "写作包/中文翻译题集/打电话比微信说得清.md",
+      "exportedSha256": "107e083011e5305a5309015a941d5843920376a0c761229513ee0f9f1a827a9f",
+      "learningPath": "写作包/中文翻译题集/打电话比微信说得清.learning.md",
+      "exportedLearningSha256": "9239abfec8cb0bbb4f59bc3c894cfa7f1a3518dc9f49f0db464847e89678f217"
     },
     {
       "topicId": "cmvhb8ubi001ssba4zfqpg7wd",
       "sceneId": "cmvhb8u6a0002sba46d9zr13e",
       "contentMode": "writing",
       "packageTitle": "中文翻译题集",
-      "topicTitle": "60｜总结主要发现",
-      "path": "写作包/中文翻译题集/60｜总结主要发现.md",
-      "exportedSha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
-      "learningPath": "写作包/中文翻译题集/60｜总结主要发现.learning.md",
-      "exportedLearningSha256": "6012602695f0e562b757e6091c76af46c67fb1e47428232591ea5baec81a7c99"
+      "topicTitle": "花费可能超预算",
+      "path": "写作包/中文翻译题集/花费可能超预算.md",
+      "exportedSha256": "b268352a052d703f3ad3233a8b302ed08133eb72a7d30b4a939235bd9316f395",
+      "learningPath": "写作包/中文翻译题集/花费可能超预算.learning.md",
+      "exportedLearningSha256": "9239abfec8cb0bbb4f59bc3c894cfa7f1a3518dc9f49f0db464847e89678f217"
     },
     {
       "topicId": "cmvhb8ubi001tsba4qr9och5l",
       "sceneId": "cmvhb8u6a0002sba46d9zr13e",
       "contentMode": "writing",
       "packageTitle": "中文翻译题集",
-      "topicTitle": "61｜区分事实与推测",
-      "path": "写作包/中文翻译题集/61｜区分事实与推测.md",
-      "exportedSha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
-      "learningPath": "写作包/中文翻译题集/61｜区分事实与推测.learning.md",
-      "exportedLearningSha256": "6012602695f0e562b757e6091c76af46c67fb1e47428232591ea5baec81a7c99"
+      "topicTitle": "早点出门就不会误车",
+      "path": "写作包/中文翻译题集/早点出门就不会误车.md",
+      "exportedSha256": "2ee7da10f9fb99fb686d30aedc926e47721d295cb33cb57821201cd8b49d21b7",
+      "learningPath": "写作包/中文翻译题集/早点出门就不会误车.learning.md",
+      "exportedLearningSha256": "9239abfec8cb0bbb4f59bc3c894cfa7f1a3518dc9f49f0db464847e89678f217"
     },
     {
       "topicId": "cmvhb8ubi001usba4abxgrx23",
       "sceneId": "cmvhb8u6a0002sba46d9zr13e",
       "contentMode": "writing",
       "packageTitle": "中文翻译题集",
-      "topicTitle": "62｜研究摘要",
-      "path": "写作包/中文翻译题集/62｜研究摘要.md",
-      "exportedSha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
-      "learningPath": "写作包/中文翻译题集/62｜研究摘要.learning.md",
-      "exportedLearningSha256": "6012602695f0e562b757e6091c76af46c67fb1e47428232591ea5baec81a7c99"
+      "topicTitle": "没你帮忙搬不动",
+      "path": "写作包/中文翻译题集/没你帮忙搬不动.md",
+      "exportedSha256": "02e49afd84640033fb3ee0859c608dc977e10cd0b09f373e52f3a4f8bf33a427",
+      "learningPath": "写作包/中文翻译题集/没你帮忙搬不动.learning.md",
+      "exportedLearningSha256": "9239abfec8cb0bbb4f59bc3c894cfa7f1a3518dc9f49f0db464847e89678f217"
     },
     {
       "topicId": "cmvhb8ubi001vsba485xtmfcc",
       "sceneId": "cmvhb8u6a0002sba46d9zr13e",
       "contentMode": "writing",
       "packageTitle": "中文翻译题集",
-      "topicTitle": "63｜向管理层汇报",
-      "path": "写作包/中文翻译题集/63｜向管理层汇报.md",
-      "exportedSha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
-      "learningPath": "写作包/中文翻译题集/63｜向管理层汇报.learning.md",
-      "exportedLearningSha256": "6012602695f0e562b757e6091c76af46c67fb1e47428232591ea5baec81a7c99"
+      "topicTitle": "建议先查天气预报",
+      "path": "写作包/中文翻译题集/建议先查天气预报.md",
+      "exportedSha256": "17e53cd6d1fff599441cc00095fff7819d5dd1fd38ffcc256c284b9b36aafc26",
+      "learningPath": "写作包/中文翻译题集/建议先查天气预报.learning.md",
+      "exportedLearningSha256": "9239abfec8cb0bbb4f59bc3c894cfa7f1a3518dc9f49f0db464847e89678f217"
     },
     {
       "topicId": "cmvhb8ubi001wsba4vrzblwtc",
       "sceneId": "cmvhb8u6a0002sba46d9zr13e",
       "contentMode": "writing",
       "packageTitle": "中文翻译题集",
-      "topicTitle": "64｜解释预算变化",
-      "path": "写作包/中文翻译题集/64｜解释预算变化.md",
-      "exportedSha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
-      "learningPath": "写作包/中文翻译题集/64｜解释预算变化.learning.md",
-      "exportedLearningSha256": "6012602695f0e562b757e6091c76af46c67fb1e47428232591ea5baec81a7c99"
+      "topicTitle": "多陪家人少盯手机",
+      "path": "写作包/中文翻译题集/多陪家人少盯手机.md",
+      "exportedSha256": "8ea209abcc60bf2b9886c1811eecc2404a8c514c082e514850032742e48c4a33",
+      "learningPath": "写作包/中文翻译题集/多陪家人少盯手机.learning.md",
+      "exportedLearningSha256": "9239abfec8cb0bbb4f59bc3c894cfa7f1a3518dc9f49f0db464847e89678f217"
     },
     {
       "topicId": "cmvhb8ubi001xsba4tw6i8f9v",
       "sceneId": "cmvhb8u6a0002sba46d9zr13e",
       "contentMode": "writing",
       "packageTitle": "中文翻译题集",
-      "topicTitle": "65｜公共空间的规则",
-      "path": "写作包/中文翻译题集/65｜公共空间的规则.md",
-      "exportedSha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
-      "learningPath": "写作包/中文翻译题集/65｜公共空间的规则.learning.md",
-      "exportedLearningSha256": "6012602695f0e562b757e6091c76af46c67fb1e47428232591ea5baec81a7c99"
+      "topicTitle": "明天不下雨就野餐",
+      "path": "写作包/中文翻译题集/明天不下雨就野餐.md",
+      "exportedSha256": "4ff401b5e5c8d83b43277699cf788f02e75f556294cfe9c31e86adba63e33810",
+      "learningPath": "写作包/中文翻译题集/明天不下雨就野餐.learning.md",
+      "exportedLearningSha256": "9239abfec8cb0bbb4f59bc3c894cfa7f1a3518dc9f49f0db464847e89678f217"
     },
     {
       "topicId": "cmvhb8ubi001ysba4klca19r8",
       "sceneId": "cmvhb8u6a0002sba46d9zr13e",
       "contentMode": "writing",
       "packageTitle": "中文翻译题集",
-      "topicTitle": "66｜算法推荐的影响",
-      "path": "写作包/中文翻译题集/66｜算法推荐的影响.md",
-      "exportedSha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
-      "learningPath": "写作包/中文翻译题集/66｜算法推荐的影响.learning.md",
-      "exportedLearningSha256": "6012602695f0e562b757e6091c76af46c67fb1e47428232591ea5baec81a7c99"
+      "topicTitle": "如果我是你会先商量",
+      "path": "写作包/中文翻译题集/如果我是你会先商量.md",
+      "exportedSha256": "e4d82f5a37fad2215e92960742949ae73026571e5fc1a755241ac2e5a4c71cf5",
+      "learningPath": "写作包/中文翻译题集/如果我是你会先商量.learning.md",
+      "exportedLearningSha256": "9239abfec8cb0bbb4f59bc3c894cfa7f1a3518dc9f49f0db464847e89678f217"
     },
     {
       "topicId": "cmvhb8ubj001zsba4azbheue0",
       "sceneId": "cmvhb8u6a0002sba46d9zr13e",
       "contentMode": "writing",
       "packageTitle": "中文翻译题集",
-      "topicTitle": "67｜志愿服务不是单向给予",
-      "path": "写作包/中文翻译题集/67｜志愿服务不是单向给予.md",
-      "exportedSha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
-      "learningPath": "写作包/中文翻译题集/67｜志愿服务不是单向给予.learning.md",
-      "exportedLearningSha256": "6012602695f0e562b757e6091c76af46c67fb1e47428232591ea5baec81a7c99"
+      "topicTitle": "宁愿昨天没答应搬家",
+      "path": "写作包/中文翻译题集/宁愿昨天没答应搬家.md",
+      "exportedSha256": "79292c7442b9f278aaf33b7c19fe4138f669fd6161fe7312259d89eaf10cde36",
+      "learningPath": "写作包/中文翻译题集/宁愿昨天没答应搬家.learning.md",
+      "exportedLearningSha256": "9239abfec8cb0bbb4f59bc3c894cfa7f1a3518dc9f49f0db464847e89678f217"
     },
     {
       "topicId": "cmvhb8ubj0020sba4ovmotkzc",
       "sceneId": "cmvhb8u6a0002sba46d9zr13e",
       "contentMode": "writing",
       "packageTitle": "中文翻译题集",
-      "topicTitle": "68｜新闻标题与判断",
-      "path": "写作包/中文翻译题集/68｜新闻标题与判断.md",
-      "exportedSha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
-      "learningPath": "写作包/中文翻译题集/68｜新闻标题与判断.learning.md",
-      "exportedLearningSha256": "6012602695f0e562b757e6091c76af46c67fb1e47428232591ea5baec81a7c99"
+      "topicTitle": "邻居提醒才没忘关煤气",
+      "path": "写作包/中文翻译题集/邻居提醒才没忘关煤气.md",
+      "exportedSha256": "62b65cd7acdfaf5f0abdd519d0d0be8f6a30a405dc490c15037ed7723430c50f",
+      "learningPath": "写作包/中文翻译题集/邻居提醒才没忘关煤气.learning.md",
+      "exportedLearningSha256": "9239abfec8cb0bbb4f59bc3c894cfa7f1a3518dc9f49f0db464847e89678f217"
     },
     {
       "topicId": "cmvhb8ubj0021sba4xjslqdij",
       "sceneId": "cmvhb8u6a0002sba46d9zr13e",
       "contentMode": "writing",
       "packageTitle": "中文翻译题集",
-      "topicTitle": "69｜无障碍设计",
-      "path": "写作包/中文翻译题集/69｜无障碍设计.md",
-      "exportedSha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
-      "learningPath": "写作包/中文翻译题集/69｜无障碍设计.learning.md",
-      "exportedLearningSha256": "6012602695f0e562b757e6091c76af46c67fb1e47428232591ea5baec81a7c99"
+      "topicTitle": "搬走前必须打扫干净",
+      "path": "写作包/中文翻译题集/搬走前必须打扫干净.md",
+      "exportedSha256": "b6477d93093809b2347e5642d480251426f98243e38dd2dc866a9a4b27e22368",
+      "learningPath": "写作包/中文翻译题集/搬走前必须打扫干净.learning.md",
+      "exportedLearningSha256": "9239abfec8cb0bbb4f59bc3c894cfa7f1a3518dc9f49f0db464847e89678f217"
     },
     {
       "topicId": "cmvhb8ubj0022sba4by0u1p11",
       "sceneId": "cmvhb8u6a0002sba46d9zr13e",
       "contentMode": "writing",
       "packageTitle": "中文翻译题集",
-      "topicTitle": "70｜社区协商",
-      "path": "写作包/中文翻译题集/70｜社区协商.md",
-      "exportedSha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
-      "learningPath": "写作包/中文翻译题集/70｜社区协商.learning.md",
-      "exportedLearningSha256": "6012602695f0e562b757e6091c76af46c67fb1e47428232591ea5baec81a7c99"
+      "topicTitle": "时间不是问题想去哪",
+      "path": "写作包/中文翻译题集/时间不是问题想去哪.md",
+      "exportedSha256": "04d620b8185f20acaf4aee716d055e7f77f27be3c4831e589dd586ddb9dad835",
+      "learningPath": "写作包/中文翻译题集/时间不是问题想去哪.learning.md",
+      "exportedLearningSha256": "9239abfec8cb0bbb4f59bc3c894cfa7f1a3518dc9f49f0db464847e89678f217"
     },
     {
       "topicId": "cmvhb8ubj0023sba4pghlylj4",
       "sceneId": "cmvhb8u6a0002sba46d9zr13e",
       "contentMode": "writing",
       "packageTitle": "中文翻译题集",
-      "topicTitle": "71｜数字隐私",
-      "path": "写作包/中文翻译题集/71｜数字隐私.md",
-      "exportedSha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
-      "learningPath": "写作包/中文翻译题集/71｜数字隐私.learning.md",
-      "exportedLearningSha256": "6012602695f0e562b757e6091c76af46c67fb1e47428232591ea5baec81a7c99"
+      "topicTitle": "亲自去过才明白多美",
+      "path": "写作包/中文翻译题集/亲自去过才明白多美.md",
+      "exportedSha256": "96f20c996125e7f05e591819be49c211d5ff40f1bc5b0054ee9c16a1718c9a70",
+      "learningPath": "写作包/中文翻译题集/亲自去过才明白多美.learning.md",
+      "exportedLearningSha256": "9239abfec8cb0bbb4f59bc3c894cfa7f1a3518dc9f49f0db464847e89678f217"
     },
     {
       "topicId": "cmvhb8ubj0024sba4cj78wju2",
       "sceneId": "cmvhb8u6a0002sba46d9zr13e",
       "contentMode": "writing",
       "packageTitle": "中文翻译题集",
-      "topicTitle": "72｜面对公共分歧",
-      "path": "写作包/中文翻译题集/72｜面对公共分歧.md",
-      "exportedSha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
-      "learningPath": "写作包/中文翻译题集/72｜面对公共分歧.learning.md",
-      "exportedLearningSha256": "6012602695f0e562b757e6091c76af46c67fb1e47428232591ea5baec81a7c99"
+      "topicTitle": "不起眼小店里的牛肉面",
+      "path": "写作包/中文翻译题集/不起眼小店里的牛肉面.md",
+      "exportedSha256": "57b5d21a29532603c8f4373d5caa5be4247df9cbc58e8ddc42b6a240bcc6d0eb",
+      "learningPath": "写作包/中文翻译题集/不起眼小店里的牛肉面.learning.md",
+      "exportedLearningSha256": "9239abfec8cb0bbb4f59bc3c894cfa7f1a3518dc9f49f0db464847e89678f217"
     },
     {
       "topicId": "cmvhb8ubj0025sba4eyzz8ohl",
       "sceneId": "cmvhb8u6a0002sba46d9zr13e",
       "contentMode": "writing",
       "packageTitle": "中文翻译题集",
-      "topicTitle": "73｜展览中的一件作品",
-      "path": "写作包/中文翻译题集/73｜展览中的一件作品.md",
-      "exportedSha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
-      "learningPath": "写作包/中文翻译题集/73｜展览中的一件作品.learning.md",
-      "exportedLearningSha256": "6012602695f0e562b757e6091c76af46c67fb1e47428232591ea5baec81a7c99"
+      "topicTitle": "刚坐下电话就响",
+      "path": "写作包/中文翻译题集/刚坐下电话就响.md",
+      "exportedSha256": "7c6ef8dd4b378f7175768ce9252662ac097a5e8958b6c896fbf3f8470e11326d",
+      "learningPath": "写作包/中文翻译题集/刚坐下电话就响.learning.md",
+      "exportedLearningSha256": "9239abfec8cb0bbb4f59bc3c894cfa7f1a3518dc9f49f0db464847e89678f217"
     },
     {
       "topicId": "cmvhb8ubk0026sba4tdv6tgew",
       "sceneId": "cmvhb8u6a0002sba46d9zr13e",
       "contentMode": "writing",
       "packageTitle": "中文翻译题集",
-      "topicTitle": "74｜翻译并非逐词替换",
-      "path": "写作包/中文翻译题集/74｜翻译并非逐词替换.md",
-      "exportedSha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
-      "learningPath": "写作包/中文翻译题集/74｜翻译并非逐词替换.learning.md",
-      "exportedLearningSha256": "6012602695f0e562b757e6091c76af46c67fb1e47428232591ea5baec81a7c99"
+      "topicTitle": "天气再糟快递也送到",
+      "path": "写作包/中文翻译题集/天气再糟快递也送到.md",
+      "exportedSha256": "39bd87085dc36159485f1e2c5c4ff37e517d8bf140624ac76bc884ba64eb5ea2",
+      "learningPath": "写作包/中文翻译题集/天气再糟快递也送到.learning.md",
+      "exportedLearningSha256": "9239abfec8cb0bbb4f59bc3c894cfa7f1a3518dc9f49f0db464847e89678f217"
     },
     {
       "topicId": "cmvhb8ubk0027sba47gm8e2ud",
       "sceneId": "cmvhb8u6a0002sba46d9zr13e",
       "contentMode": "writing",
       "packageTitle": "中文翻译题集",
-      "topicTitle": "75｜记忆与事实",
-      "path": "写作包/中文翻译题集/75｜记忆与事实.md",
-      "exportedSha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
-      "learningPath": "写作包/中文翻译题集/75｜记忆与事实.learning.md",
-      "exportedLearningSha256": "6012602695f0e562b757e6091c76af46c67fb1e47428232591ea5baec81a7c99"
+      "topicTitle": "小习惯决定生活质量",
+      "path": "写作包/中文翻译题集/小习惯决定生活质量.md",
+      "exportedSha256": "73fb204693e01fb2d37f3b854c0f98ad3c0f30b71991d310da522b41f84b257e",
+      "learningPath": "写作包/中文翻译题集/小习惯决定生活质量.learning.md",
+      "exportedLearningSha256": "9239abfec8cb0bbb4f59bc3c894cfa7f1a3518dc9f49f0db464847e89678f217"
     },
     {
       "topicId": "cmvhb8ubk0028sba4im48upsz",
       "sceneId": "cmvhb8u6a0002sba46d9zr13e",
       "contentMode": "writing",
       "packageTitle": "中文翻译题集",
-      "topicTitle": "76｜为什么要保存地方故事",
-      "path": "写作包/中文翻译题集/76｜为什么要保存地方故事.md",
-      "exportedSha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
-      "learningPath": "写作包/中文翻译题集/76｜为什么要保存地方故事.learning.md",
-      "exportedLearningSha256": "6012602695f0e562b757e6091c76af46c67fb1e47428232591ea5baec81a7c99"
+      "topicTitle": "晚饭后各自回房",
+      "path": "写作包/中文翻译题集/晚饭后各自回房.md",
+      "exportedSha256": "c6b546f13ce2bac89aa0f1af599babcb913151b5db0e5b91a492b4f9cb390847",
+      "learningPath": "写作包/中文翻译题集/晚饭后各自回房.learning.md",
+      "exportedLearningSha256": "9239abfec8cb0bbb4f59bc3c894cfa7f1a3518dc9f49f0db464847e89678f217"
     },
     {
       "topicId": "cmvhb8ubk0029sba47xeu3pfp",
       "sceneId": "cmvhb8u6a0002sba46d9zr13e",
       "contentMode": "writing",
       "packageTitle": "中文翻译题集",
-      "topicTitle": "77｜理解陌生的习惯",
-      "path": "写作包/中文翻译题集/77｜理解陌生的习惯.md",
-      "exportedSha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
-      "learningPath": "写作包/中文翻译题集/77｜理解陌生的习惯.learning.md",
-      "exportedLearningSha256": "6012602695f0e562b757e6091c76af46c67fb1e47428232591ea5baec81a7c99"
+      "topicTitle": "房租水电都涨了",
+      "path": "写作包/中文翻译题集/房租水电都涨了.md",
+      "exportedSha256": "b32749b1f03a3993ff8bded696600e25e9489aac17c5844f93add5db8616dbbe",
+      "learningPath": "写作包/中文翻译题集/房租水电都涨了.learning.md",
+      "exportedLearningSha256": "9239abfec8cb0bbb4f59bc3c894cfa7f1a3518dc9f49f0db464847e89678f217"
     },
     {
       "topicId": "cmvhb8ubk002asba45lx57u44",
       "sceneId": "cmvhb8u6a0002sba46d9zr13e",
       "contentMode": "writing",
       "packageTitle": "中文翻译题集",
-      "topicTitle": "78｜一段短评",
-      "path": "写作包/中文翻译题集/78｜一段短评.md",
-      "exportedSha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
-      "learningPath": "写作包/中文翻译题集/78｜一段短评.learning.md",
-      "exportedLearningSha256": "6012602695f0e562b757e6091c76af46c67fb1e47428232591ea5baec81a7c99"
+      "topicTitle": "搬了次家才知道东西多",
+      "path": "写作包/中文翻译题集/搬了次家才知道东西多.md",
+      "exportedSha256": "0239697996e7cc9764994d5d435c38b16e4de85cd663b9561086d30cfddc8f02",
+      "learningPath": "写作包/中文翻译题集/搬了次家才知道东西多.learning.md",
+      "exportedLearningSha256": "9239abfec8cb0bbb4f59bc3c894cfa7f1a3518dc9f49f0db464847e89678f217"
     },
     {
       "topicId": "cmvhb8ubk002bsba4ft02wql9",
       "sceneId": "cmvhb8u6a0002sba46d9zr13e",
       "contentMode": "writing",
       "packageTitle": "中文翻译题集",
-      "topicTitle": "79｜博物馆里的说明文字",
-      "path": "写作包/中文翻译题集/79｜博物馆里的说明文字.md",
-      "exportedSha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
-      "learningPath": "写作包/中文翻译题集/79｜博物馆里的说明文字.learning.md",
-      "exportedLearningSha256": "6012602695f0e562b757e6091c76af46c67fb1e47428232591ea5baec81a7c99"
+      "topicTitle": "天气允许就去烧烤",
+      "path": "写作包/中文翻译题集/天气允许就去烧烤.md",
+      "exportedSha256": "648073d2a8f3d4f3c70a86fca6d9c8e0cd6a116879abdec5eff6f2c1e5ea643a",
+      "learningPath": "写作包/中文翻译题集/天气允许就去烧烤.learning.md",
+      "exportedLearningSha256": "9239abfec8cb0bbb4f59bc3c894cfa7f1a3518dc9f49f0db464847e89678f217"
     },
     {
       "topicId": "cmvhb8ubk002csba4rmvciaxh",
       "sceneId": "cmvhb8u6a0002sba46d9zr13e",
       "contentMode": "writing",
       "packageTitle": "中文翻译题集",
-      "topicTitle": "80｜保持好奇",
-      "path": "写作包/中文翻译题集/80｜保持好奇.md",
-      "exportedSha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
-      "learningPath": "写作包/中文翻译题集/80｜保持好奇.learning.md",
-      "exportedLearningSha256": "6012602695f0e562b757e6091c76af46c67fb1e47428232591ea5baec81a7c99"
+      "topicTitle": "缺少沟通才为小事吵",
+      "path": "写作包/中文翻译题集/缺少沟通才为小事吵.md",
+      "exportedSha256": "c896a6faae4d7a3cf0fc0e5af81442718042e00d644dbac8d451bb80ea613a6a",
+      "learningPath": "写作包/中文翻译题集/缺少沟通才为小事吵.learning.md",
+      "exportedLearningSha256": "9239abfec8cb0bbb4f59bc3c894cfa7f1a3518dc9f49f0db464847e89678f217"
     },
     {
       "topicId": "cmuwlh6tt0009sbeewgg9s8s9",
@@ -2559,11 +2559,11 @@
       "sceneId": "cmvhb8u7c0004sba483oi4ub1",
       "contentMode": "writing",
       "packageTitle": "英文翻译题集",
-      "topicTitle": "01｜错过的末班车",
-      "path": "写作包/英文翻译题集/01｜错过的末班车.md",
-      "exportedSha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
-      "learningPath": "写作包/英文翻译题集/01｜错过的末班车.learning.md",
-      "exportedLearningSha256": "6012602695f0e562b757e6091c76af46c67fb1e47428232591ea5baec81a7c99"
+      "topicTitle": "错过的末班车",
+      "path": "写作包/英文翻译题集/错过的末班车.md",
+      "exportedSha256": "3b6f60f99834e673d7f124209e3fbdfbdc4e4f3fe29dcdd61e2b98fa01229ef2",
+      "learningPath": "写作包/英文翻译题集/错过的末班车.learning.md",
+      "exportedLearningSha256": "9239abfec8cb0bbb4f59bc3c894cfa7f1a3518dc9f49f0db464847e89678f217"
     },
     {
       "topicId": "cmuz7a60e53d13174b8fb3e95",
@@ -2603,11 +2603,11 @@
       "sceneId": "cmvhb8u7c0004sba483oi4ub1",
       "contentMode": "writing",
       "packageTitle": "英文翻译题集",
-      "topicTitle": "02｜改变计划的电话",
-      "path": "写作包/英文翻译题集/02｜改变计划的电话.md",
-      "exportedSha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
-      "learningPath": "写作包/英文翻译题集/02｜改变计划的电话.learning.md",
-      "exportedLearningSha256": "6012602695f0e562b757e6091c76af46c67fb1e47428232591ea5baec81a7c99"
+      "topicTitle": "改变计划的电话",
+      "path": "写作包/英文翻译题集/改变计划的电话.md",
+      "exportedSha256": "e05b9afacf717bcbf19a5271ad3a8997132f5faa62210faa031b845e50f5ef92",
+      "learningPath": "写作包/英文翻译题集/改变计划的电话.learning.md",
+      "exportedLearningSha256": "9239abfec8cb0bbb4f59bc3c894cfa7f1a3518dc9f49f0db464847e89678f217"
     },
     {
       "topicId": "cmuz33bd6b37918b417da0669",
@@ -2647,11 +2647,11 @@
       "sceneId": "cmvhb8u7c0004sba483oi4ub1",
       "contentMode": "writing",
       "packageTitle": "英文翻译题集",
-      "topicTitle": "03｜迟来的决定",
-      "path": "写作包/英文翻译题集/03｜迟来的决定.md",
-      "exportedSha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
-      "learningPath": "写作包/英文翻译题集/03｜迟来的决定.learning.md",
-      "exportedLearningSha256": "6012602695f0e562b757e6091c76af46c67fb1e47428232591ea5baec81a7c99"
+      "topicTitle": "迟来的决定",
+      "path": "写作包/英文翻译题集/迟来的决定.md",
+      "exportedSha256": "73fa07cc9bd7bb444c493096693f5d39abc6723deddb6e4bf87603811e700198",
+      "learningPath": "写作包/英文翻译题集/迟来的决定.learning.md",
+      "exportedLearningSha256": "9239abfec8cb0bbb4f59bc3c894cfa7f1a3518dc9f49f0db464847e89678f217"
     },
     {
       "topicId": "cmuzhytgk002gsbr0pcbtcagk",
@@ -2691,11 +2691,11 @@
       "sceneId": "cmvhb8u7c0004sba483oi4ub1",
       "contentMode": "writing",
       "packageTitle": "英文翻译题集",
-      "topicTitle": "04｜雨中的约定",
-      "path": "写作包/英文翻译题集/04｜雨中的约定.md",
-      "exportedSha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
-      "learningPath": "写作包/英文翻译题集/04｜雨中的约定.learning.md",
-      "exportedLearningSha256": "6012602695f0e562b757e6091c76af46c67fb1e47428232591ea5baec81a7c99"
+      "topicTitle": "雨中的约定",
+      "path": "写作包/英文翻译题集/雨中的约定.md",
+      "exportedSha256": "20f1065a5dfba08f0d8e77f5b867d3fb2e9d44340b34746cc4a66ef79a2931f3",
+      "learningPath": "写作包/英文翻译题集/雨中的约定.learning.md",
+      "exportedLearningSha256": "9239abfec8cb0bbb4f59bc3c894cfa7f1a3518dc9f49f0db464847e89678f217"
     },
     {
       "topicId": "cmuz56a75ef8ae6b44d48752d",
@@ -2735,11 +2735,11 @@
       "sceneId": "cmvhb8u7c0004sba483oi4ub1",
       "contentMode": "writing",
       "packageTitle": "英文翻译题集",
-      "topicTitle": "05｜重新开始的项目",
-      "path": "写作包/英文翻译题集/05｜重新开始的项目.md",
-      "exportedSha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
-      "learningPath": "写作包/英文翻译题集/05｜重新开始的项目.learning.md",
-      "exportedLearningSha256": "6012602695f0e562b757e6091c76af46c67fb1e47428232591ea5baec81a7c99"
+      "topicTitle": "重新开始的项目",
+      "path": "写作包/英文翻译题集/重新开始的项目.md",
+      "exportedSha256": "3cae91cf35354cef3679b1c4e55e7cfa74c7ba252bea25406195d6808698a3de",
+      "learningPath": "写作包/英文翻译题集/重新开始的项目.learning.md",
+      "exportedLearningSha256": "9239abfec8cb0bbb4f59bc3c894cfa7f1a3518dc9f49f0db464847e89678f217"
     },
     {
       "topicId": "cmuz801fae734beb4cc2a3a69",
@@ -2779,11 +2779,11 @@
       "sceneId": "cmvhb8u7c0004sba483oi4ub1",
       "contentMode": "writing",
       "packageTitle": "英文翻译题集",
-      "topicTitle": "06｜第一次独自旅行",
-      "path": "写作包/英文翻译题集/06｜第一次独自旅行.md",
-      "exportedSha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
-      "learningPath": "写作包/英文翻译题集/06｜第一次独自旅行.learning.md",
-      "exportedLearningSha256": "6012602695f0e562b757e6091c76af46c67fb1e47428232591ea5baec81a7c99"
+      "topicTitle": "第一次独自旅行",
+      "path": "写作包/英文翻译题集/第一次独自旅行.md",
+      "exportedSha256": "d670fe06f62698a6d230d5554b6782baff08c78a7118172823178b4ec6cf1714",
+      "learningPath": "写作包/英文翻译题集/第一次独自旅行.learning.md",
+      "exportedLearningSha256": "9239abfec8cb0bbb4f59bc3c894cfa7f1a3518dc9f49f0db464847e89678f217"
     },
     {
       "topicId": "cmuzc69f43634d394543817d9",
@@ -2823,11 +2823,11 @@
       "sceneId": "cmvhb8u7c0004sba483oi4ub1",
       "contentMode": "writing",
       "packageTitle": "英文翻译题集",
-      "topicTitle": "07｜一次不完美的汇报",
-      "path": "写作包/英文翻译题集/07｜一次不完美的汇报.md",
-      "exportedSha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
-      "learningPath": "写作包/英文翻译题集/07｜一次不完美的汇报.learning.md",
-      "exportedLearningSha256": "6012602695f0e562b757e6091c76af46c67fb1e47428232591ea5baec81a7c99"
+      "topicTitle": "一次不完美的汇报",
+      "path": "写作包/英文翻译题集/一次不完美的汇报.md",
+      "exportedSha256": "06dd926919cb6a688824013add65b8ac121ddd16738c85ffad589a815c6d78c2",
+      "learningPath": "写作包/英文翻译题集/一次不完美的汇报.learning.md",
+      "exportedLearningSha256": "9239abfec8cb0bbb4f59bc3c894cfa7f1a3518dc9f49f0db464847e89678f217"
     },
     {
       "topicId": "cmuzhyuv4002qsbr0p0z069mh",
@@ -2867,11 +2867,11 @@
       "sceneId": "cmvhb8u7c0004sba483oi4ub1",
       "contentMode": "writing",
       "packageTitle": "英文翻译题集",
-      "topicTitle": "08｜延误后的抵达",
-      "path": "写作包/英文翻译题集/08｜延误后的抵达.md",
-      "exportedSha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
-      "learningPath": "写作包/英文翻译题集/08｜延误后的抵达.learning.md",
-      "exportedLearningSha256": "6012602695f0e562b757e6091c76af46c67fb1e47428232591ea5baec81a7c99"
+      "topicTitle": "延误后的抵达",
+      "path": "写作包/英文翻译题集/延误后的抵达.md",
+      "exportedSha256": "3cd7e2e2cdf5d58b68ca16203139c6d6d07365da40fe77267238cd122f2f81ff",
+      "learningPath": "写作包/英文翻译题集/延误后的抵达.learning.md",
+      "exportedLearningSha256": "9239abfec8cb0bbb4f59bc3c894cfa7f1a3518dc9f49f0db464847e89678f217"
     },
     {
       "topicId": "cmuz4ca1956a872648e4a11c6",
@@ -2911,11 +2911,11 @@
       "sceneId": "cmvhb8u7c0004sba483oi4ub1",
       "contentMode": "writing",
       "packageTitle": "英文翻译题集",
-      "topicTitle": "09｜安静的工作角",
-      "path": "写作包/英文翻译题集/09｜安静的工作角.md",
-      "exportedSha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
-      "learningPath": "写作包/英文翻译题集/09｜安静的工作角.learning.md",
-      "exportedLearningSha256": "6012602695f0e562b757e6091c76af46c67fb1e47428232591ea5baec81a7c99"
+      "topicTitle": "安静的工作角",
+      "path": "写作包/英文翻译题集/安静的工作角.md",
+      "exportedSha256": "212f3ea44be109b625b966006052056923414237351f00738bb5b8d6d28dc32c",
+      "learningPath": "写作包/英文翻译题集/安静的工作角.learning.md",
+      "exportedLearningSha256": "9239abfec8cb0bbb4f59bc3c894cfa7f1a3518dc9f49f0db464847e89678f217"
     },
     {
       "topicId": "cmuza5a6cc043ef64096a5701",
@@ -2955,11 +2955,11 @@
       "sceneId": "cmvhb8u7c0004sba483oi4ub1",
       "contentMode": "writing",
       "packageTitle": "英文翻译题集",
-      "topicTitle": "10｜值得保留的习惯",
-      "path": "写作包/英文翻译题集/10｜值得保留的习惯.md",
-      "exportedSha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
-      "learningPath": "写作包/英文翻译题集/10｜值得保留的习惯.learning.md",
-      "exportedLearningSha256": "6012602695f0e562b757e6091c76af46c67fb1e47428232591ea5baec81a7c99"
+      "topicTitle": "值得保留的习惯",
+      "path": "写作包/英文翻译题集/值得保留的习惯.md",
+      "exportedSha256": "ca6013808092ccd8bebfc94ff4b601dfc79bb8814416dd108bbfccbe61150dde",
+      "learningPath": "写作包/英文翻译题集/值得保留的习惯.learning.md",
+      "exportedLearningSha256": "9239abfec8cb0bbb4f59bc3c894cfa7f1a3518dc9f49f0db464847e89678f217"
     },
     {
       "topicId": "cmuz881f2ad690d74d9fbb7db",
@@ -2999,11 +2999,11 @@
       "sceneId": "cmvhb8u7c0004sba483oi4ub1",
       "contentMode": "writing",
       "packageTitle": "英文翻译题集",
-      "topicTitle": "11｜一座不断变化的城市",
-      "path": "写作包/英文翻译题集/11｜一座不断变化的城市.md",
-      "exportedSha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
-      "learningPath": "写作包/英文翻译题集/11｜一座不断变化的城市.learning.md",
-      "exportedLearningSha256": "6012602695f0e562b757e6091c76af46c67fb1e47428232591ea5baec81a7c99"
+      "topicTitle": "一座不断变化的城市",
+      "path": "写作包/英文翻译题集/一座不断变化的城市.md",
+      "exportedSha256": "e691acb7ec07305a16406f2190c7e4d18b1e00aab82f8be18fc1b780467b164d",
+      "learningPath": "写作包/英文翻译题集/一座不断变化的城市.learning.md",
+      "exportedLearningSha256": "9239abfec8cb0bbb4f59bc3c894cfa7f1a3518dc9f49f0db464847e89678f217"
     },
     {
       "topicId": "cmuzd5597649b0214b008285d",
@@ -3043,11 +3043,11 @@
       "sceneId": "cmvhb8u7c0004sba483oi4ub1",
       "contentMode": "writing",
       "packageTitle": "英文翻译题集",
-      "topicTitle": "12｜真正有用的反馈",
-      "path": "写作包/英文翻译题集/12｜真正有用的反馈.md",
-      "exportedSha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
-      "learningPath": "写作包/英文翻译题集/12｜真正有用的反馈.learning.md",
-      "exportedLearningSha256": "6012602695f0e562b757e6091c76af46c67fb1e47428232591ea5baec81a7c99"
+      "topicTitle": "真正有用的反馈",
+      "path": "写作包/英文翻译题集/真正有用的反馈.md",
+      "exportedSha256": "07049c583f79645d4fc9b41febbd9f720af2d63819163bdd75a159a710a52c95",
+      "learningPath": "写作包/英文翻译题集/真正有用的反馈.learning.md",
+      "exportedLearningSha256": "9239abfec8cb0bbb4f59bc3c894cfa7f1a3518dc9f49f0db464847e89678f217"
     },
     {
       "topicId": "cmuz1e99d36872bd475e93593",
@@ -3087,11 +3087,11 @@
       "sceneId": "cmvhb8u7c0004sba483oi4ub1",
       "contentMode": "writing",
       "packageTitle": "英文翻译题集",
-      "topicTitle": "13｜不容易替代的物品",
-      "path": "写作包/英文翻译题集/13｜不容易替代的物品.md",
-      "exportedSha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
-      "learningPath": "写作包/英文翻译题集/13｜不容易替代的物品.learning.md",
-      "exportedLearningSha256": "6012602695f0e562b757e6091c76af46c67fb1e47428232591ea5baec81a7c99"
+      "topicTitle": "不容易替代的物品",
+      "path": "写作包/英文翻译题集/不容易替代的物品.md",
+      "exportedSha256": "cec1652896f4e26ce79005f9a0b3d08eb9a1e6d354b3193f1cc459cb3a63c9ee",
+      "learningPath": "写作包/英文翻译题集/不容易替代的物品.learning.md",
+      "exportedLearningSha256": "9239abfec8cb0bbb4f59bc3c894cfa7f1a3518dc9f49f0db464847e89678f217"
     },
     {
       "topicId": "cmuzf987720d5e4644f081dc4",
@@ -3131,11 +3131,11 @@
       "sceneId": "cmvhb8u7c0004sba483oi4ub1",
       "contentMode": "writing",
       "packageTitle": "英文翻译题集",
-      "topicTitle": "14｜社区花园",
-      "path": "写作包/英文翻译题集/14｜社区花园.md",
-      "exportedSha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
-      "learningPath": "写作包/英文翻译题集/14｜社区花园.learning.md",
-      "exportedLearningSha256": "6012602695f0e562b757e6091c76af46c67fb1e47428232591ea5baec81a7c99"
+      "topicTitle": "社区花园",
+      "path": "写作包/英文翻译题集/社区花园.md",
+      "exportedSha256": "8169e65786285407f1e224d49d14d02e46fdb65e5419fdac88df092ca27a7b9a",
+      "learningPath": "写作包/英文翻译题集/社区花园.learning.md",
+      "exportedLearningSha256": "9239abfec8cb0bbb4f59bc3c894cfa7f1a3518dc9f49f0db464847e89678f217"
     },
     {
       "topicId": "cmuzfe283f3cadb5470d92d16",
@@ -3175,11 +3175,11 @@
       "sceneId": "cmvhb8u7c0004sba483oi4ub1",
       "contentMode": "writing",
       "packageTitle": "英文翻译题集",
-      "topicTitle": "15｜一间好教室",
-      "path": "写作包/英文翻译题集/15｜一间好教室.md",
-      "exportedSha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
-      "learningPath": "写作包/英文翻译题集/15｜一间好教室.learning.md",
-      "exportedLearningSha256": "6012602695f0e562b757e6091c76af46c67fb1e47428232591ea5baec81a7c99"
+      "topicTitle": "一间好教室",
+      "path": "写作包/英文翻译题集/一间好教室.md",
+      "exportedSha256": "b5c53537673587807f9e5db5a3d7f1e904a288ed1f06f057244fa0182faf5679",
+      "learningPath": "写作包/英文翻译题集/一间好教室.learning.md",
+      "exportedLearningSha256": "9239abfec8cb0bbb4f59bc3c894cfa7f1a3518dc9f49f0db464847e89678f217"
     },
     {
       "topicId": "cmuzhyunb002osbr0fdd6gu8e",
@@ -3219,11 +3219,11 @@
       "sceneId": "cmvhb8u7c0004sba483oi4ub1",
       "contentMode": "writing",
       "packageTitle": "英文翻译题集",
-      "topicTitle": "16｜一本反复阅读的书",
-      "path": "写作包/英文翻译题集/16｜一本反复阅读的书.md",
-      "exportedSha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
-      "learningPath": "写作包/英文翻译题集/16｜一本反复阅读的书.learning.md",
-      "exportedLearningSha256": "6012602695f0e562b757e6091c76af46c67fb1e47428232591ea5baec81a7c99"
+      "topicTitle": "一本反复阅读的书",
+      "path": "写作包/英文翻译题集/一本反复阅读的书.md",
+      "exportedSha256": "8b543991fc7083874b75e075892e0df415300e0735c3256d7733113553df0693",
+      "learningPath": "写作包/英文翻译题集/一本反复阅读的书.learning.md",
+      "exportedLearningSha256": "9239abfec8cb0bbb4f59bc3c894cfa7f1a3518dc9f49f0db464847e89678f217"
     },
     {
       "topicId": "cmuzd4cc79a88acf4a08bf168",
@@ -3263,11 +3263,11 @@
       "sceneId": "cmvhb8u7c0004sba483oi4ub1",
       "contentMode": "writing",
       "packageTitle": "英文翻译题集",
-      "topicTitle": "17｜通勤时间的取舍",
-      "path": "写作包/英文翻译题集/17｜通勤时间的取舍.md",
-      "exportedSha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
-      "learningPath": "写作包/英文翻译题集/17｜通勤时间的取舍.learning.md",
-      "exportedLearningSha256": "6012602695f0e562b757e6091c76af46c67fb1e47428232591ea5baec81a7c99"
+      "topicTitle": "通勤时间的取舍",
+      "path": "写作包/英文翻译题集/通勤时间的取舍.md",
+      "exportedSha256": "e654817b461e2cc5f164ffbb7c8b83a29e763138396850f0500d29037fbf1da5",
+      "learningPath": "写作包/英文翻译题集/通勤时间的取舍.learning.md",
+      "exportedLearningSha256": "9239abfec8cb0bbb4f59bc3c894cfa7f1a3518dc9f49f0db464847e89678f217"
     },
     {
       "topicId": "cmuz7e8e776719a7493a8ac83",
@@ -3307,11 +3307,11 @@
       "sceneId": "cmvhb8u7c0004sba483oi4ub1",
       "contentMode": "writing",
       "packageTitle": "英文翻译题集",
-      "topicTitle": "18｜共享资料的价值",
-      "path": "写作包/英文翻译题集/18｜共享资料的价值.md",
-      "exportedSha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
-      "learningPath": "写作包/英文翻译题集/18｜共享资料的价值.learning.md",
-      "exportedLearningSha256": "6012602695f0e562b757e6091c76af46c67fb1e47428232591ea5baec81a7c99"
+      "topicTitle": "共享资料的价值",
+      "path": "写作包/英文翻译题集/共享资料的价值.md",
+      "exportedSha256": "49e9c2ea8495e982e611c45dab4e7a755a29d96d46a185abde557c90ffe96986",
+      "learningPath": "写作包/英文翻译题集/共享资料的价值.learning.md",
+      "exportedLearningSha256": "9239abfec8cb0bbb4f59bc3c894cfa7f1a3518dc9f49f0db464847e89678f217"
     },
     {
       "topicId": "cmuz61d98c6365454b9f8f48c",
@@ -3351,11 +3351,11 @@
       "sceneId": "cmvhb8u7c0004sba483oi4ub1",
       "contentMode": "writing",
       "packageTitle": "英文翻译题集",
-      "topicTitle": "19｜减少一次性用品",
-      "path": "写作包/英文翻译题集/19｜减少一次性用品.md",
-      "exportedSha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
-      "learningPath": "写作包/英文翻译题集/19｜减少一次性用品.learning.md",
-      "exportedLearningSha256": "6012602695f0e562b757e6091c76af46c67fb1e47428232591ea5baec81a7c99"
+      "topicTitle": "减少一次性用品",
+      "path": "写作包/英文翻译题集/减少一次性用品.md",
+      "exportedSha256": "07440eaf40db648be0b85a26977dd6f3d859f72ddfec6703a8a47a0b1cd57837",
+      "learningPath": "写作包/英文翻译题集/减少一次性用品.learning.md",
+      "exportedLearningSha256": "9239abfec8cb0bbb4f59bc3c894cfa7f1a3518dc9f49f0db464847e89678f217"
     },
     {
       "topicId": "cmuz9915d0aeb3e8436a9610c",
@@ -3395,11 +3395,11 @@
       "sceneId": "cmvhb8u7c0004sba483oi4ub1",
       "contentMode": "writing",
       "packageTitle": "英文翻译题集",
-      "topicTitle": "20｜为什么要记录过程",
-      "path": "写作包/英文翻译题集/20｜为什么要记录过程.md",
-      "exportedSha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
-      "learningPath": "写作包/英文翻译题集/20｜为什么要记录过程.learning.md",
-      "exportedLearningSha256": "6012602695f0e562b757e6091c76af46c67fb1e47428232591ea5baec81a7c99"
+      "topicTitle": "为什么要记录过程",
+      "path": "写作包/英文翻译题集/为什么要记录过程.md",
+      "exportedSha256": "35c3a3a2c5eeaf9e392f778a30ef4e807da44b9d977d27c14eeec873d35d93d8",
+      "learningPath": "写作包/英文翻译题集/为什么要记录过程.learning.md",
+      "exportedLearningSha256": "9239abfec8cb0bbb4f59bc3c894cfa7f1a3518dc9f49f0db464847e89678f217"
     },
     {
       "topicId": "cmv0g4f1j001515ocsu4mod8x",
@@ -3428,11 +3428,11 @@
       "sceneId": "cmvhb8u7c0004sba483oi4ub1",
       "contentMode": "writing",
       "packageTitle": "英文翻译题集",
-      "topicTitle": "21｜小改动的大影响",
-      "path": "写作包/英文翻译题集/21｜小改动的大影响.md",
-      "exportedSha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
-      "learningPath": "写作包/英文翻译题集/21｜小改动的大影响.learning.md",
-      "exportedLearningSha256": "6012602695f0e562b757e6091c76af46c67fb1e47428232591ea5baec81a7c99"
+      "topicTitle": "小改动的大影响",
+      "path": "写作包/英文翻译题集/小改动的大影响.md",
+      "exportedSha256": "8d9bb1aa79162bfcc8d4e227b65c9407b66e56c5ed956fbfd29f2eef000dbd3b",
+      "learningPath": "写作包/英文翻译题集/小改动的大影响.learning.md",
+      "exportedLearningSha256": "9239abfec8cb0bbb4f59bc3c894cfa7f1a3518dc9f49f0db464847e89678f217"
     },
     {
       "topicId": "cmv0g4f1z001715oc4vpg6223",
@@ -3461,11 +3461,11 @@
       "sceneId": "cmvhb8u7c0004sba483oi4ub1",
       "contentMode": "writing",
       "packageTitle": "英文翻译题集",
-      "topicTitle": "22｜远程协作的边界",
-      "path": "写作包/英文翻译题集/22｜远程协作的边界.md",
-      "exportedSha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
-      "learningPath": "写作包/英文翻译题集/22｜远程协作的边界.learning.md",
-      "exportedLearningSha256": "6012602695f0e562b757e6091c76af46c67fb1e47428232591ea5baec81a7c99"
+      "topicTitle": "远程协作的边界",
+      "path": "写作包/英文翻译题集/远程协作的边界.md",
+      "exportedSha256": "02b2d3065e6f4fffcd6ea22b5cd8f3d281531e05f1e6b519da755c02f858d598",
+      "learningPath": "写作包/英文翻译题集/远程协作的边界.learning.md",
+      "exportedLearningSha256": "9239abfec8cb0bbb4f59bc3c894cfa7f1a3518dc9f49f0db464847e89678f217"
     },
     {
       "topicId": "cmv0g4f2i001915ocl3bk8lbx",
@@ -3494,11 +3494,11 @@
       "sceneId": "cmvhb8u7c0004sba483oi4ub1",
       "contentMode": "writing",
       "packageTitle": "英文翻译题集",
-      "topicTitle": "23｜阅读纸质书还是电子书",
-      "path": "写作包/英文翻译题集/23｜阅读纸质书还是电子书.md",
-      "exportedSha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
-      "learningPath": "写作包/英文翻译题集/23｜阅读纸质书还是电子书.learning.md",
-      "exportedLearningSha256": "6012602695f0e562b757e6091c76af46c67fb1e47428232591ea5baec81a7c99"
+      "topicTitle": "阅读纸质书还是电子书",
+      "path": "写作包/英文翻译题集/阅读纸质书还是电子书.md",
+      "exportedSha256": "67685010d0dab4de31cecb6547bfda56ec2daaed7eba3cf2b3d4fe1ef93e99e9",
+      "learningPath": "写作包/英文翻译题集/阅读纸质书还是电子书.learning.md",
+      "exportedLearningSha256": "9239abfec8cb0bbb4f59bc3c894cfa7f1a3518dc9f49f0db464847e89678f217"
     },
     {
       "topicId": "cmv0g4f3d001b15ocv7j1qxec",
@@ -3527,11 +3527,11 @@
       "sceneId": "cmvhb8u7c0004sba483oi4ub1",
       "contentMode": "writing",
       "packageTitle": "英文翻译题集",
-      "topicTitle": "24｜选择公共交通",
-      "path": "写作包/英文翻译题集/24｜选择公共交通.md",
-      "exportedSha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
-      "learningPath": "写作包/英文翻译题集/24｜选择公共交通.learning.md",
-      "exportedLearningSha256": "6012602695f0e562b757e6091c76af46c67fb1e47428232591ea5baec81a7c99"
+      "topicTitle": "选择公共交通",
+      "path": "写作包/英文翻译题集/选择公共交通.md",
+      "exportedSha256": "c972201be1d1dedfbce16265bbd825bafaf4a42772b194ae7f91f4a454f8de4d",
+      "learningPath": "写作包/英文翻译题集/选择公共交通.learning.md",
+      "exportedLearningSha256": "9239abfec8cb0bbb4f59bc3c894cfa7f1a3518dc9f49f0db464847e89678f217"
     },
     {
       "topicId": "cmv0g4f42001d15ocf15q9div",
@@ -3560,11 +3560,11 @@
       "sceneId": "cmvhb8u7c0004sba483oi4ub1",
       "contentMode": "writing",
       "packageTitle": "英文翻译题集",
-      "topicTitle": "25｜比价格更重要的因素",
-      "path": "写作包/英文翻译题集/25｜比价格更重要的因素.md",
-      "exportedSha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
-      "learningPath": "写作包/英文翻译题集/25｜比价格更重要的因素.learning.md",
-      "exportedLearningSha256": "6012602695f0e562b757e6091c76af46c67fb1e47428232591ea5baec81a7c99"
+      "topicTitle": "比价格更重要的因素",
+      "path": "写作包/英文翻译题集/比价格更重要的因素.md",
+      "exportedSha256": "5dd5d4e1bcf0f93c71bd4c3d46ce707da8338be294103b1db44b015d9d83dc24",
+      "learningPath": "写作包/英文翻译题集/比价格更重要的因素.learning.md",
+      "exportedLearningSha256": "9239abfec8cb0bbb4f59bc3c894cfa7f1a3518dc9f49f0db464847e89678f217"
     },
     {
       "topicId": "cmv0g4f69001f15oc26dea0ad",
@@ -3593,11 +3593,11 @@
       "sceneId": "cmvhb8u7c0004sba483oi4ub1",
       "contentMode": "writing",
       "packageTitle": "英文翻译题集",
-      "topicTitle": "26｜线上与线下会议",
-      "path": "写作包/英文翻译题集/26｜线上与线下会议.md",
-      "exportedSha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
-      "learningPath": "写作包/英文翻译题集/26｜线上与线下会议.learning.md",
-      "exportedLearningSha256": "6012602695f0e562b757e6091c76af46c67fb1e47428232591ea5baec81a7c99"
+      "topicTitle": "线上与线下会议",
+      "path": "写作包/英文翻译题集/线上与线下会议.md",
+      "exportedSha256": "2cc3c8cef220dbfbbb53601d8af1c443c39116eed643f6af2bbbcfeb1864f598",
+      "learningPath": "写作包/英文翻译题集/线上与线下会议.learning.md",
+      "exportedLearningSha256": "9239abfec8cb0bbb4f59bc3c894cfa7f1a3518dc9f49f0db464847e89678f217"
     },
     {
       "topicId": "cmv0g4f72001h15oc2mroyzzj",
@@ -3626,11 +3626,11 @@
       "sceneId": "cmvhb8u7c0004sba483oi4ub1",
       "contentMode": "writing",
       "packageTitle": "英文翻译题集",
-      "topicTitle": "27｜效率不等于质量",
-      "path": "写作包/英文翻译题集/27｜效率不等于质量.md",
-      "exportedSha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
-      "learningPath": "写作包/英文翻译题集/27｜效率不等于质量.learning.md",
-      "exportedLearningSha256": "6012602695f0e562b757e6091c76af46c67fb1e47428232591ea5baec81a7c99"
+      "topicTitle": "效率不等于质量",
+      "path": "写作包/英文翻译题集/效率不等于质量.md",
+      "exportedSha256": "e446606151f21af200b5b1d4d8db331c9896a3f28ba06870f7dc2a37207f7484",
+      "learningPath": "写作包/英文翻译题集/效率不等于质量.learning.md",
+      "exportedLearningSha256": "9239abfec8cb0bbb4f59bc3c894cfa7f1a3518dc9f49f0db464847e89678f217"
     },
     {
       "topicId": "cmv0g4f7u001j15oc2lzlg9a7",
@@ -3659,11 +3659,11 @@
       "sceneId": "cmvhb8u7c0004sba483oi4ub1",
       "contentMode": "writing",
       "packageTitle": "英文翻译题集",
-      "topicTitle": "28｜保留传统的理由",
-      "path": "写作包/英文翻译题集/28｜保留传统的理由.md",
-      "exportedSha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
-      "learningPath": "写作包/英文翻译题集/28｜保留传统的理由.learning.md",
-      "exportedLearningSha256": "6012602695f0e562b757e6091c76af46c67fb1e47428232591ea5baec81a7c99"
+      "topicTitle": "保留传统的理由",
+      "path": "写作包/英文翻译题集/保留传统的理由.md",
+      "exportedSha256": "f570f66b3a7022ea20d112f93121577c2b4e72d52a8fab7e1f0deb721e0676dc",
+      "learningPath": "写作包/英文翻译题集/保留传统的理由.learning.md",
+      "exportedLearningSha256": "9239abfec8cb0bbb4f59bc3c894cfa7f1a3518dc9f49f0db464847e89678f217"
     },
     {
       "topicId": "cmv0g4f8k001l15ocjj9apgga",
@@ -3692,11 +3692,11 @@
       "sceneId": "cmvhb8u7c0004sba483oi4ub1",
       "contentMode": "writing",
       "packageTitle": "英文翻译题集",
-      "topicTitle": "29｜选择合作者",
-      "path": "写作包/英文翻译题集/29｜选择合作者.md",
-      "exportedSha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
-      "learningPath": "写作包/英文翻译题集/29｜选择合作者.learning.md",
-      "exportedLearningSha256": "6012602695f0e562b757e6091c76af46c67fb1e47428232591ea5baec81a7c99"
+      "topicTitle": "选择合作者",
+      "path": "写作包/英文翻译题集/选择合作者.md",
+      "exportedSha256": "d6659b7972fa838f2fa2022a5787449c0bfc08d6e712f560918afe8f14a6c8aa",
+      "learningPath": "写作包/英文翻译题集/选择合作者.learning.md",
+      "exportedLearningSha256": "9239abfec8cb0bbb4f59bc3c894cfa7f1a3518dc9f49f0db464847e89678f217"
     },
     {
       "topicId": "cmv0g4f92001n15ocqqoh88my",
@@ -3725,11 +3725,11 @@
       "sceneId": "cmvhb8u7c0004sba483oi4ub1",
       "contentMode": "writing",
       "packageTitle": "英文翻译题集",
-      "topicTitle": "30｜两种学习方式",
-      "path": "写作包/英文翻译题集/30｜两种学习方式.md",
-      "exportedSha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
-      "learningPath": "写作包/英文翻译题集/30｜两种学习方式.learning.md",
-      "exportedLearningSha256": "6012602695f0e562b757e6091c76af46c67fb1e47428232591ea5baec81a7c99"
+      "topicTitle": "两种学习方式",
+      "path": "写作包/英文翻译题集/两种学习方式.md",
+      "exportedSha256": "0d09aacbcf9aa67517379af70fb18e7cf33165e5f34f92e69ba9dce96e668f25",
+      "learningPath": "写作包/英文翻译题集/两种学习方式.learning.md",
+      "exportedLearningSha256": "9239abfec8cb0bbb4f59bc3c894cfa7f1a3518dc9f49f0db464847e89678f217"
     },
     {
       "topicId": "cmv0g4f9p001p15ocv4k16mux",
@@ -3758,11 +3758,11 @@
       "sceneId": "cmvhb8u7c0004sba483oi4ub1",
       "contentMode": "writing",
       "packageTitle": "英文翻译题集",
-      "topicTitle": "31｜城市中心与郊区",
-      "path": "写作包/英文翻译题集/31｜城市中心与郊区.md",
-      "exportedSha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
-      "learningPath": "写作包/英文翻译题集/31｜城市中心与郊区.learning.md",
-      "exportedLearningSha256": "6012602695f0e562b757e6091c76af46c67fb1e47428232591ea5baec81a7c99"
+      "topicTitle": "城市中心与郊区",
+      "path": "写作包/英文翻译题集/城市中心与郊区.md",
+      "exportedSha256": "62ca1d87c19e3c0921413c79077752704c84dc0651f815aa6e75d8bd066b6893",
+      "learningPath": "写作包/英文翻译题集/城市中心与郊区.learning.md",
+      "exportedLearningSha256": "9239abfec8cb0bbb4f59bc3c894cfa7f1a3518dc9f49f0db464847e89678f217"
     },
     {
       "topicId": "cmv0g4fa7001r15ocpk9ad7vc",
@@ -3791,11 +3791,11 @@
       "sceneId": "cmvhb8u7c0004sba483oi4ub1",
       "contentMode": "writing",
       "packageTitle": "英文翻译题集",
-      "topicTitle": "32｜独处和社交",
-      "path": "写作包/英文翻译题集/32｜独处和社交.md",
-      "exportedSha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
-      "learningPath": "写作包/英文翻译题集/32｜独处和社交.learning.md",
-      "exportedLearningSha256": "6012602695f0e562b757e6091c76af46c67fb1e47428232591ea5baec81a7c99"
+      "topicTitle": "独处和社交",
+      "path": "写作包/英文翻译题集/独处和社交.md",
+      "exportedSha256": "75872e09f022850568aa7278457d601e6fc827178a151c44758d08f398d9b88a",
+      "learningPath": "写作包/英文翻译题集/独处和社交.learning.md",
+      "exportedLearningSha256": "9239abfec8cb0bbb4f59bc3c894cfa7f1a3518dc9f49f0db464847e89678f217"
     },
     {
       "topicId": "cmv0g4far001t15ocbjzrqf42",
@@ -3824,11 +3824,11 @@
       "sceneId": "cmvhb8u7c0004sba483oi4ub1",
       "contentMode": "writing",
       "packageTitle": "英文翻译题集",
-      "topicTitle": "33｜提前说明风险",
-      "path": "写作包/英文翻译题集/33｜提前说明风险.md",
-      "exportedSha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
-      "learningPath": "写作包/英文翻译题集/33｜提前说明风险.learning.md",
-      "exportedLearningSha256": "6012602695f0e562b757e6091c76af46c67fb1e47428232591ea5baec81a7c99"
+      "topicTitle": "提前说明风险",
+      "path": "写作包/英文翻译题集/提前说明风险.md",
+      "exportedSha256": "95d44cb1104a024d1ab5aabb11d3002b5da58e75f6e2e067f52fdf1a17a44d2a",
+      "learningPath": "写作包/英文翻译题集/提前说明风险.learning.md",
+      "exportedLearningSha256": "9239abfec8cb0bbb4f59bc3c894cfa7f1a3518dc9f49f0db464847e89678f217"
     },
     {
       "topicId": "cmv0g4fbb001v15oc23nf19gk",
@@ -3857,11 +3857,11 @@
       "sceneId": "cmvhb8u7c0004sba483oi4ub1",
       "contentMode": "writing",
       "packageTitle": "英文翻译题集",
-      "topicTitle": "34｜假如时间再多一点",
-      "path": "写作包/英文翻译题集/34｜假如时间再多一点.md",
-      "exportedSha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
-      "learningPath": "写作包/英文翻译题集/34｜假如时间再多一点.learning.md",
-      "exportedLearningSha256": "6012602695f0e562b757e6091c76af46c67fb1e47428232591ea5baec81a7c99"
+      "topicTitle": "假如时间再多一点",
+      "path": "写作包/英文翻译题集/假如时间再多一点.md",
+      "exportedSha256": "c7a4d2b25cc7872fdd106f9b2a93dbcad8473512add229055de2c2d4568e6f69",
+      "learningPath": "写作包/英文翻译题集/假如时间再多一点.learning.md",
+      "exportedLearningSha256": "9239abfec8cb0bbb4f59bc3c894cfa7f1a3518dc9f49f0db464847e89678f217"
     },
     {
       "topicId": "cmv0g4fby001x15ocvwrikg65",
@@ -3890,11 +3890,11 @@
       "sceneId": "cmvhb8u7c0004sba483oi4ub1",
       "contentMode": "writing",
       "packageTitle": "英文翻译题集",
-      "topicTitle": "35｜不是所有建议都要照做",
-      "path": "写作包/英文翻译题集/35｜不是所有建议都要照做.md",
-      "exportedSha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
-      "learningPath": "写作包/英文翻译题集/35｜不是所有建议都要照做.learning.md",
-      "exportedLearningSha256": "6012602695f0e562b757e6091c76af46c67fb1e47428232591ea5baec81a7c99"
+      "topicTitle": "不是所有建议都要照做",
+      "path": "写作包/英文翻译题集/不是所有建议都要照做.md",
+      "exportedSha256": "e0221f3e2157a922bd5997f89c6587cb0557278cdefeaeb665ac40348cf780c5",
+      "learningPath": "写作包/英文翻译题集/不是所有建议都要照做.learning.md",
+      "exportedLearningSha256": "9239abfec8cb0bbb4f59bc3c894cfa7f1a3518dc9f49f0db464847e89678f217"
     },
     {
       "topicId": "cmv0g4fde001z15ocvktae26f",
@@ -3923,11 +3923,11 @@
       "sceneId": "cmvhb8u7c0004sba483oi4ub1",
       "contentMode": "writing",
       "packageTitle": "英文翻译题集",
-      "topicTitle": "36｜为突发情况留余地",
-      "path": "写作包/英文翻译题集/36｜为突发情况留余地.md",
-      "exportedSha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
-      "learningPath": "写作包/英文翻译题集/36｜为突发情况留余地.learning.md",
-      "exportedLearningSha256": "6012602695f0e562b757e6091c76af46c67fb1e47428232591ea5baec81a7c99"
+      "topicTitle": "为突发情况留余地",
+      "path": "写作包/英文翻译题集/为突发情况留余地.md",
+      "exportedSha256": "d57870cc3c2d2b1ca18ef2f06e75d53eff66495a91c3cda90058a342f6d98348",
+      "learningPath": "写作包/英文翻译题集/为突发情况留余地.learning.md",
+      "exportedLearningSha256": "9239abfec8cb0bbb4f59bc3c894cfa7f1a3518dc9f49f0db464847e89678f217"
     },
     {
       "topicId": "cmvgncuwn0073sbrphrlpqnv8",
@@ -3945,11 +3945,11 @@
       "sceneId": "cmvhb8u7c0004sba483oi4ub1",
       "contentMode": "writing",
       "packageTitle": "英文翻译题集",
-      "topicTitle": "37｜如果选择另一条路",
-      "path": "写作包/英文翻译题集/37｜如果选择另一条路.md",
-      "exportedSha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
-      "learningPath": "写作包/英文翻译题集/37｜如果选择另一条路.learning.md",
-      "exportedLearningSha256": "6012602695f0e562b757e6091c76af46c67fb1e47428232591ea5baec81a7c99"
+      "topicTitle": "如果选择另一条路",
+      "path": "写作包/英文翻译题集/如果选择另一条路.md",
+      "exportedSha256": "ec88e36276000c2c57ab6ae8167a8299e863cccc117579ca742087a6a47d7e24",
+      "learningPath": "写作包/英文翻译题集/如果选择另一条路.learning.md",
+      "exportedLearningSha256": "9239abfec8cb0bbb4f59bc3c894cfa7f1a3518dc9f49f0db464847e89678f217"
     },
     {
       "topicId": "cmvgncux70075sbrp6z04wox2",
@@ -3967,11 +3967,11 @@
       "sceneId": "cmvhb8u7c0004sba483oi4ub1",
       "contentMode": "writing",
       "packageTitle": "英文翻译题集",
-      "topicTitle": "38｜应急方案",
-      "path": "写作包/英文翻译题集/38｜应急方案.md",
-      "exportedSha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
-      "learningPath": "写作包/英文翻译题集/38｜应急方案.learning.md",
-      "exportedLearningSha256": "6012602695f0e562b757e6091c76af46c67fb1e47428232591ea5baec81a7c99"
+      "topicTitle": "应急方案",
+      "path": "写作包/英文翻译题集/应急方案.md",
+      "exportedSha256": "f28587e85a6bcf31addff8382cab9420683cf7c1a80fb48e1bc1fb3cb5f4a9cd",
+      "learningPath": "写作包/英文翻译题集/应急方案.learning.md",
+      "exportedLearningSha256": "9239abfec8cb0bbb4f59bc3c894cfa7f1a3518dc9f49f0db464847e89678f217"
     },
     {
       "topicId": "cmv104wwo001zsbxfbc38s3z3",
@@ -3989,11 +3989,11 @@
       "sceneId": "cmvhb8u7c0004sba483oi4ub1",
       "contentMode": "writing",
       "packageTitle": "英文翻译题集",
-      "topicTitle": "39｜一次可能的改进",
-      "path": "写作包/英文翻译题集/39｜一次可能的改进.md",
-      "exportedSha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
-      "learningPath": "写作包/英文翻译题集/39｜一次可能的改进.learning.md",
-      "exportedLearningSha256": "6012602695f0e562b757e6091c76af46c67fb1e47428232591ea5baec81a7c99"
+      "topicTitle": "一次可能的改进",
+      "path": "写作包/英文翻译题集/一次可能的改进.md",
+      "exportedSha256": "5cc0b4954106734b16bbad5c9dc105b068a3bda06ca32d1d3b4daa7c456ce8c7",
+      "learningPath": "写作包/英文翻译题集/一次可能的改进.learning.md",
+      "exportedLearningSha256": "9239abfec8cb0bbb4f59bc3c894cfa7f1a3518dc9f49f0db464847e89678f217"
     },
     {
       "topicId": "cmvgncvgv008jsbrpygtirolf",
@@ -4011,11 +4011,11 @@
       "sceneId": "cmvhb8u7c0004sba483oi4ub1",
       "contentMode": "writing",
       "packageTitle": "英文翻译题集",
-      "topicTitle": "40｜是否延期开会",
-      "path": "写作包/英文翻译题集/40｜是否延期开会.md",
-      "exportedSha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
-      "learningPath": "写作包/英文翻译题集/40｜是否延期开会.learning.md",
-      "exportedLearningSha256": "6012602695f0e562b757e6091c76af46c67fb1e47428232591ea5baec81a7c99"
+      "topicTitle": "是否延期开会",
+      "path": "写作包/英文翻译题集/是否延期开会.md",
+      "exportedSha256": "7f99fe5d444804ffd5bb7d210e9d41433d892825561ebed392d1a764a69bd1eb",
+      "learningPath": "写作包/英文翻译题集/是否延期开会.learning.md",
+      "exportedLearningSha256": "9239abfec8cb0bbb4f59bc3c894cfa7f1a3518dc9f49f0db464847e89678f217"
     },
     {
       "topicId": "cmvgncvhb008lsbrpuk2wd37l",
@@ -4033,11 +4033,11 @@
       "sceneId": "cmvhb8u7c0004sba483oi4ub1",
       "contentMode": "writing",
       "packageTitle": "英文翻译题集",
-      "topicTitle": "41｜使用新系统的第一步",
-      "path": "写作包/英文翻译题集/41｜使用新系统的第一步.md",
-      "exportedSha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
-      "learningPath": "写作包/英文翻译题集/41｜使用新系统的第一步.learning.md",
-      "exportedLearningSha256": "6012602695f0e562b757e6091c76af46c67fb1e47428232591ea5baec81a7c99"
+      "topicTitle": "使用新系统的第一步",
+      "path": "写作包/英文翻译题集/使用新系统的第一步.md",
+      "exportedSha256": "b935f85e2472d672f43fd49bc90c47a58c0a4d623654fe787f0bbe6c18dc671d",
+      "learningPath": "写作包/英文翻译题集/使用新系统的第一步.learning.md",
+      "exportedLearningSha256": "9239abfec8cb0bbb4f59bc3c894cfa7f1a3518dc9f49f0db464847e89678f217"
     },
     {
       "topicId": "cmvgncvhs008nsbrp809b69o4",
@@ -4055,429 +4055,429 @@
       "sceneId": "cmvhb8u7c0004sba483oi4ub1",
       "contentMode": "writing",
       "packageTitle": "英文翻译题集",
-      "topicTitle": "42｜如何提出清楚的问题",
-      "path": "写作包/英文翻译题集/42｜如何提出清楚的问题.md",
-      "exportedSha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
-      "learningPath": "写作包/英文翻译题集/42｜如何提出清楚的问题.learning.md",
-      "exportedLearningSha256": "6012602695f0e562b757e6091c76af46c67fb1e47428232591ea5baec81a7c99"
+      "topicTitle": "如何提出清楚的问题",
+      "path": "写作包/英文翻译题集/如何提出清楚的问题.md",
+      "exportedSha256": "ede9f80d06ab73dcd937a6aa668716ef1f00de280768ef006a030ee89e667b3e",
+      "learningPath": "写作包/英文翻译题集/如何提出清楚的问题.learning.md",
+      "exportedLearningSha256": "9239abfec8cb0bbb4f59bc3c894cfa7f1a3518dc9f49f0db464847e89678f217"
     },
     {
       "topicId": "cmvhb8ukz003jsba4ixemjvfl",
       "sceneId": "cmvhb8u7c0004sba483oi4ub1",
       "contentMode": "writing",
       "packageTitle": "英文翻译题集",
-      "topicTitle": "43｜解释一张图表",
-      "path": "写作包/英文翻译题集/43｜解释一张图表.md",
-      "exportedSha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
-      "learningPath": "写作包/英文翻译题集/43｜解释一张图表.learning.md",
-      "exportedLearningSha256": "6012602695f0e562b757e6091c76af46c67fb1e47428232591ea5baec81a7c99"
+      "topicTitle": "解释一张图表",
+      "path": "写作包/英文翻译题集/解释一张图表.md",
+      "exportedSha256": "9bd9a8c33d2ab0550034a5ad7fcc07959a3e999ef03d34652ddda897986dfe33",
+      "learningPath": "写作包/英文翻译题集/解释一张图表.learning.md",
+      "exportedLearningSha256": "9239abfec8cb0bbb4f59bc3c894cfa7f1a3518dc9f49f0db464847e89678f217"
     },
     {
       "topicId": "cmvhb8ukz003ksba4w8dyxfc6",
       "sceneId": "cmvhb8u7c0004sba483oi4ub1",
       "contentMode": "writing",
       "packageTitle": "英文翻译题集",
-      "topicTitle": "44｜安排一次访谈",
-      "path": "写作包/英文翻译题集/44｜安排一次访谈.md",
-      "exportedSha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
-      "learningPath": "写作包/英文翻译题集/44｜安排一次访谈.learning.md",
-      "exportedLearningSha256": "6012602695f0e562b757e6091c76af46c67fb1e47428232591ea5baec81a7c99"
+      "topicTitle": "安排一次访谈",
+      "path": "写作包/英文翻译题集/安排一次访谈.md",
+      "exportedSha256": "3cf129f52187f8c0ae554588164276fcee5742797bd7e7a997c50297a993ee30",
+      "learningPath": "写作包/英文翻译题集/安排一次访谈.learning.md",
+      "exportedLearningSha256": "9239abfec8cb0bbb4f59bc3c894cfa7f1a3518dc9f49f0db464847e89678f217"
     },
     {
       "topicId": "cmvhb8ukz003lsba42f30yj19",
       "sceneId": "cmvhb8u7c0004sba483oi4ub1",
       "contentMode": "writing",
       "packageTitle": "英文翻译题集",
-      "topicTitle": "45｜整理资料而非堆积资料",
-      "path": "写作包/英文翻译题集/45｜整理资料而非堆积资料.md",
-      "exportedSha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
-      "learningPath": "写作包/英文翻译题集/45｜整理资料而非堆积资料.learning.md",
-      "exportedLearningSha256": "6012602695f0e562b757e6091c76af46c67fb1e47428232591ea5baec81a7c99"
+      "topicTitle": "整理资料而非堆积资料",
+      "path": "写作包/英文翻译题集/整理资料而非堆积资料.md",
+      "exportedSha256": "3619850693806cdcea093e87c35aa200ee07a4f20f67ddc4b4bd2b8f4316f4e4",
+      "learningPath": "写作包/英文翻译题集/整理资料而非堆积资料.learning.md",
+      "exportedLearningSha256": "9239abfec8cb0bbb4f59bc3c894cfa7f1a3518dc9f49f0db464847e89678f217"
     },
     {
       "topicId": "cmvhb8ukz003msba4o48az96p",
       "sceneId": "cmvhb8u7c0004sba483oi4ub1",
       "contentMode": "writing",
       "packageTitle": "英文翻译题集",
-      "topicTitle": "46｜一份会议纪要",
-      "path": "写作包/英文翻译题集/46｜一份会议纪要.md",
-      "exportedSha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
-      "learningPath": "写作包/英文翻译题集/46｜一份会议纪要.learning.md",
-      "exportedLearningSha256": "6012602695f0e562b757e6091c76af46c67fb1e47428232591ea5baec81a7c99"
+      "topicTitle": "一份会议纪要",
+      "path": "写作包/英文翻译题集/一份会议纪要.md",
+      "exportedSha256": "af9553b1cee31d0d759ef51387c35747f75129fda34a6690bfec2795b1578f09",
+      "learningPath": "写作包/英文翻译题集/一份会议纪要.learning.md",
+      "exportedLearningSha256": "9239abfec8cb0bbb4f59bc3c894cfa7f1a3518dc9f49f0db464847e89678f217"
     },
     {
       "topicId": "cmvhb8ukz003nsba4igfqmuwj",
       "sceneId": "cmvhb8u7c0004sba483oi4ub1",
       "contentMode": "writing",
       "packageTitle": "英文翻译题集",
-      "topicTitle": "47｜阅读研究结果",
-      "path": "写作包/英文翻译题集/47｜阅读研究结果.md",
-      "exportedSha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
-      "learningPath": "写作包/英文翻译题集/47｜阅读研究结果.learning.md",
-      "exportedLearningSha256": "6012602695f0e562b757e6091c76af46c67fb1e47428232591ea5baec81a7c99"
+      "topicTitle": "阅读研究结果",
+      "path": "写作包/英文翻译题集/阅读研究结果.md",
+      "exportedSha256": "1e5625be70ca9daef5ed85b42723c7438c7053e49007cb19d4378ff97fed8709",
+      "learningPath": "写作包/英文翻译题集/阅读研究结果.learning.md",
+      "exportedLearningSha256": "9239abfec8cb0bbb4f59bc3c894cfa7f1a3518dc9f49f0db464847e89678f217"
     },
     {
       "topicId": "cmvhb8ukz003osba4gpy3swd6",
       "sceneId": "cmvhb8u7c0004sba483oi4ub1",
       "contentMode": "writing",
       "packageTitle": "英文翻译题集",
-      "topicTitle": "48｜改进一项服务",
-      "path": "写作包/英文翻译题集/48｜改进一项服务.md",
-      "exportedSha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
-      "learningPath": "写作包/英文翻译题集/48｜改进一项服务.learning.md",
-      "exportedLearningSha256": "6012602695f0e562b757e6091c76af46c67fb1e47428232591ea5baec81a7c99"
+      "topicTitle": "改进一项服务",
+      "path": "写作包/英文翻译题集/改进一项服务.md",
+      "exportedSha256": "5a1a98f3751a51e94153258f8552ce3a79962e4325b71b74e53c6af1ad15f2f8",
+      "learningPath": "写作包/英文翻译题集/改进一项服务.learning.md",
+      "exportedLearningSha256": "9239abfec8cb0bbb4f59bc3c894cfa7f1a3518dc9f49f0db464847e89678f217"
     },
     {
       "topicId": "cmvhb8ul0003psba4tms2uzca",
       "sceneId": "cmvhb8u7c0004sba483oi4ub1",
       "contentMode": "writing",
       "packageTitle": "英文翻译题集",
-      "topicTitle": "49｜预约时间调整",
-      "path": "写作包/英文翻译题集/49｜预约时间调整.md",
-      "exportedSha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
-      "learningPath": "写作包/英文翻译题集/49｜预约时间调整.learning.md",
-      "exportedLearningSha256": "6012602695f0e562b757e6091c76af46c67fb1e47428232591ea5baec81a7c99"
+      "topicTitle": "预约时间调整",
+      "path": "写作包/英文翻译题集/预约时间调整.md",
+      "exportedSha256": "7a99c5cb84b81d6ba8070d6dfe053448db84aa83d77db92e8c2a4224623852ef",
+      "learningPath": "写作包/英文翻译题集/预约时间调整.learning.md",
+      "exportedLearningSha256": "9239abfec8cb0bbb4f59bc3c894cfa7f1a3518dc9f49f0db464847e89678f217"
     },
     {
       "topicId": "cmvhb8ul0003qsba4sw64fuhg",
       "sceneId": "cmvhb8u7c0004sba483oi4ub1",
       "contentMode": "writing",
       "packageTitle": "英文翻译题集",
-      "topicTitle": "50｜询问课程细节",
-      "path": "写作包/英文翻译题集/50｜询问课程细节.md",
-      "exportedSha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
-      "learningPath": "写作包/英文翻译题集/50｜询问课程细节.learning.md",
-      "exportedLearningSha256": "6012602695f0e562b757e6091c76af46c67fb1e47428232591ea5baec81a7c99"
+      "topicTitle": "询问课程细节",
+      "path": "写作包/英文翻译题集/询问课程细节.md",
+      "exportedSha256": "20d15e402c2a5693a0c39d95cd4b291586d17fb374a6390bf9814035685b0378",
+      "learningPath": "写作包/英文翻译题集/询问课程细节.learning.md",
+      "exportedLearningSha256": "9239abfec8cb0bbb4f59bc3c894cfa7f1a3518dc9f49f0db464847e89678f217"
     },
     {
       "topicId": "cmvhb8ul0003rsba4set9bpxc",
       "sceneId": "cmvhb8u7c0004sba483oi4ub1",
       "contentMode": "writing",
       "packageTitle": "英文翻译题集",
-      "topicTitle": "51｜确认收到文件",
-      "path": "写作包/英文翻译题集/51｜确认收到文件.md",
-      "exportedSha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
-      "learningPath": "写作包/英文翻译题集/51｜确认收到文件.learning.md",
-      "exportedLearningSha256": "6012602695f0e562b757e6091c76af46c67fb1e47428232591ea5baec81a7c99"
+      "topicTitle": "确认收到文件",
+      "path": "写作包/英文翻译题集/确认收到文件.md",
+      "exportedSha256": "49db039cdc72d942dee1acc5272966a72d436de74553f05266b4ff9a192d49c9",
+      "learningPath": "写作包/英文翻译题集/确认收到文件.learning.md",
+      "exportedLearningSha256": "9239abfec8cb0bbb4f59bc3c894cfa7f1a3518dc9f49f0db464847e89678f217"
     },
     {
       "topicId": "cmvhb8ul0003ssba4ag5myzeo",
       "sceneId": "cmvhb8u7c0004sba483oi4ub1",
       "contentMode": "writing",
       "packageTitle": "英文翻译题集",
-      "topicTitle": "52｜提出合理的异议",
-      "path": "写作包/英文翻译题集/52｜提出合理的异议.md",
-      "exportedSha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
-      "learningPath": "写作包/英文翻译题集/52｜提出合理的异议.learning.md",
-      "exportedLearningSha256": "6012602695f0e562b757e6091c76af46c67fb1e47428232591ea5baec81a7c99"
+      "topicTitle": "提出合理的异议",
+      "path": "写作包/英文翻译题集/提出合理的异议.md",
+      "exportedSha256": "b15816b416091fff7665ce8a5662b6e023f16027f2285b87dc425a044fa2c6e2",
+      "learningPath": "写作包/英文翻译题集/提出合理的异议.learning.md",
+      "exportedLearningSha256": "9239abfec8cb0bbb4f59bc3c894cfa7f1a3518dc9f49f0db464847e89678f217"
     },
     {
       "topicId": "cmvhb8ul0003tsba4hdxgdugo",
       "sceneId": "cmvhb8u7c0004sba483oi4ub1",
       "contentMode": "writing",
       "packageTitle": "英文翻译题集",
-      "topicTitle": "53｜表达感谢并保留边界",
-      "path": "写作包/英文翻译题集/53｜表达感谢并保留边界.md",
-      "exportedSha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
-      "learningPath": "写作包/英文翻译题集/53｜表达感谢并保留边界.learning.md",
-      "exportedLearningSha256": "6012602695f0e562b757e6091c76af46c67fb1e47428232591ea5baec81a7c99"
+      "topicTitle": "表达感谢并保留边界",
+      "path": "写作包/英文翻译题集/表达感谢并保留边界.md",
+      "exportedSha256": "e96f96b2205defa83faecd97e3c03f1113da3dc2d2522d296d9242a1745e067c",
+      "learningPath": "写作包/英文翻译题集/表达感谢并保留边界.learning.md",
+      "exportedLearningSha256": "9239abfec8cb0bbb4f59bc3c894cfa7f1a3518dc9f49f0db464847e89678f217"
     },
     {
       "topicId": "cmvhb8ul0003usba494yj7c79",
       "sceneId": "cmvhb8u7c0004sba483oi4ub1",
       "contentMode": "writing",
       "packageTitle": "英文翻译题集",
-      "topicTitle": "54｜投诉后期待的解决方案",
-      "path": "写作包/英文翻译题集/54｜投诉后期待的解决方案.md",
-      "exportedSha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
-      "learningPath": "写作包/英文翻译题集/54｜投诉后期待的解决方案.learning.md",
-      "exportedLearningSha256": "6012602695f0e562b757e6091c76af46c67fb1e47428232591ea5baec81a7c99"
+      "topicTitle": "投诉后期待的解决方案",
+      "path": "写作包/英文翻译题集/投诉后期待的解决方案.md",
+      "exportedSha256": "4ba5e1c897468623e1d94d0b6a83258526859e8ac4aba5ab31f888f15d975e55",
+      "learningPath": "写作包/英文翻译题集/投诉后期待的解决方案.learning.md",
+      "exportedLearningSha256": "9239abfec8cb0bbb4f59bc3c894cfa7f1a3518dc9f49f0db464847e89678f217"
     },
     {
       "topicId": "cmvhb8ul1003vsba48vx5942s",
       "sceneId": "cmvhb8u7c0004sba483oi4ub1",
       "contentMode": "writing",
       "packageTitle": "英文翻译题集",
-      "topicTitle": "55｜项目进度更新",
-      "path": "写作包/英文翻译题集/55｜项目进度更新.md",
-      "exportedSha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
-      "learningPath": "写作包/英文翻译题集/55｜项目进度更新.learning.md",
-      "exportedLearningSha256": "6012602695f0e562b757e6091c76af46c67fb1e47428232591ea5baec81a7c99"
+      "topicTitle": "项目进度更新",
+      "path": "写作包/英文翻译题集/项目进度更新.md",
+      "exportedSha256": "73c8a9b86b1d39e739479834a3e2143f6cd33d98ba888500a1002f4ee165de2b",
+      "learningPath": "写作包/英文翻译题集/项目进度更新.learning.md",
+      "exportedLearningSha256": "9239abfec8cb0bbb4f59bc3c894cfa7f1a3518dc9f49f0db464847e89678f217"
     },
     {
       "topicId": "cmvhb8ul1003wsba475u1gs6k",
       "sceneId": "cmvhb8u7c0004sba483oi4ub1",
       "contentMode": "writing",
       "packageTitle": "英文翻译题集",
-      "topicTitle": "56｜请求更具体的反馈",
-      "path": "写作包/英文翻译题集/56｜请求更具体的反馈.md",
-      "exportedSha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
-      "learningPath": "写作包/英文翻译题集/56｜请求更具体的反馈.learning.md",
-      "exportedLearningSha256": "6012602695f0e562b757e6091c76af46c67fb1e47428232591ea5baec81a7c99"
+      "topicTitle": "请求更具体的反馈",
+      "path": "写作包/英文翻译题集/请求更具体的反馈.md",
+      "exportedSha256": "ecd01ac8654f262c2d8125e34d1f614d4b77e5a2fe967886e80eb82a6cc2702e",
+      "learningPath": "写作包/英文翻译题集/请求更具体的反馈.learning.md",
+      "exportedLearningSha256": "9239abfec8cb0bbb4f59bc3c894cfa7f1a3518dc9f49f0db464847e89678f217"
     },
     {
       "topicId": "cmvhb8ul1003xsba4witbhxms",
       "sceneId": "cmvhb8u7c0004sba483oi4ub1",
       "contentMode": "writing",
       "packageTitle": "英文翻译题集",
-      "topicTitle": "57｜报告中的客观语气",
-      "path": "写作包/英文翻译题集/57｜报告中的客观语气.md",
-      "exportedSha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
-      "learningPath": "写作包/英文翻译题集/57｜报告中的客观语气.learning.md",
-      "exportedLearningSha256": "6012602695f0e562b757e6091c76af46c67fb1e47428232591ea5baec81a7c99"
+      "topicTitle": "报告中的客观语气",
+      "path": "写作包/英文翻译题集/报告中的客观语气.md",
+      "exportedSha256": "0377ac74e7db37599b0310794cfc728c111b7f919d5bbc74c971b519de59f99f",
+      "learningPath": "写作包/英文翻译题集/报告中的客观语气.learning.md",
+      "exportedLearningSha256": "9239abfec8cb0bbb4f59bc3c894cfa7f1a3518dc9f49f0db464847e89678f217"
     },
     {
       "topicId": "cmvhb8ul1003ysba4852naz20",
       "sceneId": "cmvhb8u7c0004sba483oi4ub1",
       "contentMode": "writing",
       "packageTitle": "英文翻译题集",
-      "topicTitle": "58｜说明数据限制",
-      "path": "写作包/英文翻译题集/58｜说明数据限制.md",
-      "exportedSha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
-      "learningPath": "写作包/英文翻译题集/58｜说明数据限制.learning.md",
-      "exportedLearningSha256": "6012602695f0e562b757e6091c76af46c67fb1e47428232591ea5baec81a7c99"
+      "topicTitle": "说明数据限制",
+      "path": "写作包/英文翻译题集/说明数据限制.md",
+      "exportedSha256": "2bb8501f6af7d31cf68f7489d3aac21b0e2bea0e53725d32560b3ee1b3c45e84",
+      "learningPath": "写作包/英文翻译题集/说明数据限制.learning.md",
+      "exportedLearningSha256": "9239abfec8cb0bbb4f59bc3c894cfa7f1a3518dc9f49f0db464847e89678f217"
     },
     {
       "topicId": "cmvhb8ul1003zsba4v3ssbtdo",
       "sceneId": "cmvhb8u7c0004sba483oi4ub1",
       "contentMode": "writing",
       "packageTitle": "英文翻译题集",
-      "topicTitle": "59｜提出建议",
-      "path": "写作包/英文翻译题集/59｜提出建议.md",
-      "exportedSha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
-      "learningPath": "写作包/英文翻译题集/59｜提出建议.learning.md",
-      "exportedLearningSha256": "6012602695f0e562b757e6091c76af46c67fb1e47428232591ea5baec81a7c99"
+      "topicTitle": "提出建议",
+      "path": "写作包/英文翻译题集/提出建议.md",
+      "exportedSha256": "530edb39b900a5f5e973d06e62532bfdfe9d3a952b02ea75ecc089ca59815821",
+      "learningPath": "写作包/英文翻译题集/提出建议.learning.md",
+      "exportedLearningSha256": "9239abfec8cb0bbb4f59bc3c894cfa7f1a3518dc9f49f0db464847e89678f217"
     },
     {
       "topicId": "cmvhb8ul10040sba42osrvx9k",
       "sceneId": "cmvhb8u7c0004sba483oi4ub1",
       "contentMode": "writing",
       "packageTitle": "英文翻译题集",
-      "topicTitle": "60｜总结主要发现",
-      "path": "写作包/英文翻译题集/60｜总结主要发现.md",
-      "exportedSha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
-      "learningPath": "写作包/英文翻译题集/60｜总结主要发现.learning.md",
-      "exportedLearningSha256": "6012602695f0e562b757e6091c76af46c67fb1e47428232591ea5baec81a7c99"
+      "topicTitle": "总结主要发现",
+      "path": "写作包/英文翻译题集/总结主要发现.md",
+      "exportedSha256": "92485c9ea3e5e7d33d297903f7a80d550dcb6d99d8d02ba08221f139caf4be32",
+      "learningPath": "写作包/英文翻译题集/总结主要发现.learning.md",
+      "exportedLearningSha256": "9239abfec8cb0bbb4f59bc3c894cfa7f1a3518dc9f49f0db464847e89678f217"
     },
     {
       "topicId": "cmvhb8ul10041sba4f48x2fin",
       "sceneId": "cmvhb8u7c0004sba483oi4ub1",
       "contentMode": "writing",
       "packageTitle": "英文翻译题集",
-      "topicTitle": "61｜区分事实与推测",
-      "path": "写作包/英文翻译题集/61｜区分事实与推测.md",
-      "exportedSha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
-      "learningPath": "写作包/英文翻译题集/61｜区分事实与推测.learning.md",
-      "exportedLearningSha256": "6012602695f0e562b757e6091c76af46c67fb1e47428232591ea5baec81a7c99"
+      "topicTitle": "区分事实与推测",
+      "path": "写作包/英文翻译题集/区分事实与推测.md",
+      "exportedSha256": "dff432ddada707872a470c1e6350e61af1533ce104519cd42635352c7ad2593b",
+      "learningPath": "写作包/英文翻译题集/区分事实与推测.learning.md",
+      "exportedLearningSha256": "9239abfec8cb0bbb4f59bc3c894cfa7f1a3518dc9f49f0db464847e89678f217"
     },
     {
       "topicId": "cmvhb8ul10042sba46fx8q7mq",
       "sceneId": "cmvhb8u7c0004sba483oi4ub1",
       "contentMode": "writing",
       "packageTitle": "英文翻译题集",
-      "topicTitle": "62｜研究摘要",
-      "path": "写作包/英文翻译题集/62｜研究摘要.md",
-      "exportedSha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
-      "learningPath": "写作包/英文翻译题集/62｜研究摘要.learning.md",
-      "exportedLearningSha256": "6012602695f0e562b757e6091c76af46c67fb1e47428232591ea5baec81a7c99"
+      "topicTitle": "研究摘要",
+      "path": "写作包/英文翻译题集/研究摘要.md",
+      "exportedSha256": "1ab81a57482f0413429ea17c1808e888f9a36c03de641292f33d2a6886a473f2",
+      "learningPath": "写作包/英文翻译题集/研究摘要.learning.md",
+      "exportedLearningSha256": "9239abfec8cb0bbb4f59bc3c894cfa7f1a3518dc9f49f0db464847e89678f217"
     },
     {
       "topicId": "cmvhb8ul20043sba418d4u8n9",
       "sceneId": "cmvhb8u7c0004sba483oi4ub1",
       "contentMode": "writing",
       "packageTitle": "英文翻译题集",
-      "topicTitle": "63｜向管理层汇报",
-      "path": "写作包/英文翻译题集/63｜向管理层汇报.md",
-      "exportedSha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
-      "learningPath": "写作包/英文翻译题集/63｜向管理层汇报.learning.md",
-      "exportedLearningSha256": "6012602695f0e562b757e6091c76af46c67fb1e47428232591ea5baec81a7c99"
+      "topicTitle": "向管理层汇报",
+      "path": "写作包/英文翻译题集/向管理层汇报.md",
+      "exportedSha256": "a42c195ea41977646cc59da58355f94c747ae135aadd9e9e3064d888d1dd6ba1",
+      "learningPath": "写作包/英文翻译题集/向管理层汇报.learning.md",
+      "exportedLearningSha256": "9239abfec8cb0bbb4f59bc3c894cfa7f1a3518dc9f49f0db464847e89678f217"
     },
     {
       "topicId": "cmvhb8ul20044sba4v8i609sv",
       "sceneId": "cmvhb8u7c0004sba483oi4ub1",
       "contentMode": "writing",
       "packageTitle": "英文翻译题集",
-      "topicTitle": "64｜解释预算变化",
-      "path": "写作包/英文翻译题集/64｜解释预算变化.md",
-      "exportedSha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
-      "learningPath": "写作包/英文翻译题集/64｜解释预算变化.learning.md",
-      "exportedLearningSha256": "6012602695f0e562b757e6091c76af46c67fb1e47428232591ea5baec81a7c99"
+      "topicTitle": "解释预算变化",
+      "path": "写作包/英文翻译题集/解释预算变化.md",
+      "exportedSha256": "2ce819bedef27468d9ea7f35da700e92f2e12d78a39c204282dcf82b740e2569",
+      "learningPath": "写作包/英文翻译题集/解释预算变化.learning.md",
+      "exportedLearningSha256": "9239abfec8cb0bbb4f59bc3c894cfa7f1a3518dc9f49f0db464847e89678f217"
     },
     {
       "topicId": "cmvhb8ul20045sba45o0eiy2z",
       "sceneId": "cmvhb8u7c0004sba483oi4ub1",
       "contentMode": "writing",
       "packageTitle": "英文翻译题集",
-      "topicTitle": "65｜公共空间的规则",
-      "path": "写作包/英文翻译题集/65｜公共空间的规则.md",
-      "exportedSha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
-      "learningPath": "写作包/英文翻译题集/65｜公共空间的规则.learning.md",
-      "exportedLearningSha256": "6012602695f0e562b757e6091c76af46c67fb1e47428232591ea5baec81a7c99"
+      "topicTitle": "公共空间的规则",
+      "path": "写作包/英文翻译题集/公共空间的规则.md",
+      "exportedSha256": "c4c2d67896458647b74d44f5dc37d3a9b750f0493c5636390eace6db36beb2ba",
+      "learningPath": "写作包/英文翻译题集/公共空间的规则.learning.md",
+      "exportedLearningSha256": "9239abfec8cb0bbb4f59bc3c894cfa7f1a3518dc9f49f0db464847e89678f217"
     },
     {
       "topicId": "cmvhb8ul20046sba4coadnu2m",
       "sceneId": "cmvhb8u7c0004sba483oi4ub1",
       "contentMode": "writing",
       "packageTitle": "英文翻译题集",
-      "topicTitle": "66｜算法推荐的影响",
-      "path": "写作包/英文翻译题集/66｜算法推荐的影响.md",
-      "exportedSha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
-      "learningPath": "写作包/英文翻译题集/66｜算法推荐的影响.learning.md",
-      "exportedLearningSha256": "6012602695f0e562b757e6091c76af46c67fb1e47428232591ea5baec81a7c99"
+      "topicTitle": "算法推荐的影响",
+      "path": "写作包/英文翻译题集/算法推荐的影响.md",
+      "exportedSha256": "c911dab513f4e72a4d005b4d74f0c2d7eaacb916b63442e5c22dd11502c69b86",
+      "learningPath": "写作包/英文翻译题集/算法推荐的影响.learning.md",
+      "exportedLearningSha256": "9239abfec8cb0bbb4f59bc3c894cfa7f1a3518dc9f49f0db464847e89678f217"
     },
     {
       "topicId": "cmvhb8ul20047sba4igtym1ci",
       "sceneId": "cmvhb8u7c0004sba483oi4ub1",
       "contentMode": "writing",
       "packageTitle": "英文翻译题集",
-      "topicTitle": "67｜志愿服务不是单向给予",
-      "path": "写作包/英文翻译题集/67｜志愿服务不是单向给予.md",
-      "exportedSha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
-      "learningPath": "写作包/英文翻译题集/67｜志愿服务不是单向给予.learning.md",
-      "exportedLearningSha256": "6012602695f0e562b757e6091c76af46c67fb1e47428232591ea5baec81a7c99"
+      "topicTitle": "志愿服务不是单向给予",
+      "path": "写作包/英文翻译题集/志愿服务不是单向给予.md",
+      "exportedSha256": "95d7b5e08d4b87651949655a8fbfc5255fda75e976f8280bd331ce048b2622f6",
+      "learningPath": "写作包/英文翻译题集/志愿服务不是单向给予.learning.md",
+      "exportedLearningSha256": "9239abfec8cb0bbb4f59bc3c894cfa7f1a3518dc9f49f0db464847e89678f217"
     },
     {
       "topicId": "cmvhb8ul20048sba4bdc97uxn",
       "sceneId": "cmvhb8u7c0004sba483oi4ub1",
       "contentMode": "writing",
       "packageTitle": "英文翻译题集",
-      "topicTitle": "68｜新闻标题与判断",
-      "path": "写作包/英文翻译题集/68｜新闻标题与判断.md",
-      "exportedSha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
-      "learningPath": "写作包/英文翻译题集/68｜新闻标题与判断.learning.md",
-      "exportedLearningSha256": "6012602695f0e562b757e6091c76af46c67fb1e47428232591ea5baec81a7c99"
+      "topicTitle": "新闻标题与判断",
+      "path": "写作包/英文翻译题集/新闻标题与判断.md",
+      "exportedSha256": "0e9f5565a9dd3273d059b739e9c99949e13a0e6c8d0155daeae4c5906a871ca0",
+      "learningPath": "写作包/英文翻译题集/新闻标题与判断.learning.md",
+      "exportedLearningSha256": "9239abfec8cb0bbb4f59bc3c894cfa7f1a3518dc9f49f0db464847e89678f217"
     },
     {
       "topicId": "cmvhb8ul20049sba4ulcxcrfu",
       "sceneId": "cmvhb8u7c0004sba483oi4ub1",
       "contentMode": "writing",
       "packageTitle": "英文翻译题集",
-      "topicTitle": "69｜无障碍设计",
-      "path": "写作包/英文翻译题集/69｜无障碍设计.md",
-      "exportedSha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
-      "learningPath": "写作包/英文翻译题集/69｜无障碍设计.learning.md",
-      "exportedLearningSha256": "6012602695f0e562b757e6091c76af46c67fb1e47428232591ea5baec81a7c99"
+      "topicTitle": "无障碍设计",
+      "path": "写作包/英文翻译题集/无障碍设计.md",
+      "exportedSha256": "1e32d2644c4ba944f88358ddf7ff4b900e339341d01e3db2c6a9482f19e9aab7",
+      "learningPath": "写作包/英文翻译题集/无障碍设计.learning.md",
+      "exportedLearningSha256": "9239abfec8cb0bbb4f59bc3c894cfa7f1a3518dc9f49f0db464847e89678f217"
     },
     {
       "topicId": "cmvhb8ul3004asba4fg5ztoiu",
       "sceneId": "cmvhb8u7c0004sba483oi4ub1",
       "contentMode": "writing",
       "packageTitle": "英文翻译题集",
-      "topicTitle": "70｜社区协商",
-      "path": "写作包/英文翻译题集/70｜社区协商.md",
-      "exportedSha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
-      "learningPath": "写作包/英文翻译题集/70｜社区协商.learning.md",
-      "exportedLearningSha256": "6012602695f0e562b757e6091c76af46c67fb1e47428232591ea5baec81a7c99"
+      "topicTitle": "社区协商",
+      "path": "写作包/英文翻译题集/社区协商.md",
+      "exportedSha256": "0e38a771879583e70daf678b9b64791b24d3095a37211822e6c0b57cdfd402c5",
+      "learningPath": "写作包/英文翻译题集/社区协商.learning.md",
+      "exportedLearningSha256": "9239abfec8cb0bbb4f59bc3c894cfa7f1a3518dc9f49f0db464847e89678f217"
     },
     {
       "topicId": "cmvhb8ul3004bsba4xtb5yycl",
       "sceneId": "cmvhb8u7c0004sba483oi4ub1",
       "contentMode": "writing",
       "packageTitle": "英文翻译题集",
-      "topicTitle": "71｜数字隐私",
-      "path": "写作包/英文翻译题集/71｜数字隐私.md",
-      "exportedSha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
-      "learningPath": "写作包/英文翻译题集/71｜数字隐私.learning.md",
-      "exportedLearningSha256": "6012602695f0e562b757e6091c76af46c67fb1e47428232591ea5baec81a7c99"
+      "topicTitle": "数字隐私",
+      "path": "写作包/英文翻译题集/数字隐私.md",
+      "exportedSha256": "9adcc37f703e874364f982bfd7937a4b2ecb275a3b3fbaa75e7aac8ea465d81c",
+      "learningPath": "写作包/英文翻译题集/数字隐私.learning.md",
+      "exportedLearningSha256": "9239abfec8cb0bbb4f59bc3c894cfa7f1a3518dc9f49f0db464847e89678f217"
     },
     {
       "topicId": "cmvhb8ul3004csba4cd1dtxoe",
       "sceneId": "cmvhb8u7c0004sba483oi4ub1",
       "contentMode": "writing",
       "packageTitle": "英文翻译题集",
-      "topicTitle": "72｜面对公共分歧",
-      "path": "写作包/英文翻译题集/72｜面对公共分歧.md",
-      "exportedSha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
-      "learningPath": "写作包/英文翻译题集/72｜面对公共分歧.learning.md",
-      "exportedLearningSha256": "6012602695f0e562b757e6091c76af46c67fb1e47428232591ea5baec81a7c99"
+      "topicTitle": "面对公共分歧",
+      "path": "写作包/英文翻译题集/面对公共分歧.md",
+      "exportedSha256": "fe75e6653e9b25860f6202dbaab3965887f512b0c2096447220009cb5f4eea72",
+      "learningPath": "写作包/英文翻译题集/面对公共分歧.learning.md",
+      "exportedLearningSha256": "9239abfec8cb0bbb4f59bc3c894cfa7f1a3518dc9f49f0db464847e89678f217"
     },
     {
       "topicId": "cmvhb8ul3004dsba45lygwom6",
       "sceneId": "cmvhb8u7c0004sba483oi4ub1",
       "contentMode": "writing",
       "packageTitle": "英文翻译题集",
-      "topicTitle": "73｜展览中的一件作品",
-      "path": "写作包/英文翻译题集/73｜展览中的一件作品.md",
-      "exportedSha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
-      "learningPath": "写作包/英文翻译题集/73｜展览中的一件作品.learning.md",
-      "exportedLearningSha256": "6012602695f0e562b757e6091c76af46c67fb1e47428232591ea5baec81a7c99"
+      "topicTitle": "展览中的一件作品",
+      "path": "写作包/英文翻译题集/展览中的一件作品.md",
+      "exportedSha256": "55434ed67ed11a42d60c81b62cb5d2cf4cee54cea8ced317a77345fd1ab8eb19",
+      "learningPath": "写作包/英文翻译题集/展览中的一件作品.learning.md",
+      "exportedLearningSha256": "9239abfec8cb0bbb4f59bc3c894cfa7f1a3518dc9f49f0db464847e89678f217"
     },
     {
       "topicId": "cmvhb8ul3004esba4a8gyo8ul",
       "sceneId": "cmvhb8u7c0004sba483oi4ub1",
       "contentMode": "writing",
       "packageTitle": "英文翻译题集",
-      "topicTitle": "74｜翻译并非逐词替换",
-      "path": "写作包/英文翻译题集/74｜翻译并非逐词替换.md",
-      "exportedSha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
-      "learningPath": "写作包/英文翻译题集/74｜翻译并非逐词替换.learning.md",
-      "exportedLearningSha256": "6012602695f0e562b757e6091c76af46c67fb1e47428232591ea5baec81a7c99"
+      "topicTitle": "翻译并非逐词替换",
+      "path": "写作包/英文翻译题集/翻译并非逐词替换.md",
+      "exportedSha256": "7211c139bf875fa32eff2da0e73bb31e21fc1ec0db7db68ad53487f823baa5f2",
+      "learningPath": "写作包/英文翻译题集/翻译并非逐词替换.learning.md",
+      "exportedLearningSha256": "9239abfec8cb0bbb4f59bc3c894cfa7f1a3518dc9f49f0db464847e89678f217"
     },
     {
       "topicId": "cmvhb8ul3004fsba4pb2n6lli",
       "sceneId": "cmvhb8u7c0004sba483oi4ub1",
       "contentMode": "writing",
       "packageTitle": "英文翻译题集",
-      "topicTitle": "75｜记忆与事实",
-      "path": "写作包/英文翻译题集/75｜记忆与事实.md",
-      "exportedSha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
-      "learningPath": "写作包/英文翻译题集/75｜记忆与事实.learning.md",
-      "exportedLearningSha256": "6012602695f0e562b757e6091c76af46c67fb1e47428232591ea5baec81a7c99"
+      "topicTitle": "记忆与事实",
+      "path": "写作包/英文翻译题集/记忆与事实.md",
+      "exportedSha256": "eef8393b43be048862d105b36fbe60bb50f07e651071e2e3b140730c4371b824",
+      "learningPath": "写作包/英文翻译题集/记忆与事实.learning.md",
+      "exportedLearningSha256": "9239abfec8cb0bbb4f59bc3c894cfa7f1a3518dc9f49f0db464847e89678f217"
     },
     {
       "topicId": "cmvhb8ul3004gsba40vl3ey13",
       "sceneId": "cmvhb8u7c0004sba483oi4ub1",
       "contentMode": "writing",
       "packageTitle": "英文翻译题集",
-      "topicTitle": "76｜为什么要保存地方故事",
-      "path": "写作包/英文翻译题集/76｜为什么要保存地方故事.md",
-      "exportedSha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
-      "learningPath": "写作包/英文翻译题集/76｜为什么要保存地方故事.learning.md",
-      "exportedLearningSha256": "6012602695f0e562b757e6091c76af46c67fb1e47428232591ea5baec81a7c99"
+      "topicTitle": "为什么要保存地方故事",
+      "path": "写作包/英文翻译题集/为什么要保存地方故事.md",
+      "exportedSha256": "f1e24864c3acef5b454470fce7c342ae7c3e1493eaa059f91d73d74f4210ccfa",
+      "learningPath": "写作包/英文翻译题集/为什么要保存地方故事.learning.md",
+      "exportedLearningSha256": "9239abfec8cb0bbb4f59bc3c894cfa7f1a3518dc9f49f0db464847e89678f217"
     },
     {
       "topicId": "cmvhb8ul4004hsba4925qid6b",
       "sceneId": "cmvhb8u7c0004sba483oi4ub1",
       "contentMode": "writing",
       "packageTitle": "英文翻译题集",
-      "topicTitle": "77｜理解陌生的习惯",
-      "path": "写作包/英文翻译题集/77｜理解陌生的习惯.md",
-      "exportedSha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
-      "learningPath": "写作包/英文翻译题集/77｜理解陌生的习惯.learning.md",
-      "exportedLearningSha256": "6012602695f0e562b757e6091c76af46c67fb1e47428232591ea5baec81a7c99"
+      "topicTitle": "理解陌生的习惯",
+      "path": "写作包/英文翻译题集/理解陌生的习惯.md",
+      "exportedSha256": "e9dbf213911424988f365c7307477383ff611cb696dfc04f720bade58f720d55",
+      "learningPath": "写作包/英文翻译题集/理解陌生的习惯.learning.md",
+      "exportedLearningSha256": "9239abfec8cb0bbb4f59bc3c894cfa7f1a3518dc9f49f0db464847e89678f217"
     },
     {
       "topicId": "cmvhb8ul4004isba47u14jqp3",
       "sceneId": "cmvhb8u7c0004sba483oi4ub1",
       "contentMode": "writing",
       "packageTitle": "英文翻译题集",
-      "topicTitle": "78｜一段短评",
-      "path": "写作包/英文翻译题集/78｜一段短评.md",
-      "exportedSha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
-      "learningPath": "写作包/英文翻译题集/78｜一段短评.learning.md",
-      "exportedLearningSha256": "6012602695f0e562b757e6091c76af46c67fb1e47428232591ea5baec81a7c99"
+      "topicTitle": "一段短评",
+      "path": "写作包/英文翻译题集/一段短评.md",
+      "exportedSha256": "0098f2b70eca957677a6f7081fe0651df9766467e253f1553309e63610f4bcb4",
+      "learningPath": "写作包/英文翻译题集/一段短评.learning.md",
+      "exportedLearningSha256": "9239abfec8cb0bbb4f59bc3c894cfa7f1a3518dc9f49f0db464847e89678f217"
     },
     {
       "topicId": "cmvhb8ul4004jsba46u2tf8a3",
       "sceneId": "cmvhb8u7c0004sba483oi4ub1",
       "contentMode": "writing",
       "packageTitle": "英文翻译题集",
-      "topicTitle": "79｜博物馆里的说明文字",
-      "path": "写作包/英文翻译题集/79｜博物馆里的说明文字.md",
-      "exportedSha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
-      "learningPath": "写作包/英文翻译题集/79｜博物馆里的说明文字.learning.md",
-      "exportedLearningSha256": "6012602695f0e562b757e6091c76af46c67fb1e47428232591ea5baec81a7c99"
+      "topicTitle": "博物馆里的说明文字",
+      "path": "写作包/英文翻译题集/博物馆里的说明文字.md",
+      "exportedSha256": "a9791e64cc76353b50f2ae509bceb56fff6358316b382a56e5db8a79fb29671a",
+      "learningPath": "写作包/英文翻译题集/博物馆里的说明文字.learning.md",
+      "exportedLearningSha256": "9239abfec8cb0bbb4f59bc3c894cfa7f1a3518dc9f49f0db464847e89678f217"
     },
     {
       "topicId": "cmvhb8ul4004ksba4h8sujv5q",
       "sceneId": "cmvhb8u7c0004sba483oi4ub1",
       "contentMode": "writing",
       "packageTitle": "英文翻译题集",
-      "topicTitle": "80｜保持好奇",
-      "path": "写作包/英文翻译题集/80｜保持好奇.md",
-      "exportedSha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
-      "learningPath": "写作包/英文翻译题集/80｜保持好奇.learning.md",
-      "exportedLearningSha256": "6012602695f0e562b757e6091c76af46c67fb1e47428232591ea5baec81a7c99"
+      "topicTitle": "保持好奇",
+      "path": "写作包/英文翻译题集/保持好奇.md",
+      "exportedSha256": "f888dfda6f9ab71890c85ccec1b427fa9e497ca9f6d47543d81a32ec1b5595f5",
+      "learningPath": "写作包/英文翻译题集/保持好奇.learning.md",
+      "exportedLearningSha256": "9239abfec8cb0bbb4f59bc3c894cfa7f1a3518dc9f49f0db464847e89678f217"
     },
     {
       "topicId": "cmu174qtd0003sbm8yh3l1ehf",

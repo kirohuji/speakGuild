@@ -6,6 +6,10 @@
  *   pnpm docs:sync-learning      .learning.md -> 数据库（不更新教学正文）
  *   pnpm docs:sync -- --dry-run  只预览，不写数据库
  *   pnpm docs:sync -- --force    忽略数据库侧变化，以本地 Markdown 强制覆盖
+ *
+ * 翻译题（writing.genre=translation）会把题目写进教学 Markdown 的 Front Matter：
+ *   writing.source / writing.reference / writing.hint / ...
+ * 同步时：正文回写 teachingMarkdown，writing.* 回写 contentConfig.writing。
  */
 import { createHash } from 'crypto'
 import { existsSync, mkdirSync, readFileSync, writeFileSync } from 'fs'
@@ -63,9 +67,31 @@ type LearningConfig = {
   exercises?: { enabled?: boolean; pipeline?: unknown[] }
 }
 
+type TranslationWritingFrontmatter = {
+  genre: 'translation'
+  direction: 'zh_to_en' | 'en_to_zh'
+  scope: 'sentence' | 'article'
+  sourceTitle?: string
+  /** 句子/篇章原文：学习者看到并翻译的文本 */
+  source: string
+  reference?: string
+  hint?: string
+  referenceExplanation?: string
+  minWords?: number
+  maxWords?: number
+  segments?: Array<{
+    id?: string
+    source: string
+    reference?: string
+    hint?: string
+    referenceExplanation?: string
+  }>
+}
+
 type ParsedDocument = {
   teachingMarkdown: string
   learning?: LearningConfig
+  writing?: TranslationWritingFrontmatter
 }
 
 function normalizeMaterial(value: string) {
@@ -111,6 +137,220 @@ function parseChunkModels(value: unknown, path: string): ChunkModelConfig[] | un
     models.push({ structure, meaning, examples, notes })
   }
   return models
+}
+
+function parseTranslationWriting(raw: unknown, path: string): TranslationWritingFrontmatter {
+  if (!raw || typeof raw !== 'object' || Array.isArray(raw)) {
+    throw new Error(`${path} 的 writing 必须是对象。`)
+  }
+  const value = raw as Record<string, unknown>
+  if (value.genre !== 'translation') {
+    throw new Error(`${path} 的 writing.genre 目前仅支持 translation。`)
+  }
+  const direction = value.direction
+  const scope = value.scope
+  if (direction !== 'zh_to_en' && direction !== 'en_to_zh') {
+    throw new Error(`${path} 的 writing.direction 必须是 zh_to_en 或 en_to_zh。`)
+  }
+  if (scope !== 'sentence' && scope !== 'article') {
+    throw new Error(`${path} 的 writing.scope 必须是 sentence 或 article。`)
+  }
+
+  const segmentsRaw = value.segments
+  let segments: TranslationWritingFrontmatter['segments']
+  if (segmentsRaw !== undefined) {
+    if (!Array.isArray(segmentsRaw) || !segmentsRaw.length) {
+      throw new Error(`${path} 的 writing.segments 必须是非空数组。`)
+    }
+    segments = segmentsRaw.map((item, index) => {
+      if (!item || typeof item !== 'object' || Array.isArray(item)) {
+        throw new Error(`${path} 的 writing.segments[${index + 1}] 必须是对象。`)
+      }
+      const segment = item as Record<string, unknown>
+      const source = typeof segment.source === 'string' ? segment.source.trim() : ''
+      if (!source) throw new Error(`${path} 的 writing.segments[${index + 1}].source 不能为空。`)
+      return {
+        id: typeof segment.id === 'string' && segment.id.trim() ? segment.id.trim() : `s${index + 1}`,
+        source,
+        reference: typeof segment.reference === 'string' ? segment.reference : undefined,
+        hint: typeof segment.hint === 'string' ? segment.hint : undefined,
+        referenceExplanation: typeof segment.referenceExplanation === 'string' ? segment.referenceExplanation : undefined,
+      }
+    })
+  }
+
+  const source = typeof value.source === 'string' ? value.source.trim() : (segments?.map((item) => item.source).join('\n\n').trim() ?? '')
+  if (!source) throw new Error(`${path} 的 writing.source（句子原文）不能为空。`)
+
+  return {
+    genre: 'translation',
+    direction,
+    scope,
+    sourceTitle: typeof value.sourceTitle === 'string' ? value.sourceTitle.trim() : undefined,
+    source,
+    reference: typeof value.reference === 'string' ? value.reference : undefined,
+    hint: typeof value.hint === 'string' ? value.hint : undefined,
+    referenceExplanation: typeof value.referenceExplanation === 'string' ? value.referenceExplanation : undefined,
+    minWords: typeof value.minWords === 'number' ? value.minWords : undefined,
+    maxWords: typeof value.maxWords === 'number' ? value.maxWords : undefined,
+    segments,
+  }
+}
+
+function writingFrontmatterFromContentConfig(contentConfig: unknown): TranslationWritingFrontmatter | undefined {
+  if (!contentConfig || typeof contentConfig !== 'object' || Array.isArray(contentConfig)) return undefined
+  const writing = (contentConfig as Record<string, unknown>).writing
+  if (!writing || typeof writing !== 'object' || Array.isArray(writing)) return undefined
+  const value = writing as Record<string, unknown>
+  if (value.genre !== 'translation') return undefined
+  const direction = value.direction
+  const scope = value.scope
+  if (direction !== 'zh_to_en' && direction !== 'en_to_zh') return undefined
+  if (scope !== 'sentence' && scope !== 'article') return undefined
+
+  const segments = Array.isArray(value.segments)
+    ? value.segments
+      .filter((item): item is Record<string, unknown> => Boolean(item) && typeof item === 'object' && !Array.isArray(item))
+      .map((item, index) => ({
+        id: typeof item.id === 'string' && item.id.trim() ? item.id.trim() : `s${index + 1}`,
+        source: String(item.source ?? ''),
+        reference: typeof item.reference === 'string' ? item.reference : undefined,
+        hint: typeof item.hint === 'string' ? item.hint : undefined,
+        referenceExplanation: typeof item.referenceExplanation === 'string' ? item.referenceExplanation : undefined,
+      }))
+      .filter((item) => item.source.trim())
+    : undefined
+
+  const source = typeof value.sourceText === 'string' && value.sourceText.trim()
+    ? value.sourceText.trim()
+    : (segments?.map((item) => item.source).join('\n\n').trim() ?? '')
+  if (!source) return undefined
+
+  const first = segments?.[0]
+  const flatFields = scope === 'sentence'
+    ? {
+        reference: typeof value.reference === 'string' ? value.reference : first?.reference,
+        hint: typeof value.hint === 'string' ? value.hint : first?.hint,
+        referenceExplanation: typeof value.referenceExplanation === 'string'
+          ? value.referenceExplanation
+          : first?.referenceExplanation,
+      }
+    : {
+        reference: typeof value.reference === 'string' ? value.reference : undefined,
+        hint: typeof value.hint === 'string' ? value.hint : undefined,
+        referenceExplanation: typeof value.referenceExplanation === 'string'
+          ? value.referenceExplanation
+          : undefined,
+      }
+  return {
+    genre: 'translation',
+    direction,
+    scope,
+    sourceTitle: typeof value.sourceTitle === 'string' ? value.sourceTitle : undefined,
+    source,
+    ...flatFields,
+    minWords: typeof value.minWords === 'number' ? value.minWords : undefined,
+    maxWords: typeof value.maxWords === 'number' ? value.maxWords : undefined,
+    segments: scope === 'article' ? segments : undefined,
+  }
+}
+
+function writingConfigForYaml(writing: TranslationWritingFrontmatter) {
+  const payload: Record<string, unknown> = {
+    genre: writing.genre,
+    direction: writing.direction,
+    scope: writing.scope,
+  }
+  if (writing.sourceTitle) payload.sourceTitle = writing.sourceTitle
+  payload.source = writing.source
+  if (writing.reference !== undefined) payload.reference = writing.reference
+  if (writing.hint !== undefined) payload.hint = writing.hint
+  if (writing.referenceExplanation !== undefined) payload.referenceExplanation = writing.referenceExplanation
+  if (writing.minWords !== undefined) payload.minWords = writing.minWords
+  if (writing.maxWords !== undefined) payload.maxWords = writing.maxWords
+  if (writing.scope === 'article' && writing.segments?.length) {
+    payload.segments = writing.segments.map((segment, index) => {
+      const item: Record<string, unknown> = {
+        id: segment.id || `s${index + 1}`,
+        source: segment.source,
+      }
+      if (segment.reference !== undefined) item.reference = segment.reference
+      if (segment.hint !== undefined) item.hint = segment.hint
+      if (segment.referenceExplanation !== undefined) item.referenceExplanation = segment.referenceExplanation
+      return item
+    })
+  }
+  return payload
+}
+
+function documentWithWritingFrontmatter(writing: TranslationWritingFrontmatter | undefined, teachingMarkdown: string) {
+  if (!writing) return teachingMarkdown
+  const frontmatter = dump({ writing: writingConfigForYaml(writing) }, { noRefs: true, lineWidth: -1, quotingType: '"', forceQuotes: false })
+  const body = teachingMarkdown.replace(/^\uFEFF/, '')
+  return body ? `---\n${frontmatter}---\n${body.startsWith('\n') ? body.slice(1) : body}` : `---\n${frontmatter}---\n`
+}
+
+function mergeTranslationWritingIntoContentConfig(contentConfig: unknown, writing: TranslationWritingFrontmatter) {
+  const previous = contentConfig && typeof contentConfig === 'object' && !Array.isArray(contentConfig)
+    ? { ...(contentConfig as Record<string, unknown>) }
+    : {}
+  const previousWriting = previous.writing && typeof previous.writing === 'object' && !Array.isArray(previous.writing)
+    ? { ...(previous.writing as Record<string, unknown>) }
+    : {}
+
+  const segments = writing.scope === 'article' && writing.segments?.length
+    ? writing.segments.map((segment, index) => ({
+      id: segment.id || `s${index + 1}`,
+      source: segment.source,
+      reference: segment.reference ?? '',
+      hint: segment.hint ?? '',
+      referenceExplanation: segment.referenceExplanation ?? '',
+    }))
+    : [{
+      id: 's1',
+      source: writing.source,
+      reference: writing.reference ?? String(previousWriting.segments && Array.isArray(previousWriting.segments) ? (previousWriting.segments[0] as any)?.reference ?? '' : ''),
+      hint: writing.hint ?? String(previousWriting.segments && Array.isArray(previousWriting.segments) ? (previousWriting.segments[0] as any)?.hint ?? '' : ''),
+      referenceExplanation: writing.referenceExplanation ?? String(previousWriting.segments && Array.isArray(previousWriting.segments) ? (previousWriting.segments[0] as any)?.referenceExplanation ?? '' : ''),
+    }]
+
+  return {
+    ...previous,
+    writing: {
+      ...previousWriting,
+      genre: 'translation',
+      direction: writing.direction,
+      scope: writing.scope,
+      sourceTitle: writing.sourceTitle ?? previousWriting.sourceTitle ?? '',
+      sourceText: writing.source,
+      segments,
+      minWords: writing.minWords ?? previousWriting.minWords ?? 0,
+      maxWords: writing.maxWords ?? previousWriting.maxWords ?? 300,
+    },
+  }
+}
+
+function parseTeachingFile(content: string, path: string): ParsedDocument {
+  const match = content.match(/^---\r?\n([\s\S]*?)\r?\n---\r?\n?/)
+  if (!match) return { teachingMarkdown: content }
+  let frontmatter: unknown
+  try {
+    frontmatter = load(match[1])
+  } catch (error) {
+    throw new Error(`${path} 的 Front Matter 无法解析：${error instanceof Error ? error.message : String(error)}`)
+  }
+  if (!frontmatter || typeof frontmatter !== 'object' || Array.isArray(frontmatter)) {
+    return { teachingMarkdown: content }
+  }
+  const record = frontmatter as Record<string, unknown>
+  if (!('writing' in record)) {
+    // 非本同步器管理的 Front Matter（例如旧文档），按原样作为教学正文处理。
+    return { teachingMarkdown: content }
+  }
+  return {
+    teachingMarkdown: content.slice(match[0].length),
+    writing: parseTranslationWriting(record.writing, path),
+  }
 }
 
 function parseDocument(content: string, path: string): ParsedDocument {
@@ -364,6 +604,7 @@ async function exportDocuments(prisma: PrismaClient, learningOnly = false) {
       id: true,
       title: true,
       teachingMarkdown: true,
+      contentConfig: true,
       metadata: true,
       ...topicLearningSelect,
       scene: { select: { id: true, title: true, contentMode: true, sortOrder: true } },
@@ -379,7 +620,8 @@ async function exportDocuments(prisma: PrismaClient, learningOnly = false) {
     const absolutePath = existingDocument
       ? resolveManifestPath(existingDocument.path)
       : uniqueDocumentPath(usedPaths, mode, topic.scene.title, topic.title, topic.id)
-    const content = topic.teachingMarkdown ?? ''
+    const writing = writingFrontmatterFromContentConfig(topic.contentConfig)
+    const content = documentWithWritingFrontmatter(writing, topic.teachingMarkdown ?? '')
     const learningContent = documentWithLearningConfig(learningConfigFromTopic(topic, topic.id))
     const learningAbsolutePath = absolutePath.replace(/\.md$/i, '.learning.md')
     mkdirSync(dirname(absolutePath), { recursive: true })
@@ -631,7 +873,13 @@ async function syncLearningConfig(tx: Tx, topicId: string, config: LearningConfi
 async function syncDocuments(prisma: PrismaClient, dryRun: boolean, force: boolean, learningOnly = false) {
   const manifest = readManifest()
   const missing: string[] = []
-  const changed: Array<ManifestDocument & { content: string; learning?: LearningConfig; learningContent?: string }> = []
+  const changed: Array<ManifestDocument & {
+    content: string
+    teachingMarkdown: string
+    writing?: TranslationWritingFrontmatter
+    learning?: LearningConfig
+    learningContent?: string
+  }> = []
   const databaseChanged: string[] = []
   const conflicts: string[] = []
   let unchanged = 0
@@ -639,7 +887,7 @@ async function syncDocuments(prisma: PrismaClient, dryRun: boolean, force: boole
   const databaseTopics = await prisma.trainingTopic.findMany({
     where: { id: { in: manifest.documents.map((document) => document.topicId) } },
     select: {
-      id: true, sceneId: true, teachingMarkdown: true, metadata: true,
+      id: true, sceneId: true, teachingMarkdown: true, contentConfig: true, metadata: true,
       ...topicLearningSelect,
     },
   })
@@ -658,7 +906,13 @@ async function syncDocuments(prisma: PrismaClient, dryRun: boolean, force: boole
     if (topic.sceneId !== document.sceneId) {
       throw new Error(`话题所属学习包已变化：${document.path}。请重新运行 pnpm docs:export。`)
     }
-    const content = learningOnly ? (topic.teachingMarkdown ?? '') : readFileSync(absolutePath, 'utf8')
+    const rawContent = learningOnly ? '' : readFileSync(absolutePath, 'utf8')
+    const parsedTeaching = learningOnly ? { teachingMarkdown: topic.teachingMarkdown ?? '' } : parseTeachingFile(rawContent, document.path)
+    const content = learningOnly
+      ? documentWithWritingFrontmatter(writingFrontmatterFromContentConfig(topic.contentConfig), topic.teachingMarkdown ?? '')
+      : rawContent
+    const teachingMarkdown = parsedTeaching.teachingMarkdown
+    const writing = parsedTeaching.writing
     const learningContent = learningAbsolutePath && existsSync(learningAbsolutePath) ? readFileSync(learningAbsolutePath, 'utf8') : undefined
     const learning = learningContent === undefined ? undefined : parseDocument(learningContent, document.learningPath!).learning
     if (learningContent !== undefined && !learning) throw new Error(`${document.learningPath} 缺少 learning Front Matter。`)
@@ -666,8 +920,12 @@ async function syncDocuments(prisma: PrismaClient, dryRun: boolean, force: boole
     const databaseLearningContent = learning
       ? documentWithLearningConfig(learningConfigFromTopic(topic, topic.id))
       : undefined
+    const databaseTeachingContent = documentWithWritingFrontmatter(
+      writingFrontmatterFromContentConfig(topic.contentConfig),
+      topic.teachingMarkdown ?? '',
+    )
     const localHash = sha256(content)
-    const databaseHash = sha256(topic.teachingMarkdown ?? '')
+    const databaseHash = sha256(databaseTeachingContent)
     // 学习配置按重新序列化后的文本比较。手写 YAML 的缩进和 js-yaml 从数据库导出的缩进不同，不能把这种字节差异当成数据库被改过。
     const rawLearningHash = learningContent === undefined ? undefined : sha256(learningContent)
     const learningLocalHash = learning ? sha256(documentWithLearningConfig(learning)) : undefined
@@ -695,7 +953,7 @@ async function syncDocuments(prisma: PrismaClient, dryRun: boolean, force: boole
       ? learningLocalHash !== undefined && (learningLocalHash === learningBaseline || rawLearningHash === learningBaseline)
       : localHash === document.exportedSha256 && (learningLocalHash === undefined || learningLocalHash === learningBaseline || rawLearningHash === learningBaseline)
     if (!localChanged) unchanged++
-    else if (force || !dbChanged) changed.push({ ...document, content, learning, learningContent })
+    else if (force || !dbChanged) changed.push({ ...document, content, teachingMarkdown, writing, learning, learningContent })
     else if (localMatchesExport) databaseChanged.push(document.path)
     else conflicts.push(document.path)
   }
@@ -731,7 +989,21 @@ async function syncDocuments(prisma: PrismaClient, dryRun: boolean, force: boole
       console.log(`  [${index + 1}/${changed.length}] ${document.path}`)
       await prisma.$transaction(
         async (tx) => {
-          if (!learningOnly) await tx.trainingTopic.update({ where: { id: document.topicId }, data: { teachingMarkdown: document.content } })
+          if (!learningOnly) {
+            const existing = await tx.trainingTopic.findUniqueOrThrow({
+              where: { id: document.topicId },
+              select: { contentConfig: true },
+            })
+            await tx.trainingTopic.update({
+              where: { id: document.topicId },
+              data: {
+                teachingMarkdown: document.teachingMarkdown,
+                ...(document.writing
+                  ? { contentConfig: mergeTranslationWritingIntoContentConfig(existing.contentConfig, document.writing) as Prisma.InputJsonValue }
+                  : {}),
+              },
+            })
+          }
           if (document.learning) await syncLearningConfig(tx, document.topicId, document.learning, document.learningPath ?? document.path)
         },
         { maxWait: 10_000, timeout: 180_000 },
