@@ -1612,7 +1612,7 @@ Keep the result easy to scan on a phone: summary at most 90 Chinese characters; 
       learnerAnswer: (answerById.get(String(segment.id ?? `s${index + 1}`)) ?? '').slice(0, 3000),
     })) : [];
     if (!segments.length || !segments.some((segment: any) => segment.learnerAnswer.trim())) throw new BadRequestException('翻译内容为空');
-    const system = `You are a bilingual translation coach. Return one valid JSON object only. Required shape:
+    const system = `You are a bilingual translation coach for Chinese ESL learners. Return one valid JSON object only. Required shape:
 {
   "overallScore": 0-100,
   "summary": "Chinese summary of overall translation quality",
@@ -1623,9 +1623,36 @@ Keep the result easy to scan on a phone: summary at most 90 Chinese characters; 
   "improvements": ["Chinese improvement with concrete evidence"],
   "nextStepSuggestion": "Chinese suggestion"
 }
-Judge meaning fidelity, naturalness, grammar and register. Reference translation is one valid option, not an answer key: accept semantically equivalent wording and word order. Optional referenceExplanation is editor guidance only; do not quote it verbatim to the learner. Give feedback for every segment; do not write a complete model translation for an article.
-Always return the three dimension rows and feedback for every segment. Return 0-5 concise corrections and never invent an original excerpt. Keep this easy to scan on a phone: summary at most 90 Chinese characters; each comment and suggestion at most 70 Chinese characters; return at most 3 strengths and 3 improvements; use short complete sentences, not Markdown or long paragraphs.`;
-    const text = await this.generateWritingJson(llmConfig, system, JSON.stringify({ topic: topicInfo, direction: writing.direction, scope: writing.scope, segments }), 3600);
+
+Primary job: judge whether the learner conveyed the SOURCE meaning in the target language. Do NOT grade by string similarity to the reference.
+
+Scoring contract (strict):
+1. Meaning first. Compare learner answer to the source text. If the full meaning is preserved (who/what/when/where/why, negation, modality, tense/aspect that changes meaning, key relations), fidelity must be high even when wording, word order, synonyms, or sentence structure differ from the reference.
+2. Reference is ONE valid example, never the only correct answer and never a wording checklist. Do not deduct because the learner used different but natural synonyms, paraphrases, clause order, articles, or British/American variants.
+3. Do NOT list "differs from reference" as an error. Only mark meaning|grammar|collocation|register issues that would confuse a native reader or change the source meaning.
+4. Corrections: only real mistakes. Prefer null/empty corrections when the translation is already acceptable. Never invent an original excerpt. Never "correct" acceptable paraphrases toward the reference wording.
+5. acceptableExpression: optional short alternative only when the learner's wording is unclear or unnatural; omit it when meaning is already clear and natural.
+6. Score bands for overallScore and fidelity:
+   - 90-100: meaning fully conveyed; natural enough; only tiny polish left
+   - 80-89: meaning fully or almost fully conveyed; minor naturalness/grammar issues that do not block understanding
+   - 65-79: main meaning mostly right, but one important detail is missing/distorted OR several noticeable language issues
+   - below 65: serious meaning loss, wrong polarity/modality, or hard to understand
+7. If meaning is fully conveyed and language is readable, overallScore should usually be ≥ 85. Do not keep scores in the 60s merely because the wording is not identical to the reference.
+
+Always return the three dimension rows and feedback for every segment. Optional referenceExplanation is editor guidance only; do not quote it verbatim. Do not write a complete model translation for an article.
+Keep this easy to scan on a phone: summary at most 90 Chinese characters; each comment and suggestion at most 70 Chinese characters; return at most 3 strengths and 3 improvements; use short complete sentences, not Markdown or long paragraphs.`;
+    const text = await this.generateWritingJson(
+      llmConfig,
+      system,
+      JSON.stringify({
+        topic: topicInfo,
+        direction: writing.direction,
+        scope: writing.scope,
+        gradingNote: 'Evaluate each learnerAnswer against its source for meaning. Treat reference as an example only.',
+        segments,
+      }),
+      3600,
+    );
     return { analysis: parseWritingAnalysis(text), raw: text };
   }
 

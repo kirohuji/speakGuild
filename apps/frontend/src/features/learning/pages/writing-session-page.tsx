@@ -82,6 +82,7 @@ function WritingSessionPageContent() {
   const fetchUnitDetail = useLearningStore((state) => state.fetchUnitDetail)
   const setImmersiveMode = useLayoutStore((state) => state.setImmersiveMode)
   const [phase, setPhase] = useState<WritingPhase>(() => searchParams.get('mode') === 'write' ? 'write' : 'prepare')
+  const [writeView, setWriteView] = useState<'editor' | 'analysis'>('editor')
   const [guideOpen, setGuideOpen] = useState(false)
 
   useEffect(() => {
@@ -94,12 +95,18 @@ function WritingSessionPageContent() {
     if (searchParams.get('mode') === 'write') setPhase('write')
   }, [topicId, searchParams])
 
+  // 切题 / 退出练习时回到练习态宽度
+  useEffect(() => {
+    setWriteView('editor')
+  }, [topicId])
+
   useEffect(() => {
     setImmersiveMode(phase === 'write')
     return () => setImmersiveMode(false)
   }, [phase, setImmersiveMode])
 
   const enterWrite = useCallback(() => {
+    setWriteView('editor')
     setPhase('write')
     setSearchParams((current) => {
       const next = new URLSearchParams(current)
@@ -109,6 +116,7 @@ function WritingSessionPageContent() {
   }, [setSearchParams])
 
   const exitWrite = useCallback(() => {
+    setWriteView('editor')
     setPhase('prepare')
     setSearchParams((current) => {
       const next = new URLSearchParams(current)
@@ -170,6 +178,7 @@ function WritingSessionPageContent() {
     unitTitle: unit.title,
     onClose: exitWrite,
     onOpenGuide: openGuide,
+    onViewModeChange: setWriteView,
   }
   const translationProps = {
     ...editorProps,
@@ -199,12 +208,20 @@ function WritingSessionPageContent() {
       ? <TranslationEditor {...translationProps} embedded />
       : <WritingEditor {...editorProps} embedded />
 
+  const analysisOpen = writeView === 'analysis'
+
   return (
     <>
       {prepare}
       <Dialog open={phase === 'write'} onOpenChange={(open) => { if (!open) exitWrite() }}>
         <DialogContent
-          className="app-surface drawer-surface left-0 top-0 !z-[10000] flex h-[100dvh] w-screen max-w-none translate-x-0 translate-y-0 flex-col gap-0 overflow-hidden rounded-none p-0 md:left-[50%] md:top-[50%] md:h-[min(76vh,680px)] md:max-w-3xl md:translate-x-[-50%] md:translate-y-[-50%] md:rounded-2xl [&>button]:hidden"
+          className={cn(
+            'app-surface drawer-surface left-0 top-0 !z-[10000] flex h-[100dvh] w-screen max-w-none translate-x-0 translate-y-0 flex-col gap-0 overflow-hidden rounded-none p-0 md:left-[50%] md:top-[50%] md:translate-x-[-50%] md:translate-y-[-50%] md:rounded-2xl [&>button]:hidden',
+            // 练习保持原宽度；评分结果加宽以便左右布局
+            analysisOpen
+              ? 'md:h-[min(84vh,780px)] md:max-w-4xl'
+              : 'md:h-[min(76vh,680px)] md:max-w-3xl',
+          )}
         >
           <DialogTitle className="sr-only">{topic.title}</DialogTitle>
           <DialogDescription className="sr-only">{t('learning.writingPractice')}</DialogDescription>
@@ -731,6 +748,7 @@ function WritingEditor({
   unitTitle,
   onClose,
   onOpenGuide,
+  onViewModeChange,
   review,
   hideRetry = false,
   embedded = false,
@@ -739,6 +757,7 @@ function WritingEditor({
   unitTitle: string
   onClose: () => void
   onOpenGuide?: () => void
+  onViewModeChange?: (view: 'editor' | 'analysis') => void
   review?: TopicSessionReviewSnapshot
   hideRetry?: boolean
   /** 桌面 Dialog 内嵌：填满容器，不用 fixed 全屏壳 */
@@ -762,6 +781,10 @@ function WritingEditor({
   useEffect(() => {
     if (session.readOnly) setView('analysis')
   }, [session.readOnly])
+
+  useEffect(() => {
+    onViewModeChange?.(view)
+  }, [onViewModeChange, view])
 
   useEffect(() => {
     if (!session.sessionId || session.readOnly) return
@@ -832,7 +855,14 @@ function WritingEditor({
       </header>
 
       {session.readOnly && view === 'analysis' ? (
-        <main className="min-h-0 flex-1 overflow-y-auto overscroll-contain"><div className="mx-auto max-w-2xl px-4 py-5 pb-[calc(2rem+env(safe-area-inset-bottom,0px))]"><WritingAnalysisPanel analysis={session.analysis} error={session.analysisError} onRetry={hideRetry ? undefined : session.retryAnalysis} /></div></main>
+        <main className="min-h-0 flex-1 overflow-y-auto overscroll-contain">
+          <div className={cn(
+            'mx-auto w-full px-4 py-5',
+            embedded ? 'max-w-none px-6 pb-6' : 'max-w-2xl pb-[calc(2rem+env(safe-area-inset-bottom,0px))]',
+          )}>
+            <WritingAnalysisPanel analysis={session.analysis} error={session.analysisError} onRetry={hideRetry ? undefined : session.retryAnalysis} />
+          </div>
+        </main>
       ) : (
       // 定高 flex 链 + textarea 内滚（与互译一致）。若 min-h-full 被长文撑开，外层滚、内层 maxInner=0，底部点击会早退无反应。
       <div className="flex min-h-0 flex-1 flex-col overflow-hidden" data-writing-scroll-region>
@@ -916,6 +946,7 @@ function TranslationEditor({
   unitTitle,
   onClose,
   onOpenGuide,
+  onViewModeChange,
   review,
   hideRetry = false,
   embedded = false,
@@ -926,6 +957,7 @@ function TranslationEditor({
   unitTitle: string
   onClose: () => void
   onOpenGuide?: () => void
+  onViewModeChange?: (view: 'editor' | 'analysis') => void
   review?: TopicSessionReviewSnapshot
   hideRetry?: boolean
   embedded?: boolean
@@ -980,6 +1012,10 @@ function TranslationEditor({
     if (session.readOnly) setView('analysis')
   }, [session.readOnly])
 
+  useEffect(() => {
+    onViewModeChange?.(view)
+  }, [onViewModeChange, view])
+
   const answeredCount = segments.filter((segment) => (answers[segment.id] ?? '').trim()).length
   const active = segments[activeIndex]
   const response = useMemo(() => ({ direction, scope, answers: segments.map((segment) => ({
@@ -1026,6 +1062,15 @@ function TranslationEditor({
     navigate(`/learning/writing/${nextTopicId}?unitId=${unitId}&mode=write`, { replace: true })
   }
 
+  const playlistIndex = useMemo(
+    () => topicPlaylist.findIndex((item) => item.id === topic.id),
+    [topic.id, topicPlaylist],
+  )
+  const nextPlaylistTopic = useMemo(() => {
+    if (!useTopicPlaylist || playlistIndex < 0) return null
+    return topicPlaylist[playlistIndex + 1] ?? null
+  }, [playlistIndex, topicPlaylist, useTopicPlaylist])
+
   const setSegmentRecording = useCallback((segmentId: string, url: string | null) => {
     setRecordedAudios((current) => {
       const previous = current[segmentId]
@@ -1066,11 +1111,25 @@ function TranslationEditor({
       )}
     >
       <header data-writing-translation-header className="shrink-0 px-4 pb-2.5 pt-3 sm:px-6 sm:pt-4">
-        <div className="mx-auto flex max-w-3xl items-center gap-3">
+        <div className={cn('mx-auto flex items-center gap-3', !isMobile ? 'max-w-none' : 'max-w-3xl')}>
           <span className="flex size-8 shrink-0 items-center justify-center rounded-lg bg-primary/10 text-primary"><Languages className="size-4" /></span>
           <div className="min-w-0 flex-1"><div className="flex items-center gap-2"><Badge variant="secondary" className="h-5 px-1.5 text-[10px]">{direction === 'zh_to_en' ? t('learning.zhToEnBadge') : t('learning.enToZhBadge')}</Badge><span data-writing-translation-meta className="truncate text-[11px] text-muted-foreground">{topic.difficulty}</span></div><h1 className="truncate text-base font-bold leading-snug text-foreground">{config.sourceTitle || topic.title}</h1><p data-writing-translation-meta className="truncate text-[11px] text-muted-foreground">{unitTitle}</p></div>
-          <div className="flex items-center gap-1">
+          <div className="flex shrink-0 items-center gap-1">
             {session.readOnly && <WritingReviewControls view={view} onViewChange={setView} hideRetry={hideRetry} onRetry={() => void session.startNewAttempt().then(() => { setAnswers({}); setRecordedAudios({}); setActiveIndex(0); setView('editor') })} />}
+            {nextPlaylistTopic && (
+              <Button
+                type="button"
+                variant="ghost"
+                size="sm"
+                className="h-8 gap-1 px-2.5 text-primary"
+                onClick={() => selectTopic(nextPlaylistTopic.id)}
+                aria-label={t('learning.nextQuestion')}
+                title={t('learning.nextQuestion')}
+              >
+                {t('learning.nextQuestion')}
+                <ChevronRight className="size-4" />
+              </Button>
+            )}
             {onOpenGuide && <Button type="button" variant="ghost" size="icon-sm" onClick={onOpenGuide} aria-label={t('learning.viewGuide')} title={t('learning.viewGuide')}><BookOpen className="size-4" /></Button>}
             <button type="button" onClick={onClose} className="flex size-7 shrink-0 items-center justify-center rounded-full bg-background/60 text-muted-foreground" aria-label={t('learning.exitTranslation')}><X className="size-3.5" /></button>
           </div>
@@ -1078,7 +1137,19 @@ function TranslationEditor({
       </header>
 
       {session.readOnly && view === 'analysis' ? (
-        <main className="min-h-0 flex-1 overflow-y-auto overscroll-contain"><div className="mx-auto max-w-3xl px-4 py-5 pb-safe"><WritingAnalysisPanel analysis={session.analysis} error={session.analysisError} onRetry={hideRetry ? undefined : session.retryAnalysis} /></div></main>
+        <main className="min-h-0 flex-1 overflow-y-auto overscroll-contain">
+          <div className={cn(
+            'mx-auto w-full px-4 py-5',
+            isMobile ? 'max-w-3xl pb-safe' : 'max-w-none px-6 pb-6',
+          )}>
+            <WritingAnalysisPanel
+              analysis={session.analysis}
+              error={session.analysisError}
+              onRetry={hideRetry ? undefined : session.retryAnalysis}
+              onNext={nextPlaylistTopic ? () => selectTopic(nextPlaylistTopic.id) : undefined}
+            />
+          </div>
+        </main>
       ) : (
         <main
           data-writing-translation-main
@@ -1116,19 +1187,56 @@ function TranslationEditor({
 
       <WritingSupportDrawer open={supportOpen} onOpenChange={setSupportOpen} explanation={String(active?.referenceExplanation ?? '')} referenceAnswer={String(active?.reference ?? '')} hasAttempt={Boolean(active && answers[active.id]?.trim())} />
 
-      <Drawer open={hintOpen} onOpenChange={setHintOpen}>
-        <DrawerContent className="max-h-[82dvh] rounded-t-[28px] border-0 bg-background !z-[10001]" overlayClassName="!z-[10001]">
-          <DrawerHeader className="px-5 pb-2 pt-5">
-            <DrawerTitle>{t('learning.hint')}</DrawerTitle>
-          </DrawerHeader>
-          <div className="min-h-0 overflow-y-auto overscroll-contain px-5 pb-[calc(1.5rem+env(safe-area-inset-bottom,0px))]">
+      {(() => {
+        const hintBody = (
+          <div className={cn(
+            'min-h-0 overflow-y-auto overscroll-contain px-5',
+            isMobile ? 'pb-[calc(1.5rem+env(safe-area-inset-bottom,0px))]' : 'pb-5',
+          )}>
             {active?.hint
               ? <MarkdownRenderer content={active.hint} className="text-sm leading-7 text-muted-foreground prose-headings:mt-4 prose-headings:mb-2 prose-p:my-2 prose-ul:my-2 prose-li:my-1" />
               : <p className="text-sm leading-7 text-muted-foreground">{t('learning.noWritingSupport')}</p>}
-            {(active?.referenceExplanation || active?.reference) && <Button type="button" variant="link" className="mt-3 h-auto px-0 text-primary" onClick={() => { setHintOpen(false); setSupportOpen(true) }}>{t('learning.stillStuckSeeSample')}</Button>}
+            {(active?.referenceExplanation || active?.reference) && (
+              <Button
+                type="button"
+                variant="link"
+                className="mt-3 h-auto px-0 text-primary"
+                onClick={() => { setHintOpen(false); setSupportOpen(true) }}
+              >
+                {t('learning.stillStuckSeeSample')}
+              </Button>
+            )}
           </div>
-        </DrawerContent>
-      </Drawer>
+        )
+
+        // 提示：移动 Drawer / 桌面 Dialog（对齐互译列表）
+        if (isMobile) {
+          return (
+            <Drawer open={hintOpen} onOpenChange={setHintOpen}>
+              <DrawerContent className="max-h-[82dvh] rounded-t-[28px] border-0 bg-background !z-[10001]" overlayClassName="!z-[10001]">
+                <DrawerHeader className="px-5 pb-2 pt-5">
+                  <DrawerTitle>{t('learning.hint')}</DrawerTitle>
+                </DrawerHeader>
+                {hintBody}
+              </DrawerContent>
+            </Drawer>
+          )
+        }
+
+        return (
+          <Dialog open={hintOpen} onOpenChange={setHintOpen}>
+            <DialogContent
+              overlayClassName="!z-[10001]"
+              className="!z-[10001] flex max-h-[min(72vh,560px)] max-w-lg flex-col gap-0 overflow-hidden p-0 sm:rounded-2xl"
+            >
+              <div className="relative z-10 flex shrink-0 items-center justify-between gap-3 border-b border-border/60 bg-background px-5 py-3 pr-14">
+                <DialogTitle className="min-w-0 truncate text-lg">{t('learning.hint')}</DialogTitle>
+              </div>
+              {hintBody}
+            </DialogContent>
+          </Dialog>
+        )
+      })()}
 
       {(() => {
         const listItems = useTopicPlaylist
@@ -1284,6 +1392,7 @@ function DialogueEditor({
   unitTitle,
   onClose,
   onOpenGuide,
+  onViewModeChange,
   review,
   hideRetry = false,
   embedded = false,
@@ -1292,6 +1401,7 @@ function DialogueEditor({
   unitTitle: string
   onClose: () => void
   onOpenGuide?: () => void
+  onViewModeChange?: (view: 'editor' | 'analysis') => void
   review?: TopicSessionReviewSnapshot
   hideRetry?: boolean
   embedded?: boolean
@@ -1328,6 +1438,10 @@ function DialogueEditor({
   useEffect(() => {
     if (session.readOnly) setView('analysis')
   }, [session.readOnly])
+
+  useEffect(() => {
+    onViewModeChange?.(view)
+  }, [onViewModeChange, view])
 
   // 键盘打开：inline !important 缩壳（压过 writing 全局 100dvh !important）。桌面 Dialog 内嵌不需要。
   useEffect(() => {
@@ -1493,7 +1607,12 @@ function DialogueEditor({
       {/* Switch 的两侧都是完整页面；评估不再堆在对话作答的底部。 */}
       {session.readOnly && view === 'analysis' ? (
         <main className="min-h-0 flex-1 overflow-y-auto overscroll-contain">
-          <div className="mx-auto max-w-2xl px-4 py-5 pb-[calc(2rem+env(safe-area-inset-bottom,0px))]"><WritingAnalysisPanel analysis={session.analysis} error={session.analysisError} onRetry={hideRetry ? undefined : session.retryAnalysis} /></div>
+          <div className={cn(
+            'mx-auto w-full px-4 py-5',
+            embedded ? 'max-w-none px-6 pb-6' : 'max-w-2xl pb-[calc(2rem+env(safe-area-inset-bottom,0px))]',
+          )}>
+            <WritingAnalysisPanel analysis={session.analysis} error={session.analysisError} onRetry={hideRetry ? undefined : session.retryAnalysis} />
+          </div>
         </main>
       ) : <div className="min-h-0 flex-1 overflow-y-auto overscroll-contain" data-writing-scroll-region>
         <div className="mx-auto flex min-h-full w-full max-w-2xl flex-col px-5 pb-8 pt-5 sm:px-8 sm:pt-7">
@@ -1685,25 +1804,63 @@ function WritingSupportDrawer({
   hasAttempt: boolean
 }) {
   const { t } = useTranslation()
+  const isMobile = useIsMobile()
   const [showAnswer, setShowAnswer] = useState(false)
   useEffect(() => { if (!open) setShowAnswer(false) }, [open])
-  return <Drawer open={open} onOpenChange={onOpenChange}>
-    <DrawerContent className="max-h-[82dvh] rounded-t-[28px] border-0 bg-background !z-[10001]" overlayClassName="!z-[10001]">
-      <DrawerHeader className="px-5 pb-2 pt-3 text-left"><DrawerTitle className="text-base">{t('learning.writingSupportTitle')}</DrawerTitle></DrawerHeader>
-      <div className="overflow-y-auto px-5 pb-[calc(1.25rem+env(safe-area-inset-bottom,0px))]">
-        {!showAnswer ? <>
-          <p className="mb-4 text-sm leading-6 text-muted-foreground"></p>
-          {explanation ? <MarkdownRenderer content={explanation} className="text-sm leading-6 prose-headings:mt-4 prose-headings:mb-2 prose-p:my-2 prose-ul:my-2 prose-li:my-1" /> : <p className="py-5 text-sm text-muted-foreground">{t('learning.noWritingSupport')}</p>}
-          {referenceAnswer && <div className="mt-5"><Button variant="secondary" className="w-full border-0 shadow-none" onClick={() => setShowAnswer(true)}>{hasAttempt ? t('learning.viewReferenceAfterTry') : t('learning.viewReferenceAnyway')}</Button><p className="mt-2 text-center text-[11px] leading-5 text-muted-foreground">{t('learning.writingSupportHint')}</p></div>}
-        </> : <>
-          <button type="button" onClick={() => setShowAnswer(false)} className="mb-3 text-xs font-medium text-primary">{t('learning.backToWritingSupport')}</button>
-          <p className="mb-3 text-sm leading-6 text-muted-foreground"></p>
-          <MarkdownRenderer content={referenceAnswer} className="text-[15px] leading-7 prose-p:my-3 prose-headings:my-3" />
-          {referenceAudioUrl && <audio controls src={resolveFileAssetUrl(referenceAudioUrl)} className="mt-4 h-9 w-full" />}
-        </>}
-      </div>
-    </DrawerContent>
-  </Drawer>
+
+  const body = (
+    <div className={cn(
+      'min-h-0 overflow-y-auto px-5',
+      isMobile ? 'pb-[calc(1.25rem+env(safe-area-inset-bottom,0px))]' : 'pb-5',
+    )}>
+      {!showAnswer ? <>
+        <p className="mb-4 text-sm leading-6 text-muted-foreground"></p>
+        {explanation
+          ? <MarkdownRenderer content={explanation} className="text-sm leading-6 prose-headings:mt-4 prose-headings:mb-2 prose-p:my-2 prose-ul:my-2 prose-li:my-1" />
+          : <p className="py-5 text-sm text-muted-foreground">{t('learning.noWritingSupport')}</p>}
+        {referenceAnswer && (
+          <div className="mt-5">
+            <Button variant="secondary" className="w-full border-0 shadow-none" onClick={() => setShowAnswer(true)}>
+              {hasAttempt ? t('learning.viewReferenceAfterTry') : t('learning.viewReferenceAnyway')}
+            </Button>
+            <p className="mt-2 text-center text-[11px] leading-5 text-muted-foreground">{t('learning.writingSupportHint')}</p>
+          </div>
+        )}
+      </> : <>
+        <button type="button" onClick={() => setShowAnswer(false)} className="mb-3 text-xs font-medium text-primary">{t('learning.backToWritingSupport')}</button>
+        <p className="mb-3 text-sm leading-6 text-muted-foreground"></p>
+        <MarkdownRenderer content={referenceAnswer} className="text-[15px] leading-7 prose-p:my-3 prose-headings:my-3" />
+        {referenceAudioUrl && <audio controls src={resolveFileAssetUrl(referenceAudioUrl)} className="mt-4 h-9 w-full" />}
+      </>}
+    </div>
+  )
+
+  if (isMobile) {
+    return (
+      <Drawer open={open} onOpenChange={onOpenChange}>
+        <DrawerContent className="max-h-[82dvh] rounded-t-[28px] border-0 bg-background !z-[10001]" overlayClassName="!z-[10001]">
+          <DrawerHeader className="px-5 pb-2 pt-3 text-left">
+            <DrawerTitle className="text-base">{t('learning.writingSupportTitle')}</DrawerTitle>
+          </DrawerHeader>
+          {body}
+        </DrawerContent>
+      </Drawer>
+    )
+  }
+
+  return (
+    <Dialog open={open} onOpenChange={onOpenChange}>
+      <DialogContent
+        overlayClassName="!z-[10001]"
+        className="!z-[10001] flex max-h-[min(72vh,560px)] max-w-lg flex-col gap-0 overflow-hidden p-0 sm:rounded-2xl"
+      >
+        <div className="relative z-10 flex shrink-0 items-center justify-between gap-3 border-b border-border/60 bg-background px-5 py-3 pr-14">
+          <DialogTitle className="min-w-0 truncate text-base">{t('learning.writingSupportTitle')}</DialogTitle>
+        </div>
+        {body}
+      </DialogContent>
+    </Dialog>
+  )
 }
 
 function WritingReviewControls({
@@ -1735,12 +1892,15 @@ function WritingAnalysisPanel({
   analysis,
   error,
   onRetry,
+  onNext,
 }: {
   analysis: Record<string, any> | null
   error?: string | null
   onRetry?: () => Promise<{ analysis: any; error?: string | null }>
+  onNext?: () => void
 }) {
   const { t } = useTranslation()
+  const isMobile = useIsMobile()
   const [retrying, setRetrying] = useState(false)
 
   const retry = async () => {
@@ -1759,7 +1919,10 @@ function WritingAnalysisPanel({
 
   if (!analysis) {
     return (
-      <section className="mx-auto flex max-w-lg flex-col items-center gap-4 rounded-xl bg-muted/20 px-6 py-12 text-center">
+      <section className={cn(
+        'mx-auto flex flex-col items-center gap-4 rounded-xl bg-muted/20 px-6 text-center',
+        isMobile ? 'max-w-lg py-12' : 'max-w-xl py-16',
+      )}>
         <span className="flex size-12 items-center justify-center rounded-xl bg-background/50 text-destructive">
           {error ? <AlertTriangle className="size-6" /> : <Loader2 className="size-6 animate-spin" />}
         </span>
@@ -1784,17 +1947,46 @@ function WritingAnalysisPanel({
   const corrections = (analysis.corrections ?? []) as Array<{ type?: string; original?: string; correction?: string; explanation?: string }>
   const segmentFeedback = (analysis.segmentFeedback ?? []) as Array<{ segmentId?: string; label?: string; score?: number; comment?: string; suggestion?: string; acceptableExpression?: string }>
   const scoreTone = score >= 80 ? 'text-emerald-600 dark:text-emerald-400' : score >= 60 ? 'text-amber-600 dark:text-amber-400' : 'text-rose-600 dark:text-rose-400'
-  return (
-    <div className="mx-auto flex w-full max-w-2xl flex-col gap-3 pb-4">
-      <section className="flex items-center gap-4 rounded-xl bg-muted/20 p-5">
-        <div className={cn('flex size-[72px] shrink-0 flex-col items-center justify-center rounded-xl bg-background/50', scoreTone)}><span className="text-3xl font-bold leading-none tabular-nums">{score}</span><span className="mt-1 text-[10px] font-medium">{t('learning.totalScore')}</span></div>
-        <div className="min-w-0">{analysis.summary ? <p className="whitespace-pre-wrap break-words text-sm leading-6 text-foreground">{analysis.summary}</p> : <p className="text-sm text-muted-foreground">{t('learning.writingReviewDone')}</p>}</div>
-      </section>
 
+  const scoreSummary = (
+    <section className={cn(
+      'flex rounded-xl bg-muted/20',
+      isMobile ? 'items-center gap-4 p-5' : 'flex-col gap-5 p-6',
+    )}>
+      <div className={cn(
+        'flex shrink-0 flex-col items-center justify-center rounded-xl bg-background/50',
+        scoreTone,
+        isMobile ? 'size-[72px]' : 'mx-auto size-[112px]',
+      )}>
+        <span className={cn('font-bold leading-none tabular-nums', isMobile ? 'text-3xl' : 'text-5xl')}>{score}</span>
+        <span className="mt-1 text-[10px] font-medium">{t('learning.totalScore')}</span>
+      </div>
+      <div className="min-w-0 flex-1">
+        {analysis.summary
+          ? <p className={cn('whitespace-pre-wrap break-words text-foreground', isMobile ? 'text-sm leading-6' : 'text-[15px] leading-7')}>{analysis.summary}</p>
+          : <p className="text-sm text-muted-foreground">{t('learning.writingReviewDone')}</p>}
+      </div>
+      {analysis.nextStepSuggestion && !isMobile && (
+        <div className="rounded-lg bg-primary/[0.06] p-3">
+          <h3 className="mb-1 text-sm font-semibold text-primary">{t('learning.nextStepSuggestion')}</h3>
+          <p className="text-sm leading-6 text-muted-foreground">{analysis.nextStepSuggestion}</p>
+        </div>
+      )}
+      {onNext && !isMobile && (
+        <Button type="button" onClick={onNext} className="w-full gap-1.5 rounded-full">
+          {t('learning.nextQuestion')}
+          <ChevronRight className="size-4" />
+        </Button>
+      )}
+    </section>
+  )
+
+  const detailSections = (
+    <div className={cn('flex flex-col', isMobile ? 'gap-3' : 'gap-4')}>
       {dimensions.length > 0 && (
-        <section className="rounded-xl bg-muted/20 p-4">
+        <section className={cn('rounded-xl bg-muted/20', isMobile ? 'p-4' : 'p-5')}>
           <h3 className="mb-3 flex items-center gap-2 text-sm font-semibold"><BarChart3 className="size-4 text-primary" />{t('learning.writingDimensions')}</h3>
-          <div className="grid grid-cols-1 gap-3 sm:grid-cols-2">
+          <div className={cn('grid gap-3', isMobile ? 'grid-cols-1 sm:grid-cols-2' : 'grid-cols-1')}>
             {dimensions.map((item, index) => (
               <div key={item.key ?? index} className="flex flex-col gap-2 rounded-lg bg-background/50 p-3">
                 <div className="flex items-center justify-between gap-3"><span className="text-xs font-semibold text-foreground">{item.label || t('learning.dimensionNumber', { number: index + 1 })}</span><span className="text-sm font-bold tabular-nums text-primary">{item.score ?? 0}</span></div>
@@ -1806,10 +1998,27 @@ function WritingAnalysisPanel({
         </section>
       )}
 
-      {segmentFeedback.length > 0 && <section className="rounded-xl bg-muted/20 p-4"><h3 className="mb-3 flex items-center gap-2 text-sm font-semibold"><Sparkles className="size-4 text-primary" />{t('learning.segmentFeedback')}</h3><div className="flex flex-col gap-3">{segmentFeedback.map((item, index) => <div key={item.segmentId ?? index} className="rounded-lg bg-background/50 p-3"><div className="flex items-center gap-2"><span className="text-xs font-semibold">{item.label || t('learning.segmentNumber', { number: index + 1 })}</span>{typeof item.score === 'number' && <span className="ml-auto text-xs font-semibold text-primary">{t('learning.scorePoints', { score: item.score })}</span>}</div>{item.comment && <p className="mt-2 whitespace-pre-wrap break-words text-sm leading-6 text-muted-foreground">{item.comment}</p>}{item.suggestion && <p className="mt-2 whitespace-pre-wrap break-words text-xs leading-5 text-amber-700 dark:text-amber-400">{t('learning.suggestionPrefix', { text: item.suggestion })}</p>}{item.acceptableExpression && <p className="mt-1 whitespace-pre-wrap break-words text-xs leading-5 text-primary">{t('learning.referencePrefix', { text: item.acceptableExpression })}</p>}</div>)}</div></section>}
+      {segmentFeedback.length > 0 && (
+        <section className={cn('rounded-xl bg-muted/20', isMobile ? 'p-4' : 'p-5')}>
+          <h3 className="mb-3 flex items-center gap-2 text-sm font-semibold"><Sparkles className="size-4 text-primary" />{t('learning.segmentFeedback')}</h3>
+          <div className="flex flex-col gap-3">
+            {segmentFeedback.map((item, index) => (
+              <div key={item.segmentId ?? index} className="rounded-lg bg-background/50 p-3">
+                <div className="flex items-center gap-2">
+                  <span className="text-xs font-semibold">{item.label || t('learning.segmentNumber', { number: index + 1 })}</span>
+                  {typeof item.score === 'number' && <span className="ml-auto text-xs font-semibold text-primary">{t('learning.scorePoints', { score: item.score })}</span>}
+                </div>
+                {item.comment && <p className="mt-2 whitespace-pre-wrap break-words text-sm leading-6 text-muted-foreground">{item.comment}</p>}
+                {item.suggestion && <p className="mt-2 whitespace-pre-wrap break-words text-xs leading-5 text-amber-700 dark:text-amber-400">{t('learning.suggestionPrefix', { text: item.suggestion })}</p>}
+                {item.acceptableExpression && <p className="mt-1 whitespace-pre-wrap break-words text-xs leading-5 text-primary">{t('learning.referencePrefix', { text: item.acceptableExpression })}</p>}
+              </div>
+            ))}
+          </div>
+        </section>
+      )}
 
       {corrections.length > 0 && (
-        <section className="rounded-xl bg-muted/20 p-4">
+        <section className={cn('rounded-xl bg-muted/20', isMobile ? 'p-4' : 'p-5')}>
           <h3 className="mb-3 flex items-center gap-2 text-sm font-semibold"><PenLine className="size-4 text-primary" />{t('learning.writingCorrections')}</h3>
           <div className="flex flex-col gap-3">
             {corrections.map((item, index) => (
@@ -1824,8 +2033,56 @@ function WritingAnalysisPanel({
         </section>
       )}
 
-      {(strengths.length > 0 || improvements.length > 0) && <section className="rounded-xl bg-muted/20 p-4">{strengths.length > 0 && <div className={improvements.length > 0 ? 'mb-4' : ''}><h3 className="mb-2 text-sm font-semibold text-emerald-700 dark:text-emerald-400">{t('learning.strengthsTitle')}</h3><ul className="flex flex-col gap-2">{strengths.map((item) => <li key={item} className="flex gap-2 whitespace-pre-wrap break-words text-sm leading-6 text-muted-foreground"><CheckCircle2 className="mt-1 size-3.5 shrink-0 text-emerald-600" />{item}</li>)}</ul></div>}{improvements.length > 0 && <div><h3 className="mb-2 text-sm font-semibold text-amber-700 dark:text-amber-400">{t('learning.improvementsTitle')}</h3><ul className="flex flex-col gap-2">{improvements.map((item) => <li key={item} className="whitespace-pre-wrap break-words text-sm leading-6 text-muted-foreground">→ {item}</li>)}</ul></div>}</section>}
-      {analysis.nextStepSuggestion && <section className="rounded-xl bg-primary/[0.06] p-4"><h3 className="mb-1 text-sm font-semibold text-primary">{t('learning.nextStepSuggestion')}</h3><p className="text-sm leading-6 text-muted-foreground">{analysis.nextStepSuggestion}</p></section>}
+      {(strengths.length > 0 || improvements.length > 0) && (
+        <section className={cn('rounded-xl bg-muted/20', isMobile ? 'p-4' : 'p-5')}>
+          {strengths.length > 0 && (
+            <div className={cn(improvements.length > 0 && 'mb-4')}>
+              <h3 className="mb-2 text-sm font-semibold text-emerald-700 dark:text-emerald-400">{t('learning.strengthsTitle')}</h3>
+              <ul className="flex flex-col gap-2">
+                {strengths.map((item) => (
+                  <li key={item} className="flex gap-2 whitespace-pre-wrap break-words text-sm leading-6 text-muted-foreground">
+                    <CheckCircle2 className="mt-1 size-3.5 shrink-0 text-emerald-600" />{item}
+                  </li>
+                ))}
+              </ul>
+            </div>
+          )}
+          {improvements.length > 0 && (
+            <div>
+              <h3 className="mb-2 text-sm font-semibold text-amber-700 dark:text-amber-400">{t('learning.improvementsTitle')}</h3>
+              <ul className="flex flex-col gap-2">
+                {improvements.map((item) => (
+                  <li key={item} className="whitespace-pre-wrap break-words text-sm leading-6 text-muted-foreground">→ {item}</li>
+                ))}
+              </ul>
+            </div>
+          )}
+        </section>
+      )}
+
+      {analysis.nextStepSuggestion && isMobile && (
+        <section className="rounded-xl bg-primary/[0.06] p-4">
+          <h3 className="mb-1 text-sm font-semibold text-primary">{t('learning.nextStepSuggestion')}</h3>
+          <p className="text-sm leading-6 text-muted-foreground">{analysis.nextStepSuggestion}</p>
+        </section>
+      )}
+    </div>
+  )
+
+  if (isMobile) {
+    return (
+      <div className="mx-auto flex w-full max-w-2xl flex-col gap-3 pb-4">
+        {scoreSummary}
+        {detailSections}
+      </div>
+    )
+  }
+
+  // 桌面评分：左栏总分与建议，右栏细节
+  return (
+    <div className="grid w-full grid-cols-[minmax(240px,0.85fr)_minmax(0,1.35fr)] items-start gap-5 pb-4">
+      <div className="sticky top-0">{scoreSummary}</div>
+      {detailSections}
     </div>
   )
 }

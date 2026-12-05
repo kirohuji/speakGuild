@@ -1,6 +1,6 @@
 {
   "version": 2,
-  "generatedAt": "2026-12-05T10:27:36.519Z",
+  "generatedAt": "2026-12-05T10:32:53.338Z",
   "documents": [
     {
       "topicId": "cmu296m4h000b15lcpn4zp30w",
@@ -20,7 +20,7 @@
       "packageTitle": "常用动词300个:高频核心",
       "topicTitle": "核心动作与日常表达",
       "path": "学习包/常用动词300个 高频核心/核心动作与日常表达.md",
-      "exportedSha256": "3a377e6884f54f1f08ffae5d780cfd04f4d8da8440370c1c3459f856657665df",
+      "exportedSha256": "941649ebfb04fd1e3637fcd153bd296944a2ac7692eacf52f64f5ef5ffa3a31e",
       "learningPath": "学习包/常用动词300个 高频核心/核心动作与日常表达.learning.md",
       "exportedLearningSha256": "8f2b65de678d55185876a6fefb54dc785209945fdee36067a3507bf052305776"
     },
@@ -163,7 +163,7 @@
       "packageTitle": "常用动词300个:高频核心",
       "topicTitle": "思考与判断",
       "path": "学习包/常用动词300个 高频核心/思考与判断.md",
-      "exportedSha256": "3b06c88238244e5b58b8602f7d718a83b738c2a7b72fd92b62d0a3cf8e85236d",
+      "exportedSha256": "abc45154e5687b6eb9409b59bd8165bf50583916f57d4a0c40cbd039bc41356c",
       "learningPath": "学习包/常用动词300个 高频核心/思考与判断.learning.md",
       "exportedLearningSha256": "cb8a1718461c0e1008dd5647592eb202ba9475fdb150af5037b2fea0306c1a67"
     },
@@ -229,7 +229,7 @@
       "packageTitle": "常用动词300个:高频核心",
       "topicTitle": "沟通与表达",
       "path": "学习包/常用动词300个 高频核心/沟通与表达.md",
-      "exportedSha256": "1a48a23e28afc019bdb857c6029059808451364a3b5b5a8f3a3d23d18c12d023",
+      "exportedSha256": "cb4689117614c3489995e0445e82d083decd6c2d5e44c38989465b7a60a8bf76",
       "learningPath": "学习包/常用动词300个 高频核心/沟通与表达.learning.md",
       "exportedLearningSha256": "744a89d7cad3a994600d69e01c518821905e9b2786db41975a855c11e5568c54"
     },
@@ -2440,7 +2440,7 @@
       "packageTitle": "不规则动词专区",
       "topicTitle": "02｜三种形式相同的动词",
       "path": "学习包/不规则动词专区/02｜三种形式相同的动词.md",
-      "exportedSha256": "d232f0f56fb3826606a62a4ae7791c05174c5fd6a09ba18d9da1aa68f8849a8f",
+      "exportedSha256": "cce80006d50f9e934a43e4b97bb7ea64a80cb8151228e101294062641f85fe54",
       "learningPath": "学习包/不规则动词专区/02｜三种形式相同的动词.learning.md",
       "exportedLearningSha256": "e9b5de9b8ae122b2b41f242416d4ebcf2191ed0812b25e16945d4c6409bd4fb3"
     },
@@ -2451,7 +2451,7 @@
       "packageTitle": "不规则动词专区",
       "topicTitle": "03｜过去式与过去分词相同的动词",
       "path": "学习包/不规则动词专区/03｜过去式与过去分词相同的动词.md",
-      "exportedSha256": "f92b23742c887383a4eb75ff783474d666623bdcb74e7b84e83fb3420963ef18",
+      "exportedSha256": "fdf473b238660f4ed0cc43ec1d95fdc3fc0b61389a5f36482316a65d7054792e",
       "learningPath": "学习包/不规则动词专区/03｜过去式与过去分词相同的动词.learning.md",
       "exportedLearningSha256": "f78f7f7870f9c837d48cc3758885ac4db21bda347f0fb1b38ffee729c7ce7c21"
     },
@@ -2462,7 +2462,7 @@
       "packageTitle": "不规则动词专区",
       "topicTitle": "04｜三种形式不同的动词",
       "path": "学习包/不规则动词专区/04｜三种形式不同的动词.md",
-      "exportedSha256": "183d50b0377d05ef5bdad3dcfe80e29400cd7db2d4a952d2b95f5042f7faff55",
+      "exportedSha256": "d32854baa86faf4438456052074c4cb8fcda1505ad2f149a3bccb96609c9d3b9",
       "learningPath": "学习包/不规则动词专区/04｜三种形式不同的动词.learning.md",
       "exportedLearningSha256": "c0a54a816dcda662f9eab04b2055eb3ff6a53d28d42c3652ae73e056bb6aa2f1"
     },
@@ -2473,7 +2473,7 @@
       "packageTitle": "不规则动词专区",
       "topicTitle": "05｜原形与过去分词相同的动词",
       "path": "学习包/不规则动词专区/05｜原形与过去分词相同的动词.md",
-      "exportedSha256": "8011c0c0ca41e0f2adcf68fcb88e843a5bd7bfc46acc9b8c4bd275ce2fa5d426",
+      "exportedSha256": "bf4ad39a3e2ccb47fadabe40a517df8fc86733d5c01839c9995eda54eb2fb481",
       "learningPath": "学习包/不规则动词专区/05｜原形与过去分词相同的动词.learning.md",
       "exportedLearningSha256": "99f77891fcc309ea67f4cfd1fb6479fa37c6779d3a4f03f1703e6b297fe513b8"
     },
@@ -2484,7 +2484,7 @@
       "packageTitle": "不规则动词专区",
       "topicTitle": "06｜高频核心不规则动词",
       "path": "学习包/不规则动词专区/06｜高频核心不规则动词.md",
-      "exportedSha256": "e39e66060627c82b58abdfe134971dc9083efe9b4e60f2a73902082d11f9caa8",
+      "exportedSha256": "fa081f40109324128dd7439384cfcd1c86a7d32e8e62909925ee16adc7cf2021",
       "learningPath": "学习包/不规则动词专区/06｜高频核心不规则动词.learning.md",
       "exportedLearningSha256": "f2ba5e9542519e5d148e53f95bc7c7b8af5dec0164da1bca7a2676d1c9f7fe31"
     },
@@ -2495,7 +2495,7 @@
       "packageTitle": "不规则动词专区",
       "topicTitle": "07｜易混形式与特殊变化",
       "path": "学习包/不规则动词专区/07｜易混形式与特殊变化.md",
-      "exportedSha256": "09a6dc48e603d3598a624256081b1e73f45e58b242aa1cf7c62f8c49db9be0b4",
+      "exportedSha256": "0dbc7c28ec82848c75fd3163c252ccf0dd2f66fa69d7b0caac4cc90472bc8ace",
       "learningPath": "学习包/不规则动词专区/07｜易混形式与特殊变化.learning.md",
       "exportedLearningSha256": "c50800f7f32fc56008f6f9d2fca913f135582e3861deb874e8884a945d8aec6e"
     },
@@ -2506,7 +2506,7 @@
       "packageTitle": "不规则动词专区",
       "topicTitle": "08｜过去分词的实际使用",
       "path": "学习包/不规则动词专区/08｜过去分词的实际使用.md",
-      "exportedSha256": "8e5d650d42ebb61d2ea84874e762928bbad3f5348c626c5a728e9192358eda07",
+      "exportedSha256": "d9c83449b9139ee627517054270891314c5877f2f419c388748a75af213afd5a",
       "learningPath": "学习包/不规则动词专区/08｜过去分词的实际使用.learning.md",
       "exportedLearningSha256": "9239abfec8cb0bbb4f59bc3c894cfa7f1a3518dc9f49f0db464847e89678f217"
     },
@@ -4519,7 +4519,7 @@
       "packageTitle": "英语常用句式",
       "topicTitle": "介绍自己与认识别人",
       "path": "学习包/英语常用句式/介绍自己与认识别人.md",
-      "exportedSha256": "5c76f7f6d198b24091d7debe63924f3cee28a6b9f164c5e7231393ceb6a789ff",
+      "exportedSha256": "c877b7403cbb3a01605527021e4c5debaa6c602dea5de114b14d29da45a2db3a",
       "learningPath": "学习包/英语常用句式/介绍自己与认识别人.learning.md",
       "exportedLearningSha256": "0e9ed7c3e0baa5e214120edb3105165b0541fd36f776fd5bbd0f509f35df9bf7"
     },
@@ -4552,7 +4552,7 @@
       "packageTitle": "英语常用句式",
       "topicTitle": "日常生活与习惯",
       "path": "学习包/英语常用句式/日常生活与习惯.md",
-      "exportedSha256": "ab274ece56121909752876e1be0f5bbd20554c9f500e3b9ecadc41bd2bf07e44",
+      "exportedSha256": "0d7f5011503877d72d9ed9e57eff58b3ffda01dd85b8f0053e2204d0cbabad93",
       "learningPath": "学习包/英语常用句式/日常生活与习惯.learning.md",
       "exportedLearningSha256": "dba9ae96ece03f2a09ee0e35617b7538f2bd4a75f8204d887f0386f6a3de088c"
     },
@@ -4585,7 +4585,7 @@
       "packageTitle": "英语常用句式",
       "topicTitle": "表达想法和感受",
       "path": "学习包/英语常用句式/表达想法和感受.md",
-      "exportedSha256": "c8117f5b974cfdf37a400eb4937aa9f7087c97fb6122c6e4ac3d72bfd6ffa93e",
+      "exportedSha256": "92e9110828ecce69f2d2c1d50ecc2a50b827669eeb47bbff5d7c0fc65667f790",
       "learningPath": "学习包/英语常用句式/表达想法和感受.learning.md",
       "exportedLearningSha256": "b5b4991ec372c1a09e1f831dcbe4af4d6dacb79c41abe9bdc144f262f092da0a"
     },
@@ -4618,7 +4618,7 @@
       "packageTitle": "英语常用句式",
       "topicTitle": "请求、帮助与礼貌表达",
       "path": "学习包/英语常用句式/请求、帮助与礼貌表达.md",
-      "exportedSha256": "c134ee0b4691df7f03f9eee406a6118c74cda651a3af56db91e3068bc9e6ae54",
+      "exportedSha256": "ab274ece56121909752876e1be0f5bbd20554c9f500e3b9ecadc41bd2bf07e44",
       "learningPath": "学习包/英语常用句式/请求、帮助与礼貌表达.learning.md",
       "exportedLearningSha256": "8cfdf11f8a4ba8644dad2be4000f12bca0b8b7359504f077062073d7622dd3ed"
     },
