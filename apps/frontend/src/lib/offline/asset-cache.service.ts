@@ -47,8 +47,10 @@ export interface LocalAsset {
 }
 
 function normalizeUrl(url: string) {
-  if (url.startsWith('//')) return `https:${url}`
-  return url
+  const value = typeof url === 'string' ? url : String(url ?? '')
+  if (!value) return value
+  if (value.startsWith('//')) return `https:${value}`
+  return value
 }
 
 export const OFFLINE_RESOURCE_MISSING = '__offline_resource_missing__'

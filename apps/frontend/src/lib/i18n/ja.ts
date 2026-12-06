@@ -1768,6 +1768,8 @@ const ja = {
       intensiveListening: '集中リスニング',
       followRead: 'リピート',
       shadowingPractice: 'シャドーイング練習',
+      waitingRecord: '録音待ち',
+      playSentence: '原文を再生',
       recorded: '録音済み',
       replay: '再生',
       reRecord: '再録音',

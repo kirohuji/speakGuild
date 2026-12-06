@@ -1,10 +1,11 @@
 import { showRequestError } from '@/lib/request-feedback'
-import { useCallback, useEffect, useMemo, useRef, useState } from 'react'
+import { memo, useCallback, useEffect, useMemo, useRef, useState } from 'react'
 import { useTranslation } from 'react-i18next'
 import { useNavigate, useParams, useSearchParams } from 'react-router-dom'
 import { Directory, Filesystem } from '@capacitor/filesystem'
 import { Share } from '@capacitor/share'
-import { ArrowLeft, BookText, CheckCircle2, ChevronLeft, ChevronRight, Download, Ear, FileText, Headphones, Info, Loader2, MessageSquareText, Mic, Pause, Play, RotateCcw, Settings, Square, TextQuote } from 'lucide-react'
+import { Virtuoso, type VirtuosoHandle } from 'react-virtuoso'
+import { ArrowLeft, BookText, CheckCircle2, ChevronLeft, ChevronRight, Download, Ear, FileText, Headphones, Info, Loader2, MessageSquareText, Mic, Pause, Play, RotateCcw, Settings, Square, TextQuote, Volume2 } from 'lucide-react'
 import { toast } from 'sonner'
 import { Badge } from '@/components/ui/badge'
 import { Button } from '@/components/ui/button'
@@ -17,19 +18,26 @@ import { Drawer, DrawerContent, DrawerHeader, DrawerTitle } from '@/components/u
 import { Slider } from '@/components/ui/slider'
 import { cn } from '@/lib/cn'
 import { releaseMediaElement } from '@/lib/media-playback-lifecycle'
-import { isNative } from '@/lib/native'
+import { isIOS, isNative } from '@/lib/native'
 import { startBestNativeVoiceInput, type NativeVoiceInputSession } from '@/lib/native/vn-voice-input'
-import { assetCacheService } from '@/lib/offline/asset-cache.service'
+import { assetCacheService, OFFLINE_RESOURCE_MISSING } from '@/lib/offline/asset-cache.service'
 import { localDb } from '@/lib/offline/unified-storage'
 import { useTopicMediaUrl } from '@/hooks/use-topic-media'
+import { buildContinuousListeningManifest } from '../audio/build-continuous-listening-manifest'
+import { learningAudioClient } from '../audio/learning-audio.client'
+import { useListeningPracticeSessionStore } from '../audio/listening-practice-session.store'
+import { playbackFailureMessage } from '../audio/playback-failure'
+import { toNativeSpeechRate } from '../audio/to-native-speech-rate'
+import type { PlaybackSettings } from '@manyu/learning-audio'
 import { MixedPlaybackSettingsDialog, type DisplayMode, type LoopMode } from '@/components/common/playback-settings-dialog'
 import { useLayoutStore } from '@/stores/layout.store'
 import { useLearningStore } from '@/stores/learning.store'
 import { useEffectivePracticeTimer } from '@/hooks/use-effective-practice-timer'
 import { getFileAssetPrivateUrl } from '@/features/file-assets/api'
-import { getFileAssetContentUrl } from '@/lib/file-asset-reference'
+import { createFileAssetReference, getFileAssetContentUrl } from '@/lib/file-asset-reference'
 import { WordMeaningInline } from '../components/word-meaning-lines'
 import { PracticeVnDrawer } from '@/features/practice/components/practice-vn-drawer'
+import { ListeningPaperPdfPreview } from '../components/listening-paper-pdf-preview'
 import { useTopicDocument } from '../hooks/use-topic-document'
 import { learningApi, type ListeningTranscriptSegment, type TrainingTopicItem } from '../api/learning-api'
 
@@ -45,13 +53,39 @@ export function ListeningSessionPage() {
   const loading = useLearningStore((state) => state.unitDetailLoading)
   const fetchUnitDetail = useLearningStore((state) => state.fetchUnitDetail)
   const setImmersiveMode = useLayoutStore((state) => state.setImmersiveMode)
-  const [phase, setPhase] = useState<ListeningPhase>('prepare')
+  const startPracticeSession = useListeningPracticeSessionStore((s) => s.startSession)
+  const clearPracticeSession = useListeningPracticeSessionStore((s) => s.clearSession)
+  const [phase, setPhase] = useState<ListeningPhase>(() => {
+    const session = useListeningPracticeSessionStore.getState()
+    if (session.active && session.topicId === topicId && session.unitId === unitId) return 'listen'
+    return 'prepare'
+  })
   const [guideOpen, setGuideOpen] = useState(false)
 
   useEffect(() => {
     if (!unitId || unit?.id === unitId) return
     void fetchUnitDetail(unitId)
   }, [fetchUnitDetail, unit?.id, unitId])
+
+  // Persist hydrate may finish after first paint — flip to listen when session matches.
+  useEffect(() => {
+    const apply = () => {
+      const session = useListeningPracticeSessionStore.getState()
+      if (session.active && session.topicId === topicId && session.unitId === unitId) {
+        setPhase('listen')
+      }
+    }
+    if (useListeningPracticeSessionStore.persist.hasHydrated()) apply()
+    return useListeningPracticeSessionStore.persist.onFinishHydration(apply)
+  }, [topicId, unitId])
+
+  // Immersive (or host leave) cleared the practice session — drop back to prepare.
+  useEffect(() => {
+    return useListeningPracticeSessionStore.subscribe((session) => {
+      if (session.active) return
+      setPhase((current) => (current === 'listen' ? 'prepare' : current))
+    })
+  }, [])
 
   useEffect(() => {
     setImmersiveMode(phase === 'listen')
@@ -67,6 +101,22 @@ export function ListeningSessionPage() {
     idlePauseMs: 3 * 60_000,
   })
 
+  const handleStart = useCallback(() => {
+    if (!topicId || !unitId) return
+    startPracticeSession({ topicId, unitId })
+    setPhase('listen')
+  }, [startPracticeSession, topicId, unitId])
+
+  const handleClosePlayer = useCallback(() => {
+    clearPracticeSession()
+    setPhase('prepare')
+  }, [clearPracticeSession])
+
+  const handleLeavePrepare = useCallback(() => {
+    clearPracticeSession()
+    navigate(-1)
+  }, [clearPracticeSession, navigate])
+
   if (loading && (!unit || unit.id !== unitId)) return <MobilePageLoading rows={5} minHeightClassName="min-h-[100dvh]" />
 
   if (!unitId || !topic || unit?.contentMode !== 'listening') {
@@ -77,7 +127,7 @@ export function ListeningSessionPage() {
           <p className="font-medium text-foreground">{t('learning.listeningNotFound')}</p>
           <p className="mt-1 text-sm text-muted-foreground">{t('learning.backToPackHint')}</p>
         </div>
-        <Button variant="secondary" className="border-0 shadow-none" onClick={() => navigate(-1)}>{t('learning.backToPack')}</Button>
+        <Button variant="secondary" className="border-0 shadow-none" onClick={() => { clearPracticeSession(); navigate(-1) }}>{t('learning.backToPack')}</Button>
       </div>
     )
   }
@@ -85,8 +135,8 @@ export function ListeningSessionPage() {
   return (
     <>
       {phase === 'prepare'
-        ? <ListeningPreparePage topic={topic} unitId={unit.id} unitTitle={unit.title} onBack={() => navigate(-1)} onOpenGuide={() => setGuideOpen(true)} onStart={() => setPhase('listen')} />
-        : <ListeningPlayerPage topic={topic} unitId={unit.id} unitTitle={unit.title} onClose={() => setPhase('prepare')} onPlaybackProgress={touchListeningTimer} />}
+        ? <ListeningPreparePage topic={topic} unitId={unit.id} unitTitle={unit.title} onBack={handleLeavePrepare} onOpenGuide={() => setGuideOpen(true)} onStart={handleStart} />
+        : <ListeningPlayerPage topic={topic} unitId={unit.id} unitTitle={unit.title} onClose={handleClosePlayer} onPlaybackProgress={touchListeningTimer} onSessionCompleted={clearPracticeSession} />}
       <PracticeVnDrawer open={guideOpen} onOpenChange={setGuideOpen} hideToggles unitId={unit.id} topicId={topic.id} teachingMarkdown={topic.teachingMarkdown?.trim() || topic.description?.trim() || ''} />
     </>
   )
@@ -139,36 +189,55 @@ function ListeningPreparePage({ topic, unitId, unitTitle, onBack, onOpenGuide, o
   const [previewUrl, setPreviewUrl] = useState<string | null>(null)
   const [previewLoading, setPreviewLoading] = useState(false)
   const [exportingPdf, setExportingPdf] = useState(false)
+  const [previewZoomPage, setPreviewZoomPage] = useState<number | null>(null)
 
   const resolvePaperPdfUrl = useCallback(async () => {
     if (!paperPdfAssetId) throw new Error(t('learning.paperPdfOpenFailed'))
 
-    // 离线包：优先从已安装学习包的 listening_paper_pdf 资源解析本地文件
+    const asStringUrl = (value: unknown): string | null => {
+      if (typeof value === 'string' && value.trim() && value !== OFFLINE_RESOURCE_MISSING) return value.trim()
+      if (value instanceof URL) return value.href
+      if (value && typeof value === 'object' && typeof (value as { uri?: unknown }).uri === 'string') {
+        const uri = String((value as { uri: string }).uri).trim()
+        return uri && uri !== OFFLINE_RESOURCE_MISSING ? uri : null
+      }
+      return null
+    }
+
+    // 已安装听力包：与 useTopicMediaUrl 同构，offlineOnly 按需 materialize，不静默打 COS
     if (isNative() && unitId) {
       try {
         const pack = await localDb.get<any>('downloaded_packs', unitId)
-        const asset = pack?.manifest?.assets?.find(
-          (item: any) => item.assetId === paperPdfAssetId || item.fileAssetId === paperPdfAssetId,
-        )
-        if (asset?.url) {
+        if (pack) {
+          const asset = pack?.manifest?.assets?.find(
+            (item: any) => item.assetId === paperPdfAssetId || item.fileAssetId === paperPdfAssetId,
+          )
+          const packUrl = asStringUrl(asset?.url)
+            || createFileAssetReference(paperPdfAssetId)
           const local = await assetCacheService.resolve({
-            url: asset.url,
+            url: packUrl,
             assetId: paperPdfAssetId,
-            sha256: asset.sha256,
-            mimeType: asset.mimeType ?? 'application/pdf',
+            fileAssetId: paperPdfAssetId,
+            sha256: asset?.sha256,
+            mimeType: asset?.mimeType ?? 'application/pdf',
             role: 'listening_paper_pdf',
+            offlineOnly: true,
           }).catch(() => null)
-          if (local) return local
+          const localUrl = asStringUrl(local)
+          if (localUrl) return localUrl
+          throw new Error(t('learning.paperPdfOpenFailed'))
         }
-      } catch {
-        // fall through to online
+      } catch (error: any) {
+        if (error?.message === t('learning.paperPdfOpenFailed')) throw error
+        // pack lookup failed — fall through to online for non-pack sessions
       }
     }
 
-    let url = getFileAssetContentUrl(paperPdfAssetId)
+    let url = asStringUrl(getFileAssetContentUrl(paperPdfAssetId))
     try {
       const fresh = await getFileAssetPrivateUrl(paperPdfAssetId)
-      if (fresh?.url) url = fresh.url
+      const freshUrl = asStringUrl(fresh?.url)
+      if (freshUrl) url = freshUrl
     } catch {
       // keep content URL
     }
@@ -315,16 +384,31 @@ function ListeningPreparePage({ topic, unitId, unitTitle, onBack, onOpenGuide, o
       <Dialog
         open={previewOpen}
         onOpenChange={(open) => {
+          // Align teaching-doc preview: first dismiss zoom, keep list preview open.
+          if (!open && previewZoomPage !== null) {
+            setPreviewZoomPage(null)
+            return
+          }
           setPreviewOpen(open)
           if (!open) {
             setPreviewUrl(null)
             setPreviewLoading(false)
+            setPreviewZoomPage(null)
           }
         }}
       >
         <DialogContent
           overlayClassName="!z-[10003]"
-          className="app-surface drawer-surface [&>button:last-child]:top-[calc(0.75rem+env(safe-area-inset-top,0px))] !z-[10004] flex h-[100svh] max-w-none flex-col gap-0 overflow-hidden rounded-none border-0 p-0 text-foreground sm:h-[92svh] sm:max-w-5xl sm:rounded-2xl"
+          onEscapeKeyDown={(event) => {
+            if (previewZoomPage !== null) {
+              event.preventDefault()
+              setPreviewZoomPage(null)
+            }
+          }}
+          className={cn(
+            'app-surface drawer-surface [&>button:last-child]:top-[calc(0.75rem+env(safe-area-inset-top,0px))] !z-[10004] flex h-[100svh] max-w-none flex-col gap-0 overflow-hidden rounded-none border-0 p-0 text-foreground sm:h-[92svh] sm:max-w-5xl sm:rounded-2xl',
+            previewZoomPage !== null && '[&>button:last-child]:hidden',
+          )}
         >
           <DialogTitle className="sr-only">{t('learning.paperPdfTitle')}</DialogTitle>
           <div className="flex shrink-0 items-center gap-3 px-4 pb-3 pr-16 pt-[calc(0.75rem+env(safe-area-inset-top,0px))]">
@@ -334,20 +418,13 @@ function ListeningPreparePage({ topic, unitId, unitTitle, onBack, onOpenGuide, o
             </div>
             <span className="shrink-0 rounded-full bg-primary/10 px-3 py-1 text-xs font-semibold text-primary">PDF</span>
           </div>
-          <div className="relative z-0 min-h-0 flex-1 bg-muted/30">
-            {previewLoading || !previewUrl ? (
-              <div className="flex h-full min-h-64 items-center justify-center text-sm text-muted-foreground">
-                <Loader2 className="mr-2 size-4 animate-spin" />
-                {t('learning.paperPdfLoadingPreview')}
-              </div>
-            ) : (
-              <iframe
-                title={t('learning.paperPdfTitle')}
-                src={previewUrl}
-                className="h-full w-full border-0 bg-background"
-              />
-            )}
-          </div>
+          <ListeningPaperPdfPreview
+            url={previewOpen ? previewUrl : null}
+            loading={previewLoading}
+            title={t('learning.paperPdfTitle')}
+            zoomPage={previewZoomPage}
+            onZoomPageChange={setPreviewZoomPage}
+          />
           <div className="shrink-0 px-5 pb-[calc(1rem+env(safe-area-inset-bottom,0px))] pt-4">
             <Button
               className="h-12 w-full rounded-xl text-base font-semibold shadow-none hover:shadow-none active:shadow-none"
@@ -371,16 +448,67 @@ function formatSpeed(rate: number) {
   return rate === 1 ? '1x' : `${rate}x`
 }
 
+type ListeningTranscriptRowProps = {
+  segment: ListeningTranscriptSegment
+  index: number
+  isActive: boolean
+  displayMode: DisplayMode
+  showCurrentTranslation: boolean
+  onSeek: (index: number) => void
+}
+
+const ListeningTranscriptRow = memo(function ListeningTranscriptRow({
+  segment,
+  index,
+  isActive,
+  displayMode,
+  showCurrentTranslation,
+  onSeek,
+}: ListeningTranscriptRowProps) {
+  const isGap = /^\[间隔/.test(String(segment.text ?? '').trim())
+  const showText = displayMode === 'original' || displayMode === 'bilingual'
+  const showTranslation = displayMode === 'bilingual'
+    || displayMode === 'translation'
+    || (displayMode === 'original' && isActive && showCurrentTranslation)
+  return (
+    <button
+      type="button"
+      data-si={index}
+      onClick={() => onSeek(index)}
+      className={cn(
+        'mb-1.5 flex w-full gap-3 rounded-xl px-3 py-3 text-left transition-colors',
+        isActive ? 'bg-primary/10' : 'hover:bg-muted/60',
+        isGap && !isActive && 'bg-muted/40',
+      )}
+    >
+      <span className="min-w-0 flex-1">
+        {showText && (
+          <span className={cn('block text-lg font-medium leading-8', isGap && 'italic text-muted-foreground')}>
+            {segment.text}
+          </span>
+        )}
+        {showTranslation && segment.translation && (
+          <span className={cn('block text-base leading-7 text-muted-foreground', showText && 'mt-1')}>{segment.translation}</span>
+        )}
+      </span>
+    </button>
+  )
+})
+
 // ── 听力学练播放页 ──────────────────────────────────────────────────────────
 
-function ListeningPlayerPage({ topic, unitId, unitTitle, onClose, onPlaybackProgress }: { topic: TrainingTopicItem; unitId?: string | null; unitTitle: string; onClose: () => void; onPlaybackProgress: () => void }) {
+function ListeningPlayerPage({ topic, unitId, unitTitle, onClose, onPlaybackProgress, onSessionCompleted }: { topic: TrainingTopicItem; unitId?: string | null; unitTitle: string; onClose: () => void; onPlaybackProgress: () => void; onSessionCompleted?: () => void }) {
   const { t } = useTranslation()
   const audioRef = useRef<HTMLAudioElement>(null)
+  const virtuosoRef = useRef<VirtuosoHandle>(null)
+  const runIdRef = useRef<string | null>(null)
+  const nativeSessionIdRef = useRef<string | null>(null)
   const segments = topic.transcript ?? []
   const totalDurationMs = segments.length > 0 ? segments[segments.length - 1].endMs : 0
+  const useNativeAudio = isIOS() && Boolean(topic.mediaAssetId)
 
   // 音频地址：Web 直接用签名 URL；移动端离线包按 mediaAssetId 解析本地文件
-  const { mediaUrl, resolving } = useTopicMediaUrl(topic, unitId)
+  const { mediaUrl, resolving: resolvingWeb } = useTopicMediaUrl(topic, unitId)
 
   const [currentMs, setCurrentMs] = useState(0)
   const [playing, setPlaying] = useState(false)
@@ -389,33 +517,19 @@ function ListeningPlayerPage({ topic, unitId, unitTitle, onClose, onPlaybackProg
   const [speedExpanded, setSpeedExpanded] = useState(false)
   const [playbackRate, setPlaybackRate] = useState(1)
   const [completing, setCompleting] = useState(false)
+  const [nativeReady, setNativeReady] = useState(false)
+  const [nativeLoading, setNativeLoading] = useState(useNativeAudio)
+  const [nativeError, setNativeError] = useState<string | null>(null)
 
-  // 字幕显示模式（原文 / 译文 / 双语 / 不显示）
   const [displayMode, setDisplayMode] = useState<DisplayMode>('bilingual')
-  // 原文模式下，当前播放/选择句下方显示译文
   const [showCurrentTranslation, setShowCurrentTranslation] = useState(false)
-
-  // 逐句播放设置（句间间隔 + 循环次数，复用剧本播放器的播放设置弹窗）
   const [settingsOpen, setSettingsOpen] = useState(false)
-  const [gapSeconds, setGapSeconds] = useState(1)
   const [loopMode, setLoopMode] = useState<LoopMode>('1')
   const loopIndexRef = useRef(1)
-  // 句间自动停顿：pause 事件来自逐句逻辑而非用户操作时，不重置 playing
-  const autoGapRef = useRef(false)
-  const gapTimerRef = useRef<number | null>(null)
+  const scrubbingRef = useRef(false)
+  const shadowCueEndMsRef = useRef<number | null>(null)
+  const [shadowPlayingSentence, setShadowPlayingSentence] = useState(false)
 
-  // 取消进行中的句间停顿（用户手动暂停 / 跳转时）
-  const cancelGap = useCallback(() => {
-    if (gapTimerRef.current !== null) {
-      window.clearTimeout(gapTimerRef.current)
-      gapTimerRef.current = null
-    }
-    autoGapRef.current = false
-  }, [])
-
-  // 由 currentMs 推导当前句子索引
-  // 注意：currentMs 落在句间间隙（endMs~下一个 startMs 之间）或 seek 落点偏差时，
-  // 不能回退到 0（会误跳回第一句），而是回退到“最后一个已开始”的句子。
   const activeIndex = useMemo(() => {
     if (segments.length === 0) return 0
     const idx = segments.findIndex((s) => currentMs >= s.startMs && currentMs < s.endMs)
@@ -429,131 +543,344 @@ function ListeningPlayerPage({ topic, unitId, unitTitle, onClose, onPlaybackProg
   const activeSegment = segments[activeIndex]
   const hasPrev = activeIndex > 0
   const hasNext = activeIndex < segments.length - 1
+  const audioAvailable = useNativeAudio ? nativeReady : Boolean(mediaUrl)
+  const resolving = useNativeAudio ? nativeLoading : resolvingWeb
 
-  // 倍速同步到 audio 元素
+  // iOS：LearningAudio continuous 会话（不依赖 mediaUrl 变化重载，避免 stop/load 抢 revision）
   useEffect(() => {
-    if (audioRef.current) audioRef.current.playbackRate = playbackRate
-  }, [playbackRate])
+    if (!useNativeAudio || !topic.mediaAssetId || !unitId) return
+    let cancelled = false
+    setNativeLoading(true)
+    setNativeError(null)
+    setNativeReady(false)
 
-  // timeupdate 回调
+    const applySnapshot = (snapshot: NonNullable<ReturnType<typeof learningAudioClient.getSnapshot>>) => {
+      runIdRef.current = snapshot.runId
+      if (!scrubbingRef.current) {
+        setCurrentMs(snapshot.positionMs)
+      }
+      setPlaying(snapshot.status === 'playing' || (snapshot.desiredPlaying && snapshot.status === 'waiting'))
+      onPlaybackProgress()
+    }
+
+    const unsubscribe = learningAudioClient.subscribe(() => {
+      const snapshot = learningAudioClient.getSnapshot()
+      const ownedSessionId = nativeSessionIdRef.current
+      if (!ownedSessionId) return
+      // Session torn down elsewhere (handoff / account switch) — unlock UI from stale "ready".
+      if (!snapshot?.sessionId || snapshot.sessionId !== ownedSessionId) {
+        nativeSessionIdRef.current = null
+        runIdRef.current = null
+        setNativeReady(false)
+        setPlaying(false)
+        return
+      }
+      applySnapshot(snapshot)
+    })
+
+    void (async () => {
+      try {
+        // Soft remount: attach existing continuous session for this topic instead of reload/stop.
+        const existing = learningAudioClient.getSnapshot()
+        if (existing?.sessionId && existing.itemId === topic.id) {
+          if (cancelled) return
+          nativeSessionIdRef.current = existing.sessionId
+          applySnapshot(existing)
+          setNativeReady(true)
+          setNativeError(null)
+          setNativeLoading(false)
+          return
+        }
+
+        const built = await buildContinuousListeningManifest({
+          unitId,
+          topicId: topic.id,
+          title: topic.title || unitTitle,
+          mediaAssetId: topic.mediaAssetId!,
+          mediaUrl: typeof mediaUrl === 'string' ? mediaUrl : null,
+          cues: segments.map((segment) => ({
+            startMs: segment.startMs,
+            endMs: segment.endMs,
+            text: segment.text,
+            translation: segment.translation,
+          })),
+          settings: {
+            speechRate: toNativeSpeechRate(playbackRate),
+            loopMode: loopMode === 'infinite' ? 'all' : 'off',
+          },
+        })
+        if (cancelled) return
+        const snapshot = await learningAudioClient.load(built.relativePath, built.settings, topic.id)
+        if (cancelled) {
+          // Page remounted while load finished — keep session if practice store still owns this topic.
+          const store = useListeningPracticeSessionStore.getState()
+          const keepAlive = store.active && store.topicId === topic.id && store.unitId === unitId
+          if (!keepAlive && snapshot.sessionId) {
+            void learningAudioClient.commandInSession(snapshot.sessionId, { type: 'stop' }).catch(() => undefined)
+          }
+          return
+        }
+        nativeSessionIdRef.current = snapshot.sessionId
+        applySnapshot(snapshot)
+        setNativeReady(true)
+        setNativeError(null)
+      } catch (error) {
+        if (cancelled) return
+        setNativeError(playbackFailureMessage(error) || t('learning.audioUnavailable'))
+        setNativeReady(false)
+      } finally {
+        if (!cancelled) setNativeLoading(false)
+      }
+    })()
+
+    return () => {
+      cancelled = true
+      unsubscribe()
+      const sessionId = nativeSessionIdRef.current
+      nativeSessionIdRef.current = null
+      const store = useListeningPracticeSessionStore.getState()
+      const keepAlive = store.active && store.topicId === topic.id && store.unitId === unitId
+      // Soft remount of the same active practice session must not stop native audio.
+      if (sessionId && !keepAlive) {
+        void learningAudioClient.commandInSession(sessionId, { type: 'stop' }).catch(() => undefined)
+      }
+    }
+    // Intentionally omit mediaUrl: native resolves from mediaAssetId / deferred pack.
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, [useNativeAudio, topic.id, topic.mediaAssetId, unitId])
+
+  // Web HTML 倍速
+  useEffect(() => {
+    if (useNativeAudio) return
+    if (audioRef.current) audioRef.current.playbackRate = playbackRate
+  }, [playbackRate, useNativeAudio])
+
+  // Native 倍速 → LearningAudio settings
+  useEffect(() => {
+    if (!useNativeAudio || !nativeReady || !nativeSessionIdRef.current) return
+    const sessionId = nativeSessionIdRef.current
+    void learningAudioClient.commandInSession(sessionId, {
+      type: 'updateSettings',
+      settings: { speechRate: toNativeSpeechRate(playbackRate) },
+    }).catch(() => undefined)
+  }, [nativeReady, playbackRate, useNativeAudio])
+
+  // 高亮句滚入视口（Virtuoso）
+  useEffect(() => {
+    if (intensiveMode) return
+    virtuosoRef.current?.scrollToIndex({ index: activeIndex, align: 'center', behavior: 'smooth' })
+  }, [activeIndex, intensiveMode])
+
   const onTimeUpdate = useCallback(() => {
     const audio = audioRef.current
     if (!audio) return
     onPlaybackProgress()
+    if (scrubbingRef.current) return
     setCurrentMs(audio.currentTime * 1000)
   }, [onPlaybackProgress])
 
-  // 句间自动停顿导致的 pause 不重置 playing（等待句间间隔后自动续播）
   const onPause = useCallback(() => {
-    if (autoGapRef.current) return
     setPlaying(false)
   }, [])
 
-  // 逐句播放：当前句结束 → 等待句间间隔 → 下一句 / 整段循环
+  const nativeCommand = useCallback(async (action: Parameters<typeof learningAudioClient.command>[0]) => {
+    const sessionId = nativeSessionIdRef.current || learningAudioClient.getSnapshot()?.sessionId
+    if (!sessionId) throw new Error(t('learning.audioUnavailable'))
+    return learningAudioClient.commandInSession(sessionId, action)
+  }, [t])
+
+  const nativeSeekMs = useCallback(async (ms: number, andPlay = false) => {
+    const runId = runIdRef.current || learningAudioClient.getSnapshot()?.runId
+    if (!runId) return
+    setCurrentMs(ms)
+    await nativeCommand({ type: 'seek', runId, positionMs: ms })
+    if (andPlay) await nativeCommand({ type: 'play' })
+  }, [nativeCommand])
+
+  // Continuous listening audio is one stream — do not pause between cues.
+  // Only handle whole-track loop when past the last segment.
   useEffect(() => {
     if (!playing || segments.length === 0) return
-    const audio = audioRef.current
-    if (!audio) return
-    const active = segments[activeIndex]
-    if (!active) return
-    if (currentMs < active.endMs - 40) return
+    const last = segments[segments.length - 1]
+    if (!last) return
+    if (currentMs < last.endMs - 40) return
 
-    autoGapRef.current = true
-    audio.pause()
-    gapTimerRef.current = window.setTimeout(() => {
-      gapTimerRef.current = null
-      autoGapRef.current = false
-      if (activeIndex < segments.length - 1) {
-        const next = segments[activeIndex + 1]
-        audio.currentTime = next.startMs / 1000
-        setCurrentMs(next.startMs)
-        void audio.play()
-      } else {
-        const maxLoops = loopMode === 'infinite' ? Number.POSITIVE_INFINITY : Number(loopMode)
-        if (loopIndexRef.current < maxLoops) {
-          loopIndexRef.current += 1
-          const first = segments[0]
-          audio.currentTime = first.startMs / 1000
-          setCurrentMs(first.startMs)
-          void audio.play()
-        } else {
-          loopIndexRef.current = 1
-          setPlaying(false)
-        }
+    const maxLoops = loopMode === 'infinite' ? Number.POSITIVE_INFINITY : Number(loopMode)
+    if (loopIndexRef.current < maxLoops) {
+      loopIndexRef.current += 1
+      const first = segments[0]
+      if (useNativeAudio) void nativeSeekMs(first.startMs, true)
+      else if (audioRef.current) {
+        audioRef.current.currentTime = first.startMs / 1000
+        setCurrentMs(first.startMs)
+        void audioRef.current.play()
       }
-    }, gapSeconds * 1000)
-    return cancelGap
-  }, [activeIndex, cancelGap, currentMs, gapSeconds, loopMode, playing, segments])
+      return
+    }
 
-  // 播放/暂停
+    loopIndexRef.current = 1
+    if (useNativeAudio) {
+      void nativeCommand({ type: 'pause' }).catch(() => undefined)
+    } else {
+      audioRef.current?.pause()
+    }
+    setPlaying(false)
+  }, [currentMs, loopMode, nativeCommand, nativeSeekMs, playing, segments, useNativeAudio])
+
   const togglePlay = useCallback(() => {
+    if (useNativeAudio) {
+      void nativeCommand({ type: playing ? 'pause' : 'play' }).catch((error) => {
+        toast.error(playbackFailureMessage(error) || t('learning.audioUnavailable'))
+      })
+      return
+    }
     const audio = audioRef.current
     if (!audio) return
-    if (playing) {
-      cancelGap()
-      audio.pause()
-    } else {
-      void audio.play()
-    }
-  }, [cancelGap, playing])
+    if (playing) audio.pause()
+    else void audio.play()
+  }, [nativeCommand, playing, t, useNativeAudio])
 
-  // 上一句 / 下一句（自动播放）
   const goToPrev = useCallback(() => {
-    const audio = audioRef.current
-    if (!audio || activeIndex <= 0) return
-    cancelGap()
+    if (activeIndex <= 0) return
     const prev = segments[activeIndex - 1]
+    if (useNativeAudio) {
+      void nativeSeekMs(prev.startMs, true)
+      return
+    }
+    const audio = audioRef.current
+    if (!audio) return
     audio.currentTime = prev.startMs / 1000
     setCurrentMs(prev.startMs)
     if (!playing) void audio.play()
-  }, [activeIndex, cancelGap, playing, segments])
+  }, [activeIndex, nativeSeekMs, playing, segments, useNativeAudio])
 
   const goToNext = useCallback(() => {
-    const audio = audioRef.current
-    if (!audio || activeIndex >= segments.length - 1) return
-    cancelGap()
+    if (activeIndex >= segments.length - 1) return
     const next = segments[activeIndex + 1]
+    if (useNativeAudio) {
+      void nativeSeekMs(next.startMs, true)
+      return
+    }
+    const audio = audioRef.current
+    if (!audio) return
     audio.currentTime = next.startMs / 1000
     setCurrentMs(next.startMs)
     if (!playing) void audio.play()
-  }, [activeIndex, cancelGap, playing, segments])
+  }, [activeIndex, nativeSeekMs, playing, segments, useNativeAudio])
 
-  // 点击某句跳转
   const seekTo = useCallback((index: number) => {
-    const audio = audioRef.current
-    if (!audio || index < 0 || index >= segments.length) return
-    cancelGap()
-    audio.currentTime = segments[index].startMs / 1000
-    setCurrentMs(segments[index].startMs)
-    void audio.play()
-  }, [cancelGap, segments])
-
-  // 进度条拖拽
-  const handleSeek = useCallback((value: number[]) => {
+    if (index < 0 || index >= segments.length) return
+    const target = segments[index].startMs
+    if (useNativeAudio) {
+      void nativeSeekMs(target, true)
+      return
+    }
     const audio = audioRef.current
     if (!audio) return
+    audio.currentTime = target / 1000
+    setCurrentMs(target)
+    void audio.play()
+  }, [nativeSeekMs, segments, useNativeAudio])
+
+  // Drag: pause + preview UI. Commit: always seek then play.
+  const handleSeekPreview = useCallback((value: number[]) => {
     const ms = value[0]
+    if (!Number.isFinite(ms)) return
+    if (!scrubbingRef.current) {
+      scrubbingRef.current = true
+      if (useNativeAudio) {
+        void nativeCommand({ type: 'pause' }).catch(() => undefined)
+      } else {
+        audioRef.current?.pause()
+      }
+      setPlaying(false)
+    }
+    setCurrentMs(ms)
+  }, [nativeCommand, useNativeAudio])
+
+  const handleSeekCommit = useCallback((value: number[]) => {
+    const ms = value[0]
+    if (!Number.isFinite(ms)) return
+    scrubbingRef.current = false
+    shadowCueEndMsRef.current = null
+    setShadowPlayingSentence(false)
+    if (useNativeAudio) {
+      void nativeSeekMs(ms, true).catch((error) => {
+        toast.error(playbackFailureMessage(error) || t('learning.audioUnavailable'))
+      })
+      return
+    }
+    const audio = audioRef.current
+    if (!audio) return
     audio.currentTime = ms / 1000
     setCurrentMs(ms)
-  }, [])
+    void audio.play()
+  }, [nativeSeekMs, t, useNativeAudio])
 
-  // 完成话题
+  const pauseMainPlayback = useCallback(() => {
+    shadowCueEndMsRef.current = null
+    setShadowPlayingSentence(false)
+    if (useNativeAudio) {
+      void nativeCommand({ type: 'pause' }).catch(() => undefined)
+    } else {
+      audioRef.current?.pause()
+    }
+    setPlaying(false)
+  }, [nativeCommand, useNativeAudio])
+
+  // Open shadowing drawer → pause main continuous playback immediately.
+  useEffect(() => {
+    if (!shadowOpen) return
+    pauseMainPlayback()
+  }, [pauseMainPlayback, shadowOpen])
+
+  const playShadowSentence = useCallback(() => {
+    if (!activeSegment) return
+    if (shadowPlayingSentence) {
+      pauseMainPlayback()
+      return
+    }
+    shadowCueEndMsRef.current = activeSegment.endMs
+    setShadowPlayingSentence(true)
+    if (useNativeAudio) {
+      void nativeSeekMs(activeSegment.startMs, true).catch((error) => {
+        shadowCueEndMsRef.current = null
+        setShadowPlayingSentence(false)
+        toast.error(playbackFailureMessage(error) || t('learning.audioUnavailable'))
+      })
+      return
+    }
+    const audio = audioRef.current
+    if (!audio) return
+    audio.currentTime = activeSegment.startMs / 1000
+    setCurrentMs(activeSegment.startMs)
+    void audio.play()
+  }, [activeSegment, nativeSeekMs, pauseMainPlayback, shadowPlayingSentence, t, useNativeAudio])
+
+  // Stop after the current sentence when playing from the shadowing drawer.
+  useEffect(() => {
+    const endMs = shadowCueEndMsRef.current
+    if (endMs === null || !playing) return
+    if (currentMs < endMs - 40) return
+    pauseMainPlayback()
+  }, [currentMs, pauseMainPlayback, playing])
+
   const handleComplete = useCallback(async () => {
     setCompleting(true)
     try {
       await learningApi.saveTopicSubmission(topic.id, { response: { listenedAtMs: currentMs }, status: 'completed' })
+      onSessionCompleted?.()
       toast.success(t('learning.topicCompleted'))
     } catch (error: any) {
       showRequestError(error, t('learning.saveFailed'))
     } finally {
       setCompleting(false)
     }
-  }, [currentMs, topic.id])
+  }, [currentMs, onSessionCompleted, t, topic.id])
 
   return (
     <div className="flex h-full min-h-0 flex-col bg-background">
-      {/* 隐藏的 audio 元素 */}
-      {mediaUrl && (
+      {!useNativeAudio && mediaUrl && (
         <audio
           ref={audioRef}
           src={mediaUrl}
@@ -566,24 +893,19 @@ function ListeningPlayerPage({ topic, unitId, unitTitle, onClose, onPlaybackProg
         />
       )}
 
-      {/* 顶部栏（含 iOS 安全区） */}
       <div className="shrink-0 px-4 pt-[calc(0.75rem+env(safe-area-inset-top,0px))]">
         <ListeningHeader topic={topic} unitTitle={unitTitle} onBack={onClose} onSettingsOpen={() => setSettingsOpen(true)} />
       </div>
 
-      {/* 内容区（独立滚动） */}
-      <div className="min-h-0 flex-1 overflow-y-auto overscroll-contain px-4">
-        {resolving ? (
-          <p className="flex items-center justify-center gap-2 rounded-xl border border-dashed p-6 text-center text-sm text-muted-foreground">
-            <Loader2 className="size-4 animate-spin" />
-            {t('learning.loadingAudio')}
+      <div className="flex min-h-0 flex-1 flex-col px-4">
+        {!resolving && (nativeError || !audioAvailable) && (
+          <p className="mb-3 flex shrink-0 items-center justify-center gap-2 rounded-xl border border-dashed px-3 py-2 text-center text-xs text-muted-foreground">
+            {nativeError || t('learning.audioUnavailable')}
           </p>
-        ) : !mediaUrl ? (
-          <p className="rounded-xl border border-dashed p-6 text-center text-sm text-muted-foreground">{t('learning.audioUnavailable')}</p>
-        ) : segments.length === 0 ? (
+        )}
+        {segments.length === 0 ? (
           <p className="rounded-xl border border-dashed p-8 text-center text-sm text-muted-foreground">{t('learning.noTimestamps')}</p>
         ) : intensiveMode ? (
-          /* 精听模式：仅展示当前句 */
           <div className="flex h-full flex-col items-center justify-center px-2 text-center">
             {(displayMode === 'original' || displayMode === 'bilingual') && activeSegment?.text && (
               <p className="text-2xl font-semibold leading-relaxed tracking-wide text-foreground">{activeSegment.text}</p>
@@ -605,8 +927,6 @@ function ListeningPlayerPage({ topic, unitId, unitTitle, onClose, onPlaybackProg
                 ))}
               </p>
             ) : null}
-
-            {/* 精听模式下的完成按钮 */}
             <Button
               variant="secondary"
               className="mt-8 border-0 shadow-none"
@@ -618,54 +938,36 @@ function ListeningPlayerPage({ topic, unitId, unitTitle, onClose, onPlaybackProg
             </Button>
           </div>
         ) : (
-          /* 普通模式：展示全部句子 */
-          <div className="space-y-1.5 pb-4">
-            {segments.map((segment, index) => {
-              const isActive = activeIndex === index
-              const isGap = /^\[间隔/.test(String(segment.text ?? '').trim())
-              const showText = displayMode === 'original' || displayMode === 'bilingual'
-              const showTranslation = displayMode === 'bilingual' || displayMode === 'translation' || (displayMode === 'original' && isActive && showCurrentTranslation)
-              return (
-                <button
-                  key={segment.id ?? index}
-                  type="button"
-                  onClick={() => seekTo(index)}
-                  className={cn(
-                    'flex w-full gap-3 rounded-xl px-3 py-3 text-left transition-colors',
-                    isActive ? 'bg-primary/10' : 'hover:bg-muted/60',
-                    isGap && !isActive && 'bg-muted/40',
-                  )}
-                >
-                  <span className="w-10 shrink-0 pt-0.5 font-mono text-[11px] text-muted-foreground">{formatTime(segment.startMs)}</span>
-                  <span className="min-w-0 flex-1">
-                    {showText && (
-                      <span className={cn('block text-sm font-medium leading-6', isGap && 'italic text-muted-foreground')}>
-                        {segment.text}
-                      </span>
-                    )}
-                    {showTranslation && segment.translation && (
-                      <span className={cn('block text-xs leading-5 text-muted-foreground', showText && 'mt-0.5')}>{segment.translation}</span>
-                    )}
-                  </span>
-                </button>
-              )
-            })}
-          </div>
+          <Virtuoso
+            ref={virtuosoRef}
+            className="h-full min-h-0 flex-1 overscroll-contain"
+            data={segments}
+            increaseViewportBy={{ top: 400, bottom: 600 }}
+            itemContent={(index, segment) => (
+              <ListeningTranscriptRow
+                segment={segment}
+                index={index}
+                isActive={activeIndex === index}
+                displayMode={displayMode}
+                showCurrentTranslation={showCurrentTranslation}
+                onSeek={seekTo}
+              />
+            )}
+          />
         )}
       </div>
 
-      {/* 倍速面板（在 footer 上方展开） */}
-      {speedExpanded && mediaUrl && (
+      {speedExpanded && audioAvailable && (
         <SpeedPanel
           rate={playbackRate}
           onRateChange={setPlaybackRate}
           currentMs={currentMs}
           totalMs={totalDurationMs}
-          onSeek={handleSeek}
+          onSeekPreview={handleSeekPreview}
+          onSeekCommit={handleSeekCommit}
         />
       )}
 
-      {/* 底部播放器栏 */}
       <ListeningFooter
         intensiveMode={intensiveMode}
         onIntensiveToggle={() => setIntensiveMode((v) => !v)}
@@ -679,15 +981,12 @@ function ListeningPlayerPage({ topic, unitId, unitTitle, onClose, onPlaybackProg
         speedExpanded={speedExpanded}
         onSpeedToggle={() => setSpeedExpanded((v) => !v)}
         playbackRate={playbackRate}
-        disabled={resolving || !mediaUrl}
+        disabled={resolving || !audioAvailable}
       />
 
-      {/* 播放设置（句间间隔 + 循环次数 + 显示模式） */}
       <MixedPlaybackSettingsDialog
         open={settingsOpen}
         onOpenChange={setSettingsOpen}
-        gapSeconds={gapSeconds}
-        onGapSecondsChange={setGapSeconds}
         loopMode={loopMode}
         onLoopModeChange={(mode) => {
           setLoopMode(mode)
@@ -699,12 +998,14 @@ function ListeningPlayerPage({ topic, unitId, unitTitle, onClose, onPlaybackProg
         onShowCurrentTranslationChange={setShowCurrentTranslation}
       />
 
-      {/* 跟读 Drawer */}
       {activeSegment && (
         <ListeningShadowDrawer
           open={shadowOpen}
           onOpenChange={setShadowOpen}
           segment={activeSegment}
+          onPlaySentence={playShadowSentence}
+          playingSentence={shadowPlayingSentence}
+          playDisabled={resolving || !audioAvailable}
         />
       )}
     </div>
@@ -718,16 +1019,21 @@ function SpeedPanel({
   onRateChange,
   currentMs,
   totalMs,
-  onSeek,
+  onSeekPreview,
+  onSeekCommit,
 }: {
   rate: number
   onRateChange: (rate: number) => void
   currentMs: number
   totalMs: number
-  onSeek: (value: number[]) => void
+  onSeekPreview: (value: number[]) => void
+  onSeekCommit: (value: number[]) => void
 }) {
   return (
-    <div className="shrink-0 border-t border-border/60 bg-muted/10 px-5 py-3">
+    <div
+      className="shrink-0 border-t border-border/60 bg-muted/10 px-5 py-3"
+      data-mobile-gesture-block
+    >
       {/* 第一行：倍速选项（隔一个选项显示居中圆点） */}
       <div className="flex items-center justify-between rounded-lg bg-muted px-2 py-1.5">
         {SPEED_OPTIONS.map((option, index) =>
@@ -761,7 +1067,8 @@ function SpeedPanel({
           value={[currentMs]}
           max={totalMs || 1}
           step={100}
-          onValueChange={onSeek}
+          onValueChange={onSeekPreview}
+          onValueCommit={onSeekCommit}
           className="flex-1"
         />
         <span className="w-10 font-mono text-xs tabular-nums text-muted-foreground">
@@ -911,10 +1218,16 @@ function ListeningShadowDrawer({
   open,
   onOpenChange,
   segment,
+  onPlaySentence,
+  playingSentence,
+  playDisabled,
 }: {
   open: boolean
   onOpenChange: (open: boolean) => void
   segment: ListeningTranscriptSegment
+  onPlaySentence: () => void
+  playingSentence: boolean
+  playDisabled?: boolean
 }) {
   const { t } = useTranslation()
   const [recording, setRecording] = useState(false)
@@ -972,6 +1285,7 @@ function ListeningShadowDrawer({
   const startRecording = useCallback(async () => {
     setError('')
     cleanupAudio()
+    if (playingSentence) onPlaySentence()
     try {
       const nativeSession = await startBestNativeVoiceInput({
         language: 'en-US',
@@ -1014,7 +1328,7 @@ function ListeningShadowDrawer({
     } catch (err) {
       setError(getMicErrorMessage(err, t))
     }
-  }, [cleanupAudio, cleanupRecording, t])
+  }, [cleanupAudio, cleanupRecording, onPlaySentence, playingSentence, t])
 
   // 停止录音
   const stopRecording = useCallback(async () => {
@@ -1096,14 +1410,13 @@ function ListeningShadowDrawer({
                 recording ? 'bg-rose-500/10 text-rose-700' : recordedUrl ? 'bg-emerald-500/10 text-emerald-700' : 'bg-muted text-muted-foreground',
               )}
             >
-              {recording ? formatElapsed(elapsed) : recordedUrl ? t('learning.recorded') : t('practiceVn.waitingRecord')}
+              {recording ? formatElapsed(elapsed) : recordedUrl ? t('learning.recorded') : t('learning.waitingRecord')}
             </span>
           </div>
         </DrawerHeader>
 
         <div className="space-y-3 px-4">
-          {/* 原文 */}
-          <div className="rounded-lg border border-border bg-muted/35 p-3">
+          <div className="rounded-lg bg-muted/30 p-3">
             <p className="text-lg font-semibold leading-7 text-foreground">{segment.text}</p>
             {segment.translation && (
               <p className="mt-2 text-sm leading-5 text-muted-foreground">{segment.translation}</p>
@@ -1116,8 +1429,18 @@ function ListeningShadowDrawer({
             </div>
           )}
 
-          {/* 操作按钮 */}
-          <div className="grid grid-cols-2 gap-2">
+          {/* 操作按钮：播放原句 / 录音·重录 / 回放 */}
+          <div className="grid grid-cols-3 gap-2">
+            <Button
+              type="button"
+              variant="secondary"
+              className="h-10 gap-1.5"
+              disabled={playDisabled || recording}
+              onClick={onPlaySentence}
+            >
+              {playingSentence ? <Pause className="size-3.5" /> : <Volume2 className="size-3.5" />}
+              {t('learning.playSentence')}
+            </Button>
             <Button
               type="button"
               className={cn(
@@ -1126,10 +1449,21 @@ function ListeningShadowDrawer({
                   ? 'bg-rose-500 text-white hover:bg-rose-500/90'
                   : 'bg-primary text-primary-foreground hover:bg-primary/90',
               )}
-              onClick={recording ? stopRecording : startRecording}
+              onClick={() => {
+                if (recording) {
+                  void stopRecording()
+                  return
+                }
+                if (recordedUrl) resetRecording()
+                void startRecording()
+              }}
             >
-              {recording ? <Square className="size-3.5 fill-current" /> : <Mic className="size-3.5" />}
-              {recording ? t('audio.stop') : t('learning.record')}
+              {recording
+                ? <Square className="size-3.5 fill-current" />
+                : recordedUrl
+                  ? <RotateCcw className="size-3.5" />
+                  : <Mic className="size-3.5" />}
+              {recording ? t('audio.stop') : recordedUrl ? t('learning.reRecord') : t('learning.record')}
             </Button>
             <Button
               type="button"
@@ -1142,17 +1476,6 @@ function ListeningShadowDrawer({
               {t('learning.replay')}
             </Button>
           </div>
-
-          <Button
-            type="button"
-            variant="ghost"
-            disabled={!recordedUrl || recording}
-            onClick={resetRecording}
-            className="h-9 w-full gap-1.5 text-muted-foreground hover:text-foreground"
-          >
-            <RotateCcw className="size-3.5" />
-            {t('learning.reRecord')}
-          </Button>
         </div>
       </DrawerContent>
     </Drawer>

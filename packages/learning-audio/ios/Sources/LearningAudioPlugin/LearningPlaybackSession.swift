@@ -57,6 +57,7 @@ final class LearningPlaybackSession {
     private var nowPlayingTick: Timer?
     private var cachedNowPlayingArtwork: MPMediaItemArtwork?
     private var lastPublishedArtist: String = ""
+    private var lastPublishedTitle: String = ""
     private var remoteToggleCooldownUntil: TimeInterval = 0
     private var remoteIgnorePlayUntil: TimeInterval = 0
     private var remotePlayCommandResumeAt: TimeInterval = 0
@@ -251,13 +252,25 @@ final class LearningPlaybackSession {
             previewExample(assetId: assetId)
         case "cancelPreview": finishPreview(resumeMain: false)
         case "nextItem":
-            let index = replacingCurrent ? nextIndex : (lastRun?.index ?? nextIndex)
-            if let manifest, index + 1 < manifest.entries.count { select(index: index + 1) }
+            if let manifest, manifest.isContinuous {
+                seekContinuousCue(delta: 1)
+            } else {
+                let index = replacingCurrent ? nextIndex : (lastRun?.index ?? nextIndex)
+                if let manifest, index + 1 < manifest.entries.count { select(index: index + 1) }
+            }
         case "previousItem":
-            select(index: max(0, (replacingCurrent ? nextIndex : (lastRun?.index ?? nextIndex)) - 1))
+            if let manifest, manifest.isContinuous {
+                seekContinuousCue(delta: -1)
+            } else {
+                select(index: max(0, (replacingCurrent ? nextIndex : (lastRun?.index ?? nextIndex)) - 1))
+            }
         case "replayItem":
             desiredPlaying = true
-            select(index: lastRun?.index ?? nextIndex)
+            if let manifest, manifest.isContinuous, let run = lastRun {
+                seek(positionMs: 0, run: run)
+            } else {
+                select(index: lastRun?.index ?? nextIndex)
+            }
         case "selectItem":
             guard let id = action["itemId"] as? String,
                   let index = manifest?.entries.firstIndex(where: { $0.id == id }) else {
@@ -280,7 +293,13 @@ final class LearningPlaybackSession {
             let updated = try JSONDecoder().decode(PlaybackSettings.self, from: JSONSerialization.data(withJSONObject: values))
             try updated.validate()
             desiredSettings = updated
-            discardFuture()
+            if manifest?.isContinuous == true {
+                settings = updated
+                applyContinuousPlaybackRate()
+                syncNowPlaying(.transport)
+            } else {
+                discardFuture()
+            }
             saveBookmark()
             emit()
         case "setSleepTimer":
@@ -332,11 +351,13 @@ final class LearningPlaybackSession {
         result["runId"] = run?.id as Any? ?? NSNull()
         result["itemIndex"] = run?.index ?? nextIndex
         result["itemCount"] = manifest?.entries.count ?? 0
-        result["title"] = run?.prepared.entry.title as Any? ?? NSNull()
-        result["meaning"] = run?.prepared.entry.meaning as Any? ?? NSNull()
+        let continuousCue = continuousCue(at: positionMs)
+        result["title"] = (continuousCue?.text ?? run?.prepared.entry.title) as Any? ?? NSNull()
+        result["meaning"] = (continuousCue?.translation ?? run?.prepared.entry.meaning) as Any? ?? NSNull()
         result["exampleText"] = run?.prepared.entry.exampleText as Any? ?? NSNull()
         result["positionMs"] = positionMs
         result["durationMs"] = run?.prepared.durationMs ?? 0
+        result["cueIndex"] = continuousCueIndex(at: positionMs) as Any? ?? NSNull()
         let spans: [[String: Any]] = run?.prepared.spans.map {
             ["kind": $0.kind.rawValue, "startMs": $0.startMs, "endMs": $0.endMs]
         } ?? []
@@ -422,6 +443,7 @@ final class LearningPlaybackSession {
             path = "advanceOrFill"
         } else if player.currentItem != nil, !seekInProgress, !replacingCurrent {
             player.play()
+            applyContinuousPlaybackRate()
             path = "player.play"
         } else {
             status = "waiting"
@@ -516,7 +538,11 @@ final class LearningPlaybackSession {
                 self.lastPositionMs = target
                 self.status = "paused"
                 if self.desiredPlaying && !self.interrupted && !self.checkSleep() {
-                    do { try self.activateAudioSession(); self.player.play() }
+                    do {
+                        try self.activateAudioSession()
+                        self.player.play()
+                        self.applyContinuousPlaybackRate()
+                    }
                     catch { self.fail(error) }
                 }
                 self.syncNowPlaying(.seek)
@@ -560,7 +586,13 @@ final class LearningPlaybackSession {
                 let entry = manifest.entries[index]
                 do {
                     let buildSettings = self.lastRun == nil && self.restorePositionMs != nil ? self.settings : settingsForFuture
-                    let prepared = try await builder.build(entry: entry, assets: manifest.assets, settings: buildSettings)
+                    let prepared: PreparedLearningItem
+                    if manifest.isContinuous, let mediaId = manifest.continuousMediaAssetId() {
+                        prepared = try await builder.buildContinuous(
+                            entry: entry, assets: manifest.assets, settings: buildSettings, mediaAssetId: mediaId)
+                    } else {
+                        prepared = try await builder.build(entry: entry, assets: manifest.assets, settings: buildSettings)
+                    }
                     guard !Task.isCancelled, self.sessionId == session, self.settingsRevision == ticket else { return }
                     let item = prepared.makePlayerItem()
                     let run = Run(id: UUID().uuidString, index: index, prepared: prepared, item: item)
@@ -585,7 +617,10 @@ final class LearningPlaybackSession {
                             self.seek(positionMs: position >= prepared.durationMs - 1 ? 0 : position, run: run)
                         }
                         else {
-                            if self.desiredPlaying && !self.interrupted && !self.checkSleep() { self.player.play() }
+                            if self.desiredPlaying && !self.interrupted && !self.checkSleep() {
+                                self.player.play()
+                                self.applyContinuousPlaybackRate()
+                            }
                         }
                     }
                     skipped = 0
@@ -669,6 +704,11 @@ final class LearningPlaybackSession {
         completedRunId = run.id
         lastPositionMs = run.prepared.durationMs
         if advanceCompletedRunIfReady() { return }
+        if let manifest, manifest.isContinuous, desiredSettings.loopMode == .all, desiredPlaying, !interrupted {
+            completedRunId = nil
+            seek(positionMs: 0, run: run)
+            return
+        }
         if nextIndex < 0 {
             desiredPlaying = false
             status = "ended"
@@ -798,6 +838,47 @@ final class LearningPlaybackSession {
         let meaning = entry.meaning?.trimmingCharacters(in: .whitespacesAndNewlines) ?? ""
         if !meaning.isEmpty { return meaning }
         return bookTitle
+    }
+
+    private func continuousCueIndex(at positionMs: Double) -> Int? {
+        manifest?.cueIndex(at: positionMs)
+    }
+
+    private func continuousCue(at positionMs: Double) -> PlaybackCue? {
+        guard let manifest, let index = continuousCueIndex(at: positionMs),
+              manifest.cues.indices.contains(index) else { return nil }
+        return manifest.cues[index]
+    }
+
+    private func continuousNowPlayingTitle(cue: PlaybackCue?, entry: LearningEntry) -> String {
+        let text = cue?.text.trimmingCharacters(in: .whitespacesAndNewlines) ?? ""
+        if !text.isEmpty { return text }
+        return entry.title
+    }
+
+    private func continuousNowPlayingArtist(cue: PlaybackCue?, entry: LearningEntry, phase: TimelineSpan.Kind?, bookTitle: String) -> String {
+        if let translation = cue?.translation?.trimmingCharacters(in: .whitespacesAndNewlines), !translation.isEmpty {
+            return translation
+        }
+        if manifest?.isContinuous == true { return bookTitle }
+        return nowPlayingSubtitle(entry: entry, phase: phase, bookTitle: bookTitle)
+    }
+
+    private func seekContinuousCue(delta: Int) {
+        guard let manifest, manifest.isContinuous, let run = lastRun else { return }
+        let cues = manifest.cues
+        guard !cues.isEmpty else { return }
+        let current = continuousCueIndex(at: positionMs) ?? 0
+        let target = min(max(0, current + delta), cues.count - 1)
+        seek(positionMs: cues[target].startMs, run: run)
+    }
+
+    private func applyContinuousPlaybackRate() {
+        guard manifest?.isContinuous == true else { return }
+        let rate = Float(desiredSettings.speechRate)
+        if abs(player.rate - rate) > 0.01, desiredPlaying, !interrupted {
+            player.rate = rate
+        }
     }
 
     private func nowPlayingArtwork() -> MPMediaItemArtwork? {
@@ -939,19 +1020,19 @@ final class LearningPlaybackSession {
         let durationSeconds = durationMs / 1000
         let clampedMs = min(max(0, playerMs), max(0, durationMs))
         let phase = prepared.phase(at: clampedMs)
-        let title = prepared.entry.title
-        let artist = nowPlayingSubtitle(entry: prepared.entry, phase: phase, bookTitle: manifest.title)
-        let wallLeadMs = lastPublishedRate > 0
-            ? lastPublishedElapsedMs + (ProcessInfo.processInfo.systemUptime - lastNowPlayingPublishUptime) * 1000 - playerMs
-            : 0
+        let cue = continuousCue(at: clampedMs)
+        let title = continuousNowPlayingTitle(cue: cue, entry: prepared.entry)
+        let artist = continuousNowPlayingArtist(cue: cue, entry: prepared.entry, phase: phase, bookTitle: manifest.title)
+        let publishedRate = manifest.isContinuous ? rate * desiredSettings.speechRate : rate
         if event == .transport || event == .tick,
-           abs(clampedMs - lastPublishedElapsedMs) < 12, abs(rate - lastPublishedRate) < 0.01,
-           artist == lastPublishedArtist {
+           abs(clampedMs - lastPublishedElapsedMs) < 12, abs(publishedRate - lastPublishedRate) < 0.01,
+           artist == lastPublishedArtist, title == lastPublishedTitle {
             return
         }
         lastPublishedElapsedMs = clampedMs
-        lastPublishedRate = rate
+        lastPublishedRate = publishedRate
         lastPublishedArtist = artist
+        lastPublishedTitle = title
         lastNowPlayingPublishUptime = ProcessInfo.processInfo.systemUptime
         manualNowPlayingWriteCount += 1
         var info: [String: Any]
@@ -966,8 +1047,8 @@ final class LearningPlaybackSession {
         info[MPNowPlayingInfoPropertyExternalContentIdentifier] = manifest.id + ":" + run.id
         info[MPMediaItemPropertyPlaybackDuration] = durationSeconds
         info[MPNowPlayingInfoPropertyElapsedPlaybackTime] = clampedMs / 1000
-        info[MPNowPlayingInfoPropertyPlaybackRate] = rate
-        info[MPNowPlayingInfoPropertyDefaultPlaybackRate] = 1.0
+        info[MPNowPlayingInfoPropertyPlaybackRate] = publishedRate
+        info[MPNowPlayingInfoPropertyDefaultPlaybackRate] = manifest.isContinuous ? desiredSettings.speechRate : 1.0
         if let artwork = nowPlayingArtwork() {
             info[MPMediaItemPropertyArtwork] = artwork
         }
@@ -990,8 +1071,7 @@ final class LearningPlaybackSession {
                 "timeControl": transport.timeControlStatus.rawValue,
                 "playerMs": playerMs,
                 "publishedMs": clampedMs,
-                "publishedRate": rate,
-                "wallLeadBeforeMs": wallLeadMs,
+                "publishedRate": publishedRate,
                 "desiredPlaying": desiredPlaying,
                 "writes": manualNowPlayingWriteCount,
             ]
@@ -1121,8 +1201,14 @@ final class LearningPlaybackSession {
         update(center.playCommand, playEnabled)
         update(center.pauseCommand, enabled)
         update(center.togglePlayPauseCommand, enabled)
-        update(center.nextTrackCommand, enabled && (lastRun?.index ?? 0) + 1 < (manifest?.entries.count ?? 0))
-        update(center.previousTrackCommand, enabled && (lastRun?.index ?? 0) > 0)
+        if let manifest, manifest.isContinuous {
+            let index = continuousCueIndex(at: positionMs) ?? 0
+            update(center.nextTrackCommand, enabled && index + 1 < manifest.cues.count)
+            update(center.previousTrackCommand, enabled && index > 0)
+        } else {
+            update(center.nextTrackCommand, enabled && (lastRun?.index ?? 0) + 1 < (manifest?.entries.count ?? 0))
+            update(center.previousTrackCommand, enabled && (lastRun?.index ?? 0) > 0)
+        }
         update(center.changePlaybackPositionCommand, enabled)
         if enabled, !playEnabled, remotePlayCommandResumeAt > 0 {
             let resumeAt = remotePlayCommandResumeAt

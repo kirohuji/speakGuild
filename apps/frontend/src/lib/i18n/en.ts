@@ -1769,6 +1769,8 @@ const en = {
       intensiveListening: 'Intensive listening',
       followRead: 'Follow reading',
       shadowingPractice: 'Shadowing practice',
+      waitingRecord: 'Waiting to record',
+      playSentence: 'Play sentence',
       recorded: 'Recorded',
       replay: 'Replay',
       reRecord: 'Re-record',

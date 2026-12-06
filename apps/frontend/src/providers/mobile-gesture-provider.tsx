@@ -27,6 +27,7 @@ function isGestureBlockedTarget(target: EventTarget | null) {
       'textarea',
       'select',
       '[role="dialog"]',
+      '[role="slider"]',
       '[data-mobile-gesture-block]',
       '[data-horizontal-scroll]',
       '.overflow-x-auto',

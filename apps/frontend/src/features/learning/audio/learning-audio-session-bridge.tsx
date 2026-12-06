@@ -6,6 +6,15 @@ import { isPracticeBgmRoute, useBgmSuppress } from '@/lib/bgm-suppress'
 import { learningAudioClient } from './learning-audio.client'
 import { reconcileNativeAudioReceipts } from './reconcile-native-audio-receipts'
 
+/** Routes that own ManyuLearningAudio (must not auto-stop the native session). */
+const LEARNING_AUDIO_OWNER_ROUTE_RE = /^\/(learning\/listening|learning\/audio|dev\/learning-audio|expressions)\b/
+
+function shouldHandoffLearningAudio(pathname: string) {
+  // Writing / reading / guided practice / scripts need the audio session free.
+  // Listening pack continuous playback also uses LearningAudio — never stop there.
+  return isPracticeBgmRoute(pathname) && !LEARNING_AUDIO_OWNER_ROUTE_RE.test(pathname)
+}
+
 /** Keeps playback ownership independent of the development/fullscreen page. */
 export function LearningAudioSessionBridge() {
   const { session, isLoading } = useAuth()
@@ -22,7 +31,7 @@ export function LearningAudioSessionBridge() {
     if (snapshot?.sessionId) void reconcileNativeAudioReceipts(snapshot.sessionId).catch(error => console.warn('[learning-audio] resource projection failed', error))
   }, [snapshot?.sessionId, snapshot?.runId])
   useEffect(() => {
-    if (snapshot?.sessionId && isPracticeBgmRoute(pathname)) {
+    if (snapshot?.sessionId && shouldHandoffLearningAudio(pathname)) {
       // Other practice players must receive both the audio route and remote commands.
       // Stop preserves the native bookmark for the next explicit listening entry.
       void learningAudioClient.command({ type: 'stop' }).catch(error => console.warn('[learning-audio] practice handoff failed', error))

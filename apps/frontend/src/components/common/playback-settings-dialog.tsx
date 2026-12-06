@@ -53,8 +53,9 @@ export function MixedPlaybackSettingsDialog({
 }: {
   open: boolean
   onOpenChange: (open: boolean) => void
-  gapSeconds: number
-  onGapSecondsChange: (value: number) => void
+  /** Optional — omit for continuous listening (no per-cue pause). */
+  gapSeconds?: number
+  onGapSecondsChange?: (value: number) => void
   loopMode: LoopMode
   onLoopModeChange: (value: LoopMode) => void
   /** 可选：字幕显示模式（原文/译文/双语/不显示） */
@@ -65,6 +66,7 @@ export function MixedPlaybackSettingsDialog({
   onShowCurrentTranslationChange?: (checked: boolean) => void
 }) {
   const { t } = useTranslation()
+  const showGapSection = gapSeconds !== undefined && onGapSecondsChange
   const showDisplaySection = displayMode !== undefined && onDisplayModeChange
 
   return (
@@ -74,36 +76,38 @@ export function MixedPlaybackSettingsDialog({
         overlayClassName="z-[80]"
         className="z-[81] w-[90vw] max-w-sm gap-0 overflow-hidden rounded-2xl border-0 p-0"
       >
-        <DialogHeader className="px-4 pb-2 pt-4 text-left">
+        <DialogHeader className="px-4 pb-4 pt-4 text-left">
           <DialogTitle className="text-sm font-semibold">{t('audio.playbackSettings')}</DialogTitle>
         </DialogHeader>
 
-        <div className="flex flex-col gap-3.5 px-4 pb-4">
-          <SettingsSection
-            title={t('audio.gapBetween')}
-            meta={t('audio.secondsValue', { seconds: gapSeconds.toFixed(1) })}
-          >
-            <ToggleGroup
-              type="single"
-              value={String(gapSeconds)}
-              onValueChange={(value) => {
-                if (!value) return
-                onGapSecondsChange(Number(value))
-              }}
-              className="grid w-full grid-cols-4 gap-0.5 rounded-md bg-muted/70 p-0.5"
+        <div className="flex flex-col gap-3.5 px-4 pb-4 pt-1">
+          {showGapSection ? (
+            <SettingsSection
+              title={t('audio.gapBetween')}
+              meta={t('audio.secondsValue', { seconds: gapSeconds.toFixed(1) })}
             >
-              {gapOptions.map((option) => (
-                <ToggleGroupItem
-                  key={option.value}
-                  value={String(option.value)}
-                  aria-label={t('audio.secondsValue', { seconds: option.value.toFixed(1) })}
-                  className={segmentItemClassName}
-                >
-                  {option.label}
-                </ToggleGroupItem>
-              ))}
-            </ToggleGroup>
-          </SettingsSection>
+              <ToggleGroup
+                type="single"
+                value={String(gapSeconds)}
+                onValueChange={(value) => {
+                  if (!value) return
+                  onGapSecondsChange(Number(value))
+                }}
+                className="grid w-full grid-cols-4 gap-0.5 rounded-md bg-muted/70 p-0.5"
+              >
+                {gapOptions.map((option) => (
+                  <ToggleGroupItem
+                    key={option.value}
+                    value={String(option.value)}
+                    aria-label={t('audio.secondsValue', { seconds: option.value.toFixed(1) })}
+                    className={segmentItemClassName}
+                  >
+                    {option.label}
+                  </ToggleGroupItem>
+                ))}
+              </ToggleGroup>
+            </SettingsSection>
+          ) : null}
 
           <SettingsSection title={t('audio.loopCount')}>
             <ToggleGroup

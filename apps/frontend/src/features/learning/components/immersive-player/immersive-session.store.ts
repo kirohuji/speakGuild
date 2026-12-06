@@ -1,5 +1,6 @@
 import { create } from 'zustand'
 import { persist } from 'zustand/middleware'
+import { useListeningPracticeSessionStore } from '@/features/learning/audio/listening-practice-session.store'
 
 export type ImmersiveLibraryTab = 'words' | 'chunk' | 'pattern'
 export type ImmersiveListSort = 'newest' | 'oldest'
@@ -48,7 +49,9 @@ export const useImmersiveSessionStore = create<ImmersiveSessionStore>()(
   persist(
     (set) => ({
       ...EMPTY_SESSION,
-      startSession: (input) =>
+      startSession: (input) => {
+        // Mutual exclusion with listening-pack practice.
+        useListeningPracticeSessionStore.getState().clearSession()
         set((state) => ({
           active: true,
           uiOpen: true,
@@ -59,7 +62,8 @@ export const useImmersiveSessionStore = create<ImmersiveSessionStore>()(
           search: input.search?.trim() ?? '',
           sort: input.sort ?? 'newest',
           openGeneration: state.openGeneration + 1,
-        })),
+        }))
+      },
       setAbsoluteIndex: (absoluteIndex) =>
         set((state) =>
           state.active ? { absoluteIndex: Math.max(0, absoluteIndex) } : state,

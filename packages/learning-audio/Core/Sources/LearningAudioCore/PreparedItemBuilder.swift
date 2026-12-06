@@ -204,6 +204,40 @@ public actor PreparedItemBuilder {
         return prepared
     }
 
+    /// Continuous listening pack: play the whole local file without word/gap/example baking.
+    public func buildContinuous(entry: LearningEntry, assets: [String: AudioAssetDescriptor],
+                                settings: PlaybackSettings, mediaAssetId: String) async throws -> PreparedLearningItem {
+        try settings.validate()
+        guard let asset = assets[mediaAssetId] else {
+            throw LearningAudioError("INVALID_MANIFEST", "音频来源未登记")
+        }
+        let url = try await provider.resolve(asset)
+        let source = AVURLAsset(url: url)
+        guard let track = try await source.loadTracks(withMediaType: .audio).first else {
+            throw LearningAudioError("UNSUPPORTED_AUDIO", "文件中没有可读取的音轨")
+        }
+        let sourceRange = try await track.load(.timeRange)
+        guard sourceRange.duration.isNumeric, sourceRange.duration.seconds > 0 else {
+            throw LearningAudioError("UNSUPPORTED_AUDIO", "音频时长无效")
+        }
+        let composition = AVMutableComposition()
+        guard let output = composition.addMutableTrack(withMediaType: .audio, preferredTrackID: kCMPersistentTrackID_Invalid) else {
+            throw LearningAudioError("COMPOSITION_FAILED", "无法创建组合音轨")
+        }
+        try output.insertTimeRange(sourceRange, of: track, at: .zero)
+        guard let frozen = composition.copy() as? AVComposition else {
+            throw LearningAudioError("COMPOSITION_FAILED", "无法冻结组合时间轴")
+        }
+        let durationMs = sourceRange.duration.seconds * 1000
+        return PreparedLearningItem(
+            entry: entry,
+            settings: settings,
+            composition: frozen,
+            spans: [TimelineSpan(kind: .example, startMs: 0, endMs: durationMs)],
+            sourceURLs: [url],
+        )
+    }
+
     private func resolve(_ id: String?, assets: [String: AudioAssetDescriptor]) async throws -> URL? {
         guard let id else { return nil }
         guard let asset = assets[id] else {

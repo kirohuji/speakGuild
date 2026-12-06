@@ -126,25 +126,68 @@ public struct LearningEntry: Codable, Equatable, Sendable {
     }
 }
 
+public enum LearningManifestMode: String, Codable, Sendable {
+    case notebook
+    case continuous
+}
+
+public struct PlaybackCue: Codable, Equatable, Sendable {
+    public let startMs: Double
+    public let endMs: Double
+    public let text: String
+    public let translation: String?
+
+    public init(startMs: Double, endMs: Double, text: String, translation: String? = nil) {
+        self.startMs = startMs
+        self.endMs = endMs
+        self.text = text
+        self.translation = translation
+    }
+
+    public func contains(_ positionMs: Double) -> Bool {
+        positionMs >= startMs && positionMs < endMs
+    }
+}
+
 public struct LearningManifest: Codable, Sendable {
     public let version: Int
     public let id: String
     public let ownerId: String
     public let title: String
+    public let mode: LearningManifestMode
+    public let cues: [PlaybackCue]
     public let entries: [LearningEntry]
     public let assets: [String: AudioAssetDescriptor]
 
     public init(
         id: String, ownerId: String, title: String, entries: [LearningEntry],
-        assets: [String: AudioAssetDescriptor]
+        assets: [String: AudioAssetDescriptor],
+        mode: LearningManifestMode = .notebook,
+        cues: [PlaybackCue] = []
     ) {
         version = 1
         self.id = id
         self.ownerId = ownerId
         self.title = title
+        self.mode = mode
+        self.cues = cues
         self.entries = entries
         self.assets = assets
     }
+
+    public init(from decoder: Decoder) throws {
+        let container = try decoder.container(keyedBy: CodingKeys.self)
+        version = try container.decode(Int.self, forKey: .version)
+        id = try container.decode(String.self, forKey: .id)
+        ownerId = try container.decode(String.self, forKey: .ownerId)
+        title = try container.decode(String.self, forKey: .title)
+        mode = try container.decodeIfPresent(LearningManifestMode.self, forKey: .mode) ?? .notebook
+        cues = try container.decodeIfPresent([PlaybackCue].self, forKey: .cues) ?? []
+        entries = try container.decode([LearningEntry].self, forKey: .entries)
+        assets = try container.decode([String: AudioAssetDescriptor].self, forKey: .assets)
+    }
+
+    public var isContinuous: Bool { mode == .continuous }
 
     public func validate() throws {
         guard version == 1, !id.isEmpty, !ownerId.isEmpty, !entries.isEmpty,
@@ -152,6 +195,22 @@ public struct LearningManifest: Codable, Sendable {
               Set(entries.map(\.id)).count == entries.count,
               entries.allSatisfy({ !$0.id.isEmpty && !$0.title.trimmingCharacters(in: .whitespacesAndNewlines).isEmpty })
         else { throw LearningAudioError("INVALID_MANIFEST", "收听清单为空、版本不支持或包含重复词条") }
+        if isContinuous {
+            guard entries.count == 1 else {
+                throw LearningAudioError("INVALID_MANIFEST", "连续听力清单只能包含一个篇章条目")
+            }
+            let entry = entries[0]
+            let mediaId = entry.exampleAssetId ?? entry.wordUsAssetId ?? entry.wordUkAssetId
+            guard let mediaId, let asset = assets[mediaId], asset.id == mediaId else {
+                throw LearningAudioError("INVALID_MANIFEST", "连续听力清单缺少音频来源")
+            }
+            for cue in cues {
+                guard cue.endMs >= cue.startMs, !cue.text.trimmingCharacters(in: .whitespacesAndNewlines).isEmpty else {
+                    throw LearningAudioError("INVALID_MANIFEST", "连续听力句子时间轴无效")
+                }
+            }
+            return
+        }
         for entry in entries {
             for id in [entry.wordUsAssetId, entry.wordUkAssetId, entry.exampleAssetId].compactMap({ $0 }) {
                 guard let asset = assets[id], asset.id == id else {
@@ -159,6 +218,20 @@ public struct LearningManifest: Codable, Sendable {
                 }
             }
         }
+    }
+
+    public func continuousMediaAssetId() -> String? {
+        guard isContinuous, let entry = entries.first else { return nil }
+        return entry.exampleAssetId ?? entry.wordUsAssetId ?? entry.wordUkAssetId
+    }
+
+    public func cueIndex(at positionMs: Double) -> Int? {
+        guard !cues.isEmpty else { return nil }
+        if let exact = cues.firstIndex(where: { $0.contains(positionMs) }) { return exact }
+        for index in stride(from: cues.count - 1, through: 0, by: -1) {
+            if cues[index].startMs <= positionMs { return index }
+        }
+        return 0
     }
 }
 

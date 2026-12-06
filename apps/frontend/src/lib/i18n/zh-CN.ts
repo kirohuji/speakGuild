@@ -1769,6 +1769,8 @@ const zhCN = {
       intensiveListening: '精听',
       followRead: '跟读',
       shadowingPractice: '跟读练习',
+      waitingRecord: '待录音',
+      playSentence: '播放原句',
       recorded: '已录音',
       replay: '回放',
       reRecord: '重录',
