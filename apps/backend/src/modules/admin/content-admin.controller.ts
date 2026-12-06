@@ -50,7 +50,7 @@ import { DialogueTurnJudgeDto } from '../practice-ai/dto/english-feedback.dto';
 import { DictionaryService } from '../dictionary/dictionary.service';
 import { generateText } from 'ai';
 import { TtsService } from '../tts/tts.service';
-import { Prisma } from '@prisma/client';
+import { FileAssetGroup, Prisma } from '@prisma/client';
 import { AdminContentAiService } from './admin-content-ai.service';
 import { alignDescriptionLayout, descriptionHasCanonicalLayout, DESCRIPTION_LAYOUT_RULE } from './description-layout';
 import { AiModelService } from '../ai-model/ai-model.service';
@@ -59,7 +59,7 @@ import { FileAssetsService } from '../file-assets/file-assets.service';
 import { AdminTasksService } from '../admin-tasks/admin-tasks.service';
 import { ContentPrepareService } from '../admin-tasks/jobs/content-prepare.service';
 import { VocabularyExampleAudioService } from '../admin-tasks/jobs/vocabulary-example-audio.service';
-import { ListeningPipelineTextDto } from './dto/listening-pipeline.dto';
+import { EnqueueListeningPipelineTextDto, ListeningPipelineTextDto } from './dto/listening-pipeline.dto';
 import { ListeningTranscriptSegment } from '../tts/tts.service';
 import type { TtsProviderKey } from '../tts/tts-provider.keys';
 import { MaterialConstraintService, type MaterialKind, type GroupSceneInfo } from '../content-experiences/material-constraint.service';
@@ -4438,23 +4438,42 @@ ${contextBlock}
       voiceId: dto.voiceId,
       ttsParams: dto.params,
       forceWhisperTimestamps: dto.forceWhisperTimestamps,
+      sttProviderId: dto.sttProviderId,
     });
     return result;
   }
 
   /**
-   * Flow B: 上传音频文件 → Whisper STT → 句子分段
+   * Flow A（异步）：文本生成音频与时间轴，写入任务中心，完成后回写话题。
+   */
+  @Post('listening/pipeline/text/enqueue')
+  async enqueueListeningPipelineFromText(@Req() req: Request, @Body() dto: EnqueueListeningPipelineTextDto) {
+    const session = await this.requireManager(req);
+    return this.adminTasksService.enqueueListeningPipelineFromText(dto.topicId, session.user.id, {
+      text: dto.text,
+      provider: dto.provider,
+      model: dto.model,
+      voiceId: dto.voiceId,
+      params: dto.params,
+      forceWhisperTimestamps: dto.forceWhisperTimestamps,
+      sttProviderId: dto.sttProviderId,
+    });
+  }
+
+  /**
+   * Flow B: 上传音频文件 → STT → 句子分段
    * Audio is saved to COS and transcript is returned.
    */
   @Post('listening/pipeline/audio')
   @UseInterceptors(FileInterceptor('audio', {
     storage: memoryStorage(),
-    limits: { fileSize: 1024 * 1024 * 50 }, // 50 MB
+    limits: { fileSize: 1024 * 1024 * 100 }, // 100 MB
   }))
   async listeningPipelineFromAudio(
     @Req() req: Request,
     @UploadedFile() file: Express.Multer.File,
     @Body('language') language?: string,
+    @Body('sttProviderId') sttProviderId?: string,
   ) {
     await this.requireManager(req);
     if (!file) throw new BadRequestException('未收到音频文件');
@@ -4462,7 +4481,51 @@ ${contextBlock}
       audioBuffer: file.buffer,
       fileName: file.originalname || 'audio.mp3',
       language,
+      sttProviderId,
     });
     return result;
+  }
+
+  /**
+   * Flow B（异步）：先把音频落到 COS，再入队 STT 提取时间轴并回写话题。
+   */
+  @Post('listening/pipeline/audio/enqueue')
+  @UseInterceptors(FileInterceptor('audio', {
+    storage: memoryStorage(),
+    limits: { fileSize: 1024 * 1024 * 100 }, // 100 MB
+  }))
+  async enqueueListeningPipelineFromAudio(
+    @Req() req: Request,
+    @UploadedFile() file: Express.Multer.File,
+    @Body('topicId') topicId?: string,
+    @Body('language') language?: string,
+    @Body('sttProviderId') sttProviderId?: string,
+  ) {
+    const session = await this.requireManager(req);
+    if (!file) throw new BadRequestException('未收到音频文件');
+    if (!topicId?.trim()) throw new BadRequestException('请先保存话题后再提取时间轴');
+
+    const ext = (file.originalname?.split('.').pop() || 'mp3').toLowerCase();
+    const mimeMap: Record<string, string> = {
+      webm: 'audio/webm', mp4: 'audio/mp4', m4a: 'audio/mp4',
+      ogg: 'audio/ogg', wav: 'audio/wav', mp3: 'audio/mpeg',
+    };
+    const mimeType = file.mimetype || mimeMap[ext] || 'audio/mpeg';
+    const fileName = file.originalname || `listening-${Date.now()}.${ext}`;
+
+    const asset = await this.fileAssetsService.createAssetFromBuffer({
+      buffer: file.buffer,
+      filename: fileName,
+      mimeType,
+      group: FileAssetGroup.library,
+    });
+
+    return this.adminTasksService.enqueueListeningPipelineFromAudio(topicId.trim(), session.user.id, {
+      assetId: asset.id,
+      language: language || 'en',
+      fileName,
+      mimeType,
+      sttProviderId,
+    });
   }
 }

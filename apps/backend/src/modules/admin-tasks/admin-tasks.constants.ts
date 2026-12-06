@@ -35,3 +35,5 @@ export const DICTIONARY_PRONUNCIATION_BATCH_REFRESH_JOB = 'dictionary-pronunciat
 export const DICTIONARY_AUDIO_BATCH_GENERATE_JOB = 'dictionary-audio-batch-generate';
 export const DICTIONARY_AUDIO_MIGRATE_TO_LIBRARY_JOB = 'dictionary-audio-migrate-to-library';
 export const VOCABULARY_EXAMPLE_AUDIO_BATCH_GENERATE_JOB = 'vocabulary-example-audio-batch-generate';
+export const LISTENING_PIPELINE_FROM_TEXT_JOB = 'listening-pipeline-from-text';
+export const LISTENING_PIPELINE_FROM_AUDIO_JOB = 'listening-pipeline-from-audio';

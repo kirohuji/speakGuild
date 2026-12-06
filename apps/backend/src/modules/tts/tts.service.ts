@@ -117,36 +117,57 @@ export function segmentWordsIntoSentences(
   return segments.filter((s) => s.text.length > 0 && /[a-zA-Z0-9\u4e00-\u9fff]/.test(s.text));
 }
 
+type ListeningSttConfig = {
+  provider: string;
+  model?: string;
+  temperature?: number;
+  enableTimestamps?: boolean;
+  inferenceUrl?: string;
+  timeoutMs?: number;
+  tencentSecretId?: string;
+  tencentSecretKey?: string;
+  tencentRegion?: string;
+  groqApiKey?: string;
+  groqBaseUrl?: string;
+  minimaxApiKey?: string;
+  minimaxBaseUrl?: string;
+  paraformerApiKey?: string;
+  paraformerBaseUrl?: string;
+};
+
 /**
- * Run word timestamps through whisper, return word-level timestamps in nanosecond precision.
+ * Run STT for word timestamps (nanosecond precision).
  */
-async function runWhisperForTimestamps(
+async function runSttForTimestamps(
   audioBuffer: Buffer,
   mimeType: string,
   fileName: string,
   sttFactory: SttProviderFactory,
+  sttConfig: ListeningSttConfig,
   language?: string,
+  audioUrl?: string,
 ): Promise<SttWordTimestamp[]> {
-  const sttConfig = {
-    provider: 'whisper',
-    temperature: 0.2,
-    enableTimestamps: true,
-    inferenceUrl: process.env.WHISPER_INFERENCE_URL?.trim(),
-    timeoutMs: Number(process.env.WHISPER_TIMEOUT_MS ?? 300_000),
-    tencentSecretId: undefined as string | undefined,
-    tencentSecretKey: undefined as string | undefined,
-    tencentRegion: undefined as string | undefined,
-  };
-  const sttProvider = sttFactory.getProvider('whisper');
+  const sttProvider = sttFactory.getProvider(sttConfig.provider);
   const result = await sttProvider.transcribe({
     audioBuffer,
     mimeType,
     fileName,
     language,
-    temperature: sttConfig.temperature,
-    enableTimestamps: true,
+    model: sttConfig.model,
+    temperature: sttConfig.temperature ?? 0.2,
+    enableTimestamps: sttConfig.enableTimestamps !== false,
     inferenceUrl: sttConfig.inferenceUrl,
     timeoutMs: sttConfig.timeoutMs,
+    tencentSecretId: sttConfig.tencentSecretId,
+    tencentSecretKey: sttConfig.tencentSecretKey,
+    tencentRegion: sttConfig.tencentRegion,
+    groqApiKey: sttConfig.groqApiKey,
+    groqBaseUrl: sttConfig.groqBaseUrl,
+    minimaxApiKey: sttConfig.minimaxApiKey,
+    minimaxBaseUrl: sttConfig.minimaxBaseUrl,
+    paraformerApiKey: sttConfig.paraformerApiKey,
+    paraformerBaseUrl: sttConfig.paraformerBaseUrl,
+    audioUrl,
   });
   return result.wordTimestamps ?? [];
 }
@@ -237,15 +258,31 @@ export class TtsService {
     const mimeType = mimeMap[ext] ?? 'audio/webm';
     const audioBase64 = audioBuffer.toString('base64');
 
-    // 通过工厂获取 STT 供应商（优先 DB ai_provider 表，其次环境变量，默认 whisper）
-    const sttConfig = await this.aiModel.getSttConfig();
+    // 通过工厂获取 STT 供应商（优先按 override 查 DB，其次激活项 / 环境变量）
+    const sttConfig = await this.aiModel.getSttConfig(providerOverride);
     const sttProvider = this.sttFactory.getProvider(providerOverride || sttConfig.provider);
+
+    // Paraformer 需要可公网访问 URL：先落到 COS 再签名
+    let audioUrlForStt: string | undefined;
+    let savedAssetRef: string | null = null;
+    if (sttProvider.provider === 'paraformer') {
+      const asset = await this.fileAssetsService.createAssetFromBuffer({
+        buffer: audioBuffer,
+        filename: originalname,
+        mimeType,
+        group: 'user_recording' as FileAssetGroup,
+      });
+      savedAssetRef = this.fileAssetsService.getAssetReference(asset.id);
+      const signed = await this.fileAssetsService.getPrivateUrlByAssetId(asset.id);
+      audioUrlForStt = (signed as any).url;
+    }
 
     const result = await sttProvider.transcribe({
       audioBuffer,
       mimeType,
       fileName: originalname,
       language,
+      model: sttConfig.model,
       temperature: temperature ?? sttConfig.temperature,
       enableTimestamps: enableTimestamps ?? sttConfig.enableTimestamps,
       inferenceUrl: inferenceUrlOverride || sttConfig.inferenceUrl,
@@ -253,11 +290,18 @@ export class TtsService {
       tencentSecretId: tencentSecretIdOverride || sttConfig.tencentSecretId,
       tencentSecretKey: tencentSecretKeyOverride || sttConfig.tencentSecretKey,
       tencentRegion: tencentRegionOverride || sttConfig.tencentRegion,
+      groqApiKey: sttConfig.groqApiKey,
+      groqBaseUrl: sttConfig.groqBaseUrl,
+      minimaxApiKey: sttConfig.minimaxApiKey,
+      minimaxBaseUrl: sttConfig.minimaxBaseUrl,
+      paraformerApiKey: sttConfig.paraformerApiKey,
+      paraformerBaseUrl: sttConfig.paraformerBaseUrl,
+      audioUrl: audioUrlForStt,
     });
 
     // 转写成功后，将用户录音保存到 COS，方便后续回放
-    let audioUrl: string | null = null;
-    if (result.text) {
+    let audioUrl: string | null = savedAssetRef;
+    if (result.text && !audioUrl) {
       try {
         const asset = await this.fileAssetsService.createAssetFromBuffer({
           buffer: audioBuffer,
@@ -446,6 +490,7 @@ export class TtsService {
     voiceId?: string;
     ttsParams?: Record<string, unknown>;
     forceWhisperTimestamps?: boolean;
+    sttProviderId?: string;
   }): Promise<{
     assetId: string;
     url: string;
@@ -455,7 +500,7 @@ export class TtsService {
     model: string;
     voiceId?: string | null;
   }> {
-    const { text, provider: providerKey, model, voiceId, ttsParams, forceWhisperTimestamps } = params;
+    const { text, provider: providerKey, model, voiceId, ttsParams, forceWhisperTimestamps, sttProviderId } = params;
 
     // 1. TTS synthesis via synthesizeAsset (persists to COS)
     const providerConfig = await this.aiModel.getTtsConfig(providerKey as any);
@@ -493,21 +538,36 @@ export class TtsService {
     // 3. Get word timestamps
     let wordTimestamps = ttsResult.wordTimestamps;
 
-    // If TTS didn't return word timestamps (or force enabled), run whisper
-    if ((!wordTimestamps || wordTimestamps.length === 0 || forceWhisperTimestamps) && process.env.WHISPER_INFERENCE_URL?.trim()) {
-      this.logger.log(`[Listening Pipeline] Running Whisper for word timestamps (TTS returned ${wordTimestamps?.length ?? 0} timestamps, forceWhisper=${forceWhisperTimestamps})`);
-      wordTimestamps = await runWhisperForTimestamps(
+    // If TTS didn't return word timestamps (or force enabled), run configured STT
+    const sttConfig = await this.aiModel.getSttConfig(sttProviderId);
+    const canRunStt = sttConfig.provider === 'whisper'
+      ? Boolean(sttConfig.inferenceUrl || process.env.WHISPER_INFERENCE_URL?.trim())
+      : sttConfig.provider === 'groq'
+        ? Boolean(sttConfig.groqApiKey)
+        : sttConfig.provider === 'minimax'
+          ? Boolean(sttConfig.minimaxApiKey)
+          : sttConfig.provider === 'paraformer'
+            ? Boolean(sttConfig.paraformerApiKey)
+            : true;
+    if ((!wordTimestamps || wordTimestamps.length === 0 || forceWhisperTimestamps) && canRunStt) {
+      this.logger.log(`[Listening Pipeline] Running ${sttConfig.provider} for word timestamps (TTS returned ${wordTimestamps?.length ?? 0} timestamps, force=${forceWhisperTimestamps})`);
+      wordTimestamps = await runSttForTimestamps(
         ttsResult.audioBuffer,
         ttsResult.mimeType,
         `${generatedId}.${ttsResult.fileExtension}`,
         this.sttFactory,
+        sttConfig,
         'en',
+        (signed as any).url,
       );
     }
 
     // 4. Sentence segmentation
     const transcript = segmentWordsIntoSentences(wordTimestamps ?? []);
     this.logger.log(`[Listening Pipeline] Segmented into ${transcript.length} sentences`);
+    if (!transcript.length) {
+      throw new BadRequestException('STT 未返回可用时间轴，请更换 STT 供应商或检查超时配置后重试');
+    }
 
     return {
       assetId: asset.id,
@@ -528,13 +588,14 @@ export class TtsService {
     audioBuffer: Buffer;
     fileName: string;
     language?: string;
+    sttProviderId?: string;
   }): Promise<{
     assetId: string;
     url: string;
     mimeType: string;
     transcript: ListeningTranscriptSegment[];
   }> {
-    const { audioBuffer, fileName, language } = params;
+    const { audioBuffer, fileName, language, sttProviderId } = params;
 
     const ext = path.extname(fileName).replace('.', '') || 'mp3';
     const mimeMap: Record<string, string> = {
@@ -550,25 +611,72 @@ export class TtsService {
       mimeType,
       group: FileAssetGroup.library,
     });
-    const signed = await this.fileAssetsService.getPrivateUrlByAssetId(asset.id);
     this.logger.log(`[Listening Pipeline] Audio saved to COS: ${asset.id}`);
 
-    // 2. Run Whisper for word timestamps
-    this.logger.log(`[Listening Pipeline] Running Whisper on uploaded audio (${audioBuffer.length} bytes)`);
-    const wordTimestamps = await runWhisperForTimestamps(
+    return this.processListeningFromAsset({
+      assetId: asset.id,
+      language,
+      audioBuffer,
+      mimeType,
+      fileName,
+      sttProviderId,
+    });
+  }
+
+  /**
+   * Flow B (asset-first): existing COS audio → STT → sentence segmentation.
+   * Used by task-center jobs after the upload endpoint already persisted the file.
+   */
+  async processListeningFromAsset(params: {
+    assetId: string;
+    language?: string;
+    audioBuffer?: Buffer;
+    mimeType?: string;
+    fileName?: string;
+    sttProviderId?: string;
+  }): Promise<{
+    assetId: string;
+    url: string;
+    mimeType: string;
+    transcript: ListeningTranscriptSegment[];
+  }> {
+    const signed = await this.fileAssetsService.getPrivateUrlByAssetId(params.assetId);
+    const mimeType = params.mimeType || signed.mimeType || 'audio/mpeg';
+    const fileName = params.fileName || signed.filename || `listening-${params.assetId}.mp3`;
+    const audioUrl = (signed as any).url as string;
+    const sttConfig = await this.aiModel.getSttConfig(params.sttProviderId);
+
+    // Paraformer 走公网 URL，不必先整文件下载；其它 STT 仍需要 buffer
+    let audioBuffer = params.audioBuffer;
+    if (!audioBuffer && sttConfig.provider !== 'paraformer') {
+      this.logger.log(`[Listening Pipeline] Downloading asset ${params.assetId} for ${sttConfig.provider}`);
+      const response = await fetch(audioUrl);
+      if (!response.ok) {
+        throw new BadRequestException(`读取音频资产失败 (${response.status})`);
+      }
+      audioBuffer = Buffer.from(await response.arrayBuffer());
+    }
+    if (!audioBuffer) audioBuffer = Buffer.alloc(0);
+
+    this.logger.log(`[Listening Pipeline] Running ${sttConfig.provider} on asset ${params.assetId} (${audioBuffer.length || 'url-only'} bytes, timeout=${sttConfig.timeoutMs ?? 'default'}ms)`);
+    const wordTimestamps = await runSttForTimestamps(
       audioBuffer,
       mimeType,
       fileName,
       this.sttFactory,
-      language ?? 'en',
+      sttConfig,
+      params.language ?? 'en',
+      audioUrl,
     );
 
-    // 3. Sentence segmentation
     const transcript = segmentWordsIntoSentences(wordTimestamps);
-    this.logger.log(`[Listening Pipeline] Segmented into ${transcript.length} sentences from uploaded audio`);
+    this.logger.log(`[Listening Pipeline] Segmented into ${transcript.length} sentences from asset ${params.assetId}`);
+    if (!transcript.length) {
+      throw new BadRequestException(`${sttConfig.provider} 未返回可用时间轴（可能超时或未配置密钥），请检查 STT 配置后重试`);
+    }
 
     return {
-      assetId: asset.id,
+      assetId: params.assetId,
       url: (signed as any).url,
       mimeType,
       transcript,

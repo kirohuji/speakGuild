@@ -168,8 +168,8 @@ export class CreateTrainingTopicDto {
   sceneId: string;
 
   @IsOptional()
-  @IsIn(['daily', 'ielts'])
-  type?: 'daily' | 'ielts';
+  @IsIn(['daily', 'ielts', 'cet4', 'cet6'])
+  type?: 'daily' | 'ielts' | 'cet4' | 'cet6';
 
   @IsOptional()
   @IsIn(['practice', 'writing', 'reading', 'listening'])
@@ -257,8 +257,8 @@ export class UpdateTrainingTopicDto {
   sceneId?: string;
 
   @IsOptional()
-  @IsIn(['daily', 'ielts'])
-  type?: 'daily' | 'ielts';
+  @IsIn(['daily', 'ielts', 'cet4', 'cet6'])
+  type?: 'daily' | 'ielts' | 'cet4' | 'cet6';
 
   @IsOptional()
   @IsIn(['practice', 'writing', 'reading', 'listening'])

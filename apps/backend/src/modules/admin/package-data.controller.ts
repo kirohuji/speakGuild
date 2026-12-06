@@ -716,7 +716,7 @@ export class PackageDataController {
         const topic = await this.prisma.trainingTopic.create({
           data: {
             sceneId: scene.id,
-            type: (row as any).type === 'ielts' ? 'ielts' : 'daily',
+            type: (['ielts', 'cet4', 'cet6'].includes((row as any).type) ? (row as any).type : 'daily') as 'daily' | 'ielts' | 'cet4' | 'cet6',
             title: row.title,
             promptEn: row.prompt_en || '',
             promptZh: row.prompt_zh || '',

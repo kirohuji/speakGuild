@@ -105,6 +105,7 @@ export async function testSttProvider(
     const region = (item.config as Record<string, unknown> | undefined)?.region;
     if (typeof region === 'string' && region) formData.append('tencentRegion', region);
   }
+  // groq / minimax 等通过 provider 名走 getSttConfig(provider)，API Key 读 AI Models / env
   if (options.language) formData.append('language', options.language);
   if (options.temperature !== undefined) formData.append('temperature', String(options.temperature));
   if (options.enableTimestamps !== undefined) formData.append('enableTimestamps', String(options.enableTimestamps));

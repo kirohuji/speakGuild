@@ -100,7 +100,7 @@ export class AiModelService {
   async remove(id: string): Promise<{ success: true }> {
     const provider = await this.prisma.aiProvider.findUnique({ where: { id } });
     if (!provider) throw new NotFoundException('Provider not found');
-    if (['whisper', 'tencent', 'minimax', 'cartesia', 'hume', 'elevenlabs', 'entts', 'deepseek', 'openai', 'bailian'].includes(provider.provider)) {
+    if (['whisper', 'tencent', 'groq', 'minimax', 'cartesia', 'hume', 'elevenlabs', 'entts', 'deepseek', 'openai', 'bailian'].includes(provider.provider)) {
       throw new BadRequestException('Built-in providers cannot be deleted');
     }
     if (provider.isActive) {
@@ -188,9 +188,10 @@ export class AiModelService {
     };
   }
 
-  /** 获取 STT 配置（含 provider 级默认参数） */
-  async getSttConfig(): Promise<{
+  /** 获取 STT 配置（含 provider 级默认参数）；可按 id 或 provider 名指定 */
+  async getSttConfig(providerNameOrId?: string): Promise<{
     provider: string;
+    model?: string;
     temperature?: number;
     enableTimestamps?: boolean;
     inferenceUrl?: string;
@@ -198,18 +199,94 @@ export class AiModelService {
     tencentSecretId?: string;
     tencentSecretKey?: string;
     tencentRegion?: string;
+    groqApiKey?: string;
+    groqBaseUrl?: string;
+    minimaxApiKey?: string;
+    minimaxBaseUrl?: string;
+    paraformerApiKey?: string;
+    paraformerBaseUrl?: string;
   }> {
-    const active = await this.getActive('stt');
-    const config = (active?.config as any) ?? {};
+    const key = providerNameOrId?.trim();
+    let selected = key
+      ? await this.prisma.aiProvider.findFirst({
+          where: {
+            type: 'stt',
+            OR: [{ id: key }, { provider: key }],
+          },
+        })
+      : null;
+    if (!selected) selected = await this.getActive('stt');
+
+    const config = (selected?.config as any) ?? {};
+    const provider = selected?.provider || process.env.STT_PROVIDER?.trim() || 'whisper';
+    // 本地 .env 优先：长音频可直接把 WHISPER_TIMEOUT_MS / GROQ_STT_TIMEOUT_MS 调到 1 小时
+    const envTimeoutMs = provider === 'whisper'
+      ? Number(process.env.WHISPER_TIMEOUT_MS)
+      : provider === 'groq'
+        ? Number(process.env.GROQ_STT_TIMEOUT_MS)
+        : provider === 'minimax'
+          ? Number(process.env.MINIMAX_STT_TIMEOUT_MS)
+          : provider === 'paraformer'
+            ? Number(process.env.PARAFORMER_STT_TIMEOUT_MS)
+            : NaN;
+    const defaultTimeoutMs = provider === 'whisper'
+      ? 3_600_000
+      : provider === 'groq' || provider === 'minimax' || provider === 'paraformer'
+        ? 600_000
+        : undefined;
+    const timeoutMs = Number.isFinite(envTimeoutMs) && envTimeoutMs > 0
+      ? envTimeoutMs
+      : typeof config.timeoutMs === 'number'
+        ? config.timeoutMs
+        : defaultTimeoutMs;
+
+    const defaultModel = provider === 'groq'
+      ? 'whisper-large-v3-turbo'
+      : provider === 'minimax'
+        ? 'asr-1.0'
+        : provider === 'paraformer'
+          ? 'paraformer-v2'
+          : undefined;
+
     return {
-      provider: active?.provider || process.env.STT_PROVIDER?.trim() || 'whisper',
+      provider,
+      model: selected?.model || defaultModel,
       temperature: typeof config.temperature === 'number' ? config.temperature : undefined,
       enableTimestamps: typeof config.enableTimestamps === 'boolean' ? config.enableTimestamps : undefined,
-      inferenceUrl: active?.provider === 'whisper' && active.baseUrl ? active.baseUrl : undefined,
-      timeoutMs: typeof config.timeoutMs === 'number' ? config.timeoutMs : undefined,
-      tencentSecretId: active?.provider === 'tencent' && active.baseUrl ? active.baseUrl : undefined,
-      tencentSecretKey: active?.provider === 'tencent' && active.apiKey ? active.apiKey : undefined,
-      tencentRegion: active?.provider === 'tencent' && typeof config.region === 'string' ? config.region : undefined,
+      inferenceUrl: provider === 'whisper'
+        ? (selected?.baseUrl || process.env.WHISPER_INFERENCE_URL?.trim() || undefined)
+        : undefined,
+      timeoutMs,
+      tencentSecretId: provider === 'tencent' ? (selected?.baseUrl || undefined) : undefined,
+      tencentSecretKey: provider === 'tencent' ? (selected?.apiKey || undefined) : undefined,
+      tencentRegion: provider === 'tencent' && typeof config.region === 'string' ? config.region : undefined,
+      groqApiKey: provider === 'groq'
+        ? (selected?.apiKey || process.env.GROQ_API_KEY?.trim() || undefined)
+        : undefined,
+      groqBaseUrl: provider === 'groq'
+        ? (selected?.baseUrl || process.env.GROQ_BASE_URL?.trim() || 'https://api.groq.com/openai/v1')
+        : undefined,
+      minimaxApiKey: provider === 'minimax'
+        ? (selected?.apiKey || process.env.MINIMAX_API_KEY?.trim() || undefined)
+        : undefined,
+      minimaxBaseUrl: provider === 'minimax'
+        ? (selected?.baseUrl
+          || process.env.MINIMAX_STT_BASE_URL?.trim()
+          || process.env.MINIMAX_BASE_URL?.trim()
+          || 'https://api.minimax.io')
+        : undefined,
+      paraformerApiKey: provider === 'paraformer'
+        ? (selected?.apiKey
+          || process.env.DASHSCOPE_API_KEY?.trim()
+          || process.env.BAILIAN_API_KEY?.trim()
+          || undefined)
+        : undefined,
+      paraformerBaseUrl: provider === 'paraformer'
+        ? (selected?.baseUrl
+          || process.env.PARAFORMER_BASE_URL?.trim()
+          || process.env.DASHSCOPE_BASE_URL?.trim()
+          || 'https://dashscope.aliyuncs.com')
+        : undefined,
     };
   }
 
@@ -264,8 +341,43 @@ export class AiModelService {
   /** 初始化内置供应商（幂等，仅在不存在时插入） */
   async seedDefaults() {
     const defaults = [
-      { type: 'stt', provider: 'whisper', label: 'Whisper', model: '', apiKey: '', baseUrl: '', sortOrder: 0 },
+      { type: 'stt', provider: 'whisper', label: 'Whisper', model: '', apiKey: '', baseUrl: '', config: { timeoutMs: Number(process.env.WHISPER_TIMEOUT_MS ?? 3_600_000) }, sortOrder: 0 },
       { type: 'stt', provider: 'tencent', label: '腾讯云 ASR', model: '', apiKey: '', baseUrl: '', sortOrder: 1 },
+      {
+        type: 'stt',
+        provider: 'groq',
+        label: 'Groq Whisper',
+        model: 'whisper-large-v3-turbo',
+        apiKey: process.env.GROQ_API_KEY?.trim() || '',
+        baseUrl: process.env.GROQ_BASE_URL?.trim() || 'https://api.groq.com/openai/v1',
+        config: { enableTimestamps: true, temperature: 0 },
+        sortOrder: 2,
+      },
+      {
+        type: 'stt',
+        provider: 'minimax',
+        label: 'MiniMax ASR',
+        model: 'asr-1.0',
+        apiKey: process.env.MINIMAX_API_KEY?.trim() || '',
+        baseUrl: process.env.MINIMAX_STT_BASE_URL?.trim() || process.env.MINIMAX_BASE_URL?.trim() || 'https://api.minimax.io',
+        config: { enableTimestamps: true, timestampLevel: 'word', timeoutMs: Number(process.env.MINIMAX_STT_TIMEOUT_MS ?? 600_000) },
+        sortOrder: 3,
+      },
+      {
+        type: 'stt',
+        provider: 'paraformer',
+        label: '阿里云 Paraformer V2',
+        model: 'paraformer-v2',
+        apiKey: process.env.DASHSCOPE_API_KEY?.trim() || process.env.BAILIAN_API_KEY?.trim() || '',
+        baseUrl: process.env.PARAFORMER_BASE_URL?.trim() || process.env.DASHSCOPE_BASE_URL?.trim() || 'https://dashscope.aliyuncs.com',
+        config: {
+          enableTimestamps: true,
+          timestampAlignmentEnabled: true,
+          languageHints: ['zh', 'en'],
+          timeoutMs: Number(process.env.PARAFORMER_STT_TIMEOUT_MS ?? 600_000),
+        },
+        sortOrder: 4,
+      },
       { type: 'tts', provider: 'minimax', label: 'MiniMax', model: 'speech-2.8-hd', apiKey: process.env.MINIMAX_API_KEY?.trim() || '', baseUrl: '', config: { groupId: process.env.MINIMAX_GROUP_ID?.trim() || '' }, sortOrder: 0 },
       { type: 'tts', provider: 'cartesia', label: 'Cartesia', model: '', apiKey: '', baseUrl: '', sortOrder: 1 },
       { type: 'tts', provider: 'hume', label: 'Hume AI', model: '2', apiKey: process.env.HUME_API_KEY?.trim() || '', baseUrl: '', config: { voiceName: 'Ava Song', voiceProvider: 'HUME_AI' }, sortOrder: 2 },

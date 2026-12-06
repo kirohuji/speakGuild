@@ -1033,6 +1033,8 @@ enum LearningPackageType {
 enum TrainingTopicType {
   daily
   ielts
+  cet4
+  cet6
 }
 
 model LearningPackage {

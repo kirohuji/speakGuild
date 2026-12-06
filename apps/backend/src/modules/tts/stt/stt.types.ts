@@ -27,6 +27,22 @@ export interface SttTranscribeInput {
   tencentSecretKey?: string
   /** 可选：腾讯云地域，优先级高于环境变量 */
   tencentRegion?: string
+  /** 可选：模型名（Groq 等云 STT） */
+  model?: string
+  /** 可选：Groq API Key */
+  groqApiKey?: string
+  /** 可选：Groq Base URL，默认 https://api.groq.com/openai/v1 */
+  groqBaseUrl?: string
+  /** 可选：MiniMax API Key（ASR 与 TTS 共用） */
+  minimaxApiKey?: string
+  /** 可选：MiniMax Base URL，默认 https://api.minimax.io */
+  minimaxBaseUrl?: string
+  /** 可选：可公网访问的音频 URL（Paraformer 等异步 file_url 模型需要） */
+  audioUrl?: string
+  /** 可选：DashScope / 百炼 API Key（Paraformer） */
+  paraformerApiKey?: string
+  /** 可选：DashScope API root，默认 https://dashscope.aliyuncs.com */
+  paraformerBaseUrl?: string
 }
 
 /** 词级别时间戳 */

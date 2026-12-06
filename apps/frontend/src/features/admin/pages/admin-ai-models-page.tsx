@@ -55,7 +55,10 @@ const TABS = [
 ] as const;
 
 const TYPE_LABELS: Record<string, string> = { stt: 'STT', tts: 'TTS', llm: 'LLM' };
-const BUILT_IN_PROVIDERS = new Set(['whisper', 'tencent', 'minimax', 'cartesia', 'hume', 'elevenlabs', 'entts', 'deepseek', 'openai', 'bailian']);
+const BUILT_IN_PROVIDERS = new Set(['whisper', 'tencent', 'groq', 'minimax', 'paraformer', 'cartesia', 'hume', 'elevenlabs', 'entts', 'deepseek', 'openai', 'bailian']);
+const GROQ_STT_MODELS = ['whisper-large-v3-turbo', 'whisper-large-v3'] as const;
+const MINIMAX_STT_MODELS = ['asr-1.0'] as const;
+const PARAFORMER_STT_MODELS = ['paraformer-v2', 'paraformer-8k-v2', 'paraformer-mtl-v2'] as const;
 
 const DEEPSEEK_MODELS = [
   { value: 'deepseek-flash', label: 'DeepSeek Flash', hint: '官方现用名。DeepSeek-V4.1-Flash，按 Flash 价格计费。' },
@@ -236,12 +239,18 @@ function getProviderPrimaryLine(item: AiProviderItem) {
     const region = (item.config as Record<string, unknown> | undefined)?.region;
     return typeof region === 'string' && region ? `Region ${region}` : 'Tencent credentials not configured';
   }
+  if (item.provider === 'groq') return item.model || 'whisper-large-v3-turbo';
+  if (item.type === 'stt' && item.provider === 'minimax') return item.model || 'asr-1.0';
+  if (item.provider === 'paraformer') return item.model || 'paraformer-v2';
   return item.model || 'Not set';
 }
 
 function getProviderPrimaryLabel(item: AiProviderItem) {
   if (item.provider === 'whisper') return 'Service';
   if (item.provider === 'tencent') return 'Region';
+  if (item.provider === 'groq') return 'Model';
+  if (item.type === 'stt' && item.provider === 'minimax') return 'Model';
+  if (item.provider === 'paraformer') return 'Model';
   return 'Model';
 }
 
@@ -525,7 +534,7 @@ function ConfigDialog({ open, onOpenChange, item, onSaved }: { open: boolean; on
   const [voiceProvider, setVoiceProvider] = useState('HUME_AI');
   const [elevenLabsVoiceId, setElevenLabsVoiceId] = useState('JBFqnCBsd6RMkjVDRZzb');
   const [enttsVoiceId, setEnttsVoiceId] = useState('en-us-female');
-  const [timeoutMs, setTimeoutMs] = useState('300000');
+  const [timeoutMs, setTimeoutMs] = useState('3600000');
   const [region, setRegion] = useState('ap-guangzhou');
   const [temperature, setTemperature] = useState('0.2');
   const [enableTimestamps, setEnableTimestamps] = useState(true);
@@ -548,6 +557,12 @@ function ConfigDialog({ open, onOpenChange, item, onSaved }: { open: boolean; on
                 ? (item.model || 'eleven_multilingual_v2')
                 : item.provider === 'entts'
                   ? (item.model || 'standard')
+                : item.provider === 'groq'
+                  ? (item.model || 'whisper-large-v3-turbo')
+                : item.type === 'stt' && item.provider === 'minimax'
+                  ? (item.model || 'asr-1.0')
+                : item.provider === 'paraformer'
+                  ? (item.model || 'paraformer-v2')
                 : (item.model ?? ''),
     );
     setApiKey(item.apiKey ?? '');
@@ -562,6 +577,10 @@ function ConfigDialog({ open, onOpenChange, item, onSaved }: { open: boolean; on
               ? (item.baseUrl || 'https://www.entts.com')
             : item.provider === 'minimax'
               ? (item.baseUrl || 'https://api.minimax.io')
+              : item.provider === 'groq'
+                ? (item.baseUrl || 'https://api.groq.com/openai/v1')
+              : item.provider === 'paraformer'
+                ? (item.baseUrl || 'https://dashscope.aliyuncs.com')
               : (item.baseUrl ?? ''),
     );
     setGroupId(String((cfg as Record<string, unknown>).groupId ?? ''));
@@ -571,9 +590,14 @@ function ConfigDialog({ open, onOpenChange, item, onSaved }: { open: boolean; on
     setVoiceProvider(String((cfg as Record<string, unknown>).voiceProvider ?? 'HUME_AI'));
     setElevenLabsVoiceId(String((cfg as Record<string, unknown>).voiceId ?? 'JBFqnCBsd6RMkjVDRZzb'));
     setEnttsVoiceId(String((cfg as Record<string, unknown>).voiceId ?? 'en-us-female'));
-    setTimeoutMs(String((cfg as Record<string, unknown>).timeoutMs ?? 300000));
+    const defaultTimeout = item.provider === 'whisper'
+      ? 3_600_000
+      : item.provider === 'groq' || item.provider === 'paraformer' || (item.type === 'stt' && item.provider === 'minimax')
+        ? 600_000
+        : 300_000;
+    setTimeoutMs(String((cfg as Record<string, unknown>).timeoutMs ?? defaultTimeout));
     setRegion(String((cfg as Record<string, unknown>).region ?? 'ap-guangzhou'));
-    setTemperature(String((cfg as Record<string, unknown>).temperature ?? 0.2));
+    setTemperature(String((cfg as Record<string, unknown>).temperature ?? (item.provider === 'groq' ? 0 : 0.2)));
     setEnableTimestamps((cfg as Record<string, unknown>).enableTimestamps !== false);
     setMessage(null);
   }, [item]);
@@ -583,6 +607,9 @@ function ConfigDialog({ open, onOpenChange, item, onSaved }: { open: boolean; on
   const isStt = item.type === 'stt';
   const isWhisper = item.type === 'stt' && item.provider === 'whisper';
   const isTencentAsr = item.type === 'stt' && item.provider === 'tencent';
+  const isGroqStt = item.type === 'stt' && item.provider === 'groq';
+  const isMinimaxStt = item.type === 'stt' && item.provider === 'minimax';
+  const isParaformerStt = item.type === 'stt' && item.provider === 'paraformer';
   const isDeepSeek = item.type === 'llm' && item.provider === 'deepseek';
   const isBailian = item.type === 'llm' && item.provider === 'bailian';
   const isMiniMax = item.type === 'tts' && item.provider === 'minimax';
@@ -612,6 +639,17 @@ function ConfigDialog({ open, onOpenChange, item, onSaved }: { open: boolean; on
         if (Number.isFinite(timeout)) config.timeoutMs = timeout;
       } else if (isTencentAsr) {
         config.region = region.trim() || 'ap-guangzhou';
+      } else if (isGroqStt || isMinimaxStt || isParaformerStt) {
+        const t = Number(temperature);
+        if (Number.isFinite(t)) config.temperature = t;
+        config.enableTimestamps = enableTimestamps;
+        if (isMinimaxStt) config.timestampLevel = 'word';
+        if (isParaformerStt) {
+          config.timestampAlignmentEnabled = true;
+          config.languageHints = ['zh', 'en'];
+        }
+        const timeout = Number(timeoutMs);
+        if (Number.isFinite(timeout)) config.timeoutMs = timeout;
       } else if (isStt) {
         const t = Number(temperature);
         if (Number.isFinite(t)) config.temperature = t;
@@ -654,13 +692,87 @@ function ConfigDialog({ open, onOpenChange, item, onSaved }: { open: boolean; on
           {isWhisper ? (
             <>
               <div className="space-y-2"><Label>WHISPER_INFERENCE_URL</Label><Input value={baseUrl} onChange={(event) => setBaseUrl(event.target.value)} className="font-mono text-sm" placeholder="http://127.0.0.1:9000/v1/audio/transcriptions" /></div>
-              <div className="space-y-2"><Label>WHISPER_TIMEOUT_MS</Label><Input type="number" min="1000" step="1000" value={timeoutMs} onChange={(event) => setTimeoutMs(event.target.value)} className="font-mono text-sm" /></div>
+              <div className="space-y-2">
+                <Label>WHISPER_TIMEOUT_MS</Label>
+                <Input type="number" min="1000" step="1000" value={timeoutMs} onChange={(event) => setTimeoutMs(event.target.value)} className="font-mono text-sm" />
+                <p className="text-[11px] text-muted-foreground">长音频建议 3600000（1 小时）。本地 .env 的 WHISPER_TIMEOUT_MS 会优先生效。</p>
+              </div>
             </>
           ) : isTencentAsr ? (
             <>
               <div className="space-y-2"><Label>TENCENT_SECRET_ID</Label><Input value={baseUrl} onChange={(event) => setBaseUrl(event.target.value)} className="font-mono text-sm" placeholder="AKID..." /></div>
               <div className="space-y-2"><Label>TENCENT_SECRET_KEY</Label><Input type="password" value={apiKey} onChange={(event) => setApiKey(event.target.value)} className="font-mono text-sm" placeholder="Use env var when empty" /></div>
               <div className="space-y-2"><Label>TENCENT_REGION</Label><Input value={region} onChange={(event) => setRegion(event.target.value)} className="font-mono text-sm" placeholder="ap-guangzhou" /></div>
+            </>
+          ) : isGroqStt ? (
+            <>
+              <div className="space-y-2">
+                <Label>Groq Whisper model</Label>
+                <Select value={model} onChange={(event) => setModel(event.target.value)}>
+                  {GROQ_STT_MODELS.map((option) => <SelectItem key={option} value={option}>{option}</SelectItem>)}
+                  {model && !GROQ_STT_MODELS.includes(model as typeof GROQ_STT_MODELS[number]) && (
+                    <SelectItem value={model}>{model}</SelectItem>
+                  )}
+                </Select>
+                <p className="text-[11px] text-muted-foreground">
+                  Docs: whisper-large-v3-turbo（更快更便宜）或 whisper-large-v3（更准）。见{' '}
+                  <a className="underline" href="https://console.groq.com/docs/speech-to-text" target="_blank" rel="noreferrer">Groq Speech to Text</a>
+                </p>
+              </div>
+              <div className="space-y-2"><Label>Base URL</Label><Input value={baseUrl} onChange={(event) => setBaseUrl(event.target.value)} className="font-mono text-sm" placeholder="https://api.groq.com/openai/v1" /></div>
+              <div className="space-y-2"><Label>GROQ_API_KEY</Label><SecretInput value={apiKey} onChange={setApiKey} placeholder="Use env var when empty" /></div>
+              <div className="space-y-2">
+                <Label>Timeout (ms)</Label>
+                <Input type="number" min="1000" step="1000" value={timeoutMs} onChange={(event) => setTimeoutMs(event.target.value)} className="font-mono text-sm" />
+              </div>
+            </>
+          ) : isMinimaxStt ? (
+            <>
+              <div className="space-y-2">
+                <Label>MiniMax ASR model</Label>
+                <Select value={model} onChange={(event) => setModel(event.target.value)}>
+                  {MINIMAX_STT_MODELS.map((option) => <SelectItem key={option} value={option}>{option}</SelectItem>)}
+                  {model && !MINIMAX_STT_MODELS.includes(model as typeof MINIMAX_STT_MODELS[number]) && (
+                    <SelectItem value={model}>{model}</SelectItem>
+                  )}
+                </Select>
+                <p className="text-[11px] text-muted-foreground">
+                  调用 <code className="rounded bg-muted px-1">/v1/speech_to_text</code>，词级时间戳需
+                  {' '}<code className="rounded bg-muted px-1">response_format=verbose_json</code>
+                  {' '}+ <code className="rounded bg-muted px-1">timestamp_level=word</code>。
+                  单次上限 500 秒 / 50MB。见{' '}
+                  <a className="underline" href="https://platform.minimax.io/docs/api-reference/speech-to-text" target="_blank" rel="noreferrer">MiniMax Speech to Text</a>
+                </p>
+              </div>
+              <div className="space-y-2"><Label>Base URL</Label><Input value={baseUrl} onChange={(event) => setBaseUrl(event.target.value)} className="font-mono text-sm" placeholder="https://api.minimax.io" /></div>
+              <div className="space-y-2"><Label>MINIMAX_API_KEY</Label><SecretInput value={apiKey} onChange={setApiKey} placeholder="可与 TTS 共用；空则读 env" /></div>
+              <div className="space-y-2">
+                <Label>Timeout (ms)</Label>
+                <Input type="number" min="1000" step="1000" value={timeoutMs} onChange={(event) => setTimeoutMs(event.target.value)} className="font-mono text-sm" />
+              </div>
+            </>
+          ) : isParaformerStt ? (
+            <>
+              <div className="space-y-2">
+                <Label>Paraformer model</Label>
+                <Select value={model} onChange={(event) => setModel(event.target.value)}>
+                  {PARAFORMER_STT_MODELS.map((option) => <SelectItem key={option} value={option}>{option}</SelectItem>)}
+                  {model && !PARAFORMER_STT_MODELS.includes(model as typeof PARAFORMER_STT_MODELS[number]) && (
+                    <SelectItem value={model}>{model}</SelectItem>
+                  )}
+                </Select>
+                <p className="text-[11px] text-muted-foreground">
+                  百炼异步转写：提交 file_url → 轮询 task → 下载结果 JSON（含 words.begin_time/end_time）。
+                  需华北2（北京）API Key。见{' '}
+                  <a className="underline" href="https://help.aliyun.com/zh/model-studio/paraformer-recorded-speech-recognition-restful-api" target="_blank" rel="noreferrer">Paraformer HTTP API</a>
+                </p>
+              </div>
+              <div className="space-y-2"><Label>Base URL</Label><Input value={baseUrl} onChange={(event) => setBaseUrl(event.target.value)} className="font-mono text-sm" placeholder="https://dashscope.aliyuncs.com" /></div>
+              <div className="space-y-2"><Label>DASHSCOPE_API_KEY</Label><SecretInput value={apiKey} onChange={setApiKey} placeholder="可与百炼 LLM 共用；空则读 env" /></div>
+              <div className="space-y-2">
+                <Label>Timeout (ms)</Label>
+                <Input type="number" min="1000" step="1000" value={timeoutMs} onChange={(event) => setTimeoutMs(event.target.value)} className="font-mono text-sm" />
+              </div>
             </>
           ) : isMiniMax ? (
             <>
@@ -793,8 +905,10 @@ function ConfigDialog({ open, onOpenChange, item, onSaved }: { open: boolean; on
           {isStt && !isWhisper && !isTencentAsr && (
             <div className="rounded-lg border bg-muted/20 p-3">
               <div className="space-y-3">
-                <div className="space-y-2"><Label>Temperature ({temperature})</Label><Input type="range" min="0" max="1" step="0.1" value={temperature} onChange={(event) => setTemperature(event.target.value)} /></div>
-                <div className="flex items-center justify-between rounded-md bg-background px-3 py-2"><div><Label className="text-sm">Word timestamps</Label><p className="text-[11px] text-muted-foreground">Used by providers that support word-level timestamps.</p></div><Switch checked={enableTimestamps} onCheckedChange={setEnableTimestamps} /></div>
+                {!isMinimaxStt && !isParaformerStt && (
+                  <div className="space-y-2"><Label>Temperature ({temperature})</Label><Input type="range" min="0" max="1" step="0.1" value={temperature} onChange={(event) => setTemperature(event.target.value)} /></div>
+                )}
+                <div className="flex items-center justify-between rounded-md bg-background px-3 py-2"><div><Label className="text-sm">Word timestamps</Label><p className="text-[11px] text-muted-foreground">{isMinimaxStt ? 'Maps to timestamp_level=word + verbose_json.' : isParaformerStt ? 'Paraformer 固定返回词时间戳（ms）。' : 'Required for listening sentence timelines. Groq supports word + segment.'}</p></div><Switch checked={enableTimestamps} onCheckedChange={setEnableTimestamps} /></div>
               </div>
             </div>
           )}
@@ -951,7 +1065,7 @@ function TestDialog({ item, open, onOpenChange }: { item: AiProviderItem | null;
 
   const words = sttResult?.wordTimestamps ?? ttsResult?.wordTimestamps ?? null;
   const supportsWordTimestamps = item.type !== 'stt' || item.provider !== 'tencent';
-  const supportsTemperature = item.type !== 'stt' || item.provider !== 'tencent';
+  const supportsTemperature = item.type !== 'stt' || (item.provider !== 'tencent' && item.provider !== 'minimax' && item.provider !== 'paraformer');
 
   const runTest = async () => {
     setRunning(true);

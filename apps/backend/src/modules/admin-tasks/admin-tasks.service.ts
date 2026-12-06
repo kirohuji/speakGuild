@@ -5,7 +5,7 @@ import { BadRequestException, Injectable, Logger, NotFoundException, OnModuleIni
 import { AdminTaskLogLevel, AdminTaskStatus, Prisma, ScriptWorkStatus } from '@prisma/client';
 import type { Queue } from 'bullmq';
 import { PrismaService } from '../../common/prisma/prisma.service';
-import { ADMIN_CONTENT_QUEUE, CONTENT_PREPARE_JOB, WARMUP_PIPELINE_GENERATE_JOB, SCENE_TOPIC_BATCH_GENERATE_JOB, VOCABULARY_IMPORT_QUEUE, VOCABULARY_CSV_IMPORT_JOB, VOCABULARY_MISSING_MEANING_ENRICH_JOB, VOCABULARY_DESCRIPTION_ENRICH_JOB, VOCABULARY_POLISH_JOB, VOCABULARY_MEANING_OTHER_REWRITE_JOB, VOCABULARY_MEANING_POS_REWRITE_JOB, VOCABULARY_MEANING_PRIORITY_REVIEW_JOB, VOCABULARY_LEARNER_CONTENT_REGENERATE_JOB, VOCABULARY_BILINGUAL_DEFINITION_ENRICH_JOB, VOCABULARY_DIFFICULTY_RECLASSIFY_JOB, VOCABULARY_DICTIONARY_PRONUNCIATION_SYNC_JOB, CHUNK_MISSING_MEANING_ENRICH_JOB, CHUNK_MEANING_REWRITE_JOB, PATTERN_MISSING_MEANING_ENRICH_JOB, LIBRARY_FIELD_BATCH_JOB, LIBRARY_FIELD_LABEL, SCRIPT_VIDEO_QUEUE, SCRIPT_VIDEO_RENDER_JOB, NARRATIVE_VIDEO_RENDER_JOB, FILE_ASSET_INSPECT_JOB, FILE_ASSET_CLEANUP_JOB, DICTIONARY_PRONUNCIATION_BATCH_REFRESH_JOB, DICTIONARY_AUDIO_BATCH_GENERATE_JOB, DICTIONARY_AUDIO_MIGRATE_TO_LIBRARY_JOB, VOCABULARY_EXAMPLE_AUDIO_BATCH_GENERATE_JOB } from './admin-tasks.constants';
+import { ADMIN_CONTENT_QUEUE, CONTENT_PREPARE_JOB, WARMUP_PIPELINE_GENERATE_JOB, SCENE_TOPIC_BATCH_GENERATE_JOB, VOCABULARY_IMPORT_QUEUE, VOCABULARY_CSV_IMPORT_JOB, VOCABULARY_MISSING_MEANING_ENRICH_JOB, VOCABULARY_DESCRIPTION_ENRICH_JOB, VOCABULARY_POLISH_JOB, VOCABULARY_MEANING_OTHER_REWRITE_JOB, VOCABULARY_MEANING_POS_REWRITE_JOB, VOCABULARY_MEANING_PRIORITY_REVIEW_JOB, VOCABULARY_LEARNER_CONTENT_REGENERATE_JOB, VOCABULARY_BILINGUAL_DEFINITION_ENRICH_JOB, VOCABULARY_DIFFICULTY_RECLASSIFY_JOB, VOCABULARY_DICTIONARY_PRONUNCIATION_SYNC_JOB, CHUNK_MISSING_MEANING_ENRICH_JOB, CHUNK_MEANING_REWRITE_JOB, PATTERN_MISSING_MEANING_ENRICH_JOB, LIBRARY_FIELD_BATCH_JOB, LIBRARY_FIELD_LABEL, SCRIPT_VIDEO_QUEUE, SCRIPT_VIDEO_RENDER_JOB, NARRATIVE_VIDEO_RENDER_JOB, FILE_ASSET_INSPECT_JOB, FILE_ASSET_CLEANUP_JOB, DICTIONARY_PRONUNCIATION_BATCH_REFRESH_JOB, DICTIONARY_AUDIO_BATCH_GENERATE_JOB, DICTIONARY_AUDIO_MIGRATE_TO_LIBRARY_JOB, VOCABULARY_EXAMPLE_AUDIO_BATCH_GENERATE_JOB, LISTENING_PIPELINE_FROM_TEXT_JOB, LISTENING_PIPELINE_FROM_AUDIO_JOB } from './admin-tasks.constants';
 import { DictionaryService } from '../dictionary/dictionary.service';
 import type { PronunciationAuditFilter } from '../dictionary/dto/pronunciation-audit.dto';
 import {
@@ -619,6 +619,149 @@ export class AdminTasksService implements OnModuleInit {
     await this.prisma.adminTask.update({ where: { id: task.id }, data: { bullJobId: job.id } });
     await this.log(task.id, 'info', `「${topic.scene.title} / ${topic.title}」知识点练习已加入后台队列`, { step: 'queued' });
     return { ...task, bullJobId: job.id, reused: false };
+  }
+
+  async enqueueListeningPipelineFromText(
+    topicId: string,
+    createdById: string,
+    input: {
+      text: string;
+      provider: string;
+      model: string;
+      voiceId?: string;
+      params?: Record<string, unknown>;
+      forceWhisperTimestamps?: boolean;
+      sttProviderId?: string;
+    },
+  ) {
+    const topic = await this.requireListeningTopic(topicId);
+    const existing = await this.findActiveListeningPipelineTask(topic.id);
+    if (existing) return { ...existing, reused: true };
+
+    const text = input.text?.trim();
+    if (!text) throw new BadRequestException('请先提供英文文章');
+    if (!input.provider?.trim() || !input.model?.trim()) {
+      throw new BadRequestException('请先选择 TTS 供应商与模型');
+    }
+
+    const payload = {
+      topicId: topic.id,
+      sceneId: topic.sceneId,
+      createdById,
+      text,
+      provider: input.provider,
+      model: input.model,
+      voiceId: input.voiceId,
+      params: input.params ?? {},
+      forceWhisperTimestamps: Boolean(input.forceWhisperTimestamps),
+      sttProviderId: input.sttProviderId?.trim() || undefined,
+    };
+
+    const task = await this.prisma.adminTask.create({
+      data: {
+        type: LISTENING_PIPELINE_FROM_TEXT_JOB,
+        title: `生成听力音频与时间轴：${topic.title}`,
+        targetType: 'training_topic',
+        targetId: topic.id,
+        createdById,
+        totalItems: 3,
+        payload: payload as Prisma.InputJsonValue,
+      },
+    });
+    const job = await this.contentQueue.add(LISTENING_PIPELINE_FROM_TEXT_JOB, {
+      taskId: task.id,
+      topicId: topic.id,
+      createdById,
+      ...payload,
+    }, {
+      // 覆盖本地 Whisper 最长约 1h 的 STT；避免 BullMQ 默认 lock 过早判定 stalled
+      attempts: 1,
+    });
+    await this.prisma.adminTask.update({ where: { id: task.id }, data: { bullJobId: job.id } });
+    await this.log(task.id, 'info', `「${topic.scene.title} / ${topic.title}」听力文本生成任务已加入后台队列`, { step: 'queued' });
+    return { ...task, bullJobId: job.id, reused: false };
+  }
+
+  async enqueueListeningPipelineFromAudio(
+    topicId: string,
+    createdById: string,
+    input: {
+      assetId: string;
+      language?: string;
+      fileName?: string;
+      mimeType?: string;
+      sttProviderId?: string;
+    },
+  ) {
+    const topic = await this.requireListeningTopic(topicId);
+    const existing = await this.findActiveListeningPipelineTask(topic.id);
+    if (existing) return { ...existing, reused: true };
+
+    if (!input.assetId?.trim()) throw new BadRequestException('缺少音频资产');
+
+    const payload = {
+      topicId: topic.id,
+      sceneId: topic.sceneId,
+      createdById,
+      assetId: input.assetId,
+      language: input.language ?? 'en',
+      fileName: input.fileName,
+      mimeType: input.mimeType,
+      sttProviderId: input.sttProviderId?.trim() || undefined,
+    };
+
+    const task = await this.prisma.adminTask.create({
+      data: {
+        type: LISTENING_PIPELINE_FROM_AUDIO_JOB,
+        title: `提取听力时间轴：${topic.title}`,
+        targetType: 'training_topic',
+        targetId: topic.id,
+        createdById,
+        totalItems: 3,
+        payload: payload as Prisma.InputJsonValue,
+      },
+    });
+    const job = await this.contentQueue.add(LISTENING_PIPELINE_FROM_AUDIO_JOB, {
+      taskId: task.id,
+      topicId: topic.id,
+      createdById,
+      ...payload,
+    }, {
+      attempts: 1,
+    });
+    await this.prisma.adminTask.update({ where: { id: task.id }, data: { bullJobId: job.id } });
+    await this.log(task.id, 'info', `「${topic.scene.title} / ${topic.title}」听力时间轴提取任务已加入后台队列`, { step: 'queued' });
+    return { ...task, bullJobId: job.id, reused: false };
+  }
+
+  private async requireListeningTopic(topicId: string) {
+    const topic = await this.prisma.trainingTopic.findUnique({
+      where: { id: topicId },
+      select: {
+        id: true,
+        title: true,
+        sceneId: true,
+        activityType: true,
+        scene: { select: { title: true, contentMode: true } },
+      },
+    });
+    if (!topic) throw new NotFoundException('学习话题不存在');
+    if (topic.activityType !== 'listening' && topic.scene.contentMode !== 'listening') {
+      throw new BadRequestException('仅听力话题支持音频与时间轴生成');
+    }
+    return topic;
+  }
+
+  private findActiveListeningPipelineTask(topicId: string) {
+    return this.prisma.adminTask.findFirst({
+      where: {
+        type: { in: [LISTENING_PIPELINE_FROM_TEXT_JOB, LISTENING_PIPELINE_FROM_AUDIO_JOB] },
+        targetType: 'training_topic',
+        targetId: topicId,
+        status: { in: [AdminTaskStatus.queued, AdminTaskStatus.running] },
+      },
+      orderBy: { createdAt: 'desc' },
+    });
   }
 
   /**
@@ -1287,6 +1430,42 @@ export class AdminTasksService implements OnModuleInit {
     if (task.type === SCENE_TOPIC_BATCH_GENERATE_JOB && task.targetId && createdById) {
       return this.enqueueSceneTopicBatchGenerate(task.targetId, createdById);
     }
+    if (task.type === LISTENING_PIPELINE_FROM_TEXT_JOB && task.targetId && createdById) {
+      const payload = (task.payload ?? {}) as {
+        text?: string;
+        provider?: string;
+        model?: string;
+        voiceId?: string;
+        params?: Record<string, unknown>;
+        forceWhisperTimestamps?: boolean;
+        sttProviderId?: string;
+      };
+      return this.enqueueListeningPipelineFromText(task.targetId, createdById, {
+        text: String(payload.text ?? ''),
+        provider: String(payload.provider ?? ''),
+        model: String(payload.model ?? ''),
+        voiceId: payload.voiceId,
+        params: payload.params,
+        forceWhisperTimestamps: payload.forceWhisperTimestamps,
+        sttProviderId: payload.sttProviderId,
+      });
+    }
+    if (task.type === LISTENING_PIPELINE_FROM_AUDIO_JOB && task.targetId && createdById) {
+      const payload = (task.payload ?? {}) as {
+        assetId?: string;
+        language?: string;
+        fileName?: string;
+        mimeType?: string;
+        sttProviderId?: string;
+      };
+      return this.enqueueListeningPipelineFromAudio(task.targetId, createdById, {
+        assetId: String(payload.assetId ?? ''),
+        language: payload.language,
+        fileName: payload.fileName,
+        mimeType: payload.mimeType,
+        sttProviderId: payload.sttProviderId,
+      });
+    }
     const libraryFilter = (task.payload as { libraryFilter?: VocabularyLibraryFilter & TextLibraryFilter } | null)?.libraryFilter;
     if (task.type === LIBRARY_FIELD_BATCH_JOB) {
       const payload = (task.payload ?? {}) as {
@@ -1732,6 +1911,16 @@ export class AdminTasksService implements OnModuleInit {
         createdById: payload?.createdById || userId,
         // Prefer live admin settings on force-run; fall back to payload snapshot.
         renderOptions: payload?.renderOptions,
+        text: payload?.text,
+        provider: payload?.provider,
+        model: payload?.model,
+        voiceId: payload?.voiceId,
+        params: payload?.params,
+        forceWhisperTimestamps: payload?.forceWhisperTimestamps,
+        assetId: payload?.assetId,
+        language: payload?.language,
+        fileName: payload?.fileName,
+        mimeType: payload?.mimeType,
       }, {
         lifo: true,
       });

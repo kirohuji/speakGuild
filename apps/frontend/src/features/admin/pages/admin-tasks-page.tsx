@@ -71,12 +71,19 @@ const TYPE_LABELS: Record<string, string> = {
   'dictionary-audio-migrate-to-library': '词典音频迁入资源库',
   'vocabulary-example-audio-batch-generate': '词汇例句音频批量补全',
   'library-field-batch': '按字段批量处理',
+  'listening-pipeline-from-text': '听力文本生成音频与时间轴',
+  'listening-pipeline-from-audio': '听力上传音频提取时间轴',
 };
 
 const STEP_LABELS: Record<string, string> = {
   'loading-topic': '读取话题内容',
   'generating-warmup': 'AI 生成练习',
   'saving-warmup': '写入练习结果',
+  synthesizing: 'TTS 合成音频',
+  transcribing: 'Whisper 提取时间轴',
+  segmenting: '句子分段',
+  saving: '写回话题',
+  done: '完成',
   scan: '扫描内容',
   filter: '过滤',
   generate: '生成',
@@ -356,6 +363,22 @@ function SummaryPanel({ task }: { task: AdminTask }) {
       </div>
     );
   }
+  if ((task.type === 'listening-pipeline-from-text' || task.type === 'listening-pipeline-from-audio') && summary) {
+    return (
+      <div className="space-y-3 rounded-md border border-border bg-muted/20 p-3">
+        <div className="grid grid-cols-3 gap-2">
+          <Metric label="句数" value={summary.sentenceCount ?? 0} tone="good" />
+          <Metric label="资产" value={summary.assetId ? '已写入' : '-'} tone="muted" />
+          <Metric label="话题" value={summary.title ? 1 : 0} tone="muted" />
+        </div>
+        <p className="text-xs text-muted-foreground">
+          {task.type === 'listening-pipeline-from-text' ? '文本已合成音频并提取时间轴' : '上传音频已提取时间轴'}
+          {summary.mediaAssetId ? `，资产 ${String(summary.mediaAssetId).slice(0, 8)}…` : ''}
+          {summary.title ? `，已写回「${summary.title}」` : '，已写回话题'}。
+        </p>
+      </div>
+    );
+  }
   if (task.type === 'script-video-render' || task.type === 'narrative-video-render') {
     const payload = (task.payload ?? {}) as Record<string, any>;
     const renderOptions = summary?.renderOptions ?? payload.renderOptions;
@@ -586,7 +609,7 @@ function SummaryPanel({ task }: { task: AdminTask }) {
 export function AdminTasksPage() {
   const [searchParams] = useSearchParams();
   const [status, setStatus] = useState<AdminTaskStatus | 'all' | 'active'>('active');
-  const [type, setType] = useState<'all' | 'learning-package-content-prepare' | 'warmup-pipeline-generate' | 'scene-topic-batch-generate' | 'vocabulary-csv-import' | 'vocabulary-missing-meaning-enrich' | 'vocabulary-polish' | 'vocabulary-meaning-other-rewrite' | 'vocabulary-meaning-pos-rewrite' | 'vocabulary-bilingual-definition-enrich' | 'vocabulary-difficulty-reclassify' | 'chunk-missing-meaning-enrich' | 'chunk-meaning-rewrite' | 'pattern-missing-meaning-enrich' | 'script-video-render' | 'narrative-video-render'>('all');
+  const [type, setType] = useState<'all' | 'learning-package-content-prepare' | 'warmup-pipeline-generate' | 'scene-topic-batch-generate' | 'vocabulary-csv-import' | 'vocabulary-missing-meaning-enrich' | 'vocabulary-polish' | 'vocabulary-meaning-other-rewrite' | 'vocabulary-meaning-pos-rewrite' | 'vocabulary-bilingual-definition-enrich' | 'vocabulary-difficulty-reclassify' | 'chunk-missing-meaning-enrich' | 'chunk-meaning-rewrite' | 'pattern-missing-meaning-enrich' | 'script-video-render' | 'narrative-video-render' | 'listening-pipeline-from-text' | 'listening-pipeline-from-audio'>('all');
   const [items, setItems] = useState<AdminTask[]>([]);
   const [selectedId, setSelectedId] = useState<string | null>(() => searchParams.get('taskId'));
   const [detail, setDetail] = useState<AdminTaskDetail | null>(null);
@@ -771,7 +794,9 @@ export function AdminTasksPage() {
     || task.type === 'dictionary-pronunciation-batch-refresh'
     || task.type === 'dictionary-audio-batch-generate'
     || task.type === 'dictionary-audio-migrate-to-library'
-    || task.type === 'vocabulary-example-audio-batch-generate';
+    || task.type === 'vocabulary-example-audio-batch-generate'
+    || task.type === 'listening-pipeline-from-text'
+    || task.type === 'listening-pipeline-from-audio';
 
   return (
     <div className="space-y-4">
@@ -802,6 +827,8 @@ export function AdminTasksPage() {
             <option value="dictionary-audio-migrate-to-library">词典音频迁入资源库</option>
             <option value="vocabulary-example-audio-batch-generate">词汇例句音频批量补全</option>
             <option value="warmup-pipeline-generate">知识点练习 AI 生成</option>
+            <option value="listening-pipeline-from-text">听力文本生成音频与时间轴</option>
+            <option value="listening-pipeline-from-audio">听力上传音频提取时间轴</option>
           </Select>
           <Select value={status} onChange={(event) => { setStatus(event.target.value as AdminTaskStatus | 'all' | 'active'); setPage(1); }}>
             <option value="active">进行中（执行中 + 排队中）</option>

@@ -1,10 +1,11 @@
 import { Processor, WorkerHost } from '@nestjs/bullmq';
 import type { Job } from 'bullmq';
-import { ADMIN_CONTENT_QUEUE, CONTENT_PREPARE_JOB, WARMUP_PIPELINE_GENERATE_JOB, SCENE_TOPIC_BATCH_GENERATE_JOB, FILE_ASSET_INSPECT_JOB, FILE_ASSET_CLEANUP_JOB, DICTIONARY_PRONUNCIATION_BATCH_REFRESH_JOB, DICTIONARY_AUDIO_BATCH_GENERATE_JOB, DICTIONARY_AUDIO_MIGRATE_TO_LIBRARY_JOB, VOCABULARY_EXAMPLE_AUDIO_BATCH_GENERATE_JOB } from '../admin-tasks.constants';
+import { ADMIN_CONTENT_QUEUE, CONTENT_PREPARE_JOB, WARMUP_PIPELINE_GENERATE_JOB, SCENE_TOPIC_BATCH_GENERATE_JOB, FILE_ASSET_INSPECT_JOB, FILE_ASSET_CLEANUP_JOB, DICTIONARY_PRONUNCIATION_BATCH_REFRESH_JOB, DICTIONARY_AUDIO_BATCH_GENERATE_JOB, DICTIONARY_AUDIO_MIGRATE_TO_LIBRARY_JOB, VOCABULARY_EXAMPLE_AUDIO_BATCH_GENERATE_JOB, LISTENING_PIPELINE_FROM_TEXT_JOB, LISTENING_PIPELINE_FROM_AUDIO_JOB } from '../admin-tasks.constants';
 import { AdminTasksService } from '../admin-tasks.service';
 import { ContentPrepareService } from '../jobs/content-prepare.service';
 import { WarmupPipelineGenerateService } from '../jobs/warmup-pipeline-generate.service';
 import { SceneTopicBatchGenerateService } from '../jobs/scene-topic-batch-generate.service';
+import { ListeningPipelineService } from '../jobs/listening-pipeline.service';
 import { FileAssetMaintenanceService } from '../../file-assets/file-asset-maintenance.service';
 import { DictionaryService } from '../../dictionary/dictionary.service';
 import {
@@ -22,13 +23,15 @@ function isProviderRateLimited(error: unknown) {
     || /(?:^|\D)(?:423|429)(?:\D|$)/.test(String(value?.message ?? ''));
 }
 
-@Processor(ADMIN_CONTENT_QUEUE, { concurrency: 5 })
+// lockDuration 拉长到 1h+，覆盖听力长音频 Whisper/Groq；Worker 仍会按 lockRenewTime 续租
+@Processor(ADMIN_CONTENT_QUEUE, { concurrency: 5, lockDuration: 3_700_000 })
 export class ContentPrepareProcessor extends WorkerHost {
   constructor(
     private readonly contentPrepareService: ContentPrepareService,
     private readonly adminTasksService: AdminTasksService,
     private readonly warmupPipelineGenerateService: WarmupPipelineGenerateService,
     private readonly sceneTopicBatchGenerateService: SceneTopicBatchGenerateService,
+    private readonly listeningPipelineService: ListeningPipelineService,
     private readonly fileAssetMaintenance: FileAssetMaintenanceService,
     private readonly dictionaryService: DictionaryService,
     private readonly vocabularyExampleAudio: VocabularyExampleAudioService,
@@ -50,8 +53,39 @@ export class ContentPrepareProcessor extends WorkerHost {
     candidateIds?: string[];
     words?: string[];
     audioItems?: Array<{ word: string; type: 'uk' | 'us'; gender: 'female' | 'male' } | VocabularyExampleAudioItem>;
+    text?: string;
+    provider?: string;
+    model?: string;
+    voiceId?: string;
+    params?: Record<string, unknown>;
+    forceWhisperTimestamps?: boolean;
+    sttProviderId?: string;
+    assetId?: string;
+    language?: string;
+    fileName?: string;
+    mimeType?: string;
   }>): Promise<unknown> {
     try {
+      if (job.name === LISTENING_PIPELINE_FROM_TEXT_JOB && job.data.topicId) {
+        return await this.listeningPipelineService.runFromText(job.data.taskId, job.data.topicId, {
+          text: String(job.data.text ?? ''),
+          provider: String(job.data.provider ?? ''),
+          model: String(job.data.model ?? ''),
+          voiceId: job.data.voiceId,
+          params: job.data.params,
+          forceWhisperTimestamps: job.data.forceWhisperTimestamps,
+          sttProviderId: job.data.sttProviderId,
+        });
+      }
+      if (job.name === LISTENING_PIPELINE_FROM_AUDIO_JOB && job.data.topicId) {
+        return await this.listeningPipelineService.runFromAudio(job.data.taskId, job.data.topicId, {
+          assetId: String(job.data.assetId ?? ''),
+          language: job.data.language,
+          fileName: job.data.fileName,
+          mimeType: job.data.mimeType,
+          sttProviderId: job.data.sttProviderId,
+        });
+      }
       if (job.name === VOCABULARY_EXAMPLE_AUDIO_BATCH_GENERATE_JOB) {
         return await this.generateVocabularyExampleAudio(
           job.data.taskId,

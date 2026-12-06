@@ -20,10 +20,12 @@ import { usePreferencesStore } from '@/stores/preferences.store'
 import { type Scene, type TrainingTopic } from '../api-content-admin'
 import { contentExperienceAdminApi, type AiTopicDraft } from '../api-content-experiences'
 import {
-  listeningPipelineFromText,
-  listeningPipelineFromAudio,
+  enqueueListeningPipelineFromText,
+  enqueueListeningPipelineFromAudio,
+  getTrainingTopic,
   type ListeningTranscriptSegment,
 } from '../api-content-admin'
+import { adminTasksApi } from '../api-admin-tasks'
 import { listAiProviders, type AiProviderItem } from '../api-ai-models'
 import { ReadingLearnerPhonePreview } from './reading-learner-phone-preview'
 import { WritingLearnerPhonePreview } from './writing-learner-phone-preview'
@@ -35,6 +37,7 @@ type Props = {
   mediaAssetId?: string | null
   transcript?: TrainingTopic['transcript']
   sceneId: string
+  topicId?: string
   draftContext?: {
     title?: string
     description?: string
@@ -136,7 +139,7 @@ function safeMarkdownFilename(title?: string) {
   return `${safeTitle || '对话写作题'}.md`
 }
 
-export function TopicExperienceFields({ mode, value, mediaAssetId, transcript, sceneId, draftContext, onApplyDraft, onApplyTeachingMarkdown, onChange }: Props) {
+export function TopicExperienceFields({ mode, value, mediaAssetId, transcript, sceneId, topicId, draftContext, onApplyDraft, onApplyTeachingMarkdown, onChange }: Props) {
   if (mode === 'writing') {
     return (
       <WritingFields
@@ -161,7 +164,15 @@ export function TopicExperienceFields({ mode, value, mediaAssetId, transcript, s
       />
     )
   }
-  return <ListeningFields value={value.listening ?? {}} mediaAssetId={mediaAssetId} transcript={transcript ?? []} onChange={(next) => onChange({ contentConfig: { ...value, listening: next.listening }, mediaAssetId: next.mediaAssetId, transcript: next.transcript })} />
+  return (
+    <ListeningFields
+      topicId={topicId}
+      value={value.listening ?? {}}
+      mediaAssetId={mediaAssetId}
+      transcript={transcript ?? []}
+      onChange={(next) => onChange({ contentConfig: { ...value, listening: next.listening }, mediaAssetId: next.mediaAssetId, transcript: next.transcript })}
+    />
+  )
 }
 
 function WritingFields({
@@ -1277,11 +1288,13 @@ function ReadingFields({
 type ListeningSource = 'text' | 'audio'
 
 function ListeningFields({
+  topicId,
   value,
   mediaAssetId,
   transcript,
   onChange,
 }: {
+  topicId?: string
   value: Record<string, any>
   mediaAssetId?: string | null
   transcript: NonNullable<TrainingTopic['transcript']>
@@ -1289,10 +1302,13 @@ function ListeningFields({
 }) {
   // -- Pipeline state --
   const [pipelineLoading, setPipelineLoading] = useState(false)
+  const [activeTaskId, setActiveTaskId] = useState<string | null>(null)
   const [sourceTab, setSourceTab] = useState<ListeningSource>('text')
   const [articleText, setArticleText] = useState(value.articleText ?? '')
   const [ttsProviders, setTtsProviders] = useState<AiProviderItem[]>([])
+  const [sttProviders, setSttProviders] = useState<AiProviderItem[]>([])
   const [selectedProviderId, setSelectedProviderId] = useState('')
+  const [selectedSttProviderId, setSelectedSttProviderId] = useState('')
   const [ttsVoiceId, setTtsVoiceId] = useState('')
   const [ttsSpeed, setTtsSpeed] = useState(1.0)
   const [forceWhisper, setForceWhisper] = useState(false)
@@ -1300,8 +1316,86 @@ function ListeningFields({
   const [isPlaying, setIsPlaying] = useState(false)
   const [currentTime, setCurrentTime] = useState(0)
   const audioRef = useRef<HTMLAudioElement | null>(null)
+  const pollCancelRef = useRef(false)
+  const rafRef = useRef<number | null>(null)
 
-  // Load TTS providers on mount
+  useEffect(() => () => {
+    pollCancelRef.current = true
+    if (rafRef.current != null) cancelAnimationFrame(rafRef.current)
+  }, [])
+
+  // 播放时用 rAF 跟 audio.currentTime 对齐，比 onTimeUpdate（~4Hz）更实时
+  useEffect(() => {
+    const tick = () => {
+      const audio = audioRef.current
+      if (audio && !audio.paused && !audio.ended) {
+        setCurrentTime(audio.currentTime * 1000)
+        rafRef.current = requestAnimationFrame(tick)
+      } else {
+        rafRef.current = null
+      }
+    }
+    if (isPlaying) {
+      if (rafRef.current != null) cancelAnimationFrame(rafRef.current)
+      rafRef.current = requestAnimationFrame(tick)
+    } else if (rafRef.current != null) {
+      cancelAnimationFrame(rafRef.current)
+      rafRef.current = null
+      if (audioRef.current) setCurrentTime(audioRef.current.currentTime * 1000)
+    }
+    return () => {
+      if (rafRef.current != null) {
+        cancelAnimationFrame(rafRef.current)
+        rafRef.current = null
+      }
+    }
+  }, [isPlaying])
+
+  const refreshTopicFromServer = async (id: string) => {
+    const topic = await getTrainingTopic(id)
+    const listening = (topic.contentConfig as any)?.listening ?? value
+    onChange({
+      listening: {
+        ...listening,
+        defaultRate: listening.defaultRate ?? 1,
+        pauseMs: listening.pauseMs ?? 400,
+      },
+      mediaAssetId: topic.mediaAssetId,
+      transcript: (topic.transcript as any) ?? [],
+    })
+    if (topic.mediaAssetId) {
+      try {
+        const { url } = await getFileAssetPrivateUrl(topic.mediaAssetId)
+        setAudioUrl(url)
+      } catch {
+        // keep previous url if refresh fails
+      }
+    }
+  }
+
+  const waitForListeningTask = async (taskId: string) => {
+    setActiveTaskId(taskId)
+    // 覆盖本地 Whisper 最长约 1 小时超时 + 余量
+    for (let attempt = 0; attempt < 1900; attempt++) {
+      if (pollCancelRef.current) return
+      const task = await adminTasksApi.get(taskId)
+      if (task.status === 'completed') {
+        if (topicId) await refreshTopicFromServer(topicId)
+        toast.success('听力音频与时间轴已生成并写回话题')
+        setActiveTaskId(null)
+        return
+      }
+      if (task.status === 'failed' || task.status === 'canceled') {
+        setActiveTaskId(null)
+        throw new Error(task.errorMessage || (task.status === 'canceled' ? '任务已取消' : '任务失败'))
+      }
+      await new Promise((resolve) => setTimeout(resolve, 2000))
+    }
+    setActiveTaskId(null)
+    throw new Error('任务仍在后台执行，请前往任务中心查看')
+  }
+
+  // Load TTS / STT providers on mount（STT 来自大模型管理，含 Whisper / Groq / 腾讯云）
   useEffect(() => {
     listAiProviders().then((p) => {
       const tts = (p.tts ?? []).filter((item) => ['minimax', 'cartesia', 'hume', 'elevenlabs', 'entts'].includes(item.provider))
@@ -1314,6 +1408,18 @@ function ListeningFields({
           : typeof config.voiceId === 'string' ? [config.voiceId] : []
         if (voices.length > 0) setTtsVoiceId(String(voices[0]))
       }
+
+      const stt = (p.stt ?? []).filter((item) => ['whisper', 'groq', 'minimax', 'paraformer', 'tencent'].includes(item.provider))
+      setSttProviders(stt)
+      // 听力时间轴优先可选词级时间戳供应商：Groq / Paraformer / MiniMax / Whisper
+      const preferredStt = stt.find((item) => item.isActive && item.provider !== 'tencent')
+        ?? stt.find((item) => item.provider === 'groq')
+        ?? stt.find((item) => item.provider === 'paraformer')
+        ?? stt.find((item) => item.provider === 'minimax')
+        ?? stt.find((item) => item.provider === 'whisper')
+        ?? stt.find((item) => item.isActive)
+        ?? stt[0]
+      if (preferredStt) setSelectedSttProviderId(preferredStt.id)
     }).catch(() => {})
   }, [])
 
@@ -1325,6 +1431,15 @@ function ListeningFields({
   }, [mediaAssetId]) // eslint-disable-line react-hooks/exhaustive-deps
 
   const selectedProvider = ttsProviders.find((p) => p.id === selectedProviderId)
+  const selectedSttProvider = sttProviders.find((p) => p.id === selectedSttProviderId)
+  const sttLabel = (item: AiProviderItem) => {
+    if (item.provider === 'groq') return `Groq Whisper${item.model ? ` · ${item.model}` : ''}`
+    if (item.provider === 'paraformer') return `阿里云 Paraformer${item.model ? ` · ${item.model}` : ''}`
+    if (item.provider === 'minimax') return `MiniMax ASR${item.model ? ` · ${item.model}` : ''}`
+    if (item.provider === 'whisper') return 'Whisper（本地）'
+    if (item.provider === 'tencent') return '腾讯云 ASR'
+    return item.label || item.provider
+  }
 
   const duration = useMemo(() => {
     const t = transcript as any[]
@@ -1332,7 +1447,22 @@ function ListeningFields({
     return t.reduce((max: number, s: any) => Math.max(max, s.endMs ?? 0), 0)
   }, [transcript])
 
+  const wordCount = useMemo(
+    () => (transcript as any[]).reduce((sum: number, s: any) => sum + (Array.isArray(s.words) ? s.words.length : 0), 0),
+    [transcript],
+  )
+
+  const isActiveWord = (word: { startMs?: number; endMs?: number }, nextStartMs?: number) => {
+    const start = typeof word.startMs === 'number' ? word.startMs : -1
+    if (start < 0) return false
+    const end = typeof word.endMs === 'number' && word.endMs > start
+      ? word.endMs
+      : (typeof nextStartMs === 'number' ? nextStartMs : start + 250)
+    return currentTime >= start && currentTime < end
+  }
+
   const handleGenerateFromText = async () => {
+    if (!topicId) { toast.error('请先保存话题后再生成音频与时间轴'); return }
     if (!articleText.trim()) { toast.error('请先粘贴英文文章'); return }
     if (!selectedProvider) { toast.error('请先选择 TTS 供应商'); return }
     setPipelineLoading(true)
@@ -1340,22 +1470,27 @@ function ListeningFields({
       const params: Record<string, unknown> = { speed: ttsSpeed }
       if (selectedProvider.provider === 'minimax') {
         params.subtitle_enable = true
+        params.subtitle_type = 'word'
       }
-      const result = await listeningPipelineFromText({
+      onChange({
+        listening: { ...value, defaultRate: 1, pauseMs: 400, articleText: articleText.trim() },
+        mediaAssetId,
+        transcript,
+      })
+      const task = await enqueueListeningPipelineFromText({
+        topicId,
         text: articleText.trim(),
         provider: selectedProvider.provider,
         model: selectedProvider.model,
         voiceId: ttsVoiceId || undefined,
         params,
         forceWhisperTimestamps: forceWhisper,
+        sttProviderId: selectedSttProviderId || undefined,
       })
-      setAudioUrl(result.url)
-      onChange({
-        listening: { ...value, defaultRate: 1, pauseMs: 400, articleText: articleText.trim() },
-        mediaAssetId: result.assetId,
-        transcript: result.transcript,
+      toast.success(task.reused ? '该话题已有听力生成任务正在执行' : '已发送到任务中心生成音频与时间轴', {
+        action: { label: '查看任务', onClick: () => { window.location.hash = `#/admin/tasks?taskId=${task.id}` } },
       })
-      toast.success(`已生成 ${result.transcript.length} 句字幕`)
+      await waitForListeningTask(task.id)
     } catch (e: any) {
       toast.error(e?.message || '音频生成失败')
     } finally {
@@ -1364,16 +1499,15 @@ function ListeningFields({
   }
 
   const handleGenerateFromAudio = async (file: File) => {
+    if (!topicId) { toast.error('请先保存话题后再提取时间轴'); return }
+    if (!selectedSttProviderId) { toast.error('请先选择 STT 供应商（可在大模型管理配置 Groq / Whisper）'); return }
     setPipelineLoading(true)
     try {
-      const result = await listeningPipelineFromAudio(file, 'en')
-      setAudioUrl(result.url)
-      onChange({
-        listening: { ...value, defaultRate: 1, pauseMs: 400 },
-        mediaAssetId: result.assetId,
-        transcript: result.transcript,
+      const task = await enqueueListeningPipelineFromAudio(topicId, file, 'en', selectedSttProviderId)
+      toast.success(task.reused ? '该话题已有听力时间轴任务正在执行' : '已发送到任务中心提取时间轴', {
+        action: { label: '查看任务', onClick: () => { window.location.hash = `#/admin/tasks?taskId=${task.id}` } },
       })
-      toast.success(`已提取 ${result.transcript.length} 句字幕`)
+      await waitForListeningTask(task.id)
     } catch (e: any) {
       toast.error(e?.message || '时间轴提取失败')
     } finally {
@@ -1572,6 +1706,22 @@ function ListeningFields({
               </div>
             </div>
 
+            <div>
+              <Label>STT 供应商（补时间轴）</Label>
+              <Select
+                value={selectedSttProviderId}
+                onChange={(e) => setSelectedSttProviderId(e.target.value)}
+                disabled={pipelineLoading}
+              >
+                {sttProviders.map((p) => (
+                  <option key={p.id} value={p.id}>
+                    {sttLabel(p)}{p.isActive ? ' (active)' : ''}
+                  </option>
+                ))}
+                {sttProviders.length === 0 && <option value="">请先在 AI Models 配置 STT</option>}
+              </Select>
+            </div>
+
             <div className="flex items-center gap-3">
               <Switch
                 id="force-whisper"
@@ -1580,29 +1730,80 @@ function ListeningFields({
                 disabled={pipelineLoading}
               />
               <Label htmlFor="force-whisper" className="cursor-pointer text-sm text-muted-foreground">
-                强制使用 Whisper 提取词时间戳
+                强制用上方 STT 重提词时间戳（即使 TTS 已返回）
               </Label>
             </div>
 
+            {!topicId && (
+              <p className="text-xs text-amber-700">请先保存话题，再发送到任务中心生成。</p>
+            )}
             <Button
               onClick={handleGenerateFromText}
-              disabled={pipelineLoading || !articleText.trim() || !selectedProvider}
+              disabled={pipelineLoading || !articleText.trim() || !selectedProvider || !topicId}
               className="gap-2"
             >
               {pipelineLoading ? (
-                <><Loader2 className="size-4 animate-spin" /> 生成中...</>
+                <><Loader2 className="size-4 animate-spin" /> {activeTaskId ? '任务执行中...' : '提交任务...'}</>
               ) : (
                 <><Music className="size-4" /> 生成音频与时间轴</>
               )}
             </Button>
+            {activeTaskId && (
+              <Button
+                variant="link"
+                className="h-auto px-0 text-xs"
+                onClick={() => { window.location.hash = `#/admin/tasks?taskId=${activeTaskId}` }}
+              >
+                在任务中心查看进度
+              </Button>
+            )}
           </TabsContent>
 
           <TabsContent value="audio" className="space-y-4">
             <div className="rounded-lg border border-dashed border-border/70 p-6 text-center">
               <FileAudio className="mx-auto mb-2 size-10 text-muted-foreground" />
               <p className="text-sm text-muted-foreground">
-                上传 MP3 / WAV / M4A 音频文件，系统通过 Whisper 自动提取逐句时间轴
+                上传 MP3 / WAV / M4A 音频文件，系统通过任务中心用所选 STT 提取逐句时间轴
               </p>
+              <p className="mt-1 text-xs text-muted-foreground">
+                长音频建议选 Groq Whisper；本地 Whisper 需把 WHISPER_TIMEOUT_MS 调大后重启后端
+              </p>
+            </div>
+
+            <div>
+              <Label>STT 供应商</Label>
+              <Select
+                value={selectedSttProviderId}
+                onChange={(e) => setSelectedSttProviderId(e.target.value)}
+                disabled={pipelineLoading}
+              >
+                {sttProviders.map((p) => (
+                  <option key={p.id} value={p.id}>
+                    {sttLabel(p)}{p.isActive ? ' (active)' : ''}
+                  </option>
+                ))}
+                {sttProviders.length === 0 && <option value="">请先在 AI Models 配置 STT（含 Groq）</option>}
+              </Select>
+              {selectedSttProvider?.provider === 'groq' && (
+                <p className="mt-1 text-[11px] text-muted-foreground">
+                  Groq 直传上限约 25MB（免费档）/ 100MB（开发档）；请在大模型管理填写 GROQ_API_KEY
+                </p>
+              )}
+              {selectedSttProvider?.provider === 'minimax' && (
+                <p className="mt-1 text-[11px] text-amber-700">
+                  MiniMax ASR 单次上限 500 秒 / 50MB；超长听力需切段或改用 Groq / Paraformer / 本地 Whisper
+                </p>
+              )}
+              {selectedSttProvider?.provider === 'paraformer' && (
+                <p className="mt-1 text-[11px] text-muted-foreground">
+                  异步转写，需 COS 签名 URL 可被百炼拉取；Key 用 DASHSCOPE_API_KEY（华北2 北京）
+                </p>
+              )}
+              {selectedSttProvider?.provider === 'tencent' && (
+                <p className="mt-1 text-[11px] text-amber-700">
+                  腾讯云 ASR 通常不返回词级时间戳，听力逐句对齐效果可能较差
+                </p>
+              )}
             </div>
 
             <input
@@ -1613,26 +1814,38 @@ function ListeningFields({
               onChange={async (e) => {
                 const file = e.target.files?.[0]
                 if (!file) return
-                if (file.size > 50 * 1024 * 1024) {
-                  toast.error('文件不能超过 50MB')
+                if (file.size > 100 * 1024 * 1024) {
+                  toast.error('文件不能超过 100MB')
                   return
                 }
                 await handleGenerateFromAudio(file)
                 e.target.value = ''
               }}
             />
+            {!topicId && (
+              <p className="text-xs text-amber-700">请先保存话题，再发送到任务中心提取。</p>
+            )}
             <Button
               variant="outline"
               className="w-full gap-2"
-              disabled={pipelineLoading}
+              disabled={pipelineLoading || !topicId || !selectedSttProviderId}
               onClick={() => document.getElementById('listening-audio-upload')?.click()}
             >
               {pipelineLoading ? (
-                <><Loader2 className="size-4 animate-spin" /> 提取中...</>
+                <><Loader2 className="size-4 animate-spin" /> {activeTaskId ? '任务执行中...' : '上传并提交...'}</>
               ) : (
                 <><Upload className="size-4" /> 上传音频并提取时间轴</>
               )}
             </Button>
+            {activeTaskId && (
+              <Button
+                variant="link"
+                className="h-auto px-0 text-xs"
+                onClick={() => { window.location.hash = `#/admin/tasks?taskId=${activeTaskId}` }}
+              >
+                在任务中心查看进度
+              </Button>
+            )}
           </TabsContent>
         </Tabs>
       </div>
@@ -1662,7 +1875,9 @@ function ListeningFields({
         <div className="rounded-lg border border-border/70 px-3 py-2">
           <p className="text-xs text-muted-foreground">时间轴</p>
           <p className="mt-1 text-sm font-semibold">
-            {(transcript as any[])?.length ?? 0} 句 · {(duration / 1000).toFixed(1)} 秒
+            {(transcript as any[])?.length ?? 0} 句
+            {wordCount > 0 ? ` · ${wordCount} 词` : ''}
+            {' · '}{(duration / 1000).toFixed(1)} 秒
           </p>
         </div>
       </div>
@@ -1683,17 +1898,20 @@ function ListeningFields({
               <audio
                 ref={audioRef}
                 src={audioUrl}
-                onTimeUpdate={() => {
-                  if (audioRef.current) setCurrentTime(audioRef.current.currentTime * 1000)
-                }}
                 onPlay={() => setIsPlaying(true)}
                 onPause={() => setIsPlaying(false)}
-                onEnded={() => setIsPlaying(false)}
+                onEnded={() => {
+                  setIsPlaying(false)
+                  if (audioRef.current) setCurrentTime(audioRef.current.currentTime * 1000)
+                }}
+                onSeeked={() => {
+                  if (audioRef.current) setCurrentTime(audioRef.current.currentTime * 1000)
+                }}
                 className="hidden"
               />
               <div className="h-2 w-full rounded-full bg-muted">
                 <div
-                  className="h-full rounded-full bg-sky-500 transition-all duration-100"
+                  className="h-full rounded-full bg-sky-500"
                   style={{ width: duration > 0 ? `${Math.min(100, (currentTime / duration) * 100)}%` : '0%' }}
                 />
               </div>
@@ -1718,11 +1936,11 @@ function ListeningFields({
               <GripVertical className="size-4 text-muted-foreground" />
               <p className="text-sm font-semibold">句子列表</p>
               <Badge variant="secondary" className="text-xs">
-                {(transcript as any[]).length} 句
+                {(transcript as any[]).length} 句{wordCount > 0 ? ` · ${wordCount} 词` : ''}
               </Badge>
             </div>
             <p className="text-xs text-muted-foreground">
-              拖拽到另一行合并 · 点击跳转播放
+              拖拽合并 · 点击跳转 · 词级高亮{wordCount > 0 ? ` · ${wordCount} 词` : ''}
             </p>
           </div>
 
@@ -1732,9 +1950,9 @@ function ListeningFields({
               const isMerged = !!seg._parts?.length
               const totalDur = seg.endMs - seg.startMs
               const parts = seg._parts as any[] | undefined
-              const isLast = index === (transcript as any[]).length - 1
-              const hasMultiSentence = !isMerged && (seg.words?.length ?? 0) > 1 &&
-                /[.!?。！？]/.test((seg.words ?? []).map((w: any) => w.token).join(''))
+              const words: Array<{ token: string; startMs: number; endMs: number }> = Array.isArray(seg.words) ? seg.words : []
+              const hasMultiSentence = !isMerged && words.length > 1 &&
+                /[.!?。！？]/.test(words.map((w) => w.token).join(''))
 
               return (
               <div
@@ -1767,9 +1985,9 @@ function ListeningFields({
                   }
                 }}
                 onClick={(e) => {
-                  // Don't seek if clicking on inputs/buttons
+                  // Don't seek if clicking on inputs/buttons/word chips
                   const target = e.target as HTMLElement
-                  if (target.closest('input,button')) return
+                  if (target.closest('input,button,[data-word-chip]')) return
                   seekTo(seg.startMs)
                 }}
                 className={cn(
@@ -1801,17 +2019,57 @@ function ListeningFields({
                   )} />
                 </div>
 
-                {/* Text + translation + proportional bar */}
+                {/* Text + translation + word chips + proportional bar */}
                 <div className="min-w-0 flex-1 space-y-1.5" onClick={(e) => e.stopPropagation()}>
-                  <Input
-                    value={seg.text}
-                    onChange={(e) => updateSegment(index, { text: e.target.value })}
-                    className={cn(
-                      'h-auto border-0 bg-transparent p-0 text-sm font-medium shadow-none focus-visible:ring-0',
-                      isMerged && 'text-amber-800 dark:text-amber-200',
-                    )}
-                    placeholder="句子文本"
-                  />
+                  {words.length > 0 ? (
+                    <div className="flex flex-wrap items-baseline gap-x-1 gap-y-1.5">
+                      {words.map((word, wi) => {
+                        const active = isActiveWord(word, words[wi + 1]?.startMs)
+                        const passed = typeof word.endMs === 'number'
+                          ? currentTime >= word.endMs
+                          : currentTime > (word.startMs ?? 0)
+                        return (
+                          <button
+                            key={`${word.startMs}-${wi}`}
+                            type="button"
+                            data-word-chip
+                            title={`${word.token} · ${formatTime(word.startMs)}${typeof word.endMs === 'number' ? `–${formatTime(word.endMs)}` : ''} (${word.startMs}ms)`}
+                            onClick={() => seekTo(word.startMs)}
+                            className={cn(
+                              'rounded px-1 py-0.5 text-sm font-medium transition-colors',
+                              active
+                                ? 'bg-sky-500 text-white shadow-sm'
+                                : passed && isCurrent
+                                  ? 'bg-sky-500/15 text-sky-800 dark:text-sky-200'
+                                  : isMerged
+                                    ? 'text-amber-800 hover:bg-amber-500/10 dark:text-amber-200'
+                                    : 'text-foreground hover:bg-muted',
+                            )}
+                          >
+                            {word.token}
+                          </button>
+                        )
+                      })}
+                    </div>
+                  ) : (
+                    <Input
+                      value={seg.text}
+                      onChange={(e) => updateSegment(index, { text: e.target.value })}
+                      className={cn(
+                        'h-auto border-0 bg-transparent p-0 text-sm font-medium shadow-none focus-visible:ring-0',
+                        isMerged && 'text-amber-800 dark:text-amber-200',
+                      )}
+                      placeholder="句子文本"
+                    />
+                  )}
+                  {words.length > 0 && (
+                    <Input
+                      value={seg.text}
+                      onChange={(e) => updateSegment(index, { text: e.target.value })}
+                      className="h-auto border-0 bg-transparent p-0 text-[11px] text-muted-foreground/80 shadow-none focus-visible:ring-0"
+                      placeholder="整句文本（可编辑）"
+                    />
+                  )}
                   <Input
                     value={seg.translation ?? ''}
                     onChange={(e) => updateSegment(index, { translation: e.target.value || undefined })}

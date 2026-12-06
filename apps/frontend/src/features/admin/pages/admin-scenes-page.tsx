@@ -1044,12 +1044,20 @@ function TrainingTopicDialog({
   }
 
   const updateMetadata = (patch: Record<string, any>) => {
+    const examMeta =
+      form.type === 'ielts'
+        ? { exam: 'IELTS', section: contentMode === 'writing' ? 'writing' : contentMode === 'listening' ? 'listening' : 'speaking' }
+        : form.type === 'cet4'
+          ? { exam: 'CET4', section: 'listening' }
+          : form.type === 'cet6'
+            ? { exam: 'CET6', section: 'listening' }
+            : {}
     setForm({
       ...form,
       metadata: {
         ...(form.metadata ?? {}),
         ...patch,
-        ...(form.type === 'ielts' ? { exam: 'IELTS', section: contentMode === 'writing' ? 'writing' : 'speaking' } : {}),
+        ...examMeta,
       },
     })
   }
@@ -1589,19 +1597,34 @@ function TrainingTopicDialog({
                       onChange={(e) => {
                         const type = e.target.value
                         const existingWarmup = form.metadata?.outputTraining
+                        const warmup = existingWarmup ?? { version: 1, enabled: true, pipeline: [] }
+                        let nextMetadata: Record<string, any> = { outputTraining: warmup }
+                        if (type === 'ielts') {
+                          nextMetadata = contentMode === 'writing'
+                            ? { exam: 'IELTS', section: 'writing', part: 2, bandTarget: '6.5', questionType: 'task_2_essay', timeLimitMinutes: 40, outputTraining: warmup }
+                            : contentMode === 'listening'
+                              ? { exam: 'IELTS', section: 'listening', outputTraining: warmup }
+                              : { exam: 'IELTS', section: 'speaking', part: 1, bandTarget: '6.5', questionType: 'interview', outputTraining: warmup }
+                        } else if (type === 'cet4') {
+                          nextMetadata = { exam: 'CET4', section: 'listening', outputTraining: warmup }
+                        } else if (type === 'cet6') {
+                          nextMetadata = { exam: 'CET6', section: 'listening', outputTraining: warmup }
+                        }
                         setForm({
                           ...form,
                           type,
-                          metadata: type === 'ielts'
-                            ? contentMode === 'writing'
-                              ? { exam: 'IELTS', section: 'writing', part: 2, bandTarget: '6.5', questionType: 'task_2_essay', timeLimitMinutes: 40, outputTraining: existingWarmup ?? { version: 1, enabled: true, pipeline: [] } }
-                              : { exam: 'IELTS', section: 'speaking', part: 1, bandTarget: '6.5', questionType: 'interview', outputTraining: existingWarmup ?? { version: 1, enabled: true, pipeline: [] } }
-                            : { outputTraining: existingWarmup ?? { version: 1, enabled: true, pipeline: [] } },
+                          metadata: nextMetadata,
                         })
                       }}
                     >
                       <option value="daily">日常话题</option>
-                      <option value="ielts">{contentMode === 'writing' ? '雅思写作' : '雅思口语'}</option>
+                      <option value="ielts">{contentMode === 'writing' ? '雅思写作' : contentMode === 'listening' ? '雅思听力' : '雅思口语'}</option>
+                      {contentMode === 'listening' && (
+                        <>
+                          <option value="cet4">大学英语四级</option>
+                          <option value="cet6">大学英语六级</option>
+                        </>
+                      )}
                     </Select>
                   </div>
                   <div className="space-y-1">
@@ -1619,7 +1642,7 @@ function TrainingTopicDialog({
                   </div>
                 </div>
               </div>
-              {(form.type ?? (packageType === 'exam' ? 'ielts' : 'daily')) === 'ielts' && (
+              {(form.type ?? (packageType === 'exam' ? 'ielts' : 'daily')) === 'ielts' && contentMode !== 'listening' && (
                 contentMode === 'writing' ? (
                 <div className="space-y-2 rounded-lg border border-border/70 bg-muted/20 p-3">
                   <p className="text-xs text-muted-foreground">雅思写作正式题。日常「短段落 / 议论文」文体请用日常话题，不要和这里混用。</p>
@@ -1742,6 +1765,7 @@ function TrainingTopicDialog({
                 <TopicExperienceFields
                   mode={contentMode as 'writing' | 'reading' | 'listening'}
                   sceneId={sceneId}
+                  topicId={form.id ?? edit?.id}
                   value={form.contentConfig ?? {}}
                   mediaAssetId={form.mediaAssetId}
                   transcript={form.transcript}
@@ -2454,8 +2478,11 @@ function SceneDetailView({ sceneId, onBack, chunks }: { sceneId: string; onBack:
                           <div className="min-w-0">
                             <div className="flex flex-wrap items-center gap-2">
                               <span className="text-sm font-medium">{t.title}</span>
-                              <Badge variant={t.type === 'ielts' ? 'default' : 'outline'} className="text-xs">
-                                {t.type === 'ielts' ? '雅思' : '日常'}
+                              <Badge variant={t.type && t.type !== 'daily' ? 'default' : 'outline'} className="text-xs">
+                                {t.type === 'ielts' ? (scene.contentMode === 'listening' ? '雅思听力' : '雅思')
+                                  : t.type === 'cet4' ? '四级'
+                                    : t.type === 'cet6' ? '六级'
+                                      : '日常'}
                               </Badge>
                               <Badge variant="outline" className="text-xs">{t.difficulty}</Badge>
                             </div>

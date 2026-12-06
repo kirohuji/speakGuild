@@ -46,7 +46,7 @@ export class WhisperSttProvider extends SttProvider {
 
       const { default: axios } = await import('axios');
       const { data } = await axios.post<any>(url, form, {
-        timeout: input.timeoutMs ?? Number(process.env.WHISPER_TIMEOUT_MS ?? 300_000),
+        timeout: input.timeoutMs ?? Number(process.env.WHISPER_TIMEOUT_MS ?? 3_600_000),
         validateStatus: (s) => s >= 200 && s < 300,
       });
 

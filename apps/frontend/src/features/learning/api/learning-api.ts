@@ -19,7 +19,7 @@ export interface LearningUnitCompletion {
 
 export interface TopicSummary {
   id: string
-  type?: 'daily' | 'ielts'
+  type?: 'daily' | 'ielts' | 'cet4' | 'cet6'
   activityType?: TopicActivityType
   title: string
   description?: string | null
@@ -132,7 +132,7 @@ export interface SentencePattern {
 
 export interface TrainingTopicItem {
   id: string
-  type?: 'daily' | 'ielts'
+  type?: 'daily' | 'ielts' | 'cet4' | 'cet6'
   activityType?: TopicActivityType
   title: string
   description?: string | null

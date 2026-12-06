@@ -283,7 +283,7 @@ export async function deleteVocabulary(id: string): Promise<void> {
 export interface TrainingTopic {
   id: string
   sceneId: string
-  type?: 'daily' | 'ielts'
+  type?: 'daily' | 'ielts' | 'cet4' | 'cet6'
   activityType?: 'practice' | 'writing' | 'reading' | 'listening'
   title: string
   description?: string | null
@@ -1236,7 +1236,29 @@ export function listeningPipelineFromText(data: {
   return post('/admin/content/listening/pipeline/text', data)
 }
 
-/** Flow B: Upload audio file → Whisper → sentence segmentation */
+export interface ListeningPipelineEnqueueResult {
+  id: string
+  bullJobId?: string
+  reused?: boolean
+  title?: string
+  status?: string
+}
+
+/** Enqueue Flow A into task center; writes mediaAssetId + transcript to the topic when done. */
+export function enqueueListeningPipelineFromText(data: {
+  topicId: string
+  text: string
+  provider: string
+  model: string
+  voiceId?: string
+  params?: Record<string, unknown>
+  forceWhisperTimestamps?: boolean
+  sttProviderId?: string
+}): Promise<ListeningPipelineEnqueueResult> {
+  return post('/admin/content/listening/pipeline/text/enqueue', data)
+}
+
+/** Flow B: Upload audio file → STT → sentence segmentation */
 export interface ListeningPipelineAudioResult {
   assetId: string
   url: string
@@ -1244,23 +1266,39 @@ export interface ListeningPipelineAudioResult {
   transcript: ListeningTranscriptSegment[]
 }
 
-/** Flow B: Upload audio file → Whisper → sentence segmentation */
-export interface ListeningPipelineAudioResult {
-  assetId: string
-  url: string
-  mimeType: string
-  transcript: ListeningTranscriptSegment[]
-}
-
-export async function listeningPipelineFromAudio(audioFile: File | Blob, language?: string): Promise<ListeningPipelineAudioResult> {
+export async function listeningPipelineFromAudio(
+  audioFile: File | Blob,
+  language?: string,
+  sttProviderId?: string,
+): Promise<ListeningPipelineAudioResult> {
   const form = new FormData()
   form.append('audio', audioFile, (audioFile as File).name || 'audio.mp3')
   if (language) form.append('language', language)
+  if (sttProviderId) form.append('sttProviderId', sttProviderId)
   // Use raw axios instance for multipart (Content-Type must not be forced to JSON)
   const { default: instance } = await import('@/lib/request')
   return instance.post('/admin/content/listening/pipeline/audio', form, {
     headers: { 'Content-Type': 'multipart/form-data' },
     timeout: 300_000,
+  }) as any
+}
+
+/** Enqueue Flow B into task center after uploading audio to COS. */
+export async function enqueueListeningPipelineFromAudio(
+  topicId: string,
+  audioFile: File | Blob,
+  language?: string,
+  sttProviderId?: string,
+): Promise<ListeningPipelineEnqueueResult> {
+  const form = new FormData()
+  form.append('audio', audioFile, (audioFile as File).name || 'audio.mp3')
+  form.append('topicId', topicId)
+  if (language) form.append('language', language)
+  if (sttProviderId) form.append('sttProviderId', sttProviderId)
+  const { default: instance } = await import('@/lib/request')
+  return instance.post('/admin/content/listening/pipeline/audio/enqueue', form, {
+    headers: { 'Content-Type': 'multipart/form-data' },
+    timeout: 120_000,
   }) as any
 }
 

@@ -11,6 +11,9 @@ import { HumeTtsProvider } from './providers/hume-tts.provider';
 import { ElevenLabsTtsProvider } from './providers/elevenlabs-tts.provider';
 import { WhisperSttProvider } from './stt/whisper-stt.provider';
 import { TencentSttProvider } from './stt/tencent-stt.provider';
+import { GroqSttProvider } from './stt/groq-stt.provider';
+import { MinimaxSttProvider } from './stt/minimax-stt.provider';
+import { ParaformerSttProvider } from './stt/paraformer-stt.provider';
 import { FileAssetsModule } from '../file-assets/file-assets.module';
 import { AiModelModule } from '../ai-model/ai-model.module';
 import { EnttsProviderModule } from './entts-provider.module';
@@ -28,6 +31,9 @@ import { EnttsProviderModule } from './entts-provider.module';
     ElevenLabsTtsProvider,
     WhisperSttProvider,
     TencentSttProvider,
+    GroqSttProvider,
+    MinimaxSttProvider,
+    ParaformerSttProvider,
   ],
   exports: [TtsService],
 })

@@ -20,6 +20,7 @@ import { PracticeAiModule } from '../practice-ai/practice-ai.module';
 import { WarmupPipelineGenerateService } from './jobs/warmup-pipeline-generate.service';
 import { TopicTeachingGenerateService } from './jobs/topic-teaching-generate.service';
 import { SceneTopicBatchGenerateService } from './jobs/scene-topic-batch-generate.service';
+import { ListeningPipelineService } from './jobs/listening-pipeline.service';
 import { AiModelModule } from '../ai-model/ai-model.module';
 import { ContentExperienceModule } from '../content-experiences/content-experience.module';
 import { TtsModule } from '../tts/tts.module';
@@ -81,6 +82,7 @@ import { TtsModule } from '../tts/tts.module';
     WarmupPipelineGenerateService,
     TopicTeachingGenerateService,
     SceneTopicBatchGenerateService,
+    ListeningPipelineService,
   ],
   exports: [AdminTasksService, AdminContentAiService, ContentPrepareService, TopicTeachingGenerateService, VocabularyExampleAudioService],
 })
