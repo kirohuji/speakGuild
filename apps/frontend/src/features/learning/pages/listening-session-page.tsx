@@ -483,12 +483,27 @@ const ListeningTranscriptRow = memo(function ListeningTranscriptRow({
     >
       <span className="min-w-0 flex-1">
         {showText && (
-          <span className={cn('block text-lg font-medium leading-8', isGap && 'italic text-muted-foreground')}>
+          <span
+            className={cn(
+              'block text-lg font-medium leading-8 transition-colors',
+              isGap && 'italic text-muted-foreground',
+              !isGap && isActive && 'font-semibold text-primary',
+              !isGap && !isActive && 'text-foreground',
+            )}
+          >
             {segment.text}
           </span>
         )}
         {showTranslation && segment.translation && (
-          <span className={cn('block text-base leading-7 text-muted-foreground', showText && 'mt-1')}>{segment.translation}</span>
+          <span
+            className={cn(
+              'block text-base leading-7 transition-colors',
+              showText && 'mt-1',
+              isActive ? 'text-primary/75' : 'text-muted-foreground',
+            )}
+          >
+            {segment.translation}
+          </span>
         )}
       </span>
     </button>
@@ -528,7 +543,9 @@ function ListeningPlayerPage({ topic, unitId, unitTitle, onClose, onPlaybackProg
   const loopIndexRef = useRef(1)
   const scrubbingRef = useRef(false)
   const shadowCueEndMsRef = useRef<number | null>(null)
+  const shadowResumeMsRef = useRef(0)
   const [shadowPlayingSentence, setShadowPlayingSentence] = useState(false)
+  const [shadowSegmentIndex, setShadowSegmentIndex] = useState(0)
 
   const activeIndex = useMemo(() => {
     if (segments.length === 0) return 0
@@ -665,11 +682,11 @@ function ListeningPlayerPage({ topic, unitId, unitTitle, onClose, onPlaybackProg
     }).catch(() => undefined)
   }, [nativeReady, playbackRate, useNativeAudio])
 
-  // 高亮句滚入视口（Virtuoso）
+  // 高亮句滚入视口（Virtuoso）。跟读播放原句时不要跟滚，否则 list 会抖一下甚至跳到下一句。
   useEffect(() => {
-    if (intensiveMode) return
+    if (intensiveMode || shadowOpen || shadowPlayingSentence) return
     virtuosoRef.current?.scrollToIndex({ index: activeIndex, align: 'center', behavior: 'smooth' })
-  }, [activeIndex, intensiveMode])
+  }, [activeIndex, intensiveMode, shadowOpen, shadowPlayingSentence])
 
   const onTimeUpdate = useCallback(() => {
     const audio = audioRef.current
@@ -828,22 +845,70 @@ function ListeningPlayerPage({ topic, unitId, unitTitle, onClose, onPlaybackProg
     setPlaying(false)
   }, [nativeCommand, useNativeAudio])
 
+  const shadowSegment = segments[shadowSegmentIndex] ?? activeSegment
+  // 跟读模式下 list 高亮钉在打开 drawer 时的句子，不跟 currentMs 漂移。
+  const listActiveIndex = shadowOpen ? shadowSegmentIndex : activeIndex
+
+  const seekPausedToMs = useCallback(async (ms: number) => {
+    if (useNativeAudio) {
+      await nativeCommand({ type: 'pause' }).catch(() => undefined)
+      await nativeSeekMs(ms, false).catch(() => undefined)
+    } else {
+      const audio = audioRef.current
+      audio?.pause()
+      if (audio) {
+        audio.currentTime = ms / 1000
+        setCurrentMs(ms)
+      }
+    }
+    setPlaying(false)
+  }, [nativeCommand, nativeSeekMs, useNativeAudio])
+
+  const openShadowDrawer = useCallback(() => {
+    const index = activeIndex
+    const segment = segments[index]
+    // Keep exit position inside this sentence so closing never snaps the list to the next cue.
+    const resumeMs = segment
+      ? Math.min(Math.max(currentMs, segment.startMs), Math.max(segment.startMs, segment.endMs - 120))
+      : currentMs
+    shadowResumeMsRef.current = resumeMs
+    setShadowSegmentIndex(index)
+    setShadowOpen(true)
+  }, [activeIndex, currentMs, segments])
+
+  const closeShadowDrawer = useCallback(() => {
+    shadowCueEndMsRef.current = null
+    setShadowPlayingSentence(false)
+    const resumeMs = shadowResumeMsRef.current
+    // Sync UI position before unlocking list highlight, then restore native/web audio head.
+    setCurrentMs(resumeMs)
+    setPlaying(false)
+    setShadowOpen(false)
+    void seekPausedToMs(resumeMs)
+  }, [seekPausedToMs])
+
   // Open shadowing drawer → pause main continuous playback immediately.
   useEffect(() => {
-    if (!shadowOpen) return
+    if (!shadowOpen) {
+      shadowCueEndMsRef.current = null
+      setShadowPlayingSentence(false)
+      return
+    }
     pauseMainPlayback()
   }, [pauseMainPlayback, shadowOpen])
 
   const playShadowSentence = useCallback(() => {
-    if (!activeSegment) return
+    const segment = segments[shadowSegmentIndex]
+    if (!segment) return
     if (shadowPlayingSentence) {
       pauseMainPlayback()
       return
     }
-    shadowCueEndMsRef.current = activeSegment.endMs
+    // Stop before cue end so continuous audio does not spill into the next sentence.
+    shadowCueEndMsRef.current = Math.max(segment.startMs, segment.endMs - 80)
     setShadowPlayingSentence(true)
     if (useNativeAudio) {
-      void nativeSeekMs(activeSegment.startMs, true).catch((error) => {
+      void nativeSeekMs(segment.startMs, true).catch((error) => {
         shadowCueEndMsRef.current = null
         setShadowPlayingSentence(false)
         toast.error(playbackFailureMessage(error) || t('learning.audioUnavailable'))
@@ -852,16 +917,16 @@ function ListeningPlayerPage({ topic, unitId, unitTitle, onClose, onPlaybackProg
     }
     const audio = audioRef.current
     if (!audio) return
-    audio.currentTime = activeSegment.startMs / 1000
-    setCurrentMs(activeSegment.startMs)
+    audio.currentTime = segment.startMs / 1000
+    setCurrentMs(segment.startMs)
     void audio.play()
-  }, [activeSegment, nativeSeekMs, pauseMainPlayback, shadowPlayingSentence, t, useNativeAudio])
+  }, [nativeSeekMs, pauseMainPlayback, segments, shadowPlayingSentence, shadowSegmentIndex, t, useNativeAudio])
 
-  // Stop after the current sentence when playing from the shadowing drawer.
+  // 跟读播放原句：到句末只暂停，不 seek、不推动 list。
   useEffect(() => {
     const endMs = shadowCueEndMsRef.current
     if (endMs === null || !playing) return
-    if (currentMs < endMs - 40) return
+    if (currentMs < endMs) return
     pauseMainPlayback()
   }, [currentMs, pauseMainPlayback, playing])
 
@@ -947,7 +1012,7 @@ function ListeningPlayerPage({ topic, unitId, unitTitle, onClose, onPlaybackProg
               <ListeningTranscriptRow
                 segment={segment}
                 index={index}
-                isActive={activeIndex === index}
+                isActive={listActiveIndex === index}
                 displayMode={displayMode}
                 showCurrentTranslation={showCurrentTranslation}
                 onSeek={seekTo}
@@ -971,7 +1036,7 @@ function ListeningPlayerPage({ topic, unitId, unitTitle, onClose, onPlaybackProg
       <ListeningFooter
         intensiveMode={intensiveMode}
         onIntensiveToggle={() => setIntensiveMode((v) => !v)}
-        onShadowOpen={() => setShadowOpen(true)}
+        onShadowOpen={openShadowDrawer}
         playing={playing}
         onPlayToggle={togglePlay}
         onPrev={goToPrev}
@@ -998,11 +1063,14 @@ function ListeningPlayerPage({ topic, unitId, unitTitle, onClose, onPlaybackProg
         onShowCurrentTranslationChange={setShowCurrentTranslation}
       />
 
-      {activeSegment && (
+      {shadowSegment && (
         <ListeningShadowDrawer
           open={shadowOpen}
-          onOpenChange={setShadowOpen}
-          segment={activeSegment}
+          onOpenChange={(open) => {
+            if (open) openShadowDrawer()
+            else closeShadowDrawer()
+          }}
+          segment={shadowSegment}
           onPlaySentence={playShadowSentence}
           playingSentence={shadowPlayingSentence}
           playDisabled={resolving || !audioAvailable}
