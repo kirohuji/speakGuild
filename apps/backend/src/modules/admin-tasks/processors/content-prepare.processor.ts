@@ -1,6 +1,6 @@
 import { Processor, WorkerHost } from '@nestjs/bullmq';
 import type { Job } from 'bullmq';
-import { ADMIN_CONTENT_QUEUE, CONTENT_PREPARE_JOB, WARMUP_PIPELINE_GENERATE_JOB, SCENE_TOPIC_BATCH_GENERATE_JOB, FILE_ASSET_INSPECT_JOB, FILE_ASSET_CLEANUP_JOB, DICTIONARY_PRONUNCIATION_BATCH_REFRESH_JOB, DICTIONARY_AUDIO_BATCH_GENERATE_JOB, DICTIONARY_AUDIO_MIGRATE_TO_LIBRARY_JOB, VOCABULARY_EXAMPLE_AUDIO_BATCH_GENERATE_JOB, LISTENING_PIPELINE_FROM_TEXT_JOB, LISTENING_PIPELINE_FROM_AUDIO_JOB } from '../admin-tasks.constants';
+import { ADMIN_CONTENT_QUEUE, CONTENT_PREPARE_JOB, WARMUP_PIPELINE_GENERATE_JOB, SCENE_TOPIC_BATCH_GENERATE_JOB, FILE_ASSET_INSPECT_JOB, FILE_ASSET_CLEANUP_JOB, DICTIONARY_PRONUNCIATION_BATCH_REFRESH_JOB, DICTIONARY_AUDIO_BATCH_GENERATE_JOB, DICTIONARY_AUDIO_MIGRATE_TO_LIBRARY_JOB, VOCABULARY_EXAMPLE_AUDIO_BATCH_GENERATE_JOB, LISTENING_PIPELINE_FROM_TEXT_JOB, LISTENING_PIPELINE_FROM_AUDIO_JOB, LISTENING_TRANSLATE_TRANSCRIPT_JOB } from '../admin-tasks.constants';
 import { AdminTasksService } from '../admin-tasks.service';
 import { ContentPrepareService } from '../jobs/content-prepare.service';
 import { WarmupPipelineGenerateService } from '../jobs/warmup-pipeline-generate.service';
@@ -84,6 +84,12 @@ export class ContentPrepareProcessor extends WorkerHost {
           fileName: job.data.fileName,
           mimeType: job.data.mimeType,
           sttProviderId: job.data.sttProviderId,
+        });
+      }
+      if (job.name === LISTENING_TRANSLATE_TRANSCRIPT_JOB && job.data.topicId) {
+        return await this.listeningPipelineService.runTranslateTranscript(job.data.taskId, job.data.topicId, {
+          onlyMissing: Boolean((job.data as any).onlyMissing),
+          transcript: Array.isArray((job.data as any).transcript) ? (job.data as any).transcript : undefined,
         });
       }
       if (job.name === VOCABULARY_EXAMPLE_AUDIO_BATCH_GENERATE_JOB) {

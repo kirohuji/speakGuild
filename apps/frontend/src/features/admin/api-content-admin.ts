@@ -1258,6 +1258,30 @@ export function enqueueListeningPipelineFromText(data: {
   return post('/admin/content/listening/pipeline/text/enqueue', data)
 }
 
+/** 听力字幕：走大模型管理当前激活 LLM，同步翻译（适合单句） */
+export async function translateListeningTranscript(sentences: string[]): Promise<{ translations: string[] }> {
+  const result = await post<any>('/admin/content/listening/translate-transcript', { sentences }, {
+    timeout: 230_000,
+  })
+  const translations = Array.isArray(result?.translations)
+    ? result.translations
+    : Array.isArray(result?.data?.translations)
+      ? result.data.translations
+      : Array.isArray(result)
+        ? result
+        : []
+  return { translations: translations.map((item: unknown) => String(item ?? '').trim()) }
+}
+
+/** 听力字幕批量翻译入队任务中心，完成后回写话题 transcript */
+export function enqueueListeningTranslateTranscript(data: {
+  topicId: string
+  onlyMissing?: boolean
+  transcript?: ListeningTranscriptSegment[]
+}): Promise<ListeningPipelineEnqueueResult> {
+  return post('/admin/content/listening/translate-transcript/enqueue', data)
+}
+
 /** Flow B: Upload audio file → STT → sentence segmentation */
 export interface ListeningPipelineAudioResult {
   assetId: string

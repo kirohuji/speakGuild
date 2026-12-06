@@ -59,7 +59,8 @@ import { FileAssetsService } from '../file-assets/file-assets.service';
 import { AdminTasksService } from '../admin-tasks/admin-tasks.service';
 import { ContentPrepareService } from '../admin-tasks/jobs/content-prepare.service';
 import { VocabularyExampleAudioService } from '../admin-tasks/jobs/vocabulary-example-audio.service';
-import { EnqueueListeningPipelineTextDto, ListeningPipelineTextDto } from './dto/listening-pipeline.dto';
+import { EnqueueListeningPipelineTextDto, EnqueueListeningTranslateTranscriptDto, ListeningPipelineTextDto, TranslateListeningTranscriptDto } from './dto/listening-pipeline.dto';
+import { ListeningPipelineService } from '../admin-tasks/jobs/listening-pipeline.service';
 import { ListeningTranscriptSegment } from '../tts/tts.service';
 import type { TtsProviderKey } from '../tts/tts-provider.keys';
 import { MaterialConstraintService, type MaterialKind, type GroupSceneInfo } from '../content-experiences/material-constraint.service';
@@ -190,6 +191,7 @@ export class ContentAdminController {
     private readonly vocabularyExampleAudio: VocabularyExampleAudioService,
     private readonly materialConstraints: MaterialConstraintService,
     private readonly contentAccess: ContentAccessService,
+    private readonly listeningPipelineService: ListeningPipelineService,
   ) {}
 
   private async requireAdmin(req: Request) {
@@ -4526,6 +4528,31 @@ ${contextBlock}
       fileName,
       mimeType,
       sttProviderId,
+    });
+  }
+
+  /**
+   * 听力字幕：同步翻译（适合单句/少量）。大批量请走 /listening/translate-transcript/enqueue。
+   */
+  @Post('listening/translate-transcript')
+  async translateListeningTranscript(@Req() req: Request, @Body() dto: TranslateListeningTranscriptDto) {
+    await this.requireManager(req);
+    const translations = await this.listeningPipelineService.translateSentences(dto.sentences);
+    return { translations };
+  }
+
+  /**
+   * 听力字幕批量翻译入队任务中心，完成后回写话题 transcript。
+   */
+  @Post('listening/translate-transcript/enqueue')
+  async enqueueListeningTranslateTranscript(
+    @Req() req: Request,
+    @Body() dto: EnqueueListeningTranslateTranscriptDto,
+  ) {
+    const session = await this.requireManager(req);
+    return this.adminTasksService.enqueueListeningTranslateTranscript(dto.topicId, session.user.id, {
+      onlyMissing: dto.onlyMissing,
+      transcript: dto.transcript,
     });
   }
 }

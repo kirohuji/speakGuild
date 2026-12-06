@@ -238,7 +238,7 @@ export function ShopUnitDetailPanel({
         )}
       </div>
 
-      <div className="shrink-0 bg-muted/30 px-4 py-2.5">
+      <div className="shrink-0 bg-muted/30 px-3 py-2.5">
         <div className="flex min-w-0 items-center justify-between gap-2">
           <p className="text-xs font-medium text-foreground">{t('learning.topicList')}</p>
           {totalTopicPages > 1 && (
@@ -267,17 +267,17 @@ export function ShopUnitDetailPanel({
         </div>
       </div>
 
-      <div className="scrollbar-hide min-h-0 min-w-0 flex-1 overflow-y-auto overscroll-contain px-4 py-2 pb-4">
+      <div className="scrollbar-hide min-h-0 min-w-0 flex-1 overflow-y-auto overscroll-contain px-3 py-2 pb-4">
         {pagedTopics.length > 0 ? (
-          <div className="space-y-1.5">
+          <div className="flex flex-col gap-1.5">
             {pagedTopics.map((topic, index) => (
-              <div key={topic.id} className="flex min-w-0 items-center gap-3 overflow-hidden rounded-lg bg-muted/25 px-3 py-3">
-                <div className="flex size-7 shrink-0 items-center justify-center rounded-full bg-primary/10 text-[11px] font-semibold leading-none text-primary">
+              <div key={topic.id} className="flex min-w-0 items-center gap-2 overflow-hidden rounded-lg bg-muted/25 px-2.5 py-2.5">
+                <div className="flex size-6 shrink-0 items-center justify-center rounded-full bg-primary/10 text-[11px] font-semibold leading-none text-primary">
                   {(topicPage - 1) * pageSize + index + 1}
                 </div>
                 <div className="min-w-0 flex-1">
                   <p className="line-clamp-1 text-sm font-medium text-foreground">{topic.title}</p>
-                  <p className="mt-1 truncate text-[11px] leading-4 text-muted-foreground">
+                  <p className="mt-0.5 truncate text-[11px] leading-4 text-muted-foreground">
                     {topic.description?.trim() || '暂无说明'}
                   </p>
                 </div>

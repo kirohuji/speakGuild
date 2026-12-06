@@ -1,4 +1,4 @@
-import { IsString, IsOptional, IsIn, IsNotEmpty, MaxLength, IsObject, IsBoolean } from 'class-validator';
+import { IsString, IsOptional, IsIn, IsNotEmpty, MaxLength, IsObject, IsBoolean, IsArray, ArrayMinSize, ArrayMaxSize } from 'class-validator';
 import { TTS_PROVIDER_KEYS } from '../../tts/tts-provider.keys';
 import { Transform } from 'class-transformer';
 
@@ -43,4 +43,34 @@ export class EnqueueListeningPipelineTextDto extends ListeningPipelineTextDto {
   @IsString()
   @IsNotEmpty()
   topicId: string;
+}
+
+/** 听力字幕句子批量/单句自动翻译（走大模型管理当前激活的 LLM） */
+export class TranslateListeningTranscriptDto {
+  @IsArray()
+  @ArrayMinSize(1)
+  @ArrayMaxSize(200)
+  @IsString({ each: true })
+  sentences: string[];
+}
+
+/** 异步任务：批量翻译听力字幕并回写话题 transcript */
+export class EnqueueListeningTranslateTranscriptDto {
+  @IsString()
+  @IsNotEmpty()
+  topicId: string;
+
+  /** true=只补缺失；false=全部重译 */
+  @IsOptional()
+  @Transform(({ value }) => value === true || value === 'true' || value === '1')
+  @IsBoolean()
+  onlyMissing?: boolean;
+
+  /**
+   * 可选：提交时的字幕快照。传入则按该快照翻译并整表回写，避免覆盖管理端未保存编辑。
+   * 不传则从数据库读取。
+   */
+  @IsOptional()
+  @IsArray()
+  transcript?: Array<Record<string, unknown>>;
 }

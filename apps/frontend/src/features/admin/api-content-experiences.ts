@@ -134,6 +134,20 @@ export const contentExperienceAdminApi = {
     questions?: Array<{ type?: string; prompt?: string; options?: string[]; answer?: string; evidence?: string }>
   }) =>
     post<{ markdown: string }>(`/admin/content-experiences/scenes/${sceneId}/reading/teaching-document`, data, { timeout: 360_000 }),
+  generateListeningTeachingDocument: (sceneId: string, data: {
+    title?: string
+    description?: string
+    difficulty?: string
+    promptEn?: string
+    promptZh?: string
+    articleText?: string
+    sentences: Array<{ text?: string; translation?: string; startMs?: number; endMs?: number }>
+  }) =>
+    post<{ markdown: string; description?: string; promptEn?: string; promptZh?: string }>(
+      `/admin/content-experiences/scenes/${sceneId}/listening/teaching-document`,
+      data,
+      { timeout: 360_000 },
+    ),
   generateTranslationTeachingDocument: (sceneId: string, data: {
     direction: 'zh_to_en' | 'en_to_zh'
     scope?: 'sentence' | 'article'

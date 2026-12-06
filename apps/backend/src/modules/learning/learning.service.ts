@@ -2094,6 +2094,19 @@ export class LearningService {
           }
         } catch { /* publish validation reports unavailable assets separately */ }
       }
+      // 听力试卷 PDF 附件（如四级 paperPdfAssetId）打进离线包，避免学员端只能在线拉
+      const paperPdfAssetId = String((topic.contentConfig as any)?.listening?.paperPdfAssetId ?? '').trim();
+      if (paperPdfAssetId) {
+        try {
+          const signed = await this.fileAssets.getPrivateUrlByAssetId(paperPdfAssetId);
+          const asset = this.pushAsset(assets, signed.url, 'listening_paper_pdf');
+          if (asset) {
+            asset.assetId = paperPdfAssetId;
+            asset.mimeType = signed.mimeType ?? 'application/pdf';
+            asset.size = signed.size;
+          }
+        } catch { /* publish validation / missing COS object reported separately */ }
+      }
       // ── Collect warmup pipeline media assets. Audio is packaged into the offline zip. ──
       const outputTraining = (topic.metadata as any)?.outputTraining;
       if (outputTraining?.pipeline && Array.isArray(outputTraining.pipeline)) {

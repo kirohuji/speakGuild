@@ -20,6 +20,7 @@ import {
   GenerateDialogueReferencesDto,
   GenerateWritingTeachingDocumentDto,
   GenerateReadingTeachingDocumentDto,
+  GenerateListeningTeachingDocumentDto,
   GenerateReadingTopicDto,
   GenerateTranslationSupportDto,
   GenerateTranslationTeachingDocumentDto,
@@ -183,6 +184,17 @@ export class AdminContentExperienceController {
   ) {
     await this.requireAdmin(req);
     return this.experiences.generateReadingTeachingDocument(sceneId, dto);
+  }
+
+  /** 根据听力字幕生成教学文档，并回填话题说明 / 中英文提示 */
+  @Post('scenes/:sceneId/listening/teaching-document')
+  async generateListeningTeachingDocument(
+    @Req() req: Request,
+    @Param('sceneId') sceneId: string,
+    @Body() dto: GenerateListeningTeachingDocumentDto,
+  ) {
+    await this.requireAdmin(req);
+    return this.experiences.generateListeningTeachingDocument(sceneId, dto);
   }
 
   /** 根据翻译原文与参考译文生成教学文档 */

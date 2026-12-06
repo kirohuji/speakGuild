@@ -73,6 +73,7 @@ const TYPE_LABELS: Record<string, string> = {
   'library-field-batch': '按字段批量处理',
   'listening-pipeline-from-text': '听力文本生成音频与时间轴',
   'listening-pipeline-from-audio': '听力上传音频提取时间轴',
+  'listening-translate-transcript': '听力字幕批量翻译',
 };
 
 const STEP_LABELS: Record<string, string> = {
@@ -82,6 +83,7 @@ const STEP_LABELS: Record<string, string> = {
   synthesizing: 'TTS 合成音频',
   transcribing: 'Whisper 提取时间轴',
   segmenting: '句子分段',
+  translating: '翻译字幕',
   saving: '写回话题',
   done: '完成',
   scan: '扫描内容',
@@ -379,6 +381,21 @@ function SummaryPanel({ task }: { task: AdminTask }) {
       </div>
     );
   }
+  if (task.type === 'listening-translate-transcript' && summary) {
+    return (
+      <div className="space-y-3 rounded-md border border-border bg-muted/20 p-3">
+        <div className="grid grid-cols-3 gap-2">
+          <Metric label="已译" value={summary.translatedCount ?? 0} tone="good" />
+          <Metric label="总句" value={summary.sentenceCount ?? 0} tone="muted" />
+          <Metric label="话题" value={summary.title ? 1 : 0} tone="muted" />
+        </div>
+        <p className="text-xs text-muted-foreground">
+          {summary.message
+            || `已翻译 ${summary.translatedCount ?? 0} 句${summary.title ? `，写回「${summary.title}」` : '，已写回话题'}。`}
+        </p>
+      </div>
+    );
+  }
   if (task.type === 'script-video-render' || task.type === 'narrative-video-render') {
     const payload = (task.payload ?? {}) as Record<string, any>;
     const renderOptions = summary?.renderOptions ?? payload.renderOptions;
@@ -609,7 +626,7 @@ function SummaryPanel({ task }: { task: AdminTask }) {
 export function AdminTasksPage() {
   const [searchParams] = useSearchParams();
   const [status, setStatus] = useState<AdminTaskStatus | 'all' | 'active'>('active');
-  const [type, setType] = useState<'all' | 'learning-package-content-prepare' | 'warmup-pipeline-generate' | 'scene-topic-batch-generate' | 'vocabulary-csv-import' | 'vocabulary-missing-meaning-enrich' | 'vocabulary-polish' | 'vocabulary-meaning-other-rewrite' | 'vocabulary-meaning-pos-rewrite' | 'vocabulary-bilingual-definition-enrich' | 'vocabulary-difficulty-reclassify' | 'chunk-missing-meaning-enrich' | 'chunk-meaning-rewrite' | 'pattern-missing-meaning-enrich' | 'script-video-render' | 'narrative-video-render' | 'listening-pipeline-from-text' | 'listening-pipeline-from-audio'>('all');
+  const [type, setType] = useState<'all' | 'learning-package-content-prepare' | 'warmup-pipeline-generate' | 'scene-topic-batch-generate' | 'vocabulary-csv-import' | 'vocabulary-missing-meaning-enrich' | 'vocabulary-polish' | 'vocabulary-meaning-other-rewrite' | 'vocabulary-meaning-pos-rewrite' | 'vocabulary-bilingual-definition-enrich' | 'vocabulary-difficulty-reclassify' | 'chunk-missing-meaning-enrich' | 'chunk-meaning-rewrite' | 'pattern-missing-meaning-enrich' | 'script-video-render' | 'narrative-video-render' | 'listening-pipeline-from-text' | 'listening-pipeline-from-audio' | 'listening-translate-transcript'>('all');
   const [items, setItems] = useState<AdminTask[]>([]);
   const [selectedId, setSelectedId] = useState<string | null>(() => searchParams.get('taskId'));
   const [detail, setDetail] = useState<AdminTaskDetail | null>(null);
@@ -796,7 +813,8 @@ export function AdminTasksPage() {
     || task.type === 'dictionary-audio-migrate-to-library'
     || task.type === 'vocabulary-example-audio-batch-generate'
     || task.type === 'listening-pipeline-from-text'
-    || task.type === 'listening-pipeline-from-audio';
+    || task.type === 'listening-pipeline-from-audio'
+    || task.type === 'listening-translate-transcript'
 
   return (
     <div className="space-y-4">
@@ -829,6 +847,7 @@ export function AdminTasksPage() {
             <option value="warmup-pipeline-generate">知识点练习 AI 生成</option>
             <option value="listening-pipeline-from-text">听力文本生成音频与时间轴</option>
             <option value="listening-pipeline-from-audio">听力上传音频提取时间轴</option>
+            <option value="listening-translate-transcript">听力字幕自动翻译</option>
           </Select>
           <Select value={status} onChange={(event) => { setStatus(event.target.value as AdminTaskStatus | 'all' | 'active'); setPage(1); }}>
             <option value="active">进行中（执行中 + 排队中）</option>

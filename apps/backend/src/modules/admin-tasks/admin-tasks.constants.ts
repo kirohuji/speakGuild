@@ -37,3 +37,4 @@ export const DICTIONARY_AUDIO_MIGRATE_TO_LIBRARY_JOB = 'dictionary-audio-migrate
 export const VOCABULARY_EXAMPLE_AUDIO_BATCH_GENERATE_JOB = 'vocabulary-example-audio-batch-generate';
 export const LISTENING_PIPELINE_FROM_TEXT_JOB = 'listening-pipeline-from-text';
 export const LISTENING_PIPELINE_FROM_AUDIO_JOB = 'listening-pipeline-from-audio';
+export const LISTENING_TRANSLATE_TRANSCRIPT_JOB = 'listening-translate-transcript';

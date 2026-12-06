@@ -2,11 +2,14 @@ import { showRequestError } from '@/lib/request-feedback'
 import { useCallback, useEffect, useMemo, useRef, useState } from 'react'
 import { useTranslation } from 'react-i18next'
 import { useNavigate, useParams, useSearchParams } from 'react-router-dom'
-import { ArrowLeft, BookText, CheckCircle2, ChevronLeft, ChevronRight, Ear, Headphones, Info, Loader2, MessageSquareText, Mic, Pause, Play, RotateCcw, Settings, Square, TextQuote } from 'lucide-react'
+import { Directory, Filesystem } from '@capacitor/filesystem'
+import { Share } from '@capacitor/share'
+import { ArrowLeft, BookText, CheckCircle2, ChevronLeft, ChevronRight, Download, Ear, FileText, Headphones, Info, Loader2, MessageSquareText, Mic, Pause, Play, RotateCcw, Settings, Square, TextQuote } from 'lucide-react'
 import { toast } from 'sonner'
 import { Badge } from '@/components/ui/badge'
 import { Button } from '@/components/ui/button'
 import { Card, CardContent } from '@/components/ui/card'
+import { Dialog, DialogContent, DialogTitle } from '@/components/ui/dialog'
 import { Tabs, TabsContent, TabsList, TabsTrigger } from '@/components/ui/tabs'
 import { MobilePageLoading } from '@/components/common/mobile-page-loading'
 import { MarkdownRenderer } from '@/components/common/markdown-renderer'
@@ -14,12 +17,17 @@ import { Drawer, DrawerContent, DrawerHeader, DrawerTitle } from '@/components/u
 import { Slider } from '@/components/ui/slider'
 import { cn } from '@/lib/cn'
 import { releaseMediaElement } from '@/lib/media-playback-lifecycle'
+import { isNative } from '@/lib/native'
 import { startBestNativeVoiceInput, type NativeVoiceInputSession } from '@/lib/native/vn-voice-input'
+import { assetCacheService } from '@/lib/offline/asset-cache.service'
+import { localDb } from '@/lib/offline/unified-storage'
 import { useTopicMediaUrl } from '@/hooks/use-topic-media'
 import { MixedPlaybackSettingsDialog, type DisplayMode, type LoopMode } from '@/components/common/playback-settings-dialog'
 import { useLayoutStore } from '@/stores/layout.store'
 import { useLearningStore } from '@/stores/learning.store'
 import { useEffectivePracticeTimer } from '@/hooks/use-effective-practice-timer'
+import { getFileAssetPrivateUrl } from '@/features/file-assets/api'
+import { getFileAssetContentUrl } from '@/lib/file-asset-reference'
 import { WordMeaningInline } from '../components/word-meaning-lines'
 import { PracticeVnDrawer } from '@/features/practice/components/practice-vn-drawer'
 import { useTopicDocument } from '../hooks/use-topic-document'
@@ -77,7 +85,7 @@ export function ListeningSessionPage() {
   return (
     <>
       {phase === 'prepare'
-        ? <ListeningPreparePage topic={topic} unitTitle={unit.title} onBack={() => navigate(-1)} onOpenGuide={() => setGuideOpen(true)} onStart={() => setPhase('listen')} />
+        ? <ListeningPreparePage topic={topic} unitId={unit.id} unitTitle={unit.title} onBack={() => navigate(-1)} onOpenGuide={() => setGuideOpen(true)} onStart={() => setPhase('listen')} />
         : <ListeningPlayerPage topic={topic} unitId={unit.id} unitTitle={unit.title} onClose={() => setPhase('prepare')} onPlaybackProgress={touchListeningTimer} />}
       <PracticeVnDrawer open={guideOpen} onOpenChange={setGuideOpen} hideToggles unitId={unit.id} topicId={topic.id} teachingMarkdown={topic.teachingMarkdown?.trim() || topic.description?.trim() || ''} />
     </>
@@ -116,13 +124,112 @@ function ListeningKnowledgeList({ icon, items, tone, emptyText }: { icon: React.
   return <div className="flex flex-col gap-2">{items.map((item) => <Card key={item.title} className="border-0 bg-muted/30 shadow-none ring-0 dark:ring-0"><CardContent className="flex items-center gap-3 p-3"><span className={cn('flex size-9 shrink-0 items-center justify-center rounded-md', toneClass)}>{icon}</span><div className="min-w-0 flex-1"><p className="truncate text-sm font-semibold text-foreground">{item.title}</p><WordMeaningInline meaning={item.subtitle} /></div></CardContent></Card>)}</div>
 }
 
-function ListeningPreparePage({ topic, unitTitle, onBack, onOpenGuide, onStart }: { topic: TrainingTopicItem; unitTitle: string; onBack: () => void; onOpenGuide: () => void; onStart: () => void }) {
+function ListeningPreparePage({ topic, unitId, unitTitle, onBack, onOpenGuide, onStart }: { topic: TrainingTopicItem; unitId?: string | null; unitTitle: string; onBack: () => void; onOpenGuide: () => void; onStart: () => void }) {
   const { t } = useTranslation()
   const supportCount = (topic.vocabularies?.length ?? 0) + (topic.activeChunks?.length ?? 0) + (topic.sentencePatterns?.length ?? 0)
   const durationMinutes = Math.max(1, Math.round(topic.suggestedDurationSec / 60))
   const visibleVocabularies = topic.vocabularies ?? []
   const visibleChunks = topic.activeChunks ?? []
   const visiblePatterns = topic.sentencePatterns ?? []
+  const paperPdfAssetId = typeof topic.contentConfig?.listening?.paperPdfAssetId === 'string'
+    ? topic.contentConfig.listening.paperPdfAssetId.trim()
+    : ''
+  const showPaperPdf = Boolean(paperPdfAssetId)
+  const [previewOpen, setPreviewOpen] = useState(false)
+  const [previewUrl, setPreviewUrl] = useState<string | null>(null)
+  const [previewLoading, setPreviewLoading] = useState(false)
+  const [exportingPdf, setExportingPdf] = useState(false)
+
+  const resolvePaperPdfUrl = useCallback(async () => {
+    if (!paperPdfAssetId) throw new Error(t('learning.paperPdfOpenFailed'))
+
+    // 离线包：优先从已安装学习包的 listening_paper_pdf 资源解析本地文件
+    if (isNative() && unitId) {
+      try {
+        const pack = await localDb.get<any>('downloaded_packs', unitId)
+        const asset = pack?.manifest?.assets?.find(
+          (item: any) => item.assetId === paperPdfAssetId || item.fileAssetId === paperPdfAssetId,
+        )
+        if (asset?.url) {
+          const local = await assetCacheService.resolve({
+            url: asset.url,
+            assetId: paperPdfAssetId,
+            sha256: asset.sha256,
+            mimeType: asset.mimeType ?? 'application/pdf',
+            role: 'listening_paper_pdf',
+          }).catch(() => null)
+          if (local) return local
+        }
+      } catch {
+        // fall through to online
+      }
+    }
+
+    let url = getFileAssetContentUrl(paperPdfAssetId)
+    try {
+      const fresh = await getFileAssetPrivateUrl(paperPdfAssetId)
+      if (fresh?.url) url = fresh.url
+    } catch {
+      // keep content URL
+    }
+    if (!url) throw new Error(t('learning.paperPdfOpenFailed'))
+    return url
+  }, [paperPdfAssetId, t, unitId])
+
+  const openPaperPdfPreview = async () => {
+    if (!paperPdfAssetId) return
+    setPreviewOpen(true)
+    setPreviewLoading(true)
+    setPreviewUrl(null)
+    try {
+      const url = await resolvePaperPdfUrl()
+      setPreviewUrl(url)
+    } catch (error: any) {
+      toast.error(error?.message || t('learning.paperPdfOpenFailed'))
+      setPreviewOpen(false)
+    } finally {
+      setPreviewLoading(false)
+    }
+  }
+
+  const exportPaperPdf = async () => {
+    if (!paperPdfAssetId || exportingPdf) return
+    setExportingPdf(true)
+    try {
+      const url = previewUrl || await resolvePaperPdfUrl()
+      const filename = 'cet4-listening-paper.pdf'
+      if (isNative()) {
+        const response = await fetch(url)
+        if (!response.ok) throw new Error(t('learning.paperPdfOpenFailed'))
+        const bytes = new Uint8Array(await response.arrayBuffer())
+        let binary = ''
+        for (let index = 0; index < bytes.length; index += 1) binary += String.fromCharCode(bytes[index]!)
+        const file = await Filesystem.writeFile({
+          path: `exports/${filename}`,
+          data: btoa(binary),
+          directory: Directory.Cache,
+          recursive: true,
+        })
+        await Share.share({
+          title: t('learning.paperPdfTitle'),
+          url: file.uri,
+          dialogTitle: t('learning.paperPdfDownload'),
+        })
+      } else {
+        const anchor = document.createElement('a')
+        anchor.href = url
+        anchor.download = filename
+        anchor.rel = 'noopener'
+        document.body.appendChild(anchor)
+        anchor.click()
+        anchor.remove()
+      }
+    } catch (error: any) {
+      toast.error(error?.message || t('learning.paperPdfOpenFailed'))
+    } finally {
+      setExportingPdf(false)
+    }
+  }
 
   return (
     <div className="mx-auto max-w-2xl px-4 pb-24 pt-3 md:pt-4">
@@ -175,9 +282,84 @@ function ListeningPreparePage({ topic, unitTitle, onBack, onOpenGuide, onStart }
           {topic.promptEn?.trim() && <p className="text-lg font-semibold leading-7 text-foreground">{topic.promptEn}</p>}
           {topic.promptZh?.trim() && <p className="mt-2 text-sm leading-6 text-muted-foreground">{topic.promptZh}</p>}
           {!(topic.promptEn?.trim() || topic.promptZh?.trim()) && <p className="text-sm leading-6 text-muted-foreground">{t('learning.listeningIntro')}</p>}
-          <Button size="lg" className="mt-4 w-full bg-accent text-accent-foreground hover:bg-accent/85" onClick={onStart}>{t('learning.startPractice')}<ChevronRight className="size-4" /></Button>
+          {showPaperPdf ? (
+            <div className="mt-4 flex gap-3">
+              <Button
+                className="min-h-11 flex-1 border-0 shadow-none"
+                variant="secondary"
+                size="default"
+                disabled={previewLoading}
+                onClick={() => void openPaperPdfPreview()}
+              >
+                {previewLoading ? <Loader2 className="mr-1.5 size-4 animate-spin" /> : <FileText className="mr-1.5 size-4" />}
+                {t('learning.paperPdfView')}
+              </Button>
+              <Button
+                className="min-h-11 flex-1 bg-accent text-accent-foreground hover:bg-accent/85"
+                size="default"
+                onClick={onStart}
+              >
+                {t('learning.startPractice')}
+                <ChevronRight className="size-4" />
+              </Button>
+            </div>
+          ) : (
+            <Button size="lg" className="mt-4 w-full bg-accent text-accent-foreground hover:bg-accent/85" onClick={onStart}>
+              {t('learning.startPractice')}
+              <ChevronRight className="size-4" />
+            </Button>
+          )}
         </section>
       </main>
+
+      <Dialog
+        open={previewOpen}
+        onOpenChange={(open) => {
+          setPreviewOpen(open)
+          if (!open) {
+            setPreviewUrl(null)
+            setPreviewLoading(false)
+          }
+        }}
+      >
+        <DialogContent
+          overlayClassName="!z-[10003]"
+          className="app-surface drawer-surface [&>button:last-child]:top-[calc(0.75rem+env(safe-area-inset-top,0px))] !z-[10004] flex h-[100svh] max-w-none flex-col gap-0 overflow-hidden rounded-none border-0 p-0 text-foreground sm:h-[92svh] sm:max-w-5xl sm:rounded-2xl"
+        >
+          <DialogTitle className="sr-only">{t('learning.paperPdfTitle')}</DialogTitle>
+          <div className="flex shrink-0 items-center gap-3 px-4 pb-3 pr-16 pt-[calc(0.75rem+env(safe-area-inset-top,0px))]">
+            <div className="min-w-0 flex-1">
+              <p className="truncate text-sm font-semibold">{t('learning.paperPdfTitle')}</p>
+              <p className="mt-0.5 text-xs text-muted-foreground">{t('learning.paperPdfPreviewHint')}</p>
+            </div>
+            <span className="shrink-0 rounded-full bg-primary/10 px-3 py-1 text-xs font-semibold text-primary">PDF</span>
+          </div>
+          <div className="relative z-0 min-h-0 flex-1 bg-muted/30">
+            {previewLoading || !previewUrl ? (
+              <div className="flex h-full min-h-64 items-center justify-center text-sm text-muted-foreground">
+                <Loader2 className="mr-2 size-4 animate-spin" />
+                {t('learning.paperPdfLoadingPreview')}
+              </div>
+            ) : (
+              <iframe
+                title={t('learning.paperPdfTitle')}
+                src={previewUrl}
+                className="h-full w-full border-0 bg-background"
+              />
+            )}
+          </div>
+          <div className="shrink-0 px-5 pb-[calc(1rem+env(safe-area-inset-bottom,0px))] pt-4">
+            <Button
+              className="h-12 w-full rounded-xl text-base font-semibold shadow-none hover:shadow-none active:shadow-none"
+              onClick={() => void exportPaperPdf()}
+              disabled={exportingPdf || previewLoading || !previewUrl}
+            >
+              {exportingPdf ? <Loader2 className="animate-spin" data-icon="inline-start" /> : <Download data-icon="inline-start" />}
+              {exportingPdf ? t('learning.paperPdfExporting') : t('learning.paperPdfDownload')}
+            </Button>
+          </div>
+        </DialogContent>
+      </Dialog>
     </div>
   )
 }
@@ -440,6 +622,7 @@ function ListeningPlayerPage({ topic, unitId, unitTitle, onClose, onPlaybackProg
           <div className="space-y-1.5 pb-4">
             {segments.map((segment, index) => {
               const isActive = activeIndex === index
+              const isGap = /^\[间隔/.test(String(segment.text ?? '').trim())
               const showText = displayMode === 'original' || displayMode === 'bilingual'
               const showTranslation = displayMode === 'bilingual' || displayMode === 'translation' || (displayMode === 'original' && isActive && showCurrentTranslation)
               return (
@@ -450,11 +633,16 @@ function ListeningPlayerPage({ topic, unitId, unitTitle, onClose, onPlaybackProg
                   className={cn(
                     'flex w-full gap-3 rounded-xl px-3 py-3 text-left transition-colors',
                     isActive ? 'bg-primary/10' : 'hover:bg-muted/60',
+                    isGap && !isActive && 'bg-muted/40',
                   )}
                 >
                   <span className="w-10 shrink-0 pt-0.5 font-mono text-[11px] text-muted-foreground">{formatTime(segment.startMs)}</span>
                   <span className="min-w-0 flex-1">
-                    {showText && <span className="block text-sm font-medium leading-6">{segment.text}</span>}
+                    {showText && (
+                      <span className={cn('block text-sm font-medium leading-6', isGap && 'italic text-muted-foreground')}>
+                        {segment.text}
+                      </span>
+                    )}
                     {showTranslation && segment.translation && (
                       <span className={cn('block text-xs leading-5 text-muted-foreground', showText && 'mt-0.5')}>{segment.translation}</span>
                     )}

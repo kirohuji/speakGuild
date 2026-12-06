@@ -1766,6 +1766,7 @@ function TrainingTopicDialog({
                   mode={contentMode as 'writing' | 'reading' | 'listening'}
                   sceneId={sceneId}
                   topicId={form.id ?? edit?.id}
+                  topicType={form.type}
                   value={form.contentConfig ?? {}}
                   mediaAssetId={form.mediaAssetId}
                   transcript={form.transcript}
@@ -1786,7 +1787,7 @@ function TrainingTopicDialog({
                     contentConfig: { ...(current.contentConfig ?? {}), ...(draft.contentConfig ?? {}) },
                   }))}
                   onApplyTeachingMarkdown={(teachingMarkdown) => setForm((current: any) => ({ ...current, teachingMarkdown }))}
-                  onChange={(next) => setForm({ ...form, ...next })}
+                  onChange={(next) => setForm((current: any) => ({ ...current, ...next }))}
                 />
               </TabsContent>
             )}

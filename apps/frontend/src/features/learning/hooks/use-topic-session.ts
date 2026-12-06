@@ -71,7 +71,11 @@ export function useTopicSession(
         } else {
           const created = await learningApi.startTopicSession(topicId)
           await cacheTopicSession(topicId, created.id)
-          if (!cancelled) setSessionId(created.id)
+          if (!cancelled) {
+            setSessionId(created.id)
+            // 新会话无草稿：显式清空编辑器，避免切题后残留上一题输入
+            onRestoreRef.current({})
+          }
         }
       } catch {
         const cached = await getCachedTopicSession(topicId).catch(() => null)

@@ -15,6 +15,7 @@ import {
   GenerateDialogueReferencesDto,
   GenerateWritingTeachingDocumentDto,
   GenerateReadingTeachingDocumentDto,
+  GenerateListeningTeachingDocumentDto,
   GenerateReadingTopicDto,
   GenerateTranslationSupportDto,
   GenerateTranslationTeachingDocumentDto,
@@ -31,6 +32,11 @@ import { MaterialConstraintService } from './material-constraint.service';
 import { buildDialoguePolishPrompt } from './prompts/dialogue-polish.prompt';
 import { buildDialogueTeachingPrompt } from './prompts/dialogue-teaching.prompt';
 import { buildReadingTeachingPrompt, type ReadingTeachingQuestionInput } from './prompts/reading-teaching.prompt';
+import {
+  buildListeningTeachingPrompt,
+  buildListeningTopicFieldsPrompt,
+  type ListeningTeachingSentenceInput,
+} from './prompts/listening-teaching.prompt';
 import { buildTranslationTeachingPrompt } from './prompts/translation-teaching.prompt';
 import { buildWritingTeachingPrompt } from './prompts/writing-teaching.prompt';
 
@@ -332,6 +338,16 @@ export class ContentExperienceService {
     });
     if (!scene) throw new NotFoundException('学习包不存在');
     if (scene.contentMode !== 'reading') throw new BadRequestException('只有阅读包可以生成阅读教学文档');
+    return scene;
+  }
+
+  private async assertListeningScene(sceneId: string) {
+    const scene = await this.prisma.scene.findUnique({
+      where: { id: sceneId },
+      select: { title: true, contentMode: true },
+    });
+    if (!scene) throw new NotFoundException('学习包不存在');
+    if (scene.contentMode !== 'listening') throw new BadRequestException('只有听力包可以生成听力教学文档');
     return scene;
   }
 
@@ -1084,6 +1100,93 @@ Rules for generate mode:
       const message = error instanceof Error ? error.message : 'unknown error';
       throw new ServiceUnavailableException(`AI 生成教学文档失败：${message}`);
     }
+  }
+
+  /**
+   * 根据听力字幕生成教学文档，并回填基础话题字段（话题说明 / 英文提示 / 中文提示）。
+   */
+  async generateListeningTeachingDocument(sceneId: string, dto: GenerateListeningTeachingDocumentDto) {
+    await this.assertListeningScene(sceneId);
+    const sentences = this.normalizeListeningTeachingSentences(dto.sentences);
+    const articleText = String(dto.articleText ?? '').trim();
+    if (!sentences.length && articleText.length < 40) {
+      throw new BadRequestException('请先生成或完善听力字幕后再生成教学文档');
+    }
+
+    const config = await this.aiModels.getLlmConfig();
+    if (!config.apiKey) throw new ServiceUnavailableException('LLM API key is not configured');
+
+    try {
+      const markdown = await this.generateLongMarkdown(
+        config,
+        buildListeningTeachingPrompt({
+          title: dto.title,
+          description: dto.description,
+          promptEn: dto.promptEn,
+          promptZh: dto.promptZh,
+          difficulty: dto.difficulty,
+          articleText,
+          sentences,
+        }),
+        28000,
+      );
+      if (
+        markdown.length < 600
+        || !markdown.includes('## 一、听力概述')
+        || !markdown.includes('## 二、逐句精听与表达解析')
+        || !markdown.includes('## 三、核心词汇与表达')
+      ) {
+        throw new BadRequestException('AI 教学文档结构不完整，请重试');
+      }
+
+      let description = String(dto.description ?? '').trim();
+      let promptEn = String(dto.promptEn ?? '').trim();
+      let promptZh = String(dto.promptZh ?? '').trim();
+      try {
+        const fieldsText = await this.generateWritingJson(
+          config,
+          'You write concise ESL listening topic metadata for Chinese learners. Return one JSON object only.',
+          buildListeningTopicFieldsPrompt({
+            title: dto.title,
+            description: dto.description,
+            promptEn: dto.promptEn,
+            promptZh: dto.promptZh,
+            difficulty: dto.difficulty,
+            articleText,
+            sentences: sentences.map((sentence) => ({ text: sentence.text, translation: sentence.translation })),
+          }),
+          2000,
+        );
+        const parsed = parseJsonResponse(fieldsText) as Record<string, unknown>;
+        description = String(parsed.description ?? description).trim().slice(0, 4000) || description;
+        promptEn = String(parsed.promptEn ?? promptEn).trim().slice(0, 4000) || promptEn;
+        promptZh = String(parsed.promptZh ?? promptZh).trim().slice(0, 4000) || promptZh;
+      } catch {
+        // 教学文档已生成成功时，基础字段失败不阻断；前端可保留原值
+      }
+
+      return { markdown, description, promptEn, promptZh };
+    } catch (error) {
+      if (error instanceof BadRequestException || error instanceof ServiceUnavailableException) throw error;
+      const message = error instanceof Error ? error.message : 'unknown error';
+      throw new ServiceUnavailableException(`AI 生成听力教学文档失败：${message}`);
+    }
+  }
+
+  private normalizeListeningTeachingSentences(
+    sentences: GenerateListeningTeachingDocumentDto['sentences'],
+  ): ListeningTeachingSentenceInput[] {
+    return (sentences ?? [])
+      .map((sentence, index) => ({
+        index: index + 1,
+        text: String(sentence?.text ?? '').trim().slice(0, 4000),
+        translation: String(sentence?.translation ?? '').trim().slice(0, 4000) || undefined,
+        startMs: typeof sentence?.startMs === 'number' ? sentence.startMs : undefined,
+        endMs: typeof sentence?.endMs === 'number' ? sentence.endMs : undefined,
+      }))
+      .filter((sentence) => sentence.text && !/^\[间隔/.test(sentence.text))
+      .slice(0, 120)
+      .map((sentence, index) => ({ ...sentence, index: index + 1 }));
   }
 
   private normalizeReadingTeachingQuestions(questions: GenerateReadingTeachingDocumentDto['questions']): ReadingTeachingQuestionInput[] {

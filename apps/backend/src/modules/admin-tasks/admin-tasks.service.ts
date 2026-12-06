@@ -5,7 +5,7 @@ import { BadRequestException, Injectable, Logger, NotFoundException, OnModuleIni
 import { AdminTaskLogLevel, AdminTaskStatus, Prisma, ScriptWorkStatus } from '@prisma/client';
 import type { Queue } from 'bullmq';
 import { PrismaService } from '../../common/prisma/prisma.service';
-import { ADMIN_CONTENT_QUEUE, CONTENT_PREPARE_JOB, WARMUP_PIPELINE_GENERATE_JOB, SCENE_TOPIC_BATCH_GENERATE_JOB, VOCABULARY_IMPORT_QUEUE, VOCABULARY_CSV_IMPORT_JOB, VOCABULARY_MISSING_MEANING_ENRICH_JOB, VOCABULARY_DESCRIPTION_ENRICH_JOB, VOCABULARY_POLISH_JOB, VOCABULARY_MEANING_OTHER_REWRITE_JOB, VOCABULARY_MEANING_POS_REWRITE_JOB, VOCABULARY_MEANING_PRIORITY_REVIEW_JOB, VOCABULARY_LEARNER_CONTENT_REGENERATE_JOB, VOCABULARY_BILINGUAL_DEFINITION_ENRICH_JOB, VOCABULARY_DIFFICULTY_RECLASSIFY_JOB, VOCABULARY_DICTIONARY_PRONUNCIATION_SYNC_JOB, CHUNK_MISSING_MEANING_ENRICH_JOB, CHUNK_MEANING_REWRITE_JOB, PATTERN_MISSING_MEANING_ENRICH_JOB, LIBRARY_FIELD_BATCH_JOB, LIBRARY_FIELD_LABEL, SCRIPT_VIDEO_QUEUE, SCRIPT_VIDEO_RENDER_JOB, NARRATIVE_VIDEO_RENDER_JOB, FILE_ASSET_INSPECT_JOB, FILE_ASSET_CLEANUP_JOB, DICTIONARY_PRONUNCIATION_BATCH_REFRESH_JOB, DICTIONARY_AUDIO_BATCH_GENERATE_JOB, DICTIONARY_AUDIO_MIGRATE_TO_LIBRARY_JOB, VOCABULARY_EXAMPLE_AUDIO_BATCH_GENERATE_JOB, LISTENING_PIPELINE_FROM_TEXT_JOB, LISTENING_PIPELINE_FROM_AUDIO_JOB } from './admin-tasks.constants';
+import { ADMIN_CONTENT_QUEUE, CONTENT_PREPARE_JOB, WARMUP_PIPELINE_GENERATE_JOB, SCENE_TOPIC_BATCH_GENERATE_JOB, VOCABULARY_IMPORT_QUEUE, VOCABULARY_CSV_IMPORT_JOB, VOCABULARY_MISSING_MEANING_ENRICH_JOB, VOCABULARY_DESCRIPTION_ENRICH_JOB, VOCABULARY_POLISH_JOB, VOCABULARY_MEANING_OTHER_REWRITE_JOB, VOCABULARY_MEANING_POS_REWRITE_JOB, VOCABULARY_MEANING_PRIORITY_REVIEW_JOB, VOCABULARY_LEARNER_CONTENT_REGENERATE_JOB, VOCABULARY_BILINGUAL_DEFINITION_ENRICH_JOB, VOCABULARY_DIFFICULTY_RECLASSIFY_JOB, VOCABULARY_DICTIONARY_PRONUNCIATION_SYNC_JOB, CHUNK_MISSING_MEANING_ENRICH_JOB, CHUNK_MEANING_REWRITE_JOB, PATTERN_MISSING_MEANING_ENRICH_JOB, LIBRARY_FIELD_BATCH_JOB, LIBRARY_FIELD_LABEL, SCRIPT_VIDEO_QUEUE, SCRIPT_VIDEO_RENDER_JOB, NARRATIVE_VIDEO_RENDER_JOB, FILE_ASSET_INSPECT_JOB, FILE_ASSET_CLEANUP_JOB, DICTIONARY_PRONUNCIATION_BATCH_REFRESH_JOB, DICTIONARY_AUDIO_BATCH_GENERATE_JOB, DICTIONARY_AUDIO_MIGRATE_TO_LIBRARY_JOB, VOCABULARY_EXAMPLE_AUDIO_BATCH_GENERATE_JOB, LISTENING_PIPELINE_FROM_TEXT_JOB, LISTENING_PIPELINE_FROM_AUDIO_JOB, LISTENING_TRANSLATE_TRANSCRIPT_JOB } from './admin-tasks.constants';
 import { DictionaryService } from '../dictionary/dictionary.service';
 import type { PronunciationAuditFilter } from '../dictionary/dto/pronunciation-audit.dto';
 import {
@@ -734,6 +734,56 @@ export class AdminTasksService implements OnModuleInit {
     return { ...task, bullJobId: job.id, reused: false };
   }
 
+  async enqueueListeningTranslateTranscript(
+    topicId: string,
+    createdById: string,
+    input: {
+      onlyMissing?: boolean;
+      transcript?: Array<Record<string, unknown>>;
+    },
+  ) {
+    const topic = await this.requireListeningTopic(topicId);
+    const existing = await this.findActiveListeningTranslateTask(topic.id);
+    if (existing) return { ...existing, reused: true };
+
+    const onlyMissing = Boolean(input.onlyMissing);
+    const snapshotCount = Array.isArray(input.transcript) ? input.transcript.length : 0;
+    const payload = {
+      topicId: topic.id,
+      sceneId: topic.sceneId,
+      createdById,
+      onlyMissing,
+      transcript: Array.isArray(input.transcript) ? input.transcript : undefined,
+    };
+
+    const task = await this.prisma.adminTask.create({
+      data: {
+        type: LISTENING_TRANSLATE_TRANSCRIPT_JOB,
+        title: `${onlyMissing ? '补全' : '全部'}听力字幕翻译：${topic.title}`,
+        targetType: 'training_topic',
+        targetId: topic.id,
+        createdById,
+        totalItems: snapshotCount || 1,
+        payload: payload as Prisma.InputJsonValue,
+      },
+    });
+    const job = await this.contentQueue.add(LISTENING_TRANSLATE_TRANSCRIPT_JOB, {
+      taskId: task.id,
+      topicId: topic.id,
+      createdById,
+      onlyMissing,
+      transcript: payload.transcript,
+    }, { attempts: 1 });
+    await this.prisma.adminTask.update({ where: { id: task.id }, data: { bullJobId: job.id } });
+    await this.log(
+      task.id,
+      'info',
+      `「${topic.scene.title} / ${topic.title}」听力字幕翻译任务已加入后台队列`,
+      { step: 'queued' },
+    );
+    return { ...task, bullJobId: job.id, reused: false };
+  }
+
   private async requireListeningTopic(topicId: string) {
     const topic = await this.prisma.trainingTopic.findUnique({
       where: { id: topicId },
@@ -756,6 +806,18 @@ export class AdminTasksService implements OnModuleInit {
     return this.prisma.adminTask.findFirst({
       where: {
         type: { in: [LISTENING_PIPELINE_FROM_TEXT_JOB, LISTENING_PIPELINE_FROM_AUDIO_JOB] },
+        targetType: 'training_topic',
+        targetId: topicId,
+        status: { in: [AdminTaskStatus.queued, AdminTaskStatus.running] },
+      },
+      orderBy: { createdAt: 'desc' },
+    });
+  }
+
+  private findActiveListeningTranslateTask(topicId: string) {
+    return this.prisma.adminTask.findFirst({
+      where: {
+        type: LISTENING_TRANSLATE_TRANSCRIPT_JOB,
         targetType: 'training_topic',
         targetId: topicId,
         status: { in: [AdminTaskStatus.queued, AdminTaskStatus.running] },
@@ -1464,6 +1526,16 @@ export class AdminTasksService implements OnModuleInit {
         fileName: payload.fileName,
         mimeType: payload.mimeType,
         sttProviderId: payload.sttProviderId,
+      });
+    }
+    if (task.type === LISTENING_TRANSLATE_TRANSCRIPT_JOB && task.targetId && createdById) {
+      const payload = (task.payload ?? {}) as {
+        onlyMissing?: boolean;
+        transcript?: Array<Record<string, unknown>>;
+      };
+      return this.enqueueListeningTranslateTranscript(task.targetId, createdById, {
+        onlyMissing: payload.onlyMissing,
+        transcript: payload.transcript,
       });
     }
     const libraryFilter = (task.payload as { libraryFilter?: VocabularyLibraryFilter & TextLibraryFilter } | null)?.libraryFilter;

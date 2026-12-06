@@ -191,11 +191,11 @@ function WritingSessionPageContent() {
     return (
       <>
         {phase === 'prepare' ? prepare : isDialogue ? (
-          <DialogueEditor {...editorProps} />
+          <DialogueEditor key={topic.id} {...editorProps} />
         ) : isTranslation ? (
-          <TranslationEditor {...translationProps} />
+          <TranslationEditor key={topic.id} {...translationProps} />
         ) : (
-          <WritingEditor {...editorProps} />
+          <WritingEditor key={topic.id} {...editorProps} />
         )}
         <WritingGuide open={guideOpen} onOpenChange={setGuideOpen} topic={topic} unitId={unitId} />
       </>
@@ -203,10 +203,10 @@ function WritingSessionPageContent() {
   }
 
   const desktopEditor = isDialogue
-    ? <DialogueEditor {...editorProps} embedded />
+    ? <DialogueEditor key={topic.id} {...editorProps} embedded />
     : isTranslation
-      ? <TranslationEditor {...translationProps} embedded />
-      : <WritingEditor {...editorProps} embedded />
+      ? <TranslationEditor key={topic.id} {...translationProps} embedded />
+      : <WritingEditor key={topic.id} {...editorProps} embedded />
 
   const analysisOpen = writeView === 'analysis'
 
@@ -998,13 +998,19 @@ function TranslationEditor({
   const translationInputRef = useRef<HTMLTextAreaElement>(null)
   const restore = useCallback((saved: Record<string, unknown>) => {
     const values = saved.answers
-    if (!Array.isArray(values)) return
+    if (!Array.isArray(values)) {
+      setAnswers({})
+      setRecordedAudios({})
+      setActiveIndex(0)
+      return
+    }
     setAnswers(Object.fromEntries(values.map((item: any) => [String(item.segmentId), String(item.text ?? '')])))
     setRecordedAudios(Object.fromEntries(
       values
         .filter((item: any) => typeof item?.audioUrl === 'string' && item.audioUrl)
         .map((item: any) => [String(item.segmentId), item.audioUrl]),
     ))
+    setActiveIndex(0)
   }, [])
   const session = useTopicSession(topic.id, restore, { review })
 
@@ -1017,7 +1023,7 @@ function TranslationEditor({
   }, [onViewModeChange, view])
 
   const answeredCount = segments.filter((segment) => (answers[segment.id] ?? '').trim()).length
-  const active = segments[activeIndex]
+  const active = segments[Math.min(activeIndex, Math.max(segments.length - 1, 0))]
   const response = useMemo(() => ({ direction, scope, answers: segments.map((segment) => ({
     segmentId: segment.id,
     text: answers[segment.id] ?? '',
@@ -1424,7 +1430,12 @@ function DialogueEditor({
   const [supportOpen, setSupportOpen] = useState(false)
   const restore = useCallback((saved: Record<string, unknown>) => {
     const savedTurns = saved.turns
-    if (!Array.isArray(savedTurns)) return
+    if (!Array.isArray(savedTurns)) {
+      setResponses({})
+      setRecordedAudios({})
+      setCurrentIndex(0)
+      return
+    }
     const next: Record<number, string> = {}
     const nextAudios: Record<number, string> = {}
     savedTurns.forEach((turn: any, index: number) => {
@@ -1433,8 +1444,10 @@ function DialogueEditor({
     })
     setResponses(next)
     setRecordedAudios(nextAudios)
+    setCurrentIndex(0)
   }, [])
   const session = useTopicSession(topic.id, restore, { review })
+
   useEffect(() => {
     if (session.readOnly) setView('analysis')
   }, [session.readOnly])

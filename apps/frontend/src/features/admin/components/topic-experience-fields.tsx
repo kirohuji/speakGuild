@@ -1,5 +1,5 @@
 import { useMemo, useState, useRef, useEffect } from 'react'
-import { BookOpen, ClipboardCheck, Download, FilePenLine, Headphones, Languages, Loader2, Plus, Sparkles, Target, Trash2, Upload, Play, Pause, Clock, Music, FileAudio, GripVertical, Volume2, Split, ChevronDown } from 'lucide-react'
+import { BookOpen, ClipboardCheck, Download, FilePenLine, FileText, Headphones, Languages, Loader2, Plus, Scissors, Sparkles, Target, Trash2, Upload, Play, Pause, Clock, Music, FileAudio, GripVertical, Volume2, Split, ChevronDown, X, Timer } from 'lucide-react'
 import { toast } from 'sonner'
 import { MarkdownEditor } from '@/components/common/markdown-editor'
 import { Badge } from '@/components/ui/badge'
@@ -22,11 +22,14 @@ import { contentExperienceAdminApi, type AiTopicDraft } from '../api-content-exp
 import {
   enqueueListeningPipelineFromText,
   enqueueListeningPipelineFromAudio,
+  enqueueListeningTranslateTranscript,
   getTrainingTopic,
+  translateListeningTranscript,
   type ListeningTranscriptSegment,
 } from '../api-content-admin'
 import { adminTasksApi } from '../api-admin-tasks'
 import { listAiProviders, type AiProviderItem } from '../api-ai-models'
+import { FileUploadField } from './file-upload-field'
 import { ReadingLearnerPhonePreview } from './reading-learner-phone-preview'
 import { WritingLearnerPhonePreview } from './writing-learner-phone-preview'
 import { VnLineAudioGenerator } from './vn-line-audio-generator'
@@ -38,6 +41,8 @@ type Props = {
   transcript?: TrainingTopic['transcript']
   sceneId: string
   topicId?: string
+  /** 话题类型（如 cet4），用于四级听力试卷 PDF 等类型专属附件 */
+  topicType?: string
   draftContext?: {
     title?: string
     description?: string
@@ -50,7 +55,7 @@ type Props = {
     sentencePatterns?: string[]
   }
   onApplyDraft?: (draft: AiTopicDraft) => void
-  /** 体验题（对话／写作／阅读／翻译）生成教学文档后写回话题 teachingMarkdown */
+  /** 体验题（对话／写作／阅读／翻译／听力）生成教学文档后写回话题 teachingMarkdown */
   onApplyTeachingMarkdown?: (markdown: string) => void
   onChange: (next: { contentConfig?: Record<string, any>; mediaAssetId?: string | null; transcript?: TrainingTopic['transcript'] }) => void
 }
@@ -139,7 +144,7 @@ function safeMarkdownFilename(title?: string) {
   return `${safeTitle || '对话写作题'}.md`
 }
 
-export function TopicExperienceFields({ mode, value, mediaAssetId, transcript, sceneId, topicId, draftContext, onApplyDraft, onApplyTeachingMarkdown, onChange }: Props) {
+export function TopicExperienceFields({ mode, value, mediaAssetId, transcript, sceneId, topicId, topicType, draftContext, onApplyDraft, onApplyTeachingMarkdown, onChange }: Props) {
   if (mode === 'writing') {
     return (
       <WritingFields
@@ -166,10 +171,15 @@ export function TopicExperienceFields({ mode, value, mediaAssetId, transcript, s
   }
   return (
     <ListeningFields
+      sceneId={sceneId}
       topicId={topicId}
+      topicType={topicType}
+      context={draftContext}
       value={value.listening ?? {}}
       mediaAssetId={mediaAssetId}
       transcript={transcript ?? []}
+      onApplyDraft={onApplyDraft}
+      onApplyTeachingMarkdown={onApplyTeachingMarkdown}
       onChange={(next) => onChange({ contentConfig: { ...value, listening: next.listening }, mediaAssetId: next.mediaAssetId, transcript: next.transcript })}
     />
   )
@@ -1288,16 +1298,26 @@ function ReadingFields({
 type ListeningSource = 'text' | 'audio'
 
 function ListeningFields({
+  sceneId,
   topicId,
+  topicType,
+  context,
   value,
   mediaAssetId,
   transcript,
+  onApplyDraft,
+  onApplyTeachingMarkdown,
   onChange,
 }: {
+  sceneId: string
   topicId?: string
+  topicType?: string
+  context?: Props['draftContext']
   value: Record<string, any>
   mediaAssetId?: string | null
   transcript: NonNullable<TrainingTopic['transcript']>
+  onApplyDraft?: (draft: AiTopicDraft) => void
+  onApplyTeachingMarkdown?: (markdown: string) => void
   onChange: (next: { listening: Record<string, any>; mediaAssetId?: string | null; transcript: NonNullable<TrainingTopic['transcript']> }) => void
 }) {
   // -- Pipeline state --
@@ -1315,9 +1335,35 @@ function ListeningFields({
   const [audioUrl, setAudioUrl] = useState<string | null>(null)
   const [isPlaying, setIsPlaying] = useState(false)
   const [currentTime, setCurrentTime] = useState(0)
+  const [translatingAll, setTranslatingAll] = useState(false)
+  const [translatingIndex, setTranslatingIndex] = useState<number | null>(null)
+  const [splitMode, setSplitMode] = useState(false)
+  const [generatingTeachingDoc, setGeneratingTeachingDoc] = useState(false)
   const audioRef = useRef<HTMLAudioElement | null>(null)
   const pollCancelRef = useRef(false)
   const rafRef = useRef<number | null>(null)
+  const showPaperPdf = topicType === 'cet4'
+
+  const joinWordsText = (ws: Array<{ token?: string }>) => {
+    if (!ws.length) return ''
+    let result = ws[0]?.token ?? ''
+    for (let i = 1; i < ws.length; i++) {
+      const prev = ws[i - 1]?.token ?? ''
+      const curr = ws[i]?.token ?? ''
+      if (/^[.,!?;:)\]}'"]$/.test(curr) || /[(\["']$/.test(prev)) result += curr
+      else result += ` ${curr}`
+    }
+    return result.trim()
+  }
+
+  /** 静音间隔阈值：句间超过该毫秒数时插入「间隔」句 */
+  const SILENCE_GAP_MS = 5000
+
+  const isGapSegment = (seg: any) =>
+    Boolean(seg?._isGap) || /^\[间隔/.test(String(seg?.text ?? '').trim())
+
+  const GAP_SEGMENT_TEXT = '[间隔 .....]'
+  const GAP_SEGMENT_TRANSLATION = '……'
 
   useEffect(() => () => {
     pollCancelRef.current = true
@@ -1381,7 +1427,11 @@ function ListeningFields({
       const task = await adminTasksApi.get(taskId)
       if (task.status === 'completed') {
         if (topicId) await refreshTopicFromServer(topicId)
-        toast.success('听力音频与时间轴已生成并写回话题')
+        toast.success(
+          task.type === 'listening-translate-transcript'
+            ? '字幕翻译已完成并写回话题'
+            : '听力音频与时间轴已生成并写回话题',
+        )
         setActiveTaskId(null)
         return
       }
@@ -1525,6 +1575,202 @@ function ListeningFields({
     onChange({ listening: value, mediaAssetId, transcript: next })
   }
 
+  const generateListeningTeachingDocument = async () => {
+    if (generatingTeachingDoc) return
+    const sentences = (transcript as any[])
+      .map((seg) => ({
+        text: String(seg?.text ?? '').trim(),
+        translation: String(seg?.translation ?? '').trim() || undefined,
+        startMs: typeof seg?.startMs === 'number' ? seg.startMs : undefined,
+        endMs: typeof seg?.endMs === 'number' ? seg.endMs : undefined,
+      }))
+      .filter((seg) => seg.text && !/^\[间隔/.test(seg.text))
+    const sourceText = String(articleText || value.articleText || '').trim()
+    if (!sentences.length && sourceText.length < 40) {
+      toast.error('请先生成或完善听力字幕后再生成教学文档')
+      return
+    }
+    setGeneratingTeachingDoc(true)
+    try {
+      const result = await contentExperienceAdminApi.generateListeningTeachingDocument(sceneId, {
+        title: context?.title,
+        description: context?.description,
+        difficulty: context?.difficulty,
+        promptEn: context?.promptEn,
+        promptZh: context?.promptZh,
+        articleText: sourceText || undefined,
+        sentences,
+      })
+      onApplyTeachingMarkdown?.(result.markdown)
+      if (result.description || result.promptEn || result.promptZh) {
+        onApplyDraft?.({
+          title: context?.title || '',
+          description: result.description || context?.description || '',
+          promptEn: result.promptEn || context?.promptEn || '',
+          promptZh: result.promptZh || context?.promptZh || '',
+          difficulty: context?.difficulty || 'L2',
+          suggestedDurationSec: context?.suggestedDurationSec || 600,
+          contentConfig: {},
+        } as AiTopicDraft)
+      }
+      toast.success('教学文档已生成，并已更新话题说明 / 中英文提示，请到对应 Tab 查看后保存')
+    } catch (error: any) {
+      toast.error(error?.message || 'AI 生成听力教学文档失败')
+    } finally {
+      setGeneratingTeachingDoc(false)
+    }
+  }
+
+  /** 检查句间静音：超过 5 秒则插入一条「间隔」段，方便学员感知长停顿 */
+  const handleInsertSilenceGaps = () => {
+    const arr = (transcript as any[]).filter((seg) => !isGapSegment(seg))
+    if (arr.length === 0) {
+      toast.message('没有可检查的句子')
+      return
+    }
+
+    const next: any[] = []
+    let inserted = 0
+
+    const pushGap = (startMs: number, endMs: number) => {
+      const gapMs = endMs - startMs
+      if (gapMs < SILENCE_GAP_MS) return
+      next.push({
+        text: GAP_SEGMENT_TEXT,
+        translation: GAP_SEGMENT_TRANSLATION,
+        startMs,
+        endMs,
+        words: [],
+        _isGap: true,
+      })
+      inserted += 1
+    }
+
+    // 开头：第一句前有长静音
+    const firstStart = typeof arr[0]?.startMs === 'number' ? arr[0].startMs : 0
+    if (firstStart >= SILENCE_GAP_MS) pushGap(0, firstStart)
+
+    for (let i = 0; i < arr.length; i++) {
+      const seg = arr[i]
+      if (i > 0) {
+        const prev = arr[i - 1]
+        const gapStart = typeof prev?.endMs === 'number' ? prev.endMs : 0
+        const gapEnd = typeof seg?.startMs === 'number' ? seg.startMs : gapStart
+        pushGap(gapStart, gapEnd)
+      }
+      next.push(seg)
+    }
+
+    // 即使没有新增间隔，也把旧文案（如 [间隔 5.2s]）统一成新格式
+    const prevGaps = (transcript as any[]).filter((seg) => isGapSegment(seg))
+    const needsRewrite = prevGaps.some(
+      (seg) => String(seg?.text ?? '').trim() !== GAP_SEGMENT_TEXT
+        || String(seg?.translation ?? '').trim() !== GAP_SEGMENT_TRANSLATION,
+    )
+
+    if (inserted === 0 && !needsRewrite) {
+      toast.message('未发现超过 5 秒的句间静音')
+      return
+    }
+    onChange({ listening: value, mediaAssetId, transcript: next })
+    if (inserted > 0) {
+      toast.success(`已插入 ${inserted} 条间隔句，请记得保存话题`)
+    } else {
+      toast.success('已更新间隔句文案，请记得保存话题')
+    }
+  }
+
+  const handleTranslateAll = async (onlyMissing = false) => {
+    if (!topicId) {
+      toast.error('请先保存话题后再批量翻译')
+      return
+    }
+    const arr = transcript as any[]
+    const targets = arr
+      .map((seg, index) => ({
+        index,
+        text: String(seg?.text ?? '').trim(),
+        hasTranslation: Boolean(String(seg?.translation ?? '').trim()),
+        isGap: isGapSegment(seg),
+      }))
+      .filter((item) => item.text && !item.isGap && (!onlyMissing || !item.hasTranslation))
+    if (targets.length === 0) {
+      toast.message(onlyMissing ? '所有句子已有翻译' : '没有可翻译的句子')
+      return
+    }
+    setTranslatingAll(true)
+    try {
+      const task = await enqueueListeningTranslateTranscript({
+        topicId,
+        onlyMissing,
+        transcript: arr,
+      })
+      toast.success(task.reused ? '该话题已有翻译任务正在执行' : `已发送到任务中心翻译 ${targets.length} 句`, {
+        action: { label: '查看任务', onClick: () => { window.location.hash = `#/admin/tasks?taskId=${task.id}` } },
+      })
+      setActiveTaskId(task.id)
+      await waitForListeningTask(task.id)
+    } catch (e: any) {
+      toast.error(e?.message || '提交翻译任务失败')
+    } finally {
+      setTranslatingAll(false)
+    }
+  }
+
+  /** 在词边界切开：words / startMs / endMs / text 同步拆分 */
+  const splitAtWordBoundary = (segIndex: number, afterWordIndex: number) => {
+    const arr = transcript as any[]
+    const seg = arr[segIndex]
+    const words: Array<{ token: string; startMs: number; endMs: number }> = Array.isArray(seg?.words) ? seg.words : []
+    if (afterWordIndex < 0 || afterWordIndex >= words.length - 1) return
+
+    const part1Words = words.slice(0, afterWordIndex + 1)
+    const part2Words = words.slice(afterWordIndex + 1)
+    const part1 = {
+      text: joinWordsText(part1Words),
+      translation: undefined,
+      startMs: part1Words[0]?.startMs ?? seg.startMs,
+      endMs: part1Words[part1Words.length - 1]?.endMs ?? seg.endMs,
+      words: part1Words,
+      _splitPairId: `split-${Date.now()}-${segIndex}`,
+    }
+    const part2 = {
+      text: joinWordsText(part2Words),
+      translation: undefined,
+      startMs: part2Words[0]?.startMs ?? seg.startMs,
+      endMs: part2Words[part2Words.length - 1]?.endMs ?? seg.endMs,
+      words: part2Words,
+      _splitPairId: part1._splitPairId,
+    }
+    const next = [...arr.slice(0, segIndex), part1, part2, ...arr.slice(segIndex + 1)]
+    onChange({ listening: value, mediaAssetId, transcript: next })
+  }
+
+  const handleTranslateOne = async (index: number) => {
+    const seg = (transcript as any[])[index]
+    if (isGapSegment(seg)) {
+      toast.message('间隔句无需翻译')
+      return
+    }
+    const text = String(seg?.text ?? '').trim()
+    if (!text) {
+      toast.error('该句没有英文文本')
+      return
+    }
+    setTranslatingIndex(index)
+    try {
+      const { translations } = await translateListeningTranscript([text])
+      const zh = translations[0]?.trim()
+      if (!zh) throw new Error('未返回翻译结果')
+      updateSegment(index, { translation: zh })
+      toast.success('已翻译该句，请记得保存话题')
+    } catch (e: any) {
+      toast.error(e?.message || '自动翻译失败')
+    } finally {
+      setTranslatingIndex(null)
+    }
+  }
+
   // Merge adjacent segments: combines two rows into one, preserving word timestamps
   const mergeSegments = (index: number) => {
     const arr = transcript as any[]
@@ -1633,6 +1879,44 @@ function ListeningFields({
 
   return (
     <div className="space-y-5">
+      {showPaperPdf && (
+        <div className="rounded-xl border border-border/70 bg-amber-500/[0.04] p-4">
+          <div className="mb-3 flex items-center gap-2">
+            <FileText className="size-4 text-amber-700" />
+            <div>
+              <p className="text-sm font-semibold">四级听力试卷 PDF</p>
+              <p className="mt-0.5 text-xs text-muted-foreground">
+                作为附件上传后，学员端可在准备页查看 / 下载
+              </p>
+            </div>
+          </div>
+          <FileUploadField
+            value={value.paperPdfAssetId ? createFileAssetReference(value.paperPdfAssetId) : ''}
+            accept="application/pdf,.pdf"
+            uploadLabel="上传试卷 PDF"
+            group="library"
+            placeholder="上传或粘贴 PDF 资源"
+            onUploaded={(_ref, assetId) => {
+              onChange({
+                listening: { ...value, paperPdfAssetId: assetId },
+                mediaAssetId,
+                transcript,
+              })
+              toast.success('试卷 PDF 已上传，请保存话题')
+            }}
+            onChange={(url) => {
+              if (!url) {
+                onChange({
+                  listening: { ...value, paperPdfAssetId: null },
+                  mediaAssetId,
+                  transcript,
+                })
+              }
+            }}
+          />
+        </div>
+      )}
+
       {/* Source Selection */}
       <div className="rounded-xl border border-border/70 bg-sky-500/[0.04] p-4">
         <div className="mb-3 flex items-center gap-2">
@@ -1931,17 +2215,76 @@ function ListeningFields({
       {/* Sentence List (Drag to merge) */}
       {hasTranscript && (
         <div className="rounded-xl border border-border/70">
-          <div className="flex items-center justify-between border-b border-border/60 bg-muted/30 px-4 py-3">
+          <div className="flex flex-wrap items-center justify-between gap-2 border-b border-border/60 bg-muted/30 px-4 py-3">
             <div className="flex items-center gap-2">
               <GripVertical className="size-4 text-muted-foreground" />
               <p className="text-sm font-semibold">句子列表</p>
               <Badge variant="secondary" className="text-xs">
                 {(transcript as any[]).length} 句{wordCount > 0 ? ` · ${wordCount} 词` : ''}
               </Badge>
+              {splitMode && (
+                <Badge variant="outline" className="border-amber-400/60 text-[10px] text-amber-700">
+                  分割模式：点词间切开
+                </Badge>
+              )}
             </div>
-            <p className="text-xs text-muted-foreground">
-              拖拽合并 · 点击跳转 · 词级高亮{wordCount > 0 ? ` · ${wordCount} 词` : ''}
-            </p>
+            <div className="flex flex-wrap items-center gap-2">
+              <Button
+                type="button"
+                size="sm"
+                variant="outline"
+                className="h-7 gap-1.5 text-xs"
+                title="根据字幕生成教学文档，并回填话题说明 / 中英文提示"
+                disabled={generatingTeachingDoc || translatingAll || !((transcript as any[])?.length > 0 || String(articleText || value.articleText || '').trim())}
+                onClick={() => void generateListeningTeachingDocument()}
+              >
+                {generatingTeachingDoc ? <Loader2 className="size-3.5 animate-spin" /> : <BookOpen className="size-3.5 text-primary" />}
+                {generatingTeachingDoc ? '正在生成' : '教学文档'}
+              </Button>
+              <Button
+                type="button"
+                size="sm"
+                variant={splitMode ? 'default' : 'outline'}
+                className={cn('h-7 gap-1.5 text-xs', splitMode && 'bg-amber-600 hover:bg-amber-600/90')}
+                onClick={() => setSplitMode((v) => !v)}
+              >
+                <Scissors className="size-3.5" />
+                {splitMode ? '退出分割' : '分割模式'}
+              </Button>
+              <Button
+                type="button"
+                size="sm"
+                variant="outline"
+                className="h-7 gap-1.5 text-xs"
+                title="检查句间静音，超过 5 秒则插入间隔句"
+                onClick={handleInsertSilenceGaps}
+              >
+                <Timer className="size-3.5" />
+                检查间隔
+              </Button>
+              <Button
+                type="button"
+                size="sm"
+                variant="outline"
+                className="h-7 gap-1.5 text-xs"
+                disabled={translatingAll || translatingIndex != null || !topicId}
+                onClick={() => void handleTranslateAll(true)}
+              >
+                {translatingAll ? <Loader2 className="size-3.5 animate-spin" /> : <Languages className="size-3.5" />}
+                补全缺失翻译
+              </Button>
+              <Button
+                type="button"
+                size="sm"
+                variant="outline"
+                className="h-7 gap-1.5 text-xs"
+                disabled={translatingAll || translatingIndex != null || !topicId}
+                onClick={() => void handleTranslateAll(false)}
+              >
+                {translatingAll ? <Loader2 className="size-3.5 animate-spin" /> : <Sparkles className="size-3.5" />}
+                全部自动翻译
+              </Button>
+            </div>
           </div>
 
           <div className="max-h-[520px] overflow-y-auto">
@@ -1953,12 +2296,31 @@ function ListeningFields({
               const words: Array<{ token: string; startMs: number; endMs: number }> = Array.isArray(seg.words) ? seg.words : []
               const hasMultiSentence = !isMerged && words.length > 1 &&
                 /[.!?。！？]/.test(words.map((w) => w.token).join(''))
+              const showSplitDivider = splitMode && index > 0
+              const isGap = isGapSegment(seg)
 
               return (
+              <div key={`${seg.startMs}-${seg.endMs}-${index}`}>
+              {showSplitDivider && (
+                <div className="relative flex items-center px-4 py-1">
+                  <div className="h-px flex-1 border-t border-dashed border-amber-400/80" />
+                  <Button
+                    type="button"
+                    size="icon"
+                    variant="outline"
+                    className="absolute left-1/2 size-6 -translate-x-1/2 rounded-full border-amber-400/70 bg-background text-amber-700 hover:bg-amber-50"
+                    title="删除此分割（合并回一句）"
+                    onClick={() => mergeSegments(index - 1)}
+                  >
+                    <X className="size-3.5" />
+                  </Button>
+                  <div className="h-px flex-1 border-t border-dashed border-amber-400/80" />
+                </div>
+              )}
               <div
-                key={index}
-                draggable
+                draggable={!splitMode && !isGap}
                 onDragStart={(e) => {
+                  if (splitMode || isGap) return
                   e.dataTransfer.setData('text/plain', String(index))
                   e.dataTransfer.effectAllowed = 'move'
                   ;(e.currentTarget as HTMLElement).classList.add('opacity-40')
@@ -1967,6 +2329,7 @@ function ListeningFields({
                   (e.currentTarget as HTMLElement).classList.remove('opacity-40')
                 }}
                 onDragOver={(e) => {
+                  if (splitMode || isGap) return
                   e.preventDefault()
                   e.dataTransfer.dropEffect = 'move'
                   ;(e.currentTarget as HTMLElement).classList.add('ring-2', 'ring-emerald-400')
@@ -1975,6 +2338,7 @@ function ListeningFields({
                   ;(e.currentTarget as HTMLElement).classList.remove('ring-2', 'ring-emerald-400')
                 }}
                 onDrop={(e) => {
+                  if (splitMode || isGap) return
                   e.preventDefault()
                   ;(e.currentTarget as HTMLElement).classList.remove('ring-2', 'ring-emerald-400')
                   const fromIdx = parseInt(e.dataTransfer.getData('text/plain'))
@@ -1987,7 +2351,7 @@ function ListeningFields({
                 onClick={(e) => {
                   // Don't seek if clicking on inputs/buttons/word chips
                   const target = e.target as HTMLElement
-                  if (target.closest('input,button,[data-word-chip]')) return
+                  if (target.closest('input,button,[data-word-chip],[data-split-gap]')) return
                   seekTo(seg.startMs)
                 }}
                 className={cn(
@@ -1995,17 +2359,20 @@ function ListeningFields({
                   'hover:bg-muted/30',
                   isCurrent && 'bg-sky-500/[0.08] ring-1 ring-inset ring-sky-500/20',
                   isMerged && 'border-l-2 border-l-amber-400/60',
+                  isGap && 'border-l-2 border-l-violet-400/70 bg-violet-500/[0.04]',
+                  splitMode && 'cursor-default',
                 )}
               >
                 {/* Row number + timestamp */}
                 <div className="flex shrink-0 items-center gap-1.5">
                   <span className={cn(
                     'grid size-5 place-items-center rounded text-[10px] font-semibold transition-colors',
-                    isCurrent ? 'bg-sky-500 text-white'
+                    isGap ? 'bg-violet-100 text-violet-700 dark:bg-violet-900/30 dark:text-violet-300'
+                    : isCurrent ? 'bg-sky-500 text-white'
                     : isMerged ? 'bg-amber-100 text-amber-700 dark:bg-amber-900/30 dark:text-amber-400'
                     : 'bg-muted text-muted-foreground group-hover:bg-sky-500/20 group-hover:text-sky-600',
                   )}>
-                    {isMerged ? `${index + 1}-${index + (parts?.length ?? 2)}` : String(index + 1).padStart(2, '0')}
+                    {isGap ? <Timer className="size-3" /> : isMerged ? `${index + 1}-${index + (parts?.length ?? 2)}` : String(index + 1).padStart(2, '0')}
                   </span>
                   <span className={cn(
                     'text-xs font-mono tabular-nums',
@@ -2022,32 +2389,48 @@ function ListeningFields({
                 {/* Text + translation + word chips + proportional bar */}
                 <div className="min-w-0 flex-1 space-y-1.5" onClick={(e) => e.stopPropagation()}>
                   {words.length > 0 ? (
-                    <div className="flex flex-wrap items-baseline gap-x-1 gap-y-1.5">
+                    <div className={cn('flex flex-wrap items-baseline gap-y-1.5', splitMode ? 'gap-x-0' : 'gap-x-1')}>
                       {words.map((word, wi) => {
                         const active = isActiveWord(word, words[wi + 1]?.startMs)
                         const passed = typeof word.endMs === 'number'
                           ? currentTime >= word.endMs
                           : currentTime > (word.startMs ?? 0)
                         return (
-                          <button
-                            key={`${word.startMs}-${wi}`}
-                            type="button"
-                            data-word-chip
-                            title={`${word.token} · ${formatTime(word.startMs)}${typeof word.endMs === 'number' ? `–${formatTime(word.endMs)}` : ''} (${word.startMs}ms)`}
-                            onClick={() => seekTo(word.startMs)}
-                            className={cn(
-                              'rounded px-1 py-0.5 text-sm font-medium transition-colors',
-                              active
-                                ? 'bg-sky-500 text-white shadow-sm'
-                                : passed && isCurrent
-                                  ? 'bg-sky-500/15 text-sky-800 dark:text-sky-200'
-                                  : isMerged
-                                    ? 'text-amber-800 hover:bg-amber-500/10 dark:text-amber-200'
-                                    : 'text-foreground hover:bg-muted',
+                          <span key={`${word.startMs}-${wi}`} className="inline-flex items-center">
+                            <button
+                              type="button"
+                              data-word-chip
+                              title={`${word.token} · ${formatTime(word.startMs)}${typeof word.endMs === 'number' ? `–${formatTime(word.endMs)}` : ''} (${word.startMs}ms)`}
+                              onClick={() => {
+                                if (splitMode) return
+                                seekTo(word.startMs)
+                              }}
+                              className={cn(
+                                'rounded px-1 py-0.5 text-sm font-medium transition-colors',
+                                active
+                                  ? 'bg-sky-500 text-white shadow-sm'
+                                  : passed && isCurrent
+                                    ? 'bg-sky-500/15 text-sky-800 dark:text-sky-200'
+                                    : isMerged
+                                      ? 'text-amber-800 hover:bg-amber-500/10 dark:text-amber-200'
+                                      : 'text-foreground hover:bg-muted',
+                                splitMode && 'cursor-default',
+                              )}
+                            >
+                              {word.token}
+                            </button>
+                            {splitMode && wi < words.length - 1 && (
+                              <button
+                                type="button"
+                                data-split-gap
+                                title="在此切开"
+                                onClick={() => splitAtWordBoundary(index, wi)}
+                                className="group/gap mx-0.5 flex h-6 w-2.5 items-stretch justify-center rounded-sm hover:bg-amber-500/15"
+                              >
+                                <span className="w-px bg-amber-400/50 transition-colors group-hover/gap:bg-amber-600" />
+                              </button>
                             )}
-                          >
-                            {word.token}
-                          </button>
+                          </span>
                         )
                       })}
                     </div>
@@ -2070,12 +2453,27 @@ function ListeningFields({
                       placeholder="整句文本（可编辑）"
                     />
                   )}
-                  <Input
-                    value={seg.translation ?? ''}
-                    onChange={(e) => updateSegment(index, { translation: e.target.value || undefined })}
-                    className="h-auto border-0 bg-transparent p-0 text-xs text-muted-foreground shadow-none focus-visible:ring-0"
-                    placeholder="翻译（可选）"
-                  />
+                  <div className="flex items-start gap-1">
+                    <Input
+                      value={seg.translation ?? ''}
+                      onChange={(e) => updateSegment(index, { translation: e.target.value || undefined })}
+                      className="h-auto min-w-0 flex-1 border-0 bg-transparent p-0 text-xs text-muted-foreground shadow-none focus-visible:ring-0"
+                      placeholder="翻译（可选）"
+                    />
+                    <Button
+                      type="button"
+                      size="icon"
+                      variant="ghost"
+                      className="size-6 shrink-0 text-muted-foreground hover:text-sky-600"
+                      title="AI 翻译本句"
+                      disabled={translatingAll || translatingIndex != null}
+                      onClick={() => void handleTranslateOne(index)}
+                    >
+                      {translatingIndex === index
+                        ? <Loader2 className="size-3.5 animate-spin" />
+                        : <Languages className="size-3.5" />}
+                    </Button>
+                  </div>
                   {/* Proportional time bar for merged segments */}
                   {isMerged && parts && totalDur > 0 && (
                     <div className="flex h-1.5 w-full overflow-hidden rounded-full bg-muted">
@@ -2127,6 +2525,7 @@ function ListeningFields({
                     <Trash2 className="size-3.5" />
                   </Button>
                 </div>
+              </div>
               </div>
             )})}
           </div>

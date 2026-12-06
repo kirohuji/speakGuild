@@ -421,6 +421,67 @@ export class GenerateReadingTeachingDocumentDto {
   questions?: ReadingTeachingQuestionDto[];
 }
 
+export class ListeningTeachingSentenceDto {
+  @IsOptional()
+  @IsString()
+  @MaxLength(4000)
+  text?: string;
+
+  @IsOptional()
+  @IsString()
+  @MaxLength(4000)
+  translation?: string;
+
+  @IsOptional()
+  @IsInt()
+  @Min(0)
+  startMs?: number;
+
+  @IsOptional()
+  @IsInt()
+  @Min(0)
+  endMs?: number;
+}
+
+/** 听力题：根据字幕生成教学文档，并回填基础话题字段 */
+export class GenerateListeningTeachingDocumentDto {
+  @IsOptional()
+  @IsString()
+  @MaxLength(200)
+  title?: string;
+
+  @IsOptional()
+  @IsString()
+  @MaxLength(4000)
+  description?: string;
+
+  @IsOptional()
+  @IsString()
+  @MaxLength(10)
+  difficulty?: string;
+
+  @IsOptional()
+  @IsString()
+  @MaxLength(4000)
+  promptEn?: string;
+
+  @IsOptional()
+  @IsString()
+  @MaxLength(4000)
+  promptZh?: string;
+
+  @IsOptional()
+  @IsString()
+  @MaxLength(50000)
+  articleText?: string;
+
+  @IsArray()
+  @ArrayMaxSize(200)
+  @ValidateNested({ each: true })
+  @Type(() => ListeningTeachingSentenceDto)
+  sentences: ListeningTeachingSentenceDto[];
+}
+
 export class GenerateWritingSupportDto {
   @IsString()
   @MaxLength(12000)

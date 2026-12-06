@@ -84,6 +84,6 @@ import { TtsModule } from '../tts/tts.module';
     SceneTopicBatchGenerateService,
     ListeningPipelineService,
   ],
-  exports: [AdminTasksService, AdminContentAiService, ContentPrepareService, TopicTeachingGenerateService, VocabularyExampleAudioService],
+  exports: [AdminTasksService, AdminContentAiService, ContentPrepareService, TopicTeachingGenerateService, VocabularyExampleAudioService, ListeningPipelineService],
 })
 export class AdminTasksModule {}
