@@ -24,6 +24,12 @@ type ListeningPaperPdfPreviewProps = {
   /** Controlled zoom page (0-based). Parent owns dismiss-on-dialog-close. */
   zoomPage?: number | null
   onZoomPageChange?: (page: number | null) => void
+  /** 练习 Dialog 内试卷视图可关掉点纸放大；管理端/准备页预览保持开启 */
+  enableZoom?: boolean
+  /** 覆盖默认预览缩放（全浏览器沉浸可略放大） */
+  previewScaleOverride?: number
+  /** 外层已负责滚动（全屏沉浸）：内容随页增高，不再锁 h-full 内滚 */
+  embedInScrollParent?: boolean
 }
 
 function coerceUrl(value: unknown): string | null {
@@ -118,6 +124,8 @@ function PdfPageCanvas({
   scale: number
 }) {
   const canvasRef = useRef<HTMLCanvasElement | null>(null)
+  const displayWidth = Math.round(A4_WIDTH * scale)
+  const displayHeight = Math.round(A4_HEIGHT * scale)
 
   useEffect(() => {
     let cancelled = false
@@ -128,13 +136,21 @@ function PdfPageCanvas({
       if (!canvas) return
       const page = await document.getPage(pageNumber)
       if (cancelled) return
-      const viewport = page.getViewport({ scale: 1 })
-      const fit = Math.min(A4_WIDTH / viewport.width, A4_HEIGHT / viewport.height)
-      const renderViewport = page.getViewport({ scale: fit })
+
+      // Render at CSS size × devicePixelRatio — avoid CSS transform upscale (blurry on Retina).
+      const dpr = Math.max(1, window.devicePixelRatio || 1)
+      const baseViewport = page.getViewport({ scale: 1 })
+      const fit = Math.min(A4_WIDTH / baseViewport.width, A4_HEIGHT / baseViewport.height)
+      const renderViewport = page.getViewport({ scale: fit * scale * dpr })
       const context = canvas.getContext('2d')
       if (!context) return
+
       canvas.width = Math.floor(renderViewport.width)
       canvas.height = Math.floor(renderViewport.height)
+      canvas.style.width = `${displayWidth}px`
+      canvas.style.height = `${displayHeight}px`
+      context.setTransform(1, 0, 0, 1, 0, 0)
+
       renderTask = page.render({ canvasContext: context, viewport: renderViewport, canvas })
       await renderTask.promise.catch(() => undefined)
     }
@@ -144,27 +160,16 @@ function PdfPageCanvas({
       cancelled = true
       renderTask?.cancel()
     }
-  }, [document, pageNumber])
+  }, [displayHeight, displayWidth, document, pageNumber, scale])
 
   const frameStyle = useMemo(
-    () => ({ width: A4_WIDTH * scale, height: A4_HEIGHT * scale }),
-    [scale],
-  )
-  const stageStyle = useMemo(
-    () => ({
-      width: A4_WIDTH,
-      height: A4_HEIGHT,
-      transform: `scale(${scale})`,
-      transformOrigin: 'top left' as const,
-    }),
-    [scale],
+    () => ({ width: displayWidth, height: displayHeight }),
+    [displayHeight, displayWidth],
   )
 
   return (
     <div className="mx-auto overflow-hidden bg-white shadow-sm" style={frameStyle}>
-      <div className="flex items-center justify-center bg-white" style={stageStyle}>
-        <canvas ref={canvasRef} className="max-h-full max-w-full" />
-      </div>
+      <canvas ref={canvasRef} className="block h-full w-full bg-white" />
     </div>
   )
 }
@@ -176,17 +181,23 @@ export function ListeningPaperPdfPreview({
   className,
   zoomPage: controlledZoomPage,
   onZoomPageChange,
+  enableZoom = true,
+  previewScaleOverride,
+  embedInScrollParent = false,
 }: ListeningPaperPdfPreviewProps) {
   const { t } = useTranslation()
   const isMobile = useIsMobile()
-  const previewScale = isMobile ? 0.43 : 0.58
-  const zoomScale = isMobile ? 0.72 : 0.92
+  // Desktop dialog is ~max-w-6xl; keep side gutters tight so the page fills the preview strip.
+  const previewScale = previewScaleOverride ?? (isMobile ? 0.43 : 0.96)
+  const zoomScale = isMobile ? 0.72 : 1
   const [pdf, setPdf] = useState<PDFDocumentProxy | null>(null)
   const [pageCount, setPageCount] = useState(0)
   const [error, setError] = useState<string | null>(null)
   const [busy, setBusy] = useState(false)
   const [uncontrolledZoomPage, setUncontrolledZoomPage] = useState<number | null>(null)
-  const zoomPage = controlledZoomPage !== undefined ? controlledZoomPage : uncontrolledZoomPage
+  const zoomPage = enableZoom
+    ? (controlledZoomPage !== undefined ? controlledZoomPage : uncontrolledZoomPage)
+    : null
   const setZoomPage = onZoomPageChange ?? setUncontrolledZoomPage
   const sourceUrl = coerceUrl(url)
 
@@ -204,7 +215,7 @@ export function ListeningPaperPdfPreview({
       }
       setBusy(true)
       setError(null)
-      setZoomPage(null)
+      if (enableZoom) setZoomPage(null)
       try {
         loadingTask = await loadPdfDocument(sourceUrl)
         active = await loadingTask.promise
@@ -236,8 +247,16 @@ export function ListeningPaperPdfPreview({
   const showLoading = loading || busy || (!!sourceUrl && !pdf && !error)
 
   return (
-    <div className={cn('relative z-0 min-h-0 flex-1 bg-muted/30', className)}>
-      <div className="h-full overflow-y-auto px-0 pb-5 pt-3 sm:px-4 sm:pt-4">
+    <div className={cn(
+      'relative z-0 bg-muted/30',
+      embedInScrollParent ? 'min-h-full' : 'min-h-0 flex-1',
+      className,
+    )}>
+      <div className={cn(
+        'pb-5',
+        embedInScrollParent ? '' : 'h-full overflow-y-auto',
+        isMobile ? 'px-3 pt-3' : 'px-2 pt-3',
+      )}>
         {showLoading ? (
           <div className="flex h-full min-h-64 items-center justify-center text-sm text-muted-foreground">
             <Loader2 className="mr-2 size-4 animate-spin" />
@@ -248,30 +267,39 @@ export function ListeningPaperPdfPreview({
             {error}
           </div>
         ) : pdf && pageCount > 0 ? (
-          <div className="mx-auto flex w-full max-w-[720px] flex-col gap-4">
-            <p className="text-center text-xs text-muted-foreground">{t('practiceVn.tapToZoom')}</p>
+          <div className={cn('mx-auto flex w-full flex-col', isMobile ? 'gap-4' : 'gap-3')}>
+            {enableZoom && (
+              <p className="text-center text-xs text-muted-foreground">{t('practiceVn.tapToZoom')}</p>
+            )}
             {Array.from({ length: pageCount }, (_, index) => (
               <div key={index} className="relative mx-auto w-fit">
                 <PdfPageCanvas document={pdf} pageNumber={index + 1} scale={previewScale} />
-                <button
-                  type="button"
-                  className="absolute inset-0 rounded-xl"
-                  onClick={() => setZoomPage(index)}
-                  aria-label={t('practiceVn.tapToZoom')}
-                />
+                {enableZoom && (
+                  <button
+                    type="button"
+                    className="absolute inset-0 rounded-xl"
+                    onClick={() => setZoomPage(index)}
+                    aria-label={t('practiceVn.tapToZoom')}
+                  />
+                )}
               </div>
             ))}
           </div>
         ) : null}
       </div>
-      {!showLoading && pageCount > 0 && (
-        <span className="pointer-events-none absolute bottom-3 right-3 z-10 flex size-9 items-center justify-center rounded-full bg-background/90 text-foreground shadow-sm">
+      {enableZoom && !showLoading && pageCount > 0 && zoomPage === null && (
+        <button
+          type="button"
+          className="absolute bottom-3 right-3 z-10 flex size-9 items-center justify-center rounded-full bg-background/90 text-foreground shadow-sm transition-colors hover:bg-background"
+          aria-label={t('practiceVn.tapToZoom')}
+          onClick={() => setZoomPage(0)}
+        >
           <Expand />
-        </span>
+        </button>
       )}
-      {/* Full-viewport zoom layer (same interaction as teaching-doc preview): X returns to list preview. */}
-      {zoomPage !== null && pdf && (
-        <div className="app-surface drawer-surface fixed inset-0 z-[10005] flex flex-col">
+      {/* Absolute within DialogContent so zoom stays above the paper list without leaving the modal. */}
+      {enableZoom && zoomPage !== null && pdf && (
+        <div className="app-surface drawer-surface absolute inset-0 z-20 flex flex-col">
           <div className="flex shrink-0 items-center justify-between px-4 pb-3 pt-[calc(0.75rem+env(safe-area-inset-top,0px))]">
             <p className="text-sm font-semibold text-muted-foreground">
               {zoomPage + 1} / {pageCount}
@@ -280,7 +308,7 @@ export function ListeningPaperPdfPreview({
               <X />
             </Button>
           </div>
-          <div className="min-h-0 flex-1 overflow-auto bg-muted/30 px-3 pb-5 sm:px-6">
+          <div className={cn('min-h-0 flex-1 overflow-auto bg-muted/30 pb-5', isMobile ? 'px-3' : 'px-2')}>
             <div className="mx-auto w-fit">
               <PdfPageCanvas document={pdf} pageNumber={zoomPage + 1} scale={zoomScale} />
             </div>

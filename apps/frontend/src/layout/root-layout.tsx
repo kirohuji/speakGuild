@@ -59,6 +59,7 @@ export function RootLayout() {
     pathname === '/'
     || pathname.startsWith('/learning/units/')
     || pathname.startsWith('/learning/writing/')
+    || pathname.startsWith('/learning/listening/')
     || pathname.startsWith('/practice/session/')
     || /^\/expressions\/[^/]+$/.test(pathname)
   )

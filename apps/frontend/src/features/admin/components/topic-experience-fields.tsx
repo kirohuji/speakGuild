@@ -136,12 +136,27 @@ function buildDialogueMarkdown({
   ].join('\n')
 }
 
-function safeMarkdownFilename(title?: string) {
+function safeDownloadFilename(title: string | undefined, fallback: string, ext: string) {
   const safeTitle = title
     ?.trim()
     .replace(/[<>:"/\\|?*\u0000-\u001F]/g, '-')
     .replace(/[. ]+$/g, '')
-  return `${safeTitle || '对话写作题'}.md`
+  return `${safeTitle || fallback}.${ext.replace(/^\./, '')}`
+}
+
+function safeMarkdownFilename(title?: string) {
+  return safeDownloadFilename(title, '对话写作题', 'md')
+}
+
+function downloadTextFile(content: string, filename: string, mimeType: string) {
+  const url = URL.createObjectURL(new Blob([`\uFEFF${content}`], { type: `${mimeType};charset=utf-8` }))
+  const anchor = document.createElement('a')
+  anchor.href = url
+  anchor.download = filename
+  document.body.appendChild(anchor)
+  anchor.click()
+  anchor.remove()
+  URL.revokeObjectURL(url)
 }
 
 export function TopicExperienceFields({ mode, value, mediaAssetId, transcript, sceneId, topicId, topicType, draftContext, onApplyDraft, onApplyTeachingMarkdown, onChange }: Props) {
@@ -358,15 +373,7 @@ function WritingFields({
   })
 
   const exportDialogueMarkdown = () => {
-    const markdown = currentDialogueMarkdown()
-    const url = URL.createObjectURL(new Blob([`\uFEFF${markdown}`], { type: 'text/markdown;charset=utf-8' }))
-    const anchor = document.createElement('a')
-    anchor.href = url
-    anchor.download = safeMarkdownFilename(context?.title)
-    document.body.appendChild(anchor)
-    anchor.click()
-    anchor.remove()
-    URL.revokeObjectURL(url)
+    downloadTextFile(currentDialogueMarkdown(), safeMarkdownFilename(context?.title), 'text/markdown')
     toast.success('对话内容已导出为 Markdown')
   }
 
@@ -1754,6 +1761,19 @@ function ListeningFields({
     })
   }
 
+  const exportListeningTranscriptTxt = () => {
+    const lines = (transcript as any[])
+      .map((seg) => String(seg?.text ?? '').trim())
+      .filter((text) => text && !/^\[间隔/.test(text))
+    if (!lines.length) {
+      toast.error('暂无句子原文可导出')
+      return
+    }
+    const body = lines.map((text, index) => `${index + 1}. ${text}`).join('\n')
+    downloadTextFile(body, safeDownloadFilename(context?.title, '听力句子原文', 'txt'), 'text/plain')
+    toast.success(`已导出 ${lines.length} 句原文`)
+  }
+
   const generateListeningTeachingDocument = async () => {
     if (generatingTeachingDoc) return
     const sentences = (transcript as any[])
@@ -2422,6 +2442,18 @@ function ListeningFields({
               )}
             </div>
             <div className="flex flex-wrap items-center gap-2">
+              <Button
+                type="button"
+                size="sm"
+                variant="outline"
+                className="h-7 gap-1.5 text-xs"
+                title="导出句子原文列表为 TXT"
+                disabled={!((transcript as any[]) || []).some((seg: any) => String(seg?.text ?? '').trim() && !/^\[间隔/.test(String(seg?.text ?? '').trim()))}
+                onClick={exportListeningTranscriptTxt}
+              >
+                <Download className="size-3.5" />
+                导出 TXT
+              </Button>
               <Button
                 type="button"
                 size="sm"

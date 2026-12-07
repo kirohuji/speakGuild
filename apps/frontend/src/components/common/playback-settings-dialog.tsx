@@ -72,9 +72,9 @@ export function MixedPlaybackSettingsDialog({
   return (
     <Dialog open={open} onOpenChange={onOpenChange}>
       <DialogContent
-        // Above fullscreen practice-record replay (z-70/71) and similar shells.
-        overlayClassName="z-[80]"
-        className="z-[81] w-[90vw] max-w-sm gap-0 overflow-hidden rounded-2xl border-0 p-0"
+        // Above practice shells (writing/listening Dialog uses !z-[10000]).
+        overlayClassName="!z-[10001]"
+        className="!z-[10001] w-[90vw] max-w-sm gap-0 overflow-hidden rounded-2xl border-0 p-0"
       >
         <DialogHeader className="px-4 pb-4 pt-4 text-left">
           <DialogTitle className="text-sm font-semibold">{t('audio.playbackSettings')}</DialogTitle>

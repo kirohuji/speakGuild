@@ -1,20 +1,18 @@
-import { showRequestError } from '@/lib/request-feedback'
+import { createPortal } from 'react-dom'
 import { memo, useCallback, useEffect, useMemo, useRef, useState } from 'react'
 import { useTranslation } from 'react-i18next'
 import { useNavigate, useParams, useSearchParams } from 'react-router-dom'
 import { Directory, Filesystem } from '@capacitor/filesystem'
 import { Share } from '@capacitor/share'
 import { Virtuoso, type VirtuosoHandle } from 'react-virtuoso'
-import { ArrowLeft, BookText, CheckCircle2, ChevronLeft, ChevronRight, Download, Ear, FileText, Headphones, Info, Loader2, MessageSquareText, Mic, Pause, Play, RotateCcw, Settings, Square, TextQuote, Volume2 } from 'lucide-react'
+import { ArrowLeft, ChevronLeft, ChevronRight, Download, Ear, Expand, FileText, Headphones, Info, Loader2, Mic, Pause, Play, RotateCcw, Settings, Square, Volume2, X } from 'lucide-react'
 import { toast } from 'sonner'
 import { Badge } from '@/components/ui/badge'
 import { Button } from '@/components/ui/button'
-import { Card, CardContent } from '@/components/ui/card'
-import { Dialog, DialogContent, DialogTitle } from '@/components/ui/dialog'
-import { Tabs, TabsContent, TabsList, TabsTrigger } from '@/components/ui/tabs'
+import { Dialog, DialogContent, DialogDescription, DialogHeader, DialogTitle } from '@/components/ui/dialog'
+import { Switch } from '@/components/ui/switch'
 import { MobilePageLoading } from '@/components/common/mobile-page-loading'
 import { MarkdownRenderer } from '@/components/common/markdown-renderer'
-import { Drawer, DrawerContent, DrawerHeader, DrawerTitle } from '@/components/ui/drawer'
 import { Slider } from '@/components/ui/slider'
 import { cn } from '@/lib/cn'
 import { releaseMediaElement } from '@/lib/media-playback-lifecycle'
@@ -23,6 +21,8 @@ import { startBestNativeVoiceInput, type NativeVoiceInputSession } from '@/lib/n
 import { assetCacheService, OFFLINE_RESOURCE_MISSING } from '@/lib/offline/asset-cache.service'
 import { localDb } from '@/lib/offline/unified-storage'
 import { useTopicMediaUrl } from '@/hooks/use-topic-media'
+import { useIsMobile } from '@/hooks/use-mobile'
+import { DesktopLearningShell, useDesktopAsideSlot } from '@/layout/desktop-learning-shell'
 import { buildContinuousListeningManifest } from '../audio/build-continuous-listening-manifest'
 import { learningAudioClient } from '../audio/learning-audio.client'
 import { useListeningPracticeSessionStore } from '../audio/listening-practice-session.store'
@@ -35,16 +35,89 @@ import { useLearningStore } from '@/stores/learning.store'
 import { useEffectivePracticeTimer } from '@/hooks/use-effective-practice-timer'
 import { getFileAssetPrivateUrl } from '@/features/file-assets/api'
 import { createFileAssetReference, getFileAssetContentUrl } from '@/lib/file-asset-reference'
-import { WordMeaningInline } from '../components/word-meaning-lines'
+import { ExpressionPrepSection } from '../components/expression-prep-section'
 import { PracticeVnDrawer } from '@/features/practice/components/practice-vn-drawer'
 import { ListeningPaperPdfPreview } from '../components/listening-paper-pdf-preview'
 import { useTopicDocument } from '../hooks/use-topic-document'
-import { learningApi, type ListeningTranscriptSegment, type TrainingTopicItem } from '../api/learning-api'
+import { type ListeningTranscriptSegment, type TrainingTopicItem } from '../api/learning-api'
 
 type ListeningPhase = 'prepare' | 'listen'
 
+async function resolveListeningPaperPdfUrl({
+  paperPdfAssetId,
+  unitId,
+  failMessage,
+}: {
+  paperPdfAssetId: string
+  unitId?: string | null
+  failMessage: string
+}): Promise<string> {
+  const asStringUrl = (value: unknown): string | null => {
+    if (typeof value === 'string' && value.trim() && value !== OFFLINE_RESOURCE_MISSING) return value.trim()
+    if (value instanceof URL) return value.href
+    if (value && typeof value === 'object' && typeof (value as { uri?: unknown }).uri === 'string') {
+      const uri = String((value as { uri: string }).uri).trim()
+      return uri && uri !== OFFLINE_RESOURCE_MISSING ? uri : null
+    }
+    return null
+  }
+
+  // 已安装听力包：与 useTopicMediaUrl 同构，offlineOnly 按需 materialize，不静默打 COS
+  if (isNative() && unitId) {
+    try {
+      const pack = await localDb.get<any>('downloaded_packs', unitId)
+      if (pack) {
+        const asset = pack?.manifest?.assets?.find(
+          (item: any) => item.assetId === paperPdfAssetId || item.fileAssetId === paperPdfAssetId,
+        )
+        const packUrl = asStringUrl(asset?.url)
+          || createFileAssetReference(paperPdfAssetId)
+        const local = await assetCacheService.resolve({
+          url: packUrl,
+          assetId: paperPdfAssetId,
+          fileAssetId: paperPdfAssetId,
+          sha256: asset?.sha256,
+          mimeType: asset?.mimeType ?? 'application/pdf',
+          role: 'listening_paper_pdf',
+          offlineOnly: true,
+        }).catch(() => null)
+        const localUrl = asStringUrl(local)
+        if (localUrl) return localUrl
+        throw new Error(failMessage)
+      }
+    } catch (error: any) {
+      if (error?.message === failMessage) throw error
+      // pack lookup failed — fall through to online for non-pack sessions
+    }
+  }
+
+  let url = asStringUrl(getFileAssetContentUrl(paperPdfAssetId))
+  try {
+    const fresh = await getFileAssetPrivateUrl(paperPdfAssetId)
+    const freshUrl = asStringUrl(fresh?.url)
+    if (freshUrl) url = freshUrl
+  } catch {
+    // keep content URL
+  }
+  if (!url) throw new Error(failMessage)
+  return url
+}
+
 export function ListeningSessionPage() {
+  const isMobile = useIsMobile()
+  if (!isMobile) {
+    return (
+      <DesktopLearningShell section="learning" asideMode="slot">
+        <ListeningSessionPageContent />
+      </DesktopLearningShell>
+    )
+  }
+  return <ListeningSessionPageContent />
+}
+
+function ListeningSessionPageContent() {
   const { t } = useTranslation()
+  const isMobile = useIsMobile()
   const navigate = useNavigate()
   const { topicId } = useParams<{ topicId: string }>()
   const [searchParams] = useSearchParams()
@@ -61,6 +134,8 @@ export function ListeningSessionPage() {
     return 'prepare'
   })
   const [guideOpen, setGuideOpen] = useState(false)
+  /** 桌面试卷全屏：挡住 Dialog 的 outside/Escape，退出只回到 Dialog 试卷视图 */
+  const [paperImmersive, setPaperImmersive] = useState(false)
 
   useEffect(() => {
     if (!unitId || unit?.id === unitId) return
@@ -83,11 +158,13 @@ export function ListeningSessionPage() {
   useEffect(() => {
     return useListeningPracticeSessionStore.subscribe((session) => {
       if (session.active) return
+      setPaperImmersive(false)
       setPhase((current) => (current === 'listen' ? 'prepare' : current))
     })
   }, [])
 
   useEffect(() => {
+    // 移动端练习全屏；桌面 Dialog 同样沉浸，避免 Header 压住弹层
     setImmersiveMode(phase === 'listen')
     return () => setImmersiveMode(false)
   }, [phase, setImmersiveMode])
@@ -108,6 +185,7 @@ export function ListeningSessionPage() {
   }, [startPracticeSession, topicId, unitId])
 
   const handleClosePlayer = useCallback(() => {
+    setPaperImmersive(false)
     clearPracticeSession()
     setPhase('prepare')
   }, [clearPracticeSession])
@@ -132,28 +210,131 @@ export function ListeningSessionPage() {
     )
   }
 
+  const openGuide = () => setGuideOpen(true)
+  const prepare = (
+    <ListeningPreparePage
+      topic={topic}
+      unitId={unit.id}
+      unitTitle={unit.title}
+      onBack={handleLeavePrepare}
+      onOpenGuide={openGuide}
+      onStart={handleStart}
+    />
+  )
+  const player = (
+    <ListeningPlayerPage
+      topic={topic}
+      unitId={unit.id}
+      unitTitle={unit.title}
+      onClose={handleClosePlayer}
+      onPlaybackProgress={touchListeningTimer}
+      paperImmersive={paperImmersive}
+      onPaperImmersiveChange={setPaperImmersive}
+    />
+  )
+  const guide = (
+    <PracticeVnDrawer
+      open={guideOpen}
+      onOpenChange={setGuideOpen}
+      hideToggles
+      unitId={unit.id}
+      topicId={topic.id}
+      teachingMarkdown={topic.teachingMarkdown?.trim() || topic.description?.trim() || ''}
+    />
+  )
+
+  // 移动端 / iPad：保持原全屏层，不走桌面壳与 Dialog
+  if (isMobile) {
+    return (
+      <>
+        {phase === 'prepare' ? prepare : player}
+        {guide}
+      </>
+    )
+  }
+
   return (
     <>
-      {phase === 'prepare'
-        ? <ListeningPreparePage topic={topic} unitId={unit.id} unitTitle={unit.title} onBack={handleLeavePrepare} onOpenGuide={() => setGuideOpen(true)} onStart={handleStart} />
-        : <ListeningPlayerPage topic={topic} unitId={unit.id} unitTitle={unit.title} onClose={handleClosePlayer} onPlaybackProgress={touchListeningTimer} onSessionCompleted={clearPracticeSession} />}
-      <PracticeVnDrawer open={guideOpen} onOpenChange={setGuideOpen} hideToggles unitId={unit.id} topicId={topic.id} teachingMarkdown={topic.teachingMarkdown?.trim() || topic.description?.trim() || ''} />
+      {prepare}
+      <Dialog open={phase === 'listen'} onOpenChange={(open) => { if (!open) handleClosePlayer() }}>
+        <DialogContent
+          className="app-surface drawer-surface left-0 top-0 !z-[10000] flex h-[100dvh] w-screen max-w-none translate-x-0 translate-y-0 flex-col gap-0 overflow-hidden rounded-none p-0 md:left-[50%] md:top-[50%] md:h-[min(84vh,780px)] md:max-w-3xl md:translate-x-[-50%] md:translate-y-[-50%] md:rounded-2xl [&>button]:hidden"
+          onPointerDownOutside={(event) => {
+            if (paperImmersive) event.preventDefault()
+          }}
+          onInteractOutside={(event) => {
+            if (paperImmersive) event.preventDefault()
+          }}
+          onFocusOutside={(event) => {
+            if (paperImmersive) event.preventDefault()
+          }}
+          onEscapeKeyDown={(event) => {
+            if (!paperImmersive) return
+            event.preventDefault()
+            setPaperImmersive(false)
+          }}
+        >
+          <DialogTitle className="sr-only">{topic.title}</DialogTitle>
+          <DialogDescription className="sr-only">{t('learning.listeningPractice')}</DialogDescription>
+          {phase === 'listen' ? player : null}
+        </DialogContent>
+      </Dialog>
+      {guide}
     </>
   )
 }
 
-function ListeningHeader({ topic, unitTitle, onBack, onSettingsOpen }: { topic: TrainingTopicItem; unitTitle: string; onBack: () => void; onSettingsOpen?: () => void }) {
+function ListeningHeader({
+  topic,
+  unitTitle,
+  onBack,
+  onSettingsOpen,
+  paperViewActive,
+  onPaperViewToggle,
+  onPaperImmersiveOpen,
+  className,
+}: {
+  topic: TrainingTopicItem
+  unitTitle: string
+  onBack: () => void
+  onSettingsOpen?: () => void
+  /** 桌面：设置左侧 Switch 切换 Dialog 内试卷视图 */
+  paperViewActive?: boolean
+  onPaperViewToggle?: () => void
+  /** 桌面：仅试卷视图时，设置左侧放大进入整页浏览器全屏 */
+  onPaperImmersiveOpen?: () => void
+  className?: string
+}) {
   const { t } = useTranslation()
   return (
-    <header className="mb-4 flex min-h-10 items-center gap-3">
+    <header className={cn('mb-4 flex min-h-10 items-center gap-3', className)}>
       <button type="button" onClick={onBack} className="flex size-10 shrink-0 items-center justify-center rounded-full bg-muted" aria-label={t('learning.backToPack')}>
         <ArrowLeft className="size-4" />
       </button>
-      <div className="min-w-0 flex-1">
+      <div className="flex min-h-10 min-w-0 flex-1 flex-col justify-center">
         <p className="truncate text-xs text-muted-foreground">{unitTitle}</p>
-        <h1 className="truncate text-lg font-semibold tracking-tight">{topic.title}</h1>
+        <h1 className="truncate text-lg font-semibold tracking-tight text-foreground">{topic.title}</h1>
       </div>
-      <Badge variant="secondary">{topic.difficulty}</Badge>
+      <Badge variant="secondary" className="shrink-0">{topic.difficulty}</Badge>
+      {onPaperViewToggle && (
+        <Switch
+          checked={Boolean(paperViewActive)}
+          onCheckedChange={() => onPaperViewToggle()}
+          aria-label={paperViewActive ? t('learning.paperViewExit') : t('learning.paperViewEnter')}
+          title={paperViewActive ? t('learning.paperViewExit') : t('learning.paperViewEnter')}
+        />
+      )}
+      {paperViewActive && onPaperImmersiveOpen && (
+        <button
+          type="button"
+          onClick={onPaperImmersiveOpen}
+          aria-label={t('learning.paperImmersive')}
+          title={t('learning.paperImmersive')}
+          className="flex size-10 shrink-0 items-center justify-center rounded-full bg-muted text-muted-foreground transition-colors hover:bg-muted/75 hover:text-foreground"
+        >
+          <Expand className="size-4" />
+        </button>
+      )}
       {onSettingsOpen && (
         <button
           type="button"
@@ -168,14 +349,10 @@ function ListeningHeader({ topic, unitTitle, onBack, onSettingsOpen }: { topic: 
   )
 }
 
-function ListeningKnowledgeList({ icon, items, tone, emptyText }: { icon: React.ReactNode; items: Array<{ title: string; subtitle?: string | null }>; tone: 'cyan' | 'emerald' | 'violet'; emptyText: string }) {
-  const toneClass = { cyan: 'bg-cyan-500/10 text-cyan-600 dark:text-cyan-400', emerald: 'bg-emerald-500/10 text-emerald-600 dark:text-emerald-400', violet: 'bg-violet-500/10 text-violet-600 dark:text-violet-400' }[tone]
-  if (items.length === 0) return <p className="rounded-lg bg-muted/25 py-8 text-center text-sm text-muted-foreground">{emptyText}</p>
-  return <div className="flex flex-col gap-2">{items.map((item) => <Card key={item.title} className="border-0 bg-muted/30 shadow-none ring-0 dark:ring-0"><CardContent className="flex items-center gap-3 p-3"><span className={cn('flex size-9 shrink-0 items-center justify-center rounded-md', toneClass)}>{icon}</span><div className="min-w-0 flex-1"><p className="truncate text-sm font-semibold text-foreground">{item.title}</p><WordMeaningInline meaning={item.subtitle} /></div></CardContent></Card>)}</div>
-}
-
 function ListeningPreparePage({ topic, unitId, unitTitle, onBack, onOpenGuide, onStart }: { topic: TrainingTopicItem; unitId?: string | null; unitTitle: string; onBack: () => void; onOpenGuide: () => void; onStart: () => void }) {
   const { t } = useTranslation()
+  const isMobile = useIsMobile()
+  const asideSlot = useDesktopAsideSlot()
   const supportCount = (topic.vocabularies?.length ?? 0) + (topic.activeChunks?.length ?? 0) + (topic.sentencePatterns?.length ?? 0)
   const durationMinutes = Math.max(1, Math.round(topic.suggestedDurationSec / 60))
   const visibleVocabularies = topic.vocabularies ?? []
@@ -191,59 +368,14 @@ function ListeningPreparePage({ topic, unitId, unitTitle, onBack, onOpenGuide, o
   const [exportingPdf, setExportingPdf] = useState(false)
   const [previewZoomPage, setPreviewZoomPage] = useState<number | null>(null)
 
-  const resolvePaperPdfUrl = useCallback(async () => {
-    if (!paperPdfAssetId) throw new Error(t('learning.paperPdfOpenFailed'))
-
-    const asStringUrl = (value: unknown): string | null => {
-      if (typeof value === 'string' && value.trim() && value !== OFFLINE_RESOURCE_MISSING) return value.trim()
-      if (value instanceof URL) return value.href
-      if (value && typeof value === 'object' && typeof (value as { uri?: unknown }).uri === 'string') {
-        const uri = String((value as { uri: string }).uri).trim()
-        return uri && uri !== OFFLINE_RESOURCE_MISSING ? uri : null
-      }
-      return null
-    }
-
-    // 已安装听力包：与 useTopicMediaUrl 同构，offlineOnly 按需 materialize，不静默打 COS
-    if (isNative() && unitId) {
-      try {
-        const pack = await localDb.get<any>('downloaded_packs', unitId)
-        if (pack) {
-          const asset = pack?.manifest?.assets?.find(
-            (item: any) => item.assetId === paperPdfAssetId || item.fileAssetId === paperPdfAssetId,
-          )
-          const packUrl = asStringUrl(asset?.url)
-            || createFileAssetReference(paperPdfAssetId)
-          const local = await assetCacheService.resolve({
-            url: packUrl,
-            assetId: paperPdfAssetId,
-            fileAssetId: paperPdfAssetId,
-            sha256: asset?.sha256,
-            mimeType: asset?.mimeType ?? 'application/pdf',
-            role: 'listening_paper_pdf',
-            offlineOnly: true,
-          }).catch(() => null)
-          const localUrl = asStringUrl(local)
-          if (localUrl) return localUrl
-          throw new Error(t('learning.paperPdfOpenFailed'))
-        }
-      } catch (error: any) {
-        if (error?.message === t('learning.paperPdfOpenFailed')) throw error
-        // pack lookup failed — fall through to online for non-pack sessions
-      }
-    }
-
-    let url = asStringUrl(getFileAssetContentUrl(paperPdfAssetId))
-    try {
-      const fresh = await getFileAssetPrivateUrl(paperPdfAssetId)
-      const freshUrl = asStringUrl(fresh?.url)
-      if (freshUrl) url = freshUrl
-    } catch {
-      // keep content URL
-    }
-    if (!url) throw new Error(t('learning.paperPdfOpenFailed'))
-    return url
-  }, [paperPdfAssetId, t, unitId])
+  const resolvePaperPdfUrl = useCallback(
+    () => resolveListeningPaperPdfUrl({
+      paperPdfAssetId,
+      unitId,
+      failMessage: t('learning.paperPdfOpenFailed'),
+    }),
+    [paperPdfAssetId, t, unitId],
+  )
 
   const openPaperPdfPreview = async () => {
     if (!paperPdfAssetId) return
@@ -300,43 +432,66 @@ function ListeningPreparePage({ topic, unitId, unitTitle, onBack, onOpenGuide, o
     }
   }
 
+  const prepRail = (
+    <section className={cn(!isMobile && 'flex h-full min-h-0 flex-col')}>
+      <div className={cn('mb-3 flex items-end justify-between gap-3 px-1', !isMobile && 'shrink-0')}>
+        <div>
+          <h2 className="text-base font-semibold text-foreground">{t('learning.listeningPrep')}</h2>
+          <p className="mt-0.5 text-xs text-muted-foreground">{t('learning.listeningPrepHint')}</p>
+        </div>
+        <Badge variant="secondary" className="rounded-full border-0 text-[11px] shadow-none">
+          {t('learning.supportCount', { count: supportCount })}
+        </Badge>
+      </div>
+      <div className={cn(!isMobile && 'min-h-0 flex-1 overflow-y-auto overscroll-contain scrollbar-hide')}>
+        <ExpressionPrepSection
+          vocabularies={visibleVocabularies}
+          chunks={visibleChunks}
+          patterns={visiblePatterns}
+          sceneName={unitTitle}
+          defaultTab={visibleVocabularies.length > 0 ? 'vocab' : visibleChunks.length > 0 ? 'chunk' : 'pattern'}
+          collapsible={false}
+        />
+      </div>
+    </section>
+  )
+  const desktopPrepPortal = !isMobile && asideSlot
+    ? createPortal(
+      <div className="flex h-full min-h-0 flex-col px-4 py-4">{prepRail}</div>,
+      asideSlot,
+    )
+    : null
+
   return (
-    <div className="mx-auto max-w-2xl px-4 pb-24 pt-3 md:pt-4">
-      <ListeningHeader topic={topic} unitTitle={unitTitle} onBack={onBack} />
-      <main className="space-y-5">
+    <div className={cn(isMobile ? 'mx-auto max-w-2xl px-4 pb-24 pt-3 md:pt-4' : 'flex h-full min-h-0 flex-col')}>
+      <ListeningHeader
+        topic={topic}
+        unitTitle={unitTitle}
+        onBack={onBack}
+        className={!isMobile ? 'shrink-0' : undefined}
+      />
+
+      <div className={cn('space-y-5', !isMobile && 'min-h-0 flex-1 overflow-y-auto overscroll-contain scrollbar-hide')}>
         {(topic.description?.trim() || topic.teachingMarkdown?.trim()) && (
           <section className="rounded-lg bg-muted/30 p-4">
-            <div className="mb-2 flex items-center gap-2"><Info className="size-4 text-primary" /><p className="text-sm font-semibold text-foreground">{t('learning.topicDescription')}</p></div>
-            {topic.description?.trim() && <MarkdownRenderer content={topic.description} className="text-muted-foreground prose-p:my-1" />}
-            <Button variant="outline-primary" className="mt-4 min-h-11 w-full shadow-none" size="default" onClick={onOpenGuide}><Headphones className="size-4" />{t('practiceVn.teaching')}</Button>
+            <div className="mb-3 flex items-center gap-2">
+              <Info className="size-4 text-primary" />
+              <p className="text-sm font-semibold text-foreground">{t('learning.topicDescription')}</p>
+            </div>
+            {topic.description?.trim() && (
+              <MarkdownRenderer
+                content={topic.description}
+                className="text-muted-foreground prose-p:my-0 prose-ul:my-1 prose-ol:my-1"
+              />
+            )}
+            <Button variant="outline-primary" className="mt-4 min-h-11 w-full shadow-none" size="default" onClick={onOpenGuide}>
+              <Headphones className="size-4" />
+              {t('practiceVn.teaching')}
+            </Button>
           </section>
         )}
 
-        <section>
-          <div className="mb-3 flex items-end justify-between gap-3 px-1">
-            <div>
-              <h2 className="text-base font-semibold text-foreground">{t('learning.listeningPrep')}</h2>
-              <p className="mt-0.5 text-xs text-muted-foreground">{t('learning.listeningPrepHint')}</p>
-            </div>
-            <Badge variant="secondary" className="rounded-full border-0 text-[11px] shadow-none">{t('learning.supportCount', { count: supportCount })}</Badge>
-          </div>
-          <Tabs defaultValue={visibleVocabularies.length > 0 ? 'vocab' : visibleChunks.length > 0 ? 'chunk' : 'pattern'} className="w-full" data-mobile-route-swipe>
-            <TabsList className="grid h-10 w-full grid-cols-3 rounded-lg bg-muted/70 p-1">
-              <TabsTrigger value="vocab" className="rounded-md text-xs">
-                {t('learning.vocab')} {visibleVocabularies.length}
-              </TabsTrigger>
-              <TabsTrigger value="chunk" className="rounded-md text-xs">
-                {t('learning.coreChunks')} {visibleChunks.length}
-              </TabsTrigger>
-              <TabsTrigger value="pattern" className="rounded-md text-xs">
-                {t('learning.patterns')} {visiblePatterns.length}
-              </TabsTrigger>
-            </TabsList>
-            <TabsContent value="vocab" className="mt-3" data-mobile-gesture-allow><ListeningKnowledgeList icon={<BookText className="size-4" />} items={visibleVocabularies.map((item) => ({ title: item.word, subtitle: item.meaning }))} tone="cyan" emptyText={t('learning.noTopicVocab')} /></TabsContent>
-            <TabsContent value="chunk" className="mt-3" data-mobile-gesture-allow><ListeningKnowledgeList icon={<MessageSquareText className="size-4" />} items={visibleChunks.map((item) => ({ title: item.text, subtitle: item.meaning }))} tone="emerald" emptyText={t('learning.noTopicChunks')} /></TabsContent>
-            <TabsContent value="pattern" className="mt-3" data-mobile-gesture-allow><ListeningKnowledgeList icon={<TextQuote className="size-4" />} items={visiblePatterns.map((item) => ({ title: item.pattern, subtitle: item.meaning }))} tone="violet" emptyText={t('learning.noTopicPatterns')} /></TabsContent>
-          </Tabs>
-        </section>
+        {isMobile ? prepRail : desktopPrepPortal}
 
         <section className="rounded-lg bg-accent/[0.06] p-4">
           <div className="mb-3 flex items-center justify-between gap-3">
@@ -379,7 +534,7 @@ function ListeningPreparePage({ topic, unitId, unitTitle, onBack, onOpenGuide, o
             </Button>
           )}
         </section>
-      </main>
+      </div>
 
       <Dialog
         open={previewOpen}
@@ -406,7 +561,7 @@ function ListeningPreparePage({ topic, unitId, unitTitle, onBack, onOpenGuide, o
             }
           }}
           className={cn(
-            'app-surface drawer-surface [&>button:last-child]:top-[calc(0.75rem+env(safe-area-inset-top,0px))] !z-[10004] flex h-[100svh] max-w-none flex-col gap-0 overflow-hidden rounded-none border-0 p-0 text-foreground sm:h-[92svh] sm:max-w-5xl sm:rounded-2xl',
+            'app-surface drawer-surface [&>button:last-child]:top-[calc(0.75rem+env(safe-area-inset-top,0px))] !z-[10004] flex h-[100svh] max-w-none flex-col gap-0 overflow-hidden rounded-none border-0 p-0 text-foreground sm:h-[92svh] sm:max-w-6xl sm:rounded-2xl',
             previewZoomPage !== null && '[&>button:last-child]:hidden',
           )}
         >
@@ -512,8 +667,25 @@ const ListeningTranscriptRow = memo(function ListeningTranscriptRow({
 
 // ── 听力学练播放页 ──────────────────────────────────────────────────────────
 
-function ListeningPlayerPage({ topic, unitId, unitTitle, onClose, onPlaybackProgress, onSessionCompleted }: { topic: TrainingTopicItem; unitId?: string | null; unitTitle: string; onClose: () => void; onPlaybackProgress: () => void; onSessionCompleted?: () => void }) {
+function ListeningPlayerPage({
+  topic,
+  unitId,
+  unitTitle,
+  onClose,
+  onPlaybackProgress,
+  paperImmersive = false,
+  onPaperImmersiveChange,
+}: {
+  topic: TrainingTopicItem
+  unitId?: string | null
+  unitTitle: string
+  onClose: () => void
+  onPlaybackProgress: () => void
+  paperImmersive?: boolean
+  onPaperImmersiveChange?: (open: boolean) => void
+}) {
   const { t } = useTranslation()
+  const isMobile = useIsMobile()
   const audioRef = useRef<HTMLAudioElement>(null)
   const virtuosoRef = useRef<VirtuosoHandle>(null)
   const runIdRef = useRef<string | null>(null)
@@ -521,6 +693,10 @@ function ListeningPlayerPage({ topic, unitId, unitTitle, onClose, onPlaybackProg
   const segments = topic.transcript ?? []
   const totalDurationMs = segments.length > 0 ? segments[segments.length - 1].endMs : 0
   const useNativeAudio = isIOS() && Boolean(topic.mediaAssetId)
+  const paperPdfAssetId = typeof topic.contentConfig?.listening?.paperPdfAssetId === 'string'
+    ? topic.contentConfig.listening.paperPdfAssetId.trim()
+    : ''
+  const canUsePaperView = !isMobile && Boolean(paperPdfAssetId)
 
   // 音频地址：Web 直接用签名 URL；移动端离线包按 mediaAssetId 解析本地文件
   const { mediaUrl, resolving: resolvingWeb } = useTopicMediaUrl(topic, unitId)
@@ -531,7 +707,6 @@ function ListeningPlayerPage({ topic, unitId, unitTitle, onClose, onPlaybackProg
   const [shadowOpen, setShadowOpen] = useState(false)
   const [speedExpanded, setSpeedExpanded] = useState(false)
   const [playbackRate, setPlaybackRate] = useState(1)
-  const [completing, setCompleting] = useState(false)
   const [nativeReady, setNativeReady] = useState(false)
   const [nativeLoading, setNativeLoading] = useState(useNativeAudio)
   const [nativeError, setNativeError] = useState<string | null>(null)
@@ -546,6 +721,13 @@ function ListeningPlayerPage({ topic, unitId, unitTitle, onClose, onPlaybackProg
   const shadowResumeMsRef = useRef(0)
   const [shadowPlayingSentence, setShadowPlayingSentence] = useState(false)
   const [shadowSegmentIndex, setShadowSegmentIndex] = useState(0)
+  const [paperView, setPaperView] = useState(false)
+  const [paperUrl, setPaperUrl] = useState<string | null>(null)
+  const [paperLoading, setPaperLoading] = useState(false)
+
+  const setPaperImmersive = useCallback((open: boolean) => {
+    onPaperImmersiveChange?.(open)
+  }, [onPaperImmersiveChange])
 
   const activeIndex = useMemo(() => {
     if (segments.length === 0) return 0
@@ -930,18 +1112,59 @@ function ListeningPlayerPage({ topic, unitId, unitTitle, onClose, onPlaybackProg
     pauseMainPlayback()
   }, [currentMs, pauseMainPlayback, playing])
 
-  const handleComplete = useCallback(async () => {
-    setCompleting(true)
+  const ensurePaperUrl = useCallback(async () => {
+    if (!paperPdfAssetId) return null
+    if (paperUrl) return paperUrl
+    setPaperLoading(true)
     try {
-      await learningApi.saveTopicSubmission(topic.id, { response: { listenedAtMs: currentMs }, status: 'completed' })
-      onSessionCompleted?.()
-      toast.success(t('learning.topicCompleted'))
+      const url = await resolveListeningPaperPdfUrl({
+        paperPdfAssetId,
+        unitId,
+        failMessage: t('learning.paperPdfOpenFailed'),
+      })
+      setPaperUrl(url)
+      return url
     } catch (error: any) {
-      showRequestError(error, t('learning.saveFailed'))
+      toast.error(error?.message || t('learning.paperPdfOpenFailed'))
+      return null
     } finally {
-      setCompleting(false)
+      setPaperLoading(false)
     }
-  }, [currentMs, onSessionCompleted, t, topic.id])
+  }, [paperPdfAssetId, paperUrl, t, unitId])
+
+  const togglePaperView = useCallback(() => {
+    if (!canUsePaperView) return
+    if (paperView) {
+      setPaperView(false)
+      setPaperImmersive(false)
+      return
+    }
+    void (async () => {
+      const url = await ensurePaperUrl()
+      if (!url) return
+      setIntensiveMode(false)
+      setSpeedExpanded(false)
+      if (shadowOpen) closeShadowDrawer()
+      setPaperView(true)
+    })()
+  }, [canUsePaperView, closeShadowDrawer, ensurePaperUrl, paperView, setPaperImmersive, shadowOpen])
+
+  const openPaperImmersive = useCallback(() => {
+    if (!canUsePaperView || !paperView) return
+    void (async () => {
+      const url = await ensurePaperUrl()
+      if (!url) return
+      setIntensiveMode(false)
+      setSpeedExpanded(false)
+      if (shadowOpen) closeShadowDrawer()
+      setPaperImmersive(true)
+    })()
+  }, [canUsePaperView, closeShadowDrawer, ensurePaperUrl, paperView, setPaperImmersive, shadowOpen])
+
+  const closePaperImmersive = useCallback(() => {
+    // 只关全屏，保留 Dialog + 试卷视图，继续听
+    setPaperImmersive(false)
+  }, [setPaperImmersive])
 
   return (
     <div className="flex h-full min-h-0 flex-col bg-background">
@@ -954,100 +1177,111 @@ function ListeningPlayerPage({ topic, unitId, unitTitle, onClose, onPlaybackProg
           onPause={onPause}
           onEnded={() => setPlaying(false)}
           preload="metadata"
+          data-persistent-media
           hidden
         />
       )}
 
       <div className="shrink-0 px-4 pt-[calc(0.75rem+env(safe-area-inset-top,0px))]">
-        <ListeningHeader topic={topic} unitTitle={unitTitle} onBack={onClose} onSettingsOpen={() => setSettingsOpen(true)} />
-      </div>
-
-      <div className="flex min-h-0 flex-1 flex-col px-4">
-        {!resolving && (nativeError || !audioAvailable) && (
-          <p className="mb-3 flex shrink-0 items-center justify-center gap-2 rounded-xl border border-dashed px-3 py-2 text-center text-xs text-muted-foreground">
-            {nativeError || t('learning.audioUnavailable')}
-          </p>
-        )}
-        {segments.length === 0 ? (
-          <p className="rounded-xl border border-dashed p-8 text-center text-sm text-muted-foreground">{t('learning.noTimestamps')}</p>
-        ) : intensiveMode ? (
-          <div className="flex h-full flex-col items-center justify-center px-2 text-center">
-            {(displayMode === 'original' || displayMode === 'bilingual') && activeSegment?.text && (
-              <p className="text-2xl font-semibold leading-relaxed tracking-wide text-foreground">{activeSegment.text}</p>
-            )}
-            {(displayMode === 'bilingual' || displayMode === 'translation' || (displayMode === 'original' && showCurrentTranslation)) && activeSegment?.translation && (
-              <p className="mt-4 text-base leading-relaxed text-muted-foreground">{activeSegment.translation}</p>
-            )}
-            {(displayMode === 'original' || displayMode === 'bilingual') && activeSegment?.words?.length ? (
-              <p className="mt-6 flex flex-wrap justify-center gap-x-1.5 gap-y-1 text-lg leading-8">
-                {activeSegment.words.map((word, i) => (
-                  <span
-                    key={`${word.token}-${i}`}
-                    className={cn(
-                      currentMs >= word.startMs && currentMs < word.endMs && 'rounded bg-primary px-1.5 text-primary-foreground',
-                    )}
-                  >
-                    {word.token}
-                  </span>
-                ))}
-              </p>
-            ) : null}
-            <Button
-              variant="secondary"
-              className="mt-8 border-0 shadow-none"
-              disabled={completing}
-              onClick={handleComplete}
-            >
-              {completing ? <Loader2 className="mr-1.5 size-4 animate-spin" /> : <CheckCircle2 className="mr-1.5 size-4" />}
-              {t('learning.completeTopic')}
-            </Button>
-          </div>
-        ) : (
-          <Virtuoso
-            ref={virtuosoRef}
-            className="h-full min-h-0 flex-1 overscroll-contain"
-            data={segments}
-            increaseViewportBy={{ top: 400, bottom: 600 }}
-            itemContent={(index, segment) => (
-              <ListeningTranscriptRow
-                segment={segment}
-                index={index}
-                isActive={listActiveIndex === index}
-                displayMode={displayMode}
-                showCurrentTranslation={showCurrentTranslation}
-                onSeek={seekTo}
-              />
-            )}
-          />
-        )}
-      </div>
-
-      {speedExpanded && audioAvailable && (
-        <SpeedPanel
-          rate={playbackRate}
-          onRateChange={setPlaybackRate}
-          currentMs={currentMs}
-          totalMs={totalDurationMs}
-          onSeekPreview={handleSeekPreview}
-          onSeekCommit={handleSeekCommit}
+        <ListeningHeader
+          topic={topic}
+          unitTitle={unitTitle}
+          onBack={onClose}
+          onSettingsOpen={() => setSettingsOpen(true)}
+          paperViewActive={paperView}
+          onPaperViewToggle={canUsePaperView ? togglePaperView : undefined}
+          onPaperImmersiveOpen={canUsePaperView && paperView ? openPaperImmersive : undefined}
         />
+      </div>
+
+      {paperView ? (
+        <div className="relative flex min-h-0 flex-1 flex-col overflow-hidden">
+          <ListeningPaperPdfPreview
+            url={paperUrl}
+            loading={paperLoading}
+            title={t('learning.paperPdfTitle')}
+            enableZoom={false}
+          />
+        </div>
+      ) : (
+        <div className="flex min-h-0 flex-1 flex-col px-4">
+          {!resolving && (nativeError || !audioAvailable) && (
+            <p className="mb-3 flex shrink-0 items-center justify-center gap-2 rounded-xl border border-dashed px-3 py-2 text-center text-xs text-muted-foreground">
+              {nativeError || t('learning.audioUnavailable')}
+            </p>
+          )}
+          {segments.length === 0 ? (
+            <p className="rounded-xl border border-dashed p-8 text-center text-sm text-muted-foreground">{t('learning.noTimestamps')}</p>
+          ) : intensiveMode ? (
+            <div className="flex h-full flex-col items-center justify-center px-2 text-center">
+              {(displayMode === 'original' || displayMode === 'bilingual') && activeSegment?.text && (
+                <p className="text-2xl font-semibold leading-relaxed tracking-wide text-foreground">{activeSegment.text}</p>
+              )}
+              {(displayMode === 'bilingual' || displayMode === 'translation' || (displayMode === 'original' && showCurrentTranslation)) && activeSegment?.translation && (
+                <p className="mt-4 text-base leading-relaxed text-muted-foreground">{activeSegment.translation}</p>
+              )}
+            </div>
+          ) : (
+            <Virtuoso
+              ref={virtuosoRef}
+              className="h-full min-h-0 flex-1 overscroll-contain"
+              data={segments}
+              increaseViewportBy={{ top: 400, bottom: 600 }}
+              itemContent={(index, segment) => (
+                <ListeningTranscriptRow
+                  segment={segment}
+                  index={index}
+                  isActive={listActiveIndex === index}
+                  displayMode={displayMode}
+                  showCurrentTranslation={showCurrentTranslation}
+                  onSeek={seekTo}
+                />
+              )}
+            />
+          )}
+        </div>
       )}
 
-      <ListeningFooter
-        intensiveMode={intensiveMode}
-        onIntensiveToggle={() => setIntensiveMode((v) => !v)}
-        onShadowOpen={openShadowDrawer}
-        playing={playing}
-        onPlayToggle={togglePlay}
-        onPrev={goToPrev}
-        onNext={goToNext}
-        hasPrev={hasPrev}
-        hasNext={hasNext}
-        speedExpanded={speedExpanded}
-        onSpeedToggle={() => setSpeedExpanded((v) => !v)}
-        playbackRate={playbackRate}
-        disabled={resolving || !audioAvailable}
-      />
+      {paperView ? (
+        <ListeningPaperImmersiveBar
+          currentMs={currentMs}
+          totalMs={totalDurationMs}
+          playing={playing}
+          onPlayToggle={togglePlay}
+          onSeekPreview={handleSeekPreview}
+          onSeekCommit={handleSeekCommit}
+          disabled={resolving || !audioAvailable}
+        />
+      ) : (
+        <>
+          {speedExpanded && audioAvailable && (
+            <SpeedPanel
+              rate={playbackRate}
+              onRateChange={setPlaybackRate}
+              currentMs={currentMs}
+              totalMs={totalDurationMs}
+              onSeekPreview={handleSeekPreview}
+              onSeekCommit={handleSeekCommit}
+            />
+          )}
+
+          <ListeningFooter
+            intensiveMode={intensiveMode}
+            onIntensiveToggle={() => setIntensiveMode((v) => !v)}
+            onShadowOpen={openShadowDrawer}
+            playing={playing}
+            onPlayToggle={togglePlay}
+            onPrev={goToPrev}
+            onNext={goToNext}
+            hasPrev={hasPrev}
+            hasNext={hasNext}
+            speedExpanded={speedExpanded}
+            onSpeedToggle={() => setSpeedExpanded((v) => !v)}
+            playbackRate={playbackRate}
+            disabled={resolving || !audioAvailable}
+          />
+        </>
+      )}
 
       <MixedPlaybackSettingsDialog
         open={settingsOpen}
@@ -1076,6 +1310,101 @@ function ListeningPlayerPage({ topic, unitId, unitTitle, onClose, onPlaybackProg
           playDisabled={resolving || !audioAvailable}
         />
       )}
+
+      {/* 整页浏览器沉浸：盖过练习 Dialog；无 header/bottom，右下角 floating 控制 */}
+      {paperImmersive && createPortal(
+        <div className="app-surface fixed inset-0 z-[10050] bg-background">
+          <div className="absolute inset-0 overflow-y-auto overscroll-contain">
+            <ListeningPaperPdfPreview
+              url={paperUrl}
+              loading={paperLoading}
+              title={t('learning.paperPdfTitle')}
+              enableZoom={false}
+              previewScaleOverride={1}
+              embedInScrollParent
+            />
+          </div>
+          <div className="pointer-events-none absolute bottom-6 right-6 z-10 flex items-center gap-2 pb-[env(safe-area-inset-bottom,0px)] pr-[env(safe-area-inset-right,0px)]">
+            <div className="pointer-events-auto flex items-center gap-1 rounded-full bg-background/90 p-1.5 backdrop-blur-md">
+              <Button
+                type="button"
+                variant="ghost"
+                size="icon"
+                className="size-11 rounded-full shadow-none"
+                onClick={closePaperImmersive}
+                aria-label={t('learning.paperImmersiveExit')}
+                title={t('learning.paperImmersiveExit')}
+              >
+                <X className="size-4" />
+              </Button>
+              <Button
+                type="button"
+                variant="default"
+                size="icon"
+                className="size-11 rounded-full shadow-none"
+                onClick={togglePlay}
+                disabled={resolving || !audioAvailable}
+                aria-label={playing ? t('learning.pause') : t('learning.play')}
+                title={playing ? t('learning.pause') : t('learning.play')}
+              >
+                {playing ? <Pause className="size-4" /> : <Play className="size-4" />}
+              </Button>
+            </div>
+          </div>
+        </div>,
+        document.body,
+      )}
+    </div>
+  )
+}
+
+function ListeningPaperImmersiveBar({
+  currentMs,
+  totalMs,
+  playing,
+  onPlayToggle,
+  onSeekPreview,
+  onSeekCommit,
+  disabled,
+}: {
+  currentMs: number
+  totalMs: number
+  playing: boolean
+  onPlayToggle: () => void
+  onSeekPreview: (value: number[]) => void
+  onSeekCommit: (value: number[]) => void
+  disabled: boolean
+}) {
+  const { t } = useTranslation()
+  return (
+    <div className="shrink-0 border-t border-border/60 bg-background/95 px-5 py-3 backdrop-blur-sm">
+      <div className="flex items-center gap-3">
+        <span className="w-10 shrink-0 text-right font-mono text-xs tabular-nums text-muted-foreground">
+          {formatTime(currentMs)}
+        </span>
+        <Slider
+          value={[currentMs]}
+          max={totalMs || 1}
+          step={100}
+          onValueChange={onSeekPreview}
+          onValueCommit={onSeekCommit}
+          disabled={disabled}
+          className="flex-1"
+        />
+        <span className="w-10 shrink-0 font-mono text-xs tabular-nums text-muted-foreground">
+          {formatTime(totalMs)}
+        </span>
+        <Button
+          variant="default"
+          size="icon"
+          onClick={onPlayToggle}
+          disabled={disabled}
+          className="size-10 shrink-0 rounded-full shadow-sm"
+          aria-label={playing ? t('learning.pause') : t('learning.play')}
+        >
+          {playing ? <Pause className="size-4" /> : <Play className="size-4" />}
+        </Button>
+      </div>
     </div>
   )
 }
@@ -1256,7 +1585,7 @@ function ListeningFooter({
   )
 }
 
-// ── 跟读 Drawer（参考 VN FollowReadDrawer） ─────────────────────────────────
+// ── 跟读 Dialog（对齐桌面练习壳；不再用 Drawer，避免被练习 Dialog 挡住） ──
 
 function pickRecordingMimeType() {
   if (typeof MediaRecorder === 'undefined') return ''
@@ -1326,7 +1655,7 @@ function ListeningShadowDrawer({
     setPlayingRecording(false)
   }, [])
 
-  // Drawer 关闭时清理
+  // Dialog 关闭时清理
   useEffect(() => {
     if (!open) {
       cleanupRecording()
@@ -1461,17 +1790,14 @@ function ListeningShadowDrawer({
   }
 
   return (
-    <Drawer open={open} onOpenChange={onOpenChange}>
-      <DrawerContent
-        showHandle={false}
-        className="mx-auto max-h-[62dvh] w-full max-w-[520px] overflow-hidden rounded-t-xl bg-background px-0 pb-[calc(0.8rem+env(safe-area-inset-bottom,0px))] text-foreground"
+    <Dialog open={open} onOpenChange={onOpenChange}>
+      <DialogContent
+        overlayClassName="!z-[10001]"
+        className="!z-[10001] w-[calc(100vw-2rem)] max-w-md gap-0 overflow-hidden rounded-2xl border-0 p-0"
       >
-        <div className="mx-auto mt-2 h-1 w-10 rounded-full bg-muted-foreground/25" />
-        <DrawerHeader className="px-4 pb-2 pt-3 text-left">
-          <div className="flex items-start justify-between gap-3">
-            <div className="min-w-0">
-              <DrawerTitle className="text-sm font-semibold text-foreground">{t('learning.shadowingPractice')}</DrawerTitle>
-            </div>
+        <DialogHeader className="px-4 pb-2 pt-4 text-left">
+          <div className="flex items-start justify-between gap-3 pr-8">
+            <DialogTitle className="text-sm font-semibold text-foreground">{t('learning.shadowingPractice')}</DialogTitle>
             <span
               className={cn(
                 'rounded px-2 py-1 text-[11px]',
@@ -1481,9 +1807,9 @@ function ListeningShadowDrawer({
               {recording ? formatElapsed(elapsed) : recordedUrl ? t('learning.recorded') : t('learning.waitingRecord')}
             </span>
           </div>
-        </DrawerHeader>
+        </DialogHeader>
 
-        <div className="space-y-3 px-4">
+        <div className="space-y-3 px-4 pb-4">
           <div className="rounded-lg bg-muted/30 p-3">
             <p className="text-lg font-semibold leading-7 text-foreground">{segment.text}</p>
             {segment.translation && (
@@ -1545,8 +1871,8 @@ function ListeningShadowDrawer({
             </Button>
           </div>
         </div>
-      </DrawerContent>
-    </Drawer>
+      </DialogContent>
+    </Dialog>
   )
 }
 

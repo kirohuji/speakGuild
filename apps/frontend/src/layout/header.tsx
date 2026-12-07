@@ -2,7 +2,7 @@ import React, { lazy, Suspense, useState, useEffect } from 'react'
 import { useTranslation } from 'react-i18next'
 import { Link, useLocation, useNavigate } from 'react-router-dom'
 import {
-  IdCard, Loader2, LogOut, Palette, Settings, Shield, WifiOff, Wrench,
+  CheckCircle2, IdCard, Languages, Loader2, LogOut, Palette, Settings, Shield, WifiOff, Wrench,
 } from 'lucide-react'
 import { Button } from '@/components/ui/button'
 import { UserAvatar } from '@/components/common/user-avatar'
@@ -26,7 +26,9 @@ import { managementHome } from '@/features/admin/management-access'
 import { desktopLearningHref } from '@/features/home/desktop-learning-section'
 import { NotificationBell } from '@/features/notification/components/notification-bell'
 import { AppearanceContent } from '@/features/profile/components/appearance-drawer'
+import i18n from '@/lib/i18n'
 import { showRequestError } from '@/lib/request-feedback'
+import { usePreferencesStore } from '@/stores/preferences.store'
 
 const AccountTab = lazy(() =>
   import('@/features/profile/components/account-tab').then((m) => ({ default: m.AccountTab })),
@@ -70,7 +72,10 @@ export function Header() {
   const [accountOpen, setAccountOpen] = useState(false)
   const [settingsOpen, setSettingsOpen] = useState(false)
   const [themeOpen, setThemeOpen] = useState(false)
+  const [languageOpen, setLanguageOpen] = useState(false)
   const [accountMenuOpen, setAccountMenuOpen] = useState(false)
+  const language = usePreferencesStore((s) => s.language)
+  const setLanguage = usePreferencesStore((s) => s.setLanguage)
   const [showLogoutDialog, setShowLogoutDialog] = useState(false)
   const [logoutForceConfirm, setLogoutForceConfirm] = useState(false)
   const [logoutForceReason, setLogoutForceReason] = useState<'offline' | 'sync'>('offline')
@@ -183,6 +188,10 @@ export function Header() {
               </HeaderIconButton>
             )}
 
+            <HeaderIconButton label={t('profile.language')} onClick={() => setLanguageOpen(true)}>
+              <Languages className="h-4 w-4" />
+            </HeaderIconButton>
+
             <HeaderIconButton label={t('profile.theme')} onClick={() => setThemeOpen(true)}>
               <Palette className="h-4 w-4" />
             </HeaderIconButton>
@@ -287,6 +296,38 @@ export function Header() {
                 <MobileSettingsView desktop />
               </Suspense>
             )}
+          </div>
+        </DialogContent>
+      </Dialog>
+
+      <Dialog open={languageOpen} onOpenChange={setLanguageOpen}>
+        <DialogContent className="w-full max-w-sm gap-0 overflow-hidden p-0 sm:rounded-2xl">
+          <DialogHeader className="shrink-0 border-b border-border/60 px-5 py-4 pr-14 text-left">
+            <DialogTitle className="text-base font-semibold">{t('profile.selectLanguage')}</DialogTitle>
+          </DialogHeader>
+          <div className="px-2 py-2">
+            {[
+              { value: 'zh-CN', label: t('profile.langZh') },
+              { value: 'en', label: t('profile.langEn') },
+              { value: 'ja', label: t('profile.langJa') },
+            ].map((item) => (
+              <button
+                key={item.value}
+                type="button"
+                onClick={() => {
+                  setLanguage(item.value)
+                  void i18n.changeLanguage(item.value)
+                  setLanguageOpen(false)
+                }}
+                className={cn(
+                  'flex w-full items-center justify-between rounded-xl px-3 py-3 text-left text-sm transition-colors hover:bg-muted/60',
+                  language === item.value && 'font-medium',
+                )}
+              >
+                <span>{item.label}</span>
+                {language === item.value && <CheckCircle2 className="size-4 text-primary" />}
+              </button>
+            ))}
           </div>
         </DialogContent>
       </Dialog>
