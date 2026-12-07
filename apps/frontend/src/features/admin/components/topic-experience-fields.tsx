@@ -1,5 +1,5 @@
 import { useMemo, useState, useRef, useEffect } from 'react'
-import { BookOpen, ClipboardCheck, Download, FilePenLine, FileText, Headphones, Languages, Loader2, Plus, Scissors, Sparkles, Target, Trash2, Upload, Play, Pause, Clock, Music, FileAudio, GripVertical, Volume2, Split, ChevronDown, X, Timer } from 'lucide-react'
+import { BookOpen, ClipboardCheck, Download, FilePenLine, FileText, Headphones, Languages, Loader2, Minus, Plus, Scissors, Sparkles, Target, Trash2, Upload, Play, Pause, Clock, Music, FileAudio, GripVertical, Volume2, Split, ChevronDown, X, Timer, History } from 'lucide-react'
 import { toast } from 'sonner'
 import { MarkdownEditor } from '@/components/common/markdown-editor'
 import { Badge } from '@/components/ui/badge'
@@ -1338,11 +1338,63 @@ function ListeningFields({
   const [translatingAll, setTranslatingAll] = useState(false)
   const [translatingIndex, setTranslatingIndex] = useState<number | null>(null)
   const [splitMode, setSplitMode] = useState(false)
+  const [timingEditMode, setTimingEditMode] = useState(false)
   const [generatingTeachingDoc, setGeneratingTeachingDoc] = useState(false)
   const audioRef = useRef<HTMLAudioElement | null>(null)
   const pollCancelRef = useRef(false)
   const rafRef = useRef<number | null>(null)
   const showPaperPdf = topicType === 'cet4'
+
+  const MIN_SENTENCE_DURATION_MS = 80
+
+  /** 每个句间边界只保留一条：最初 ms → 最新 ms + 净增减 */
+  type TimingEditLogEntry = {
+    at: string
+    afterSegIndex: number
+    originalMs: number
+    currentMs: number
+    deltaMs: number
+    leftText: string
+    rightText: string
+  }
+
+  const timingEditLog: TimingEditLogEntry[] = useMemo(() => {
+    const raw = Array.isArray(value.timingEditLog) ? value.timingEditLog : []
+    const byBoundary = new Map<number, TimingEditLogEntry>()
+    for (const item of raw) {
+      if (!item || typeof item.afterSegIndex !== 'number') continue
+      const originalMs = typeof item.originalMs === 'number'
+        ? item.originalMs
+        : (typeof item.fromMs === 'number' ? item.fromMs : null)
+      const currentMs = typeof item.currentMs === 'number'
+        ? item.currentMs
+        : (typeof item.toMs === 'number' ? item.toMs : null)
+      if (originalMs == null || currentMs == null) continue
+      const prev = byBoundary.get(item.afterSegIndex)
+      if (!prev) {
+        byBoundary.set(item.afterSegIndex, {
+          at: typeof item.at === 'string' ? item.at : new Date().toISOString(),
+          afterSegIndex: item.afterSegIndex,
+          originalMs,
+          currentMs,
+          deltaMs: currentMs - originalMs,
+          leftText: String(item.leftText ?? ''),
+          rightText: String(item.rightText ?? ''),
+        })
+      } else {
+        // 旧追加式日志：保留最早 original，取最新 current
+        byBoundary.set(item.afterSegIndex, {
+          ...prev,
+          at: typeof item.at === 'string' ? item.at : prev.at,
+          currentMs,
+          deltaMs: currentMs - prev.originalMs,
+          leftText: String(item.leftText ?? prev.leftText),
+          rightText: String(item.rightText ?? prev.rightText),
+        })
+      }
+    }
+    return [...byBoundary.values()].filter((e) => e.deltaMs !== 0)
+  }, [value.timingEditLog])
 
   const joinWordsText = (ws: Array<{ token?: string }>) => {
     if (!ws.length) return ''
@@ -1573,6 +1625,133 @@ function ListeningFields({
   const deleteSegment = (index: number) => {
     const next = (transcript as any[]).filter((_, i) => i !== index)
     onChange({ listening: value, mediaAssetId, transcript: next })
+  }
+
+  const truncatePreview = (text: unknown, max = 28) => {
+    const s = String(text ?? '').trim()
+    if (s.length <= max) return s
+    return `${s.slice(0, max)}…`
+  }
+
+  /** 按旧→新句区间线性缩放词时间戳，并夹紧到新区间内 */
+  const remapSegmentWords = (
+    words: Array<{ token?: string; startMs?: number; endMs?: number }> | undefined,
+    oldStart: number,
+    oldEnd: number,
+    newStart: number,
+    newEnd: number,
+  ) => {
+    if (!Array.isArray(words) || words.length === 0) return words
+    const oldDur = Math.max(1, oldEnd - oldStart)
+    const newDur = Math.max(1, newEnd - newStart)
+    return words.map((w) => {
+      const map = (t: number) => Math.round(newStart + ((t - oldStart) / oldDur) * newDur)
+      const rawStart = typeof w.startMs === 'number' ? w.startMs : oldStart
+      const rawEnd = typeof w.endMs === 'number' ? w.endMs : oldEnd
+      let startMs = map(rawStart)
+      let endMs = map(rawEnd)
+      startMs = Math.max(newStart, Math.min(startMs, newEnd - 1))
+      endMs = Math.max(startMs + 1, Math.min(endMs, newEnd))
+      return { ...w, startMs, endMs }
+    })
+  }
+
+  /**
+   * 调整句子 i 与 i+1 之间的共享边界：
+   * transcript[i].endMs = transcript[i+1].startMs = boundary（零和，整段总时长不变）
+   */
+  const adjustSentenceBoundary = (afterSegIndex: number, nextBoundaryMs: number) => {
+    const arr = transcript as any[]
+    if (afterSegIndex < 0 || afterSegIndex >= arr.length - 1) return
+
+    const left = arr[afterSegIndex]
+    const right = arr[afterSegIndex + 1]
+    const leftStart = typeof left?.startMs === 'number' ? left.startMs : 0
+    const rightEnd = typeof right?.endMs === 'number' ? right.endMs : leftStart + MIN_SENTENCE_DURATION_MS * 2
+    const fromMs = typeof left?.endMs === 'number' ? left.endMs : leftStart
+    const lo = leftStart + MIN_SENTENCE_DURATION_MS
+    const hi = rightEnd - MIN_SENTENCE_DURATION_MS
+    if (hi < lo) return
+
+    const toMs = Math.max(lo, Math.min(Math.round(nextBoundaryMs), hi))
+    if (toMs === fromMs) return
+
+    const leftOldEnd = typeof left?.endMs === 'number' ? left.endMs : fromMs
+    const rightOldStart = typeof right?.startMs === 'number' ? right.startMs : fromMs
+
+    const nextLeft = {
+      ...left,
+      endMs: toMs,
+      words: remapSegmentWords(left?.words, leftStart, leftOldEnd, leftStart, toMs),
+    }
+    const nextRight = {
+      ...right,
+      startMs: toMs,
+      words: remapSegmentWords(right?.words, rightOldStart, rightEnd, toMs, rightEnd),
+    }
+
+    const nextTranscript = [
+      ...arr.slice(0, afterSegIndex),
+      nextLeft,
+      nextRight,
+      ...arr.slice(afterSegIndex + 2),
+    ]
+
+    const existing = timingEditLog.find((e) => e.afterSegIndex === afterSegIndex)
+    const originalMs = existing?.originalMs ?? fromMs
+    const deltaMs = toMs - originalMs
+    const nextEntry: TimingEditLogEntry | null = deltaMs === 0
+      ? null
+      : {
+          at: new Date().toISOString(),
+          afterSegIndex,
+          originalMs,
+          currentMs: toMs,
+          deltaMs,
+          leftText: truncatePreview(left?.text),
+          rightText: truncatePreview(right?.text),
+        }
+
+    const nextLog = [
+      ...timingEditLog.filter((e) => e.afterSegIndex !== afterSegIndex),
+      ...(nextEntry ? [nextEntry] : []),
+    ]
+
+    onChange({
+      listening: { ...value, timingEditLog: nextLog },
+      mediaAssetId,
+      transcript: nextTranscript,
+    })
+  }
+
+  /** 改本句 start → 动与上一句的边界；首句 start 锁定 */
+  const adjustSegmentStart = (index: number, nextStartMs: number) => {
+    if (index <= 0) return
+    adjustSentenceBoundary(index - 1, nextStartMs)
+  }
+
+  /** 改本句 end → 动与下一句的边界；末句 end 锁定 */
+  const adjustSegmentEnd = (index: number, nextEndMs: number) => {
+    const arr = transcript as any[]
+    if (index < 0 || index >= arr.length - 1) return
+    adjustSentenceBoundary(index, nextEndMs)
+  }
+
+  const getSegmentTimingSummaries = (index: number) => {
+    const startEntry = timingEditLog.find((e) => e.afterSegIndex === index - 1) ?? null
+    const endEntry = timingEditLog.find((e) => e.afterSegIndex === index) ?? null
+    return { startEntry, endEntry }
+  }
+
+  const clearSegmentTimingLog = (index: number) => {
+    const nextLog = timingEditLog.filter(
+      (e) => e.afterSegIndex !== index && e.afterSegIndex !== index - 1,
+    )
+    onChange({
+      listening: { ...value, timingEditLog: nextLog },
+      mediaAssetId,
+      transcript,
+    })
   }
 
   const generateListeningTeachingDocument = async () => {
@@ -1873,6 +2052,15 @@ function ListeningFields({
     const sec = totalSec % 60
     const tenths = Math.floor((ms % 1000) / 100)
     return `${min}:${String(sec).padStart(2, '0')}.${tenths}`
+  }
+
+  const formatTimePrecise = (ms: number) => {
+    const safe = Math.max(0, Math.round(ms))
+    const totalSec = Math.floor(safe / 1000)
+    const min = Math.floor(totalSec / 60)
+    const sec = totalSec % 60
+    const millis = safe % 1000
+    return `${min}:${String(sec).padStart(2, '0')}.${String(millis).padStart(3, '0')}`
   }
 
   const hasTranscript = (transcript as any[])?.length > 0
@@ -2227,6 +2415,11 @@ function ListeningFields({
                   分割模式：点词间切开
                 </Badge>
               )}
+              {timingEditMode && (
+                <Badge variant="outline" className="border-sky-400/60 text-[10px] text-sky-700">
+                  时间戳：改开头动上句、改结尾动下句
+                </Badge>
+              )}
             </div>
             <div className="flex flex-wrap items-center gap-2">
               <Button
@@ -2244,9 +2437,31 @@ function ListeningFields({
               <Button
                 type="button"
                 size="sm"
+                variant={timingEditMode ? 'default' : 'outline'}
+                className={cn('h-7 gap-1.5 text-xs', timingEditMode && 'bg-sky-600 hover:bg-sky-600/90')}
+                onClick={() => {
+                  setTimingEditMode((v) => {
+                    const next = !v
+                    if (next) setSplitMode(false)
+                    return next
+                  })
+                }}
+              >
+                <Clock className="size-3.5" />
+                {timingEditMode ? '退出时间戳' : '调整时间戳'}
+              </Button>
+              <Button
+                type="button"
+                size="sm"
                 variant={splitMode ? 'default' : 'outline'}
                 className={cn('h-7 gap-1.5 text-xs', splitMode && 'bg-amber-600 hover:bg-amber-600/90')}
-                onClick={() => setSplitMode((v) => !v)}
+                onClick={() => {
+                  setSplitMode((v) => {
+                    const next = !v
+                    if (next) setTimingEditMode(false)
+                    return next
+                  })
+                }}
               >
                 <Scissors className="size-3.5" />
                 {splitMode ? '退出分割' : '分割模式'}
@@ -2298,6 +2513,10 @@ function ListeningFields({
                 /[.!?。！？]/.test(words.map((w) => w.token).join(''))
               const showSplitDivider = splitMode && index > 0
               const isGap = isGapSegment(seg)
+              const canEditStart = timingEditMode && index > 0
+              const canEditEnd = timingEditMode && index < (transcript as any[]).length - 1
+              const { startEntry, endEntry } = getSegmentTimingSummaries(index)
+              const wasAdjusted = Boolean(startEntry || endEntry)
 
               return (
               <div key={`${seg.startMs}-${seg.endMs}-${index}`}>
@@ -2318,9 +2537,9 @@ function ListeningFields({
                 </div>
               )}
               <div
-                draggable={!splitMode && !isGap}
+                draggable={!splitMode && !timingEditMode && !isGap}
                 onDragStart={(e) => {
-                  if (splitMode || isGap) return
+                  if (splitMode || timingEditMode || isGap) return
                   e.dataTransfer.setData('text/plain', String(index))
                   e.dataTransfer.effectAllowed = 'move'
                   ;(e.currentTarget as HTMLElement).classList.add('opacity-40')
@@ -2329,7 +2548,7 @@ function ListeningFields({
                   (e.currentTarget as HTMLElement).classList.remove('opacity-40')
                 }}
                 onDragOver={(e) => {
-                  if (splitMode || isGap) return
+                  if (splitMode || timingEditMode || isGap) return
                   e.preventDefault()
                   e.dataTransfer.dropEffect = 'move'
                   ;(e.currentTarget as HTMLElement).classList.add('ring-2', 'ring-emerald-400')
@@ -2338,7 +2557,7 @@ function ListeningFields({
                   ;(e.currentTarget as HTMLElement).classList.remove('ring-2', 'ring-emerald-400')
                 }}
                 onDrop={(e) => {
-                  if (splitMode || isGap) return
+                  if (splitMode || timingEditMode || isGap) return
                   e.preventDefault()
                   ;(e.currentTarget as HTMLElement).classList.remove('ring-2', 'ring-emerald-400')
                   const fromIdx = parseInt(e.dataTransfer.getData('text/plain'))
@@ -2351,7 +2570,7 @@ function ListeningFields({
                 onClick={(e) => {
                   // Don't seek if clicking on inputs/buttons/word chips
                   const target = e.target as HTMLElement
-                  if (target.closest('input,button,[data-word-chip],[data-split-gap]')) return
+                  if (target.closest('input,button,[data-word-chip],[data-split-gap],[data-timing-edit]')) return
                   seekTo(seg.startMs)
                 }}
                 className={cn(
@@ -2360,7 +2579,8 @@ function ListeningFields({
                   isCurrent && 'bg-sky-500/[0.08] ring-1 ring-inset ring-sky-500/20',
                   isMerged && 'border-l-2 border-l-amber-400/60',
                   isGap && 'border-l-2 border-l-violet-400/70 bg-violet-500/[0.04]',
-                  splitMode && 'cursor-default',
+                  (splitMode || timingEditMode) && 'cursor-default',
+                  timingEditMode && wasAdjusted && 'border-l-2 border-l-sky-400/70',
                 )}
               >
                 {/* Row number + timestamp */}
@@ -2497,14 +2717,225 @@ function ListeningFields({
                 </div>
 
                 {/* Actions */}
-                <div className="flex shrink-0 items-center gap-1" onClick={(e) => e.stopPropagation()}>
-                  <div className="flex flex-col items-end text-[10px] font-mono tabular-nums text-muted-foreground/60">
-                    <span>{seg.startMs}ms</span>
-                    <span>{seg.endMs}ms</span>
-                  </div>
+                <div className="flex shrink-0 items-start gap-1" onClick={(e) => e.stopPropagation()}>
+                  {timingEditMode ? (
+                    <div data-timing-edit className="mr-1 flex flex-col items-end gap-1.5">
+                      {wasAdjusted && (
+                        <Popover>
+                          <PopoverTrigger asChild>
+                            <Button
+                              type="button"
+                              size="sm"
+                              variant="outline"
+                              className="h-5 gap-1 border-sky-400/50 px-1.5 text-[9px] text-sky-700"
+                            >
+                              <History className="size-3" />
+                              修改记录
+                            </Button>
+                          </PopoverTrigger>
+                          <PopoverContent align="end" className="w-64 space-y-2 p-3 text-xs">
+                            <p className="font-medium text-foreground">本句时间戳净变化</p>
+                            {startEntry && (
+                              <div className="rounded-md border border-border/60 bg-muted/30 px-2 py-1.5 font-mono tabular-nums">
+                                <p className="text-[10px] text-muted-foreground">开头</p>
+                                <p>
+                                  {startEntry.originalMs}
+                                  <span className="mx-1 text-muted-foreground">→</span>
+                                  {startEntry.currentMs}
+                                  <span className={cn('ml-1.5', startEntry.deltaMs >= 0 ? 'text-emerald-700' : 'text-amber-700')}>
+                                    {startEntry.deltaMs >= 0 ? '+' : ''}{startEntry.deltaMs}ms
+                                  </span>
+                                </p>
+                              </div>
+                            )}
+                            {endEntry && (
+                              <div className="rounded-md border border-border/60 bg-muted/30 px-2 py-1.5 font-mono tabular-nums">
+                                <p className="text-[10px] text-muted-foreground">结尾</p>
+                                <p>
+                                  {endEntry.originalMs}
+                                  <span className="mx-1 text-muted-foreground">→</span>
+                                  {endEntry.currentMs}
+                                  <span className={cn('ml-1.5', endEntry.deltaMs >= 0 ? 'text-emerald-700' : 'text-amber-700')}>
+                                    {endEntry.deltaMs >= 0 ? '+' : ''}{endEntry.deltaMs}ms
+                                  </span>
+                                </p>
+                              </div>
+                            )}
+                            <Button
+                              type="button"
+                              size="sm"
+                              variant="ghost"
+                              className="h-6 w-full text-[11px] text-muted-foreground"
+                              onClick={() => clearSegmentTimingLog(index)}
+                            >
+                              清除本句痕迹
+                            </Button>
+                          </PopoverContent>
+                        </Popover>
+                      )}
+                      <div className="flex items-center gap-0.5">
+                        <span className="w-7 text-right text-[9px] text-muted-foreground">起</span>
+                        <Button
+                          type="button"
+                          size="icon"
+                          variant="ghost"
+                          className="size-5"
+                          disabled={!canEditStart}
+                          title={canEditStart ? '−100ms（上一句变长）' : '首句开头锁定'}
+                          onClick={() => adjustSegmentStart(index, seg.startMs - 100)}
+                        >
+                          <Minus className="size-3" />
+                        </Button>
+                        <Input
+                          type="number"
+                          defaultValue={seg.startMs}
+                          key={`start-${index}-${seg.startMs}`}
+                          disabled={!canEditStart}
+                          title={canEditStart ? `${formatTimePrecise(seg.startMs)} · 改开头会同步上一句 end` : '首句开头锁定（整段起点）'}
+                          onBlur={(e) => {
+                            const n = Number(e.target.value)
+                            if (Number.isFinite(n) && n !== seg.startMs) adjustSegmentStart(index, n)
+                          }}
+                          onKeyDown={(e) => {
+                            if (e.key === 'Enter') (e.target as HTMLInputElement).blur()
+                          }}
+                          className="h-6 w-[72px] px-1 text-center font-mono text-[10px] tabular-nums"
+                        />
+                        <Button
+                          type="button"
+                          size="icon"
+                          variant="ghost"
+                          className="size-5"
+                          disabled={!canEditStart}
+                          title={canEditStart ? '+100ms（上一句变短）' : '首句开头锁定'}
+                          onClick={() => adjustSegmentStart(index, seg.startMs + 100)}
+                        >
+                          <Plus className="size-3" />
+                        </Button>
+                        <Button
+                          type="button"
+                          size="icon"
+                          variant="ghost"
+                          className="size-5 text-sky-600"
+                          title="试听本句开头"
+                          onClick={() => seekTo(seg.startMs)}
+                        >
+                          <Volume2 className="size-3" />
+                        </Button>
+                      </div>
+                      <div className="flex items-center gap-0.5">
+                        <span className="w-7 text-right text-[9px] text-muted-foreground">止</span>
+                        <Button
+                          type="button"
+                          size="icon"
+                          variant="ghost"
+                          className="size-5"
+                          disabled={!canEditEnd}
+                          title={canEditEnd ? '−100ms（下一句变长）' : '末句结尾锁定'}
+                          onClick={() => adjustSegmentEnd(index, seg.endMs - 100)}
+                        >
+                          <Minus className="size-3" />
+                        </Button>
+                        <Input
+                          type="number"
+                          defaultValue={seg.endMs}
+                          key={`end-${index}-${seg.endMs}`}
+                          disabled={!canEditEnd}
+                          title={canEditEnd ? `${formatTimePrecise(seg.endMs)} · 改结尾会同步下一句 start` : '末句结尾锁定（整段终点）'}
+                          onBlur={(e) => {
+                            const n = Number(e.target.value)
+                            if (Number.isFinite(n) && n !== seg.endMs) adjustSegmentEnd(index, n)
+                          }}
+                          onKeyDown={(e) => {
+                            if (e.key === 'Enter') (e.target as HTMLInputElement).blur()
+                          }}
+                          className="h-6 w-[72px] px-1 text-center font-mono text-[10px] tabular-nums"
+                        />
+                        <Button
+                          type="button"
+                          size="icon"
+                          variant="ghost"
+                          className="size-5"
+                          disabled={!canEditEnd}
+                          title={canEditEnd ? '+100ms（下一句变短）' : '末句结尾锁定'}
+                          onClick={() => adjustSegmentEnd(index, seg.endMs + 100)}
+                        >
+                          <Plus className="size-3" />
+                        </Button>
+                        <span className="w-5" />
+                      </div>
+                      <div className="flex flex-wrap justify-end gap-1 text-[9px] font-mono tabular-nums text-muted-foreground/80">
+                        <button type="button" className="rounded border border-border/60 px-1 hover:bg-muted disabled:opacity-40" disabled={!canEditStart} onClick={() => adjustSegmentStart(index, seg.startMs - 20)}>起−20</button>
+                        <button type="button" className="rounded border border-border/60 px-1 hover:bg-muted disabled:opacity-40" disabled={!canEditStart} onClick={() => adjustSegmentStart(index, seg.startMs + 20)}>起+20</button>
+                        <button type="button" className="rounded border border-border/60 px-1 hover:bg-muted disabled:opacity-40" disabled={!canEditEnd} onClick={() => adjustSegmentEnd(index, seg.endMs - 20)}>止−20</button>
+                        <button type="button" className="rounded border border-border/60 px-1 hover:bg-muted disabled:opacity-40" disabled={!canEditEnd} onClick={() => adjustSegmentEnd(index, seg.endMs + 20)}>止+20</button>
+                      </div>
+                      <span className="text-[9px] font-mono tabular-nums text-muted-foreground/50">
+                        {formatTimePrecise(seg.startMs)}–{formatTimePrecise(seg.endMs)}
+                      </span>
+                    </div>
+                  ) : (
+                    <div className="flex flex-col items-end gap-0.5 text-[10px] font-mono tabular-nums text-muted-foreground/60">
+                      {wasAdjusted && (
+                        <Popover>
+                          <PopoverTrigger asChild>
+                            <Button
+                              type="button"
+                              size="sm"
+                              variant="outline"
+                              className="mb-0.5 h-5 gap-1 border-sky-400/40 px-1.5 text-[9px] text-sky-700"
+                            >
+                              <History className="size-3" />
+                              修改记录
+                            </Button>
+                          </PopoverTrigger>
+                          <PopoverContent align="end" className="w-64 space-y-2 p-3 text-xs">
+                            <p className="font-medium text-foreground">本句时间戳净变化</p>
+                            {startEntry && (
+                              <div className="rounded-md border border-border/60 bg-muted/30 px-2 py-1.5 font-mono tabular-nums">
+                                <p className="text-[10px] text-muted-foreground">开头</p>
+                                <p>
+                                  {startEntry.originalMs}
+                                  <span className="mx-1 text-muted-foreground">→</span>
+                                  {startEntry.currentMs}
+                                  <span className={cn('ml-1.5', startEntry.deltaMs >= 0 ? 'text-emerald-700' : 'text-amber-700')}>
+                                    {startEntry.deltaMs >= 0 ? '+' : ''}{startEntry.deltaMs}ms
+                                  </span>
+                                </p>
+                              </div>
+                            )}
+                            {endEntry && (
+                              <div className="rounded-md border border-border/60 bg-muted/30 px-2 py-1.5 font-mono tabular-nums">
+                                <p className="text-[10px] text-muted-foreground">结尾</p>
+                                <p>
+                                  {endEntry.originalMs}
+                                  <span className="mx-1 text-muted-foreground">→</span>
+                                  {endEntry.currentMs}
+                                  <span className={cn('ml-1.5', endEntry.deltaMs >= 0 ? 'text-emerald-700' : 'text-amber-700')}>
+                                    {endEntry.deltaMs >= 0 ? '+' : ''}{endEntry.deltaMs}ms
+                                  </span>
+                                </p>
+                              </div>
+                            )}
+                            <Button
+                              type="button"
+                              size="sm"
+                              variant="ghost"
+                              className="h-6 w-full text-[11px] text-muted-foreground"
+                              onClick={() => clearSegmentTimingLog(index)}
+                            >
+                              清除本句痕迹
+                            </Button>
+                          </PopoverContent>
+                        </Popover>
+                      )}
+                      <span>{seg.startMs}ms</span>
+                      <span>{seg.endMs}ms</span>
+                    </div>
+                  )}
 
                   {/* Split merged */}
-                  {isMerged && (
+                  {isMerged && !timingEditMode && (
                     <Button size="icon" variant="ghost" className="size-7 text-amber-600 hover:text-amber-700"
                       title="拆分回原句" onClick={() => splitSegment(index)}>
                       <Split className="size-3.5" />
@@ -2512,18 +2943,20 @@ function ListeningFields({
                   )}
 
                   {/* Split at punctuation in words */}
-                  {hasMultiSentence && (
+                  {hasMultiSentence && !timingEditMode && (
                     <Button size="icon" variant="ghost" className="size-7 text-muted-foreground hover:text-sky-600"
                       title="在标点处拆分" onClick={() => splitAtPunctuation(index)}>
                       <Split className="size-3.5" />
                     </Button>
                   )}
 
-                  <Button size="icon" variant="ghost"
-                    className="size-7 text-muted-foreground hover:text-destructive"
-                    onClick={() => deleteSegment(index)}>
-                    <Trash2 className="size-3.5" />
-                  </Button>
+                  {!timingEditMode && (
+                    <Button size="icon" variant="ghost"
+                      className="size-7 text-muted-foreground hover:text-destructive"
+                      onClick={() => deleteSegment(index)}>
+                      <Trash2 className="size-3.5" />
+                    </Button>
+                  )}
                 </div>
               </div>
               </div>
