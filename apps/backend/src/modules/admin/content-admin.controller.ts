@@ -59,7 +59,7 @@ import { FileAssetsService } from '../file-assets/file-assets.service';
 import { AdminTasksService } from '../admin-tasks/admin-tasks.service';
 import { ContentPrepareService } from '../admin-tasks/jobs/content-prepare.service';
 import { VocabularyExampleAudioService } from '../admin-tasks/jobs/vocabulary-example-audio.service';
-import { EnqueueListeningPipelineTextDto, EnqueueListeningTranslateTranscriptDto, ListeningPipelineTextDto, TranslateListeningTranscriptDto } from './dto/listening-pipeline.dto';
+import { EnqueueListeningPipelineFromAssetDto, EnqueueListeningPipelineTextDto, EnqueueListeningTranslateTranscriptDto, ListeningPipelineTextDto, TranslateListeningTranscriptDto } from './dto/listening-pipeline.dto';
 import { ListeningPipelineService } from '../admin-tasks/jobs/listening-pipeline.service';
 import { ListeningTranscriptSegment } from '../tts/tts.service';
 import type { TtsProviderKey } from '../tts/tts-provider.keys';
@@ -4528,6 +4528,32 @@ ${contextBlock}
       fileName,
       mimeType,
       sttProviderId,
+    });
+  }
+
+  /**
+   * Flow B（异步，分步）：对已绑定的音频资产入队 STT 提取时间轴并回写话题。
+   * 用于「先上传音频、稍后提取时间轴」。
+   */
+  @Post('listening/pipeline/audio/enqueue-from-asset')
+  async enqueueListeningPipelineFromExistingAsset(
+    @Req() req: Request,
+    @Body() dto: EnqueueListeningPipelineFromAssetDto,
+  ) {
+    const session = await this.requireManager(req);
+    const assetId = dto.assetId.trim();
+    const asset = await this.prisma.fileAsset.findUnique({
+      where: { id: assetId },
+      select: { id: true, filename: true, mimeType: true },
+    });
+    if (!asset) throw new NotFoundException('音频资产不存在');
+
+    return this.adminTasksService.enqueueListeningPipelineFromAudio(dto.topicId.trim(), session.user.id, {
+      assetId: asset.id,
+      language: dto.language || 'en',
+      fileName: asset.filename || undefined,
+      mimeType: asset.mimeType || undefined,
+      sttProviderId: dto.sttProviderId,
     });
   }
 

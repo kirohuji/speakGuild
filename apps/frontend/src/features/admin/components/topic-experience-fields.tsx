@@ -23,12 +23,13 @@ import { type Scene, type TrainingTopic } from '../api-content-admin'
 import { contentExperienceAdminApi, type AiTopicDraft } from '../api-content-experiences'
 import {
   enqueueListeningPipelineFromText,
-  enqueueListeningPipelineFromAudio,
+  enqueueListeningPipelineFromExistingAudio,
   enqueueListeningTranslateTranscript,
   getTrainingTopic,
   translateListeningTranscript,
   type ListeningTranscriptSegment,
 } from '../api-content-admin'
+import { uploadFileToCosAndComplete } from '@/features/file-assets/api'
 import { adminTasksApi } from '../api-admin-tasks'
 import { listAiProviders, type AiProviderItem } from '../api-ai-models'
 import { FileUploadField } from './file-upload-field'
@@ -1331,6 +1332,7 @@ function ListeningFields({
 }) {
   // -- Pipeline state --
   const [pipelineLoading, setPipelineLoading] = useState(false)
+  const [uploadingAudio, setUploadingAudio] = useState(false)
   const [activeTaskId, setActiveTaskId] = useState<string | null>(null)
   const [sourceTab, setSourceTab] = useState<ListeningSource>('text')
   const [articleText, setArticleText] = useState(value.articleText ?? '')
@@ -1637,12 +1639,29 @@ function ListeningFields({
     }
   }
 
-  const handleGenerateFromAudio = async (file: File) => {
+  const handleUploadAudioOnly = async (file: File) => {
+    if (uploadingAudio || pipelineLoading) return
+    setUploadingAudio(true)
+    try {
+      const asset = await uploadFileToCosAndComplete({ file, group: 'library' })
+      const { url } = await getFileAssetPrivateUrl(asset.id)
+      setAudioUrl(url)
+      onChange({ listening: value, mediaAssetId: asset.id, transcript })
+      toast.success('音频已上传，请保存话题；需要时间轴时再点「提取时间轴」')
+    } catch (e: any) {
+      toast.error(e?.message || '音频上传失败')
+    } finally {
+      setUploadingAudio(false)
+    }
+  }
+
+  const handleExtractTimelineFromExistingAudio = async () => {
     if (!topicId) { toast.error('请先保存话题后再提取时间轴'); return }
+    if (!mediaAssetId) { toast.error('请先上传音频'); return }
     if (!selectedSttProviderId) { toast.error('请先选择 STT 供应商（可在大模型管理配置 Groq / Whisper）'); return }
     setPipelineLoading(true)
     try {
-      const task = await enqueueListeningPipelineFromAudio(topicId, file, 'en', selectedSttProviderId)
+      const task = await enqueueListeningPipelineFromExistingAudio(topicId, mediaAssetId, 'en', selectedSttProviderId)
       toast.success(task.reused ? '该话题已有听力时间轴任务正在执行' : '已发送到任务中心提取时间轴', {
         action: { label: '查看任务', onClick: () => { window.location.hash = `#/admin/tasks?taskId=${task.id}` } },
       })
@@ -2343,19 +2362,55 @@ function ListeningFields({
             <div className="rounded-lg border border-dashed border-border/70 p-6 text-center">
               <FileAudio className="mx-auto mb-2 size-10 text-muted-foreground" />
               <p className="text-sm text-muted-foreground">
-                上传 MP3 / WAV / M4A 音频文件，系统通过任务中心用所选 STT 提取逐句时间轴
+                分两步：先上传 MP3 / WAV / M4A，再按需用 STT 提取逐句时间轴
               </p>
               <p className="mt-1 text-xs text-muted-foreground">
                 长音频建议选 Groq Whisper；本地 Whisper 需把 WHISPER_TIMEOUT_MS 调大后重启后端
               </p>
+              {mediaAssetId ? (
+                <p className="mt-3 text-xs font-medium text-emerald-700">
+                  已绑定音频，可先保存话题；需要时间轴时再点下方「提取时间轴」
+                </p>
+              ) : (
+                <p className="mt-3 text-xs text-muted-foreground">尚未上传音频</p>
+              )}
             </div>
+
+            <input
+              type="file"
+              accept="audio/*,.mp3,.m4a,.wav,.ogg"
+              id="listening-audio-upload"
+              className="hidden"
+              onChange={async (e) => {
+                const file = e.target.files?.[0]
+                if (!file) return
+                if (file.size > 100 * 1024 * 1024) {
+                  toast.error('文件不能超过 100MB')
+                  return
+                }
+                await handleUploadAudioOnly(file)
+                e.target.value = ''
+              }}
+            />
+            <Button
+              variant="outline"
+              className="w-full gap-2"
+              disabled={uploadingAudio || pipelineLoading}
+              onClick={() => document.getElementById('listening-audio-upload')?.click()}
+            >
+              {uploadingAudio ? (
+                <><Loader2 className="size-4 animate-spin" /> 正在上传音频...</>
+              ) : (
+                <><Upload className="size-4" /> {mediaAssetId ? '重新上传音频' : '上传音频'}</>
+              )}
+            </Button>
 
             <div>
               <Label>STT 供应商</Label>
               <Select
                 value={selectedSttProviderId}
                 onChange={(e) => setSelectedSttProviderId(e.target.value)}
-                disabled={pipelineLoading}
+                disabled={pipelineLoading || uploadingAudio}
               >
                 {sttProviders.map((p) => (
                   <option key={p.id} value={p.id}>
@@ -2386,35 +2441,21 @@ function ListeningFields({
               )}
             </div>
 
-            <input
-              type="file"
-              accept="audio/*,.mp3,.m4a,.wav,.ogg"
-              id="listening-audio-upload"
-              className="hidden"
-              onChange={async (e) => {
-                const file = e.target.files?.[0]
-                if (!file) return
-                if (file.size > 100 * 1024 * 1024) {
-                  toast.error('文件不能超过 100MB')
-                  return
-                }
-                await handleGenerateFromAudio(file)
-                e.target.value = ''
-              }}
-            />
             {!topicId && (
-              <p className="text-xs text-amber-700">请先保存话题，再发送到任务中心提取。</p>
+              <p className="text-xs text-amber-700">请先保存话题，再发送到任务中心提取时间轴。</p>
+            )}
+            {!mediaAssetId && (
+              <p className="text-xs text-muted-foreground">上传音频后，才能提取时间轴。</p>
             )}
             <Button
-              variant="outline"
               className="w-full gap-2"
-              disabled={pipelineLoading || !topicId || !selectedSttProviderId}
-              onClick={() => document.getElementById('listening-audio-upload')?.click()}
+              disabled={pipelineLoading || uploadingAudio || !topicId || !mediaAssetId || !selectedSttProviderId}
+              onClick={() => void handleExtractTimelineFromExistingAudio()}
             >
               {pipelineLoading ? (
-                <><Loader2 className="size-4 animate-spin" /> {activeTaskId ? '任务执行中...' : '上传并提交...'}</>
+                <><Loader2 className="size-4 animate-spin" /> {activeTaskId ? '任务执行中...' : '提交任务...'}</>
               ) : (
-                <><Upload className="size-4" /> 上传音频并提取时间轴</>
+                <><Clock className="size-4" /> 提取时间轴</>
               )}
             </Button>
             {activeTaskId && (

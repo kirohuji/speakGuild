@@ -45,6 +45,26 @@ export class EnqueueListeningPipelineTextDto extends ListeningPipelineTextDto {
   topicId: string;
 }
 
+/** 异步任务：对已上传的音频资产提取时间轴（不再次上传文件） */
+export class EnqueueListeningPipelineFromAssetDto {
+  @IsString()
+  @IsNotEmpty()
+  topicId: string;
+
+  @IsString()
+  @IsNotEmpty()
+  assetId: string;
+
+  @IsOptional()
+  @IsString()
+  language?: string;
+
+  /** AI Models 中的 STT 供应商 id 或 provider 名 */
+  @IsOptional()
+  @IsString()
+  sttProviderId?: string;
+}
+
 /** 听力字幕句子批量/单句自动翻译（走大模型管理当前激活的 LLM） */
 export class TranslateListeningTranscriptDto {
   @IsArray()

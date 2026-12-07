@@ -1326,6 +1326,21 @@ export async function enqueueListeningPipelineFromAudio(
   }) as any
 }
 
+/** Enqueue Flow B using an already-uploaded audio asset (no re-upload). */
+export async function enqueueListeningPipelineFromExistingAudio(
+  topicId: string,
+  assetId: string,
+  language?: string,
+  sttProviderId?: string,
+): Promise<ListeningPipelineEnqueueResult> {
+  return post('/admin/content/listening/pipeline/audio/enqueue-from-asset', {
+    topicId,
+    assetId,
+    language,
+    sttProviderId,
+  })
+}
+
 export interface NqtrActivity {
   id: string
   key: string
