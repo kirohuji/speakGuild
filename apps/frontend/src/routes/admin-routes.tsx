@@ -34,6 +34,7 @@ import { AdminDictionaryPage } from '@/features/admin/pages/admin-dictionary-pag
 import { AdminAiModelsPage } from '@/features/admin/pages/admin-ai-models-page'
 import { AdminTasksPage } from '@/features/admin/pages/admin-tasks-page'
 import { AdminFileAssetsPage } from '@/features/admin/pages/admin-file-assets-page'
+import { AdminOperationLogsPage } from '@/features/admin/pages/admin-operation-logs-page'
 
 /** 后台所有路由 — 自包含 Routes，整体懒加载 */
 export default function AdminRoutes() {
@@ -45,6 +46,7 @@ export default function AdminRoutes() {
         <Route path="billing" element={<AdminBillingPage />} />
         <Route path="notifications" element={<AdminNotificationsPage />} />
         <Route path="feedbacks" element={<AdminFeedbacksPage />} />
+        <Route path="operation-logs" element={<AdminOperationLogsPage />} />
         <Route path="testflight" element={<AdminTestflightPage />} />
         <Route path="settings" element={<AdminSettingsPage />} />
         <Route path="analytics" element={<AdminAnalyticsPage />} />

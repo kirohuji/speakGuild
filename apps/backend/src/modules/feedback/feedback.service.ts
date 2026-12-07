@@ -2,6 +2,7 @@ import { Injectable } from '@nestjs/common'
 import { PrismaService } from '../../common/prisma/prisma.service'
 import { NotificationService } from '../notification/notification.service'
 import { NotificationGateway } from '../notification/notification.gateway'
+import { OperationLogService } from '../operation-log/operation-log.service'
 import type { Prisma } from '@prisma/client'
 
 @Injectable()
@@ -10,10 +11,20 @@ export class FeedbackService {
     private readonly prisma: PrismaService,
     private readonly notificationService: NotificationService,
     private readonly gateway: NotificationGateway,
+    private readonly operationLog: OperationLogService,
   ) {}
 
   async create(data: { userId: string; type: string; content: string; contact?: string }) {
-    return this.prisma.feedback.create({ data })
+    const feedback = await this.prisma.feedback.create({ data })
+    this.operationLog.record({
+      userId: data.userId,
+      action: 'feedback.submit',
+      summary: '提交反馈',
+      targetType: 'feedback',
+      targetId: feedback.id,
+      meta: { type: data.type },
+    })
+    return feedback
   }
 
   /** 匿名反馈（无需登录），用邮箱作为联系方式 */
@@ -33,13 +44,21 @@ export class FeedbackService {
     if (!appleId || !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(appleId)) {
       throw new Error('请填写有效的 Apple ID 邮箱')
     }
-    return this.prisma.feedback.create({
+    const feedback = await this.prisma.feedback.create({
       data: {
         type: 'testflight',
         content: data.note?.trim() || '申请加入漫语町 iOS TestFlight 内测',
         contact: appleId,
       },
     })
+    this.operationLog.record({
+      action: 'feedback.testflight_apply',
+      summary: '申请 TestFlight 内测',
+      targetType: 'feedback',
+      targetId: feedback.id,
+      meta: { appleId },
+    })
+    return feedback
   }
 
   async findByUser(userId: string, page = 1, pageSize = 20) {

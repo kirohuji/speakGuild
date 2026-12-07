@@ -4,6 +4,7 @@ import { ConfigModule } from '@nestjs/config';
 import { ScheduleModule } from '@nestjs/schedule';
 import { ThrottlerModule, ThrottlerGuard } from '@nestjs/throttler';
 import { PrismaModule } from './common/prisma/prisma.module';
+import { OperationLogModule } from './modules/operation-log/operation-log.module';
 import { PracticeModule } from './modules/practice/practice.module';
 import { ProfileModule } from './modules/profile/profile.module';
 import { MembershipModule } from './modules/membership/membership.module';
@@ -49,6 +50,7 @@ import { NqtrModule } from './modules/nqtr/nqtr.module';
     LlmModule,
     AiModelModule,
     PrismaModule,
+    OperationLogModule,
     PracticeModule,
     ProfileModule,
     MembershipModule,

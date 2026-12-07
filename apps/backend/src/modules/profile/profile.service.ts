@@ -3,10 +3,15 @@ import { Injectable } from '@nestjs/common';
 import { PrismaService } from '../../common/prisma/prisma.service';
 import { PaginationDto, toPageResult } from '../../common/dto/pagination.dto';
 import { UpdateUserProfileDto } from './dto/update-user-profile.dto';
+import { OperationLogService } from '../operation-log/operation-log.service';
 
 @Injectable()
 export class ProfileService {
-  constructor(private readonly prisma: PrismaService, private readonly learningStatistics: LearningStatisticsService) {}
+  constructor(
+    private readonly prisma: PrismaService,
+    private readonly learningStatistics: LearningStatisticsService,
+    private readonly operationLog: OperationLogService,
+  ) {}
 
   private normalizeLearningGoals(goals?: string[]) {
     const aliases: Record<string, string> = {
@@ -89,6 +94,13 @@ export class ProfileService {
         outputLevel: true,
         outputLevelDetail: true,
       },
+    });
+
+    this.operationLog.record({
+      userId,
+      action: 'profile.update',
+      summary: '更新个人资料',
+      meta: { fields: Object.keys(data) },
     });
 
     return user;

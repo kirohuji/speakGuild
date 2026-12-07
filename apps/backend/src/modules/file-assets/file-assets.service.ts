@@ -18,6 +18,7 @@ import { CreateCosPolicyDto } from './dto/create-cos-policy.dto';
 import { CreateReferenceDto } from './dto/create-reference.dto';
 import { SetCurrentAvatarDto } from './dto/set-current-avatar.dto';
 import { MatchSamplingToneDto } from './dto/match-sampling-tone.dto';
+import { OperationLogService } from '../operation-log/operation-log.service';
 import sharp = require('sharp');
 
 type IngestBufferInput = {
@@ -30,7 +31,10 @@ type IngestBufferInput = {
 @Injectable()
 export class FileAssetsService {
   private readonly logger = new Logger(FileAssetsService.name);
-  constructor(private readonly prisma: PrismaService) {}
+  constructor(
+    private readonly prisma: PrismaService,
+    private readonly operationLog: OperationLogService,
+  ) {}
 
   private get bucket() {
     return process.env.COS_BUCKET?.trim() || '';
@@ -619,6 +623,14 @@ export class FileAssetsService {
           createdById: userId,
         },
       });
+    });
+
+    this.operationLog.record({
+      userId,
+      action: 'profile.avatar_set',
+      summary: '设置头像',
+      targetType: 'file_asset',
+      targetId: dto.assetId,
     });
 
     return this.getCurrentAvatar(userId);

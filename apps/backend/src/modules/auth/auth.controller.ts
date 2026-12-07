@@ -14,6 +14,7 @@ import {
   NativeWechatSignInDto,
 } from './dto/password.dto';
 import { NativeWechatAuthService } from './native-wechat-auth.service';
+import { OperationLogService } from '../operation-log/operation-log.service';
 
 @Controller('auth')
 export class AuthController {
@@ -22,6 +23,7 @@ export class AuthController {
     private readonly prisma: PrismaService,
     private readonly nativeWechatAuthService: NativeWechatAuthService,
     private readonly notificationService: NotificationService,
+    private readonly operationLog: OperationLogService,
   ) {}
 
   @Get('ok')
@@ -59,6 +61,15 @@ export class AuthController {
         userId: session.user.id,
         token: { not: currentToken },
       },
+    });
+
+    this.operationLog.record({
+      userId: session.user.id,
+      action: 'auth.session_revoke_others',
+      summary: '登出其他设备',
+      meta: { revoked: result.count },
+      ipAddress: req.ip,
+      userAgent: req.headers['user-agent'],
     });
 
     return { revoked: result.count };
@@ -215,6 +226,15 @@ export class AuthController {
       `欢迎来到漫语町！系统已为你赠送 ${days} 天漫语会员，可直接体验完整练习权益。`,
     ).catch((error) => {
       console.warn('[Auth] create promo trial notification failed:', error);
+    });
+
+    this.operationLog.record({
+      userId: session.user.id,
+      action: 'membership.promo_trial_claim',
+      summary: `领取推广试用 ${days} 天`,
+      meta: { days, planId: plan.id },
+      ipAddress: req.ip,
+      userAgent: req.headers['user-agent'],
     });
 
     return { granted: true, days, message: `已赠送 ${days} 天会员试用` };

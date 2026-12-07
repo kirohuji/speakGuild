@@ -4,6 +4,7 @@ import { AlipayProvider } from './providers/alipay.provider';
 import { WechatProvider } from './providers/wechat.provider';
 import { RevenueCatService } from './revenuecat/revenuecat.service';
 import { PointsService } from '../points/points.service';
+import { OperationLogService } from '../operation-log/operation-log.service';
 import type { PaymentProvider, CallbackVerification } from './providers/payment-provider.interface';
 import type { CreateOrderDto, OrderResult } from './dto/create-order.dto';
 
@@ -17,6 +18,7 @@ export class PayService {
     private readonly wechatProvider: WechatProvider,
     private readonly revenueCatService: RevenueCatService,
     private readonly pointsService: PointsService,
+    private readonly operationLog: OperationLogService,
   ) {}
 
   private getProvider(method: string): PaymentProvider {
@@ -67,6 +69,20 @@ export class PayService {
     // If fully paid by points, activate membership directly
     if (finalAmount <= 0) {
       await this.activateMembership(userId, plan.id, durationDays);
+      this.operationLog.record({
+        userId,
+        action: 'payment.order_create',
+        summary: '创建订单（积分全额抵扣）',
+        targetType: 'order',
+        targetId: order.orderNo,
+        meta: {
+          planId: plan.id,
+          billingCycle: dto.billingCycle,
+          paymentMethod: dto.paymentMethod,
+          amount: 0,
+          status: 'paid',
+        },
+      });
       return {
         orderNo: order.orderNo,
         amount: 0,
@@ -100,6 +116,21 @@ export class PayService {
       });
       throw new BadRequestException('创建支付订单失败，请稍后重试');
     }
+
+    this.operationLog.record({
+      userId,
+      action: 'payment.order_create',
+      summary: '创建支付订单',
+      targetType: 'order',
+      targetId: order.orderNo,
+      meta: {
+        planId: plan.id,
+        billingCycle: dto.billingCycle,
+        paymentMethod: dto.paymentMethod,
+        amount: finalAmount,
+        status: order.status,
+      },
+    });
 
     return {
       orderNo: order.orderNo,

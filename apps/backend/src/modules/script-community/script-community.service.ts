@@ -15,6 +15,7 @@ import { FileAssetsService } from '../file-assets/file-assets.service'
 import { LearningService } from '../learning/learning.service'
 import { AdminTasksService } from '../admin-tasks/admin-tasks.service'
 import { EnglishPracticeAiService } from '../practice-ai/english-practice-ai.service'
+import { OperationLogService } from '../operation-log/operation-log.service'
 import {
   CompleteScriptPracticeDto,
   CreateScriptWorkDto,
@@ -104,6 +105,7 @@ export class ScriptCommunityService {
     private readonly practiceAi: EnglishPracticeAiService,
     private readonly fileAssetsService: FileAssetsService,
     private readonly adminTasksService: AdminTasksService,
+    private readonly operationLog: OperationLogService,
   ) {}
 
   private isLocalVisualUrl(url: string) {
@@ -971,7 +973,7 @@ export class ScriptCommunityService {
     if (work.status !== ScriptWorkStatus.ready && work.status !== ScriptWorkStatus.published) {
       throw new BadRequestException('当前作品状态不能发布')
     }
-    return this.prisma.$transaction(async (tx) => {
+    const published = await this.prisma.$transaction(async (tx) => {
       await tx.scriptWork.updateMany({
         where: {
           userId,
@@ -987,17 +989,33 @@ export class ScriptCommunityService {
         include: feedInclude,
       })
     })
+    this.operationLog.record({
+      userId,
+      action: 'community.work_publish',
+      summary: '发布社区作品',
+      targetType: 'script_work',
+      targetId: id,
+    })
+    return published
   }
 
   async unpublishWork(userId: string, id: string) {
     const work = await this.prisma.scriptWork.findFirst({ where: { id, userId } })
     if (!work) throw new NotFoundException('作品不存在')
     await this.adminTasksService.cancelScriptVideoTasks(id, userId, '用户取消发布', true)
-    return this.prisma.scriptWork.update({
+    const unpublished = await this.prisma.scriptWork.update({
       where: { id },
       data: { status: ScriptWorkStatus.ready, publishedAt: null },
       include: feedInclude,
     })
+    this.operationLog.record({
+      userId,
+      action: 'community.work_unpublish',
+      summary: '取消发布社区作品',
+      targetType: 'script_work',
+      targetId: id,
+    })
+    return unpublished
   }
 
   async deleteWork(userId: string, id: string) {
@@ -1007,6 +1025,13 @@ export class ScriptCommunityService {
     // Cancel it first so it cannot write a video back to a deleted work.
     await this.adminTasksService.cancelScriptVideoTasks(id, userId, '用户删除作品', true)
     await this.prisma.scriptWork.delete({ where: { id } })
+    this.operationLog.record({
+      userId,
+      action: 'community.work_delete',
+      summary: '删除社区作品',
+      targetType: 'script_work',
+      targetId: id,
+    })
     return { success: true }
   }
 
@@ -1075,6 +1100,14 @@ export class ScriptCommunityService {
       where: { workId_userId: { workId, userId } },
       create: { workId, userId, reason: dto.reason, detail: dto.detail },
       update: { reason: dto.reason, detail: dto.detail },
+    })
+    this.operationLog.record({
+      userId,
+      action: 'community.work_report',
+      summary: '举报社区作品',
+      targetType: 'script_work',
+      targetId: workId,
+      meta: { reason: dto.reason },
     })
     return { success: true }
   }

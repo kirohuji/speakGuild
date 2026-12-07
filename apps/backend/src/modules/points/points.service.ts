@@ -3,6 +3,7 @@ import { Prisma } from '@prisma/client';
 import { LearningStatisticsService } from '../../common/learning-statistics/learning-statistics.service';
 import { Injectable, BadRequestException } from '@nestjs/common';
 import { PrismaService } from '../../common/prisma/prisma.service';
+import { OperationLogService } from '../operation-log/operation-log.service';
 import {
   dateKeyInTimeZone,
   addDateKeyDays,
@@ -36,7 +37,11 @@ function formatCalendarDate(date: Date) {
 
 @Injectable()
 export class PointsService {
-  constructor(private readonly prisma: PrismaService, private readonly learningStatistics: LearningStatisticsService) {}
+  constructor(
+    private readonly prisma: PrismaService,
+    private readonly learningStatistics: LearningStatisticsService,
+    private readonly operationLog: OperationLogService,
+  ) {}
 
   /** Get user's current points balance */
   async getBalance(userId: string) {
@@ -71,7 +76,7 @@ export class PointsService {
 
   async makeupCheckIn(userId: string, dateKey: string, timeZone: string) {
     const date = parseCalendarDate(dateKey);
-    return this.prisma.$transaction(async tx => {
+    const result = await this.prisma.$transaction(async tx => {
       // Serialize duplicate checks and every debit for this account; never trust client balances.
       await tx.$queryRaw`SELECT id FROM "user" WHERE id=${userId} FOR UPDATE`;
       const existing = await tx.userCheckIn.findUnique({ where: { userId_date: { userId, date } } });
@@ -94,6 +99,17 @@ export class PointsService {
         balance: user.points, description: `补签 ${dateKey} -${MAKEUP_COST}积分`, referenceId: checkIn.id } });
       return { points: user.points, date: dateKey, cost: MAKEUP_COST, alreadyApplied: false, status: await this.getCheckInStatus(userId, timeZone, tx) };
     });
+    if (!result.alreadyApplied) {
+      this.operationLog.record({
+        userId,
+        action: 'points.check_in_makeup',
+        summary: `补签 ${dateKey}`,
+        targetType: 'check_in',
+        targetId: dateKey,
+        meta: { cost: result.cost },
+      });
+    }
+    return result;
   }
 
   /** Get check-in dates for the calendar */
@@ -174,6 +190,17 @@ export class PointsService {
       return { points:updated.points,earned:points,streak,alreadyApplied:false,isMakeup:false };
     });
     const { earned: points, streak } = result;
+
+    if (!result.alreadyApplied) {
+      this.operationLog.record({
+        userId,
+        action: 'points.check_in',
+        summary: `每日签到 ${todayKey}`,
+        targetType: 'check_in',
+        targetId: todayKey,
+        meta: { earned: points, streak },
+      });
+    }
 
     return {
       date: todayKey,

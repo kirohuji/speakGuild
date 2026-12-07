@@ -3,6 +3,7 @@ import { BadRequestException, Injectable } from '@nestjs/common';
 import { PrismaService } from '../../common/prisma/prisma.service';
 import { scheduleReview, warmupScoreToReviewRating } from '../../common/spaced-repetition';
 import { formatDateKey, parseDateKey } from '../../common/calendar-date';
+import { OperationLogService } from '../operation-log/operation-log.service';
 
 type WarmupScore = 'strong' | 'ok' | 'weak' | 'miss';
 
@@ -202,7 +203,11 @@ function mergedSubmissionStatus(existing?: string | null, incoming?: string | nu
 
 @Injectable()
 export class DailyPracticeService {
-  constructor(private readonly prisma: PrismaService, private readonly files: FileAssetsService) {}
+  constructor(
+    private readonly prisma: PrismaService,
+    private readonly files: FileAssetsService,
+    private readonly operationLog: OperationLogService,
+  ) {}
 
   async getCurrentRun(userId: string, params: {
     date: string;
@@ -369,6 +374,19 @@ export class DailyPracticeService {
     if (body.warmupRecord?.topicId && body.warmupRecord.items?.length) {
       warmupRecord = await this.mergeWarmupRecord(userId, clientRunId, body.warmupRecord);
     }
+
+    this.operationLog.record({
+      userId,
+      action: 'practice.daily_complete',
+      summary: '完成每日练习',
+      targetType: 'daily_practice_run',
+      targetId: run.id,
+      meta: {
+        date: body.run.date,
+        mode: body.run.mode ?? 'practice',
+        attemptCount: syncedAttempts.length,
+      },
+    });
 
     return {
       runId: run.id,

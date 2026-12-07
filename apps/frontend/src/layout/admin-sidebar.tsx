@@ -79,6 +79,7 @@ export function AdminSidebar({ onClose, collapsed = false, onToggleCollapse }: A
       { key: 'feedbacks', label: t('admin.feedbackManagement', { defaultValue: '反馈管理' }), icon: MessageSquare, path: '/admin/feedbacks' },
       { key: 'testflight', label: 'TestFlight 申请', icon: Smartphone, path: '/admin/testflight' },
       { key: 'notifications', label: t('admin.notificationPush', { defaultValue: '消息推送' }), icon: Bell, path: '/admin/notifications' },
+      { key: 'operation-logs', label: t('admin.operationLogs', { defaultValue: '操作日志' }), icon: ScrollText, path: '/admin/operation-logs' },
     ]},
     { key: 'content', label: t('admin.contentManagement', { defaultValue: '内容管理' }), icon: FileText, items: [
       { key: 'learning-content', label: t('admin.learningContentManagement', { defaultValue: '学习包内容' }), icon: Archive, path: '/admin/learning-content' },

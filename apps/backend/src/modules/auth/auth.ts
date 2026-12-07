@@ -54,6 +54,20 @@ export const auth: any = betterAuth({
     disableCSRFCheck: true, // 原生 App 无 Origin 头，关闭 CSRF 校验（移动端无浏览器 CSRF 威胁）
   },
   databaseHooks: {
+    user: {
+      create: {
+        after: async (user) => {
+          await prisma.userOperationLog.create({
+            data: {
+              userId: user.id,
+              action: 'auth.signup',
+              summary: '用户注册',
+              meta: { email: user.email },
+            },
+          }).catch(() => { /* 操作日志失败不能阻断注册 */ });
+        },
+      },
+    },
     session: {
       create: {
         after: async (session) => {
@@ -67,6 +81,64 @@ export const auth: any = betterAuth({
               userAgent: session.userAgent,
             },
           }).catch(() => { /* 登录日志失败不能阻断用户登录 */ });
+          await prisma.userOperationLog.create({
+            data: {
+              userId: session.userId,
+              action: 'auth.login',
+              summary: '用户登录',
+              targetType: 'session',
+              targetId: session.id,
+              ipAddress: session.ipAddress,
+              userAgent: session.userAgent,
+            },
+          }).catch(() => { /* 操作日志失败不能阻断用户登录 */ });
+        },
+      },
+      delete: {
+        after: async (session) => {
+          await prisma.userOperationLog.create({
+            data: {
+              userId: session.userId,
+              action: 'auth.logout',
+              summary: '用户登出',
+              targetType: 'session',
+              targetId: session.id,
+              ipAddress: session.ipAddress,
+              userAgent: session.userAgent,
+            },
+          }).catch(() => { /* 操作日志失败不能阻断登出 */ });
+        },
+      },
+    },
+    account: {
+      create: {
+        after: async (account) => {
+          if (account.providerId === 'credential') return;
+          await prisma.userOperationLog.create({
+            data: {
+              userId: account.userId,
+              action: 'auth.oauth_link',
+              summary: `绑定第三方账号：${account.providerId}`,
+              targetType: 'account',
+              targetId: account.id,
+              meta: { providerId: account.providerId },
+            },
+          }).catch(() => { /* 操作日志失败不能阻断绑定 */ });
+        },
+      },
+      delete: {
+        after: async (account) => {
+          if (account.providerId === 'credential') return;
+          await prisma.userOperationLog.create({
+            data: {
+              userId: account.userId,
+              action: 'auth.oauth_unlink',
+              summary: `解绑第三方账号：${account.providerId}`,
+              targetType: 'account',
+              targetId: account.id,
+              meta: { providerId: account.providerId },
+            },
+          }).catch(() => { /* 操作日志失败不能阻断解绑 */ });
         },
       },
     },

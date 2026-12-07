@@ -1,6 +1,7 @@
 import { Injectable, BadRequestException } from '@nestjs/common'
 import { PrismaService } from '../../common/prisma/prisma.service'
 import { NotificationService } from '../notification/notification.service'
+import { OperationLogService } from '../operation-log/operation-log.service'
 import * as crypto from 'crypto'
 
 @Injectable()
@@ -8,6 +9,7 @@ export class ReferralService {
   constructor(
     private readonly prisma: PrismaService,
     private readonly notificationService: NotificationService,
+    private readonly operationLog: OperationLogService,
   ) {}
 
   private generateCode(): string {
@@ -94,6 +96,15 @@ export class ReferralService {
     // 积分奖励
     await this.grantPoints(referrerCode.userId, 100, 'invite_reward', '邀请好友注册奖励')
     await this.grantPoints(referredUserId, 50, 'invited_bonus', '通过邀请码注册新人礼包')
+
+    this.operationLog.record({
+      userId: referredUserId,
+      action: 'referral.apply',
+      summary: '使用邀请码',
+      targetType: 'referral',
+      targetId: referral.id,
+      meta: { code: referralCode.toUpperCase(), referrerUserId: referrerCode.userId },
+    })
 
     return referral
   }

@@ -126,6 +126,7 @@ model User {
   feedbacks               Feedback[]
   mobileOtaTester         MobileOtaTester?
   loginLogs               UserLoginLog[]
+  operationLogs           UserOperationLog[]
   ownedScenes             Scene[]                @relation("SceneOwner")
   ownedPackageGroups      PackageGroup[]         @relation("PackageGroupOwner")
   ownedInkScripts         InkScript[]            @relation("InkScriptOwner")
@@ -210,6 +211,25 @@ model UserLoginLog {
 
   @@index([userId, loginAt])
   @@map("user_login_log")
+}
+
+model UserOperationLog {
+  id         String   @id @default(cuid())
+  userId     String?
+  user       User?    @relation(fields: [userId], references: [id], onDelete: SetNull)
+  action     String
+  targetType String?
+  targetId   String?
+  summary    String?
+  meta       Json?
+  ipAddress  String?
+  userAgent  String?
+  createdAt  DateTime @default(now())
+
+  @@index([userId, createdAt])
+  @@index([action, createdAt])
+  @@index([createdAt])
+  @@map("user_operation_log")
 }
 
 model Account {

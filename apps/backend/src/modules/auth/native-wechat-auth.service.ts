@@ -8,6 +8,7 @@ import {
 import axios from 'axios';
 import { createHmac, randomBytes, randomUUID } from 'node:crypto';
 import { PrismaService } from '../../common/prisma/prisma.service';
+import { OperationLogService } from '../operation-log/operation-log.service';
 
 interface WechatTokenResponse {
   access_token?: string;
@@ -31,7 +32,10 @@ interface WechatUserInfoResponse {
 
 @Injectable()
 export class NativeWechatAuthService {
-  constructor(private readonly prisma: PrismaService) {}
+  constructor(
+    private readonly prisma: PrismaService,
+    private readonly operationLog: OperationLogService,
+  ) {}
 
   async signIn(code: string, ipAddress?: string, userAgent?: string) {
     const appId = process.env.WECHAT_NATIVE_APP_ID || process.env.WECHAT_CLIENT_ID;
@@ -46,6 +50,7 @@ export class NativeWechatAuthService {
     const profile = await this.fetchUserInfo(token.access_token!, token.openid!);
     const accountId = token.openid!;
 
+    let isNewUser = false;
     const user = await this.prisma.$transaction(async (tx) => {
       const existingAccount = await tx.account.findFirst({
         where: { providerId: 'wechat', accountId },
@@ -77,6 +82,7 @@ export class NativeWechatAuthService {
         return tx.user.findUnique({ where: { id: existingAccount.userId } });
       }
 
+      isNewUser = true;
       const createdUser = await tx.user.create({
         data: {
           id: randomUUID(),
@@ -125,6 +131,27 @@ export class NativeWechatAuthService {
           userAgent,
         },
       });
+    });
+
+    if (isNewUser) {
+      this.operationLog.record({
+        userId: user!.id,
+        action: 'auth.signup',
+        summary: '微信注册',
+        meta: { providerId: 'wechat' },
+        ipAddress,
+        userAgent,
+      });
+    }
+    this.operationLog.record({
+      userId: user!.id,
+      action: 'auth.login',
+      summary: '微信登录',
+      targetType: 'session',
+      targetId: sessionId,
+      meta: { providerId: 'wechat' },
+      ipAddress,
+      userAgent,
     });
 
     return {
@@ -182,6 +209,13 @@ export class NativeWechatAuthService {
           data: { image: profile.headimgurl },
         });
       }
+    });
+
+    this.operationLog.record({
+      userId,
+      action: 'auth.oauth_link',
+      summary: '绑定微信账号',
+      meta: { providerId: 'wechat' },
     });
 
     return {

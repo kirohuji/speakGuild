@@ -3,13 +3,17 @@ import { Cron } from '@nestjs/schedule';
 import { hashPassword } from 'better-auth/crypto';
 import * as bcrypt from 'bcryptjs';
 import { PrismaService } from '../../common/prisma/prisma.service';
+import { OperationLogService } from '../operation-log/operation-log.service';
 
 @Injectable()
 export class PasswordService {
   private readonly logger = new Logger(PasswordService.name);
   private readonly deletionGracePeriodMs = 7 * 24 * 60 * 60 * 1000;
 
-  constructor(private readonly prisma: PrismaService) {}
+  constructor(
+    private readonly prisma: PrismaService,
+    private readonly operationLog: OperationLogService,
+  ) {}
 
   /**
    * 发送前确认邮箱已注册。未注册时 Better Auth 仍会返回成功且不发信，
@@ -27,6 +31,12 @@ export class PasswordService {
         message: '该邮箱尚未注册',
       });
     }
+    this.operationLog.record({
+      userId: user.id,
+      action: 'auth.password_reset_request',
+      summary: '请求重置密码',
+      meta: { email: normalized },
+    });
     return { message: '邮箱已注册' };
   }
 
@@ -99,6 +109,13 @@ export class PasswordService {
       }),
     ]);
 
+    this.operationLog.record({
+      userId: user.id,
+      action: 'auth.password_reset',
+      summary: '通过验证码重置密码',
+      meta: { email },
+    });
+
     return { message: '密码重置成功' };
   }
 
@@ -141,6 +158,12 @@ export class PasswordService {
     await this.prisma.account.update({
       where: { id: account.id },
       data: { password: hashedPassword },
+    });
+
+    this.operationLog.record({
+      userId,
+      action: 'auth.password_change',
+      summary: '修改密码',
     });
 
     return { message: '密码修改成功' };
@@ -211,6 +234,13 @@ export class PasswordService {
       },
     });
 
+    this.operationLog.record({
+      userId,
+      action: 'account.delete_request',
+      summary: '申请注销账号',
+      meta: { deletionScheduledAt: scheduledAt.toISOString() },
+    });
+
     return {
       message: '注销申请已提交',
       deletionScheduledAt: scheduledAt,
@@ -225,6 +255,12 @@ export class PasswordService {
         deletionRequestedAt: null,
         deletionScheduledAt: null,
       },
+    });
+
+    this.operationLog.record({
+      userId,
+      action: 'account.delete_cancel',
+      summary: '取消注销申请',
     });
 
     return { message: '注销申请已取消' };

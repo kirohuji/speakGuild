@@ -4,6 +4,7 @@ import AdmZip = require('adm-zip');
 import { createHash } from 'crypto';
 import { FileAssetsService } from '../file-assets/file-assets.service';
 import { DictionaryAudioService } from '../dictionary/dictionary-audio.service';
+import { OperationLogService } from '../operation-log/operation-log.service';
 
 function sha256Buffer(buffer: Buffer) {
   return createHash('sha256').update(buffer).digest('hex');
@@ -171,6 +172,7 @@ export class LearningService {
     private readonly prisma: PrismaService,
     private readonly fileAssets: FileAssetsService,
     private readonly dictionaryAudio: DictionaryAudioService,
+    private readonly operationLog: OperationLogService,
   ) {}
 
   /**
@@ -1191,7 +1193,7 @@ export class LearningService {
     const completedObjectiveCount = Math.max(0, Math.floor(input.completedObjectiveCount ?? 0));
     const now = new Date();
 
-    return this.prisma.storyRecord.upsert({
+    const record = await this.prisma.storyRecord.upsert({
       where: { userId_episodeId: { userId, episodeId } },
       create: {
         userId,
@@ -1216,6 +1218,17 @@ export class LearningService {
         xpEarned: 10,
       },
     });
+
+    this.operationLog.record({
+      userId,
+      action: 'learning.episode_complete',
+      summary: '完成故事剧集',
+      targetType: 'story_episode',
+      targetId: episodeId,
+      meta: { turnCount, usedChunkCount, completedObjectiveCount },
+    });
+
+    return record;
   }
 
   async getLearningUnitDetail(userId: string, unitId: string) {
@@ -2976,6 +2989,16 @@ export class LearningService {
       update: {},
     });
 
+    if (!existing) {
+      this.operationLog.record({
+        userId,
+        action: 'learning.unit_start',
+        summary: '开始学习单元',
+        targetType: 'learning_unit',
+        targetId: unitId,
+      });
+    }
+
     return record;
   }
 
@@ -2985,11 +3008,19 @@ export class LearningService {
     // Eligibility is determined by the installed package on the mobile client.
     // Do not inspect the mutable Scene here: unpublished editor changes must
     // never invalidate an offline package the user has already downloaded.
-    return this.prisma.userSceneProgress.upsert({
+    const record = await this.prisma.userSceneProgress.upsert({
       where: { userId_sceneId: { userId, sceneId: unitId } },
       create: { userId, sceneId: unitId, readiness: 100, mastery: 100 },
       update: { readiness: 100, mastery: 100 },
     });
+    this.operationLog.record({
+      userId,
+      action: 'learning.unit_complete',
+      summary: '完成学习单元',
+      targetType: 'learning_unit',
+      targetId: unitId,
+    });
+    return record;
   }
 
   /**
@@ -3008,6 +3039,13 @@ export class LearningService {
       (this.prisma as any).userDailyPracticeAttempt.deleteMany({ where: { userId, packId: unitId } }),
       (this.prisma as any).userDailyPracticeRun.deleteMany({ where: { userId, packIds: { has: unitId } } }),
     ]);
+    this.operationLog.record({
+      userId,
+      action: 'learning.unit_quit',
+      summary: '退出学习单元',
+      targetType: 'learning_unit',
+      targetId: unitId,
+    });
     return { success: true };
   }
 
@@ -3030,7 +3068,7 @@ export class LearningService {
     await (this.prisma as any).userDailyPracticeRun.deleteMany({ where: { userId, packIds: { has: unitId } } });
 
     // 重建初始进度，回到「未完成」
-    return this.prisma.userSceneProgress.create({
+    const record = await this.prisma.userSceneProgress.create({
       data: {
         userId,
         sceneId: unitId,
@@ -3042,6 +3080,16 @@ export class LearningService {
         mastery: 0,
       },
     });
+
+    this.operationLog.record({
+      userId,
+      action: 'learning.unit_restart',
+      summary: '重新学习单元',
+      targetType: 'learning_unit',
+      targetId: unitId,
+    });
+
+    return record;
   }
 
   private async getCurrentVocabLearned(userId: string, sceneId: string): Promise<number> {

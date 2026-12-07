@@ -1,12 +1,16 @@
 import { Injectable, Logger, NotFoundException } from '@nestjs/common';
 import { PrismaService } from '../../common/prisma/prisma.service';
 import { SubmitPracticeTurnDto, SubmitRecordingDto } from './dto/english-practice.dto';
+import { OperationLogService } from '../operation-log/operation-log.service';
 
 @Injectable()
 export class EnglishPracticeService {
   private readonly logger = new Logger(EnglishPracticeService.name);
 
-  constructor(private readonly prisma: PrismaService) {}
+  constructor(
+    private readonly prisma: PrismaService,
+    private readonly operationLog: OperationLogService,
+  ) {}
 
   private buildObjectives(topic: {
     title: string;
@@ -296,7 +300,7 @@ export class EnglishPracticeService {
     const objectivesSnapshot = this.buildObjectives(topic);
 
     // select 只返回前端实际需要的字段（前端只用 id）
-    return this.prisma.practiceSession.create({
+    const session = await this.prisma.practiceSession.create({
       data: {
         userId,
         topicId: topic.id,
@@ -322,6 +326,17 @@ export class EnglishPracticeService {
         analyzedAt: true,
       },
     });
+
+    this.operationLog.record({
+      userId,
+      action: 'practice.session_start',
+      summary: '开始练习会话',
+      targetType: 'practice_session',
+      targetId: session.id,
+      meta: { topicId: topic.id, sceneId: topic.sceneId },
+    });
+
+    return session;
   }
 
   async submitPracticeTurn(userId: string, sessionId: string, dto: SubmitPracticeTurnDto) {
@@ -392,6 +407,14 @@ export class EnglishPracticeService {
         },
         create: { userId, date: new Date(), count: 1 },
         update: { count: { increment: 1 } },
+      });
+      this.operationLog.record({
+        userId,
+        action: 'practice.session_complete',
+        summary: '完成练习会话',
+        targetType: 'practice_session',
+        targetId: sessionId,
+        meta: { topicId: session.topicId, sceneId: session.sceneId },
       });
     }
 
