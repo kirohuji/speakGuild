@@ -1,9 +1,10 @@
 import { useMemo, useState, useRef, useEffect } from 'react'
-import { BookOpen, ClipboardCheck, Download, FilePenLine, FileText, Headphones, Languages, Loader2, Minus, Plus, Scissors, Sparkles, Target, Trash2, Upload, Play, Pause, Clock, Music, FileAudio, GripVertical, Volume2, Split, ChevronDown, X, Timer, History } from 'lucide-react'
+import { BookOpen, ClipboardCheck, Download, Eye, FilePenLine, FileText, Headphones, Languages, Loader2, Minus, Plus, Scissors, Sparkles, Target, Trash2, Upload, Play, Pause, Clock, Music, FileAudio, GripVertical, Volume2, Split, ChevronDown, X, Timer, History } from 'lucide-react'
 import { toast } from 'sonner'
 import { MarkdownEditor } from '@/components/common/markdown-editor'
 import { Badge } from '@/components/ui/badge'
 import { Button } from '@/components/ui/button'
+import { Dialog, DialogContent, DialogTitle } from '@/components/ui/dialog'
 import { Input } from '@/components/ui/input'
 import { Label } from '@/components/ui/label'
 import { Collapsible, CollapsibleContent, CollapsibleTrigger } from '@/components/ui/collapsible'
@@ -14,7 +15,8 @@ import { Textarea } from '@/components/ui/textarea'
 import { Tabs, TabsContent, TabsList, TabsTrigger } from '@/components/ui/tabs'
 import { cn } from '@/lib/cn'
 import { getFileAssetPrivateUrl } from '@/features/file-assets/api'
-import { createFileAssetReference } from '@/lib/file-asset-reference'
+import { createFileAssetReference, getFileAssetContentUrl } from '@/lib/file-asset-reference'
+import { ListeningPaperPdfPreview } from '@/features/learning/components/listening-paper-pdf-preview'
 import { synthesizeAsset, synthesizeEnttsAsset, type TtsProviderKey } from '@/lib/tts-api'
 import { usePreferencesStore } from '@/stores/preferences.store'
 import { type Scene, type TrainingTopic } from '../api-content-admin'
@@ -1351,6 +1353,34 @@ function ListeningFields({
   const pollCancelRef = useRef(false)
   const rafRef = useRef<number | null>(null)
   const showPaperPdf = topicType === 'cet4'
+  const paperPdfAssetId = typeof value.paperPdfAssetId === 'string' ? value.paperPdfAssetId.trim() : ''
+  const [paperPdfPreviewOpen, setPaperPdfPreviewOpen] = useState(false)
+  const [paperPdfPreviewUrl, setPaperPdfPreviewUrl] = useState<string | null>(null)
+  const [paperPdfPreviewLoading, setPaperPdfPreviewLoading] = useState(false)
+  const [paperPdfZoomPage, setPaperPdfZoomPage] = useState<number | null>(null)
+
+  const openPaperPdfPreview = async () => {
+    if (!paperPdfAssetId || paperPdfPreviewLoading) return
+    setPaperPdfPreviewOpen(true)
+    setPaperPdfPreviewLoading(true)
+    setPaperPdfPreviewUrl(null)
+    try {
+      let url = getFileAssetContentUrl(paperPdfAssetId)
+      try {
+        const fresh = await getFileAssetPrivateUrl(paperPdfAssetId)
+        if (typeof fresh?.url === 'string' && fresh.url.trim()) url = fresh.url.trim()
+      } catch {
+        // keep content URL fallback
+      }
+      if (!url) throw new Error('无法打开试卷 PDF')
+      setPaperPdfPreviewUrl(url)
+    } catch (error: any) {
+      toast.error(error?.message || '无法打开试卷 PDF')
+      setPaperPdfPreviewOpen(false)
+    } finally {
+      setPaperPdfPreviewLoading(false)
+    }
+  }
 
   const MIN_SENTENCE_DURATION_MS = 80
 
@@ -2098,30 +2128,88 @@ function ListeningFields({
               </p>
             </div>
           </div>
-          <FileUploadField
-            value={value.paperPdfAssetId ? createFileAssetReference(value.paperPdfAssetId) : ''}
-            accept="application/pdf,.pdf"
-            uploadLabel="上传试卷 PDF"
-            group="library"
-            placeholder="上传或粘贴 PDF 资源"
-            onUploaded={(_ref, assetId) => {
-              onChange({
-                listening: { ...value, paperPdfAssetId: assetId },
-                mediaAssetId,
-                transcript,
-              })
-              toast.success('试卷 PDF 已上传，请保存话题')
-            }}
-            onChange={(url) => {
-              if (!url) {
+          <div className="flex flex-col gap-3">
+            <FileUploadField
+              value={paperPdfAssetId ? createFileAssetReference(paperPdfAssetId) : ''}
+              accept="application/pdf,.pdf"
+              uploadLabel="上传试卷 PDF"
+              group="library"
+              placeholder="上传或粘贴 PDF 资源"
+              onUploaded={(_ref, assetId) => {
                 onChange({
-                  listening: { ...value, paperPdfAssetId: null },
+                  listening: { ...value, paperPdfAssetId: assetId },
                   mediaAssetId,
                   transcript,
                 })
+                toast.success('试卷 PDF 已上传，请保存话题')
+              }}
+              onChange={(url) => {
+                if (!url) {
+                  onChange({
+                    listening: { ...value, paperPdfAssetId: null },
+                    mediaAssetId,
+                    transcript,
+                  })
+                }
+              }}
+            />
+            <Button
+              type="button"
+              variant="outline"
+              size="sm"
+              className="w-fit gap-1.5"
+              disabled={!paperPdfAssetId || paperPdfPreviewLoading}
+              onClick={() => void openPaperPdfPreview()}
+            >
+              {paperPdfPreviewLoading ? <Loader2 className="size-3.5 animate-spin" /> : <Eye className="size-3.5" />}
+              {paperPdfPreviewLoading ? '正在打开预览' : '预览试卷'}
+            </Button>
+          </div>
+
+          <Dialog
+            open={paperPdfPreviewOpen}
+            onOpenChange={(open) => {
+              if (!open && paperPdfZoomPage !== null) {
+                setPaperPdfZoomPage(null)
+                return
+              }
+              setPaperPdfPreviewOpen(open)
+              if (!open) {
+                setPaperPdfPreviewUrl(null)
+                setPaperPdfPreviewLoading(false)
+                setPaperPdfZoomPage(null)
               }
             }}
-          />
+          >
+            <DialogContent
+              onEscapeKeyDown={(event) => {
+                if (paperPdfZoomPage !== null) {
+                  event.preventDefault()
+                  setPaperPdfZoomPage(null)
+                }
+              }}
+              className={cn(
+                'flex h-[100svh] max-w-none flex-col gap-0 overflow-hidden rounded-none border-0 p-0 text-foreground sm:h-[92svh] sm:max-w-6xl sm:rounded-2xl [&>button:last-child]:top-[calc(0.75rem+env(safe-area-inset-top,0px))]',
+                paperPdfZoomPage !== null && '[&>button:last-child]:hidden',
+              )}
+            >
+              <DialogTitle className="sr-only">四级听力试卷预览</DialogTitle>
+              <div className="flex shrink-0 items-center gap-3 px-4 pb-3 pr-16 pt-[calc(0.75rem+env(safe-area-inset-top,0px))]">
+                <div className="min-w-0 flex-1">
+                  <p className="truncate text-sm font-semibold">四级听力试卷预览</p>
+                  <p className="mt-0.5 text-xs text-muted-foreground">确认上传内容是否正确；可点击页面放大查看</p>
+                </div>
+                <span className="shrink-0 rounded-full bg-primary/10 px-3 py-1 text-xs font-semibold text-primary">PDF</span>
+              </div>
+              <ListeningPaperPdfPreview
+                url={paperPdfPreviewOpen ? paperPdfPreviewUrl : null}
+                loading={paperPdfPreviewLoading}
+                title="四级听力试卷预览"
+                zoomPage={paperPdfZoomPage}
+                onZoomPageChange={setPaperPdfZoomPage}
+              />
+            </DialogContent>
+          </Dialog>
         </div>
       )}
 
