@@ -3,7 +3,8 @@ import { Directory, Filesystem } from '@capacitor/filesystem'
 import { Expand, Loader2, X } from 'lucide-react'
 import { useTranslation } from 'react-i18next'
 import { getDocument, GlobalWorkerOptions, type PDFDocumentProxy, type RenderTask } from 'pdfjs-dist'
-import pdfWorkerUrl from 'pdfjs-dist/build/pdf.worker.min.mjs?url'
+// Vite ?worker 产出 .js chunk（nginx 默认 MIME 正确）；避免裸 .mjs?url 在生产被当成 octet-stream
+import PdfJsWorker from 'pdfjs-dist/build/pdf.worker.min.mjs?worker'
 import { Button } from '@/components/ui/button'
 import { cn } from '@/lib/cn'
 import { isNative } from '@/lib/native'
@@ -11,7 +12,7 @@ import { useIsMobile } from '@/hooks/use-mobile'
 import { isCachedPlaybackUrl } from '@/lib/offline/asset-cache.service'
 import { TEACHING_DOCUMENT_A4 } from '@/features/practice/components/teaching-document-export'
 
-GlobalWorkerOptions.workerSrc = pdfWorkerUrl
+GlobalWorkerOptions.workerPort = new PdfJsWorker()
 
 const A4_WIDTH = TEACHING_DOCUMENT_A4.widthPx
 const A4_HEIGHT = TEACHING_DOCUMENT_A4.heightPx
