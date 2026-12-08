@@ -1,4 +1,5 @@
-import type { DictionaryEntry } from '@/features/admin/api-dictionary'
+import type { DictionaryEntry, DictionarySearchResult } from '@/features/admin/api-dictionary'
+import { searchDictionary } from '@/features/admin/api-dictionary'
 import { get, post } from '@/lib/request'
 import { learningContentRepository } from '@/lib/offline'
 import { assetCacheService } from '@/lib/offline/asset-cache.service'
@@ -51,6 +52,177 @@ export async function cacheManagedDictionaryEntry(entry: DictionaryEntry): Promi
   rememberManagedEntry(key, entry)
 }
 
+export type OfflineWordExample = {
+  en: string
+  zh?: string
+  note?: string
+  audioUrl?: string | null
+}
+
+/** Normalized offline pack / library vocab (read-only via getVocabulary). */
+export type OfflineWordPack = {
+  word: string
+  meaning: string
+  description: string
+  phoneticUs: string
+  phoneticUk: string
+  audioUsUrl: string | null
+  audioUkUrl: string | null
+  examples: OfflineWordExample[]
+}
+
+function textOrEmpty(value: unknown): string {
+  return typeof value === 'string' ? value.trim() : ''
+}
+
+function normalizeOfflineExamples(value: unknown): OfflineWordExample[] {
+  let raw: unknown = value
+  if (typeof raw === 'string') {
+    const text = raw.trim()
+    try {
+      raw = JSON.parse(raw)
+    } catch {
+      return text ? [{ en: text }] : []
+    }
+  }
+  if (!Array.isArray(raw)) return []
+  return raw
+    .map((item) => {
+      if (typeof item === 'string') {
+        const en = item.trim()
+        return en ? { en } : null
+      }
+      if (!item || typeof item !== 'object') return null
+      const record = item as Record<string, unknown>
+      const en = textOrEmpty(record.en) || textOrEmpty(record.english) || textOrEmpty(record.sentence) || textOrEmpty(record.text)
+      if (!en) return null
+      const zh = textOrEmpty(record.zh) || textOrEmpty(record.cn) || textOrEmpty(record.chinese) || textOrEmpty(record.translation)
+      const note = textOrEmpty(record.note)
+      const audioUrl = textOrEmpty(record.audioUrl) || null
+      return {
+        en,
+        ...(zh ? { zh } : {}),
+        ...(note ? { note } : {}),
+        ...(audioUrl ? { audioUrl } : {}),
+      }
+    })
+    .filter(Boolean) as OfflineWordExample[]
+}
+
+/** Read-only: installed pack + saved expression snapshot. Does not mutate learning library. */
+export async function loadOfflineWordPack(word: string): Promise<OfflineWordPack | null> {
+  const key = word.trim()
+  if (!key) return null
+  const raw = await learningContentRepository.getVocabulary(key).catch(() => null)
+  if (!raw || typeof raw !== 'object') return null
+  const record = raw as Record<string, unknown>
+  const resolvedWord = textOrEmpty(record.word) || key
+  const meaning = textOrEmpty(record.meaning) || textOrEmpty(record.chineseTranslation)
+  const description = textOrEmpty(record.description)
+  const phoneticUs = textOrEmpty(record.phoneticUs) || textOrEmpty(record.phonetic)
+  const phoneticUk = textOrEmpty(record.phoneticUk)
+  const audioUsUrl = textOrEmpty(record.audioUsUrl) || textOrEmpty(record.audioUrl) || null
+  const audioUkUrl = textOrEmpty(record.audioUkUrl) || null
+  const examples = normalizeOfflineExamples(record.examples)
+  if (!meaning && !description && !phoneticUs && !phoneticUk && examples.length === 0) return null
+  return {
+    word: resolvedWord,
+    meaning,
+    description,
+    phoneticUs,
+    phoneticUk,
+    audioUsUrl,
+    audioUkUrl,
+    examples,
+  }
+}
+
+function toSuggestion(word: string, entry?: DictionaryEntry | null, fallback?: Partial<DictionarySearchResult>): DictionarySearchResult {
+  return {
+    word: word.trim(),
+    primaryDefinition: (entry ? firstDictionaryZh(entry) : '') || fallback?.primaryDefinition?.trim() || '',
+    primaryPOS: fallback?.primaryPOS?.trim() || '',
+    clusterCount: fallback?.clusterCount ?? 0,
+  }
+}
+
+/**
+ * Suggestions: offline pack/library first, then local managed cache, then online index,
+ * then exact `lookupManagedDictionary` (miss = generate + cache).
+ */
+export async function searchWordSuggestions(query: string): Promise<DictionarySearchResult[]> {
+  const q = query.trim()
+  if (!q) return []
+  const lower = q.toLowerCase()
+
+  const [offlinePack, offlineDict, online] = await Promise.all([
+    learningContentRepository.searchVocabulary(q).catch(() => [] as any[]),
+    learningContentRepository.searchDictionaryEntries(q).catch(() => [] as Array<{ word: string; data: any }>),
+    searchDictionary(q).catch(() => [] as DictionarySearchResult[]),
+  ])
+
+  const byWord = new Map<string, DictionarySearchResult>()
+
+  for (const item of offlinePack) {
+    const word = String(item?.word ?? '').trim()
+    if (!word) continue
+    byWord.set(word.toLowerCase(), toSuggestion(word, null, {
+      primaryDefinition: String(item?.meaning ?? '').trim(),
+      primaryPOS: '',
+      clusterCount: 0,
+    }))
+  }
+
+  for (const item of offlineDict) {
+    const word = String(item.word ?? '').trim()
+    if (!word) continue
+    const data = isManagedDictionaryPayload(item.data) ? item.data : null
+    const prev = byWord.get(word.toLowerCase())
+    byWord.set(word.toLowerCase(), toSuggestion(word, data, prev))
+  }
+
+  for (const item of online) {
+    const key = item.word.trim().toLowerCase()
+    if (!key) continue
+    const prev = byWord.get(key)
+    byWord.set(key, toSuggestion(item.word, null, {
+      primaryDefinition: prev?.primaryDefinition || item.primaryDefinition,
+      primaryPOS: prev?.primaryPOS || item.primaryPOS,
+      clusterCount: Math.max(prev?.clusterCount || 0, item.clusterCount || 0),
+    }))
+  }
+
+  if (/^[a-zA-Z][a-zA-Z'-]*$/.test(q)) {
+    if (!byWord.has(lower) || !byWord.get(lower)?.primaryDefinition) {
+      const pack = await loadOfflineWordPack(q).catch(() => null)
+      if (pack) {
+        byWord.set(pack.word.toLowerCase(), toSuggestion(pack.word, null, {
+          primaryDefinition: pack.meaning || byWord.get(pack.word.toLowerCase())?.primaryDefinition,
+        }))
+      }
+    }
+    if (!byWord.has(lower) || !byWord.get(lower)?.primaryDefinition) {
+      const exact = await lookupManagedDictionary(q).catch(() => null)
+      if (exact?.word) {
+        byWord.set(exact.word.toLowerCase(), toSuggestion(exact.word, exact, byWord.get(exact.word.toLowerCase())))
+      }
+    }
+  }
+
+  return [...byWord.values()]
+    .sort((a, b) => {
+      const aWord = a.word.toLowerCase()
+      const bWord = b.word.toLowerCase()
+      const aPrefix = aWord.startsWith(lower) ? 0 : 1
+      const bPrefix = bWord.startsWith(lower) ? 0 : 1
+      if (aPrefix !== bPrefix) return aPrefix - bPrefix
+      if (aWord === lower) return -1
+      if (bWord === lower) return 1
+      return aWord.localeCompare(bWord)
+    })
+    .slice(0, 20)
+}
+
 function sortedDictionarySenses(entry: DictionaryEntry | null | undefined) {
   if (!entry) return []
   const fromClusters = (entry.senseClusters ?? [])
@@ -81,6 +253,71 @@ export function dictionaryMeanings(
       chineseGloss: sense.translations?.zh?.trim() || sense.definition?.trim() || '',
     }))
     .filter((item) => item.chineseGloss)
+}
+
+function posTokenForHeader(partOfSpeech: string): string {
+  const raw = partOfSpeech.trim().toLowerCase()
+  if (!raw) return ''
+  if (/^(modal\s+v\.|v\.|verb)\b/.test(raw) || raw.includes('verb')) return 'v.'
+  if (/^(n\.|noun)\b/.test(raw) || raw.includes('noun')) return 'n.'
+  if (/^(adj\.|adjective)\b/.test(raw) || raw.includes('adj')) return 'adj.'
+  if (/^(adv\.|adverb)\b/.test(raw) || raw.includes('adv')) return 'adv.'
+  if (/^(pron\.|pronoun)\b/.test(raw) || raw.includes('pron')) return 'pron.'
+  if (/^(prep\.|preposition)\b/.test(raw) || raw.includes('prep')) return 'prep.'
+  if (/^(conj\.|conjunction)\b/.test(raw) || raw.includes('conj')) return 'conj.'
+  if (/^(interj\.|int\.|interjection)\b/.test(raw) || raw.includes('interj')) return 'interj.'
+  if (/^(det\.|determiner)\b/.test(raw) || raw.includes('det')) return 'det.'
+  if (/^(art\.|article)\b/.test(raw) || raw.includes('article')) return 'art.'
+  if (/^(phr\.|phrase)\b/.test(raw) || raw.includes('phr')) return 'phr.'
+  if (/^(num\.|number)\b/.test(raw) || raw.includes('num')) return 'num.'
+  return ''
+}
+
+/**
+ * Build a WordMeaningLines-compatible string: `v.给 / n.礼物`.
+ * Prefer pack/library meaning; else managed senses with POS; else plain zh / enrich.
+ */
+export function formatWordLookupMeaning(input: {
+  packMeaning?: string | null
+  entry?: DictionaryEntry | null
+  enrichTranslation?: string | null
+  enrichMeanings?: Array<{ partOfSpeech: string; chineseGloss: string }> | null
+}): string {
+  const pack = input.packMeaning?.trim() || ''
+  if (pack) return pack
+
+  const grouped = new Map<string, string[]>()
+  for (const item of dictionaryMeanings(input.entry)) {
+    const token = posTokenForHeader(item.partOfSpeech) || 'phr.'
+    const list = grouped.get(token) ?? []
+    if (!list.includes(item.chineseGloss)) list.push(item.chineseGloss)
+    grouped.set(token, list)
+  }
+  if (grouped.size > 0) {
+    return [...grouped.entries()]
+      .map(([token, glosses]) => `${token}${glosses.join('；')}`)
+      .join(' / ')
+  }
+
+  const enrichLine = input.enrichTranslation?.trim() || ''
+  if (enrichLine) return enrichLine
+
+  const enrichGrouped = new Map<string, string[]>()
+  for (const item of input.enrichMeanings ?? []) {
+    const gloss = item.chineseGloss?.trim()
+    if (!gloss) continue
+    const token = posTokenForHeader(item.partOfSpeech) || 'phr.'
+    const list = enrichGrouped.get(token) ?? []
+    if (!list.includes(gloss)) list.push(gloss)
+    enrichGrouped.set(token, list)
+  }
+  if (enrichGrouped.size > 0) {
+    return [...enrichGrouped.entries()]
+      .map(([token, glosses]) => `${token}${glosses.join('；')}`)
+      .join(' / ')
+  }
+
+  return firstDictionaryZh(input.entry)
 }
 
 /** Example sentences from managed dictionary senses. */

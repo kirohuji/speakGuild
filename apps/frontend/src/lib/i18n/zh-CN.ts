@@ -697,6 +697,14 @@ const zhCN = {
       licenseAria: '查看营业执照',
       licenseAlt: '营业执照',
     },
+    wordSearch: {
+      title: '查词',
+      placeholder: '搜索单词',
+      emptyHistory: '暂无查询历史',
+      clearHistory: '清空查询历史',
+      noResults: '未找到匹配单词',
+      addToLibrary: '收藏',
+    },
     common: {
       loading: '加载中...',
       error: '请求失败',

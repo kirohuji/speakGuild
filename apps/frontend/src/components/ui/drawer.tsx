@@ -87,12 +87,18 @@ const DrawerContent = React.forwardRef<
       ref={ref}
       data-keyboard-overlay="bottom"
       className={cn(
-        "fixed inset-x-0 bottom-0 z-50 mt-24 flex h-auto flex-col rounded-t-[10px] border-0 bg-background app-surface outline-none ring-0 focus:outline-none focus:ring-0 focus-visible:outline-none focus-visible:ring-0",
+        "fixed z-50 flex h-auto flex-col border-0 bg-background app-surface outline-none ring-0 focus:outline-none focus:ring-0 focus-visible:outline-none focus-visible:ring-0",
+        "data-[vaul-drawer-direction=bottom]:inset-x-0 data-[vaul-drawer-direction=bottom]:bottom-0 data-[vaul-drawer-direction=bottom]:mt-24 data-[vaul-drawer-direction=bottom]:rounded-t-[10px]",
+        "data-[vaul-drawer-direction=top]:inset-x-0 data-[vaul-drawer-direction=top]:top-0 data-[vaul-drawer-direction=top]:mb-24 data-[vaul-drawer-direction=top]:rounded-b-[10px]",
+        "data-[vaul-drawer-direction=left]:inset-y-0 data-[vaul-drawer-direction=left]:left-0 data-[vaul-drawer-direction=left]:rounded-r-[10px]",
+        "data-[vaul-drawer-direction=right]:inset-y-0 data-[vaul-drawer-direction=right]:right-0 data-[vaul-drawer-direction=right]:rounded-l-[10px]",
         className
       )}
       {...props}
     >
-      {showHandle && <div className="mx-auto mt-4 h-2 w-[100px] rounded-full bg-muted" />}
+      {showHandle && (
+        <div className="mx-auto mt-4 h-2 w-[100px] rounded-full bg-muted data-[vaul-drawer-direction=top]:mb-4 data-[vaul-drawer-direction=top]:mt-0" />
+      )}
       <DrawerDescription className="sr-only" />
       {children}
     </DrawerPrimitive.Content>

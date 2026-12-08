@@ -697,6 +697,14 @@ const ja = {
       licenseAria: '営業許可証を表示',
       licenseAlt: '営業許可証',
     },
+    wordSearch: {
+      title: '単語検索',
+      placeholder: '単語を検索',
+      emptyHistory: '検索履歴はありません',
+      clearHistory: '検索履歴を消去',
+      noResults: '一致する単語がありません',
+      addToLibrary: '保存',
+    },
     common: {
       loading: '読み込み中...',
       error: 'リクエスト失敗',

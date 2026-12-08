@@ -697,6 +697,14 @@ const en = {
       licenseAria: 'View business license',
       licenseAlt: 'Business license',
     },
+    wordSearch: {
+      title: 'Look up',
+      placeholder: 'Search a word',
+      emptyHistory: 'No search history yet',
+      clearHistory: 'Clear search history',
+      noResults: 'No matching words',
+      addToLibrary: 'Save',
+    },
     common: {
       loading: 'Loading...',
       error: 'Request failed',

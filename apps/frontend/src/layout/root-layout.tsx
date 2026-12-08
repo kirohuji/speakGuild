@@ -26,6 +26,7 @@ import { isDevHost } from '@/lib/dev-host'
 import { useOnlineStatus } from '@/hooks/use-online-status'
 import { ImmersiveSessionHost } from '@/features/learning/components/immersive-player/immersive-session-host'
 import { ListeningPracticeSessionHost } from '@/features/learning/audio/listening-practice-session-host'
+import { WordSearchDrawer } from '@/components/common/word-search-drawer'
 
 const ROUTE_SCROLL_POSITIONS_KEY = 'manyu:route-scroll-positions:v1'
 
@@ -225,6 +226,7 @@ export function RootLayout() {
       {!isAuthPage && <AppUpdateDialog />}
       {!isAuthPage && <ImmersiveSessionHost />}
       {!isAuthPage && <ListeningPracticeSessionHost />}
+      {!isAuthPage && <WordSearchDrawer />}
       <Drawer open={profileDrawerOpen} onOpenChange={setProfileDrawerOpen}>
         <DrawerContent className="flex h-[88svh] flex-col rounded-t-[28px] bg-background app-surface">
           <DrawerHeader className="shrink-0 px-4 pb-1 pt-2 text-left">

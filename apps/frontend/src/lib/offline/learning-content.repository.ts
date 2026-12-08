@@ -759,6 +759,20 @@ export const learningContentRepository = {
     return localDb.get('dictionary_entries', word.toLowerCase())
   },
 
+  async searchDictionaryEntries(query: string): Promise<Array<{ word: string; data: any }>> {
+    const q = query.trim().toLowerCase()
+    if (!q) return []
+    const rows = await localDb.list<any>('dictionary_entries')
+    return rows
+      .map((row) => {
+        const word = String(row?.word || row?.id || row?.data?.word || '').trim()
+        const data = row?.data ?? row
+        return { word, data }
+      })
+      .filter((item) => item.word && item.word.toLowerCase().includes(q))
+      .slice(0, 40)
+  },
+
   async saveDictionaryEntry(word: string, entry: any): Promise<void> {
     await localDb.put('dictionary_entries', {
       id: word.toLowerCase(),
