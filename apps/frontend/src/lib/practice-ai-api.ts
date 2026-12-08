@@ -25,6 +25,8 @@ export interface WordEnrichmentResult {
   meanings: Array<{ partOfSpeech: string; chineseGloss: string }>
   examples: WordExampleItem[]
   memoryTip: string
+  /** AI 四小节讲解（词典仅作证据）；语料库词条会直接带回 description */
+  description?: string
 }
 
 /** 上传录音 → Whisper 转写 */
@@ -42,18 +44,31 @@ export const transcribeRecording = (
   }) as any
 }
 
-/** 单词增强：中文释义 + 分级例句（带内存缓存） */
+/** 单词增强：AI 学习卡（讲解/例句），词典仅作证据。独立 key，避免覆盖 managed dictionary_entries。 */
 const _wordCache = new Map<string, WordEnrichmentResult>()
+/** v2：不再把 dictionary 义项/例句当学习卡缓存；旧 enrich: 键可忽略。 */
+const enrichStoreKey = (word: string) => `enrich:v2:${word.toLowerCase().trim()}`
+
+function isEnrichmentPayload(value: unknown): value is WordEnrichmentResult {
+  if (!value || typeof value !== 'object') return false
+  const record = value as Record<string, unknown>
+  return typeof record.chineseTranslation === 'string'
+    || typeof record.memoryTip === 'string'
+    || typeof record.description === 'string'
+}
+
 export async function enrichWord(
   word: string,
   englishDefinitions?: string
 ): Promise<WordEnrichmentResult> {
-  const key = word.toLowerCase()
+  const key = word.toLowerCase().trim()
   if (_wordCache.has(key)) return _wordCache.get(key)!
-  const cached = await learningContentRepository.getDictionaryEntry(key) as { data?: WordEnrichmentResult } | null
-  if (cached?.data) {
-    _wordCache.set(key, cached.data)
-    return cached.data
+  const storeKey = enrichStoreKey(key)
+  const cachedRow = await learningContentRepository.getDictionaryEntry(storeKey)
+  const cachedData = (cachedRow?.data ?? cachedRow) as WordEnrichmentResult | null
+  if (cachedData && isEnrichmentPayload(cachedData)) {
+    _wordCache.set(key, cachedData)
+    return cachedData
   }
 
   try {
@@ -65,10 +80,10 @@ export async function enrichWord(
       failureCooldownMs: 60_000,
     })
     _wordCache.set(key, data)
-    await learningContentRepository.saveDictionaryEntry(key, data)
+    await learningContentRepository.saveDictionaryEntry(storeKey, data)
     return data
   } catch (error) {
-    if (cached?.data) return cached.data
+    if (cachedData && isEnrichmentPayload(cachedData)) return cachedData
     throw error
   }
 }

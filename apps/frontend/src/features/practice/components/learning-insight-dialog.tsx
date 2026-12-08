@@ -31,8 +31,8 @@ import { cn } from '@/lib/cn'
 import { useBgmSuppress } from '@/lib/bgm-suppress'
 import { MarkdownContent } from '@/features/system/components/markdown-content'
 import { isIOS } from '@/lib/native'
-import { get } from '@/lib/request'
 import { enrichWord, type WordEnrichmentResult } from '@/lib/practice-ai-api'
+import { lookupManagedDictionary } from '@/lib/dictionary-lookup'
 import { learningContentRepository } from '@/lib/offline'
 import { audioDiag } from '@/lib/offline/audio-playback-diag'
 import { deferredPackAssetService } from '@/lib/offline/deferred-pack-asset.service'
@@ -98,8 +98,6 @@ type PatternInsight = {
 
 export type LearningInsightItem = VocabularyInsight | ChunkInsight | PatternInsight
 
-const dictionaryCache = new Map<string, DictionaryEntry | null>()
-
 const POS_LABELS_CN: Record<string, string> = {
   noun: '名',
   verb: '动',
@@ -126,27 +124,6 @@ const POS_LABELS: Record<string, string> = {
   determiner: 'det.',
   article: 'art.',
   other: '',
-}
-
-async function lookupManagedDictionary(word: string): Promise<DictionaryEntry | null> {
-  const key = word.toLowerCase().trim()
-  if (!key) return null
-  if (dictionaryCache.has(key)) return dictionaryCache.get(key)!
-  const localEntry = await learningContentRepository.getDictionaryEntry(key)
-  const localData = localEntry?.data ?? localEntry
-  if (localData?.word || localData?.senseClusters || localData?.senses) {
-    dictionaryCache.set(key, localData as DictionaryEntry)
-    return localData as DictionaryEntry
-  }
-  try {
-    const entry = await get<DictionaryEntry>(`/dictionary/${encodeURIComponent(key)}`)
-    await learningContentRepository.saveDictionaryEntry(key, entry)
-    dictionaryCache.set(key, entry)
-    return entry
-  } catch {
-    dictionaryCache.set(key, null)
-    return null
-  }
 }
 
 function textOrEmpty(value: unknown) {

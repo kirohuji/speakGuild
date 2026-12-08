@@ -19,6 +19,7 @@ export interface DictionaryExample {
   zh: string;
   source: 'wiktionary' | 'ai_generated';
   relevance: 'high' | 'medium' | 'low';
+  audioUrl?: string;
 }
 
 export interface DictionarySense {

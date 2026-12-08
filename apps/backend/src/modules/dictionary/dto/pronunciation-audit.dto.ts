@@ -67,6 +67,33 @@ export class GeneratePronunciationAudioDto {
   gender: 'female' | 'male' = 'female';
 }
 
+/** Authenticated user: ensure pronunciation audio exists (default US female). */
+export class EnsurePronunciationAudioDto {
+  @IsOptional()
+  @IsIn(['uk', 'us'])
+  type: 'uk' | 'us' = 'us';
+
+  @IsOptional()
+  @IsIn(['female', 'male'])
+  gender: 'female' | 'male' = 'female';
+}
+
+/** Authenticated user: ensure one example sentence has playable audio. */
+export class EnsureExampleAudioDto {
+  @IsString()
+  @MaxLength(500)
+  @Transform(({ value }) => typeof value === 'string' ? value.trim() : value)
+  text!: string;
+
+  @IsOptional()
+  @IsIn(['uk', 'us'])
+  type: 'uk' | 'us' = 'us';
+
+  @IsOptional()
+  @IsIn(['female', 'male'])
+  gender: 'female' | 'male' = 'female';
+}
+
 export class LockHighConfidencePronunciationsDto {
   @IsArray()
   @ArrayMinSize(1)

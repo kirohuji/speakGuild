@@ -4,6 +4,8 @@ import { DictionaryService } from './dictionary.service';
 import { requireAuthSession } from '../auth/session.util';
 import {
   ClearPronunciationQueryDto,
+  EnsureExampleAudioDto,
+  EnsurePronunciationAudioDto,
   GeneratePronunciationAudioDto,
   LockHighConfidencePronunciationsDto,
   ManualPronunciationDto,
@@ -70,6 +72,39 @@ export class DictionaryController {
       return { code: 403, message: 'Admin only', data: null };
     }
     const result = await this.dictionaryService.generatePronunciationAudio(word, dto.type, dto.gender);
+    return { code: 200, message: 'success', data: result };
+  }
+
+  /** Authenticated: ensure pronunciation audio for lookup playback (gap-fill + persist). */
+  @Post(':word/audio/ensure-pronunciation')
+  async ensurePronunciationAudio(
+    @Req() req: Request,
+    @Param('word') word: string,
+    @Body() dto: EnsurePronunciationAudioDto,
+  ) {
+    await requireAuthSession(req);
+    const entry = await this.dictionaryService.ensurePronunciationAudio(
+      word,
+      dto.type ?? 'us',
+      dto.gender ?? 'female',
+    );
+    return { code: 200, message: 'success', data: { entry } };
+  }
+
+  /** Authenticated: ensure example sentence audio for lookup playback (gap-fill + persist). */
+  @Post(':word/audio/ensure-example')
+  async ensureExampleAudio(
+    @Req() req: Request,
+    @Param('word') word: string,
+    @Body() dto: EnsureExampleAudioDto,
+  ) {
+    await requireAuthSession(req);
+    const result = await this.dictionaryService.ensureExampleAudio(
+      word,
+      dto.text,
+      dto.type ?? 'us',
+      dto.gender ?? 'female',
+    );
     return { code: 200, message: 'success', data: result };
   }
 

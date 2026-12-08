@@ -97,6 +97,8 @@ export interface CleanedExample {
   zh: string;
   source: 'wiktionary' | 'ai_generated';
   relevance: 'high' | 'medium' | 'low';
+  /** On-demand ENTTS asset:// URL; filled when a user first plays the example. */
+  audioUrl?: string;
 }
 
 export interface CleanedPronunciation {

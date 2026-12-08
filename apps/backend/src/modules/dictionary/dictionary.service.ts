@@ -1,8 +1,9 @@
+import { createHash } from 'crypto';
 import { BadRequestException, Injectable, Logger, NotFoundException } from '@nestjs/common';
 import { PrismaService } from '../../common/prisma/prisma.service';
 import { DictionaryPipelineService } from './dictionary-pipeline.service';
 import { DictionaryClusteringService } from './dictionary-clustering.service';
-import type { CleanedPronunciation, SenseCluster } from './dictionary.types';
+import type { CleanedExample, CleanedPronunciation, CleanedSense, SenseCluster } from './dictionary.types';
 import type { PronunciationAuditFilter, PronunciationProvider, PronunciationScope } from './dto/pronunciation-audit.dto';
 import { isCanonicalBroadIpa, isStandardBroadIpa, normalizeBroadIpa } from './dictionary-ipa.util';
 import { DictionaryAudioService } from './dictionary-audio.service';
@@ -536,6 +537,140 @@ export class DictionaryService {
       select: { word: true, sourceUrl: true, pronunciations: true },
     });
     return this.toPronunciationAuditItem(updated);
+  }
+
+  /** Authenticated lookup path: ensure pronunciation audio exists and return the managed entry. */
+  async ensurePronunciationAudio(
+    word: string,
+    type: 'uk' | 'us' = 'us',
+    gender: 'female' | 'male' = 'female',
+  ) {
+    const lookedUp = await this.lookupWord(word);
+    if (!lookedUp) throw new NotFoundException(`Word "${word}" not found`);
+    await this.generatePronunciationAudio(lookedUp.word, type, gender);
+    return this.getPublicEntry(lookedUp.word);
+  }
+
+  /** Authenticated lookup path: ensure one example sentence has audio on the managed entry. */
+  async ensureExampleAudio(
+    word: string,
+    text: string,
+    type: 'uk' | 'us' = 'us',
+    gender: 'female' | 'male' = 'female',
+  ) {
+    const lookedUp = await this.lookupWord(word);
+    if (!lookedUp) throw new NotFoundException(`Word "${word}" not found`);
+    const key = lookedUp.word;
+    const exampleText = text.trim();
+    if (!exampleText) throw new BadRequestException('例句英文不能为空');
+    const normalized = exampleText.toLowerCase();
+
+    const entry = await this.prisma.dictionaryEntry.findUnique({
+      where: { word: key },
+      select: { senseClusters: true },
+    });
+    if (!entry) throw new NotFoundException(`Word "${key}" not found`);
+
+    const clusters = Array.isArray(entry.senseClusters)
+      ? structuredClone(entry.senseClusters) as unknown as SenseCluster[]
+      : [];
+
+    let matched: CleanedExample | null = null;
+    for (const cluster of clusters) {
+      for (const sense of cluster.senses ?? []) {
+        for (const example of sense.examples ?? []) {
+          if ((example.en ?? '').trim().toLowerCase() === normalized) {
+            matched = example;
+            break;
+          }
+        }
+        if (matched) break;
+      }
+      if (matched) break;
+    }
+
+    if (matched?.audioUrl?.trim()) {
+      return { audioUrl: matched.audioUrl.trim(), entry: await this.getPublicEntry(key) };
+    }
+
+    const hash = createHash('sha1').update(normalized).digest('hex').slice(0, 12);
+    const audioUrl = await this.dictionaryAudio.generate(exampleText, type, gender, {
+      bizType: 'dictionary_example_audio',
+      bizId: `dict-ex:${key}:${hash}`,
+      filenamePrefix: `${key}-ex-${hash}`,
+    });
+
+    if (matched) {
+      matched.audioUrl = audioUrl;
+    } else {
+      const targetSense = this.pickSenseForExampleAppend(clusters);
+      const nextExample: CleanedExample = {
+        en: exampleText,
+        zh: '',
+        source: 'ai_generated',
+        relevance: 'medium',
+        audioUrl,
+      };
+      if (targetSense) {
+        targetSense.examples = [...(targetSense.examples ?? []), nextExample];
+      } else {
+        const senseId = `sense:lookup:${key}`;
+        const clusterId = `cluster:lookup:${key}`;
+        const sense: CleanedSense = {
+          id: senseId,
+          clusterId,
+          definition: exampleText,
+          partOfSpeech: 'other',
+          examples: [nextExample],
+          synonyms: [],
+          antonyms: [],
+          translations: { zh: '' },
+          intraClusterRank: 0,
+          tags: [],
+          subsenses: [],
+        };
+        clusters.push({
+          id: clusterId,
+          label: 'Examples',
+          posBucket: 'other',
+          senses: [sense],
+          rank: clusters.length,
+        });
+      }
+    }
+
+    await this.prisma.dictionaryEntry.update({
+      where: { word: key },
+      data: { senseClusters: clusters as any },
+    });
+
+    return { audioUrl, entry: await this.getPublicEntry(key) };
+  }
+
+  private pickSenseForExampleAppend(clusters: SenseCluster[]): CleanedSense | null {
+    const sorted = clusters.slice().sort((a, b) => a.rank - b.rank);
+    for (const cluster of sorted) {
+      const sense = cluster.senses?.[0];
+      if (sense) return sense;
+    }
+    return null;
+  }
+
+  private async getPublicEntry(word: string) {
+    const key = word.toLowerCase().trim();
+    const entry = await this.prisma.dictionaryEntry.findUnique({ where: { word: key } });
+    if (!entry) throw new NotFoundException(`Word "${key}" not found`);
+    return {
+      word: entry.word,
+      language: entry.language,
+      sourceUrl: entry.sourceUrl,
+      pronunciations: entry.pronunciations,
+      senseClusters: entry.senseClusters,
+      senses: entry.senses,
+      entrySynonyms: entry.entrySynonyms,
+      wordForms: entry.wordForms,
+      aiReviewed: entry.aiReviewed,
+    };
   }
 
   /** Migrate one legacy external pronunciation URL into the managed file library. */

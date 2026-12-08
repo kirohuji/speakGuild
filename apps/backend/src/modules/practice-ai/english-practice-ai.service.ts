@@ -1667,54 +1667,227 @@ Return ONLY a JSON object (no markdown):
     }
   }
 
-  /** @deprecated Use DictionaryService.lookupWord() instead. Reads from dictionary_entry cache if available. */
-  async enrichWord(word: string, _englishDefinitions?: string) {
+  /**
+   * On-demand learning card for word lookup.
+   * Managed dictionary / external defs are evidence only — 讲解 and 例句 are AI learner content
+   * (same philosophy as AdminContentAiService.enrichVocabulary). Prefer existing vocabulary corpus when present.
+   */
+  async enrichWord(word: string, englishDefinitions?: string): Promise<WordEnrichmentData> {
     const key = word.toLowerCase().trim();
+    if (!key) {
+      return { chineseTranslation: '', meanings: [], examples: [], memoryTip: '', description: '' };
+    }
 
-    // Check new dictionary_entry cache
-    const cached = await this.prisma.dictionaryEntry.findUnique({ where: { word: key } });
-    if (cached) {
-      const clusters = cached.senseClusters as any[];
-      const primaryCluster = clusters?.find((c: any) => c.rank === 1);
-      const primarySense = primaryCluster?.senses?.[0];
+    const vocab = await this.prisma.vocabulary.findUnique({
+      where: { word: key },
+      select: {
+        meaning: true,
+        description: true,
+        phoneticUs: true,
+        phoneticUk: true,
+        examples: true,
+        definitionEn: true,
+        partOfSpeech: true,
+      },
+    });
+    const vocabExamples = this.normalizeVocabExamples(vocab?.examples);
+    if (vocab && (vocab.description?.trim() || vocabExamples.length > 0)) {
       return {
-        chineseTranslation: primarySense?.translations?.zh ?? '',
-        phonetic: (cached.pronunciations as any[])?.find((p: any) => p.isPreferred)?.ipa ?? '',
+        chineseTranslation: vocab.meaning?.trim() || '',
+        phonetic: vocab.phoneticUs?.trim() || vocab.phoneticUk?.trim() || '',
         audioUrl: '',
-        meanings: clusters?.flatMap((c: any) =>
-          c.senses?.map((s: any) => ({
-            partOfSpeech: s.partOfSpeech,
-            chineseGloss: s.translations?.zh ?? s.definition,
-          })) ?? []
-        ) ?? [],
-        examples: clusters?.flatMap((c: any) =>
-          c.senses?.flatMap((s: any) =>
-            (s.examples ?? []).map((e: any) => ({ en: e.en, zh: e.zh, level: e.relevance }))
-          ) ?? []
-        ) ?? [],
+        meanings: this.meaningsFromVocabMeaning(vocab.meaning, vocab.partOfSpeech),
+        examples: vocabExamples,
         memoryTip: '',
+        description: vocab.description?.trim() || '',
       };
     }
 
-    // Fallback: old dictionaryapi.dev
-    const dictResult = await this.enrichFromDictionary(key);
-    if (dictResult) {
-      const translated = await this.batchTranslate(word, dictResult.examples);
+    const cached = await this.prisma.dictionaryEntry.findUnique({ where: { word: key } });
+    const evidence = this.dictionaryEvidence(cached, englishDefinitions);
+    const phonetic = this.preferredDictionaryIpa(cached);
+
+    try {
+      return await this.enrichLearningCardFromEvidence(key, evidence, phonetic);
+    } catch (error: any) {
+      this.logger.warn(`enrichWord AI failed for "${key}": ${error?.message || error}`);
+      // Last resort: legacy free dictionary / pure AI tip card
+      const dictResult = await this.enrichFromDictionary(key);
+      if (dictResult) {
+        const translated = await this.batchTranslate(word, dictResult.examples);
+        return {
+          chineseTranslation: translated.wordZh,
+          phonetic: phonetic || dictResult.phonetic,
+          audioUrl: dictResult.audioUrl,
+          meanings: dictResult.meanings,
+          examples: dictResult.examples.map((ex: any, i: number) => ({
+            ...ex,
+            zh: translated.examplesZh[i] ?? '',
+          })),
+          memoryTip: '',
+          description: '',
+        };
+      }
+      const ai = await this.enrichFromAI(word);
+      return { ...ai, description: ai.description ?? '', phonetic: phonetic || ai.phonetic };
+    }
+  }
+
+  private normalizeVocabExamples(raw: unknown): Array<{ en: string; zh: string; level: string }> {
+    if (!Array.isArray(raw)) return [];
+    return raw
+      .map((item: any) => ({
+        en: String(item?.en ?? '').trim(),
+        zh: String(item?.zh ?? '').trim(),
+        level: String(item?.level ?? 'intermediate'),
+      }))
+      .filter((item) => item.en);
+  }
+
+  private meaningsFromVocabMeaning(meaning?: string | null, partOfSpeech?: string | null) {
+    const text = meaning?.trim() || '';
+    if (!text) return [] as Array<{ partOfSpeech: string; chineseGloss: string }>;
+    const parts = text.split(/\s*\/\s*/).map((part) => part.trim()).filter(Boolean);
+    if (parts.length <= 1) {
+      return [{ partOfSpeech: partOfSpeech?.trim() || '', chineseGloss: text }];
+    }
+    return parts.map((part) => {
+      const matched = part.match(/^([a-z.]+\s*(?:v\.)?)\s+(.+)$/i);
+      if (matched) return { partOfSpeech: matched[1].trim(), chineseGloss: matched[2].trim() };
+      return { partOfSpeech: '', chineseGloss: part };
+    });
+  }
+
+  private preferredDictionaryIpa(entry: { pronunciations?: unknown } | null | undefined): string {
+    const list = Array.isArray(entry?.pronunciations) ? (entry!.pronunciations as any[]) : [];
+    return (
+      list.find((p) => p?.type === 'us' && p?.isPreferred)?.ipa?.trim()
+      || list.find((p) => p?.type === 'us')?.ipa?.trim()
+      || list.find((p) => p?.isPreferred)?.ipa?.trim()
+      || list.find((p) => p?.ipa)?.ipa?.trim()
+      || ''
+    );
+  }
+
+  private dictionaryEvidence(
+    entry: { senseClusters?: unknown; senses?: unknown } | null | undefined,
+    englishDefinitions?: string,
+  ): { definitions: string[]; examples: string[] } {
+    const clusters = Array.isArray(entry?.senseClusters) ? (entry!.senseClusters as any[]) : [];
+    const senses = clusters.length
+      ? clusters
+          .slice()
+          .sort((a, b) => (a?.rank ?? 0) - (b?.rank ?? 0))
+          .flatMap((cluster) => cluster?.senses ?? [])
+      : (Array.isArray(entry?.senses) ? (entry!.senses as any[]) : []);
+    const definitions = senses
+      .filter((sense) => sense?.frequency !== 'uncommon')
+      .map((sense) => {
+        const pos = String(sense?.partOfSpeech ?? '').trim();
+        const def = String(sense?.definition ?? '').trim();
+        const zh = String(sense?.translations?.zh ?? '').trim();
+        if (!def && !zh) return '';
+        return `${pos ? `${pos}: ` : ''}${def}${zh ? ` [${zh}]` : ''}`.trim();
+      })
+      .filter(Boolean)
+      .slice(0, 12);
+    const examples = senses
+      .flatMap((sense) => sense?.examples ?? [])
+      .map((example: any) => String(example?.en ?? '').trim())
+      .filter(Boolean)
+      .slice(0, 8);
+    if (!definitions.length && englishDefinitions?.trim()) {
       return {
-        chineseTranslation: translated.wordZh,
-        phonetic: dictResult.phonetic,
-        audioUrl: dictResult.audioUrl,
-        meanings: dictResult.meanings,
-        examples: dictResult.examples.map((ex: any, i: number) => ({
-          ...ex,
-          zh: translated.examplesZh[i] ?? '',
-        })),
-        memoryTip: '',
+        definitions: englishDefinitions.split(/\n+/).map((line) => line.trim()).filter(Boolean).slice(0, 12),
+        examples,
       };
     }
+    return { definitions, examples };
+  }
 
-    // Last resort: DeepSeek AI
-    return this.enrichFromAI(word);
+  /** Learner card from dictionary evidence — do not dump raw senses/examples. */
+  private async enrichLearningCardFromEvidence(
+    word: string,
+    evidence: { definitions: string[]; examples: string[] },
+    phonetic: string,
+  ): Promise<WordEnrichmentData> {
+    const provider = await this.getProvider();
+    const defLines = evidence.definitions.map((line, i) => `${i + 1}. ${line}`).join('\n');
+    const dictExLines = evidence.examples.map((line, i) => `${i + 1}. ${line}`).join('\n');
+
+    const prompt = `You are a senior bilingual lexicographer building a Chinese-English learner card for Chinese B1-B2 learners.
+
+## Task
+Given an English word and dictionary evidence, produce a LEARNING card. Dictionary content is evidence only — do NOT copy its full sense inventory, ordering, wording, or examples.
+
+## Input
+Word: "${word}"
+Current phonetic (keep if present): ${phonetic || '(none)'}
+
+English definitions (evidence):
+${defLines || '(none)'}
+
+Dictionary example sentences (reference only — do NOT copy; write NEW learner examples):
+${dictExLines || '(none)'}
+
+## Output Schema
+Return ONLY raw JSON (no markdown):
+{
+  "chineseTranslation": "按词性分组的简洁中文关键词。POS 用 n./v./adj. 等缩写带点号，同词性用；连接，不同词性用 / 分隔",
+  "phonetic": "标准美式IPA，带 / /；若上方已有音标则原样返回",
+  "meanings": [{ "partOfSpeech": "v.", "chineseGloss": "简短中文义项" }],
+  "examples": [
+    { "en": "原创日常英文例句", "zh": "自然中文翻译", "level": "basic" },
+    { "en": "...", "zh": "...", "level": "intermediate" },
+    { "en": "...", "zh": "...", "level": "advanced" }
+  ],
+  "description": "面向中国 B1-B2 学习者，具体、准确、详细但精炼，中文正文建议160–260字。依次写全四节：**核心含义：**、**用法提示：**、**易错点：**、**常见搭配：**，标题不能改名。冒号在加粗内，后面空一格再写正文。每节一个短段，小节间空一行。常见搭配优先3条，写成“\`English phrase\`（简短中文译法）”，用顿号连接。",
+  "memoryTip": "一句话记忆技巧（中文，30字以内）"
+}
+
+## Rules
+- meanings: only common, useful modern senses; short Chinese glosses; POS abbreviations only.
+- examples: exactly 3-4 NEW sentences (not copied from dictionary); mix basic/intermediate/advanced; natural daily contexts.
+- description must include all four sections; do not dump a dictionary list.
+- Prefer accuracy over coverage; omit archaic/obscure senses.`;
+
+    const { text } = await generateText({
+      model: provider(),
+      prompt,
+      temperature: 0.35,
+      maxOutputTokens: 2200,
+    });
+
+    const cleaned = this.extractJson(text).replace(/```json\n?/g, '').replace(/```\n?/g, '').trim();
+    const parsed = JSON.parse(cleaned);
+    const meanings = Array.isArray(parsed.meanings)
+      ? parsed.meanings
+          .map((item: any) => ({
+            partOfSpeech: String(item?.partOfSpeech ?? '').trim(),
+            chineseGloss: String(item?.chineseGloss ?? '').trim(),
+          }))
+          .filter((item: { chineseGloss: string }) => item.chineseGloss)
+      : [];
+    const examples = Array.isArray(parsed.examples)
+      ? parsed.examples
+          .map((item: any) => ({
+            en: String(item?.en ?? '').trim(),
+            zh: String(item?.zh ?? '').trim(),
+            level: String(item?.level ?? 'intermediate'),
+          }))
+          .filter((item: { en: string }) => item.en)
+          .slice(0, 6)
+      : [];
+
+    return {
+      chineseTranslation: String(parsed.chineseTranslation ?? '').trim(),
+      phonetic: phonetic || String(parsed.phonetic ?? '').trim(),
+      audioUrl: '',
+      meanings,
+      examples,
+      memoryTip: String(parsed.memoryTip ?? '').trim(),
+      description: String(parsed.description ?? '').trim(),
+    };
   }
 
   /** 批量翻译：单词 + 例句列表 → { wordZh, examplesZh[] } */
@@ -1767,8 +1940,8 @@ Return ONLY a JSON object (no markdown):
     }
   }
 
-  /** DeepSeek AI 完整回退（罕见词/短语） */
-  private async enrichFromAI(word: string) {
+  /** DeepSeek AI 完整回退（罕见词/短语，无词典证据时） */
+  private async enrichFromAI(word: string): Promise<WordEnrichmentData> {
     const provider = await this.getProvider();
 
     const prompt = `请为英语单词/短语"${word}"提供学习辅助信息。
@@ -1785,27 +1958,37 @@ Return ONLY a JSON object (no markdown):
     { "en": "Intermediate example.", "zh": "中文翻译。", "level": "intermediate" },
     { "en": "Advanced/nuanced example.", "zh": "中文翻译。", "level": "advanced" }
   ],
+  "description": "依次写全四节：**核心含义：**、**用法提示：**、**易错点：**、**常见搭配：**",
   "memoryTip": "一句话记忆技巧（中文，30字以内）"
 }
 
 Rules:
-- Exactly 5 examples: 2 basic, 1 intermediate, 2 advanced
+- Exactly 3-4 examples mixing basic/intermediate/advanced
 - All "zh" must be natural, accurate Chinese translations
 - Use diverse real-world scenarios (daily life, study, work, travel) for examples
-- memoryTip must be practical and memorable for Chinese learners`;
+- description is the main 讲解; memoryTip is a short bonus tip`;
 
     const { text } = await generateText({
       model: provider(),
       prompt,
       temperature: 0.3,
-      maxOutputTokens: 900,
+      maxOutputTokens: 1600,
     });
 
     try {
       const cleaned = text.replace(/```json\n?/g, '').replace(/```\n?/g, '').trim();
-      return JSON.parse(cleaned);
+      const parsed = JSON.parse(cleaned);
+      return {
+        chineseTranslation: String(parsed.chineseTranslation ?? '').trim(),
+        phonetic: String(parsed.phonetic ?? '').trim() || undefined,
+        audioUrl: '',
+        meanings: Array.isArray(parsed.meanings) ? parsed.meanings : [],
+        examples: Array.isArray(parsed.examples) ? parsed.examples : [],
+        memoryTip: String(parsed.memoryTip ?? '').trim(),
+        description: String(parsed.description ?? '').trim(),
+      };
     } catch {
-      return { chineseTranslation: '（数据加载失败）', meanings: [], examples: [], memoryTip: '' };
+      return { chineseTranslation: '（数据加载失败）', meanings: [], examples: [], memoryTip: '', description: '' };
     }
   }
 
@@ -2738,13 +2921,15 @@ Create exercises where the learner practices this pattern with different content
 
 // ─── 类型定义 ────────────────────────────────────────────────
 
-interface WordEnrichmentData {
+export interface WordEnrichmentData {
   chineseTranslation: string
   phonetic?: string
   audioUrl?: string
   meanings: Array<{ partOfSpeech: string; chineseGloss: string }>
   examples: Array<{ en: string; zh: string; level: string }>
   memoryTip: string
+  /** 四小节学习讲解（词典证据 + AI 生成，非词典义项堆砌） */
+  description?: string
 }
 
 interface DictApiEntry {

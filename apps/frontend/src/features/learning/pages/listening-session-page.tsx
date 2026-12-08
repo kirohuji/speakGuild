@@ -40,6 +40,8 @@ import { PracticeVnDrawer } from '@/features/practice/components/practice-vn-dra
 import { ListeningPaperPdfPreview } from '../components/listening-paper-pdf-preview'
 import { useTopicDocument } from '../hooks/use-topic-document'
 import { type ListeningTranscriptSegment, type TrainingTopicItem } from '../api/learning-api'
+import { TappableText } from '@/components/common/tappable-text'
+import { WordLookupDrawer } from '@/components/common/word-lookup-drawer'
 
 type ListeningPhase = 'prepare' | 'listen'
 
@@ -612,6 +614,7 @@ type ListeningTranscriptRowProps = {
   displayMode: DisplayMode
   showCurrentTranslation: boolean
   onSeek: (index: number) => void
+  onWordLookup?: (word: string) => void
 }
 
 const ListeningTranscriptRow = memo(function ListeningTranscriptRow({
@@ -621,6 +624,7 @@ const ListeningTranscriptRow = memo(function ListeningTranscriptRow({
   displayMode,
   showCurrentTranslation,
   onSeek,
+  onWordLookup,
 }: ListeningTranscriptRowProps) {
   const isGap = /^\[间隔/.test(String(segment.text ?? '').trim())
   const showText = displayMode === 'original' || displayMode === 'bilingual'
@@ -640,16 +644,16 @@ const ListeningTranscriptRow = memo(function ListeningTranscriptRow({
     >
       <span className="min-w-0 flex-1">
         {showText && (
-          <span
+          <TappableText
+            text={segment.text}
+            onWordLookup={isGap ? undefined : onWordLookup}
             className={cn(
               'block text-lg font-medium leading-8 transition-colors',
               isGap && 'italic text-muted-foreground',
               !isGap && isActive && 'font-semibold text-primary',
               !isGap && !isActive && 'text-foreground',
             )}
-          >
-            {segment.text}
-          </span>
+          />
         )}
         {showTranslation && segment.translation && (
           <span
@@ -730,6 +734,8 @@ function ListeningPlayerPage({
   const [paperUrl, setPaperUrl] = useState<string | null>(null)
   const [paperLoading, setPaperLoading] = useState(false)
   const [followActive, setFollowActive] = useState(true)
+  const [lookupWord, setLookupWord] = useState<string | null>(null)
+  const [lookupOpen, setLookupOpen] = useState(false)
   const intensiveTouchStartX = useRef(0)
   const intensiveTouchStartY = useRef(0)
   const intensiveTouchAxis = useRef<'pending' | 'horizontal' | 'vertical'>('pending')
@@ -1047,6 +1053,13 @@ function ListeningPlayerPage({
     onClose()
   }, [intensiveMode, onClose])
 
+  const openWordLookup = useCallback((word: string) => {
+    const next = word.trim()
+    if (!next) return
+    setLookupWord(next)
+    setLookupOpen(true)
+  }, [])
+
   const seekTo = useCallback((index: number) => {
     if (index < 0 || index >= segments.length) return
     const target = segments[index].startMs
@@ -1312,7 +1325,11 @@ function ListeningPlayerPage({
                 <span className="text-sm text-muted-foreground">/ {segments.length}</span>
               </p>
               {(displayMode === 'original' || displayMode === 'bilingual') && activeSegment?.text && (
-                <p className="text-lg font-medium leading-8 text-foreground">{activeSegment.text}</p>
+                <TappableText
+                  text={activeSegment.text}
+                  onWordLookup={openWordLookup}
+                  className="text-lg font-medium leading-8 text-foreground"
+                />
               )}
               {(displayMode === 'bilingual' || displayMode === 'translation' || (displayMode === 'original' && showCurrentTranslation)) && activeSegment?.translation && (
                 <p className="mt-2 text-base leading-7 text-muted-foreground">{activeSegment.translation}</p>
@@ -1333,6 +1350,7 @@ function ListeningPlayerPage({
                   displayMode={displayMode}
                   showCurrentTranslation={showCurrentTranslation}
                   onSeek={seekTo}
+                  onWordLookup={openWordLookup}
                 />
               )}
             />
@@ -1423,6 +1441,15 @@ function ListeningPlayerPage({
           playDisabled={resolving || !audioAvailable}
         />
       )}
+
+      <WordLookupDrawer
+        word={lookupWord}
+        open={lookupOpen}
+        onOpenChange={(open) => {
+          setLookupOpen(open)
+          if (!open) setLookupWord(null)
+        }}
+      />
 
       {/* 整页浏览器沉浸：盖过练习 Dialog；无 header/bottom，右下角 floating 控制 */}
       {paperImmersive && createPortal(
