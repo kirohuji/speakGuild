@@ -1053,13 +1053,6 @@ function ListeningPlayerPage({
     onClose()
   }, [intensiveMode, onClose])
 
-  const openWordLookup = useCallback((word: string) => {
-    const next = word.trim()
-    if (!next) return
-    setLookupWord(next)
-    setLookupOpen(true)
-  }, [])
-
   const seekTo = useCallback((index: number) => {
     if (index < 0 || index >= segments.length) return
     const target = segments[index].startMs
@@ -1120,6 +1113,15 @@ function ListeningPlayerPage({
     setPlaying(false)
   }, [nativeCommand, useNativeAudio])
 
+  const openWordLookup = useCallback((word: string) => {
+    const next = word.trim()
+    if (!next) return
+    // Pause in the same gesture (mobile + desktop) before the drawer/dialog paints.
+    pauseMainPlayback()
+    setLookupWord(next)
+    setLookupOpen(true)
+  }, [pauseMainPlayback])
+
   const shadowSegment = segments[shadowSegmentIndex] ?? activeSegment
   // 跟读模式下 list 高亮钉在打开 drawer 时的句子，不跟 currentMs 漂移。
   const listActiveIndex = shadowOpen ? shadowSegmentIndex : activeIndex
@@ -1171,6 +1173,12 @@ function ListeningPlayerPage({
     }
     pauseMainPlayback()
   }, [pauseMainPlayback, shadowOpen])
+
+  // Open word lookup → pause main continuous playback.
+  useEffect(() => {
+    if (!lookupOpen) return
+    pauseMainPlayback()
+  }, [lookupOpen, pauseMainPlayback])
 
   const playShadowSentence = useCallback(() => {
     const segment = segments[shadowSegmentIndex]
