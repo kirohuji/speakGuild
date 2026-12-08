@@ -64,7 +64,7 @@ function AdminInsightRegenerateButton({ item, field, onUpdated, owner }: {
       const contentId = await resolveInsightContentId(item.kind, item.id, textHint)
       const pathId = contentId.replace(/^(word|chunk|pattern):/, '').replace(/^lookup:/i, '')
       const result = await post<{ kind: InsightContentKind; id: string; patch: InsightContentPatch; updatedAt: string }>(
-        `/admin/insight-content/${item.kind}/${encodeURIComponent(pathId)}/regenerate`, { field }, { timeout: 180_000, failureToastMs: 0 })
+        `/admin/insight-content/${item.kind}/${encodeURIComponent(pathId)}/regenerate`, { field }, { timeout: 180_000 })
       saved = true
       if (getCurrentSessionSnapshot()?.user?.id !== owner) return
       await cacheInsightContentPatch(result.kind, result.id, result.patch)

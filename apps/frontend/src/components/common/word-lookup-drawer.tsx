@@ -464,7 +464,7 @@ export function WordLookupDetailPanel({
   useEffect(() => {
     if (sharedSources) return
     if (localPack === 'loading') return
-    const offline = localPack && localPack !== 'loading' ? localPack : null
+    const offline = localPack
     const needsEnrich = !offline?.description
       || offline.examples.length === 0
       || (!offline.meaning && !offline.phoneticUs && !offline.phoneticUk)

@@ -164,7 +164,7 @@ export function WordSearchDrawer() {
       setSavedMap((prev) => ({ ...prev, [saveWord]: true }))
       toast.success(t('insight.savedToLibrary'))
     } catch (error) {
-      showRequestError(error)
+      showRequestError(error, t('insight.saveFailed'))
     }
   }
 
