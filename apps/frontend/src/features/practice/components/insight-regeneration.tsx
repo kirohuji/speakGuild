@@ -58,8 +58,13 @@ function AdminInsightRegenerateButton({ item, field, onUpdated, owner }: {
     working.current = true; setBusy(true)
     let saved = false
     try {
+      const textHint = (item as { word?: string; text?: string; pattern?: string }).word
+        ?? (item as { text?: string }).text
+        ?? (item as { pattern?: string }).pattern
+      const contentId = await resolveInsightContentId(item.kind, item.id, textHint)
+      const pathId = contentId.replace(/^(word|chunk|pattern):/, '').replace(/^lookup:/i, '')
       const result = await post<{ kind: InsightContentKind; id: string; patch: InsightContentPatch; updatedAt: string }>(
-        `/admin/insight-content/${item.kind}/${encodeURIComponent(item.id.replace(/^(word|chunk|pattern):/, ''))}/regenerate`, { field }, { timeout: 180_000, failureCooldownMs: 0 })
+        `/admin/insight-content/${item.kind}/${encodeURIComponent(pathId)}/regenerate`, { field }, { timeout: 180_000, failureToastMs: 0 })
       saved = true
       if (getCurrentSessionSnapshot()?.user?.id !== owner) return
       await cacheInsightContentPatch(result.kind, result.id, result.patch)

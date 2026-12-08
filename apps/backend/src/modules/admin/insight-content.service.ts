@@ -12,8 +12,32 @@ export class InsightContentService {
       throw new BadRequestException('仅支持重新生成单词、句块、句型的讲解或例句');
     }
     const model = kind === 'word' ? this.prisma.vocabulary : kind === 'chunk' ? this.prisma.chunk : this.prisma.sentencePattern;
-    const row: any = await (model as any).findUnique({ where: { id }, ...(kind === 'chunk' ? { include: { examples: true } } : {}) });
+    let row: any = await (model as any).findUnique({ where: { id }, ...(kind === 'chunk' ? { include: { examples: true } } : {}) });
+    // Lookup drawer saves sourceId as word:lookup:<text>; resolve by canonical word/text when id is not a DB pk.
+    if (!row && kind === 'word') {
+      const wordKey = decodeURIComponent(id).replace(/^lookup:/i, '').trim();
+      if (wordKey) {
+        row = await this.prisma.vocabulary.findUnique({ where: { word: wordKey } });
+      }
+    }
+    if (!row && kind === 'chunk') {
+      const textKey = decodeURIComponent(id).replace(/^lookup:/i, '').trim();
+      if (textKey) {
+        row = await this.prisma.chunk.findUnique({
+          where: { text: textKey },
+          include: { examples: true },
+        });
+      }
+    }
+    if (!row && kind === 'pattern') {
+      const patternKey = decodeURIComponent(id).replace(/^lookup:/i, '').trim();
+      if (patternKey) {
+        row = await this.prisma.sentencePattern.findUnique({ where: { pattern: patternKey } });
+      }
+    }
     if (!row) throw new NotFoundException('对应的内容不存在，请刷新后重试');
+    // Prefer canonical DB id for the rest of the write path.
+    id = String(row.id);
     const generated = await this.ai.regenerateLearningFields({
       kind: kind as 'word' | 'chunk' | 'pattern', text: row.word ?? row.text ?? row.pattern,
       meaning: row.meaning, description: row.description, examples: row.examples,

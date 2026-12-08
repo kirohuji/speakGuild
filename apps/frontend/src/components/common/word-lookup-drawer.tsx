@@ -11,6 +11,7 @@ import { cn } from '@/lib/cn'
 import { useIsMobile } from '@/hooks/use-mobile'
 import { useCachedAudio } from '@/hooks/use-cached-audio'
 import {
+  buildWordLibrarySavePayload,
   dictionaryPhonetic,
   ensureExampleAudio,
   firstDictionaryZh,
@@ -90,7 +91,7 @@ function separateInsightSections(markdown: string) {
     .replace(/\n{3,}/g, '\n\n')
 }
 
-const SNAP_SHORT = 0.32
+const SNAP_SHORT = 0.22
 const SNAP_TALL = 0.88
 const SNAP_POINTS = [SNAP_SHORT, SNAP_TALL] as const
 /** Vaul keeps the sheet at full viewport height and translates; only the top (snap * 100dvh) stays on-screen. */
@@ -108,55 +109,72 @@ export function WordLookupDrawer({
   const { t } = useTranslation()
   const isMobile = useIsMobile()
   const [snap, setSnap] = useState<number | string | null>(SNAP_SHORT)
-  const [entry, setEntry] = useState<DictionaryEntry | null | 'loading'>(null)
-  const [pack, setPack] = useState<OfflineWordPack | null | 'loading'>('loading')
+  // Commit pack/entry/enrich together — never paint intermediate glosses.
+  const [lookup, setLookup] = useState<{
+    pack: OfflineWordPack | null
+    entry: DictionaryEntry | null
+    enrich: WordEnrichmentResult | null
+  } | 'loading' | null>('loading')
   const activeWord = (word ?? '').trim()
   const isTall = snap === SNAP_TALL
 
   useEffect(() => {
     if (!open) {
       setSnap(SNAP_SHORT)
-      setEntry(null)
-      setPack('loading')
+      setLookup('loading')
       return
     }
     setSnap(SNAP_SHORT)
     if (!activeWord) {
-      setEntry(null)
-      setPack(null)
+      setLookup(null)
       return
     }
     let cancelled = false
-    setEntry('loading')
-    setPack('loading')
-    // Offline pack first, then managed dictionary — same sources as search detail header.
-    void loadOfflineWordPack(activeWord)
-      .catch(() => null)
-      .then(async (offline) => {
-        if (cancelled) return
-        setPack(offline)
-        const managed = await lookupManagedDictionary(activeWord).catch(() => null)
-        if (!cancelled) setEntry(managed)
-      })
+    setLookup('loading')
+    void (async () => {
+      const offline = await loadOfflineWordPack(activeWord).catch(() => null)
+      if (cancelled) return
+      const managed = await lookupManagedDictionary(activeWord).catch(() => null)
+      if (cancelled) return
+      const needsEnrich = !offline?.description
+        || (offline.examples?.length ?? 0) === 0
+        || (!offline?.meaning && !offline?.phoneticUs && !offline?.phoneticUk)
+      let enrich: WordEnrichmentResult | null = null
+      if (needsEnrich) {
+        const summary = [offline?.meaning].filter(Boolean).join(' | ')
+        enrich = await enrichWord(activeWord, summary || undefined).catch(() => null)
+      }
+      if (cancelled) return
+      setLookup({ pack: offline, entry: managed, enrich })
+    })()
     return () => {
       cancelled = true
     }
   }, [activeWord, open])
 
-  const resolvedEntry = entry === 'loading' ? null : entry
-  const offline = pack && pack !== 'loading' ? pack : null
-  const summaryLoading = pack === 'loading'
-  // Same meaning formatter as search/detail header (POS-prefixed for 名/动 labels).
-  const summaryGloss = formatWordLookupMeaning({
-    packMeaning: offline?.meaning,
-    entry: resolvedEntry,
-  })
-  const summaryPhoneticUs = offline?.phoneticUs
+  const summaryLoading = lookup === 'loading'
+  const resolved = lookup && lookup !== 'loading' ? lookup : null
+  const offline = resolved?.pack ?? null
+  const resolvedEntry = resolved?.entry ?? null
+  const enriched = resolved?.enrich ?? null
+  const sharedPack: OfflineWordPack | null | 'loading' = summaryLoading ? 'loading' : offline
+  const sharedEnrich: WordEnrichmentResult | null | 'loading' = summaryLoading ? 'loading' : enriched
+  const sharedGloss = resolved
+    ? formatWordLookupMeaning({
+      packMeaning: offline?.meaning,
+      entry: resolvedEntry,
+      enrichTranslation: enriched?.chineseTranslation,
+      enrichMeanings: enriched?.meanings,
+    })
+    : ''
+  const sharedPhoneticUs = offline?.phoneticUs
     || (resolvedEntry ? dictionaryPhonetic(resolvedEntry, 'us') : '')
-  const summaryPhoneticUk = offline?.phoneticUk
+    || enriched?.phonetic?.trim()
+    || ''
+  const sharedPhoneticUk = offline?.phoneticUk
     || (resolvedEntry ? dictionaryPhonetic(resolvedEntry, 'uk') : '')
-  const summaryAudioUs = offline?.audioUsUrl || preferredAccent(resolvedEntry, 'us')?.audioUrl || null
-  const summaryAudioUk = offline?.audioUkUrl || preferredAccent(resolvedEntry, 'uk')?.audioUrl || null
+  const sharedAudioUs = offline?.audioUsUrl || preferredAccent(resolvedEntry, 'us')?.audioUrl || null
+  const sharedAudioUk = offline?.audioUkUrl || preferredAccent(resolvedEntry, 'uk')?.audioUrl || null
 
   // Desktop: full split layout immediately — no “view detail” gate
   if (!isMobile) {
@@ -172,6 +190,8 @@ export function WordLookupDrawer({
               word={activeWord}
               entry={resolvedEntry}
               layout="split"
+              pack={sharedPack}
+              enrichData={sharedEnrich}
             />
           ) : null}
         </DialogContent>
@@ -185,22 +205,19 @@ export function WordLookupDrawer({
         <DrawerTitle>{activeWord || t('insight.dictionary')}</DrawerTitle>
       </DrawerHeader>
       {summaryLoading ? (
-        <div className="flex items-center gap-1.5 px-5 pt-3 text-xs text-muted-foreground">
-          <Loader2 className="size-3.5 animate-spin" />
-          {t('vnSettings.lookupLoading')}
-        </div>
+        <WordLookupWordHeaderSkeleton word={activeWord || undefined} />
       ) : activeWord ? (
         <WordLookupWordHeader
           word={activeWord}
           entry={resolvedEntry}
-          gloss={summaryGloss || undefined}
-          phoneticUs={summaryPhoneticUs || undefined}
-          phoneticUk={summaryPhoneticUk || undefined}
-          audioUsUrl={summaryAudioUs}
-          audioUkUrl={summaryAudioUk}
+          gloss={sharedGloss || undefined}
+          phoneticUs={sharedPhoneticUs || undefined}
+          phoneticUk={sharedPhoneticUk || undefined}
+          audioUsUrl={sharedAudioUs}
+          audioUkUrl={sharedAudioUk}
         />
       ) : null}
-      {!summaryLoading && activeWord && !summaryGloss && !summaryPhoneticUs && !summaryPhoneticUk ? (
+      {!summaryLoading && activeWord && !sharedGloss && !sharedPhoneticUs && !sharedPhoneticUk ? (
         <p className="px-5 pb-2 text-sm text-muted-foreground">{t('expressionLib.noMeaning')}</p>
       ) : null}
     </div>
@@ -212,6 +229,8 @@ export function WordLookupDrawer({
         word={activeWord}
         entry={resolvedEntry}
         layout="tabs"
+        pack={sharedPack}
+        enrichData={sharedEnrich}
       />
     </div>
   ) : null
@@ -244,6 +263,36 @@ export function WordLookupDrawer({
         </div>
       </DrawerContent>
     </Drawer>
+  )
+}
+
+/** Header-shaped skeleton while pack → dictionary → enrich resolves. */
+function WordLookupWordHeaderSkeleton({
+  word,
+  compact = false,
+  className,
+}: {
+  word?: string
+  compact?: boolean
+  className?: string
+}) {
+  return (
+    <div className={cn('shrink-0', compact ? 'px-1 pb-3 pt-1' : 'px-5 pb-4 pt-2 md:px-6', className)}>
+      <div className="min-w-0 space-y-2">
+        {word ? (
+          <h2 className={cn('break-words font-english font-bold leading-tight text-foreground', compact ? 'text-lg' : 'text-xl')}>
+            {word}
+          </h2>
+        ) : (
+          <Skeleton className={cn('rounded-md', compact ? 'h-6 w-28' : 'h-7 w-32')} />
+        )}
+        <Skeleton className="h-5 w-[88%] max-w-sm rounded-md" />
+        <Skeleton className="h-5 w-[62%] max-w-xs rounded-md" />
+        <div className="mt-2 flex items-center gap-1.5">
+          <Skeleton className="h-8 w-[7.5rem] rounded-md" />
+        </div>
+      </div>
+    </div>
   )
 }
 
@@ -342,29 +391,37 @@ export function WordLookupDetailPanel({
   word,
   entry,
   layout,
+  pack: packProp,
+  enrichData: enrichProp,
 }: {
   word: string
   entry: DictionaryEntry | null
   layout: 'tabs' | 'split'
+  /** When provided by WordLookupDrawer, short/tall share one resolve path. */
+  pack?: OfflineWordPack | null | 'loading'
+  enrichData?: WordEnrichmentResult | null | 'loading'
 }) {
   const { t } = useTranslation()
   const { play: playCachedAudio, activeUrl: playingUrl, stop: stopAudio } = useCachedAudio()
   const [activeTab, setActiveTab] = useState('description')
-  const [pack, setPack] = useState<OfflineWordPack | null | 'loading'>('loading')
-  const [enrichData, setEnrichData] = useState<WordEnrichmentResult | null | 'loading'>(null)
+  const [localPack, setLocalPack] = useState<OfflineWordPack | null | 'loading'>('loading')
+  const [localEnrich, setLocalEnrich] = useState<WordEnrichmentResult | null | 'loading'>(null)
   const [liveEntry, setLiveEntry] = useState<DictionaryEntry | null>(entry)
   const [dictData, setDictData] = useState<DictionaryEntry | null | 'loading'>(entry)
-  const [dictionaryRequested, setDictionaryRequested] = useState(layout === 'split')
+  const [dictionaryRequested, setDictionaryRequested] = useState(true)
   const [saving, setSaving] = useState(false)
   const [saved, setSaved] = useState(false)
   const [saveDrawerOpen, setSaveDrawerOpen] = useState(false)
   const [exampleLoadingKey, setExampleLoadingKey] = useState<string | null>(null)
   const [playingExampleKey, setPlayingExampleKey] = useState<string | null>(null)
+  const sharedSources = packProp !== undefined
 
   useEffect(() => {
     setActiveTab('description')
-    setPack('loading')
-    setEnrichData(null)
+    if (!sharedSources) {
+      setLocalPack('loading')
+      setLocalEnrich(null)
+    }
     setLiveEntry(entry)
     setDictData(entry)
     setDictionaryRequested(true)
@@ -373,7 +430,7 @@ export function WordLookupDetailPanel({
     setPlayingExampleKey(null)
     stopAudio()
     void learningContentRepository.isExpressionSaved('word', word).then(setSaved)
-  }, [entry, layout, stopAudio, word])
+  }, [entry, layout, sharedSources, stopAudio, word])
 
   useEffect(() => {
     if (!playingUrl) {
@@ -387,47 +444,48 @@ export function WordLookupDetailPanel({
     return () => setRecordDetailOverlay(false)
   }, [saveDrawerOpen])
 
-  // Offline pack / library first (stable getVocabulary — read only).
+  // Standalone panel (e.g. word search): load pack locally. Drawer passes shared pack/enrich.
   useEffect(() => {
+    if (sharedSources) return
     let cancelled = false
-    setPack('loading')
+    setLocalPack('loading')
     void loadOfflineWordPack(word)
       .then((result) => {
-        if (!cancelled) setPack(result)
+        if (!cancelled) setLocalPack(result)
       })
       .catch(() => {
-        if (!cancelled) setPack(null)
+        if (!cancelled) setLocalPack(null)
       })
     return () => {
       cancelled = true
     }
-  }, [word])
+  }, [sharedSources, word])
 
-  // enrich only fills gaps after offline pack is known.
   useEffect(() => {
-    if (pack === 'loading') return
-    const offline = pack && pack !== 'loading' ? pack : null
+    if (sharedSources) return
+    if (localPack === 'loading') return
+    const offline = localPack && localPack !== 'loading' ? localPack : null
     const needsEnrich = !offline?.description
       || offline.examples.length === 0
       || (!offline.meaning && !offline.phoneticUs && !offline.phoneticUk)
     if (!needsEnrich) {
-      setEnrichData(null)
+      setLocalEnrich(null)
       return
     }
     let cancelled = false
-    setEnrichData('loading')
+    setLocalEnrich('loading')
     const summary = [offline?.meaning].filter(Boolean).join(' | ')
     void enrichWord(word, summary || undefined)
       .then((result) => {
-        if (!cancelled) setEnrichData(result)
+        if (!cancelled) setLocalEnrich(result)
       })
       .catch(() => {
-        if (!cancelled) setEnrichData(null)
+        if (!cancelled) setLocalEnrich(null)
       })
     return () => {
       cancelled = true
     }
-  }, [pack, word])
+  }, [localPack, sharedSources, word])
 
   useEffect(() => {
     if (!dictionaryRequested) return
@@ -449,6 +507,8 @@ export function WordLookupDetailPanel({
     }
   }, [dictData, dictionaryRequested, word])
 
+  const pack = sharedSources ? packProp! : localPack
+  const enrichData = sharedSources ? (enrichProp ?? null) : localEnrich
   const offline = pack && pack !== 'loading' ? pack : null
   const enriched = enrichData !== 'loading' ? enrichData : null
   const descriptionText = offline?.description?.trim()
@@ -510,13 +570,24 @@ export function WordLookupDetailPanel({
   const saveWordToNotebooks = async (notebookIds: string[]) => {
     setSaving(true)
     try {
+      const { sourceId, contentSnapshot } = await buildWordLibrarySavePayload({
+        word,
+        meaning: gloss || undefined,
+        description: descriptionText || undefined,
+        examples: examples.length ? examples : undefined,
+        phoneticUs: phoneticUs || undefined,
+        phoneticUk: phoneticUk || undefined,
+        audioUsUrl,
+        audioUkUrl,
+      })
       await learningContentRepository.saveExpressionEntryAndSync({
         kind: 'word',
         text: word,
         meaning: gloss || undefined,
-        contentSnapshot: { word, meaning: gloss },
+        corrected: descriptionText || undefined,
+        contentSnapshot,
         sourceType: 'vocabulary',
-        sourceId: `word:lookup:${word}`,
+        sourceId,
         notebookIds,
       })
       setSaved(true)
@@ -526,7 +597,9 @@ export function WordLookupDetailPanel({
     }
   }
 
-  const header = (
+  const header = pack === 'loading' ? (
+    <WordLookupWordHeaderSkeleton word={word} className={layout === 'split' ? 'p-0' : undefined} />
+  ) : (
     <WordLookupWordHeader
       word={word}
       entry={liveEntry}

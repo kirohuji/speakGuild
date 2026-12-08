@@ -435,9 +435,14 @@ function ExpressionLibraryPageContent() {
       const vocab = expr.vocabulary
       const word = (vocab?.word || expr.original || '').trim()
       if (!word) return null
+      const sourceId = String(expr.sourceId ?? '')
+      // Lookup drawer uses word:lookup:<text> as provenance — not a vocabulary PK.
+      const contentId = vocab?.id
+        || (!/(?:^|:)lookup:/i.test(sourceId) ? sourceId : '')
+        || `word:${word}`
       return {
         kind: 'word' as const,
-        id: vocab?.id || expr.sourceId || `word:${expr.original ?? expr.id}`,
+        id: contentId,
         word,
         meaning: vocab?.meaning || expr.chunkText || expr.corrected || undefined,
         partOfSpeech: vocab?.partOfSpeech,

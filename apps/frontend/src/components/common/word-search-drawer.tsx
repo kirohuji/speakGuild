@@ -9,7 +9,7 @@ import { cn } from '@/lib/cn'
 import { useIsMobile } from '@/hooks/use-mobile'
 import { useSearchStore } from '@/stores/search.store'
 import type { DictionarySearchResult } from '@/features/admin/api-dictionary'
-import { lookupManagedDictionary, searchWordSuggestions } from '@/lib/dictionary-lookup'
+import { buildWordLibrarySavePayload, lookupManagedDictionary, searchWordSuggestions } from '@/lib/dictionary-lookup'
 import { learningContentRepository } from '@/lib/offline'
 import type { DictionaryEntry } from '@/features/admin/api-dictionary'
 import { SaveToNotebookDrawer } from '@/features/expression/components/save-to-notebook-drawer'
@@ -147,12 +147,18 @@ export function WordSearchDrawer() {
   const saveWordToNotebooks = async (notebookIds: string[]) => {
     if (!saveWord) return
     try {
+      const suggestion = suggestions.find((item) => item.word === saveWord)
+      const { sourceId, contentSnapshot } = await buildWordLibrarySavePayload({
+        word: saveWord,
+        meaning: suggestion?.primaryDefinition?.trim() || undefined,
+      })
       await learningContentRepository.saveExpressionEntryAndSync({
         kind: 'word',
         text: saveWord,
-        contentSnapshot: { word: saveWord },
+        meaning: typeof contentSnapshot.meaning === 'string' ? contentSnapshot.meaning : undefined,
+        contentSnapshot,
         sourceType: 'vocabulary',
-        sourceId: `word:lookup:${saveWord}`,
+        sourceId,
         notebookIds,
       })
       setSavedMap((prev) => ({ ...prev, [saveWord]: true }))

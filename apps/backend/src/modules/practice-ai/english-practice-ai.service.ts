@@ -1833,9 +1833,9 @@ ${dictExLines || '(none)'}
 ## Output Schema
 Return ONLY raw JSON (no markdown):
 {
-  "chineseTranslation": "按词性分组的简洁中文关键词。POS 用 n./v./adj. 等缩写带点号，同词性用；连接，不同词性用 / 分隔",
+  "chineseTranslation": "n. 礼物 / v. 给；提供",
   "phonetic": "标准美式IPA，带 / /；若上方已有音标则原样返回",
-  "meanings": [{ "partOfSpeech": "v.", "chineseGloss": "简短中文义项" }],
+  "meanings": [{ "partOfSpeech": "v.", "chineseGloss": "给" }],
   "examples": [
     { "en": "原创日常英文例句", "zh": "自然中文翻译", "level": "basic" },
     { "en": "...", "zh": "...", "level": "intermediate" },
@@ -1846,10 +1846,15 @@ Return ONLY raw JSON (no markdown):
 }
 
 ## Rules
-- meanings: only common, useful modern senses; short Chinese glosses; POS abbreviations only.
+- chineseTranslation / meanings (CRITICAL — same as AdminContentAiService.enrichVocabulary):
+  - Dictionary is evidence ONLY — do NOT copy its full sense inventory, ordering, wording, or long definition prose.
+  - chineseTranslation: 按词性分组的简洁中文关键词. Each POS group MUST start with an allow-list abbreviation only: n. v. adj. adv. pron. prep. conj. interj. num. det. art. phr. modal v. Never "other", never Chinese POS (名词/动词), never full English POS (noun/verb). Uncertain → phr.
+  - Same POS senses joined with ； ; different POS with / . Example: n. 苹果；苹果树 / v. 结果实
+  - Decide sense count from the word itself (no fixed 2–3 quota): keep every modern general-English sense that materially helps Chinese B1-B2 learners; omit archaic/legal/dialectal/obscure/narrowly technical senses.
+  - Each Chinese gloss is a KEYWORD, under 12 Chinese characters — no explanatory sentences, usage notes, or more than two near-synonyms in one gloss.
+  - meanings[].chineseGloss follows the same under-12 keyword rule; POS abbreviations only.
 - examples: exactly 3-4 NEW sentences (not copied from dictionary); mix basic/intermediate/advanced; natural daily contexts.
-- description must include all four sections; do not dump a dictionary list.
-- Prefer accuracy over coverage; omit archaic/obscure senses.`;
+- description must include all four sections; do not dump a dictionary list.`;
 
     const { text } = await generateText({
       model: provider(),
@@ -1880,14 +1885,26 @@ Return ONLY raw JSON (no markdown):
       : [];
 
     return {
-      chineseTranslation: String(parsed.chineseTranslation ?? '').trim(),
+      chineseTranslation: this.sanitizeLookupMeaning(String(parsed.chineseTranslation ?? '').trim()),
       phonetic: phonetic || String(parsed.phonetic ?? '').trim(),
       audioUrl: '',
-      meanings,
+      meanings: meanings.map((item) => ({
+        ...item,
+        partOfSpeech: item.partOfSpeech.replace(/^other\.?$/i, 'phr.'),
+      })),
       examples,
       memoryTip: String(parsed.memoryTip ?? '').trim(),
       description: String(parsed.description ?? '').trim(),
     };
+  }
+
+  /** Same as AdminContentAiService.sanitizeVocabularyMeaning: never leave POS label "other". */
+  private sanitizeLookupMeaning(meaning: string) {
+    if (!meaning?.trim()) return '';
+    return meaning
+      .replace(/(^|[\s/])other\.?(?=\s|$)/gi, '$1phr.')
+      .replace(/\bother\b(?=\s*[:：])/gi, 'phr.')
+      .trim();
   }
 
   /** 批量翻译：单词 + 例句列表 → { wordZh, examplesZh[] } */
@@ -1944,14 +1961,14 @@ Return ONLY raw JSON (no markdown):
   private async enrichFromAI(word: string): Promise<WordEnrichmentData> {
     const provider = await this.getProvider();
 
-    const prompt = `请为英语单词/短语"${word}"提供学习辅助信息。
+    const prompt = `请为英语单词/短语"${word}"提供学习辅助信息（与后台 enrichVocabulary 中文释义规则一致）。
 
 请严格返回以下 JSON（不要 Markdown 代码块包裹）：
 
 {
-  "chineseTranslation": "中文释义",
+  "chineseTranslation": "n. 礼物 / v. 给；提供",
   "meanings": [
-    { "partOfSpeech": "词性", "chineseGloss": "中文义项" }
+    { "partOfSpeech": "v.", "chineseGloss": "给" }
   ],
   "examples": [
     { "en": "自然英语例句。", "zh": "中文翻译。", "level": "basic" },
@@ -1963,6 +1980,8 @@ Return ONLY raw JSON (no markdown):
 }
 
 Rules:
+- chineseTranslation: 按词性分组的简洁中文关键词；POS 仅允许 n. v. adj. adv. pron. prep. conj. interj. num. det. art. phr. modal v.（禁止 other / 中文词性 / noun|verb 全词）；同词性用；，异词性用 /；义项数量由单词本身决定（不高估也不硬砍到 2–3）；每个中文义项≤12字关键词，不要词典长句/用法说明
+- meanings: 与上一致，chineseGloss ≤12 字
 - Exactly 3-4 examples mixing basic/intermediate/advanced
 - All "zh" must be natural, accurate Chinese translations
 - Use diverse real-world scenarios (daily life, study, work, travel) for examples
@@ -1979,7 +1998,7 @@ Rules:
       const cleaned = text.replace(/```json\n?/g, '').replace(/```\n?/g, '').trim();
       const parsed = JSON.parse(cleaned);
       return {
-        chineseTranslation: String(parsed.chineseTranslation ?? '').trim(),
+        chineseTranslation: this.sanitizeLookupMeaning(String(parsed.chineseTranslation ?? '').trim()),
         phonetic: String(parsed.phonetic ?? '').trim() || undefined,
         audioUrl: '',
         meanings: Array.isArray(parsed.meanings) ? parsed.meanings : [],

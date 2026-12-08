@@ -5,15 +5,23 @@ import { notifyLearningLibraryChanged } from './learning-content.repository'
 export type InsightContentPatch = { description?: string; examples?: unknown }
 export type InsightContentKind = 'word' | 'chunk' | 'pattern'
 const tables = { word: 'offline_vocabularies', chunk: 'offline_chunks', pattern: 'offline_patterns' } as const
-const bareId = (id: unknown) => String(id ?? '').replace(/^(word|chunk|pattern):/, '')
+const bareId = (id: unknown) => String(id ?? '')
+  .replace(/^(word|chunk|pattern):/, '')
+  .replace(/^lookup:/i, '')
 const key = (kind: InsightContentKind, id: string) => `content-regeneration:${kind}:${bareId(id)}`
+const isLookupSourceId = (id: unknown) => /(?:^|:)lookup:/i.test(String(id ?? ''))
 
 export async function resolveInsightContentId(kind: InsightContentKind, id: string, text?: string): Promise<string> {
-  const direct = await localDb.get<any>(tables[kind], bareId(id))
-  if (direct) return direct.id
-  if (!text?.trim()) return id
-  const matches = await localDb.findByIndex<any>(tables[kind], 'normalized_text', text.trim().toLowerCase())
-  return matches.length === 1 ? matches[0].id : id
+  const stripped = bareId(id)
+  // Never treat word:lookup:<text> as a DB primary key.
+  if (!isLookupSourceId(id)) {
+    const direct = await localDb.get<any>(tables[kind], stripped)
+    if (direct) return direct.id
+  }
+  const needle = (text?.trim() || stripped).toLowerCase()
+  if (!needle) return id
+  const matches = await localDb.findByIndex<any>(tables[kind], 'normalized_text', needle)
+  return matches.length === 1 ? matches[0].id : (isLookupSourceId(id) ? stripped : id)
 }
 
 export async function readInsightContentPatch(kind: InsightContentKind, id: string): Promise<InsightContentPatch> {

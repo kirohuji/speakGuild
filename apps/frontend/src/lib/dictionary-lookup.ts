@@ -109,6 +109,43 @@ function normalizeOfflineExamples(value: unknown): OfflineWordExample[] {
     .filter(Boolean) as OfflineWordExample[]
 }
 
+/**
+ * Build library save payload for lookup/search collect.
+ * Prefer installed vocabulary UUID as sourceId — never word:lookup:<text>.
+ */
+export async function buildWordLibrarySavePayload(input: {
+  word: string
+  meaning?: string | null
+  description?: string | null
+  examples?: unknown
+  phoneticUs?: string | null
+  phoneticUk?: string | null
+  audioUsUrl?: string | null
+  audioUkUrl?: string | null
+}): Promise<{ sourceId: string; contentSnapshot: Record<string, unknown> }> {
+  const word = input.word.trim()
+  const pack = await learningContentRepository.getVocabulary(word).catch(() => null) as Record<string, unknown> | null
+  const rawId = String(pack?.id ?? '').trim().replace(/^(word|chunk|pattern):/i, '')
+  const sourceId = rawId && !/^lookup:/i.test(rawId) ? rawId : `word:${word}`
+  return {
+    sourceId,
+    contentSnapshot: {
+      ...(pack && typeof pack === 'object' ? pack : {}),
+      id: sourceId,
+      word: String(pack?.word ?? word).trim() || word,
+      meaning: input.meaning?.trim() || (typeof pack?.meaning === 'string' ? pack.meaning : '') || undefined,
+      description: input.description?.trim()
+        || (typeof pack?.description === 'string' ? pack.description : '')
+        || undefined,
+      examples: input.examples ?? pack?.examples,
+      phoneticUs: input.phoneticUs ?? pack?.phoneticUs ?? undefined,
+      phoneticUk: input.phoneticUk ?? pack?.phoneticUk ?? undefined,
+      audioUsUrl: input.audioUsUrl ?? pack?.audioUsUrl ?? null,
+      audioUkUrl: input.audioUkUrl ?? pack?.audioUkUrl ?? null,
+    },
+  }
+}
+
 /** Read-only: installed pack + saved expression snapshot. Does not mutate learning library. */
 export async function loadOfflineWordPack(word: string): Promise<OfflineWordPack | null> {
   const key = word.trim()
@@ -274,8 +311,79 @@ function posTokenForHeader(partOfSpeech: string): string {
 }
 
 /**
+ * Align with AdminContentAiService.enrichVocabulary learnerDefinitions:
+ * each Chinese gloss is a keyword under 12 characters — not dictionary prose.
+ */
+function compactChineseGloss(raw: string, maxChars = 12): string {
+  let text = raw.trim()
+  if (!text) return ''
+  // Skip English definition dumps used as faux Chinese glosses.
+  if (/^[A-Za-z]/.test(text) && text.length > 24) return ''
+  text = text.replace(/^（[^）]*）\s*/, '').replace(/^\([^)]*\)\s*/, '')
+  text = text.split(/[；;。．、]/)[0]?.trim() || text
+  text = text.replace(/\s+/g, '')
+  const chars = [...text]
+  if (chars.length > maxChars) return chars.slice(0, maxChars).join('')
+  return text
+}
+
+/** True if the line already looks like curated POS keyword glosses (n. … / v. …). */
+function looksLikeLearnerMeaning(text: string): boolean {
+  return /(?:^|[/\s])(?:n|v|adj|adv|pron|prep|conj|interj|num|det|art|phr|modal\s*v)\.\s*\S/i.test(text)
+}
+
+/** Re-compact each POS gloss to ≤12 chars when an older long pack/enrich line sneaks in. */
+function compactLearnerMeaningLine(text: string): string {
+  const parts = text.split(/\s*\/\s*/).map((part) => part.trim()).filter(Boolean)
+  if (!parts.length) return ''
+  const rebuilt: string[] = []
+  for (const part of parts) {
+    const matched = part.match(/^(modal\s*v\.|[a-z]+\.)\s*(.+)$/i)
+    if (!matched) {
+      const gloss = compactChineseGloss(part)
+      if (gloss) rebuilt.push(gloss)
+      continue
+    }
+    const token = posTokenForHeader(matched[1]) || matched[1].toLowerCase().replace(/\s+/g, ' ')
+    const glosses = matched[2]
+      .split(/[；;]/)
+      .map((item) => compactChineseGloss(item))
+      .filter(Boolean)
+      .slice(0, 2)
+    if (!glosses.length) continue
+    rebuilt.push(`${token}${glosses.join('；')}`)
+  }
+  return rebuilt.join(' / ')
+}
+
+/**
+ * Build POS-grouped keyword line from sense items.
+ * Sense count follows enrichVocabulary: no fixed 2–3 quota; each gloss ≤12 chars.
+ */
+function formatCompactMeaningLine(
+  items: Array<{ partOfSpeech: string; chineseGloss: string }>,
+): string {
+  const grouped = new Map<string, string[]>()
+  for (const item of items) {
+    const gloss = compactChineseGloss(item.chineseGloss)
+    if (!gloss) continue
+    const token = posTokenForHeader(item.partOfSpeech) || 'phr.'
+    const list = grouped.get(token) ?? []
+    if (list.includes(gloss)) continue
+    // At most two near-synonyms per POS (enrichVocabulary gloss rule).
+    if (list.length >= 2) continue
+    list.push(gloss)
+    grouped.set(token, list)
+  }
+  if (grouped.size === 0) return ''
+  return [...grouped.entries()]
+    .map(([token, glosses]) => `${token}${glosses.join('；')}`)
+    .join(' / ')
+}
+
+/**
  * Build a WordMeaningLines-compatible string: `v.给 / n.礼物`.
- * Prefer pack/library meaning; else managed senses with POS; else plain zh / enrich.
+ * Prefer curated pack / AI learner gloss; never dump raw dictionary definition prose.
  */
 export function formatWordLookupMeaning(input: {
   packMeaning?: string | null
@@ -284,40 +392,26 @@ export function formatWordLookupMeaning(input: {
   enrichMeanings?: Array<{ partOfSpeech: string; chineseGloss: string }> | null
 }): string {
   const pack = input.packMeaning?.trim() || ''
-  if (pack) return pack
-
-  const grouped = new Map<string, string[]>()
-  for (const item of dictionaryMeanings(input.entry)) {
-    const token = posTokenForHeader(item.partOfSpeech) || 'phr.'
-    const list = grouped.get(token) ?? []
-    if (!list.includes(item.chineseGloss)) list.push(item.chineseGloss)
-    grouped.set(token, list)
-  }
-  if (grouped.size > 0) {
-    return [...grouped.entries()]
-      .map(([token, glosses]) => `${token}${glosses.join('；')}`)
-      .join(' / ')
+  if (pack && looksLikeLearnerMeaning(pack)) {
+    return compactLearnerMeaningLine(pack) || pack
   }
 
   const enrichLine = input.enrichTranslation?.trim() || ''
+  if (enrichLine && looksLikeLearnerMeaning(enrichLine)) {
+    return compactLearnerMeaningLine(enrichLine) || enrichLine
+  }
+
+  const fromEnrichMeanings = formatCompactMeaningLine(input.enrichMeanings ?? [])
+  if (fromEnrichMeanings) return fromEnrichMeanings
+
+  const fromDictionary = formatCompactMeaningLine(dictionaryMeanings(input.entry))
+  if (fromDictionary) return fromDictionary
+
+  // Curated pack/enrich without POS prefix still preferred over raw first sense.
+  if (pack) return pack
   if (enrichLine) return enrichLine
 
-  const enrichGrouped = new Map<string, string[]>()
-  for (const item of input.enrichMeanings ?? []) {
-    const gloss = item.chineseGloss?.trim()
-    if (!gloss) continue
-    const token = posTokenForHeader(item.partOfSpeech) || 'phr.'
-    const list = enrichGrouped.get(token) ?? []
-    if (!list.includes(gloss)) list.push(gloss)
-    enrichGrouped.set(token, list)
-  }
-  if (enrichGrouped.size > 0) {
-    return [...enrichGrouped.entries()]
-      .map(([token, glosses]) => `${token}${glosses.join('；')}`)
-      .join(' / ')
-  }
-
-  return firstDictionaryZh(input.entry)
+  return compactChineseGloss(firstDictionaryZh(input.entry))
 }
 
 /** Example sentences from managed dictionary senses. */
