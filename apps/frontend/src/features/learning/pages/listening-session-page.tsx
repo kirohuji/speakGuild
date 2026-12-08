@@ -1,11 +1,11 @@
 import { createPortal } from 'react-dom'
-import { memo, useCallback, useEffect, useMemo, useRef, useState } from 'react'
+import { memo, useCallback, useEffect, useMemo, useRef, useState, type TouchEvent as ReactTouchEvent } from 'react'
 import { useTranslation } from 'react-i18next'
 import { useNavigate, useParams, useSearchParams } from 'react-router-dom'
 import { Directory, Filesystem } from '@capacitor/filesystem'
 import { Share } from '@capacitor/share'
 import { Virtuoso, type VirtuosoHandle } from 'react-virtuoso'
-import { ArrowLeft, ChevronLeft, ChevronRight, Download, Ear, Expand, FileText, Headphones, Info, Loader2, Mic, Pause, Play, RotateCcw, Settings, Square, Volume2, X } from 'lucide-react'
+import { ArrowLeft, ChevronLeft, ChevronRight, Download, Ear, Expand, FileText, FoldVertical, Headphones, Info, Loader2, Mic, Pause, Play, RotateCcw, Settings, Square, Volume2, X } from 'lucide-react'
 import { toast } from 'sonner'
 import { Badge } from '@/components/ui/badge'
 import { Button } from '@/components/ui/button'
@@ -288,6 +288,7 @@ function ListeningHeader({
   topic,
   unitTitle,
   onBack,
+  backLabel,
   onSettingsOpen,
   paperViewActive,
   onPaperViewToggle,
@@ -297,6 +298,7 @@ function ListeningHeader({
   topic: TrainingTopicItem
   unitTitle: string
   onBack: () => void
+  backLabel?: string
   onSettingsOpen?: () => void
   /** 桌面：设置左侧 Switch 切换 Dialog 内试卷视图 */
   paperViewActive?: boolean
@@ -308,7 +310,7 @@ function ListeningHeader({
   const { t } = useTranslation()
   return (
     <header className={cn('mb-4 flex min-h-10 items-center gap-3', className)}>
-      <button type="button" onClick={onBack} className="flex size-10 shrink-0 items-center justify-center rounded-full bg-muted" aria-label={t('learning.backToPack')}>
+      <button type="button" onClick={onBack} className="flex size-10 shrink-0 items-center justify-center rounded-full bg-muted" aria-label={backLabel ?? t('learning.backToPack')}>
         <ArrowLeft className="size-4" />
       </button>
       <div className="flex min-h-10 min-w-0 flex-1 flex-col justify-center">
@@ -688,6 +690,9 @@ function ListeningPlayerPage({
   const isMobile = useIsMobile()
   const audioRef = useRef<HTMLAudioElement>(null)
   const virtuosoRef = useRef<VirtuosoHandle>(null)
+  const followActiveRef = useRef(true)
+  const programmaticScrollRef = useRef(false)
+  const programmaticScrollTimerRef = useRef<ReturnType<typeof setTimeout> | null>(null)
   const runIdRef = useRef<string | null>(null)
   const nativeSessionIdRef = useRef<string | null>(null)
   const segments = topic.transcript ?? []
@@ -724,6 +729,10 @@ function ListeningPlayerPage({
   const [paperView, setPaperView] = useState(false)
   const [paperUrl, setPaperUrl] = useState<string | null>(null)
   const [paperLoading, setPaperLoading] = useState(false)
+  const [followActive, setFollowActive] = useState(true)
+  const intensiveTouchStartX = useRef(0)
+  const intensiveTouchStartY = useRef(0)
+  const intensiveTouchAxis = useRef<'pending' | 'horizontal' | 'vertical'>('pending')
 
   const setPaperImmersive = useCallback((open: boolean) => {
     onPaperImmersiveChange?.(open)
@@ -864,11 +873,46 @@ function ListeningPlayerPage({
     }).catch(() => undefined)
   }, [nativeReady, playbackRate, useNativeAudio])
 
-  // 高亮句滚入视口（Virtuoso）。跟读播放原句时不要跟滚，否则 list 会抖一下甚至跳到下一句。
+  const markProgrammaticScroll = useCallback(() => {
+    programmaticScrollRef.current = true
+    if (programmaticScrollTimerRef.current) clearTimeout(programmaticScrollTimerRef.current)
+    programmaticScrollTimerRef.current = setTimeout(() => {
+      programmaticScrollRef.current = false
+      programmaticScrollTimerRef.current = null
+    }, 900)
+  }, [])
+
+  const scrollToActiveSentence = useCallback((index: number) => {
+    markProgrammaticScroll()
+    virtuosoRef.current?.scrollToIndex({ index, align: 'center', behavior: 'smooth' })
+  }, [markProgrammaticScroll])
+
+  const pauseFollowActive = useCallback(() => {
+    if (!followActiveRef.current) return
+    followActiveRef.current = false
+    setFollowActive(false)
+  }, [])
+
+  const resumeFollowActive = useCallback(() => {
+    followActiveRef.current = true
+    setFollowActive(true)
+    scrollToActiveSentence(activeIndex)
+  }, [activeIndex, scrollToActiveSentence])
+
+  const onTranscriptScrolling = useCallback((scrolling: boolean) => {
+    if (!scrolling || programmaticScrollRef.current) return
+    pauseFollowActive()
+  }, [pauseFollowActive])
+
+  useEffect(() => () => {
+    if (programmaticScrollTimerRef.current) clearTimeout(programmaticScrollTimerRef.current)
+  }, [])
+
+  // 高亮句滚入视口（Virtuoso）。用户手动滚动后暂停跟滚；跟读播放原句时也不要跟滚。
   useEffect(() => {
-    if (intensiveMode || shadowOpen || shadowPlayingSentence) return
-    virtuosoRef.current?.scrollToIndex({ index: activeIndex, align: 'center', behavior: 'smooth' })
-  }, [activeIndex, intensiveMode, shadowOpen, shadowPlayingSentence])
+    if (!followActive || intensiveMode || shadowOpen || shadowPlayingSentence) return
+    scrollToActiveSentence(activeIndex)
+  }, [activeIndex, followActive, intensiveMode, scrollToActiveSentence, shadowOpen, shadowPlayingSentence])
 
   const onTimeUpdate = useCallback(() => {
     const audio = audioRef.current
@@ -966,6 +1010,42 @@ function ListeningPlayerPage({
     setCurrentMs(next.startMs)
     if (!playing) void audio.play()
   }, [activeIndex, nativeSeekMs, playing, segments, useNativeAudio])
+
+  // 精听：沿用 learning-insight-dialog 的左右滑切条（右滑上一条，左滑下一条）
+  const onIntensiveTouchStart = useCallback((event: ReactTouchEvent) => {
+    if (event.touches.length !== 1) {
+      intensiveTouchAxis.current = 'vertical'
+      return
+    }
+    intensiveTouchStartX.current = event.touches[0].clientX
+    intensiveTouchStartY.current = event.touches[0].clientY
+    intensiveTouchAxis.current = 'pending'
+  }, [])
+
+  const onIntensiveTouchMove = useCallback((event: ReactTouchEvent) => {
+    if (intensiveTouchAxis.current !== 'pending' || event.touches.length !== 1) return
+    const deltaX = event.touches[0].clientX - intensiveTouchStartX.current
+    const deltaY = event.touches[0].clientY - intensiveTouchStartY.current
+    if (Math.hypot(deltaX, deltaY) < 12) return
+    intensiveTouchAxis.current = Math.abs(deltaX) > Math.abs(deltaY) * 1.25 ? 'horizontal' : 'vertical'
+  }, [])
+
+  const onIntensiveTouchEnd = useCallback((event: ReactTouchEvent) => {
+    if (intensiveTouchAxis.current !== 'horizontal') return
+    const deltaX = event.changedTouches[0].clientX - intensiveTouchStartX.current
+    const deltaY = event.changedTouches[0].clientY - intensiveTouchStartY.current
+    if (Math.abs(deltaX) < 64 || Math.abs(deltaX) <= Math.abs(deltaY) * 1.25) return
+    if (deltaX > 0) goToPrev()
+    else goToNext()
+  }, [goToNext, goToPrev])
+
+  const handlePlayerBack = useCallback(() => {
+    if (intensiveMode) {
+      setIntensiveMode(false)
+      return
+    }
+    onClose()
+  }, [intensiveMode, onClose])
 
   const seekTo = useCallback((index: number) => {
     if (index < 0 || index >= segments.length) return
@@ -1186,7 +1266,8 @@ function ListeningPlayerPage({
         <ListeningHeader
           topic={topic}
           unitTitle={unitTitle}
-          onBack={onClose}
+          onBack={handlePlayerBack}
+          backLabel={intensiveMode ? t('learning.exitIntensiveListening') : undefined}
           onSettingsOpen={() => setSettingsOpen(true)}
           paperViewActive={paperView}
           onPaperViewToggle={canUsePaperView ? togglePaperView : undefined}
@@ -1204,7 +1285,7 @@ function ListeningPlayerPage({
           />
         </div>
       ) : (
-        <div className="flex min-h-0 flex-1 flex-col px-4">
+        <div className="relative flex min-h-0 flex-1 flex-col px-4">
           {!resolving && (nativeError || !audioAvailable) && (
             <p className="mb-3 flex shrink-0 items-center justify-center gap-2 rounded-xl border border-dashed px-3 py-2 text-center text-xs text-muted-foreground">
               {nativeError || t('learning.audioUnavailable')}
@@ -1213,12 +1294,28 @@ function ListeningPlayerPage({
           {segments.length === 0 ? (
             <p className="rounded-xl border border-dashed p-8 text-center text-sm text-muted-foreground">{t('learning.noTimestamps')}</p>
           ) : intensiveMode ? (
-            <div className="flex h-full flex-col items-center justify-center px-2 text-center">
+            <div
+              className="flex h-full touch-pan-y flex-col items-start justify-start px-1 pt-2 text-left"
+              data-mobile-gesture-block
+              onTouchStart={onIntensiveTouchStart}
+              onTouchMove={onIntensiveTouchMove}
+              onTouchEnd={onIntensiveTouchEnd}
+            >
+              <p
+                className="mb-3 flex items-baseline gap-1 tabular-nums"
+                aria-label={t('learning.intensiveSentenceProgress', {
+                  current: activeIndex + 1,
+                  total: segments.length,
+                })}
+              >
+                <span className="text-lg font-bold text-foreground">{activeIndex + 1}</span>
+                <span className="text-sm text-muted-foreground">/ {segments.length}</span>
+              </p>
               {(displayMode === 'original' || displayMode === 'bilingual') && activeSegment?.text && (
-                <p className="text-2xl font-semibold leading-relaxed tracking-wide text-foreground">{activeSegment.text}</p>
+                <p className="text-lg font-medium leading-8 text-foreground">{activeSegment.text}</p>
               )}
               {(displayMode === 'bilingual' || displayMode === 'translation' || (displayMode === 'original' && showCurrentTranslation)) && activeSegment?.translation && (
-                <p className="mt-4 text-base leading-relaxed text-muted-foreground">{activeSegment.translation}</p>
+                <p className="mt-2 text-base leading-7 text-muted-foreground">{activeSegment.translation}</p>
               )}
             </div>
           ) : (
@@ -1227,6 +1324,7 @@ function ListeningPlayerPage({
               className="h-full min-h-0 flex-1 overscroll-contain"
               data={segments}
               increaseViewportBy={{ top: 400, bottom: 600 }}
+              isScrolling={onTranscriptScrolling}
               itemContent={(index, segment) => (
                 <ListeningTranscriptRow
                   segment={segment}
@@ -1238,6 +1336,21 @@ function ListeningPlayerPage({
                 />
               )}
             />
+          )}
+          {!followActive && !intensiveMode && segments.length > 0 && (
+            <div className="pointer-events-none absolute bottom-3 right-4 z-10">
+              <Button
+                type="button"
+                variant="secondary"
+                size="icon"
+                className="pointer-events-auto size-12 rounded-full border-0 text-primary shadow-none hover:text-primary"
+                onClick={resumeFollowActive}
+                aria-label={t('learning.scrollToCurrentSentence')}
+                title={t('learning.scrollToCurrentSentence')}
+              >
+                <FoldVertical className="size-6" />
+              </Button>
+            </div>
           )}
         </div>
       )}
