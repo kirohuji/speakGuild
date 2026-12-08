@@ -25,8 +25,11 @@ import type { DictionaryEntry, DictionaryPronunciation } from '@/features/admin/
 import { SaveToNotebookDrawer } from '@/features/expression/components/save-to-notebook-drawer'
 import { MarkdownContent } from '@/features/system/components/markdown-content'
 import { WordMeaningLines } from '@/features/learning/components/word-meaning-lines'
+import { ManagedDictionaryPanel } from '@/components/common/managed-dictionary-view'
 import { toast } from 'sonner'
 import { showRequestError } from '@/lib/request-feedback'
+
+const TAB_SCROLL_PAD = 'pb-[calc(1.5rem+env(safe-area-inset-bottom,0px))] pt-5'
 
 function preferredAccent(
   entry: DictionaryEntry | null | undefined,
@@ -90,6 +93,8 @@ function separateInsightSections(markdown: string) {
 const SNAP_SHORT = 0.32
 const SNAP_TALL = 0.88
 const SNAP_POINTS = [SNAP_SHORT, SNAP_TALL] as const
+/** Vaul keeps the sheet at full viewport height and translates; only the top (snap * 100dvh) stays on-screen. */
+const SNAP_TALL_VISIBLE = `${SNAP_TALL * 100}dvh`
 
 export function WordLookupDrawer({
   word,
@@ -202,7 +207,7 @@ export function WordLookupDrawer({
   )
 
   const detail = activeWord ? (
-    <div className="flex min-h-0 flex-1 flex-col overflow-hidden pb-[env(safe-area-inset-bottom,0px)]">
+    <div className="flex min-h-0 flex-1 flex-col overflow-hidden">
       <WordLookupDetailPanel
         word={activeWord}
         entry={resolvedEntry}
@@ -224,13 +229,19 @@ export function WordLookupDrawer({
       <DrawerContent
         showHandle={false}
         className={cn(
-          'mx-auto flex h-full max-h-[97%] w-full max-w-[520px] flex-col overflow-hidden rounded-t-[28px] border-0 bg-background px-0 text-foreground drawer-surface',
+          // Full sheet height for Vaul transform math; visible content is clipped to SNAP_TALL below.
+          'mx-auto flex h-full max-h-[100dvh] w-full max-w-[520px] flex-col overflow-hidden rounded-t-[28px] border-0 bg-background px-0 text-foreground drawer-surface',
           '!z-[10001]',
         )}
         overlayClassName="!z-[10001]"
       >
-        <div className="mx-auto mt-2 h-1 w-10 shrink-0 rounded-full bg-foreground/20" />
-        {!isTall ? summary : detail}
+        <div
+          className="flex min-h-0 w-full flex-col overflow-hidden"
+          style={{ height: SNAP_TALL_VISIBLE, maxHeight: SNAP_TALL_VISIBLE }}
+        >
+          <div className="mx-auto mt-2 h-1 w-10 shrink-0 rounded-full bg-foreground/20" />
+          {!isTall ? summary : detail}
+        </div>
       </DrawerContent>
     </Drawer>
   )
@@ -356,7 +367,7 @@ export function WordLookupDetailPanel({
     setEnrichData(null)
     setLiveEntry(entry)
     setDictData(entry)
-    setDictionaryRequested(layout === 'split')
+    setDictionaryRequested(true)
     setSaveDrawerOpen(false)
     setExampleLoadingKey(null)
     setPlayingExampleKey(null)
@@ -610,32 +621,8 @@ export function WordLookupDetailPanel({
     <div className="space-y-2">
       {[1, 2, 3].map((i) => <Skeleton key={i} className="h-16 w-full" />)}
     </div>
-  ) : resolvedDict?.senseClusters?.length ? (
-    resolvedDict.senseClusters
-      .slice()
-      .sort((a, b) => a.rank - b.rank)
-      .slice(0, 6)
-      .map((cluster) => (
-        <section key={cluster.id} className="space-y-2">
-          <p className="text-xs font-semibold text-muted-foreground">
-            {cluster.posBucket || t('insight.dictionary')}
-          </p>
-          {(cluster.senses ?? [])
-            .filter((sense) => sense.frequency !== 'uncommon')
-            .slice(0, 4)
-            .map((sense, index) => (
-              <div key={sense.id} className="rounded-md bg-muted/50 px-3 py-2">
-                <p className="text-sm text-foreground">
-                  <span className="mr-1.5 text-xs tabular-nums text-muted-foreground">{index + 1}.</span>
-                  {sense.translations?.zh || sense.definition}
-                </p>
-                {sense.definition && sense.translations?.zh ? (
-                  <p className="mt-1 font-english text-xs leading-5 text-muted-foreground">{sense.definition}</p>
-                ) : null}
-              </div>
-            ))}
-        </section>
-      ))
+  ) : resolvedDict ? (
+    <ManagedDictionaryPanel entry={resolvedDict} />
   ) : (
     <p className="text-sm text-muted-foreground">{t('insight.noDictionary')}</p>
   )
@@ -698,7 +685,7 @@ export function WordLookupDetailPanel({
     <div className="flex h-full min-h-0 flex-col overflow-hidden">
       {header}
       <Tabs value={activeTab} onValueChange={changeTab} className="flex min-h-0 flex-1 flex-col overflow-hidden">
-        <div className="flex shrink-0 items-center gap-2 px-5 pt-3 md:px-6">
+        <div className="flex shrink-0 items-center gap-2 px-5 pb-1 pt-4 md:px-6">
           <div className="scrollbar-hide min-w-0 flex-1 overflow-x-auto">
             <TabsList>
               <TabsTrigger value="description">{t('insight.explanation')}</TabsTrigger>
@@ -709,29 +696,36 @@ export function WordLookupDetailPanel({
           {saveButton}
         </div>
 
-        {/* Native overflow so Vaul snap drawers don't steal vertical scroll from Radix ScrollArea. */}
-        <div className="relative min-h-0 flex-1 overflow-hidden">
-          <TabsContent
-            value="description"
-            className="absolute inset-0 mt-0 overflow-y-auto overscroll-contain px-5 pb-6 md:px-6 data-[state=inactive]:hidden"
-          >
-            <div className="py-4">{explanationBody}</div>
-          </TabsContent>
+        {/*
+          data-vaul-no-drag: Vaul snap otherwise hijacks vertical pans and clips the last examples.
+          flex-1 + native overflow (not absolute/ScrollArea) keeps the scrollport inside the sheet.
+        */}
+        <TabsContent
+          value="description"
+          className="mt-0 flex min-h-0 flex-1 flex-col overflow-hidden px-5 data-[state=inactive]:hidden md:px-6"
+        >
+          <div data-vaul-no-drag className={cn('min-h-0 flex-1 overflow-y-auto overscroll-contain', TAB_SCROLL_PAD)}>
+            {explanationBody}
+          </div>
+        </TabsContent>
 
-          <TabsContent
-            value="examples"
-            className="absolute inset-0 mt-0 overflow-y-auto overscroll-contain px-5 pb-6 md:px-6 data-[state=inactive]:hidden"
-          >
-            <div className="space-y-3 py-4">{examplesBody}</div>
-          </TabsContent>
+        <TabsContent
+          value="examples"
+          className="mt-0 flex min-h-0 flex-1 flex-col overflow-hidden px-5 data-[state=inactive]:hidden md:px-6"
+        >
+          <div data-vaul-no-drag className={cn('min-h-0 flex-1 space-y-3 overflow-y-auto overscroll-contain', TAB_SCROLL_PAD)}>
+            {examplesBody}
+          </div>
+        </TabsContent>
 
-          <TabsContent
-            value="dictionary"
-            className="absolute inset-0 mt-0 overflow-y-auto overscroll-contain px-5 pb-6 md:px-6 data-[state=inactive]:hidden"
-          >
-            <div className="space-y-3 py-4">{dictionaryBody}</div>
-          </TabsContent>
-        </div>
+        <TabsContent
+          value="dictionary"
+          className="mt-0 flex min-h-0 flex-1 flex-col overflow-hidden px-5 data-[state=inactive]:hidden md:px-6"
+        >
+          <div data-vaul-no-drag className={cn('min-h-0 flex-1 overflow-y-auto overscroll-contain', TAB_SCROLL_PAD)}>
+            {dictionaryBody}
+          </div>
+        </TabsContent>
       </Tabs>
       {saveDrawer}
     </div>
