@@ -7,6 +7,10 @@ import type { CleanedExample, CleanedPronunciation, CleanedSense, SenseCluster }
 import type { PronunciationAuditFilter, PronunciationProvider, PronunciationScope } from './dto/pronunciation-audit.dto';
 import { isCanonicalBroadIpa, isStandardBroadIpa, normalizeBroadIpa } from './dictionary-ipa.util';
 import { DictionaryAudioService } from './dictionary-audio.service';
+import {
+  isManagedPronunciationAudioUrl,
+  stripUnmanagedPronunciationAudio,
+} from './dictionary-audio-url.util';
 
 const PRONUNCIATION_AUDIT_PAGE_SIZE = 100;
 
@@ -77,8 +81,10 @@ export class DictionaryService {
     // ── Stage 1: Rule Filter ──
     const buckets = this.pipeline.ruleFilter(raw);
 
-    // ── Stage 2: Pronunciation ──
-    const pronunciations = this.pipeline.normalizePronunciations(raw);
+    // ── Stage 2: Pronunciation（只落 IPA；外链音频一律不入库）──
+    const pronunciations = this.pipeline
+      .normalizePronunciations(raw)
+      .map((item) => stripUnmanagedPronunciationAudio(item));
 
     // ── Stage 3: Example Cleaning ──
     this.pipeline.cleanExamples(buckets);
@@ -105,14 +111,35 @@ export class DictionaryService {
     // Flatten senses from clusters for the `senses` column
     const allSenses = clusters.flatMap((c) => c.senses);
 
-    // ── Store ──
-    const entry = await this.prisma.dictionaryEntry.upsert({
+    // 重跑管线时保留已有托管 ENTTS，避免无谓重生
+    const existing = await this.prisma.dictionaryEntry.findUnique({
+      where: { word: key },
+      select: { pronunciations: true },
+    });
+    const existingPronunciations = Array.isArray(existing?.pronunciations)
+      ? existing!.pronunciations as unknown as CleanedPronunciation[]
+      : [];
+    const existingManagedByType = new Map<'uk' | 'us', string>();
+    for (const type of ['uk', 'us'] as const) {
+      const variants = existingPronunciations.filter((item) => item.type === type);
+      const selected = variants.find((item) => item.isPreferred) ?? variants[0];
+      if (selected?.audioUrl && isManagedPronunciationAudioUrl(selected.audioUrl)) {
+        existingManagedByType.set(type, selected.audioUrl);
+      }
+    }
+    const pronunciationsToStore = pronunciations.map((item) => {
+      const managed = existingManagedByType.get(item.type);
+      return managed ? { ...item, audioUrl: managed } : item;
+    });
+
+    // ── Store（IPA + 已有托管音频；缺口由下方 ENTTS 补齐）──
+    await this.prisma.dictionaryEntry.upsert({
       where: { word: key },
       create: {
         word: key,
         language: 'en',
         sourceUrl,
-        pronunciations: pronunciations as any,
+        pronunciations: pronunciationsToStore as any,
         senseClusters: clusters as any,
         senses: allSenses as any,
         entrySynonyms: entrySynonyms as any,
@@ -124,7 +151,7 @@ export class DictionaryService {
       },
       update: {
         sourceUrl,
-        pronunciations: pronunciations as any,
+        pronunciations: pronunciationsToStore as any,
         senseClusters: clusters as any,
         senses: allSenses as any,
         entrySynonyms: entrySynonyms as any,
@@ -137,21 +164,14 @@ export class DictionaryService {
       },
     });
 
+    // 根源生成：preferred us/uk 有 IPA 且无托管音频 → 大模型管理 ENTTS
+    await this.ensurePreferredEnttsAudio(key);
+
     this.logger.log(
       `Pipeline complete for "${key}": ${clusters.length} clusters, ${allSenses.length} senses`,
     );
 
-    return {
-      word: entry.word,
-      language: entry.language,
-      sourceUrl: entry.sourceUrl,
-      pronunciations: entry.pronunciations,
-      senseClusters: entry.senseClusters,
-      senses: entry.senses,
-      entrySynonyms: entry.entrySynonyms,
-      wordForms: entry.wordForms,
-      aiReviewed: entry.aiReviewed,
-    };
+    return this.getPublicEntry(key);
   }
 
   // ════════════════════════════════════════════════════════════
@@ -377,9 +397,10 @@ export class DictionaryService {
     if (!exists) throw new NotFoundException(`Word "${key}" not found`);
 
     const fetchedPronunciations = await this.pipeline.fetchPronunciationsFromProvider(key, provider, scope, options);
-    const pronunciations = scope === 'all'
+    const pronunciations = (scope === 'all'
       ? fetchedPronunciations
-      : fetchedPronunciations.filter((item) => item.type === scope);
+      : fetchedPronunciations.filter((item) => item.type === scope)
+    ).map((item) => stripUnmanagedPronunciationAudio(item));
     if (pronunciations.length === 0) {
       const scopeLabel = scope === 'all' ? 'UK 或 US' : scope.toUpperCase();
       throw new BadRequestException(`${provider} 没有返回可确认的 ${scopeLabel} 标准 IPA 数据`);
@@ -396,18 +417,23 @@ export class DictionaryService {
       ? latest.pronunciations as unknown as CleanedPronunciation[]
       : [];
     const isLocked = existingPronunciations.some((item) => item?.locked);
-    const existingAudioByType = new Map<CleanedPronunciation['type'], string>();
+    const existingManagedAudioByType = new Map<CleanedPronunciation['type'], string>();
     for (const type of refreshedTypes) {
       const variants = existingPronunciations.filter((item) => item.type === type);
       const selected = variants.find((item) => item.isPreferred) ?? variants[0];
-      if (selected?.audioUrl) existingAudioByType.set(type, selected.audioUrl);
+      if (selected?.audioUrl && isManagedPronunciationAudioUrl(selected.audioUrl)) {
+        existingManagedAudioByType.set(type, selected.audioUrl);
+      }
     }
     const mergedPronunciations = [
-      ...existingPronunciations.filter((item) => !refreshedTypes.has(item.type)),
+      ...existingPronunciations
+        .filter((item) => !refreshedTypes.has(item.type))
+        .map((item) => stripUnmanagedPronunciationAudio(item)),
       ...pronunciations.map((item) => {
-        const withPreservedAudio = item.audioUrl || !item.isPreferred
-          ? item
-          : { ...item, audioUrl: existingAudioByType.get(item.type) };
+        const managed = existingManagedAudioByType.get(item.type);
+        const withPreservedAudio = managed
+          ? { ...item, audioUrl: managed }
+          : stripUnmanagedPronunciationAudio(item);
         return isLocked ? { ...withPreservedAudio, locked: true } : withPreservedAudio;
       }),
     ];
@@ -511,7 +537,10 @@ export class DictionaryService {
     const variants = pronunciations.filter((item) => item.type === type);
     const selected = variants.find((item) => item.isPreferred) ?? variants[0];
     if (!selected) throw new BadRequestException(`该单词暂无 ${type.toUpperCase()} 音标，无法关联生成音频`);
-    if (selected.audioUrl) return this.toPronunciationAuditItem(exists);
+    // 仅复用托管 asset；外链视为缺口，走大模型管理 ENTTS 覆盖
+    if (isManagedPronunciationAudioUrl(selected.audioUrl)) {
+      return this.toPronunciationAuditItem(exists);
+    }
 
     const audioUrl = await this.dictionaryAudio.generate(key, type, gender);
     const latest = await this.prisma.dictionaryEntry.findUnique({
@@ -525,18 +554,48 @@ export class DictionaryService {
     const latestVariants = latestPronunciations.filter((item) => item.type === type);
     const latestSelected = latestVariants.find((item) => item.isPreferred) ?? latestVariants[0];
     if (!latestSelected) throw new BadRequestException(`该单词的 ${type.toUpperCase()} 音标已被移除`);
-    if (latestSelected.audioUrl) return this.toPronunciationAuditItem(latest);
+    if (isManagedPronunciationAudioUrl(latestSelected.audioUrl)) {
+      return this.toPronunciationAuditItem(latest);
+    }
 
     const updated = await this.prisma.dictionaryEntry.update({
       where: { word: key },
       data: {
         pronunciations: latestPronunciations.map((item) => (
-          item === latestSelected ? { ...item, audioUrl } : item
+          item === latestSelected ? { ...item, audioUrl } : stripUnmanagedPronunciationAudio(item)
         )) as any,
       },
       select: { word: true, sourceUrl: true, pronunciations: true },
     });
     return this.toPronunciationAuditItem(updated);
+  }
+
+  /** Preferred us/uk with IPA and no managed audio → ENTTS via DictionaryAudioService. */
+  private async ensurePreferredEnttsAudio(word: string) {
+    const key = word.toLowerCase().trim();
+    const entry = await this.prisma.dictionaryEntry.findUnique({
+      where: { word: key },
+      select: { pronunciations: true },
+    });
+    const pronunciations = Array.isArray(entry?.pronunciations)
+      ? entry!.pronunciations as unknown as CleanedPronunciation[]
+      : [];
+
+    for (const type of ['us', 'uk'] as const) {
+      const variants = pronunciations.filter((item) => item.type === type);
+      const selected = variants.find((item) => item.isPreferred) ?? variants[0];
+      if (!selected?.ipa?.trim()) continue;
+      if (isManagedPronunciationAudioUrl(selected.audioUrl)) continue;
+      try {
+        await this.generatePronunciationAudio(key, type, 'female');
+      } catch (error) {
+        this.logger.warn(
+          `ENTTS pronunciation failed for "${key}" (${type}): ${
+            error instanceof Error ? error.message : String(error)
+          }`,
+        );
+      }
+    }
   }
 
   /** Authenticated lookup path: ensure pronunciation audio exists and return the managed entry. */
