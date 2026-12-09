@@ -7,22 +7,18 @@ import { Switch } from '@/components/ui/switch'
 import { ToggleGroup, ToggleGroupItem } from '@/components/ui/toggle-group'
 import { cn } from '@/lib/cn'
 
-/** 逐句播放的循环次数：1 次 / 2 次 / 无限循环 */
-export type LoopMode = '1' | '2' | 'infinite'
+/** 逐句/精听循环次数：1 / 2 / 3 / 无限 */
+export type LoopMode = '1' | '2' | '3' | 'infinite'
 
 /** 字幕显示模式：原文 / 译文 / 双语 / 不显示 */
 export type DisplayMode = 'original' | 'translation' | 'bilingual' | 'none'
 
-const gapOptions = [
-  { value: 0.5, label: '0.5s' },
-  { value: 1, label: '1s' },
-  { value: 2, label: '2s' },
-  { value: 3, label: '3s' },
-] as const
+const defaultGapOptions = [0, 2, 4, 8] as const
 
 const loopOptions: Array<{ value: LoopMode; labelKey: string }> = [
   { value: '1', labelKey: 'audio.loopTimes1' },
   { value: '2', labelKey: 'audio.loopTimes2' },
+  { value: '3', labelKey: 'audio.loopTimes3' },
   { value: 'infinite', labelKey: 'audio.loopInfinite' },
 ]
 
@@ -33,19 +29,25 @@ const displayModeOptions: Array<{ value: DisplayMode; labelKey: string }> = [
   { value: 'none', labelKey: 'audio.displayNone' },
 ]
 
+function formatGapSeconds(seconds: number) {
+  return Number.isInteger(seconds) ? String(seconds) : seconds.toFixed(1)
+}
+
 /**
- * 逐句播放设置弹窗（句间间隔 + 循环次数）。
+ * 逐句播放设置弹窗（句间间隔 + 循环次数 + 可选自动下一句 / 字幕）。
  *
- * 由剧本播放器（跟读剧场）抽出的公共组件，听力播放页等逐句播放场景复用。
- * 传入 displayMode 相关 props 时，额外展示字幕显示模式区块（听力播放页使用）。
+ * 由剧本播放器（跟读剧场）抽出的公共组件，听力精听页等逐句播放场景复用。
  */
 export function MixedPlaybackSettingsDialog({
   open,
   onOpenChange,
   gapSeconds,
   onGapSecondsChange,
+  gapOptions = defaultGapOptions,
   loopMode,
   onLoopModeChange,
+  autoNextSentence,
+  onAutoNextSentenceChange,
   displayMode,
   onDisplayModeChange,
   showCurrentTranslation,
@@ -53,11 +55,16 @@ export function MixedPlaybackSettingsDialog({
 }: {
   open: boolean
   onOpenChange: (open: boolean) => void
-  /** Optional — omit for continuous listening (no per-cue pause). */
+  /** Optional — omit to hide gap section. */
   gapSeconds?: number
   onGapSecondsChange?: (value: number) => void
+  /** Gap choices in seconds. Default: 0 / 2 / 4 / 8. */
+  gapOptions?: readonly number[]
   loopMode: LoopMode
   onLoopModeChange: (value: LoopMode) => void
+  /** 可选：播完当前句循环后是否自动下一句（无限循环时置灰） */
+  autoNextSentence?: boolean
+  onAutoNextSentenceChange?: (value: boolean) => void
   /** 可选：字幕显示模式（原文/译文/双语/不显示） */
   displayMode?: DisplayMode
   onDisplayModeChange?: (value: DisplayMode) => void
@@ -67,7 +74,10 @@ export function MixedPlaybackSettingsDialog({
 }) {
   const { t } = useTranslation()
   const showGapSection = gapSeconds !== undefined && onGapSecondsChange
+  const showAutoNextSection = autoNextSentence !== undefined && onAutoNextSentenceChange
   const showDisplaySection = displayMode !== undefined && onDisplayModeChange
+  const autoNextDisabled = loopMode === 'infinite'
+  const gapColumns = Math.min(4, Math.max(2, gapOptions.length))
 
   return (
     <Dialog open={open} onOpenChange={onOpenChange}>
@@ -84,7 +94,7 @@ export function MixedPlaybackSettingsDialog({
           {showGapSection ? (
             <SettingsSection
               title={t('audio.gapBetween')}
-              meta={t('audio.secondsValue', { seconds: gapSeconds.toFixed(1) })}
+              meta={t('audio.secondsValue', { seconds: formatGapSeconds(gapSeconds) })}
             >
               <ToggleGroup
                 type="single"
@@ -93,16 +103,17 @@ export function MixedPlaybackSettingsDialog({
                   if (!value) return
                   onGapSecondsChange(Number(value))
                 }}
-                className="grid w-full grid-cols-4 gap-0.5 rounded-md bg-muted/70 p-0.5"
+                className="grid w-full gap-0.5 rounded-md bg-muted/70 p-0.5"
+                style={{ gridTemplateColumns: `repeat(${gapColumns}, minmax(0, 1fr))` }}
               >
                 {gapOptions.map((option) => (
                   <ToggleGroupItem
-                    key={option.value}
-                    value={String(option.value)}
-                    aria-label={t('audio.secondsValue', { seconds: option.value.toFixed(1) })}
+                    key={option}
+                    value={String(option)}
+                    aria-label={t('audio.secondsValue', { seconds: formatGapSeconds(option) })}
                     className={segmentItemClassName}
                   >
-                    {option.label}
+                    {formatGapSeconds(option)}s
                   </ToggleGroupItem>
                 ))}
               </ToggleGroup>
@@ -117,7 +128,7 @@ export function MixedPlaybackSettingsDialog({
                 if (!value) return
                 onLoopModeChange(value as LoopMode)
               }}
-              className="grid w-full grid-cols-3 gap-0.5 rounded-md bg-muted/70 p-0.5"
+              className="grid w-full grid-cols-4 gap-0.5 rounded-md bg-muted/70 p-0.5"
             >
               {loopOptions.map((option) => (
                 <ToggleGroupItem
@@ -131,6 +142,31 @@ export function MixedPlaybackSettingsDialog({
               ))}
             </ToggleGroup>
           </SettingsSection>
+
+          {showAutoNextSection ? (
+            <div
+              className={cn(
+                'flex items-center justify-between gap-3 rounded-md bg-muted/40 px-3 py-2',
+                autoNextDisabled && 'opacity-50',
+              )}
+            >
+              <Label
+                htmlFor="auto-next-sentence"
+                className={cn(
+                  'text-xs font-medium text-foreground',
+                  autoNextDisabled ? 'cursor-not-allowed' : 'cursor-pointer',
+                )}
+              >
+                {t('audio.autoNextSentence')}
+              </Label>
+              <Switch
+                id="auto-next-sentence"
+                checked={autoNextDisabled ? false : autoNextSentence}
+                disabled={autoNextDisabled}
+                onCheckedChange={onAutoNextSentenceChange}
+              />
+            </div>
+          ) : null}
 
           {showDisplaySection && (
             <SettingsSection title={t('audio.displayMode')}>

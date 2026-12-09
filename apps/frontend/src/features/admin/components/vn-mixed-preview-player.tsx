@@ -170,7 +170,7 @@ export function VnMixedPreviewPlayer({
   const cachedSpriteUrl = useOfflineAssetUrl(activeFrame?.sprite.url, 'sprite')
   const itemRefs = useRef<Record<number, HTMLDivElement | null>>({})
   const [playing, setPlaying] = useState(false)
-  const [gapSeconds, setGapSeconds] = useState(1)
+  const [gapSeconds, setGapSeconds] = useState(2)
   const [loopMode, setLoopMode] = useState<LoopMode>('1')
   const [loopIndex, setLoopIndex] = useState(1)
   const [followOpen, setFollowOpen] = useState(false)

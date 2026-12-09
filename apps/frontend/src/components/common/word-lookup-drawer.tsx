@@ -416,21 +416,28 @@ export function WordLookupDetailPanel({
   const [playingExampleKey, setPlayingExampleKey] = useState<string | null>(null)
   const sharedSources = packProp !== undefined
 
+  // 换词时重置 UI；offline pack 只由下方 load effect 管理，避免 entry 从 null→数据时
+  // 把 localPack 卡在 'loading' 却不再触发加载（搜词首进详情会一直骨架）。
   useEffect(() => {
     setActiveTab('description')
     if (!sharedSources) {
-      setLocalPack('loading')
       setLocalEnrich(null)
     }
-    setLiveEntry(entry)
-    setDictData(entry)
+    setDictData('loading')
+    setLiveEntry(null)
     setDictionaryRequested(true)
     setSaveDrawerOpen(false)
     setExampleLoadingKey(null)
     setPlayingExampleKey(null)
     stopAudio()
     void learningContentRepository.isExpressionSaved('word', word).then(setSaved)
-  }, [entry, layout, sharedSources, stopAudio, word])
+  }, [layout, sharedSources, stopAudio, word])
+
+  // 父级字典结果晚到时只同步 entry，不重置 pack
+  useEffect(() => {
+    setLiveEntry(entry)
+    if (entry) setDictData(entry)
+  }, [entry])
 
   useEffect(() => {
     if (!playingUrl) {
@@ -444,48 +451,35 @@ export function WordLookupDetailPanel({
     return () => setRecordDetailOverlay(false)
   }, [saveDrawerOpen])
 
-  // Standalone panel (e.g. word search): load pack locally. Drawer passes shared pack/enrich.
+  // Standalone（搜词）：pack → enrich 与 WordLookupDrawer 一样等齐再出 header，避免先词典后 AI 闪一下。
   useEffect(() => {
     if (sharedSources) return
     let cancelled = false
     setLocalPack('loading')
-    void loadOfflineWordPack(word)
-      .then((result) => {
-        if (!cancelled) setLocalPack(result)
-      })
-      .catch(() => {
-        if (!cancelled) setLocalPack(null)
-      })
+    setLocalEnrich(null)
+    void (async () => {
+      const offline = await loadOfflineWordPack(word).catch(() => null)
+      if (cancelled) return
+      const needsEnrich = !offline?.description
+        || (offline.examples?.length ?? 0) === 0
+        || (!offline?.meaning && !offline?.phoneticUs && !offline?.phoneticUk)
+      if (!needsEnrich) {
+        setLocalPack(offline)
+        setLocalEnrich(null)
+        return
+      }
+      // 同一次提交：pack 落地同时标 enrich loading，中间不刷词典 header
+      setLocalPack(offline)
+      setLocalEnrich('loading')
+      const summary = [offline?.meaning].filter(Boolean).join(' | ')
+      const enrich = await enrichWord(word, summary || undefined).catch(() => null)
+      if (cancelled) return
+      setLocalEnrich(enrich)
+    })()
     return () => {
       cancelled = true
     }
   }, [sharedSources, word])
-
-  useEffect(() => {
-    if (sharedSources) return
-    if (localPack === 'loading') return
-    const offline = localPack
-    const needsEnrich = !offline?.description
-      || offline.examples.length === 0
-      || (!offline.meaning && !offline.phoneticUs && !offline.phoneticUk)
-    if (!needsEnrich) {
-      setLocalEnrich(null)
-      return
-    }
-    let cancelled = false
-    setLocalEnrich('loading')
-    const summary = [offline?.meaning].filter(Boolean).join(' | ')
-    void enrichWord(word, summary || undefined)
-      .then((result) => {
-        if (!cancelled) setLocalEnrich(result)
-      })
-      .catch(() => {
-        if (!cancelled) setLocalEnrich(null)
-      })
-    return () => {
-      cancelled = true
-    }
-  }, [localPack, sharedSources, word])
 
   useEffect(() => {
     if (!dictionaryRequested) return
@@ -536,8 +530,10 @@ export function WordLookupDetailPanel({
   }))
   const examples = packExamples.length ? packExamples : enrichExamples
   const resolvedDict = dictData !== 'loading' ? dictData : liveEntry
-  const explanationLoading = pack === 'loading' || (enrichData === 'loading' && !descriptionText)
-  const examplesLoading = pack === 'loading' || (enrichData === 'loading' && examples.length === 0)
+  // header / 释义在 enrich 完成前保持骨架，避免先出词典 gloss 再被 AI 覆盖
+  const headerLoading = pack === 'loading' || enrichData === 'loading'
+  const explanationLoading = headerLoading && !descriptionText
+  const examplesLoading = headerLoading && examples.length === 0
 
   const changeTab = useCallback((value: string) => {
     setActiveTab(value)
@@ -597,7 +593,7 @@ export function WordLookupDetailPanel({
     }
   }
 
-  const header = pack === 'loading' ? (
+  const header = headerLoading ? (
     <WordLookupWordHeaderSkeleton word={word} className={layout === 'split' ? 'p-0' : undefined} />
   ) : (
     <WordLookupWordHeader

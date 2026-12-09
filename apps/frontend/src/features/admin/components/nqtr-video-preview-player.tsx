@@ -46,7 +46,7 @@ export function NqtrVideoPreviewPlayer({
   const loopIndexRef = useRef(1)
   const activeFrame = frames[activeIndex] ?? frames[0]
   const [playing, setPlaying] = useState(false)
-  const [gapSeconds, setGapSeconds] = useState(1)
+  const [gapSeconds, setGapSeconds] = useState(2)
   const [loopMode, setLoopMode] = useState<LoopMode>('1')
   const [loopIndex, setLoopIndex] = useState(1)
   const [settingsOpen, setSettingsOpen] = useState(false)

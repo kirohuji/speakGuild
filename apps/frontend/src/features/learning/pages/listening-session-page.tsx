@@ -42,6 +42,8 @@ import { useTopicDocument } from '../hooks/use-topic-document'
 import { type ListeningTranscriptSegment, type TrainingTopicItem } from '../api/learning-api'
 import { TappableText } from '@/components/common/tappable-text'
 import { WordLookupDrawer } from '@/components/common/word-lookup-drawer'
+import { useRecordingPlaybackUrl } from '@/hooks/use-recording-playback-url'
+import { discardUserRecording, LOCAL_RECORDING_SCHEME, saveUserRecording } from '@/lib/offline/user-recordings'
 
 type ListeningPhase = 'prepare' | 'listen'
 
@@ -724,7 +726,8 @@ function ListeningPlayerPage({
   const [showCurrentTranslation, setShowCurrentTranslation] = useState(false)
   const [settingsOpen, setSettingsOpen] = useState(false)
   const [loopMode, setLoopMode] = useState<LoopMode>('1')
-  const loopIndexRef = useRef(1)
+  const [gapSeconds, setGapSeconds] = useState(2)
+  const [autoNextSentence, setAutoNextSentence] = useState(false)
   const scrubbingRef = useRef(false)
   const shadowCueEndMsRef = useRef<number | null>(null)
   const shadowResumeMsRef = useRef(0)
@@ -744,6 +747,9 @@ function ListeningPlayerPage({
   const intensiveTouchAxis = useRef<'pending' | 'horizontal' | 'vertical'>('pending')
   const intensiveTapHandledAt = useRef(0)
   const intensiveLoopCooldownUntil = useRef(0)
+  /** 当前句已播放轮次（1-based）；切句 / 重播时重置 */
+  const intensiveRoundRef = useRef(1)
+  const intensiveGapTimerRef = useRef<ReturnType<typeof setTimeout> | null>(null)
 
   const setPaperImmersive = useCallback((open: boolean) => {
     onPaperImmersiveChange?.(open)
@@ -827,7 +833,8 @@ function ListeningPlayerPage({
           })),
           settings: {
             speechRate: toNativeSpeechRate(playbackRate),
-            loopMode: loopMode === 'infinite' ? 'all' : 'off',
+            // 精听循环由前端按句控制，原生会话保持整轨不循环
+            loopMode: 'off',
           },
         })
         if (cancelled) return
@@ -953,35 +960,12 @@ function ListeningPlayerPage({
     if (andPlay) await nativeCommand({ type: 'play' })
   }, [nativeCommand])
 
-  // Continuous listening audio is one stream — do not pause between cues.
-  // Only handle whole-track loop when past the last segment (精听改走单句循环).
-  useEffect(() => {
-    if (intensiveMode || !playing || segments.length === 0) return
-    const last = segments[segments.length - 1]
-    if (!last) return
-    if (currentMs < last.endMs - 40) return
-
-    const maxLoops = loopMode === 'infinite' ? Number.POSITIVE_INFINITY : Number(loopMode)
-    if (loopIndexRef.current < maxLoops) {
-      loopIndexRef.current += 1
-      const first = segments[0]
-      if (useNativeAudio) void nativeSeekMs(first.startMs, true)
-      else if (audioRef.current) {
-        audioRef.current.currentTime = first.startMs / 1000
-        setCurrentMs(first.startMs)
-        void audioRef.current.play()
-      }
-      return
+  const clearIntensiveGapTimer = useCallback(() => {
+    if (intensiveGapTimerRef.current) {
+      clearTimeout(intensiveGapTimerRef.current)
+      intensiveGapTimerRef.current = null
     }
-
-    loopIndexRef.current = 1
-    if (useNativeAudio) {
-      void nativeCommand({ type: 'pause' }).catch(() => undefined)
-    } else {
-      audioRef.current?.pause()
-    }
-    setPlaying(false)
-  }, [currentMs, intensiveMode, loopMode, nativeCommand, nativeSeekMs, playing, segments, useNativeAudio])
+  }, [])
 
   const seekAndPlayMs = useCallback((ms: number) => {
     if (useNativeAudio) {
@@ -997,18 +981,122 @@ function ListeningPlayerPage({
     void audio.play()
   }, [nativeSeekMs, t, useNativeAudio])
 
-  // 精听：当前句播到句尾后回到句首循环
+  const pauseMainPlayback = useCallback(() => {
+    clearIntensiveGapTimer()
+    shadowCueEndMsRef.current = null
+    setShadowPlayingSentence(false)
+    if (useNativeAudio) {
+      void nativeCommand({ type: 'pause' }).catch(() => undefined)
+    } else {
+      audioRef.current?.pause()
+    }
+    setPlaying(false)
+  }, [clearIntensiveGapTimer, nativeCommand, useNativeAudio])
+
+  const scheduleAfterIntensiveGap = useCallback((action: () => void) => {
+    clearIntensiveGapTimer()
+    const delayMs = Math.max(0, gapSeconds) * 1000
+    if (delayMs <= 0) {
+      action()
+      return
+    }
+    intensiveGapTimerRef.current = setTimeout(() => {
+      intensiveGapTimerRef.current = null
+      action()
+    }, delayMs)
+  }, [clearIntensiveGapTimer, gapSeconds])
+
+  const resetIntensiveRound = useCallback(() => {
+    intensiveRoundRef.current = 1
+    intensiveLoopCooldownUntil.current = Date.now() + 350
+    clearIntensiveGapTimer()
+  }, [clearIntensiveGapTimer])
+
+  // 非精听：整轨播完即停（循环设置只服务精听）
+  useEffect(() => {
+    if (intensiveMode || !playing || segments.length === 0) return
+    const last = segments[segments.length - 1]
+    if (!last) return
+    if (currentMs < last.endMs - 40) return
+    pauseMainPlayback()
+  }, [currentMs, intensiveMode, pauseMainPlayback, playing, segments])
+
+  // 精听：按循环次数 + 间隔 + 自动下一句处理句尾
   useEffect(() => {
     if (!intensiveMode || !playing || shadowOpen || lookupOpen) return
     const segment = segments[intensiveIndex]
     if (!segment) return
     if (currentMs < segment.endMs - 40) return
     if (Date.now() < intensiveLoopCooldownUntil.current) return
+    if (intensiveGapTimerRef.current) return
+
     intensiveLoopCooldownUntil.current = Date.now() + 350
-    seekAndPlayMs(segment.startMs)
-  }, [currentMs, intensiveIndex, intensiveMode, lookupOpen, playing, segments, seekAndPlayMs, shadowOpen])
+    // 立刻停，避免连读冲进下一句
+    if (useNativeAudio) {
+      void nativeCommand({ type: 'pause' }).catch(() => undefined)
+    } else {
+      audioRef.current?.pause()
+    }
+    setPlaying(false)
+
+    const maxLoops = loopMode === 'infinite' ? Number.POSITIVE_INFINITY : Number(loopMode)
+    const shouldLoopAgain = loopMode === 'infinite' || intensiveRoundRef.current < maxLoops
+    const canAutoNext = autoNextSentence && loopMode !== 'infinite' && intensiveIndex < segments.length - 1
+
+    if (shouldLoopAgain) {
+      intensiveRoundRef.current += 1
+      scheduleAfterIntensiveGap(() => {
+        intensiveLoopCooldownUntil.current = Date.now() + 350
+        seekAndPlayMs(segment.startMs)
+      })
+      return
+    }
+
+    intensiveRoundRef.current = 1
+    if (canAutoNext) {
+      const nextIndex = intensiveIndex + 1
+      const next = segments[nextIndex]
+      scheduleAfterIntensiveGap(() => {
+        if (!next) return
+        setIntensiveIndex(nextIndex)
+        intensiveLoopCooldownUntil.current = Date.now() + 350
+        seekAndPlayMs(next.startMs)
+      })
+      return
+    }
+
+    // 播完停在当前句开头，方便点屏幕重播
+    void (async () => {
+      if (useNativeAudio) {
+        await nativeSeekMs(segment.startMs, false).catch(() => undefined)
+      } else if (audioRef.current) {
+        audioRef.current.currentTime = segment.startMs / 1000
+        setCurrentMs(segment.startMs)
+      }
+    })()
+  }, [
+    autoNextSentence,
+    currentMs,
+    intensiveIndex,
+    intensiveMode,
+    lookupOpen,
+    loopMode,
+    nativeCommand,
+    nativeSeekMs,
+    playing,
+    scheduleAfterIntensiveGap,
+    seekAndPlayMs,
+    segments,
+    shadowOpen,
+    useNativeAudio,
+  ])
+
+  useEffect(() => () => {
+    clearIntensiveGapTimer()
+  }, [clearIntensiveGapTimer])
 
   const togglePlay = useCallback(() => {
+    clearIntensiveGapTimer()
     if (useNativeAudio) {
       void nativeCommand({ type: playing ? 'pause' : 'play' }).catch((error) => {
         toast.error(playbackFailureMessage(error) || t('learning.audioUnavailable'))
@@ -1019,7 +1107,7 @@ function ListeningPlayerPage({
     if (!audio) return
     if (playing) audio.pause()
     else void audio.play()
-  }, [nativeCommand, playing, t, useNativeAudio])
+  }, [clearIntensiveGapTimer, nativeCommand, playing, t, useNativeAudio])
 
   const goToPrev = useCallback(() => {
     const index = intensiveMode ? intensiveIndex : activeIndex
@@ -1029,7 +1117,7 @@ function ListeningPlayerPage({
     if (!prev) return
     if (intensiveMode) {
       setIntensiveIndex(prevIndex)
-      intensiveLoopCooldownUntil.current = Date.now() + 350
+      resetIntensiveRound()
     }
     if (useNativeAudio) {
       void nativeSeekMs(prev.startMs, true)
@@ -1040,7 +1128,7 @@ function ListeningPlayerPage({
     audio.currentTime = prev.startMs / 1000
     setCurrentMs(prev.startMs)
     if (!playing) void audio.play()
-  }, [activeIndex, intensiveIndex, intensiveMode, nativeSeekMs, playing, segments, useNativeAudio])
+  }, [activeIndex, intensiveIndex, intensiveMode, nativeSeekMs, playing, resetIntensiveRound, segments, useNativeAudio])
 
   const goToNext = useCallback(() => {
     const index = intensiveMode ? intensiveIndex : activeIndex
@@ -1050,7 +1138,7 @@ function ListeningPlayerPage({
     if (!next) return
     if (intensiveMode) {
       setIntensiveIndex(nextIndex)
-      intensiveLoopCooldownUntil.current = Date.now() + 350
+      resetIntensiveRound()
     }
     if (useNativeAudio) {
       void nativeSeekMs(next.startMs, true)
@@ -1061,23 +1149,29 @@ function ListeningPlayerPage({
     audio.currentTime = next.startMs / 1000
     setCurrentMs(next.startMs)
     if (!playing) void audio.play()
-  }, [activeIndex, intensiveIndex, intensiveMode, nativeSeekMs, playing, segments, useNativeAudio])
+  }, [activeIndex, intensiveIndex, intensiveMode, nativeSeekMs, playing, resetIntensiveRound, segments, useNativeAudio])
 
   const replayIntensiveSentence = useCallback(() => {
     const segment = segments[intensiveIndex]
     if (!segment) return
-    intensiveLoopCooldownUntil.current = Date.now() + 350
+    resetIntensiveRound()
     seekAndPlayMs(segment.startMs)
-  }, [intensiveIndex, segments, seekAndPlayMs])
+  }, [intensiveIndex, resetIntensiveRound, segments, seekAndPlayMs])
 
   const toggleIntensiveMode = useCallback(() => {
     setIntensiveMode((wasOn) => {
-      if (wasOn) return false
+      if (wasOn) {
+        clearIntensiveGapTimer()
+        setSettingsOpen(false)
+        return false
+      }
       setIntensiveIndex(activeIndex)
+      intensiveRoundRef.current = 1
       intensiveLoopCooldownUntil.current = Date.now() + 350
+      clearIntensiveGapTimer()
       return true
     })
-  }, [activeIndex])
+  }, [activeIndex, clearIntensiveGapTimer])
 
   // 精听：左右滑切句；短按重播当前句（长按查词不触发）
   const onIntensiveTouchStart = useCallback((event: ReactTouchEvent) => {
@@ -1130,11 +1224,13 @@ function ListeningPlayerPage({
 
   const handlePlayerBack = useCallback(() => {
     if (intensiveMode) {
+      clearIntensiveGapTimer()
+      setSettingsOpen(false)
       setIntensiveMode(false)
       return
     }
     onClose()
-  }, [intensiveMode, onClose])
+  }, [clearIntensiveGapTimer, intensiveMode, onClose])
 
   const seekTo = useCallback((index: number) => {
     if (index < 0 || index >= segments.length) return
@@ -1185,17 +1281,6 @@ function ListeningPlayerPage({
     void audio.play()
   }, [nativeSeekMs, t, useNativeAudio])
 
-  const pauseMainPlayback = useCallback(() => {
-    shadowCueEndMsRef.current = null
-    setShadowPlayingSentence(false)
-    if (useNativeAudio) {
-      void nativeCommand({ type: 'pause' }).catch(() => undefined)
-    } else {
-      audioRef.current?.pause()
-    }
-    setPlaying(false)
-  }, [nativeCommand, useNativeAudio])
-
   const openWordLookup = useCallback((word: string) => {
     const next = word.trim()
     if (!next) return
@@ -1235,6 +1320,19 @@ function ListeningPlayerPage({
     setShadowSegmentIndex(index)
     setShadowOpen(true)
   }, [activeIndex, currentMs, segments])
+
+  const setShadowSentenceIndex = useCallback((index: number) => {
+    if (index < 0 || index >= segments.length) return
+    const segment = segments[index]
+    shadowCueEndMsRef.current = null
+    setShadowPlayingSentence(false)
+    setShadowSegmentIndex(index)
+    if (segment) {
+      shadowResumeMsRef.current = segment.startMs
+      setCurrentMs(segment.startMs)
+      void seekPausedToMs(segment.startMs)
+    }
+  }, [segments, seekPausedToMs])
 
   const closeShadowDrawer = useCallback(() => {
     shadowCueEndMsRef.current = null
@@ -1327,6 +1425,7 @@ function ListeningPlayerPage({
       const url = await ensurePaperUrl()
       if (!url) return
       setIntensiveMode(false)
+      setSettingsOpen(false)
       setSpeedExpanded(false)
       if (shadowOpen) closeShadowDrawer()
       setPaperView(true)
@@ -1339,6 +1438,7 @@ function ListeningPlayerPage({
       const url = await ensurePaperUrl()
       if (!url) return
       setIntensiveMode(false)
+      setSettingsOpen(false)
       setSpeedExpanded(false)
       if (shadowOpen) closeShadowDrawer()
       setPaperImmersive(true)
@@ -1372,7 +1472,7 @@ function ListeningPlayerPage({
           unitTitle={unitTitle}
           onBack={handlePlayerBack}
           backLabel={intensiveMode ? t('learning.exitIntensiveListening') : undefined}
-          onSettingsOpen={() => setSettingsOpen(true)}
+          onSettingsOpen={intensiveMode ? () => setSettingsOpen(true) : undefined}
           paperViewActive={paperView}
           onPaperViewToggle={canUsePaperView ? togglePaperView : undefined}
           onPaperImmersiveOpen={canUsePaperView && paperView ? openPaperImmersive : undefined}
@@ -1508,13 +1608,18 @@ function ListeningPlayerPage({
       )}
 
       <MixedPlaybackSettingsDialog
-        open={settingsOpen}
+        open={intensiveMode && settingsOpen}
         onOpenChange={setSettingsOpen}
+        gapSeconds={gapSeconds}
+        onGapSecondsChange={setGapSeconds}
         loopMode={loopMode}
         onLoopModeChange={(mode) => {
           setLoopMode(mode)
-          loopIndexRef.current = 1
+          intensiveRoundRef.current = 1
+          clearIntensiveGapTimer()
         }}
+        autoNextSentence={autoNextSentence}
+        onAutoNextSentenceChange={setAutoNextSentence}
         displayMode={displayMode}
         onDisplayModeChange={setDisplayMode}
         showCurrentTranslation={showCurrentTranslation}
@@ -1528,7 +1633,10 @@ function ListeningPlayerPage({
             if (open) openShadowDrawer()
             else closeShadowDrawer()
           }}
-          segment={shadowSegment}
+          topicId={topic.id}
+          segments={segments}
+          segmentIndex={shadowSegmentIndex}
+          onSegmentIndexChange={setShadowSentenceIndex}
           onPlaySentence={playShadowSentence}
           playingSentence={shadowPlayingSentence}
           playDisabled={resolving || !audioAvailable}
@@ -1818,7 +1926,7 @@ function ListeningFooter({
   )
 }
 
-// ── 跟读 Dialog（对齐桌面练习壳；不再用 Drawer，避免被练习 Dialog 挡住） ──
+// ── 跟读 Dialog（按句录音 + user-recording 持久化/上传） ──
 
 function pickRecordingMimeType() {
   if (typeof MediaRecorder === 'undefined') return ''
@@ -1827,10 +1935,6 @@ function pickRecordingMimeType() {
       (m) => MediaRecorder.isTypeSupported(m),
     ) ?? ''
   )
-}
-
-function isObjectUrl(url: string | null | undefined) {
-  return Boolean(url?.startsWith('blob:'))
 }
 
 function getMicErrorMessage(error: unknown, t: (key: string) => string) {
@@ -1844,25 +1948,37 @@ function getMicErrorMessage(error: unknown, t: (key: string) => string) {
   return t('practiceVn.micStartFailed')
 }
 
+function shadowRecordingsStorageId(topicId: string) {
+  return `listening-shadow:${topicId}`
+}
+
 function ListeningShadowDrawer({
   open,
   onOpenChange,
-  segment,
+  topicId,
+  segments,
+  segmentIndex,
+  onSegmentIndexChange,
   onPlaySentence,
   playingSentence,
   playDisabled,
 }: {
   open: boolean
   onOpenChange: (open: boolean) => void
-  segment: ListeningTranscriptSegment
+  topicId: string
+  segments: ListeningTranscriptSegment[]
+  segmentIndex: number
+  onSegmentIndexChange: (index: number) => void
   onPlaySentence: () => void
   playingSentence: boolean
   playDisabled?: boolean
 }) {
   const { t } = useTranslation()
+  const segment = segments[segmentIndex]
   const [recording, setRecording] = useState(false)
+  const [saving, setSaving] = useState(false)
   const [elapsed, setElapsed] = useState(0)
-  const [recordedUrl, setRecordedUrl] = useState<string | null>(null)
+  const [recordings, setRecordings] = useState<Map<number, string>>(() => new Map())
   const [error, setError] = useState('')
   const [playingRecording, setPlayingRecording] = useState(false)
 
@@ -1870,9 +1986,76 @@ function ListeningShadowDrawer({
   const recorderRef = useRef<MediaRecorder | null>(null)
   const nativeSessionRef = useRef<NativeVoiceInputSession | null>(null)
   const chunksRef = useRef<Blob[]>([])
-  const recordedUrlRef = useRef<string | null>(null)
   const recordingAudioRef = useRef<HTMLAudioElement | null>(null)
   const startedAtRef = useRef(0)
+  const recordingsRef = useRef(recordings)
+  const segmentIndexRef = useRef(segmentIndex)
+
+  const recordedReference = recordings.get(segmentIndex) ?? null
+  const playbackUrl = useRecordingPlaybackUrl(recordedReference)
+
+  useEffect(() => {
+    recordingsRef.current = recordings
+  }, [recordings])
+
+  useEffect(() => {
+    segmentIndexRef.current = segmentIndex
+  }, [segmentIndex])
+
+  // 按话题恢复本机句→录音映射
+  useEffect(() => {
+    let cancelled = false
+    void (async () => {
+      try {
+        const row = await localDb.get<{ id: string; byIndex?: Record<string, string> }>(
+          'kv',
+          shadowRecordingsStorageId(topicId),
+        )
+        if (cancelled) return
+        const next = new Map<number, string>()
+        for (const [key, value] of Object.entries(row?.byIndex ?? {})) {
+          const index = Number(key)
+          if (!Number.isFinite(index) || typeof value !== 'string') continue
+          if (!value.startsWith(LOCAL_RECORDING_SCHEME)) continue
+          next.set(index, value)
+        }
+        setRecordings(next)
+      } catch {
+        if (!cancelled) setRecordings(new Map())
+      }
+    })()
+    return () => {
+      cancelled = true
+    }
+  }, [topicId])
+
+  const persistRecordings = useCallback(async (map: Map<number, string>) => {
+    const byIndex: Record<string, string> = {}
+    map.forEach((value, key) => {
+      byIndex[String(key)] = value
+    })
+    await localDb.put('kv', {
+      id: shadowRecordingsStorageId(topicId),
+      byIndex,
+      updatedAt: new Date().toISOString(),
+    })
+  }, [topicId])
+
+  const commitRecording = useCallback(async (index: number, reference: string) => {
+    const previous = recordingsRef.current.get(index)
+    const next = new Map(recordingsRef.current)
+    next.set(index, reference)
+    recordingsRef.current = next
+    setRecordings(next)
+    try {
+      await persistRecordings(next)
+    } catch {
+      // 录音本体已进 user-recording；映射写入失败仍可回放本会话
+    }
+    if (previous && previous !== reference) {
+      await discardUserRecording(previous).catch(() => undefined)
+    }
+  }, [persistRecordings])
 
   const cleanupRecording = useCallback(() => {
     nativeSessionRef.current?.cancel().catch(() => undefined)
@@ -1888,12 +2071,12 @@ function ListeningShadowDrawer({
     setPlayingRecording(false)
   }, [])
 
-  // Dialog 关闭时清理
   useEffect(() => {
     if (!open) {
       cleanupRecording()
       cleanupAudio()
       setRecording(false)
+      setSaving(false)
       setElapsed(0)
       setError('')
     }
@@ -1904,18 +2087,39 @@ function ListeningShadowDrawer({
     cleanupAudio()
   }, [cleanupAudio, cleanupRecording])
 
-  // 录音计时
+  // 切句时停掉回放 / 原句播放
+  useEffect(() => {
+    cleanupAudio()
+    setError('')
+    setElapsed(0)
+  }, [cleanupAudio, segmentIndex])
+
   useEffect(() => {
     if (!recording) return
     const timer = window.setInterval(() => setElapsed(Date.now() - startedAtRef.current), 200)
     return () => window.clearInterval(timer)
   }, [recording])
 
-  // 开始录音
+  const persistBlob = useCallback(async (blob: Blob, filename: string, index: number) => {
+    setSaving(true)
+    setError('')
+    try {
+      const reference = await saveUserRecording(blob, filename)
+      await commitRecording(index, reference)
+    } catch {
+      setError(t('learning.recordSaveFailed'))
+    } finally {
+      setSaving(false)
+      cleanupRecording()
+    }
+  }, [cleanupRecording, commitRecording, t])
+
   const startRecording = useCallback(async () => {
+    if (recording || saving) return
     setError('')
     cleanupAudio()
     if (playingSentence) onPlaySentence()
+    const indexAtStart = segmentIndex
     try {
       const nativeSession = await startBestNativeVoiceInput({
         language: 'en-US',
@@ -1945,10 +2149,8 @@ function ListeningShadowDrawer({
         const blob = new Blob(chunksRef.current, {
           type: recorder.mimeType || mimeType || 'audio/webm',
         })
-        if (isObjectUrl(recordedUrlRef.current)) URL.revokeObjectURL(recordedUrlRef.current)
-        recordedUrlRef.current = URL.createObjectURL(blob)
-        setRecordedUrl(recordedUrlRef.current)
-        cleanupRecording()
+        const ext = blob.type.includes('mp4') ? 'm4a' : blob.type.includes('ogg') ? 'ogg' : 'webm'
+        void persistBlob(blob, `listening-${topicId}-${indexAtStart}.${ext}`, indexAtStart)
       }
       recorderRef.current = recorder
       startedAtRef.current = Date.now()
@@ -1958,10 +2160,20 @@ function ListeningShadowDrawer({
     } catch (err) {
       setError(getMicErrorMessage(err, t))
     }
-  }, [cleanupAudio, cleanupRecording, onPlaySentence, playingSentence, t])
+  }, [
+    cleanupAudio,
+    onPlaySentence,
+    persistBlob,
+    playingSentence,
+    recording,
+    saving,
+    segmentIndex,
+    t,
+    topicId,
+  ])
 
-  // 停止录音
   const stopRecording = useCallback(async () => {
+    const indexAtStop = segmentIndexRef.current
     const nativeSession = nativeSessionRef.current
     if (nativeSession) {
       nativeSessionRef.current = null
@@ -1972,28 +2184,26 @@ function ListeningShadowDrawer({
           throw new Error('Follow practice requires an audio recorder session')
         }
         const result = await nativeSession.stop()
-        const url = result.playbackUrl || URL.createObjectURL(result.blob)
-        if (isObjectUrl(recordedUrlRef.current)) URL.revokeObjectURL(recordedUrlRef.current)
-        recordedUrlRef.current = url
-        setRecordedUrl(url)
-      } catch (err) {
+        await persistBlob(result.blob, result.filename || `listening-${topicId}-${indexAtStop}.m4a`, indexAtStop)
+      } catch {
         setError(t('learning.recordSaveFailed'))
+        cleanupRecording()
       }
       return
     }
     recorderRef.current?.stop()
     setRecording(false)
-  }, [t])
+  }, [cleanupRecording, persistBlob, t, topicId])
 
-  // 回放录音
   const playRecording = useCallback(() => {
-    if (!recordedUrl) return
+    if (!playbackUrl || saving) return
     if (playingRecording && recordingAudioRef.current) {
       cleanupAudio()
       return
     }
     cleanupAudio()
-    const audio = new Audio(recordedUrl)
+    if (playingSentence) onPlaySentence()
+    const audio = new Audio(playbackUrl)
     recordingAudioRef.current = audio
     audio.onplay = () => setPlayingRecording(true)
     audio.onpause = () => {
@@ -2005,22 +2215,26 @@ function ListeningShadowDrawer({
         setPlayingRecording(false)
       }
     }
-    audio.play().catch(() => setPlayingRecording(false))
-  }, [cleanupAudio, playingRecording, recordedUrl])
+    void audio.play().catch(() => setPlayingRecording(false))
+  }, [cleanupAudio, onPlaySentence, playbackUrl, playingRecording, playingSentence, saving])
 
-  // 重录
-  const resetRecording = useCallback(() => {
+  const busy = recording || saving
+  const hasPrev = segmentIndex > 0
+  const hasNext = segmentIndex < segments.length - 1
+
+  const goToSentence = useCallback((nextIndex: number) => {
+    if (busy) return
     cleanupAudio()
-    if (isObjectUrl(recordedUrlRef.current)) URL.revokeObjectURL(recordedUrlRef.current)
-    recordedUrlRef.current = null
-    setRecordedUrl(null)
-    setElapsed(0)
-  }, [cleanupAudio])
+    if (playingSentence) onPlaySentence()
+    onSegmentIndexChange(nextIndex)
+  }, [busy, cleanupAudio, onPlaySentence, onSegmentIndexChange, playingSentence])
 
   const formatElapsed = (ms: number) => {
     const seconds = Math.floor(ms / 1000)
     return `${String(Math.floor(seconds / 60)).padStart(2, '0')}:${String(seconds % 60).padStart(2, '0')}`
   }
+
+  if (!segment) return null
 
   return (
     <Dialog open={open} onOpenChange={onOpenChange}>
@@ -2034,15 +2248,56 @@ function ListeningShadowDrawer({
             <span
               className={cn(
                 'rounded px-2 py-1 text-[11px]',
-                recording ? 'bg-rose-500/10 text-rose-700' : recordedUrl ? 'bg-emerald-500/10 text-emerald-700' : 'bg-muted text-muted-foreground',
+                recording || saving
+                  ? 'bg-rose-500/10 text-rose-700'
+                  : recordedReference
+                    ? 'bg-emerald-500/10 text-emerald-700'
+                    : 'bg-muted text-muted-foreground',
               )}
             >
-              {recording ? formatElapsed(elapsed) : recordedUrl ? t('learning.recorded') : t('learning.waitingRecord')}
+              {recording
+                ? formatElapsed(elapsed)
+                : saving
+                  ? t('recording.saving')
+                  : recordedReference
+                    ? t('learning.recorded')
+                    : t('learning.waitingRecord')}
             </span>
           </div>
         </DialogHeader>
 
         <div className="space-y-3 px-4 pb-4">
+          <div className="flex items-center gap-2">
+            <Button
+              type="button"
+              variant="ghost"
+              size="icon"
+              className="size-9 shrink-0 rounded-full"
+              disabled={!hasPrev || busy}
+              aria-label={t('learning.prevSentence')}
+              onClick={() => goToSentence(segmentIndex - 1)}
+            >
+              <ChevronLeft className="size-4" />
+            </Button>
+            <p className="min-w-0 flex-1 text-center text-xs tabular-nums text-muted-foreground">
+              {t('learning.intensiveSentenceProgress', {
+                current: segmentIndex + 1,
+                total: segments.length,
+              })}
+            </p>
+            <Button
+              type="button"
+              variant="ghost"
+              size="icon"
+              className="size-9 shrink-0 rounded-full"
+              disabled={!hasNext || busy}
+              aria-label={t('learning.nextSentence')}
+              onClick={() => goToSentence(segmentIndex + 1)}
+            >
+              <ChevronRight className="size-4" />
+            </Button>
+          </div>
+
           <div className="rounded-lg bg-muted/30 p-3">
             <p className="text-lg font-semibold leading-7 text-foreground">{segment.text}</p>
             {segment.translation && (
@@ -2056,13 +2311,12 @@ function ListeningShadowDrawer({
             </div>
           )}
 
-          {/* 操作按钮：播放原句 / 录音·重录 / 回放 */}
           <div className="grid grid-cols-3 gap-2">
             <Button
               type="button"
               variant="secondary"
               className="h-10 gap-1.5"
-              disabled={playDisabled || recording}
+              disabled={playDisabled || busy}
               onClick={onPlaySentence}
             >
               {playingSentence ? <Pause className="size-3.5" /> : <Volume2 className="size-3.5" />}
@@ -2076,27 +2330,27 @@ function ListeningShadowDrawer({
                   ? 'bg-rose-500 text-white hover:bg-rose-500/90'
                   : 'bg-primary text-primary-foreground hover:bg-primary/90',
               )}
+              disabled={saving}
               onClick={() => {
                 if (recording) {
                   void stopRecording()
                   return
                 }
-                if (recordedUrl) resetRecording()
                 void startRecording()
               }}
             >
               {recording
                 ? <Square className="size-3.5 fill-current" />
-                : recordedUrl
+                : recordedReference
                   ? <RotateCcw className="size-3.5" />
                   : <Mic className="size-3.5" />}
-              {recording ? t('audio.stop') : recordedUrl ? t('learning.reRecord') : t('learning.record')}
+              {recording ? t('audio.stop') : recordedReference ? t('learning.reRecord') : t('learning.record')}
             </Button>
             <Button
               type="button"
               variant="secondary"
               className="h-10 gap-1.5"
-              disabled={!recordedUrl || recording}
+              disabled={!playbackUrl || busy}
               onClick={playRecording}
             >
               {playingRecording ? <Pause className="size-3.5" /> : <Play className="size-3.5" />}

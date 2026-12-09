@@ -4,7 +4,6 @@ import { BookmarkPlus, Loader2, Search, X } from 'lucide-react'
 import { Button } from '@/components/ui/button'
 import { Drawer, DrawerContent, DrawerTitle, setRecordDetailOverlay } from '@/components/ui/drawer'
 import { Input } from '@/components/ui/input'
-import { ScrollArea } from '@/components/ui/scroll-area'
 import { cn } from '@/lib/cn'
 import { useIsMobile } from '@/hooks/use-mobile'
 import { useSearchStore } from '@/stores/search.store'
@@ -140,9 +139,14 @@ export function WordSearchDrawer() {
     if (selectedWord) clearSelected()
   }, [clearSelected, selectedWord])
 
+  const blurSearchInput = useCallback(() => {
+    inputRef.current?.blur()
+  }, [])
+
   const onPickWord = useCallback((word: string) => {
+    blurSearchInput()
     selectWord(word)
-  }, [selectWord])
+  }, [blurSearchInput, selectWord])
 
   const saveWordToNotebooks = async (notebookIds: string[]) => {
     if (!saveWord) return
@@ -232,7 +236,12 @@ export function WordSearchDrawer() {
           </div>
 
           {showInsight && selectedWord ? (
-            <div className="min-h-0 flex-1 overflow-hidden">
+            // data-vaul-no-drag: 避免顶部 Drawer 把详情区竖滑当成关抽屉
+            <div
+              data-vaul-no-drag
+              className="min-h-0 flex-1 overflow-hidden"
+              onTouchMove={blurSearchInput}
+            >
               <WordLookupDetailPanel
                 word={selectedWord}
                 entry={entry === 'loading' ? null : entry}
@@ -240,7 +249,12 @@ export function WordSearchDrawer() {
               />
             </div>
           ) : (
-            <ScrollArea className="min-h-0 flex-1">
+            <div
+              data-vaul-no-drag
+              className="min-h-0 flex-1 overflow-y-auto overscroll-contain"
+              onScroll={blurSearchInput}
+              onTouchMove={blurSearchInput}
+            >
               <div className="px-5 pb-[calc(1rem+env(safe-area-inset-bottom,0px))] pt-2">
                 {trimmedQuery && suggestLoading ? (
                   <div className="flex items-center justify-center gap-2 py-10 text-sm text-muted-foreground">
@@ -301,7 +315,7 @@ export function WordSearchDrawer() {
                   </div>
                 ) : null}
               </div>
-            </ScrollArea>
+            </div>
           )}
         </DrawerContent>
       </Drawer>
