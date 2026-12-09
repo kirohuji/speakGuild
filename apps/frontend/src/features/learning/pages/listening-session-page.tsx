@@ -736,9 +736,14 @@ function ListeningPlayerPage({
   const [followActive, setFollowActive] = useState(true)
   const [lookupWord, setLookupWord] = useState<string | null>(null)
   const [lookupOpen, setLookupOpen] = useState(false)
+  // 精听：文案/切句钉在句索引上，避免 seek 过程中 currentMs 回跳导致文字频闪
+  const [intensiveIndex, setIntensiveIndex] = useState(0)
   const intensiveTouchStartX = useRef(0)
   const intensiveTouchStartY = useRef(0)
+  const intensiveTouchStartAt = useRef(0)
   const intensiveTouchAxis = useRef<'pending' | 'horizontal' | 'vertical'>('pending')
+  const intensiveTapHandledAt = useRef(0)
+  const intensiveLoopCooldownUntil = useRef(0)
 
   const setPaperImmersive = useCallback((open: boolean) => {
     onPaperImmersiveChange?.(open)
@@ -755,8 +760,10 @@ function ListeningPlayerPage({
   }, [currentMs, segments])
 
   const activeSegment = segments[activeIndex]
-  const hasPrev = activeIndex > 0
-  const hasNext = activeIndex < segments.length - 1
+  const intensiveSegment = segments[intensiveIndex] ?? activeSegment
+  const navIndex = intensiveMode ? intensiveIndex : activeIndex
+  const hasPrev = navIndex > 0
+  const hasNext = navIndex < segments.length - 1
   const audioAvailable = useNativeAudio ? nativeReady : Boolean(mediaUrl)
   const resolving = useNativeAudio ? nativeLoading : resolvingWeb
 
@@ -947,9 +954,9 @@ function ListeningPlayerPage({
   }, [nativeCommand])
 
   // Continuous listening audio is one stream — do not pause between cues.
-  // Only handle whole-track loop when past the last segment.
+  // Only handle whole-track loop when past the last segment (精听改走单句循环).
   useEffect(() => {
-    if (!playing || segments.length === 0) return
+    if (intensiveMode || !playing || segments.length === 0) return
     const last = segments[segments.length - 1]
     if (!last) return
     if (currentMs < last.endMs - 40) return
@@ -974,7 +981,32 @@ function ListeningPlayerPage({
       audioRef.current?.pause()
     }
     setPlaying(false)
-  }, [currentMs, loopMode, nativeCommand, nativeSeekMs, playing, segments, useNativeAudio])
+  }, [currentMs, intensiveMode, loopMode, nativeCommand, nativeSeekMs, playing, segments, useNativeAudio])
+
+  const seekAndPlayMs = useCallback((ms: number) => {
+    if (useNativeAudio) {
+      void nativeSeekMs(ms, true).catch((error) => {
+        toast.error(playbackFailureMessage(error) || t('learning.audioUnavailable'))
+      })
+      return
+    }
+    const audio = audioRef.current
+    if (!audio) return
+    audio.currentTime = ms / 1000
+    setCurrentMs(ms)
+    void audio.play()
+  }, [nativeSeekMs, t, useNativeAudio])
+
+  // 精听：当前句播到句尾后回到句首循环
+  useEffect(() => {
+    if (!intensiveMode || !playing || shadowOpen || lookupOpen) return
+    const segment = segments[intensiveIndex]
+    if (!segment) return
+    if (currentMs < segment.endMs - 40) return
+    if (Date.now() < intensiveLoopCooldownUntil.current) return
+    intensiveLoopCooldownUntil.current = Date.now() + 350
+    seekAndPlayMs(segment.startMs)
+  }, [currentMs, intensiveIndex, intensiveMode, lookupOpen, playing, segments, seekAndPlayMs, shadowOpen])
 
   const togglePlay = useCallback(() => {
     if (useNativeAudio) {
@@ -990,8 +1022,15 @@ function ListeningPlayerPage({
   }, [nativeCommand, playing, t, useNativeAudio])
 
   const goToPrev = useCallback(() => {
-    if (activeIndex <= 0) return
-    const prev = segments[activeIndex - 1]
+    const index = intensiveMode ? intensiveIndex : activeIndex
+    if (index <= 0) return
+    const prevIndex = index - 1
+    const prev = segments[prevIndex]
+    if (!prev) return
+    if (intensiveMode) {
+      setIntensiveIndex(prevIndex)
+      intensiveLoopCooldownUntil.current = Date.now() + 350
+    }
     if (useNativeAudio) {
       void nativeSeekMs(prev.startMs, true)
       return
@@ -1001,11 +1040,18 @@ function ListeningPlayerPage({
     audio.currentTime = prev.startMs / 1000
     setCurrentMs(prev.startMs)
     if (!playing) void audio.play()
-  }, [activeIndex, nativeSeekMs, playing, segments, useNativeAudio])
+  }, [activeIndex, intensiveIndex, intensiveMode, nativeSeekMs, playing, segments, useNativeAudio])
 
   const goToNext = useCallback(() => {
-    if (activeIndex >= segments.length - 1) return
-    const next = segments[activeIndex + 1]
+    const index = intensiveMode ? intensiveIndex : activeIndex
+    if (index >= segments.length - 1) return
+    const nextIndex = index + 1
+    const next = segments[nextIndex]
+    if (!next) return
+    if (intensiveMode) {
+      setIntensiveIndex(nextIndex)
+      intensiveLoopCooldownUntil.current = Date.now() + 350
+    }
     if (useNativeAudio) {
       void nativeSeekMs(next.startMs, true)
       return
@@ -1015,9 +1061,25 @@ function ListeningPlayerPage({
     audio.currentTime = next.startMs / 1000
     setCurrentMs(next.startMs)
     if (!playing) void audio.play()
-  }, [activeIndex, nativeSeekMs, playing, segments, useNativeAudio])
+  }, [activeIndex, intensiveIndex, intensiveMode, nativeSeekMs, playing, segments, useNativeAudio])
 
-  // 精听：沿用 learning-insight-dialog 的左右滑切条（右滑上一条，左滑下一条）
+  const replayIntensiveSentence = useCallback(() => {
+    const segment = segments[intensiveIndex]
+    if (!segment) return
+    intensiveLoopCooldownUntil.current = Date.now() + 350
+    seekAndPlayMs(segment.startMs)
+  }, [intensiveIndex, segments, seekAndPlayMs])
+
+  const toggleIntensiveMode = useCallback(() => {
+    setIntensiveMode((wasOn) => {
+      if (wasOn) return false
+      setIntensiveIndex(activeIndex)
+      intensiveLoopCooldownUntil.current = Date.now() + 350
+      return true
+    })
+  }, [activeIndex])
+
+  // 精听：左右滑切句；短按重播当前句（长按查词不触发）
   const onIntensiveTouchStart = useCallback((event: ReactTouchEvent) => {
     if (event.touches.length !== 1) {
       intensiveTouchAxis.current = 'vertical'
@@ -1025,6 +1087,7 @@ function ListeningPlayerPage({
     }
     intensiveTouchStartX.current = event.touches[0].clientX
     intensiveTouchStartY.current = event.touches[0].clientY
+    intensiveTouchStartAt.current = Date.now()
     intensiveTouchAxis.current = 'pending'
   }, [])
 
@@ -1037,13 +1100,33 @@ function ListeningPlayerPage({
   }, [])
 
   const onIntensiveTouchEnd = useCallback((event: ReactTouchEvent) => {
-    if (intensiveTouchAxis.current !== 'horizontal') return
     const deltaX = event.changedTouches[0].clientX - intensiveTouchStartX.current
     const deltaY = event.changedTouches[0].clientY - intensiveTouchStartY.current
-    if (Math.abs(deltaX) < 64 || Math.abs(deltaX) <= Math.abs(deltaY) * 1.25) return
-    if (deltaX > 0) goToPrev()
-    else goToNext()
-  }, [goToNext, goToPrev])
+    const axis = intensiveTouchAxis.current
+    intensiveTouchAxis.current = 'pending'
+
+    if (axis === 'horizontal') {
+      if (Math.abs(deltaX) < 64 || Math.abs(deltaX) <= Math.abs(deltaY) * 1.25) return
+      if (deltaX > 0) goToPrev()
+      else goToNext()
+      return
+    }
+
+    // 短按且几乎未移动 → 重播；避开长按查词（~500ms）与滑动
+    const elapsed = Date.now() - intensiveTouchStartAt.current
+    if (axis === 'vertical' && Math.hypot(deltaX, deltaY) >= 12) return
+    if (elapsed >= 350 || Math.hypot(deltaX, deltaY) >= 12) return
+    if (lookupOpen) return
+    intensiveTapHandledAt.current = Date.now()
+    replayIntensiveSentence()
+  }, [goToNext, goToPrev, lookupOpen, replayIntensiveSentence])
+
+  const onIntensiveClick = useCallback(() => {
+    // 移动端 touchend 已处理；忽略随后的合成 click，避免连播两次
+    if (Date.now() - intensiveTapHandledAt.current < 500) return
+    if (lookupOpen) return
+    replayIntensiveSentence()
+  }, [lookupOpen, replayIntensiveSentence])
 
   const handlePlayerBack = useCallback(() => {
     if (intensiveMode) {
@@ -1321,26 +1404,28 @@ function ListeningPlayerPage({
               onTouchStart={onIntensiveTouchStart}
               onTouchMove={onIntensiveTouchMove}
               onTouchEnd={onIntensiveTouchEnd}
+              onClick={onIntensiveClick}
             >
               <p
                 className="mb-3 flex items-baseline gap-1 tabular-nums"
                 aria-label={t('learning.intensiveSentenceProgress', {
-                  current: activeIndex + 1,
+                  current: intensiveIndex + 1,
                   total: segments.length,
                 })}
               >
-                <span className="text-lg font-bold text-foreground">{activeIndex + 1}</span>
+                <span className="text-lg font-bold text-foreground">{intensiveIndex + 1}</span>
                 <span className="text-sm text-muted-foreground">/ {segments.length}</span>
               </p>
-              {(displayMode === 'original' || displayMode === 'bilingual') && activeSegment?.text && (
+              {(displayMode === 'original' || displayMode === 'bilingual') && intensiveSegment?.text && (
                 <TappableText
-                  text={activeSegment.text}
+                  key={intensiveIndex}
+                  text={intensiveSegment.text}
                   onWordLookup={openWordLookup}
                   className="text-lg font-medium leading-8 text-foreground"
                 />
               )}
-              {(displayMode === 'bilingual' || displayMode === 'translation' || (displayMode === 'original' && showCurrentTranslation)) && activeSegment?.translation && (
-                <p className="mt-2 text-base leading-7 text-muted-foreground">{activeSegment.translation}</p>
+              {(displayMode === 'bilingual' || displayMode === 'translation' || (displayMode === 'original' && showCurrentTranslation)) && intensiveSegment?.translation && (
+                <p key={`tr-${intensiveIndex}`} className="mt-2 text-base leading-7 text-muted-foreground">{intensiveSegment.translation}</p>
               )}
             </div>
           ) : (
@@ -1406,7 +1491,7 @@ function ListeningPlayerPage({
 
           <ListeningFooter
             intensiveMode={intensiveMode}
-            onIntensiveToggle={() => setIntensiveMode((v) => !v)}
+            onIntensiveToggle={toggleIntensiveMode}
             onShadowOpen={openShadowDrawer}
             playing={playing}
             onPlayToggle={togglePlay}
