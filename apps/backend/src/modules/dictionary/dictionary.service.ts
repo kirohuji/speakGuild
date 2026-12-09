@@ -11,6 +11,8 @@ import {
   isManagedPronunciationAudioUrl,
   stripUnmanagedPronunciationAudio,
 } from './dictionary-audio-url.util';
+import { FileAssetsService } from '../file-assets/file-assets.service';
+import { TtsService } from '../tts/tts.service';
 
 const PRONUNCIATION_AUDIT_PAGE_SIZE = 100;
 
@@ -27,7 +29,31 @@ export class DictionaryService {
     private readonly pipeline: DictionaryPipelineService,
     private readonly clustering: DictionaryClusteringService,
     private readonly dictionaryAudio: DictionaryAudioService,
+    private readonly tts: TtsService,
+    private readonly fileAssets: FileAssetsService,
   ) {}
+
+  /** Example / phrase audio via AI Models active TTS (e.g. MiniMax). Pronunciation stays on ENTTS. */
+  private async synthesizeExampleAudio(params: {
+    text: string;
+    type: 'uk' | 'us';
+    gender: 'female' | 'male';
+    bizType: string;
+    bizId: string;
+  }) {
+    const result = await this.tts.synthesizeActiveAsset({
+      text: params.text,
+      bizType: params.bizType,
+      bizId: params.bizId,
+      accent: params.type,
+      gender: params.gender,
+      voiceSeed: params.bizId,
+    });
+    this.logger.debug(
+      `Example TTS via ${result.provider}/${result.model} voice=${result.voiceId ?? 'default'}`,
+    );
+    return this.fileAssets.getAssetReference(result.assetId);
+  }
 
   // ════════════════════════════════════════════════════════════
   // Public: Lookup a word (cache → pipeline → store → return)
@@ -610,7 +636,7 @@ export class DictionaryService {
     return this.getPublicEntry(lookedUp.word);
   }
 
-  /** Arbitrary insight example text → ENTTS asset (no dictionary entry required). */
+  /** Arbitrary insight example text → active TTS asset (no dictionary entry required). */
   async ensurePhraseAudio(
     text: string,
     type: 'uk' | 'us' = 'us',
@@ -619,10 +645,12 @@ export class DictionaryService {
     const exampleText = text.trim();
     if (!exampleText) throw new BadRequestException('例句英文不能为空');
     const hash = createHash('sha1').update(exampleText.toLowerCase()).digest('hex').slice(0, 16);
-    const audioUrl = await this.dictionaryAudio.generate(exampleText, type, gender, {
+    const audioUrl = await this.synthesizeExampleAudio({
+      text: exampleText,
+      type,
+      gender,
       bizType: 'insight_example_audio',
       bizId: `insight-ex:${hash}`,
-      filenamePrefix: `insight-ex-${hash}`,
     });
     return { audioUrl };
   }
@@ -670,10 +698,12 @@ export class DictionaryService {
     }
 
     const hash = createHash('sha1').update(normalized).digest('hex').slice(0, 12);
-    const audioUrl = await this.dictionaryAudio.generate(exampleText, type, gender, {
+    const audioUrl = await this.synthesizeExampleAudio({
+      text: exampleText,
+      type,
+      gender,
       bizType: 'dictionary_example_audio',
       bizId: `dict-ex:${key}:${hash}`,
-      filenamePrefix: `${key}-ex-${hash}`,
     });
 
     if (matched) {

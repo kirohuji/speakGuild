@@ -9,9 +9,10 @@ import { AiModelModule } from '../ai-model/ai-model.module';
 import { FileAssetsModule } from '../file-assets/file-assets.module';
 import { DictionaryAudioService } from './dictionary-audio.service';
 import { EnttsProviderModule } from '../tts/entts-provider.module';
+import { TtsModule } from '../tts/tts.module';
 
 @Module({
-  imports: [PrismaModule, AiModelModule, FileAssetsModule, EnttsProviderModule],
+  imports: [PrismaModule, AiModelModule, FileAssetsModule, EnttsProviderModule, TtsModule],
   controllers: [DictionaryController],
   providers: [
     DictionaryService,
