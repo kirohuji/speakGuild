@@ -131,9 +131,41 @@ export interface PronunciationAuditResult {
 
 // ─── API ─────────────────────────────────────────────────────
 
-/** Search dictionary entries (prefix) */
-export async function searchDictionary(q: string): Promise<DictionarySearchResult[]> {
-  return get('/dictionary/search/suggestions', { q });
+export type DictionarySearchPage = {
+  items: DictionarySearchResult[]
+  total: number
+  hasMore: boolean
+  offset: number
+  limit: number
+}
+
+/** Search dictionary entries (prefix) with true offset/limit pagination */
+export async function searchDictionary(
+  q: string,
+  options?: { offset?: number; limit?: number },
+): Promise<DictionarySearchPage> {
+  const data = await get<DictionarySearchPage | DictionarySearchResult[]>('/dictionary/search/suggestions', {
+    q,
+    offset: options?.offset ?? 0,
+    limit: options?.limit ?? 20,
+  })
+  // Compat: older servers returned a bare array
+  if (Array.isArray(data)) {
+    return {
+      items: data,
+      total: data.length,
+      hasMore: false,
+      offset: options?.offset ?? 0,
+      limit: options?.limit ?? 20,
+    }
+  }
+  return {
+    items: Array.isArray(data?.items) ? data.items : [],
+    total: Number(data?.total) || 0,
+    hasMore: Boolean(data?.hasMore),
+    offset: Number(data?.offset) || 0,
+    limit: Number(data?.limit) || options?.limit || 20,
+  }
 }
 
 /** List all dictionary entries with pagination */

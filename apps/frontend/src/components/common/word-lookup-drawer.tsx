@@ -9,6 +9,7 @@ import { Skeleton } from '@/components/ui/skeleton'
 import { Tabs, TabsContent, TabsList, TabsTrigger } from '@/components/ui/tabs'
 import { cn } from '@/lib/cn'
 import { useIsMobile } from '@/hooks/use-mobile'
+import { useOnlineStatus } from '@/hooks/use-online-status'
 import { useCachedAudio } from '@/hooks/use-cached-audio'
 import {
   buildWordLibrarySavePayload,
@@ -402,6 +403,7 @@ export function WordLookupDetailPanel({
   enrichData?: WordEnrichmentResult | null | 'loading'
 }) {
   const { t } = useTranslation()
+  const isOnline = useOnlineStatus()
   const { play: playCachedAudio, activeUrl: playingUrl, stop: stopAudio } = useCachedAudio()
   const [activeTab, setActiveTab] = useState('description')
   const [localPack, setLocalPack] = useState<OfflineWordPack | null | 'loading'>('loading')
@@ -659,23 +661,27 @@ export function WordLookupDetailPanel({
       const exampleKey = example.en.trim().toLowerCase()
       const loading = exampleLoadingKey === exampleKey
       const playing = playingExampleKey === exampleKey
+      // 有缓存可播，或在线可走 ENTTS 补齐时才显示喇叭；离线且无音频不展示空服务
+      const canPlayExample = Boolean(example.audioUrl?.trim()) || isOnline
       return (
         <div key={`${example.en}-${index}`} className={cn('rounded-md p-3', playing ? 'bg-primary/10' : 'bg-muted/60')}>
           <div className="flex items-start gap-2">
             <p className="min-w-0 flex-1 font-english text-sm font-medium leading-relaxed text-foreground">{example.en}</p>
-            <button
-              type="button"
-              onClick={() => void playExample(example.en, example.audioUrl)}
-              disabled={loading || !example.en.trim()}
-              className={cn(
-                'mt-0.5 flex size-6 shrink-0 items-center justify-center rounded-full transition-colors hover:bg-background hover:text-foreground',
-                playing ? 'bg-primary/15 text-primary' : 'text-muted-foreground',
-              )}
-              aria-label={t('insight.playExample')}
-              aria-pressed={playing}
-            >
-              {loading ? <Loader2 className="size-3.5 animate-spin" /> : <Volume2 className="size-3.5" />}
-            </button>
+            {canPlayExample ? (
+              <button
+                type="button"
+                onClick={() => void playExample(example.en, example.audioUrl)}
+                disabled={loading || !example.en.trim()}
+                className={cn(
+                  'mt-0.5 flex size-6 shrink-0 items-center justify-center rounded-full transition-colors hover:bg-background hover:text-foreground',
+                  playing ? 'bg-primary/15 text-primary' : 'text-muted-foreground',
+                )}
+                aria-label={t('insight.playExample')}
+                aria-pressed={playing}
+              >
+                {loading ? <Loader2 className="size-3.5 animate-spin" /> : <Volume2 className="size-3.5" />}
+              </button>
+            ) : null}
           </div>
           {example.zh ? <p className="mt-1 text-xs text-muted-foreground">{example.zh}</p> : null}
           {example.note ? <p className="mt-1 text-xs text-muted-foreground">{example.note}</p> : null}

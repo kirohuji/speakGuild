@@ -1,5 +1,5 @@
 import type { DictionaryEntry, DictionarySearchResult } from '@/features/admin/api-dictionary'
-import { searchDictionary } from '@/features/admin/api-dictionary'
+import { searchDictionary, type DictionarySearchPage } from '@/features/admin/api-dictionary'
 import { get, post } from '@/lib/request'
 import { learningContentRepository } from '@/lib/offline'
 import { assetCacheService } from '@/lib/offline/asset-cache.service'
@@ -183,30 +183,68 @@ function toSuggestion(word: string, entry?: DictionaryEntry | null, fallback?: P
   }
 }
 
+export const WORD_SEARCH_PAGE_SIZE = 20
+
+export type WordSuggestionPage = {
+  items: DictionarySearchResult[]
+  /** Online corpus total when available; otherwise offline match total. */
+  total: number
+  hasMore: boolean
+}
+
+function isSuggestionWord(word: string) {
+  const key = word.trim().toLowerCase()
+  // enrich: / phrase: 是本地缓存键，不是可搜词条
+  return Boolean(key) && !key.startsWith('enrich:') && !key.startsWith('phrase:')
+}
+
+function sortSuggestions(items: DictionarySearchResult[], lower: string) {
+  return items.slice().sort((a, b) => {
+    const aWord = a.word.toLowerCase()
+    const bWord = b.word.toLowerCase()
+    const aPrefix = aWord.startsWith(lower) ? 0 : 1
+    const bPrefix = bWord.startsWith(lower) ? 0 : 1
+    if (aPrefix !== bPrefix) return aPrefix - bPrefix
+    if (aWord === lower) return -1
+    if (bWord === lower) return 1
+    return aWord.localeCompare(bWord)
+  })
+}
+
 /**
- * Suggestions: offline pack/library first, then local managed cache, then online index,
- * then exact `lookupManagedDictionary` (miss = generate + cache).
+ * True-paginated suggestions: each source uses offset/limit.
+ * Page 0 also boosts exact offline/managed hits; later pages advance all sources together.
  */
-export async function searchWordSuggestions(query: string): Promise<DictionarySearchResult[]> {
+export async function searchWordSuggestionsPage(
+  query: string,
+  offset = 0,
+  limit = WORD_SEARCH_PAGE_SIZE,
+): Promise<WordSuggestionPage> {
   const q = query.trim()
-  if (!q) return []
+  if (!q) return { items: [], total: 0, hasMore: false }
   const lower = q.toLowerCase()
+  const safeOffset = Math.max(0, offset)
+  const safeLimit = Math.min(50, Math.max(1, limit))
+
+  const emptyOnline: DictionarySearchPage = {
+    items: [],
+    total: 0,
+    hasMore: false,
+    offset: safeOffset,
+    limit: safeLimit,
+  }
 
   const [offlinePack, offlineDict, online] = await Promise.all([
-    learningContentRepository.searchVocabulary(q).catch(() => [] as any[]),
-    learningContentRepository.searchDictionaryEntries(q).catch(() => [] as Array<{ word: string; data: any }>),
-    searchDictionary(q).catch(() => [] as DictionarySearchResult[]),
+    learningContentRepository.searchVocabularyPage(q, { offset: safeOffset, limit: safeLimit })
+      .catch(() => ({ items: [] as any[], total: 0, hasMore: false })),
+    learningContentRepository.searchDictionaryEntriesPage(q, { offset: safeOffset, limit: safeLimit })
+      .catch(() => ({ items: [] as Array<{ word: string; data: any }>, total: 0, hasMore: false })),
+    searchDictionary(q, { offset: safeOffset, limit: safeLimit }).catch(() => emptyOnline),
   ])
 
   const byWord = new Map<string, DictionarySearchResult>()
 
-  const isSuggestionWord = (word: string) => {
-    const key = word.trim().toLowerCase()
-    // AI enrich 缓存在 dictionary_entries，键形如 enrich:v2:abandon，不能当搜索结果
-    return Boolean(key) && !key.startsWith('enrich:')
-  }
-
-  for (const item of offlinePack) {
+  for (const item of offlinePack.items) {
     const word = String(item?.word ?? '').trim()
     if (!isSuggestionWord(word)) continue
     byWord.set(word.toLowerCase(), toSuggestion(word, null, {
@@ -216,7 +254,7 @@ export async function searchWordSuggestions(query: string): Promise<DictionarySe
     }))
   }
 
-  for (const item of offlineDict) {
+  for (const item of offlineDict.items) {
     const word = String(item.word ?? '').trim()
     if (!isSuggestionWord(word)) continue
     const data = isManagedDictionaryPayload(item.data) ? item.data : null
@@ -224,7 +262,7 @@ export async function searchWordSuggestions(query: string): Promise<DictionarySe
     byWord.set(word.toLowerCase(), toSuggestion(word, data, prev))
   }
 
-  for (const item of online) {
+  for (const item of online.items) {
     const key = item.word.trim().toLowerCase()
     if (!isSuggestionWord(key)) continue
     const prev = byWord.get(key)
@@ -235,7 +273,7 @@ export async function searchWordSuggestions(query: string): Promise<DictionarySe
     }))
   }
 
-  if (/^[a-zA-Z][a-zA-Z'-]*$/.test(q)) {
+  if (safeOffset === 0 && /^[a-zA-Z][a-zA-Z'-]*$/.test(q)) {
     if (!byWord.has(lower) || !byWord.get(lower)?.primaryDefinition) {
       const pack = await loadOfflineWordPack(q).catch(() => null)
       if (pack) {
@@ -252,18 +290,17 @@ export async function searchWordSuggestions(query: string): Promise<DictionarySe
     }
   }
 
-  return [...byWord.values()]
-    .sort((a, b) => {
-      const aWord = a.word.toLowerCase()
-      const bWord = b.word.toLowerCase()
-      const aPrefix = aWord.startsWith(lower) ? 0 : 1
-      const bPrefix = bWord.startsWith(lower) ? 0 : 1
-      if (aPrefix !== bPrefix) return aPrefix - bPrefix
-      if (aWord === lower) return -1
-      if (bWord === lower) return 1
-      return aWord.localeCompare(bWord)
-    })
-    .slice(0, 20)
+  const items = sortSuggestions([...byWord.values()], lower)
+  const total = Math.max(online.total, offlinePack.total, offlineDict.total, items.length)
+  const hasMore = online.hasMore || offlinePack.hasMore || offlineDict.hasMore
+
+  return { items, total, hasMore }
+}
+
+/** @deprecated Prefer searchWordSuggestionsPage for infinite scroll. */
+export async function searchWordSuggestions(query: string): Promise<DictionarySearchResult[]> {
+  const page = await searchWordSuggestionsPage(query, 0, WORD_SEARCH_PAGE_SIZE)
+  return page.items
 }
 
 function sortedDictionarySenses(entry: DictionaryEntry | null | undefined) {
@@ -534,4 +571,44 @@ export async function ensureExampleAudio(
       ?.trim()
   if (!audioUrl) throw new Error('Example audio unavailable')
   return { audioUrl: await resolvePlayableUrl(audioUrl), entry }
+}
+
+function phraseAudioCacheKey(text: string) {
+  const normalized = text.trim().toLowerCase()
+  let hash = 0
+  for (let i = 0; i < normalized.length; i += 1) {
+    hash = ((hash << 5) - hash + normalized.charCodeAt(i)) | 0
+  }
+  return `phrase:${(hash >>> 0).toString(16)}`
+}
+
+/** Chunk / pattern insight examples: ENTTS phrase audio with local URL cache. */
+export async function ensurePhraseAudio(
+  text: string,
+  type: 'us' | 'uk' = 'us',
+): Promise<string> {
+  const exampleText = text.trim()
+  if (!exampleText) throw new Error('Example text required')
+  const cacheId = phraseAudioCacheKey(exampleText)
+  const cached = await learningContentRepository.getDictionaryEntry(cacheId).catch(() => null)
+  const cachedUrl = typeof cached?.data?.audioUrl === 'string'
+    ? cached.data.audioUrl.trim()
+    : typeof cached?.audioUrl === 'string'
+      ? cached.audioUrl.trim()
+      : ''
+  if (cachedUrl) return resolvePlayableUrl(cachedUrl)
+
+  const data = await post<{ audioUrl: string }>('/dictionary/audio/ensure-phrase', {
+    text: exampleText,
+    type,
+    gender: 'female',
+  })
+  const audioUrl = data.audioUrl?.trim()
+  if (!audioUrl) throw new Error('Example audio unavailable')
+  await learningContentRepository.saveDictionaryEntry(cacheId, {
+    word: cacheId,
+    audioUrl,
+    text: exampleText,
+  }).catch(() => undefined)
+  return resolvePlayableUrl(audioUrl)
 }

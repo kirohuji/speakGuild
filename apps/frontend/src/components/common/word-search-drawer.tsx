@@ -1,5 +1,6 @@
-import { useCallback, useEffect, useRef, useState } from 'react'
+import { useCallback, useEffect, useRef, useState, type CSSProperties } from 'react'
 import { useTranslation } from 'react-i18next'
+import { Virtuoso } from 'react-virtuoso'
 import { BookmarkPlus, Loader2, Search, X } from 'lucide-react'
 import { Button } from '@/components/ui/button'
 import { Drawer, DrawerContent, DrawerTitle, setRecordDetailOverlay } from '@/components/ui/drawer'
@@ -9,7 +10,12 @@ import { useIsMobile } from '@/hooks/use-mobile'
 import { isNative } from '@/lib/native'
 import { useSearchStore } from '@/stores/search.store'
 import type { DictionarySearchResult } from '@/features/admin/api-dictionary'
-import { buildWordLibrarySavePayload, lookupManagedDictionary, searchWordSuggestions } from '@/lib/dictionary-lookup'
+import {
+  buildWordLibrarySavePayload,
+  lookupManagedDictionary,
+  searchWordSuggestionsPage,
+  WORD_SEARCH_PAGE_SIZE,
+} from '@/lib/dictionary-lookup'
 import { learningContentRepository } from '@/lib/offline'
 import type { DictionaryEntry } from '@/features/admin/api-dictionary'
 import { SaveToNotebookDrawer } from '@/features/expression/components/save-to-notebook-drawer'
@@ -47,11 +53,17 @@ export function WordSearchDrawer() {
 
   const inputRef = useRef<HTMLInputElement>(null)
   const listCleanupRef = useRef<(() => void) | null>(null)
+  const virtuosoScrollerCleanupRef = useRef<(() => void) | null>(null)
   const browsingRef = useRef(false)
+  const suggestQueryRef = useRef('')
+  const suggestNextOffsetRef = useRef(0)
+  const suggestLoadingMoreRef = useRef(false)
   /** true = 正在看列表，键盘应收起；false = 正在输入 */
   const [browsingList, setBrowsingList] = useState(false)
   const [suggestions, setSuggestions] = useState<DictionarySearchResult[]>([])
+  const [suggestHasMore, setSuggestHasMore] = useState(false)
   const [suggestLoading, setSuggestLoading] = useState(false)
+  const [suggestLoadingMore, setSuggestLoadingMore] = useState(false)
   const [entry, setEntry] = useState<DictionaryEntry | null | 'loading'>(null)
   const [saveWord, setSaveWord] = useState<string | null>(null)
   const [savedMap, setSavedMap] = useState<Record<string, boolean>>({})
@@ -121,7 +133,11 @@ export function WordSearchDrawer() {
   useEffect(() => {
     if (open) return
     setSuggestions([])
+    setSuggestHasMore(false)
     setSuggestLoading(false)
+    setSuggestLoadingMore(false)
+    suggestNextOffsetRef.current = 0
+    suggestQueryRef.current = ''
     setEntry(null)
     setSaveWord(null)
     setSavedMap({})
@@ -149,9 +165,26 @@ export function WordSearchDrawer() {
     }
   }, [enterBrowseMode])
 
+  const setVirtuosoScroller = useCallback((node: HTMLElement | Window | null) => {
+    virtuosoScrollerCleanupRef.current?.()
+    virtuosoScrollerCleanupRef.current = null
+    if (!node || !(node instanceof HTMLElement)) return
+    const onInteract = () => enterBrowseMode()
+    node.addEventListener('touchstart', onInteract, { passive: true })
+    node.addEventListener('pointerdown', onInteract)
+    node.addEventListener('scroll', onInteract, { passive: true })
+    virtuosoScrollerCleanupRef.current = () => {
+      node.removeEventListener('touchstart', onInteract)
+      node.removeEventListener('pointerdown', onInteract)
+      node.removeEventListener('scroll', onInteract)
+    }
+  }, [enterBrowseMode])
+
   useEffect(() => () => {
     listCleanupRef.current?.()
     listCleanupRef.current = null
+    virtuosoScrollerCleanupRef.current?.()
+    virtuosoScrollerCleanupRef.current = null
   }, [])
 
   useEffect(() => {
@@ -164,18 +197,32 @@ export function WordSearchDrawer() {
     if (!open || showInsight) return
     if (!trimmedQuery) {
       setSuggestions([])
+      setSuggestHasMore(false)
       setSuggestLoading(false)
+      setSuggestLoadingMore(false)
+      suggestNextOffsetRef.current = 0
+      suggestQueryRef.current = ''
       return
     }
     let cancelled = false
+    suggestQueryRef.current = trimmedQuery
+    suggestNextOffsetRef.current = 0
+    setSuggestions([])
+    setSuggestHasMore(false)
     setSuggestLoading(true)
+    setSuggestLoadingMore(false)
     const timer = window.setTimeout(() => {
-      void searchWordSuggestions(trimmedQuery)
-        .then((items) => {
-          if (!cancelled) setSuggestions(items)
+      void searchWordSuggestionsPage(trimmedQuery, 0, WORD_SEARCH_PAGE_SIZE)
+        .then((page) => {
+          if (cancelled || suggestQueryRef.current !== trimmedQuery) return
+          setSuggestions(page.items)
+          setSuggestHasMore(page.hasMore)
+          suggestNextOffsetRef.current = WORD_SEARCH_PAGE_SIZE
         })
         .catch(() => {
-          if (!cancelled) setSuggestions([])
+          if (cancelled || suggestQueryRef.current !== trimmedQuery) return
+          setSuggestions([])
+          setSuggestHasMore(false)
         })
         .finally(() => {
           if (!cancelled) setSuggestLoading(false)
@@ -186,6 +233,32 @@ export function WordSearchDrawer() {
       window.clearTimeout(timer)
     }
   }, [open, showInsight, trimmedQuery])
+
+  const loadMoreSuggestions = useCallback(() => {
+    if (!trimmedQuery || !suggestHasMore || suggestLoading || suggestLoadingMoreRef.current) return
+    const requestQuery = trimmedQuery
+    const offset = suggestNextOffsetRef.current
+    suggestLoadingMoreRef.current = true
+    setSuggestLoadingMore(true)
+    void searchWordSuggestionsPage(requestQuery, offset, WORD_SEARCH_PAGE_SIZE)
+      .then((page) => {
+        if (suggestQueryRef.current !== requestQuery) return
+        setSuggestions((current) => {
+          const seen = new Set(current.map((item) => item.word.toLowerCase()))
+          return [...current, ...page.items.filter((item) => !seen.has(item.word.toLowerCase()))]
+        })
+        setSuggestHasMore(page.hasMore)
+        suggestNextOffsetRef.current = offset + WORD_SEARCH_PAGE_SIZE
+      })
+      .catch(() => {
+        if (suggestQueryRef.current !== requestQuery) return
+        setSuggestHasMore(false)
+      })
+      .finally(() => {
+        suggestLoadingMoreRef.current = false
+        setSuggestLoadingMore(false)
+      })
+  }, [suggestHasMore, suggestLoading, trimmedQuery])
 
   useEffect(() => {
     if (!open || !selectedWord) {
@@ -204,7 +277,7 @@ export function WordSearchDrawer() {
 
   useEffect(() => {
     if (!open || showInsight) return
-    const words = (trimmedQuery ? suggestions.map((item) => item.word) : history).slice(0, 20)
+    const words = trimmedQuery ? suggestions.map((item) => item.word) : history
     if (!words.length) {
       setSavedMap({})
       return
@@ -350,6 +423,72 @@ export function WordSearchDrawer() {
                 layout="tabs"
               />
             </div>
+          ) : trimmedQuery ? (
+            <div data-vaul-no-drag className="relative min-h-0 flex-1">
+              {suggestLoading && suggestions.length === 0 ? (
+                <div className="flex items-center justify-center gap-2 py-10 text-sm text-muted-foreground">
+                  <Loader2 className="size-4 animate-spin" />
+                  {t('common.loading')}
+                </div>
+              ) : suggestions.length === 0 ? (
+                <p className="px-5 py-10 text-center text-sm text-muted-foreground">
+                  {t('wordSearch.noResults')}
+                </p>
+              ) : (
+                <Virtuoso
+                  data={suggestions}
+                  className="absolute inset-0 scrollbar-hide"
+                  style={{ touchAction: 'pan-y' } as CSSProperties}
+                  increaseViewportBy={{ top: 240, bottom: 480 }}
+                  endReached={() => {
+                    loadMoreSuggestions()
+                  }}
+                  scrollerRef={setVirtuosoScroller}
+                  itemContent={(_index, item) => {
+                    const gloss = item.primaryDefinition?.trim() || ''
+                    const saved = Boolean(savedMap[item.word])
+                    return (
+                      <div className="px-5">
+                        <div className="flex items-center gap-1 rounded-xl px-1 py-2 hover:bg-muted/50">
+                          <button
+                            type="button"
+                            className="min-w-0 flex-1 text-left"
+                            onClick={() => onPickWord(item.word)}
+                          >
+                            <p className="font-english text-sm font-medium text-foreground">{item.word}</p>
+                            {gloss ? (
+                              <p className="mt-0.5 line-clamp-1 text-xs text-muted-foreground">{gloss}</p>
+                            ) : null}
+                          </button>
+                          <Button
+                            type="button"
+                            variant={saved ? 'secondary' : 'ghost'}
+                            size="icon"
+                            className="size-8 shrink-0 border-0 shadow-none"
+                            aria-label={saved ? t('learning.alreadyAdded') : t('learning.addToLibrary')}
+                            title={saved ? t('learning.alreadyAdded') : t('learning.addToLibrary')}
+                            onClick={() => setSaveWord(item.word)}
+                          >
+                            <BookmarkPlus className="size-3.5" />
+                          </Button>
+                        </div>
+                      </div>
+                    )
+                  }}
+                  components={{
+                    Footer: () => (
+                      <div className="flex items-center justify-center pb-[calc(1rem+env(safe-area-inset-bottom,0px))] pt-3">
+                        {suggestLoadingMore ? (
+                          <Loader2 className="size-4 animate-spin text-muted-foreground" />
+                        ) : (
+                          <span className="h-4" />
+                        )}
+                      </div>
+                    ),
+                  }}
+                />
+              )}
+            </div>
           ) : (
             <div
               ref={setListNode}
@@ -357,20 +496,13 @@ export function WordSearchDrawer() {
               className="min-h-0 flex-1 overflow-y-auto overscroll-contain"
             >
               <div className="px-5 pb-[calc(1rem+env(safe-area-inset-bottom,0px))] pt-2">
-                {trimmedQuery && suggestLoading && listWords.length === 0 ? (
-                  <div className="flex items-center justify-center gap-2 py-10 text-sm text-muted-foreground">
-                    <Loader2 className="size-4 animate-spin" />
-                    {t('common.loading')}
-                  </div>
-                ) : listWords.length === 0 ? (
+                {listWords.length === 0 ? (
                   <p className="py-10 text-center text-sm text-muted-foreground">
-                    {trimmedQuery ? t('wordSearch.noResults') : t('wordSearch.emptyHistory')}
+                    {t('wordSearch.emptyHistory')}
                   </p>
                 ) : (
-                  <ul className={cn('space-y-0.5', suggestLoading && 'opacity-70')}>
+                  <ul className="space-y-0.5">
                     {listWords.map((word) => {
-                      const suggestion = suggestions.find((item) => item.word === word)
-                      const gloss = suggestion?.primaryDefinition?.trim() || ''
                       const saved = Boolean(savedMap[word])
                       return (
                         <li key={word}>
@@ -381,9 +513,6 @@ export function WordSearchDrawer() {
                               onClick={() => onPickWord(word)}
                             >
                               <p className="font-english text-sm font-medium text-foreground">{word}</p>
-                              {gloss ? (
-                                <p className="mt-0.5 line-clamp-1 text-xs text-muted-foreground">{gloss}</p>
-                              ) : null}
                             </button>
                             <Button
                               type="button"
@@ -403,7 +532,7 @@ export function WordSearchDrawer() {
                   </ul>
                 )}
 
-                {!trimmedQuery && history.length > 0 ? (
+                {history.length > 0 ? (
                   <div className="mt-4 flex justify-center">
                     <Button
                       type="button"

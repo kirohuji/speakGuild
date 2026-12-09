@@ -5,6 +5,7 @@ import { requireAuthSession } from '../auth/session.util';
 import {
   ClearPronunciationQueryDto,
   EnsureExampleAudioDto,
+  EnsurePhraseAudioDto,
   EnsurePronunciationAudioDto,
   GeneratePronunciationAudioDto,
   LockHighConfidencePronunciationsDto,
@@ -13,6 +14,7 @@ import {
   PronunciationAuditQueryDto,
   RefreshPronunciationDto,
 } from './dto/pronunciation-audit.dto';
+import { DictionarySearchQueryDto } from './dto/dictionary-search.dto';
 
 @Controller('dictionary')
 export class DictionaryController {
@@ -101,6 +103,18 @@ export class DictionaryController {
     await requireAuthSession(req);
     const result = await this.dictionaryService.ensureExampleAudio(
       word,
+      dto.text,
+      dto.type ?? 'us',
+      dto.gender ?? 'female',
+    );
+    return { code: 200, message: 'success', data: result };
+  }
+
+  /** Authenticated: ENTTS for arbitrary example text (chunk / pattern insight). */
+  @Post('audio/ensure-phrase')
+  async ensurePhraseAudio(@Req() req: Request, @Body() dto: EnsurePhraseAudioDto) {
+    await requireAuthSession(req);
+    const result = await this.dictionaryService.ensurePhraseAudio(
       dto.text,
       dto.type ?? 'us',
       dto.gender ?? 'female',
@@ -202,10 +216,10 @@ export class DictionaryController {
     return { code: 200, message: 'success', data: null };
   }
 
-  /** Prefix search on stored dictionary entries */
+  /** Prefix search on stored dictionary entries (true offset/limit pagination) */
   @Get('search/suggestions')
-  async search(@Query('q') q: string) {
-    const results = await this.dictionaryService.search(q ?? '');
+  async search(@Query() query: DictionarySearchQueryDto) {
+    const results = await this.dictionaryService.search(query.q ?? '', query.offset, query.limit);
     return { code: 200, message: 'success', data: results };
   }
 

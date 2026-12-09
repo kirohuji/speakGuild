@@ -94,6 +94,22 @@ export class EnsureExampleAudioDto {
   gender: 'female' | 'male' = 'female';
 }
 
+/** Authenticated: ensure playable audio for arbitrary insight example text (chunk/pattern). */
+export class EnsurePhraseAudioDto {
+  @IsString()
+  @MaxLength(500)
+  @Transform(({ value }) => typeof value === 'string' ? value.trim() : value)
+  text!: string;
+
+  @IsOptional()
+  @IsIn(['uk', 'us'])
+  type: 'uk' | 'us' = 'us';
+
+  @IsOptional()
+  @IsIn(['female', 'male'])
+  gender: 'female' | 'male' = 'female';
+}
+
 export class LockHighConfidencePronunciationsDto {
   @IsArray()
   @ArrayMinSize(1)

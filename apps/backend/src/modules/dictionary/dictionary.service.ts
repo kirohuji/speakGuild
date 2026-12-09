@@ -610,6 +610,23 @@ export class DictionaryService {
     return this.getPublicEntry(lookedUp.word);
   }
 
+  /** Arbitrary insight example text → ENTTS asset (no dictionary entry required). */
+  async ensurePhraseAudio(
+    text: string,
+    type: 'uk' | 'us' = 'us',
+    gender: 'female' | 'male' = 'female',
+  ) {
+    const exampleText = text.trim();
+    if (!exampleText) throw new BadRequestException('例句英文不能为空');
+    const hash = createHash('sha1').update(exampleText.toLowerCase()).digest('hex').slice(0, 16);
+    const audioUrl = await this.dictionaryAudio.generate(exampleText, type, gender, {
+      bizType: 'insight_example_audio',
+      bizId: `insight-ex:${hash}`,
+      filenamePrefix: `insight-ex-${hash}`,
+    });
+    return { audioUrl };
+  }
+
   /** Authenticated lookup path: ensure one example sentence has audio on the managed entry. */
   async ensureExampleAudio(
     word: string,
@@ -970,16 +987,27 @@ export class DictionaryService {
   // Search: Prefix search on stored words
   // ════════════════════════════════════════════════════════════
 
-  async search(q: string) {
-    if (!q || q.trim().length < 1) return [];
-    const results = await this.prisma.dictionaryEntry.findMany({
-      where: { word: { startsWith: q.toLowerCase().trim(), mode: 'insensitive' } },
-      select: { word: true, senseClusters: true },
-      take: 20,
-      orderBy: { word: 'asc' },
-    });
+  async search(q: string, offset = 0, limit = 20) {
+    const query = q.toLowerCase().trim();
+    if (!query) {
+      return { items: [], total: 0, hasMore: false, offset: 0, limit };
+    }
+    const safeLimit = Math.min(50, Math.max(1, Math.floor(limit) || 20));
+    const safeOffset = Math.max(0, Math.floor(offset) || 0);
+    const where = { word: { startsWith: query, mode: 'insensitive' as const } };
 
-    return results.map((r) => {
+    const [total, results] = await Promise.all([
+      this.prisma.dictionaryEntry.count({ where }),
+      this.prisma.dictionaryEntry.findMany({
+        where,
+        select: { word: true, senseClusters: true },
+        orderBy: { word: 'asc' },
+        skip: safeOffset,
+        take: safeLimit,
+      }),
+    ]);
+
+    const items = results.map((r) => {
       const clusters = (r.senseClusters as unknown as SenseCluster[]) ?? [];
       const primaryCluster = clusters.find((c) => c.rank === 1);
       return {
@@ -989,5 +1017,13 @@ export class DictionaryService {
         clusterCount: clusters.length,
       };
     });
+
+    return {
+      items,
+      total,
+      hasMore: safeOffset + items.length < total,
+      offset: safeOffset,
+      limit: safeLimit,
+    };
   }
 }

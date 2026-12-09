@@ -734,6 +734,17 @@ export const learningContentRepository = {
   },
 
   async searchVocabulary(query: string): Promise<any[]> {
+    const page = await this.searchVocabularyPage(query, { offset: 0, limit: 40 })
+    return page.items
+  },
+
+  /** True result-set pagination over installed pack + library vocab matches. */
+  async searchVocabularyPage(
+    query: string,
+    options?: { offset?: number; limit?: number },
+  ): Promise<{ items: any[]; total: number; hasMore: boolean }> {
+    const offset = Math.max(0, options?.offset ?? 0)
+    const limit = Math.min(50, Math.max(1, options?.limit ?? 20))
     const expressions = (await this.listExpressionEntries('word'))
       .map((entry) => entry.contentSnapshot ?? {
         id: entry.id,
@@ -748,11 +759,16 @@ export const learningContentRepository = {
       item,
       packById.get(bareContentId(item.id)) ?? packByText.get(normalizeIndexText(item.word)),
     ))
-    return uniqueById([...merged, ...all]).filter((item) =>
-      includesText(item.word, query) ||
-      includesText(item.meaning, query) ||
-      includesText(item.definitionEn, query),
-    )
+    const matched = uniqueById([...merged, ...all])
+      .filter((item) =>
+        includesText(item.word, query) ||
+        includesText(item.meaning, query) ||
+        includesText(item.definitionEn, query),
+      )
+      .sort((a, b) => String(a.word ?? '').localeCompare(String(b.word ?? ''), undefined, { sensitivity: 'base' }))
+    const total = matched.length
+    const items = matched.slice(offset, offset + limit)
+    return { items, total, hasMore: offset + items.length < total }
   },
 
   async getDictionaryEntry(word: string): Promise<any | null> {
@@ -760,10 +776,21 @@ export const learningContentRepository = {
   },
 
   async searchDictionaryEntries(query: string): Promise<Array<{ word: string; data: any }>> {
+    const page = await this.searchDictionaryEntriesPage(query, { offset: 0, limit: 40 })
+    return page.items
+  },
+
+  /** True result-set pagination over local managed dictionary cache. */
+  async searchDictionaryEntriesPage(
+    query: string,
+    options?: { offset?: number; limit?: number },
+  ): Promise<{ items: Array<{ word: string; data: any }>; total: number; hasMore: boolean }> {
     const q = query.trim().toLowerCase()
-    if (!q) return []
+    const offset = Math.max(0, options?.offset ?? 0)
+    const limit = Math.min(50, Math.max(1, options?.limit ?? 20))
+    if (!q) return { items: [], total: 0, hasMore: false }
     const rows = await localDb.list<any>('dictionary_entries')
-    return rows
+    const matched = rows
       .map((row) => {
         const word = String(row?.word || row?.id || row?.data?.word || '').trim()
         const data = row?.data ?? row
@@ -773,10 +800,13 @@ export const learningContentRepository = {
       .filter((item) => {
         if (!item.word) return false
         const key = item.word.toLowerCase()
-        if (key.startsWith('enrich:')) return false
+        if (key.startsWith('enrich:') || key.startsWith('phrase:')) return false
         return key.includes(q)
       })
-      .slice(0, 40)
+      .sort((a, b) => a.word.localeCompare(b.word, undefined, { sensitivity: 'base' }))
+    const total = matched.length
+    const items = matched.slice(offset, offset + limit)
+    return { items, total, hasMore: offset + items.length < total }
   },
 
   async saveDictionaryEntry(word: string, entry: any): Promise<void> {

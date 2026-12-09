@@ -32,12 +32,14 @@ import { useBgmSuppress } from '@/lib/bgm-suppress'
 import { MarkdownContent } from '@/features/system/components/markdown-content'
 import { isIOS } from '@/lib/native'
 import { enrichWord, type WordEnrichmentResult } from '@/lib/practice-ai-api'
-import { lookupManagedDictionary } from '@/lib/dictionary-lookup'
+import { ensureExampleAudio, ensurePhraseAudio, lookupManagedDictionary } from '@/lib/dictionary-lookup'
 import { learningContentRepository } from '@/lib/offline'
 import { audioDiag } from '@/lib/offline/audio-playback-diag'
 import { deferredPackAssetService } from '@/lib/offline/deferred-pack-asset.service'
 import { useAttemptedRequest } from '@/hooks/use-attempted-request'
 import { useCachedAudio } from '@/hooks/use-cached-audio'
+import { useOnlineStatus } from '@/hooks/use-online-status'
+import { showRequestError } from '@/lib/request-feedback'
 import type { DictionaryEntry } from '@/features/admin/api-dictionary'
 import { type TopicDetail } from '../api/english-practice-api'
 import { SaveToNotebookDrawer } from '@/features/expression/components/save-to-notebook-drawer'
@@ -677,6 +679,7 @@ function InsightHeader({
 function WordInsight({ item: original, hideSave = false, practiceUnitId }: { item: VocabularyInsight; hideSave?: boolean; practiceUnitId?: string }) {
   const { item, onUpdated } = useInsightRegeneration(original)
   const { t } = useTranslation()
+  const isOnline = useOnlineStatus()
   const [dictData, setDictData] = useState<DictionaryEntry | null | 'loading'>(null)
   const [enrichData, setEnrichData] = useState<WordEnrichmentResult | null | 'loading'>(null)
   const [activeTab, setActiveTab] = useState('description')
@@ -685,18 +688,40 @@ function WordInsight({ item: original, hideSave = false, practiceUnitId }: { ite
   const [saving, setSaving] = useState(false)
   const [saved, setSaved] = useState(false)
   const [saveDrawerOpen, setSaveDrawerOpen] = useState(false)
+  const [exampleAudioMap, setExampleAudioMap] = useState<Record<string, string>>({})
+  const [exampleLoadingKey, setExampleLoadingKey] = useState<string | null>(null)
+  const [playingExampleKey, setPlayingExampleKey] = useState<string | null>(null)
   const { play: playCachedAudio, activeUrl: playingExampleUrl, stop: stopExampleAudio } = useCachedAudio()
   const surface = hideSave ? 'library' : 'pack'
-  const playAudio = useCallback(async (url?: string | null) => {
-    if (!url) return
-    audioDiag('insight.play_example', {
-      surface,
-      kind: 'word',
-      word: item.word,
-      url,
-    })
-    await playCachedAudio(url)
-  }, [item.word, playCachedAudio, surface])
+  const playExample = useCallback(async (exampleText: string, localAudioUrl?: string | null) => {
+    const key = exampleText.trim().toLowerCase()
+    if (!key || exampleLoadingKey) return
+    const cachedUrl = localAudioUrl?.trim() || exampleAudioMap[key] || null
+    setExampleLoadingKey(key)
+    try {
+      audioDiag('insight.play_example', {
+        surface,
+        kind: 'word',
+        word: item.word,
+        url: cachedUrl,
+        ensure: !cachedUrl,
+      })
+      if (cachedUrl) {
+        setPlayingExampleKey(key)
+        await playCachedAudio(cachedUrl, null, 'dictionary_example')
+        return
+      }
+      const result = await ensureExampleAudio(item.word, exampleText, 'us')
+      setExampleAudioMap((prev) => ({ ...prev, [key]: result.audioUrl }))
+      setPlayingExampleKey(key)
+      await playCachedAudio(result.audioUrl, null, 'dictionary_example')
+    } catch (error) {
+      setPlayingExampleKey(null)
+      showRequestError(error, t('learning.audioUnavailable'))
+    } finally {
+      setExampleLoadingKey(null)
+    }
+  }, [exampleAudioMap, exampleLoadingKey, item.word, playCachedAudio, surface, t])
   const { hasAttempted, resetAttempted, runOnce } = useAttemptedRequest()
 
   useEffect(() => {
@@ -706,8 +731,15 @@ function WordInsight({ item: original, hideSave = false, practiceUnitId }: { ite
     setDictionaryRequested(false)
     resetAttempted()
     setShowUncommon(false)
+    setExampleAudioMap({})
+    setExampleLoadingKey(null)
+    setPlayingExampleKey(null)
     stopExampleAudio()
   }, [item.word, resetAttempted, stopExampleAudio])
+
+  useEffect(() => {
+    if (!playingExampleUrl) setPlayingExampleKey(null)
+  }, [playingExampleUrl])
 
   useEffect(() => {
     if (hideSave) return
@@ -863,9 +895,25 @@ function WordInsight({ item: original, hideSave = false, practiceUnitId }: { ite
                   {[1, 2].map((i) => <Skeleton key={i} className="h-20 w-full" />)}
                 </div>
               ) : examples.length ? (
-                examples.slice(0, 6).map((example, index) => (
-                  <ExampleBlock key={index} en={example.en} zh={example.zh} note={example.note ?? undefined} level={example.level} audioUrl={example.audioUrl} onPlayAudio={playAudio} playing={Boolean(example.audioUrl && playingExampleUrl === example.audioUrl)} />
-                ))
+                examples.slice(0, 6).map((example, index) => {
+                  const exampleKey = example.en.trim().toLowerCase()
+                  const audioUrl = example.audioUrl?.trim() || exampleAudioMap[exampleKey] || null
+                  const canPlay = Boolean(audioUrl) || isOnline
+                  return (
+                    <ExampleBlock
+                      key={index}
+                      en={example.en}
+                      zh={example.zh}
+                      note={example.note ?? undefined}
+                      level={example.level}
+                      audioUrl={audioUrl}
+                      canPlay={canPlay}
+                      loading={exampleLoadingKey === exampleKey}
+                      playing={playingExampleKey === exampleKey}
+                      onPlayExample={playExample}
+                    />
+                  )
+                })
               ) : (
                 <p className="rounded-md bg-muted p-4 text-sm text-muted-foreground">{t('insight.noExamples')}</p>
               )}
@@ -932,26 +980,56 @@ function PhoneticPill({
 function ChunkInsightView({ item: original, hideSave = false, practiceUnitId }: { item: ChunkInsight; hideSave?: boolean; practiceUnitId?: string }) {
   const { item, onUpdated } = useInsightRegeneration(original)
   const { t } = useTranslation()
+  const isOnline = useOnlineStatus()
   const [saving, setSaving] = useState(false)
   const [saved, setSaved] = useState(item.saved ?? false)
   const [saveDrawerOpen, setSaveDrawerOpen] = useState(false)
   const [activeTab, setActiveTab] = useState('description')
+  const [exampleAudioMap, setExampleAudioMap] = useState<Record<string, string>>({})
+  const [exampleLoadingKey, setExampleLoadingKey] = useState<string | null>(null)
+  const [playingExampleKey, setPlayingExampleKey] = useState<string | null>(null)
   const { play: playCachedAudio, activeUrl: playingExampleUrl, stop: stopExampleAudio } = useCachedAudio()
   const surface = hideSave ? 'library' : 'pack'
-  const playAudio = useCallback(async (url?: string | null) => {
-    if (!url) return
-    audioDiag('insight.play_example', {
-      surface,
-      kind: 'chunk',
-      text: item.text,
-      url,
-    })
-    await playCachedAudio(url)
-  }, [item.text, playCachedAudio, surface])
+  const playExample = useCallback(async (exampleText: string, localAudioUrl?: string | null) => {
+    const key = exampleText.trim().toLowerCase()
+    if (!key || exampleLoadingKey) return
+    const cachedUrl = localAudioUrl?.trim() || exampleAudioMap[key] || null
+    setExampleLoadingKey(key)
+    try {
+      audioDiag('insight.play_example', {
+        surface,
+        kind: 'chunk',
+        text: item.text,
+        url: cachedUrl,
+        ensure: !cachedUrl,
+      })
+      if (cachedUrl) {
+        setPlayingExampleKey(key)
+        await playCachedAudio(cachedUrl, null, 'dictionary_example')
+        return
+      }
+      const audioUrl = await ensurePhraseAudio(exampleText, 'us')
+      setExampleAudioMap((prev) => ({ ...prev, [key]: audioUrl }))
+      setPlayingExampleKey(key)
+      await playCachedAudio(audioUrl, null, 'dictionary_example')
+    } catch (error) {
+      setPlayingExampleKey(null)
+      showRequestError(error, t('learning.audioUnavailable'))
+    } finally {
+      setExampleLoadingKey(null)
+    }
+  }, [exampleAudioMap, exampleLoadingKey, item.text, playCachedAudio, surface, t])
 
   useEffect(() => {
+    setExampleAudioMap({})
+    setExampleLoadingKey(null)
+    setPlayingExampleKey(null)
     stopExampleAudio()
   }, [item.text, stopExampleAudio])
+
+  useEffect(() => {
+    if (!playingExampleUrl) setPlayingExampleKey(null)
+  }, [playingExampleUrl])
 
   useEffect(() => {
     if (hideSave) return
@@ -1020,7 +1098,26 @@ function ChunkInsightView({ item: original, hideSave = false, practiceUnitId }: 
           <ScrollArea className="h-full">
             <div className="space-y-3 py-4">
               {item.examples?.length ? (
-                item.examples.map((ex, i) => <ExampleBlock key={i} en={ex.en} zh={ex.zh} note={ex.note ?? undefined} level={ex.level} audioUrl={(ex as any).audioUrl} onPlayAudio={playAudio} playing={Boolean((ex as any).audioUrl && playingExampleUrl === (ex as any).audioUrl)} />)
+                item.examples.map((ex, i) => {
+                  const exampleKey = (ex.en ?? '').trim().toLowerCase()
+                  const audioUrl = ((ex as { audioUrl?: string | null }).audioUrl)?.trim()
+                    || exampleAudioMap[exampleKey]
+                    || null
+                  return (
+                    <ExampleBlock
+                      key={i}
+                      en={ex.en}
+                      zh={ex.zh}
+                      note={ex.note ?? undefined}
+                      level={ex.level}
+                      audioUrl={audioUrl}
+                      canPlay={Boolean(audioUrl) || isOnline}
+                      loading={exampleLoadingKey === exampleKey}
+                      playing={playingExampleKey === exampleKey}
+                      onPlayExample={playExample}
+                    />
+                  )
+                })
               ) : (
                 <p className="text-sm text-muted-foreground">{t('insight.noExamplesConfig')}</p>
               )}
@@ -1042,6 +1139,7 @@ function ChunkInsightView({ item: original, hideSave = false, practiceUnitId }: 
 function PatternInsightView({ item: original, hideSave = false, practiceUnitId }: { item: PatternInsight; hideSave?: boolean; practiceUnitId?: string }) {
   const { item, onUpdated } = useInsightRegeneration(original)
   const { t } = useTranslation()
+  const isOnline = useOnlineStatus()
   const [saving, setSaving] = useState(false)
   const [saved, setSaved] = useState(item.saved ?? false)
   const [saveDrawerOpen, setSaveDrawerOpen] = useState(false)
@@ -1051,22 +1149,51 @@ function PatternInsightView({ item: original, hideSave = false, practiceUnitId }
   const primaryExample = item.example || examples[0]?.en
   const primaryExampleZh = examples[0]?.zh ?? item.meaning ?? ''
   const [activeTab, setActiveTab] = useState('description')
+  const [exampleAudioMap, setExampleAudioMap] = useState<Record<string, string>>({})
+  const [exampleLoadingKey, setExampleLoadingKey] = useState<string | null>(null)
+  const [playingExampleKey, setPlayingExampleKey] = useState<string | null>(null)
   const { play: playCachedAudio, activeUrl: playingExampleUrl, stop: stopExampleAudio } = useCachedAudio()
   const surface = hideSave ? 'library' : 'pack'
-  const playAudio = useCallback(async (url?: string | null) => {
-    if (!url) return
-    audioDiag('insight.play_example', {
-      surface,
-      kind: 'pattern',
-      pattern: item.pattern,
-      url,
-    })
-    await playCachedAudio(url)
-  }, [item.pattern, playCachedAudio, surface])
+  const playExample = useCallback(async (exampleText: string, localAudioUrl?: string | null) => {
+    const key = exampleText.trim().toLowerCase()
+    if (!key || exampleLoadingKey) return
+    const cachedUrl = localAudioUrl?.trim() || exampleAudioMap[key] || null
+    setExampleLoadingKey(key)
+    try {
+      audioDiag('insight.play_example', {
+        surface,
+        kind: 'pattern',
+        pattern: item.pattern,
+        url: cachedUrl,
+        ensure: !cachedUrl,
+      })
+      if (cachedUrl) {
+        setPlayingExampleKey(key)
+        await playCachedAudio(cachedUrl, null, 'dictionary_example')
+        return
+      }
+      const audioUrl = await ensurePhraseAudio(exampleText, 'us')
+      setExampleAudioMap((prev) => ({ ...prev, [key]: audioUrl }))
+      setPlayingExampleKey(key)
+      await playCachedAudio(audioUrl, null, 'dictionary_example')
+    } catch (error) {
+      setPlayingExampleKey(null)
+      showRequestError(error, t('learning.audioUnavailable'))
+    } finally {
+      setExampleLoadingKey(null)
+    }
+  }, [exampleAudioMap, exampleLoadingKey, item.pattern, playCachedAudio, surface, t])
 
   useEffect(() => {
+    setExampleAudioMap({})
+    setExampleLoadingKey(null)
+    setPlayingExampleKey(null)
     stopExampleAudio()
   }, [item.pattern, stopExampleAudio])
+
+  useEffect(() => {
+    if (!playingExampleUrl) setPlayingExampleKey(null)
+  }, [playingExampleUrl])
 
   useEffect(() => {
     if (hideSave) return
@@ -1128,12 +1255,25 @@ function PatternInsightView({ item: original, hideSave = false, practiceUnitId }
                 {slotText && <p className="mt-2 text-xs text-muted-foreground">可替换部分：{slotText}</p>}
                 {item.meaning && <p className="mt-1.5 text-sm text-muted-foreground">{item.meaning}</p>}
               </section> */}
-              {primaryExample && (
-                <section className="space-y-3">
-                  <h3 className="text-sm font-semibold text-foreground">{t('insight.exampleSentence')}</h3>
-                  <ExampleBlock en={primaryExample} zh={primaryExampleZh} level={item.difficulty} />
-                </section>
-              )}
+              {primaryExample && (() => {
+                const exampleKey = primaryExample.trim().toLowerCase()
+                const audioUrl = examples[0]?.audioUrl?.trim() || exampleAudioMap[exampleKey] || null
+                return (
+                  <section className="space-y-3">
+                    <h3 className="text-sm font-semibold text-foreground">{t('insight.exampleSentence')}</h3>
+                    <ExampleBlock
+                      en={primaryExample}
+                      zh={primaryExampleZh}
+                      level={item.difficulty}
+                      audioUrl={audioUrl}
+                      canPlay={Boolean(audioUrl) || isOnline}
+                      loading={exampleLoadingKey === exampleKey}
+                      playing={playingExampleKey === exampleKey}
+                      onPlayExample={playExample}
+                    />
+                  </section>
+                )
+              })()}
             </div>
           </ScrollArea>
         </TabsContent>
@@ -1148,7 +1288,24 @@ function PatternInsightView({ item: original, hideSave = false, practiceUnitId }
           <ScrollArea className="h-full">
             <div className="space-y-3 py-4">
               {examples.length > 0 ? (
-                examples.map((ex, i) => <ExampleBlock key={i} en={ex.en} zh={ex.zh} note={ex.note ?? undefined} level={ex.level} audioUrl={ex.audioUrl} onPlayAudio={playAudio} playing={Boolean(ex.audioUrl && playingExampleUrl === ex.audioUrl)} />)
+                examples.map((ex, i) => {
+                  const exampleKey = (ex.en ?? '').trim().toLowerCase()
+                  const audioUrl = ex.audioUrl?.trim() || exampleAudioMap[exampleKey] || null
+                  return (
+                    <ExampleBlock
+                      key={i}
+                      en={ex.en}
+                      zh={ex.zh}
+                      note={ex.note ?? undefined}
+                      level={ex.level}
+                      audioUrl={audioUrl}
+                      canPlay={Boolean(audioUrl) || isOnline}
+                      loading={exampleLoadingKey === exampleKey}
+                      playing={playingExampleKey === exampleKey}
+                      onPlayExample={playExample}
+                    />
+                  )
+                })
               ) : (
                 <p className="text-sm text-muted-foreground">{t('insight.noExamplesConfig')}</p>
               )}
@@ -1167,24 +1324,49 @@ function PatternInsightView({ item: original, hideSave = false, practiceUnitId }
   )
 }
 
-function ExampleBlock({ en, zh, note, level, audioUrl, onPlayAudio, playing = false }: {
+function ExampleBlock({
+  en,
+  zh,
+  note,
+  level,
+  audioUrl,
+  onPlayAudio,
+  onPlayExample,
+  canPlay: canPlayProp,
+  loading = false,
+  playing = false,
+}: {
   en: string
   zh?: string
   note?: string
   level?: string
   audioUrl?: string | null
+  /** Legacy: play only when audioUrl already exists. */
   onPlayAudio?: (url: string) => void
+  /** Ensure ENTTS when audioUrl is missing (word / chunk / pattern). */
+  onPlayExample?: (exampleText: string, localAudioUrl?: string | null) => void
+  canPlay?: boolean
+  loading?: boolean
   playing?: boolean
 }) {
   const { t } = useTranslation()
+  const canPlay = canPlayProp ?? Boolean(audioUrl && (onPlayAudio || onPlayExample))
   return (
     <div className={cn('rounded-md p-3', playing ? 'bg-primary/10' : 'bg-muted/60')}>
       <div className="flex items-start gap-2">
         <p className="min-w-0 flex-1 font-english text-sm font-medium leading-relaxed text-foreground">{en}</p>
-        {audioUrl && onPlayAudio && (
+        {canPlay ? (
           <button
             type="button"
-            onClick={(e) => { e.stopPropagation(); onPlayAudio(audioUrl) }}
+            onClick={(e) => {
+              e.stopPropagation()
+              if (onPlayExample) {
+                void onPlayExample(en, audioUrl)
+                return
+              }
+              if (audioUrl && onPlayAudio) onPlayAudio(audioUrl)
+            }}
+            disabled={loading || !en.trim()}
             className={cn(
               'mt-0.5 flex size-6 shrink-0 items-center justify-center rounded-full transition-colors hover:bg-background hover:text-foreground',
               playing ? 'bg-primary/15 text-primary' : 'text-muted-foreground',
@@ -1192,9 +1374,9 @@ function ExampleBlock({ en, zh, note, level, audioUrl, onPlayAudio, playing = fa
             aria-label={t('insight.playExample')}
             aria-pressed={playing}
           >
-            <Volume2 className="size-3.5" />
+            {loading ? <Loader2 className="size-3.5 animate-spin" /> : <Volume2 className="size-3.5" />}
           </button>
-        )}
+        ) : null}
       </div>
       {zh && <p className="mt-1 text-xs text-muted-foreground">{zh}</p>}
       {note && <p className="mt-1 text-xs text-muted-foreground">{note}</p>}
