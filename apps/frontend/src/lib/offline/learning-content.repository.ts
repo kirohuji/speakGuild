@@ -769,7 +769,13 @@ export const learningContentRepository = {
         const data = row?.data ?? row
         return { word, data }
       })
-      .filter((item) => item.word && item.word.toLowerCase().includes(q))
+      // enrich:v2:word 是 AI 学习卡缓存键，不是可搜词条
+      .filter((item) => {
+        if (!item.word) return false
+        const key = item.word.toLowerCase()
+        if (key.startsWith('enrich:')) return false
+        return key.includes(q)
+      })
       .slice(0, 40)
   },
 

@@ -200,9 +200,15 @@ export async function searchWordSuggestions(query: string): Promise<DictionarySe
 
   const byWord = new Map<string, DictionarySearchResult>()
 
+  const isSuggestionWord = (word: string) => {
+    const key = word.trim().toLowerCase()
+    // AI enrich 缓存在 dictionary_entries，键形如 enrich:v2:abandon，不能当搜索结果
+    return Boolean(key) && !key.startsWith('enrich:')
+  }
+
   for (const item of offlinePack) {
     const word = String(item?.word ?? '').trim()
-    if (!word) continue
+    if (!isSuggestionWord(word)) continue
     byWord.set(word.toLowerCase(), toSuggestion(word, null, {
       primaryDefinition: String(item?.meaning ?? '').trim(),
       primaryPOS: '',
@@ -212,7 +218,7 @@ export async function searchWordSuggestions(query: string): Promise<DictionarySe
 
   for (const item of offlineDict) {
     const word = String(item.word ?? '').trim()
-    if (!word) continue
+    if (!isSuggestionWord(word)) continue
     const data = isManagedDictionaryPayload(item.data) ? item.data : null
     const prev = byWord.get(word.toLowerCase())
     byWord.set(word.toLowerCase(), toSuggestion(word, data, prev))
@@ -220,7 +226,7 @@ export async function searchWordSuggestions(query: string): Promise<DictionarySe
 
   for (const item of online) {
     const key = item.word.trim().toLowerCase()
-    if (!key) continue
+    if (!isSuggestionWord(key)) continue
     const prev = byWord.get(key)
     byWord.set(key, toSuggestion(item.word, null, {
       primaryDefinition: prev?.primaryDefinition || item.primaryDefinition,
