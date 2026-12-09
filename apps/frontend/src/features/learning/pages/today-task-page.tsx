@@ -1957,16 +1957,16 @@ export function TodayTaskPage() {
           if (!open) setWeakReviewPromptOpen(false)
         }}
       >
-        <DialogContent className="!z-[10002] w-[calc(100vw-2rem)] max-w-sm rounded-2xl p-5">
+        <DialogContent className="!z-[10002] w-[90vw] max-w-sm gap-5 rounded-2xl border-0 p-5 shadow-none sm:p-6">
           <DialogTitle className="text-base">{t('todayTask.needReviewTitle', { count: weakStepIds.size })}</DialogTitle>
           <DialogDescription className="text-sm leading-6">
             {t('todayTask.needReviewDesc')}
           </DialogDescription>
-          <div className="max-h-48 space-y-2 overflow-y-auto rounded-xl border bg-muted/20 p-2">
+          <div className="max-h-48 space-y-2 overflow-y-auto rounded-xl bg-muted/30 p-2">
             {weakRecords.slice(0, 5).map((record) => {
               const step = steps.find((item) => item.id === record.stepId)
               return (
-                <div key={record.stepId} className="border-b border-border/50 px-1 py-2.5 last:border-b-0">
+                <div key={record.stepId} className="rounded-lg bg-background/70 px-3 py-2.5">
                   <div className="flex items-center gap-2">
                     <Badge variant={record.score === 'miss' ? 'destructive' : 'secondary'} className="shrink-0 text-[10px]">
                       {record.score === 'miss' ? t('todayTask.unknownWord') : t('todayTask.pendingStable')}
@@ -1983,10 +1983,10 @@ export function TodayTaskPage() {
               <p className="px-1 text-[11px] text-muted-foreground">{t('todayTask.willReviewTogether', { count: weakRecords.length - 5 })}</p>
             )}
           </div>
-          <div className="flex gap-2">
+          <div className="flex gap-3">
             <Button
-              variant="outline"
-              className="flex-1"
+              variant="secondary"
+              className="min-w-0 flex-1 rounded-xl border-0 shadow-none"
               onClick={() => {
                 // 「稍后再练」：关闭弹窗并标记 dismiss，让本轮主轮记录得以提交；
                 // 错题保留，随时可从页面「练习错题」按钮进入重练。
@@ -1996,7 +1996,7 @@ export function TodayTaskPage() {
             >
               {t('todayTask.later')}
             </Button>
-            <Button className="flex-1" onClick={startWeakReviewRound}>
+            <Button className="min-w-0 flex-1 rounded-xl" onClick={startWeakReviewRound}>
               {t('todayTask.startWrongReview')}
             </Button>
           </div>
