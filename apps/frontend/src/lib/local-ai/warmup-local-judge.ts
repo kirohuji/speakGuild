@@ -18,6 +18,8 @@ export interface WarmupTurnJudgeInput {
   targetText?: string
   requiredWords?: string[]
   targetMeaning?: string
+  /** Optional authored chunk_model frames when the client has them. */
+  relatedChunkModels?: Array<{ structure: string; meaning?: string }>
 }
 
 export interface WarmupTurnJudgeOutput {
@@ -325,7 +327,16 @@ export function judgeExactWarmupAnswer(input: WarmupTurnJudgeInput): LocalJudgeO
     ? /\p{Script=Han}/u.test(userAnswer)
     : /[a-z]/i.test(userAnswer) && !/\p{Script=Han}/u.test(userAnswer)
   if (languageMatches && answerMatchesExpected(userAnswer, input.expectedAnswer)) {
-    return { ...makeResult({ score: 'strong', confidence: 1, targetMatched: true, expectedAnswer: input.expectedAnswer }), fallback: input.direction !== 'en_to_zh' && (!!input.targetText?.trim() || !!input.requiredWords?.length) }
+    // Exact reference match still requires the resolved training construction
+    // (e.g. expected "I like coffee" must not pass a required target "enjoy").
+    const targetMatched = targetIsUsed(input)
+    if (!targetMatched) {
+      return makeResult({ score: 'weak', confidence: 1, targetMatched: false, expectedAnswer: input.expectedAnswer })
+    }
+    return {
+      ...makeResult({ score: 'strong', confidence: 1, targetMatched: true, expectedAnswer: input.expectedAnswer }),
+      fallback: false,
+    }
   }
 
   return null
@@ -333,10 +344,7 @@ export function judgeExactWarmupAnswer(input: WarmupTurnJudgeInput): LocalJudgeO
 
 export async function judgeWarmupTurnLocally(input: WarmupTurnJudgeInput): Promise<LocalJudgeOutput> {
   const exact = judgeExactWarmupAnswer(input)
-  if (exact) {
-    if (!input.userAnswer.trim() || targetIsUsed(input)) return { ...exact, fallback: false }
-    return makeResult({ score: 'weak', confidence: 1, targetMatched: false, expectedAnswer: input.expectedAnswer })
-  }
+  if (exact) return exact
   const userAnswer = input.userAnswer.trim()
   const variantId = usePreferencesStore.getState().localAiWarmupModelVariant
   const config = await warmupModelManager.getLoadConfig(variantId)
@@ -356,8 +364,8 @@ export async function judgeWarmupTurnLocally(input: WarmupTurnJudgeInput): Promi
 /** Scoring is separate from inference so real model vectors can be regression-tested. */
 export function judgeWarmupEmbeddings(input: WarmupTurnJudgeInput, embeddings: number[][]): LocalJudgeOutput {
   const exact = judgeExactWarmupAnswer(input)
+  if (exact) return exact
   const targetMatched = targetIsUsed(input)
-  if (exact && targetMatched) return { ...exact, fallback: false }
   const englishAnswer = /[a-z]/i.test(input.userAnswer)
   const languageMatched = input.direction === 'en_to_zh' ? /\p{Script=Han}/u.test(input.userAnswer) : englishAnswer
   const conflict = languageMatched ? meaningConflict(input) : '请按题目要求的语言回答。'

@@ -51,3 +51,74 @@ it.each([
 ])('accepts normal inflection of %s', (word, answer) => {
   expect(targetIsUsed({ ...input(answer, answer, word), stepType: 'vocab_drill' })).toBe(true)
 })
+
+it('accepts slot substitution for a sample chunk when the reference already swapped fillers', () => {
+  expect(
+    targetIsUsed({
+      stepType: 'chunk_substitution',
+      prompt: '我们把计划付诸实践吧',
+      expectedAnswer: "Let's put the plan into practice.",
+      userAnswer: "Let's put the plan into practice.",
+      targetText: "put what I've learned into practice",
+    }),
+  ).toBe(true)
+})
+
+it('accepts need [doing] variants when the reference uses a different gerund', () => {
+  expect(
+    targetIsUsed({
+      stepType: 'chunk_substitution',
+      prompt: '这辆车需要洗了。',
+      expectedAnswer: 'The car needs washing.',
+      userAnswer: 'The car needs cleaning.',
+      targetText: 'need cleaning',
+      relatedChunkModels: [{ structure: 'need [doing]' }],
+    }),
+  ).toBe(true)
+  expect(
+    targetIsUsed({
+      stepType: 'chunk_substitution',
+      prompt: '这辆车需要洗了。',
+      expectedAnswer: 'The car needs washing.',
+      userAnswer: 'The car needs washing.',
+      targetText: 'need cleaning',
+    }),
+  ).toBe(true)
+})
+
+it('still requires the prototype lexical core when the reference keeps it', () => {
+  expect(
+    targetIsUsed({
+      stepType: 'chunk_substitution',
+      prompt: '我通常九点到公司。',
+      expectedAnswer: 'I usually get to work at nine.',
+      userAnswer: 'I usually get to school at nine.',
+      targetText: 'get to work',
+      relatedChunkModels: [{ structure: 'get to [place]' }],
+    }),
+  ).toBe(false)
+})
+
+it('rejects synonym bypass of the resolved frame', () => {
+  expect(
+    targetIsUsed({
+      stepType: 'chunk_substitution',
+      prompt: '我们把计划付诸实践吧',
+      expectedAnswer: "Let's put the plan into practice.",
+      userAnswer: "Let's apply the plan.",
+      targetText: "put what I've learned into practice",
+    }),
+  ).toBe(false)
+})
+
+it('matches need/needs without treating need as a past participle', () => {
+  expect(
+    targetIsUsed({
+      stepType: 'chunk_substitution',
+      prompt: '这个房间需要打扫。',
+      expectedAnswer: 'The room needs cleaning.',
+      userAnswer: 'The room needs cleaning.',
+      targetText: 'need cleaning',
+    }),
+  ).toBe(true)
+})

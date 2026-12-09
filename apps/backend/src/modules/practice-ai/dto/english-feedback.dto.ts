@@ -141,6 +141,12 @@ export class WarmupTurnJudgeDto {
   @IsString()
   @IsOptional()
   targetMeaning?: string;
+
+  /** Optional authored chunk_model frames; cloud also resolves these from the DB when omitted. */
+  @IsArray()
+  @IsOptional()
+  @ArrayMaxSize(10)
+  relatedChunkModels?: Array<{ structure: string; meaning?: string }>;
 }
 
 export class PlacementAssessmentAnswerDto {

@@ -1,4 +1,9 @@
 import type { WarmupTurnJudgeInput } from './warmup-local-judge'
+import { resolveWarmupJudgeTarget, structureFitsReference } from './warmup-judge-target'
+
+function hasSlotMarkers(text: string) {
+  return /\[[^\]]+\]|_{2,}|\.{3}|…/.test(text)
+}
 
 // Small language checks complement MiniLM's relatedness score; they do not grade by themselves.
 const forms: Partial<Record<string, string>> = {
@@ -72,7 +77,11 @@ function matchTemplate(text: string, parts: Part[], reference?: string): boolean
         && /^(home|here|there|abroad|upstairs|downstairs)$/.test(tokens[ti])) return visit(pi + 2, ti + 1)
       if (p.fixed === 'to' && 'slot' in (parts[pi + 1] ?? {}) && /place/.test((parts[pi + 1] as { slot: string }).slot)
         && tokens[ti] === 'to' && /^(home|here|there|abroad|upstairs|downstairs)$/.test(tokens[ti + 1] ?? '')) return false
-      if (/(ed|en)$/.test(p.fixed) && !/(ed|en)$/.test(tokens[ti]) && comparable(p.fixed) === comparable(tokens[ti])) return false
+      // Require a real past-participle shape (fixed/taken), not words that merely end in "ed"
+      // like need — otherwise need never matches needs/needed via comparable roots.
+      const pastParticipleShape = (word: string) =>
+        participles.has(word) || /ied$/.test(word) || /[^e]ed$/.test(word) || (/(?:[^e]|[aeiou]e)n$/.test(word) && word.length > 3)
+      if (pastParticipleShape(p.fixed) && !pastParticipleShape(tokens[ti]) && comparable(p.fixed) === comparable(tokens[ti])) return false
       return comparable(p.fixed) === comparable(tokens[ti]) && visit(pi + 1, ti + 1)
     }
     for (let end = ti + 1; end <= tokens.length; end++) {
@@ -117,9 +126,48 @@ function alternatives(target: string): string[] {
 }
 export function targetIsUsed(input: WarmupTurnJudgeInput) {
   if (input.direction === 'en_to_zh') return true
-  const targets = [...(input.requiredWords ?? [])]
-  if (input.targetText) targets.push(...(input.stepType === 'vocab_drill' ? input.targetText.split(/[,，、;]/) : [input.targetText]))
-  return targets.filter(t => t.trim()).every(target => alternatives(target).some(t => matchTemplate(input.userAnswer, template(t), input.expectedAnswer)))
+  const resolved = resolveWarmupJudgeTarget({
+    targetText: input.targetText,
+    expectedAnswer: input.expectedAnswer,
+    relatedChunkModels: input.relatedChunkModels,
+  })
+  const effectiveTarget = resolved.effectiveTarget ?? input.targetText
+  const requiredOk = (input.requiredWords ?? [])
+    .filter((t) => t.trim())
+    .every((target) =>
+      alternatives(target).some((t) =>
+        matchTemplate(input.userAnswer, template(t), input.expectedAnswer),
+      ),
+    )
+  if (!effectiveTarget?.trim()) return requiredOk
+
+  if (input.stepType === 'vocab_drill') {
+    const vocabOk = effectiveTarget
+      .split(/[,，、;]/)
+      .filter((t) => t.trim())
+      .every((target) =>
+        alternatives(target).some((t) =>
+          matchTemplate(input.userAnswer, template(t), input.expectedAnswer),
+        ),
+      )
+    return requiredOk && vocabOk
+  }
+
+  // Prototype sample kept as-is: require its lexical core (ordered), not the
+  // open-ended "object after last preposition" heuristic that would turn
+  // get to work into get to [place].
+  if (
+    resolved.resolution === 'unchanged'
+    && resolved.sampleTarget
+    && !hasSlotMarkers(resolved.sampleTarget)
+  ) {
+    return requiredOk && structureFitsReference(resolved.sampleTarget, input.userAnswer)
+  }
+
+  const constructionOk = alternatives(effectiveTarget).some((t) =>
+    matchTemplate(input.userAnswer, template(t), input.expectedAnswer),
+  )
+  return requiredOk && constructionOk
 }
 
 function negative(text: string): boolean {

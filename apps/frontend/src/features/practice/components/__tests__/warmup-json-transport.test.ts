@@ -5,7 +5,14 @@ const { EnglishPracticeAiService } = await load('modules/practice-ai/english-pra
 const { LlmChatClient } = await load('common/llm/llm-chat.client.ts')
 const { LlmAdapterRegistry } = await load('common/llm/llm-adapter.registry.ts')
 const raw = { score: 'strong', feedback: '表达准确。', correction: null }
-const dto = { stepType: 'pattern_drill', direction: 'zh_to_en', prompt: '我昨天到公司晚了。', expectedAnswer: 'I got to work late yesterday.', userAnswer: 'I got to work late yesterday.', targetText: 'get to [place]' }
+const dto = {
+  stepType: 'pattern_drill',
+  direction: 'zh_to_en',
+  prompt: '我昨天到公司晚了。',
+  expectedAnswer: 'I got to work late yesterday.',
+  userAnswer: 'Yesterday I got to work late.',
+  targetText: 'get to [place]',
+}
 function fixture(provider = 'deepseek', content = JSON.stringify(raw), finishReason = 'stop', status = 200) {
   const fetchMock = vi.fn(async () => new Response(JSON.stringify(status === 200 ? {
     choices: [{ finish_reason: finishReason, message: { content } }], usage: { total_tokens: 42 },
@@ -14,10 +21,11 @@ function fixture(provider = 'deepseek', content = JSON.stringify(raw), finishRea
   const registry = new LlmAdapterRegistry()
   const sdkGenerate = vi.fn()
   const quota = { recordTokens: vi.fn() }
-  const service = new EnglishPracticeAiService({} as any, quota as any,
+  const prisma = { chunkModelExample: { findMany: vi.fn(async () => []) } }
+  const service = new EnglishPracticeAiService(prisma as any, quota as any,
     { create: () => ({ doGenerate: sdkGenerate }) } as any, new LlmChatClient(registry),
     { getLlmConfig: async () => ({ provider, apiKey: 'fake', baseUrl: 'https://example.test/v1', model: 'test' }) } as any, {} as any)
-  return { service, fetchMock, quota, sdkGenerate }
+  return { service, fetchMock, quota, sdkGenerate, prisma }
 }
 afterEach(() => vi.unstubAllGlobals())
 it.each(['deepseek', 'bailian'])('uses existing JSON transport for %s and validates the result locally', async provider => {
@@ -30,10 +38,26 @@ it.each(['deepseek', 'bailian'])('uses existing JSON transport for %s and valida
   expect(body.response_format).not.toHaveProperty('json_schema')
   if (provider === 'deepseek') expect(body.thinking).toEqual({ type: 'disabled' })
   else expect(body.enable_thinking).toBe(false)
-  expect(JSON.parse(body.messages[1].content)).toMatchObject(dto)
+  expect(JSON.parse(body.messages[1].content)).toMatchObject({
+    ...dto,
+    sampleTarget: 'get to [place]',
+    effectiveTarget: 'get to [place]',
+    targetResolution: 'unchanged',
+  })
   expect(body.messages[0].content).toContain('score (strong|ok|weak|miss)')
+  expect(body.messages[0].content).toContain('effectiveTarget')
   expect(quota.recordTokens).toHaveBeenCalledWith('user', 42)
   expect(sdkGenerate).not.toHaveBeenCalled()
+})
+it('short-circuits an exact expected answer before the provider call', async () => {
+  const { service, fetchMock } = fixture('deepseek')
+  expect(
+    await service.judgeWarmupTurn({
+      ...dto,
+      userAnswer: dto.expectedAnswer,
+    }),
+  ).toMatchObject({ passed: true, score: 'strong', feedback: '回答正确！' })
+  expect(fetchMock).not.toHaveBeenCalled()
 })
 it.each([
   ['not JSON', 'stop'],

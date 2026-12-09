@@ -12,8 +12,9 @@ function fixture(raw: unknown = assessment, fail = false) {
       usage: { inputTokens: { total: 100 }, outputTokens: { total: 100 } } }
   })
   const model = { specificationVersion: 'v3', provider: 'test', modelId: 'test', supportedUrls: {}, doGenerate: generate }
-  const service = new EnglishPracticeAiService({} as any, { recordTokens: vi.fn() } as any, { create: () => model } as any, { prefersNativeJsonMode: () => false } as any, { getLlmConfig: async () => ({ apiKey: 'fake' }) } as any, {} as any)
-  return { service, generate }
+  const prisma = { chunkModelExample: { findMany: vi.fn(async () => []) } }
+  const service = new EnglishPracticeAiService(prisma as any, { recordTokens: vi.fn() } as any, { create: () => model } as any, { prefersNativeJsonMode: () => false } as any, { getLlmConfig: async () => ({ apiKey: 'fake' }) } as any, {} as any)
+  return { service, generate, prisma }
 }
 it.each(['strong', 'ok', 'weak', 'miss'] as const)('derives one consistent verdict from %s', score => {
   expect(resolveWarmupAssessment({ ...assessment, score })).toMatchObject({ passed: score === 'strong' || score === 'ok', score })
@@ -39,11 +40,61 @@ it('sends the selected prompt and existing task fields through the SDK fallback'
   expect(serialized).toContain('requiredWords')
   expect(serialized).toContain('This is vocabulary output practice.')
 })
+it('passes the official reference answer without calling the model', async () => {
+  const { service, generate } = fixture()
+  expect(
+    await service.judgeWarmupTurn({
+      stepType: 'chunk_substitution',
+      direction: 'zh_to_en',
+      prompt: '我们把计划付诸实践吧',
+      expectedAnswer: "Let's put the plan into practice.",
+      userAnswer: "Let's put the plan into practice.",
+      targetText: "put what I've learned into practice",
+      relatedChunkModels: [{ structure: 'put [something] into practice' }],
+    }),
+  ).toMatchObject({ passed: true, score: 'strong', correction: null })
+  expect(generate).not.toHaveBeenCalled()
+})
+it('does not short-circuit when the reference itself misses the required word', async () => {
+  const { service, generate } = fixture()
+  expect(
+    await service.judgeWarmupTurn({
+      stepType: 'vocab_drill',
+      direction: 'zh_to_en',
+      prompt: '我喜欢咖啡',
+      expectedAnswer: 'I like coffee.',
+      userAnswer: 'I like coffee.',
+      targetText: 'enjoy',
+    }),
+  ).toMatchObject({ passed: true, score: 'strong' })
+  expect(generate).toHaveBeenCalled()
+})
+it('looks up chunk_models and sends effectiveTarget when the answer still needs the model', async () => {
+  const { service, generate, prisma } = fixture()
+  prisma.chunkModelExample.findMany.mockResolvedValue([
+    { chunkModel: { structure: 'need [doing]', meaning: '需要被处理' } },
+  ])
+  expect(
+    await service.judgeWarmupTurn({
+      stepType: 'chunk_substitution',
+      direction: 'zh_to_en',
+      prompt: '这辆车需要洗了。',
+      expectedAnswer: 'The car needs washing.',
+      userAnswer: 'The car needs cleaning.',
+      targetText: 'need cleaning',
+    }),
+  ).toMatchObject({ passed: true, score: 'strong' })
+  const serialized = JSON.stringify(generate.mock.calls[0])
+  expect(serialized).toContain('need [doing]')
+  expect(serialized).toContain('effectiveTarget')
+  expect(serialized).toContain('relatedConstructions')
+  expect(prisma.chunkModelExample.findMany).toHaveBeenCalled()
+})
 it.each([
   { userAnswer: 'I do not like coffee.' },
   { direction: 'en_to_zh', expectedAnswer: '我喜欢咖啡', userAnswer: '我不喜欢咖啡' },
-  { userAnswer: 'I like coffee.', targetText: 'enjoy' },
-  { userAnswer: 'I like coffee.', requiredWords: ['enjoy'] },
+  { userAnswer: 'I like tea.', targetText: 'enjoy' },
+  { userAnswer: 'I like tea.', requiredWords: ['enjoy'] },
   { userAnswer: '随便写点什么' },
 ])('never invents a grade when the model is unavailable: %j', async change => {
   const { service } = fixture(assessment, true)
@@ -51,5 +102,9 @@ it.each([
 })
 it('retains a partial score and its specific feedback', async () => {
   const { service } = fixture({ score: 'weak', feedback: '漏掉了时间信息。', correction: 'I went yesterday.' })
-  expect(await service.judgeWarmupTurn(dto)).toMatchObject({ passed: false, score: 'weak', feedback: '漏掉了时间信息。' })
+  expect(await service.judgeWarmupTurn({ ...dto, userAnswer: 'I like tea.' })).toMatchObject({
+    passed: false,
+    score: 'weak',
+    feedback: '漏掉了时间信息。',
+  })
 })

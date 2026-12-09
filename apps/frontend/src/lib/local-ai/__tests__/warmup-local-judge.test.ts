@@ -33,6 +33,30 @@ it.each([
 it('does not approve a reference match that misses the required target', async () => {
   expect(await judgeWarmupTurnLocally({ ...input, userAnswer: input.expectedAnswer, targetText: 'enjoy' })).toMatchObject({ passed: false, score: 'weak', fallback: false })
 })
+it('passes the official reference when the sample chunk had substitutable fillers', async () => {
+  expect(
+    await judgeWarmupTurnLocally({
+      stepType: 'chunk_substitution',
+      prompt: '我们把计划付诸实践吧',
+      expectedAnswer: "Let's put the plan into practice.",
+      userAnswer: "Let's put the plan into practice.",
+      targetText: "put what I've learned into practice",
+    }),
+  ).toMatchObject({ passed: true, score: 'strong', fallback: false })
+  expect(warmupModelManager.getLoadConfig).not.toHaveBeenCalled()
+})
+it('passes a need-doing variant aligned from the sample without loading MiniLM', async () => {
+  expect(
+    await judgeWarmupTurnLocally({
+      stepType: 'chunk_substitution',
+      prompt: '这辆车需要洗了。',
+      expectedAnswer: 'The car needs washing.',
+      userAnswer: 'The car needs washing.',
+      targetText: 'need cleaning',
+    }),
+  ).toMatchObject({ passed: true, score: 'strong', fallback: false })
+  expect(warmupModelManager.getLoadConfig).not.toHaveBeenCalled()
+})
 it('does not approve a broken reference in the wrong language', async () => {
   await expect(judgeWarmupTurnLocally({ ...input, expectedAnswer: '我喜欢咖啡', userAnswer: '我喜欢咖啡' })).rejects.toThrow('not downloaded')
 })

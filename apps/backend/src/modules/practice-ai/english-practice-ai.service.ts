@@ -1,4 +1,11 @@
 import { buildWarmupJudgeSystem, warmupJudgeSchema, resolveWarmupAssessment, type WarmupAssessment } from './prompts/warmup-judge.prompt';
+import {
+  answersMatchExpected,
+  buildWarmupJudgePromptPayload,
+  resolveWarmupJudgeTarget,
+  structureFitsReference,
+  type RelatedChunkModel,
+} from './warmup-judge-target';
 import { BadRequestException, Injectable, Logger, ServiceUnavailableException } from '@nestjs/common';
 import { generateObject, generateText } from 'ai';
 import { z } from 'zod';
@@ -1161,10 +1168,81 @@ For correction/upgraded/retryRequired: only populate these when the response is 
     return items.map((item, index) => ({ ...item, hint: item.hint?.trim() || hints[index] || '' }));
   }
 
+  /** Look up authored chunk_models that list this sample chunk as an example. */
+  private async findRelatedChunkModels(targetText?: string | null): Promise<RelatedChunkModel[]> {
+    const sample = (targetText ?? '').trim();
+    if (!sample) return [];
+    try {
+      const rows = await this.prisma.chunkModelExample.findMany({
+        where: { chunk: { text: { equals: sample, mode: 'insensitive' } } },
+        select: {
+          chunkModel: { select: { structure: true, meaning: true } },
+        },
+        take: 8,
+      });
+      const seen = new Set<string>();
+      const models: RelatedChunkModel[] = [];
+      for (const row of rows) {
+        const structure = row.chunkModel.structure?.trim();
+        if (!structure || seen.has(structure)) continue;
+        seen.add(structure);
+        models.push({ structure, meaning: row.chunkModel.meaning || undefined });
+      }
+      return models;
+    } catch (error) {
+      this.logger.warn(
+        `[warmup-judge] chunk_model lookup failed: ${error instanceof Error ? error.message : 'unknown error'}`,
+      );
+      return [];
+    }
+  }
+
   /** 知识点热身单题快速判定：Zod 约束 AI 必须返回合法 JSON */
   async judgeWarmupTurn(dto: WarmupTurnJudgeDto, userId?: string) {
-    const system = buildWarmupJudgeSystem(dto);
-    const prompt = JSON.stringify({ ...dto, direction: dto.direction ?? 'zh_to_en' });
+    const relatedFromClient = (dto.relatedChunkModels ?? [])
+      .filter((model) => model?.structure?.trim())
+      .map((model) => ({
+        structure: model.structure.trim(),
+        meaning: model.meaning?.trim() || undefined,
+      }));
+    const relatedChunkModels =
+      relatedFromClient.length > 0
+        ? relatedFromClient
+        : await this.findRelatedChunkModels(dto.targetText);
+    const resolved = resolveWarmupJudgeTarget({
+      targetText: dto.targetText,
+      expectedAnswer: dto.expectedAnswer,
+      relatedChunkModels,
+    });
+    const judgeDto = {
+      ...dto,
+      targetText: resolved.effectiveTarget ?? dto.targetText,
+    };
+    const system = buildWarmupJudgeSystem(judgeDto);
+    const prompt = JSON.stringify(buildWarmupJudgePromptPayload(dto, resolved));
+
+    // Exact reference wording passes only when the resolved construction is also realised.
+    // Prototype fillers may be dropped when effectiveTarget is a slotted frame; a mismatched
+    // required word (enjoy vs "I like coffee") must still go to the model / fail locally.
+    if (answersMatchExpected(dto.userAnswer, dto.expectedAnswer)) {
+      const languageOk =
+        (dto.direction ?? 'zh_to_en') === 'en_to_zh'
+          ? /\p{Script=Han}/u.test(dto.userAnswer)
+          : /[a-z]/i.test(dto.userAnswer) && !/\p{Script=Han}/u.test(dto.userAnswer);
+      const effective = resolved.effectiveTarget?.trim();
+      const targetOk =
+        (dto.direction ?? 'zh_to_en') === 'en_to_zh' ||
+        !effective ||
+        structureFitsReference(effective, dto.userAnswer);
+      if (languageOk && targetOk) {
+        const raw: WarmupAssessment = {
+          score: 'strong',
+          feedback: '回答正确！',
+          correction: null,
+        };
+        return { ...resolveWarmupAssessment(raw), raw: JSON.stringify(raw) };
+      }
+    }
 
     try {
       const { config, provider } = await this.getLlmRuntime();
