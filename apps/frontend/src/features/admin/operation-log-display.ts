@@ -273,6 +273,19 @@ export function userInitials(item: OperationLogItem) {
   return label.slice(0, 1).toUpperCase();
 }
 
+export function userAvatarSrc(item: OperationLogItem) {
+  const image = item.user?.image?.trim();
+  if (!image) return undefined;
+  return image.startsWith('//') ? `https:${image}` : image;
+}
+
+export function targetSubtitle(item: OperationLogItem) {
+  const target = describeTarget(item);
+  if (item.targetType === 'check_in' && item.targetId) return item.targetId;
+  if (target.identity === '当前账号相关') return null;
+  return null;
+}
+
 export function shortenId(value: string) {
   if (value.length <= 14) return value;
   return `${value.slice(0, 6)}…${value.slice(-4)}`;
@@ -417,8 +430,10 @@ export function describeMetaChips(item: OperationLogItem): MetaChip[] {
   const meta = asRecord(item.meta);
   if (!meta) return [];
 
+  const hiddenIdKeys = new Set(['planId', 'topicId', 'sceneId', 'referrerUserId']);
+
   return Object.entries(meta)
-    .filter(([, value]) => value != null && value !== '')
+    .filter(([key, value]) => value != null && value !== '' && !hiddenIdKeys.has(key))
     .map(([key, value]) => ({
       key,
       label: META_LABEL[key] ?? key,

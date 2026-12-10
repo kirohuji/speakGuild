@@ -96,6 +96,7 @@ export class OperationLogService {
               email: true,
               name: true,
               username: true,
+              image: true,
             },
           },
         },
