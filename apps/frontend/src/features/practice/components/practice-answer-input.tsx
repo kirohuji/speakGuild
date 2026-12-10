@@ -59,7 +59,13 @@ export function PracticeAnswerInput({
   const voiceGenerationRef = useRef(0)
   const disabledRef = useRef(disabled)
   disabledRef.current = disabled
-  const playbackUrl = useRecordingPlaybackUrl(recordedAudioUrl === undefined ? audioUrl : recordedAudioUrl)
+  // Prefer an in-flight local blob for playback only. Never publish blob: to the
+  // parent — typed answers can still be submitted while STT/save runs, and a
+  // temporary URL in warmup records permanently blocks cloud sync.
+  const playbackSource = audioUrl?.startsWith('blob:')
+    ? audioUrl
+    : (recordedAudioUrl === undefined ? audioUrl : recordedAudioUrl)
+  const playbackUrl = useRecordingPlaybackUrl(playbackSource)
 
   const cleanupRecording = useCallback(() => {
     nativeVoiceSessionRef.current?.cancel().catch(() => undefined)
@@ -107,7 +113,13 @@ export function PracticeAnswerInput({
     if (previousUrl?.startsWith('blob:') && previousUrl !== nextUrl) URL.revokeObjectURL(previousUrl)
     audioUrlRef.current = nextUrl
     setAudioUrl(nextUrl)
-    onAudioChange?.(nextUrl)
+    // Parents persist answers into outbox. Only durable refs (or clear) may leave this component.
+    if (nextUrl == null
+      || nextUrl.startsWith(LOCAL_RECORDING_SCHEME)
+      || nextUrl.startsWith('asset://')
+      || nextUrl.startsWith('data:')) {
+      onAudioChange?.(nextUrl)
+    }
   }, [onAudioChange])
 
   useEffect(() => {

@@ -85,11 +85,11 @@ export class LearningNotebookService {
     return this.prisma.$transaction(async (tx) => {
       await tx.learningNotebookItem.updateMany({
         where: { notebookId: id, deletedAt: null },
-        data: { deletedAt: new Date() },
+        data: { deletedAt: new Date(), version: { increment: 1 } },
       });
       return tx.learningNotebook.update({
         where: { id },
-        data: { deletedAt: new Date() },
+        data: { deletedAt: new Date(), version: { increment: 1 } },
       });
     });
   }
@@ -136,7 +136,7 @@ export class LearningNotebookService {
             notebookId: { notIn: targetIds },
             deletedAt: null,
           },
-          data: { deletedAt: new Date() },
+          data: { deletedAt: new Date(), version: { increment: 1 } },
         })] : []),
       ...targetIds.map((notebookId) => {
         const previous = existingByNotebook.get(notebookId);
@@ -157,8 +157,9 @@ export class LearningNotebookService {
                 lapseCount: 0,
                 lastReviewedAt: null,
                 nextReviewAt: null,
+                version: { increment: 1 },
               }
-            : { deletedAt: null },
+            : { deletedAt: null, version: { increment: 1 } },
         });
       }),
     ]);

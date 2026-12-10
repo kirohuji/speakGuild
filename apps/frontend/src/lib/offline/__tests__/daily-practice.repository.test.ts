@@ -1,5 +1,12 @@
 import { describe, expect, it } from 'vitest'
-import { compareReviewDebt, deriveTodayScheduledPracticeIds, selectPracticeBatch, selectReviewBatch, type PracticeRunForPlanning } from '../daily-practice.planner'
+import {
+  compareReviewDebt,
+  deriveTodayScheduledPracticeIds,
+  selectBestDailyPracticeRun,
+  selectPracticeBatch,
+  selectReviewBatch,
+  type PracticeRunForPlanning,
+} from '../daily-practice.planner'
 
 function storedRun(overrides: Partial<PracticeRunForPlanning>): PracticeRunForPlanning {
   return {
@@ -44,5 +51,24 @@ describe('daily practice V2.5.1 planning helpers', () => {
     })
     expect(sameDay).toEqual(['b', 'c'])
     expect(nextDay).toEqual(['a', 'b'])
+  })
+
+  it('prefers the daily-run fork with more attempts, then the freshest write', () => {
+    expect(selectBestDailyPracticeRun([])).toBeNull()
+    const empty = storedRun({
+      id: 'desktop', mode: 'review', scheduledItemIds: ['a', 'b'], attemptedItemIds: [], updatedAt: '2026-08-20T12:00:00.000Z',
+    })
+    const phone = storedRun({
+      id: 'phone', mode: 'review', scheduledItemIds: ['a', 'b'], attemptedItemIds: ['a'], updatedAt: '2026-08-20T11:00:00.000Z',
+    })
+    expect(selectBestDailyPracticeRun([empty, phone])?.id).toBe('phone')
+
+    const older = storedRun({
+      id: 'older', mode: 'review', scheduledItemIds: ['a'], attemptedItemIds: ['a'], updatedAt: '2026-08-20T10:00:00.000Z',
+    })
+    const newer = storedRun({
+      id: 'newer', mode: 'review', scheduledItemIds: ['a'], attemptedItemIds: ['a'], updatedAt: '2026-08-20T12:00:00.000Z',
+    })
+    expect(selectBestDailyPracticeRun([older, newer])?.id).toBe('newer')
   })
 })

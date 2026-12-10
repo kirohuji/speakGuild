@@ -225,7 +225,7 @@ export class ExpressionService {
 
     return this.prisma.learningNotebookItem.update({
       where: { id: item.id },
-      data: { masteryStatus: status },
+      data: { masteryStatus: status, version: { increment: 1 } },
     });
   }
 
@@ -263,6 +263,7 @@ export class ExpressionService {
         lapseCount: next.lapseCount,
         lastReviewedAt: reviewedAt,
         nextReviewAt: next.dueAt,
+        version: { increment: 1 },
       },
     });
   }
@@ -279,7 +280,7 @@ export class ExpressionService {
     if (!item) return null;
     return this.prisma.learningNotebookItem.update({
       where: { id: item.id },
-      data: { deletedAt: new Date() },
+      data: { deletedAt: new Date(), version: { increment: 1 } },
     });
   }
 
@@ -291,7 +292,7 @@ export class ExpressionService {
     }
     const result = await this.prisma.learningNotebookItem.updateMany({
       where: { id: { in: ids }, deletedAt: null, notebook: { userId, deletedAt: null } },
-      data: { masteryStatus: status },
+      data: { masteryStatus: status, version: { increment: 1 } },
     });
     return { count: result.count };
   }

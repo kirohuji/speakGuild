@@ -32,8 +32,9 @@ export interface PullResult {
     expressionItems: string[]
     sceneProgresses: string[]
     chunkProgresses: string[]
-    learningNotebooks: string[]
-    learningNotebookItems: string[]
+    /** Legacy string ids or { id, version, updatedAt, deletedAt }. */
+    learningNotebooks: Array<string | { id: string; version?: number; updatedAt?: string; deletedAt?: string }>
+    learningNotebookItems: Array<string | { id: string; version?: number; updatedAt?: string; deletedAt?: string }>
   }
 }
 

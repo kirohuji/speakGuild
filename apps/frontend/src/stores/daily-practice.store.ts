@@ -105,11 +105,18 @@ export const useDailyPracticeStore = create<DailyPracticeState>((set, get) => ({
       // 空队列不能长期作为缓存真相：同步、跨设备答题或到达新的到期日后，
       // 它可能已变成有待复习题的队列。非空队列仍正常复用，避免切 Tab 重建。
       if (cachedPlan && !forceNew && cachedPlan.scheduledItemIds.length > 0) {
-        const cachedFacts = await dailyPracticeRepository.getRunFacts(cachedPlan.runId).catch(() => null)
-        if (cachedFacts) {
-          const hydrated = await hydratePlanIntoStore(cachedPlan)
-          set({ plan: hydrated, plansByMode: { ...get().plansByMode, [cacheKey]: hydrated }, loading: false })
-          return
+        const activeRunId = await dailyPracticeRepository
+          .getActiveRunId(mode, targetDate, resolvedPackId)
+          .catch(() => null)
+        // After a cross-device pull the pointer may move to another clientRunId.
+        // Reusing the stale in-memory plan would hide the synced progress.
+        if (!activeRunId || activeRunId === cachedPlan.runId) {
+          const cachedFacts = await dailyPracticeRepository.getRunFacts(cachedPlan.runId).catch(() => null)
+          if (cachedFacts) {
+            const hydrated = await hydratePlanIntoStore(cachedPlan)
+            set({ plan: hydrated, plansByMode: { ...get().plansByMode, [cacheKey]: hydrated }, loading: false })
+            return
+          }
         }
       }
       // 离线优先：构建计划纯本地；本地上传 / 服务端拉取统一由同步机制

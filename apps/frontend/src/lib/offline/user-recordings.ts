@@ -18,7 +18,7 @@ export class RecordingDependencyError extends Error { constructor(cause: unknown
 export const LOCAL_RECORDING_SCHEME = 'user-recording://'
 type Recording = {
   id: string; ownerId: string; filename: string; mimeType: string; path?: string; base64?: string
-  remoteReference?: string; createdAt: string
+  remoteReference?: string; pendingAssetId?: string; createdAt: string
 }
 const uploads = new Map<string, Promise<string>>()
 
@@ -143,14 +143,36 @@ export async function uploadUserRecording(reference: string): Promise<string> {
   const existing = uploads.get(reference)
   if (existing) return existing
   const work = (async () => {
-    const row = await metadata(reference)
+    let row = await metadata(reference)
     if (!row.remoteReference) {
-      const blob = await readRecordingBlob(row)
-      const asset = await uploadFileToCosAndComplete({ file: new File([blob], row.filename, { type: row.mimeType }), group: 'user_recording' })
-      if (getCurrentSessionSnapshot()?.user?.id !== row.ownerId) throw new Error('录音所属账号已切换，上传状态已保留')
+      let assetId = row.pendingAssetId
+      if (!assetId) {
+        const blob = await readRecordingBlob(row)
+        const mimeType = row.mimeType?.trim() || blob.type || 'audio/webm'
+        const filename = row.filename || `recording.${extensionFor(row.filename || 'recording.webm', mimeType)}`
+        const asset = await uploadFileToCosAndComplete({
+          file: new File([blob], filename, { type: mimeType }),
+          group: 'user_recording',
+        })
+        if (getCurrentSessionSnapshot()?.user?.id !== row.ownerId) throw new Error('录音所属账号已切换，上传状态已保留')
+        // Persist the asset id before binding so a failed createFileReference
+        // does not force a second COS upload on the next sync attempt.
+        assetId = asset.id
+        row = { ...row, pendingAssetId: assetId, mimeType, filename }
+        await localDb.put('kv', row)
+      }
       // A recording is not delivered until its server reference protects it from orphan cleanup.
-      await createFileReference(asset.id, 'practice_recording', row.id)
-      row.remoteReference = createFileAssetReference(asset.id)
+      await createFileReference(assetId, 'practice_recording', row.id)
+      row = {
+        id: row.id,
+        ownerId: row.ownerId,
+        filename: row.filename,
+        mimeType: row.mimeType,
+        path: row.path,
+        base64: row.base64,
+        createdAt: row.createdAt,
+        remoteReference: createFileAssetReference(assetId),
+      }
       await localDb.put('kv', row)
     }
     const id = reference.slice(LOCAL_RECORDING_SCHEME.length)
@@ -306,7 +328,9 @@ export async function prepareRecordingPayload<T>(payload: T): Promise<T> {
       try { parsed = JSON.parse(payload) } catch { throw new Error('录音关联数据无法读取，已保留待同步操作') }
       return JSON.stringify(await prepareRecordingPayload(parsed)) as T
     }
-    if (payload.startsWith('blob:')) throw new Error('记录仍引用临时录音，已保留待同步操作')
+    // Legacy answers may still embed expired blob: URLs. Drop them so progress
+    // can sync; durable user-recording:// refs continue to upload above.
+    if (payload.startsWith('blob:')) return null as T
     return payload
   }
   if (Array.isArray(payload)) return await Promise.all(payload.map(prepareRecordingPayload)) as T

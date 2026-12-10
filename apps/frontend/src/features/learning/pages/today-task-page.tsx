@@ -452,29 +452,45 @@ export function TodayTaskPage() {
     return () => window.clearInterval(timer)
   }, [refreshPendingSyncBadge])
 
-  // 只记录确实拉回当前 run 的同步。其他页面、内容包等普通同步没有资格触发
-  // “今日任务更新”提示；当前设备自己的回写仍会在下一步的语义比较中被排除。
+  // 拉回任意今日 run（含其他设备的另一条 clientRunId）后都要检查。
+  // 仅盯当前 plan.runId 会漏掉「手机建了另一条复习 run」的情况。
   useEffect(() => {
-    if (!lastSyncedAt || !plan?.runId || !lastPulledDailyPracticeRunIds.includes(plan.runId)) return
+    if (!lastSyncedAt || !plan?.runId || lastPulledDailyPracticeRunIds.length === 0) return
     setPendingTodayUpdateCheck(plan.runId)
   }, [lastPulledDailyPracticeRunIds, lastSyncedAt, plan?.runId])
 
   // 抽屉内绝不重载或挂载第二个 Dialog。若期间有其他设备更新，关闭抽屉后才
-  // 比较持久化 run；可合并的远端变化自动以本地已落库的结果重建页面，无须打断
-  // 学习者。当前设备仍有待上传/提交中状态时，store 会拒绝该检查。
+  // 比较持久化 run / pointer；可合并的远端变化自动以本地已落库的结果重建页面。
+  // 当前设备仍有待上传/提交中状态时，store 会拒绝该检查。
   useEffect(() => {
     if (drawerOpen || !plan?.runId) return
     if (pendingTodayUpdateCheck !== plan.runId) return
     let cancelled = false
-    void useDailyPracticeStore.getState().checkRunChangedLocally().then((changed) => {
+    void (async () => {
+      const store = useDailyPracticeStore.getState()
+      // checkRunChangedLocally is false when this device still has pending/dirty
+      // writes for the current run — keep that fork until the outbox clears.
+      const changed = await store.checkRunChangedLocally()
       if (cancelled) return
+      let shouldReload = changed
+      if (!shouldReload) {
+        const submissionStatus = useTodayPracticeStore.getState().submissionStatus
+        const pending = await syncOutbox.listPending().catch(() => [])
+        const hasLocalPending = submissionStatus === 'dirty'
+          || submissionStatus === 'submitting'
+          || pending.some((item) => item.entityType === 'daily_practice' && item.entityId === plan.runId)
+        if (!hasLocalPending) {
+          const activeRunId = await dailyPracticeRepository
+            .getActiveRunId(planMode, targetDate, targetPackId)
+            .catch(() => null)
+          shouldReload = Boolean(activeRunId && activeRunId !== plan.runId)
+        }
+      }
       setPendingTodayUpdateCheck(null)
-      if (!changed) return
-      // The server merges daily-run snapshots and attempts monotonically, so a
-      // pulled difference with no local pending write is safe to adopt.
-      useDailyPracticeStore.getState().invalidatePlans()
+      if (!shouldReload) return
+      store.invalidatePlans()
       void loadToday(targetPackId, targetDate, planMode)
-    })
+    })()
     return () => { cancelled = true }
   }, [drawerOpen, loadToday, pendingTodayUpdateCheck, plan?.runId, planMode, targetDate, targetPackId])
 
@@ -532,7 +548,8 @@ export function TodayTaskPage() {
       if (result.offline) return
       if (result.pull?.complete === false || (result.push.remaining ?? 0) > 0) { toast(t('learningNotebooks.syncIncomplete')); return }
       if (result.push.failed > 0) throw new Error(`${result.push.failed} 条数据未同步`)
-      // pull 完成后仅以本地已更新的数据重建页面；loadToday 不产生 outbox。
+      // Drop in-memory mode cache so pointer / best-run selection after pull can win.
+      useDailyPracticeStore.getState().invalidatePlans()
       await loadToday(targetPackId, targetDate, planMode)
       toast.success('今日任务已同步')
     } catch (error) {

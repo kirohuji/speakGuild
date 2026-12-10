@@ -5,6 +5,23 @@ export interface PracticeRunForPlanning {
   scope: 'single' | 'mixed'
   packIdsKey: string
   scheduledItemIds: string[]
+  attemptedItemIds?: string[]
+  unresolvedItemIds?: string[]
+  submissionStatus?: string
+  updatedAt?: string
+  createdAt?: string
+}
+
+/** Prefer the fork with the most progress, then the freshest write. */
+export function selectBestDailyPracticeRun<T extends PracticeRunForPlanning>(runs: T[]): T | null {
+  if (runs.length === 0) return null
+  return [...runs].sort((left, right) => {
+    const leftAttempted = new Set(left.attemptedItemIds ?? []).size
+    const rightAttempted = new Set(right.attemptedItemIds ?? []).size
+    if (leftAttempted !== rightAttempted) return rightAttempted - leftAttempted
+    return String(right.updatedAt ?? right.createdAt ?? right.date)
+      .localeCompare(String(left.updatedAt ?? left.createdAt ?? left.date))
+  })[0] ?? null
 }
 
 function normalizedPackKey(packIds: string[]) {

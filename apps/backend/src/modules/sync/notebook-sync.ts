@@ -1,6 +1,59 @@
 import { mergeContentSnapshots } from '../../common/content-snapshot';
 import { BadRequestException, ConflictException, NotFoundException } from '@nestjs/common';
-import { Prisma } from '@prisma/client';
+import { ExpressionType, Prisma } from '@prisma/client';
+
+async function resolveExpressionItem(
+  tx: Prisma.TransactionClient,
+  userId: string,
+  e: {
+    kind: string;
+    text: string;
+    remoteId?: string | null;
+    meaning?: string | null;
+    original?: string | null;
+    example?: string | null;
+    sceneName?: string | null;
+    sourceType?: string | null;
+    sourceId?: string | null;
+    sourceSnapshot?: unknown;
+  },
+) {
+  const type: ExpressionType = e.kind === 'pattern' ? ExpressionType.scene_phrase : e.kind as ExpressionType;
+  const textKey = e.kind === 'word' ? { original: e.text } : { chunkText: e.text };
+
+  if (typeof e.remoteId === 'string' && e.remoteId.trim()) {
+    const byId = await tx.expressionItem.findFirst({
+      where: { id: e.remoteId.trim(), userId },
+    });
+    if (byId) return byId;
+  }
+
+  const active = await tx.expressionItem.findFirst({
+    where: { userId, type, deletedAt: null, ...textKey },
+    orderBy: { updatedAt: 'desc' },
+  });
+  if (active) return active;
+
+  const any = await tx.expressionItem.findFirst({
+    where: { userId, type, ...textKey },
+    orderBy: { updatedAt: 'desc' },
+  });
+  if (any) return any;
+
+  return tx.expressionItem.create({
+    data: {
+      userId,
+      type,
+      original: e.kind === 'word' ? e.text : e.meaning ?? e.original ?? '',
+      chunkText: e.kind === 'word' ? e.meaning ?? '' : e.text,
+      corrected: e.example ?? null,
+      sceneName: e.sceneName ?? null,
+      sourceType: e.sourceType ?? null,
+      sourceId: e.sourceId ?? null,
+      sourceSnapshot: (e.sourceSnapshot as Prisma.InputJsonValue | undefined) ?? Prisma.JsonNull,
+    },
+  });
+}
 
 // Receipts and state changes share a transaction: a lost response is safe to retry.
 export async function applyNotebookMutation(tx: Prisma.TransactionClient, userId: string, item: {
@@ -72,14 +125,7 @@ export async function applyNotebookMutation(tx: Prisma.TransactionClient, userId
     }
     const e = p.entry;
     if (!e || !['word', 'chunk', 'pattern'].includes(e.kind) || typeof e.text !== 'string' || !e.text.trim()) throw new BadRequestException('Invalid expression');
-    const type = e.kind === 'pattern' ? 'scene_phrase' : e.kind;
-    let expression = await tx.expressionItem.findFirst({ where: { userId, type, ...(e.kind === 'word' ? { original: e.text } : { chunkText: e.text }) } });
-    if (!expression) expression = await tx.expressionItem.create({ data: {
-      userId, type, original: e.kind === 'word' ? e.text : e.meaning ?? e.original ?? '',
-      chunkText: e.kind === 'word' ? e.meaning ?? '' : e.text, corrected: e.example ?? null,
-      sceneName: e.sceneName ?? null, sourceType: e.sourceType ?? null, sourceId: e.sourceId ?? null,
-      sourceSnapshot: e.sourceSnapshot ?? Prisma.JsonNull,
-    } });
+    let expression = await resolveExpressionItem(tx, userId, e);
     if (!p.deleted && (expression.deletedAt || e.sourceSnapshot)) expression = await tx.expressionItem.update({ where: { id: expression.id }, data: {
       deletedAt: null,
       ...(e.sourceSnapshot && typeof e.sourceSnapshot === 'object' ? { sourceSnapshot: mergeContentSnapshots(expression.sourceSnapshot, e.sourceSnapshot) as Prisma.InputJsonValue } : {}),
@@ -88,6 +134,12 @@ export async function applyNotebookMutation(tx: Prisma.TransactionClient, userId
     } });
     const where = { notebookId_expressionItemId: { notebookId: notebook.id, expressionItemId: expression.id } };
     const existing = await tx.learningNotebookItem.findUnique({ where });
+    // Idempotent delete: already soft-deleted on server — acknowledge without version conflict.
+    if (existing?.deletedAt && p.deleted) {
+      const result = JSON.parse(JSON.stringify({ handled: true, remoteId: existing.id, remoteItem: existing }));
+      await tx.notebookSyncReceipt.create({ data: { userId, clientMutationId: item.clientMutationId!, result } });
+      return result;
+    }
     if (existing) assertVersion(existing);
     if (!['learning', 'reviewing', 'mastered', 'activated'].includes(p.masteryStatus)) throw new BadRequestException('Invalid mastery status');
     const data = { masteryStatus: p.intent === 'join' && existing && !existing.deletedAt ? existing.masteryStatus : p.masteryStatus, deletedAt: p.deleted ? new Date() : null };

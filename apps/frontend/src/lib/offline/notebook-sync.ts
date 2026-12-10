@@ -1,6 +1,6 @@
 import { localDb } from './unified-storage'
 import { syncApi, type PushResult } from './sync-api'
-import type { SyncOutboxItem } from './sync-outbox'
+import { syncOutbox, type SyncOutboxItem } from './sync-outbox'
 import { learningContentRepository, notifyLearningLibraryChanged } from './learning-content.repository'
 import { serializeNotebookWrite } from './notebook-mutations'
 
@@ -187,6 +187,73 @@ export function isNotebookVersionConflict(error: unknown): boolean {
       ? error.message
       : String((error as any)?.response?.data?.message ?? (error as any)?.message ?? error ?? '')
   return message.includes('其他设备已修改')
+}
+
+export type DeletedNotebookRef = {
+  id: string
+  deletedAt?: string | null
+  updatedAt?: string | null
+  version?: number | null
+}
+
+/** Accept legacy string ids or { id, version, updatedAt, deletedAt } from pull/snapshot. */
+export function normalizeDeletedNotebookRef(value: unknown): DeletedNotebookRef | null {
+  if (typeof value === 'string' && value.trim()) return { id: value.trim() }
+  if (!value || typeof value !== 'object') return null
+  const record = value as Record<string, unknown>
+  const id = typeof record.id === 'string' ? record.id.trim() : ''
+  if (!id) return null
+  return {
+    id,
+    deletedAt: typeof record.deletedAt === 'string' ? record.deletedAt : record.deletedAt == null ? null : String(record.deletedAt),
+    updatedAt: typeof record.updatedAt === 'string' ? record.updatedAt : record.updatedAt == null ? null : String(record.updatedAt),
+    version: typeof record.version === 'number' ? record.version : record.version == null ? null : Number(record.version),
+  }
+}
+
+/** Refresh concurrency metadata on a pending local row when the server reports soft-delete. */
+export function applyDeletedRefToPendingRow(row: any, ref: DeletedNotebookRef) {
+  const deletedAt = ref.deletedAt || row.deletedAt || new Date().toISOString()
+  return {
+    ...row,
+    remoteId: ref.id,
+    deletedAt,
+    ...(ref.updatedAt != null ? { remoteUpdatedAt: ref.updatedAt } : {}),
+    ...(ref.version != null && !Number.isNaN(ref.version) ? { remoteVersion: ref.version } : {}),
+  }
+}
+
+/**
+ * When pull confirms a notebook_item is already deleted and the pending outbox
+ * mutation is also a delete, acknowledge locally — no further push needed.
+ */
+export async function ackConvergedNotebookDeletes(
+  entityIds: Iterable<string>,
+): Promise<number> {
+  const ids = new Set([...entityIds].filter(Boolean))
+  if (ids.size === 0) return 0
+  let acked = 0
+  const pending = (await localDb.list<SyncOutboxItem>('outbox')).filter(
+    (item) =>
+      item.entityType === 'notebook_item'
+      && ids.has(item.entityId)
+      && (item.status === 'pending' || item.status === 'failed')
+      && Boolean((item.payload as any)?.deleted),
+  )
+  for (const item of pending) {
+    const local = await localDb.get<any>('learning_notebook_items', item.entityId)
+    if (!local?.deletedAt) continue
+    if (await syncOutbox.markSynced(item.id, item)) {
+      await localDb.put('learning_notebook_items', {
+        ...local,
+        syncStatus: local.lastMutationId === item.id ? 'synced' : local.syncStatus,
+        lastMutationId: local.lastMutationId === item.id ? undefined : local.lastMutationId,
+      })
+      acked += 1
+    }
+  }
+  if (acked > 0) notifyLearningLibraryChanged()
+  return acked
 }
 
 /**

@@ -9,6 +9,9 @@ import {
   ackNotebookPushResults,
   rebaseConflictedNotebookMutations,
   isNotebookVersionConflict,
+  normalizeDeletedNotebookRef,
+  applyDeletedRefToPendingRow,
+  ackConvergedNotebookDeletes,
 } from './notebook-sync'
 import { serializeNotebookWrite } from './notebook-mutations'
 import { getCurrentSessionSnapshot } from '@/providers/auth-session'
@@ -298,11 +301,12 @@ async function applyUserPullChanges(changed: any, deleted: any, checkpoint?: { i
         .filter(row => row.expressionEntryId === expression.id)
       const existing = rows.find(row => row.remoteId === item.id) ?? rows[0]
       if (rows.some(hasPending)) {
-        if (existing) {
+        // Refresh every pending duplicate so rebase reads the correct remote base.
+        for (const row of rows.filter(hasPending)) {
           notebookWrites.push({
             table: 'learning_notebook_items',
             value: {
-              ...existing,
+              ...row,
               remoteId: item.id,
               notebookId,
               expressionEntryId: expression.id,
@@ -413,17 +417,36 @@ async function applyUserPullChanges(changed: any, deleted: any, checkpoint?: { i
     }
   }
 
+  const convergedDeleteEntityIds = new Set<string>()
   {
-    for (const [ids, table] of [
+    for (const [rawIds, table] of [
       [deleted?.learningNotebookItems ?? [], 'learning_notebook_items'],
       [deleted?.learningNotebooks ?? [], 'learning_notebooks'],
     ] as const) {
-      for (const id of ids) {
-        const aliases = await localDb.findByIndex<any>(table, 'remote_id', id)
-        const direct = await localDb.get<any>(table, id)
+      for (const raw of rawIds) {
+        const ref = normalizeDeletedNotebookRef(raw)
+        if (!ref) continue
+        const aliases = await localDb.findByIndex<any>(table, 'remote_id', ref.id)
+        const direct = await localDb.get<any>(table, ref.id)
         for (const row of direct ? [...aliases, direct] : aliases) {
-          if (table === 'learning_notebook_items' && hasPending(row)) continue
-          notebookWrites.push({ table, value: { ...row, deletedAt: new Date().toISOString() } })
+          if (table === 'learning_notebook_items' && hasPending(row)) {
+            notebookWrites.push({
+              table,
+              value: applyDeletedRefToPendingRow(row, ref),
+            })
+            if (pendingIds.has(row.id)) convergedDeleteEntityIds.add(row.id)
+            continue
+          }
+          notebookWrites.push({
+            table,
+            value: {
+              ...row,
+              remoteId: ref.id,
+              deletedAt: ref.deletedAt || new Date().toISOString(),
+              ...(ref.updatedAt != null ? { remoteUpdatedAt: ref.updatedAt } : {}),
+              ...(ref.version != null && !Number.isNaN(ref.version) ? { remoteVersion: ref.version } : {}),
+            },
+          })
         }
       }
     }
@@ -449,6 +472,9 @@ async function applyUserPullChanges(changed: any, deleted: any, checkpoint?: { i
   }
   if (checkpoint) notebookWrites.push({ table: 'kv', value: { ...checkpoint, updatedAt: new Date().toISOString() } })
   await localDb.commitLocalWrites(notebookWrites)
+  if (convergedDeleteEntityIds.size > 0) {
+    await ackConvergedNotebookDeletes(convergedDeleteEntityIds)
+  }
 
   const favoriteAudioPin = await import('./favorite-audio-pin.service')
     .then((mod) => mod.favoriteAudioPinService)

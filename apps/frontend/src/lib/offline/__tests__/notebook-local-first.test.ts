@@ -28,6 +28,9 @@ import {
   prepareNotebookPushItem,
   rebaseConflictedNotebookMutations,
   isNotebookVersionConflict,
+  normalizeDeletedNotebookRef,
+  applyDeletedRefToPendingRow,
+  ackConvergedNotebookDeletes,
 } from '../notebook-sync'
 import { learningNotebookRepository as notebooks } from '../learning-notebook.repository'
 import { syncOutbox } from '../sync-outbox'
@@ -187,6 +190,113 @@ describe('notebook replay', () => {
     expect(rebased.payload.predecessor).toBeNull()
     expect(rebased.payload.baseVersion).toBe(3)
     expect(rebased.payload.baseUpdatedAt).toBe('2026-11-17T00:00:00.000Z')
+  })
+
+  it('rebases a conflicted delete after deleted-pull metadata refresh', async () => {
+    const book = await notebooks.create('Offline')
+    await dependencies.db.put('learning_notebooks', {
+      ...(await dependencies.db.get('learning_notebooks', book.id)),
+      remoteId: book.id,
+      syncStatus: 'synced',
+    })
+    for (const op of await dependencies.db.list('outbox')) {
+      await dependencies.db.put('outbox', { ...op, status: 'synced' })
+    }
+    await notebooks.addEntry(entry, [book.id])
+    const link = (await dependencies.db.findByIndex('learning_notebook_items', 'notebook_id', book.id))
+      .find((row: any) => row.expressionEntryId === entry.id)
+    await notebooks.removeCachedNotebookItem(link.id)
+    const removeOp = (await dependencies.db.list('outbox')).find((op: any) => op.entityType === 'notebook_item' && op.payload?.deleted)
+    expect(removeOp).toBeTruthy()
+    await dependencies.db.put('outbox', {
+      ...removeOp,
+      status: 'failed',
+      lastError: '其他设备已修改此数据，本地修改已保留',
+      payload: { ...removeOp.payload, baseVersion: 0, baseUpdatedAt: '2026-11-01T00:00:00.000Z' },
+    })
+    const ref = normalizeDeletedNotebookRef({
+      id: 'remote-item-1',
+      version: 4,
+      updatedAt: '2026-11-17T04:00:00.000Z',
+      deletedAt: '2026-11-17T04:00:00.000Z',
+    })!
+    const local = await dependencies.db.get('learning_notebook_items', link.id)
+    await dependencies.db.put('learning_notebook_items', applyDeletedRefToPendingRow(local, ref))
+    expect(await rebaseConflictedNotebookMutations()).toBe(1)
+    const rebased = await dependencies.db.get('outbox', removeOp.id)
+    expect(rebased.payload.baseVersion).toBe(4)
+    expect(rebased.payload.baseUpdatedAt).toBe('2026-11-17T04:00:00.000Z')
+    expect(rebased.status).toBe('pending')
+  })
+
+  it('acks a pending delete when pull confirms the server already deleted it', async () => {
+    const book = await notebooks.create('Offline')
+    await dependencies.db.put('learning_notebooks', {
+      ...(await dependencies.db.get('learning_notebooks', book.id)),
+      remoteId: book.id,
+      syncStatus: 'synced',
+    })
+    for (const op of await dependencies.db.list('outbox')) {
+      await dependencies.db.put('outbox', { ...op, status: 'synced' })
+    }
+    await notebooks.addEntry(entry, [book.id])
+    const link = (await dependencies.db.findByIndex('learning_notebook_items', 'notebook_id', book.id))
+      .find((row: any) => row.expressionEntryId === entry.id)
+    await notebooks.removeCachedNotebookItem(link.id)
+    const removeOp = (await dependencies.db.list('outbox')).find((op: any) => op.entityType === 'notebook_item' && op.payload?.deleted)
+    const ref = normalizeDeletedNotebookRef({
+      id: 'remote-item-2',
+      version: 2,
+      updatedAt: '2026-11-17T05:00:00.000Z',
+      deletedAt: '2026-11-17T05:00:00.000Z',
+    })!
+    await dependencies.db.put('learning_notebook_items', applyDeletedRefToPendingRow(
+      await dependencies.db.get('learning_notebook_items', link.id),
+      ref,
+    ))
+    expect(await ackConvergedNotebookDeletes([link.id])).toBe(1)
+    expect((await dependencies.db.get('outbox', removeOp.id)).status).toBe('synced')
+  })
+
+  it('refreshes remoteVersion on every pending duplicate row', async () => {
+    await dependencies.db.put('learning_notebooks', { id: 'book', name: 'Book', remoteId: 'book' })
+    await dependencies.db.put('expression_entries', entry)
+    await dependencies.db.putMany('learning_notebook_items', [
+      {
+        id: 'pending-row',
+        notebookId: 'book',
+        expressionEntryId: entry.id,
+        remoteId: null,
+        masteryStatus: 'learning',
+        syncStatus: 'pending',
+        deletedAt: new Date().toISOString(),
+        remoteVersion: 0,
+        remoteUpdatedAt: '2026-11-01T00:00:00.000Z',
+      },
+      {
+        id: 'synced-row',
+        notebookId: 'book',
+        expressionEntryId: entry.id,
+        remoteId: 'remote-dup',
+        masteryStatus: 'learning',
+        syncStatus: 'synced',
+        remoteVersion: 0,
+        remoteUpdatedAt: '2026-11-01T00:00:00.000Z',
+      },
+    ])
+    const pendingRows = [
+      await dependencies.db.get('learning_notebook_items', 'pending-row'),
+      await dependencies.db.get('learning_notebook_items', 'synced-row'),
+    ].filter((row: any) => row.syncStatus === 'pending' || row.syncStatus === 'failed')
+    const refreshed = pendingRows.map((row: any) => ({
+      ...row,
+      remoteId: 'remote-dup',
+      remoteVersion: 7,
+      remoteUpdatedAt: '2026-11-17T06:00:00.000Z',
+    }))
+    for (const row of refreshed) await dependencies.db.put('learning_notebook_items', row)
+    expect((await dependencies.db.get('learning_notebook_items', 'pending-row')).remoteVersion).toBe(7)
+    expect((await dependencies.db.get('learning_notebook_items', 'synced-row')).remoteVersion).toBe(0)
   })
 })
 

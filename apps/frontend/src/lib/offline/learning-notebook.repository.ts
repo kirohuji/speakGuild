@@ -310,7 +310,13 @@ export const learningNotebookRepository = {
     if (!entry) throw new Error('学习内容尚未恢复，请同步后重试')
     const mutation = notebookMutation('notebook_item', item, {
       notebookId: item.notebookId, intent: item.deletedAt ? 'remove' : 'status', deleted: Boolean(item.deletedAt), masteryStatus: item.masteryStatus,
-      entry: { kind: entry.kind, type: entry.type, text: entry.kind === 'word' ? entry.original : entry.chunkText, ...createPayload(entry) },
+      entry: {
+        kind: entry.kind,
+        type: entry.type,
+        text: entry.kind === 'word' ? entry.original : entry.chunkText,
+        remoteId: entry.remoteId ?? undefined,
+        ...createPayload(entry),
+      },
     })
     await commitNotebookMutation([
       ...extraWrites,
@@ -358,7 +364,13 @@ export const learningNotebookRepository = {
           reviewCount: 0, intervalDays: 0, easeFactor: 2.5, lapseCount: 0,
           lastReviewedAt: null, nextReviewAt: null, createdAt: existing?.createdAt ?? new Date().toISOString() }
         const mutation = notebookMutation('notebook_item', item, { notebookId, intent: 'join', deleted: false, masteryStatus: 'learning',
-          entry: { kind: entry.kind, type: entry.type, text: entry.kind === 'word' ? entry.original : entry.chunkText, ...createPayload(entry) } })
+          entry: {
+            kind: entry.kind,
+            type: entry.type,
+            text: entry.kind === 'word' ? entry.original : entry.chunkText,
+            remoteId: entry.remoteId ?? undefined,
+            ...createPayload(entry),
+          } })
         writes.push({ table: 'learning_notebook_items', value: { ...item, updatedAt: new Date().toISOString(), syncStatus: 'pending', lastMutationId: mutation.id } },
           { table: 'outbox', value: mutation })
       }

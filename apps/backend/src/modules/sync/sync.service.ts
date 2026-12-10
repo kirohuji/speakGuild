@@ -480,7 +480,7 @@ export class SyncService {
     await Promise.all(notebookIds.map((notebookId) => this.prisma.learningNotebookItem.upsert({
       where: { notebookId_expressionItemId: { notebookId, expressionItemId } },
       create: { notebookId, expressionItemId },
-      update: { deletedAt: null },
+      update: { deletedAt: null, version: { increment: 1 } },
     })));
   }
 
@@ -670,7 +670,7 @@ export class SyncService {
           where: { userId, OR: [{ deletedAt: { gt: sinceDeletedNotebook } }, { deletedAt: sinceDeletedNotebook, id: { gt: deletedNotebookId } }] },
           orderBy: [{ deletedAt: 'asc' }, { id: 'asc' }],
           take: SyncService.PULL_PAGE_SIZE,
-          select: { id: true, deletedAt: true },
+          select: { id: true, deletedAt: true, updatedAt: true, version: true },
         })
       : [];
     const deletedLearningNotebookItems = want('learningNotebookItems')
@@ -678,7 +678,7 @@ export class SyncService {
           where: { notebook: { userId }, OR: [{ deletedAt: { gt: sinceDeletedNotebookItem } }, { deletedAt: sinceDeletedNotebookItem, id: { gt: deletedNotebookItemId } }] },
           orderBy: [{ deletedAt: 'asc' }, { id: 'asc' }],
           take: SyncService.PULL_PAGE_SIZE,
-          select: { id: true, deletedAt: true },
+          select: { id: true, deletedAt: true, updatedAt: true, version: true },
         })
       : [];
 
@@ -757,8 +757,18 @@ export class SyncService {
         expressionItems: want('expressionItems') ? deletedExpressionItems.map((item) => item.id) : [],
         sceneProgresses: [] as string[],
         chunkProgresses: [] as string[],
-        learningNotebooks: want('learningNotebooks') ? deletedLearningNotebooks.map((item) => item.id) : [],
-        learningNotebookItems: want('learningNotebookItems') ? deletedLearningNotebookItems.map((item) => item.id) : [],
+        learningNotebooks: want('learningNotebooks') ? deletedLearningNotebooks.map((item) => ({
+          id: item.id,
+          deletedAt: item.deletedAt?.toISOString?.() ?? item.deletedAt,
+          updatedAt: item.updatedAt?.toISOString?.() ?? item.updatedAt,
+          version: item.version,
+        })) : [],
+        learningNotebookItems: want('learningNotebookItems') ? deletedLearningNotebookItems.map((item) => ({
+          id: item.id,
+          deletedAt: item.deletedAt?.toISOString?.() ?? item.deletedAt,
+          updatedAt: item.updatedAt?.toISOString?.() ?? item.updatedAt,
+          version: item.version,
+        })) : [],
       },
     };
   }
@@ -825,7 +835,7 @@ export class SyncService {
     let pages = 0;
     let complete = false;
     const changed: Record<string, any[]> = {};
-    const deleted: Record<string, string[]> = {};
+    const deleted: Record<string, any[]> = {};
     let finalCursors: Record<string, string | null> = {};
     let finalHasMore: Record<string, boolean> = {};
 
@@ -836,23 +846,16 @@ export class SyncService {
         target[key].push(...rows);
       }
     };
-    const mergeDeleted = (target: Record<string, string[]>, source: Record<string, string[] | undefined>) => {
-      for (const [key, ids] of Object.entries(source ?? {})) {
-        if (!Array.isArray(ids) || ids.length === 0) continue;
-        if (!target[key]) target[key] = [];
-        target[key].push(...ids);
-      }
-    };
 
     while (pages < MAX_PAGES) {
       pages += 1;
       const page = await this.pull(userId, cursors, undefined, true);
       const nextChanged: Record<string, any[]> = { ...changed };
       for (const key of Object.keys(nextChanged)) nextChanged[key] = [...(nextChanged[key] ?? [])];
-      const nextDeleted: Record<string, string[]> = { ...deleted };
+      const nextDeleted: Record<string, any[]> = { ...deleted };
       for (const key of Object.keys(nextDeleted)) nextDeleted[key] = [...(nextDeleted[key] ?? [])];
       mergeArrays(nextChanged, page.changed as any);
-      mergeDeleted(nextDeleted, page.deleted as any);
+      mergeArrays(nextDeleted, page.deleted as any);
       const probe = Buffer.byteLength(JSON.stringify({ changed: nextChanged, deleted: nextDeleted, cursors: page.cursors }), 'utf8');
       if (probe > MAX_UNCOMPRESSED_BYTES && pages > 1) {
         complete = false;

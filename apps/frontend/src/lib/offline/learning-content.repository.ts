@@ -358,6 +358,7 @@ export function createPayload(entry: ExpressionEntry) {
     sourceType: entry.sourceType,
     sourceId: entry.sourceId,
     sourceSnapshot: entry.sourceSnapshot,
+    ...(entry.remoteId ? { remoteId: entry.remoteId } : {}),
   }
   if (entry.kind === 'word') {
     return {

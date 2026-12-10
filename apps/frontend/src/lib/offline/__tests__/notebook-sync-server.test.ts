@@ -77,6 +77,124 @@ describe('server notebook acknowledgements', () => {
     const result = await applyNotebookMutation(tx, 'a', { entityType: 'notebook_item', entityId: 'item', clientMutationId: 'join', payload: { notebookId: 'local-book', deleted: false } })
     expect(result.remoteItem.superseded).toBe(true)
   })
+  it('acknowledges an already-deleted notebook item without version conflict', async () => {
+    const { tx, setNotebook } = transaction()
+    setNotebook({ id: 'book', userId: 'a', version: 0, updatedAt: new Date() })
+    const existing = {
+      id: 'association',
+      notebookId: 'book',
+      expressionItemId: 'expression',
+      masteryStatus: 'learning',
+      version: 5,
+      updatedAt: new Date('2026-11-17T03:00:00Z'),
+      deletedAt: new Date('2026-11-17T03:00:00Z'),
+    }
+    tx.expressionItem = {
+      findFirst: vi.fn(async ({ where }: any) => {
+        if (where.deletedAt === null) return { id: 'expression', deletedAt: null }
+        return null
+      }),
+      create: vi.fn(),
+      update: vi.fn(),
+    }
+    tx.learningNotebookItem.findUnique = vi.fn(async () => existing)
+    tx.learningNotebookItem.upsert = vi.fn()
+    const result = await applyNotebookMutation(tx, 'a', {
+      entityType: 'notebook_item',
+      entityId: 'local-association',
+      clientMutationId: 'delete-again',
+      payload: {
+        notebookId: 'book',
+        deleted: true,
+        intent: 'remove',
+        masteryStatus: 'learning',
+        baseVersion: 1,
+        baseUpdatedAt: '2026-11-01T00:00:00.000Z',
+        entry: { kind: 'chunk', text: "That's not my phone" },
+      },
+    })
+    expect(result.remoteItem.id).toBe('association')
+    expect(result.remoteItem.deletedAt).toBeTruthy()
+    expect(tx.learningNotebookItem.upsert).not.toHaveBeenCalled()
+  })
+  it('prefers an active expression when a soft-deleted twin shares the same text', async () => {
+    const { tx, setNotebook } = transaction()
+    setNotebook({ id: 'book', userId: 'a', version: 0, updatedAt: new Date() })
+    const soft = { id: 'soft', deletedAt: new Date(), chunkText: 'no', updatedAt: new Date('2026-11-01T00:00:00Z') }
+    const active = { id: 'active', deletedAt: null, chunkText: 'no', updatedAt: new Date('2026-11-17T00:00:00Z') }
+    tx.expressionItem = {
+      findFirst: vi.fn(async ({ where }: any) => {
+        if (where.id) return null
+        if (where.deletedAt === null) return active
+        return soft
+      }),
+      create: vi.fn(),
+      update: vi.fn(),
+    }
+    tx.learningNotebookItem.findUnique = vi.fn(async ({ where }: any) => {
+      expect(where.notebookId_expressionItemId.expressionItemId).toBe('active')
+      return null
+    })
+    tx.learningNotebookItem.upsert = vi.fn(async ({ create }: any) => ({
+      id: 'association',
+      updatedAt: new Date(),
+      version: 0,
+      ...create,
+      expressionItem: active,
+    }))
+    await applyNotebookMutation(tx, 'a', {
+      entityType: 'notebook_item',
+      entityId: 'local-item',
+      clientMutationId: 'del-active',
+      payload: {
+        notebookId: 'book',
+        deleted: true,
+        intent: 'remove',
+        masteryStatus: 'learning',
+        entry: { kind: 'chunk', text: 'no' },
+      },
+    })
+    expect(tx.learningNotebookItem.upsert).toHaveBeenCalled()
+  })
+  it('resolves expression by entry.remoteId when provided', async () => {
+    const { tx, setNotebook } = transaction()
+    setNotebook({ id: 'book', userId: 'a', version: 0, updatedAt: new Date() })
+    const target = { id: 'expr-remote', deletedAt: null, chunkText: '你好' }
+    tx.expressionItem = {
+      findFirst: vi.fn(async ({ where }: any) => {
+        if (where.id === 'expr-remote') return target
+        return { id: 'other', deletedAt: null, chunkText: '你好' }
+      }),
+      create: vi.fn(),
+      update: vi.fn(),
+    }
+    tx.learningNotebookItem.findUnique = vi.fn(async ({ where }: any) => {
+      expect(where.notebookId_expressionItemId.expressionItemId).toBe('expr-remote')
+      return null
+    })
+    tx.learningNotebookItem.upsert = vi.fn(async ({ create }: any) => ({
+      id: 'association',
+      updatedAt: new Date(),
+      version: 0,
+      ...create,
+      expressionItem: target,
+    }))
+    await applyNotebookMutation(tx, 'a', {
+      entityType: 'notebook_item',
+      entityId: 'local-item',
+      clientMutationId: 'by-remote',
+      payload: {
+        notebookId: 'book',
+        deleted: true,
+        intent: 'remove',
+        masteryStatus: 'learning',
+        entry: { kind: 'chunk', text: '你好', remoteId: 'expr-remote' },
+      },
+    })
+    expect(tx.expressionItem.findFirst).toHaveBeenCalledWith(expect.objectContaining({
+      where: expect.objectContaining({ id: 'expr-remote', userId: 'a' }),
+    }))
+  })
 })
 
 describe('server batch push ordering', () => {

@@ -24,10 +24,10 @@ import type {
   StoredTodayRunFacts,
   SubmissionStatus,
 } from '@/stores/today-practice.store'
-import { compareReviewDebt, deriveTodayScheduledPracticeIds, selectPracticeBatch, selectReviewBatch } from './daily-practice.planner'
+import { compareReviewDebt, deriveTodayScheduledPracticeIds, selectBestDailyPracticeRun, selectPracticeBatch, selectReviewBatch } from './daily-practice.planner'
 import { createWarmupPracticeItemId, stableHash } from './warmup-practice-item-id'
 export { createWarmupPracticeItemId } from './warmup-practice-item-id'
-export { compareReviewDebt, deriveTodayScheduledPracticeIds, selectPracticeBatch, selectReviewBatch } from './daily-practice.planner'
+export { compareReviewDebt, deriveTodayScheduledPracticeIds, selectBestDailyPracticeRun, selectPracticeBatch, selectReviewBatch } from './daily-practice.planner'
 
 export type DailyPracticeStatus = 'new' | 'review' | 'overdue' | 'done' | 'mastered'
 export type DailyPracticeScope = 'single' | 'mixed'
@@ -824,6 +824,30 @@ export const dailyPracticeRepository = {
   },
 
   /**
+   * Active pointer for the same context loadToday / buildTodayPlan use.
+   * Used to invalidate in-memory plan caches after a cross-device pull.
+   */
+  async getActiveRunId(
+    mode: DailyPracticePlanMode,
+    targetDate?: string | null,
+    targetPackId?: string | null,
+  ): Promise<string | null> {
+    const date = normalizePlanDate(targetDate)
+    const preferences = usePreferencesStore.getState()
+    const packScope: DailyPracticeScope =
+      mode === 'review' && preferences.dailyPracticeMixedPacks ? 'mixed' : 'single'
+    const context = await resolvePracticeCandidateContext(
+      packScope,
+      targetPackId ?? (packScope === 'single' ? await getActivePracticePackId() : null),
+    )
+    if (context.packIds.length === 0 && packScope === 'single') return null
+    const pointer = await localDb
+      .get<StoredActiveRunPointer>('daily_practice_runs', activeRunPointerId(date, mode, packScope, context.packIds))
+      .catch(() => null)
+    return pointer?.runId ?? null
+  },
+
+  /**
    * 复习模式全局待办数量（逾期 + 今天到期），与当前 Tab/plan 无关。
    * 只统计当前仍“已加入 + 已安装 + 有可执行知识点练习”的学习包。SRS
    * 进度会为重装保留在本地，因而绝不能仅按 daily_practice_items 计数。
@@ -1048,24 +1072,19 @@ export const dailyPracticeRepository = {
     const pointedRun = pointer?.runId
       ? await localDb.get<StoredDailyPracticeRun>('daily_practice_runs', pointer.runId).catch(() => null)
       : null
-    // Older pack-switch behavior could force-create an empty run and overwrite the
-    // active pointer. Recover the most recent valid run for this exact context so
-    // affected users do not need to clear local storage.
-    const fallbackRun = !options.forceNew && (!pointedRun || pointedRun.scheduledItemIds.length === 0)
-      ? allRuns
-        .filter((run) => run.date === date
-          && run.mode === mode
-          && runMatchesScope(run, packScope, packIds)
-          && run.scheduledItemIds.length > 0
-          && (run.submissionStatus !== 'synced'
-            || run.attemptedItemIds.length < run.scheduledItemIds.length
-            || run.unresolvedItemIds.length > 0)
-          && run.scheduledItemIds.every((itemId) => candidateById.has(itemId)))
-        .sort((a, b) => (b.updatedAt ?? b.createdAt ?? b.date).localeCompare(a.updatedAt ?? a.createdAt ?? a.date))[0] ?? null
-      : null
-    const cachedRun = pointedRun?.scheduledItemIds.length
-      ? pointedRun
-      : fallbackRun
+    // Cross-device forks share date/mode/scope but different clientRunIds. Prefer
+    // the run with the most progress (then freshest write) so a phone session is
+    // not hidden behind an empty desktop fork after sync.
+    const reusableCandidates = !options.forceNew
+      ? allRuns.filter((run) => run.date === date
+        && run.mode === mode
+        && runMatchesScope(run, packScope, packIds)
+        && run.scheduledItemIds.length > 0
+        && run.scheduledItemIds.every((itemId) => candidateById.has(itemId)))
+      : []
+    const bestRun = selectBestDailyPracticeRun(reusableCandidates)
+    const cachedRun = bestRun
+      ?? (pointedRun?.scheduledItemIds.length ? pointedRun : null)
     // Active configuration is frozen. A settings change never invalidates the active run.
     const canReuseCachedRun = Boolean(cachedRun
       && cachedRun.date === date

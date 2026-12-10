@@ -70,6 +70,19 @@ it('does not acknowledge an upload when creating its server reference fails', as
   state.upload.mockResolvedValue({ id: 'asset-1' }); state.reference.mockRejectedValue(new Error('unbound'))
   await expect(uploadUserRecording(reference)).rejects.toThrow('unbound')
   expect((await state.db.list('outbox'))[0].status).toBe('pending')
+  const row = (await state.db.list('kv')).find((item: any) => item.id.startsWith('user-recording:'))
+  expect(row.pendingAssetId).toBe('asset-1')
+})
+it('retries only the server reference after COS already succeeded', async () => {
+  const reference = await saveUserRecording(new Blob(['voice']))
+  state.upload.mockResolvedValue({ id: 'asset-1' })
+  state.reference.mockRejectedValueOnce(new Error('unbound'))
+  await expect(uploadUserRecording(reference)).rejects.toThrow('unbound')
+  state.reference.mockResolvedValueOnce(undefined)
+  expect(await uploadUserRecording(reference)).toBe('asset://asset-1')
+  expect(state.upload).toHaveBeenCalledOnce()
+  expect(state.reference).toHaveBeenCalledTimes(2)
+  expect((await state.db.list('outbox'))[0].status).toBe('synced')
 })
 it('resolves nested and JSON-encoded audio dependencies before record submission', async () => {
   const reference = await saveUserRecording(new Blob(['voice']))
@@ -78,9 +91,19 @@ it('resolves nested and JSON-encoded audio dependencies before record submission
   expect(payload.warmupRecord.items[0]).toEqual({ audioUrl: 'asset://asset-1', userAnswer: '{"0":"asset://asset-1"}' })
   expect(state.upload).toHaveBeenCalledOnce()
 })
-it('refuses temporary blob references and recordings belonging to another account', async () => {
+it('drops expired blob references so progress can sync without blocking', async () => {
   const reference = await saveUserRecording(new Blob(['voice']))
-  await expect(prepareRecordingPayload({ audioUrl: 'blob:expired' })).rejects.toThrow('临时录音')
+  state.upload.mockResolvedValue({ id: 'asset-1' })
+  const payload = await prepareRecordingPayload({
+    audioUrl: 'blob:expired',
+    warmupRecord: { items: [{ audioUrl: 'blob:temp', userAnswer: 'ok', note: 'keep' }] },
+    durable: reference,
+  })
+  expect(payload).toEqual({
+    audioUrl: null,
+    warmupRecord: { items: [{ audioUrl: null, userAnswer: 'ok', note: 'keep' }] },
+    durable: 'asset://asset-1',
+  })
   state.owner = 'b'
   await expect(uploadUserRecording(reference)).rejects.toThrow('本机不可用')
 })
