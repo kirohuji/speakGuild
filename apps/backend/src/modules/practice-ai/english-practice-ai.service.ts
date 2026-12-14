@@ -1213,10 +1213,11 @@ For correction/upgraded/retryRequired: only populate these when the response is 
       targetText: dto.targetText,
       expectedAnswer: dto.expectedAnswer,
       relatedChunkModels,
+      stepType: dto.stepType,
     });
     const judgeDto = {
       ...dto,
-      targetText: resolved.effectiveTarget ?? dto.targetText,
+      targetText: resolved.resolution === 'reference' ? undefined : resolved.effectiveTarget ?? dto.targetText,
     };
     const system = buildWarmupJudgeSystem(judgeDto);
     const prompt = JSON.stringify(buildWarmupJudgePromptPayload(dto, resolved));

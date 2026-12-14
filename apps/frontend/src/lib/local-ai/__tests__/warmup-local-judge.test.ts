@@ -45,6 +45,19 @@ it('passes the official reference when the sample chunk had substitutable filler
   ).toMatchObject({ passed: true, score: 'strong', fallback: false })
   expect(warmupModelManager.getLoadConfig).not.toHaveBeenCalled()
 })
+it('passes the official reference even when it does not realise the sample chunk', async () => {
+  expect(
+    await judgeWarmupTurnLocally({
+      stepType: 'chunk_substitution',
+      direction: 'zh_to_en',
+      prompt: '别让这件事影响你的决定。',
+      expectedAnswer: "Don't let this affect your decision.",
+      userAnswer: "don't let this affect your decision",
+      targetText: 'let this happen again',
+    }),
+  ).toMatchObject({ passed: true, score: 'strong', fallback: false })
+  expect(warmupModelManager.getLoadConfig).not.toHaveBeenCalled()
+})
 it('passes a need-doing variant aligned from the sample without loading MiniLM', async () => {
   expect(
     await judgeWarmupTurnLocally({

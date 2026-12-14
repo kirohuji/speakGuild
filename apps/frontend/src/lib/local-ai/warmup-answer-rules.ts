@@ -130,8 +130,10 @@ export function targetIsUsed(input: WarmupTurnJudgeInput) {
     targetText: input.targetText,
     expectedAnswer: input.expectedAnswer,
     relatedChunkModels: input.relatedChunkModels,
+    stepType: input.stepType,
   })
-  const effectiveTarget = resolved.effectiveTarget ?? input.targetText
+  // 参考答案本身不练样例 chunk：以参考答案为准，只保留显式 requiredWords。
+  const effectiveTarget = resolved.resolution === 'reference' ? null : resolved.effectiveTarget ?? input.targetText
   const requiredOk = (input.requiredWords ?? [])
     .filter((t) => t.trim())
     .every((target) =>

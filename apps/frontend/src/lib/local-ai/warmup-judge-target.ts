@@ -17,7 +17,7 @@ export type ResolvedWarmupJudgeTarget = {
   /** Matching chunk_models.structure values, when found. */
   relatedConstructions: string[];
   /** Why effectiveTarget was chosen — for tests / debugging payload. */
-  resolution: 'unchanged' | 'chunk_model' | 'aligned' | 'none';
+  resolution: 'unchanged' | 'chunk_model' | 'aligned' | 'reference' | 'none';
 };
 
 const DETERMINERS = new Set(['a', 'an', 'the', 'this', 'that', 'these', 'those', 'my', 'your', 'his', 'her', 'our', 'their']);
@@ -233,6 +233,8 @@ export function resolveWarmupJudgeTarget(input: {
   targetText?: string | null;
   expectedAnswer?: string | null;
   relatedChunkModels?: RelatedChunkModel[] | null;
+  /** 题型；chunk_substitution 以参考答案为准（见下方 reference 分支）。 */
+  stepType?: string | null;
 }): ResolvedWarmupJudgeTarget {
   const sampleTarget = (input.targetText ?? '').trim() || null;
   const expectedAnswer = (input.expectedAnswer ?? '').trim() || null;
@@ -292,6 +294,16 @@ export function resolveWarmupJudgeTarget(input: {
         resolution: aligned === sampleTarget ? 'unchanged' : 'aligned',
       };
     }
+    // 参考答案优先：参考答案既没保留样例核心，也不符合任何关联 chunk_model，
+    // 说明这道题的标准答案本身不练该 chunk，不能再拿样例/模型去否决它。
+    if (input.stepType === 'chunk_substitution') {
+      return {
+        sampleTarget,
+        effectiveTarget: null,
+        relatedConstructions,
+        resolution: 'reference',
+      };
+    }
     // Expected left the sample core, but a related model still describes the family.
     if (bestModel) {
       return {
@@ -334,7 +346,9 @@ export function buildWarmupJudgePromptPayload(
     targetText:
       direction === 'en_to_zh'
         ? dto.targetText
-        : resolved.effectiveTarget ?? dto.targetText,
+        : resolved.resolution === 'reference'
+          ? undefined
+          : resolved.effectiveTarget ?? dto.targetText,
     effectiveTarget: resolved.effectiveTarget,
     relatedConstructions: resolved.relatedConstructions,
     targetResolution: resolved.resolution,

@@ -681,6 +681,43 @@ const ListeningTranscriptRow = memo(function ListeningTranscriptRow({
   )
 })
 
+/**
+ * 等原生会话产生第一个 run（快照带 runId）。load 刚返回时会话处于 preparing，没有 run；
+ * 超时 / 会话失败 / 被取消返回 null，调用方降级为从头播放。
+ */
+function waitForNativeRun(
+  sessionId: string,
+  isCancelled: () => boolean,
+  timeoutMs = 8000,
+): Promise<NonNullable<ReturnType<typeof learningAudioClient.getSnapshot>> | null> {
+  const check = () => {
+    const snapshot = learningAudioClient.getSnapshot()
+    if (!snapshot || snapshot.sessionId !== sessionId) return { done: true, snapshot: null }
+    if (snapshot.runId) return { done: true, snapshot }
+    if (snapshot.status === 'failed') return { done: true, snapshot: null }
+    return { done: false, snapshot: null }
+  }
+  const first = check()
+  if (first.done) return Promise.resolve(first.snapshot)
+  return new Promise((resolve) => {
+    let finished = false
+    let unsubscribe: () => void = () => undefined
+    const finish = (value: ReturnType<typeof check>['snapshot']) => {
+      if (finished) return
+      finished = true
+      clearTimeout(timer)
+      unsubscribe()
+      resolve(value)
+    }
+    const timer = setTimeout(() => finish(null), timeoutMs)
+    unsubscribe = learningAudioClient.subscribe(() => {
+      if (isCancelled()) return finish(null)
+      const result = check()
+      if (result.done) finish(result.snapshot)
+    })
+  })
+}
+
 // ── 听力学练播放页 ──────────────────────────────────────────────────────────
 
 function ListeningPlayerPage({
@@ -864,18 +901,30 @@ function ListeningPlayerPage({
         nativeSessionIdRef.current = snapshot.sessionId
         applySnapshot(snapshot)
         // 新载入的会话：恢复上次播放位置（只定位，不自动播放）
+        // 注意：load 返回的快照还处于 preparing，此时原生还没有 run（runId 为 null），
+        // 必须等第一条带 runId 的快照出现后才能 seek，否则恢复会被静默跳过。
         const resumeMs = readListeningResumePosition(topic.id, totalDurationMs)
-        if (resumeMs > 0 && snapshot.sessionId && snapshot.runId) {
-          try {
-            const seeked = await learningAudioClient.commandInSession(snapshot.sessionId, {
-              type: 'seek',
-              runId: snapshot.runId,
-              positionMs: resumeMs,
-            })
-            if (cancelled) return
-            applySnapshot(seeked)
-          } catch {
-            // 定位失败则从头开始
+        if (resumeMs > 0 && snapshot.sessionId) {
+          const ready = await waitForNativeRun(snapshot.sessionId, () => cancelled)
+          if (cancelled) return
+          if (ready?.runId) {
+            try {
+              const seeked = await learningAudioClient.commandInSession(snapshot.sessionId, {
+                type: 'seek',
+                runId: ready.runId,
+                positionMs: resumeMs,
+              })
+              if (cancelled) return
+              applySnapshot(seeked)
+              // seek 命令返回的快照可能仍是定位前的位置；先按目标位置显示，
+              // 避免随后把 0 当作最新进度写回、覆盖已保存的记录。
+              if (seeked.positionMs < resumeMs - 500) {
+                currentMsRef.current = resumeMs
+                setCurrentMs(resumeMs)
+              }
+            } catch {
+              // 定位失败则从头开始
+            }
           }
         }
         resumeReadyRef.current = true

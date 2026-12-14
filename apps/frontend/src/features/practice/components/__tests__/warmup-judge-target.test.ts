@@ -92,6 +92,42 @@ it('keeps slotted patterns unchanged', () => {
   })
 })
 
+it.each([
+  [[{ structure: 'let [something] happen', meaning: '允许某事发生' }]],
+  [[]],
+])('trusts the reference when it realises neither the sample nor any chunk_model (chunk_substitution) %j', (relatedChunkModels) => {
+  const resolved = resolveWarmupJudgeTarget({
+    stepType: 'chunk_substitution',
+    targetText: 'let this happen again',
+    expectedAnswer: "Don't let this affect your decision.",
+    relatedChunkModels,
+  })
+  expect(resolved).toMatchObject({ effectiveTarget: null, resolution: 'reference' })
+  expect(
+    buildWarmupJudgePromptPayload(
+      {
+        stepType: 'chunk_substitution',
+        direction: 'zh_to_en',
+        prompt: '别让这件事影响你的决定。',
+        expectedAnswer: "Don't let this affect your decision.",
+        userAnswer: "Don't let this affect your decision.",
+        targetText: 'let this happen again',
+      },
+      resolved,
+    ).targetText,
+  ).toBeUndefined()
+})
+
+it('keeps the sample requirement for other step types when the reference swaps it out', () => {
+  expect(
+    resolveWarmupJudgeTarget({
+      stepType: 'vocab_drill',
+      targetText: 'enjoy',
+      expectedAnswer: 'I like coffee.',
+    }),
+  ).toMatchObject({ effectiveTarget: 'enjoy', resolution: 'unchanged' })
+})
+
 it('aligns need cleaning vs washing into need [doing] without models', () => {
   expect(abstractConstructionFromAlignment('need cleaning', 'The car needs washing.')).toBe('need [doing]')
 })
