@@ -332,6 +332,37 @@ export function serializeTodayRunFacts(state: TodayPracticeState): StoredTodayRu
   }
 }
 
+/**
+ * 只取状态机的数据字段做内存快照（不含 action）。
+ * 今日复习 / 今日练习共用一个全局状态机，切换时把离开那一侧的状态暂存，
+ * 回来时同步还原，避免重新读库 + RUN_LOADED 造成的闪烁与进度回退。
+ */
+export function captureTodayPracticeSnapshot(state: TodayPracticeState): TodayPracticeState {
+  return {
+    runId: state.runId,
+    mode: state.mode,
+    roundKind: state.roundKind,
+    roundStepIds: [...state.roundStepIds],
+    attemptedIds: new Set(state.attemptedIds),
+    unresolvedIds: new Set(state.unresolvedIds),
+    srsAppliedIds: new Set(state.srsAppliedIds),
+    initialRecallResults: { ...state.initialRecallResults },
+    continuationResults: { ...state.continuationResults },
+    remediationResults: { ...state.remediationResults },
+    attemptHistory: [...state.attemptHistory],
+    sessionStepIds: [...state.sessionStepIds],
+    currentStepId: state.currentStepId,
+    retryQueueIds: [...state.retryQueueIds],
+    retryCycles: { ...state.retryCycles },
+    sessionHydrated: state.sessionHydrated,
+    submissionStatus: state.submissionStatus,
+  }
+}
+
+export function restoreTodayPracticeSnapshot(snapshot: TodayPracticeState) {
+  useTodayPracticeStore.setState(captureTodayPracticeSnapshot(snapshot))
+}
+
 interface TodayPracticeActions {
   dispatch: (event: TodayPracticeEvent) => void
   reset: () => void

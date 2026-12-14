@@ -77,6 +77,8 @@ function WritingSessionPageContent() {
   const { topicId } = useParams<{ topicId: string }>()
   const [searchParams, setSearchParams] = useSearchParams()
   const unitId = searchParams.get('unitId')
+  // 不依赖浏览器历史栈：持久化恢复/冷启动进入时没有上一页
+  const backToPack = () => navigate(unitId ? `/learning/units/${unitId}` : '/learning', { replace: true })
   const unit = useLearningStore((state) => state.unitDetail)
   const loading = useLearningStore((state) => state.unitDetailLoading)
   const fetchUnitDetail = useLearningStore((state) => state.fetchUnitDetail)
@@ -158,7 +160,7 @@ function WritingSessionPageContent() {
           <p className="font-medium text-foreground">{t('learning.writingNotFound')}</p>
           <p className="mt-1 text-sm text-muted-foreground">{t('learning.backToPackHint')}</p>
         </div>
-        <Button variant="secondary" className="border-0 shadow-none" onClick={() => navigate(-1)}>{t('learning.backToPack')}</Button>
+        <Button variant="secondary" className="border-0 shadow-none" onClick={backToPack}>{t('learning.backToPack')}</Button>
       </div>
     )
   }
@@ -168,7 +170,7 @@ function WritingSessionPageContent() {
     <WritingPreparePage
       topic={topic}
       unitTitle={unit.title}
-      onBack={() => navigate(-1)}
+      onBack={backToPack}
       onOpenGuide={openGuide}
       onStart={enterWrite}
     />

@@ -1,4 +1,5 @@
 import { useEffect, useMemo, useRef, useState } from 'react'
+import { createPortal } from 'react-dom'
 import { Directory, Filesystem } from '@capacitor/filesystem'
 import { Expand, Loader2, X } from 'lucide-react'
 import { useTranslation } from 'react-i18next'
@@ -188,6 +189,7 @@ export function ListeningPaperPdfPreview({
 }: ListeningPaperPdfPreviewProps) {
   const { t } = useTranslation()
   const isMobile = useIsMobile()
+  const rootRef = useRef<HTMLDivElement | null>(null)
   // Desktop dialog is ~max-w-6xl; keep side gutters tight so the page fills the preview strip.
   const previewScale = previewScaleOverride ?? (isMobile ? 0.43 : 0.96)
   const zoomScale = isMobile ? 0.72 : 1
@@ -247,8 +249,32 @@ export function ListeningPaperPdfPreview({
 
   const showLoading = loading || busy || (!!sourceUrl && !pdf && !error)
 
+  // 放大层要盖住外层 Dialog 自带的 header / 底部按钮（与教学文档预览一致），
+  // 因此挂到最近的 Dialog 容器上（DialogContent 为 fixed，absolute inset-0 即铺满整个弹窗）。
+  const zoomHost = zoomPage !== null
+    ? (rootRef.current?.closest<HTMLElement>('[role="dialog"]') ?? null)
+    : null
+
+  const zoomOverlay = enableZoom && zoomPage !== null && pdf ? (
+    <div className="app-surface drawer-surface absolute inset-0 z-20 flex flex-col">
+      <div className="flex shrink-0 items-center justify-between px-4 pb-3 pt-[calc(0.75rem+env(safe-area-inset-top,0px))]">
+        <p className="text-sm font-semibold text-muted-foreground">
+          {zoomPage + 1} / {pageCount}
+        </p>
+        <Button type="button" variant="ghost" size="icon" className="size-10 rounded-full" aria-label={t('common.close')} onClick={() => setZoomPage(null)}>
+          <X />
+        </Button>
+      </div>
+      <div className={cn('min-h-0 flex-1 overflow-auto bg-muted/30 pb-5', isMobile ? 'px-3' : 'px-2')}>
+        <div className="mx-auto w-fit">
+          <PdfPageCanvas document={pdf} pageNumber={zoomPage + 1} scale={zoomScale} />
+        </div>
+      </div>
+    </div>
+  ) : null
+
   return (
-    <div className={cn(
+    <div ref={rootRef} className={cn(
       'relative z-0 bg-muted/30',
       embedInScrollParent ? 'min-h-full' : 'min-h-0 flex-1',
       className,
@@ -299,23 +325,7 @@ export function ListeningPaperPdfPreview({
         </button>
       )}
       {/* Absolute within DialogContent so zoom stays above the paper list without leaving the modal. */}
-      {enableZoom && zoomPage !== null && pdf && (
-        <div className="app-surface drawer-surface absolute inset-0 z-20 flex flex-col">
-          <div className="flex shrink-0 items-center justify-between px-4 pb-3 pt-[calc(0.75rem+env(safe-area-inset-top,0px))]">
-            <p className="text-sm font-semibold text-muted-foreground">
-              {zoomPage + 1} / {pageCount}
-            </p>
-            <Button type="button" variant="ghost" size="icon" className="size-10 rounded-full" aria-label={t('common.close')} onClick={() => setZoomPage(null)}>
-              <X />
-            </Button>
-          </div>
-          <div className={cn('min-h-0 flex-1 overflow-auto bg-muted/30 pb-5', isMobile ? 'px-3' : 'px-2')}>
-            <div className="mx-auto w-fit">
-              <PdfPageCanvas document={pdf} pageNumber={zoomPage + 1} scale={zoomScale} />
-            </div>
-          </div>
-        </div>
-      )}
+      {zoomOverlay && (zoomHost ? createPortal(zoomOverlay, zoomHost) : zoomOverlay)}
     </div>
   )
 }

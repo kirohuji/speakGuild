@@ -2,7 +2,25 @@ import { create } from 'zustand'
 import { persist } from 'zustand/middleware'
 import { createId, errorMessage } from '@/lib/offline/utils'
 
-export type OfflineSyncLogStatus = 'success' | 'failed' | 'running'
+/**
+ * partial：拉取已完整完成，但推送侧仍有失败 / 隔离的条目。
+ * 数据已经从服务端拿下来了，所以对页面而言算「已同步」，只是日志里要提示还有失败项。
+ */
+export type OfflineSyncLogStatus = 'success' | 'partial' | 'failed' | 'running'
+
+/** 同步日志里的单条失败：哪类数据、哪一条、卡在哪个阶段、重试了几次、下次何时重试。 */
+export interface OfflineSyncFailure {
+  entityType: string
+  entityId: string
+  operation: string
+  /** 录音上传的阶段：读取本地录音 / 上传到云存储 / 绑定文件引用 */
+  stage?: string
+  retryCount: number
+  /** 已隔离的项没有下次重试时间 */
+  nextRetryAt?: string
+  quarantined: boolean
+  error: string
+}
 
 export interface OfflineSyncLogEntry {
   id: string
@@ -38,7 +56,7 @@ interface OfflineSyncState {
   logs: OfflineSyncLogEntry[]
   begin: (summary: string) => string
   finish: (id: string, input: {
-    status: 'success' | 'failed'
+    status: 'success' | 'partial' | 'failed'
     summary: string
     detail?: unknown
     error?: unknown
@@ -94,11 +112,15 @@ export const useOfflineSyncStore = create<OfflineSyncState>()(
       finish(id, input) {
         const finishedAt = new Date().toISOString()
         const lastError = input.status === 'failed' ? errorMessage(input.error) : null
+        // partial 也要更新：拉取已完整成功，页面依赖这两个信号刷新；
+        // 否则一条永远失败的录音会让其他设备的更新永远到不了页面。
+        const pullLanded = input.status === 'success' || input.status === 'partial'
+        const entryError = input.status === 'failed' || input.status === 'partial' ? errorMessage(input.error) : null
         set((state) => ({
           isSyncing: state.currentLogId === id ? false : state.isSyncing,
           currentLogId: state.currentLogId === id ? null : state.currentLogId,
-          lastSyncedAt: input.status === 'success' ? finishedAt : state.lastSyncedAt,
-          lastPulledDailyPracticeRunIds: input.status === 'success'
+          lastSyncedAt: pullLanded ? finishedAt : state.lastSyncedAt,
+          lastPulledDailyPracticeRunIds: pullLanded
             ? [...new Set(input.pulledDailyPracticeRunIds ?? [])]
             : state.lastPulledDailyPracticeRunIds,
           lastError,
@@ -110,7 +132,7 @@ export const useOfflineSyncStore = create<OfflineSyncState>()(
                   status: input.status,
                   summary: input.summary,
                   detail: input.detail,
-                  error: lastError,
+                  error: entryError,
                 }
               : item,
           )),

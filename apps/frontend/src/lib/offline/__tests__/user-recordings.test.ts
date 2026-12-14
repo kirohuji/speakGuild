@@ -204,3 +204,44 @@ it('re-recording discard clears the previous durable upload queue entry', async 
   expect(pending[0].payload.reference).toBe(second)
   expect(await resolveLocalRecording(second)).toContain('base64,')
 })
+
+it('degrades a daily practice snapshot instead of failing when one recording cannot upload', async () => {
+  const reference = await saveUserRecording(new Blob(['voice']))
+  state.upload.mockRejectedValue(new Error('offline'))
+  const failures: Array<{ reference: string; error: unknown }> = []
+  const payload = await prepareRecordingPayload({ audioUrl: reference, userAnswer: 'ok' }, { degraded: failures })
+  expect(payload).toEqual({ audioUrl: null, userAnswer: 'ok' })
+  expect(failures).toHaveLength(1)
+  expect(failures[0].reference).toBe(reference)
+  // Strict mode (practice turns / topic submissions) must still block on the recording.
+  await expect(prepareRecordingPayload({ audioUrl: reference })).rejects.toThrow()
+})
+
+it('does not re-upload a quarantined recording while degrading a snapshot', async () => {
+  const reference = await saveUserRecording(new Blob(['voice']))
+  const localId = reference.slice('user-recording://'.length)
+  const row = await state.db.get('outbox', `recording-upload:${localId}`)
+  await state.db.patchOutbox(row.id, row.revision ?? 0, 'failed', 'file missing', '9999-12-31T00:00:00.000Z')
+  const failures: Array<{ reference: string; error: unknown }> = []
+  const payload = await prepareRecordingPayload({ audioUrl: reference }, { degraded: failures })
+  expect(payload).toEqual({ audioUrl: null })
+  expect(failures).toHaveLength(1)
+  expect(state.upload).not.toHaveBeenCalled()
+})
+
+it('requeues an already synced snapshot once its recording finally uploads', async () => {
+  const reference = await saveUserRecording(new Blob(['voice']))
+  await state.db.put('outbox', {
+    id: 'daily-practice:run-1', entityType: 'daily_practice', entityId: 'run-1', operation: 'snapshot',
+    status: 'synced', revision: 1, retryCount: 0, payload: { warmupRecord: { items: [{ audioUrl: reference }] } },
+  })
+  await state.db.put('outbox', {
+    id: 'daily-practice:run-2', entityType: 'daily_practice', entityId: 'run-2', operation: 'snapshot',
+    status: 'synced', revision: 1, retryCount: 0, payload: { warmupRecord: { items: [{ audioUrl: 'asset://other' }] } },
+  })
+  state.upload.mockResolvedValue({ id: 'asset-1' })
+  expect(await uploadUserRecording(reference)).toBe('asset://asset-1')
+  const requeued = await state.db.get('outbox', 'daily-practice:run-1')
+  expect(requeued).toMatchObject({ status: 'pending', revision: 2 })
+  expect((await state.db.get('outbox', 'daily-practice:run-2')).status).toBe('synced')
+})

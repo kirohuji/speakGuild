@@ -1,7 +1,13 @@
 import { checkInRepository, type CheckInPayload } from './check-in.repository'
 import { pointsApi } from '@/features/points/api'
 import { useUserStore } from '@/stores/user.store'
-import { prepareRecordingPayload, uploadUserRecording, uploadPendingRecordingsZip, RecordingDependencyError } from './user-recordings'
+import {
+  prepareRecordingPayload,
+  uploadUserRecording,
+  uploadPendingRecordingsZip,
+  RecordingDependencyError,
+  type RecordingPrepareFailure,
+} from './user-recordings'
 import {
   replayNotebookMutation,
   findPulledNotebook,
@@ -26,10 +32,10 @@ import { writeNqtrSave } from '@/features/nqtr/api/nqtr-save-api'
 import { toast } from 'sonner'
 import { syncApi, type PullResult } from './sync-api'
 import { localDb } from './unified-storage'
-import { syncOutbox, type SyncEntityType, type SyncOutboxItem } from './sync-outbox'
+import { syncOutbox, isOutboxQuarantined, OUTBOX_QUARANTINE_AT, type SyncEntityType, type SyncOutboxItem } from './sync-outbox'
 import { learningContentRepository, notifyLearningLibraryChanged } from './learning-content.repository'
 import { emitPracticeSyncFailed, scriptRepository } from './script.repository'
-import { useOfflineSyncStore } from '@/stores/offline-sync.store'
+import { useOfflineSyncStore, type OfflineSyncFailure } from '@/stores/offline-sync.store'
 import { upsertWarmupRecordEntries } from './warmup-record-index'
 import { dailyPracticeRepository, pullRemoteDailyProgress, restoreRemoteDailyPracticeRun } from './daily-practice.repository'
 import { toIsoString, errorMessage, resolveSessionId } from './utils'
@@ -62,6 +68,57 @@ const lastAutomaticSync = new Map<string, number>()
 
 function userSyncCursorKey(userId?: string | null) {
   return userId ? `sync:user:${userId}:cursor` : USER_SYNC_CURSOR_KEY
+}
+
+const MAX_LOGGED_FAILURES = 50
+const RECORDING_STAGE_PATTERN = /^(读取本地录音|上传到云存储|绑定文件引用)失败：/
+
+/** 当前仍失败（含退避中、已隔离）的 outbox 条目，逐条带上原因，供同步日志展示。 */
+async function collectOutboxFailures(outboxTypes?: ReadonlySet<SyncEntityType>): Promise<OfflineSyncFailure[]> {
+  const rows = await localDb.list<SyncOutboxItem>('outbox')
+  return rows
+    .filter((item) => item.status === 'failed' && (!outboxTypes || outboxTypes.has(item.entityType)))
+    .map((item) => {
+      const error = item.lastError || '未知错误'
+      return {
+        entityType: item.entityType,
+        entityId: item.entityId,
+        operation: item.operation,
+        stage: error.match(RECORDING_STAGE_PATTERN)?.[1],
+        retryCount: item.retryCount ?? 0,
+        nextRetryAt: isOutboxQuarantined(item) ? undefined : item.nextRetryAt,
+        quarantined: isOutboxQuarantined(item),
+        error,
+      }
+    })
+}
+
+function summarizeFailures(failures: OfflineSyncFailure[]): string {
+  const grouped = new Map<string, { count: number; error: string }>()
+  for (const failure of failures) {
+    const key = failure.entityType
+    const entry = grouped.get(key)
+    if (entry) entry.count += 1
+    else grouped.set(key, { count: 1, error: failure.error })
+  }
+  return [...grouped.entries()].map(([type, entry]) => `${type} ×${entry.count}：${entry.error}`).join('；')
+}
+
+/** 单轮 flush 里录音 zip 预上传最多占用的时间；超出部分留给下一轮。 */
+const RECORDING_PREUPLOAD_BUDGET_MS = 20_000
+
+/** pending / failed 且未被隔离的 outbox 条数。 */
+async function countActiveOutbox(outboxTypes?: ReadonlySet<SyncEntityType>): Promise<number> {
+  const typeFilter = outboxTypes ? [{ column: 'entity_type', value: [...outboxTypes] }] : []
+  const [open, quarantined] = await Promise.all([
+    localDb.countWhere('outbox', [{ column: 'status', value: ['pending', 'failed'] }, ...typeFilter]),
+    localDb.countWhere('outbox', [
+      { column: 'status', value: ['pending', 'failed'] },
+      { column: 'next_retry_at', value: OUTBOX_QUARANTINE_AT },
+      ...typeFilter,
+    ]),
+  ])
+  return Math.max(0, open - quarantined)
 }
 
 function isPermanentSyncError(error: unknown): boolean {
@@ -524,7 +581,17 @@ async function replayItem(
     return true
   }
   if (item.entityType === 'user_recording') { await uploadUserRecording((item.payload as { reference: string }).reference); return true }
-  if (['daily_practice', 'practice_turn', 'topic_submission'].includes(item.entityType)) item = { ...item, payload: await prepareRecordingPayload(item.payload) }
+  if (item.entityType === 'daily_practice') {
+    // 今日进度是整体快照：单条录音失败不能阻塞进度同步。失败的录音字段先置空推送，
+    // 录音由独立通道按退避重试，上传成功后会把该快照重新入队补上远端引用。
+    const degraded: RecordingPrepareFailure[] = []
+    item = { ...item, payload: await prepareRecordingPayload(item.payload, { degraded }) }
+    if (degraded.length > 0) {
+      logger.warn(`daily_practice snapshot pushed without ${degraded.length} recording(s)`, degraded.map((entry) => entry.reference))
+    }
+  } else if (['practice_turn', 'topic_submission'].includes(item.entityType)) {
+    item = { ...item, payload: await prepareRecordingPayload(item.payload) }
+  }
   if (item.entityType === 'notebook' || item.entityType === 'notebook_item') return replayNotebookMutation(item)
   if (item.entityType === 'learning_activity') {
     const result = await dailyPracticeApi.recordActivity(item.payload as any)
@@ -770,7 +837,7 @@ export const offlineSyncService = {
   async syncPending(userId: string) {
     if (accountResetInProgress || activeSyncPromise || typeof document === 'undefined' || document.visibilityState !== 'visible' || !navigator.onLine) return
     if (getCurrentSessionSnapshot()?.user?.id !== userId) return
-    if (!(await localDb.listDueOutbox(new Date().toISOString(), 1)).length) return (await localDb.countWhere('outbox', [{ column: 'status', value: ['pending', 'failed'] }])) > 0
+    if (!(await localDb.listDueOutbox(new Date().toISOString(), 1)).length) return (await countActiveOutbox()) > 0
     if (accountResetInProgress || activeSyncPromise || getCurrentSessionSnapshot()?.user?.id !== userId) return
     const work = (async (): Promise<OfflineSyncResult> => {
       // Periodic transport sends queued facts only. Full pull/content checks stay on foreground/manual sync.
@@ -781,7 +848,7 @@ export const offlineSyncService = {
     activeSyncPromise = work
     try { await work }
     finally { if (activeSyncPromise === work) activeSyncPromise = null }
-    return (await localDb.countWhere('outbox', [{ column: 'status', value: ['pending', 'failed'] }])) > 0
+    return (await countActiveOutbox()) > 0
   },
   async pull(userId?: string | null, types?: string[]): Promise<{
     cursors: Record<string, string | null>
@@ -943,7 +1010,7 @@ export const offlineSyncService = {
   async sync(userId?: string | null, options?: { quiet?: boolean; scope?: SyncScope; retryNow?: boolean; automatic?: boolean }): Promise<OfflineSyncResult> {
     userId ??= getCurrentSessionSnapshot()?.user?.id
     if (accountResetInProgress) throw new Error('Account data reset in progress')
-    if (typeof navigator !== 'undefined' && !navigator.onLine) return { push: { synced: 0, failed: 0, skipped: 0, remaining: await localDb.countWhere('outbox', [{ column: 'status', value: ['pending', 'failed'] }]) }, pull: null, refreshedPacks: [], offline: true }
+    if (typeof navigator !== 'undefined' && !navigator.onLine) return { push: { synced: 0, failed: 0, skipped: 0, remaining: await countActiveOutbox() }, pull: null, refreshedPacks: [], offline: true }
     if (userId && getCurrentSessionSnapshot()?.user?.id !== userId) throw new Error('Account changed')
     // 局部同步：只上传/拉取该范围对应的类型；'all'/不传 = 完整同步。
     const { outboxTypes, pullTypes } = resolveSyncScope(options?.scope)
@@ -963,7 +1030,11 @@ export const offlineSyncService = {
     activeSyncScope = options?.scope ?? 'all'
     if (options?.retryNow) {
       const failed = (await localDb.list<SyncOutboxItem>('outbox')).filter(item => item.status === 'failed' && (!outboxTypes || outboxTypes.has(item.entityType)))
-      await localDb.commitLocalWrites(failed.map(item => ({ table: 'outbox', value: { ...item, status: 'pending', nextRetryAt: new Date().toISOString() } })))
+      // 隔离项（永久错误 / 超过重试上限）手动重试时清零计数，重新享有完整的重试额度。
+      await localDb.commitLocalWrites(failed.map(item => ({
+        table: 'outbox',
+        value: { ...item, status: 'pending', nextRetryAt: new Date().toISOString(), ...(isOutboxQuarantined(item) ? { retryCount: 0 } : {}) },
+      })))
     }
     const syncStore = useOfflineSyncStore.getState()
     const logId = syncStore.begin('开始同步')
@@ -1033,15 +1104,25 @@ export const offlineSyncService = {
           }, 1000)
         }
         void refreshLearningBadgeFromTodayRun().catch(() => undefined)
-        const pendingErrors = push.remaining > 0 ? (await localDb.list<SyncOutboxItem>('outbox'))
-          .filter(item => item.status === 'failed' && (!outboxTypes || outboxTypes.has(item.entityType)))
-          .map(item => item.lastError).filter(Boolean) : []
+        const failures = await collectOutboxFailures(outboxTypes)
+        const quarantinedCount = failures.filter((entry) => entry.quarantined).length
         const result = { push, pull, refreshedPacks }
+        // success：拉取完整且无遗留失败；partial：拉取完整但仍有失败 / 隔离项（数据已拉下来，不应让其他设备的更新被挡住）；
+        // failed：拉取没跑完，下次继续。
+        const hasLeftovers = push.remaining > 0 || failures.length > 0
+        const status = !pull.complete ? 'failed' : hasLeftovers ? 'partial' : 'success'
+        const counts = `上传 ${push.synced}，拉取 ${pull.changed + pull.deleted}，更新学习包 ${refreshedPacks.length}`
+        const summary = status === 'success'
+          ? `同步完成：${counts}`
+          : status === 'partial'
+            ? `部分完成：${counts}；失败 ${failures.length - quarantinedCount}，已暂停重试 ${quarantinedCount}`
+            : `同步未完成，下次继续：${counts}`
         useOfflineSyncStore.getState().finish(logId, {
-          status: pull.complete && push.remaining === 0 ? 'success' : 'failed',
-          summary: `${pull.complete && push.remaining === 0 ? '同步完成' : '同步未完成，下次继续'}：上传 ${push.synced}，拉取 ${pull.changed + pull.deleted}，更新学习包 ${refreshedPacks.length}`,
-          detail: result,
-          error: pendingErrors.length ? [...new Set(pendingErrors)].join('；') : undefined,
+          status,
+          summary,
+          // 日志会持久化到 localStorage，逐条失败只保留前 50 条，总数单独记录。
+          detail: { ...result, failures: failures.slice(0, MAX_LOGGED_FAILURES), failureTotal: failures.length },
+          error: failures.length ? summarizeFailures(failures) : undefined,
           pulledDailyPracticeRunIds: pull.dailyPracticeRunIds,
         })
         return result
@@ -1066,10 +1147,8 @@ export const offlineSyncService = {
     let synced = 0
     let failed = 0
     let skipped = 0
-    const countRemaining = () => localDb.countWhere('outbox', [
-      { column: 'status', value: ['pending', 'failed'] },
-      ...(outboxTypes ? [{ column: 'entity_type', value: [...outboxTypes] }] : []),
-    ])
+    // 「待同步」不含隔离项：隔离项等用户手动重试，不应让每一轮同步都显示为未完成。
+    const countRemaining = () => countActiveOutbox(outboxTypes)
 
     let items = await syncOutbox.listPending(outboxTypes)
     if (outboxTypes) items = items.filter((item) => outboxTypes.has(item.entityType))
@@ -1082,18 +1161,6 @@ export const offlineSyncService = {
       // 清理历史上残留的 synced 记录
       await syncOutbox.cleanup()
       return { synced, failed, skipped, remaining: await countRemaining(), operations }
-    }
-
-    // Pre-upload local recordings as zip chunks so later prepareRecordingPayload is a remap.
-    const needsRecordingUpload = !outboxTypes || [...outboxTypes].some((type) =>
-      type === 'user_recording' || type === 'daily_practice' || type === 'practice_turn' || type === 'topic_submission')
-    if (needsRecordingUpload) {
-      try {
-        const zipUpload = await uploadPendingRecordingsZip()
-        if (zipUpload.synced > 0) synced += zipUpload.synced
-      } catch (error) {
-        logger.warn('recording zip pre-upload failed; falling back to per-file upload', error)
-      }
     }
 
     // 预取 expression 全量列表，供 replayItem 中 delete 操作复用（避免逐条 list()）
@@ -1245,6 +1312,20 @@ export const offlineSyncService = {
           const remainingIds = new Set(notebookPending.map((item) => item.id))
           if (batch.every((item) => remainingIds.has(item.id))) break
         }
+      }
+    }
+
+    // 录音预上传（zip 分块）放在批量类型与学习库之后：录音再慢或再失败，也不会拖住其他数据。
+    // 仍排在顺序回放之前，这样 daily_practice / practice_turn 等回放时直接复用已上传的远端引用。
+    // 带时间预算，超时的部分留给下一轮；退避期 / 已隔离的录音在内部被跳过。
+    const needsRecordingUpload = !outboxTypes || [...outboxTypes].some((type) =>
+      type === 'user_recording' || type === 'daily_practice' || type === 'practice_turn' || type === 'topic_submission')
+    if (needsRecordingUpload) {
+      try {
+        const zipUpload = await uploadPendingRecordingsZip({ budgetMs: RECORDING_PREUPLOAD_BUDGET_MS })
+        if (zipUpload.synced > 0) synced += zipUpload.synced
+      } catch (error) {
+        logger.warn('recording zip pre-upload failed; falling back to per-file upload', error)
       }
     }
 

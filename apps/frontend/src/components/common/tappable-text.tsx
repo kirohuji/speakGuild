@@ -158,7 +158,8 @@ export function TappableText({
             key={index}
             data-word={word}
             className={cn(
-              'cursor-pointer select-none rounded transition-colors hover:bg-primary/10 active:bg-primary/15',
+              // 仅在支持真实 hover 的设备上高亮；触屏点击后浏览器会让 :hover 粘在被点的单词上，看起来像"被选中"
+              'cursor-pointer select-none rounded transition-colors [@media(hover:hover)]:hover:bg-primary/10 [@media(hover:hover)]:active:bg-primary/15',
               wordClassName,
             )}
             style={{ WebkitTouchCallout: 'none', WebkitUserSelect: 'none', touchAction: 'manipulation' }}

@@ -30,6 +30,8 @@ export function ReadingSessionPage() {
   const { topicId } = useParams<{ topicId: string }>()
   const [searchParams] = useSearchParams()
   const unitId = searchParams.get('unitId')
+  // 不依赖浏览器历史栈：持久化恢复/冷启动进入时没有上一页
+  const backToPack = () => navigate(unitId ? `/learning/units/${unitId}` : '/learning', { replace: true })
   const unit = useLearningStore((state) => state.unitDetail)
   const loading = useLearningStore((state) => state.unitDetailLoading)
   const fetchUnitDetail = useLearningStore((state) => state.fetchUnitDetail)
@@ -59,13 +61,13 @@ export function ReadingSessionPage() {
   if (loading && (!unit || unit.id !== unitId)) return <MobilePageLoading rows={5} minHeightClassName="min-h-[100dvh]" />
 
   if (!unitId || !topic || unit?.contentMode !== 'reading') {
-    return <div className="flex min-h-[70dvh] flex-col items-center justify-center gap-4 px-8 text-center"><BookOpen className="size-10 text-muted-foreground/35" /><div><p className="font-medium">{t('learning.readingNotFound')}</p><p className="mt-1 text-sm text-muted-foreground">{t('learning.backToPackHint')}</p></div><Button variant="secondary" className="border-0 shadow-none" onClick={() => navigate(-1)}>{t('learning.backToPack')}</Button></div>
+    return <div className="flex min-h-[70dvh] flex-col items-center justify-center gap-4 px-8 text-center"><BookOpen className="size-10 text-muted-foreground/35" /><div><p className="font-medium">{t('learning.readingNotFound')}</p><p className="mt-1 text-sm text-muted-foreground">{t('learning.backToPackHint')}</p></div><Button variant="secondary" className="border-0 shadow-none" onClick={backToPack}>{t('learning.backToPack')}</Button></div>
   }
 
   return (
     <>
       {phase === 'prepare'
-        ? <ReadingPreparePage topic={topic} unitTitle={unit.title} onBack={() => navigate(-1)} onOpenGuide={() => setGuideOpen(true)} onStart={() => setPhase('answer')} />
+        ? <ReadingPreparePage topic={topic} unitTitle={unit.title} onBack={backToPack} onOpenGuide={() => setGuideOpen(true)} onStart={() => setPhase('answer')} />
         : <ReadingAnswerPage topic={topic} unitTitle={unit.title} onClose={() => setPhase('prepare')} onOpenGuide={() => setGuideOpen(true)} />}
       <PracticeVnDrawer open={guideOpen} onOpenChange={setGuideOpen} hideToggles unitId={unitId} topicId={topic.id} teachingMarkdown={topic.teachingMarkdown?.trim() || topic.description?.trim() || ''} />
     </>

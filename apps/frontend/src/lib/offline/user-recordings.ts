@@ -11,7 +11,7 @@ import {
 import { digestSync } from '@/lib/offline/sha256'
 import { localDb } from './unified-storage'
 import { createId } from './utils'
-import type { SyncOutboxItem } from './sync-outbox'
+import { isOutboxQuarantined, type SyncOutboxItem } from './sync-outbox'
 
 export class RecordingDependencyError extends Error { constructor(cause: unknown) { super('录音尚未上传，练习记录已保留', { cause }); this.name = 'RecordingDependencyError' } }
 
@@ -138,22 +138,38 @@ export async function resolveLocalRecording(reference: string): Promise<string> 
   throw new Error('录音在本机不可用')
 }
 
+/** 给失败原因加上阶段前缀（读取 / 上传 / 绑定），保留原始错误的 HTTP 状态，供同步日志展示与错误分类。 */
+async function withStage<T>(stage: string, run: () => Promise<T>): Promise<T> {
+  try {
+    return await run()
+  } catch (error) {
+    const message = error instanceof Error ? error.message : String(error)
+    if (message.startsWith(`${stage}失败：`)) throw error
+    const wrapped = new Error(`${stage}失败：${message}`, { cause: error })
+    const response = (error as { response?: unknown } | null)?.response
+    if (response) (wrapped as { response?: unknown }).response = response
+    throw wrapped
+  }
+}
+
 export async function uploadUserRecording(reference: string): Promise<string> {
   if (!reference.startsWith(LOCAL_RECORDING_SCHEME)) return reference
   const existing = uploads.get(reference)
   if (existing) return existing
   const work = (async () => {
     let row = await metadata(reference)
+    let uploadedNow = false
     if (!row.remoteReference) {
+      uploadedNow = true
       let assetId = row.pendingAssetId
       if (!assetId) {
-        const blob = await readRecordingBlob(row)
+        const blob = await withStage('读取本地录音', () => readRecordingBlob(row))
         const mimeType = row.mimeType?.trim() || blob.type || 'audio/webm'
         const filename = row.filename || `recording.${extensionFor(row.filename || 'recording.webm', mimeType)}`
-        const asset = await uploadFileToCosAndComplete({
+        const asset = await withStage('上传到云存储', () => uploadFileToCosAndComplete({
           file: new File([blob], filename, { type: mimeType }),
           group: 'user_recording',
-        })
+        }))
         if (getCurrentSessionSnapshot()?.user?.id !== row.ownerId) throw new Error('录音所属账号已切换，上传状态已保留')
         // Persist the asset id before binding so a failed createFileReference
         // does not force a second COS upload on the next sync attempt.
@@ -162,7 +178,7 @@ export async function uploadUserRecording(reference: string): Promise<string> {
         await localDb.put('kv', row)
       }
       // A recording is not delivered until its server reference protects it from orphan cleanup.
-      await createFileReference(assetId, 'practice_recording', row.id)
+      await withStage('绑定文件引用', () => createFileReference(assetId!, 'practice_recording', row.id))
       row = {
         id: row.id,
         ownerId: row.ownerId,
@@ -177,6 +193,8 @@ export async function uploadUserRecording(reference: string): Promise<string> {
     }
     const id = reference.slice(LOCAL_RECORDING_SCHEME.length)
     await localDb.patchOutbox(`recording-upload:${id}`, 1, 'synced')
+    // 此前以「去掉录音」降级推送过的快照，补推带远端引用的版本。
+    if (uploadedNow) await requeueSnapshotsReferencingRecordings([id])
     return row.remoteReference!
   })()
   uploads.set(reference, work)
@@ -194,9 +212,17 @@ type PackEntry = {
 
 async function listPendingRecordingIds(): Promise<string[]> {
   const ids = new Set<string>()
+  const blocked = new Set<string>()
+  const nowIso = new Date().toISOString()
   const outbox = await localDb.list<SyncOutboxItem>('outbox')
   for (const item of outbox) {
     if (item.status !== 'pending' && item.status !== 'failed') continue
+    // 退避期内 / 已隔离的录音不参与本轮预上传，避免每轮都重读文件、重算 sha256 并重复失败。
+    if (item.entityType === 'user_recording' && item.status === 'failed'
+      && (isOutboxQuarantined(item) || Boolean(item.nextRetryAt && item.nextRetryAt > nowIso))) {
+      if (item.entityId) blocked.add(item.entityId)
+      continue
+    }
     if (item.entityType === 'user_recording') {
       const reference = (item.payload as { reference?: string } | undefined)?.reference
       if (reference?.startsWith(LOCAL_RECORDING_SCHEME)) {
@@ -210,14 +236,15 @@ async function listPendingRecordingIds(): Promise<string[]> {
       collectLocalRecordingIds(item.payload, ids)
     }
   }
-  return [...ids]
+  return [...ids].filter((id) => !blocked.has(id))
 }
 
-async function buildRecordingPack(localIds: string[]): Promise<PackEntry[]> {
+async function buildRecordingPack(localIds: string[], deadline: number): Promise<PackEntry[]> {
   const ownerId = getCurrentSessionSnapshot()?.user?.id
   if (!ownerId) return []
   const entries: PackEntry[] = []
   for (const localId of localIds) {
+    if (Date.now() > deadline) break
     const reference = `${LOCAL_RECORDING_SCHEME}${localId}`
     try {
       const row = await metadata(reference)
@@ -263,6 +290,7 @@ async function packAndUploadChunk(chunk: PackEntry[]): Promise<number> {
   const zip = await writer.close()
   const { results } = await uploadBatchRecordingsZip(zip)
   let synced = 0
+  const uploadedIds: string[] = []
   const byId = new Map(results.map((row) => [row.localId, row]))
   for (const entry of chunk) {
     const result = byId.get(entry.localId)
@@ -273,8 +301,10 @@ async function packAndUploadChunk(chunk: PackEntry[]): Promise<number> {
     entry.row.remoteReference = createFileAssetReference(result.assetId)
     await localDb.put('kv', entry.row)
     await localDb.patchOutbox(`recording-upload:${entry.localId}`, 1, 'synced')
+    uploadedIds.push(entry.localId)
     synced += 1
   }
+  await requeueSnapshotsReferencingRecordings(uploadedIds)
   return synced
 }
 
@@ -282,10 +312,14 @@ async function packAndUploadChunk(chunk: PackEntry[]): Promise<number> {
  * Pre-flush: pack pending local recordings into zip chunks and upload once per chunk.
  * Returns how many recordings were acknowledged. Failures leave rows pending for single-file fallback.
  */
-export async function uploadPendingRecordingsZip(): Promise<{ attempted: number; synced: number }> {
+export async function uploadPendingRecordingsZip(
+  options: { budgetMs?: number } = {},
+): Promise<{ attempted: number; synced: number }> {
+  // 时间预算：超出后不再读取新文件 / 不再开新的分块，剩余录音留到下一轮。
+  const deadline = Date.now() + (options.budgetMs ?? Number.POSITIVE_INFINITY)
   const localIds = await listPendingRecordingIds()
   if (localIds.length === 0) return { attempted: 0, synced: 0 }
-  const pack = await buildRecordingPack(localIds)
+  const pack = await buildRecordingPack(localIds, deadline)
   if (pack.length === 0) return { attempted: 0, synced: 0 }
 
   let synced = 0
@@ -294,10 +328,16 @@ export async function uploadPendingRecordingsZip(): Promise<{ attempted: number;
 
   const flushChunk = async () => {
     if (chunk.length === 0) return
+    if (Date.now() > deadline) {
+      chunk = []
+      chunkBytes = 0
+      return
+    }
     try {
       synced += await packAndUploadChunk(chunk)
-    } catch {
-      // Fall back to per-file upload during replayItem / prepareRecordingPayload.
+    } catch (error) {
+      // Fall back to per-file upload (user_recording replay), which records the failure reason per item.
+      console.warn('[user-recordings] zip chunk upload failed, falling back to per-file upload', error)
     }
     chunk = []
     chunkBytes = 0
@@ -315,10 +355,44 @@ export async function uploadPendingRecordingsZip(): Promise<{ attempted: number;
   return { attempted: pack.length, synced }
 }
 
+export type RecordingPrepareFailure = { reference: string; error: unknown }
+
+export type PrepareRecordingOptions = {
+  /**
+   * 降级模式：单条录音不可用时把该字段置空并收集失败，而不是让整份 payload 失败。
+   * 仅用于「整体快照」类数据（daily_practice）：录音失败不应阻塞学习进度同步。
+   */
+  degraded?: RecordingPrepareFailure[]
+}
+
+/** 退避期内的失败录音不在每次快照回放时重复上传，由录音通道按退避统一重试。 */
+async function isRecordingUploadBackedOff(reference: string): Promise<boolean> {
+  const id = reference.slice(LOCAL_RECORDING_SCHEME.length)
+  try {
+    const item = await localDb.get<SyncOutboxItem>('outbox', `recording-upload:${id}`)
+    if (!item || item.status !== 'failed') return false
+    if (isOutboxQuarantined(item)) return true
+    return Boolean(item.nextRetryAt && item.nextRetryAt > new Date().toISOString())
+  } catch {
+    return false
+  }
+}
+
 /** Resolve recording dependencies before submitting any record; never upload a local-only URI. */
-export async function prepareRecordingPayload<T>(payload: T): Promise<T> {
+export async function prepareRecordingPayload<T>(payload: T, options?: PrepareRecordingOptions): Promise<T> {
   if (typeof payload === 'string') {
     if (payload.startsWith(LOCAL_RECORDING_SCHEME)) {
+      if (options?.degraded) {
+        if (await isRecordingUploadBackedOff(payload)) {
+          options.degraded.push({ reference: payload, error: new Error('录音上传处于退避或已隔离，稍后由录音通道重试') })
+          return null as T
+        }
+        try { return await uploadUserRecording(payload) as T }
+        catch (error) {
+          options.degraded.push({ reference: payload, error })
+          return null as T
+        }
+      }
       try { return await uploadUserRecording(payload) as T }
       catch (error) { throw new RecordingDependencyError(error) }
     }
@@ -326,14 +400,50 @@ export async function prepareRecordingPayload<T>(payload: T): Promise<T> {
     if (payload.includes(LOCAL_RECORDING_SCHEME) && /^[\[{]/.test(payload)) {
       let parsed: unknown
       try { parsed = JSON.parse(payload) } catch { throw new Error('录音关联数据无法读取，已保留待同步操作') }
-      return JSON.stringify(await prepareRecordingPayload(parsed)) as T
+      return JSON.stringify(await prepareRecordingPayload(parsed, options)) as T
     }
     // Legacy answers may still embed expired blob: URLs. Drop them so progress
     // can sync; durable user-recording:// refs continue to upload above.
     if (payload.startsWith('blob:')) return null as T
     return payload
   }
-  if (Array.isArray(payload)) return await Promise.all(payload.map(prepareRecordingPayload)) as T
-  if (payload && typeof payload === 'object') return Object.fromEntries(await Promise.all(Object.entries(payload).map(async ([key, value]) => [key, await prepareRecordingPayload(value)]))) as T
+  if (Array.isArray(payload)) return await Promise.all(payload.map((item) => prepareRecordingPayload(item, options))) as T
+  if (payload && typeof payload === 'object') return Object.fromEntries(await Promise.all(Object.entries(payload).map(async ([key, value]) => [key, await prepareRecordingPayload(value, options)]))) as T
   return payload
+}
+
+/**
+ * 录音真正上传成功后，把此前以「去掉录音」降级方式推送过的快照重新置为待同步，
+ * 下次回放时本地引用会解析成远端引用并覆盖服务端的空字段。
+ * 只处理已 synced 的 daily_practice：pending / failed 的本来就会重放。
+ */
+export async function requeueSnapshotsReferencingRecordings(localIds: string[]): Promise<number> {
+  if (localIds.length === 0) return 0
+  try {
+    const wanted = new Set(localIds)
+    const outbox = await localDb.list<SyncOutboxItem>('outbox')
+    const now = new Date().toISOString()
+    const writes: Array<{ table: 'outbox'; value: SyncOutboxItem }> = []
+    for (const item of outbox) {
+      if (item.entityType !== 'daily_practice' || item.status !== 'synced') continue
+      const referenced = collectLocalRecordingIds(item.payload)
+      if (![...referenced].some((id) => wanted.has(id))) continue
+      writes.push({
+        table: 'outbox',
+        value: {
+          ...item,
+          status: 'pending',
+          lastError: undefined,
+          nextRetryAt: now,
+          updatedAt: now,
+          revision: (item.revision ?? 0) + 1,
+        },
+      })
+    }
+    if (writes.length > 0) await localDb.commitLocalWrites(writes)
+    return writes.length
+  } catch {
+    // 重新入队失败不影响录音本身已上传；下次该快照有新作答时会带上远端引用。
+    return 0
+  }
 }

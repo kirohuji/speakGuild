@@ -27,6 +27,11 @@ import { buildContinuousListeningManifest } from '../audio/build-continuous-list
 import { learningAudioClient } from '../audio/learning-audio.client'
 import { useListeningPracticeSessionStore } from '../audio/listening-practice-session.store'
 import { playbackFailureMessage } from '../audio/playback-failure'
+import {
+  clearListeningResumePosition,
+  readListeningResumePosition,
+  saveListeningResumePosition,
+} from '../audio/listening-resume-position'
 import { toNativeSpeechRate } from '../audio/to-native-speech-rate'
 import type { PlaybackSettings } from '@manyu/learning-audio'
 import { MixedPlaybackSettingsDialog, type DisplayMode, type LoopMode } from '@/components/common/playback-settings-dialog'
@@ -194,10 +199,13 @@ function ListeningSessionPageContent() {
     setPhase('prepare')
   }, [clearPracticeSession])
 
-  const handleLeavePrepare = useCallback(() => {
+  // 不依赖浏览器历史栈：持久化恢复/冷启动进入时没有上一页，navigate(-1) 会无响应
+  const backToPackPath = unitId ? `/learning/units/${unitId}` : '/learning'
+  const handleBackToPack = useCallback(() => {
     clearPracticeSession()
-    navigate(-1)
-  }, [clearPracticeSession, navigate])
+    navigate(backToPackPath, { replace: true })
+  }, [backToPackPath, clearPracticeSession, navigate])
+  const handleLeavePrepare = handleBackToPack
 
   if (loading && (!unit || unit.id !== unitId)) return <MobilePageLoading rows={5} minHeightClassName="min-h-[100dvh]" />
 
@@ -209,7 +217,7 @@ function ListeningSessionPageContent() {
           <p className="font-medium text-foreground">{t('learning.listeningNotFound')}</p>
           <p className="mt-1 text-sm text-muted-foreground">{t('learning.backToPackHint')}</p>
         </div>
-        <Button variant="secondary" className="border-0 shadow-none" onClick={() => { clearPracticeSession(); navigate(-1) }}>{t('learning.backToPack')}</Button>
+        <Button variant="secondary" className="border-0 shadow-none" onClick={handleBackToPack}>{t('learning.backToPack')}</Button>
       </div>
     )
   }
@@ -640,7 +648,7 @@ const ListeningTranscriptRow = memo(function ListeningTranscriptRow({
       onClick={() => onSeek(index)}
       className={cn(
         'mb-1.5 flex w-full gap-3 rounded-xl px-3 py-3 text-left transition-colors',
-        isActive ? 'bg-primary/10' : 'hover:bg-muted/60',
+        isActive ? 'bg-primary/10' : '[@media(hover:hover)]:hover:bg-muted/60',
         isGap && !isActive && 'bg-muted/40',
       )}
     >
@@ -701,6 +709,10 @@ function ListeningPlayerPage({
   const programmaticScrollTimerRef = useRef<ReturnType<typeof setTimeout> | null>(null)
   const runIdRef = useRef<string | null>(null)
   const nativeSessionIdRef = useRef<string | null>(null)
+  /** 上次播放位置已恢复（或确认无需恢复）后才允许写入，避免初始 0 覆盖已存进度 */
+  const resumeReadyRef = useRef(false)
+  const currentMsRef = useRef(0)
+  const lastResumeSavedAtRef = useRef(0)
   const segments = topic.transcript ?? []
   const totalDurationMs = segments.length > 0 ? segments[segments.length - 1].endMs : 0
   const useNativeAudio = isIOS() && Boolean(topic.mediaAssetId)
@@ -813,6 +825,7 @@ function ListeningPlayerPage({
           if (cancelled) return
           nativeSessionIdRef.current = existing.sessionId
           applySnapshot(existing)
+          resumeReadyRef.current = true
           setNativeReady(true)
           setNativeError(null)
           setNativeLoading(false)
@@ -850,6 +863,22 @@ function ListeningPlayerPage({
         }
         nativeSessionIdRef.current = snapshot.sessionId
         applySnapshot(snapshot)
+        // 新载入的会话：恢复上次播放位置（只定位，不自动播放）
+        const resumeMs = readListeningResumePosition(topic.id, totalDurationMs)
+        if (resumeMs > 0 && snapshot.sessionId && snapshot.runId) {
+          try {
+            const seeked = await learningAudioClient.commandInSession(snapshot.sessionId, {
+              type: 'seek',
+              runId: snapshot.runId,
+              positionMs: resumeMs,
+            })
+            if (cancelled) return
+            applySnapshot(seeked)
+          } catch {
+            // 定位失败则从头开始
+          }
+        }
+        resumeReadyRef.current = true
         setNativeReady(true)
         setNativeError(null)
       } catch (error) {
@@ -876,6 +905,33 @@ function ListeningPlayerPage({
     // Intentionally omit mediaUrl: native resolves from mediaAssetId / deferred pack.
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [useNativeAudio, topic.id, topic.mediaAssetId, unitId])
+
+  // 记忆播放位置：节流写入 + 暂停/切后台/卸载时落盘
+  useEffect(() => {
+    currentMsRef.current = currentMs
+    if (!resumeReadyRef.current) return
+    const now = Date.now()
+    if (now - lastResumeSavedAtRef.current < 1500) return
+    lastResumeSavedAtRef.current = now
+    saveListeningResumePosition(topic.id, currentMs, totalDurationMs)
+  }, [currentMs, topic.id, totalDurationMs])
+
+  useEffect(() => {
+    const flush = () => {
+      if (!resumeReadyRef.current) return
+      saveListeningResumePosition(topic.id, currentMsRef.current, totalDurationMs)
+    }
+    const onVisibility = () => {
+      if (document.visibilityState === 'hidden') flush()
+    }
+    window.addEventListener('pagehide', flush)
+    document.addEventListener('visibilitychange', onVisibility)
+    return () => {
+      window.removeEventListener('pagehide', flush)
+      document.removeEventListener('visibilitychange', onVisibility)
+      flush()
+    }
+  }, [topic.id, totalDurationMs])
 
   // Web HTML 倍速
   useEffect(() => {
@@ -942,9 +998,26 @@ function ListeningPlayerPage({
     setCurrentMs(audio.currentTime * 1000)
   }, [onPlaybackProgress])
 
+  // Web：元数据就绪后恢复上次位置（只定位，不自动播放）
+  const onLoadedMetadata = useCallback(() => {
+    const audio = audioRef.current
+    if (audio) {
+      const resumeMs = readListeningResumePosition(topic.id, totalDurationMs)
+      if (resumeMs > 0) {
+        audio.currentTime = resumeMs / 1000
+        currentMsRef.current = resumeMs
+        setCurrentMs(resumeMs)
+      }
+    }
+    resumeReadyRef.current = true
+  }, [topic.id, totalDurationMs])
+
   const onPause = useCallback(() => {
     setPlaying(false)
-  }, [])
+    if (resumeReadyRef.current) {
+      saveListeningResumePosition(topic.id, currentMsRef.current, totalDurationMs)
+    }
+  }, [topic.id, totalDurationMs])
 
   const nativeCommand = useCallback(async (action: Parameters<typeof learningAudioClient.command>[0]) => {
     const sessionId = nativeSessionIdRef.current || learningAudioClient.getSnapshot()?.sessionId
@@ -1456,10 +1529,14 @@ function ListeningPlayerPage({
         <audio
           ref={audioRef}
           src={mediaUrl}
+          onLoadedMetadata={onLoadedMetadata}
           onTimeUpdate={onTimeUpdate}
           onPlay={() => setPlaying(true)}
           onPause={onPause}
-          onEnded={() => setPlaying(false)}
+          onEnded={() => {
+            setPlaying(false)
+            clearListeningResumePosition(topic.id)
+          }}
           preload="metadata"
           data-persistent-media
           hidden

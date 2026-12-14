@@ -40,6 +40,42 @@ export interface SyncOutboxItem<TPayload = unknown> {
   syncedAt?: string
 }
 
+/**
+ * 隔离（quarantine）：永久错误或超过重试上限的项不再自动重试，也不计入「待同步」。
+ * 用 nextRetryAt 的远期哨兵值表示，复用现有的 next_retry_at 列与 listDueOutbox 过滤，无需 schema 迁移。
+ */
+export const OUTBOX_QUARANTINE_AT = '9999-12-31T00:00:00.000Z'
+/** 录音上传的自动重试上限；超过后隔离，等用户手动重试。 */
+export const MAX_RECORDING_RETRIES = 8
+
+export function isOutboxQuarantined(item: Pick<SyncOutboxItem, 'nextRetryAt'>): boolean {
+  return Boolean(item.nextRetryAt && item.nextRetryAt >= OUTBOX_QUARANTINE_AT)
+}
+
+/** 本机永远无法恢复的录音错误：文件已丢失 / 元数据不存在。重试没有意义。 */
+const PERMANENT_RECORDING_MARKERS = [
+  '本机录音文件缺失',
+  '录音在本机不可用',
+  '录音文件缺失',
+  '录音内容为空',
+  // Capacitor Filesystem 读取不存在文件时的原生报错
+  'File does not exist',
+  'No such file',
+]
+
+export function isPermanentRecordingError(error: unknown): boolean {
+  const status = httpStatusOf(error)
+  if (status !== undefined && status >= 400 && status < 500 && ![401, 408, 409, 425, 429].includes(status)) return true
+  const message = serializeError(error)
+  return PERMANENT_RECORDING_MARKERS.some((marker) => message.includes(marker))
+}
+
+function httpStatusOf(error: unknown): number | undefined {
+  const value = error as any
+  const status = value?.response?.status ?? value?.cause?.response?.status ?? value?.status
+  return typeof status === 'number' ? status : undefined
+}
+
 export const syncOutbox = {
   async enqueue<TPayload>(input: {
     entityType: SyncEntityType
@@ -176,14 +212,41 @@ export const syncOutbox = {
     if (expected?.revision !== undefined) {
       if (item.revision !== expected.revision) return false
     } else if (expected?.updatedAt && item.updatedAt !== expected.updatedAt) return false
-    return localDb.patchOutbox(id, item.revision ?? 0, 'failed', serializeError(error),
+    const message = serializeError(error)
+    // 只对录音上传启用隔离：它的失败（文件丢失、账号/权限错误）重试多少次结果都一样，
+    // 其余类型（含笔记冲突重放）保持原有无限退避语义，避免关键进度被误隔离。
+    if (item.entityType === 'user_recording') {
+      const attempts = (item.retryCount ?? 0) + 1
+      const permanent = isPermanentRecordingError(error)
+      if (permanent || attempts >= MAX_RECORDING_RETRIES) {
+        const reason = permanent ? '已停止自动重试（本机无法恢复该录音）' : `已重试 ${attempts} 次，已停止自动重试`
+        return localDb.patchOutbox(id, item.revision ?? 0, 'failed', `${message}（${reason}）`, OUTBOX_QUARANTINE_AT)
+      }
+    }
+    return localDb.patchOutbox(id, item.revision ?? 0, 'failed', message,
       new Date(Date.now() + Math.min(3600000, 30000 * 2 ** Math.min(item.retryCount, 7))).toISOString())
+  },
+
+  /** 手动重试：把隔离项恢复为待同步，并清零重试计数，使其重新享有完整的重试额度。 */
+  async releaseQuarantined(types?: ReadonlySet<SyncEntityType>): Promise<number> {
+    const items = (await localDb.list<SyncOutboxItem>('outbox'))
+      .filter((item) => item.status === 'failed' && isOutboxQuarantined(item) && (!types || types.has(item.entityType)))
+    if (items.length === 0) return 0
+    const now = new Date().toISOString()
+    await localDb.commitLocalWrites(items.map((item) => ({
+      table: 'outbox' as const,
+      value: { ...item, status: 'pending' as const, retryCount: 0, nextRetryAt: now, updatedAt: now, revision: (item.revision ?? 0) + 1 },
+    })))
+    return items.length
   },
 }
 
 function serializeError(error: unknown): string {
   if (!error) return 'Unknown error'
-  if (error instanceof Error) return error.message
+  if (error instanceof Error) {
+    const status = (error as any)?.response?.status
+    return typeof status === 'number' && !error.message.includes(String(status)) ? `${status}: ${error.message}` : error.message
+  }
   if (typeof error === 'string') return error
   const value = error as any
   const status = value?.response?.status

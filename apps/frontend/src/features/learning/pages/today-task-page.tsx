@@ -216,6 +216,8 @@ export function TodayTaskPage() {
   const error = useDailyPracticeStore((s) => s.error)
   const submitting = useDailyPracticeStore((s) => s.submitting)
   const loadToday = useDailyPracticeStore((s) => s.loadToday)
+  const activateCachedPlan = useDailyPracticeStore((s) => s.activateCachedPlan)
+  const reloadEpoch = useDailyPracticeStore((s) => s.reloadEpoch)
   const waitForPendingWrites = useDailyPracticeStore((s) => s.waitForPendingWrites)
   const recordAttempt = useDailyPracticeStore((s) => s.recordAttempt)
   const recordRehearsalAttempt = useDailyPracticeStore((s) => s.recordRehearsalAttempt)
@@ -352,7 +354,7 @@ export function TodayTaskPage() {
       if (!cancelled) setReviewDebtCount(count)
     })
     return () => { cancelled = true }
-  }, [lastSyncedAt, plan])
+  }, [lastSyncedAt, plan?.date, plan?.runId])
 
   // 卡片只显示实时 SRS 待办，而非某个 Tab 的历史 run 快照，确保切换 Tab
   // 前后数值一致。计划本身的队列仍由 buildTodayPlan 单独控制。
@@ -361,13 +363,26 @@ export function TodayTaskPage() {
   useEffect(() => {
     if (loginRestorePending) return
     if (currentPlanReusable) return
+    // 命中内存缓存：同步还原目标模式的计划 / 状态机 / 热身会话，不清空、不重新 hydrate，
+    // 切换「今日复习 ↔ 今日练习」不再出现 loading。校验在 store 内后台完成。
+    const cached = activateCachedPlan(targetPackId, targetDate, planMode, planRunSeed > 0)
+    if (cached) {
+      warmupSessionHydratedKeyRef.current = `today-warmup:${cached.runId}`
+      setReviewRunNonce(0)
+      return
+    }
     clearWarmupSession()
     setReviewRunNonce(0)
     let cancelled = false
     loadToday(targetPackId, targetDate, planMode, planRunSeed > 0)
       .then(() => { if (cancelled) return })
     return () => { cancelled = true }
-  }, [clearWarmupSession, currentPlanReusable, loadToday, loginRestorePending, targetPackId, targetDate, planMode, planRunSeed])
+  }, [activateCachedPlan, clearWarmupSession, currentPlanReusable, loadToday, loginRestorePending, targetPackId, targetDate, planMode, planRunSeed])
+
+  // 后台校验发现缓存过期并重建后，需要重新恢复热身会话。
+  useEffect(() => {
+    warmupSessionHydratedKeyRef.current = null
+  }, [reloadEpoch])
 
   // 「稍后再练」只应在当前练习 run 内隐藏提示；路由切换后也要保持这一选择。
   useEffect(() => {
@@ -532,8 +547,9 @@ export function TodayTaskPage() {
     setPlaylistOpen(false)
     setRecordsOpen(false)
     setReviewRunNonce(0)
-    clearWarmupSession()
-  }, [clearWarmupSession, plan?.mode, setDailyPracticeLastMode, setSearchParams])
+    // 不在此处清空热身会话：离开的一侧要先被 store 暂存，随后由加载 effect 决定
+    // 还原缓存（命中）或清空并重新加载（未命中）。
+  }, [plan?.mode, setDailyPracticeLastMode, setSearchParams])
 
   const syncTodayTask = useCallback(async () => {
     const userId = session?.user?.id

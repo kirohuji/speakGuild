@@ -1,8 +1,11 @@
 import { describe, expect, it } from 'vitest'
 import {
+  captureTodayPracticeSnapshot,
   deriveTodayPractice,
   initialTodayPracticeState,
+  restoreTodayPracticeSnapshot,
   todayPracticeReducer,
+  useTodayPracticeStore,
   type StoredTodayRunFacts,
 } from '../today-practice.store'
 
@@ -144,5 +147,28 @@ describe('today practice V2.5.1 state machine', () => {
     expect([...state.attemptedIds]).toEqual(['a'])
     expect([...state.unresolvedIds]).toEqual(['a'])
     expect(state.submissionStatus).toBe('dirty')
+  })
+})
+
+describe('today mode switch snapshots', () => {
+  it('restores each mode exactly as it was left, without sharing mutable state', () => {
+    let practice = todayPracticeReducer(initialTodayPracticeState, { type: 'RUN_LOADED', run: run('practice') })
+    practice = todayPracticeReducer(practice, { type: 'INITIAL_RECALL_ATTEMPT', stepId: 'a', outcome: 'incorrect', assistance: 'none' })
+    const snapshot = captureTodayPracticeSnapshot(practice)
+
+    useTodayPracticeStore.getState().reset()
+    useTodayPracticeStore.getState().dispatch({ type: 'RUN_LOADED', run: run('review') })
+    expect(useTodayPracticeStore.getState().runId).toBe('run-review')
+
+    restoreTodayPracticeSnapshot(snapshot)
+    const restored = useTodayPracticeStore.getState()
+    expect(restored.runId).toBe('run-practice')
+    expect(restored.attemptedIds.has('a')).toBe(true)
+    expect(restored.unresolvedIds.has('a')).toBe(true)
+    expect(restored.initialRecallResults.a).toMatchObject({ score: 'miss' })
+
+    // Later mutations of the live store must not leak into the saved snapshot.
+    useTodayPracticeStore.getState().dispatch({ type: 'INITIAL_RECALL_ATTEMPT', stepId: 'b', outcome: 'correct', assistance: 'none' })
+    expect(snapshot.attemptedIds.has('b')).toBe(false)
   })
 })

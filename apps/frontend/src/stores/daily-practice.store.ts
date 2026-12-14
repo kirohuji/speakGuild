@@ -8,8 +8,12 @@ import {
 import { useWarmupSessionStore, type WarmupRecordEntry } from '@/stores/warmup-session.store'
 import { refreshLearningBadgeFromTodayRun } from '@/lib/native/learning-reminder'
 import { syncOutbox } from '@/lib/offline/sync-outbox'
+import { localDateKey } from '@/lib/date/calendar-date'
+import { useOfflineSyncStore } from '@/stores/offline-sync.store'
 import {
+  captureTodayPracticeSnapshot,
   deriveTodayPractice,
+  restoreTodayPracticeSnapshot,
   serializeTodayRunFacts,
   toInitialSrsRating,
   toPracticeRemediationSrsRating,
@@ -17,6 +21,7 @@ import {
   type AssistanceLevel,
   type AttemptOutcome,
   type StoredTodayRunFacts,
+  type TodayPracticeState,
 } from '@/stores/today-practice.store'
 
 interface DailyPracticeState {
@@ -26,7 +31,14 @@ interface DailyPracticeState {
   loading: boolean
   error: string | null
   submitting: boolean
+  /** 后台校验发现缓存失效并重建时递增，页面据此重新恢复热身会话。 */
+  reloadEpoch: number
   loadToday: (targetPackId?: string | null, targetDate?: string | null, mode?: DailyPracticePlanMode, forceNew?: boolean) => Promise<void>
+  /**
+   * 同步切换到已缓存的计划（含状态机 / 热身会话内存快照），命中返回该 plan，
+   * 未命中返回 null（调用方回退到 loadToday）。命中后在后台做轻量校验。
+   */
+  activateCachedPlan: (targetPackId: string | null, targetDate: string | null, mode: DailyPracticePlanMode, forceNew?: boolean) => DailyPracticePlan | null
   recordAttempt: (step: ScheduledDailyPracticeItem, outcome: AttemptOutcome, assistance: AssistanceLevel) => Promise<void>
   recordRehearsalAttempt: (stepId: string, outcome: AttemptOutcome, assistance: AssistanceLevel) => Promise<void>
   openMainSession: (startStepId?: string | null, options?: { stepIds?: string[]; includeAttempted?: boolean }) => void
@@ -82,29 +94,113 @@ async function hydratePlanIntoStore(plan: DailyPracticePlan) {
   return plan
 }
 
+/** 离开某个计划前暂存其状态机与热身会话（内存），切回时可同步还原。 */
+interface RunSnapshot {
+  machine: TodayPracticeState
+  warmup: Pick<ReturnType<typeof useWarmupSessionStore.getState>, 'stepStates' | 'records' | 'attemptHistory'>
+}
+const runSnapshots = new Map<string, RunSnapshot>()
+/** 空队列计划只在「同步状态戳」未变时才可复用；同步后再次进入会重建。 */
+const emptyPlanStamps = new Map<string, string>()
+/** 最近一次解析出的当前学习包（undefined = 尚未解析过）。 */
+let lastResolvedPackId: string | null | undefined
+
+function syncStamp() {
+  const sync = useOfflineSyncStore.getState()
+  return `${sync.lastSyncedAt ?? ''}|${sync.lastPulledDailyPracticeRunIds.join(',')}`
+}
+
+function stashActiveRun(plan: DailyPracticePlan | null) {
+  if (!plan) return
+  const machine = useTodayPracticeStore.getState()
+  if (machine.runId !== plan.runId) return
+  const warmup = useWarmupSessionStore.getState()
+  runSnapshots.set(plan.runId, {
+    machine: captureTodayPracticeSnapshot(machine),
+    warmup: { stepStates: warmup.stepStates, records: warmup.records, attemptHistory: warmup.attemptHistory },
+  })
+}
+
+function clearRunCaches() {
+  runSnapshots.clear()
+  emptyPlanStamps.clear()
+  lastResolvedPackId = undefined
+}
+
 export const useDailyPracticeStore = create<DailyPracticeState>((set, get) => ({
   plan: null,
   plansByMode: {},
   loading: false,
   error: null,
   submitting: false,
+  reloadEpoch: 0,
+
+  activateCachedPlan(targetPackId, targetDate, mode, forceNew = false) {
+    stashActiveRun(get().plan)
+    if (forceNew || lastResolvedPackId === undefined) return null
+    const packId = targetPackId ?? lastResolvedPackId
+    const key = planCacheKey(mode, targetDate, packId)
+    const cached = get().plansByMode[key]
+    if (!cached) return null
+    if (cached.date !== (targetDate || localDateKey())) return null
+    if (cached.scheduledItemIds.length === 0 && emptyPlanStamps.get(key) !== syncStamp()) return null
+    const snapshot = runSnapshots.get(cached.runId)
+    if (!snapshot) return null
+
+    restoreTodayPracticeSnapshot(snapshot.machine)
+    useWarmupSessionStore.setState({ ...snapshot.warmup })
+    set({ plan: cached, loading: false, error: null })
+
+    // 后台轻量校验：学习包 / activeRunId / 本地事实是否与缓存一致；不一致才丢弃缓存重建。
+    void (async () => {
+      const stillActive = () => get().plan?.runId === cached.runId
+      const dropAndReload = async () => {
+        runSnapshots.delete(cached.runId)
+        emptyPlanStamps.delete(key)
+        const { [key]: _dropped, ...rest } = get().plansByMode
+        set((state) => ({ plansByMode: rest, reloadEpoch: state.reloadEpoch + 1 }))
+        useWarmupSessionStore.getState().clearSession()
+        await get().loadToday(targetPackId, targetDate, mode)
+      }
+      try {
+        const resolvedPackId = targetPackId
+          ?? await dailyPracticeRepository.getActivePracticePackId().catch(() => null)
+        if (!stillActive()) return
+        if (resolvedPackId !== packId) { await dropAndReload(); return }
+        const activeRunId = await dailyPracticeRepository.getActiveRunId(mode, targetDate, resolvedPackId).catch(() => null)
+        if (!stillActive()) return
+        if (activeRunId && activeRunId !== cached.runId) { await dropAndReload(); return }
+        if (await get().checkRunChangedLocally()) {
+          if (!stillActive()) return
+          await dropAndReload()
+        }
+      } catch (error) {
+        console.warn('[daily-practice] cached plan validation failed:', error)
+      }
+    })()
+    return cached
+  },
 
   async loadToday(targetPackId, targetDate, mode = 'practice', forceNew = false) {
+    stashActiveRun(get().plan)
     set({ loading: true, error: null })
     try {
       // 未显式指定学习包时，由“当前激活学习包”决定构建内容 → 把它纳入缓存
       // 维度。这样在学习计划页切换学习包后，下次 loadToday 的缓存 key 自然
       // 变化并重建，而不是复用旧学习包的计划；切 Tab（同包）仍命中缓存。
+      const stampBeforeBuild = syncStamp()
       const resolvedPackId = targetPackId
         ?? await dailyPracticeRepository.getActivePracticePackId().catch(() => null)
+      lastResolvedPackId = resolvedPackId
       const cacheKey = planCacheKey(mode, targetDate, resolvedPackId)
       const cachedPlan = get().plansByMode[cacheKey]
       // 切换「今日复习 ↔ 今日练习」时，目标模式的 plan 通常已经构建过。只要
       // 本地 run 还在，就直接复用缓存：完全跳过 buildTodayPlan（不再请求
       // 服务端、也就没有旧快照覆盖本地数据的风险），从本地 facts 恢复进度。
       // 空队列不能长期作为缓存真相：同步、跨设备答题或到达新的到期日后，
-      // 它可能已变成有待复习题的队列。非空队列仍正常复用，避免切 Tab 重建。
-      if (cachedPlan && !forceNew && cachedPlan.scheduledItemIds.length > 0) {
+      // 它可能已变成有待复习题的队列，因此只在同步状态戳未变时复用。
+      if (cachedPlan && !forceNew
+        && (cachedPlan.scheduledItemIds.length > 0 || emptyPlanStamps.get(cacheKey) === stampBeforeBuild)) {
         const activeRunId = await dailyPracticeRepository
           .getActiveRunId(mode, targetDate, resolvedPackId)
           .catch(() => null)
@@ -123,6 +219,8 @@ export const useDailyPracticeStore = create<DailyPracticeState>((set, get) => ({
       // （手动同步按钮 / 自动同步 / 登录同步）负责。
       const plan = await dailyPracticeRepository.buildTodayPlan(targetPackId, targetDate, mode, { forceNew })
       const hydrated = await hydratePlanIntoStore(plan)
+      if (hydrated.scheduledItemIds.length === 0) emptyPlanStamps.set(cacheKey, stampBeforeBuild)
+      else emptyPlanStamps.delete(cacheKey)
       set({ plan: hydrated, plansByMode: { ...get().plansByMode, [cacheKey]: hydrated }, loading: false })
     } catch (error: any) {
       set({ error: error?.message || '加载失败', loading: false, plan: null })
@@ -264,6 +362,7 @@ export const useDailyPracticeStore = create<DailyPracticeState>((set, get) => ({
     // A pack can be quit/uninstalled while Today is open. Keeping `plan` here
     // lets the page's reuse guard render that removed pack until navigation.
     useTodayPracticeStore.getState().reset()
+    clearRunCaches()
     set({ plan: null, plansByMode: {} })
   },
 
@@ -322,6 +421,7 @@ export const useDailyPracticeStore = create<DailyPracticeState>((set, get) => ({
 
   reset() {
     useTodayPracticeStore.getState().reset()
+    clearRunCaches()
     set({ plan: null, plansByMode: {}, loading: false, error: null, submitting: false })
   },
 }))
