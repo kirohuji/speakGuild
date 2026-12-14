@@ -45,7 +45,7 @@ describe('learning badge', () => {
     await refreshLearningBadgeFromTodayRun()
     await refreshLearningBadgeFromTodayRun()
     expect(mocks.set.mock.calls).toEqual([[{ count: 1 }], [{ count: 2 }]])
-    expect(mocks.plan).toHaveBeenCalledWith(undefined, undefined, 'practice', { readOnly: true })
+    expect(mocks.plan).toHaveBeenCalledWith(undefined, undefined, 'practice', { readOnly: true, scheduleOnly: true })
   })
 
   it('clears the badge when both queues are complete', async () => {

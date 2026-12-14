@@ -1,14 +1,15 @@
-import { sentenceBuildingPrompts } from '@/features/practice/lib/warmup-reference'
 import { prepareRecordingPayload } from './user-recordings'
 import { upsertWarmupRecordEntries } from './warmup-record-index'
-import type { UnitDetail } from '@/features/learning/api/learning-api'
 import { dailyPracticeApi } from '@/features/practice/api/english-practice-api'
 import type { WarmupRecordEntry, WarmupScore } from '@/stores/warmup-session.store'
 import { usePreferencesStore } from '@/stores/preferences.store'
 import { refreshLearningBadgeFromTodayRun } from '@/lib/native/learning-reminder'
-import { learningPackService } from './learning-pack.service'
-import { learningRepository } from './learning.repository'
-import { ensurePackProjection, readPracticeSource, readUnitSummary } from './learning-pack-read-model'
+import { invalidatePracticeIndex } from './daily-practice/practice-index'
+import { loadPracticeContext, resolvePracticeContext, type PracticeContext } from './daily-practice/schedule'
+import { getPracticeIndex } from './daily-practice/practice-index'
+import { loadPracticePackSummary, type PracticePackSummary } from './daily-practice/scope'
+import { materializeSteps, type ScheduledRef } from './daily-practice/materialize'
+import { applyProgressToPlan, buildTopicStats } from './daily-practice/stats'
 import { practiceRepository } from './practice.repository'
 import { localDb } from './unified-storage'
 import { syncOutbox } from './sync-outbox'
@@ -110,7 +111,8 @@ export interface DailyPracticePlan {
   configFingerprint: string
   availableReviewCount: number
   practicePoolCount: number
-  units: UnitDetail[]
+  /** 参与本次计划的学习包摘要（不再携带整包内容） */
+  units: PracticePackSummary[]
   steps: ScheduledDailyPracticeItem[]
   topicStats: TopicDailyPracticeStats[]
   scheduledItemIds: string[]
@@ -427,16 +429,7 @@ function scoreRank(score?: string | null) {
   return 0
 }
 
-function typeLabel(type: string, item: any) {
-  if (type === 'chunk_substitution') return (item.kind ?? 'chunk') === 'word' ? '词汇替换' : '句块替换'
-  if (type === 'vocab_drill') return '词汇输出'
-  if (type === 'vocab_sentence_building') return '一词多句'
-  if (type === 'pattern_drill') return '句型操练'
-  if (type === 'sentence_decomposition') return '句子拆解'
-  return '知识点练习'
-}
-
-function emptyProgress(candidate: DailyPracticeCandidate, date: string): DailyPracticeProgress {
+function emptyProgress(candidate: Pick<DailyPracticeCandidate, 'itemId' | 'packId' | 'topicId' | 'type'>, date: string): DailyPracticeProgress {
   return {
     id: candidate.itemId,
     itemId: candidate.itemId,
@@ -577,199 +570,6 @@ function createTodayRunSyncPayload(params: {
   }
 }
 
-function buildCandidates(unit: UnitDetail): DailyPracticeCandidate[] {
-  const candidates: DailyPracticeCandidate[] = []
-  for (const topic of unit.trainingTopics ?? []) {
-    const outputTraining = topic.metadata?.outputTraining
-    const pipeline = outputTraining?.enabled === false
-      ? []
-      : (outputTraining?.pipeline ?? [])
-    for (const item of pipeline) {
-      const type = item.type
-      const push = (prompt: any, promptIndex: number, extra: Partial<DailyPracticeCandidate> & { pattern?: any } = {}) => {
-        const itemId = createWarmupPracticeItemId({
-          packId: unit.id,
-          topicId: topic.id,
-          type,
-          item,
-          prompt,
-          pattern: (extra as any).pattern,
-        })
-        candidates.push({
-          itemId,
-          packId: unit.id,
-          packTitle: unit.title,
-          topicId: topic.id,
-          topicTitle: topic.title,
-          type,
-          item,
-          prompt,
-          promptIndex,
-          label: item.title || item.chunk || item.pattern || prompt?.zh || '知识点练习',
-          displayLabel: typeLabel(type, item),
-          headerContent: item.chunk || item.pattern || item.vocabWord || prompt?.targetWords?.join(', ') || prompt?.promptZh || item.levels?.[0]?.en || item.fullSentence || item.title || '',
-          ...extra,
-        })
-      }
-
-      if (type === 'chunk_substitution') {
-        for (const [idx, prompt] of (item.items ?? []).entries()) push(prompt, idx)
-      } else if (type === 'vocab_drill') {
-        for (const [idx, prompt] of (item.vocabs ?? []).entries()) push(prompt, idx)
-      } else if (type === 'vocab_sentence_building') {
-        for (const [patternIndex, pattern] of (item.patterns ?? []).entries()) {
-          for (const [idx, prompt] of sentenceBuildingPrompts<any>(pattern).entries()) push({ ...prompt, pattern }, idx, {
-            pattern,
-            patternIndex,
-            label: `${item.vocabWord || '词汇'} + ${pattern.chunk || item.vocabWord || ''}`,
-            headerContent: item.vocabWord || pattern.chunk || prompt.zh || '',
-          })
-        }
-      } else if (type === 'pattern_drill') {
-        for (const [idx, prompt] of (item.items ?? []).entries()) push(prompt, idx)
-      } else if (type === 'sentence_decomposition') {
-        push({ levels: item.levels, fullSentence: item.fullSentence }, 0)
-      }
-    }
-  }
-  return candidates
-}
-
-async function loadPracticeUnit(unitId: string): Promise<UnitDetail | null> {
-  let summary = await readUnitSummary(unitId)
-  if (!summary) {
-    const ready = await ensurePackProjection(unitId)
-    if (!ready) return null
-    summary = await readUnitSummary(unitId)
-  }
-  if (!summary || summary.contentMode === 'story' || summary.contentMode === 'nqtr' || (summary.practiceItemCount ?? 0) === 0) return null
-  return readPracticeSource(unitId) as Promise<UnitDetail | null>
-}
-
-async function loadCandidateUnits(scope: DailyPracticeScope, targetPackId?: string | null): Promise<UnitDetail[]> {
-  // Today 的候选题、计划和角标都必须来自同一份本地包快照；这里绝不为了
-  // 显示/构建计划临时请求后端，避免服务端旧进度或网络时序改变本地口径。
-  const myUnits = await learningRepository.getCachedMyUnits().catch(() => [])
-  const packs = await learningPackService.listInstalled().catch(() => [])
-  const installedIds = new Set(
-    packs.filter((pack) => pack.status === 'installed').map((pack) => pack.packId),
-  )
-  const enrolledIds = new Set(myUnits.map((u) => u.id))
-
-  if (targetPackId) {
-    if (!enrolledIds.has(targetPackId) || !installedIds.has(targetPackId)) return []
-    const detail = await loadPracticeUnit(targetPackId)
-    return detail ? [detail] : []
-  }
-
-  const eligibleIds = myUnits.map((unit) => unit.id).filter((id) => installedIds.has(id))
-  if (eligibleIds.length === 0) return []
-
-  const summaries = await Promise.all(eligibleIds.map(async (id) => ({ id, summary: await readUnitSummary(id) })))
-  const readyIds = summaries
-    .filter((item) => item.summary && item.summary.contentMode !== 'story' && item.summary.contentMode !== 'nqtr' && (item.summary.practiceItemCount ?? 0) > 0)
-    .map((item) => item.id)
-  for (const item of summaries) {
-    if (!item.summary) void ensurePackProjection(item.id).catch(() => {})
-  }
-
-  const activePackId = await getActivePracticePackId()
-  const selectedPackIds = readyIds.length === 0
-    ? [eligibleIds.includes(activePackId ?? '') ? activePackId! : eligibleIds[0]]
-    : scope === 'mixed'
-      ? readyIds
-      : [readyIds.includes(activePackId ?? '') ? activePackId! : readyIds[0]].filter(Boolean)
-
-  if (scope === 'single' && selectedPackIds[0] && selectedPackIds[0] !== activePackId) {
-    await setActivePracticePackId(selectedPackIds[0])
-  }
-
-  const details = (await Promise.all(selectedPackIds.map((id) => loadPracticeUnit(id)))).filter(Boolean) as UnitDetail[]
-  return details
-}
-
-type PracticeCandidateContext = {
-  scope: DailyPracticeScope
-  units: UnitDetail[]
-  candidates: DailyPracticeCandidate[]
-  packIds: string[]
-  itemIds: Set<string>
-}
-
-/** The sole eligibility gate for Today plans, review counts, and review runs. */
-async function resolvePracticeCandidateContext(
-  scope: DailyPracticeScope,
-  targetPackId?: string | null,
-): Promise<PracticeCandidateContext> {
-  const units = await loadCandidateUnits(scope, targetPackId)
-  const candidates = units.flatMap(buildCandidates)
-  return {
-    scope,
-    units,
-    candidates,
-    packIds: units.map((unit) => unit.id),
-    itemIds: new Set(candidates.map((candidate) => candidate.itemId)),
-  }
-}
-
-function buildTopicStats(
-  units: UnitDetail[],
-  candidates: DailyPracticeCandidate[],
-  progressMap: Map<string, DailyPracticeProgress>,
-  scheduled: ScheduledDailyPracticeItem[],
-  date: string,
-): TopicDailyPracticeStats[] {
-  const scheduledByTopic = new Map<string, ScheduledDailyPracticeItem[]>()
-  for (const step of scheduled) {
-    scheduledByTopic.set(step.topicId, [...(scheduledByTopic.get(step.topicId) ?? []), step])
-  }
-  return units.flatMap((unit) => (unit.trainingTopics ?? []).map((topic) => {
-    const topicCandidates = candidates.filter((candidate) => candidate.topicId === topic.id)
-    const total = topicCandidates.length
-    const progresses = topicCandidates.map((candidate) => progressMap.get(candidate.itemId) ?? emptyProgress(candidate, date))
-    const doneTodayCount = progresses.filter((p) => p.lastPracticedAt?.slice(0, 10) === date).length
-    const masteredCount = progresses.filter((p) => p.status === 'mastered').length
-    const practicedCount = progresses.filter((p) => (p.bestScoreRank ?? 0) >= 2).length
-    const scheduledSteps = scheduledByTopic.get(topic.id) ?? []
-    const overdueCount = scheduledSteps.filter((s) => s.scheduleStatus === 'overdue').length
-    const todayReviewCount = scheduledSteps.filter((s) => s.scheduleStatus === 'review').length
-    const todayNewCount = scheduledSteps.filter((s) => s.scheduleStatus === 'new').length
-    const status: DailyPracticeStatus = overdueCount > 0
-      ? 'overdue'
-      : scheduledSteps.length > 0 && scheduledSteps.every((s) => s.scheduleStatus === 'done')
-        ? 'done'
-        : todayReviewCount > 0
-          ? 'review'
-          : todayNewCount > 0
-            ? 'new'
-            : masteredCount > 0 && masteredCount === total
-              ? 'mastered'
-              : 'new'
-    return {
-      topicId: topic.id,
-      topicTitle: topic.title,
-      packId: unit.id,
-      packTitle: unit.title,
-      activeChunksCount: topic.activeChunks?.length ?? 0,
-      vocabCount: topic.vocabularies?.length ?? 0,
-      chunkCount: topic.activeChunks?.length ?? 0,
-      patternCount: topic.sentencePatterns?.length ?? 0,
-      suggestedDurationSec: topic.suggestedDurationSec,
-      difficulty: topic.difficulty,
-      totalCount: total,
-      todayNewCount,
-      todayReviewCount,
-      overdueCount,
-      doneTodayCount,
-      scheduledTodayCount: scheduledSteps.length,
-      masteredCount,
-      practicedCount,
-      topicWarmupProgress: total > 0 ? Math.min(100, Math.round((practicedCount / total) * 100)) : 0,
-      status,
-    }
-  }))
-}
-
 function shuffleItems<T>(items: T[]) {
   const shuffled = [...items]
   for (let i = shuffled.length - 1; i > 0; i -= 1) {
@@ -818,6 +618,30 @@ export async function pullRemoteDailyProgress(itemIds?: string[]): Promise<void>
   }
 }
 
+/** 今日任务所有读路径的唯一入口：范围 + 持久化索引。只读，不改 active 指针。 */
+async function resolveContext(scope: DailyPracticeScope, targetPackId?: string | null): Promise<PracticeContext> {
+  return resolvePracticeContext(scope, targetPackId, await getActivePracticePackId())
+}
+
+/**
+ * 按 pack_id 取本次范围内的全部进度（每个包一次索引查询，不再把几千个 itemId
+ * 拼成 IN 列表）。pack_id 为空的历史行单独补查一次，避免丢进度。
+ */
+async function loadProgressMap(context: PracticeContext): Promise<Map<string, DailyPracticeProgress>> {
+  const progressMap = new Map<string, DailyPracticeProgress>()
+  if (context.itemIds.size === 0) return progressMap
+  const groups = await Promise.all([
+    ...context.packIds.map((packId) => localDb.findByIndex<DailyPracticeProgress>('daily_practice_items', 'pack_id', packId)),
+    localDb.findByIndex<DailyPracticeProgress>('daily_practice_items', 'pack_id', null),
+  ])
+  for (const group of groups) {
+    for (const progress of group) {
+      if (context.itemIds.has(progress.itemId)) progressMap.set(progress.itemId, progress)
+    }
+  }
+  return progressMap
+}
+
 export const dailyPracticeRepository = {
   async getActivePracticePackId() {
     return getActivePracticePackId()
@@ -836,7 +660,7 @@ export const dailyPracticeRepository = {
     const preferences = usePreferencesStore.getState()
     const packScope: DailyPracticeScope =
       mode === 'review' && preferences.dailyPracticeMixedPacks ? 'mixed' : 'single'
-    const context = await resolvePracticeCandidateContext(
+    const context = await resolveContext(
       packScope,
       targetPackId ?? (packScope === 'single' ? await getActivePracticePackId() : null),
     )
@@ -860,12 +684,13 @@ export const dailyPracticeRepository = {
     const date = normalizePlanDate(targetDate)
     const preferences = usePreferencesStore.getState()
     const scope = requestedScope ?? (preferences.dailyPracticeMixedPacks ? 'mixed' : 'single')
-    const context = await resolvePracticeCandidateContext(scope)
+    const context = await resolveContext(scope)
     if (context.itemIds.size === 0) return 0
-    const [progresses, runs] = await Promise.all([
-      localDb.findByIndexIn<DailyPracticeProgress>('daily_practice_items', 'item_id', [...context.itemIds]),
+    const [progressMap, runs] = await Promise.all([
+      loadProgressMap(context),
       localDb.findByIndex<StoredDailyPracticeRun>('daily_practice_runs', 'date', date),
     ])
+    const progresses = [...progressMap.values()]
     const reviewRuns = runs.filter((run) =>
       run.id !== ACTIVE_DAILY_PRACTICE_PACK_ID
       && run.mode === 'review'
@@ -886,20 +711,28 @@ export const dailyPracticeRepository = {
    * of truth. This never creates a run or changes its queue; it only keeps UI
    * projections (steps, topic cards, review debt) current after an answer.
    */
-  async refreshPlanProgress(plan: DailyPracticePlan): Promise<DailyPracticePlan> {
-    const candidates = plan.units.flatMap(buildCandidates)
-    const [progresses, reviewDebt] = await Promise.all([
-      localDb.findByIndexIn<DailyPracticeProgress>('daily_practice_items', 'item_id', candidates.map((item) => item.itemId)),
+  /** 同步的增量补丁：答完一道题后只改它所在话题的计数；找不到该 step 返回 null。 */
+  applyProgressToPlan(plan: DailyPracticePlan, progress: DailyPracticeProgress): DailyPracticePlan | null {
+    return applyProgressToPlan(plan, progress, scheduleStatus)
+  },
+
+  async refreshPlanProgress(plan: DailyPracticePlan, changed?: DailyPracticeProgress): Promise<DailyPracticePlan> {
+    // 答题后只改了一道题：增量补丁（O(该话题的排程题数)），只需重算复习债。
+    if (changed) {
+      const patched = applyProgressToPlan(plan, changed, scheduleStatus)
+      if (patched) return { ...patched, availableReviewCount: await this.getReviewDebtCount(plan.date, plan.scope) }
+    }
+    // 兜底：按索引 + 进度完整重算，但不再枚举/解析整包内容。
+    const context = await loadPracticeContext(plan.scope, plan.units)
+    const [progressMap, reviewDebt] = await Promise.all([
+      loadProgressMap(context),
       this.getReviewDebtCount(plan.date, plan.scope),
     ])
-    const candidateById = new Map(candidates.map((candidate) => [candidate.itemId, candidate]))
-    const progressById = new Map(progresses.map((progress) => [progress.itemId, progress]))
     const steps = plan.steps.map((previous) => {
-      const candidate = candidateById.get(previous.itemId) ?? previous
-      const progress = progressById.get(previous.itemId) ?? previous.progress
-      return { ...candidate, progress, scheduleStatus: scheduleStatus(progress, plan.date) }
+      const progress = progressMap.get(previous.itemId) ?? previous.progress
+      return { ...previous, progress, scheduleStatus: scheduleStatus(progress, plan.date) }
     })
-    const topicStats = buildTopicStats(plan.units, candidates, progressById, steps, plan.date)
+    const topicStats = buildTopicStats(context, progressMap, steps, plan.date)
     return { ...plan, steps, topicStats, availableReviewCount: reviewDebt }
   },
 
@@ -913,7 +746,7 @@ export const dailyPracticeRepository = {
     mode: DailyPracticePlanMode,
     scope: DailyPracticeScope = mode === 'review' && usePreferencesStore.getState().dailyPracticeMixedPacks ? 'mixed' : 'single',
   ): Promise<DailyPracticeRunSummary | null> {
-    const context = await resolvePracticeCandidateContext(scope)
+    const context = await resolveContext(scope)
     if (context.itemIds.size === 0) return null
     const run = (await localDb.findByIndex<StoredDailyPracticeRun>('daily_practice_runs', 'date', date))
       .filter((item) => item.id !== ACTIVE_DAILY_PRACTICE_PACK_ID
@@ -930,8 +763,9 @@ export const dailyPracticeRepository = {
   },
 
   async setActivePracticePackId(packId: string) {
-    const detail = await loadPracticeUnit(packId)
-    if (!detail || buildCandidates(detail).length === 0) {
+    const pack = await loadPracticePackSummary(packId)
+    const index = pack ? await getPracticeIndex(packId) : null
+    if (!pack || !index || index.itemCount === 0) {
       throw new Error('当前学习包没有可执行的知识点练习')
     }
     await setActivePracticePackId(packId)
@@ -942,7 +776,14 @@ export const dailyPracticeRepository = {
     targetPackId?: string | null,
     targetDate?: string | null,
     mode: DailyPracticePlanMode = 'practice',
-    options: { forceNew?: boolean; readOnly?: boolean } = {},
+    options: {
+      forceNew?: boolean
+      readOnly?: boolean
+      /** 只排程不物化：不读取题目内容、不统计话题（角标等只需要 runId/数量的调用方） */
+      scheduleOnly?: boolean
+      /** 内部：索引过期后的重试标记 */
+      staleRetried?: boolean
+    } = {},
   ): Promise<DailyPracticePlan> {
     const date = normalizePlanDate(targetDate)
     const preferences = usePreferencesStore.getState()
@@ -977,13 +818,17 @@ export const dailyPracticeRepository = {
       ?? (packScope === 'single' && recoveredRun?.packIds.length === 1
         ? recoveredRun.packIds[0]
         : null)
-    let context = await resolvePracticeCandidateContext(packScope, targetPackId ?? recoveredPackId)
+    let context = await resolveContext(packScope, targetPackId ?? recoveredPackId)
     // 旧 run 可能属于已经卸载/退出的包。它不能阻塞 Today 自动回退到
     // 当前仍有效的练习包；显式 URL 指定的包则保持严格失败，不做回退。
     if (!targetPackId && recoveredPackId && context.itemIds.size === 0) {
-      context = await resolvePracticeCandidateContext(packScope)
+      context = await resolveContext(packScope)
     }
-    const { units, candidates, packIds } = context
+    // 读路径不写 active 指针；真正构建并落盘计划的这里才修正它。
+    if (!options.readOnly && !options.scheduleOnly && context.activePackFix) {
+      await setActivePracticePackId(context.activePackFix)
+    }
+    const { packs: units, refs: candidates, packIds } = context
     const packIdsKey = packKey(packIds)
     const allRuns = (await localDb.findByIndex<StoredDailyPracticeRun>('daily_practice_runs', 'pack_ids', packIdsKey))
       .filter((run) => run.id !== ACTIVE_DAILY_PRACTICE_PACK_ID && Array.isArray(run.scheduledItemIds))
@@ -1015,15 +860,9 @@ export const dailyPracticeRepository = {
       }
     }
 
-    const localProgress = await localDb.findByIndexIn<DailyPracticeProgress>(
-      'daily_practice_items',
-      'item_id',
-      candidates.map((candidate) => candidate.itemId),
-    )
-    const progressMap = new Map(localProgress.map((item) => [item.itemId, item]))
+    const progressMap = await loadProgressMap(context)
     const withStatus = candidates.map((candidate) => {
       const progress = progressMap.get(candidate.itemId) ?? emptyProgress(candidate, date)
-      progressMap.set(candidate.itemId, progress)
       return { candidate, progress, status: scheduleStatus(progress, date) }
     })
 
@@ -1103,17 +942,23 @@ export const dailyPracticeRepository = {
           goal: dailyGoal,
           getId: (item) => item.candidate.itemId,
         })
-    const scheduled = scheduledSource.map(({ candidate, progress, status }) => ({
-      ...candidate,
-      progress,
-      scheduleStatus: status,
-    }))
+    // 物化：只读取被排进队列的那几道题所在话题的内容。必须在落盘 run 之前完成：
+    // 索引过期（包被就地改写）时作废后重来，不会留下指向错位题目的 run。
+    const materialized = options.scheduleOnly
+      ? null
+      : await materializeSteps(context, scheduledSource.map(({ candidate, progress, status }) => ({
+        ref: candidate, progress, status,
+      } satisfies ScheduledRef)))
+    if (materialized && materialized.staleUnitIds.length > 0 && !options.staleRetried) {
+      await invalidatePracticeIndex(materialized.staleUnitIds)
+      return this.buildTodayPlan(targetPackId, targetDate, mode, { ...options, staleRetried: true })
+    }
 
     const now = new Date().toISOString()
     const run: StoredDailyPracticeRun = canReuseCachedRun ? cachedRun! : {
       id: createId('today_run'), date, scope: packScope, mode,
       dailyPracticeGoal: dailyGoal, reviewBatchSize, configFingerprint,
-      packIds, packIdsKey, scheduledItemIds: scheduled.map((step) => step.itemId),
+      packIds, packIdsKey, scheduledItemIds: scheduledSource.map((item) => item.candidate.itemId),
       attemptedItemIds: [], unresolvedItemIds: [], srsAppliedItemIds: [],
       initialRecallResults: {}, continuationResults: {}, remediationResults: {}, attemptHistory: [],
       createdAt: now, updatedAt: now, syncStatus: 'pending', submissionStatus: 'idle', activityMarked: false,
@@ -1129,7 +974,7 @@ export const dailyPracticeRepository = {
       void refreshLearningBadgeFromTodayRun().catch(() => {})
     }
 
-    return {
+    const plan: DailyPracticePlan = {
       runId: run.id,
       date,
       scope: packScope,
@@ -1140,9 +985,15 @@ export const dailyPracticeRepository = {
       availableReviewCount: reviewBacklog.length,
       practicePoolCount: practicePool.length,
       units,
-      steps: scheduled,
-      topicStats: buildTopicStats(units, candidates, progressMap, scheduled, date),
+      steps: [],
+      topicStats: [],
       scheduledItemIds: run.scheduledItemIds,
+    }
+    if (!materialized) return plan
+    return {
+      ...plan,
+      steps: materialized.steps,
+      topicStats: buildTopicStats(context, progressMap, materialized.steps, date),
     }
   },
 

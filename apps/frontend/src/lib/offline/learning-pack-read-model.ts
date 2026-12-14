@@ -2,13 +2,14 @@ import type { TrainingTopicItem, UnitDetail } from '@/features/learning/api/lear
 import { localDb } from './unified-storage'
 import { learningContentRepository } from './learning-content.repository'
 import { insightListDiag } from './insight-list-diag'
-import { buildWarmupPracticeItemIds } from './warmup-practice-item-id'
+import { buildPracticeIndexRows } from './daily-practice/candidates'
+import { bumpPracticeIndexGeneration } from './daily-practice/practice-index-state'
 
 export const PACK_PROJECTION_VERSION = 1
 const PAGE_LIMIT = 100
 
 export type ContentKind = 'vocab' | 'chunk' | 'pattern'
-export type RowKind = 'summary' | 'scene' | 'card' | 'teaching' | 'pipeline'
+export type RowKind = 'summary' | 'scene' | 'card' | 'teaching' | 'pipeline' | 'practice_index' | 'practice_index_meta'
 
 type TopicSource = {
   topic: any
@@ -76,14 +77,29 @@ export function buildPackReadModel(unitDetail: any, topicDetails: any[]): PackRe
   const topics = (topicDetails ?? []).map(topicSource).filter((item) => item.topic?.id)
   const cards: PackReadModel['rows'] = []
   const extraRows: PackReadModel['rows'] = []
-  const practiceItemIds: string[] = []
   const teachingTopicIds: string[] = []
+  // 候选题枚举只做一次：itemId 既写进 summary，也写进持久化的 practice_index。
+  const practiceIndex = buildPracticeIndexRows(unitId, topics.map((source, index) => ({
+    id: source.topic.id,
+    metadata: source.topic.metadata,
+    sortOrder: index,
+    title: source.topic.title ?? '',
+    difficulty: source.topic.difficulty ?? '',
+    suggestedDurationSec: source.topic.suggestedDurationSec ?? 0,
+    vocabCount: (source.vocabularies ?? []).length,
+    chunkCount: (source.activeChunks ?? []).length,
+    patternCount: (source.sentencePatterns ?? []).length,
+  })))
+  const practiceItemIds: string[] = practiceIndex.itemIds
+  const itemIdsByTopic = new Map<string, string[]>()
+  for (const row of practiceIndex.rows) {
+    if (row.rowKind === 'practice_index') itemIdsByTopic.set(row.topicId, (row.entries as any[]).map((entry) => entry[0]))
+  }
 
   topics.forEach((source, index) => {
     const topic = source.topic
     const topicId = topic.id
-    const itemIds = buildWarmupPracticeItemIds(unitId, [{ id: topicId, metadata: topic.metadata }])
-    practiceItemIds.push(...itemIds)
+    const itemIds = itemIdsByTopic.get(topicId) ?? []
     const hasTeachingDocument = hasText(source.teachingMarkdown)
     if (hasTeachingDocument) teachingTopicIds.push(topicId)
     const vocabularies = source.vocabularies ?? []
@@ -251,7 +267,7 @@ export function buildPackReadModel(unitDetail: any, topicDetails: any[]): PackRe
   }
 
   return {
-    rows: [summary, scene, ...cards, ...extraRows],
+    rows: [summary, scene, ...cards, ...extraRows, ...practiceIndex.rows],
     topicCount: cards.length,
     practiceItemIds,
   }
@@ -260,13 +276,16 @@ export function buildPackReadModel(unitDetail: any, topicDetails: any[]): PackRe
 export async function writePackProjection(unitDetail: any, topicDetails: any[]) {
   const projection = buildPackReadModel(unitDetail, topicDetails)
   const unitId = unitDetail.id
+  // 包内容整体被替换：先后各递增一次世代号，正在进行的懒回填不会把旧内容写回。
+  bumpPracticeIndexGeneration(unitId)
   await localDb.deleteByIndex('downloaded_unit_details', 'unit_id', unitId)
   await localDb.delete('downloaded_unit_details', unitId)
   await localDb.putMany('downloaded_unit_details', projection.rows)
+  bumpPracticeIndexGeneration(unitId)
   return projection
 }
 
-async function listKind(unitId: string, rowKind: RowKind) {
+export async function listKind(unitId: string, rowKind: RowKind) {
   const rows: any[] = []
   let offset = 0
   let total = Number.POSITIVE_INFINITY

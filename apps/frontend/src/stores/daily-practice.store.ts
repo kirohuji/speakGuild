@@ -13,8 +13,10 @@ import { useOfflineSyncStore } from '@/stores/offline-sync.store'
 import {
   captureTodayPracticeSnapshot,
   deriveTodayPractice,
+  initialTodayPracticeState,
   restoreTodayPracticeSnapshot,
   serializeTodayRunFacts,
+  todayPracticeReducer,
   toInitialSrsRating,
   toPracticeRemediationSrsRating,
   useTodayPracticeStore,
@@ -39,6 +41,11 @@ interface DailyPracticeState {
    * 未命中返回 null（调用方回退到 loadToday）。命中后在后台做轻量校验。
    */
   activateCachedPlan: (targetPackId: string | null, targetDate: string | null, mode: DailyPracticePlanMode, forceNew?: boolean) => DailyPracticePlan | null
+  /**
+   * 空闲时后台构建另一个模式的计划并放进缓存（不触碰当前计划与状态机），
+   * 用户点 Tab 时即可同步激活。失败或被同步/失效打断都会静默丢弃。
+   */
+  prewarmMode: (targetPackId: string | null, targetDate: string | null, mode: DailyPracticePlanMode) => Promise<void>
   recordAttempt: (step: ScheduledDailyPracticeItem, outcome: AttemptOutcome, assistance: AssistanceLevel) => Promise<void>
   recordRehearsalAttempt: (stepId: string, outcome: AttemptOutcome, assistance: AssistanceLevel) => Promise<void>
   openMainSession: (startStepId?: string | null, options?: { stepIds?: string[]; includeAttempted?: boolean }) => void
@@ -121,10 +128,16 @@ function stashActiveRun(plan: DailyPracticePlan | null) {
   })
 }
 
+/** 正在后台预热的缓存 key；loadToday 遇到同 key 会先等它，避免并发重复建 run。 */
+const prewarming = new Map<string, Promise<void>>()
+/** 缓存世代：invalidatePlans / reset 后到达的预热结果必须丢弃。 */
+let cacheGeneration = 0
+
 function clearRunCaches() {
   runSnapshots.clear()
   emptyPlanStamps.clear()
   lastResolvedPackId = undefined
+  cacheGeneration += 1
 }
 
 export const useDailyPracticeStore = create<DailyPracticeState>((set, get) => ({
@@ -181,6 +194,36 @@ export const useDailyPracticeStore = create<DailyPracticeState>((set, get) => ({
     return cached
   },
 
+  prewarmMode(targetPackId, targetDate, mode) {
+    const task = (async () => {
+      // 优先用已解析的当前包，让登记 in-flight 的动作同步完成（loadToday 不会错过它）。
+      const resolvedPackId = targetPackId
+        ?? (lastResolvedPackId !== undefined ? lastResolvedPackId : await dailyPracticeRepository.getActivePracticePackId().catch(() => null))
+      const key = planCacheKey(mode, targetDate, resolvedPackId)
+      if (get().plansByMode[key]) return
+      const running = prewarming.get(key)
+      if (running) return running
+      const generation = cacheGeneration
+      const stampBefore = syncStamp()
+      const job = (async () => {
+        const plan = await dailyPracticeRepository.buildTodayPlan(targetPackId, targetDate, mode)
+        const facts = await dailyPracticeRepository.getRunFacts(plan.runId).catch(() => null)
+        // 同步或失效发生在构建期间，或别人已经填好缓存：丢弃，绝不覆盖更新的数据。
+        if (generation !== cacheGeneration || syncStamp() !== stampBefore || get().plansByMode[key]) return
+        // 只预热「尚未作答」的 run：这样空的热身会话快照就是准确的；
+        // 已有作答的 run 走正常 loadToday（从落盘记录恢复热身会话）。
+        if (facts && (facts.attemptedItemIds.length > 0 || facts.sessionStepIds.length > 0)) return
+        const machine = todayPracticeReducer(initialTodayPracticeState, { type: 'RUN_LOADED', run: facts ?? emptyFacts(plan) })
+        runSnapshots.set(plan.runId, { machine, warmup: { stepStates: {}, records: [], attemptHistory: [] } })
+        if (plan.scheduledItemIds.length === 0) emptyPlanStamps.set(key, stampBefore)
+        set((state) => ({ plansByMode: { ...state.plansByMode, [key]: plan } }))
+      })().finally(() => prewarming.delete(key))
+      prewarming.set(key, job)
+      return job
+    })()
+    return task.catch((error) => console.warn('[daily-practice] prewarm failed:', error))
+  },
+
   async loadToday(targetPackId, targetDate, mode = 'practice', forceNew = false) {
     stashActiveRun(get().plan)
     set({ loading: true, error: null })
@@ -193,6 +236,9 @@ export const useDailyPracticeStore = create<DailyPracticeState>((set, get) => ({
         ?? await dailyPracticeRepository.getActivePracticePackId().catch(() => null)
       lastResolvedPackId = resolvedPackId
       const cacheKey = planCacheKey(mode, targetDate, resolvedPackId)
+      // 同一目标正在后台预热：等它完成再决定复用还是重建，避免两次并发构建各建一个 run。
+      const warming = prewarming.get(cacheKey)
+      if (warming) await warming.catch(() => undefined)
       const cachedPlan = get().plansByMode[cacheKey]
       // 切换「今日复习 ↔ 今日练习」时，目标模式的 plan 通常已经构建过。只要
       // 本地 run 还在，就直接复用缓存：完全跳过 buildTodayPlan（不再请求
@@ -257,7 +303,7 @@ export const useDailyPracticeStore = create<DailyPracticeState>((set, get) => ({
       const recoverableRating = rating ?? (after.mode === 'practice' && remediation?.resolved ? toPracticeRemediationSrsRating(remediation) : null)
 
       if (recoverableRating && !after.srsAppliedIds.has(step.itemId)) {
-        await dailyPracticeRepository.applySrsRatingOnce({
+        const { progress: progressAfter } = await dailyPracticeRepository.applySrsRatingOnce({
           runId: planAtAttempt.runId, step, rating: recoverableRating, targetDate: planAtAttempt.date,
         })
         const persistedAfterSrs = {
@@ -271,16 +317,26 @@ export const useDailyPracticeStore = create<DailyPracticeState>((set, get) => ({
           dispatch({ type: 'SRS_APPLIED', stepId: step.itemId })
           after = useTodayPracticeStore.getState()
         }
-        const refreshedPlan = await dailyPracticeRepository.refreshPlanProgress(planAtAttempt)
+        // 增量补丁：只改这道题和它所在话题的计数，叠加在「当前」计划上（连续答题时
+        // planAtAttempt 可能已落后于前一次补丁）；找不到对应 step 时才完整重算。
+        const reviewDebt = await dailyPracticeRepository.getReviewDebtCount(planAtAttempt.date, planAtAttempt.scope)
+        const patch = (candidate: DailyPracticePlan) => {
+          const patched = dailyPracticeRepository.applyProgressToPlan(candidate, progressAfter)
+          return patched ? { ...patched, availableReviewCount: reviewDebt } : null
+        }
+        const current = get().plan
+        const patchedCurrent = current?.runId === planAtAttempt.runId ? patch(current) : null
+        const fallbackPlan = patchedCurrent ? null : await dailyPracticeRepository.refreshPlanProgress(planAtAttempt)
         set((state) => {
           if (state.plan?.runId !== planAtAttempt.runId) return state
+          const resolve = (candidate: DailyPracticePlan) => patch(candidate) ?? fallbackPlan ?? candidate
           const plansByMode = Object.fromEntries(
             Object.entries(state.plansByMode).map(([key, cached]) => [
               key,
-              cached.runId === planAtAttempt.runId ? refreshedPlan : cached,
+              cached.runId === planAtAttempt.runId ? resolve(cached) : cached,
             ]),
           )
-          return { plan: refreshedPlan, plansByMode }
+          return { plan: resolve(state.plan), plansByMode }
         })
         // My Learning reads the same SQLite progress projection. Refresh its
         // Zustand cache immediately without making a network request.

@@ -1,6 +1,7 @@
 import { localDb, type LocalWrite } from './unified-storage'
 import { serializeNotebookWrite } from './notebook-mutations'
 import { notifyLearningLibraryChanged } from './learning-content.repository'
+import { invalidatePracticeIndex } from './daily-practice/practice-index'
 
 export type InsightContentPatch = { description?: string; examples?: unknown }
 export type InsightContentKind = 'word' | 'chunk' | 'pattern'
@@ -73,6 +74,15 @@ export async function cacheInsightContentPatch(kind: InsightContentKind, id: str
     writes.push({ table: 'kv', value: { id: key(kind, contentId),
       patch: { ...previous?.patch, ...patch } } })
     await localDb.commitLocalWrites(writes)
+    // 就地改写了某个包的 pipeline/card 行：其练习索引里的定位坐标可能已失效，作废后懒回填。
+    const touchedUnits = new Set<string>()
+    for (const write of writes) {
+      const value = write.value as any
+      if (write.table === 'downloaded_unit_details' && value?.unitId && (value.rowKind === 'pipeline' || value.rowKind === 'card')) {
+        touchedUnits.add(String(value.unitId))
+      }
+    }
+    if (touchedUnits.size > 0) await invalidatePracticeIndex([...touchedUnits])
     notifyLearningLibraryChanged()
   })
 }

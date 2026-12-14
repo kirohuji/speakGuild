@@ -11,7 +11,7 @@ import {
 import { localDb } from './unified-storage'
 import { syncOutbox } from './sync-outbox'
 import { ApiRequestError } from '@/lib/request'
-import { buildWarmupPracticeItemIds } from './warmup-practice-item-id'
+import { buildWarmupPracticeItemIds } from './daily-practice/candidates'
 import { ensurePackProjection, readUnitScene, readUnitShell, readUnitSummary } from './learning-pack-read-model'
 
 type LocalDailyPracticeProgress = {

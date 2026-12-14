@@ -4,7 +4,7 @@ vi.mock('../unified-storage', () => ({ localDb: {} }))
 vi.mock('../learning-content.repository', () => ({ learningContentRepository: {} }))
 
 import { buildPackReadModel, topicPipelineId, topicTeachingId, unitSummaryId } from '../learning-pack-read-model'
-import { buildWarmupPracticeItemIds } from '../warmup-practice-item-id'
+import { buildWarmupPracticeItemIds } from '../daily-practice/candidates'
 
 describe('buildPackReadModel', () => {
   it('stores teaching markdown and the exercise pipeline in separate rows', () => {

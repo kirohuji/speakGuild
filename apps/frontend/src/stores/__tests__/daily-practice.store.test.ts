@@ -104,3 +104,84 @@ describe('today plan mode switching', () => {
     expect(useDailyPracticeStore.getState().reloadEpoch).toBe(1)
   })
 })
+
+describe('idle prewarm of the other mode', () => {
+  it('fills the cache without touching the active plan or state machine, then activates synchronously', async () => {
+    await useDailyPracticeStore.getState().loadToday(null, null, 'practice')
+    repo.buildTodayPlan.mockClear()
+
+    await useDailyPracticeStore.getState().prewarmMode(null, null, 'review')
+    expect(useDailyPracticeStore.getState().plan).toBe(plans.practice)
+    expect(useTodayPracticeStore.getState().runId).toBe('run-practice')
+
+    repo.buildTodayPlan.mockClear()
+    const hit = useDailyPracticeStore.getState().activateCachedPlan(null, null, 'review')
+    expect(hit).toBe(plans.review)
+    expect(useTodayPracticeStore.getState().runId).toBe('run-review')
+    expect(repo.buildTodayPlan).not.toHaveBeenCalled()
+  })
+
+  it('does not prewarm twice and loadToday waits for an in-flight prewarm instead of building again', async () => {
+    await useDailyPracticeStore.getState().loadToday(null, null, 'practice')
+    repo.buildTodayPlan.mockClear()
+    // 真实仓库里 buildTodayPlan 已经落盘了 run，所以能读到（尚未作答的）facts
+    repo.getRunFacts.mockImplementation(async (runId: string) => (runId === 'run-review'
+      ? {
+          id: 'run-review', mode: 'review', scheduledItemIds: ['a', 'b'], attemptedItemIds: [], unresolvedItemIds: [],
+          srsAppliedItemIds: [], initialRecallResults: {}, continuationResults: {}, remediationResults: {}, attemptHistory: [],
+          submissionStatus: 'idle', roundKind: 'main', sessionStepIds: [], currentStepId: null,
+        }
+      : null))
+    const first = useDailyPracticeStore.getState().prewarmMode(null, null, 'review')
+    const second = useDailyPracticeStore.getState().prewarmMode(null, null, 'review')
+    const load = useDailyPracticeStore.getState().loadToday(null, null, 'review')
+    await Promise.all([first, second, load])
+    expect(repo.buildTodayPlan).toHaveBeenCalledTimes(1)
+    expect(useDailyPracticeStore.getState().plan).toBe(plans.review)
+  })
+
+  it('discards a prewarm that finished after a sync landed', async () => {
+    await useDailyPracticeStore.getState().loadToday(null, null, 'practice')
+    repo.buildTodayPlan.mockImplementationOnce(async (_pack: unknown, _date: unknown, mode: string) => {
+      useOfflineSyncStore.setState({ lastSyncedAt: new Date().toISOString() })
+      return plans[mode]
+    })
+    await useDailyPracticeStore.getState().prewarmMode(null, null, 'review')
+    expect(useDailyPracticeStore.getState().plansByMode['review::pack-1']).toBeUndefined()
+    expect(useDailyPracticeStore.getState().activateCachedPlan(null, null, 'review')).toBeNull()
+  })
+
+  it('discards a prewarm that finished after the cache was invalidated', async () => {
+    await useDailyPracticeStore.getState().loadToday(null, null, 'practice')
+    let release!: () => void
+    repo.buildTodayPlan.mockImplementationOnce(async (_pack: unknown, _date: unknown, mode: string) => {
+      await new Promise<void>((resolve) => { release = resolve })
+      return plans[mode]
+    })
+    const pending = useDailyPracticeStore.getState().prewarmMode(null, null, 'review')
+    await vi.waitFor(() => expect(release).toBeTypeOf('function'))
+    useDailyPracticeStore.getState().invalidatePlans()
+    release()
+    await pending
+    expect(Object.keys(useDailyPracticeStore.getState().plansByMode)).toEqual([])
+  })
+
+  it('skips a run that already has answers (its warmup session must be restored from storage)', async () => {
+    await useDailyPracticeStore.getState().loadToday(null, null, 'practice')
+    repo.getRunFacts.mockResolvedValueOnce({
+      id: 'run-review', mode: 'review', scheduledItemIds: ['a', 'b'], attemptedItemIds: ['a'], unresolvedItemIds: [],
+      srsAppliedItemIds: [], initialRecallResults: {}, continuationResults: {}, remediationResults: {}, attemptHistory: [],
+      submissionStatus: 'dirty', roundKind: 'main', sessionStepIds: [], currentStepId: null,
+    })
+    await useDailyPracticeStore.getState().prewarmMode(null, null, 'review')
+    expect(useDailyPracticeStore.getState().activateCachedPlan(null, null, 'review')).toBeNull()
+  })
+
+  it('swallows build failures', async () => {
+    await useDailyPracticeStore.getState().loadToday(null, null, 'practice')
+    const warn = vi.spyOn(console, 'warn').mockImplementation(() => {})
+    repo.buildTodayPlan.mockRejectedValueOnce(new Error('boom'))
+    await expect(useDailyPracticeStore.getState().prewarmMode(null, null, 'review')).resolves.toBeUndefined()
+    warn.mockRestore()
+  })
+})

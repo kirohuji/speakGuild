@@ -176,7 +176,7 @@ export function refreshLearningBadgeFromTodayRun(): Promise<boolean> {
     let count = reviewCount
     if (reviewCount === 0) {
       // 只预览计划，不创建 run、不改变当前队列，也不触发嵌套角标刷新。
-      const plan = await dailyPracticeRepository.buildTodayPlan(undefined, undefined, 'practice', { readOnly: true })
+      const plan = await dailyPracticeRepository.buildTodayPlan(undefined, undefined, 'practice', { readOnly: true, scheduleOnly: true })
       const facts = await dailyPracticeRepository.getRunFacts(plan.runId)
       const attempted = new Set(facts?.attemptedItemIds ?? [])
       count = new Set(plan.scheduledItemIds.filter((id) => !attempted.has(id))).size

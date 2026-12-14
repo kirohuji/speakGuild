@@ -4,6 +4,7 @@ import { useEffect, useMemo, useRef, useState, useCallback } from 'react'
 import { createPortal } from 'react-dom'
 import type React from 'react'
 import { Link, useSearchParams } from 'react-router-dom'
+import { useShallow } from 'zustand/react/shallow'
 import { useTranslation } from 'react-i18next'
 import {
   ArrowRight, Blocks, Braces, ChevronDown, ChevronLeft, ChevronRight,
@@ -217,6 +218,7 @@ export function TodayTaskPage() {
   const submitting = useDailyPracticeStore((s) => s.submitting)
   const loadToday = useDailyPracticeStore((s) => s.loadToday)
   const activateCachedPlan = useDailyPracticeStore((s) => s.activateCachedPlan)
+  const prewarmMode = useDailyPracticeStore((s) => s.prewarmMode)
   const reloadEpoch = useDailyPracticeStore((s) => s.reloadEpoch)
   const waitForPendingWrites = useDailyPracticeStore((s) => s.waitForPendingWrites)
   const recordAttempt = useDailyPracticeStore((s) => s.recordAttempt)
@@ -273,7 +275,22 @@ export function TodayTaskPage() {
   const loginRestorePending = useOfflineSyncStore((s) => s.loginRestorePending)
   // 只有 pull 实际带回当前 run，才有资格被视为“今日任务更新”。
   const lastPulledDailyPracticeRunIds = useOfflineSyncStore((s) => s.lastPulledDailyPracticeRunIds)
-  const todayState = useTodayPracticeStore()
+  // 只订阅页面真正用到的字段（浅比较）：状态机里与渲染无关的字段变化不再触发整页重渲染。
+  const todayState = useTodayPracticeStore(useShallow((s) => ({
+    roundKind: s.roundKind,
+    roundStepIds: s.roundStepIds,
+    attemptedIds: s.attemptedIds,
+    unresolvedIds: s.unresolvedIds,
+    initialRecallResults: s.initialRecallResults,
+    continuationResults: s.continuationResults,
+    remediationResults: s.remediationResults,
+    sessionStepIds: s.sessionStepIds,
+    currentStepId: s.currentStepId,
+    retryQueueIds: s.retryQueueIds,
+    retryCycles: s.retryCycles,
+    sessionHydrated: s.sessionHydrated,
+    submissionStatus: s.submissionStatus,
+  })))
   const reviewRoundActive = todayState.roundKind === 'mistakeRetry'
   const attemptedIds = todayState.attemptedIds
   const unresolvedIds = todayState.unresolvedIds
@@ -378,6 +395,22 @@ export function TodayTaskPage() {
       .then(() => { if (cancelled) return })
     return () => { cancelled = true }
   }, [activateCachedPlan, clearWarmupSession, currentPlanReusable, loadToday, loginRestorePending, targetPackId, targetDate, planMode, planRunSeed])
+
+  // 当前模式加载完成后，在应用空闲时预热另一个模式：随后点 Tab 命中缓存、同步切换。
+  // 抽屉打开（正在作答）时不做，避免和作答争抢主线程/数据库。
+  const planReadyMode = plan && !loading ? plan.mode : null
+  useEffect(() => {
+    if (!planReadyMode || planReadyMode !== planMode || loginRestorePending || drawerOpen) return
+    const other: DailyPracticePlanMode = planMode === 'review' ? 'practice' : 'review'
+    const run = () => { void prewarmMode(targetPackId, targetDate, other) }
+    const idle = (window as any).requestIdleCallback as undefined | ((cb: () => void, opts?: { timeout: number }) => number)
+    if (idle) {
+      const handle = idle(run, { timeout: 3000 })
+      return () => (window as any).cancelIdleCallback?.(handle)
+    }
+    const handle = window.setTimeout(run, 800)
+    return () => window.clearTimeout(handle)
+  }, [drawerOpen, loginRestorePending, planMode, planReadyMode, prewarmMode, targetDate, targetPackId, plan?.runId])
 
   // 后台校验发现缓存过期并重建后，需要重新恢复热身会话。
   useEffect(() => {
@@ -531,9 +564,13 @@ export function TodayTaskPage() {
   }, [plan?.steps, recordAttempt, recordRehearsalAttempt, refreshPendingSyncBadge, rehearsalAll, reviewRoundActive, t])
 
   const switchPlanMode = useCallback((nextMode: DailyPracticePlanMode) => {
-    if (nextMode === plan?.mode) return
+    if (nextMode === planMode) return
     window.sessionStorage.setItem(TODAY_TASK_MODE_SESSION_KEY, nextMode)
     setDailyPracticeLastMode(nextMode)
+    // 点击时直接同步激活目标模式的缓存计划：与下面的 URL 更新在同一批渲染里生效，
+    // 不再等「URL 变化 → 重渲染 → effect」多走一轮。未命中则由加载 effect 兜底。
+    const cached = activateCachedPlan(targetPackId, targetDate, nextMode, false)
+    if (cached) warmupSessionHydratedKeyRef.current = `today-warmup:${cached.runId}`
     setSearchParams((prev) => {
       const next = new URLSearchParams(prev)
       next.set('mode', nextMode)
@@ -549,7 +586,7 @@ export function TodayTaskPage() {
     setReviewRunNonce(0)
     // 不在此处清空热身会话：离开的一侧要先被 store 暂存，随后由加载 effect 决定
     // 还原缓存（命中）或清空并重新加载（未命中）。
-  }, [plan?.mode, setDailyPracticeLastMode, setSearchParams])
+  }, [activateCachedPlan, planMode, setDailyPracticeLastMode, setSearchParams, targetDate, targetPackId])
 
   const syncTodayTask = useCallback(async () => {
     const userId = session?.user?.id
@@ -1303,8 +1340,12 @@ export function TodayTaskPage() {
     color: 'bg-primary/10 text-primary',
   }
 
+  // 目标模式没有缓存、正在重建：Tab 已经按 URL 即时高亮，内容区先显示骨架，
+  // 而不是继续展示上一个模式的任务（会被误认为已经切换完成）。
+  const modeSwitching = plan.mode !== planMode
+
   return (
-    <div className={cn(isMobile ? 'mx-auto max-w-2xl px-4 pb-[calc(7rem+env(safe-area-inset-bottom,0px))] pt-3 md:pb-24' : 'w-full pb-2')} data-spotlight="today-overview">
+    <div className={cn(isMobile ? 'mx-auto max-w-2xl px-4 pb-[calc(7rem+env(safe-area-inset-bottom,0px))] pt-3 md:pb-24' : 'w-full pb-2')} data-spotlight="today-overview" aria-busy={modeSwitching}>
       {/* ── Header ── */}
       <div className="mb-3 flex items-center justify-between gap-2">
         <div className="min-w-0 flex-1">
@@ -1358,7 +1399,7 @@ export function TodayTaskPage() {
           onClick={() => switchPlanMode('review')}
           className={cn(
             'rounded-lg px-3 py-2.5 text-left transition-colors active:scale-[0.98]',
-            plan.mode === 'review'
+            planMode === 'review'
               ? 'bg-amber-500/10 text-foreground'
               : 'bg-muted/20 text-muted-foreground hover:bg-muted/35',
           )}
@@ -1374,7 +1415,7 @@ export function TodayTaskPage() {
           onClick={() => switchPlanMode('practice')}
           className={cn(
             'rounded-lg px-3 py-2.5 text-left transition-colors active:scale-[0.98]',
-            plan.mode === 'practice'
+            planMode === 'practice'
               ? 'bg-blue-500/10 text-foreground'
               : 'bg-muted/20 text-muted-foreground hover:bg-muted/35',
           )}
@@ -1386,6 +1427,14 @@ export function TodayTaskPage() {
         </button>
       </div>
 
+      {modeSwitching && (
+        <div className="space-y-3" data-testid="today-mode-skeleton" role="status" aria-label={t('todayTask.fetchingPlan')}>
+          <div className="h-36 animate-pulse rounded-lg bg-muted/30" />
+          <div className="h-16 animate-pulse rounded-lg bg-muted/20" />
+          <div className="h-16 animate-pulse rounded-lg bg-muted/20" />
+        </div>
+      )}
+      <div className={cn(modeSwitching && 'hidden')} aria-hidden={modeSwitching}>
       <div className="mb-5 rounded-lg bg-muted/30 p-3.5">
         <div className="mb-3 flex items-center justify-between">
           <div className="flex min-w-0 items-center gap-2">
@@ -1796,6 +1845,8 @@ export function TodayTaskPage() {
           </>
         )
       })()}
+
+      </div>
 
       {/* ── 练习 Dialog（与 LearningInsightDialog 完全统一）── */}
       <PracticeVnDrawer
