@@ -5,6 +5,7 @@ export interface OperationLogUser {
   email: string;
   name: string;
   username: string | null;
+  image?: string | null;
 }
 
 export interface OperationLogItem {
