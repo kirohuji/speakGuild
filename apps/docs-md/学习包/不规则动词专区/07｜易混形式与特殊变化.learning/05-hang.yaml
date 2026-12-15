@@ -10,16 +10,16 @@ learning:
         items:
           - zh: 我把外套挂在了门边。（过去式）
             answer: I hung my coat by the door.
-            hint: 过去事件：用过去式 V2
+            hint: my coat；by the door
           - zh: 那幅画挂在壁炉上方。（过去分词）
             answer: The picture was hung above the fireplace.
-            hint: 完成时或被动：用过去分词 V3
+            hint: above；the fireplace
           - zh: 我已经把衣服晾到外面了。（过去分词）
             answer: I've hung the washing outside.
-            hint: 完成时或被动：用过去分词 V3
+            hint: the washing outside
           - zh: 那名囚犯因谋杀被处以绞刑。（过去分词）
             answer: The prisoner was hanged for murder.
-            hint: 完成时或被动：用过去分词 V3
+            hint: The prisoner；for murder
       - key: 05-hang-forms-listen
         type: pattern_drill
         title: 听辨 hang 的形式
@@ -29,13 +29,13 @@ learning:
         items:
           - en: I hung my coat by the door.
             answer: 我把外套挂在了门边。（过去式）
-            hint: 先找时态线索，再判断是 V1 / V2 / V3
+            hint: my coat；by the door
           - en: The picture was hung above the fireplace.
             answer: 那幅画挂在壁炉上方。（过去分词）
-            hint: 先找时态线索，再判断是 V1 / V2 / V3
+            hint: above；the fireplace
           - en: I've hung the washing outside.
             answer: 我已经把衣服晾到外面了。（过去分词）
-            hint: 先找时态线索，再判断是 V1 / V2 / V3
+            hint: the washing outside
           - en: The prisoner was hanged for murder.
             answer: 那名囚犯因谋杀被处以绞刑。（过去分词）
-            hint: 先找时态线索，再判断是 V1 / V2 / V3
+            hint: The prisoner；for murder

@@ -10,16 +10,16 @@ learning:
         items:
           - zh: "团队建造小型住宅。（\r）"
             answer: The team builds small houses.
-            hint: 选用正确的 build 形式
+            hint: The team；houses
           - zh: "他们在 1998 年建造了这座桥。（\r）"
             answer: They built the bridge in 1998.
-            hint: 选用正确的 build 形式
+            hint: the bridge；in 1998
           - zh: "他们已经建了三座桥。（\r）"
             answer: They have built three bridges.
-            hint: 选用正确的 build 形式
+            hint: three；bridges
           - zh: 这座桥建于 1998 年。（过去式）
             answer: The bridge was built in 1998.
-            hint: 过去事件：用过去式 V2
+            hint: The bridge；in 1998
       - key: 01-build-forms-listen
         type: pattern_drill
         title: 听辨 build 的形式
@@ -29,13 +29,13 @@ learning:
         items:
           - en: The team builds small houses.
             answer: "团队建造小型住宅。（\r）"
-            hint: 先找时态线索，再判断是 V1 / V2 / V3
+            hint: The team；houses
           - en: They built the bridge in 1998.
             answer: "他们在 1998 年建造了这座桥。（\r）"
-            hint: 先找时态线索，再判断是 V1 / V2 / V3
+            hint: the bridge；in 1998
           - en: They have built three bridges.
             answer: "他们已经建了三座桥。（\r）"
-            hint: 先找时态线索，再判断是 V1 / V2 / V3
+            hint: three；bridges
           - en: The bridge was built in 1998.
             answer: 这座桥建于 1998 年。（过去式）
-            hint: 先找时态线索，再判断是 V1 / V2 / V3
+            hint: The bridge；in 1998

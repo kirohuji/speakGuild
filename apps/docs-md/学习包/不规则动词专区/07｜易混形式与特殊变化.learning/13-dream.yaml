@@ -10,10 +10,10 @@ learning:
         items:
           - zh: 我昨晚梦到你了。（过去式）
             answer: I dreamed about you last night.
-            hint: 过去事件：用过去式 V2
+            hint: last night
           - zh: 我昨晚梦到你了。（过去式）
             answer: I dreamt about you last night.
-            hint: 过去事件：用过去式 V2
+            hint: last night
       - key: 13-dream-forms-listen
         type: pattern_drill
         title: 听辨 dream 的形式
@@ -23,7 +23,7 @@ learning:
         items:
           - en: I dreamed about you last night.
             answer: 我昨晚梦到你了。（过去式）
-            hint: 先找时态线索，再判断是 V1 / V2 / V3
+            hint: last night
           - en: I dreamt about you last night.
             answer: 我昨晚梦到你了。（过去式）
-            hint: 先找时态线索，再判断是 V1 / V2 / V3
+            hint: last night

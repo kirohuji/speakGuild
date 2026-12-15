@@ -10,10 +10,10 @@ learning:
         items:
           - zh: 我以前给你看过这个。（过去分词）
             answer: I've shown you this before.
-            hint: 完成时或被动：用过去分词 V3
+            hint: before
           - zh: 结果如下所示。（过去分词（被动））
             answer: The results are shown below.
-            hint: 被动：be + 过去分词 V3
+            hint: The results；below
       - key: 10-show-forms-listen
         type: pattern_drill
         title: 听辨 show 的形式
@@ -23,7 +23,7 @@ learning:
         items:
           - en: I've shown you this before.
             answer: 我以前给你看过这个。（过去分词）
-            hint: 先找时态线索，再判断是 V1 / V2 / V3
+            hint: before
           - en: The results are shown below.
             answer: 结果如下所示。（过去分词（被动））
-            hint: 先找时态线索，再判断是 V1 / V2 / V3
+            hint: The results；below

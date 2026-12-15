@@ -10,13 +10,13 @@ learning:
         items:
           - zh: "给我一分钟。（\r）"
             answer: Give me a minute.
-            hint: 选用正确的 give 形式
+            hint: a minute
           - zh: "她给了我一些有用的建议。（\r）"
             answer: She gave me some useful advice.
-            hint: 选用正确的 give 形式
+            hint: useful；advice
           - zh: "他获得了又一次机会。（## 使用要点\r）"
             answer: He has been given another chance.
-            hint: 选用正确的 give 形式
+            hint: another；chance
       - key: 11-give-forms-listen
         type: pattern_drill
         title: 听辨 give 的形式
@@ -26,10 +26,10 @@ learning:
         items:
           - en: Give me a minute.
             answer: "给我一分钟。（\r）"
-            hint: 先找时态线索，再判断是 V1 / V2 / V3
+            hint: a minute
           - en: She gave me some useful advice.
             answer: "她给了我一些有用的建议。（\r）"
-            hint: 先找时态线索，再判断是 V1 / V2 / V3
+            hint: useful；advice
           - en: He has been given another chance.
             answer: "他获得了又一次机会。（## 使用要点\r）"
-            hint: 先找时态线索，再判断是 V1 / V2 / V3
+            hint: another；chance

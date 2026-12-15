@@ -10,13 +10,13 @@ learning:
         items:
           - zh: 议程过长时，会议有时会超时。（原形）
             answer: Meetings sometimes overrun when the agenda is too long.
-            hint: 习惯/现在：用原形 V1
+            hint: sometimes；when the agenda
           - zh: 会议超时了三十分钟。（过去式）
             answer: The meeting overran by thirty minutes.
-            hint: 过去事件：用过去式 V2
+            hint: The meeting；by thirty minutes
           - zh: 这个项目已经超出了预算。（过去分词）
             answer: The project has overrun its budget.
-            hint: 完成时或被动：用过去分词 V3
+            hint: The project；budget
       - key: 06-overrun-forms-listen
         type: pattern_drill
         title: 听辨 overrun 的形式
@@ -26,13 +26,13 @@ learning:
         items:
           - en: Meetings sometimes overrun when the agenda is too long.
             answer: 议程过长时，会议有时会超时。（原形）
-            hint: 先找时态线索，再判断是 V1 / V2 / V3
+            hint: sometimes；when the agenda
           - en: The meeting overran by thirty minutes.
             answer: 会议超时了三十分钟。（过去式）
-            hint: 先找时态线索，再判断是 V1 / V2 / V3
+            hint: The meeting；by thirty minutes
           - en: The project has overrun its budget.
             answer: 这个项目已经超出了预算。（过去分词）
-            hint: 先找时态线索，再判断是 V1 / V2 / V3
+            hint: The project；budget
       - key: 06-overrun-form-ladder
         type: sentence_decomposition
         title: overrun：从现在到过去再到完成
@@ -45,17 +45,17 @@ learning:
             label: 现在/习惯（V1）
             en: Meetings sometimes overrun when the agenda is too long.
             zh: 议程过长时，会议有时会超时。
-            hint: 习惯/现在：用原形 V1
+            hint: sometimes；when the agenda
             highlight: ''
           - level: 2
             label: 过去事件（V2）
             en: The meeting overran by thirty minutes.
             zh: 会议超时了三十分钟。
-            hint: 过去事件：用过去式 V2
+            hint: The meeting；by thirty minutes
             highlight: ''
           - level: 3
             label: 完成/被动（V3）
             en: The project has overrun its budget.
             zh: 这个项目已经超出了预算。
-            hint: 完成时或被动：用过去分词 V3
+            hint: The project；budget
             highlight: ''

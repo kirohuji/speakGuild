@@ -10,13 +10,13 @@ learning:
         items:
           - zh: "我乘公交车上班。（\r）"
             answer: I take the bus to work.
-            hint: 选用正确的 take 形式
+            hint: the bus；to work
           - zh: "她握住了我的手。（\r）"
             answer: She took my hand.
-            hint: 选用正确的 take 形式
+            hint: my hand
           - zh: "我已经吃过药了。（## 使用要点\r）"
             answer: I've taken the medicine already.
-            hint: 选用正确的 take 形式
+            hint: already
       - key: 16-take-forms-listen
         type: pattern_drill
         title: 听辨 take 的形式
@@ -26,10 +26,10 @@ learning:
         items:
           - en: I take the bus to work.
             answer: "我乘公交车上班。（\r）"
-            hint: 先找时态线索，再判断是 V1 / V2 / V3
+            hint: the bus；to work
           - en: She took my hand.
             answer: "她握住了我的手。（\r）"
-            hint: 先找时态线索，再判断是 V1 / V2 / V3
+            hint: my hand
           - en: I've taken the medicine already.
             answer: "我已经吃过药了。（## 使用要点\r）"
-            hint: 先找时态线索，再判断是 V1 / V2 / V3
+            hint: already

@@ -10,13 +10,13 @@ learning:
         items:
           - zh: 给我一分钟。（原形）
             answer: Give me a minute.
-            hint: 习惯/现在：用原形 V1
+            hint: a minute
           - zh: 她给了我一些建议。（过去式）
             answer: She gave me some advice.
-            hint: 过去事件：用过去式 V2
+            hint: some；advice
           - zh: 我已经认真考虑过这件事了。（过去分词）
             answer: I have given it a lot of thought.
-            hint: 完成时或被动：用过去分词 V3
+            hint: a lot；thought
       - key: 11-give-forms-listen
         type: pattern_drill
         title: 听辨 give 的形式
@@ -26,13 +26,13 @@ learning:
         items:
           - en: Give me a minute.
             answer: 给我一分钟。（原形）
-            hint: 先找时态线索，再判断是 V1 / V2 / V3
+            hint: a minute
           - en: She gave me some advice.
             answer: 她给了我一些建议。（过去式）
-            hint: 先找时态线索，再判断是 V1 / V2 / V3
+            hint: some；advice
           - en: I have given it a lot of thought.
             answer: 我已经认真考虑过这件事了。（过去分词）
-            hint: 先找时态线索，再判断是 V1 / V2 / V3
+            hint: a lot；thought
       - key: 11-give-form-ladder
         type: sentence_decomposition
         title: give：从现在到过去再到完成
@@ -45,17 +45,17 @@ learning:
             label: 现在/习惯（V1）
             en: Give me a minute.
             zh: 给我一分钟。
-            hint: 习惯/现在：用原形 V1
+            hint: a minute
             highlight: ''
           - level: 2
             label: 过去事件（V2）
             en: She gave me some advice.
             zh: 她给了我一些建议。
-            hint: 过去事件：用过去式 V2
+            hint: some；advice
             highlight: ''
           - level: 3
             label: 完成/被动（V3）
             en: I have given it a lot of thought.
             zh: 我已经认真考虑过这件事了。
-            hint: 完成时或被动：用过去分词 V3
+            hint: a lot；thought
             highlight: ''

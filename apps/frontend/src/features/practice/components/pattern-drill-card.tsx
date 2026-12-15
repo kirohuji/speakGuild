@@ -11,6 +11,8 @@ import type { TodayCardAttempt } from '@/stores/today-practice.store'
 import { PracticeAnswerInput } from './practice-answer-input'
 import { useCachedImage } from '@/hooks/use-cached-image'
 import { useCachedAudio } from '@/hooks/use-cached-audio'
+import { useIsMobile } from '@/hooks/use-mobile'
+import { usePracticeToggleHintHotkey } from '../lib/use-practice-desktop-hotkeys'
 
 type DrillStatus = 'idle' | 'judging' | 'passed' | 'failed'
 type HintLevel = 'none' | 'hint' | 'answer'
@@ -82,6 +84,7 @@ export function PatternDrillCard({
   // ── 只读回顾模式：走完全相同的渲染路�?──
   const isReview = !!reviewData
   const { t } = useTranslation()
+  const isMobile = useIsMobile()
 
   const store = useWarmupSessionStore()
   const saved = isReview ? undefined : store.stepStates[stepId]
@@ -94,6 +97,12 @@ export function PatternDrillCard({
   const [hintLevel, setHintLevel] = useState<HintLevel>(isReview ? 'answer' : (saved?.hintLevel ?? 'none'))
   const [audioUrl, setAudioUrl] = useState<string | null>(isReview ? (reviewData?.audioUrl ?? null) : (saved?.audioUrl ?? null))
   const rehearsalRef = useRef(false)
+
+  const toggleHint = useCallback(() => {
+    if (isReview || status === 'judging' || status === 'passed' || skipped) return
+    setHintLevel((prev) => (prev === 'none' ? 'hint' : 'none'))
+  }, [isReview, skipped, status])
+  usePracticeToggleHintHotkey(!isReview && !isMobile, toggleHint)
 
   const current = items[currentIdx]
   const { resolvedUrl: cachedImageUrl } = useCachedImage(current.imageUrl)
@@ -250,11 +259,13 @@ export function PatternDrillCard({
             size="sm"
             variant="ghost"
             className="h-8 gap-1.5 rounded-full px-3 text-xs"
-            onClick={() => setHintLevel(hintLevel === 'none' ? 'hint' : 'none')}
+            onClick={toggleHint}
             disabled={status === 'judging' || status === 'passed'}
+            title={!isMobile ? 'Alt+T' : undefined}
           >
             <Lightbulb className="size-3.5" />
             {hintLevel === 'none' ? t('practiceSession.warmupDrill.hint') : t('practiceSession.warmupDrill.hideAnswer')}
+            {!isMobile && <span className="text-[10px] text-muted-foreground">Alt+T</span>}
           </Button>
           {!disableSkip && !skipped && (
           <button

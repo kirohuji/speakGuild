@@ -10,16 +10,16 @@ learning:
         items:
           - zh: "我花很多时间阅读。（\r）"
             answer: I spend a lot of time reading.
-            hint: 选用正确的 spend 形式
+            hint: a lot；reading
           - zh: "我整个下午都在学习。（\r）"
             answer: I spent the afternoon studying.
-            hint: 选用正确的 spend 形式
+            hint: the afternoon studying
           - zh: "我已经把钱花光了。（\r）"
             answer: I've spent all my money.
-            hint: 选用正确的 spend 形式
+            hint: all my money
           - zh: "今年维修开支更多。（**形式与使用：**spend → spent；描述时间投入时，常用 spend time doing。\r）"
             answer: More money was spent on repairs this year.
-            hint: 选用正确的 spend 形式
+            hint: money；this year
       - key: 15-spend-forms-listen
         type: pattern_drill
         title: 听辨 spend 的形式
@@ -29,13 +29,13 @@ learning:
         items:
           - en: I spend a lot of time reading.
             answer: "我花很多时间阅读。（\r）"
-            hint: 先找时态线索，再判断是 V1 / V2 / V3
+            hint: a lot；reading
           - en: I spent the afternoon studying.
             answer: "我整个下午都在学习。（\r）"
-            hint: 先找时态线索，再判断是 V1 / V2 / V3
+            hint: the afternoon studying
           - en: I've spent all my money.
             answer: "我已经把钱花光了。（\r）"
-            hint: 先找时态线索，再判断是 V1 / V2 / V3
+            hint: all my money
           - en: More money was spent on repairs this year.
             answer: "今年维修开支更多。（**形式与使用：**spend → spent；描述时间投入时，常用 spend time doing。\r）"
-            hint: 先找时态线索，再判断是 V1 / V2 / V3
+            hint: money；this year

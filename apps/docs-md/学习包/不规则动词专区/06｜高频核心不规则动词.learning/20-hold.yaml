@@ -10,19 +10,19 @@ learning:
         items:
           - zh: "你看起来很累。今天过得不顺利吗？（\r）"
             answer: You look tired. Did you have a bad day?
-            hint: 选用正确的 hold 形式
+            hint: tired；a bad day
           - zh: "是啊。我七点醒来时，发现自己已经迟到了。（\r）"
             answer: Yeah. I woke up at seven and realised I was already late.
-            hint: 选用正确的 hold 形式
+            hint: at seven；already late
           - zh: "那你怎么办的？有时间吃早饭吗？（\r）"
             answer: What did you do? Did you have time for breakfast?
-            hint: 选用正确的 hold 形式
+            hint: time；for breakfast
           - zh: "没有。我拿上包，没吃早饭就出门了。（\r）"
             answer: No. I took my bag and left the house without breakfast.
-            hint: 选用正确的 hold 形式
+            hint: the house；without breakfast
           - zh: "那你按时到公司了吗？（\r）"
             answer: Did you get to work on time?
-            hint: 选用正确的 hold 形式
+            hint: to work；on time
       - key: 20-hold-forms-listen
         type: pattern_drill
         title: 听辨 hold 的形式
@@ -32,13 +32,13 @@ learning:
         items:
           - en: You look tired. Did you have a bad day?
             answer: "你看起来很累。今天过得不顺利吗？（\r）"
-            hint: 先找时态线索，再判断是 V1 / V2 / V3
+            hint: tired；a bad day
           - en: Yeah. I woke up at seven and realised I was already late.
             answer: "是啊。我七点醒来时，发现自己已经迟到了。（\r）"
-            hint: 先找时态线索，再判断是 V1 / V2 / V3
+            hint: at seven；already late
           - en: What did you do? Did you have time for breakfast?
             answer: "那你怎么办的？有时间吃早饭吗？（\r）"
-            hint: 先找时态线索，再判断是 V1 / V2 / V3
+            hint: time；for breakfast
           - en: No. I took my bag and left the house without breakfast.
             answer: "没有。我拿上包，没吃早饭就出门了。（\r）"
-            hint: 先找时态线索，再判断是 V1 / V2 / V3
+            hint: the house；without breakfast

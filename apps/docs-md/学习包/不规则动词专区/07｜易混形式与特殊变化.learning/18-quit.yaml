@@ -10,10 +10,10 @@ learning:
         items:
           - zh: 他上个月辞职了。（过去式）
             answer: He quit his job last month.
-            hint: 过去事件：用过去式 V2
+            hint: last month
           - zh: 她已经戒烟了。（过去分词）
             answer: She's quit smoking.
-            hint: 完成时或被动：用过去分词 V3
+            hint: smoking
       - key: 18-quit-forms-listen
         type: pattern_drill
         title: 听辨 quit 的形式
@@ -23,7 +23,7 @@ learning:
         items:
           - en: He quit his job last month.
             answer: 他上个月辞职了。（过去式）
-            hint: 先找时态线索，再判断是 V1 / V2 / V3
+            hint: last month
           - en: She's quit smoking.
             answer: 她已经戒烟了。（过去分词）
-            hint: 先找时态线索，再判断是 V1 / V2 / V3
+            hint: smoking

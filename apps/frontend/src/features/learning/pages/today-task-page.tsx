@@ -43,6 +43,10 @@ import { syncOutbox } from '@/lib/offline/sync-outbox'
 import { useEffectivePracticeTimer } from '@/hooks/use-effective-practice-timer'
 import { useIsMobile } from '@/hooks/use-mobile'
 import { useDesktopAsideSlot } from '@/layout/desktop-learning-shell'
+import {
+  usePracticeDesktopAnswerFocus,
+  usePracticeDesktopHotkeys,
+} from '@/features/practice/lib/use-practice-desktop-hotkeys'
 import { useOfflineSyncStore } from '@/stores/offline-sync.store'
 import { useOnlineStatus } from '@/hooks/use-online-status'
 import { localDateKey } from '@/lib/date/calendar-date'
@@ -780,11 +784,19 @@ export function TodayTaskPage() {
   const weakRecords = useMemo(() => warmupRecords.filter((record) => weakStepIds.has(record.stepId)), [warmupRecords, weakStepIds])
   // Session is a stable snapshot. Incorrect answers never remove a card from it.
   const mainQueue = steps
-  const mainSessionSteps = todayState.sessionStepIds.length > 0 && !reviewRoundActive
-    ? steps.filter((step) => todayState.sessionStepIds.includes(step.id))
-    : mainQueue
-  const activeSteps = reviewRoundActive && reviewSteps ? reviewSteps : mainSessionSteps
+  const mainSessionSteps = useMemo(
+    () => (todayState.sessionStepIds.length > 0 && !reviewRoundActive
+      ? steps.filter((step) => todayState.sessionStepIds.includes(step.id))
+      : mainQueue),
+    [mainQueue, reviewRoundActive, steps, todayState.sessionStepIds],
+  )
+  const activeSteps = useMemo(
+    () => (reviewRoundActive && reviewSteps ? reviewSteps : mainSessionSteps),
+    [mainSessionSteps, reviewRoundActive, reviewSteps],
+  )
   const activeDoneIds = reviewRoundActive ? reviewDoneIds : passedStepIds
+  const activeStepsRef = useRef(activeSteps)
+  activeStepsRef.current = activeSteps
 
   const warmupRecordId = useMemo(() => {
     if (!plan || plan.scheduledItemIds.length === 0) return null
@@ -1281,14 +1293,29 @@ export function TodayTaskPage() {
   useEffect(() => {
     if (!drawerOpen || !autoNextEnabled || !hasNext || !currentStepDone) return
     const timer = window.setTimeout(() => {
+      const stepsNow = activeStepsRef.current
       setCurrentIdx((prev) => {
-        const next = Math.min(activeSteps.length - 1, prev + 1)
-        setMachineCurrentStep(activeSteps[next]?.id ?? null)
+        const next = Math.min(stepsNow.length - 1, prev + 1)
+        setMachineCurrentStep(stepsNow[next]?.id ?? null)
         return next
       })
     }, 2000)
     return () => window.clearTimeout(timer)
-  }, [activeSteps, autoNextEnabled, currentIdx, currentStepDone, drawerOpen, hasNext, setMachineCurrentStep])
+  }, [autoNextEnabled, currentIdx, currentStepDone, drawerOpen, hasNext, setMachineCurrentStep])
+
+  usePracticeDesktopHotkeys({
+    enabled: drawerOpen && !isMobile,
+    hasPrev,
+    hasNext,
+    onPrev: gotoPrev,
+    onNext: gotoNext,
+  })
+  usePracticeDesktopAnswerFocus({
+    enabled: drawerOpen && !isMobile,
+    stepKey: currentStep
+      ? `${currentStep.id}:${reviewRunNonce}:${todayState.retryCycles[currentStep.id]?.cycle ?? 0}`
+      : null,
+  })
 
   // ── 加载态：登录恢复中，或无缓存数据时展示 ──
   if ((loginRestorePending || loading) && !plan) {
@@ -1880,15 +1907,16 @@ export function TodayTaskPage() {
                 <p className="min-w-0 truncate text-xs text-muted-foreground">
                   {currentMeta.label} · {currentIdx + 1}/{activeTotal}
                 </p>
-                <label className="flex shrink-0 items-center gap-1.5 rounded-full bg-muted/50 px-2 py-1 text-[11px] font-medium text-muted-foreground">
+                <div className="flex shrink-0 items-center gap-1.5 rounded-full bg-muted/50 px-2 py-1 text-[11px] font-medium text-muted-foreground">
                   <span>{t('todayTask.autoNext')}</span>
                   <Switch
                     checked={autoNextEnabled}
                     onCheckedChange={setAutoNextEnabled}
                     disabled={activeTotal <= 1}
                     className="origin-right scale-90"
+                    aria-label={t('todayTask.autoNext')}
                   />
-                </label>
+                </div>
                 <h2 data-keyboard-practice-title className="col-span-2 line-clamp-2 break-words text-lg font-bold leading-snug text-foreground">
                   {currentStep?.headerContent || currentStep?.label}
                 </h2>

@@ -10,13 +10,13 @@ learning:
         items:
           - zh: 我今天感觉累。（原形）
             answer: I feel tired today.
-            hint: 习惯/现在：用原形 V1
+            hint: tired；today
           - zh: 面试前我很紧张。（过去式）
             answer: I felt nervous before the interview.
-            hint: 过去事件：用过去式 V2
+            hint: nervous；before the interview
           - zh: 我最近感觉好多了。（过去分词）
             answer: I have felt much better lately.
-            hint: 完成时或被动：用过去分词 V3
+            hint: much better；lately
       - key: 16-feel-forms-listen
         type: pattern_drill
         title: 听辨 feel 的形式
@@ -26,13 +26,13 @@ learning:
         items:
           - en: I feel tired today.
             answer: 我今天感觉累。（原形）
-            hint: 先找时态线索，再判断是 V1 / V2 / V3
+            hint: tired；today
           - en: I felt nervous before the interview.
             answer: 面试前我很紧张。（过去式）
-            hint: 先找时态线索，再判断是 V1 / V2 / V3
+            hint: nervous；before the interview
           - en: I have felt much better lately.
             answer: 我最近感觉好多了。（过去分词）
-            hint: 先找时态线索，再判断是 V1 / V2 / V3
+            hint: much better；lately
       - key: 16-feel-form-ladder
         type: sentence_decomposition
         title: feel：从现在到过去再到完成
@@ -45,17 +45,17 @@ learning:
             label: 现在/习惯（V1）
             en: I feel tired today.
             zh: 我今天感觉累。
-            hint: 习惯/现在：用原形 V1
+            hint: tired；today
             highlight: ''
           - level: 2
             label: 过去事件（V2）
             en: I felt nervous before the interview.
             zh: 面试前我很紧张。
-            hint: 过去事件：用过去式 V2
+            hint: nervous；before the interview
             highlight: ''
           - level: 3
             label: 完成/被动（V3）
             en: I have felt much better lately.
             zh: 我最近感觉好多了。
-            hint: 完成时或被动：用过去分词 V3
+            hint: much better；lately
             highlight: ''

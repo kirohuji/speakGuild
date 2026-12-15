@@ -10,13 +10,13 @@ learning:
         items:
           - zh: "我通常在家吃早饭。（\r）"
             answer: I usually eat breakfast at home.
-            hint: 选用正确的 eat 形式
+            hint: usually；at home
           - zh: "昨晚我吃太多了。（\r）"
             answer: I ate too much last night.
-            hint: 选用正确的 eat 形式
+            hint: much；last night
           - zh: "我们已经吃过了。（## 使用要点\r）"
             answer: We've already eaten.
-            hint: 选用正确的 eat 形式
+            hint: already
       - key: 08-eat-forms-listen
         type: pattern_drill
         title: 听辨 eat 的形式
@@ -26,10 +26,10 @@ learning:
         items:
           - en: I usually eat breakfast at home.
             answer: "我通常在家吃早饭。（\r）"
-            hint: 先找时态线索，再判断是 V1 / V2 / V3
+            hint: usually；at home
           - en: I ate too much last night.
             answer: "昨晚我吃太多了。（\r）"
-            hint: 先找时态线索，再判断是 V1 / V2 / V3
+            hint: much；last night
           - en: We've already eaten.
             answer: "我们已经吃过了。（## 使用要点\r）"
-            hint: 先找时态线索，再判断是 V1 / V2 / V3
+            hint: already

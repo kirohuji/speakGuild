@@ -320,6 +320,7 @@ export function PracticeAnswerInput({
       <div className="p-1.5">
         <textarea
           rows={2}
+          data-practice-answer-input=""
           value={value}
           onChange={(event) => onChange(event.target.value)}
           placeholder={placeholder}

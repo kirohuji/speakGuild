@@ -10,13 +10,13 @@ learning:
         items:
           - zh: "从这里我能看到车站。（\r）"
             answer: I can see the station from here.
-            hint: 选用正确的 see 形式
+            hint: the station；from here
           - zh: "我昨天见到她了。（\r）"
             answer: I saw her yesterday.
-            hint: 选用正确的 see 形式
+            hint: yesterday
           - zh: "这部电影我以前看过。（## 使用要点\r）"
             answer: I've seen this film before.
-            hint: 选用正确的 see 形式
+            hint: this film；before
       - key: 14-see-forms-listen
         type: pattern_drill
         title: 听辨 see 的形式
@@ -26,10 +26,10 @@ learning:
         items:
           - en: I can see the station from here.
             answer: "从这里我能看到车站。（\r）"
-            hint: 先找时态线索，再判断是 V1 / V2 / V3
+            hint: the station；from here
           - en: I saw her yesterday.
             answer: "我昨天见到她了。（\r）"
-            hint: 先找时态线索，再判断是 V1 / V2 / V3
+            hint: yesterday
           - en: I've seen this film before.
             answer: "这部电影我以前看过。（## 使用要点\r）"
-            hint: 先找时态线索，再判断是 V1 / V2 / V3
+            hint: this film；before

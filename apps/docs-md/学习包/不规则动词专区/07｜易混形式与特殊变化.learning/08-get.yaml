@@ -10,19 +10,19 @@ learning:
         items:
           - zh: 我有一辆车。（have got：表示拥有 ）
             answer: I've got a car.
-            hint: 选用正确的 get 形式
+            hint: a car
           - zh: 我有个问题。（have got：表示当前状态 ）
             answer: I've got a problem.
-            hint: 选用正确的 get 形式
+            hint: a problem
           - zh: 我的英语已经进步了很多。（gotten：表示变化 ）
             answer: I've gotten much better at English.
-            hint: 选用正确的 get 形式
+            hint: much better；at English
           - zh: 情况变得更糟了。（gotten：表示变化 ）
             answer: Things have gotten worse.
-            hint: 选用正确的 get 形式
+            hint: worse
           - zh: 他找到了一份新工作。（gotten：表示获得 ）
             answer: He's gotten a new job.
-            hint: 选用正确的 get 形式
+            hint: a new job
       - key: 08-get-forms-listen
         type: pattern_drill
         title: 听辨 get 的形式
@@ -32,13 +32,13 @@ learning:
         items:
           - en: I've got a car.
             answer: 我有一辆车。（have got：表示拥有 ）
-            hint: 先找时态线索，再判断是 V1 / V2 / V3
+            hint: a car
           - en: I've got a problem.
             answer: 我有个问题。（have got：表示当前状态 ）
-            hint: 先找时态线索，再判断是 V1 / V2 / V3
+            hint: a problem
           - en: I've gotten much better at English.
             answer: 我的英语已经进步了很多。（gotten：表示变化 ）
-            hint: 先找时态线索，再判断是 V1 / V2 / V3
+            hint: much better；at English
           - en: Things have gotten worse.
             answer: 情况变得更糟了。（gotten：表示变化 ）
-            hint: 先找时态线索，再判断是 V1 / V2 / V3
+            hint: worse

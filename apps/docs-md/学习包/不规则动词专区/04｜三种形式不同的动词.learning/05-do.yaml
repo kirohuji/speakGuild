@@ -10,13 +10,13 @@ learning:
         items:
           - zh: "我的工作大多在上午完成。（\r）"
             answer: I do most of my work in the morning.
-            hint: 选用正确的 do 形式
+            hint: my work；in the morning
           - zh: "我做了所有力所能及的事。（\r）"
             answer: I did everything I could.
-            hint: 选用正确的 do 形式
+            hint: everything
           - zh: "报告我已经写好了。（## 使用要点\r）"
             answer: I've done the report.
-            hint: 选用正确的 do 形式
+            hint: the report
       - key: 05-do-forms-listen
         type: pattern_drill
         title: 听辨 do 的形式
@@ -26,10 +26,10 @@ learning:
         items:
           - en: I do most of my work in the morning.
             answer: "我的工作大多在上午完成。（\r）"
-            hint: 先找时态线索，再判断是 V1 / V2 / V3
+            hint: my work；in the morning
           - en: I did everything I could.
             answer: "我做了所有力所能及的事。（\r）"
-            hint: 先找时态线索，再判断是 V1 / V2 / V3
+            hint: everything
           - en: I've done the report.
             answer: "报告我已经写好了。（## 使用要点\r）"
-            hint: 先找时态线索，再判断是 V1 / V2 / V3
+            hint: the report

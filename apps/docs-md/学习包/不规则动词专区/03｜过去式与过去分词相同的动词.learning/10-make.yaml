@@ -10,16 +10,16 @@ learning:
         items:
           - zh: "我在家做早餐。（\r）"
             answer: I make breakfast at home.
-            hint: 选用正确的 make 形式
+            hint: breakfast；at home
           - zh: "我昨晚做了晚饭。（\r）"
             answer: I made dinner last night.
-            hint: 选用正确的 make 形式
+            hint: dinner；last night
           - zh: "我已经做了决定。（\r）"
             answer: I've made my decision.
-            hint: 选用正确的 make 形式
+            hint: my decision
           - zh: "这张桌子是木头做的。（**形式与使用：**made 不是 maked；be made of 常用于说明材料。\r）"
             answer: The table was made of wood.
-            hint: 选用正确的 make 形式
+            hint: The table；wood
       - key: 10-make-forms-listen
         type: pattern_drill
         title: 听辨 make 的形式
@@ -29,13 +29,13 @@ learning:
         items:
           - en: I make breakfast at home.
             answer: "我在家做早餐。（\r）"
-            hint: 先找时态线索，再判断是 V1 / V2 / V3
+            hint: breakfast；at home
           - en: I made dinner last night.
             answer: "我昨晚做了晚饭。（\r）"
-            hint: 先找时态线索，再判断是 V1 / V2 / V3
+            hint: dinner；last night
           - en: I've made my decision.
             answer: "我已经做了决定。（\r）"
-            hint: 先找时态线索，再判断是 V1 / V2 / V3
+            hint: my decision
           - en: The table was made of wood.
             answer: "这张桌子是木头做的。（**形式与使用：**made 不是 maked；be made of 常用于说明材料。\r）"
-            hint: 先找时态线索，再判断是 V1 / V2 / V3
+            hint: The table；wood

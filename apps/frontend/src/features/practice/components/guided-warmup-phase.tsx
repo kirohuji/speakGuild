@@ -11,6 +11,10 @@ import { ScrollArea } from '@/components/ui/scroll-area'
 import { Switch } from '@/components/ui/switch'
 import { cn } from '@/lib/cn'
 import { useIsMobile } from '@/hooks/use-mobile'
+import {
+  usePracticeDesktopAnswerFocus,
+  usePracticeDesktopHotkeys,
+} from '../lib/use-practice-desktop-hotkeys'
 import { preloadWarmupLocalJudge, type WarmupReferencePreloadInput } from '@/lib/local-ai/warmup-local-judge'
 import { isIOS } from '@/lib/native'
 import { practiceRepository } from '@/lib/offline'
@@ -384,8 +388,12 @@ function getSimplePromptReference(prompt: SimplePromptItem, direction: 'zh_to_en
         : []
       if (currentRecords.length > 0) {
         hydrateWarmupSession(currentRecords)
+        setPassedIds(new Set(
+          currentRecords.filter((record) => record.passed).map((record) => record.stepId),
+        ))
       } else {
         clearWarmupSession()
+        setPassedIds(new Set())
       }
       const missingStepIds = flatSteps
         .map((step) => step.id)
@@ -444,6 +452,8 @@ function getSimplePromptReference(prompt: SimplePromptItem, direction: 'zh_to_en
       return new Set<string>()
     } catch { return new Set<string>() }
   })
+  // 绿题集合：自动下一题只认答对；doneIds 仍包含答错（列表进度用）
+  const [passedIds, setPassedIds] = useState<Set<string>>(() => new Set())
 
   const persistDone = useCallback((ids: Set<string>) => {
     try { localStorage.setItem(storageKey, JSON.stringify([...ids])) } catch {}
@@ -459,6 +469,14 @@ function getSimplePromptReference(prompt: SimplePromptItem, direction: 'zh_to_en
       persistDone(next)
       return next
     })
+    if (passed) {
+      setPassedIds((prev) => {
+        if (prev.has(stepId)) return prev
+        const next = new Set(prev)
+        next.add(stepId)
+        return next
+      })
+    }
   }, [flatSteps, persistDone])
 
   const doneCount = doneIds.size
@@ -485,6 +503,7 @@ function getSimplePromptReference(prompt: SimplePromptItem, direction: 'zh_to_en
     try { localStorage.setItem(sessionStorageKey, nextSession) } catch {}
     setWarmupRunSeed(nextSession)
     setDoneIds(new Set())
+    setPassedIds(new Set())
     try { localStorage.removeItem(storageKey) } catch {}
     clearWarmupSession()
     setLastAssessment(null)
@@ -503,6 +522,7 @@ function getSimplePromptReference(prompt: SimplePromptItem, direction: 'zh_to_en
       persistDone(next)
       return next
     })
+    setPassedIds((prev) => new Set([...prev].filter((id) => !weakStepIds.has(id))))
     warmupStore.resetSteps([...weakStepIds])
     const firstWeakIndex = flatSteps.findIndex((step) => weakStepIds.has(step.id))
     setCurrentIdx(firstWeakIndex >= 0 ? firstWeakIndex : 0)
@@ -556,17 +576,31 @@ function getSimplePromptReference(prompt: SimplePromptItem, direction: 'zh_to_en
   const gotoNext = useCallback(() => setCurrentIdx(prev => Math.min(totalSteps - 1, prev + 1)), [totalSteps])
   const hasPrev = currentIdx > 0
   const hasNext = currentIdx < totalSteps - 1
-  const currentStepDone = flatSteps[currentIdx] ? doneIds.has(flatSteps[currentIdx].id) : false
+  const currentStepId = flatSteps[currentIdx]?.id
+  // 与今日任务一致：只有绿题（答对）才自动下一题
+  const currentStepPassed = currentStepId ? passedIds.has(currentStepId) : false
   const [playlistOpen, setPlaylistOpen] = useState(false)
   const [autoNextEnabled, setAutoNextEnabled] = useState(false)
 
   useEffect(() => {
-    if (!autoNextEnabled || !hasNext || allDone || !currentStepDone) return
+    if (!autoNextEnabled || !hasNext || allDone || !currentStepPassed) return
     const timer = window.setTimeout(() => {
       setCurrentIdx((prev) => Math.min(totalSteps - 1, prev + 1))
     }, 2000)
     return () => window.clearTimeout(timer)
-  }, [allDone, autoNextEnabled, currentIdx, currentStepDone, hasNext, totalSteps])
+  }, [allDone, autoNextEnabled, currentIdx, currentStepPassed, hasNext, totalSteps])
+
+  usePracticeDesktopHotkeys({
+    enabled: !isMobile && !allDone && !needsReviewRound && totalSteps > 0,
+    hasPrev,
+    hasNext,
+    onPrev: gotoPrev,
+    onNext: gotoNext,
+  })
+  usePracticeDesktopAnswerFocus({
+    enabled: !isMobile && !allDone && !needsReviewRound && totalSteps > 0,
+    stepKey: currentStepId ? `${currentStepId}:${reviewRunNonce}` : null,
+  })
 
   if (totalSteps === 0) {
     return (
@@ -725,15 +759,16 @@ function getSimplePromptReference(prompt: SimplePromptItem, direction: 'zh_to_en
       <div data-keyboard-practice-header className="mb-4 grid shrink-0 grid-cols-[minmax(0,1fr)_2.25rem] items-start gap-3 px-4">
         <div className="grid min-w-0 grid-cols-[minmax(0,1fr)_auto] items-start gap-x-2 gap-y-2">
           <p className="min-w-0 truncate text-xs text-muted-foreground">{t('practiceSession.warmupTitle')} · {currentIdx + 1}/{totalSteps}</p>
-          <label className="flex shrink-0 items-center gap-1.5 rounded-full bg-muted/50 px-2 py-1 text-[11px] font-medium text-muted-foreground">
+          <div className="flex shrink-0 items-center gap-1.5 rounded-full bg-muted/50 px-2 py-1 text-[11px] font-medium text-muted-foreground">
             <span>{t('todayTask.autoNext')}</span>
             <Switch
               checked={autoNextEnabled}
               onCheckedChange={setAutoNextEnabled}
               disabled={totalSteps <= 1}
               className="origin-right scale-90"
+              aria-label={t('todayTask.autoNext')}
             />
-          </label>
+          </div>
           <h1 data-keyboard-practice-title className="col-span-2 line-clamp-2 break-words text-lg font-bold leading-snug text-foreground">{topicTitle}</h1>
           <p data-keyboard-practice-title className="col-span-2 line-clamp-2 break-words text-xs text-muted-foreground/70">{flatSteps[currentIdx]?.label ?? ''}</p>
         </div>

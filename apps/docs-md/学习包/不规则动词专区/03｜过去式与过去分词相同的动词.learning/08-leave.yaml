@@ -10,16 +10,16 @@ learning:
         items:
           - zh: "我通常八点离家。（\r）"
             answer: I usually leave home at eight.
-            hint: 选用正确的 leave 形式
+            hint: usually；at eight
           - zh: "她昨天很早就走了。（\r）"
             answer: She left early yesterday.
-            hint: 选用正确的 leave 形式
+            hint: early yesterday
           - zh: "她已经离开了。（\r）"
             answer: She's already left.
-            hint: 选用正确的 leave 形式
+            hint: already
           - zh: "门被留着没关。（**形式与使用：**left 可以表示离开或留下，不能仅凭这个形式判断具体含义。\r）"
             answer: The door was left open.
-            hint: 选用正确的 leave 形式
+            hint: The door；open
       - key: 08-leave-forms-listen
         type: pattern_drill
         title: 听辨 leave 的形式
@@ -29,13 +29,13 @@ learning:
         items:
           - en: I usually leave home at eight.
             answer: "我通常八点离家。（\r）"
-            hint: 先找时态线索，再判断是 V1 / V2 / V3
+            hint: usually；at eight
           - en: She left early yesterday.
             answer: "她昨天很早就走了。（\r）"
-            hint: 先找时态线索，再判断是 V1 / V2 / V3
+            hint: early yesterday
           - en: She's already left.
             answer: "她已经离开了。（\r）"
-            hint: 先找时态线索，再判断是 V1 / V2 / V3
+            hint: already
           - en: The door was left open.
             answer: "门被留着没关。（**形式与使用：**left 可以表示离开或留下，不能仅凭这个形式判断具体含义。\r）"
-            hint: 先找时态线索，再判断是 V1 / V2 / V3
+            hint: The door；open

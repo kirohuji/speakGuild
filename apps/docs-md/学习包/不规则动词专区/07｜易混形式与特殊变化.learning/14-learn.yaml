@@ -10,10 +10,10 @@ learning:
         items:
           - zh: 我从他那里学到了很多。（过去式）
             answer: I learned a lot from him.
-            hint: 过去事件：用过去式 V2
+            hint: a lot；from him
           - zh: 我从他那里学到了很多。（过去式）
             answer: I learnt a lot from him.
-            hint: 过去事件：用过去式 V2
+            hint: a lot；from him
       - key: 14-learn-forms-listen
         type: pattern_drill
         title: 听辨 learn 的形式
@@ -23,7 +23,7 @@ learning:
         items:
           - en: I learned a lot from him.
             answer: 我从他那里学到了很多。（过去式）
-            hint: 先找时态线索，再判断是 V1 / V2 / V3
+            hint: a lot；from him
           - en: I learnt a lot from him.
             answer: 我从他那里学到了很多。（过去式）
-            hint: 先找时态线索，再判断是 V1 / V2 / V3
+            hint: a lot；from him

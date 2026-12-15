@@ -10,16 +10,16 @@ learning:
         items:
           - zh: "请告诉我真相。（\r）"
             answer: Please tell me the truth.
-            hint: 选用正确的 tell 形式
+            hint: the truth
           - zh: "她把一切都告诉了我。（\r）"
             answer: She told me everything.
-            hint: 选用正确的 tell 形式
+            hint: everything
           - zh: "我以前告诉过你。（\r）"
             answer: I've told you before.
-            hint: 选用正确的 tell 形式
+            hint: before
           - zh: 有人告诉我们待在室内。（过去分词（被动））
             answer: We were told to stay inside.
-            hint: 被动：be + 过去分词 V3
+            hint: to stay inside
       - key: 17-tell-forms-listen
         type: pattern_drill
         title: 听辨 tell 的形式
@@ -29,13 +29,13 @@ learning:
         items:
           - en: Please tell me the truth.
             answer: "请告诉我真相。（\r）"
-            hint: 先找时态线索，再判断是 V1 / V2 / V3
+            hint: the truth
           - en: She told me everything.
             answer: "她把一切都告诉了我。（\r）"
-            hint: 先找时态线索，再判断是 V1 / V2 / V3
+            hint: everything
           - en: I've told you before.
             answer: "我以前告诉过你。（\r）"
-            hint: 先找时态线索，再判断是 V1 / V2 / V3
+            hint: before
           - en: We were told to stay inside.
             answer: 有人告诉我们待在室内。（过去分词（被动））
-            hint: 先找时态线索，再判断是 V1 / V2 / V3
+            hint: to stay inside

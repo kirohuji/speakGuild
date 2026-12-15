@@ -10,13 +10,13 @@ learning:
         items:
           - zh: "我知道答案。（\r）"
             answer: I know the answer.
-            hint: 选用正确的 know 形式
+            hint: the answer
           - zh: "我当时就知道有些不对劲。（\r）"
             answer: I knew something was wrong.
-            hint: 选用正确的 know 形式
+            hint: something；wrong
           - zh: "我从大学起就认识她。（## 使用要点\r）"
             answer: I've known her since university.
-            hint: 选用正确的 know 形式
+            hint: her since university
       - key: 13-know-forms-listen
         type: pattern_drill
         title: 听辨 know 的形式
@@ -26,10 +26,10 @@ learning:
         items:
           - en: I know the answer.
             answer: "我知道答案。（\r）"
-            hint: 先找时态线索，再判断是 V1 / V2 / V3
+            hint: the answer
           - en: I knew something was wrong.
             answer: "我当时就知道有些不对劲。（\r）"
-            hint: 先找时态线索，再判断是 V1 / V2 / V3
+            hint: something；wrong
           - en: I've known her since university.
             answer: "我从大学起就认识她。（## 使用要点\r）"
-            hint: 先找时态线索，再判断是 V1 / V2 / V3
+            hint: her since university

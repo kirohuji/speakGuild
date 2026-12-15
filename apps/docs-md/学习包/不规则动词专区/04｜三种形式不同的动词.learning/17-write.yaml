@@ -10,13 +10,13 @@ learning:
         items:
           - zh: "我每天晚上写日记。（\r）"
             answer: I write in my journal every evening.
-            hint: 选用正确的 write 形式
+            hint: every evening
           - zh: "她上周写了这篇文章。（\r）"
             answer: She wrote the article last week.
-            hint: 选用正确的 write 形式
+            hint: last week
           - zh: "我今天已经写了三页。（## 使用要点\r）"
             answer: I've written three pages today.
-            hint: 选用正确的 write 形式
+            hint: three；today
       - key: 17-write-forms-listen
         type: pattern_drill
         title: 听辨 write 的形式
@@ -26,10 +26,10 @@ learning:
         items:
           - en: I write in my journal every evening.
             answer: "我每天晚上写日记。（\r）"
-            hint: 先找时态线索，再判断是 V1 / V2 / V3
+            hint: every evening
           - en: She wrote the article last week.
             answer: "她上周写了这篇文章。（\r）"
-            hint: 先找时态线索，再判断是 V1 / V2 / V3
+            hint: last week
           - en: I've written three pages today.
             answer: "我今天已经写了三页。（## 使用要点\r）"
-            hint: 先找时态线索，再判断是 V1 / V2 / V3
+            hint: three；today

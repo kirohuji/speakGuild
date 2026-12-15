@@ -10,13 +10,13 @@ learning:
         items:
           - zh: "我每周末都去那里。（\r）"
             answer: I go there every weekend.
-            hint: 选用正确的 go 形式
+            hint: every weekend
           - zh: "我们昨天去了博物馆。（\r）"
             answer: We went to the museum yesterday.
-            hint: 选用正确的 go 形式
+            hint: to the museum yesterday
           - zh: "他已经回家了。（## 使用要点\r）"
             answer: He has gone home.
-            hint: 选用正确的 go 形式
+            hint: home
       - key: 12-go-forms-listen
         type: pattern_drill
         title: 听辨 go 的形式
@@ -26,10 +26,10 @@ learning:
         items:
           - en: I go there every weekend.
             answer: "我每周末都去那里。（\r）"
-            hint: 先找时态线索，再判断是 V1 / V2 / V3
+            hint: every weekend
           - en: We went to the museum yesterday.
             answer: "我们昨天去了博物馆。（\r）"
-            hint: 先找时态线索，再判断是 V1 / V2 / V3
+            hint: to the museum yesterday
           - en: He has gone home.
             answer: "他已经回家了。（## 使用要点\r）"
-            hint: 先找时态线索，再判断是 V1 / V2 / V3
+            hint: home

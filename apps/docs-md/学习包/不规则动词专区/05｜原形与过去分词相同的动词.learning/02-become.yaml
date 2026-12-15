@@ -10,13 +10,13 @@ learning:
         items:
           - zh: 事情可能很快变得困难。（原形）
             answer: Things can become difficult very quickly.
-            hint: 习惯/现在：用原形 V1
+            hint: difficult；quickly
           - zh: 我们在大学时成了好朋友。（过去式）
             answer: We became good friends at university.
-            hint: 过去事件：用过去式 V2
+            hint: friends；at university
           - zh: 他现在自信多了。（过去分词）
             answer: He has become much more confident.
-            hint: 完成时或被动：用过去分词 V3
+            hint: much；confident
       - key: 02-become-forms-listen
         type: pattern_drill
         title: 听辨 become 的形式
@@ -26,13 +26,13 @@ learning:
         items:
           - en: Things can become difficult very quickly.
             answer: 事情可能很快变得困难。（原形）
-            hint: 先找时态线索，再判断是 V1 / V2 / V3
+            hint: difficult；quickly
           - en: We became good friends at university.
             answer: 我们在大学时成了好朋友。（过去式）
-            hint: 先找时态线索，再判断是 V1 / V2 / V3
+            hint: friends；at university
           - en: He has become much more confident.
             answer: 他现在自信多了。（过去分词）
-            hint: 先找时态线索，再判断是 V1 / V2 / V3
+            hint: much；confident
       - key: 02-become-form-ladder
         type: sentence_decomposition
         title: become：从现在到过去再到完成
@@ -45,17 +45,17 @@ learning:
             label: 现在/习惯（V1）
             en: Things can become difficult very quickly.
             zh: 事情可能很快变得困难。
-            hint: 习惯/现在：用原形 V1
+            hint: difficult；quickly
             highlight: ''
           - level: 2
             label: 过去事件（V2）
             en: We became good friends at university.
             zh: 我们在大学时成了好朋友。
-            hint: 过去事件：用过去式 V2
+            hint: friends；at university
             highlight: ''
           - level: 3
             label: 完成/被动（V3）
             en: He has become much more confident.
             zh: 他现在自信多了。
-            hint: 完成时或被动：用过去分词 V3
+            hint: much；confident
             highlight: ''

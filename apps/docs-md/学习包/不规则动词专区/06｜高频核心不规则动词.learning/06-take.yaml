@@ -10,13 +10,13 @@ learning:
         items:
           - zh: 我坐公交车上班。（原形）
             answer: I take the bus to work.
-            hint: 习惯/现在：用原形 V1
+            hint: the bus；to work
           - zh: 我花了两个小时才做完。（过去式）
             answer: It took me two hours to finish.
-            hint: 过去事件：用过去式 V2
+            hint: hours；to finish
           - zh: 我已经吃过药了。（过去分词）
             answer: I have taken the medicine.
-            hint: 完成时或被动：用过去分词 V3
+            hint: the medicine
       - key: 06-take-forms-listen
         type: pattern_drill
         title: 听辨 take 的形式
@@ -26,13 +26,13 @@ learning:
         items:
           - en: I take the bus to work.
             answer: 我坐公交车上班。（原形）
-            hint: 先找时态线索，再判断是 V1 / V2 / V3
+            hint: the bus；to work
           - en: It took me two hours to finish.
             answer: 我花了两个小时才做完。（过去式）
-            hint: 先找时态线索，再判断是 V1 / V2 / V3
+            hint: hours；to finish
           - en: I have taken the medicine.
             answer: 我已经吃过药了。（过去分词）
-            hint: 先找时态线索，再判断是 V1 / V2 / V3
+            hint: the medicine
       - key: 06-take-form-ladder
         type: sentence_decomposition
         title: take：从现在到过去再到完成
@@ -45,17 +45,17 @@ learning:
             label: 现在/习惯（V1）
             en: I take the bus to work.
             zh: 我坐公交车上班。
-            hint: 习惯/现在：用原形 V1
+            hint: the bus；to work
             highlight: ''
           - level: 2
             label: 过去事件（V2）
             en: It took me two hours to finish.
             zh: 我花了两个小时才做完。
-            hint: 过去事件：用过去式 V2
+            hint: hours；to finish
             highlight: ''
           - level: 3
             label: 完成/被动（V3）
             en: I have taken the medicine.
             zh: 我已经吃过药了。
-            hint: 完成时或被动：用过去分词 V3
+            hint: the medicine
             highlight: ''

@@ -10,10 +10,10 @@ learning:
         items:
           - zh: 那把钥匙正好适合这把锁。（过去式）
             answer: The key fit the lock perfectly.
-            hint: 过去事件：用过去式 V2
+            hint: the lock perfectly
           - zh: 他们安装了一套新厨房。（过去式）
             answer: They fitted a new kitchen.
-            hint: 过去事件：用过去式 V2
+            hint: a new kitchen
       - key: 17-fit-forms-listen
         type: pattern_drill
         title: 听辨 fit 的形式
@@ -23,7 +23,7 @@ learning:
         items:
           - en: The key fit the lock perfectly.
             answer: 那把钥匙正好适合这把锁。（过去式）
-            hint: 先找时态线索，再判断是 V1 / V2 / V3
+            hint: the lock perfectly
           - en: They fitted a new kitchen.
             answer: 他们安装了一套新厨房。（过去式）
-            hint: 先找时态线索，再判断是 V1 / V2 / V3
+            hint: a new kitchen

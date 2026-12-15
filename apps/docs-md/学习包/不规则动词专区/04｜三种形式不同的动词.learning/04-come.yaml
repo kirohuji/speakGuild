@@ -10,13 +10,13 @@ learning:
         items:
           - zh: "我经常下班后来这里。（\r）"
             answer: I often come here after work.
-            hint: 选用正确的 come 形式
+            hint: often；after work
           - zh: "她昨晚很晚才回家。（\r）"
             answer: She came home late last night.
-            hint: 选用正确的 come 形式
+            hint: home；last night
           - zh: "他已经来到办公室了。（## 使用要点\r）"
             answer: He has come to the office.
-            hint: 选用正确的 come 形式
+            hint: to the office
       - key: 04-come-forms-listen
         type: pattern_drill
         title: 听辨 come 的形式
@@ -26,10 +26,10 @@ learning:
         items:
           - en: I often come here after work.
             answer: "我经常下班后来这里。（\r）"
-            hint: 先找时态线索，再判断是 V1 / V2 / V3
+            hint: often；after work
           - en: She came home late last night.
             answer: "她昨晚很晚才回家。（\r）"
-            hint: 先找时态线索，再判断是 V1 / V2 / V3
+            hint: home；last night
           - en: He has come to the office.
             answer: "他已经来到办公室了。（## 使用要点\r）"
-            hint: 先找时态线索，再判断是 V1 / V2 / V3
+            hint: to the office

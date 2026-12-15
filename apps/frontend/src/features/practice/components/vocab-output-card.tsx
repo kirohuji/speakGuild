@@ -9,6 +9,8 @@ import { practiceAiApi, type DrillDirection } from '../api/english-practice-api'
 import { useWarmupSessionStore, type WarmupScore } from '@/stores/warmup-session.store'
 import type { TodayCardAttempt } from '@/stores/today-practice.store'
 import { PracticeAnswerInput } from './practice-answer-input'
+import { useIsMobile } from '@/hooks/use-mobile'
+import { usePracticeToggleHintHotkey } from '../lib/use-practice-desktop-hotkeys'
 
 interface VocabDrillSubItem {
   vocabId: string
@@ -84,6 +86,7 @@ export function VocabOutputCard({
   // ── 只读回顾模式：走完全相同的渲染路�?──
   const isReview = !!reviewData
   const { t } = useTranslation()
+  const isMobile = useIsMobile()
 
   const store = useWarmupSessionStore()
   const saved = isReview ? undefined : store.stepStates[stepId]
@@ -98,6 +101,12 @@ export function VocabOutputCard({
   const [hintLevel, setHintLevel] = useState<HintLevel>(isReview ? 'answer' : ((saved?.hintLevel as HintLevel) ?? 'none'))
   const [audioUrl, setAudioUrl] = useState<string | null>(isReview ? (reviewData?.audioUrl ?? null) : (saved?.audioUrl ?? null))
   const rehearsalRef = useRef(false)
+
+  const toggleHint = useCallback(() => {
+    if (isReview || judging || result?.passed || skipped) return
+    setHintLevel((prev) => (prev === 'none' ? 'hint' : 'none'))
+  }, [isReview, judging, result?.passed, skipped])
+  usePracticeToggleHintHotkey(!isReview && !isMobile, toggleHint)
 
   const current = vocabs[currentIdx]
   const totalItems = vocabs.length
@@ -229,11 +238,13 @@ export function VocabOutputCard({
             size="sm"
             variant="ghost"
             className="h-8 gap-1.5 rounded-full px-3 text-xs"
-            onClick={() => setHintLevel(hintLevel === 'none' ? 'hint' : 'none')}
+            onClick={toggleHint}
             disabled={judging || !!result?.passed}
+            title={!isMobile ? 'Alt+T' : undefined}
           >
             <Lightbulb className="size-3.5" />
             {hintLevel === 'none' ? t('practiceSession.warmupDrill.hint') : t('practiceSession.warmupDrill.hideAnswer')}
+            {!isMobile && <span className="text-[10px] text-muted-foreground">Alt+T</span>}
           </Button>
           {!disableSkip && !skipped && (
           <button

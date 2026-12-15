@@ -10,16 +10,16 @@ learning:
         items:
           - zh: 我通常在做饭前先切好蔬菜。（原形）
             answer: I usually cut the vegetables before cooking.
-            hint: 习惯/现在：用原形 V1
+            hint: usually；before cooking
           - zh: 他打开盒子时割伤了手。（过去式）
             answer: He cut his hand while opening the box.
-            hint: 过去事件：用过去式 V2
+            hint: his hand；while opening the box
           - zh: 他们已经削减了20%的预算。（过去分词）
             answer: They've cut the budget by 20%.
-            hint: 完成时或被动：用过去分词 V3
+            hint: the budget；by 20%
           - zh: 电缆在施工期间被切断了。（过去分词（被动））
             answer: The cable was cut during construction.
-            hint: 被动：be + 过去分词 V3
+            hint: The cable；during construction
       - key: 01-cut-forms-listen
         type: pattern_drill
         title: 听辨 cut 的形式
@@ -29,16 +29,16 @@ learning:
         items:
           - en: I usually cut the vegetables before cooking.
             answer: 我通常在做饭前先切好蔬菜。（原形）
-            hint: 先找时态线索，再判断是 V1 / V2 / V3
+            hint: usually；before cooking
           - en: He cut his hand while opening the box.
             answer: 他打开盒子时割伤了手。（过去式）
-            hint: 先找时态线索，再判断是 V1 / V2 / V3
+            hint: his hand；while opening the box
           - en: They've cut the budget by 20%.
             answer: 他们已经削减了20%的预算。（过去分词）
-            hint: 先找时态线索，再判断是 V1 / V2 / V3
+            hint: the budget；by 20%
           - en: The cable was cut during construction.
             answer: 电缆在施工期间被切断了。（过去分词（被动））
-            hint: 先找时态线索，再判断是 V1 / V2 / V3
+            hint: The cable；during construction
       - key: 01-cut-form-ladder
         type: sentence_decomposition
         title: cut：从现在到过去再到完成
@@ -51,17 +51,17 @@ learning:
             label: 现在/习惯（V1）
             en: I usually cut the vegetables before cooking.
             zh: 我通常在做饭前先切好蔬菜。
-            hint: 习惯/现在：用原形 V1
+            hint: usually；before cooking
             highlight: ''
           - level: 2
             label: 过去事件（V2）
             en: He cut his hand while opening the box.
             zh: 他打开盒子时割伤了手。
-            hint: 过去事件：用过去式 V2
+            hint: his hand；while opening the box
             highlight: ''
           - level: 3
             label: 完成/被动（V3）
             en: They've cut the budget by 20%.
             zh: 他们已经削减了20%的预算。
-            hint: 完成时或被动：用过去分词 V3
+            hint: the budget；by 20%
             highlight: ''

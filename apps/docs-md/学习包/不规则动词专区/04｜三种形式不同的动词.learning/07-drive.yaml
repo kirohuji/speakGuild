@@ -10,13 +10,13 @@ learning:
         items:
           - zh: "我通常开车上班。（\r）"
             answer: I usually drive to work.
-            hint: 选用正确的 drive 形式
+            hint: usually；to work
           - zh: "她开车送我到车站。（\r）"
             answer: She drove me to the station.
-            hint: 选用正确的 drive 形式
+            hint: to the station
           - zh: "这条路我开过很多次了。（## 使用要点\r）"
             answer: I've driven this road many times.
-            hint: 选用正确的 drive 形式
+            hint: this road many times
       - key: 07-drive-forms-listen
         type: pattern_drill
         title: 听辨 drive 的形式
@@ -26,10 +26,10 @@ learning:
         items:
           - en: I usually drive to work.
             answer: "我通常开车上班。（\r）"
-            hint: 先找时态线索，再判断是 V1 / V2 / V3
+            hint: usually；to work
           - en: She drove me to the station.
             answer: "她开车送我到车站。（\r）"
-            hint: 先找时态线索，再判断是 V1 / V2 / V3
+            hint: to the station
           - en: I've driven this road many times.
             answer: "这条路我开过很多次了。（## 使用要点\r）"
-            hint: 先找时态线索，再判断是 V1 / V2 / V3
+            hint: this road many times

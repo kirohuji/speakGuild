@@ -10,10 +10,10 @@ learning:
         items:
           - zh: 我半夜突然醒了。（过去式）
             answer: I awoke suddenly in the middle of the night.
-            hint: 过去事件：用过去式 V2
+            hint: suddenly；in the middle of the night
           - zh: 他天亮前就醒了。（过去分词）
             answer: He had awoken before dawn.
-            hint: 完成时或被动：用过去分词 V3
+            hint: before dawn
       - key: 12-awake-forms-listen
         type: pattern_drill
         title: 听辨 awake 的形式
@@ -23,7 +23,7 @@ learning:
         items:
           - en: I awoke suddenly in the middle of the night.
             answer: 我半夜突然醒了。（过去式）
-            hint: 先找时态线索，再判断是 V1 / V2 / V3
+            hint: suddenly；in the middle of the night
           - en: He had awoken before dawn.
             answer: 他天亮前就醒了。（过去分词）
-            hint: 先找时态线索，再判断是 V1 / V2 / V3
+            hint: before dawn
