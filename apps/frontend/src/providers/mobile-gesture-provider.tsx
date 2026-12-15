@@ -188,18 +188,7 @@ export function MobileGestureProvider({ children }: { children: ReactNode }) {
   // Use non-passive touchmove + preventDefault so the browser cannot steal the
   // gesture for scrolling (that was firing pointercancel around dy≈10–17).
   useEffect(() => {
-    const log = (...args: unknown[]) => {
-      console.log('[word-search-pull]', ...args)
-    }
-
-    console.log('[word-search-pull] effect', { isMobile, pathname: location.pathname, searchOpen, innerWidth: window.innerWidth })
-
-    if (!isMobile) {
-      log('skip: not mobile', { innerWidth: window.innerWidth })
-      return
-    }
-
-    log('listening', { pathname: location.pathname, searchOpen, isMobile })
+    if (!isMobile) return
 
     let startX = 0
     let startY = 0
@@ -207,55 +196,33 @@ export function MobileGestureProvider({ children }: { children: ReactNode }) {
     let locked = false
     let opened = false
 
-    const reset = (reason?: string) => {
-      if (tracking || opened || locked) log('reset', reason ?? '')
+    const reset = () => {
       tracking = false
       locked = false
       opened = false
     }
 
     const canStartPull = (target: EventTarget | null) => {
-      if (searchOpen) {
-        log('block: search already open')
-        return false
-      }
-      if (!isPrimaryRoute(location.pathname)) {
-        log('block: not primary route', location.pathname)
-        return false
-      }
-      if (hasOpenOverlay()) {
-        log('block: overlay open')
-        return false
-      }
-      if (isPullSearchBlockedTarget(target)) {
-        log('block: target blocked', (target as HTMLElement | null)?.tagName, (target as HTMLElement | null)?.className)
-        return false
-      }
-      const scrollTop = getMainScrollTop()
-      if (scrollTop > 4) {
-        log('block: main scrollTop', scrollTop)
-        return false
-      }
+      if (searchOpen) return false
+      if (!isPrimaryRoute(location.pathname)) return false
+      if (hasOpenOverlay()) return false
+      if (isPullSearchBlockedTarget(target)) return false
+      if (getMainScrollTop() > 4) return false
       return true
     }
 
-    const maybeOpen = (clientX: number, clientY: number, phase: string) => {
+    const maybeOpen = (clientX: number, clientY: number) => {
       if (!tracking || opened) return false
       const dx = clientX - startX
       const dy = clientY - startY
-      log(phase, { dx: Math.round(dx), dy: Math.round(dy), needDy: MIN_PULL_DOWN, maxDx: MAX_PULL_HORIZONTAL, locked })
       if (Math.abs(dx) > MAX_PULL_HORIZONTAL && dy < MIN_PULL_DOWN) {
-        reset('horizontal too large')
+        reset()
         return false
       }
       if (dy < MIN_PULL_DOWN) return false
-      if (dy < Math.abs(dx) * 1.05) {
-        log('reject: not vertical enough', { dy: Math.round(dy), absDx: Math.round(Math.abs(dx)) })
-        return false
-      }
+      if (dy < Math.abs(dx) * 1.05) return false
       opened = true
       tracking = false
-      log('openSearch()')
       openSearch()
       return true
     }
@@ -264,16 +231,10 @@ export function MobileGestureProvider({ children }: { children: ReactNode }) {
       reset()
       const touch = event.touches[0]
       if (!touch) return
-      log('touchstart', {
-        x: Math.round(touch.clientX),
-        y: Math.round(touch.clientY),
-        target: (event.target as HTMLElement | null)?.tagName,
-      })
       if (!canStartPull(event.target)) return
       startX = touch.clientX
       startY = touch.clientY
       tracking = true
-      log('tracking start')
     }
 
     const onTouchMove = (event: TouchEvent) => {
@@ -287,24 +248,23 @@ export function MobileGestureProvider({ children }: { children: ReactNode }) {
       // cannot cancel the gesture.
       if (!locked && dy > PULL_LOCK_DY && dy >= Math.abs(dx)) {
         locked = true
-        log('lock pull (preventDefault)')
       }
       if (locked) {
         event.preventDefault()
       }
 
-      maybeOpen(touch.clientX, touch.clientY, 'touchmove')
+      maybeOpen(touch.clientX, touch.clientY)
     }
 
     const onTouchEnd = (event: TouchEvent) => {
       if (!tracking) return
       const touch = event.changedTouches[0]
-      if (touch && !opened) maybeOpen(touch.clientX, touch.clientY, 'touchend')
-      reset('touchend')
+      if (touch && !opened) maybeOpen(touch.clientX, touch.clientY)
+      reset()
     }
 
     const onTouchCancel = () => {
-      reset('touchcancel')
+      reset()
     }
 
     // Mouse / Chrome device-mode without touch emulation
@@ -313,23 +273,21 @@ export function MobileGestureProvider({ children }: { children: ReactNode }) {
       // Prefer touch path when the device also emits touch events.
       if (window.matchMedia('(pointer: coarse)').matches) return
       reset()
-      log('mousedown', { x: Math.round(event.clientX), y: Math.round(event.clientY) })
       if (!canStartPull(event.target)) return
       startX = event.clientX
       startY = event.clientY
       tracking = true
-      log('tracking start (mouse)')
     }
 
     const onMouseMove = (event: MouseEvent) => {
       if (!tracking || opened) return
-      maybeOpen(event.clientX, event.clientY, 'mousemove')
+      maybeOpen(event.clientX, event.clientY)
     }
 
     const onMouseUp = (event: MouseEvent) => {
       if (!tracking) return
-      if (!opened) maybeOpen(event.clientX, event.clientY, 'mouseup')
-      reset('mouseup')
+      if (!opened) maybeOpen(event.clientX, event.clientY)
+      reset()
     }
 
     window.addEventListener('touchstart', onTouchStart, { passive: true })
