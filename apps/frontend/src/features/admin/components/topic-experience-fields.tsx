@@ -1,5 +1,5 @@
 import { useMemo, useState, useRef, useEffect } from 'react'
-import { BookOpen, ClipboardCheck, Download, Eye, FilePenLine, FileText, Headphones, Languages, Loader2, Minus, Plus, Scissors, Sparkles, Target, Trash2, Upload, Play, Pause, Clock, Music, FileAudio, GripVertical, Volume2, Split, ChevronDown, X, Timer, History } from 'lucide-react'
+import { BookOpen, CaseUpper, ClipboardCheck, Download, Eye, FilePenLine, FileText, Headphones, Languages, Loader2, Minus, Plus, Scissors, Sparkles, Target, Trash2, Upload, Play, Pause, Clock, Music, FileAudio, GripVertical, Volume2, Split, ChevronDown, X, Timer, History } from 'lucide-react'
 import { toast } from 'sonner'
 import { MarkdownEditor } from '@/components/common/markdown-editor'
 import { Badge } from '@/components/ui/badge'
@@ -1810,6 +1810,32 @@ function ListeningFields({
     })
   }
 
+  /** 把每句原文的首个小写字母改成大写（跳过开头的引号等标点，不动数字开头和间隔句）。 */
+  const capitalizeListeningSentences = () => {
+    const capitalizeFirst = (text: string) =>
+      text.replace(/^([^\p{L}\p{N}]*)(\p{Ll})/u, (_m, prefix: string, ch: string) => `${prefix}${ch.toUpperCase()}`)
+    let changed = 0
+    const next = (transcript as any[]).map((seg) => {
+      const text = String(seg?.text ?? '')
+      if (!text.trim() || /^\[间隔/.test(text.trim())) return seg
+      const nextText = capitalizeFirst(text)
+      if (nextText === text) return seg
+      changed += 1
+      const words = Array.isArray(seg.words) && seg.words.length > 0
+        ? seg.words.map((word: any, wi: number) => (
+            wi === 0 && typeof word?.token === 'string' ? { ...word, token: capitalizeFirst(word.token) } : word
+          ))
+        : seg.words
+      return { ...seg, text: nextText, words }
+    })
+    if (changed === 0) {
+      toast.info('所有句子首字母已是大写')
+      return
+    }
+    onChange({ listening: value, mediaAssetId, transcript: next })
+    toast.success(`已将 ${changed} 句的首字母改为大写`)
+  }
+
   const exportListeningTranscriptTxt = () => {
     const lines = (transcript as any[])
       .map((seg) => String(seg?.text ?? '').trim())
@@ -2571,6 +2597,18 @@ function ListeningFields({
               )}
             </div>
             <div className="flex flex-wrap items-center gap-2">
+              <Button
+                type="button"
+                size="sm"
+                variant="outline"
+                className="h-7 gap-1.5 text-xs"
+                title="把每句原文的首字母改为大写"
+                disabled={!((transcript as any[]) || []).some((seg: any) => String(seg?.text ?? '').trim() && !/^\[间隔/.test(String(seg?.text ?? '').trim()))}
+                onClick={capitalizeListeningSentences}
+              >
+                <CaseUpper className="size-3.5" />
+                首字母大写
+              </Button>
               <Button
                 type="button"
                 size="sm"

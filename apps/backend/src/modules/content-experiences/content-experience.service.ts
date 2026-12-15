@@ -66,7 +66,7 @@ const ESSAY_GENRE_RULES = `When genre is "essay": this is an opinion / argument 
 
 const TRANSLATION_SCOPE_RULES = `Translation scope rules (strict):
 - scope=sentence: return EXACTLY one segment. source must be ONE short sentence only — Chinese about 8–28 characters or English about 6–18 words. It must contain at most one sentence-final punctuation (。！？ or .!?). Do NOT pack multiple questions, lists, or a whole conversation into one sentence. Good: “这是我第一次租房。” / “I want to confirm the deposit.” Bad: a long line that asks utilities + deposit + move-in and then reports the landlord’s reply.
-- scope=article: return 3–6 segments (allowed 2–8). Together they must read as ONE short continuous text from ONE clear perspective (e.g. a tenant’s short message, a short diary note, or a brief narrative). Each segment is ONE short paragraph of 1–2 sentences, independently translatable. Concatenate segments into sourceText in order so the full passage feels natural. Do NOT dump a Q&A dialogue into one blob. Do NOT put “I asked…” and “The landlord said…” into the same segment — split speakers/events across segments if narrating. Do NOT invent a fake chat transcript labeled as an article.
+- scope=article: return 3–6 segments (allowed 2–8). Together they must read as ONE short continuous text from ONE clear perspective (e.g. a tenant’s short message, a short diary note, or a brief narrative). Each segment is ONE short paragraph of 1–3 sentences (never more than 4), independently translatable. If the material is long, merge neighbouring sentences into the allowed 8 segments instead of exceeding 8 segments or putting more than 4 sentences in one segment. Concatenate segments into sourceText in order so the full passage feels natural. Do NOT dump a Q&A dialogue into one blob. Do NOT put “I asked…” and “The landlord said…” into the same segment — split speakers/events across segments if narrating. Do NOT invent a fake chat transcript labeled as an article.
 - Never mix zh and en inside the same source field. Hints must not reveal the full reference.`;
 
 function hasWritingExplanationStructure(value: string) {
@@ -162,8 +162,10 @@ function assertTranslationSegmentShape(direction: 'zh_to_en' | 'en_to_zh', scope
     const source = segment.source.trim();
     const sentences = countSourceSentences(source, sourceIsChinese);
     const units = countSourceUnits(source, sourceIsChinese);
-    if (sentences > 2) throw new Error(`篇章第 ${index + 1} 段句子过多；每段只保留 1–2 句`);
-    if (sourceIsChinese ? units > 70 : units > 40) {
+    // 草稿最多 8 段且之后还能人工编辑：这里只拦截明显失控的段落，
+    // 过严（如每段 ≤2 句）会让稍长的原文怎么重试都过不了。
+    if (sentences > 4) throw new Error(`篇章第 ${index + 1} 段句子过多；每段建议 1–3 句，最多 4 句`);
+    if (sourceIsChinese ? units > 120 : units > 70) {
       throw new Error(`篇章第 ${index + 1} 段过长；请拆成更短的段落`);
     }
     if (/房东说|他说|她说|the landlord said|he said|she said/i.test(source) && /[？?]|我想|请问|confirm|ask/i.test(source)) {
@@ -453,14 +455,17 @@ export class ContentExperienceService {
         : isTranslation
         ? `\nEvery segment must include reference, hint, and referenceExplanation. ${TRANSLATION_SCOPE_RULES} ${SEGMENT_EXPLANATION_FORMAT}`
         : `\nFor normal writing genres, writing.questionMarkdown must be Chinese-only and learner-facing. Use clear Chinese Markdown headings such as \`### 情境\`, \`### 写作任务\`, and \`### 写作要求\`; do not include an English version of the task in questionMarkdown. English may appear only where naturally needed as a short quoted example. Also return writing.situation (a specific, non-generic Chinese real-life context), writing.referenceAnswer (a complete natural English model response in Markdown, evaluator-only), and writing.referenceExplanation. ${WRITING_EXPLANATION_FORMAT} Do not put the model answer or explanation into questionMarkdown. The earlier prohibition on model answers applies only to learner-facing questionMarkdown; it does not apply to these separate evaluator-only fields. Requirements must be concrete actions and details from this exact scenario, never generic filler. ${MESSAGE_GENRE_RULES} ${EMAIL_GENRE_RULES} ${PARAGRAPH_GENRE_RULES} ${ESSAY_GENRE_RULES}`;
-      const text = await this.generateWritingJson(config, `${system}${generationSupportSuffix}`, JSON.stringify(input), isTranslation ? 2800 : isDialogue ? 2400 : 4200);
+      // 题干 + 参考答案 + 中文 Markdown 见解合计很长（中文每字约 1.5-2 token），
+      // 上限过小会出现 finish_reason=length 的截断 JSON，所以三处调用共用同一个足够大的上限。
+      const draftMaxTokens = isTranslation ? 6000 : isDialogue ? 6000 : 8000;
+      const text = await this.generateWritingJson(config, `${system}${generationSupportSuffix}`, JSON.stringify(input), draftMaxTokens);
       let parsed: Record<string, any>;
       try {
         parsed = parseJsonResponse(text) as Record<string, any>;
       } catch (initialError) {
         // Some providers ignore JSON-only instructions intermittently. Give the
         // model one bounded repair pass instead of failing the authoring action.
-        const repairedText = await this.generateWritingJson(config, `${system}${generationSupportSuffix}\nThis is a JSON repair pass. Output the JSON object and nothing else.`, `Create a valid JSON object for this writing-task request. Do not use Markdown or commentary.\n\n${JSON.stringify(input)}`, isTranslation ? 1800 : isDialogue ? 2400 : 4200);
+        const repairedText = await this.generateWritingJson(config, `${system}${generationSupportSuffix}\nThis is a JSON repair pass. Output the JSON object and nothing else.`, `Create a valid JSON object for this writing-task request. Do not use Markdown or commentary.\n\n${JSON.stringify(input)}`, draftMaxTokens);
         try {
           parsed = parseJsonResponse(repairedText) as Record<string, any>;
         } catch (repairError) {
@@ -588,7 +593,7 @@ export class ContentExperienceService {
           config,
           `${system}${generationSupportSuffix}\nThis is a schema repair pass. Output one complete JSON object and nothing else.`,
           `Create the requested ${genre} writing draft again. The previous JSON was parseable but invalid: ${shapeError}. Include every field in Required shape, preserve the requested genre exactly, and meet all per-genre constraints.\n\n${JSON.stringify(input)}`,
-          isTranslation ? 2800 : isDialogue ? 2400 : 4200,
+          draftMaxTokens,
         );
         try {
           parsed = parseJsonResponse(repairedText) as Record<string, any>;

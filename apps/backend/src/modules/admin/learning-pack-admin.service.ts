@@ -3,7 +3,7 @@ import { FileAssetGroup } from '@prisma/client';
 import AdmZip = require('adm-zip');
 import { PrismaService } from '../../common/prisma/prisma.service';
 import { FileAssetsService } from '../file-assets/file-assets.service';
-import { LearningService } from '../learning/learning.service';
+import { LearningService, isPlayableListeningTopic } from '../learning/learning.service';
 
 const PACKAGE_STATUS = {
   building: 'building',
@@ -194,7 +194,9 @@ export class LearningPackAdminService {
           zipSize: pack.buffer.byteLength,
           manifestSnapshot: pack.manifest,
           publishedAt: null,
-          buildLog: `Generated ${pack.fileName}`,
+          buildLog: pack.skippedTopics.length > 0
+            ? `Generated ${pack.fileName}；已跳过 ${pack.skippedTopics.length} 个话题：${pack.skippedTopics.map((item) => `${item.title}（${item.reason}）`).join('、')}`
+            : `Generated ${pack.fileName}`,
         },
         include: {
           scene: { select: { id: true, title: true, location: true, packageType: true } },
@@ -405,11 +407,11 @@ export class LearningPackAdminService {
       const config = topic.contentConfig as any;
       if (scene.contentMode === 'writing' && !config?.writing) throw new BadRequestException(`写作话题“${topic.title}”缺少写作要求`);
       if (scene.contentMode === 'reading' && !Array.isArray(config?.reading?.questions)) throw new BadRequestException(`阅读话题“${topic.title}”缺少理解题配置`);
-      if (scene.contentMode === 'listening') {
-        if (!topic.mediaAssetId) throw new BadRequestException(`听力话题“${topic.title}”缺少音频`);
-        const transcript = topic.transcript as any;
-        if (!Array.isArray(transcript) || transcript.length === 0) throw new BadRequestException(`听力话题“${topic.title}”缺少逐句时间戳`);
-      }
+    }
+    // 听力包：没有音频或逐句时间戳的话题会在打包时被自动跳过，
+    // 这里只要求至少保留一个可播放话题。
+    if (scene.contentMode === 'listening' && !scene.trainingTopics.some((topic) => isPlayableListeningTopic(topic))) {
+      throw new BadRequestException('听力包至少需要一个带音频和逐句时间戳的话题');
     }
   }
 

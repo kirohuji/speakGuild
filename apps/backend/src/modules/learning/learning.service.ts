@@ -6,6 +6,28 @@ import { FileAssetsService } from '../file-assets/file-assets.service';
 import { DictionaryAudioService } from '../dictionary/dictionary-audio.service';
 import { OperationLogService } from '../operation-log/operation-log.service';
 
+export type ListeningTopicSkipReason = '缺少音频' | '缺少逐句时间戳';
+
+/**
+ * 听力话题能否进入发布/离线包：必须同时有音频和逐句时间戳。
+ * 返回 null 表示可播放，否则返回被跳过的原因。发布校验和打包过滤共用此规则。
+ */
+export function getListeningTopicSkipReason(topic: {
+  mediaAssetId?: string | null;
+  transcript?: unknown;
+}): ListeningTopicSkipReason | null {
+  if (!topic.mediaAssetId) return '缺少音频';
+  if (!Array.isArray(topic.transcript) || topic.transcript.length === 0) return '缺少逐句时间戳';
+  return null;
+}
+
+export function isPlayableListeningTopic(topic: {
+  mediaAssetId?: string | null;
+  transcript?: unknown;
+}): boolean {
+  return getListeningTopicSkipReason(topic) === null;
+}
+
 function sha256Buffer(buffer: Buffer) {
   return createHash('sha256').update(buffer).digest('hex');
 }
@@ -1864,7 +1886,7 @@ export class LearningService {
     const unitDetail = await this.getLearningUnitDetail(userId, unitId);
     if (!unitDetail) return null;
 
-    const topics = await this.prisma.trainingTopic.findMany({
+    const allTopics = await this.prisma.trainingTopic.findMany({
       where: { sceneId: unitId },
       orderBy: { sortOrder: 'asc' },
       include: {
@@ -1892,6 +1914,21 @@ export class LearningService {
         },
       },
     });
+
+    // 听力包最重要的是音频：没有音频或逐句时间戳的话题不进入离线包，
+    // 而不是让整个包因为个别话题失败。被跳过的话题通过 skippedTopics 返回给调用方。
+    const skippedTopics: Array<{ id: string; title: string; reason: ListeningTopicSkipReason }> = [];
+    const topics = unitDetail.contentMode === 'listening'
+      ? allTopics.filter((topic) => {
+          const reason = getListeningTopicSkipReason(topic);
+          if (reason) skippedTopics.push({ id: topic.id, title: topic.title, reason });
+          return !reason;
+        })
+      : allTopics;
+    if (skippedTopics.length > 0) {
+      // 离线端读取 scene.json 的 topicCount 并与话题文件数量做一致性校验，这里同步为过滤后的数量。
+      (unitDetail as any).topicCount = topics.length;
+    }
 
     const novelPackage = await this.prisma.novelPackage.findUnique({
       where: { sceneId: unitId },
@@ -2343,6 +2380,7 @@ export class LearningService {
       unitDetail: leanUnitDetail,
       topicDetails,
       offlineNqtrBundle,
+      skippedTopics,
     };
   }
 
@@ -2503,6 +2541,7 @@ export class LearningService {
       checksum: sha256Buffer(zipBuffer),
       manifest,
       buffer: zipBuffer,
+      skippedTopics: source.skippedTopics,
     };
   }
 
