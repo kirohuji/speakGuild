@@ -7,6 +7,11 @@
  *   pnpm docs:sync -- --dry-run  只预览，不写数据库
  *   pnpm docs:sync -- --force    忽略数据库侧变化，以本地 Markdown 强制覆盖
  *
+ * 可追加路径，只处理匹配的学习包 / 话题（相对仓库根、相对 docs-md、绝对路径、包名均可）：
+ *   pnpm docs:sync-learning -- "学习包/不规则动词专区"
+ *   pnpm docs:sync-learning -- "apps/docs-md/学习包/不规则动词专区"
+ *   pnpm docs:sync -- --force "不规则动词专区"
+ *
  * 翻译题（writing.genre=translation）会把题目写进教学 Markdown 的 Front Matter：
  *   writing.source / writing.reference / writing.hint / ...
  * 同步时：正文回写 teachingMarkdown，writing.* 回写 contentConfig.writing。
@@ -559,6 +564,61 @@ function resolveManifestPath(manifestPath: string) {
   return absolutePath
 }
 
+function normalizeFilterToken(value: string) {
+  return value
+    .normalize('NFC')
+    .trim()
+    .replace(/\\/g, '/')
+    .replace(/\/+$/, '')
+    .replace(/\.learning$/i, '')
+    .replace(/\.md$/i, '')
+}
+
+/** 把用户传入的路径 / 包名规范成可与清单 path、learningPath、packageTitle 比对的片段。 */
+function normalizeSyncFilter(raw: string) {
+  const token = normalizeFilterToken(raw)
+  if (!token) return ''
+
+  const cwd = process.env.INIT_CWD || process.cwd()
+  const absolute = isAbsolute(token) ? resolve(token) : resolve(cwd, token)
+  const fromDocs = relative(DOCS_ROOT, absolute).split(sep).join('/')
+  if (fromDocs && fromDocs !== '..' && !fromDocs.startsWith(`../`) && !isAbsolute(fromDocs)) {
+    return normalizeFilterToken(fromDocs)
+  }
+
+  const docsPrefix = 'apps/docs-md/'
+  const lower = token.toLocaleLowerCase('en-US')
+  if (lower.startsWith(docsPrefix)) return normalizeFilterToken(token.slice(docsPrefix.length))
+  if (lower.startsWith('docs-md/')) return normalizeFilterToken(token.slice('docs-md/'.length))
+  return token
+}
+
+function documentMatchesFilters(document: ManifestDocument, filters: string[]) {
+  if (!filters.length) return true
+  const path = normalizeFilterToken(document.path)
+  const learningPath = document.learningPath ? normalizeFilterToken(document.learningPath) : ''
+  const packageTitle = document.packageTitle.normalize('NFC').trim()
+  return filters.some((filter) => {
+    if (!filter) return false
+    if (packageTitle === filter || packageTitle.includes(filter)) return true
+    if (path === filter || path.startsWith(`${filter}/`)) return true
+    if (learningPath && (learningPath === filter || learningPath.startsWith(`${filter}/`))) return true
+    // 允许只写包目录名：不规则动词专区
+    if (path.split('/').includes(filter) || learningPath.split('/').includes(filter)) return true
+    return false
+  })
+}
+
+function selectDocuments(documents: ManifestDocument[], filters: string[]) {
+  if (!filters.length) return documents
+  const selected = documents.filter((document) => documentMatchesFilters(document, filters))
+  if (!selected.length) {
+    throw new Error(`没有匹配到任何文档。请检查路径或包名：${filters.join('、')}`)
+  }
+  console.log(`范围过滤：匹配 ${selected.length}/${documents.length} 份文档（${filters.join('、')}）`)
+  return selected
+}
+
 function readManifest(): Manifest {
   if (!existsSync(MANIFEST_PATH)) {
     throw new Error(`找不到 ${MANIFEST_PATH}，请先运行 pnpm docs:export。`)
@@ -870,8 +930,15 @@ async function syncLearningConfig(tx: Tx, topicId: string, config: LearningConfi
   }
 }
 
-async function syncDocuments(prisma: PrismaClient, dryRun: boolean, force: boolean, learningOnly = false) {
+async function syncDocuments(
+  prisma: PrismaClient,
+  dryRun: boolean,
+  force: boolean,
+  learningOnly = false,
+  filters: string[] = [],
+) {
   const manifest = readManifest()
+  const documents = selectDocuments(manifest.documents, filters)
   const missing: string[] = []
   const changed: Array<ManifestDocument & {
     content: string
@@ -885,7 +952,7 @@ async function syncDocuments(prisma: PrismaClient, dryRun: boolean, force: boole
   let unchanged = 0
 
   const databaseTopics = await prisma.trainingTopic.findMany({
-    where: { id: { in: manifest.documents.map((document) => document.topicId) } },
+    where: { id: { in: documents.map((document) => document.topicId) } },
     select: {
       id: true, sceneId: true, teachingMarkdown: true, contentConfig: true, metadata: true,
       ...topicLearningSelect,
@@ -893,7 +960,7 @@ async function syncDocuments(prisma: PrismaClient, dryRun: boolean, force: boole
   })
   const topicById = new Map(databaseTopics.map((topic) => [topic.id, topic]))
 
-  for (const document of manifest.documents) {
+  for (const document of documents) {
     const absolutePath = resolveManifestPath(document.path)
     const learningAbsolutePath = document.learningPath ? resolveManifestPath(document.learningPath) : null
     const requiredPath = learningOnly ? learningAbsolutePath : absolutePath
@@ -1023,18 +1090,28 @@ async function syncDocuments(prisma: PrismaClient, dryRun: boolean, force: boole
 }
 
 async function main() {
-  const command = process.argv.slice(2).find((argument) => argument === 'export' || argument === 'export-learning' || argument === 'sync' || argument === 'sync-learning')
-  const dryRun = process.argv.includes('--dry-run')
-  const force = process.argv.includes('--force')
-  if (!command) throw new Error('用法：sync-teaching-docs.ts <export|export-learning|sync|sync-learning> [--dry-run] [--force]')
+  const args = process.argv.slice(2)
+  const command = args.find((argument) => argument === 'export' || argument === 'export-learning' || argument === 'sync' || argument === 'sync-learning')
+  const dryRun = args.includes('--dry-run')
+  const force = args.includes('--force')
+  const filters = args
+    .filter((argument) => argument !== command && argument !== '--dry-run' && argument !== '--force' && !argument.startsWith('--'))
+    .map(normalizeSyncFilter)
+    .filter(Boolean)
+  if (!command) {
+    throw new Error('用法：sync-teaching-docs.ts <export|export-learning|sync|sync-learning> [--dry-run] [--force] [学习包或话题路径...]')
+  }
   if ((command === 'export' || command === 'export-learning') && dryRun) throw new Error('export 命令不支持 --dry-run。')
   if ((command === 'export' || command === 'export-learning') && force) throw new Error('export 命令不支持 --force。')
+  if ((command === 'export' || command === 'export-learning') && filters.length) {
+    throw new Error('export 暂不支持路径过滤；请用 docs:sync / docs:sync-learning 指定学习包。')
+  }
 
   loadRootEnv()
   const prisma = new PrismaClient()
   try {
     if (command === 'export' || command === 'export-learning') await exportDocuments(prisma, command === 'export-learning')
-    else await syncDocuments(prisma, dryRun, force, command === 'sync-learning')
+    else await syncDocuments(prisma, dryRun, force, command === 'sync-learning', filters)
   } finally {
     await prisma.$disconnect()
   }

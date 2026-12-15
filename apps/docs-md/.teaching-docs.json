@@ -1,6 +1,6 @@
 {
   "version": 2,
-  "generatedAt": "2026-12-14T07:04:29.229Z",
+  "generatedAt": "2026-12-15T08:53:06.998Z",
   "documents": [
     {
       "topicId": "cmu296m4h000b15lcpn4zp30w",
@@ -2442,7 +2442,7 @@
       "path": "学习包/不规则动词专区/02｜三种形式相同的动词.md",
       "exportedSha256": "cce80006d50f9e934a43e4b97bb7ea64a80cb8151228e101294062641f85fe54",
       "learningPath": "学习包/不规则动词专区/02｜三种形式相同的动词.learning.md",
-      "exportedLearningSha256": "e9b5de9b8ae122b2b41f242416d4ebcf2191ed0812b25e16945d4c6409bd4fb3"
+      "exportedLearningSha256": "c35154e05596c643cf6b27bca60ddc7c29f181221a2736e51bf2ed89b6957c25"
     },
     {
       "topicId": "cmuwlyifn000dsbeecb64nrt2",
@@ -2453,7 +2453,7 @@
       "path": "学习包/不规则动词专区/03｜过去式与过去分词相同的动词.md",
       "exportedSha256": "fdf473b238660f4ed0cc43ec1d95fdc3fc0b61389a5f36482316a65d7054792e",
       "learningPath": "学习包/不规则动词专区/03｜过去式与过去分词相同的动词.learning.md",
-      "exportedLearningSha256": "f78f7f7870f9c837d48cc3758885ac4db21bda347f0fb1b38ffee729c7ce7c21"
+      "exportedLearningSha256": "9dc3063e9d57939e2f032029bbe5967182be86be96f9d77560a34ffad27e222c"
     },
     {
       "topicId": "cmuwlzk83000fsbee0igqm71u",
@@ -2464,7 +2464,7 @@
       "path": "学习包/不规则动词专区/04｜三种形式不同的动词.md",
       "exportedSha256": "d32854baa86faf4438456052074c4cb8fcda1505ad2f149a3bccb96609c9d3b9",
       "learningPath": "学习包/不规则动词专区/04｜三种形式不同的动词.learning.md",
-      "exportedLearningSha256": "c0a54a816dcda662f9eab04b2055eb3ff6a53d28d42c3652ae73e056bb6aa2f1"
+      "exportedLearningSha256": "d05d45d427498dbebb0a18520063364046892665b98d0d9df72bc24c56198cdc"
     },
     {
       "topicId": "cmuwmcnad000hsbeeqxggtdda",
@@ -2475,7 +2475,7 @@
       "path": "学习包/不规则动词专区/05｜原形与过去分词相同的动词.md",
       "exportedSha256": "bf4ad39a3e2ccb47fadabe40a517df8fc86733d5c01839c9995eda54eb2fb481",
       "learningPath": "学习包/不规则动词专区/05｜原形与过去分词相同的动词.learning.md",
-      "exportedLearningSha256": "99f77891fcc309ea67f4cfd1fb6479fa37c6779d3a4f03f1703e6b297fe513b8"
+      "exportedLearningSha256": "1926fa4c98a4402e7303aa343fb03d58bb2fab13dfd00b8093c9ae273187b526"
     },
     {
       "topicId": "cmuwme4lr000jsbee5v345diy",
@@ -2486,7 +2486,7 @@
       "path": "学习包/不规则动词专区/06｜高频核心不规则动词.md",
       "exportedSha256": "fa081f40109324128dd7439384cfcd1c86a7d32e8e62909925ee16adc7cf2021",
       "learningPath": "学习包/不规则动词专区/06｜高频核心不规则动词.learning.md",
-      "exportedLearningSha256": "f2ba5e9542519e5d148e53f95bc7c7b8af5dec0164da1bca7a2676d1c9f7fe31"
+      "exportedLearningSha256": "1ee2de6c98143ca74a23a60c9d1991689ff2e51ce54f81a3a17ab86f5d7545dc"
     },
     {
       "topicId": "cmuwmevon000lsbeeijmh3d4f",
@@ -2497,7 +2497,7 @@
       "path": "学习包/不规则动词专区/07｜易混形式与特殊变化.md",
       "exportedSha256": "0dbc7c28ec82848c75fd3163c252ccf0dd2f66fa69d7b0caac4cc90472bc8ace",
       "learningPath": "学习包/不规则动词专区/07｜易混形式与特殊变化.learning.md",
-      "exportedLearningSha256": "c50800f7f32fc56008f6f9d2fca913f135582e3861deb874e8884a945d8aec6e"
+      "exportedLearningSha256": "61c592cf47571b3874dba1b170308606db472f1759d8f3844063d11f76f335f2"
     },
     {
       "topicId": "cmuwmfxt4000nsbeenmauaea1",
