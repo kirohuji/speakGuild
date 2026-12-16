@@ -1,3 +1,4 @@
+import { hasAppFilesystem } from '@/lib/native/platform'
 /**
  * Learning-pack install performance probe.
  *
@@ -226,10 +227,10 @@ export class PackInstallPerfSession {
 
     session.mark('session_start', {
       platform: Capacitor.getPlatform(),
-      isNative: Capacitor.isNativePlatform(),
+      isNative: hasAppFilesystem(),
     })
 
-    if (Capacitor.isNativePlatform()) {
+    if (hasAppFilesystem()) {
       try {
         session.listener = await DeviceInfo.addListener('deviceInfoUpdate', (sample) => {
           if (session.finished) return
@@ -316,7 +317,7 @@ export class PackInstallPerfSession {
     if (this.finished) return null
     this.finished = true
 
-    if (Capacitor.isNativePlatform()) {
+    if (hasAppFilesystem()) {
       try {
         const snap = await DeviceInfo.getInfo()
         this.deviceSamples.push(toDeviceSample(snap, performance.now() - this.t0, 'end_snapshot'))
@@ -342,7 +343,7 @@ export class PackInstallPerfSession {
       kind: this.kind,
       packId: this.packId,
       platform: Capacitor.getPlatform(),
-      isNative: Capacitor.isNativePlatform(),
+      isNative: hasAppFilesystem(),
       startedAt: this.startedAt,
       finishedAt: new Date().toISOString(),
       totalMs,

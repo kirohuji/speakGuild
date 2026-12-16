@@ -1,5 +1,5 @@
 import { createFileAssetReference, fileAssetIdFromUrl } from '@/lib/file-asset-reference'
-import { isNative } from '@/lib/native'
+import { hasAppFilesystem } from '@/lib/native'
 import { audioDiag } from './audio-playback-diag'
 import { assetCacheService, type LocalAsset } from './asset-cache.service'
 import {
@@ -98,7 +98,7 @@ async function materializeAndResolveSha(url: string): Promise<{ sha256: string; 
 
 export const favoriteAudioPinService = {
   async pinExpressionAudio(entry: ExpressionAudioEntry): Promise<void> {
-    if (!isNative() || !entry?.id) return
+    if (!hasAppFilesystem() || !entry?.id) return
     const urls = collectPlaybackUrls(entry.contentSnapshot ?? entry.sourceSnapshot)
     audioDiag('library.pin_start', {
       entryId: entry.id,
@@ -191,7 +191,7 @@ export const favoriteAudioPinService = {
    * during save), try once more. No-op when already pinned.
    */
   async ensurePinned(entry: ExpressionAudioEntry): Promise<void> {
-    if (!isNative() || !entry?.id) return
+    if (!hasAppFilesystem() || !entry?.id) return
     const urls = collectPlaybackUrls(entry.contentSnapshot ?? entry.sourceSnapshot)
     if (urls.length === 0) return
     const existing = await localDb.findByIndex('asset_refs', 'pack_id', favoriteAudioPackId(entry.id))
@@ -200,7 +200,7 @@ export const favoriteAudioPinService = {
   },
 
   async pinMany(entries: ExpressionAudioEntry[]): Promise<void> {
-    if (!isNative() || entries.length === 0) return
+    if (!hasAppFilesystem() || entries.length === 0) return
     for (const entry of entries) {
       await this.ensurePinned(entry).catch((error) => {
         console.warn('[favorite-audio-pin] ensurePinned failed', { entryId: entry.id, error })

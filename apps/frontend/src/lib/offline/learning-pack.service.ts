@@ -1,3 +1,4 @@
+import { hasAppFilesystem, isCapacitorMobile } from '@/lib/native/platform'
 import { assetCacheService, type AssetRef } from './asset-cache.service'
 import { deferredLookupKeys, deferredPackAssetService, learningPackZipPath, type DeferredPackAsset } from './deferred-pack-asset.service'
 import { invalidateInstalledPackMediaCache } from './installed-pack-media'
@@ -190,7 +191,7 @@ function isSkippableWebVocabularyAudioPath(path: string) {
  * Exported for unit tests.
  */
 export function shouldSkipWebVocabularyAudio(asset?: Pick<AssetRef, 'role' | 'path'> | null, path?: string) {
-  if (Capacitor.isNativePlatform()) return false
+  if (hasAppFilesystem()) return false
   if (isSkippableWebVocabularyAudioRole(asset?.role)) return true
   return isSkippableWebVocabularyAudioPath(path ?? asset?.path ?? '')
 }
@@ -268,7 +269,7 @@ async function retainPackZip(packId: string, version: number, zip: DownloadedUni
 }
 
 async function removePartialPackZips(packId: string) {
-  if (!Capacitor.isNativePlatform()) return
+  if (!hasAppFilesystem()) return
   try {
     const listing = await Filesystem.readdir({ path: `learning-packs/${packId}`, directory: Directory.Data }) as any
     await Promise.all((listing.files ?? [])
@@ -283,7 +284,7 @@ async function removePartialPackZips(packId: string) {
 }
 
 async function restoreReferencedPreviousPackZips(packId: string) {
-  if (!Capacitor.isNativePlatform()) return
+  if (!hasAppFilesystem()) return
   const deferred = await localDb.findByIndex<DeferredPackAsset>('deferred_pack_assets', 'pack_id', packId)
   for (const version of new Set(deferred.filter((asset) => asset.status === 'deferred').map((asset) => asset.sourceZipVersion))) {
     const target = learningPackZipPath(packId, version)
@@ -296,7 +297,7 @@ async function restoreReferencedPreviousPackZips(packId: string) {
 }
 
 async function pruneUnreferencedPackZips(packId: string) {
-  if (!Capacitor.isNativePlatform()) return
+  if (!hasAppFilesystem()) return
   const [pack, deferred] = await Promise.all([
     localDb.get<InstalledLearningPack>('downloaded_packs', packId),
     localDb.findByIndex<DeferredPackAsset>('deferred_pack_assets', 'pack_id', packId),
@@ -650,7 +651,7 @@ async function runPackGcJob(job: PackGcJob): Promise<void> {
       else logger.warn('asset garbage collection failed', result.reason)
     }
   }
-  if (Capacitor.isNativePlatform()) {
+  if (hasAppFilesystem()) {
     await Filesystem.rmdir({
       path: `learning-packs/${job.packId}`,
       directory: Directory.Data,
@@ -728,7 +729,7 @@ async function drainPackGcQueueInternal(): Promise<void> {
 let packAssetMaterializePromise: Promise<void> | null = null
 
 async function hasDeferredPackAssets(packId?: string): Promise<boolean> {
-  if (!Capacitor.isNativePlatform()) return false
+  if (!hasAppFilesystem()) return false
   if (packId) {
     const rows = await localDb.findByIndex<DeferredPackAsset>('deferred_pack_assets', 'pack_id', packId)
     return rows.some((row) => row.status === 'deferred')
@@ -759,7 +760,7 @@ async function drainPackAssetMaterializeQueueInternal(packId?: string): Promise<
     try {
       // Never extract into a pack directory that GC still owns.
       await perf.measure('gc_before_materialize', () => drainPackGcQueueInternal())
-      if (!Capacitor.isNativePlatform()) {
+      if (!hasAppFilesystem()) {
         perf.mark('skip_non_native')
         return
       }
@@ -947,13 +948,13 @@ export const learningPackService = {
     onProgress?: LearningPackInstallProgressHandler,
     signal?: AbortSignal,
   ): Promise<DownloadedUnitZip> {
-    const connectionType = Capacitor.isNativePlatform()
+    const connectionType = isCapacitorMobile()
       ? await Network.getStatus().then((status) => status.connectionType).catch(() => 'unknown')
       : 'unknown'
     // Wi-Fi keeps the proven API/XHR downloader. Only cellular uses native
     // FileTransfer because its progress and long-lived disk write are more
     // reliable there.
-    if (!Capacitor.isNativePlatform() || connectionType !== 'cellular') {
+    if (!isCapacitorMobile() || connectionType !== 'cellular') {
       const buffer = await learningApi.downloadPack(unitId, signal, (loaded, total) => {
         const percent = total && total > 0
           ? 5 + (loaded / total) * 10
@@ -1016,7 +1017,7 @@ export const learningPackService = {
     logger.info('installUnit start zip-only mode', {
       unitId,
       platform: Capacitor.getPlatform(),
-      isNative: Capacitor.isNativePlatform(),
+      isNative: hasAppFilesystem(),
     })
     const perf = await PackInstallPerfSession.begin('install', unitId)
     // Emit progress before GC/journal work so the task UI does not sit at 0%
@@ -1031,7 +1032,7 @@ export const learningPackService = {
     try {
       const installed = await this.installUnitFromZip(unitId, onProgress, signal, perf)
       await perf.measure('finish_pack_operation', () => finishPackOperation(unitId))
-      if (Capacitor.isNativePlatform() && previous && previous.version !== installed.version) {
+      if (hasAppFilesystem() && previous && previous.version !== installed.version) {
         // Full replacement removes every prior deferred row before inserting
         // the new generation, so the old complete archive is no longer a
         // source for playback once the new pack has committed.
@@ -1192,7 +1193,7 @@ export const learningPackService = {
       // Native packs retain their original archive as the source for deferred
       // vocabulary pronunciations. The archive is versioned so an interrupted
       // update can still restore the previous generation.
-      if (Capacitor.isNativePlatform()) {
+      if (hasAppFilesystem()) {
         await (perf
           ? perf.measure('retain_pack_zip', () => retainPackZip(manifest.packId, manifest.version, downloadedZip))
           : retainPackZip(manifest.packId, manifest.version, downloadedZip))
@@ -1292,7 +1293,7 @@ export const learningPackService = {
       let assetDeduped = 0
       let assetDeferred = 0
 
-      if (Capacitor.isNativePlatform()) {
+      if (hasAppFilesystem()) {
         // Native: index every asset as deferred (or reuse a ready shared file).
         // Physical extract happens on demand via resolve/preload when used.
         report('extracting_assets', 55, {
@@ -1942,7 +1943,7 @@ export const learningPackService = {
     let myRefs = await localDb.findByIndex<any>('asset_refs', 'pack_id', packId)
     // Web never installs vocabulary pronunciations/example audio; skip them on
     // uninstall too so old leftover word-audio refs do not dominate shared counting.
-    if (!Capacitor.isNativePlatform()) {
+    if (!hasAppFilesystem()) {
       const before = myRefs.length
       myRefs = myRefs.filter((ref) => !isSkippableWebVocabularyAudioAssetRef(ref))
       const skipped = before - myRefs.length
@@ -2049,7 +2050,7 @@ export const learningPackService = {
     await deferredPackAssetService.discardPack(packId).catch((error) => {
       logger.warn('discardPack failed during uninstall', { packId, error: debugError(error) })
     })
-    if (Capacitor.isNativePlatform()) {
+    if (hasAppFilesystem()) {
       await Filesystem.rmdir({
         path: `learning-packs/${packId}`,
         directory: Directory.Data,

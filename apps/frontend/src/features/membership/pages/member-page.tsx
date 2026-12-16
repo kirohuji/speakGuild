@@ -32,7 +32,7 @@ import {
 } from '@/features/membership/member-catalog-cache'
 // import { pointsApi } from '@/features/points/api' // 积分抵扣（暂时停用），恢复时取消注释
 import { cn } from '@/lib/cn'
-import { isNative, revenueCat, REVENUECAT_PRODUCT_IDS, REVENUECAT_UNLIMITED_ENTITLEMENT_ID } from '@/lib/native'
+import { revenueCat, REVENUECAT_PRODUCT_IDS, REVENUECAT_UNLIMITED_ENTITLEMENT_ID, isCapacitorMobile } from '@/lib/native'
 import { useRevenueCat } from '@/hooks/use-revenuecat'
 import { useUserStore } from '@/stores/user.store'
 import { useAuth } from '@/providers/auth-provider'
@@ -68,7 +68,7 @@ export function MemberPage({ compact = false }: { compact?: boolean } = {}) {
   const purchaseInFlightRef = useRef(false)
   const revenueCatState = useRevenueCat()
 
-  const isNativeApp = isNative()
+  const isNativeApp = isCapacitorMobile()
   const isRevenueCatUnlimited = isNativeApp && revenueCatState.hasUnlimited
   const isAdmin = current?.level === 'admin'
   // Backend remains the authority for protected features. Before its first

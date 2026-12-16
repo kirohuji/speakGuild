@@ -2,7 +2,7 @@ import { Capacitor } from '@capacitor/core'
 import { Directory, Filesystem } from '@capacitor/filesystem'
 import { BlobReader, BlobWriter, ZipReader, type Entry } from '@zip.js/zip.js'
 import { fileAssetIdFromUrl } from '@/lib/file-asset-reference'
-import { isNative } from '@/lib/native'
+import { hasAppFilesystem } from '@/lib/native'
 import { audioDiag } from './audio-playback-diag'
 import { assetCacheService, type AssetRef } from './asset-cache.service'
 import { stableRemoteUrl } from './asset-url-identity'
@@ -187,7 +187,7 @@ const thisService = {
     }
   },
   async resolve(input: { url: string; assetId?: string | null; role?: string; asFileUri?: boolean }): Promise<string | null> {
-    if (!isNative() || !input.url) return null
+    if (!hasAppFilesystem() || !input.url) return null
     const lookupKeys = deferredLookupKeys(input.url, input.assetId)
     const candidates = await localDb.findByIndexIn<DeferredPackAsset>(
       'deferred_pack_assets',
@@ -274,7 +274,7 @@ const thisService = {
       allowInstalling?: boolean
     },
   ): Promise<void> {
-    if (!isNative()) return
+    if (!hasAppFilesystem()) return
     const concurrency = 2
     const allowInstalling = options?.allowInstalling === true
     const onProgress = options?.onProgress

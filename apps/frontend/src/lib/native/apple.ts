@@ -1,5 +1,5 @@
 import { SocialLogin } from '@capgo/capacitor-social-login'
-import { isIOS, isNative } from './platform'
+import { isIOS, isCapacitorMobile } from './platform'
 
 let initialized = false
 
@@ -15,7 +15,7 @@ export interface NativeAppleSignInResult {
 }
 
 export async function requestNativeAppleSignIn(): Promise<NativeAppleSignInResult> {
-  if (!isNative() || !isIOS()) {
+  if (!isCapacitorMobile() || !isIOS()) {
     throw new Error('Native Apple login is only available inside the iOS app')
   }
 

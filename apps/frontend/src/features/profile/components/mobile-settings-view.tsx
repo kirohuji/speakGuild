@@ -17,7 +17,7 @@ import { useAppUpdateStore } from '@/stores/app-update.store'
 import { IosRow, IosSection } from '@/features/profile/components/ios-components'
 import { AlarmTimePicker } from '@/features/profile/components/alarm-time-picker'
 import { SystemDocumentDrawer } from '@/features/system/components/system-document-drawer'
-import { isNative, openAppSettings, requestInAppReview } from '@/lib/native'
+import { openAppSettings, requestInAppReview, isCapacitorMobile } from '@/lib/native'
 import { updater } from '@/lib/native'
 import { scheduleLearningReminderTestNotification } from '@/lib/native/learning-reminder'
 import { isNativeSpeechRecognitionAvailable } from '@/lib/native/vn-voice-input'
@@ -132,7 +132,7 @@ export function MobileSettingsView({
     try {
       const { rescheduleLearningReminder } = await import('@/lib/native/learning-reminder')
       const ok = await rescheduleLearningReminder()
-      if (!ok && isNative()) {
+      if (!ok && isCapacitorMobile()) {
         toast.error(t('settings.reminderPermission'))
       }
     } catch (error: any) {
@@ -162,7 +162,7 @@ export function MobileSettingsView({
           : t('common.notSet')
         toast.success(t('settings.testReminderScheduled', { time, count: result.pendingIds?.length ?? 0 }))
       } else {
-        toast.error(isNative()
+        toast.error(isCapacitorMobile()
           ? t('settings.testReminderFailed', { error: result.error ?? `权限：${result.permissionAfter ?? result.permissionBefore ?? 'unknown'}` })
           : t('settings.testReminderNativeOnly'))
       }
@@ -445,7 +445,7 @@ export function MobileSettingsView({
         </IosSection>
       ) : (
         <IosSection>
-          {isNative() && (
+          {isCapacitorMobile() && (
             <>
               <IosRow
                 label={t('settings.checkVersion')}
@@ -465,7 +465,7 @@ export function MobileSettingsView({
               />
             </>
           )}
-          {!isNative() && (
+          {!isCapacitorMobile() && (
             <IosRow
               label={t('settings.version')}
               value={appVersion || 'web'}
@@ -483,7 +483,7 @@ export function MobileSettingsView({
             subtitle={latestFailedSyncLog?.error ?? latestSyncLog?.summary ?? t('settings.noSyncRecords')}
             onTap={() => setSyncLogsOpen(true)}
           />
-          {isNative() && (
+          {isCapacitorMobile() && (
             <IosRow
               label={t('profile.appPermissions')}
               onTap={handleOpenAppPermissions}

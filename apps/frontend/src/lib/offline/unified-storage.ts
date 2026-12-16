@@ -1,3 +1,4 @@
+import { isCapacitorMobile } from '@/lib/native/platform'
 import { notifyStatisticsChanged } from './storage-events'
 /**
  * Unified offline storage — auto-selects SQLite backend by platform.
@@ -6,7 +7,7 @@ import { notifyStatisticsChanged } from './storage-events'
  * │ Platform        │ Backend                            │
  * ├──────────────────┼────────────────────────────────────┤
  * │ iOS / Android   │ @capacitor-community/sqlite (native)│
- * │ Web (browser)   │ @capacitor-community/sqlite + jeep  │
+ * │ Web / Electron  │ @capacitor-community/sqlite + jeep  │
  * └──────────────────┴────────────────────────────────────┘
  *
  * All backends expose the same `localDb` API used by repositories.
@@ -16,7 +17,6 @@ import { notifyStatisticsChanged } from './storage-events'
  */
 import type { TableName } from './sqlite/schema'
 import type { NotebookExpressionPage, NotebookExpressionPageQuery, PageFilter, PageQuery } from './sqlite/sqlite-json-store'
-import { Capacitor } from '@capacitor/core'
 
 // ── Storage interface (shared by all backends) ──────────
 
@@ -71,7 +71,7 @@ let resolvedBackend: ILocalDb | null = null
 async function initBackend(): Promise<ILocalDb> {
   if (resolvedBackend) return resolvedBackend
 
-  if (Capacitor.isNativePlatform()) {
+  if (isCapacitorMobile()) {
     // Native: use Capacitor SQLite plugin
     try {
       const { sqliteStorage } = await import('./sqlite/sqlite-storage')
@@ -84,7 +84,7 @@ async function initBackend(): Promise<ILocalDb> {
     }
   }
 
-  // Web: use the Capacitor SQLite web adapter backed by jeep-sqlite.
+  // Web / Electron: jeep-sqlite via CapacitorSQLiteWeb (not Capawesome electron stub).
   try {
     const { webSqliteStorage } = await import('./sqlite/web-sqlite-storage')
     if (webSqliteStorage.isAvailable()) {
@@ -92,7 +92,7 @@ async function initBackend(): Promise<ILocalDb> {
       return resolvedBackend
     }
   } catch (error) {
-    console.warn('[unified-storage] Web SQLite init failed:', error)
+    console.warn('[unified-storage] Web/Electron SQLite init failed:', error)
   }
 
   throw new Error('[unified-storage] SQLite storage is unavailable')
@@ -214,7 +214,7 @@ export const localDb: ILocalDb = {
 
   isAvailable(): boolean {
     if (resolvedBackend) return resolvedBackend.isAvailable()
-    if (Capacitor.isNativePlatform()) return true
+    if (isCapacitorMobile()) return true
     return typeof window !== 'undefined' && typeof customElements !== 'undefined'
   },
 }

@@ -47,6 +47,7 @@ export function invalidateInstalledPackMediaCache(packId?: string) {
  * scheme; Capacitor.convertFileSrc remaps it to capacitor://localhost.
  */
 function toWebViewPlaybackUrl(url: string): string {
+  if (url.startsWith('manyu-local:')) return url
   if (!url.startsWith('file:')) return url
   try {
     return Capacitor.convertFileSrc(url)

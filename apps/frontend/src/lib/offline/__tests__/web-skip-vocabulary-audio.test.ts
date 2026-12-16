@@ -8,6 +8,14 @@ vi.mock('@capacitor/core', () => ({
     getPlatform: () => (native.value ? 'ios' : 'web'),
   },
 }))
+vi.mock('@/lib/native/platform', () => ({
+  hasAppFilesystem: () => native.value,
+  isCapacitorMobile: () => native.value,
+  isElectron: () => false,
+  isWeb: () => !native.value,
+  isNative: () => native.value,
+  getPlatform: () => (native.value ? 'ios' : 'web'),
+}))
 
 vi.mock('@capacitor/filesystem', () => ({
   Directory: { Data: 'DATA' },

@@ -12,7 +12,7 @@ import {
   RevenueCatUI,
   type PaywallResult,
 } from '@revenuecat/purchases-capacitor-ui';
-import { isNative } from './platform';
+import { isCapacitorMobile } from './platform';
 
 export const REVENUECAT_API_KEY = import.meta.env.VITE_REVENUECAT_API_KEY;
 
@@ -90,7 +90,7 @@ function getErrorMessage(error: unknown): string {
 }
 
 function assertNative() {
-  if (!isNative()) {
+  if (!isCapacitorMobile()) {
     throw new Error('RevenueCat purchases are available only in the native iOS/Android app.');
   }
 }
@@ -147,12 +147,12 @@ function findPackage(offering: PurchasesOffering, product: RevenueCatProductKey)
 
 export const revenueCat: RevenueCatAPI = {
   async configure(appUserID) {
-    if (!isNative()) return null;
+    if (!isCapacitorMobile()) return null;
     return ensureConfigured(appUserID);
   },
 
   async identify(appUserID) {
-    if (!isNative()) return null;
+    if (!isCapacitorMobile()) return null;
     await ensureConfigured();
     const { customerInfo } = await Purchases.logIn({ appUserID });
     emit({ ...toState(customerInfo), configured: true });
@@ -160,20 +160,20 @@ export const revenueCat: RevenueCatAPI = {
   },
 
   async reset() {
-    if (!isNative() || !state.configured) return null;
+    if (!isCapacitorMobile() || !state.configured) return null;
     const { customerInfo } = await Purchases.logOut();
     emit({ ...toState(customerInfo), configured: true });
     return customerInfo;
   },
 
   async getCustomerInfo() {
-    if (!isNative()) return null;
+    if (!isCapacitorMobile()) return null;
     await ensureConfigured();
     return state.customerInfo;
   },
 
   async refreshCustomerInfo() {
-    if (!isNative()) return null;
+    if (!isCapacitorMobile()) return null;
     await ensureConfigured();
     const { customerInfo } = await Purchases.getCustomerInfo();
     emit({ ...toState(customerInfo), configured: true });
@@ -181,7 +181,7 @@ export const revenueCat: RevenueCatAPI = {
   },
 
   async getOfferings() {
-    if (!isNative()) return null;
+    if (!isCapacitorMobile()) return null;
     await ensureConfigured();
     return Purchases.getOfferings();
   },
@@ -198,7 +198,7 @@ export const revenueCat: RevenueCatAPI = {
   },
 
   async purchasePackage(product) {
-    if (!isNative()) return null;
+    if (!isCapacitorMobile()) return null;
     await ensureConfigured();
     const aPackage = await this.getPackage(product);
     if (!aPackage) {
@@ -210,7 +210,7 @@ export const revenueCat: RevenueCatAPI = {
   },
 
   async restorePurchases() {
-    if (!isNative()) return null;
+    if (!isCapacitorMobile()) return null;
     await ensureConfigured();
     const { customerInfo } = await Purchases.restorePurchases();
     emit({ ...toState(customerInfo), configured: true });
@@ -218,7 +218,7 @@ export const revenueCat: RevenueCatAPI = {
   },
 
   async presentPaywall() {
-    if (!isNative()) return null;
+    if (!isCapacitorMobile()) return null;
     await ensureConfigured();
     return RevenueCatUI.presentPaywall({
       presentationConfiguration: PaywallPresentationConfiguration.DEFAULT,
@@ -241,7 +241,7 @@ export const revenueCat: RevenueCatAPI = {
   },
 
   async presentPaywallIfNeeded() {
-    if (!isNative()) return null;
+    if (!isCapacitorMobile()) return null;
     await ensureConfigured();
     const result = await RevenueCatUI.presentPaywallIfNeeded({
       requiredEntitlementIdentifier: REVENUECAT_UNLIMITED_ENTITLEMENT_ID,
@@ -265,7 +265,7 @@ export const revenueCat: RevenueCatAPI = {
   },
 
   async presentCustomerCenter() {
-    if (!isNative()) return;
+    if (!isCapacitorMobile()) return;
     await ensureConfigured();
     await RevenueCatUI.presentCustomerCenter();
     await this.refreshCustomerInfo().catch(() => null);

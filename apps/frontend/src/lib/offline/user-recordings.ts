@@ -1,3 +1,4 @@
+import { hasAppFilesystem } from '@/lib/native/platform'
 import { Capacitor } from '@capacitor/core'
 import { Directory, Filesystem } from '@capacitor/filesystem'
 import { BlobReader, BlobWriter, ZipWriter } from '@zip.js/zip.js'
@@ -86,7 +87,7 @@ export async function saveUserRecording(blob: Blob, filename = 'recording.webm')
   const id = createId('recording'), now = new Date().toISOString()
   const row: Recording = { id: `user-recording:${id}`, ownerId, filename, mimeType: blob.type || 'audio/webm', createdAt: now }
   const data = await base64(blob)
-  if (Capacitor.isNativePlatform()) {
+  if (hasAppFilesystem()) {
     row.path = `user-recordings/${encodeURIComponent(ownerId)}/${id}`
     await Filesystem.writeFile({ path: row.path, directory: Directory.Data, data, recursive: true })
   } else row.base64 = data
@@ -130,6 +131,7 @@ export async function resolveLocalRecording(reference: string): Promise<string> 
     try {
       await Filesystem.stat({ path: row.path, directory: Directory.Data })
       const uri = await Filesystem.getUri({ path: row.path, directory: Directory.Data })
+      if (uri.uri.startsWith('manyu-local:')) return uri.uri
       return Capacitor.convertFileSrc(uri.uri)
     } catch { if (row.remoteReference) return row.remoteReference; throw new Error('本机录音文件缺失') }
   }

@@ -1,10 +1,14 @@
 /**
- * Web SQLite storage adapter backed by @capacitor-community/sqlite + jeep-sqlite.
+ * Web / Electron SQLite adapter via jeep-sqlite.
  *
- * Repositories use the same localDb API on Web and Native; the persistence
- * details stay inside the Capacitor SQLite plugin.
+ * Must instantiate CapacitorSQLiteWeb directly. The package's registerPlugin()
+ * binds `electron` to Capawesome CustomPlatform, but @capacitor-community/sqlite
+ * still only ships the old community-electron CJS bundle (no plugin.mjs), so
+ * Capawesome skips it and the registered electron stub is broken. Jeep/web is
+ * the intended ManYu path for both browser and Electron.
  */
-import { CapacitorSQLite, SQLiteConnection, SQLiteDBConnection } from '@capacitor-community/sqlite'
+import { SQLiteConnection, SQLiteDBConnection, type CapacitorSQLitePlugin } from '@capacitor-community/sqlite'
+import { CapacitorSQLiteWeb } from '@capacitor-community/sqlite/dist/esm/web'
 import { defineCustomElements } from 'jeep-sqlite/loader'
 import { DB_NAME, DB_VERSION, initializeOfflineSchema } from './schema'
 import { createSqliteJsonStore } from './sqlite-json-store'
@@ -13,7 +17,13 @@ const JEEP_SQLITE_TAG = 'jeep-sqlite'
 
 let dbPromise: Promise<SQLiteDBConnection> | null = null
 let sqliteConnection: SQLiteConnection | null = null
+let sqlitePlugin: CapacitorSQLitePlugin | null = null
 let webStorePromise: Promise<void> | null = null
+
+function getSqlitePlugin(): CapacitorSQLitePlugin {
+  if (!sqlitePlugin) sqlitePlugin = new CapacitorSQLiteWeb()
+  return sqlitePlugin
+}
 
 function errorText(error: unknown): string {
   return error instanceof Error ? error.message : String(error)
@@ -39,7 +49,7 @@ async function openConnection(db: SQLiteDBConnection): Promise<void> {
 
 function getSqliteConnection(): SQLiteConnection {
   if (!sqliteConnection) {
-    sqliteConnection = new SQLiteConnection(CapacitorSQLite)
+    sqliteConnection = new SQLiteConnection(getSqlitePlugin())
   }
   return sqliteConnection
 }

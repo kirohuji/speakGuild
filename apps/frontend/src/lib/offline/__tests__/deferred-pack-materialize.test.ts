@@ -6,6 +6,10 @@ const materializeCalls: string[] = []
 
 vi.mock('@/lib/native', () => ({
   isNative: () => true,
+  isCapacitorMobile: () => true,
+  hasAppFilesystem: () => true,
+  isElectron: () => false,
+  isWeb: () => false,
 }))
 
 vi.mock('@capacitor/core', () => ({

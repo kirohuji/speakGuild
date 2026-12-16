@@ -12,7 +12,7 @@ import { Sheet, SheetContent, SheetHeader, SheetTitle } from '@/components/ui/sh
 import { MarkdownRenderer } from '@/components/common/markdown-renderer'
 import { cn } from '@/lib/cn'
 import { localDateKey } from '@/lib/date/calendar-date'
-import { isNative } from '@/lib/native'
+import { hasAppFilesystem } from '@/lib/native'
 import { useIsMobile } from '@/hooks/use-mobile'
 import { learningRepository } from '@/lib/offline/learning.repository'
 import { useMembershipPurchase } from '@/features/membership/components/membership-purchase-drawer'
@@ -472,7 +472,7 @@ export function PracticeVnDrawer({ teachingMarkdown, loading = false, onOpen, hi
       const blob = await buildTeachingDocumentPdfBlob({ markdown: teachingMarkdown, title: printTitle, date: printDate })
       const safeTitle = printTitle.replace(/[\\/:*?"<>|]/g, '-').trim() || t('practiceVn.teaching')
       const filename = `${safeTitle}-${printDate}.pdf`
-      if (isNative()) {
+      if (hasAppFilesystem()) {
         const bytes = new Uint8Array(await blob.arrayBuffer())
         let binary = ''
         for (let index = 0; index < bytes.length; index += 1) binary += String.fromCharCode(bytes[index]!)

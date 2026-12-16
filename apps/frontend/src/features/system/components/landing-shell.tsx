@@ -3,7 +3,7 @@ import { Link, useLocation } from 'react-router-dom'
 import { useTranslation } from 'react-i18next'
 import { Separator } from '@/components/ui/separator'
 import { cn } from '@/lib/cn'
-import { isNative } from '@/lib/native/platform'
+import { isWeb } from '@/lib/native/platform'
 
 /**
  * 官网类页面（Portal / Marketing / Support / 隐私政策 / 服务条款）共用的顶部导航。
@@ -18,12 +18,12 @@ export function LandingHeader() {
     { to: '/support', label: t('system.marketing.navSupport'), hiddenOnMobile: false },
     { to: '/system/privacy', label: t('system.privacy'), hiddenOnMobile: true },
     { to: '/system/terms', label: t('system.terms'), hiddenOnMobile: true },
-  ].filter((item) => !isNative() || item.to.startsWith('/system/') || item.to === '/support')
+  ].filter((item) => isWeb() || item.to.startsWith('/system/') || item.to === '/support')
 
   return (
     <header className="sticky top-0 z-40 border-0 bg-background shadow-none">
       <div className="mx-auto flex h-14 max-w-6xl items-center justify-between px-4 sm:px-6 lg:px-8">
-        <Link to={isNative() ? '/' : '/portal'} className="flex items-center gap-2">
+        <Link to={!isWeb() ? '/' : '/portal'} className="flex items-center gap-2">
           <img src="/logo.png" alt={t('app.name')} className="h-7 w-auto dark:invert" />
           <span className="hidden text-sm font-extrabold tracking-tight text-foreground sm:inline">
             {t('app.name')}
@@ -68,12 +68,12 @@ export function LandingFooter({ extraLinks }: { extraLinks?: ReactNode }) {
             <p className="mt-2 text-xs text-muted-foreground">{t('support.tagline')}</p>
           </div>
           <div className="flex flex-wrap items-center justify-center gap-5 text-xs text-muted-foreground">
-            {!isNative() && (
+            {isWeb() && (
               <Link to="/portal" className="transition-colors hover:text-foreground">
                 {t('system.pages.portalNav')}
               </Link>
             )}
-            {!isNative() && (
+            {isWeb() && (
               <Link to="/marketing" className="transition-colors hover:text-foreground">
                 {t('system.marketing.navProduct')}
               </Link>

@@ -1,8 +1,8 @@
-import { isNative } from './platform'
+import { isCapacitorMobile } from './platform'
 
 /** Opens this app's system settings page on iOS or Android. */
 export async function openAppSettings(): Promise<boolean> {
-  if (!isNative()) return false
+  if (!isCapacitorMobile()) return false
 
   const {
     AndroidSettings,

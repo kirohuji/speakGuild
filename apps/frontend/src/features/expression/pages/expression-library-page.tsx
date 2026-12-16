@@ -24,7 +24,7 @@ import { WordMeaningInline } from '@/features/learning/components/word-meaning-l
 import { useImmersiveSessionStore } from '@/features/learning/components/immersive-player'
 import { cn } from '@/lib/cn'
 import { extractCoreUsage } from '@/lib/markdown-utils'
-import { isNative } from '@/lib/native'
+import { hasAppFilesystem } from '@/lib/native'
 import { learningNotebookRepository, offlineSyncService } from '@/lib/offline'
 import { hasExpressionTitle } from '@/lib/offline/playlist-window'
 import type { InsightListItem } from '@/lib/offline/insight-playlist'
@@ -371,7 +371,7 @@ function ExpressionLibraryPageContent() {
   }, [libraryTab])
 
   useEffect(() => {
-    if (!isNative()) return
+    if (!hasAppFilesystem()) return
 
     const onTouchStart = (event: TouchEvent) => {
       const touch = event.touches[0]
@@ -719,7 +719,7 @@ function ExpressionLibraryPageContent() {
         pageNumber: (current, total) => t('expressionLib.pdfPageNumber', { current, total }),
       })
       const filename = `${notebookName}-${exportDate}.pdf`
-      if (isNative()) {
+      if (hasAppFilesystem()) {
         const buffer = await blob.arrayBuffer()
         const bytes = new Uint8Array(buffer)
         let binary = ''

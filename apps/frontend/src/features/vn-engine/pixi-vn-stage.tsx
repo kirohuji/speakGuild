@@ -2,7 +2,7 @@ import { useEffect, useRef, useState } from 'react'
 import { useTheme } from 'next-themes'
 import { Application, Container, Graphics, Sprite, Ticker, TilingSprite } from 'pixi.js'
 import { toVnDisplayUrl, vnTextureRuntime } from '@/features/vn-engine/vn-texture-runtime'
-import { isNative } from '@/lib/native/platform'
+import { isCapacitorMobile } from '@/lib/native/platform'
 import { cn } from '@/lib/cn'
 
 export type BackgroundFit = 'cover' | 'contain' | 'stretch' | 'repeat'
@@ -315,7 +315,7 @@ export function PixiVnStage({
         if (cancelled) return
       }
 
-      const native = isNative()
+      const native = isCapacitorMobile()
       const devicePixelRatio = window.devicePixelRatio || 1
       const pixiResolution = Math.min(Math.max(devicePixelRatio, 1), 2)
 

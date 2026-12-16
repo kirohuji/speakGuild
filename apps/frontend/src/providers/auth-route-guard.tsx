@@ -3,7 +3,7 @@ import { useTranslation } from 'react-i18next'
 import { Navigate, useLocation } from 'react-router-dom'
 import { useAuth } from '@/providers/auth-provider'
 import { splashScreen } from '@/lib/native/splash-screen'
-import { isNative } from '@/lib/native/platform'
+import { isCapacitorMobile } from '@/lib/native/platform'
 
 function GuardLoading() {
   const { t } = useTranslation()
@@ -24,7 +24,7 @@ function useHideNativeSplashWhenReady(ready: boolean) {
   const hiddenRef = useRef(false)
 
   useEffect(() => {
-    if (!isNative() || !ready || hiddenRef.current) return
+    if (!isCapacitorMobile() || !ready || hiddenRef.current) return
     hiddenRef.current = true
 
     let secondFrame: number | null = null
@@ -89,7 +89,7 @@ export function AuthRouteGate({ children }: { children: ReactElement }) {
     return children
   }
 
-  if (isLoading) return isNative() ? null : <GuardLoading />
+  if (isLoading) return isCapacitorMobile() ? null : <GuardLoading />
 
   if (!isAuthenticated && !isPublicPage) {
     return <Navigate to="/auth/login" replace state={{ from: location.pathname }} />

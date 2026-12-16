@@ -6,7 +6,7 @@ import { cn } from '@/lib/cn'
 import { releaseMediaElement, stopTransientMediaPlayback } from '@/lib/media-playback-lifecycle'
 import { assetCacheService } from '@/lib/offline/asset-cache.service'
 import { resolveDisplayAssetUrl } from '@/lib/file-asset-reference'
-import { isNative } from '@/lib/native/platform'
+import { isCapacitorMobile } from '@/lib/native/platform'
 import { get } from '@/lib/request'
 import { Popover, PopoverContent, PopoverTrigger } from '@/components/ui/popover'
 import type { VnPlayerLine, VnPlayerChoice, BackgroundFit } from './vn-player'
@@ -771,7 +771,7 @@ function LineAudioButton({ audioUrl, label, isUser }: { audioUrl: string; label:
       if (playGenRef.current !== generation || audioRef.current !== audio) return
       audio.src = src
       audio.play().catch((err) => {
-        if (isNative() && err?.name === 'AbortError') {
+        if (isCapacitorMobile() && err?.name === 'AbortError') {
           audio.addEventListener('canplay', () => {
             if (playGenRef.current === generation) audio.play().catch(() => setAudioPlaying(false))
           }, { once: true })

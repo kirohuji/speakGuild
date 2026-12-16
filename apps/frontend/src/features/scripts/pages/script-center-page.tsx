@@ -1,3 +1,4 @@
+import { isCapacitorMobile } from '@/lib/native/platform'
 import { showRequestError } from '@/lib/request-feedback'
 import { useCallback, useEffect, useMemo, useRef, useState } from 'react'
 import { useTranslation } from 'react-i18next'
@@ -210,7 +211,7 @@ function practiceRecordFromWork(
 
 function useVideoFullscreenOrientation() {
   useEffect(() => {
-    if (!Capacitor.isNativePlatform()) return
+    if (!isCapacitorMobile()) return
 
     const lockLandscape = () => {
       void ScreenOrientation.lock({ orientation: 'landscape' }).catch(() => undefined)

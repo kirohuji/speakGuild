@@ -22,7 +22,7 @@ import { cn } from '@/lib/cn'
 import { useAuth } from '@/providers/auth-provider'
 import { useCountdown } from '@/hooks/use-countdown'
 import { promptSavePassword, readSavedPassword } from '@/lib/native/save-password'
-import { isIOS, isNative } from '@/lib/native'
+import { isIOS, isCapacitorMobile } from '@/lib/native'
 
 type LoginMode = 'password' | 'phone-otp'
 
@@ -391,7 +391,7 @@ export function LoginPage() {
         )}
 
         {/* 微信 / Apple 登录仅 iOS 原生 App */}
-        {isNative() && isIOS() && (
+        {isCapacitorMobile() && isIOS() && (
           <>
             <p className="text-center text-xs text-muted-foreground">{t('auth.otherLogin')}</p>
 

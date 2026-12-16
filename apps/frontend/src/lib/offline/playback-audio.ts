@@ -1,7 +1,7 @@
 import { LOCAL_RECORDING_SCHEME, resolveLocalRecording } from './user-recordings'
 import { getFileAssetPrivateUrl } from '@/features/file-assets/api'
 import { fileAssetIdFromUrl } from '@/lib/file-asset-reference'
-import { isNative } from '@/lib/native'
+import { hasAppFilesystem } from '@/lib/native'
 import { audioDiag } from './audio-playback-diag'
 import { assetCacheService, isCachedPlaybackUrl, OFFLINE_RESOURCE_MISSING } from './asset-cache.service'
 import { deferredPackAssetService } from './deferred-pack-asset.service'
@@ -32,9 +32,9 @@ export async function resolvePlaybackAudio(input: {
   const role = input.role ?? 'voice'
   const asFileUri = input.asFileUri === true
 
-  audioDiag('resolve.start', { url: rawUrl || null, assetId, role, asFileUri, native: isNative() })
+  audioDiag('resolve.start', { url: rawUrl || null, assetId, role, asFileUri, native: hasAppFilesystem() })
 
-  if (!isNative()) {
+  if (!hasAppFilesystem()) {
     if (!assetId) {
       audioDiag('resolve.web_raw', { url: rawUrl || null })
       return rawUrl || null

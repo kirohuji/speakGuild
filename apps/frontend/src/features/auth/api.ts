@@ -1,6 +1,6 @@
 import { authClient, clearBearerToken, setBearerToken } from './client'
 import { del, get, post } from '@/lib/request'
-import { isIOS, isNative, requestNativeAppleSignIn, requestNativeWechatAuthCode } from '@/lib/native'
+import { isIOS, requestNativeAppleSignIn, requestNativeWechatAuthCode, isCapacitorMobile } from '@/lib/native'
 
 export async function signInWithEmailPassword(email: string, password: string) {
   return authClient.signIn.email({ email, password })
@@ -113,7 +113,7 @@ export async function bindPhoneNumber(phoneNumber: string, code: string) {
 
 // wechat plugin removed — signInWithWechat() is unavailable
 // export async function signInWithWechat() {
-//   if (isNative()) {
+//   if (isCapacitorMobile()) {
 //     const code = await requestNativeWechatAuthCode()
 //     const result = await post<{ token: string }>('/auth/wechat/native', { code })
 //     setBearerToken(result.token)
@@ -127,7 +127,7 @@ export async function bindPhoneNumber(phoneNumber: string, code: string) {
 // }
 
 export async function signInWithWechat() {
-  if (isNative()) {
+  if (isCapacitorMobile()) {
     const code = await requestNativeWechatAuthCode()
     const result = await post<{ token: string }>('/auth/wechat/native', { code })
     setBearerToken(result.token)
@@ -141,7 +141,7 @@ export async function signInWithWechat() {
 }
 
 export async function signInWithApple() {
-  if (isNative() && isIOS()) {
+  if (isCapacitorMobile() && isIOS()) {
     const result = await requestNativeAppleSignIn()
     const authResult = await authClient.signIn.social({
       provider: 'apple',

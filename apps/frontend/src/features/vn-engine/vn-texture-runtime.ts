@@ -2,7 +2,7 @@ import { Capacitor } from '@capacitor/core'
 import { Assets, Texture } from 'pixi.js'
 import { getBearerToken } from '@/features/auth/client'
 import { inlineFileAssetContentUrl, resolveDisplayAssetUrl } from '@/lib/file-asset-reference'
-import { isNative } from '@/lib/native'
+import { hasAppFilesystem } from '@/lib/native'
 import { isPlayableMediaUrl } from '@/features/vn-engine/vn-media-url'
 
 /**
@@ -127,7 +127,7 @@ async function resolveWebLoadUrl(displayUrl: string): Promise<string> {
 }
 
 async function decodeTexture(key: string): Promise<{ texture: Texture; blobUrl: string | null }> {
-  if (isNative()) {
+  if (hasAppFilesystem()) {
     // Local + remote on device: always blob path for untainted WebGL.
     return decodeViaBlob(key)
   }

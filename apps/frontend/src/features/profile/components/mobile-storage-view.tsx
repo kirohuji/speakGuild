@@ -12,7 +12,7 @@ import { offlineSyncService } from '@/lib/offline/offline-sync.service'
 import { syncOutbox } from '@/lib/offline/sync-outbox'
 import { useAuth } from '@/providers/auth-provider'
 import { usePreferencesStore } from '@/stores/preferences.store'
-import { isNative } from '@/lib/native'
+import { hasAppFilesystem } from '@/lib/native'
 import {
   LOCAL_WARMUP_MODEL_VARIANTS,
   warmupModelManager,
@@ -289,7 +289,7 @@ export function MobileStorageView() {
   const sttModelInstalled = Boolean(sttModelStatus?.installed)
   const modelUnavailable = modelStatus?.nativeAvailable === false
   const sttModelUnavailable = sttModelStatus?.nativeAvailable === false
-  const isNativeRuntime = isNative()
+  const isNativeRuntime = hasAppFilesystem()
   const modelRuntimeLabel = isNativeRuntime
     ? t('settings.storage.localModelRuntimeCapacitor', { defaultValue: 'Capacitor 端' })
     : t('settings.storage.localModelRuntimeWeb', { defaultValue: 'Web 端' })
@@ -500,7 +500,7 @@ export function MobileStorageView() {
         </div>
       </IosSection>
 
-      {isNative() && <IosSection header={t('settings.storage.localAiModels', { defaultValue: '本地 AI 模型' })}>
+      {hasAppFilesystem() && <IosSection header={t('settings.storage.localAiModels', { defaultValue: '本地 AI 模型' })}>
         <IosRow
           icon={BrainCircuit}
           iconBg="bg-indigo-500"

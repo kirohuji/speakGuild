@@ -4,7 +4,7 @@ import { HelmetProvider } from 'react-helmet-async'
 import { Toaster } from 'sonner'
 import { ThemeProvider } from '@/providers/theme-provider'
 import { NativeBridgeProvider } from '@/lib/native'
-import { isNative } from '@/lib/native/platform'
+import { isWeb, isCapacitorMobile, isElectron } from '@/lib/native/platform'
 import { KeyboardProvider } from '@/providers/keyboard-provider'
 import { AuthProvider } from '@/providers/auth-provider'
 import { StartupWarmupProvider } from '@/providers/startup-warmup-provider'
@@ -132,7 +132,7 @@ export default function App() {
               <ErrorBoundary>
               <Routes>
               {/* ── Web 独有：后台管理 — Capacitor 端不注册 ── */}
-              {!isNative() && <Route path="/admin/*" element={<AdminRoutes />} />}
+              {isWeb() && <Route path="/admin/*" element={<AdminRoutes />} />}
 
               {/* 用户端 — RootLayout */}
               <Route element={<RootLayout />}>
@@ -148,7 +148,7 @@ export default function App() {
                 <Route path="/scripts/player/:episodeId" element={<ScriptPlayerPage />} />
                 <Route path="/scripts/nqtr/:packageId" element={<NqtrPlayPage />} />
                 <Route path="/profile" element={<ProfilePage />} />
-                <Route path="/account" element={isNative() ? <AccountPage /> : <Navigate to="/" replace />} />
+                <Route path="/account" element={isCapacitorMobile() || isElectron() ? <AccountPage /> : <Navigate to="/" replace />} />
                 <Route path="/member" element={<MemberPage />} />
                 <Route path="/notifications" element={<NotificationListPage />} />
                 <Route path="/notifications/:id" element={<NotificationDetailPage />} />
@@ -180,9 +180,9 @@ export default function App() {
               </Route>
 
               {/* ── Web 独有：PC/官网页 — Capacitor 端不注册 ── */}
-              {!isNative() && <Route path="/portal" element={<PortalPage />} />}
-              {!isNative() && <Route path="/company" element={<CompanyPage />} />}
-              {!isNative() && <Route path="/marketing" element={<MarketingPage />} />}
+              {isWeb() && <Route path="/portal" element={<PortalPage />} />}
+              {isWeb() && <Route path="/company" element={<CompanyPage />} />}
+              {isWeb() && <Route path="/marketing" element={<MarketingPage />} />}
               <Route path="/support" element={<SupportPage />} />
               <Route path="/testflight" element={<TestflightPage />} />
               {/* 隐私政策 / 服务条款 — 与 Marketing、Support 共用官网 Header */}

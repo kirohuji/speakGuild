@@ -7,7 +7,7 @@ import { applyPresetColors, clearPresetColors } from '@/lib/theme-preset-utils';
 import { isBgmSuppressed, subscribeBgmSuppress } from '@/lib/bgm-suppress';
 import { canUseBgmWebAudioGraph, resolveBgmDisplayVolume, toBgmGain } from '@/lib/bgm-volume';
 import { resolveFileAssetUrl } from '@/lib/file-asset-reference';
-import { isNative } from '@/lib/native';
+import { isCapacitorMobile } from '@/lib/native';
 import { isCachedPlaybackUrl } from '@/lib/offline/asset-cache.service';
 import { resolvePlaybackAudio } from '@/lib/offline/playback-audio';
 
@@ -101,7 +101,7 @@ export function ThemePresetProvider({ children }: { children: ReactNode }) {
 
     const remoteUrl = resolveFileAssetUrl(presetBgmUrl) || presetBgmUrl;
 
-    if (!isNative()) {
+    if (!isCapacitorMobile()) {
       setPlaybackSrc(remoteUrl);
       return () => {
         cancelled = true;
@@ -141,7 +141,7 @@ export function ThemePresetProvider({ children }: { children: ReactNode }) {
    * Only wire GainNode for local Capacitor playback URLs (iOS element.volume is unreliable).
    */
   const ensureBgmGraph = (audio: HTMLAudioElement): BgmGraph | null => {
-    if (!isNative()) return null;
+    if (!isCapacitorMobile()) return null;
     if (!canUseBgmWebAudioGraph(audio.currentSrc || audio.src || playbackSrc)) return null;
     if (bgmGraphRef.current) return bgmGraphRef.current;
     if (typeof window === 'undefined') return null;

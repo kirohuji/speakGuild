@@ -1,3 +1,4 @@
+import { isCapacitorMobile } from '@/lib/native/platform'
 import { Capacitor } from '@capacitor/core'
 import { LocalNotifications } from '@capacitor/local-notifications'
 import { Badge } from '@capawesome/capacitor-badge'
@@ -26,7 +27,7 @@ export interface LearningReminderTestResult {
 }
 
 function isNativeRuntime() {
-  return Capacitor.isNativePlatform()
+  return isCapacitorMobile()
 }
 
 function dateKey(date: Date) {

@@ -4,7 +4,7 @@ import { get, post } from '@/lib/request'
 import { learningContentRepository } from '@/lib/offline'
 import { assetCacheService } from '@/lib/offline/asset-cache.service'
 import { resolveDisplayAssetUrl } from '@/lib/file-asset-reference'
-import { isNative } from '@/lib/native'
+import { hasAppFilesystem } from '@/lib/native'
 
 const dictionaryCache = new Map<string, DictionaryEntry | null>()
 
@@ -505,7 +505,7 @@ function preferredPronunciation(entry: DictionaryEntry | null | undefined, type:
 async function resolvePlayableUrl(url: string): Promise<string> {
   const trimmed = url.trim()
   if (!trimmed) return ''
-  if (isNative()) {
+  if (hasAppFilesystem()) {
     const local = await assetCacheService.resolve({
       url: trimmed,
       asFileUri: false,

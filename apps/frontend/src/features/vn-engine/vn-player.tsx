@@ -15,7 +15,7 @@ import { Separator } from '@/components/ui/separator'
 import { cn } from '@/lib/cn'
 import { resolveDisplayAssetUrl } from '@/lib/file-asset-reference'
 import { assetCacheService, OFFLINE_RESOURCE_MISSING } from '@/lib/offline/asset-cache.service'
-import { isNative } from '@/lib/native'
+import { isCapacitorMobile } from '@/lib/native'
 import { VnInputPanel, type VnInputRecording } from './vn-input-panel'
 import { DialogueListView } from './dialogue-list-view'
 import { TappableText } from './dialogue-list-view'
@@ -350,7 +350,7 @@ export function VnPlayer({
         // Some WebViews reject seek before metadata.
       }
       current.play().catch((err) => {
-        if (isNative() && err.name === 'AbortError') {
+        if (isCapacitorMobile() && err.name === 'AbortError') {
           current.addEventListener('canplay', () => current.play().catch(() => {}), { once: true })
         } else {
           console.warn('[VnPlayer] Audio play failed:', err.message)
@@ -371,7 +371,7 @@ export function VnPlayer({
       }
     }
     audio.play().catch((err) => {
-      if (isNative() && err.name === 'AbortError') {
+      if (isCapacitorMobile() && err.name === 'AbortError') {
         audio.addEventListener('canplay', () => audio.play().catch(() => {}), { once: true })
       } else {
         console.warn('[VnPlayer] Audio play failed:', err.message)

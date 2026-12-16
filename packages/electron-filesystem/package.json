@@ -1,0 +1,28 @@
+{
+  "name": "@manyu/electron-filesystem",
+  "version": "0.1.0",
+  "private": true,
+  "type": "module",
+  "description": "Capawesome Electron implementation of Capacitor Filesystem (userData/manyu-data).",
+  "main": "electron/dist/plugin.mjs",
+  "files": [
+    "electron/dist"
+  ],
+  "scripts": {
+    "build": "node ./build.mjs",
+    "prepare": "node ./build.mjs"
+  },
+  "capacitor": {
+    "electron": {
+      "src": "electron"
+    }
+  },
+  "devDependencies": {
+    "@types/node": "^22.0.0",
+    "esbuild": "^0.25.0",
+    "typescript": "^5.9.0"
+  },
+  "peerDependencies": {
+    "electron": ">=28.0.0"
+  }
+}

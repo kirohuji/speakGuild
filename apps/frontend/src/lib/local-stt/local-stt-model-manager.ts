@@ -3,7 +3,7 @@ import { downloadModelFile, ensureModelDirectory, installModelDirectory, recover
 import { Capacitor } from '@capacitor/core'
 import { Directory, Encoding, Filesystem } from '@capacitor/filesystem'
 import { FileTransfer } from '@capacitor/file-transfer'
-import { isNative } from '@/lib/native'
+import { hasAppFilesystem } from '@/lib/native'
 
 export type LocalSttModelVariantId = 'tiny-en-q8' | 'base-en-q8' | 'small-en-q8'
 
@@ -151,7 +151,7 @@ export const localSttModelManager = {
 
   async getStatus(variantId: LocalSttModelVariantId): Promise<LocalSttModelStatus> {
     const variant = variantById(variantId)
-    if (!isNative()) {
+    if (!hasAppFilesystem()) {
       const browserAvailable = isBrowserSttRuntimeAvailable()
       return {
         nativeAvailable: browserAvailable,
@@ -221,14 +221,14 @@ export const localSttModelManager = {
     const variant = variantById(variantId)
     const status = await this.getStatus(variantId)
     if (!status.nativeAvailable || !status.installed) return null
-    if (isNative() && !status.localModelPath) return null
+    if (hasAppFilesystem() && !status.localModelPath) return null
     return {
       modelId: variant.modelId,
       dtype: variant.dtype,
       localModelPath: status.localModelPath,
       allowRemoteModels: !status.localModelPath,
       modelRevision: status.resourceVersionId ?? status.updatedAt,
-      localJsonFiles: isNative() ? await localModelJsonFiles(status.storageDirectory ?? modelDir(variant.modelId), variant.files) : undefined,
+      localJsonFiles: hasAppFilesystem() ? await localModelJsonFiles(status.storageDirectory ?? modelDir(variant.modelId), variant.files) : undefined,
     }
   },
 
@@ -236,7 +236,7 @@ export const localSttModelManager = {
     variantId: LocalSttModelVariantId,
     onProgress?: (progress: { file: string; loadedBytes: number; totalBytes: number; percent: number }) => void,
   ) {
-    if (!isNative()) throw new Error('本地 STT 模型下载仅支持 iOS / Android App')
+    if (!hasAppFilesystem()) throw new Error('本地 STT 模型下载仅支持 iOS / Android App')
     if (installing) throw new Error('本地 STT 模型正在下载中')
 
     installing = true
@@ -308,7 +308,7 @@ export const localSttModelManager = {
   },
 
   async remove(variantId?: LocalSttModelVariantId) {
-    if (!isNative()) return
+    if (!hasAppFilesystem()) return
     if (variantId) {
       await Filesystem.rmdir({ path: `${ROOT_DIR}/${variantId}.previous`, directory: Directory.Data, recursive: true }).catch(() => undefined)
       await Filesystem.rmdir({ path: `${ROOT_DIR}/${variantId}`, directory: Directory.Data, recursive: true }).catch(() => undefined)

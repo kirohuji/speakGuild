@@ -1,7 +1,7 @@
 import { Directory, Filesystem } from '@capacitor/filesystem'
 import { Capacitor } from '@capacitor/core'
 import { fileAssetIdFromUrl } from '@/lib/file-asset-reference'
-import { isNative } from '@/lib/native'
+import { hasAppFilesystem, isElectron } from '@/lib/native'
 import { audioDiag } from './audio-playback-diag'
 import { isCollapsedOpaqueStableUrl, stableRemoteUrl } from './asset-url-identity'
 import { localDb } from './unified-storage'
@@ -186,6 +186,17 @@ async function nativeWriteBuffer(
   directory: Directory,
   buffer: ArrayBuffer,
 ): Promise<void> {
+  // Electron: capacitor-blob-writer is iOS/Android oriented; write base64 via Filesystem.
+  if (isElectron()) {
+    // Capacitor 8: omit encoding → data is treated as base64 binary.
+    await Filesystem.writeFile({
+      path,
+      directory,
+      data: arrayBufferToBase64(buffer),
+      recursive: true,
+    })
+    return
+  }
   const blob = new Blob([buffer])
   await write_blob({
     path,
@@ -254,7 +265,7 @@ async function putAliases(record: LocalAsset, ref: AssetRef, url: string): Promi
     id,
     assetId: record.id,
     // Web keeps the image bytes on the hash row only. Alias rows are pointers.
-    ...(!isNative() ? { localUri: null, localPath: null } : {}),
+    ...(!hasAppFilesystem() ? { localUri: null, localPath: null } : {}),
   })))
 }
 
@@ -269,6 +280,8 @@ async function putAliases(record: LocalAsset, ref: AssetRef, url: string): Promi
  */
 function toLoadableUrl(fileUri: string): string {
   if (!fileUri) return fileUri
+  // Electron FS plugin returns manyu-local:// URLs already served to the renderer.
+  if (fileUri.startsWith('manyu-local:')) return fileUri
   try {
     return Capacitor.convertFileSrc(fileUri)
   } catch {
@@ -288,7 +301,7 @@ export const assetCacheService = {
   async isReady(assetId: string): Promise<boolean> {
     const cached = await localDb.get<LocalAsset>('local_assets', assetId)
     if (cached?.status !== 'ready' || !cached.localUri) return false
-    if (isNative() && cached.localPath) {
+    if (hasAppFilesystem() && cached.localPath) {
       try {
         await Filesystem.stat({ path: cached.localPath, directory: Directory.Data })
       } catch {
@@ -314,7 +327,7 @@ export const assetCacheService = {
     // that for WebView/Pixi/img unless NativeAudio asked for file://.
     if (isLoadableLocalUrl(url)) {
       if (ref.asFileUri) return url
-      return isNative() && url.startsWith('file:') ? toLoadableUrl(url) : url
+      return hasAppFilesystem() && url.startsWith('file:') ? toLoadableUrl(url) : url
     }
 
     const key = await assetKey({ ...ref, url })
@@ -345,7 +358,7 @@ export const assetCacheService = {
       }
     }
     if (cached?.status === 'ready' && cached.localUri) {
-      if (isNative() && cached.localPath) {
+      if (hasAppFilesystem() && cached.localPath) {
         try {
           await Filesystem.stat({ path: cached.localPath, directory: Directory.Data })
         } catch {
@@ -379,12 +392,12 @@ export const assetCacheService = {
       }
       await localDb.put('local_assets', { ...cached, lastAccessedAt: new Date().toISOString() })
       if (ref.asFileUri) return cached.localUri
-      return isNative() ? toLoadableUrl(cached.localUri) : cached.localUri
+      return hasAppFilesystem() ? toLoadableUrl(cached.localUri) : cached.localUri
     }
 
     // Native packs index many files as deferred ZIP entries. Try on-demand
     // materialize before treating the miss as offline-blocked or remote-only.
-    if (isNative()) {
+    if (hasAppFilesystem()) {
       try {
         const { deferredPackAssetService } = await import('./deferred-pack-asset.service')
         const deferred = await deferredPackAssetService.resolve({
@@ -413,7 +426,7 @@ export const assetCacheService = {
     // Non-package misses stay online-capable: return the remote URL and let
     // callers (or download()) decide whether to materialize a local copy.
     // Avoid noisy "downloading" logs on web — download() is a no-op there.
-    if (isNative()) {
+    if (hasAppFilesystem()) {
       audioDiag('cache.miss_remote', {
         key,
         requestedUrl: url,
@@ -432,7 +445,7 @@ export const assetCacheService = {
 
   async download(ref: AssetRef): Promise<string> {
     const url = normalizeUrl(ref.url)
-    if (!isNative()) return url
+    if (!hasAppFilesystem()) return url
 
     const key = await assetKey({ ...ref, url })
     const ext = extensionFrom(url, ref.mimeType)
@@ -528,7 +541,7 @@ export const assetCacheService = {
       throw new Error('Pack asset hash mismatch')
     }
 
-    if (!isNative()) {
+    if (!hasAppFilesystem()) {
       if (!import.meta.env.DEV) return url
 
       const dataUrl = arrayBufferToDataUrl(buffer, ref.mimeType)
@@ -577,7 +590,7 @@ export const assetCacheService = {
   async remove(assetId: string): Promise<void> {
     const cached = await localDb.get<LocalAsset>('local_assets', assetId)
     if (!cached) return
-    if (isNative() && cached.localPath) {
+    if (hasAppFilesystem() && cached.localPath) {
       const { assertLearningAudioPathNotInUse } = await import('../native/learning-audio-resource-lease')
       await assertLearningAudioPathNotInUse(cached.localPath)
       try {

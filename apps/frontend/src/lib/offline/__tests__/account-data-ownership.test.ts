@@ -2,7 +2,20 @@ import { beforeEach, expect, it, vi } from 'vitest'
 import { statisticsDb } from './statistics-sqlite.fixture'
 const state = vi.hoisted(() => ({ db: null as any, native: false, directories: new Set<string>() }))
 vi.mock('../unified-storage', () => ({ localDb: new Proxy({}, { get: (_, key) => state.db[key] }) }))
-vi.mock('@/lib/native', () => ({ isNative: () => state.native }))
+vi.mock('@/lib/native', () => ({
+  isNative: () => state.native,
+  isCapacitorMobile: () => state.native,
+  hasAppFilesystem: () => state.native,
+  isElectron: () => false,
+  isWeb: () => !state.native,
+}))
+vi.mock('@/lib/native/platform', () => ({
+  isNative: () => state.native,
+  isCapacitorMobile: () => state.native,
+  hasAppFilesystem: () => state.native,
+  isElectron: () => false,
+  isWeb: () => !state.native,
+}))
 vi.mock('../learning-pack.service', () => ({ learningPackService: {} }))
 vi.mock('../deferred-pack-asset.service', () => ({ deferredPackAssetService: {} }))
 vi.mock('@/lib/local-ai/warmup-embedding-cache.repository', () => ({ warmupEmbeddingCacheRepository: {} }))

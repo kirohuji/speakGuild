@@ -4,13 +4,13 @@
 
 import { PushNotifications } from '@capacitor/push-notifications';
 import type { PushNotificationsAPI, PushNotificationPayload, PushNotificationAction } from './types';
-import { isNative } from './platform';
+import { isCapacitorMobile } from './platform';
 
 let _token: string | null = null;
 
 class PushNotificationsService implements PushNotificationsAPI {
   async register(): Promise<string> {
-    if (!isNative()) { console.log('[PushNotification] Web — push not available'); return ''; }
+    if (!isCapacitorMobile()) { console.log('[PushNotification] Web — push not available'); return ''; }
 
     return new Promise((resolve, reject) => {
       PushNotifications.addListener('registration', (token: { value: string }) => {
@@ -34,20 +34,20 @@ class PushNotificationsService implements PushNotificationsAPI {
   }
 
   async unregister(): Promise<void> {
-    if (!isNative()) return;
+    if (!isCapacitorMobile()) return;
     await PushNotifications.removeAllListeners();
     _token = null;
   }
 
   onPushReceived(callback: (n: PushNotificationPayload) => void): void {
-    if (!isNative()) return;
+    if (!isCapacitorMobile()) return;
     PushNotifications.addListener('pushNotificationReceived', (n: any) => {
       callback({ title: n.title, body: n.body, data: n.data });
     });
   }
 
   onPushActionPerformed(callback: (a: PushNotificationAction) => void): void {
-    if (!isNative()) return;
+    if (!isCapacitorMobile()) return;
     PushNotifications.addListener('pushNotificationActionPerformed', (result: any) => {
       callback({
         notification: { title: result.notification?.title, body: result.notification?.body, data: result.notification?.data },

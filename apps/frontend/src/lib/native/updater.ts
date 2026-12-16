@@ -20,7 +20,7 @@
 
 import { CapacitorUpdater } from '@capgo/capacitor-updater';
 import { App } from '@capacitor/app';
-import { isNative, getPlatform } from './platform';
+import { getPlatform, isCapacitorMobile } from './platform';
 import type { UpdaterAPI } from './types';
 
 type UpdateInfo = { version: string; url?: string; isMandatory?: boolean; shouldNotify?: boolean };
@@ -142,7 +142,7 @@ class UpdaterService implements UpdaterAPI {
    * 不做任何控制流决策——控制流完全在 checkUpdate() 中。
    */
   private registerListeners(): void {
-    if (!isNative() || this._listenersRegistered) return;
+    if (!isCapacitorMobile() || this._listenersRegistered) return;
     this._listenersRegistered = true;
 
     // 下载进度
@@ -177,7 +177,7 @@ class UpdaterService implements UpdaterAPI {
    * 如需启动时自动检查，请在业务层调用 checkUpdate()。
    */
   async notifyAppReady(): Promise<void> {
-    if (!isNative()) return;
+    if (!isCapacitorMobile()) return;
     if (this._readyNotified) return;
 
     console.log('[Updater] 🚀 notifyAppReady — confirming bundle...');
@@ -196,7 +196,7 @@ class UpdaterService implements UpdaterAPI {
 
   /** 获取当前包版本信息 */
   async getCurrent(): Promise<{ version: string; downloaded: string; builtinVersion: string }> {
-    if (!isNative()) {
+    if (!isCapacitorMobile()) {
       return { version: 'web', downloaded: 'web', builtinVersion: 'web' };
     }
 
@@ -231,7 +231,7 @@ class UpdaterService implements UpdaterAPI {
    * @returns 更新信息，无更新时返回空对象
    */
   async checkUpdate(): Promise<{ newVersion?: string; url?: string; isMandatory?: boolean; shouldNotify?: boolean }> {
-    if (!isNative()) return {};
+    if (!isCapacitorMobile()) return {};
     if (this._checking) {
       console.log('[Updater] ⏳ Already checking, skip duplicate call');
       return {};
@@ -367,7 +367,7 @@ class UpdaterService implements UpdaterAPI {
   }
 
   /** 获取当前平台 */
-  getPlatform(): 'ios' | 'android' | 'web' {
+  getPlatform(): 'ios' | 'android' | 'web' | 'electron' {
     return getPlatform();
   }
 

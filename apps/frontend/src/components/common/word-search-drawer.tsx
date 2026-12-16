@@ -7,7 +7,7 @@ import { Drawer, DrawerContent, DrawerTitle, setRecordDetailOverlay } from '@/co
 import { Input } from '@/components/ui/input'
 import { cn } from '@/lib/cn'
 import { useIsMobile } from '@/hooks/use-mobile'
-import { isNative } from '@/lib/native'
+import { hasAppFilesystem } from '@/lib/native'
 import { useSearchStore } from '@/stores/search.store'
 import type { DictionarySearchResult } from '@/features/admin/api-dictionary'
 import {
@@ -24,7 +24,7 @@ import { toast } from 'sonner'
 import { showRequestError } from '@/lib/request-feedback'
 
 async function hideNativeKeyboard() {
-  if (!isNative()) return
+  if (!hasAppFilesystem()) return
   try {
     const { Keyboard } = await import('@capacitor/keyboard')
     await Keyboard.hide()

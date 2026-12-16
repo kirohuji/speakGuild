@@ -1,10 +1,10 @@
 import { SavePassword, type ReadPasswordResult } from '@capgo/capacitor-autofill-save-password';
-import { isNative } from './platform';
+import { isCapacitorMobile } from './platform';
 
 const AUTOFILL_CREDENTIAL_URL = import.meta.env.VITE_AUTOFILL_CREDENTIAL_URL || '';
 
 export async function promptSavePassword(username: string, password: string): Promise<boolean> {
-  if (!isNative() || !username || !password) return false;
+  if (!isCapacitorMobile() || !username || !password) return false;
 
   try {
     await SavePassword.promptDialog({
@@ -20,7 +20,7 @@ export async function promptSavePassword(username: string, password: string): Pr
 }
 
 export async function readSavedPassword(): Promise<ReadPasswordResult | null> {
-  if (!isNative()) return null;
+  if (!isCapacitorMobile()) return null;
 
   try {
     const credentials = await SavePassword.readPassword();

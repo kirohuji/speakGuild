@@ -9,7 +9,7 @@ import {
 } from '@/components/ui/drawer'
 import { Skeleton } from '@/components/ui/skeleton'
 import { getReferralCode, getReferralStats, type ReferralCodeData, type ReferralStats } from '@/features/referral/api'
-import { isNative } from '@/lib/native/platform'
+import { isCapacitorMobile } from '@/lib/native/platform'
 
 const PUBLIC_INVITE_BASE_URL =
   ((import.meta.env.VITE_INVITE_BASE_URL as string | undefined)?.replace(/\/$/, '')) ||
@@ -64,7 +64,7 @@ export function MobileInviteDrawer({
   const handleCopyInvite = async () => {
     if (!codeData?.code) return
     try {
-      if (isNative()) {
+      if (isCapacitorMobile()) {
         const { Clipboard } = await import('@capacitor/clipboard')
         await Clipboard.write({ string: inviteLink })
       } else if (navigator.clipboard?.writeText) {
@@ -82,7 +82,7 @@ export function MobileInviteDrawer({
   const handleShareInvite = async () => {
     if (!codeData?.code) return
 
-    if (isNative()) {
+    if (isCapacitorMobile()) {
       try {
         const { CapacitorWechat } = await import('@capgo/capacitor-wechat')
         const { installed } = await CapacitorWechat.isInstalled()

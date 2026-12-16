@@ -12,11 +12,21 @@
 //    const { preferences } = getNativeBridge();
 //
 // 3. 平台检测:
-//    import { isNative, isIOS, isAndroid, getPlatform } from '@/lib/native';
+//    import { isNative, isElectron, isCapacitorMobile, hasAppFilesystem, getPlatform } from '@/lib/native';
 // ──────────────────────────────────────────────
 
 // 平台检测
-export { isNative, isIOS, isAndroid, isWeb, getPlatform } from './platform';
+export {
+  isNative,
+  isIOS,
+  isAndroid,
+  isWeb,
+  isElectron,
+  isCapacitorMobile,
+  hasAppFilesystem,
+  getPlatform,
+} from './platform';
+export type { AppPlatform } from './platform';
 
 // React Provider + Hook
 export { NativeBridgeProvider, useNativeBridge, getNativeBridge } from './native-bridge.provider';

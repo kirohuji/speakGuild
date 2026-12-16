@@ -3,7 +3,7 @@ import { downloadModelFile, ensureModelDirectory, installModelDirectory, recover
 import { Capacitor } from '@capacitor/core'
 import { Directory, Encoding, Filesystem } from '@capacitor/filesystem'
 import { FileTransfer } from '@capacitor/file-transfer'
-import { isNative } from '@/lib/native'
+import { hasAppFilesystem } from '@/lib/native'
 
 export type LocalWarmupModelVariantId = 'q8' | 'fp16' | 'fp32'
 
@@ -141,7 +141,7 @@ export const warmupModelManager = {
   modelId: MODEL_ID,
 
   async getStatus(variantId: LocalWarmupModelVariantId): Promise<LocalWarmupModelStatus> {
-    if (!isNative()) {
+    if (!hasAppFilesystem()) {
       const browserAvailable = isBrowserModelRuntimeAvailable()
       return {
         nativeAvailable: browserAvailable,
@@ -212,14 +212,14 @@ export const warmupModelManager = {
   async getLoadConfig(variantId: LocalWarmupModelVariantId): Promise<LocalWarmupModelLoadConfig | null> {
     const status = await this.getStatus(variantId)
     if (!status.nativeAvailable || !status.installed) return null
-    if (isNative() && !status.localModelPath) return null
+    if (hasAppFilesystem() && !status.localModelPath) return null
     return {
       modelId: MODEL_ID,
       dtype: variantById(variantId).dtype,
       localModelPath: status.localModelPath,
       allowRemoteModels: !status.localModelPath,
       modelRevision: status.resourceVersionId ?? status.updatedAt,
-      localJsonFiles: isNative() ? await localModelJsonFiles(status.storageDirectory ?? MODEL_DIR, filesForVariant(variantId)) : undefined,
+      localJsonFiles: hasAppFilesystem() ? await localModelJsonFiles(status.storageDirectory ?? MODEL_DIR, filesForVariant(variantId)) : undefined,
     }
   },
 
@@ -227,7 +227,7 @@ export const warmupModelManager = {
     variantId: LocalWarmupModelVariantId,
     onProgress?: (progress: { file: string; loadedBytes: number; totalBytes: number; percent: number }) => void,
   ) {
-    if (!isNative()) throw new Error('本地模型下载仅支持 iOS / Android App')
+    if (!hasAppFilesystem()) throw new Error('本地模型下载仅支持 iOS / Android App')
     if (installing) throw new Error('模型正在下载中')
 
     installing = true
@@ -303,7 +303,7 @@ export const warmupModelManager = {
   },
 
   async remove() {
-    if (!isNative()) return
+    if (!hasAppFilesystem()) return
     await Filesystem.rmdir({ path: ROOT_DIR, directory: Directory.Data, recursive: true }).catch(() => undefined)
   },
 }

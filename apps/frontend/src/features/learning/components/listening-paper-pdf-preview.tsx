@@ -8,7 +8,7 @@ import { getDocument, GlobalWorkerOptions, type PDFDocumentProxy, type RenderTas
 import PdfJsWorker from 'pdfjs-dist/build/pdf.worker.min.mjs?worker'
 import { Button } from '@/components/ui/button'
 import { cn } from '@/lib/cn'
-import { isNative } from '@/lib/native'
+import { hasAppFilesystem } from '@/lib/native'
 import { useIsMobile } from '@/hooks/use-mobile'
 import { isCachedPlaybackUrl } from '@/lib/offline/asset-cache.service'
 import { TEACHING_DOCUMENT_A4 } from '@/features/practice/components/teaching-document-export'
@@ -79,7 +79,7 @@ async function readLocalPdfBytes(fileUrl: string): Promise<Uint8Array> {
     // fall through
   }
 
-  if (!isNative()) throw new Error('PDF fetch failed')
+  if (!hasAppFilesystem()) throw new Error('PDF fetch failed')
 
   const candidates: Array<{ path: string; directory?: typeof Directory.Data }> = []
   if (fileUrl.startsWith('file://') || fileUrl.startsWith('/')) {

@@ -24,7 +24,7 @@ import {
   type LearningPackInstallProgress,
 } from '@/lib/offline'
 import { localDb } from '@/lib/offline/unified-storage'
-import { isNative } from '@/lib/native/platform'
+import { hasAppFilesystem } from '@/lib/native/platform'
 import { usePreferencesStore } from '@/stores/preferences.store'
 import { useDailyPracticeStore } from '@/stores/daily-practice.store'
 import { toast } from 'sonner'
@@ -166,7 +166,7 @@ interface LearningStore {
  * @returns true = 允许继续下载，false = 用户取消或阻止
  */
 async function checkNetworkBeforeDownload(): Promise<boolean> {
-  if (!isNative()) return true
+  if (!hasAppFilesystem()) return true
 
   const wifiOnlyMedia = usePreferencesStore.getState().wifiOnlyMedia
 

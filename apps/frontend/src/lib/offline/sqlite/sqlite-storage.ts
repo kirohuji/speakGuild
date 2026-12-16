@@ -1,3 +1,4 @@
+import { isCapacitorMobile } from '@/lib/native/platform'
 /**
  * Native SQLite storage adapter (Capacitor iOS/Android).
  *
@@ -220,6 +221,6 @@ export const sqliteStorage = {
   },
 
   isAvailable(): boolean {
-    return Capacitor.isNativePlatform()
+    return isCapacitorMobile()
   },
 }

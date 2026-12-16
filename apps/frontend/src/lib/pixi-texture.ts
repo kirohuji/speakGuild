@@ -1,7 +1,7 @@
 import { Capacitor } from '@capacitor/core'
 import { Assets, Texture } from 'pixi.js'
 import { inlineFileAssetContentUrl, resolveDisplayAssetUrl } from '@/lib/file-asset-reference'
-import { isNative } from '@/lib/native'
+import { hasAppFilesystem } from '@/lib/native'
 
 function hasImageExtension(url: string) {
   return /\.(png|jpe?g|webp|gif|avif|svg)(?:[?#]|$)/i.test(url)
@@ -46,7 +46,7 @@ async function materializeBlobUrl(sourceUrl: string, fetchUrl = sourceUrl): Prom
  */
 export async function pixiLoadableUrl(url: string): Promise<string> {
   const displayUrl = resolveDisplayAssetUrl(url) ?? url
-  if (isNative()) {
+  if (hasAppFilesystem()) {
     if (!isCapacitorLocalUrl(displayUrl)) return displayUrl
     const fetchUrl = displayUrl.startsWith('file:')
       ? Capacitor.convertFileSrc(displayUrl)

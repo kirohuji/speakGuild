@@ -12,3 +12,13 @@ allowBuilds:
   '@prisma/engines': true
   prisma: true
   esbuild: true
+  # 直接依赖 / 原生能力
+  '@sentry/capacitor': true
+  sharp: true
+  onnxruntime-node: true
+  # 常见传递依赖的可选原生加速
+  msgpackr-extract: true
+  protobufjs: true
+  # 安装脚本多为提示/无关紧要，保持关闭
+  core-js: false
+  es5-ext: false

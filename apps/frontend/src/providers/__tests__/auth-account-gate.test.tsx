@@ -19,7 +19,14 @@ vi.mock('@/lib/offline/storage-events', () => ({ getOutboxVersion: () => 0, subs
 vi.mock('@/lib/offline', () => ({ offlineStorageService: { clearUserData: state.noop }, offlineSyncService: {
   pauseForAccountReset: state.noop, resumeForAccount: state.noop, waitForIdle: state.noop, sync: state.noop,
 }, scriptRepository: { refreshMyRecords: state.noop, refreshMyWorks: state.noop } }))
-vi.mock('@/lib/native', () => ({ isNative: () => false, revenueCat: {} }))
+vi.mock('@/lib/native', () => ({
+  isNative: () => false,
+  isCapacitorMobile: () => false,
+  hasAppFilesystem: () => false,
+  isElectron: () => false,
+  isWeb: () => true,
+  revenueCat: {},
+}))
 vi.mock('@/lib/native/learning-reminder', () => ({ cancelLearningReminders: state.noop, rescheduleLearningReminder: state.noop, registerLearningReminderActions: state.noop, refreshLearningBadgeFromTodayRun: state.noop }))
 vi.mock('@/hooks/use-management-route', () => ({ isManagementHashRoute: () => false, useManagementHashRoute: () => false }))
 vi.mock('@/stores/config.store', () => ({ useConfigStore: state.store }))

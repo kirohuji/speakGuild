@@ -1,7 +1,7 @@
 import { useState, useEffect, useRef } from 'react'
 import { fileAssetIdFromUrl } from '@/lib/file-asset-reference'
 import { assetCacheService, OFFLINE_RESOURCE_MISSING } from '@/lib/offline/asset-cache.service'
-import { isNative } from '@/lib/native'
+import { hasAppFilesystem } from '@/lib/native'
 
 /**
  * Capacitor-first image URL resolution hook.
@@ -29,7 +29,7 @@ export function useCachedImage(url?: string | null): { resolvedUrl: string | nul
 
     const normalized = url.startsWith('//') ? `https:${url}` : url
 
-    if (!isNative()) {
+    if (!hasAppFilesystem()) {
       setResolvedUrl(normalized)
       setLoading(false)
       return

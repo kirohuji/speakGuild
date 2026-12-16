@@ -1,5 +1,5 @@
 import { Directory, Filesystem } from '@capacitor/filesystem'
-import { isNative } from '@/lib/native/platform'
+import { hasAppFilesystem } from '@/lib/native/platform'
 import { IMMERSIVE_PAUSE_GAP_SECONDS, type ImmersivePauseGapSeconds } from './immersive-player.types'
 import { immersiveLog } from './immersive-audio.transport'
 
@@ -128,7 +128,7 @@ export async function resolveSilenceFileUrlForDuration(seconds: number): Promise
   // Cache key in centiseconds so 2.5s / 3s stay distinct.
   const cacheKey = Math.round(duration * 100)
 
-  if (isNative()) {
+  if (hasAppFilesystem()) {
     let pending = fileUriCache.get(cacheKey)
     if (!pending) {
       pending = materializeNativeSilenceUri(duration)

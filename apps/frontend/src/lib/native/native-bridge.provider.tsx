@@ -15,7 +15,7 @@
 
 import React, { createContext, useContext, useEffect, useRef } from 'react';
 import type { NativeCapabilities } from './types';
-import { isNative } from './platform';
+import { isCapacitorMobile } from './platform';
 
 // 静态导入所有服务实例（编译时确定，无异步开销）
 import { splashScreen }   from './splash-screen';
@@ -61,7 +61,7 @@ export function NativeBridgeProvider({ children }: { children: React.ReactNode }
   const lastRevenueCatRefreshRef = useRef(0);
 
   useEffect(() => {
-    if (!isNative()) return;
+    if (!isCapacitorMobile()) return;
 
     useAppUpdateStore.getState().bindUpdaterEvents(capabilities.updater);
 

@@ -1,4 +1,4 @@
-import { isNative } from '@/lib/native/platform'
+import { hasAppFilesystem } from '@/lib/native/platform'
 
 const FILE_ASSET_SCHEME = 'asset://'
 
@@ -82,7 +82,7 @@ export function resolveFileAssetUrl(value?: string | null): string {
  * Browsers and Pixi have no parser for that scheme, so web uses the content URL.
  */
 export function resolveDisplayAssetUrl(value?: string): string | undefined {
-  if (!value || isNative() || !value.startsWith(FILE_ASSET_SCHEME)) return value
+  if (!value || hasAppFilesystem() || !value.startsWith(FILE_ASSET_SCHEME)) return value
   return resolveFileAssetUrl(value)
 }
 

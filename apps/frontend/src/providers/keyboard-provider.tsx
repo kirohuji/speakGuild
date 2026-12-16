@@ -19,7 +19,7 @@ import {
   useState,
   type ReactNode,
 } from 'react';
-import { isNative } from '@/lib/native/platform';
+import { isCapacitorMobile } from '@/lib/native/platform';
 
 export type KeyboardState = {
   /** 软键盘是否打开（仅原生） */
@@ -45,7 +45,7 @@ export function useKeyboard() {
 /** 在原生端初始化键盘监听，Web 端无操作 */
 function useNativeKeyboardController(setState: (next: KeyboardState) => void) {
   useEffect(() => {
-    if (!isNative()) return;
+    if (!isCapacitorMobile()) return;
 
     let disposed = false;
     let listeners: { remove: () => Promise<void> | void }[] = [];
@@ -204,7 +204,7 @@ type MockKeyboardChangeDetail = {
 /** Let the Mock Keyboard Chrome extension drive the existing layout in local development. */
 function useWebMockKeyboardController(setState: (next: KeyboardState) => void) {
   useEffect(() => {
-    if (!import.meta.env.DEV || isNative()) return;
+    if (!import.meta.env.DEV || isCapacitorMobile()) return;
 
     let mockKeyboardActive = false;
 

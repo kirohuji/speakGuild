@@ -1,5 +1,5 @@
 import { CapacitorWechat } from '@capgo/capacitor-wechat'
-import { isNative } from './platform'
+import { isCapacitorMobile } from './platform'
 
 let initialized = false
 let pendingAuthCode: Promise<string> | null = null
@@ -33,7 +33,7 @@ export async function requestNativeWechatAuthCode() {
 }
 
 async function requestNativeWechatAuthCodeOnce() {
-  if (!isNative()) {
+  if (!isCapacitorMobile()) {
     throw new Error('Native WeChat login is only available inside the mobile app')
   }
 

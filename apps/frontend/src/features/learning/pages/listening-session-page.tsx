@@ -16,7 +16,7 @@ import { MarkdownRenderer } from '@/components/common/markdown-renderer'
 import { Slider } from '@/components/ui/slider'
 import { cn } from '@/lib/cn'
 import { releaseMediaElement } from '@/lib/media-playback-lifecycle'
-import { isIOS, isNative } from '@/lib/native'
+import { isIOS, hasAppFilesystem } from '@/lib/native'
 import { startBestNativeVoiceInput, type NativeVoiceInputSession } from '@/lib/native/vn-voice-input'
 import { assetCacheService, OFFLINE_RESOURCE_MISSING } from '@/lib/offline/asset-cache.service'
 import { localDb } from '@/lib/offline/unified-storage'
@@ -72,7 +72,7 @@ async function resolveListeningPaperPdfUrl({
   }
 
   // 已安装听力包：与 useTopicMediaUrl 同构，offlineOnly 按需 materialize，不静默打 COS
-  if (isNative() && unitId) {
+  if (hasAppFilesystem() && unitId) {
     try {
       const pack = await localDb.get<any>('downloaded_packs', unitId)
       if (pack) {
@@ -413,7 +413,7 @@ function ListeningPreparePage({ topic, unitId, unitTitle, onBack, onOpenGuide, o
     try {
       const url = previewUrl || await resolvePaperPdfUrl()
       const filename = 'cet4-listening-paper.pdf'
-      if (isNative()) {
+      if (hasAppFilesystem()) {
         const response = await fetch(url)
         if (!response.ok) throw new Error(t('learning.paperPdfOpenFailed'))
         const bytes = new Uint8Array(await response.arrayBuffer())

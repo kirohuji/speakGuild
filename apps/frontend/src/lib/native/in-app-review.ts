@@ -1,8 +1,8 @@
 import { CapgoInAppReview } from '@capgo/capacitor-in-app-review';
-import { isNative } from './platform';
+import { isCapacitorMobile } from './platform';
 
 export async function requestInAppReview() {
-  if (!isNative()) {
+  if (!isCapacitorMobile()) {
     return { requested: false, reason: 'web' as const };
   }
 

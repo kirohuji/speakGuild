@@ -7,7 +7,7 @@ import {
   type StopRecordingResult,
 } from '@capgo/capacitor-audio-recorder';
 import { SpeechRecognition } from '@capgo/capacitor-speech-recognition';
-import { getPlatform, isNative } from './platform';
+import { getPlatform, isCapacitorMobile } from './platform';
 
 const DEFAULT_LANGUAGE = 'en-US';
 const MIN_NATIVE_RECORDING_DURATION_MS = 300;
@@ -65,7 +65,7 @@ function normalizeTranscriptText(text: string | undefined | null) {
 }
 
 export async function isNativeSpeechRecognitionAvailable(language = DEFAULT_LANGUAGE) {
-  if (!isNative()) return false;
+  if (!isCapacitorMobile()) return false;
 
   const availability = await SpeechRecognition.available().catch(() => ({ available: false }));
   if (!availability.available) return false;
@@ -80,7 +80,7 @@ export async function startNativeSpeechInput(options: {
   language?: string;
   onPartial?: (text: string) => void;
 } = {}): Promise<NativeVoiceInputSession | null> {
-  if (!isNative()) return null;
+  if (!isCapacitorMobile()) return null;
 
   const language = options.language || DEFAULT_LANGUAGE;
   const availability = await SpeechRecognition.available().catch(() => ({ available: false }));
@@ -200,7 +200,7 @@ function getNativeRecorderOptions(): StartRecordingOptions {
 }
 
 export async function startNativeAudioRecorder(): Promise<NativeVoiceInputSession | null> {
-  if (!isNative()) return null;
+  if (!isCapacitorMobile()) return null;
 
   const hasPermission = await ensureAudioRecorderPermission().catch((err) => {
     console.error('[VN voice] permission check failed', err);

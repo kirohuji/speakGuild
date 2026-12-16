@@ -1,5 +1,5 @@
 import { Directory, Filesystem } from '@capacitor/filesystem'
-import { isNative } from '@/lib/native/platform'
+import { hasAppFilesystem } from '@/lib/native/platform'
 import { immersiveLog, normalizeImmersivePlaybackRate } from './immersive-audio.transport'
 import type { PlaybackSegment } from './immersive-player.types'
 
@@ -225,7 +225,7 @@ async function readNativeAudioBytes(fileUrl: string): Promise<ArrayBuffer> {
 
 async function decodeAudioFromUrl(fileUrl: string): Promise<AudioBuffer> {
   let arrayBuffer: ArrayBuffer
-  if (isNative() && (fileUrl.startsWith('file://') || fileUrl.startsWith('/'))) {
+  if (hasAppFilesystem() && (fileUrl.startsWith('file://') || fileUrl.startsWith('/'))) {
     arrayBuffer = await readNativeAudioBytes(fileUrl)
   } else {
     const response = await fetch(fileUrl)
@@ -306,7 +306,7 @@ export async function resolvePaddedSegmentFileUrl(options: PadSilenceInput): Pro
       })
       const wav = encodeWavFromAudioBuffer(padded)
 
-      if (isNative()) {
+      if (hasAppFilesystem()) {
         const uri = await materializeNativePaddedUri(key, wav)
         immersiveLog('pad.nativeUri', {
           segmentId: options.segmentId,

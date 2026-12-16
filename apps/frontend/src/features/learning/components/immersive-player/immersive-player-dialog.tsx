@@ -32,7 +32,7 @@ import { motion, useReducedMotion } from 'motion/react'
 import { cn } from '@/lib/cn'
 import { useBgmSuppress } from '@/lib/bgm-suppress'
 import { useCachedAudio } from '@/hooks/use-cached-audio'
-import { isIOS, isNative } from '@/lib/native'
+import { isIOS, isCapacitorMobile } from '@/lib/native'
 import { WordMeaningInline, WordMeaningLines } from '@/features/learning/components/word-meaning-lines'
 import { MarkdownContent } from '@/features/system/components/markdown-content'
 import { immersiveLog } from './immersive-audio.transport'
@@ -200,7 +200,7 @@ export function ImmersivePlayerDialog({
       transport: immersivePlaybackService,
       getSettings: () => useImmersivePlayerPreferences.getState().settings,
       scheduler: createTimerScheduler(),
-      isBackground: () => isNative() && typeof document !== 'undefined' && document.visibilityState !== 'visible',
+      isBackground: () => isCapacitorMobile() && typeof document !== 'undefined' && document.visibilityState !== 'visible',
       mediaLabels: mediaMetadataLabels,
       onSleepEnd: () => onOpenChangeRef.current(false),
       onEmptySegments: () => toast.warning(t('immersivePlayer.noPlayableSegments')),
@@ -312,7 +312,7 @@ export function ImmersivePlayerDialog({
     }
     document.addEventListener('visibilitychange', onVisibility)
     let resumeHandle: { remove: () => Promise<void> } | null = null
-    if (isNative()) {
+    if (isCapacitorMobile()) {
       void App.addListener('appStateChange', ({ isActive }) => {
         if (isActive) tryResumeAfterForeground()
       }).then((handle) => {
@@ -658,7 +658,7 @@ function ImmersiveSettingsDrawer({
             type="button"
             onClick={() => onOpenChange(false)}
             aria-label={t('immersivePlayer.close')}
-            className={cn('flex size-7 items-center justify-center rounded-full bg-muted text-muted-foreground', isNative() && 'hidden')}
+            className={cn('flex size-7 items-center justify-center rounded-full bg-muted text-muted-foreground', isCapacitorMobile() && 'hidden')}
           >
             <X className="size-3.5" />
           </button>

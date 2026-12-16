@@ -13,7 +13,20 @@ const state = vi.hoisted(() => ({
 vi.mock('../unified-storage', () => ({ localDb: new Proxy({}, { get: (_, key) => state.db[key] }) }))
 vi.mock('@/providers/auth-session', () => ({ getCurrentSessionSnapshot: () => ({ user: { id: state.owner } }) }))
 vi.mock('@capacitor/core', () => ({ Capacitor: { isNativePlatform: () => state.native, convertFileSrc: (url: string) => 'capacitor://localhost/' + url } }))
-vi.mock('@/lib/native', () => ({ isNative: () => false }))
+vi.mock('@/lib/native/platform', () => ({
+  hasAppFilesystem: () => state.native,
+  isCapacitorMobile: () => state.native,
+  isElectron: () => false,
+  isWeb: () => !state.native,
+  isNative: () => state.native,
+}))
+vi.mock('@/lib/native', () => ({
+  hasAppFilesystem: () => state.native,
+  isCapacitorMobile: () => state.native,
+  isElectron: () => false,
+  isWeb: () => !state.native,
+  isNative: () => state.native,
+}))
 vi.mock('@/features/file-assets/api', () => ({
   uploadFileToCosAndComplete: state.upload,
   createFileReference: state.reference,

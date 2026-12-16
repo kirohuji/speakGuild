@@ -1,3 +1,4 @@
+import { hasAppFilesystem } from '@/lib/native/platform'
 import { get, post } from '@/lib/request'
 import { Capacitor, CapacitorHttp } from '@capacitor/core'
 import { digestSync } from '@/lib/offline/asset-cache.service'
@@ -45,7 +46,7 @@ async function blobToBase64(blob: Blob) {
 
 async function uploadToCos(policy: CosPolicy, file: File) {
   if (!policy.uploadUrl) throw new Error('上传签名缺少必要信息')
-  if (Capacitor.isNativePlatform()) {
+  if (hasAppFilesystem()) {
     // Do not send COS PUTs through the WebView: its CORS preflight can be
     // rejected even though the signed upload itself is valid. CapacitorHttp
     // uses NSURLSession/OkHttp and accepts base64 file data in native mode.

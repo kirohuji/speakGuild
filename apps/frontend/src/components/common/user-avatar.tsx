@@ -3,7 +3,7 @@ import { useAuth } from '@/providers/auth-provider'
 import { useUserStore } from '@/stores/user.store'
 import { Avatar, AvatarImage, AvatarFallback } from '@/components/ui/avatar'
 import { fileAssetIdFromUrl } from '@/lib/file-asset-reference'
-import { isNative } from '@/lib/native'
+import { isWeb } from '@/lib/native'
 import {
   assetCacheService,
   isCachedPlaybackUrl,
@@ -47,7 +47,7 @@ function useResolvedAvatarUrl(
     const resolvedFileAssetId = fileAssetId || fileAssetIdFromUrl(normalized) || undefined
 
     // Web: remote URL is enough. No local filesystem cache, no miss noise.
-    if (!isNative()) {
+    if (isWeb()) {
       setResolved(normalized)
       return
     }

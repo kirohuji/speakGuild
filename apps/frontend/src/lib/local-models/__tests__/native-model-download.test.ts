@@ -7,7 +7,20 @@ const goodJson = '{"model_type":"bert","model":{}}'
 const weight = 'w'.repeat(2 * 1024 * 1024)
 const hex = (value: string) => Array.from(sha256(new TextEncoder().encode(value)), byte => byte.toString(16).padStart(2, '0')).join('')
 const state = vi.hoisted(() => ({ files: new Map<string, { data: string; size: number }>(), failWeights: false, badJson: false, newRelease: false, failInstall: false }))
-vi.mock('@/lib/native', () => ({ isNative: () => true }))
+vi.mock('@/lib/native', () => ({
+  isNative: () => true,
+  isCapacitorMobile: () => true,
+  hasAppFilesystem: () => true,
+  isElectron: () => false,
+  isWeb: () => false,
+}))
+vi.mock('@/lib/native/platform', () => ({
+  isNative: () => true,
+  isCapacitorMobile: () => true,
+  hasAppFilesystem: () => true,
+  isElectron: () => false,
+  isWeb: () => false,
+}))
 vi.mock('@capacitor/core', () => ({ Capacitor: { convertFileSrc: (uri: string) => `capacitor://localhost/_capacitor_file_/${uri}` } }))
 vi.mock('@capacitor/file-transfer', () => ({ FileTransfer: {
   addListener: vi.fn(async () => ({ remove: vi.fn(async () => {}) })),

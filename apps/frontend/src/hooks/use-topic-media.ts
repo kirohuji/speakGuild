@@ -1,7 +1,7 @@
 import { useEffect, useState } from 'react'
 import { assetCacheService } from '@/lib/offline/asset-cache.service'
 import { localDb } from '@/lib/offline/unified-storage'
-import { isNative } from '@/lib/native'
+import { hasAppFilesystem } from '@/lib/native'
 import { getFileAssetPrivateUrl } from '@/features/file-assets/api'
 
 export type TopicMediaSource = {
@@ -25,7 +25,7 @@ export function useTopicMediaUrl(topic: TopicMediaSource | null | undefined, uni
   const [resolved, setResolved] = useState<string | null>(mediaUrl)
   // 首帧就确定是否需要进行异步解析，避免先闪"不可用"再变"加载中"
   const [resolving, setResolving] = useState<boolean>(
-    isNative()
+    hasAppFilesystem()
       ? Boolean(mediaUrl || mediaAssetId)
       : Boolean(!mediaUrl && mediaAssetId),
   )
@@ -36,13 +36,13 @@ export function useTopicMediaUrl(topic: TopicMediaSource | null | undefined, uni
     if (!mediaUrl && !mediaAssetId) return
 
     // Web 且已有签名 URL：无需任何异步解析，直接可播
-    if (!isNative() && mediaUrl) return
+    if (!hasAppFilesystem() && mediaUrl) return
 
     async function resolve() {
       setResolving(true)
       try {
         // ── Web：mediaUrl 缺失时按 assetId 拉取新签名 ──
-        if (!isNative()) {
+        if (!hasAppFilesystem()) {
           if (mediaAssetId) {
             try {
               const fresh = await getFileAssetPrivateUrl(mediaAssetId)

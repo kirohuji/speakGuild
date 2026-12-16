@@ -1,6 +1,6 @@
 import { useEffect, type ReactNode } from 'react'
 import { useLocation, useNavigate } from 'react-router-dom'
-import { isNative } from '@/lib/native'
+import { isCapacitorMobile } from '@/lib/native'
 import { useIsMobile } from '@/hooks/use-mobile'
 import { useSearchStore } from '@/stores/search.store'
 
@@ -122,7 +122,7 @@ export function MobileGestureProvider({ children }: { children: ReactNode }) {
 
   // Horizontal: native primary tab / back swipe
   useEffect(() => {
-    if (!isNative()) return
+    if (!isCapacitorMobile()) return
 
     let startX = 0
     let startY = 0

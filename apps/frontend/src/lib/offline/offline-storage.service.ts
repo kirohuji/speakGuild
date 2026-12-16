@@ -1,6 +1,6 @@
 import { STATISTICS_TABLES } from './sqlite/statistics-schema'
 import { Directory, Filesystem } from '@capacitor/filesystem'
-import { isNative } from '@/lib/native'
+import { hasAppFilesystem } from '@/lib/native'
 import { localDb } from './unified-storage'
 import type { InstalledLearningPack } from './learning-pack.service'
 import { learningPackService } from './learning-pack.service'
@@ -171,7 +171,7 @@ async function clearTables(tableNames: TableName[]): Promise<void> {
 }
 
 async function clearAssetFiles(): Promise<void> {
-  if (!isNative()) return
+  if (!hasAppFilesystem()) return
   const { assertLearningAudioPathNotInUse } = await import('../native/learning-audio-resource-lease')
   await assertLearningAudioPathNotInUse('offline-assets/')
   await assertLearningAudioPathNotInUse('learning-packs/')
@@ -234,7 +234,7 @@ export const offlineStorageService = {
       await localDb.put('kv', archive)
     }
     if (archive.ready) return
-    if (isNative()) {
+    if (hasAppFilesystem()) {
       const root = await Filesystem.readdir({ path: '', directory: Directory.Data })
       if (root.files.some(file => file.name === 'user-recordings')) {
         const target = `offline-account-archives/${archiveId}`
@@ -280,7 +280,7 @@ export const offlineStorageService = {
         || USER_SCOPED_KV_PREFIXES.some((prefix) => id.startsWith(prefix))
     })
     clearUserScopedLocalStorageKeys()
-    if (isNative()) await Filesystem.rmdir({ path: 'user-recordings', directory: Directory.Data, recursive: true }).catch(() => undefined)
+    if (hasAppFilesystem()) await Filesystem.rmdir({ path: 'user-recordings', directory: Directory.Data, recursive: true }).catch(() => undefined)
 
     await Promise.all(favoriteShas.map((sha256) => assetCacheService.releaseIfUnreferenced(sha256)))
   },
@@ -493,7 +493,7 @@ export const offlineStorageService = {
       await localDb.clear('deferred_pack_assets')
       await clearTables(['downloaded_packs', 'downloaded_unit_details', 'ink_scripts'])
       await clearTables(['offline_vocabularies', 'offline_chunks', 'offline_patterns', 'offline_content_refs'])
-      if (isNative()) {
+      if (hasAppFilesystem()) {
         await deferredPackAssetService.clearOpenZips()
         await Filesystem.rmdir({ path: 'learning-packs', directory: Directory.Data, recursive: true }).catch(() => undefined)
       }

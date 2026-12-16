@@ -2,7 +2,7 @@ import { useEffect, useRef } from 'react';
 import { useTheme } from 'next-themes';
 import { Application, useApplication, useTick } from '@pixi/react';
 import type { ThemeSetup } from './pixi-themes/types';
-import { isNative } from '@/lib/native/platform';
+import { isCapacitorMobile } from '@/lib/native/platform';
 
 type ThemeSetupFn = (
   app: any,
@@ -94,7 +94,7 @@ export function PixiAnimatedBackground({ themeId, testMode }: AnimatedBackground
       <Application
         resizeTo={containerRef as React.RefObject<HTMLElement>}
         backgroundAlpha={0}
-        antialias={!isNative()}
+        antialias={!isCapacitorMobile()}
         autoDensity
         resolution={resolution}
       >
