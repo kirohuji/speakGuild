@@ -4,12 +4,13 @@ import {
   dispatchPracticeToggleHint,
   focusPracticeAnswerInput,
   isPracticeArrowHotkey,
+  isPracticeAutoNextHotkey,
   isPracticeHintHotkey,
 } from './practice-desktop-hotkeys'
 
 /**
  * Desktop-only practice shortcuts while a practice dialog/session is open.
- * Alt+← / Alt+→ navigate; Alt+T toggles the hint panel on the active card.
+ * Alt+← / Alt+→ navigate; Alt+T toggles hint; Alt+S toggles auto-next.
  */
 export function usePracticeDesktopHotkeys(options: {
   enabled: boolean
@@ -17,12 +18,13 @@ export function usePracticeDesktopHotkeys(options: {
   hasNext: boolean
   onPrev: () => void
   onNext: () => void
+  onToggleAutoNext?: () => void
 }) {
-  const { enabled, hasPrev, hasNext, onPrev, onNext } = options
+  const { enabled, hasPrev, hasNext, onPrev, onNext, onToggleAutoNext } = options
   // Capture-phase handler must see the latest bounds without re-binding every step
   // (re-binding mid long-press can drop a repeat tick).
-  const navRef = useRef({ hasPrev, hasNext, onPrev, onNext })
-  navRef.current = { hasPrev, hasNext, onPrev, onNext }
+  const navRef = useRef({ hasPrev, hasNext, onPrev, onNext, onToggleAutoNext })
+  navRef.current = { hasPrev, hasNext, onPrev, onNext, onToggleAutoNext }
 
   useEffect(() => {
     if (!enabled) return
@@ -45,6 +47,13 @@ export function usePracticeDesktopHotkeys(options: {
         event.preventDefault()
         event.stopPropagation()
         if (!event.repeat) dispatchPracticeToggleHint()
+        return
+      }
+
+      if (isPracticeAutoNextHotkey(event)) {
+        event.preventDefault()
+        event.stopPropagation()
+        if (!event.repeat) navRef.current.onToggleAutoNext?.()
       }
     }
 

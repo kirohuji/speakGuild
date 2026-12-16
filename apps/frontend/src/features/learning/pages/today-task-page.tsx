@@ -1313,12 +1313,18 @@ export function TodayTaskPage() {
     return () => window.clearTimeout(timer)
   }, [autoNextEnabled, currentIdx, currentStepDone, drawerOpen, hasNext, moveToIndex])
 
+  const toggleAutoNext = useCallback(() => {
+    if (activeTotal <= 1) return
+    setAutoNextEnabled((prev) => !prev)
+  }, [activeTotal])
+
   usePracticeDesktopHotkeys({
     enabled: drawerOpen && !isMobile,
     hasPrev,
     hasNext,
     onPrev: gotoPrev,
     onNext: gotoNext,
+    onToggleAutoNext: toggleAutoNext,
   })
   usePracticeDesktopAnswerFocus({
     enabled: drawerOpen && !isMobile,
@@ -1914,14 +1920,19 @@ export function TodayTaskPage() {
                 <p className="min-w-0 truncate text-xs text-muted-foreground">
                   {currentMeta.label} · {currentIdx + 1}/{activeTotal}
                 </p>
-                <div className="flex shrink-0 items-center gap-1.5 rounded-full bg-muted/50 px-2 py-1 text-[11px] font-medium text-muted-foreground">
+                <div
+                  className="flex shrink-0 items-center gap-1.5 rounded-full bg-muted/50 px-2 py-1 text-[11px] font-medium text-muted-foreground"
+                  title={!isMobile ? 'Alt+S' : undefined}
+                >
                   <span>{t('todayTask.autoNext')}</span>
+                  {!isMobile && <span className="text-[10px] text-muted-foreground/70">Alt+S</span>}
                   <Switch
                     checked={autoNextEnabled}
                     onCheckedChange={setAutoNextEnabled}
                     disabled={activeTotal <= 1}
                     className="origin-right scale-90"
                     aria-label={t('todayTask.autoNext')}
+                    title={!isMobile ? 'Alt+S' : undefined}
                   />
                 </div>
                 <h2 data-keyboard-practice-title className="col-span-2 line-clamp-2 break-words text-lg font-bold leading-snug text-foreground">

@@ -245,7 +245,7 @@ export function SentenceDecompositionCard({
             {levels.map((level, idx) => {
               const audioUrl = doneLevelAudios.get(idx)?.audioUrl ?? null
               return (
-                <div key={`${level.level}-${idx}`} className="rounded-md border border-border/60 bg-background/65 px-3 py-2">
+                <div key={`${level.level}-${idx}`} className="rounded-md bg-muted/40 px-3 py-2">
                   <div className="flex items-start justify-between gap-3">
                     <div className="min-w-0">
                       <p className="text-[10px] font-medium text-muted-foreground">
@@ -360,10 +360,10 @@ export function SentenceDecompositionCard({
       <div className="flex items-center gap-2">
         {!isReview && recordingStatus === 'idle' && (
           <Button
-            variant="outline"
+            variant="ghost"
             size="sm"
             onClick={startRecording}
-            className="gap-1.5 rounded-full"
+            className="gap-1.5 rounded-full border-0 bg-muted/75 text-muted-foreground shadow-none hover:bg-muted hover:text-foreground"
           >
             <Mic className="size-3.5" />
             {displayAudioUrl ? t('practiceSession.decomp.reRecord') : t('practiceSession.decomp.record')}
