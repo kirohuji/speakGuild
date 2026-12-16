@@ -211,6 +211,7 @@ export function TodayTaskPage() {
   const isAdmin = session?.user?.role === 'admin'
   const TYPE_META = useTypeMeta(t)
   const warmupRecords = useWarmupSessionStore((s) => s.records)
+  const warmupStepStates = useWarmupSessionStore((s) => s.stepStates)
   const clearWarmupSession = useWarmupSessionStore((s) => s.clearSession)
   const resetRetryCycleUi = useWarmupSessionStore((s) => s.resetRetryCycleUi)
   const [searchParams, setSearchParams] = useSearchParams()
@@ -240,6 +241,10 @@ export function TodayTaskPage() {
   // 练习状态
   const hydrateWarmupSession = useWarmupSessionStore((s) => s.hydrateSession)
   const [currentIdx, setCurrentIdx] = useState(0)
+  const currentIdxRef = useRef(currentIdx)
+  currentIdxRef.current = currentIdx
+  // 自动/手动跳题先记下目标，避免进度指针还停在旧题时把下标拉回去。
+  const pendingNavStepIdRef = useRef<string | null>(null)
   const [drawerOpen, setDrawerOpen] = useState(false)
   useBgmSuppress('today-task-practice', drawerOpen)
   /** 错题重练弹窗：独立 state 控制，只在主轮刚完成的当次会话中弹出 */
@@ -1261,25 +1266,35 @@ export function TodayTaskPage() {
   const currentStep = activeSteps[currentIdx]
   const hasPrev = currentIdx > 0
   const hasNext = currentIdx < activeSteps.length - 1
-  const currentStepDone = currentStep ? activeDoneIds.has(currentStep.id) : false
+  // 绿题名单和卡片上的「已答对」都算完成。只展开参考答案（我不会）不会进这里。
+  const currentStepDone = currentStep
+    ? activeDoneIds.has(currentStep.id) || warmupStepStates[currentStep.id]?.status === 'passed'
+    : false
+  const moveToIndex = useCallback((index: number) => {
+    const stepsNow = activeStepsRef.current
+    if (stepsNow.length === 0) return
+    const next = Math.max(0, Math.min(stepsNow.length - 1, index))
+    const nextId = stepsNow[next]?.id ?? null
+    pendingNavStepIdRef.current = nextId
+    if (nextId) setMachineCurrentStep(nextId)
+    setCurrentIdx(next)
+  }, [setMachineCurrentStep])
   const gotoPrev = useCallback(() => {
     // 回看已完成的题目时，保留在该题比继续倒计时跳走更符合预期。
     setAutoNextEnabled(false)
-    setCurrentIdx((p) => {
-      const next = Math.max(0, p - 1)
-      setMachineCurrentStep(activeSteps[next]?.id ?? null)
-      return next
-    })
-  }, [activeSteps, setMachineCurrentStep])
-  const gotoNext = useCallback(() => setCurrentIdx((p) => {
-    const next = Math.min(activeSteps.length - 1, p + 1)
-    setMachineCurrentStep(activeSteps[next]?.id ?? null)
-    return next
-  }), [activeSteps, setMachineCurrentStep])
+    moveToIndex(currentIdxRef.current - 1)
+  }, [moveToIndex])
+  const gotoNext = useCallback(() => {
+    moveToIndex(currentIdxRef.current + 1)
+  }, [moveToIndex])
 
   useEffect(() => {
-    if (!todayState.currentStepId) return
-    const index = activeSteps.findIndex((step) => step.id === todayState.currentStepId)
+    const stepId = todayState.currentStepId
+    if (!stepId) return
+    const pending = pendingNavStepIdRef.current
+    if (pending && pending !== stepId) return
+    if (pending === stepId) pendingNavStepIdRef.current = null
+    const index = activeSteps.findIndex((step) => step.id === stepId)
     if (index >= 0) setCurrentIdx(index)
   }, [activeSteps, todayState.currentStepId])
 
@@ -1293,15 +1308,10 @@ export function TodayTaskPage() {
   useEffect(() => {
     if (!drawerOpen || !autoNextEnabled || !hasNext || !currentStepDone) return
     const timer = window.setTimeout(() => {
-      const stepsNow = activeStepsRef.current
-      setCurrentIdx((prev) => {
-        const next = Math.min(stepsNow.length - 1, prev + 1)
-        setMachineCurrentStep(stepsNow[next]?.id ?? null)
-        return next
-      })
+      moveToIndex(currentIdxRef.current + 1)
     }, 2000)
     return () => window.clearTimeout(timer)
-  }, [autoNextEnabled, currentIdx, currentStepDone, drawerOpen, hasNext, setMachineCurrentStep])
+  }, [autoNextEnabled, currentIdx, currentStepDone, drawerOpen, hasNext, moveToIndex])
 
   usePracticeDesktopHotkeys({
     enabled: drawerOpen && !isMobile,

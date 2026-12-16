@@ -577,8 +577,10 @@ function getSimplePromptReference(prompt: SimplePromptItem, direction: 'zh_to_en
   const hasPrev = currentIdx > 0
   const hasNext = currentIdx < totalSteps - 1
   const currentStepId = flatSteps[currentIdx]?.id
-  // 与今日任务一致：只有绿题（答对）才自动下一题
-  const currentStepPassed = currentStepId ? passedIds.has(currentStepId) : false
+  // 与今日任务一致：答对才自动下一题。卡片已通过也算，避免进度集合被刷新清掉后开关失效。
+  const currentStepPassed = currentStepId
+    ? passedIds.has(currentStepId) || warmupStore.stepStates[currentStepId]?.status === 'passed'
+    : false
   const [playlistOpen, setPlaylistOpen] = useState(false)
   const [autoNextEnabled, setAutoNextEnabled] = useState(false)
 
