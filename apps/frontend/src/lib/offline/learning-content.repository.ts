@@ -692,27 +692,6 @@ export const learningContentRepository = {
       const pack = richerContent(id ? packs.byId.get(id) : null, text ? packs.byText.get(text) : null)
       if (!pack) return entry
       const contentSnapshot = mergeContentSnapshot(entry.contentSnapshot, pack)
-      if (import.meta.env.DEV && entry.kind === 'word') {
-        const savedEns = Array.isArray(entry.contentSnapshot?.examples)
-          ? entry.contentSnapshot.examples.map((ex: any) => ex?.en).filter(Boolean).slice(0, 3)
-          : []
-        const packEns = Array.isArray(pack.examples)
-          ? pack.examples.map((ex: any) => ex?.en).filter(Boolean).slice(0, 3)
-          : []
-        const mergedEns = Array.isArray(contentSnapshot?.examples)
-          ? contentSnapshot.examples.map((ex: any) => ex?.en).filter(Boolean).slice(0, 3)
-          : []
-        console.log('[MANYU_AUDIO_DIAG] library.hydrate_examples', {
-          word: expressionText(entry),
-          savedExampleCount: Array.isArray(entry.contentSnapshot?.examples) ? entry.contentSnapshot.examples.length : 0,
-          packExampleCount: Array.isArray(pack.examples) ? pack.examples.length : 0,
-          mergedExampleCount: Array.isArray(contentSnapshot?.examples) ? contentSnapshot.examples.length : 0,
-          savedEns,
-          packEns,
-          mergedEns,
-          usedPackExamples: hasExamples(pack.examples),
-        })
-      }
       return {
         ...entry,
         contentSnapshot,

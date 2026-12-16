@@ -1,4 +1,5 @@
 import * as React from "react"
+import { isElectron } from "@/lib/native/platform"
 
 const MOBILE_BREAKPOINT = 1024
 // iPad Pro 13-inch is 1376 CSS px wide in landscape. Keep a small buffer for
@@ -28,6 +29,8 @@ function isTouchTablet() {
 
 function usesMobileExperience() {
   if (typeof window === 'undefined') return false
+  // Electron keeps the desktop learning shell even when the window is narrow.
+  if (isElectron()) return false
   return isIPad() || isTouchTablet() || window.innerWidth < MOBILE_BREAKPOINT
 }
 

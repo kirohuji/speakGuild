@@ -1,19 +1,34 @@
 import { beforeEach, describe, expect, it, vi } from 'vitest'
 
 const mocks = vi.hoisted(() => ({
-  native: true,
+  mobile: true,
   set: vi.fn(),
+  setCount: vi.fn(),
   review: vi.fn(),
   plan: vi.fn(),
   facts: vi.fn(),
 }))
-vi.mock('@capacitor/core', () => ({ Capacitor: { isNativePlatform: () => mocks.native } }))
+vi.mock('@capacitor/core', () => ({
+  Capacitor: {
+    isNativePlatform: () => mocks.mobile,
+    getPlatform: () => (mocks.mobile ? 'ios' : 'web'),
+  },
+}))
+vi.mock('@/lib/native/platform', () => ({
+  isCapacitorMobile: () => mocks.mobile,
+  isElectron: () => false,
+}))
 vi.mock('@capacitor/local-notifications', () => ({ LocalNotifications: {} }))
 vi.mock('@capawesome/capacitor-badge', () => ({ Badge: {
   isSupported: async () => ({ isSupported: true }),
   checkPermissions: async () => ({ display: 'granted' }),
   set: mocks.set,
 } }))
+vi.mock('@/stores/learning-badge.store', () => ({
+  useLearningBadgeStore: {
+    getState: () => ({ setCount: mocks.setCount }),
+  },
+}))
 vi.mock('@/lib/offline/unified-storage', () => ({ localDb: {} }))
 vi.mock('@/stores/preferences.store', () => ({ usePreferencesStore: {} }))
 vi.mock('@/lib/offline/daily-practice.repository', () => ({ dailyPracticeRepository: {
@@ -26,7 +41,7 @@ import { refreshLearningBadgeFromTodayRun } from '../learning-reminder'
 
 beforeEach(() => {
   vi.resetAllMocks()
-  mocks.native = true
+  mocks.mobile = true
   mocks.review.mockResolvedValue(0)
   mocks.plan.mockResolvedValue({ runId: 'today', scheduledItemIds: ['a', 'b', 'c'] })
   mocks.facts.mockResolvedValue({ attemptedItemIds: ['a'] })
@@ -36,6 +51,7 @@ describe('learning badge', () => {
   it('shows all due reviews before learning, without needing a review run', async () => {
     mocks.review.mockResolvedValue(12)
     await refreshLearningBadgeFromTodayRun()
+    expect(mocks.setCount).toHaveBeenCalledWith(12)
     expect(mocks.set).toHaveBeenCalledWith({ count: 12 })
     expect(mocks.plan).not.toHaveBeenCalled()
   })
@@ -51,6 +67,7 @@ describe('learning badge', () => {
   it('clears the badge when both queues are complete', async () => {
     mocks.facts.mockResolvedValue({ attemptedItemIds: ['a', 'b', 'c'] })
     await refreshLearningBadgeFromTodayRun()
+    expect(mocks.setCount).toHaveBeenCalledWith(0)
     expect(mocks.set).toHaveBeenCalledWith({ count: 0 })
   })
 
@@ -72,10 +89,10 @@ describe('learning badge', () => {
     expect(mocks.set).toHaveBeenCalledWith({ count: 2 })
   })
 
-  it('does not access native plugins in the browser', async () => {
-    mocks.native = false
+  it('updates UI count on web without native app-icon badge', async () => {
+    mocks.mobile = false
     await refreshLearningBadgeFromTodayRun()
-    expect(mocks.review).not.toHaveBeenCalled()
+    expect(mocks.setCount).toHaveBeenCalledWith(2)
     expect(mocks.set).not.toHaveBeenCalled()
   })
 })

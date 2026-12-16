@@ -1,0 +1,76 @@
+<!doctype html>
+<html lang="zh-CN">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title></title>
+    <style>
+      html,
+      body {
+        margin: 0;
+        padding: 0;
+        width: 100%;
+        height: 100%;
+        overflow: hidden;
+        background: transparent;
+        font-family:
+          'Segoe UI',
+          'PingFang SC',
+          'Microsoft YaHei',
+          sans-serif;
+        user-select: none;
+        -webkit-user-select: none;
+      }
+      .panel {
+        box-sizing: border-box;
+        width: 100%;
+        height: 100%;
+        margin: 0;
+        padding: 3px;
+        border-radius: 6px;
+        background: #f7faf8;
+        border: 1px solid rgba(15, 23, 42, 0.1);
+        box-shadow:
+          0 6px 18px rgba(15, 23, 42, 0.14),
+          0 1px 0 rgba(255, 255, 255, 0.7) inset;
+      }
+      button {
+        box-sizing: border-box;
+        display: block;
+        width: 100%;
+        margin: 0;
+        padding: 7px 6px;
+        border: 0;
+        border-radius: 4px;
+        background: transparent;
+        color: #1f2a24;
+        font: inherit;
+        font-size: 12.5px;
+        line-height: 1.25;
+        text-align: left;
+        cursor: default;
+      }
+      button:hover,
+      button:focus-visible {
+        outline: none;
+        background: rgba(36, 99, 72, 0.1);
+      }
+      button:active {
+        background: rgba(36, 99, 72, 0.16);
+      }
+    </style>
+  </head>
+  <body>
+    <div class="panel">
+      <button type="button" data-action="open">打开漫语町</button>
+      <button type="button" data-action="quit">退出漫语町</button>
+    </div>
+    <script>
+      document.querySelectorAll('[data-action]').forEach((button) => {
+        button.addEventListener('click', () => {
+          window.manyuTray?.invoke(button.getAttribute('data-action'))
+        })
+      })
+    </script>
+  </body>
+</html>

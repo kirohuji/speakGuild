@@ -1,5 +1,4 @@
-import { Capacitor } from '@capacitor/core'
-import { Directory, Filesystem } from '@capacitor/filesystem'
+import { Directory } from '@capacitor/filesystem'
 import { BlobReader, BlobWriter, ZipReader, type Entry } from '@zip.js/zip.js'
 import { fileAssetIdFromUrl } from '@/lib/file-asset-reference'
 import { hasAppFilesystem } from '@/lib/native'
@@ -7,6 +6,7 @@ import { audioDiag } from './audio-playback-diag'
 import { assetCacheService, type AssetRef } from './asset-cache.service'
 import { stableRemoteUrl } from './asset-url-identity'
 import { digestBuffer } from './sha256-worker.service'
+import { readLocalFileBlob } from './read-local-file-blob'
 import { localDb } from './unified-storage'
 
 export interface DeferredPackAsset {
@@ -52,17 +52,20 @@ async function readZip(packId: string, version: number) {
   const cached = openZips.get(key)
   if (cached) return cached
 
-  const uri = await Filesystem.getUri({ path: learningPackZipPath(packId, version), directory: Directory.Data })
-  // Fetching Capacitor's local URL avoids Filesystem.readFile's base64 string
-  // expansion. Keep one opened package only; a vocabulary dialog can otherwise
-  // retain multiple full package Blobs in WKWebView memory.
+  // Keep one opened package only; a vocabulary dialog can otherwise retain
+  // multiple full package Blobs in WKWebView memory.
   for (const [openKey, open] of openZips) {
     await open.reader.close().catch(() => undefined)
     openZips.delete(openKey)
   }
-  const response = await fetch(Capacitor.convertFileSrc(uri.uri))
-  if (!response.ok) throw new Error(`Cannot read retained package (${response.status})`)
-  const reader = new ZipReader(new BlobReader(await response.blob()))
+  // Electron live-reload cannot fetch manyu-local://; mobile still streams via
+  // convertFileSrc when possible (see readLocalFileBlob).
+  const blob = await readLocalFileBlob(
+    learningPackZipPath(packId, version),
+    Directory.Data,
+    'application/zip',
+  )
+  const reader = new ZipReader(new BlobReader(blob))
   const entries = new Map<string, Entry>()
   for (const entry of await reader.getEntries()) {
     if (!entry.directory) entries.set(entry.filename.replace(/\\/g, '/').replace(/^\/+/, ''), entry)

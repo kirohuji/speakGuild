@@ -23,7 +23,12 @@ vi.mock('@capacitor/filesystem', () => ({
   Directory: { Data: 'DATA' },
   Filesystem: {
     getUri: vi.fn(async ({ path }: { path: string }) => ({ uri: `file:///data/${path}` })),
+    readFile: vi.fn(async () => ({ data: '' })),
   },
+}))
+
+vi.mock('../read-local-file-blob', () => ({
+  readLocalFileBlob: vi.fn(async () => new Blob()),
 }))
 
 vi.mock('@zip.js/zip.js', () => ({

@@ -1,16 +1,21 @@
 /**
- * Temporary audio playback diagnostics for native pack / library debugging.
+ * Opt-in audio playback diagnostics.
  *
- * Safari / WebView console filter: MANYU_AUDIO_DIAG
- * Enabled only in Capacitor live-reload (CAP_LIVE_RELOAD_URL / isDevHost).
+ * Off by default (including Electron / Capacitor live-reload).
+ * Enable in DevTools: localStorage.setItem('MANYU_AUDIO_DIAG', '1') then reload.
+ * Console filter: MANYU_AUDIO_DIAG
  */
 
-import { isDevHost } from '@/lib/dev-host'
-
 export const AUDIO_DIAG_PREFIX = '[MANYU_AUDIO_DIAG]'
+const STORAGE_KEY = 'MANYU_AUDIO_DIAG'
 
 export function isAudioDiagEnabled(): boolean {
-  return isDevHost
+  if (typeof window === 'undefined') return false
+  try {
+    return window.localStorage.getItem(STORAGE_KEY) === '1'
+  } catch {
+    return false
+  }
 }
 
 function shorten(url: string | null | undefined, max = 120): string | null {

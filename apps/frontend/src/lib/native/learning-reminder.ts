@@ -3,6 +3,7 @@ import { Capacitor } from '@capacitor/core'
 import { LocalNotifications } from '@capacitor/local-notifications'
 import { Badge } from '@capawesome/capacitor-badge'
 import { localDb } from '@/lib/offline/unified-storage'
+import { useLearningBadgeStore } from '@/stores/learning-badge.store'
 import { usePreferencesStore } from '@/stores/preferences.store'
 
 const REMINDER_WINDOW_DAYS = 7
@@ -156,7 +157,7 @@ export async function cancelTodayLearningReminder() {
   await LocalNotifications.cancel({ notifications: [{ id: reminderId(new Date()) }] }).catch(() => undefined)
 }
 
-async function setLearningBadgeCount(count: number): Promise<boolean> {
+async function setNativeAppIconBadge(count: number): Promise<boolean> {
   if (!isNativeRuntime()) return false
   if (!await ensureBadgePermission()) return false
   await Badge.set({ count: Math.max(0, Math.floor(count)) })
@@ -168,7 +169,6 @@ let badgeRefreshTail: Promise<boolean> = Promise.resolve(false)
 
 /** 唯一角标入口：复习优先，清零后才显示今日学习；串行写入防止旧请求覆盖。 */
 export function refreshLearningBadgeFromTodayRun(): Promise<boolean> {
-  if (!isNativeRuntime()) return Promise.resolve(false)
   const generation = ++badgeRefreshGeneration
   const refresh = badgeRefreshTail.catch(() => false).then(async () => {
     if (generation !== badgeRefreshGeneration) return false
@@ -183,7 +183,11 @@ export function refreshLearningBadgeFromTodayRun(): Promise<boolean> {
       count = new Set(plan.scheduledItemIds.filter((id) => !attempted.has(id))).size
     }
     if (generation !== badgeRefreshGeneration) return false
-    return setLearningBadgeCount(count)
+    const next = Math.max(0, Math.floor(count))
+    useLearningBadgeStore.getState().setCount(next)
+    // iOS/Android app-icon badge only; desktop shows count on 今日任务 nav.
+    if (!isNativeRuntime()) return true
+    return setNativeAppIconBadge(next)
   })
   badgeRefreshTail = refresh
   return refresh

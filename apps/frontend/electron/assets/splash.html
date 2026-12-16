@@ -3,7 +3,7 @@
   <head>
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
-    <title>漫语町</title>
+    <title></title>
     <style>
       html,
       body {
@@ -12,35 +12,37 @@
         width: 100%;
         height: 100%;
         overflow: hidden;
+        background: transparent;
       }
       body {
         display: flex;
-        flex-direction: column;
         align-items: center;
         justify-content: center;
-        gap: 1rem;
-        background: #f4faf7;
-        color: #0f172a;
-        font-family:
-          system-ui,
-          -apple-system,
-          'Segoe UI',
-          sans-serif;
+      }
+      .mark {
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        width: 120px;
+        height: 120px;
+        border-radius: 28px;
+        background: #e7f1eb;
+        box-shadow:
+          0 10px 28px rgba(15, 23, 42, 0.14),
+          0 1px 0 rgba(255, 255, 255, 0.65) inset;
       }
       img {
-        width: 88px;
-        height: 88px;
+        width: 64px;
+        height: 64px;
         object-fit: contain;
-      }
-      .app-name {
-        font-size: 1.25rem;
-        font-weight: 600;
-        letter-spacing: 0.04em;
+        -webkit-user-drag: none;
+        user-select: none;
       }
     </style>
   </head>
   <body>
-    <img src="./icon.png" alt="" />
-    <div class="app-name">漫语町</div>
+    <div class="mark">
+      <img src="./logo.png" alt="" />
+    </div>
   </body>
 </html>

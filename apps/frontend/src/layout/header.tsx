@@ -27,6 +27,7 @@ import { desktopLearningHref } from '@/features/home/desktop-learning-section'
 import { NotificationBell } from '@/features/notification/components/notification-bell'
 import { AppearanceContent } from '@/features/profile/components/appearance-drawer'
 import i18n from '@/lib/i18n'
+import { isElectron } from '@/lib/native/platform'
 import { showRequestError } from '@/lib/request-feedback'
 import { usePreferencesStore } from '@/stores/preferences.store'
 
@@ -37,7 +38,7 @@ const MobileSettingsView = lazy(() =>
   import('@/features/profile/components/mobile-settings-view').then((m) => ({ default: m.MobileSettingsView })),
 )
 
-const panelSurface = 'border border-border bg-background shadow-none'
+const panelSurface = 'border-0 bg-background/95 shadow-[0_12px_40px_rgba(15,23,42,0.10)] backdrop-blur-xl'
 
 function HeaderIconButton({
   label,
@@ -151,29 +152,33 @@ export function Header() {
     <>
       <header className="fixed top-0 left-0 right-0 z-40 border-b border-border/50 bg-background/60 backdrop-blur-xl supports-[backdrop-filter]:bg-background/50 pt-[env(safe-area-inset-top,0px)]">
         <div className="mx-auto flex h-14 max-w-[1480px] items-center px-3 lg:px-4">
-          <Link to={desktopLearningHref('today')} className="mr-8 hidden shrink-0 items-center gap-2 lg:flex">
-            <img
-              src="/logo.png"
-              alt={t('app.name')}
-              className="h-7 w-auto dark:invert"
-            />
-          </Link>
-
-          <nav className="hidden flex-1 items-center gap-1 lg:flex">
-            <Link
-              to="/portal"
-              className={cn(
-                'rounded-md px-3 py-1.5 text-sm font-medium transition-colors',
-                location.pathname.startsWith('/portal')
-                  ? 'bg-primary text-primary-foreground'
-                  : 'text-muted-foreground hover:bg-muted hover:text-foreground',
-              )}
-            >
-              {t('nav.home')}
+          {!isElectron() && (
+            <Link to={desktopLearningHref('today')} className="mr-8 hidden shrink-0 items-center gap-2 lg:flex">
+              <img
+                src="/logo.png"
+                alt={t('app.name')}
+                className="h-7 w-auto dark:invert"
+              />
             </Link>
-          </nav>
+          )}
 
-          <div className="ml-auto hidden items-center gap-0.5 lg:flex">
+          {!isElectron() && (
+            <nav className="hidden flex-1 items-center gap-1 lg:flex">
+              <Link
+                to="/portal"
+                className={cn(
+                  'rounded-md px-3 py-1.5 text-sm font-medium transition-colors',
+                  location.pathname.startsWith('/portal')
+                    ? 'bg-primary text-primary-foreground'
+                    : 'text-muted-foreground hover:bg-muted hover:text-foreground',
+                )}
+              >
+                {t('nav.home')}
+              </Link>
+            </nav>
+          )}
+
+          <div className={cn('ml-auto items-center gap-0.5', isElectron() ? 'flex' : 'hidden lg:flex')}>
             {user && <NotificationBell className="h-8 w-8" />}
 
             {user && (
@@ -233,13 +238,13 @@ export function Header() {
                   sideOffset={8}
                   className={cn(panelSurface, 'w-72 overflow-hidden rounded-2xl p-0')}
                 >
-                  <div className="border-b border-border/60 px-4 py-3">
+                  <div className="px-4 py-3">
                     <p className="truncate text-sm font-semibold">{nickname}</p>
                     <p className="mt-0.5 truncate text-xs text-muted-foreground">{user.email}</p>
                     <p className="mt-1.5 text-[11px] text-muted-foreground">{membershipLabel}</p>
                   </div>
                   {(isAdmin || isCreator) && (
-                    <div className="p-1.5">
+                    <div className="px-1.5 pb-1.5">
                       <Link
                         to={managementHome(session?.user?.role)}
                         onClick={() => setAccountMenuOpen(false)}
@@ -250,7 +255,7 @@ export function Header() {
                       </Link>
                     </div>
                   )}
-                  <div className="border-t border-border/60 p-1.5">
+                  <div className="border-t border-border/50 px-1.5 py-1.5">
                     <button
                       type="button"
                       onClick={() => {
