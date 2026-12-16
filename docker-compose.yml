@@ -30,7 +30,7 @@ services:
       PORT: 3001
       DATABASE_URL: postgresql://${POSTGRES_USER:-manyu}:${POSTGRES_PASSWORD:-manyu}@db:5432/${POSTGRES_DB:-manyu}
       REDIS_URL: ${REDIS_URL:-redis://127.0.0.1:6379}
-      FRONTEND_URL: ${FRONTEND_URL:-https://hope.lourd.top:3605,capacitor://localhost,ionic://localhost}
+      FRONTEND_URL: ${FRONTEND_URL:-https://hope.lourd.top:3605,capacitor://localhost,ionic://localhost,capacitor-electron://localhost}
       BETTER_AUTH_URL: ${BETTER_AUTH_URL:-https://hope.lourd.top:3605}
       BETTER_AUTH_SECRET: ${BETTER_AUTH_SECRET:-}
       WECHAT_CLIENT_ID: ${WECHAT_CLIENT_ID:-}
