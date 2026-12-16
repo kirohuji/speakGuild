@@ -59,7 +59,13 @@ pnpm --filter @manyu/frontend ota:pack:electron
 
 等价于：`pnpm build`（读 `.env.production`）→ 将 **`dist` 目录内文件**打成 `apps/frontend/dist-electron-ota.zip`。
 
-安装包下次打包产物名为 `漫语町 Setup.exe`（`electron-builder` 的 `artifactName`，不含版本号）。
+安装包产物名（`electron-builder` `artifactName`，不含版本号）：
+
+| 平台 | 产物 |
+|------|------|
+| Windows | `漫语町 Setup.exe` |
+| macOS Intel | `漫语町-x64.dmg` / `漫语町-x64.zip` |
+| macOS Apple Silicon | `漫语町-arm64.dmg` / `漫语町-arm64.zip` |
 
 ### 3.2 手动步骤
 

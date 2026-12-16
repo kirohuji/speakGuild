@@ -11,11 +11,17 @@ const root = join(dirname(fileURLToPath(import.meta.url)), '..')
 process.env.ELECTRON_MIRROR ??= 'https://npmmirror.com/mirrors/electron/'
 process.env.ELECTRON_BUILDER_BINARIES_MIRROR ??=
   'https://npmmirror.com/mirrors/electron-builder-binaries/'
+// Avoid ~/Library/Caches/electron-builder when it is root-owned (EACCES on icon tooling).
+process.env.ELECTRON_BUILDER_CACHE ??= join(root, '.cache', 'electron-builder')
 
 console.log('[electron-builder] ELECTRON_MIRROR=', process.env.ELECTRON_MIRROR)
 console.log(
   '[electron-builder] ELECTRON_BUILDER_BINARIES_MIRROR=',
   process.env.ELECTRON_BUILDER_BINARIES_MIRROR,
+)
+console.log(
+  '[electron-builder] ELECTRON_BUILDER_CACHE=',
+  process.env.ELECTRON_BUILDER_CACHE,
 )
 
 const result = spawnSync(
