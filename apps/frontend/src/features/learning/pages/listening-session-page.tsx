@@ -581,7 +581,7 @@ function ListeningPreparePage({ topic, unitId, unitTitle, onBack, onOpenGuide, o
             }
           }}
           className={cn(
-            'app-surface drawer-surface [&>button:last-child]:top-[calc(0.75rem+env(safe-area-inset-top,0px))] !z-[10004] flex h-[100svh] max-w-none flex-col gap-0 overflow-hidden rounded-none border-0 p-0 text-foreground sm:h-[92svh] sm:max-w-6xl sm:rounded-2xl',
+            'app-surface drawer-surface [&>button:last-child]:top-[calc(0.75rem+env(safe-area-inset-top,0px))] !z-[10004] flex h-[100svh] max-w-none flex-col gap-0 overflow-hidden rounded-none border-0 p-0 text-foreground sm:h-[min(92svh,900px)] sm:max-w-[min(48rem,calc(100vw-2rem))] sm:rounded-2xl',
             previewZoomPage !== null && '[&>button:last-child]:hidden',
           )}
         >

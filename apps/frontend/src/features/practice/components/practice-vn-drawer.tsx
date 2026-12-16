@@ -168,7 +168,7 @@ function TeachingToc({ rows, activeSectionIndex, onSelect, onToggle, className }
     if (sectionIndex !== undefined) tocItemRefs.current.get(sectionIndex)?.scrollIntoView({ block: 'nearest', behavior: 'auto' })
   }, [activeRowIndex, rows])
 
-  return <div className={cn('h-full overflow-y-auto overscroll-contain pt-2', className)}>
+  return <div className={cn('scrollbar-hide h-full overflow-y-auto overscroll-contain pt-2', className)}>
     {rows.map((row) => <div
       key={row.item.sectionIndex}
       ref={(element) => {
@@ -427,7 +427,10 @@ export function PracticeVnDrawer({ teachingMarkdown, loading = false, onOpen, hi
     requestAnimationFrame(syncVisibleSection)
   }, [syncVisibleSection])
   const setScrollerRef = useCallback((element: HTMLElement | null | Window) => {
-    scrollerElementRef.current = element instanceof HTMLElement ? element : null
+    const node = element instanceof HTMLElement ? element : null
+    scrollerElementRef.current = node
+    // Electron narrow windows are below the global lg scrollbar-hide media query.
+    if (node) node.classList.add('scrollbar-hide')
   }, [])
   const sectionReadingProgress = document.sections.length <= 1
     ? 0
@@ -509,7 +512,7 @@ export function PracticeVnDrawer({ teachingMarkdown, loading = false, onOpen, hi
       <div className="min-h-0 flex-1 overflow-hidden">
         <div className="flex h-full min-h-0">
           {inlineToc && document.toc.length > 0 && <aside className="flex w-60 shrink-0 flex-col border-r border-border/45"><div className="flex shrink-0 items-center justify-between border-b border-border/45 bg-muted/35 px-3 py-2"><p className="px-1 text-xs font-semibold tracking-wide text-muted-foreground">{t('practiceVn.contents')}</p><div className="flex items-center"><button type="button" onClick={expandAllTocSections} className={cn('flex size-7 items-center justify-center rounded-md text-muted-foreground hover:bg-muted hover:text-foreground', allTocExpanded && 'bg-primary/[0.10] text-primary hover:bg-primary/[0.14] hover:text-primary')} aria-label={t('practiceVn.expandAll')} aria-pressed={allTocExpanded}><ChevronsDown className="size-4" /></button><button type="button" onClick={collapseAllTocSections} className={cn('flex size-7 items-center justify-center rounded-md text-muted-foreground hover:bg-muted hover:text-foreground', allTocCollapsed && 'bg-primary/[0.10] text-primary hover:bg-primary/[0.14] hover:text-primary')} aria-label={t('practiceVn.collapseAll')} aria-pressed={allTocCollapsed}><ChevronsUp className="size-4" /></button></div></div><TeachingToc rows={tocRows} activeSectionIndex={visibleSectionIndex} onSelect={handleTocSelect} onToggle={toggleTocSection} className="flex-1" /></aside>}
-          <div className="relative h-full min-h-0 min-w-0 flex-1 overflow-hidden">{loading ? <TeachingStatus text={t('practiceVn.loadingTeaching')} /> : teachingMarkdown ? contentReady ? <><Virtuoso ref={documentRef} scrollerRef={setScrollerRef} className="h-full" data={document.sections} restoreStateFrom={savedVirtuosoState ?? undefined} increaseViewportBy={{ top: 900, bottom: 1200 }} rangeChanged={handleRangeChanged} isScrolling={(isScrolling) => { if (!isScrolling && !restoringRef.current) persistReadingPosition() }} itemContent={(index, section) => <TeachingSectionView section={section} sectionIndex={index} isLast={index === document.sections.length - 1} />} />{restoringReadingPosition && <div className="app-surface drawer-surface absolute inset-0 z-10 flex flex-col items-center justify-center gap-3"><Loader2 className="size-5 animate-spin text-muted-foreground" /><p className="text-xs text-muted-foreground">{t('common.loading')}</p></div>}</> : <div className="px-4 pt-4"><TeachingContentPlaceholder /></div> : <TeachingStatus text={t('practiceVn.noTeaching')} />}</div>
+          <div className="relative h-full min-h-0 min-w-0 flex-1 overflow-hidden">{loading ? <TeachingStatus text={t('practiceVn.loadingTeaching')} /> : teachingMarkdown ? contentReady ? <><Virtuoso ref={documentRef} scrollerRef={setScrollerRef} className="scrollbar-hide h-full" data={document.sections} restoreStateFrom={savedVirtuosoState ?? undefined} increaseViewportBy={{ top: 900, bottom: 1200 }} rangeChanged={handleRangeChanged} isScrolling={(isScrolling) => { if (!isScrolling && !restoringRef.current) persistReadingPosition() }} itemContent={(index, section) => <TeachingSectionView section={section} sectionIndex={index} isLast={index === document.sections.length - 1} />} />{restoringReadingPosition && <div className="app-surface drawer-surface absolute inset-0 z-10 flex flex-col items-center justify-center gap-3"><Loader2 className="size-5 animate-spin text-muted-foreground" /><p className="text-xs text-muted-foreground">{t('common.loading')}</p></div>}</> : <div className="px-4 pt-4"><TeachingContentPlaceholder /></div> : <TeachingStatus text={t('practiceVn.noTeaching')} />}</div>
         </div>
       </div>
     </>
@@ -532,7 +535,7 @@ export function PracticeVnDrawer({ teachingMarkdown, loading = false, onOpen, hi
         <DialogContent
           onPointerDownOutside={keepDrawerOpenForToc}
           overlayClassName="!z-[10001]"
-          className="!z-[10002] flex h-[min(88vh,900px)] max-w-5xl flex-col gap-0 overflow-hidden p-0 sm:rounded-2xl [&>button]:hidden"
+          className="!z-[10002] flex h-[min(88vh,900px)] max-w-[min(56rem,calc(100vw-2rem))] flex-col gap-0 overflow-hidden p-0 sm:rounded-2xl [&>button]:hidden"
         >
           <DialogTitle className="sr-only">{t('practiceVn.teaching')}</DialogTitle>
           {teachingBody}
@@ -554,14 +557,14 @@ export function PracticeVnDrawer({ teachingMarkdown, loading = false, onOpen, hi
       </SheetContent>
     </Sheet>
     <Dialog open={previewOpen} onOpenChange={(next) => { if (!next && zoomPreviewPage !== null) { setZoomPreviewPage(null); return } setPreviewOpen(next) }}>
-      <DialogContent data-teaching-preview="" onEscapeKeyDown={(event) => { if (zoomPreviewPage !== null) { event.preventDefault(); setZoomPreviewPage(null) } }} overlayClassName="!z-[10003]" className={cn('app-surface drawer-surface [&>button:last-child]:top-[calc(0.75rem+env(safe-area-inset-top,0px))] !z-[10004] flex h-[100svh] max-w-none flex-col gap-0 overflow-hidden rounded-none border-0 p-0 text-foreground sm:h-[92svh] sm:max-w-5xl sm:rounded-2xl', zoomPreviewPage !== null && '[&>button:last-child]:hidden')}>
+      <DialogContent data-teaching-preview="" onEscapeKeyDown={(event) => { if (zoomPreviewPage !== null) { event.preventDefault(); setZoomPreviewPage(null) } }} overlayClassName="!z-[10003]" className={cn('app-surface drawer-surface [&>button:last-child]:top-[calc(0.75rem+env(safe-area-inset-top,0px))] !z-[10004] flex h-[100svh] max-w-none flex-col gap-0 overflow-hidden rounded-none border-0 p-0 text-foreground sm:h-[min(92svh,900px)] sm:max-w-[min(48rem,calc(100vw-2rem))] sm:rounded-2xl', zoomPreviewPage !== null && '[&>button:last-child]:hidden')}>
         <DialogTitle className="sr-only">{t('practiceVn.previewPdf')}</DialogTitle>
         <div className="flex shrink-0 items-center gap-3 px-4 pb-3 pr-16 pt-[calc(0.75rem+env(safe-area-inset-top,0px))]">
           <div className="min-w-0 flex-1"><p className="truncate text-sm font-semibold">{printTitle}</p><p className="mt-0.5 text-xs text-muted-foreground">{t('practiceVn.a4Summary', { count: printPages.length })}</p></div>
           <span className="shrink-0 rounded-full bg-primary/10 px-3 py-1 text-xs font-semibold text-primary">A4</span>
         </div>
         <div className="relative z-0 min-h-0 flex-1">
-          <div className="h-full overflow-y-auto bg-muted/30 px-0 pb-5 pt-3 sm:px-4 sm:pt-4">
+          <div className="scrollbar-hide h-full overflow-y-auto bg-muted/30 px-0 pb-5 pt-3 sm:px-4 sm:pt-4">
             <div className="mx-auto flex w-full max-w-[720px] flex-col gap-4">
               <p className="text-center text-xs text-muted-foreground">{t('practiceVn.tapToZoom')}</p>
               {printPages.map((blocks, pageIndex) => <div key={pageIndex} className="relative mx-auto w-fit">
@@ -580,7 +583,7 @@ export function PracticeVnDrawer({ teachingMarkdown, loading = false, onOpen, hi
             <p className="text-sm font-semibold text-muted-foreground">{zoomPreviewPage + 1} / {printPages.length}</p>
             <Button type="button" variant="ghost" size="icon" className="size-10 rounded-full" aria-label={t('common.close')} onClick={() => setZoomPreviewPage(null)}><X /></Button>
           </div>
-          <div className="min-h-0 flex-1 overflow-auto bg-muted/30 px-3 pb-5 sm:px-6">
+          <div className="scrollbar-hide min-h-0 flex-1 overflow-auto bg-muted/30 px-3 pb-5 sm:px-6">
             <div className="mx-auto w-fit"><TeachingDocumentPreviewFrame scale={zoomScale}><TeachingDocumentPage blocks={printPages[zoomPreviewPage]!} title={printTitle} date={printDate} pageNumber={`${zoomPreviewPage + 1} / ${printPages.length}`} /></TeachingDocumentPreviewFrame></div>
           </div>
         </div>}

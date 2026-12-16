@@ -143,8 +143,8 @@ export function ListeningPaperPdfPreview({
   const { t } = useTranslation()
   const isMobile = useIsMobile()
   const rootRef = useRef<HTMLDivElement | null>(null)
-  // Desktop dialog is ~max-w-6xl; keep side gutters tight so the page fills the preview strip.
-  const previewScale = previewScaleOverride ?? (isMobile ? 0.43 : 0.96)
+  // Desktop dialog is viewport-capped (~48rem); keep side gutters tight so the page fills the preview strip.
+  const previewScale = previewScaleOverride ?? (isMobile ? 0.43 : 0.9)
   const zoomScale = isMobile ? 0.72 : 1
   const [pdf, setPdf] = useState<PDFDocumentProxy | null>(null)
   const [pageCount, setPageCount] = useState(0)
