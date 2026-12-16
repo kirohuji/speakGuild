@@ -1533,9 +1533,6 @@ export function TodayTaskPage() {
                     className="flex w-full items-center justify-between gap-3 rounded-md bg-emerald-500/[0.08] px-3 py-2 text-left text-emerald-700 transition-colors active:scale-[0.99] hover:bg-emerald-500/[0.12] dark:text-emerald-300"
                   >
                     <span className="min-w-0 flex-1 truncate text-xs font-medium">{isReviewMode ? t('todayTask.reviewAgain') : t('todayTask.rePractice')}</span>
-                    <span className="inline-flex h-8 shrink-0 items-center gap-1 rounded-full px-2 text-[11px] font-semibold text-emerald-700 hover:bg-emerald-500/10 dark:text-emerald-300">
-                      <CheckCircle2 className="size-4" />
-                    </span>
                   </button>
                 )}
                 {/* 有错题：练习错题（未完成时与继续练习各半，全完成时占满） */}
@@ -1558,7 +1555,7 @@ export function TodayTaskPage() {
             <button
               type="button"
               onClick={startNewPracticeSet}
-              className="mt-2 flex w-full items-center justify-center gap-1 rounded-md border border-border/60 px-3 py-1.5 text-[11px] font-medium text-muted-foreground transition-colors hover:bg-muted/40 active:scale-[0.99]"
+              className="mt-2 flex w-full items-center justify-center gap-1 rounded-md bg-muted/60 px-3 py-1.5 text-[11px] font-medium text-muted-foreground transition-colors hover:bg-muted active:scale-[0.99]"
             >
               {dailyPracticeRandomOrder ? t('todayTask.randomAgain') : t('todayTask.practiceAgain')}
               <ArrowRight className="size-3.5" />

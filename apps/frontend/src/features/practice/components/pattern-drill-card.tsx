@@ -195,6 +195,13 @@ export function PatternDrillCard({
 
   const promptLabel = isZhToEn ? t('practiceSession.warmupDrill.sayInEnglish') : t('practiceSession.warmupDrill.sayInChinese')
   const displayText = promptText
+  const answerVisible = status === 'passed' || skipped || hintLevel === 'answer'
+  const hintPanelOpen = answerVisible || hintLevel === 'hint'
+  const hintButtonLabel = answerVisible
+    ? t('practiceSession.warmupDrill.hideAnswer')
+    : hintLevel === 'hint'
+      ? t('practiceSession.warmupDrill.hideHint')
+      : t('practiceSession.warmupDrill.hint')
   const displayFeedback = isReview && !reviewData?.passed
     ? (reviewData.skipped ? t('practiceSession.warmupDrill.skippedHint') : t('practiceSession.tryAgain'))
     : feedback
@@ -264,7 +271,7 @@ export function PatternDrillCard({
             title={!isMobile ? 'Alt+T' : undefined}
           >
             <Lightbulb className="size-3.5" />
-            {hintLevel === 'none' ? t('practiceSession.warmupDrill.hint') : t('practiceSession.warmupDrill.hideAnswer')}
+            {hintButtonLabel}
             {!isMobile && <span className="text-[10px] text-muted-foreground">Alt+T</span>}
           </Button>
           {!disableSkip && !skipped && (
@@ -279,12 +286,12 @@ export function PatternDrillCard({
           )}
         </div>
 
-        {hintLevel !== 'none' && (
+        {hintPanelOpen && (
           <div className="space-y-2 rounded-lg border-0 bg-secondary px-3 py-2.5">
             {teachingHint && (
               <p className="text-[11px] text-foreground/80">{teachingHint}</p>
             )}
-            {hintLevel === 'answer' && current.answer && (
+            {answerVisible && current.answer && (
               <>
                 {teachingHint && <Separator className="opacity-50" />}
                 <div>

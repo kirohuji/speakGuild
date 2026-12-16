@@ -206,6 +206,13 @@ export function ChunkOutputDrillCard({
 
   const promptLabel = isZhToEn ? t('practiceSession.warmupDrill.sayInEnglish') : t('practiceSession.warmupDrill.sayInChinese')
   const displayText = promptText
+  const answerVisible = status === 'passed' || skipped || hintLevel === 'answer'
+  const hintPanelOpen = answerVisible || hintLevel === 'hint'
+  const hintButtonLabel = answerVisible
+    ? t('practiceSession.warmupDrill.hideAnswer')
+    : hintLevel === 'hint'
+      ? t('practiceSession.warmupDrill.hideHint')
+      : t('practiceSession.warmupDrill.hint')
 
   return (
     <div className="space-y-2.5">
@@ -280,7 +287,7 @@ export function ChunkOutputDrillCard({
             title={!isMobile ? 'Alt+T' : undefined}
           >
             <Lightbulb className="size-3.5" />
-            {hintLevel === 'none' ? t('practiceSession.warmupDrill.hint') : t('practiceSession.warmupDrill.hideAnswer')}
+            {hintButtonLabel}
             {!isMobile && <span className="text-[10px] text-muted-foreground">Alt+T</span>}
           </Button>
           {!disableSkip && !skipped && (
@@ -296,14 +303,14 @@ export function ChunkOutputDrillCard({
         </div>
 
         {/* Hint panel */}
-        {hintLevel !== 'none' && (
+        {hintPanelOpen && (
           <div className="space-y-2 rounded-lg border-0 bg-secondary px-3 py-2.5">
             {/* Teaching hint */}
             {teachingHint && (
               <p className="text-[11px] text-foreground/80">{teachingHint}</p>
             )}
             {/* Full answer with highlight */}
-            {hintLevel === 'answer' && current.answer && (
+            {answerVisible && current.answer && (
               <>
                 {teachingHint && <Separator className="opacity-50" />}
                 <div>

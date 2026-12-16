@@ -194,6 +194,13 @@ export function VocabOutputCard({
   const displayFeedback = isReview && !reviewData?.passed
     ? (reviewData.skipped ? t('practiceSession.warmupDrill.skippedHint') : t('practiceSession.tryAgain'))
     : result?.feedback
+  const answerVisible = !!result?.passed || skipped || hintLevel === 'answer'
+  const hintPanelOpen = answerVisible || hintLevel === 'hint'
+  const hintButtonLabel = answerVisible
+    ? t('practiceSession.warmupDrill.hideAnswer')
+    : hintLevel === 'hint'
+      ? t('practiceSession.warmupDrill.hideHint')
+      : t('practiceSession.warmupDrill.hint')
 
   return (
     <div className="space-y-2.5">
@@ -243,7 +250,7 @@ export function VocabOutputCard({
             title={!isMobile ? 'Alt+T' : undefined}
           >
             <Lightbulb className="size-3.5" />
-            {hintLevel === 'none' ? t('practiceSession.warmupDrill.hint') : t('practiceSession.warmupDrill.hideAnswer')}
+            {hintButtonLabel}
             {!isMobile && <span className="text-[10px] text-muted-foreground">Alt+T</span>}
           </Button>
           {!disableSkip && !skipped && (
@@ -258,12 +265,12 @@ export function VocabOutputCard({
           )}
         </div>
 
-        {hintLevel !== 'none' && (
+        {hintPanelOpen && (
           <div className="space-y-2 rounded-lg border-0 bg-secondary px-3 py-2.5">
             {teachingHint && (
               <p className="text-[11px] text-foreground/80">{teachingHint}</p>
             )}
-            {hintLevel === 'answer' && current.suggestedAnswer && (
+            {answerVisible && current.suggestedAnswer && (
               <>
                 {teachingHint && <Separator className="opacity-50" />}
                 <div>
@@ -274,7 +281,7 @@ export function VocabOutputCard({
                 </div>
               </>
             )}
-            {hintLevel === 'answer' && (
+            {answerVisible && (
               <details className="text-[10px] text-muted-foreground">
                 <summary className="flex cursor-pointer list-none items-center gap-1 hover:text-foreground">
                   <ChevronDown className="size-3" /> {t('practiceSession.warmupDrill.learningNote')}
