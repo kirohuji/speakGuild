@@ -184,4 +184,63 @@ describe('idle prewarm of the other mode', () => {
     await expect(useDailyPracticeStore.getState().prewarmMode(null, null, 'review')).resolves.toBeUndefined()
     warn.mockRestore()
   })
+
+  it('discards a prewarm that finished after soft cache invalidation', async () => {
+    await useDailyPracticeStore.getState().loadToday(null, null, 'practice')
+    let release!: () => void
+    repo.buildTodayPlan.mockImplementationOnce(async (_pack: unknown, _date: unknown, mode: string) => {
+      await new Promise<void>((resolve) => { release = resolve })
+      return plans[mode]
+    })
+    const pending = useDailyPracticeStore.getState().prewarmMode(null, null, 'review')
+    await vi.waitFor(() => expect(release).toBeTypeOf('function'))
+    useDailyPracticeStore.getState().invalidatePlanCaches()
+    release()
+    await pending
+    expect(Object.keys(useDailyPracticeStore.getState().plansByMode)).toEqual([])
+    expect(useDailyPracticeStore.getState().plan).toBe(plans.practice)
+  })
+})
+
+describe('plan cache invalidation', () => {
+  it('soft invalidation keeps the visible plan and machine, clears mode caches', async () => {
+    const store = useDailyPracticeStore.getState()
+    await store.loadToday(null, null, 'practice')
+    useTodayPracticeStore.getState().dispatch({ type: 'INITIAL_RECALL_ATTEMPT', stepId: 'a', outcome: 'correct', assistance: 'none' })
+    expect(Object.keys(useDailyPracticeStore.getState().plansByMode).length).toBeGreaterThan(0)
+
+    useDailyPracticeStore.getState().invalidatePlanCaches()
+
+    expect(useDailyPracticeStore.getState().plan).toBe(plans.practice)
+    expect(Object.keys(useDailyPracticeStore.getState().plansByMode)).toEqual([])
+    expect(useTodayPracticeStore.getState().runId).toBe('run-practice')
+    expect(useTodayPracticeStore.getState().attemptedIds.has('a')).toBe(true)
+  })
+
+  it('soft invalidation then loadToday rebuilds from repository', async () => {
+    await useDailyPracticeStore.getState().loadToday(null, null, 'practice')
+    useDailyPracticeStore.getState().invalidatePlanCaches()
+    repo.buildTodayPlan.mockClear()
+    const rebuilt = plan('practice', ['a', 'b', 'c'])
+    plans.practice = rebuilt
+    repo.buildTodayPlan.mockImplementationOnce(async () => rebuilt)
+
+    await useDailyPracticeStore.getState().loadToday(null, null, 'practice')
+
+    expect(repo.buildTodayPlan).toHaveBeenCalled()
+    expect(useDailyPracticeStore.getState().plan).toBe(rebuilt)
+    expect(useDailyPracticeStore.getState().plan?.scheduledItemIds).toEqual(['a', 'b', 'c'])
+  })
+
+  it('hard invalidation clears plan, caches, and resets the machine', async () => {
+    await useDailyPracticeStore.getState().loadToday(null, null, 'practice')
+    useTodayPracticeStore.getState().dispatch({ type: 'INITIAL_RECALL_ATTEMPT', stepId: 'a', outcome: 'correct', assistance: 'none' })
+
+    useDailyPracticeStore.getState().invalidatePlans()
+
+    expect(useDailyPracticeStore.getState().plan).toBeNull()
+    expect(Object.keys(useDailyPracticeStore.getState().plansByMode)).toEqual([])
+    expect(useTodayPracticeStore.getState().runId).toBeNull()
+    expect(useTodayPracticeStore.getState().attemptedIds.size).toBe(0)
+  })
 })

@@ -24,6 +24,7 @@ import { isNativeSpeechRecognitionAvailable } from '@/lib/native/vn-voice-input'
 import { cn } from '@/lib/cn'
 import type { MobileView } from '@/features/profile/components/mobile-profile-home'
 import { DeleteAccountDialog } from '@/features/profile/components/delete-account-dialog'
+import { MobileStorageView } from '@/features/profile/components/mobile-storage-view'
 import { SyncLogDialog } from './sync-log-dialog'
 
 const DESKTOP_HIDDEN_LEGAL_KEYS = new Set(['permissions', 'sdk-list'])
@@ -69,6 +70,7 @@ export function MobileSettingsView({
   const { logs: syncLogs } = useOfflineSyncStore()
   const [nativeSpeechRecognitionAvailable, setNativeSpeechRecognitionAvailable] = useState(false)
   const [syncLogsOpen, setSyncLogsOpen] = useState(false)
+  const [storageOpen, setStorageOpen] = useState(false)
   const [showDeleteDialog, setShowDeleteDialog] = useState(false)
   const [testingLearningReminder, setTestingLearningReminder] = useState(false)
   const [showLogoutDialog, setShowLogoutDialog] = useState(false)
@@ -451,6 +453,16 @@ export function MobileSettingsView({
             />
           )}
           <IosRow
+            label={t('profile.storageManagement')}
+            subtitle={t('profile.storageManagementSubtitle')}
+            onTap={() => setStorageOpen(true)}
+          />
+          <IosRow
+            label={t('settings.syncLog')}
+            subtitle={latestFailedSyncLog?.error ?? latestSyncLog?.summary ?? t('settings.noSyncRecords')}
+            onTap={() => setSyncLogsOpen(true)}
+          />
+          <IosRow
             label={t('profile.deleteAccount')}
             last
             onTap={() => setShowDeleteDialog(true)}
@@ -584,7 +596,20 @@ export function MobileSettingsView({
         </Dialog>
       )}
 
-      {!desktop && <SyncLogDialog open={syncLogsOpen} onOpenChange={setSyncLogsOpen} />}
+      <SyncLogDialog open={syncLogsOpen} onOpenChange={setSyncLogsOpen} />
+
+      {desktop && (
+        <Dialog open={storageOpen} onOpenChange={setStorageOpen}>
+          <DialogContent className="flex max-h-[min(78vh,680px)] w-full max-w-2xl flex-col gap-0 overflow-hidden p-0 sm:rounded-2xl">
+            <DialogHeader className="shrink-0 border-b border-border/60 px-5 py-4 pr-14 text-left">
+              <DialogTitle className="text-base font-semibold">{t('profile.storageManagement')}</DialogTitle>
+            </DialogHeader>
+            <div className="min-h-0 flex-1 overflow-y-auto overscroll-contain px-5 py-4">
+              {storageOpen && <MobileStorageView desktop />}
+            </div>
+          </DialogContent>
+        </Dialog>
+      )}
     </div>
   )
 }

@@ -76,6 +76,18 @@ describe('resolveInstalledMedia deferred materialize', () => {
     expect(resolveDeferred).not.toHaveBeenCalled()
   })
 
+  it('accepts Electron manyu-local local_assets hits', async () => {
+    localAssets.set('sha-bg', {
+      id: 'sha-bg',
+      status: 'ready',
+      localUri: 'manyu-local://localhost/Data/offline-assets/sha-bg.png',
+    })
+
+    const url = await resolveInstalledMedia('pack-a', { fileAssetId: 'file-bg' })
+    expect(url).toBe('manyu-local://localhost/Data/offline-assets/sha-bg.png')
+    expect(resolveDeferred).not.toHaveBeenCalled()
+  })
+
   it('materializes deferred asset when local_assets miss', async () => {
     resolveDeferred.mockResolvedValue('capacitor://localhost/_capacitor_file_/offline-assets/sha-bg.png')
 

@@ -70,6 +70,7 @@ async function readyAsset(id: string, depth = 0): Promise<LocalAsset | null> {
 
 function isLoadableLocalUrl(url: string) {
   return url.startsWith('capacitor://')
+    || url.startsWith('manyu-local:') // Electron Capacitor FS plugin
     || url.startsWith('file:')
     || url.startsWith('http://localhost/_capacitor_file_')
     || url.startsWith('https://localhost/_capacitor_file_')

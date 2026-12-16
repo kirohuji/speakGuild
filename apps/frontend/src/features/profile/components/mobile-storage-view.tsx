@@ -5,6 +5,9 @@ import { toast } from 'sonner'
 import { BrainCircuit, ChevronDown, ChevronRight, Database, Download, Globe2, HardDrive, Loader2, Mic, Smartphone, Trash2 } from 'lucide-react'
 import { Button } from '@/components/ui/button'
 import { Switch } from '@/components/ui/switch'
+import {
+  Dialog, DialogContent, DialogDescription, DialogHeader, DialogTitle,
+} from '@/components/ui/dialog'
 import { cn } from '@/lib/cn'
 import { IosRow, IosSection } from '@/features/profile/components/ios-components'
 import { offlineStorageService, type OfflineCacheCategory, type OfflineStorageDetails, type OfflineStorageStats } from '@/lib/offline/offline-storage.service'
@@ -50,7 +53,7 @@ function formatDateTime(value?: string | null) {
   })
 }
 
-export function MobileStorageView() {
+export function MobileStorageView({ desktop = false }: { desktop?: boolean } = {}) {
   const { t } = useTranslation()
   const { session } = useAuth()
   const isAdmin = session?.user?.role === 'admin'
@@ -71,6 +74,7 @@ export function MobileStorageView() {
   const [modelDownload, setModelDownload] = useState<{ active: boolean; percent: number; file?: string }>({ active: false, percent: 0 })
   const [sttModelDownload, setSttModelDownload] = useState<{ active: boolean; percent: number; file?: string }>({ active: false, percent: 0 })
   const [expanded, setExpanded] = useState<{ packs: boolean; assets: boolean; sync: boolean; models: boolean; sttModels: boolean }>({ packs: false, assets: false, sync: false, models: false, sttModels: false })
+  const [pendingOpsOpen, setPendingOpsOpen] = useState(false)
   const [packVisibleCount, setPackVisibleCount] = useState(10)
   const [outboxVisibleCount, setOutboxVisibleCount] = useState(10)
   const [discardingOutboxId, setDiscardingOutboxId] = useState<string | null>(null)
@@ -456,15 +460,13 @@ export function MobileStorageView() {
     )
   }
 
-  return (
-    <div className="space-y-5">
-      {/* 刷新中顶部指示器 */}
-      {showRefreshing && (
-        <div className="pointer-events-none fixed inset-x-0 top-0 z-[60] h-0.5 overflow-hidden bg-transparent">
-          <div className="h-full w-1/3 animate-[mobile-progress_1.1s_ease-in-out_infinite] rounded-full bg-primary/70" />
-        </div>
-      )}
+  const refreshingBar = showRefreshing ? (
+    <div className="pointer-events-none fixed inset-x-0 top-0 z-[60] h-0.5 overflow-hidden bg-transparent">
+      <div className="h-full w-1/3 animate-[mobile-progress_1.1s_ease-in-out_infinite] rounded-full bg-primary/70" />
+    </div>
+  ) : null
 
+  const cacheDistributionSection = (
       <IosSection header={t('profile.cacheDistribution', { defaultValue: '缓存分布' })}>
         <div className="space-y-4 px-4 py-4">
           <div>
@@ -499,8 +501,10 @@ export function MobileStorageView() {
           </div>
         </div>
       </IosSection>
+  )
 
-      {hasAppFilesystem() && <IosSection header={t('settings.storage.localAiModels', { defaultValue: '本地 AI 模型' })}>
+  const localAiModelsSection = hasAppFilesystem() ? (
+      <IosSection header={t('settings.storage.localAiModels', { defaultValue: '本地 AI 模型' })}>
         <IosRow
           icon={BrainCircuit}
           iconBg="bg-indigo-500"
@@ -822,8 +826,10 @@ export function MobileStorageView() {
             </div>
           </div>
         )}
-      </IosSection>}
+      </IosSection>
+  ) : null
 
+  const localLearningDataSection = (
       <IosSection header={t('profile.localLearningData', { defaultValue: '本地学习数据' })}>
         <IosRow
           icon={HardDrive}
@@ -943,63 +949,80 @@ export function MobileStorageView() {
           last
         />
       </IosSection>
+  )
 
+  const outboxList = !details?.outbox.length ? (
+    <p className="py-3 text-xs text-muted-foreground">{t('settings.storage.noPendingOps')}</p>
+  ) : (
+    <div>
+      {details.outbox.slice(0, outboxVisibleCount).map((item) => (
+        <div key={item.id} className={detailRowClass}>
+          <div className="flex items-center justify-between gap-3">
+            <p className="min-w-0 truncate text-sm font-medium">{outboxLabel(item.entityType)} · {operationLabel(item.operation)}</p>
+            <span className={cn('flex-shrink-0 rounded-full px-2 py-0.5 text-[10px] font-medium', item.status === 'failed' ? 'bg-red-500/10 text-red-500' : 'bg-amber-500/10 text-amber-600')}>
+              {item.status === 'failed' ? t('settings.storage.statusFailed') : item.status === 'syncing' ? t('settings.storage.statusSyncing') : t('settings.storage.statusPending')}
+            </span>
+          </div>
+          <p className="mt-0.5 truncate text-[11px] leading-5 text-muted-foreground">{item.entityId}</p>
+          {item.lastError && <p className="mt-1 line-clamp-2 text-[11px] leading-5 text-red-500">{item.lastError}</p>}
+          <div className="mt-1 flex items-center justify-between gap-2">
+            <p className="text-[10px] leading-4 text-muted-foreground">{t('settings.storage.retryCount', { count: item.retryCount })} · {new Date(item.updatedAt).toLocaleString()}</p>
+            {(item.status === 'failed' || item.status === 'pending') && (
+              <button
+                type="button"
+                className="flex-shrink-0 text-[11px] font-medium text-destructive"
+                disabled={discardingOutboxId === item.id}
+                onClick={() => void handleDiscardOutbox(item.id)}
+              >
+                {discardingOutboxId === item.id
+                  ? t('common.clearing', { defaultValue: '清除中...' })
+                  : t('settings.storage.discardPendingOp')}
+              </button>
+            )}
+          </div>
+        </div>
+      ))}
+      {details.outbox.length > outboxVisibleCount && (
+        <button
+          type="button"
+          className="w-full py-3 text-center text-xs font-medium text-primary"
+          onClick={() => setOutboxVisibleCount((count) => count + STORAGE_PAGE_SIZE)}
+        >
+          {t('common.loadMore', { defaultValue: '加载更多' })} ({details.outbox.length - outboxVisibleCount})
+        </button>
+      )}
+    </div>
+  )
+
+  const syncStatusSection = (
       <IosSection header={t('profile.syncStatus', { defaultValue: '同步状态' })}>
         <IosRow
           label={t('profile.pendingSync', { defaultValue: '待同步操作' })}
           value={String(stats?.pendingOutboxCount ?? 0)}
-          onTap={() => setExpanded((current) => ({ ...current, sync: !current.sync }))}
-          right={<div className="flex items-center gap-1 text-muted-foreground"><span className="text-sm tabular-nums">{String(stats?.pendingOutboxCount ?? 0)}</span><ToggleIcon open={expanded.sync} /></div>}
-          last={!expanded.sync}
+          onTap={() => {
+            if (desktop) {
+              setPendingOpsOpen(true)
+              return
+            }
+            setExpanded((current) => ({ ...current, sync: !current.sync }))
+          }}
+          right={(
+            <div className="flex items-center gap-1 text-muted-foreground">
+              <span className="text-sm tabular-nums">{String(stats?.pendingOutboxCount ?? 0)}</span>
+              {desktop ? <ChevronRight className="h-4 w-4 flex-shrink-0" /> : <ToggleIcon open={expanded.sync} />}
+            </div>
+          )}
+          last={desktop || !expanded.sync}
         />
-        {expanded.sync && (
+        {!desktop && expanded.sync && (
           <div className="bg-muted/10 pl-4 pr-4">
-            {!details?.outbox.length ? (
-              <p className="py-3 text-xs text-muted-foreground">{t('settings.storage.noPendingOps')}</p>
-            ) : (
-              <div>
-                {details.outbox.slice(0, outboxVisibleCount).map((item) => (
-                  <div key={item.id} className={detailRowClass}>
-                    <div className="flex items-center justify-between gap-3">
-                      <p className="min-w-0 truncate text-sm font-medium">{outboxLabel(item.entityType)} · {operationLabel(item.operation)}</p>
-                      <span className={cn('flex-shrink-0 rounded-full px-2 py-0.5 text-[10px] font-medium', item.status === 'failed' ? 'bg-red-500/10 text-red-500' : 'bg-amber-500/10 text-amber-600')}>
-                        {item.status === 'failed' ? t('settings.storage.statusFailed') : item.status === 'syncing' ? t('settings.storage.statusSyncing') : t('settings.storage.statusPending')}
-                      </span>
-                    </div>
-                    <p className="mt-0.5 truncate text-[11px] leading-5 text-muted-foreground">{item.entityId}</p>
-                    {item.lastError && <p className="mt-1 line-clamp-2 text-[11px] leading-5 text-red-500">{item.lastError}</p>}
-                    <div className="mt-1 flex items-center justify-between gap-2">
-                      <p className="text-[10px] leading-4 text-muted-foreground">{t('settings.storage.retryCount', { count: item.retryCount })} · {new Date(item.updatedAt).toLocaleString()}</p>
-                      {(item.status === 'failed' || item.status === 'pending') && (
-                        <button
-                          type="button"
-                          className="flex-shrink-0 text-[11px] font-medium text-destructive"
-                          disabled={discardingOutboxId === item.id}
-                          onClick={() => void handleDiscardOutbox(item.id)}
-                        >
-                          {discardingOutboxId === item.id
-                            ? t('common.clearing', { defaultValue: '清除中...' })
-                            : t('settings.storage.discardPendingOp')}
-                        </button>
-                      )}
-                    </div>
-                  </div>
-                ))}
-                {details.outbox.length > outboxVisibleCount && (
-                  <button
-                    type="button"
-                    className="w-full py-3 text-center text-xs font-medium text-primary"
-                    onClick={() => setOutboxVisibleCount((count) => count + STORAGE_PAGE_SIZE)}
-                  >
-                    {t('common.loadMore', { defaultValue: '加载更多' })} ({details.outbox.length - outboxVisibleCount})
-                  </button>
-                )}
-              </div>
-            )}
+            {outboxList}
           </div>
         )}
       </IosSection>
+  )
 
+  const testDataSection = (
       <IosSection header={t('settings.storage.testData')}>
         <IosRow
           icon={Trash2}
@@ -1011,7 +1034,9 @@ export function MobileStorageView() {
           onTap={clearing ? undefined : () => handleClear('practice')}
         />
       </IosSection>
+  )
 
+  const clearAllSection = (
       <IosSection>
         <IosRow
           icon={Trash2}
@@ -1023,6 +1048,50 @@ export function MobileStorageView() {
           onTap={clearing ? undefined : () => handleClear('all')}
         />
       </IosSection>
+  )
+
+  return (
+    <div className={cn(desktop ? 'grid grid-cols-2 items-stretch gap-5' : 'space-y-5')}>
+      {refreshingBar}
+      {desktop ? (
+        <>
+          <div className="flex h-full min-w-0 flex-col justify-between gap-5">
+            {cacheDistributionSection}
+            {localLearningDataSection}
+          </div>
+          <div className="flex h-full min-w-0 flex-col justify-between gap-5">
+            {syncStatusSection}
+            {localAiModelsSection}
+            {testDataSection}
+            {clearAllSection}
+          </div>
+          <Dialog open={pendingOpsOpen} onOpenChange={setPendingOpsOpen}>
+            <DialogContent className="w-[90vw] max-w-md gap-4 rounded-2xl p-5">
+              <DialogHeader>
+                <DialogTitle>{t('profile.pendingSync', { defaultValue: '待同步操作' })}</DialogTitle>
+                <DialogDescription className="text-xs">
+                  {t('settings.storage.pendingOpsCount', {
+                    count: details?.outbox.length ?? 0,
+                    defaultValue: `${details?.outbox.length ?? 0} 条待同步操作`,
+                  })}
+                </DialogDescription>
+              </DialogHeader>
+              <div className="min-h-0 max-h-[60dvh] overflow-y-auto">
+                {outboxList}
+              </div>
+            </DialogContent>
+          </Dialog>
+        </>
+      ) : (
+        <>
+          {cacheDistributionSection}
+          {localAiModelsSection}
+          {localLearningDataSection}
+          {syncStatusSection}
+          {testDataSection}
+          {clearAllSection}
+        </>
+      )}
     </div>
   )
 }

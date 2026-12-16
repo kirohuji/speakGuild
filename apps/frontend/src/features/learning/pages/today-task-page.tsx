@@ -545,7 +545,7 @@ export function TodayTaskPage() {
       }
       setPendingTodayUpdateCheck(null)
       if (!shouldReload) return
-      store.invalidatePlans()
+      store.invalidatePlanCaches()
       void loadToday(targetPackId, targetDate, planMode)
     })()
     return () => { cancelled = true }
@@ -610,8 +610,9 @@ export function TodayTaskPage() {
       if (result.offline) return
       if (result.pull?.complete === false || (result.push.remaining ?? 0) > 0) { toast(t('learningNotebooks.syncIncomplete')); return }
       if (result.push.failed > 0) throw new Error(`${result.push.failed} 条数据未同步`)
-      // Drop in-memory mode cache so pointer / best-run selection after pull can win.
-      useDailyPracticeStore.getState().invalidatePlans()
+      // Soft-drop in-memory mode cache so pointer / best-run selection after pull can win,
+      // while keeping the current plan visible (no full-screen "fetching plan" flash).
+      useDailyPracticeStore.getState().invalidatePlanCaches()
       await loadToday(targetPackId, targetDate, planMode)
       toast.success('今日任务已同步')
     } catch (error) {
@@ -1757,7 +1758,7 @@ export function TodayTaskPage() {
                 </button>
               )}
             </div>
-            <div className={cn('space-y-1.5', useDesktopRail && 'min-h-0 flex-1 overflow-y-auto overscroll-contain')}>
+            <div className={cn('space-y-1.5', useDesktopRail && 'min-h-0 flex-1 overflow-y-auto overscroll-contain scrollbar-hide')}>
               {displayedTopics.map((topic, index) => {
                 const absoluteIndex = showExpanded ? topicPageItems.startIndex + index : index
                 const detail = isReviewMode

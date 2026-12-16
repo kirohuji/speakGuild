@@ -62,15 +62,25 @@ export function IosRow({
   )
 }
 
-export function IosSection({ header, children }: { header?: string; children: React.ReactNode }) {
+export function IosSection({
+  header,
+  children,
+  className,
+  contentClassName,
+}: {
+  header?: string
+  children: React.ReactNode
+  className?: string
+  contentClassName?: string
+}) {
   return (
-    <div>
+    <div className={cn(className)}>
       {header && (
         <p className="mb-1.5 px-1 text-[11px] font-semibold uppercase tracking-wide text-muted-foreground">
           {header}
         </p>
       )}
-      <div className="overflow-hidden rounded-lg bg-muted/30">
+      <div className={cn('overflow-hidden rounded-lg bg-muted/30', contentClassName)}>
         {children}
       </div>
     </div>

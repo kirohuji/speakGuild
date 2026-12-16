@@ -21,7 +21,7 @@ type MediaIdentity = {
   alias?: string | null
 }
 
-const INSTALLED_FILE_URL = /^(data:|blob:|file:|capacitor:)/i
+const INSTALLED_FILE_URL = /^(data:|blob:|file:|capacitor:|manyu-local:)/i
 const CAPACITOR_LOCAL_HTTP = /^https?:\/\/localhost\/_capacitor_file_/i
 
 type PackManifestAsset = {

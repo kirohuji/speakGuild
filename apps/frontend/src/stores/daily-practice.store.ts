@@ -55,7 +55,12 @@ interface DailyPracticeState {
   syncRunSnapshot: (records?: WarmupRecordEntry[], localWarmupRecordId?: string | null) => Promise<void>
   submitToday: (records: WarmupRecordEntry[], localWarmupRecordId?: string | null) => Promise<void>
   reshuffle: (targetPackId?: string | null, targetDate?: string | null, mode?: DailyPracticePlanMode) => Promise<void>
-  /** 清空计划缓存，下次 loadToday 会基于最新本地数据重建。 */
+  /**
+   * 软失效：丢弃内存 mode 缓存与快照戳，保留当前 plan 给 UI。
+   * 用于同步后重建，避免全屏「正在拉取学习计划」。
+   */
+  invalidatePlanCaches: () => void
+  /** 硬失效：清空当前 plan 与缓存（退包 / 卸载 / 重学）。 */
   invalidatePlans: () => void
   /** 本地 run 是否已被服务端同步改写（与当前页面状态不一致）。 */
   checkRunChangedLocally: () => Promise<boolean>
@@ -412,6 +417,13 @@ export const useDailyPracticeStore = create<DailyPracticeState>((set, get) => ({
 
   async reshuffle(targetPackId, targetDate, mode) {
     await get().loadToday(targetPackId, targetDate, mode, true)
+  },
+
+  invalidatePlanCaches() {
+    // Soft invalidate for sync refresh: drop mode caches so the next loadToday
+    // rebuilds from post-pull pointers, but keep `plan` so the page stays visible.
+    clearRunCaches()
+    set({ plansByMode: {} })
   },
 
   invalidatePlans() {

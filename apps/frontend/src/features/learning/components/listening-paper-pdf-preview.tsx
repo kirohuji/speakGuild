@@ -1,6 +1,5 @@
 import { useEffect, useMemo, useRef, useState } from 'react'
 import { createPortal } from 'react-dom'
-import { Directory, Filesystem } from '@capacitor/filesystem'
 import { Expand, Loader2, X } from 'lucide-react'
 import { useTranslation } from 'react-i18next'
 import { getDocument, GlobalWorkerOptions, type PDFDocumentProxy, type RenderTask } from 'pdfjs-dist'
@@ -8,9 +7,9 @@ import { getDocument, GlobalWorkerOptions, type PDFDocumentProxy, type RenderTas
 import PdfJsWorker from 'pdfjs-dist/build/pdf.worker.min.mjs?worker'
 import { Button } from '@/components/ui/button'
 import { cn } from '@/lib/cn'
-import { hasAppFilesystem } from '@/lib/native'
 import { useIsMobile } from '@/hooks/use-mobile'
 import { isCachedPlaybackUrl } from '@/lib/offline/asset-cache.service'
+import { readLocalUrlBlob } from '@/lib/offline/read-local-file-blob'
 import { TEACHING_DOCUMENT_A4 } from '@/features/practice/components/teaching-document-export'
 
 GlobalWorkerOptions.workerPort = new PdfJsWorker()
@@ -60,58 +59,12 @@ function isRemoteHttpsPdfUrl(src: string) {
   return /^https:\/\//i.test(src) && !isPackLocalPdfUrl(src)
 }
 
-function base64ToUint8Array(base64: string): Uint8Array {
-  const binary = atob(base64)
-  const bytes = new Uint8Array(binary.length)
-  for (let i = 0; i < binary.length; i += 1) bytes[i] = binary.charCodeAt(i)
-  return bytes
-}
-
-/**
- * Live Reload / some Capacitor bridges fail fetch(convertFileSrc).
- * Mirror immersive-audio-pad: Filesystem.readFile on file:// (or relative Data path).
- */
-async function readLocalPdfBytes(fileUrl: string): Promise<Uint8Array> {
-  try {
-    const response = await fetch(fileUrl)
-    if (response.ok) return new Uint8Array(await response.arrayBuffer())
-  } catch {
-    // fall through
-  }
-
-  if (!hasAppFilesystem()) throw new Error('PDF fetch failed')
-
-  const candidates: Array<{ path: string; directory?: typeof Directory.Data }> = []
-  if (fileUrl.startsWith('file://') || fileUrl.startsWith('/')) {
-    candidates.push({ path: fileUrl })
-  }
-  // capacitor://localhost/_capacitor_file_/var/... → try file path after bridge prefix
-  const bridgeMatch = fileUrl.match(/\/_capacitor_file_(\/.+)$/)
-  if (bridgeMatch?.[1]) candidates.push({ path: `file://${bridgeMatch[1]}` }, { path: bridgeMatch[1] })
-
-  for (const candidate of candidates) {
-    try {
-      const { data } = await Filesystem.readFile(
-        candidate.directory
-          ? { path: candidate.path, directory: candidate.directory }
-          : { path: candidate.path },
-      )
-      if (typeof Blob !== 'undefined' && data instanceof Blob) {
-        return new Uint8Array(await data.arrayBuffer())
-      }
-      if (typeof data === 'string') return base64ToUint8Array(data)
-    } catch {
-      // try next
-    }
-  }
-  throw new Error('PDF fetch failed')
-}
-
 async function loadPdfDocument(url: string) {
   // Pack / Capacitor local: always bytes → getDocument({ data }). Never pdf.js url network.
+  // Electron live-reload cannot fetch(manyu-local); readLocalUrlBlob uses Filesystem.readFile.
   if (isPackLocalPdfUrl(url) || !isRemoteHttpsPdfUrl(url)) {
-    const data = await readLocalPdfBytes(url)
-    return getDocument({ data })
+    const blob = await readLocalUrlBlob(url, 'application/pdf')
+    return getDocument({ data: new Uint8Array(await blob.arrayBuffer()) })
   }
   return getDocument({ url, withCredentials: false })
 }

@@ -18,7 +18,8 @@ import { cn } from '@/lib/cn'
 import { releaseMediaElement } from '@/lib/media-playback-lifecycle'
 import { isIOS, hasAppFilesystem } from '@/lib/native'
 import { startBestNativeVoiceInput, type NativeVoiceInputSession } from '@/lib/native/vn-voice-input'
-import { assetCacheService, OFFLINE_RESOURCE_MISSING } from '@/lib/offline/asset-cache.service'
+import { assetCacheService, isCachedPlaybackUrl, OFFLINE_RESOURCE_MISSING } from '@/lib/offline/asset-cache.service'
+import { readLocalUrlBlob } from '@/lib/offline/read-local-file-blob'
 import { localDb } from '@/lib/offline/unified-storage'
 import { useTopicMediaUrl } from '@/hooks/use-topic-media'
 import { useIsMobile } from '@/hooks/use-mobile'
@@ -414,9 +415,14 @@ function ListeningPreparePage({ topic, unitId, unitTitle, onBack, onOpenGuide, o
       const url = previewUrl || await resolvePaperPdfUrl()
       const filename = 'cet4-listening-paper.pdf'
       if (hasAppFilesystem()) {
-        const response = await fetch(url)
-        if (!response.ok) throw new Error(t('learning.paperPdfOpenFailed'))
-        const bytes = new Uint8Array(await response.arrayBuffer())
+        const blob = isCachedPlaybackUrl(url) || url.startsWith('blob:') || url.startsWith('data:')
+          ? await readLocalUrlBlob(url, 'application/pdf')
+          : await (async () => {
+            const response = await fetch(url)
+            if (!response.ok) throw new Error(t('learning.paperPdfOpenFailed'))
+            return response.blob()
+          })()
+        const bytes = new Uint8Array(await blob.arrayBuffer())
         let binary = ''
         for (let index = 0; index < bytes.length; index += 1) binary += String.fromCharCode(bytes[index]!)
         const file = await Filesystem.writeFile({

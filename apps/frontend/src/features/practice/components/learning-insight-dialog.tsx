@@ -851,7 +851,7 @@ function WordInsight({ item: original, hideSave = false, practiceUnitId }: { ite
         {/* 讲解 */}
         <TabsContent value="description" className="absolute inset-0 mt-0 overflow-hidden px-5 md:px-6 data-[state=inactive]:hidden">
           <ScrollArea className="h-full">
-            <div className="py-4">
+            <div className="py-4 pr-3">
               {descriptionText ? (
                 <RichText text={descriptionText} />
               ) : enriched?.memoryTip ? (
@@ -868,7 +868,7 @@ function WordInsight({ item: original, hideSave = false, practiceUnitId }: { ite
         {/* 词典 */}
         <TabsContent value="dictionary" className="absolute inset-0 mt-0 overflow-hidden px-5 md:px-6 data-[state=inactive]:hidden">
           <ScrollArea className="h-full">
-            <div className="space-y-4 py-4">
+            <div className="space-y-4 py-4 pr-3">
               {dictData === 'loading' ? (
                 <div className="space-y-2">
                   {[1, 2, 3].map((i) => <Skeleton key={i} className="h-24 w-full" />)}
@@ -889,7 +889,7 @@ function WordInsight({ item: original, hideSave = false, practiceUnitId }: { ite
         {/* 例句 */}
         <TabsContent value="examples" className="absolute inset-0 mt-0 overflow-hidden px-5 md:px-6 data-[state=inactive]:hidden">
           <ScrollArea className="h-full">
-            <div className="space-y-3 py-4">
+            <div className="space-y-3 py-4 pr-3">
               {enrichData === 'loading' && examples.length === 0 ? (
                 <div className="space-y-2">
                   {[1, 2].map((i) => <Skeleton key={i} className="h-20 w-full" />)}
@@ -1089,14 +1089,14 @@ function ChunkInsightView({ item: original, hideSave = false, practiceUnitId }: 
       >
         <TabsContent value="description" className="absolute inset-0 mt-0 overflow-hidden px-5 md:px-6 data-[state=inactive]:hidden">
           <ScrollArea className="h-full">
-            <div className="py-4">
+            <div className="py-4 pr-3">
               {item.description ? <RichText text={item.description} /> : <p className="text-sm text-muted-foreground">{t('insight.noExplanationShort')}</p>}
             </div>
           </ScrollArea>
         </TabsContent>
         <TabsContent value="examples" className="absolute inset-0 mt-0 overflow-hidden px-5 md:px-6 data-[state=inactive]:hidden">
           <ScrollArea className="h-full">
-            <div className="space-y-3 py-4">
+            <div className="space-y-3 py-4 pr-3">
               {item.examples?.length ? (
                 item.examples.map((ex, i) => {
                   const exampleKey = (ex.en ?? '').trim().toLowerCase()
@@ -1249,7 +1249,7 @@ function PatternInsightView({ item: original, hideSave = false, practiceUnitId }
       >
         <TabsContent value="structure" className="absolute inset-0 mt-0 overflow-hidden px-5 md:px-6 data-[state=inactive]:hidden">
           <ScrollArea className="h-full">
-            <div className="space-y-4 py-4">
+            <div className="space-y-4 py-4 pr-3">
               {/* <section className="rounded-xl border border-border p-4">
                 <p className="font-mono text-sm leading-relaxed text-foreground">{item.pattern}</p>
                 {slotText && <p className="mt-2 text-xs text-muted-foreground">可替换部分：{slotText}</p>}
@@ -1279,14 +1279,14 @@ function PatternInsightView({ item: original, hideSave = false, practiceUnitId }
         </TabsContent>
         <TabsContent value="description" className="absolute inset-0 mt-0 overflow-hidden px-5 md:px-6 data-[state=inactive]:hidden">
           <ScrollArea className="h-full">
-            <div className="py-4">
+            <div className="py-4 pr-3">
               {item.description ? <RichText text={item.description} /> : <p className="text-sm text-muted-foreground">{t('insight.noExplanationShort')}</p>}
             </div>
           </ScrollArea>
         </TabsContent>
         <TabsContent value="examples" className="absolute inset-0 mt-0 overflow-hidden px-5 md:px-6 data-[state=inactive]:hidden">
           <ScrollArea className="h-full">
-            <div className="space-y-3 py-4">
+            <div className="space-y-3 py-4 pr-3">
               {examples.length > 0 ? (
                 examples.map((ex, i) => {
                   const exampleKey = (ex.en ?? '').trim().toLowerCase()
