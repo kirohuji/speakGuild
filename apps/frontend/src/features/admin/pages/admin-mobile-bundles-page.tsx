@@ -60,9 +60,10 @@ interface BundleListResult {
 
 // ─── Helpers ────────────────────────────────────────────────
 
-const platformLabel = (p: string) => p === 'ios' ? 'iOS' : p === 'android' ? 'Android' : p;
+const platformLabel = (p: string) =>
+  p === 'ios' ? 'iOS' : p === 'android' ? 'Android' : p === 'electron' ? 'Electron / 桌面' : p;
 const platformColor = (p: string): 'default' | 'secondary' | 'outline' =>
-  p === 'ios' ? 'default' : 'secondary';
+  p === 'ios' ? 'default' : p === 'electron' ? 'outline' : 'secondary';
 
 const channelLabel = (c: string) => c === 'production' ? '正式版' : c === 'staging' ? '预发布' : c;
 const channelColor = (c: string) => c === 'production' ? 'default' : 'outline';
@@ -223,6 +224,7 @@ function BundleFormDialog({
                     >
                       <option value="ios">iOS</option>
                       <option value="android">Android</option>
+                      <option value="electron">Electron / 桌面</option>
                     </select>
                   </div>
                   <div className="flex flex-col gap-1.5">
@@ -473,6 +475,7 @@ export function AdminMobileBundlesPage() {
             <option value="">全部平台</option>
             <option value="ios">iOS</option>
             <option value="android">Android</option>
+            <option value="electron">Electron / 桌面</option>
           </select>
           <select
             className="flex h-9 rounded-md border border-input bg-transparent px-3 py-1 text-sm"

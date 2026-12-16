@@ -1,26 +1,27 @@
 // ──────────────────────────────────────────────
-// Updater 服务 — Capgo OTA 热更新（self-hosted / 纯手动模式）
+// Updater 服务 — OTA 热更新（self-hosted / 纯手动模式）
 //
-// 依赖: @capgo/capacitor-updater
-// 安装: pnpm --filter @manyu/frontend add @capgo/capacitor-updater
+// Mobile:  @capgo/capacitor-updater
+// Electron:@capawesome/capacitor-live-update（self-hosted zip）
 //
 // 设计原则:
-//   - capacitor.config.ts 中 autoUpdate: 'off'，插件不做任何自动操作
-//   - 所有检查、下载、安装均由 updater.checkUpdate() 一手控制
+//   - 插件不做任何自动检查／安装；全部由 updater.checkUpdate() 一手控制
+//   - 业务检查统一 POST 自有 /mobile-updates/check（platform 含 electron）
 //   - 不做并行请求，不依赖插件事件做控制流决策
 //
 // 工作流程:
 //   1. 用户触发 checkUpdate()（或 App 启动时自动调用一次）
 //   2. 请求 POST /mobile-updates/check → 获取 { version, url, isMandatory }
-//   3. 有新版本 → CapacitorUpdater.download({ url, version }) → 后台下载
-//   4. 强制更新 (isMandatory=true)  → download 完成后立即 set() 重启
-//   5. 普通更新 (isMandatory=false) → download 完成后 next()，切后台后下次启动生效
-//   6. 启动失败 → 自动回滚到上一个可用版本
+//   3. 有新版本 → 下载 bundle
+//   4. 强制更新 → 立即切包并 reload / set
+//   5. 普通更新 → 仅标记下次启动生效
+//   6. 启动失败未 ready → 自动回滚
 // ──────────────────────────────────────────────
 
 import { CapacitorUpdater } from '@capgo/capacitor-updater';
+import { LiveUpdate } from '@capawesome/capacitor-live-update';
 import { App } from '@capacitor/app';
-import { getPlatform, isCapacitorMobile } from './platform';
+import { getPlatform, isCapacitorMobile, isElectron } from './platform';
 import type { UpdaterAPI } from './types';
 
 type UpdateInfo = { version: string; url?: string; isMandatory?: boolean; shouldNotify?: boolean };
@@ -44,6 +45,10 @@ const stageListeners: StageListener[] = [];
 const failedListeners: FailedListener[] = [];
 const OTA_DEVICE_ID_KEY = 'manyu-ota-device-id';
 const PENDING_DOWNLOADED_UPDATE_KEY = 'manyu-pending-downloaded-update';
+
+function supportsOta(): boolean {
+  return isCapacitorMobile() || isElectron();
+}
 
 function getCheckUpdateUrl() {
   const apiBase = (import.meta.env.VITE_API_BASE_URL || '/api/v1/manyu').replace(/\/$/, '');
@@ -99,6 +104,12 @@ function compareVersions(a: string, b: string): number {
   return 0;
 }
 
+function isBundleAlreadyExistsError(err: unknown): boolean {
+  const anyErr = err as { code?: string; message?: string; errorMessage?: string } | null;
+  const blob = `${anyErr?.code ?? ''} ${anyErr?.message ?? ''} ${anyErr?.errorMessage ?? ''}`;
+  return blob.includes('BUNDLE_ALREADY_EXISTS');
+}
+
 async function getNativeAppInfo() {
   try {
     const info = await App.getInfo();
@@ -107,6 +118,15 @@ async function getNativeAppInfo() {
       nativeBuild: info.build || undefined,
     };
   } catch {
+    // Electron: fall back to electron/package.json via Live Update
+    if (isElectron()) {
+      try {
+        const { versionName } = await LiveUpdate.getVersionName();
+        return { nativeVersion: versionName || undefined, nativeBuild: undefined };
+      } catch {
+        return {};
+      }
+    }
     return {};
   }
 }
@@ -138,55 +158,61 @@ class UpdaterService implements UpdaterAPI {
   }
 
   /**
-   * 一次性注册 CapacitorUpdater 原生事件监听（仅用于进度上报和错误日志）。
+   * 一次性注册原生事件监听（仅用于进度上报和错误日志）。
    * 不做任何控制流决策——控制流完全在 checkUpdate() 中。
    */
   private registerListeners(): void {
-    if (!isCapacitorMobile() || this._listenersRegistered) return;
+    if (!supportsOta() || this._listenersRegistered) return;
     this._listenersRegistered = true;
 
-    // 下载进度
-    CapacitorUpdater.addListener('download', (state: any) => {
-      const percent = state?.percent ?? 0;
-      downloadListeners.forEach((cb) => cb(percent));
-    });
+    if (isCapacitorMobile()) {
+      CapacitorUpdater.addListener('download', (state: any) => {
+        const percent = state?.percent ?? 0;
+        downloadListeners.forEach((cb) => cb(percent));
+      });
 
-    // 下载完成（仅日志 + 通知 UI 监听器，不做安装决策）
-    CapacitorUpdater.addListener('downloadComplete', (state: any) => {
-      const bundleId: string = state?.bundleId ?? state?.id ?? '';
-      const version: string = state?.version ?? state?.bundle?.version ?? '';
-      console.log(`[Updater] 📦 Download complete: v${version} (bundle: ${bundleId})`);
-      downloadCompleteListeners.forEach((cb) => cb({ bundleId, version }));
-    });
+      CapacitorUpdater.addListener('downloadComplete', (state: any) => {
+        const bundleId: string = state?.bundleId ?? state?.id ?? '';
+        const version: string = state?.version ?? state?.bundle?.version ?? '';
+        console.log(`[Updater] 📦 Download complete: v${version} (bundle: ${bundleId})`);
+        downloadCompleteListeners.forEach((cb) => cb({ bundleId, version }));
+      });
 
-    // 更新失败
-    CapacitorUpdater.addListener('updateFailed', (state: any) => {
-      console.error('[Updater] ❌ Update failed:', state);
-      failedListeners.forEach((cb) => cb(state));
-    });
+      CapacitorUpdater.addListener('updateFailed', (state: any) => {
+        console.error('[Updater] ❌ Update failed:', state);
+        failedListeners.forEach((cb) => cb(state));
+      });
+    }
+
+    if (isElectron()) {
+      void LiveUpdate.addListener('downloadBundleProgress', (event) => {
+        const percent = Math.round((event.progress ?? 0) * 100);
+        downloadListeners.forEach((cb) => cb(percent));
+      }).catch((err) => {
+        console.warn('[Updater] LiveUpdate progress listener failed:', err);
+      });
+    }
 
     console.log('[Updater] Native listeners registered ✅');
   }
 
   /**
    * 通知插件当前 bundle 启动成功。
-   * 必须在 appReadyTimeout（默认 10s）内调用，否则插件认为 bundle 损坏并回滚。
-   * 由 NativeBridgeProvider 在初始化时自动调用。
-   *
-   * 注意：纯手动模式下，不在此处检查更新。
-   * 如需启动时自动检查，请在业务层调用 checkUpdate()。
+   * 必须在 readyTimeout / appReadyTimeout（默认 10s）内调用，否则回滚。
    */
   async notifyAppReady(): Promise<void> {
-    if (!isCapacitorMobile()) return;
+    if (!supportsOta()) return;
     if (this._readyNotified) return;
 
     console.log('[Updater] 🚀 notifyAppReady — confirming bundle...');
-
-    // 首次调用时注册事件监听（仅用于进度/错误上报）
     this.registerListeners();
 
     try {
-      await CapacitorUpdater.notifyAppReady();
+      if (isElectron()) {
+        await LiveUpdate.ready();
+      } else {
+        await CapacitorUpdater.notifyAppReady();
+      }
       this._readyNotified = true;
       console.log('[Updater] notifyAppReady succeeded ✅');
     } catch (err) {
@@ -196,13 +222,30 @@ class UpdaterService implements UpdaterAPI {
 
   /** 获取当前包版本信息 */
   async getCurrent(): Promise<{ version: string; downloaded: string; builtinVersion: string }> {
-    if (!isCapacitorMobile()) {
+    if (!supportsOta()) {
       return { version: 'web', downloaded: 'web', builtinVersion: 'web' };
     }
 
     try {
+      if (isElectron()) {
+        const [current, versionNameResult] = await Promise.all([
+          LiveUpdate.getCurrentBundle(),
+          LiveUpdate.getVersionName().catch(() => ({ versionName: '' })),
+        ]);
+        const builtin = versionNameResult.versionName || '';
+        const currentBundle = current.bundleId || builtin || '';
+        const pending = readPendingDownloadedUpdate();
+        if (pending?.version && currentBundle && compareVersions(currentBundle, pending.version) >= 0) {
+          clearPendingDownloadedUpdate();
+        }
+        return {
+          version: currentBundle,
+          downloaded: currentBundle,
+          builtinVersion: builtin,
+        };
+      }
+
       const current = await CapacitorUpdater.current();
-      // 插件返回 { bundle: { id, version, ... }, native: "x.x.x" }
       const bundle = (current as any)?.bundle;
       const currentBundle = bundle?.version || (current as any)?.current || '';
       const builtin = (current as any)?.native || (current as any)?.builtin || bundle?.version || '';
@@ -222,16 +265,88 @@ class UpdaterService implements UpdaterAPI {
     }
   }
 
+  private async downloadAndApplyElectron(data: {
+    version: string;
+    url: string;
+    isMandatory: boolean;
+    shouldNotify: boolean;
+  }): Promise<void> {
+    console.log(`[Updater] ⬇️ [electron] Downloading v${data.version}...`);
+    this.emitStage('downloadingBundle');
+
+    try {
+      await LiveUpdate.downloadBundle({
+        url: data.url,
+        bundleId: data.version,
+        artifactType: 'zip',
+      });
+    } catch (err) {
+      if (!isBundleAlreadyExistsError(err)) throw err;
+      console.log(`[Updater] [electron] Bundle v${data.version} already on disk — reuse`);
+    }
+
+    downloadCompleteListeners.forEach((cb) => cb({ bundleId: data.version, version: data.version }));
+
+    if (data.isMandatory) {
+      console.log(`[Updater] 🔥 [electron] Mandatory — setNext + reload: v${data.version}`);
+      this.emitStage('applyingUpdate');
+      await LiveUpdate.setNextBundle({ bundleId: data.version });
+      await LiveUpdate.reload();
+      return;
+    }
+
+    console.log(`[Updater] 📦 [electron] Normal — setNextBundle: v${data.version}`);
+    this.emitStage('preparingNextLaunch');
+    await LiveUpdate.setNextBundle({ bundleId: data.version });
+    writePendingDownloadedUpdate({
+      version: data.version,
+      bundleId: data.version,
+      url: data.url,
+      isMandatory: data.isMandatory,
+      shouldNotify: data.shouldNotify,
+    });
+  }
+
+  private async downloadAndApplyMobile(data: {
+    version: string;
+    url: string;
+    isMandatory: boolean;
+    shouldNotify: boolean;
+  }): Promise<void> {
+    console.log(`[Updater] ⬇️ Downloading v${data.version}...`);
+    this.emitStage('downloadingBundle');
+    const bundle = await CapacitorUpdater.download({
+      url: data.url,
+      version: data.version,
+    });
+
+    if (data.isMandatory) {
+      console.log(`[Updater] 🔥 Mandatory — applying NOW: v${data.version}`);
+      this.emitStage('applyingUpdate');
+      await CapacitorUpdater.set({ id: bundle.id });
+      return;
+    }
+
+    console.log(`[Updater] 📦 Normal — set as next bundle: v${data.version}`);
+    this.emitStage('preparingNextLaunch');
+    await CapacitorUpdater.next({ id: bundle.id });
+    writePendingDownloadedUpdate({
+      version: data.version,
+      bundleId: bundle.id,
+      url: data.url,
+      isMandatory: data.isMandatory,
+      shouldNotify: data.shouldNotify,
+    });
+  }
+
   /**
    * ★ 核心方法：手动检查并应用更新。
    *
    * 完全由调用方控制时机。调用一次 = 检查 + 下载 + 安装 一条龙。
    * 有防重入保护（_checking 锁）。
-   *
-   * @returns 更新信息，无更新时返回空对象
    */
   async checkUpdate(): Promise<{ newVersion?: string; url?: string; isMandatory?: boolean; shouldNotify?: boolean }> {
-    if (!isCapacitorMobile()) return {};
+    if (!supportsOta()) return {};
     if (this._checking) {
       console.log('[Updater] ⏳ Already checking, skip duplicate call');
       return {};
@@ -266,7 +381,6 @@ class UpdaterService implements UpdaterAPI {
         osVersion: deviceInfo.osVersion,
       });
 
-      // 1. 请求后端检查接口
       this.emitStage('requestingUpdateInfo');
       const res = await fetch(checkUrl, {
         method: 'POST',
@@ -289,7 +403,6 @@ class UpdaterService implements UpdaterAPI {
 
       const data = await res.json();
 
-      // 2. 无更新
       if (!data.version || !data.url) {
         console.log('[Updater] 📡 No update available');
         this.emitStage('noUpdate');
@@ -301,7 +414,6 @@ class UpdaterService implements UpdaterAPI {
       console.log(`[Updater] 📡 Update found: v${data.version} (mandatory=${isMandatory}, notify=${shouldNotify})`);
       this.emitStage('updateFound');
 
-      // 3. 通知监听器：发现新版本
       const pendingDownloaded = readPendingDownloadedUpdate();
       if (pendingDownloaded?.version === data.version) {
         console.log(`[Updater] downloaded bundle v${data.version} is already waiting for restart`);
@@ -322,29 +434,16 @@ class UpdaterService implements UpdaterAPI {
         updateListeners.forEach((cb) => cb({ version: data.version, url: data.url, isMandatory, shouldNotify }));
       }
 
-      // 4. 下载 bundle
-      console.log(`[Updater] ⬇️ Downloading v${data.version}...`);
-      this.emitStage('downloadingBundle');
-      const bundle = await CapacitorUpdater.download({
-        url: data.url,
-        version: data.version,
-      });
-
-      // 5. 根据是否强制更新决定安装方式
-      if (isMandatory) {
-        // 强制更新：立即重启应用新 bundle
-        console.log(`[Updater] 🔥 Mandatory — applying NOW: v${data.version}`);
-        this.emitStage('applyingUpdate');
-        await CapacitorUpdater.set({ id: bundle.id });
-        // set() 成功时 JS 上下文立即销毁，不会执行到此行以下
-      } else {
-        // 普通更新：标记为下次启动时使用（切后台后生效）
-        console.log(`[Updater] 📦 Normal — set as next bundle: v${data.version}`);
-        this.emitStage('preparingNextLaunch');
-        await CapacitorUpdater.next({ id: bundle.id });
-        writePendingDownloadedUpdate({
+      if (isElectron()) {
+        await this.downloadAndApplyElectron({
           version: data.version,
-          bundleId: bundle.id,
+          url: data.url,
+          isMandatory,
+          shouldNotify,
+        });
+      } else {
+        await this.downloadAndApplyMobile({
+          version: data.version,
           url: data.url,
           isMandatory,
           shouldNotify,
@@ -360,6 +459,7 @@ class UpdaterService implements UpdaterAPI {
     } catch (err) {
       console.error('[Updater] checkUpdate failed:', err);
       this.emitStage('failed');
+      failedListeners.forEach((cb) => cb(err));
       return {};
     } finally {
       this._checking = false;

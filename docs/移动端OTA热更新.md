@@ -1,7 +1,8 @@
 # 移动端 OTA 热更新
 
 > **核对日期**：2026-11-18  
-> **范围**：Capacitor App 的 **MobileBundle**（前端代码包）热更新。  
+> **范围**：Capacitor App 的 **MobileBundle**（前端代码包）热更新（iOS／Android）。  
+> **桌面**：Electron 共用同一套 `mobile-updates` 后台，执行层见 [桌面端OTA热更新](./桌面端OTA热更新.md)。  
 > **重要区分**：这与 [学习包](./离线学习与沉浸式播放器手册.md)（LearningPack，内容 zip）不是同一条链路。  
 > **副作用排查**：[iOS 长时间后台恢复闪屏排查](./iOS长时间后台恢复闪屏排查.md)
 

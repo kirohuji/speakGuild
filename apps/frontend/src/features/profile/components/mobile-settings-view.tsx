@@ -17,7 +17,7 @@ import { useAppUpdateStore } from '@/stores/app-update.store'
 import { IosRow, IosSection } from '@/features/profile/components/ios-components'
 import { AlarmTimePicker } from '@/features/profile/components/alarm-time-picker'
 import { SystemDocumentDrawer } from '@/features/system/components/system-document-drawer'
-import { openAppSettings, requestInAppReview, isCapacitorMobile } from '@/lib/native'
+import { openAppSettings, requestInAppReview, isCapacitorMobile, isElectron } from '@/lib/native'
 import { updater } from '@/lib/native'
 import { scheduleLearningReminderTestNotification } from '@/lib/native/learning-reminder'
 import { isNativeSpeechRecognitionAvailable } from '@/lib/native/vn-voice-input'
@@ -437,6 +437,19 @@ export function MobileSettingsView({
 
       {desktop ? (
         <IosSection>
+          {isElectron() && (
+            <IosRow
+              label={t('settings.checkVersion')}
+              subtitle={checking ? t(`settings.updateStages.${updateStage}`, { defaultValue: t('settings.checkingUpdate') }) : undefined}
+              right={
+                <div className="flex items-center gap-1 text-muted-foreground">
+                  <span className="text-sm">{versionLoading ? '...' : `v${appVersion || '—'}`}</span>
+                  {checking ? <Loader2 className="h-4 w-4 animate-spin" /> : <ChevronRight className="h-4 w-4 flex-shrink-0" />}
+                </div>
+              }
+              onTap={checking || versionLoading ? undefined : handleCheckUpdate}
+            />
+          )}
           <IosRow
             label={t('profile.deleteAccount')}
             last

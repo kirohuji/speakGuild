@@ -8,7 +8,7 @@
   "scripts": {
     "build": "tsc",
     "start": "electron .",
-    "pack": "npm run build && capacitor-electron vendor && electron-builder --config electron-builder.config.js"
+    "pack": "npm run build && capacitor-electron vendor && node ./scripts/run-electron-builder.mjs"
   },
   "dependencies": {
     "@capawesome/capacitor-electron": "^0.2.3"

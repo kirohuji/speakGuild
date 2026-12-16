@@ -15,7 +15,7 @@
 
 import React, { createContext, useContext, useEffect, useRef } from 'react';
 import type { NativeCapabilities } from './types';
-import { isCapacitorMobile } from './platform';
+import { isCapacitorMobile, isElectron } from './platform';
 
 // 静态导入所有服务实例（编译时确定，无异步开销）
 import { splashScreen }   from './splash-screen';
@@ -61,22 +61,28 @@ export function NativeBridgeProvider({ children }: { children: React.ReactNode }
   const lastRevenueCatRefreshRef = useRef(0);
 
   useEffect(() => {
-    if (!isCapacitorMobile()) return;
+    const mobile = isCapacitorMobile();
+    const electron = isElectron();
+    // OTA：iOS/Android（Capgo）与 Electron（Live Update）共用检查链路
+    if (!mobile && !electron) return;
 
     useAppUpdateStore.getState().bindUpdaterEvents(capabilities.updater);
 
-    // ── 首帧立即执行（notifyAppReady 有 10s 超时硬要求）──
+    // ── 首帧立即执行（ready / notifyAppReady 有 10s 超时硬要求）──
     // SplashScreen is hidden by AuthRouteGate after the first route is ready,
     // so native and web loading layers do not briefly overlap during cold start.
-    void capabilities.statusBar.setStyle({ style: Style.Dark }).catch(() => {});
     void capabilities.updater.notifyAppReady().catch((err) => {
       console.warn('[NativeBridge] notifyAppReady failed:', err);
     });
-    void capabilities.revenueCat.configure().catch((err) => {
-      console.warn('[NativeBridge] RevenueCat configure failed:', err);
-    });
 
-    console.log('[NativeBridge] initialized (native)');
+    if (mobile) {
+      void capabilities.statusBar.setStyle({ style: Style.Dark }).catch(() => {});
+      void capabilities.revenueCat.configure().catch((err) => {
+        console.warn('[NativeBridge] RevenueCat configure failed:', err);
+      });
+    }
+
+    console.log(`[NativeBridge] initialized (${electron ? 'electron' : 'native'})`);
 
     // Open SQLite shortly after the first frame. User-scoped data warmup runs
     // after auth has resolved, inside AuthProvider.
@@ -87,11 +93,13 @@ export function NativeBridgeProvider({ children }: { children: React.ReactNode }
     }, 3_000);
 
     // ── 延迟的重任务（避免竞争首帧渲染）──
-    const t1 = setTimeout(() => {
-      void useLearningStore.getState().checkPackUpdates(true).catch((err) => {
-        console.warn('[NativeBridge] Startup learning pack check failed:', err);
-      });
-    }, 10_000);
+    const t1 = mobile
+      ? setTimeout(() => {
+          void useLearningStore.getState().checkPackUpdates(true).catch((err) => {
+            console.warn('[NativeBridge] Startup learning pack check failed:', err);
+          });
+        }, 10_000)
+      : null;
 
     const t2 = setTimeout(() => {
       void capabilities.updater.checkUpdate().catch((err) => {
@@ -103,65 +111,65 @@ export function NativeBridgeProvider({ children }: { children: React.ReactNode }
     let resumeHandle: PluginListenerHandle | null = null;
     let pauseHandle: PluginListenerHandle | null = null;
     void (async () => {
-      pauseHandle = await App.addListener('pause', () => {
-        useLearningStore.getState().pauseActivePackTasks('应用已进入后台')
-      })
+      if (mobile) {
+        pauseHandle = await App.addListener('pause', () => {
+          useLearningStore.getState().pauseActivePackTasks('应用已进入后台')
+        })
+      }
 
       resumeHandle = await App.addListener('resume', () => {
         const now = Date.now();
 
-        // Continue pack file GC on resume. Deferred assets stay on-demand
-        // (resolve/preload / VN prepare), not bulk-materialized here.
-        void import('@/lib/offline/learning-pack.service')
-          .then(({ learningPackService }) => learningPackService.drainPackGcQueue())
-          .catch((err) => {
-            console.warn('[NativeBridge] Resume pack GC drain failed:', err)
-          })
-
-        // Subscription changes made in iOS Settings/Customer Center do not
-        // necessarily trigger the SDK listener while the app is backgrounded.
-        // Keep this independent from OTA's resume throttle (and dev:host's
-        // early return), otherwise the membership badge can stay stale.
-        if (now - lastRevenueCatRefreshRef.current >= REVENUECAT_RESUME_THROTTLE_MS) {
-          lastRevenueCatRefreshRef.current = now;
-          void (async () => {
-            const before = JSON.stringify(capabilities.revenueCat.getState().customerInfo?.entitlements.active ?? {});
-            await capabilities.revenueCat.refreshCustomerInfo();
-            const after = JSON.stringify(capabilities.revenueCat.getState().customerInfo?.entitlements.active ?? {});
-            if (before !== after) {
-              const [{ syncRevenueCatMembership }, { useUserStore }] = await Promise.all([
-                import('@/features/membership/api'),
-                import('@/stores/user.store'),
-              ]);
-              const membership = await syncRevenueCatMembership();
-              useUserStore.getState().setMembership(membership);
-              window.dispatchEvent(new Event('membership-updated'));
-            }
-          })().catch((err) => {
-            console.warn('[NativeBridge] RevenueCat resume refresh failed:', err);
-          });
-        }
-
-        // ── dev:host: force SQLite reset + sync (no throttle) ──
-        if (isDevHost) {
-          console.log('[NativeBridge] dev:host resume — reset SQLite + sync...')
-          // Drop all cached connection state so the next DB access
-          // creates a fresh native connection.
-          localDb.reset()
-          // Sync checks on short timers so developers can verify the
-          // offline/data pipeline without waiting 5 minutes.
-          setTimeout(() => {
-            void capabilities.updater.checkUpdate().catch((err) => {
-              console.warn('[NativeBridge] dev:host checkUpdate failed:', err)
+        if (mobile) {
+          // Continue pack file GC on resume. Deferred assets stay on-demand
+          // (resolve/preload / VN prepare), not bulk-materialized here.
+          void import('@/lib/offline/learning-pack.service')
+            .then(({ learningPackService }) => learningPackService.drainPackGcQueue())
+            .catch((err) => {
+              console.warn('[NativeBridge] Resume pack GC drain failed:', err)
             })
-          }, 2_000)
-          setTimeout(() => {
-            void useLearningStore.getState().checkPackUpdates(true).catch((err) => {
-              console.warn('[NativeBridge] dev:host learning pack check failed:', err)
-            })
-          }, 4_000)
-          lastResumeCheckRef.current = now
-          return
+
+          // Subscription changes made in iOS Settings/Customer Center do not
+          // necessarily trigger the SDK listener while the app is backgrounded.
+          // Keep this independent from OTA's resume throttle (and dev:host's
+          // early return), otherwise the membership badge can stay stale.
+          if (now - lastRevenueCatRefreshRef.current >= REVENUECAT_RESUME_THROTTLE_MS) {
+            lastRevenueCatRefreshRef.current = now;
+            void (async () => {
+              const before = JSON.stringify(capabilities.revenueCat.getState().customerInfo?.entitlements.active ?? {});
+              await capabilities.revenueCat.refreshCustomerInfo();
+              const after = JSON.stringify(capabilities.revenueCat.getState().customerInfo?.entitlements.active ?? {});
+              if (before !== after) {
+                const [{ syncRevenueCatMembership }, { useUserStore }] = await Promise.all([
+                  import('@/features/membership/api'),
+                  import('@/stores/user.store'),
+                ]);
+                const membership = await syncRevenueCatMembership();
+                useUserStore.getState().setMembership(membership);
+                window.dispatchEvent(new Event('membership-updated'));
+              }
+            })().catch((err) => {
+              console.warn('[NativeBridge] RevenueCat resume refresh failed:', err);
+            });
+          }
+
+          // ── dev:host: force SQLite reset + sync (no throttle) ──
+          if (isDevHost) {
+            console.log('[NativeBridge] dev:host resume — reset SQLite + sync...')
+            localDb.reset()
+            setTimeout(() => {
+              void capabilities.updater.checkUpdate().catch((err) => {
+                console.warn('[NativeBridge] dev:host checkUpdate failed:', err)
+              })
+            }, 2_000)
+            setTimeout(() => {
+              void useLearningStore.getState().checkPackUpdates(true).catch((err) => {
+                console.warn('[NativeBridge] dev:host learning pack check failed:', err)
+              })
+            }, 4_000)
+            lastResumeCheckRef.current = now
+            return
+          }
         }
 
         if (now - lastResumeCheckRef.current < RESUME_THROTTLE_MS) {
@@ -178,16 +186,18 @@ export function NativeBridgeProvider({ children }: { children: React.ReactNode }
           });
         }, 5_000);
 
-        setTimeout(() => {
-          void useLearningStore.getState().checkPackUpdates(true).catch((err) => {
-            console.warn('[NativeBridge] Resume learning pack check failed:', err);
-          });
-        }, 8_000);
+        if (mobile) {
+          setTimeout(() => {
+            void useLearningStore.getState().checkPackUpdates(true).catch((err) => {
+              console.warn('[NativeBridge] Resume learning pack check failed:', err);
+            });
+          }, 8_000);
+        }
       });
     })();
 
     return () => {
-      clearTimeout(t1);
+      if (t1) clearTimeout(t1);
       clearTimeout(t2);
       pauseHandle?.remove();
       resumeHandle?.remove();

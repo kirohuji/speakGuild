@@ -1,0 +1,32 @@
+/**
+ * electron-builder / @electron/get 只认环境变量镜像，不认 .npmrc 的 electron_mirror。
+ * 未设置时默认走 npmmirror，避免直连 GitHub 卡住。
+ */
+import { spawnSync } from 'node:child_process'
+import { dirname, join } from 'node:path'
+import { fileURLToPath } from 'node:url'
+
+const root = join(dirname(fileURLToPath(import.meta.url)), '..')
+
+process.env.ELECTRON_MIRROR ??= 'https://npmmirror.com/mirrors/electron/'
+process.env.ELECTRON_BUILDER_BINARIES_MIRROR ??=
+  'https://npmmirror.com/mirrors/electron-builder-binaries/'
+
+console.log('[electron-builder] ELECTRON_MIRROR=', process.env.ELECTRON_MIRROR)
+console.log(
+  '[electron-builder] ELECTRON_BUILDER_BINARIES_MIRROR=',
+  process.env.ELECTRON_BUILDER_BINARIES_MIRROR,
+)
+
+const result = spawnSync(
+  process.platform === 'win32' ? 'npx.cmd' : 'npx',
+  ['electron-builder', '--config', 'electron-builder.config.js', ...process.argv.slice(2)],
+  {
+    cwd: root,
+    stdio: 'inherit',
+    env: process.env,
+    shell: process.platform === 'win32',
+  },
+)
+
+process.exit(result.status ?? 1)

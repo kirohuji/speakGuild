@@ -10,7 +10,8 @@
 | [听力与音频播放排障手册](./听力与音频播放排障手册.md) | 听力学习包 / 沉浸式 / Capacitor NativeAudio 差异与排障 |
 | [沉浸式iOS锁屏播放器](./沉浸式iOS锁屏播放器.md) | Immersive 仅 NativeAudio Now Playing 目标架构（打开即出卡；代码未迁） |
 | [iOS原生听力队列播放器重建设计](./iOS原生听力队列播放器重建设计.md) | 原界面保持不变的底层重建：单组合时间轴、原生队列、按需加载和验收门槛 |
-| [移动端OTA热更新](./移动端OTA热更新.md) | **App 代码包** Capgo OTA（MobileBundle） |
+| [移动端OTA热更新](./移动端OTA热更新.md) | **App 代码包** Capgo OTA（MobileBundle，iOS/Android） |
+| [桌面端OTA热更新](./桌面端OTA热更新.md) | **Electron 代码包** Capawesome Live Update self-hosted（与 mobile-updates 同后台） |
 | [离线同步与账号](./离线同步与账号.md) | 学习本同步、个人 pull、账号归属、特殊广播 |
 | [离线学习统计与签到](./离线学习统计与签到.md) | 统计投影、计时、签到与补签 |
 | [今日任务计划重构](./今日任务计划重构.md) | 今日复习/练习：持久化练习索引、按需物化、增量统计、空闲预热，含重构前后对比 |
@@ -47,7 +48,7 @@
 ## 命名约定
 
 - **LearningPack／学习包**：内容 zip（场景、剧本、媒体）。
-- **MobileBundle／OTA**：App 前端热更新包。
+- **MobileBundle／OTA**：App 前端热更新包（iOS／Android Capgo；Electron Live Update）。
 - **OfflineModel**：端侧 Whisper／MiniLM 权重。
 
 三者不要混称「安装包」而不加限定。

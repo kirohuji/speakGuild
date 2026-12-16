@@ -104,7 +104,7 @@ const config: CapacitorConfig = {
     // Preferences — 键值存储 (不另需配置)
     // Filesystem — 文件系统 (不另需配置)
 
-    // ── OTA 热更新（Capgo CapacitorUpdater，self-hosted 模式）──
+    // ── OTA 热更新（Capgo CapacitorUpdater，iOS/Android self-hosted）──
     CapacitorUpdater: {
       autoUpdate: 'off',                // 关闭自动检查，完全由 updater.ts 手动控制
       appReadyTimeout: 10000,           // 10 秒内必须调用 notifyAppReady，否则回滚
@@ -113,6 +113,13 @@ const config: CapacitorConfig = {
       // 自托管模式：指向自己的后端，阻止插件连接 Capgo 云端
       // updateUrl: 'https://hope.lourd.top:3605/api/mobile-updates',
       // statsUrl: 'https://hope.lourd.top:3605/api/mobile-updates',
+    },
+
+    // ── Electron OTA（Capawesome Live Update，self-hosted zip；不用 Cloud）──
+    LiveUpdate: {
+      autoUpdateStrategy: 'none',       // 关闭自动 sync，由 updater.ts 手动 downloadBundle
+      readyTimeout: 10000,              // 10 秒内必须调用 ready()，否则回滚
+      autoDeleteBundles: true,
     },
   },
 };

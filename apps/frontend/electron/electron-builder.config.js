@@ -8,6 +8,10 @@ module.exports = {
   },
   // Prefer assets/icon.png; electron-builder derives .ico/.icns as needed.
   icon: 'assets/icon.png',
+  // Electron 本体下载镜像（builder 二进制仍靠 ELECTRON_BUILDER_BINARIES_MIRROR）
+  electronDownload: {
+    mirror: 'https://npmmirror.com/mirrors/electron/',
+  },
   win: {
     icon: 'assets/icon.png',
   },
