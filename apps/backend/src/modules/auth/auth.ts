@@ -33,12 +33,18 @@ function getTrustedOrigins() {
     .map((item) => item.trim())
     .filter(Boolean);
 
-  // Apple OAuth requires this origin for authentication
-  const trusted = ['https://appleid.apple.com'];
+  // Apple OAuth requires this origin for authentication.
+  // Native Capacitor / Electron schemes are always trusted (FRONTEND_URL often omits them).
+  const trusted = [
+    'https://appleid.apple.com',
+    'capacitor://localhost',
+    'ionic://localhost',
+    'capacitor-electron://localhost',
+  ];
 
-  if (origins.length) return [...trusted, ...origins];
+  if (origins.length) return [...new Set([...trusted, ...origins])];
 
-  return [...trusted, 'http://localhost:5173', 'capacitor://localhost', 'ionic://localhost', 'http://localhost'];
+  return [...trusted, 'http://localhost:5173', 'http://localhost'];
 }
 
 export const auth: any = betterAuth({

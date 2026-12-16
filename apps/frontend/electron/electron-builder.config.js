@@ -12,6 +12,8 @@ module.exports = {
   electronDownload: {
     mirror: 'https://npmmirror.com/mirrors/electron/',
   },
+  // 安装包固定名，不带版本号：漫语町 Setup.exe
+  artifactName: '${productName} Setup.${ext}',
   win: {
     icon: 'assets/icon.png',
   },

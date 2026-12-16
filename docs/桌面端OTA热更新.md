@@ -57,7 +57,9 @@
 pnpm --filter @manyu/frontend ota:pack:electron
 ```
 
-等价于：`pnpm build` → 将 **`dist` 目录内文件**打成 `apps/frontend/dist-electron-ota.zip`。
+等价于：`pnpm build`（读 `.env.production`）→ 将 **`dist` 目录内文件**打成 `apps/frontend/dist-electron-ota.zip`。
+
+安装包下次打包产物名为 `漫语町 Setup.exe`（`electron-builder` 的 `artifactName`，不含版本号）。
 
 ### 3.2 手动步骤
 

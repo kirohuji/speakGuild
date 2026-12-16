@@ -8,10 +8,20 @@ import { Server, Socket } from 'socket.io';
 import { fromNodeHeaders } from 'better-auth/node';
 import { auth } from '../auth/auth';
 
-const allowedOrigins = (process.env.FRONTEND_URL || '')
-  .split(',')
-  .map((s) => s.trim())
-  .filter(Boolean);
+const nativeAppOrigins = [
+  'capacitor://localhost',
+  'ionic://localhost',
+  'capacitor-electron://localhost',
+];
+const allowedOrigins = [
+  ...new Set([
+    ...(process.env.FRONTEND_URL || '')
+      .split(',')
+      .map((s) => s.trim())
+      .filter(Boolean),
+    ...nativeAppOrigins,
+  ]),
+];
 
 const PRESENCE_DEBOUNCE_MS = 300;
 
@@ -26,7 +36,7 @@ export type PresenceEvent = {
 @WebSocketGateway({
   namespace: '/notifications',
   cors: {
-    origin: allowedOrigins.length ? allowedOrigins : ['capacitor://localhost', 'ionic://localhost'],
+    origin: allowedOrigins,
     credentials: true,
   },
 })

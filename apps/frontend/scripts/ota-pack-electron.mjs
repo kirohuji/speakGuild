@@ -5,7 +5,7 @@
  * 用法（在 apps/frontend 下，或通过 npm script）：
  *   node ./scripts/ota-pack-electron.mjs
  */
-import { execSync } from 'node:child_process'
+import { execFileSync, execSync } from 'node:child_process'
 import { existsSync, rmSync } from 'node:fs'
 import { dirname, join } from 'node:path'
 import { fileURLToPath } from 'node:url'
@@ -30,9 +30,21 @@ if (existsSync(outZip)) {
 }
 
 if (process.platform === 'win32') {
-  // Compress-Archive 用 dist\* 可保证 zip 根下直接是文件，而不是套一层 dist
-  const ps = `Compress-Archive -Path (Join-Path '${distDir.replace(/'/g, "''")}' '*') -DestinationPath '${outZip.replace(/'/g, "''")}' -Force`
-  execSync(`powershell -NoProfile -Command "${ps}"`, { stdio: 'inherit' })
+  // Cursor/部分 shell 的 PATH 不含 powershell；用系统绝对路径
+  const powershell = join(
+    process.env.SystemRoot || 'C:\\Windows',
+    'System32',
+    'WindowsPowerShell',
+    'v1.0',
+    'powershell.exe',
+  )
+  const ps = `
+$ErrorActionPreference = 'Stop'
+$src = Join-Path '${distDir.replace(/'/g, "''")}' '*'
+$dst = '${outZip.replace(/'/g, "''")}'
+Compress-Archive -Path $src -DestinationPath $dst -Force
+`
+  execFileSync(powershell, ['-NoProfile', '-Command', ps], { stdio: 'inherit' })
 } else {
   execSync('zip -r ../dist-electron-ota.zip .', { cwd: distDir, stdio: 'inherit' })
 }

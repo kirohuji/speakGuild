@@ -34,14 +34,18 @@ async function bootstrap() {
     .split(',')
     .map((item) => item.trim())
     .filter(Boolean);
-  const allowedOrigins = originsFromEnv.length
-    ? originsFromEnv
-    : [
-        'https://hope.lourd.top:3605',
-        'capacitor://localhost',
-        'ionic://localhost',
-        'http://localhost',
-      ];
+  // Native shells always allowed — FRONTEND_URL alone often omits custom schemes.
+  const nativeAppOrigins = [
+    'capacitor://localhost',
+    'ionic://localhost',
+    'capacitor-electron://localhost',
+  ];
+  const allowedOrigins = [
+    ...new Set([
+      ...(originsFromEnv.length ? originsFromEnv : ['https://hope.lourd.top:3605', 'http://localhost']),
+      ...nativeAppOrigins,
+    ]),
+  ];
 
   const expressApp = app.getHttpAdapter().getInstance();
 

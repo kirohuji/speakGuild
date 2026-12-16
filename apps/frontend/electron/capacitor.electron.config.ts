@@ -248,10 +248,11 @@ function dismissBorderlessSplash() {
   else close()
 }
 
-/** Capawesome defaults block zip.js blob workers, Google Fonts, and COS images. */
+/** Capawesome defaults block zip.js blob workers, Google Fonts, and COS images.
+ *  Production script-src must allow jeep-sqlite WASM + Capawesome inline boot. */
 const ELECTRON_CSP = [
   "default-src 'self'",
-  "script-src 'self'",
+  "script-src 'self' 'unsafe-inline' 'unsafe-eval' 'wasm-unsafe-eval' blob:",
   "style-src 'self' 'unsafe-inline' https://fonts.googleapis.com",
   "img-src 'self' data: blob: https: http: manyu-local:",
   "font-src 'self' data: https://fonts.gstatic.com",
