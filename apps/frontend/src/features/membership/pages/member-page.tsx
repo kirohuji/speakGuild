@@ -36,6 +36,7 @@ import { revenueCat, REVENUECAT_PRODUCT_IDS, REVENUECAT_UNLIMITED_ENTITLEMENT_ID
 import { useRevenueCat } from '@/hooks/use-revenuecat'
 import { useUserStore } from '@/stores/user.store'
 import { useAuth } from '@/providers/auth-provider'
+import { AlipayLogo, WechatPayLogo } from '@/features/membership/components/payment-brand-icons'
 
 const planIcons: Record<string, React.ComponentType<{ className?: string }>> = {
   free: Star,
@@ -76,6 +77,13 @@ export function MemberPage({ compact = false }: { compact?: boolean } = {}) {
   const hasActiveMembership = !!current?.isActive || (!current && isRevenueCatUnlimited)
   const selectedProductId = billingCycle === 'yearly' ? REVENUECAT_PRODUCT_IDS.yearly : REVENUECAT_PRODUCT_IDS.monthly
   const expiryDate = current?.expiredAt ? new Date(current.expiredAt).toLocaleDateString() : ''
+  /** Web/Electron must not open alipay/wechat while App Store auto-renew is still on. */
+  const isAppleAutoRenewing = !!(
+    !isNativeApp &&
+    current?.isActive &&
+    current.rcProductId &&
+    current.autoRenew === true
+  )
   const membershipStatusText = isAdmin
     ? t('member.adminAllFeaturesUnlocked')
     : hasActiveMembership && current?.billingIssueAt && current?.expiredAt
@@ -215,11 +223,20 @@ export function MemberPage({ compact = false }: { compact?: boolean } = {}) {
       return
     }
 
+    if (
+      current?.isActive &&
+      current.rcProductId &&
+      current.autoRenew === true
+    ) {
+      toast.message(t('member.appleAutoRenewBlockToast'))
+      return
+    }
+
     setPayPlan(plan)
     setPayResult(null)
     setPayError(null)
     setPayOpen(true)
-  }, [billingCycle, isNativeApp, session?.user.id, setCachedMembership, t])
+  }, [billingCycle, current?.autoRenew, current?.isActive, current?.rcProductId, isNativeApp, session?.user.id, setCachedMembership, t])
 
   useEffect(() => {
     const onMembershipUpdated = () => { void refreshMembership().catch(() => null) }
@@ -586,6 +603,31 @@ export function MemberPage({ compact = false }: { compact?: boolean } = {}) {
         )
       )}
 
+      {/* Web/Electron：App Store 仍在自动续费时提示，勿再走支付宝/微信 */}
+      {isAppleAutoRenewing && (
+        compact ? (
+          <div className="rounded-xl bg-amber-500/[0.08] px-3.5 py-3">
+            <p className="text-sm font-semibold text-foreground">{t('member.appleAutoRenewBlockTitle')}</p>
+            <p className="mt-1 text-[11px] leading-5 text-muted-foreground">
+              {expiryDate
+                ? t('member.appleAutoRenewBlockDesc', { date: expiryDate })
+                : t('member.appleAutoRenewBlockDescNoDate')}
+            </p>
+          </div>
+        ) : (
+          <Card className="rounded-lg border-0 bg-amber-500/[0.06] shadow-none">
+            <CardContent className="p-3.5">
+              <p className="text-sm font-semibold">{t('member.appleAutoRenewBlockTitle')}</p>
+              <p className="mt-1 text-xs leading-5 text-muted-foreground">
+                {expiryDate
+                  ? t('member.appleAutoRenewBlockDesc', { date: expiryDate })
+                  : t('member.appleAutoRenewBlockDescNoDate')}
+              </p>
+            </CardContent>
+          </Card>
+        )
+      )}
+
       {/* 选择套餐 — 管理员不显示 */}
       {!isAdmin && (
       <div className={compact ? '' : ''}>
@@ -843,14 +885,14 @@ export function MemberPage({ compact = false }: { compact?: boolean } = {}) {
 
       {/* 支付弹窗 */}
       <Dialog open={payOpen} onOpenChange={setPayOpen}>
-        <DialogContent className="max-h-[88vh] w-[calc(100%-2rem)] overflow-y-auto rounded-2xl p-5 shadow-xl sm:max-w-md sm:p-6">
-          <DialogHeader className="pr-6 text-left">
+        <DialogContent className="flex max-h-[min(88vh,820px)] w-[calc(100%-2rem)] max-w-md flex-col gap-0 overflow-hidden p-0 sm:rounded-2xl">
+          <DialogHeader className="shrink-0 border-b border-border/60 px-5 py-4 pr-14 text-left">
             <div className="flex items-start gap-3">
               <div className="flex size-10 shrink-0 items-center justify-center rounded-xl bg-primary/10 text-primary">
                 <Crown className="size-5" />
               </div>
-              <div>
-                <DialogTitle className="text-base">{t('member.payTitle')}</DialogTitle>
+              <div className="min-w-0">
+                <DialogTitle className="text-base font-semibold">{t('member.payTitle')}</DialogTitle>
                 <DialogDescription className="mt-1 text-xs leading-5">
                   {t('member.checkoutDesc', { plan: payPlan?.name || t('member.title') })}
                 </DialogDescription>
@@ -858,9 +900,9 @@ export function MemberPage({ compact = false }: { compact?: boolean } = {}) {
             </div>
           </DialogHeader>
 
-          <div className="space-y-3.5">
+          <div className="min-h-0 flex-1 space-y-3.5 overflow-y-auto overscroll-contain px-5 py-4">
             {/* 支付信息 */}
-            <div className="overflow-hidden rounded-lg bg-muted/30">
+            <div className="overflow-hidden rounded-xl bg-muted/30">
               <div className="flex items-start justify-between gap-4 px-4 py-4">
                 <div>
                   <p className="text-sm font-semibold">{payPlan?.name}</p>
@@ -887,35 +929,11 @@ export function MemberPage({ compact = false }: { compact?: boolean } = {}) {
               )}
             </div>
 
-            {/* 积分抵扣（暂时停用）
-            {pointsBalance > 0 && (
-              <div className="flex items-center justify-between rounded-xl border border-amber-500/20 bg-amber-500/[0.06] px-4 py-3">
-                <div className="flex items-center gap-2">
-                  <div className="flex size-8 items-center justify-center rounded-lg bg-amber-500/10">
-                    <Gift className="size-4 text-amber-500" />
-                  </div>
-                  <div>
-                    <p className="text-sm font-medium">{t('member.pointsDeduction')}</p>
-                    <p className="text-[11px] text-muted-foreground">{t('member.pointsAvailable', { points: pointsBalance, amount: (pointsBalance / 100).toFixed(2) })}</p>
-                  </div>
-                </div>
-                <Button
-                  size="sm"
-                  variant={usePoints ? 'default' : 'outline'}
-                  onClick={() => setUsePoints(!usePoints)}
-                  className="h-7 text-xs"
-                >
-                  {usePoints ? t('member.applied') : t('member.use')}
-                </Button>
-              </div>
-            )}
-            */}
-
             {/* 支付结果 - QR 码 */}
             {payResult?.qrCode && (
-              <div className="flex flex-col items-center gap-4 rounded-xl border border-green-500/20 bg-green-500/[0.04] p-5">
-                <QrCode className="h-24 w-24 text-muted-foreground" />
-                <p className="text-sm text-center text-muted-foreground">
+              <div className="flex flex-col items-center gap-4 rounded-xl bg-muted/30 p-5">
+                <QrCode className="size-24 text-muted-foreground" />
+                <p className="text-center text-sm text-muted-foreground">
                   {t('member.scanToPay')}
                 </p>
                 <p className="text-xs text-muted-foreground/60">
@@ -926,9 +944,9 @@ export function MemberPage({ compact = false }: { compact?: boolean } = {}) {
                   size="sm"
                   onClick={handleMockConfirm}
                   disabled={payLoading}
-                  className="w-full"
+                  className="w-full border-0 shadow-none"
                 >
-                  {payLoading && <Loader2 className="mr-2 h-4 w-4 animate-spin" />}
+                  {payLoading && <Loader2 className="mr-2 size-4 animate-spin" />}
                   {t('member.mockSuccess')}
                 </Button>
               </div>
@@ -936,30 +954,30 @@ export function MemberPage({ compact = false }: { compact?: boolean } = {}) {
 
             {/* 支付宝已跳转 */}
             {payResult?.payUrl && (
-              <div className="rounded-xl border border-blue-500/20 bg-blue-500/[0.05] p-4 text-center">
-                <Monitor className="mx-auto h-8 w-8 text-blue-500 mb-2" />
-                <p className="text-sm mb-1">{t('member.alipayOpened')}</p>
-                <p className="text-xs text-muted-foreground mb-3">
+              <div className="rounded-xl bg-muted/30 p-4 text-center">
+                <Monitor className="mx-auto mb-2 size-8 text-blue-500" />
+                <p className="mb-1 text-sm">{t('member.alipayOpened')}</p>
+                <p className="mb-3 text-xs text-muted-foreground">
                   {t('member.autoOpenTip')}
                 </p>
                 <div className="flex gap-2">
                   <Button
                     variant="outline"
                     size="sm"
-                    className="flex-1"
+                    className="flex-1 border-0 shadow-none"
                     onClick={() => window.open(payResult.payUrl, '_blank')}
                   >
-                    <ExternalLink className="mr-2 h-4 w-4" />
+                    <ExternalLink className="mr-2 size-4" />
                     {t('member.reopen')}
                   </Button>
                   <Button
                     variant="outline"
                     size="sm"
-                    className="flex-1"
+                    className="flex-1 border-0 shadow-none"
                     onClick={handleMockConfirm}
                     disabled={payLoading}
                   >
-                    {payLoading && <Loader2 className="mr-2 h-4 w-4 animate-spin" />}
+                    {payLoading && <Loader2 className="mr-2 size-4 animate-spin" />}
                     {t('member.mockConfirm')}
                   </Button>
                 </div>
@@ -968,7 +986,7 @@ export function MemberPage({ compact = false }: { compact?: boolean } = {}) {
 
             {/* 错误信息 */}
             {payError && (
-              <div className="rounded-xl border border-destructive/50 bg-destructive/5 p-3 text-sm text-destructive">
+              <div className="rounded-xl bg-destructive/5 p-3 text-sm text-destructive">
                 {payError}
               </div>
             )}
@@ -977,46 +995,42 @@ export function MemberPage({ compact = false }: { compact?: boolean } = {}) {
             {!payResult && (
               <div className="space-y-2">
                 <p className="text-xs font-semibold text-muted-foreground">{t('member.selectPaymentMethod')}</p>
-                <div className="overflow-hidden rounded-lg bg-muted/30">
-                <button
-                  type="button"
-                  onClick={() => handlePay('alipay')}
-                  disabled={payLoading}
-                  className="flex w-full items-center gap-3 border-b border-border/40 px-3.5 py-3 text-left transition-colors hover:bg-muted/50 disabled:opacity-50"
-                >
-                  {payLoading ? (
-                    <Loader2 className="size-8 animate-spin text-muted-foreground" />
-                  ) : (
-                    <div className="flex size-9 shrink-0 items-center justify-center rounded-lg bg-blue-500 text-base font-bold text-white">
-                      {t('member.alipayShort')}
-                    </div>
-                  )}
-                  <span className="min-w-0 flex-1">
-                    <span className="block text-sm font-medium">{t('member.alipay')}</span>
-                    <span className="mt-0.5 block text-[11px] text-muted-foreground">{t('member.webPay')}</span>
-                  </span>
-                  <ChevronLeft className="size-4 rotate-180 text-muted-foreground/50" />
-                </button>
+                <div className="overflow-hidden rounded-xl bg-muted/30">
+                  <button
+                    type="button"
+                    onClick={() => handlePay('alipay')}
+                    disabled={payLoading}
+                    className="flex w-full items-center gap-3 border-b border-border/40 px-3.5 py-3 text-left transition-colors hover:bg-muted/50 disabled:opacity-50"
+                  >
+                    {payLoading ? (
+                      <Loader2 className="size-9 animate-spin text-muted-foreground" />
+                    ) : (
+                      <AlipayLogo title={t('member.alipay')} />
+                    )}
+                    <span className="min-w-0 flex-1">
+                      <span className="block text-sm font-medium">{t('member.alipay')}</span>
+                      <span className="mt-0.5 block text-[11px] text-muted-foreground">{t('member.webPay')}</span>
+                    </span>
+                    <ChevronLeft className="size-4 rotate-180 text-muted-foreground/50" />
+                  </button>
 
-                <button
-                  type="button"
-                  onClick={() => handlePay('wechat')}
-                  disabled={payLoading}
-                  className="flex w-full items-center gap-3 px-3.5 py-3 text-left transition-colors hover:bg-muted/50 disabled:opacity-50"
-                >
-                  {payLoading ? (
-                    <Loader2 className="size-8 animate-spin text-muted-foreground" />
-                  ) : (
-                    <div className="flex size-9 shrink-0 items-center justify-center rounded-lg bg-green-500 text-base font-bold text-white">
-                      {t('member.wechatShort')}
-                    </div>
-                  )}
-                  <span className="min-w-0 flex-1">
-                    <span className="block text-sm font-medium">{t('member.wechatPay')}</span>
-                    <span className="mt-0.5 block text-[11px] text-muted-foreground">{t('member.scanPay')}</span>
-                  </span>
-                  <ChevronLeft className="size-4 rotate-180 text-muted-foreground/50" />
-                </button>
+                  <button
+                    type="button"
+                    onClick={() => handlePay('wechat')}
+                    disabled={payLoading}
+                    className="flex w-full items-center gap-3 px-3.5 py-3 text-left transition-colors hover:bg-muted/50 disabled:opacity-50"
+                  >
+                    {payLoading ? (
+                      <Loader2 className="size-9 animate-spin text-muted-foreground" />
+                    ) : (
+                      <WechatPayLogo title={t('member.wechatPay')} />
+                    )}
+                    <span className="min-w-0 flex-1">
+                      <span className="block text-sm font-medium">{t('member.wechatPay')}</span>
+                      <span className="mt-0.5 block text-[11px] text-muted-foreground">{t('member.scanPay')}</span>
+                    </span>
+                    <ChevronLeft className="size-4 rotate-180 text-muted-foreground/50" />
+                  </button>
                 </div>
                 <p className="pt-1 text-center text-[10px] leading-4 text-muted-foreground">
                   {t('member.paymentAgreement')}

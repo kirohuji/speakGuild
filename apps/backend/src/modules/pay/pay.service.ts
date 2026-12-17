@@ -27,6 +27,37 @@ export class PayService {
     throw new BadRequestException(`不支持的支付方式: ${method}`);
   }
 
+  /** App Store 仍在自动续费时，禁止再走支付宝/微信下单，避免双扣费。 */
+  private async assertNoActiveAppleAutoRenew(userId: string): Promise<void> {
+    const membership = await this.prisma.userMembership.findUnique({
+      where: { userId },
+      select: {
+        status: true,
+        expiredAt: true,
+        autoRenew: true,
+        rcProductId: true,
+      },
+    });
+
+    if (!membership) return;
+
+    const now = new Date();
+    const isActive =
+      membership.status === 'active' &&
+      !!membership.expiredAt &&
+      membership.expiredAt > now;
+    const isAppleAutoRenewing =
+      isActive &&
+      !!membership.rcProductId &&
+      membership.autoRenew === true;
+
+    if (isAppleAutoRenewing) {
+      throw new BadRequestException(
+        '当前会员来自 App Store 自动续费。请先在 Apple 订阅中取消自动续订；取消后本期权益仍保留至到期，到期后再使用支付宝或微信支付。',
+      );
+    }
+  }
+
   async createOrder(userId: string, dto: CreateOrderDto): Promise<OrderResult> {
     const plan = await this.prisma.membershipPlan.findUnique({
       where: { id: dto.planId },
@@ -35,6 +66,9 @@ export class PayService {
     if (!plan) {
       throw new NotFoundException('套餐不存在');
     }
+
+    // Block Web/Electron alipay/wechat while App Store subscription is still auto-renewing.
+    await this.assertNoActiveAppleAutoRenew(userId);
 
     const isYearly = dto.billingCycle === 'yearly';
     let amount = isYearly && plan.yearlyPrice ? plan.yearlyPrice : plan.price;

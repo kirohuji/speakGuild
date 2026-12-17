@@ -428,12 +428,14 @@ export function NotificationBell({ className }: { className?: string } = {}) {
               : 'sm:max-w-[520px] h-[620px] max-h-[85vh]'
           )}
         >
-          <DialogHeader className="flex-shrink-0 px-5 pt-4 pb-0">
-            <div className="flex items-center justify-between">
-              <DialogTitle className="text-base font-semibold">{t('notification.title')}</DialogTitle>
+          <DialogHeader className="flex-shrink-0 px-5 pb-0 pt-3 pr-14">
+            <div className="flex h-10 min-w-0 items-center justify-between gap-3">
+              <DialogTitle className="min-w-0 truncate text-base font-semibold leading-none">
+                {t('notification.title')}
+              </DialogTitle>
               {unreadCount > 0 && (
-                <Badge variant="secondary" className="h-5 gap-1 px-2 text-[10px] font-normal">
-                  <span className="h-1.5 w-1.5 rounded-full bg-destructive" />
+                <Badge variant="secondary" className="h-7 shrink-0 gap-1.5 px-2.5 text-xs font-normal">
+                  <span className="size-1.5 rounded-full bg-destructive" />
                   {t('notification.unreadCount', { count: unreadCount })}
                 </Badge>
               )}
