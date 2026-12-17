@@ -309,7 +309,12 @@ export const learningNotebookRepository = {
       ?? await localDb.get<ExpressionEntry>('expression_entries', item.expressionEntryId)
     if (!entry) throw new Error('学习内容尚未恢复，请同步后重试')
     const mutation = notebookMutation('notebook_item', item, {
-      notebookId: item.notebookId, intent: item.deletedAt ? 'remove' : 'status', deleted: Boolean(item.deletedAt), masteryStatus: item.masteryStatus,
+      notebookId: item.notebookId,
+      // LearningNotebookItem server id — precise delete/update target (not ExpressionItem).
+      remoteId: item.remoteId ?? undefined,
+      intent: item.deletedAt ? 'remove' : 'status',
+      deleted: Boolean(item.deletedAt),
+      masteryStatus: item.masteryStatus,
       entry: {
         kind: entry.kind,
         type: entry.type,
@@ -363,14 +368,20 @@ export const learningNotebookRepository = {
           notebookId, expressionEntryId: entry.id, deletedAt: null, masteryStatus: 'learning',
           reviewCount: 0, intervalDays: 0, easeFactor: 2.5, lapseCount: 0,
           lastReviewedAt: null, nextReviewAt: null, createdAt: existing?.createdAt ?? new Date().toISOString() }
-        const mutation = notebookMutation('notebook_item', item, { notebookId, intent: 'join', deleted: false, masteryStatus: 'learning',
+        const mutation = notebookMutation('notebook_item', item, {
+          notebookId,
+          remoteId: item.remoteId ?? undefined,
+          intent: 'join',
+          deleted: false,
+          masteryStatus: 'learning',
           entry: {
             kind: entry.kind,
             type: entry.type,
             text: entry.kind === 'word' ? entry.original : entry.chunkText,
             remoteId: entry.remoteId ?? undefined,
             ...createPayload(entry),
-          } })
+          },
+        })
         writes.push({ table: 'learning_notebook_items', value: { ...item, updatedAt: new Date().toISOString(), syncStatus: 'pending', lastMutationId: mutation.id } },
           { table: 'outbox', value: mutation })
       }

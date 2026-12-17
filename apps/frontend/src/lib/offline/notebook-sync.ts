@@ -72,6 +72,11 @@ export async function prepareNotebookPushItem(
       throw new Error('学习本尚未同步')
     }
     payload.notebookId = serverId
+    // Enrich LearningNotebookItem remoteId for deletes/status queued before this field existed.
+    if (!payload.remoteId) {
+      const localItem = await localDb.get<any>('learning_notebook_items', item.entityId)
+      if (localItem?.remoteId) payload.remoteId = localItem.remoteId
+    }
   } else {
     const notebook = await localDb.get<any>('learning_notebooks', item.entityId)
     payload.remoteId = notebook?.remoteId ?? undefined

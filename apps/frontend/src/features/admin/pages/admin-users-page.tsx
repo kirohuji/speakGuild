@@ -5,7 +5,7 @@ import {
   Users, Search, Shield, ShieldAlert,
   Mail, Phone, Calendar, Loader2, ArrowLeft, CheckCircle2, XCircle,
   MessageSquare, Clapperboard, Star, Target, BarChart3, MonitorSmartphone, Link2,
-  GitBranch, TestTube2, Wifi, Clock3,
+  GitBranch, TestTube2, Wifi, Clock3, RefreshCw, ArrowUp, ArrowDown, ArrowLeftRight,
 } from 'lucide-react';
 import { Card, CardContent, CardHeader, CardTitle } from '@/components/ui/card';
 import { Button } from '@/components/ui/button';
@@ -20,12 +20,21 @@ import {
 } from '@/components/ui/dialog';
 import { Tabs, TabsContent, TabsList, TabsTrigger } from '@/components/ui/tabs';
 import { Progress } from '@/components/ui/progress';
+import {
+  Table,
+  TableBody,
+  TableCell,
+  TableHead,
+  TableHeader,
+  TableRow,
+} from '@/components/ui/table';
 import { cn } from '@/lib/cn';
 import {
   listUsers, getOnlineUsers, updateUserRole, getUserDetail, getUserAiUsage, getUserLearningOverview, getUserLoginHistory,
+  getUserSyncHistory,
   updateUserOtaTest,
   type AdminUser, type AdminUserDetail, type AdminUsersResult, type UserAiUsage, type AdminUserLearningOverview,
-  type AdminLoginHistoryResult, type AdminOnlineUser,
+  type AdminLoginHistoryResult, type AdminOnlineUser, type AdminSyncHistoryResult,
 } from '@/features/admin/api';
 import { AdminPagination } from '@/features/admin/components/admin-pagination';
 import { useAuth } from '@/providers/auth-provider';
@@ -173,6 +182,59 @@ const versionWithBuild = (version: string | null | undefined, build: string | nu
   if (!version && !build) return '暂无';
   if (version && build) return `v${version} (${build})`;
   return version ? `v${version}` : `Build ${build}`;
+};
+
+const fmtBytes = (bytes: number | null | undefined) => {
+  const value = Number(bytes);
+  if (!Number.isFinite(value) || value <= 0) return '—';
+  if (value < 1024) return `${value} B`;
+  if (value < 1024 * 1024) return `${(value / 1024).toFixed(1)} KB`;
+  return `${(value / (1024 * 1024)).toFixed(2)} MB`;
+};
+
+const syncDirectionMeta = (direction: string) => {
+  if (direction === 'push') {
+    return { label: '推送', Icon: ArrowUp, tone: 'bg-amber-500/10 text-amber-700 dark:text-amber-400' };
+  }
+  if (direction === 'pull') {
+    return { label: '拉取', Icon: ArrowDown, tone: 'bg-sky-500/10 text-sky-700 dark:text-sky-400' };
+  }
+  if (direction === 'snapshot') {
+    return { label: '快照', Icon: ArrowLeftRight, tone: 'bg-violet-500/10 text-violet-700 dark:text-violet-400' };
+  }
+  return { label: direction || '未知', Icon: RefreshCw, tone: 'bg-muted text-muted-foreground' };
+};
+
+const syncStatusLabel = (status: string, complete?: boolean | null) => {
+  const base = status === 'ok' ? '成功' : status === 'partial' ? '部分' : status === 'failed' ? '失败' : (status || '未知');
+  return complete === false ? `${base} · 未完成` : base;
+};
+
+const syncVolumeSummary = (row: {
+  direction: string;
+  itemCount: number;
+  syncedCount: number | null;
+  failedCount: number | null;
+  skippedCount: number | null;
+  changedCount: number | null;
+  deletedCount: number | null;
+  bytesIn: number | null;
+  bytesOut: number | null;
+  types?: string[];
+}) => {
+  const traffic = [row.bytesIn ? `↑${fmtBytes(row.bytesIn)}` : null, row.bytesOut ? `↓${fmtBytes(row.bytesOut)}` : null]
+    .filter(Boolean)
+    .join(' ');
+  let detail = '';
+  if (row.direction === 'push') {
+    detail = `${row.itemCount} 条 · 成${row.syncedCount ?? 0}/败${row.failedCount ?? 0}/跳${row.skippedCount ?? 0}`;
+  } else if (row.direction === 'pull') {
+    detail = `变更 ${row.changedCount ?? 0} · 删除 ${row.deletedCount ?? 0}`;
+  } else {
+    detail = row.itemCount ? `${row.itemCount} 条` : '冷启动快照';
+  }
+  const types = row.types?.length ? row.types.join(', ') : null;
+  return { detail, traffic: traffic || '—', types };
 };
 
 function StatDot({
@@ -690,6 +752,9 @@ function UserRow({
   const [otaNotes, setOtaNotes] = useState('');
   const [loginHistory, setLoginHistory] = useState<AdminLoginHistoryResult | null>(null);
   const [loginHistoryLoading, setLoginHistoryLoading] = useState(false);
+  const [syncHistory, setSyncHistory] = useState<AdminSyncHistoryResult | null>(null);
+  const [syncHistoryLoading, setSyncHistoryLoading] = useState(false);
+  const [syncDirectionFilter, setSyncDirectionFilter] = useState('');
   const loadedForOpenRef = useRef(false);
 
   const loadLoginHistory = async (page = 1, pageSize = loginHistory?.pageSize ?? 10) => {
@@ -701,17 +766,36 @@ function UserRow({
     }
   };
 
+  const loadSyncHistory = async (
+    page = 1,
+    pageSize = syncHistory?.pageSize ?? 20,
+    direction = syncDirectionFilter,
+  ) => {
+    setSyncHistoryLoading(true);
+    try {
+      setSyncHistory(await getUserSyncHistory(user.id, {
+        page,
+        pageSize,
+        direction: direction || undefined,
+      }));
+    } finally {
+      setSyncHistoryLoading(false);
+    }
+  };
+
   const loadDetail = useCallback(async () => {
     setDetailLoading(true);
     setLearningOverview(null);
     setLoginHistory(null);
+    setSyncHistory(null);
     setAiUsage(null);
     try {
-      const [d, overview, history, usage] = await Promise.all([
+      const [d, overview, history, usage, sync] = await Promise.all([
         getUserDetail(user.id),
         getUserLearningOverview(user.id).catch(() => null),
         getUserLoginHistory(user.id, { page: 1, pageSize: 10 }).catch(() => null),
         getUserAiUsage(user.id).catch(() => null),
+        getUserSyncHistory(user.id, { page: 1, pageSize: 20 }).catch(() => null),
       ]);
       setDetail(d);
       setAiUsage(usage);
@@ -723,6 +807,7 @@ function UserRow({
       setOtaNotes(d.mobileOtaTester?.notes || '');
       setLearningOverview(overview);
       setLoginHistory(history);
+      setSyncHistory(sync);
     } catch {
       setDetail(null);
     } finally {
@@ -925,7 +1010,7 @@ function UserRow({
               <aside className="flex min-h-0 flex-col border-r bg-muted/20">
                 <div className="border-b px-5 py-4">
                   <DialogTitle className="text-base">用户详情</DialogTitle>
-                  <DialogDescription className="mt-1 text-xs">账号状态、学习进度、设备与用量</DialogDescription>
+                  <DialogDescription className="mt-1 text-xs">账号状态、学习进度、设备、同步与用量</DialogDescription>
                 </div>
 
                 <div className="min-h-0 flex-1 space-y-5 overflow-y-auto px-5 py-5">
@@ -1079,9 +1164,10 @@ function UserRow({
               <section className="flex min-h-0 flex-col">
                 <Tabs defaultValue="learning" className="flex min-h-0 flex-1 flex-col">
                   <div className="border-b px-5 py-3">
-                    <TabsList className="grid w-full max-w-2xl grid-cols-4">
+                    <TabsList className="grid w-full max-w-3xl grid-cols-5">
                       <TabsTrigger value="learning">学习追踪</TabsTrigger>
                       <TabsTrigger value="access">设备账号</TabsTrigger>
+                      <TabsTrigger value="sync">同步记录</TabsTrigger>
                       <TabsTrigger value="ota">内测配置</TabsTrigger>
                       <TabsTrigger value="ai">AI 用量</TabsTrigger>
                     </TabsList>
@@ -1231,6 +1317,124 @@ function UserRow({
                             </div>
                           </div>
                         </div>
+                      </div>
+                    </TabsContent>
+
+                    <TabsContent value="sync" className="m-0 space-y-4">
+                      <div className="rounded-lg border">
+                        <div className="flex flex-wrap items-center justify-between gap-3 border-b px-4 py-3">
+                          <div>
+                            <p className="flex items-center gap-2 text-sm font-medium">
+                              <RefreshCw className="h-4 w-4 text-sky-500" />
+                              同步记录
+                            </p>
+                            <p className="mt-1 text-xs text-muted-foreground">
+                              服务端记录的 push / pull / snapshot，用于分析同步频率、设备与数据量
+                            </p>
+                          </div>
+                          <div className="flex items-center gap-2">
+                            <Select
+                              className="w-[140px]"
+                              value={syncDirectionFilter}
+                              onChange={(e) => {
+                                const next = e.target.value;
+                                setSyncDirectionFilter(next);
+                                void loadSyncHistory(1, syncHistory?.pageSize ?? 20, next);
+                              }}
+                            >
+                              <option value="">全部方向</option>
+                              <option value="push">推送</option>
+                              <option value="pull">拉取</option>
+                              <option value="snapshot">快照</option>
+                            </Select>
+                            <Badge variant="outline" className="text-xs">共 {syncHistory?.total ?? 0} 次</Badge>
+                          </div>
+                        </div>
+
+                        <div className="overflow-x-auto">
+                          <Table>
+                            <TableHeader>
+                              <TableRow>
+                                <TableHead className="w-[150px]">时间</TableHead>
+                                <TableHead className="w-[108px]">方向</TableHead>
+                                <TableHead>设备</TableHead>
+                                <TableHead>数据量</TableHead>
+                              </TableRow>
+                            </TableHeader>
+                            <TableBody>
+                              {syncHistoryLoading ? (
+                                <TableRow>
+                                  <TableCell colSpan={4} className="py-10 text-center text-sm text-muted-foreground">
+                                    <Loader2 className="mr-2 inline h-4 w-4 animate-spin" />
+                                    加载同步记录
+                                  </TableCell>
+                                </TableRow>
+                              ) : syncHistory?.list.length ? syncHistory.list.map((row) => {
+                                const direction = syncDirectionMeta(row.direction);
+                                const volume = syncVolumeSummary(row);
+                                const deviceTitle = row.deviceName || row.deviceModel || summarizeUserAgent(row.userAgent);
+                                const deviceMeta = [
+                                  platformLabel(row.platform),
+                                  [row.operatingSystem, row.osVersion].filter(Boolean).join(' '),
+                                  row.nativeVersion ? `App ${versionWithBuild(row.nativeVersion, row.nativeBuild)}` : null,
+                                  row.ipAddress,
+                                ].filter(Boolean).join(' · ');
+                                return (
+                                  <TableRow key={row.id}>
+                                    <TableCell className="align-top">
+                                      <p className="whitespace-nowrap text-xs tabular-nums">{fmtDateTime(row.createdAt)}</p>
+                                      <p className="mt-0.5 text-[11px] text-muted-foreground">
+                                        {row.durationMs != null ? `${row.durationMs} ms` : '—'}
+                                        {' · '}
+                                        <span className={cn(
+                                          row.status === 'failed' && 'text-rose-600',
+                                          row.status === 'partial' && 'text-amber-700',
+                                          row.status === 'ok' && 'text-emerald-700',
+                                        )}>
+                                          {syncStatusLabel(row.status, row.complete)}
+                                        </span>
+                                      </p>
+                                    </TableCell>
+                                    <TableCell className="align-top">
+                                      <span className={cn('inline-flex items-center gap-1 rounded-md px-2 py-1 text-xs font-medium', direction.tone)}>
+                                        <direction.Icon className="size-3.5" />
+                                        {direction.label}
+                                      </span>
+                                    </TableCell>
+                                    <TableCell className="align-top">
+                                      <p className="truncate text-sm font-medium">{deviceTitle}</p>
+                                      <p className="mt-0.5 truncate text-[11px] text-muted-foreground">{deviceMeta || '—'}</p>
+                                    </TableCell>
+                                    <TableCell className="align-top">
+                                      <p className="text-xs">{volume.detail}</p>
+                                      <p className="mt-0.5 text-[11px] tabular-nums text-muted-foreground">
+                                        {volume.traffic}
+                                        {volume.types ? ` · ${volume.types}` : ''}
+                                      </p>
+                                    </TableCell>
+                                  </TableRow>
+                                );
+                              }) : (
+                                <TableRow>
+                                  <TableCell colSpan={4} className="py-10 text-center text-sm text-muted-foreground">
+                                    暂无同步记录（部署后新产生的同步会落库）
+                                  </TableCell>
+                                </TableRow>
+                              )}
+                            </TableBody>
+                          </Table>
+                        </div>
+
+                        {syncHistory && (
+                          <AdminPagination
+                            total={syncHistory.total}
+                            page={syncHistory.page}
+                            pageSize={syncHistory.pageSize}
+                            pageSizes={[10, 20, 50, 100]}
+                            onPageChange={(page) => void loadSyncHistory(page, syncHistory.pageSize)}
+                            onPageSizeChange={(pageSize) => void loadSyncHistory(1, pageSize)}
+                          />
+                        )}
                       </div>
                     </TabsContent>
 

@@ -2,12 +2,22 @@ import { mergeContentSnapshots } from '../../common/content-snapshot';
 import { BadRequestException, ConflictException, NotFoundException } from '@nestjs/common';
 import { ExpressionType, Prisma } from '@prisma/client';
 
+const EXPRESSION_TYPES = new Set<string>(Object.values(ExpressionType));
+
+function resolveExpressionType(e: { kind: string; type?: string | null }): ExpressionType {
+  if (typeof e.type === 'string' && EXPRESSION_TYPES.has(e.type)) {
+    return e.type as ExpressionType;
+  }
+  return e.kind === 'pattern' ? ExpressionType.scene_phrase : (e.kind as ExpressionType);
+}
+
 async function resolveExpressionItem(
   tx: Prisma.TransactionClient,
   userId: string,
   e: {
     kind: string;
     text: string;
+    type?: string | null;
     remoteId?: string | null;
     meaning?: string | null;
     original?: string | null;
@@ -17,9 +27,11 @@ async function resolveExpressionItem(
     sourceId?: string | null;
     sourceSnapshot?: unknown;
   },
+  options?: { allowCreate?: boolean },
 ) {
-  const type: ExpressionType = e.kind === 'pattern' ? ExpressionType.scene_phrase : e.kind as ExpressionType;
+  const type = resolveExpressionType(e);
   const textKey = e.kind === 'word' ? { original: e.text } : { chunkText: e.text };
+  const allowCreate = options?.allowCreate !== false;
 
   if (typeof e.remoteId === 'string' && e.remoteId.trim()) {
     const byId = await tx.expressionItem.findFirst({
@@ -40,6 +52,17 @@ async function resolveExpressionItem(
   });
   if (any) return any;
 
+  // Fallback: same display text under another ExpressionType (e.g. error_sentence vs chunk).
+  if (e.kind !== 'word') {
+    const crossType = await tx.expressionItem.findFirst({
+      where: { userId, deletedAt: null, chunkText: e.text },
+      orderBy: { updatedAt: 'desc' },
+    });
+    if (crossType) return crossType;
+  }
+
+  if (!allowCreate) return null;
+
   return tx.expressionItem.create({
     data: {
       userId,
@@ -53,6 +76,27 @@ async function resolveExpressionItem(
       sourceSnapshot: (e.sourceSnapshot as Prisma.InputJsonValue | undefined) ?? Prisma.JsonNull,
     },
   });
+}
+
+async function findNotebookItemForUser(
+  tx: Prisma.TransactionClient,
+  userId: string,
+  notebookItemId: string,
+) {
+  return tx.learningNotebookItem.findFirst({
+    where: { id: notebookItemId, notebook: { userId } },
+    include: { expressionItem: true },
+  });
+}
+
+function acknowledgeMutation(
+  tx: Prisma.TransactionClient,
+  userId: string,
+  clientMutationId: string,
+  remoteItem: any,
+) {
+  const result = JSON.parse(JSON.stringify({ handled: true, remoteId: remoteItem.id, remoteItem }));
+  return tx.notebookSyncReceipt.create({ data: { userId, clientMutationId, result } }).then(() => result);
 }
 
 // Receipts and state changes share a transaction: a lost response is safe to retry.
@@ -125,27 +169,109 @@ export async function applyNotebookMutation(tx: Prisma.TransactionClient, userId
     }
     const e = p.entry;
     if (!e || !['word', 'chunk', 'pattern'].includes(e.kind) || typeof e.text !== 'string' || !e.text.trim()) throw new BadRequestException('Invalid expression');
-    let expression = await resolveExpressionItem(tx, userId, e);
-    if (!p.deleted && (expression.deletedAt || e.sourceSnapshot)) expression = await tx.expressionItem.update({ where: { id: expression.id }, data: {
-      deletedAt: null,
-      ...(e.sourceSnapshot && typeof e.sourceSnapshot === 'object' ? { sourceSnapshot: mergeContentSnapshots(expression.sourceSnapshot, e.sourceSnapshot) as Prisma.InputJsonValue } : {}),
-      ...(!expression.sourceType && e.sourceType ? { sourceType: e.sourceType } : {}),
-      ...(!expression.sourceId && e.sourceId ? { sourceId: e.sourceId } : {}),
-    } });
-    const where = { notebookId_expressionItemId: { notebookId: notebook.id, expressionItemId: expression.id } };
-    const existing = await tx.learningNotebookItem.findUnique({ where });
-    // Idempotent delete: already soft-deleted on server — acknowledge without version conflict.
-    if (existing?.deletedAt && p.deleted) {
-      const result = JSON.parse(JSON.stringify({ handled: true, remoteId: existing.id, remoteItem: existing }));
-      await tx.notebookSyncReceipt.create({ data: { userId, clientMutationId: item.clientMutationId!, result } });
-      return result;
-    }
-    if (existing) assertVersion(existing);
     if (!['learning', 'reviewing', 'mastered', 'activated'].includes(p.masteryStatus)) throw new BadRequestException('Invalid mastery status');
-    const data = { masteryStatus: p.intent === 'join' && existing && !existing.deletedAt ? existing.masteryStatus : p.masteryStatus, deletedAt: p.deleted ? new Date() : null };
-    remoteItem = await tx.learningNotebookItem.upsert({ where,
+
+    // Prefer LearningNotebookItem id (payload / predecessor), never entry.remoteId (ExpressionItem).
+    const notebookItemRemoteId =
+      (typeof previous?.remoteId === 'string' && previous.remoteId.trim())
+      || (typeof p.remoteId === 'string' && p.remoteId.trim())
+      || null;
+
+    if (p.deleted && notebookItemRemoteId) {
+      const byId = await findNotebookItemForUser(tx, userId, notebookItemRemoteId);
+      if (byId) {
+        if (byId.deletedAt) {
+          return acknowledgeMutation(tx, userId, item.clientMutationId!, byId);
+        }
+        assertVersion(byId);
+        remoteItem = await tx.learningNotebookItem.update({
+          where: { id: byId.id },
+          data: { deletedAt: new Date(), version: { increment: 1 } },
+          include: { expressionItem: true },
+        });
+        return acknowledgeMutation(tx, userId, item.clientMutationId!, remoteItem);
+      }
+    }
+
+    let expression = await resolveExpressionItem(tx, userId, e, { allowCreate: !p.deleted });
+    if (p.deleted && !expression) {
+      // Nothing to delete — do not create ExpressionItem / shadow association.
+      const ghost = {
+        id: notebookItemRemoteId || item.entityId,
+        notebookId: notebook.id,
+        deletedAt: new Date().toISOString(),
+        updatedAt: new Date().toISOString(),
+        version: 0,
+        alreadyGone: true,
+      };
+      return acknowledgeMutation(tx, userId, item.clientMutationId!, ghost);
+    }
+    if (!expression) throw new BadRequestException('Invalid expression');
+
+    if (!p.deleted && (expression.deletedAt || e.sourceSnapshot)) {
+      expression = await tx.expressionItem.update({
+        where: { id: expression.id },
+        data: {
+          deletedAt: null,
+          ...(e.sourceSnapshot && typeof e.sourceSnapshot === 'object'
+            ? { sourceSnapshot: mergeContentSnapshots(expression.sourceSnapshot, e.sourceSnapshot) as Prisma.InputJsonValue }
+            : {}),
+          ...(!expression.sourceType && e.sourceType ? { sourceType: e.sourceType } : {}),
+          ...(!expression.sourceId && e.sourceId ? { sourceId: e.sourceId } : {}),
+        },
+      });
+    }
+
+    const where = { notebookId_expressionItemId: { notebookId: notebook.id, expressionItemId: expression.id } };
+    const existing = await tx.learningNotebookItem.findUnique({
+      where,
+      include: { expressionItem: true },
+    });
+
+    // Idempotent delete: already soft-deleted — acknowledge without version conflict.
+    if (existing?.deletedAt && p.deleted) {
+      return acknowledgeMutation(tx, userId, item.clientMutationId!, existing);
+    }
+
+    if (p.deleted) {
+      if (!existing) {
+        // Association for this expression is gone; do not upsert-create a tombstone row.
+        const ghost = {
+          id: notebookItemRemoteId || item.entityId,
+          notebookId: notebook.id,
+          expressionItemId: expression.id,
+          deletedAt: new Date().toISOString(),
+          updatedAt: new Date().toISOString(),
+          version: 0,
+          alreadyGone: true,
+          expressionItem: expression,
+        };
+        return acknowledgeMutation(tx, userId, item.clientMutationId!, ghost);
+      }
+      assertVersion(existing);
+      remoteItem = await tx.learningNotebookItem.update({
+        where: { id: existing.id },
+        data: { deletedAt: new Date(), version: { increment: 1 } },
+        include: { expressionItem: true },
+      });
+      return acknowledgeMutation(tx, userId, item.clientMutationId!, remoteItem);
+    }
+
+    if (existing) assertVersion(existing);
+    const data = {
+      masteryStatus: p.intent === 'join' && existing && !existing.deletedAt ? existing.masteryStatus : p.masteryStatus,
+      deletedAt: null as Date | null,
+    };
+    remoteItem = await tx.learningNotebookItem.upsert({
+      where,
       create: { notebookId: notebook.id, expressionItemId: expression.id, ...data },
-      update: { ...data, version: { increment: 1 }, ...(!p.deleted && existing?.deletedAt ? { reviewCount: 0, intervalDays: 0, easeFactor: 2.5, lapseCount: 0, lastReviewedAt: null, nextReviewAt: null } : {}) },
+      update: {
+        ...data,
+        version: { increment: 1 },
+        ...(existing?.deletedAt
+          ? { reviewCount: 0, intervalDays: 0, easeFactor: 2.5, lapseCount: 0, lastReviewedAt: null, nextReviewAt: null }
+          : {}),
+      },
       include: { expressionItem: true },
     });
   }

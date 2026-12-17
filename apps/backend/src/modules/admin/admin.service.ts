@@ -481,6 +481,60 @@ export class AdminService {
     return { list, total, page, pageSize };
   }
 
+  async getUserSyncHistory(userId: string, pagination: PaginationDto, direction?: string) {
+    const user = await this.prisma.user.findUnique({ where: { id: userId }, select: { id: true } });
+    if (!user) throw new NotFoundException('用户不存在');
+
+    const page = pagination.page ?? 1;
+    const pageSize = Math.min(pagination.pageSize ?? 20, 100);
+    const where: { userId: string; direction?: string } = { userId };
+    if (direction && ['push', 'pull', 'snapshot'].includes(direction)) {
+      where.direction = direction;
+    }
+
+    const [list, total] = await this.prisma.$transaction([
+      this.prisma.userSyncEvent.findMany({
+        where,
+        select: {
+          id: true,
+          direction: true,
+          status: true,
+          itemCount: true,
+          syncedCount: true,
+          failedCount: true,
+          skippedCount: true,
+          changedCount: true,
+          deletedCount: true,
+          bytesIn: true,
+          bytesOut: true,
+          durationMs: true,
+          complete: true,
+          types: true,
+          ipAddress: true,
+          userAgent: true,
+          platform: true,
+          deviceId: true,
+          deviceModel: true,
+          deviceName: true,
+          manufacturer: true,
+          operatingSystem: true,
+          osVersion: true,
+          nativeBuild: true,
+          nativeVersion: true,
+          bundleVersion: true,
+          meta: true,
+          createdAt: true,
+        },
+        orderBy: { createdAt: 'desc' },
+        skip: (page - 1) * pageSize,
+        take: pageSize,
+      }),
+      this.prisma.userSyncEvent.count({ where }),
+    ]);
+
+    return { list, total, page, pageSize };
+  }
+
   async updateUserOtaTest(userId: string, dto: UpdateUserOtaTestDto) {
     const user = await this.prisma.user.findUnique({ where: { id: userId }, select: { id: true } });
     if (!user) {

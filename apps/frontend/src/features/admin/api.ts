@@ -177,6 +177,44 @@ export interface AdminLoginHistoryResult {
   pageSize: number;
 }
 
+export interface AdminSyncHistoryItem {
+  id: string;
+  direction: 'push' | 'pull' | 'snapshot' | string;
+  status: string;
+  itemCount: number;
+  syncedCount: number | null;
+  failedCount: number | null;
+  skippedCount: number | null;
+  changedCount: number | null;
+  deletedCount: number | null;
+  bytesIn: number | null;
+  bytesOut: number | null;
+  durationMs: number | null;
+  complete: boolean | null;
+  types: string[];
+  ipAddress: string | null;
+  userAgent: string | null;
+  platform: string | null;
+  deviceId: string | null;
+  deviceModel: string | null;
+  deviceName: string | null;
+  manufacturer: string | null;
+  operatingSystem: string | null;
+  osVersion: string | null;
+  nativeBuild: string | null;
+  nativeVersion: string | null;
+  bundleVersion: string | null;
+  meta: Record<string, unknown> | null;
+  createdAt: string;
+}
+
+export interface AdminSyncHistoryResult {
+  list: AdminSyncHistoryItem[];
+  total: number;
+  page: number;
+  pageSize: number;
+}
+
 export interface AdminMember {
   id: string;
   userId: string;
@@ -276,6 +314,13 @@ export async function getUserDetail(id: string) {
 
 export async function getUserLoginHistory(id: string, params: { page?: number; pageSize?: number }) {
   return get<AdminLoginHistoryResult>(`/admin/users/${id}/login-history`, params);
+}
+
+export async function getUserSyncHistory(
+  id: string,
+  params: { page?: number; pageSize?: number; direction?: string },
+) {
+  return get<AdminSyncHistoryResult>(`/admin/users/${id}/sync-history`, params);
 }
 
 export async function getUserLearningOverview(id: string) {

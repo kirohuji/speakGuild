@@ -79,6 +79,44 @@ describe('local notebook mutations', () => {
     expect(queue).toHaveLength(6)
     expect(new Set(queue.map((op: any) => op.clientMutationId)).size).toBe(6)
   })
+  it('queues LearningNotebookItem.remoteId on delete and enriches push payload', async () => {
+    const book = await notebooks.create('Offline')
+    await dependencies.db.put('learning_notebooks', {
+      ...(await dependencies.db.get('learning_notebooks', book.id)),
+      remoteId: book.id,
+      syncStatus: 'synced',
+    })
+    for (const op of await dependencies.db.list('outbox')) {
+      await dependencies.db.put('outbox', { ...op, status: 'synced' })
+    }
+    await notebooks.addEntry(entry, [book.id])
+    for (const op of await dependencies.db.list('outbox')) {
+      if (op.status !== 'synced') await dependencies.db.put('outbox', { ...op, status: 'synced' })
+    }
+    const link = (await dependencies.db.findByIndex('learning_notebook_items', 'notebook_id', book.id))
+      .find((row: any) => row.expressionEntryId === entry.id)
+    await dependencies.db.put('learning_notebook_items', {
+      ...link,
+      remoteId: 'association-server-id',
+      remoteVersion: 1,
+      remoteUpdatedAt: '2026-11-17T01:00:00.000Z',
+      syncStatus: 'synced',
+      lastMutationId: undefined,
+    })
+    await notebooks.removeCachedNotebookItem(link.id)
+    const removeOp = (await dependencies.db.list('outbox')).find((op: any) =>
+      op.entityType === 'notebook_item' && op.payload?.deleted)
+    expect(removeOp.payload.remoteId).toBe('association-server-id')
+    // Legacy outbox without top-level remoteId still gets it from local row at push time.
+    await dependencies.db.put('outbox', {
+      ...removeOp,
+      payload: { ...removeOp.payload, remoteId: undefined, predecessor: null },
+    })
+    const prepared = await prepareNotebookPushItem(await dependencies.db.get('outbox', removeOp.id))
+    expect(prepared?.payload.remoteId).toBe('association-server-id')
+    expect(prepared?.payload.notebookId).toBe(book.id)
+  })
+
   it('keeps shared content when deleting one notebook', async () => {
     const first = await notebooks.create('First'), second = await notebooks.create('Second')
     await notebooks.addEntry(entry, [first.id, second.id])

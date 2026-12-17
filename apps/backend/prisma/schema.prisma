@@ -125,6 +125,7 @@ model User {
   referredBy              Referral?
   feedbacks               Feedback[]
   contentIssues           ContentIssue[]
+  syncEvents              UserSyncEvent[]
   mobileOtaTester         MobileOtaTester?
   loginLogs               UserLoginLog[]
   operationLogs           UserOperationLog[]
@@ -2692,6 +2693,44 @@ model NotebookSyncReceipt {
 
   @@id([userId, clientMutationId])
   @@map("notebook_sync_receipt")
+}
+
+/// Server-side audit of user offline sync requests (push / pull / snapshot).
+model UserSyncEvent {
+  id           String   @id @default(cuid())
+  userId       String
+  user         User     @relation(fields: [userId], references: [id], onDelete: Cascade)
+  direction    String
+  status       String   @default("ok")
+  itemCount    Int      @default(0)
+  syncedCount  Int?
+  failedCount  Int?
+  skippedCount Int?
+  changedCount Int?
+  deletedCount Int?
+  bytesIn      Int?
+  bytesOut     Int?
+  durationMs   Int?
+  complete     Boolean?
+  types        String[] @default([])
+  ipAddress    String?
+  userAgent    String?
+  platform     String?
+  deviceId     String?
+  deviceModel  String?
+  deviceName   String?
+  manufacturer String?
+  operatingSystem String?
+  osVersion    String?
+  nativeBuild  String?
+  nativeVersion String?
+  bundleVersion String?
+  meta         Json?
+  createdAt    DateTime @default(now())
+
+  @@index([userId, createdAt(sort: Desc)])
+  @@index([direction, createdAt(sort: Desc)])
+  @@map("user_sync_event")
 }
 
 model OfflineModelVersion {

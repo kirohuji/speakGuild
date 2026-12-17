@@ -63,6 +63,17 @@ export class AdminController {
     return this.adminService.getUserLoginHistory(id, pagination);
   }
 
+  @Get('users/:id/sync-history')
+  async getUserSyncHistory(
+    @Req() req: Request,
+    @Param('id') id: string,
+    @Query() pagination: PaginationDto,
+    @Query('direction') direction?: string,
+  ) {
+    await this.requireAdmin(req);
+    return this.adminService.getUserSyncHistory(id, pagination, direction);
+  }
+
   // ─── 用户操作日志 ──────────────────────────────────────────
 
   @Get('operation-logs')
