@@ -1,4 +1,10 @@
 /** @type {import('electron-builder').Configuration} */
+const unsigned = process.env.MANYU_MAC_UNSIGNED === '1'
+
+// electron-builder: omit "Developer ID Application:" prefix (it adds it).
+const macIdentity =
+  process.env.CSC_NAME || process.env.MANYU_MAC_IDENTITY || 'yd zheng (7JB945M6KZ)'
+
 module.exports = {
   appId: 'lourd.manyu.app',
   productName: '漫语町',
@@ -12,6 +18,7 @@ module.exports = {
   electronDownload: {
     mirror: 'https://npmmirror.com/mirrors/electron/',
   },
+  afterSign: unsigned ? undefined : 'scripts/notarize.cjs',
   win: {
     icon: 'assets/icon.png',
     // 安装包固定名，不带版本号：漫语町 Setup.exe
@@ -28,8 +35,12 @@ module.exports = {
     ],
     // 漫语町-x64.dmg（Intel）/ 漫语町-arm64.dmg（Apple Silicon）
     artifactName: '${productName}-${arch}.${ext}',
-    // 本机未配置 Apple Developer 证书时仍可出包；正式分发再签名公证
-    identity: null,
+    // MANYU_MAC_UNSIGNED=1 → 跳过签名（本机无证书时）
+    identity: unsigned ? null : macIdentity,
+    hardenedRuntime: !unsigned,
+    gatekeeperAssess: false,
+    entitlements: 'entitlements.mac.plist',
+    entitlementsInherit: 'entitlements.mac.plist',
   },
   linux: {
     icon: 'assets/icon.png',

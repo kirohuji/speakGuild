@@ -100,6 +100,31 @@ pnpm --filter @manyu/frontend ota:pack:electron
 pnpm --filter @manyu/frontend exec cap sync @capawesome/capacitor-electron
 ```
 
+### 4.1 macOS 签名与公证
+
+本机需有 **Developer ID Application**（与 iOS 同一 Team `7JB945M6KZ`）。默认会用钥匙串里的该证书签名；`afterSign` 在提供 Apple 凭据时自动公证。
+
+```bash
+export APPLE_ID='your@email.com'
+export APPLE_APP_SPECIFIC_PASSWORD='xxxx-xxxx-xxxx-xxxx'  # appleid.apple.com → App专用密码
+export APPLE_TEAM_ID='7JB945M6KZ'                        # 可选，脚本有默认值
+
+pnpm --filter @manyu/frontend electron:pack
+```
+
+| 环境变量 | 作用 |
+|----------|------|
+| `APPLE_ID` + `APPLE_APP_SPECIFIC_PASSWORD` | 启用公证；缺一则只签名、跳过公证 |
+| `MANYU_MAC_UNSIGNED=1` | 强制不签名（本机调试） |
+| `CSC_NAME` / `MANYU_MAC_IDENTITY` | 覆盖默认签名身份（SHA-1 或证书全名） |
+
+公证完成后可对 dmg staple（可选，便于离线 Gatekeeper）：
+
+```bash
+xcrun stapler staple "apps/frontend/electron/dist/漫语町-arm64.dmg"
+xcrun stapler staple "apps/frontend/electron/dist/漫语町-x64.dmg"
+```
+
 ---
 
 ## 5. 验证清单

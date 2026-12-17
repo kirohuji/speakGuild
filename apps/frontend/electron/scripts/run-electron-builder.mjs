@@ -13,6 +13,8 @@ process.env.ELECTRON_BUILDER_BINARIES_MIRROR ??=
   'https://npmmirror.com/mirrors/electron-builder-binaries/'
 // Avoid ~/Library/Caches/electron-builder when it is root-owned (EACCES on icon tooling).
 process.env.ELECTRON_BUILDER_CACHE ??= join(root, '.cache', 'electron-builder')
+// Same Apple team as iOS (DEVELOPMENT_TEAM / APPLE_TEAM_ID).
+process.env.APPLE_TEAM_ID ??= '7JB945M6KZ'
 
 console.log('[electron-builder] ELECTRON_MIRROR=', process.env.ELECTRON_MIRROR)
 console.log(
@@ -22,6 +24,14 @@ console.log(
 console.log(
   '[electron-builder] ELECTRON_BUILDER_CACHE=',
   process.env.ELECTRON_BUILDER_CACHE,
+)
+console.log(
+  '[electron-builder] mac unsigned=',
+  process.env.MANYU_MAC_UNSIGNED === '1',
+)
+console.log(
+  '[electron-builder] notarize creds=',
+  Boolean(process.env.APPLE_ID && process.env.APPLE_APP_SPECIFIC_PASSWORD),
 )
 
 const result = spawnSync(
