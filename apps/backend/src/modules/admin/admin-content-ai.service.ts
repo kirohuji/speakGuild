@@ -5,6 +5,7 @@ import { LlmProviderFactory } from '../../common/llm/llm-provider.factory';
 import { AiModelService } from '../ai-model/ai-model.service';
 import { DESCRIPTION_LAYOUT_RULE } from './description-layout';
 import { LEARNER_EXAMPLE_RULE, normalizeTeachingDescription, normalizeTeachingExamples, teachingDescriptionIssue, teachingExamplesIssue } from './learning-content-quality';
+import { DRILL_TRANSLATION_ITEM_CONTRACT } from '../practice-ai/prompts/drill-hints.prompt';
 
 export type LearningField = 'description' | 'examples';
 export interface LearningFieldInput {
@@ -158,7 +159,7 @@ export class AdminContentAiService {
 
   /**
    * 就地重写一道 warmup pipeline 题目（prompt / expectedAnswer 等），对齐 target / chunk / pattern。
-   * 供内容纠错核实通过后立即修库使用。
+   * 供内容纠错核实通过后立即修库使用。规则与批量生成共用翻译契约，避免串题乱写。
    */
   async rewriteWarmupPipelineItem(input: {
     stepType?: string;
@@ -168,35 +169,240 @@ export class AdminContentAiService {
     issueType: string;
     userNote?: string | null;
     context?: Record<string, unknown> | null;
+    parentStep?: Record<string, unknown> | null;
+    /** 本话题 pipeline 里已有的中英句子，修复结果不得复用/近义复写 */
+    avoidSentences?: string[];
   }): Promise<Record<string, unknown>> {
     const model = await this.getLlmModel();
-    const prompt = `You are fixing a broken English warmup practice item for Chinese learners.
-Issue type: ${input.issueType}
-Step type: ${input.stepType ?? 'unknown'}
-Target / required expression that the learner MUST produce: ${JSON.stringify(input.targetText ?? '')}
-Required words: ${JSON.stringify(input.requiredWords ?? [])}
-User note: ${JSON.stringify(input.userNote ?? '')}
-Reported context: ${JSON.stringify(input.context ?? {})}
-Current item JSON:
-${JSON.stringify(input.item)}
+    const direction = String(
+      input.parentStep?.direction
+      ?? input.context?.direction
+      ?? (input.item as any)?.direction
+      ?? '',
+    );
+    const avoidList = (input.avoidSentences ?? [])
+      .map((s) => String(s || '').trim())
+      .filter(Boolean)
+      .slice(0, 60);
 
-Fix the item so:
-1. The expected English answer (en / answer / expectedAnswer fields as present) MUST naturally include the target expression / required words.
-2. The Chinese prompt (zh / prompt) must match the intended meaning of that answer.
-3. Keep the same JSON shape and keys; only correct broken fields.
-4. Do not invent unrelated new keys. Preserve id, audioAssetId, imageUrl, direction, levels structure when present.
-5. Return one raw JSON object of the full corrected item. No markdown.`;
-    const response = await generateText({
-      model,
-      temperature: 0.2,
-      maxOutputTokens: 1200,
-      prompt,
-    });
-    const parsed = this.parseJsonText(response.text);
-    if (!parsed || typeof parsed !== 'object' || Array.isArray(parsed)) {
-      throw new BadRequestException('题目修复结果格式无效');
+    const slimParent = {
+      type: input.parentStep?.type ?? null,
+      title: input.parentStep?.title ?? null,
+      pattern: input.parentStep?.pattern ?? null,
+      patternMeaning: input.parentStep?.patternMeaning ?? null,
+      chunk: input.parentStep?.chunk ?? null,
+      vocabWord: input.parentStep?.vocabWord ?? null,
+      direction: (input.parentStep?.direction as string | undefined) || direction || null,
+      requiredFormLabel: input.parentStep?.requiredFormLabel ?? null,
+      itemIndex: input.parentStep?.itemIndex ?? null,
+      siblingPreviews: Array.isArray(input.parentStep?.siblingFormLabels)
+        ? input.parentStep.siblingFormLabels
+        : [],
+    };
+    const isZhToEn = String(slimParent.direction || direction) === 'zh_to_en';
+    const formLabel = String(slimParent.requiredFormLabel || '').trim();
+    const schemaHint = isZhToEn
+      ? (formLabel
+        ? `{"zh":"中文题干。（${formLabel}）","answer":"English answer","hint":"yesterday；on radio"}`
+        : '{"zh":"中文题干","answer":"English answer","hint":"yesterday；on radio"}')
+      : (formLabel
+        ? `{"en":"English prompt","answer":"中文答案。（${formLabel}）","hint":"yesterday；on radio"}`
+        : '{"en":"English prompt","answer":"中文答案","hint":"yesterday；on radio"}');
+
+    // 不要把坏题当“改写模板”，否则模型只会微调旧句 → 必重复
+    const brokenReason = {
+      issueType: input.issueType,
+      userNote: input.userNote ?? null,
+      wrongZh: typeof (input.item as any)?.zh === 'string' ? (input.item as any).zh : null,
+      wrongEn: typeof (input.item as any)?.en === 'string' ? (input.item as any).en : null,
+      wrongAnswer: typeof (input.item as any)?.answer === 'string' ? (input.item as any).answer : null,
+    };
+
+    const buildPrompt = (extraAvoidHint?: string) => `Create ONE brand-new warmup translation item. Return ONLY raw JSON, no markdown.
+
+${DRILL_TRANSLATION_ITEM_CONTRACT}
+
+Teaching target that MUST appear in the English side: ${JSON.stringify(input.targetText ?? '')}
+Required grammar/form role: ${JSON.stringify(formLabel || 'keep natural for the group')}
+Direction: ${JSON.stringify(slimParent.direction)}
+Group meta: ${JSON.stringify({ type: slimParent.type, title: slimParent.title, pattern: slimParent.pattern, chunk: slimParent.chunk, vocabWord: slimParent.vocabWord })}
+Sibling items already in this group (do not reuse their scenarios): ${JSON.stringify(slimParent.siblingPreviews)}
+Why the old item was rejected (do NOT repair/reuse its wording or scene): ${JSON.stringify(brokenReason)}
+Forbidden sentences already in this topic (zero tolerance for near-paraphrase): ${JSON.stringify(avoidList)}
+${extraAvoidHint ? `Retry reason: ${extraAvoidHint}` : ''}
+
+Hard novelty rules:
+- Output schema exactly like: ${schemaHint}
+- Invent a NEW everyday scenario. Change speaker + place/object + communicative move vs every forbidden/sibling sentence.
+- Same topic words like "program/programme + countries + broadcast" count as DUPLICATE even if numbers/time words change.
+- Keep only the teaching target; never introduce a different verb/chunk (no quit/bet/etc.).
+- Faithful zh↔answer (or en↔answer). Hint = non-target footholds only.
+- JSON only.`;
+
+    const EN_STOP = new Set([
+      'the', 'a', 'an', 'to', 'of', 'in', 'on', 'at', 'for', 'from', 'with', 'and', 'or', 'but',
+      'is', 'are', 'was', 'were', 'be', 'been', 'being', 'have', 'has', 'had', 'do', 'did', 'does',
+      'this', 'that', 'these', 'those', 'it', 'its', 'they', 'them', 'their', 'we', 'our', 'you', 'your',
+      'i', 'my', 'me', 'he', 'she', 'his', 'her', 'last', 'this', 'very', 'already', 'every', 'several',
+      'three', 'two', 'one', 'many', 'much', 'month', 'night', 'morning', 'evening', 'yesterday', 'today',
+      'week', 'year', 'ago',
+    ]);
+    const ZH_STOP = new Set('的了在是我和与及或被把就都也还很太着过吗呢吧啊一二三四五六七八九十多个几上中下昨今明早晚年月周天日'.split(''));
+
+    const normalize = (value: string) => value
+      .normalize('NFKC')
+      .toLowerCase()
+      .replace(/[’‘]/g, "'")
+      .replace(/programme/g, 'program')
+      .replace(/（[^）]*）|\([^)]*\)/g, ' ')
+      .replace(/[.!?。！？,，、；;:：'"“”‘’()（）\[\]{}`]/gu, ' ')
+      .replace(/\s+/g, ' ')
+      .trim();
+
+    const targetTokens = normalize(String(input.targetText ?? ''))
+      .split(/[\s/|]+/)
+      .map((t) => t.trim())
+      .filter((t) => t.length > 1);
+
+    const itemTexts = (item: Record<string, unknown>) => (
+      [item.zh, item.en, item.answer, item.expectedAnswer, item.prompt]
+        .map((v) => (typeof v === 'string' ? normalize(v) : ''))
+        .filter(Boolean)
+    );
+
+    const contentTokens = (text: string) => {
+      const out = new Set<string>();
+      // English words
+      for (const w of text.split(/\s+/)) {
+        if (w.length < 3) continue;
+        if (EN_STOP.has(w)) continue;
+        if (targetTokens.includes(w)) continue;
+        out.add(w);
+      }
+      // Chinese content chars (skip stops / target latin)
+      const compact = text.replace(/[a-z0-9\s/'£$%+-]/gi, '');
+      for (const ch of compact) {
+        if (ZH_STOP.has(ch)) continue;
+        if (/[\u4e00-\u9fff]/.test(ch)) out.add(ch);
+      }
+      return out;
+    };
+
+    const jaccard = (a: Set<string>, b: Set<string>) => {
+      if (!a.size || !b.size) return 0;
+      let shared = 0;
+      for (const x of a) if (b.has(x)) shared += 1;
+      return shared / (a.size + b.size - shared);
+    };
+
+    const overlapsAvoid = (candidate: Record<string, unknown>, forbidden: string[]) => {
+      const texts = itemTexts(candidate);
+      if (!texts.length) return 'empty';
+      const banned = forbidden.map(normalize).filter(Boolean);
+      for (const text of texts) {
+        const contentA = contentTokens(text);
+        for (const other of banned) {
+          if (!other) continue;
+          if (text === other) return text;
+          if (text.length >= 8 && other.length >= 8 && (text.includes(other) || other.includes(text))) {
+            return text;
+          }
+          // 内容词骨架重合：拦住「节目/国家/播出」换数字时间的假新题
+          const contentB = contentTokens(other);
+          const score = jaccard(contentA, contentB);
+          if (contentA.size >= 3 && contentB.size >= 3 && score >= 0.34) {
+            return text;
+          }
+          // 英文内容词共享比例
+          const enA = [...contentA].filter((t) => /^[a-z]+$/i.test(t));
+          const enB = [...contentB].filter((t) => /^[a-z]+$/i.test(t));
+          if (enA.length >= 2 && enB.length >= 2) {
+            const setB = new Set(enB);
+            const shared = enA.filter((w) => setB.has(w)).length;
+            if (shared / Math.min(enA.length, enB.length) >= 0.5) return text;
+          }
+        }
+      }
+      return null;
+    };
+
+    let lastRejectHint = '';
+    let merged: Record<string, unknown> | null = null;
+    let lastParseError = '';
+    for (let attempt = 0; attempt < 5; attempt += 1) {
+      const response = await generateText({
+        model,
+        temperature: Math.min(0.85, 0.55 + attempt * 0.08),
+        maxOutputTokens: 500,
+        prompt: buildPrompt(lastRejectHint || undefined),
+      });
+      let parsed: any = null;
+      try {
+        parsed = this.parseJsonText(response.text);
+      } catch (error: any) {
+        lastParseError = error?.message || 'AI 输出不是有效 JSON';
+        lastRejectHint = `Previous output was not valid JSON. Return ONLY ${schemaHint}`;
+        continue;
+      }
+      if (!parsed || typeof parsed !== 'object' || Array.isArray(parsed)) {
+        lastParseError = 'AI 输出不是有效 JSON 对象';
+        lastRejectHint = `Return a single JSON object shaped like ${schemaHint}`;
+        continue;
+      }
+
+      // 只合并题面字段，避免模型塞进整组 step / 脏字段
+      const patch: Record<string, unknown> = {};
+      for (const key of ['zh', 'en', 'answer', 'expectedAnswer', 'prompt', 'hint']) {
+        if (typeof parsed[key] === 'string' && parsed[key].trim()) patch[key] = parsed[key].trim();
+      }
+      if (!Object.keys(patch).length) {
+        lastRejectHint = `Missing zh/en/answer fields. Return ${schemaHint}`;
+        continue;
+      }
+      // 方向字段自洽：zh_to_en 不要残留 en；en_to_zh 不要残留 zh
+      if (isZhToEn) {
+        if (!patch.zh || !patch.answer) {
+          lastRejectHint = 'zh_to_en requires both "zh" and "answer".';
+          continue;
+        }
+        delete (patch as any).en;
+      } else {
+        if (!patch.en || !patch.answer) {
+          lastRejectHint = 'en_to_zh requires both "en" and "answer".';
+          continue;
+        }
+        delete (patch as any).zh;
+      }
+
+      const next = { ...input.item, ...patch } as Record<string, unknown>;
+      delete (next as any).items;
+      delete (next as any).pattern;
+      delete (next as any).patternMeaning;
+      delete (next as any).title;
+      delete (next as any).type;
+      // 文本变了则清掉旧音频，后续按需重生
+      if (typeof input.item.audioUrl === 'string' || typeof input.item.audioAssetId === 'string') {
+        const oldText = itemTexts(input.item).join('|');
+        const newText = itemTexts(next).join('|');
+        if (oldText !== newText) {
+          delete (next as any).audioUrl;
+          delete (next as any).audioAssetId;
+        }
+      }
+
+      const dup = overlapsAvoid(next, avoidList);
+      if (dup) {
+        lastRejectHint = `Rejected duplicate/near-duplicate: ${JSON.stringify(dup)}. Invent a different scenario.`;
+        continue;
+      }
+      merged = next;
+      break;
     }
-    return { ...input.item, ...parsed };
+
+    if (!merged) {
+      throw new BadRequestException(lastParseError || '题目修复结果与已有题目重复或格式无效，请再试一次');
+    }
+    return merged;
   }
 
   /** Shared by the insight repair button and backend field regeneration. */
@@ -274,23 +480,46 @@ ${JSON.stringify({ ...(input.fields.includes('description') ? { description: '�
   }
 
   private parseJsonText(text: string) {
-    const cleaned = text
-      .replace(/```json\s*/gi, '')
-      .replace(/```\s*/g, '')
-      .replace(/\/\/[^\n]*/g, '')
-      .replace(/\/\*[\s\S]*?\*\//g, '')
-      .trim();
-    try {
-      return JSON.parse(cleaned);
-    } catch {
-      // 容错：截取第一个 { 到最后一个 } 再解析，避免 AI 输出多余文字导致整次调用作废
-      const start = cleaned.indexOf('{');
-      const end = cleaned.lastIndexOf('}');
-      if (start >= 0 && end > start) {
-        return JSON.parse(cleaned.slice(start, end + 1));
+    const tryParse = (raw: string) => {
+      const cleaned = raw
+        .replace(/```json\s*/gi, '')
+        .replace(/```\s*/g, '')
+        .replace(/^\s*json\s*/i, '')
+        .replace(/\/\/[^\n]*/g, '')
+        .replace(/\/\*[\s\S]*?\*\//g, '')
+        .replace(/[“”]/g, '"')
+        .replace(/[‘’]/g, "'")
+        // 尾逗号：{"a":1,} / [1,2,]
+        .replace(/,\s*([}\]])/g, '$1')
+        .trim();
+      try {
+        return JSON.parse(cleaned);
+      } catch {
+        const startObj = cleaned.indexOf('{');
+        const endObj = cleaned.lastIndexOf('}');
+        if (startObj >= 0 && endObj > startObj) {
+          try {
+            return JSON.parse(cleaned.slice(startObj, endObj + 1));
+          } catch {
+            // fall through
+          }
+        }
+        const startArr = cleaned.indexOf('[');
+        const endArr = cleaned.lastIndexOf(']');
+        if (startArr >= 0 && endArr > startArr) {
+          try {
+            return JSON.parse(cleaned.slice(startArr, endArr + 1));
+          } catch {
+            // fall through
+          }
+        }
+        return null;
       }
-      throw new Error('AI 输出不是有效 JSON');
-    }
+    };
+
+    const parsed = tryParse(String(text ?? ''));
+    if (parsed == null) throw new Error('AI 输出不是有效 JSON');
+    return parsed;
   }
 
   /** 句块释义是索引字段，不承载用法、语气或教学解释。 */

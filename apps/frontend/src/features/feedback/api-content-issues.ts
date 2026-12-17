@@ -17,6 +17,34 @@ export type InsightIssueType =
 
 export type ContentIssueType = PracticeIssueType | InsightIssueType
 
+export interface ContentIssueCoords {
+  packId?: string | null
+  packTitle?: string | null
+  sceneId?: string | null
+  sceneTitle?: string | null
+  topicId?: string | null
+  topicTitle?: string | null
+  contentKind?: string | null
+  contentId?: string | null
+  pipelinePath?: string | null
+  stepTitle?: string | null
+  stepType?: string | null
+  direction?: string | null
+  promptIndex?: number | null
+  promptPreview?: string | null
+  expectedPreview?: string | null
+  target?: {
+    kind?: 'pattern' | 'chunk' | 'vocab' | 'source' | 'target' | null
+    text?: string | null
+    meaning?: string | null
+  } | null
+  relatedChunkModels?: Array<{ id: string; structure: string; meaning: string; notes: string[] }>
+  topicChunkModels?: Array<{ id: string; structure: string; meaning: string; notes: string[] }>
+  topicPatterns?: Array<{ pattern: string; meaning?: string | null }>
+  topicChunks?: Array<{ text: string; meaning?: string | null }>
+  topicVocabs?: Array<{ word: string; meaning?: string | null }>
+}
+
 export interface ContentIssueResult {
   id: string
   userId?: string | null
@@ -40,6 +68,7 @@ export interface ContentIssueResult {
   createdAt: string
   updatedAt: string
   user?: { id: string; name: string; email: string } | null
+  coords?: ContentIssueCoords | null
 }
 
 export interface SubmitContentIssuePayload {
@@ -81,6 +110,18 @@ export function getAdminContentIssues(params?: {
 
 export function getAdminContentIssue(id: string) {
   return get<ContentIssueResult>(`/admin/content-issues/${id}`)
+}
+
+export function regenerateAdminContentIssue(id: string) {
+  return post<{ issue: ContentIssueResult; action: ContentIssueAction; patch?: Record<string, unknown> | null }>(
+    `/admin/content-issues/${id}/regenerate`,
+    {},
+    { timeout: 180_000 },
+  )
+}
+
+export function rejectAdminContentIssue(id: string, reason?: string) {
+  return post<ContentIssueResult>(`/admin/content-issues/${id}/reject`, { reason })
 }
 
 export const PRACTICE_ISSUE_OPTIONS: Array<{ value: PracticeIssueType; labelKey: string; label: string }> = [

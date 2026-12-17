@@ -1316,7 +1316,8 @@ export function TodayTaskPage() {
       topicId: source?.topicId || currentStep?.topicId,
       contentKind: 'pipeline_item',
       contentId: source?.item?.id ? String(source.item.id) : source?.itemId,
-      itemPath: source ? String(source.promptIndex ?? '') : undefined,
+      // itemPath 留给真实 pipeline 路径（stepIndex.itemIndex）；promptIndex 只放 context
+      itemPath: undefined,
       context: {
         stepType: source?.type || currentStep?.type,
         itemId: source?.itemId || currentStep?.id,
@@ -1338,16 +1339,21 @@ export function TodayTaskPage() {
 
   const handlePracticeIssueResolved = useCallback(async (result: SubmitContentIssueResponse) => {
     if (result.action !== 'skipped' || !currentStep) return
+    const stepId = currentStep.id
+    const nextIndex = currentIdxRef.current + 1
     try {
       await handleAttempt({
-        stepId: currentStep.id,
+        stepId,
         outcome: 'correct',
         assistance: 'none',
       })
+      if (nextIndex < activeSteps.length) {
+        moveToIndex(nextIndex)
+      }
     } catch (error) {
       console.error('[today-task] content-issue skip failed:', error)
     }
-  }, [currentStep, handleAttempt])
+  }, [activeSteps.length, currentStep, handleAttempt, moveToIndex])
 
   useEffect(() => {
     const stepId = todayState.currentStepId

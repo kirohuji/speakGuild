@@ -83,28 +83,33 @@ export function ContentIssueDialog({
           type: 'suggestion',
           content: `[${surface}] ${content.trim()}`,
         })
-        setLastAction(null)
-        setSubmitted(true)
-        toast.success(t('contentIssue.suggestionThanks', { defaultValue: '感谢建议，我们会认真查看' }))
+        toast.success(t('contentIssue.suggestionThanks', { defaultValue: '已收到建议' }))
+        handleClose()
         return
       }
 
       const payload = buildPayload(issueType as ContentIssueType, content.trim() || undefined)
       const result = await submitContentIssue(payload)
-      setLastAction(result.action)
-      setSubmitted(true)
+      onResolved?.(result)
 
-      if (result.action === 'skipped') {
-        toast.success(t('contentIssue.fixedAndSkipped', { defaultValue: '已核实并修复题目，本题已计为完成' }))
-      } else if (result.action === 'regenerated') {
-        toast.success(t('contentIssue.fixedAndRegenerated', { defaultValue: '已核实并重新生成内容' }))
-      } else if (result.action === 'rejected') {
-        toast.message(t('contentIssue.rejected', { defaultValue: '未确认内容错误，请再试或补充说明' }))
-      } else {
-        toast.error(t('contentIssue.fixFailed', { defaultValue: '核实通过但修复失败，已记录问题' }))
+      // 纠错成功：短提示后立刻关掉，由练习页自动下一题
+      if (result.action === 'skipped' || result.action === 'regenerated') {
+        toast.success(
+          result.action === 'skipped'
+            ? t('contentIssue.fixedAndSkipped', { defaultValue: '已修复' })
+            : t('contentIssue.fixedAndRegenerated', { defaultValue: '已更新' }),
+        )
+        handleClose()
+        return
       }
 
-      onResolved?.(result)
+      setLastAction(result.action)
+      setSubmitted(true)
+      if (result.action === 'rejected') {
+        toast.message(t('contentIssue.rejected', { defaultValue: '暂未确认问题' }))
+      } else {
+        toast.error(t('contentIssue.fixFailed', { defaultValue: '修复失败，已记录' }))
+      }
     } catch (error) {
       showRequestError(error, t('contentIssue.submitFailed', { defaultValue: '提交失败，请稍后重试' }))
     } finally {
@@ -126,30 +131,23 @@ export function ContentIssueDialog({
           {!submitted && (
             <DialogDescription>
               {surface === 'practice'
-                ? t('contentIssue.descPractice', { defaultValue: '反馈练习题问题；核实后会修复题库并可将本题计为完成' })
-                : t('contentIssue.descInsight', { defaultValue: '反馈讲解/例句等问题；核实后会重新生成并更新' })}
+                ? t('contentIssue.descPractice', { defaultValue: '选择问题类型，核实后会修复本题' })
+                : t('contentIssue.descInsight', { defaultValue: '选择问题类型，核实后会更新内容' })}
             </DialogDescription>
           )}
         </DialogHeader>
 
         {submitted ? (
-          <div className="flex flex-col items-center py-8 text-center">
-            <CheckCircle2 className="mb-3 h-14 w-14 text-success" />
-            <p className="text-lg font-medium">
-              {t('feedback.thanks', { defaultValue: '感谢您的反馈' })}
+          <div className="flex flex-col items-center py-6 text-center">
+            <CheckCircle2 className="mb-2 h-10 w-10 text-success" />
+            <p className="text-base font-medium">
+              {lastAction === 'rejected'
+                ? t('contentIssue.resultRejected', { defaultValue: '暂未确认问题' })
+                : lastAction === 'fix_failed'
+                  ? t('contentIssue.resultFixFailed', { defaultValue: '修复失败，已记录' })
+                  : t('feedback.thanks', { defaultValue: '已收到' })}
             </p>
-            <p className="mt-1 text-sm text-muted-foreground">
-              {lastAction === 'skipped'
-                ? t('contentIssue.resultSkipped', { defaultValue: '题目已修复，本题已计为完成' })
-                : lastAction === 'regenerated'
-                  ? t('contentIssue.resultRegenerated', { defaultValue: '内容已重新生成' })
-                  : lastAction === 'rejected'
-                    ? t('contentIssue.resultRejected', { defaultValue: '暂未确认内容错误，记录已保存' })
-                    : lastAction === 'fix_failed'
-                      ? t('contentIssue.resultFixFailed', { defaultValue: '修复未完成，管理员可在后台跟进' })
-                      : t('feedback.thanksLoggedIn', { defaultValue: '我们会认真查看您的反馈' })}
-            </p>
-            <Button variant="secondary" size="sm" className="mt-5 border-0 shadow-none" onClick={handleClose}>
+            <Button variant="secondary" size="sm" className="mt-4 border-0 shadow-none" onClick={handleClose}>
               {t('common.close', { defaultValue: '关闭' })}
             </Button>
           </div>

@@ -1,5 +1,5 @@
 import { useState, useEffect, useCallback } from 'react'
-import { MessageSquare, CheckCircle2, XCircle, Clock, Send, Loader2, AlertTriangle, Wrench } from 'lucide-react'
+import { MessageSquare, CheckCircle2, XCircle, Clock, Send, Loader2, AlertTriangle, Wrench, RefreshCw } from 'lucide-react'
 import { Button } from '@/components/ui/button'
 import { Card, CardContent } from '@/components/ui/card'
 import { Badge } from '@/components/ui/badge'
@@ -9,7 +9,14 @@ import { Select, SelectItem } from '@/components/ui/select'
 import { Tabs, TabsContent, TabsList, TabsTrigger } from '@/components/ui/tabs'
 import { getAllFeedbacks, notifyFeedbackStatsChanged, updateFeedback, replyFeedback } from '@/features/feedback/api'
 import type { FeedbackResult } from '@/features/feedback/api'
-import { getAdminContentIssues, type ContentIssueResult } from '@/features/admin/api-content-issues'
+import {
+  getAdminContentIssue,
+  getAdminContentIssues,
+  regenerateAdminContentIssue,
+  rejectAdminContentIssue,
+  type ContentIssueCoords,
+  type ContentIssueResult,
+} from '@/features/admin/api-content-issues'
 import { MarkdownEditor } from '@/components/common/markdown-editor'
 import { cn } from '@/lib/cn'
 import { AdminPagination } from '@/features/admin/components/admin-pagination'
@@ -54,11 +61,65 @@ const PAGE_SIZES = [10, 20, 50]
 
 function SnapshotBlock({ title, value }: { title: string; value: unknown }) {
   return (
-    <div>
+    <div className="min-w-0">
       <p className="mb-1 text-xs text-muted-foreground">{title}</p>
-      <pre className="max-h-64 overflow-auto rounded-lg bg-muted/40 p-3 text-[11px] leading-relaxed whitespace-pre-wrap break-all">
+      <pre className="max-h-40 overflow-auto rounded-lg bg-muted/40 p-2.5 text-[11px] leading-relaxed whitespace-pre-wrap break-all">
         {value == null ? '—' : JSON.stringify(value, null, 2)}
       </pre>
+    </div>
+  )
+}
+
+const TARGET_KIND_LABEL: Record<string, string> = {
+  pattern: '句型/动词形式',
+  chunk: '语块',
+  vocab: '词汇',
+  source: '源材料',
+  target: '目标表达',
+}
+
+function CoordLine({ label, value }: { label: string; value?: string | null }) {
+  if (!value) return null
+  return (
+    <div className="flex items-start gap-3 text-sm">
+      <span className="w-16 shrink-0 pt-px text-xs text-muted-foreground">{label}</span>
+      <span className="min-w-0 flex-1 break-words leading-snug" title={value}>{value}</span>
+    </div>
+  )
+}
+
+function IssueCoordsPanel({ coords }: { coords?: ContentIssueCoords | null }) {
+  if (!coords) return null
+  const targetKind = coords.target?.kind ? TARGET_KIND_LABEL[coords.target.kind] || coords.target.kind : null
+  const models = (coords.relatedChunkModels?.length ? coords.relatedChunkModels : coords.topicChunkModels?.slice(0, 3)) || []
+  const position = [
+    coords.stepType,
+    coords.direction,
+    coords.pipelinePath != null ? `path ${coords.pipelinePath}` : null,
+    coords.promptIndex != null ? `第 ${coords.promptIndex + 1} 小题` : null,
+  ].filter(Boolean).join(' · ') || null
+  const targetText = [
+    coords.target?.text,
+    targetKind,
+    coords.target?.meaning,
+  ].filter(Boolean).join(' · ') || null
+  const modelText = models.length
+    ? models.map((m) => m.structure).join(' / ')
+    : null
+
+  return (
+    <div className="space-y-1.5">
+      <p className="text-xs text-muted-foreground">内容坐标</p>
+      <div className="space-y-1">
+        <CoordLine label="学习包" value={coords.packTitle || coords.sceneTitle} />
+        <CoordLine label="话题" value={coords.topicTitle} />
+        <CoordLine label="题组" value={coords.stepTitle} />
+        <CoordLine label="位置" value={position} />
+        <CoordLine label="目标" value={targetText} />
+        <CoordLine label="题干" value={coords.promptPreview} />
+        <CoordLine label="答案" value={coords.expectedPreview} />
+        <CoordLine label="模型" value={modelText} />
+      </div>
     </div>
   )
 }
@@ -86,6 +147,8 @@ export function AdminFeedbacksPage() {
   const [issuePageSize, setIssuePageSize] = useState(20)
   const [issueTotal, setIssueTotal] = useState(0)
   const [selectedIssue, setSelectedIssue] = useState<ContentIssueResult | null>(null)
+  const [issueDetailLoading, setIssueDetailLoading] = useState(false)
+  const [issueActionLoading, setIssueActionLoading] = useState<'regenerate' | 'reject' | null>(null)
 
   const fetchData = useCallback(async () => {
     const data = await getAllFeedbacks({ status: filter || undefined, page, pageSize })
@@ -118,6 +181,43 @@ export function AdminFeedbacksPage() {
       setIssuesLoading(false)
     }
   }, [issueFilter, issueSurface, issuePage, issuePageSize])
+
+  const openIssueDetail = useCallback(async (issue: ContentIssueResult) => {
+    setSelectedIssue(issue)
+    setIssueDetailLoading(true)
+    try {
+      const detail = await getAdminContentIssue(issue.id)
+      setSelectedIssue(detail)
+    } catch {
+      // 列表项已有基础字段，详情失败时仍展示
+    } finally {
+      setIssueDetailLoading(false)
+    }
+  }, [])
+
+  const handleIssueRegenerate = useCallback(async () => {
+    if (!selectedIssue) return
+    setIssueActionLoading('regenerate')
+    try {
+      const result = await regenerateAdminContentIssue(selectedIssue.id)
+      setSelectedIssue(result.issue)
+      await fetchIssues()
+    } finally {
+      setIssueActionLoading(null)
+    }
+  }, [selectedIssue, fetchIssues])
+
+  const handleIssueReject = useCallback(async () => {
+    if (!selectedIssue) return
+    setIssueActionLoading('reject')
+    try {
+      const updated = await rejectAdminContentIssue(selectedIssue.id)
+      setSelectedIssue(updated)
+      await fetchIssues()
+    } finally {
+      setIssueActionLoading(null)
+    }
+  }, [selectedIssue, fetchIssues])
 
   useEffect(() => {
     if (tab === 'issues') void fetchIssues()
@@ -384,7 +484,7 @@ export function AdminFeedbacksPage() {
                 <Card
                   key={issue.id}
                   className="cursor-pointer transition-colors hover:border-border"
-                  onClick={() => setSelectedIssue(issue)}
+                  onClick={() => { void openIssueDetail(issue) }}
                 >
                   <CardContent className="p-4">
                     <div className="mb-1 flex flex-wrap items-center gap-2">
@@ -397,14 +497,20 @@ export function AdminFeedbacksPage() {
                       <Badge variant={ISSUE_STATUS_MAP[issue.status]?.variant || 'outline'} className="text-[10px]">
                         {ISSUE_STATUS_MAP[issue.status]?.label || issue.status}
                       </Badge>
+                      {issue.coords?.target?.text ? (
+                        <Badge variant="secondary" className="max-w-[180px] truncate text-[10px] font-normal">
+                          {issue.coords.target.text}
+                        </Badge>
+                      ) : null}
                     </div>
                     <p className="line-clamp-2 text-sm">
-                      {issue.summary || issue.userNote || issue.contentId || issue.topicId || '内容纠错'}
+                      {issue.summary || issue.userNote || issue.coords?.stepTitle || issue.contentId || '内容纠错'}
                     </p>
                     <p className="mt-1.5 text-[10px] text-muted-foreground">
                       {issue.user?.name || issue.user?.email || '未知用户'}
-                      {issue.topicId ? ` · topic ${issue.topicId.slice(-6)}` : ''}
-                      {issue.contentId ? ` · ${issue.contentKind || 'content'}:${String(issue.contentId).slice(-8)}` : ''}
+                      {issue.coords?.packTitle ? ` · ${issue.coords.packTitle}` : ''}
+                      {issue.coords?.topicTitle ? ` · ${issue.coords.topicTitle}` : ''}
+                      {issue.coords?.pipelinePath != null ? ` · path ${issue.coords.pipelinePath}` : ''}
                       {' · '}
                       {new Date(issue.createdAt).toLocaleString('zh-CN')}
                       {issue.fixedAt ? ` · 修复于 ${new Date(issue.fixedAt).toLocaleString('zh-CN')}` : ''}
@@ -529,49 +635,80 @@ export function AdminFeedbacksPage() {
         </DialogContent>
       </Dialog>
 
-      <Dialog open={!!selectedIssue} onOpenChange={(v) => { if (!v) setSelectedIssue(null) }}>
-        <DialogContent className="max-w-3xl">
+      <Dialog open={!!selectedIssue} onOpenChange={(v) => { if (!v) { setSelectedIssue(null); setIssueActionLoading(null) } }}>
+        <DialogContent className="max-w-5xl">
           <DialogHeader>
             <DialogTitle>内容纠错详情</DialogTitle>
           </DialogHeader>
           {selectedIssue && (
-            <div className="mt-2 flex max-h-[70vh] flex-col gap-4 overflow-y-auto">
-              <div className="flex flex-wrap items-center gap-2">
-                <Badge variant="outline">{selectedIssue.surface === 'practice' ? '练习' : '洞察'}</Badge>
-                <Badge variant="outline">{ISSUE_TYPE_MAP[selectedIssue.issueType] || selectedIssue.issueType}</Badge>
-                <Badge variant={ISSUE_STATUS_MAP[selectedIssue.status]?.variant || 'outline'}>
-                  {ISSUE_STATUS_MAP[selectedIssue.status]?.label || selectedIssue.status}
-                </Badge>
+            <div className="mt-2 grid max-h-[75vh] gap-5 md:grid-cols-2">
+              {/* 左：坐标与操作 */}
+              <div className="flex min-h-0 flex-col gap-3 overflow-y-auto pr-1 md:border-r md:border-border/60 md:pr-5">
+                <div className="flex flex-wrap items-center gap-2">
+                  <Badge variant="outline">{selectedIssue.surface === 'practice' ? '练习' : '洞察'}</Badge>
+                  <Badge variant="outline">{ISSUE_TYPE_MAP[selectedIssue.issueType] || selectedIssue.issueType}</Badge>
+                  <Badge variant={ISSUE_STATUS_MAP[selectedIssue.status]?.variant || 'outline'}>
+                    {ISSUE_STATUS_MAP[selectedIssue.status]?.label || selectedIssue.status}
+                  </Badge>
+                  {issueDetailLoading ? (
+                    <span className="inline-flex items-center gap-1 text-[11px] text-muted-foreground">
+                      <Loader2 className="h-3 w-3 animate-spin" />
+                      加载坐标…
+                    </span>
+                  ) : null}
+                </div>
+
+                <div className="space-y-1.5 text-sm">
+                  <CoordLine
+                    label="用户"
+                    value={`${selectedIssue.user?.name || '未知'} (${selectedIssue.user?.email || '-'})`}
+                  />
+                  <CoordLine
+                    label="时间"
+                    value={new Date(selectedIssue.createdAt).toLocaleString('zh-CN')}
+                  />
+                  <CoordLine label="说明" value={selectedIssue.userNote || '—'} />
+                </div>
+
+                <IssueCoordsPanel coords={selectedIssue.coords} />
+
+                {selectedIssue.errorMessage && (
+                  <div className={cn('rounded-lg border p-2.5 text-xs', 'border-destructive/30 bg-destructive/5 text-destructive')}>
+                    {selectedIssue.errorMessage}
+                  </div>
+                )}
+
+                <div className="mt-auto flex flex-wrap items-center gap-2 pt-2">
+                  <Button
+                    size="sm"
+                    onClick={() => { void handleIssueRegenerate() }}
+                    disabled={!!issueActionLoading || issueDetailLoading}
+                    className="gap-1.5"
+                  >
+                    {issueActionLoading === 'regenerate'
+                      ? <Loader2 className="h-3.5 w-3.5 animate-spin" />
+                      : <RefreshCw className="h-3.5 w-3.5" />}
+                    {issueActionLoading === 'regenerate' ? '重新生成中…' : '重新生成并写回'}
+                  </Button>
+                  <Button
+                    size="sm"
+                    variant="outline"
+                    onClick={() => { void handleIssueReject() }}
+                    disabled={!!issueActionLoading || selectedIssue.status === 'rejected'}
+                    className="gap-1.5"
+                  >
+                    {issueActionLoading === 'reject'
+                      ? <Loader2 className="h-3.5 w-3.5 animate-spin" />
+                      : <XCircle className="h-3.5 w-3.5" />}
+                    驳回
+                  </Button>
+                </div>
               </div>
-              <div className="grid gap-3 text-sm sm:grid-cols-2">
-                <div>
-                  <p className="mb-1 text-xs text-muted-foreground">用户</p>
-                  <p>{selectedIssue.user?.name || '未知'} ({selectedIssue.user?.email || '-'})</p>
-                </div>
-                <div>
-                  <p className="mb-1 text-xs text-muted-foreground">时间</p>
-                  <p>{new Date(selectedIssue.createdAt).toLocaleString('zh-CN')}</p>
-                </div>
-                <div>
-                  <p className="mb-1 text-xs text-muted-foreground">坐标</p>
-                  <p className="break-all text-xs">
-                    topic={selectedIssue.topicId || '—'} · content={selectedIssue.contentKind || '—'}:{selectedIssue.contentId || '—'}
-                    {selectedIssue.itemPath ? ` · path=${selectedIssue.itemPath}` : ''}
-                  </p>
-                </div>
-                <div>
-                  <p className="mb-1 text-xs text-muted-foreground">补充说明</p>
-                  <p className="whitespace-pre-wrap">{selectedIssue.userNote || '—'}</p>
-                </div>
-              </div>
-              {selectedIssue.errorMessage && (
-                <div className={cn('rounded-lg border p-3 text-sm', 'border-destructive/30 bg-destructive/5 text-destructive')}>
-                  {selectedIssue.errorMessage}
-                </div>
-              )}
-              <SnapshotBlock title="核实结果" value={selectedIssue.verifyResult} />
-              <SnapshotBlock title="上报上下文" value={selectedIssue.context} />
-              <div className="grid gap-3 md:grid-cols-2">
+
+              {/* 右：核实与快照 */}
+              <div className="flex min-h-0 flex-col gap-3 overflow-y-auto pl-0 md:pl-1">
+                <SnapshotBlock title="核实结果" value={selectedIssue.verifyResult} />
+                <SnapshotBlock title="上报上下文" value={selectedIssue.context} />
                 <SnapshotBlock title="修复前" value={selectedIssue.beforeSnapshot} />
                 <SnapshotBlock title="修复后" value={selectedIssue.afterSnapshot} />
               </div>

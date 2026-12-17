@@ -119,7 +119,11 @@ export class ContentIssueService {
       }),
       this.prisma.contentIssue.count({ where }),
     ])
-    return { items, total, page, pageSize }
+    const enriched = await Promise.all(items.map(async (issue) => ({
+      ...issue,
+      coords: await this.resolveIssueCoords(issue, { light: true }),
+    })))
+    return { items: enriched, total, page, pageSize }
   }
 
   async findOne(id: string) {
@@ -128,17 +132,82 @@ export class ContentIssueService {
       include: { user: { select: { id: true, name: true, email: true } } },
     })
     if (!issue) throw new NotFoundException('内容纠错记录不存在')
-    return issue
+    return {
+      ...issue,
+      coords: await this.resolveIssueCoords(issue),
+    }
+  }
+
+  /** 管理员：按当前题库坐标强制重新生成并写回 */
+  async adminRegenerate(adminUserId: string, issueId: string) {
+    const issue = await this.prisma.contentIssue.findUnique({ where: { id: issueId } })
+    if (!issue) throw new NotFoundException('内容纠错记录不存在')
+
+    const dto = this.issueToDto(issue)
+    try {
+      if (issue.surface === 'practice') {
+        const result = await this.resolvePractice(adminUserId, issueId, dto, { forceFix: true })
+        return { issue: await this.findOne(issueId), action: result.action, patch: result.patch }
+      }
+      const result = await this.resolveInsight(adminUserId, issueId, dto)
+      return { issue: await this.findOne(issueId), action: result.action, patch: result.patch }
+    } catch (error: any) {
+      const message = error?.message || '重新生成失败'
+      await this.prisma.contentIssue.update({
+        where: { id: issueId },
+        data: {
+          status: ContentIssueStatus.fix_failed,
+          errorMessage: message,
+        },
+      })
+      this.operationLog.record({
+        userId: adminUserId,
+        action: 'content_issue.fix',
+        summary: '管理员重新生成失败',
+        targetType: 'content_issue',
+        targetId: issueId,
+        meta: { error: message },
+      })
+      throw error
+    }
+  }
+
+  /** 管理员：标记为未确认 / 关闭纠错 */
+  async adminReject(adminUserId: string, issueId: string, reason?: string) {
+    const issue = await this.prisma.contentIssue.findUnique({ where: { id: issueId } })
+    if (!issue) throw new NotFoundException('内容纠错记录不存在')
+    const updated = await this.prisma.contentIssue.update({
+      where: { id: issueId },
+      data: {
+        status: ContentIssueStatus.rejected,
+        errorMessage: reason?.trim() || issue.errorMessage,
+        fixedAt: null,
+      },
+    })
+    this.operationLog.record({
+      userId: adminUserId,
+      action: 'content_issue.verify',
+      summary: '管理员驳回内容纠错',
+      targetType: 'content_issue',
+      targetId: issueId,
+      meta: { reason: reason || null },
+    })
+    return { ...updated, coords: await this.resolveIssueCoords(updated) }
   }
 
   // ── practice ──────────────────────────────────────────────
 
-  private async resolvePractice(userId: string, issueId: string, dto: CreateContentIssueDto) {
+  private async resolvePractice(
+    userId: string,
+    issueId: string,
+    dto: CreateContentIssueDto,
+    options?: { forceFix?: boolean },
+  ) {
     if (!dto.topicId) throw new BadRequestException('练习纠错需要 topicId')
 
     const located = await this.locatePipelineItem(dto.topicId, dto)
     const beforeSnapshot = structuredClone(located.item)
-    const verify = this.verifyPracticeIssue(dto, located.item)
+    const verify = this.verifyPracticeIssue(dto, located.item, located.step)
 
     this.operationLog.record({
       userId,
@@ -149,7 +218,7 @@ export class ContentIssueService {
       meta: verify,
     })
 
-    if (!verify.confirmed) {
+    if (!verify.confirmed && !options?.forceFix) {
       const rejected = await this.prisma.contentIssue.update({
         where: { id: issueId },
         data: {
@@ -166,35 +235,15 @@ export class ContentIssueService {
       data: {
         status: ContentIssueStatus.verified,
         beforeSnapshot: beforeSnapshot as Prisma.InputJsonValue,
-        verifyResult: verify as Prisma.InputJsonValue,
+        verifyResult: {
+          ...verify,
+          confirmed: true,
+          forcedByAdmin: Boolean(options?.forceFix && !verify.confirmed),
+        } as Prisma.InputJsonValue,
       },
     })
 
-    let fixedItem: Record<string, any>
-    if (dto.issueType === 'bad_audio') {
-      fixedItem = await this.fixPracticeAudio(userId, located.item, dto)
-    } else {
-      fixedItem = await this.adminAi.rewriteWarmupPipelineItem({
-        stepType: located.step?.type ?? (dto.context?.stepType as string | undefined),
-        item: located.item,
-        targetText: this.readTargetText(located.item, dto),
-        requiredWords: this.readRequiredWords(located.item, dto),
-        issueType: dto.issueType,
-        userNote: dto.userNote,
-        context: dto.context ?? null,
-      })
-      // 若原题有音频且英文答案变化，顺带重生音频
-      const oldEn = this.readItemEnglish(located.item)
-      const newEn = this.readItemEnglish(fixedItem)
-      if (oldEn && newEn && normalizeJudgeAnswer(oldEn) !== normalizeJudgeAnswer(newEn)) {
-        try {
-          fixedItem = await this.fixPracticeAudio(userId, fixedItem, dto)
-        } catch {
-          // 文本修复优先；音频失败不阻断
-        }
-      }
-    }
-
+    const fixedItem = await this.rewriteLocatedPracticeItem(userId, located, dto)
     await this.writePipelineItem(dto.topicId, located, fixedItem, userId)
 
     const fixed = await this.prisma.contentIssue.update({
@@ -210,44 +259,421 @@ export class ContentIssueService {
     this.operationLog.record({
       userId,
       action: 'content_issue.fix',
-      summary: '练习题已修复并写回题库',
+      summary: options?.forceFix ? '管理员重新生成并写回题库' : '练习题已修复并写回题库',
       targetType: 'content_issue',
       targetId: issueId,
-      meta: { topicId: dto.topicId, itemPath: dto.itemPath, contentId: dto.contentId },
+      meta: {
+        topicId: dto.topicId,
+        itemPath: dto.itemPath,
+        contentId: dto.contentId,
+        stepIndex: located.stepIndex,
+        itemIndex: located.itemIndex,
+      },
     })
 
     return { issue: fixed, action: 'skipped' as ContentIssueAction, patch: fixedItem }
   }
 
-  private verifyPracticeIssue(dto: CreateContentIssueDto, item: Record<string, any>) {
-    const target = this.readTargetText(item, dto)
+  private async rewriteLocatedPracticeItem(
+    userId: string,
+    located: PipelineLocateResult,
+    dto: CreateContentIssueDto,
+  ) {
+    if (dto.issueType === 'bad_audio') {
+      return this.fixPracticeAudio(userId, located.item, dto)
+    }
+
+    const teaching = this.readStepTeachingTarget(located.step, dto)
+    const formLabel = this.extractFormLabel(located.item)
+      || (located.itemIndex != null && Array.isArray(located.step?.items)
+        ? this.extractFormLabel(located.step.items[located.itemIndex])
+        : null)
+      || this.inferFormLabelFromSiblings(located)
+    const parentStep = {
+      id: located.step?.id ?? null,
+      type: located.step?.type ?? null,
+      title: located.step?.title ?? null,
+      pattern: located.step?.pattern ?? null,
+      patternMeaning: located.step?.patternMeaning ?? null,
+      chunk: located.step?.chunk ?? null,
+      chunkMeaning: located.step?.chunkMeaning ?? null,
+      vocabWord: located.step?.vocabWord ?? null,
+      vocabMeaning: located.step?.vocabMeaning ?? null,
+      direction: located.step?.direction ?? null,
+      stepIndex: located.stepIndex,
+      itemIndex: located.itemIndex,
+      requiredFormLabel: formLabel,
+      siblingCount: Array.isArray(located.step?.items) ? located.step.items.length : null,
+      siblingFormLabels: Array.isArray(located.step?.items)
+        ? located.step.items.map((it: any, idx: number) => ({
+          index: idx,
+          label: this.extractFormLabel(it),
+          preview: String(it?.zh ?? it?.en ?? it?.answer ?? '').slice(0, 80),
+          isCurrent: idx === located.itemIndex,
+        }))
+        : [],
+    }
+
+    const avoidSentences = this.collectPipelineAvoidSentences(located.pipeline, located)
+
+    let fixedItem = await this.adminAi.rewriteWarmupPipelineItem({
+      stepType: located.step?.type ?? (dto.context?.stepType as string | undefined),
+      item: located.item,
+      targetText: teaching.text || this.readTargetText(located.item, dto),
+      requiredWords: this.readRequiredWords(located.item, dto),
+      issueType: dto.issueType,
+      userNote: dto.userNote,
+      context: dto.context ?? null,
+      parentStep,
+      avoidSentences,
+    })
+
+    const oldEn = this.readItemEnglish(located.item)
+    const newEn = this.readItemEnglish(fixedItem)
+    if (oldEn && newEn && normalizeJudgeAnswer(oldEn) !== normalizeJudgeAnswer(newEn)) {
+      try {
+        fixedItem = await this.fixPracticeAudio(userId, fixedItem, dto)
+      } catch {
+        // 文本修复优先；音频失败不阻断
+      }
+    }
+    return fixedItem
+  }
+
+  /** 收集本话题 pipeline 已有中英句，供重生时避让（含听辨对子）。 */
+  private collectPipelineAvoidSentences(
+    pipeline: any[],
+    located: PipelineLocateResult,
+  ): string[] {
+    const out: string[] = []
+    const push = (value: unknown) => {
+      if (typeof value !== 'string') return
+      const text = value.replace(/（[^）]*）/g, '').replace(/\([^)]*\)/g, '').trim()
+      if (text.length >= 4) out.push(text)
+    }
+    const visitItem = (item: any, stepIndex: number, itemIndex: number | null) => {
+      const isCurrent = stepIndex === located.stepIndex
+        && ((located.itemIndex == null && itemIndex == null)
+          || (located.itemIndex != null && itemIndex === located.itemIndex))
+      // 当前坏题本身也加入避让：重生不要原样抄回，也不要轻微改写
+      push(item?.zh)
+      push(item?.en)
+      push(item?.answer)
+      push(item?.expectedAnswer)
+      push(item?.prompt)
+      if (!isCurrent && item && typeof item === 'object') {
+        // no-op: already pushed
+      }
+    }
+    for (let stepIndex = 0; stepIndex < pipeline.length; stepIndex++) {
+      const step = pipeline[stepIndex]
+      if (!step || typeof step !== 'object') continue
+      if (Array.isArray(step.items) && step.items.length) {
+        for (let i = 0; i < step.items.length; i++) visitItem(step.items[i], stepIndex, i)
+      } else {
+        visitItem(step, stepIndex, null)
+      }
+      if (Array.isArray(step.levels)) {
+        for (const level of step.levels) {
+          const items = Array.isArray(level?.items) ? level.items : []
+          for (let i = 0; i < items.length; i++) visitItem(items[i], stepIndex, i)
+          push(level?.en)
+          push(level?.zh)
+        }
+      }
+    }
+    return [...new Set(out)].slice(0, 80)
+  }
+
+  private inferFormLabelFromSiblings(located: PipelineLocateResult): string | null {
+    if (located.itemIndex == null || !Array.isArray(located.step?.items)) return null
+    const labels = located.step.items.map((it: any) => this.extractFormLabel(it))
+    const current = labels[located.itemIndex]
+    if (current) return current
+    // 坏题常缺标签：按组内常见三态槽位推断
+    const known = labels.filter(Boolean)
+    if (known.includes('原形') && known.includes('过去式') && known.includes('过去分词')) {
+      // 若缺一个槽，就补那个；否则保持与相邻过去式/过去分词错开
+      const missing = ['原形', '过去式', '过去分词'].find((label) => !known.includes(label))
+      if (missing) return missing
+    }
+    return null
+  }
+
+  private verifyPracticeIssue(
+    dto: CreateContentIssueDto,
+    item: Record<string, any>,
+    step?: Record<string, any>,
+  ) {
+    const teaching = this.readStepTeachingTarget(step, dto)
+    const target = teaching.text || this.readTargetText(item, dto)
     const expected = this.readItemEnglish(item) || String(dto.context?.expectedAnswer ?? '')
     const required = this.readRequiredWords(item, dto)
 
     if (dto.issueType === 'bad_audio') {
-      return { confirmed: true, reason: '题目音频问题按用户举报直接重生', method: 'user_report' }
+      return { confirmed: true, reason: '题目音频问题按用户举报直接重生', method: 'user_report', target, expected }
     }
 
     if (dto.issueType === 'judgment_mismatch' || dto.issueType === 'bad_prompt_or_answer') {
       const conflict = this.targetConflictsExpected(target, required, expected)
       if (conflict) {
-        return { confirmed: true, reason: conflict, method: 'rule', target, expected }
+        return { confirmed: true, reason: conflict, method: 'rule', target, expected, teachingKind: teaching.kind }
       }
-      // 用户明确举报判题/题干问题：信任并修复（与「核实」并存，避免卡关）
       return {
         confirmed: true,
         reason: '规则未直接命中冲突，按用户举报的判题/题干问题执行修复',
         method: 'user_report_with_context',
         target,
         expected,
+        teachingKind: teaching.kind,
       }
     }
 
     if (dto.issueType === 'broken_exercise') {
-      return { confirmed: true, reason: '题目损坏/无法作答，按用户举报修复', method: 'user_report' }
+      return { confirmed: true, reason: '题目损坏/无法作答，按用户举报修复', method: 'user_report', target, expected }
     }
 
-    return { confirmed: false, reason: '无法核实该问题类型', method: 'none' }
+    return { confirmed: false, reason: '无法核实该问题类型', method: 'none', target, expected }
+  }
+
+  private readStepTeachingTarget(step: Record<string, any> | null | undefined, dto: CreateContentIssueDto) {
+    if (step && typeof step === 'object') {
+      if (typeof step.pattern === 'string' && step.pattern.trim()) {
+        return { kind: 'pattern' as const, text: step.pattern.trim(), meaning: String(step.patternMeaning ?? '') || null }
+      }
+      if (typeof step.chunk === 'string' && step.chunk.trim()) {
+        return { kind: 'chunk' as const, text: step.chunk.trim(), meaning: String(step.chunkMeaning ?? '') || null }
+      }
+      if (typeof step.vocabWord === 'string' && step.vocabWord.trim()) {
+        return { kind: 'vocab' as const, text: step.vocabWord.trim(), meaning: String(step.vocabMeaning ?? '') || null }
+      }
+      if (typeof step.sourceText === 'string' && step.sourceText.trim()) {
+        return { kind: 'source' as const, text: step.sourceText.trim(), meaning: null }
+      }
+    }
+    const fromContext = this.readTargetText({}, dto)
+    return {
+      kind: fromContext ? ('target' as const) : null,
+      text: fromContext,
+      meaning: null,
+    }
+  }
+
+  private extractFormLabel(item: Record<string, any> | null | undefined) {
+    const text = String(item?.answer ?? item?.zh ?? item?.hint ?? '')
+    const match = text.match(/（([^）]{1,12})）|\(([^)]{1,12})\)/)
+    return match?.[1] || match?.[2] || null
+  }
+
+  private issueToDto(issue: {
+    surface: string
+    issueType: string
+    summary?: string | null
+    userNote?: string | null
+    sceneId?: string | null
+    topicId?: string | null
+    packId?: string | null
+    contentKind?: string | null
+    contentId?: string | null
+    itemPath?: string | null
+    context?: unknown
+  }): CreateContentIssueDto {
+    return {
+      surface: issue.surface as CreateContentIssueDto['surface'],
+      issueType: issue.issueType as CreateContentIssueDto['issueType'],
+      summary: issue.summary || undefined,
+      userNote: issue.userNote || undefined,
+      sceneId: issue.sceneId || undefined,
+      topicId: issue.topicId || undefined,
+      packId: issue.packId || undefined,
+      contentKind: issue.contentKind || undefined,
+      contentId: issue.contentId || undefined,
+      itemPath: issue.itemPath || undefined,
+      context: (issue.context && typeof issue.context === 'object' ? issue.context : {}) as Record<string, unknown>,
+    }
+  }
+
+  private async resolveIssueCoords(issue: {
+    packId?: string | null
+    sceneId?: string | null
+    topicId?: string | null
+    contentId?: string | null
+    itemPath?: string | null
+    contentKind?: string | null
+    context?: unknown
+    beforeSnapshot?: unknown
+    afterSnapshot?: unknown
+  }, options?: { light?: boolean }) {
+    const ctx = (issue.context && typeof issue.context === 'object' ? issue.context : {}) as Record<string, any>
+    const snap = (issue.beforeSnapshot && typeof issue.beforeSnapshot === 'object'
+      ? issue.beforeSnapshot
+      : issue.afterSnapshot && typeof issue.afterSnapshot === 'object'
+        ? issue.afterSnapshot
+        : {}) as Record<string, any>
+
+    const topic = issue.topicId
+      ? await this.prisma.trainingTopic.findUnique({
+        where: { id: issue.topicId },
+        select: {
+          id: true,
+          title: true,
+          sceneId: true,
+          scene: { select: { id: true, title: true } },
+          topicChunkModels: {
+            orderBy: { sortOrder: 'asc' },
+            select: {
+              chunkModel: {
+                select: { id: true, structure: true, meaning: true, notes: true },
+              },
+            },
+          },
+          topicPatterns: {
+            orderBy: { sortOrder: 'asc' },
+            take: 12,
+            select: { pattern: { select: { pattern: true, meaning: true } } },
+          },
+          activeChunks: {
+            orderBy: { sortOrder: 'asc' },
+            take: 12,
+            select: { chunk: { select: { text: true, meaning: true } } },
+          },
+          topicVocabs: {
+            orderBy: { sortOrder: 'asc' },
+            take: 12,
+            select: { vocab: { select: { word: true, meaning: true } } },
+          },
+        },
+      })
+      : null
+
+    let packId = issue.packId || issue.sceneId || topic?.sceneId || null
+    let packTitle: string | null = null
+    if (issue.packId) {
+      const asPackage = await this.prisma.learningPackage.findUnique({
+        where: { id: issue.packId },
+        select: { id: true, title: true, sceneId: true },
+      })
+      if (asPackage) {
+        packId = asPackage.id
+        packTitle = asPackage.title
+      } else {
+        const asScene = await this.prisma.scene.findUnique({
+          where: { id: issue.packId },
+          select: { id: true, title: true },
+        })
+        if (asScene) {
+          packId = asScene.id
+          packTitle = asScene.title
+        }
+      }
+    }
+    if (!packTitle && topic?.scene?.title) {
+      packTitle = topic.scene.title
+      packId = packId || topic.scene.id
+    }
+
+    const teachingFromSnap = this.readStepTeachingTarget(snap, {
+      surface: 'practice',
+      issueType: 'bad_prompt_or_answer',
+      context: ctx,
+    } as CreateContentIssueDto)
+    const teachingFromContext = typeof ctx.targetText === 'string' && ctx.targetText.trim()
+      ? { kind: 'target' as const, text: ctx.targetText.trim(), meaning: null }
+      : null
+
+    // beforeSnapshot 可能只是小题，或历史误定位整组：详情再按 contentId 校准
+    let stepTitle = typeof snap.title === 'string' ? snap.title : null
+    let stepType = typeof snap.type === 'string' ? snap.type : (typeof ctx.stepType === 'string' ? ctx.stepType : null)
+    let direction = typeof snap.direction === 'string' ? snap.direction : (typeof ctx.direction === 'string' ? ctx.direction : null)
+    let teaching = teachingFromContext || teachingFromSnap
+    let pipelinePath: string | null = issue.itemPath || null
+
+    if (!options?.light && issue.topicId && issue.contentId) {
+      try {
+        const located = await this.locatePipelineItem(issue.topicId, {
+          surface: 'practice',
+          issueType: 'bad_prompt_or_answer',
+          topicId: issue.topicId,
+          contentId: issue.contentId,
+          itemPath: issue.itemPath || undefined,
+          context: ctx,
+        } as CreateContentIssueDto)
+        teaching = this.readStepTeachingTarget(located.step, {
+          surface: 'practice',
+          issueType: 'bad_prompt_or_answer',
+          context: ctx,
+        } as CreateContentIssueDto) || teaching
+        stepTitle = located.step?.title || stepTitle
+        stepType = located.step?.type || stepType
+        direction = located.step?.direction || direction
+        pipelinePath = located.itemIndex != null
+          ? `${located.stepIndex}.${located.itemIndex}`
+          : String(located.stepIndex)
+      } catch {
+        // 坐标解析失败时仍返回已有字段
+      }
+    } else if (options?.light && typeof ctx.promptIndex === 'number') {
+      pipelinePath = `prompt#${ctx.promptIndex + 1}`
+    }
+
+    const allModels = (topic?.topicChunkModels || []).map((row) => ({
+      id: row.chunkModel.id,
+      structure: row.chunkModel.structure,
+      meaning: row.chunkModel.meaning,
+      notes: row.chunkModel.notes,
+    }))
+    const targetNeedle = normalizeJudgeAnswer(teaching.text || '')
+    const relatedChunkModels = targetNeedle
+      ? allModels.filter((m) => {
+        const structure = normalizeJudgeAnswer(m.structure)
+        return structure.includes(targetNeedle) || targetNeedle.includes(structure.replace(/\[[^\]]+\]/g, '').trim())
+      })
+      : []
+
+    const promptIndex = typeof ctx.promptIndex === 'number'
+      ? ctx.promptIndex
+      : typeof ctx.promptIndex === 'string' && /^\d+$/.test(ctx.promptIndex)
+        ? Number(ctx.promptIndex)
+        : null
+
+    return {
+      packId,
+      packTitle,
+      sceneId: topic?.sceneId || issue.sceneId || null,
+      sceneTitle: topic?.scene?.title || packTitle,
+      topicId: topic?.id || issue.topicId || null,
+      topicTitle: topic?.title || null,
+      contentKind: issue.contentKind || null,
+      contentId: issue.contentId || null,
+      pipelinePath,
+      stepTitle,
+      stepType,
+      direction,
+      promptIndex,
+      promptPreview: typeof ctx.prompt === 'string' ? ctx.prompt : (typeof ctx.zh === 'string' ? ctx.zh : null),
+      expectedPreview: typeof ctx.expectedAnswer === 'string'
+        ? ctx.expectedAnswer
+        : (typeof ctx.en === 'string' ? ctx.en : null),
+      target: {
+        kind: teaching.kind,
+        text: teaching.text,
+        meaning: teaching.meaning,
+      },
+      relatedChunkModels,
+      topicChunkModels: allModels,
+      topicPatterns: (topic?.topicPatterns || []).map((row) => ({
+        pattern: row.pattern.pattern,
+        meaning: row.pattern.meaning,
+      })),
+      topicChunks: (topic?.activeChunks || []).map((row) => ({
+        text: row.chunk.text,
+        meaning: row.chunk.meaning,
+      })),
+      topicVocabs: (topic?.topicVocabs || []).map((row) => ({
+        word: row.vocab.word,
+        meaning: row.vocab.meaning,
+      })),
+    }
   }
 
   private targetConflictsExpected(target: string | null, required: string[], expected: string) {
@@ -324,31 +750,89 @@ export class ContentIssueService {
     const pipeline = Array.isArray(outputTraining?.pipeline) ? outputTraining.pipeline : []
     if (!pipeline.length) throw new BadRequestException('该话题没有练习流水线题目')
 
-    const itemId = typeof dto.contentId === 'string' ? dto.contentId : typeof dto.context?.itemId === 'string' ? String(dto.context.itemId) : null
+    const itemId = this.resolveLocateItemId(dto)
     const path = dto.itemPath?.trim() || ''
+    const promptIndex = this.readPromptIndex(dto)
 
-    // itemPath 格式: "stepIndex" 或 "stepIndex.itemIndex" 或 "stepIndex.levels.levelIndex.items.itemIndex"
-    if (path) {
+    // 1) 优先 contentId / context.itemId（稳定），再按 promptIndex 收窄到具体小题
+    if (itemId) {
+      const located = this.locateByItemId(pipeline, itemId)
+      if (located) {
+        return { metadata, pipeline, ...this.narrowByPromptIndex(located, promptIndex) }
+      }
+    }
+
+    // 2) itemPath 仅接受真实 pipeline 路径：含 "." 或明确 stepIndex.itemIndex
+    //    单独数字常被前端误传成 promptIndex，不能当作 pipeline 下标
+    if (path && path.includes('.')) {
       const located = this.locateByPath(pipeline, path)
       if (located) {
         return { metadata, pipeline, ...located }
       }
     }
 
-    if (itemId) {
-      const located = this.locateByItemId(pipeline, itemId)
-      if (located) {
-        return { metadata, pipeline, ...located }
-      }
-    }
-
-    // 兜底：用 context 中的 prompt/en 模糊匹配
+    // 3) 兜底：用 context 中的 prompt/en 模糊匹配
     const prompt = String(dto.context?.prompt ?? dto.context?.zh ?? '')
     const expected = String(dto.context?.expectedAnswer ?? dto.context?.en ?? '')
     const fuzzy = this.locateByContent(pipeline, prompt, expected)
     if (fuzzy) return { metadata, pipeline, ...fuzzy }
 
+    // 4) 最后才尝试纯数字 path，且必须与 contentId 对得上（或没有 contentId）
+    if (path && /^\d+$/.test(path)) {
+      const located = this.locateByPath(pipeline, path)
+      if (located) {
+        const narrowed = this.narrowByPromptIndex(located, promptIndex)
+        if (!itemId || narrowed.item?.id === itemId || narrowed.step?.id === itemId) {
+          return { metadata, pipeline, ...narrowed }
+        }
+      }
+    }
+
     throw new BadRequestException('无法在话题流水线中定位到被举报的题目')
+  }
+
+  private resolveLocateItemId(dto: CreateContentIssueDto): string | null {
+    const candidates = [dto.contentId, dto.context?.itemId, dto.context?.contentId]
+    for (const raw of candidates) {
+      if (typeof raw !== 'string' || !raw.trim()) continue
+      const value = raw.trim()
+      // practice itemId 形如 pack:topic:md:...:type:i-prompt-xxx → 抽出 pipeline 原始 id
+      const mdIdx = value.indexOf('md:')
+      if (mdIdx >= 0) {
+        const fromMd = value.slice(mdIdx)
+        const cut = fromMd.search(/:(?:pattern_drill|chunk_substitution|vocab_drill|sentence_decomposition|listening)/)
+        if (cut > 0) return fromMd.slice(0, cut)
+        return fromMd
+      }
+      return value
+    }
+    return null
+  }
+
+  private readPromptIndex(dto: CreateContentIssueDto): number | null {
+    const raw = dto.context?.promptIndex
+    if (typeof raw === 'number' && Number.isInteger(raw) && raw >= 0) return raw
+    if (typeof raw === 'string' && /^\d+$/.test(raw.trim())) return Number(raw.trim())
+    // 兼容旧客户端把 promptIndex 误塞进 itemPath
+    const path = dto.itemPath?.trim() || ''
+    if (/^\d+$/.test(path) && dto.contentId) return Number(path)
+    return null
+  }
+
+  private narrowByPromptIndex(
+    located: Omit<PipelineLocateResult, 'metadata' | 'pipeline'>,
+    promptIndex: number | null,
+  ): Omit<PipelineLocateResult, 'metadata' | 'pipeline'> {
+    if (promptIndex == null || located.itemIndex != null) return located
+    const items = Array.isArray(located.step?.items) ? located.step.items : null
+    if (items && items[promptIndex] && typeof items[promptIndex] === 'object') {
+      return {
+        ...located,
+        itemIndex: promptIndex,
+        item: items[promptIndex],
+      }
+    }
+    return located
   }
 
   private locateByPath(pipeline: any[], path: string): Omit<PipelineLocateResult, 'metadata' | 'pipeline'> | null {

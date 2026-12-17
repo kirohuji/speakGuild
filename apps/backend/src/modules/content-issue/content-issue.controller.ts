@@ -41,4 +41,22 @@ export class ContentIssueController {
     if ((session.user as any)?.role !== 'admin') throw new ForbiddenException('仅管理员可查看内容纠错')
     return this.contentIssueService.findOne(id)
   }
+
+  @Post('admin/content-issues/:id/regenerate')
+  async regenerate(@Req() req: Request, @Param('id') id: string) {
+    const session = await requireAuthSession(req)
+    if ((session.user as any)?.role !== 'admin') throw new ForbiddenException('仅管理员可重新生成')
+    return this.contentIssueService.adminRegenerate(session.user.id, id)
+  }
+
+  @Post('admin/content-issues/:id/reject')
+  async reject(
+    @Req() req: Request,
+    @Param('id') id: string,
+    @Body() body?: { reason?: string },
+  ) {
+    const session = await requireAuthSession(req)
+    if ((session.user as any)?.role !== 'admin') throw new ForbiddenException('仅管理员可驳回')
+    return this.contentIssueService.adminReject(session.user.id, id, body?.reason)
+  }
 }

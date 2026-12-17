@@ -603,7 +603,8 @@ function getSimplePromptReference(prompt: SimplePromptItem, direction: 'zh_to_en
       topicId: candidate?.topicId || topicId,
       contentKind: 'pipeline_item',
       contentId: item?.id ? String(item.id) : current?.itemId,
-      itemPath: candidate ? String(candidate.promptIndex ?? '') : undefined,
+      // itemPath 留给真实 pipeline 路径（stepIndex.itemIndex）；promptIndex 只放 context
+      itemPath: undefined,
       context: {
         stepType: candidate?.type || current?.type,
         itemId: current?.itemId,
@@ -624,7 +625,10 @@ function getSimplePromptReference(prompt: SimplePromptItem, direction: 'zh_to_en
     const current = flatSteps[currentIdx]
     if (!current) return
     markDone(current.id, 'ok', true)
-  }, [currentIdx, flatSteps, markDone])
+    if (currentIdx < totalSteps - 1) {
+      setCurrentIdx((prev) => Math.min(totalSteps - 1, prev + 1))
+    }
+  }, [currentIdx, flatSteps, markDone, totalSteps])
 
   useEffect(() => {
     if (!autoNextEnabled || !hasNext || allDone || !currentStepPassed) return
