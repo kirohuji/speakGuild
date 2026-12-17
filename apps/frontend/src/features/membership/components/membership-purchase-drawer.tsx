@@ -53,10 +53,10 @@ export function MembershipPurchaseDrawer({
   return (
     <Dialog open={open} onOpenChange={onOpenChange}>
       <DialogContent className="flex max-h-[min(88vh,820px)] max-w-lg flex-col gap-0 overflow-hidden p-0 sm:rounded-2xl">
-        <DialogHeader className="px-4 pt-4 text-left">
+        <DialogHeader className="shrink-0 border-b border-border/60 px-5 py-4 pr-14 text-left">
           <DialogTitle className="text-base font-semibold">{t('member.title')}</DialogTitle>
         </DialogHeader>
-        <div className="min-h-0 flex-1 overflow-y-auto px-4 pb-4">
+        <div className="min-h-0 flex-1 overflow-y-auto overscroll-contain px-5 py-4">
           {body}
         </div>
       </DialogContent>

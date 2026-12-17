@@ -4,7 +4,7 @@ import { useTranslation } from 'react-i18next'
 import { toast } from 'sonner'
 import {
   Camera, Loader2, PencilLine, Mail, Phone, ExternalLink,
-  KeyRound,
+  KeyRound, ChevronRight, GraduationCap, Crown, CircleHelp, MessageSquare,
 } from 'lucide-react'
 import { Button } from '@/components/ui/button'
 import { Input } from '@/components/ui/input'
@@ -17,6 +17,10 @@ import { cn } from '@/lib/cn'
 import { useAuth } from '@/providers/auth-provider'
 import { useUserStore } from '@/stores/user.store'
 import { NicknameEditDialog } from '@/features/profile/components/nickname-edit-dialog'
+import { LearningAssessmentDialog, goalLabelMap, normalizeLearningGoals } from '@/features/profile/components/placement-assessment-dialog'
+import { MobileFaqDrawer } from '@/features/profile/components/mobile-faq-drawer'
+import { MembershipPurchaseDrawer } from '@/features/membership/components/membership-purchase-drawer'
+import { FeedbackDialog } from '@/features/feedback/components/feedback-dialog'
 import { UserAvatar } from '@/components/common/user-avatar'
 import {
   changePassword,
@@ -70,6 +74,10 @@ export function AccountTab({ desktop = false }: { desktop?: boolean }) {
   const [emailLoading, setEmailLoading] = useState(false)
   const [emailError, setEmailError] = useState('')
   const [emailCountdown, startEmailCountdown, resetEmailCountdown] = useCountdown(60)
+  const [assessmentOpen, setAssessmentOpen] = useState(false)
+  const [memberOpen, setMemberOpen] = useState(false)
+  const [faqOpen, setFaqOpen] = useState(false)
+  const [feedbackOpen, setFeedbackOpen] = useState(false)
   const avatarInputRef = useRef<HTMLInputElement | null>(null)
 
   const loadData = useCallback(async () => {
@@ -115,6 +123,13 @@ export function AccountTab({ desktop = false }: { desktop?: boolean }) {
   const normalizedBindPhone = bindPhone.replace(/\s+/g, '')
   const displayPhoneNumber = phoneNumber?.replace(/\s+/g, '') || null
   const email = profile?.email || sessionUser?.email || null
+  const outputLevel = profile?.outputLevel || 'L1'
+  const goalLabels = normalizeLearningGoals(profile?.learningGoals)
+    .map((goal) => t(`profile.placement.goals.${goal}.label`, { defaultValue: goalLabelMap[goal] ?? goal }))
+    .filter(Boolean)
+  const goalSummary = goalLabels.length > 0
+    ? `${outputLevel} · ${goalLabels.join(t('profile.placement.goalSeparator'))}`
+    : t('profile.placement.homeSubtitle')
 
   const handleSendVerification = async () => {
     if (!email || sendingVerification || verificationSent) return
@@ -426,6 +441,90 @@ export function AccountTab({ desktop = false }: { desktop?: boolean }) {
           </Button>
         </div>
       </div>
+
+      {/* 桌面账户 Dialog：英语评测 / 会员 / FAQ / 反馈 */}
+      {desktop && (
+        <div className="overflow-hidden rounded-xl bg-muted/30">
+          <p className="px-4 pt-3 text-[10px] font-semibold uppercase tracking-wide text-muted-foreground">
+            {t('profile.serviceHelp')}
+          </p>
+          <div className="divide-y divide-border/40">
+            <button
+              type="button"
+              onClick={() => setAssessmentOpen(true)}
+              className="flex w-full items-center gap-3 px-4 py-3 text-left transition-colors hover:bg-muted/40"
+            >
+              <div className="flex size-8 shrink-0 items-center justify-center rounded-lg bg-blue-500/10">
+                <GraduationCap className="size-4 text-blue-500" />
+              </div>
+              <div className="min-w-0 flex-1">
+                <p className="text-sm">{t('profile.placement.homeTitle')}</p>
+                <p className="truncate text-xs text-muted-foreground">{goalSummary}</p>
+              </div>
+              <ChevronRight className="size-4 shrink-0 text-muted-foreground/50" />
+            </button>
+            <button
+              type="button"
+              onClick={() => setMemberOpen(true)}
+              className="flex w-full items-center gap-3 px-4 py-3 text-left transition-colors hover:bg-muted/40"
+            >
+              <div className="flex size-8 shrink-0 items-center justify-center rounded-lg bg-amber-500/10">
+                <Crown className="size-4 text-amber-500" />
+              </div>
+              <div className="min-w-0 flex-1">
+                <p className="text-sm">{t('nav.member')}</p>
+                <p className="truncate text-xs text-muted-foreground">{t('onboarding.memberBenefitsDesc')}</p>
+              </div>
+              <ChevronRight className="size-4 shrink-0 text-muted-foreground/50" />
+            </button>
+            <button
+              type="button"
+              onClick={() => setFaqOpen(true)}
+              className="flex w-full items-center gap-3 px-4 py-3 text-left transition-colors hover:bg-muted/40"
+            >
+              <div className="flex size-8 shrink-0 items-center justify-center rounded-lg bg-violet-500/10">
+                <CircleHelp className="size-4 text-violet-500" />
+              </div>
+              <div className="min-w-0 flex-1">
+                <p className="text-sm">{t('settings.faq')}</p>
+                <p className="truncate text-xs text-muted-foreground">{t('settings.faqSubtitle')}</p>
+              </div>
+              <ChevronRight className="size-4 shrink-0 text-muted-foreground/50" />
+            </button>
+            <button
+              type="button"
+              onClick={() => setFeedbackOpen(true)}
+              className="flex w-full items-center gap-3 px-4 py-3 text-left transition-colors hover:bg-muted/40"
+            >
+              <div className="flex size-8 shrink-0 items-center justify-center rounded-lg bg-emerald-500/10">
+                <MessageSquare className="size-4 text-emerald-500" />
+              </div>
+              <div className="min-w-0 flex-1">
+                <p className="text-sm">{t('feedback.title')}</p>
+                <p className="truncate text-xs text-muted-foreground">{t('profile.auth.helpFeedbackDesc')}</p>
+              </div>
+              <ChevronRight className="size-4 shrink-0 text-muted-foreground/50" />
+            </button>
+          </div>
+        </div>
+      )}
+
+      {desktop && (
+        <>
+          <LearningAssessmentDialog
+            open={assessmentOpen}
+            onOpenChange={setAssessmentOpen}
+            profile={profile}
+          />
+          <MembershipPurchaseDrawer open={memberOpen} onOpenChange={setMemberOpen} />
+          <MobileFaqDrawer
+            open={faqOpen}
+            onOpenChange={setFaqOpen}
+            onFeedbackOpen={() => setFeedbackOpen(true)}
+          />
+          <FeedbackDialog open={feedbackOpen} onOpenChange={setFeedbackOpen} />
+        </>
+      )}
 
       <Dialog open={verificationDialogOpen} onOpenChange={setVerificationDialogOpen}>
         <DialogContent className="sm:max-w-sm">

@@ -1,13 +1,15 @@
-import { useRef, useState } from 'react'
+import { useEffect, useMemo, useRef, useState, type ReactNode } from 'react'
 import { useTranslation } from 'react-i18next'
-import { useNavigate } from 'react-router-dom'
+import { useLocation, useNavigate } from 'react-router-dom'
 import {
+  AnimatePresence,
   motion,
   useReducedMotion,
   useScroll,
   useTransform,
 } from 'motion/react'
 import {
+  Apple,
   ArrowRight,
   AudioLines,
   BrainCircuit,
@@ -15,16 +17,20 @@ import {
   Footprints,
   Gauge,
   Gem,
+  Globe,
+  Monitor,
   MicVocal,
   Route,
   Speech,
   Telescope,
   VenetianMask,
   WholeWord,
-  Workflow,
+  type LucideIcon,
 } from 'lucide-react'
+import { toast } from 'sonner'
 import { Button } from '@/components/ui/button'
 import { Card, CardContent } from '@/components/ui/card'
+import { ToggleGroup, ToggleGroupItem } from '@/components/ui/toggle-group'
 import { useAuth } from '@/providers/auth-provider'
 import { FeedbackDialog } from '@/features/feedback/components/feedback-dialog'
 import { LandingFooter, LandingHeader } from '@/features/system/components/landing-shell'
@@ -35,14 +41,82 @@ import {
   StaggerText,
   landingEase,
 } from '@/features/system/components/landing-motion'
+import { cn } from '@/lib/cn'
+import {
+  detectDesktopOs,
+  detectRecommendedPlatform,
+  getAppStoreUrl,
+  getDesktopDownloadUrls,
+  type DesktopOsHint,
+  type PortalPlatformHint,
+} from '@/features/portal/download-links'
+
+function RecommendedMark({ label }: { label: string }) {
+  return (
+    <span className="rounded-md bg-primary/10 px-2 py-0.5 text-[11px] font-medium text-primary">
+      {label}
+    </span>
+  )
+}
+
+function GetPlatformCard({
+  icon: Icon,
+  title,
+  desc,
+  recommended,
+  recommendedLabel,
+  children,
+}: {
+  icon: LucideIcon
+  title: string
+  desc: string
+  recommended?: boolean
+  recommendedLabel: string
+  children: ReactNode
+}) {
+  return (
+    <div
+      className={cn(
+        'flex h-full flex-col rounded-lg border-0 bg-muted/30 p-4 shadow-none transition-colors duration-200 hover:bg-muted/50',
+        recommended && 'bg-primary/[0.07]',
+      )}
+    >
+      <div className="flex items-center justify-between gap-2">
+        <div className="flex size-8 shrink-0 items-center justify-center rounded-md bg-background/70">
+          <Icon className="size-4 text-primary" />
+        </div>
+        <span className={cn(!recommended && 'invisible')}>
+          <RecommendedMark label={recommendedLabel} />
+        </span>
+      </div>
+
+      <h3 className="mt-3 text-sm font-bold text-foreground">{title}</h3>
+      <p className="mt-1 text-xs leading-relaxed text-muted-foreground">{desc}</p>
+
+      <div className="mt-auto flex flex-col gap-2 pt-3">{children}</div>
+    </div>
+  )
+}
 
 export function PortalPage() {
   const { t } = useTranslation()
   const navigate = useNavigate()
+  const location = useLocation()
   const { session } = useAuth()
   const isLoggedIn = !!session
   const [feedbackOpen, setFeedbackOpen] = useState(false)
   const reduce = useReducedMotion()
+  const getSectionRef = useRef<HTMLElement>(null)
+
+  useEffect(() => {
+    const state = location.state as { scrollToGet?: boolean } | null
+    if (!state?.scrollToGet) return
+    const timer = window.setTimeout(() => {
+      getSectionRef.current?.scrollIntoView({ behavior: 'smooth', block: 'start' })
+      navigate(location.pathname, { replace: true, state: null })
+    }, 80)
+    return () => window.clearTimeout(timer)
+  }, [location.pathname, location.state, navigate])
 
   const heroRef = useRef<HTMLElement>(null)
   const { scrollYProgress } = useScroll({
@@ -51,6 +125,10 @@ export function PortalPage() {
   })
   const heroY = useTransform(scrollYProgress, [0, 1], [0, reduce ? 0 : 40])
   const heroOpacity = useTransform(scrollYProgress, [0, 0.9], [1, reduce ? 1 : 0.45])
+
+  const recommended = useMemo(() => detectRecommendedPlatform(), [])
+  const desktop = useMemo(() => getDesktopDownloadUrls(), [])
+  const [desktopOs, setDesktopOs] = useState<DesktopOsHint>(() => detectDesktopOs())
 
   const whatWeHave = [
     { icon: CalendarRange, title: t('portal.whatWeHave1Title'), desc: t('portal.whatWeHave1Desc') },
@@ -80,6 +158,33 @@ export function PortalPage() {
     { icon: Speech, title: t('portal.audience3Title'), desc: t('portal.audience3Desc') },
     { icon: Gem, title: t('portal.audience4Title'), desc: t('portal.audience4Desc') },
   ]
+
+  const scrollToGet = () => {
+    getSectionRef.current?.scrollIntoView({ behavior: 'smooth', block: 'start' })
+  }
+
+  const goWebApp = () => {
+    navigate(isLoggedIn ? '/' : '/auth/login')
+  }
+
+  const openApple = () => {
+    const url = getAppStoreUrl()
+    if (!url) {
+      toast.info(t('portal.downloadComingSoon'))
+      return
+    }
+    window.open(url, '_blank', 'noopener,noreferrer')
+  }
+
+  const openDownload = (url: string) => {
+    if (!url) {
+      toast.info(t('portal.downloadComingSoon'))
+      return
+    }
+    window.open(url, '_blank', 'noopener,noreferrer')
+  }
+
+  const isRecommended = (hint: PortalPlatformHint) => recommended === hint
 
   return (
     <div className="relative min-h-screen overflow-x-hidden bg-background">
@@ -134,38 +239,6 @@ export function PortalPage() {
               >
                 {t('portal.heroDesc')}
               </motion.p>
-
-              <motion.div
-                initial={reduce ? false : { opacity: 0, y: 14 }}
-                animate={{ opacity: 1, y: 0 }}
-                transition={{ delay: 0.6, duration: 0.5, ease: landingEase }}
-                className="mt-10 flex flex-col gap-3 sm:flex-row"
-              >
-                <Button
-                  size="primary-lg"
-                  className="shadow-[0_4px_24px_rgba(0,46,95,0.16)]"
-                  onClick={() => navigate(isLoggedIn ? '/' : '/auth/login')}
-                >
-                  {isLoggedIn ? t('portal.startPractice') : t('portal.startFree')}
-                  <ArrowRight data-icon="inline-end" />
-                </Button>
-              </motion.div>
-
-              <motion.div
-                initial={reduce ? false : { opacity: 0 }}
-                animate={{ opacity: 1 }}
-                transition={{ delay: 0.75, duration: 0.5 }}
-                className="mt-12 flex items-center gap-6 text-sm text-muted-foreground"
-              >
-                <span className="inline-flex items-center gap-2">
-                  <AudioLines className="size-4" />
-                  {t('portal.platformIos')}
-                </span>
-                <span className="inline-flex items-center gap-2">
-                  <Workflow className="size-4" />
-                  {t('portal.platformIpad')}
-                </span>
-              </motion.div>
             </div>
 
             <motion.div
@@ -235,6 +308,131 @@ export function PortalPage() {
         </motion.div>
 
         <div className="absolute bottom-0 left-0 right-0 h-16 bg-gradient-to-t from-background to-transparent" />
+      </section>
+
+      <section
+        ref={getSectionRef}
+        id="get"
+        className="scroll-mt-20 px-4 pb-20 sm:px-6 sm:pb-28 lg:px-8 lg:pb-36"
+      >
+        <div className="mx-auto max-w-6xl">
+          <Reveal className="mb-10 text-center lg:mb-14">
+            <h2 className="text-3xl font-extrabold tracking-tight text-foreground sm:text-4xl lg:text-5xl">
+              {t('portal.getTitle1')}
+              <span className="bg-gradient-to-r from-primary to-accent bg-clip-text text-transparent">
+                {' '}
+                {t('portal.getTitle2')}
+              </span>
+            </h2>
+            <p className="mx-auto mt-4 max-w-xl text-muted-foreground">{t('portal.getDesc')}</p>
+          </Reveal>
+
+          <div className="grid grid-cols-1 items-stretch gap-4 lg:grid-cols-3 lg:gap-5">
+            <Reveal y={18} className="h-full">
+              <GetPlatformCard
+                icon={Apple}
+                title={t('portal.getAppleTitle')}
+                desc={t('portal.getAppleDesc')}
+                recommended={isRecommended('apple')}
+                recommendedLabel={t('portal.recommended')}
+              >
+                <Button className="w-full" size="sm" onClick={openApple}>
+                  {t('portal.downloadAppStore')}
+                </Button>
+              </GetPlatformCard>
+            </Reveal>
+
+            <Reveal delay={0.05} y={18} className="h-full">
+              <GetPlatformCard
+                icon={Globe}
+                title={t('portal.getWebTitle')}
+                desc={t('portal.getWebDesc')}
+                recommended={isRecommended('web')}
+                recommendedLabel={t('portal.recommended')}
+              >
+                <Button className="w-full" size="sm" onClick={goWebApp}>
+                  {t('portal.openWeb')}
+                </Button>
+              </GetPlatformCard>
+            </Reveal>
+
+            <Reveal delay={0.1} y={18} className="h-full">
+              <GetPlatformCard
+                icon={Monitor}
+                title={t('portal.getDesktopTitle')}
+                desc={t('portal.getDesktopDesc')}
+                recommended={isRecommended('windows') || isRecommended('mac')}
+                recommendedLabel={t('portal.recommended')}
+              >
+                <ToggleGroup
+                  type="single"
+                  value={desktopOs}
+                  onValueChange={(value) => {
+                    if (value === 'windows' || value === 'mac') setDesktopOs(value)
+                  }}
+                  size="sm"
+                  className="grid w-full grid-cols-2 gap-2"
+                >
+                  <ToggleGroupItem
+                    value="windows"
+                    className="rounded-md border-0 bg-background/50 text-muted-foreground shadow-none hover:bg-background hover:text-foreground data-[state=on]:bg-primary data-[state=on]:text-primary-foreground data-[state=on]:hover:bg-primary data-[state=on]:hover:text-primary-foreground"
+                  >
+                    {t('portal.platformWindows')}
+                  </ToggleGroupItem>
+                  <ToggleGroupItem
+                    value="mac"
+                    className="rounded-md border-0 bg-background/50 text-muted-foreground shadow-none hover:bg-background hover:text-foreground data-[state=on]:bg-primary data-[state=on]:text-primary-foreground data-[state=on]:hover:bg-primary data-[state=on]:hover:text-primary-foreground"
+                  >
+                    {t('portal.platformMac')}
+                  </ToggleGroupItem>
+                </ToggleGroup>
+
+                <div className="relative min-h-9">
+                  <AnimatePresence mode="wait" initial={false}>
+                    {desktopOs === 'windows' ? (
+                      <motion.div
+                        key="windows"
+                        initial={reduce ? false : { opacity: 0, rotateY: -20 }}
+                        animate={{ opacity: 1, rotateY: 0 }}
+                        exit={reduce ? undefined : { opacity: 0, rotateY: 20 }}
+                        transition={{ duration: 0.28, ease: landingEase }}
+                        className="absolute inset-x-0 top-0"
+                        style={{ transformPerspective: 900 }}
+                      >
+                        <Button className="w-full" size="sm" onClick={() => openDownload(desktop.windows)}>
+                          {t('portal.downloadWindows')}
+                        </Button>
+                      </motion.div>
+                    ) : (
+                      <motion.div
+                        key="mac"
+                        initial={reduce ? false : { opacity: 0, rotateY: 20 }}
+                        animate={{ opacity: 1, rotateY: 0 }}
+                        exit={reduce ? undefined : { opacity: 0, rotateY: -20 }}
+                        transition={{ duration: 0.28, ease: landingEase }}
+                        className="absolute inset-x-0 top-0 flex gap-2"
+                        style={{ transformPerspective: 900 }}
+                        title={t('portal.macChipHint')}
+                      >
+                        <Button className="flex-1" size="sm" onClick={() => openDownload(desktop.macArm64)}>
+                          {t('portal.downloadMacArm')}
+                        </Button>
+                        <Button
+                          className="flex-1"
+                          size="sm"
+                          variant="secondary"
+                          onClick={() => openDownload(desktop.macX64)}
+                        >
+                          {t('portal.downloadMacIntel')}
+                        </Button>
+                      </motion.div>
+                    )}
+                  </AnimatePresence>
+                </div>
+              </GetPlatformCard>
+            </Reveal>
+          </div>
+        </div>
       </section>
 
       <section className="px-4 pb-20 sm:px-6 sm:pb-28 lg:px-8 lg:pb-36">
@@ -401,9 +599,9 @@ export function PortalPage() {
                   variant="secondary"
                   size="lg"
                   className="mt-8 border-0 shadow-none"
-                  onClick={() => navigate(isLoggedIn ? '/' : '/auth/login')}
+                  onClick={scrollToGet}
                 >
-                  {t('portal.startWhere')}
+                  {t('portal.getApp')}
                   <ArrowRight data-icon="inline-end" />
                 </Button>
               </div>

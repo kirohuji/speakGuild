@@ -8,6 +8,14 @@ import {
   CollapsibleTrigger,
 } from '@/components/ui/collapsible'
 import {
+  Dialog,
+  DialogContent,
+  DialogDescription,
+  DialogFooter,
+  DialogHeader,
+  DialogTitle,
+} from '@/components/ui/dialog'
+import {
   Drawer,
   DrawerContent,
   DrawerDescription,
@@ -16,6 +24,7 @@ import {
   DrawerTitle,
 } from '@/components/ui/drawer'
 import { ScrollArea } from '@/components/ui/scroll-area'
+import { useIsMobile } from '@/hooks/use-mobile'
 import { cn } from '@/lib/cn'
 
 type FaqItem = {
@@ -104,6 +113,47 @@ const FAQ_COPY: Record<string, { title: string; description: string; unresolved:
   },
 }
 
+function FaqList({
+  items,
+  openItem,
+  setOpenItem,
+}: {
+  items: FaqItem[]
+  openItem: number | null
+  setOpenItem: (index: number | null) => void
+}) {
+  return (
+    <div className="overflow-hidden rounded-xl bg-muted/30">
+      {items.map((item, index) => {
+        const isOpen = openItem === index
+        return (
+          <Collapsible
+            key={item.question}
+            open={isOpen}
+            onOpenChange={(nextOpen) => setOpenItem(nextOpen ? index : null)}
+          >
+            <CollapsibleTrigger className={cn(
+              'flex min-h-14 w-full items-center gap-3 px-4 py-3 text-left transition-colors hover:bg-muted/40 active:bg-muted/60',
+              index !== items.length - 1 && 'border-b border-border/50',
+            )}>
+              <span className="min-w-0 flex-1 text-sm font-medium leading-5">{item.question}</span>
+              <ChevronDown className={cn(
+                'size-4 shrink-0 text-muted-foreground transition-transform duration-200',
+                isOpen && 'rotate-180',
+              )} />
+            </CollapsibleTrigger>
+            <CollapsibleContent>
+              <p className="border-b border-border/50 bg-background/45 px-4 pb-4 pt-1 text-xs leading-6 text-muted-foreground">
+                {item.answer}
+              </p>
+            </CollapsibleContent>
+          </Collapsible>
+        )
+      })}
+    </div>
+  )
+}
+
 export function MobileFaqDrawer({
   open,
   onOpenChange,
@@ -114,22 +164,58 @@ export function MobileFaqDrawer({
   onFeedbackOpen?: () => void
 }) {
   const { i18n } = useTranslation()
+  const isMobile = useIsMobile()
   const [openItem, setOpenItem] = useState<number | null>(null)
   const copy = FAQ_COPY[i18n.resolvedLanguage ?? i18n.language] ?? FAQ_COPY['zh-CN']
+
+  const handleOpenChange = (nextOpen: boolean) => {
+    onOpenChange(nextOpen)
+    if (!nextOpen) setOpenItem(null)
+  }
 
   const handleFeedback = () => {
     onOpenChange(false)
     window.setTimeout(() => onFeedbackOpen?.(), 180)
   }
 
+  const list = (
+    <FaqList items={copy.items} openItem={openItem} setOpenItem={setOpenItem} />
+  )
+
+  const unresolved = (
+    <p className="text-center text-xs text-muted-foreground">{copy.unresolved}</p>
+  )
+
+  // Keep feedback CTA available for callers that pass onFeedbackOpen.
+  const feedbackButton = onFeedbackOpen ? (
+    <Button type="button" variant="outline" className="h-11 w-full rounded-xl" onClick={handleFeedback}>
+      <MessageSquareText data-icon="inline-start" />
+      {copy.feedback}
+    </Button>
+  ) : null
+
+  if (!isMobile) {
+    return (
+      <Dialog open={open} onOpenChange={handleOpenChange}>
+        <DialogContent className="flex h-[min(88vh,760px)] max-w-lg flex-col gap-0 overflow-hidden p-0 sm:rounded-2xl">
+          <DialogHeader className="shrink-0 border-b border-border/60 px-5 py-4 pr-14 text-left">
+            <DialogTitle className="text-base font-semibold">{copy.title}</DialogTitle>
+            <DialogDescription className="text-xs leading-5">{copy.description}</DialogDescription>
+          </DialogHeader>
+          <ScrollArea className="min-h-0 flex-1 px-5 py-4">
+            {list}
+          </ScrollArea>
+          <DialogFooter className="shrink-0 flex-col gap-2 border-t border-border/60 px-5 py-4 sm:flex-col sm:space-x-0">
+            {unresolved}
+            {feedbackButton}
+          </DialogFooter>
+        </DialogContent>
+      </Dialog>
+    )
+  }
+
   return (
-    <Drawer
-      open={open}
-      onOpenChange={(nextOpen) => {
-        onOpenChange(nextOpen)
-        if (!nextOpen) setOpenItem(null)
-      }}
-    >
+    <Drawer open={open} onOpenChange={handleOpenChange}>
       <DrawerContent className="h-[min(86dvh,760px)] rounded-t-3xl drawer-surface">
         <DrawerHeader className="shrink-0 px-5 pb-3 pt-4 text-left">
           <DrawerTitle className="text-lg">{copy.title}</DrawerTitle>
@@ -137,42 +223,12 @@ export function MobileFaqDrawer({
         </DrawerHeader>
 
         <ScrollArea className="min-h-0 flex-1 px-4">
-          <div className="overflow-hidden rounded-xl bg-muted/30">
-            {copy.items.map((item, index) => {
-              const isOpen = openItem === index
-              return (
-                <Collapsible
-                  key={item.question}
-                  open={isOpen}
-                  onOpenChange={(nextOpen) => setOpenItem(nextOpen ? index : null)}
-                >
-                  <CollapsibleTrigger className={cn(
-                    'flex min-h-14 w-full items-center gap-3 px-4 py-3 text-left transition-colors active:bg-muted/60',
-                    index !== copy.items.length - 1 && 'border-b border-border/50',
-                  )}>
-                    <span className="min-w-0 flex-1 text-sm font-medium leading-5">{item.question}</span>
-                    <ChevronDown className={cn(
-                      'size-4 shrink-0 text-muted-foreground transition-transform duration-200',
-                      isOpen && 'rotate-180',
-                    )} />
-                  </CollapsibleTrigger>
-                  <CollapsibleContent>
-                    <p className="border-b border-border/50 bg-background/45 px-4 pb-4 pt-1 text-xs leading-6 text-muted-foreground">
-                      {item.answer}
-                    </p>
-                  </CollapsibleContent>
-                </Collapsible>
-              )
-            })}
-          </div>
+          {list}
         </ScrollArea>
 
         <DrawerFooter className="shrink-0 gap-2 px-4 pb-[calc(1rem+var(--safe-area-inset-bottom))] pt-3">
-          <p className="text-center text-xs text-muted-foreground">{copy.unresolved}</p>
-          {/* <Button type="button" variant="outline" className="h-11 rounded-xl" onClick={handleFeedback}>
-            <MessageSquareText data-icon="inline-start" />
-            {copy.feedback}
-          </Button> */}
+          {unresolved}
+          {feedbackButton}
         </DrawerFooter>
       </DrawerContent>
     </Drawer>

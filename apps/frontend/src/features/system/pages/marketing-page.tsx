@@ -10,15 +10,15 @@ import {
 import {
   ArrowRight,
   BookMarked,
-  Download,
-  Drama,
+  BookOpen,
+  Headphones,
   Headset,
-  Library,
-  MapPinned,
-  MessagesSquare,
-  Orbit,
-  ScrollText,
-  Store,
+  Layers,
+  NotebookPen,
+  Package,
+  PenLine,
+  Sparkles,
+  Target,
 } from 'lucide-react'
 import { cn } from '@/lib/cn'
 import { Button } from '@/components/ui/button'
@@ -86,25 +86,25 @@ export function MarketingPage() {
   const heroOpacity = useTransform(scrollYProgress, [0, 0.85], [1, reduce ? 1 : 0.35])
 
   const pillars = [
-    { icon: Store, title: t('system.marketing.pillarSceneTitle'), desc: t('system.marketing.pillarSceneText') },
-    { icon: Drama, title: t('system.marketing.pillarAiTitle'), desc: t('system.marketing.pillarAiText') },
-    { icon: Orbit, title: t('system.marketing.pillarScriptTitle'), desc: t('system.marketing.pillarScriptText') },
+    { icon: BookOpen, title: t('system.marketing.pillarSceneTitle'), desc: t('system.marketing.pillarSceneText') },
+    { icon: Layers, title: t('system.marketing.pillarAiTitle'), desc: t('system.marketing.pillarAiText') },
+    { icon: PenLine, title: t('system.marketing.pillarScriptTitle'), desc: t('system.marketing.pillarScriptText') },
   ]
 
   const features = [
-    { icon: Drama, title: t('system.marketing.feature1Title'), desc: t('system.marketing.feature1Desc') },
-    { icon: MapPinned, title: t('system.marketing.feature2Title'), desc: t('system.marketing.feature2Desc') },
-    { icon: ScrollText, title: t('system.marketing.feature3Title'), desc: t('system.marketing.feature3Desc') },
-    { icon: Download, title: t('system.marketing.feature4Title'), desc: t('system.marketing.feature4Desc') },
-    { icon: MessagesSquare, title: t('system.marketing.feature5Title'), desc: t('system.marketing.feature5Desc') },
-    { icon: Library, title: t('system.marketing.feature6Title'), desc: t('system.marketing.feature6Desc') },
+    { icon: Package, title: t('system.marketing.feature1Title'), desc: t('system.marketing.feature1Desc') },
+    { icon: Headphones, title: t('system.marketing.feature2Title'), desc: t('system.marketing.feature2Desc') },
+    { icon: NotebookPen, title: t('system.marketing.feature3Title'), desc: t('system.marketing.feature3Desc') },
+    { icon: Target, title: t('system.marketing.feature4Title'), desc: t('system.marketing.feature4Desc') },
+    { icon: Sparkles, title: t('system.marketing.feature5Title'), desc: t('system.marketing.feature5Desc') },
+    { icon: BookMarked, title: t('system.marketing.feature6Title'), desc: t('system.marketing.feature6Desc') },
   ]
 
   const steps = [
-    { icon: Store, num: '01', title: t('system.marketing.step1Title'), desc: t('system.marketing.step1Desc') },
-    { icon: Download, num: '02', title: t('system.marketing.step2Title'), desc: t('system.marketing.step2Desc') },
-    { icon: MapPinned, num: '03', title: t('system.marketing.step3Title'), desc: t('system.marketing.step3Desc') },
-    { icon: BookMarked, num: '04', title: t('system.marketing.step4Title'), desc: t('system.marketing.step4Desc') },
+    { icon: Package, num: '01', title: t('system.marketing.step1Title'), desc: t('system.marketing.step1Desc') },
+    { icon: BookOpen, num: '02', title: t('system.marketing.step2Title'), desc: t('system.marketing.step2Desc') },
+    { icon: Target, num: '03', title: t('system.marketing.step3Title'), desc: t('system.marketing.step3Desc') },
+    { icon: PenLine, num: '04', title: t('system.marketing.step4Title'), desc: t('system.marketing.step4Desc') },
   ]
 
   const moments = [
@@ -170,7 +170,7 @@ export function MarketingPage() {
             <Button
               size="primary-lg"
               className="shadow-[0_4px_24px_rgba(0,46,95,0.16)]"
-              onClick={() => navigate('/')}
+              onClick={() => navigate('/portal', { state: { scrollToGet: true } })}
             >
               {t('system.marketing.openApp')}
               <ArrowRight data-icon="inline-end" />
