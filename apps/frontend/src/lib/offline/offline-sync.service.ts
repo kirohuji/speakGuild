@@ -379,7 +379,11 @@ export async function applyUserPullChanges(changed: any, deleted: any, checkpoin
     }
 
     const notebookItems = (changed?.learningNotebookItems ?? []).filter((item: any) => item?.id)
-    const aliasNotebookIds = [...new Set(notebookItems.map((item: any) => String(item.notebookId)).filter(Boolean))]
+    const aliasNotebookIds: string[] = Array.from(new Set<string>(
+      notebookItems
+        .map((item: any) => String(item.notebookId || ''))
+        .filter((id: string) => id.length > 0),
+    ))
     const notebookAliasByRemote = new Map<string, any[]>()
     if (aliasNotebookIds.length > 0) {
       for (const row of await localDb.findByIndexIn<any>('learning_notebooks', 'remote_id', aliasNotebookIds)) {
@@ -389,11 +393,16 @@ export async function applyUserPullChanges(changed: any, deleted: any, checkpoin
         else notebookAliasByRemote.set(key, [row])
       }
     }
-    const resolvedNotebookIds = [...new Set(notebookItems.map((item: any) => {
-      const fromAlias = notebookAliases.get(item.notebookId)
-      if (fromAlias) return fromAlias
-      return notebookAliasByRemote.get(String(item.notebookId))?.[0]?.id ?? item.notebookId
-    }).filter(Boolean))]
+    const resolvedNotebookIds: string[] = Array.from(new Set<string>(
+      notebookItems
+        .map((item: any) => {
+          const fromAlias = notebookAliases.get(item.notebookId)
+          if (fromAlias) return String(fromAlias)
+          const fromRemote = notebookAliasByRemote.get(String(item.notebookId))?.[0]?.id
+          return String(fromRemote ?? item.notebookId ?? '')
+        })
+        .filter((id: string) => id.length > 0),
+    ))
     const itemsByNotebookId = new Map<string, any[]>()
     if (resolvedNotebookIds.length > 0) {
       for (const row of await localDb.findByIndexIn<any>('learning_notebook_items', 'notebook_id', resolvedNotebookIds)) {
@@ -527,7 +536,11 @@ export async function applyUserPullChanges(changed: any, deleted: any, checkpoin
   if (topicSubmissions.length > 0) await localDb.putMany('topic_submissions', topicSubmissions)
 
   const expressionsToUnpin: string[] = []
-  const deletedExpressionRemoteIds = [...new Set((deleted?.expressionItems ?? []).map(String).filter(Boolean))]
+  const deletedExpressionRemoteIds: string[] = Array.from(new Set<string>(
+    (deleted?.expressionItems ?? [])
+      .map((id: unknown) => String(id ?? ''))
+      .filter((id: string) => id.length > 0),
+  ))
   if (deletedExpressionRemoteIds.length > 0) {
     const deletedEntries = await localDb.findByIndexIn<any>('expression_entries', 'remote_id', deletedExpressionRemoteIds)
     const entryIds = [...new Set(deletedEntries.map((entry) => String(entry.id)))]

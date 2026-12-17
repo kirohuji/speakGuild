@@ -4,9 +4,19 @@ import { PrismaService } from '../../common/prisma/prisma.service';
 export interface DashboardStats {
   userCount: number;
   todayActiveUsers: number;
+  monthlyActiveUsers: number;
   newUsersThisWeek: number;
   paidUserCount: number;
+  activeSubscriberCount: number;
   conversionRate: number;
+  d1Retention: number;
+  d7Retention: number;
+  d1CohortSize: number;
+  d7CohortSize: number;
+  mrr: number;
+  churnRate: number;
+  churnedThisMonth: number;
+  avgLtv: number;
   totalRevenue: number;
   monthRevenue: number;
   todayRevenue: number;
@@ -17,6 +27,7 @@ export interface DashboardStats {
   chunkCount: number;
   revenueTrend: { date: string; amount: number }[];
   sessionTrend: { date: string; count: number }[];
+  activityTrend: { date: string; count: number }[];
   topScenes: { id: string; name: string; sessionCount: number }[];
 }
 
@@ -34,8 +45,10 @@ export class AdminStatsService {
     const [
       userCount,
       todayActiveUsers,
+      monthlyActiveUsers,
       newUsersThisWeek,
       paidUserCount,
+      activeSubscriberCount,
       totalRevenueResult,
       monthRevenueResult,
       todayRevenueResult,
@@ -46,79 +59,72 @@ export class AdminStatsService {
       chunkCount,
       revenueTrendRaw,
       sessionTrendRaw,
+      activityTrendRaw,
       topScenesRaw,
+      d1,
+      d7,
+      mrr,
+      churn,
     ] = await Promise.all([
-      // 总注册用户数
       this.prisma.user.count(),
-
-      // 今日 DAU
-      this.prisma.dailyActivity.count({
-        where: { date: todayStart },
-      }),
-
-      // 本周新增用户
-      this.prisma.user.count({
-        where: { createdAt: { gte: weekAgo } },
-      }),
-
-      // 付费用户数（有 paid 订单的独立用户）
+      this.prisma.dailyActivity.count({ where: { date: todayStart } }),
+      this.mauQuery(thirtyDaysAgo),
+      this.prisma.user.count({ where: { createdAt: { gte: weekAgo } } }),
       this.paidUserCountQuery(),
-
-      // 总收入
+      this.prisma.userMembership.count({
+        where: { status: 'active', expiredAt: { gt: now } },
+      }),
       this.prisma.order.aggregate({
         _sum: { amount: true },
         where: { status: 'paid' },
       }),
-
-      // 本月收入
       this.prisma.order.aggregate({
         _sum: { amount: true },
         where: { status: 'paid', paidAt: { gte: monthStart } },
       }),
-
-      // 今日收入
       this.prisma.order.aggregate({
         _sum: { amount: true },
         where: { status: 'paid', paidAt: { gte: todayStart } },
       }),
-
-      // 总练习会话数
       this.prisma.practiceSession.count(),
-
-      // 今日练习会话数
-      this.prisma.practiceSession.count({
-        where: { startedAt: { gte: todayStart } },
-      }),
-
-      // 总剧本通关数
+      this.prisma.practiceSession.count({ where: { startedAt: { gte: todayStart } } }),
       this.prisma.storyRecord.count({ where: { passed: true } }),
-
-      // 场景总数
       this.prisma.scene.count(),
-
-      // Chunk 总数
       this.prisma.chunk.count(),
-
-      // 近 30 天每日收入趋势
       this.revenueTrendQuery(thirtyDaysAgo),
-
-      // 近 30 天每日练习会话趋势
       this.sessionTrendQuery(thirtyDaysAgo),
-
-      // 热门场景 Top 10
+      this.activityTrendQuery(thirtyDaysAgo),
       this.topScenesQuery(),
+      this.retentionQuery(1),
+      this.retentionQuery(7),
+      this.mrrQuery(now),
+      this.churnQuery(monthStart, now),
     ]);
 
+    const totalRevenue = totalRevenueResult._sum.amount ?? 0;
     const conversionRate =
       userCount > 0 ? Math.round((paidUserCount / userCount) * 10000) / 100 : 0;
+    const avgLtv = paidUserCount > 0
+      ? Math.round(totalRevenue / paidUserCount)
+      : 0;
 
     return {
       userCount,
       todayActiveUsers,
+      monthlyActiveUsers,
       newUsersThisWeek,
       paidUserCount,
+      activeSubscriberCount,
       conversionRate,
-      totalRevenue: totalRevenueResult._sum.amount ?? 0,
+      d1Retention: d1.rate,
+      d7Retention: d7.rate,
+      d1CohortSize: d1.cohortSize,
+      d7CohortSize: d7.cohortSize,
+      mrr,
+      churnRate: churn.rate,
+      churnedThisMonth: churn.churned,
+      avgLtv,
+      totalRevenue,
       monthRevenue: monthRevenueResult._sum.amount ?? 0,
       todayRevenue: todayRevenueResult._sum.amount ?? 0,
       totalSessionCount,
@@ -127,11 +133,15 @@ export class AdminStatsService {
       sceneCount,
       chunkCount,
       revenueTrend: revenueTrendRaw.map((r) => ({
-        date: r.date,
+        date: String(r.date).slice(0, 10),
         amount: Number(r.amount),
       })),
       sessionTrend: sessionTrendRaw.map((r) => ({
-        date: r.date,
+        date: String(r.date).slice(0, 10),
+        count: Number(r.count),
+      })),
+      activityTrend: activityTrendRaw.map((r) => ({
+        date: String(r.date).slice(0, 10),
         count: Number(r.count),
       })),
       topScenes: topScenesRaw.map((s) => ({
@@ -142,21 +152,109 @@ export class AdminStatsService {
     };
   }
 
-  // ─── Private query helpers ($queryRaw avoids Prisma groupBy circular-type bug) ───
-
-  /** Count distinct userIds with paid orders. */
   private async paidUserCountQuery(): Promise<number> {
-    const rows = await this.prisma.$queryRaw<{ cnt: bigint }[]>`
-      SELECT COUNT(DISTINCT "userId")::int AS cnt FROM "order" WHERE status = 'paid'
+    const rows = await this.prisma.$queryRaw<{ cnt: number }[]>`
+      SELECT COUNT(DISTINCT "userId")::int AS cnt
+      FROM "order"
+      WHERE status = 'paid'
     `;
     return Number(rows[0]?.cnt ?? 0);
   }
 
-  /** Daily revenue for last 30 days. */
+  private async mauQuery(since: Date): Promise<number> {
+    const rows = await this.prisma.$queryRaw<{ cnt: number }[]>`
+      SELECT COUNT(DISTINCT "userId")::int AS cnt
+      FROM daily_activity
+      WHERE date >= ${since}::date
+    `;
+    return Number(rows[0]?.cnt ?? 0);
+  }
+
+  /**
+   * Cohort retention for users who registered exactly `days` calendar days ago.
+   * Retained = had daily_activity on registration date + days.
+   */
+  private async retentionQuery(days: 1 | 7): Promise<{ rate: number; cohortSize: number }> {
+    const rows = await this.prisma.$queryRaw<{ cohort_size: number; retained: number }[]>`
+      WITH cohort AS (
+        SELECT id, ("createdAt" AT TIME ZONE 'Asia/Shanghai')::date AS reg_date
+        FROM "user"
+        WHERE ("createdAt" AT TIME ZONE 'Asia/Shanghai')::date
+          = ((NOW() AT TIME ZONE 'Asia/Shanghai')::date - ${days}::int)
+      )
+      SELECT
+        COUNT(*)::int AS cohort_size,
+        COUNT(*) FILTER (
+          WHERE EXISTS (
+            SELECT 1
+            FROM daily_activity da
+            WHERE da."userId" = cohort.id
+              AND da.date = cohort.reg_date + (${days}::int)
+          )
+        )::int AS retained
+      FROM cohort
+    `;
+    const cohortSize = Number(rows[0]?.cohort_size ?? 0);
+    const retained = Number(rows[0]?.retained ?? 0);
+    const rate = cohortSize > 0
+      ? Math.round((retained / cohortSize) * 10000) / 100
+      : 0;
+    return { rate, cohortSize };
+  }
+
+  /** Approximate MRR in cents from currently active memberships. */
+  private async mrrQuery(now: Date): Promise<number> {
+    const memberships = await this.prisma.userMembership.findMany({
+      where: { status: 'active', expiredAt: { gt: now } },
+      select: {
+        rcProductId: true,
+        plan: { select: { price: true, yearlyPrice: true } },
+        order: { select: { billingCycle: true } },
+      },
+    });
+
+    let mrr = 0;
+    for (const row of memberships) {
+      const product = `${row.rcProductId || ''} ${row.order?.billingCycle || ''}`.toLowerCase();
+      const isYearly = product.includes('year') || row.order?.billingCycle === 'yearly';
+      if (isYearly) {
+        const yearly = row.plan.yearlyPrice ?? row.plan.price * 12;
+        mrr += Math.round(yearly / 12);
+      } else {
+        mrr += row.plan.price;
+      }
+    }
+    return mrr;
+  }
+
+  /**
+   * Monthly churn ≈ lost this month / (active now + lost this month).
+   * Lost = cancelled/expired memberships with cancelledAt or expiredAt in this month.
+   */
+  private async churnQuery(monthStart: Date, now: Date): Promise<{ rate: number; churned: number }> {
+    const [activeNow, churned] = await Promise.all([
+      this.prisma.userMembership.count({
+        where: { status: 'active', expiredAt: { gt: now } },
+      }),
+      this.prisma.userMembership.count({
+        where: {
+          OR: [
+            { cancelledAt: { gte: monthStart, lte: now } },
+            {
+              status: { in: ['expired', 'cancelled'] },
+              expiredAt: { gte: monthStart, lte: now },
+            },
+          ],
+        },
+      }),
+    ]);
+    const base = activeNow + churned;
+    const rate = base > 0 ? Math.round((churned / base) * 10000) / 100 : 0;
+    return { rate, churned };
+  }
+
   private async revenueTrendQuery(since: Date) {
-    return this.prisma.$queryRaw<
-      { date: string; amount: bigint }[]
-    >`
+    return this.prisma.$queryRaw<{ date: string; amount: bigint }[]>`
       SELECT DATE("paidAt") AS date, COALESCE(SUM(amount), 0) AS amount
       FROM "order"
       WHERE status = 'paid' AND "paidAt" >= ${since}
@@ -165,27 +263,33 @@ export class AdminStatsService {
     `;
   }
 
-  /** Daily practice session count for last 30 days. */
   private async sessionTrendQuery(since: Date) {
-    return this.prisma.$queryRaw<
-      { date: string; count: bigint }[]
-    >`
+    return this.prisma.$queryRaw<{ date: string; count: number }[]>`
       SELECT DATE("startedAt") AS date, COUNT(*)::int AS count
-      FROM "practice_session"
+      FROM practice_session
       WHERE "startedAt" >= ${since}
       GROUP BY DATE("startedAt")
       ORDER BY date ASC
     `;
   }
 
-  /** Top 10 scenes by practice session count. */
+  private async activityTrendQuery(since: Date) {
+    return this.prisma.$queryRaw<{ date: string; count: number }[]>`
+      SELECT date::text AS date, COUNT(*)::int AS count
+      FROM daily_activity
+      WHERE date >= ${since}::date
+      GROUP BY date
+      ORDER BY date ASC
+    `;
+  }
+
   private async topScenesQuery() {
     return this.prisma.$queryRaw<
-      { sceneId: string; name: string; count: bigint }[]
+      { sceneId: string; name: string; count: number }[]
     >`
       SELECT ps."sceneId", s.title AS name, COUNT(*)::int AS count
-      FROM "practice_session" ps
-      JOIN "scene" s ON s.id = ps."sceneId"
+      FROM practice_session ps
+      JOIN scene s ON s.id = ps."sceneId"
       GROUP BY ps."sceneId", s.title
       ORDER BY count DESC
       LIMIT 10
