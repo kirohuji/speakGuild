@@ -18,7 +18,8 @@ module.exports = {
     artifactName: '${productName} Setup.${ext}',
   },
   mac: {
-    icon: 'assets/icon.png',
+    // mac 专用：视觉重心居中；Win/Linux 仍用 assets/icon.png
+    icon: 'assets/icon-mac.png',
     category: 'public.app-category.education',
     // 同时出 Intel (x64) 与 Apple Silicon (arm64)；文件名带架构以免混用
     target: [

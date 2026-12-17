@@ -4,25 +4,18 @@ import {
   BrowserWindow,
   Menu,
   Tray,
-  ipcMain,
   nativeImage,
   protocol,
   net,
-  screen,
   type NativeImage,
-  type Rectangle,
 } from 'electron'
 import { existsSync } from 'node:fs'
 import { join, normalize, resolve, sep } from 'node:path'
 import { pathToFileURL } from 'node:url'
 
 const SPLASH_MIN_MS = 400
-const TRAY_MENU_WIDTH = 108
-const TRAY_MENU_HEIGHT = 72
 let tray: Tray | null = null
-let trayMenuWindow: BrowserWindow | null = null
 let isQuitting = false
-let trayMenuIpcBound = false
 
 function manyuDataRoot() {
   return join(app.getPath('userData'), 'manyu-data')
@@ -43,13 +36,46 @@ function resolveManyuLocalUrl(requestUrl: string): string | null {
 }
 
 function resolveAppIcon() {
-  const iconPath = join(app.getAppPath(), 'assets', 'icon.png')
-  const image = nativeImage.createFromPath(iconPath)
-  return image.isEmpty() ? undefined : image
+  const assets = join(app.getAppPath(), 'assets')
+  const candidates =
+    process.platform === 'darwin'
+      ? [join(assets, 'icon-mac.png'), join(assets, 'icon.png')]
+      : [join(assets, 'icon.png')]
+  for (const iconPath of candidates) {
+    const image = nativeImage.createFromPath(iconPath)
+    if (!image.isEmpty()) return image
+  }
+  return undefined
 }
 
-/** Same brand mark as window icon — multi-size ICO so Win picks a sharp DPI frame. */
+/**
+ * Tray / menu-bar icon.
+ * - macOS: template from logo — book fill solid, town/bubble cut out; ~22pt (~10% inset)
+ * - Windows: multi-size colorful ICO
+ */
 function resolveTrayIcon(): NativeImage {
+  if (process.platform === 'darwin') {
+    const assets = join(app.getAppPath(), 'assets')
+    const template1x = join(assets, 'trayTemplate.png')
+    const template2x = join(assets, 'trayTemplate@2x.png')
+    if (existsSync(template1x)) {
+      const img = nativeImage.createFromPath(template1x)
+      if (!img.isEmpty()) {
+        if (existsSync(template2x)) {
+          const hi = nativeImage.createFromPath(template2x)
+          if (!hi.isEmpty()) {
+            img.addRepresentation({
+              scaleFactor: 2.0,
+              buffer: hi.toPNG(),
+            })
+          }
+        }
+        img.setTemplateImage(true)
+        return img
+      }
+    }
+  }
+
   const icoPath = join(app.getAppPath(), 'assets', 'tray-icon.ico')
   if (existsSync(icoPath)) {
     const ico = nativeImage.createFromPath(icoPath)
@@ -68,118 +94,36 @@ function showMainWindow(window: BrowserWindow) {
   window.focus()
 }
 
-function hideTrayMenu() {
-  if (!trayMenuWindow || trayMenuWindow.isDestroyed()) return
-  trayMenuWindow.hide()
-}
-
-function positionTrayMenu(anchor: Rectangle) {
-  if (!trayMenuWindow || trayMenuWindow.isDestroyed()) return
-  const display = screen.getDisplayNearestPoint({
-    x: Math.round(anchor.x + anchor.width / 2),
-    y: Math.round(anchor.y + anchor.height / 2),
-  })
-  const work = display.workArea
-  let x = Math.round(anchor.x + anchor.width / 2 - TRAY_MENU_WIDTH / 2)
-  let y = Math.round(anchor.y - TRAY_MENU_HEIGHT - 6)
-  // Taskbar on top: open below the tray icon.
-  if (y < work.y) y = Math.round(anchor.y + anchor.height + 6)
-  x = Math.min(Math.max(x, work.x + 4), work.x + work.width - TRAY_MENU_WIDTH - 4)
-  y = Math.min(Math.max(y, work.y + 4), work.y + work.height - TRAY_MENU_HEIGHT - 4)
-  trayMenuWindow.setBounds({
-    x,
-    y,
-    width: TRAY_MENU_WIDTH,
-    height: TRAY_MENU_HEIGHT,
-  })
-}
-
-function ensureTrayMenuWindow(mainWindow: BrowserWindow) {
-  if (trayMenuWindow && !trayMenuWindow.isDestroyed()) return trayMenuWindow
-
-  trayMenuWindow = new BrowserWindow({
-    width: TRAY_MENU_WIDTH,
-    height: TRAY_MENU_HEIGHT,
-    show: false,
-    frame: false,
-    transparent: true,
-    resizable: false,
-    movable: false,
-    minimizable: false,
-    maximizable: false,
-    fullscreenable: false,
-    skipTaskbar: true,
-    alwaysOnTop: true,
-    focusable: true,
-    hasShadow: false,
-    roundedCorners: false,
-    backgroundColor: '#00000000',
-    webPreferences: {
-      preload: join(app.getAppPath(), 'assets', 'tray-menu-preload.cjs'),
-      contextIsolation: true,
-      nodeIntegration: false,
-      sandbox: false,
-    },
-  })
-  trayMenuWindow.setMenu(null)
-  trayMenuWindow.setVisibleOnAllWorkspaces(true, { visibleOnFullScreen: true })
-  void trayMenuWindow.loadFile(join(app.getAppPath(), 'assets', 'tray-menu.html'))
-  trayMenuWindow.on('blur', () => hideTrayMenu())
-  trayMenuWindow.on('closed', () => {
-    trayMenuWindow = null
-  })
-
-  if (!trayMenuIpcBound) {
-    trayMenuIpcBound = true
-    ipcMain.on('manyu-tray-menu', (_event, action: unknown) => {
-      hideTrayMenu()
-      if (action === 'open') {
-        showMainWindow(mainWindow)
-        return
-      }
-      if (action === 'quit') {
-        isQuitting = true
-        app.quit()
-      }
-    })
-  }
-
-  return trayMenuWindow
-}
-
-function showTrayMenu(mainWindow: BrowserWindow, anchor?: Rectangle) {
-  const menu = ensureTrayMenuWindow(mainWindow)
-  const bounds = anchor ?? tray?.getBounds()
-  if (!bounds) return
-  positionTrayMenu(bounds)
-  if (!menu.isVisible()) menu.show()
-  menu.focus()
-}
-
 function ensureTray(window: BrowserWindow) {
   if (tray) return
 
   tray = new Tray(resolveTrayIcon())
   tray.setToolTip('漫语町')
-  // Native Win11 menus force large radius / padding — use a compact custom popup.
-  tray.setContextMenu(null)
-  tray.on('click', () => {
-    hideTrayMenu()
-    showMainWindow(window)
-  })
-  tray.on('right-click', (_event, bounds) => showTrayMenu(window, bounds))
-  tray.on('double-click', () => {
-    hideTrayMenu()
-    showMainWindow(window)
-  })
+  tray.setContextMenu(
+    Menu.buildFromTemplate([
+      {
+        label: '打开漫语町',
+        click: () => showMainWindow(window),
+      },
+      { type: 'separator' },
+      {
+        label: '退出漫语町',
+        click: () => {
+          isQuitting = true
+          app.quit()
+        },
+      },
+    ]),
+  )
+  // Win/Linux: left-click opens app; right-click uses native context menu.
+  // macOS: clicking the menu-bar icon shows the native context menu.
+  if (process.platform !== 'darwin') {
+    tray.on('click', () => showMainWindow(window))
+    tray.on('double-click', () => showMainWindow(window))
+  }
 
   app.once('before-quit', () => {
     isQuitting = true
-    hideTrayMenu()
-    if (trayMenuWindow && !trayMenuWindow.isDestroyed()) {
-      trayMenuWindow.destroy()
-      trayMenuWindow = null
-    }
     if (tray) {
       tray.destroy()
       tray = null
@@ -332,11 +276,14 @@ export default defineConfig({
       })
 
       // Default app menu is removed, so wire DevTools shortcuts ourselves.
+      // Win: F12 / Ctrl+Shift+I · Mac: F12 / ⌘⌥I / Ctrl+Shift+I
       window.webContents.on('before-input-event', (event, input) => {
         const key = input.key.toLowerCase()
         const openDevtools =
           input.type === 'keyDown' &&
-          (key === 'f12' || (key === 'i' && input.control && input.shift))
+          (key === 'f12' ||
+            (key === 'i' && input.control && input.shift) ||
+            (key === 'i' && input.meta && input.alt))
         if (!openDevtools) return
         event.preventDefault()
         window.webContents.toggleDevTools()
