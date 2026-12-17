@@ -1603,7 +1603,7 @@ const zhCN = {
       packTaskStepResolvingRefs: '计算共享资源',
       packTaskStepRemovingIndexes: '清理本地索引',
       packTaskStepScanningContentIndex: '扫描内容索引',
-      packTaskStepDeletingOrphans: '删除孤儿内容',
+      packTaskStepDeletingOrphans: '清理不再使用的学习内容',
       packTaskStepRemovingPackRecord: '移除学习包记录',
       packTaskStepReclaimingFiles: '回收本地文件',
       packTaskProgressCount: '{{current}} / {{total}}',

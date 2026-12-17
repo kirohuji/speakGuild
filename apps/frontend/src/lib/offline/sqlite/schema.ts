@@ -591,6 +591,7 @@ export const INDEXES = [
   `CREATE INDEX IF NOT EXISTS idx_offline_chunk_normalized ON offline_chunks (normalized_text)`,
   `CREATE INDEX IF NOT EXISTS idx_offline_pattern_normalized ON offline_patterns (normalized_text)`,
   `CREATE INDEX IF NOT EXISTS idx_offline_content_refs_kind_id ON offline_content_refs (content_kind, content_id)`,
+  `CREATE INDEX IF NOT EXISTS idx_offline_content_refs_content_id ON offline_content_refs (content_id)`,
   `CREATE INDEX IF NOT EXISTS idx_offline_content_refs_pack ON offline_content_refs (pack_id)`,
   `CREATE INDEX IF NOT EXISTS idx_offline_content_refs_topic ON offline_content_refs (topic_id)`,
   `CREATE INDEX IF NOT EXISTS idx_offline_content_refs_pack_kind_order ON offline_content_refs (pack_id, content_kind, sort_order, content_id)`,

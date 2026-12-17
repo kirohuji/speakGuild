@@ -1007,11 +1007,19 @@ export const offlineSyncService = {
     return { cursors: finalCursors, changed: totalChanged, deleted: totalDeleted, dailyPracticeRunIds: [...dailyPracticeRunIds], complete }
   },
 
-  async sync(userId?: string | null, options?: { quiet?: boolean; scope?: SyncScope; retryNow?: boolean; automatic?: boolean }): Promise<OfflineSyncResult> {
+  async sync(userId?: string | null, options?: {
+    quiet?: boolean
+    scope?: SyncScope
+    retryNow?: boolean
+    automatic?: boolean
+    /** full = push+pull (default). push = flush only; notebook version conflicts still get a scoped pull+rebase. */
+    durability?: 'full' | 'push'
+  }): Promise<OfflineSyncResult> {
     userId ??= getCurrentSessionSnapshot()?.user?.id
     if (accountResetInProgress) throw new Error('Account data reset in progress')
     if (typeof navigator !== 'undefined' && !navigator.onLine) return { push: { synced: 0, failed: 0, skipped: 0, remaining: await countActiveOutbox() }, pull: null, refreshedPacks: [], offline: true }
     if (userId && getCurrentSessionSnapshot()?.user?.id !== userId) throw new Error('Account changed')
+    const durability = options?.durability ?? 'full'
     // 局部同步：只上传/拉取该范围对应的类型；'all'/不传 = 完整同步。
     const { outboxTypes, pullTypes } = resolveSyncScope(options?.scope)
     // A snapshot can be enqueued while a foreground sync is already pulling.
@@ -1037,7 +1045,7 @@ export const offlineSyncService = {
       })))
     }
     const syncStore = useOfflineSyncStore.getState()
-    const logId = syncStore.begin('开始同步')
+    const logId = syncStore.begin(durability === 'push' ? '开始推送同步' : '开始同步')
     const running = (async (): Promise<OfflineSyncResult> => {
       try {
         if (!outboxTypes || outboxTypes.has('learning_activity')) await flushPracticeActivityRecords()
@@ -1049,25 +1057,64 @@ export const offlineSyncService = {
             && isNotebookVersionConflict(item.lastError)
             && (!outboxTypes || outboxTypes.has(item.entityType)),
         )
-        if (conflicted.length > 0) await rewindNotebookPullCursors(userId)
 
-        let pull = await this.pull(userId, pullTypes)
+        let pull: {
+          cursors: Record<string, string | null>
+          changed: number
+          deleted: number
+          dailyPracticeRunIds: string[]
+          complete: boolean
+        } | null = null
 
-        // Rebase version conflicts onto the refreshed remote base, then push once more in this pass.
-        if (!outboxTypes || outboxTypes.has('notebook') || outboxTypes.has('notebook_item')) {
-          const rebased = await rebaseConflictedNotebookMutations()
-          if (rebased > 0) {
-            const retry = await this.flush(outboxTypes)
-            push = {
-              synced: push.synced + retry.synced,
-              failed: retry.failed,
-              skipped: push.skipped + retry.skipped,
-              remaining: retry.remaining,
-              operations: {
-                ...(push.operations ?? {}),
-                ...(retry.operations ?? {}),
-              },
+        if (durability === 'push') {
+          // Logout / push-only: skip full pull unless notebook version conflicts need a rebase base.
+          if (conflicted.length > 0) {
+            await rewindNotebookPullCursors(userId)
+            const notebookPullTypes = resolveSyncScope('notebook').pullTypes
+            pull = await this.pull(userId, notebookPullTypes)
+            const rebased = await rebaseConflictedNotebookMutations()
+            if (rebased > 0) {
+              const retry = await this.flush(outboxTypes)
+              push = {
+                synced: push.synced + retry.synced,
+                failed: retry.failed,
+                skipped: push.skipped + retry.skipped,
+                remaining: retry.remaining,
+                operations: {
+                  ...(push.operations ?? {}),
+                  ...(retry.operations ?? {}),
+                },
+              }
             }
+          }
+        } else {
+          if (conflicted.length > 0) await rewindNotebookPullCursors(userId)
+
+          pull = await this.pull(userId, pullTypes)
+
+          // Rebase version conflicts onto the refreshed remote base, then push once more in this pass.
+          if (!outboxTypes || outboxTypes.has('notebook') || outboxTypes.has('notebook_item')) {
+            const rebased = await rebaseConflictedNotebookMutations()
+            if (rebased > 0) {
+              const retry = await this.flush(outboxTypes)
+              push = {
+                synced: push.synced + retry.synced,
+                failed: retry.failed,
+                skipped: push.skipped + retry.skipped,
+                remaining: retry.remaining,
+                operations: {
+                  ...(push.operations ?? {}),
+                  ...(retry.operations ?? {}),
+                },
+              }
+            }
+          }
+
+          // 今日任务 item 进度：全量或今日范围同步时拉取
+          if (!options?.scope || options.scope === 'all' || options.scope === 'today') {
+            const localDailyItems = await localDb.list<{ itemId?: string; id: string }>('daily_practice_items')
+            const dailyItemIds = localDailyItems.map((item) => item.itemId ?? item.id).filter(Boolean)
+            await pullRemoteDailyProgress(dailyItemIds)
           }
         }
 
@@ -1075,43 +1122,45 @@ export const offlineSyncService = {
           toast.error(`还有 ${push.remaining} 条数据待同步，将在后续同步时继续处理`)
         }
 
-        // 今日任务 item 进度：全量或今日范围同步时拉取
-        if (!options?.scope || options.scope === 'all' || options.scope === 'today') {
-          const localDailyItems = await localDb.list<{ itemId?: string; id: string }>('daily_practice_items')
-          const dailyItemIds = localDailyItems.map((item) => item.itemId ?? item.id).filter(Boolean)
-          await pullRemoteDailyProgress(dailyItemIds)
-        }
-
         // Content updates use the existing version check and download queue.
         // They must not delay personal-data synchronization.
         const refreshedPacks: string[] = []
-        if (!options?.scope || options.scope === 'all') {
+        if (durability === 'full' && (!options?.scope || options.scope === 'all')) {
           void import('@/stores/learning.store').then(({ useLearningStore }) => {
             if (!accountResetInProgress && getCurrentSessionSnapshot()?.user?.id === userId) {
               return useLearningStore.getState().checkPackUpdates(true)
             }
           }).catch(error => logger.warn('pack update check failed', error))
         }
-        if (pull.complete) lastAutomaticSync.set(automaticKey, Date.now())
-        else {
-          lastAutomaticSync.delete(automaticKey)
-          clearTimeout(continuationTimer)
-          continuationTimer = setTimeout(() => {
-            if (!accountResetInProgress && getCurrentSessionSnapshot()?.user?.id === userId) {
-              void this.sync(userId, { quiet: true, scope: options?.scope, automatic: true })
-                .catch(error => logger.warn('sync continuation failed', error))
-            }
-          }, 1000)
+        if (durability === 'full') {
+          if (pull?.complete) lastAutomaticSync.set(automaticKey, Date.now())
+          else {
+            lastAutomaticSync.delete(automaticKey)
+            clearTimeout(continuationTimer)
+            continuationTimer = setTimeout(() => {
+              if (!accountResetInProgress && getCurrentSessionSnapshot()?.user?.id === userId) {
+                void this.sync(userId, { quiet: true, scope: options?.scope, automatic: true })
+                  .catch(error => logger.warn('sync continuation failed', error))
+              }
+            }, 1000)
+          }
+          void refreshLearningBadgeFromTodayRun().catch(() => undefined)
         }
-        void refreshLearningBadgeFromTodayRun().catch(() => undefined)
         const failures = await collectOutboxFailures(outboxTypes)
         const quarantinedCount = failures.filter((entry) => entry.quarantined).length
-        const result = { push, pull, refreshedPacks }
-        // success：拉取完整且无遗留失败；partial：拉取完整但仍有失败 / 隔离项（数据已拉下来，不应让其他设备的更新被挡住）；
+        const pullSummary = pull
+          ? { changed: pull.changed, deleted: pull.deleted, complete: pull.complete }
+          : null
+        const result = { push, pull: pullSummary, refreshedPacks }
+        // success：拉取完整（或 push-only 无拉取）且无遗留失败；partial：拉取完整但仍有失败 / 隔离项；
         // failed：拉取没跑完，下次继续。
         const hasLeftovers = push.remaining > 0 || failures.length > 0
-        const status = !pull.complete ? 'failed' : hasLeftovers ? 'partial' : 'success'
-        const counts = `上传 ${push.synced}，拉取 ${pull.changed + pull.deleted}，更新学习包 ${refreshedPacks.length}`
+        const pullIncomplete = Boolean(pull && !pull.complete)
+        const status = pullIncomplete ? 'failed' : hasLeftovers ? 'partial' : 'success'
+        const pulledCount = pull ? pull.changed + pull.deleted : 0
+        const counts = durability === 'push'
+          ? `上传 ${push.synced}${pull ? `，冲突拉取 ${pulledCount}` : ''}`
+          : `上传 ${push.synced}，拉取 ${pulledCount}，更新学习包 ${refreshedPacks.length}`
         const summary = status === 'success'
           ? `同步完成：${counts}`
           : status === 'partial'
@@ -1123,7 +1172,7 @@ export const offlineSyncService = {
           // 日志会持久化到 localStorage，逐条失败只保留前 50 条，总数单独记录。
           detail: { ...result, failures: failures.slice(0, MAX_LOGGED_FAILURES), failureTotal: failures.length },
           error: failures.length ? summarizeFailures(failures) : undefined,
-          pulledDailyPracticeRunIds: pull.dailyPracticeRunIds,
+          pulledDailyPracticeRunIds: pull?.dailyPracticeRunIds,
         })
         return result
       } catch (error) {

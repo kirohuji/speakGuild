@@ -1997,7 +1997,7 @@ export const learningPackService = {
       timer.lap('delete asset refs', { deletedRefs: myRefs.length })
       await learningContentRepository.removePackContentIndex(packId, (current, total, phase) => {
         const base = phase === 'scanning' ? 42 : 50
-        const span = phase === 'scanning' ? 8 : 8
+        const span = phase === 'scanning' ? 8 : 20
         const ratio = total > 0 ? current / total : 1
         report('removing_indexes', base + Math.round(ratio * span), {
           current,
@@ -2012,7 +2012,7 @@ export const learningPackService = {
       timer.lap('delete topic unit details')
       await localDb.delete('downloaded_unit_details', packId)
       timer.lap('delete root unit detail')
-      report('removing_pack_record', 62)
+      report('removing_pack_record', 72)
       await localDb.delete('downloaded_packs', packId)
       timer.lap('delete downloaded pack record')
     } catch (error) {

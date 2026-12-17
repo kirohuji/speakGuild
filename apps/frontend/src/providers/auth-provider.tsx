@@ -484,7 +484,10 @@ export function AuthProvider({ children }: { children: ReactNode }) {
       const { useDailyPracticeStore } = await import('@/stores/daily-practice.store')
       await useDailyPracticeStore.getState().waitForPendingWrites()
       await flushPracticeActivityRecords()
-      const syncResult = await offlineSyncService.sync(session.user.id)
+      const syncResult = await offlineSyncService.sync(session.user.id, {
+        quiet: true,
+        durability: 'push',
+      })
       if (syncResult.offline || syncResult.push.failed > 0 || (syncResult.push.remaining ?? 0) > 0) {
         throw new Error(t('learningNotebooks.syncLogoutBlocked', {
           defaultValue: '仍有数据未能同步（例如其他设备已修改导致冲突），请处理后再退出，或确认放弃未同步修改后强制退出',

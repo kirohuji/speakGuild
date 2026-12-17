@@ -1602,7 +1602,7 @@ const ja = {
       packTaskStepResolvingRefs: '共有リソースを計算中',
       packTaskStepRemovingIndexes: 'ローカル索引を削除中',
       packTaskStepScanningContentIndex: 'コンテンツ索引を走査中',
-      packTaskStepDeletingOrphans: '孤立コンテンツを削除中',
+      packTaskStepDeletingOrphans: '使われていないコンテンツを削除中',
       packTaskStepRemovingPackRecord: '教材レコードを削除中',
       packTaskStepReclaimingFiles: 'ローカルファイルを回収中',
       packTaskProgressCount: '{{current}} / {{total}}',

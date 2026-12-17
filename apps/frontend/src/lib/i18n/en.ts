@@ -1604,7 +1604,7 @@ const en = {
       packTaskStepResolvingRefs: 'Resolving shared assets',
       packTaskStepRemovingIndexes: 'Removing local indexes',
       packTaskStepScanningContentIndex: 'Scanning content index',
-      packTaskStepDeletingOrphans: 'Deleting orphan content',
+      packTaskStepDeletingOrphans: 'Removing unused content',
       packTaskStepRemovingPackRecord: 'Removing pack record',
       packTaskStepReclaimingFiles: 'Reclaiming local files',
       packTaskProgressCount: '{{current}} / {{total}}',

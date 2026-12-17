@@ -36,6 +36,21 @@ describe('sqlite-json-store write failures', () => {
     )
   })
 
+  it('batches deleteMany into one write with id IN clauses', async () => {
+    const run = vi.fn(async () => undefined)
+    const afterWrite = vi.fn(async () => undefined)
+    const store = createSqliteJsonStore(executor({ run, afterWrite }))
+    await store.deleteMany('offline_vocabularies', ['a', 'b', 'a', ''])
+    expect(run).toHaveBeenCalledTimes(1)
+    expect(run).toHaveBeenCalledWith(
+      'DELETE FROM "offline_vocabularies" WHERE id IN (?, ?)',
+      ['a', 'b'],
+    )
+    expect(afterWrite).toHaveBeenCalledTimes(1)
+    await store.deleteMany('offline_vocabularies', [])
+    expect(run).toHaveBeenCalledTimes(1)
+  })
+
   it('pages with bound parameters and a stable id order', async () => {
     const queryRows = vi.fn(async () => [])
     const store = createSqliteJsonStore(executor({ queryRows }))

@@ -56,6 +56,7 @@ export interface ILocalDb {
   findExpressionEntryByInsightId(insightId: string): Promise<Record<string, any> | null>
   clear(storeName: TableName): Promise<void>
   deleteByIndex(storeName: TableName, columnName: string, value: string | number | null): Promise<void>
+  deleteMany(storeName: TableName, ids: string[]): Promise<void>
   deleteWhere<T>(storeName: TableName, predicate: (value: T & { id: string }) => boolean): Promise<void>
   close(): Promise<void>
   /** Drop cached backend/connection. Next access re-initializes from scratch. */
@@ -192,6 +193,11 @@ export const localDb: ILocalDb = {
 
   async deleteByIndex(storeName: TableName, columnName: string, value: string | number | null): Promise<void> {
     await (await getBackend()).deleteByIndex(storeName, columnName, value)
+    notifyStatisticsChanged(storeName)
+  },
+
+  async deleteMany(storeName: TableName, ids: string[]): Promise<void> {
+    await (await getBackend()).deleteMany(storeName, ids)
     notifyStatisticsChanged(storeName)
   },
 

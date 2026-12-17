@@ -407,6 +407,22 @@ export function createSqliteJsonStore(executor: SqliteJsonExecutor) {
     return statement
   }
 
+  async function deleteIds(storeName: TableName, ids: string[]): Promise<void> {
+    const uniqueIds = [...new Set(ids.filter(Boolean))]
+    if (uniqueIds.length === 0) return
+
+    await enqueueWrite(async () => {
+      for (let i = 0; i < uniqueIds.length; i += SQL_BATCH_SIZE) {
+        const chunk = uniqueIds.slice(i, i + SQL_BATCH_SIZE)
+        await executor.run(
+          `DELETE FROM "${storeName}" WHERE id IN (${chunk.map(() => '?').join(', ')})`,
+          chunk,
+        )
+      }
+      await executor.afterWrite?.()
+    })
+  }
+
   return {
     async commitLocalWrites(writes: Array<{ table: TableName; value?: any; deleteId?: string }>) {
       await atomic(writes.map(({ table, value, deleteId }) => deleteId ? { sql: `DELETE FROM "${table}" WHERE id = ?`, values: [deleteId] } : upsertRow(table, value)))
@@ -752,6 +768,15 @@ export function createSqliteJsonStore(executor: SqliteJsonExecutor) {
       }
     },
 
+    async deleteMany(storeName: TableName, ids: string[]): Promise<void> {
+      try {
+        await deleteIds(storeName, ids)
+      } catch (error) {
+        console.warn(`[${executor.label}] deleteMany failed for ${storeName}`, error)
+        throw error
+      }
+    },
+
     async deleteWhere<T>(
       storeName: TableName,
       predicate: (value: T & { id: string }) => boolean,
@@ -765,18 +790,7 @@ export function createSqliteJsonStore(executor: SqliteJsonExecutor) {
           .filter(predicate)
           .map((value) => value.id)
 
-        if (ids.length === 0) return
-
-        await enqueueWrite(async () => {
-          for (let i = 0; i < ids.length; i += SQL_BATCH_SIZE) {
-            const chunk = ids.slice(i, i + SQL_BATCH_SIZE)
-            await executor.run(
-              `DELETE FROM "${storeName}" WHERE id IN (${chunk.map(() => '?').join(', ')})`,
-              chunk,
-            )
-          }
-          await executor.afterWrite?.()
-        })
+        await deleteIds(storeName, ids)
       } catch (error) {
         console.warn(`[${executor.label}] deleteWhere failed for ${storeName}`, error)
         throw error

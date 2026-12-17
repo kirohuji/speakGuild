@@ -595,17 +595,18 @@ export const learningContentRepository = {
     const remainingKeys = new Set<string>()
     const uniqueContentIds = [...new Set(refs.map((ref) => ref.contentId))]
     const scanTotal = uniqueContentIds.length
+    const scanBatchSize = 250
     onProgress?.(0, Math.max(scanTotal, 1), 'scanning')
-    for (let index = 0; index < uniqueContentIds.length; index += 50) {
+    for (let index = 0; index < uniqueContentIds.length; index += scanBatchSize) {
       const matches = await localDb.findByIndexIn<typeof refs[number]>(
         'offline_content_refs',
         'content_id',
-        uniqueContentIds.slice(index, index + 50),
+        uniqueContentIds.slice(index, index + scanBatchSize),
       )
       for (const ref of matches) {
         if (ref.packId !== packId) remainingKeys.add(keyOf(ref))
       }
-      onProgress?.(Math.min(index + 50, scanTotal), scanTotal, 'scanning')
+      onProgress?.(Math.min(index + scanBatchSize, scanTotal), scanTotal, 'scanning')
     }
     const orphanIds = {
       vocab: new Set<string>(),
@@ -620,17 +621,19 @@ export const learningContentRepository = {
     }
 
     await localDb.deleteByIndex('offline_content_refs', 'pack_id', packId)
-    const orphanList = [
-      ...[...orphanIds.vocab].map((id) => ({ store: 'offline_vocabularies' as const, id })),
-      ...[...orphanIds.chunk].map((id) => ({ store: 'offline_chunks' as const, id })),
-      ...[...orphanIds.pattern].map((id) => ({ store: 'offline_patterns' as const, id })),
+    const orphanBatches = [
+      { store: 'offline_vocabularies' as const, ids: [...orphanIds.vocab] },
+      { store: 'offline_chunks' as const, ids: [...orphanIds.chunk] },
+      { store: 'offline_patterns' as const, ids: [...orphanIds.pattern] },
     ]
-    const deleteTotal = orphanList.length
+    const deleteTotal = orphanBatches.reduce((sum, batch) => sum + batch.ids.length, 0)
     onProgress?.(0, Math.max(deleteTotal, 1), 'deleting')
-    for (let index = 0; index < orphanList.length; index += 40) {
-      const batch = orphanList.slice(index, index + 40)
-      await Promise.all(batch.map((item) => localDb.delete(item.store, item.id)))
-      onProgress?.(Math.min(index + batch.length, deleteTotal), Math.max(deleteTotal, 1), 'deleting')
+    let deleted = 0
+    for (const batch of orphanBatches) {
+      if (batch.ids.length === 0) continue
+      await localDb.deleteMany(batch.store, batch.ids)
+      deleted += batch.ids.length
+      onProgress?.(deleted, Math.max(deleteTotal, 1), 'deleting')
     }
   },
 
