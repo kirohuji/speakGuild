@@ -80,6 +80,7 @@ export function RootLayout() {
   const [profileDrawerOpen, setProfileDrawerOpen] = React.useState(false)
   const [notificationDrawerOpen, setNotificationDrawerOpen] = React.useState(false)
   const mainRef = React.useRef<HTMLElement>(null)
+  const prevPathnameRef = React.useRef(pathname)
   const scrollPositionsRef = React.useRef<Record<string, number>>(readRouteScrollPositions())
   const [scrollLocationKey, setScrollLocationKey] = React.useState(location.key)
   const [isRestoringScroll, setIsRestoringScroll] = React.useState(false)
@@ -120,9 +121,11 @@ export function RootLayout() {
     // Only restore browser-history returns. Fresh navigation should begin at
     // the top, while Back returns the learner to the topic they just opened.
     const container = mainRef.current
+    const pathnameChanged = prevPathnameRef.current !== pathname
+    prevPathnameRef.current = pathname
     if (navigationType !== 'POP') {
       setIsRestoringScroll(false)
-      if (container && container.scrollTop !== 0) {
+      if (pathnameChanged && container && container.scrollTop !== 0) {
         container.scrollTop = 0
         // Cancel residual iOS momentum scroll so the next route starts steady at top.
         const prevOverflowY = container.style.overflowY
@@ -181,7 +184,7 @@ export function RootLayout() {
       container.removeEventListener('touchstart', cancelRestore)
       container.removeEventListener('wheel', cancelRestore)
     }
-  }, [location.key, navigationType])
+  }, [location.key, navigationType, pathname])
 
   return (
     <div
