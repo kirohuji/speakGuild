@@ -1,7 +1,7 @@
 import { useState, useEffect, useCallback, useMemo, useRef } from 'react'
 import { createPortal } from 'react-dom'
 import { useTranslation } from 'react-i18next'
-import { useParams, Link, useNavigate, useSearchParams } from 'react-router-dom'
+import { useParams, Link, useNavigate, useNavigationType, useSearchParams } from 'react-router-dom'
 import {
   ArrowLeft, ChevronRight, BookOpen,
   Target, Download,
@@ -43,6 +43,19 @@ import { displayLearningUnitLocation } from '../lib/learning-unit-display'
 
 const PREP_PAGE_SIZE = 8
 const TOPIC_PAGE_SIZE = 8
+const DEFAULT_COLLAPSED_SECTIONS = ['prep', 'knowledge']
+const lastCollapsedSections = new Map<string, string[]>()
+const EMPTY_REMOTE_PAGE = { items: [] as any[], total: 0 }
+const lastPrepPage = new Map<string, { items: any[]; total: number }>()
+
+function rememberPrepPage(key: string, value: { items: any[]; total: number }) {
+  lastPrepPage.delete(key)
+  lastPrepPage.set(key, value)
+  if (lastPrepPage.size > 30) {
+    const oldest = lastPrepPage.keys().next().value
+    if (oldest !== undefined) lastPrepPage.delete(oldest)
+  }
+}
 
 function pageFromSearchParams(searchParams: URLSearchParams, name: string) {
   const value = Number(searchParams.get(name))
@@ -67,6 +80,7 @@ function LearningUnitPageContent() {
   const asideSlot = useDesktopAsideSlot()
   const { unitId } = useParams<{ unitId: string }>()
   const navigate = useNavigate()
+  const navigationType = useNavigationType()
   const [searchParams, setSearchParams] = useSearchParams()
   const planHref = isMobile ? '/learning' : desktopLearningHref('learning')
 
@@ -92,9 +106,15 @@ function LearningUnitPageContent() {
     pattern: pageFromSearchParams(searchParams, 'patternPage'),
   }))
   const [topicPage, setTopicPage] = useState(() => pageFromSearchParams(searchParams, 'practicePage'))
-  const [vocabRemote, setVocabRemote] = useState<{ items: VocabItem[]; total: number }>({ items: [], total: 0 })
-  const [chunkRemote, setChunkRemote] = useState<{ items: ChunkItem[]; total: number }>({ items: [], total: 0 })
-  const [patternRemote, setPatternRemote] = useState<{ items: SentencePattern[]; total: number }>({ items: [], total: 0 })
+  const [vocabRemote, setVocabRemote] = useState<{ items: VocabItem[]; total: number }>(() =>
+    (unitId ? lastPrepPage.get(`${unitId}:vocab:${prepPage.vocab}`) : undefined) ?? EMPTY_REMOTE_PAGE,
+  )
+  const [chunkRemote, setChunkRemote] = useState<{ items: ChunkItem[]; total: number }>(() =>
+    (unitId ? lastPrepPage.get(`${unitId}:chunk:${prepPage.chunk}`) : undefined) ?? EMPTY_REMOTE_PAGE,
+  )
+  const [patternRemote, setPatternRemote] = useState<{ items: SentencePattern[]; total: number }>(() =>
+    (unitId ? lastPrepPage.get(`${unitId}:pattern:${prepPage.pattern}`) : undefined) ?? EMPTY_REMOTE_PAGE,
+  )
   const [teachingTopic, setTeachingTopic] = useState<TrainingTopicItem | null>(null)
   const [teachingMarkdown, setTeachingMarkdown] = useState('')
   useEffectivePracticeTimer({
@@ -119,16 +139,31 @@ function LearningUnitPageContent() {
     | null
   >(null)
 
-  // 知识点区域折叠状态（默认折叠，显示前两行预览）
-  const [collapsedSections, setCollapsedSections] = useState<Set<string>>(new Set(['prep', 'knowledge']))
+  // 知识点区域折叠状态（新进入默认折叠；从三级页返回时保留上次展开/折叠状态）
+  const [collapsedSections, setCollapsedSections] = useState<Set<string>>(() => {
+    if (navigationType !== 'POP') {
+      if (unitId) lastCollapsedSections.delete(unitId)
+      return new Set(DEFAULT_COLLAPSED_SECTIONS)
+    }
+    const saved = unitId ? lastCollapsedSections.get(unitId) : undefined
+    return new Set(saved ?? DEFAULT_COLLAPSED_SECTIONS)
+  })
   const toggleSection = useCallback((key: string) => {
     setCollapsedSections((prev) => {
       const next = new Set(prev)
       if (next.has(key)) next.delete(key)
       else next.add(key)
+      if (unitId) {
+        lastCollapsedSections.delete(unitId)
+        lastCollapsedSections.set(unitId, Array.from(next))
+        if (lastCollapsedSections.size > 20) {
+          const oldest = lastCollapsedSections.keys().next().value
+          if (oldest !== undefined) lastCollapsedSections.delete(oldest)
+        }
+      }
       return next
     })
-  }, [])
+  }, [unitId])
 
   // 已收集文本始终来自学习库索引，而不是学习包的缓存快照。
   const [collectedTexts, setCollectedTexts] = useState<Set<string>>(new Set())
@@ -157,12 +192,21 @@ function LearningUnitPageContent() {
     if (!projected || !unitId) return
     const kind = activeTab === 'chunk' ? 'chunk' : activeTab === 'pattern' ? 'pattern' : 'vocab'
     const page = prepPage[kind]
+    const cacheKey = `${unitId}:${kind}:${page}`
+    const cached = lastPrepPage.get(cacheKey)
+    if (cached) {
+      if (kind === 'vocab') setVocabRemote(cached)
+      else if (kind === 'chunk') setChunkRemote(cached)
+      else setPatternRemote(cached)
+    }
     let cancelled = false
     listContentPage({ unitId, kind, page, pageSize: PREP_PAGE_SIZE }).then((result) => {
       if (cancelled) return
-      if (kind === 'vocab') setVocabRemote(result as { items: VocabItem[]; total: number })
-      else if (kind === 'chunk') setChunkRemote(result as { items: ChunkItem[]; total: number })
-      else setPatternRemote(result as { items: SentencePattern[]; total: number })
+      const next = { items: result.items, total: result.total }
+      rememberPrepPage(cacheKey, next)
+      if (kind === 'vocab') setVocabRemote(next)
+      else if (kind === 'chunk') setChunkRemote(next)
+      else setPatternRemote(next)
     }).catch(() => {})
     return () => { cancelled = true }
   }, [activeTab, prepPage, projected, unitId])

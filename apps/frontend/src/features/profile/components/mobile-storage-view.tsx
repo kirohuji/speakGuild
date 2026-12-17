@@ -466,6 +466,8 @@ export function MobileStorageView({ desktop = false }: { desktop?: boolean } = {
     </div>
   ) : null
 
+  const isWebDesktop = desktop && !isNativeRuntime
+
   const cacheDistributionSection = (
       <IosSection header={t('profile.cacheDistribution', { defaultValue: '缓存分布' })}>
         <div className="space-y-4 px-4 py-4">
@@ -488,7 +490,7 @@ export function MobileStorageView({ desktop = false }: { desktop?: boolean } = {
               )}
             </div>
           </div>
-          <div className="grid grid-cols-2 gap-x-4 gap-y-2">
+          <div className={cn('grid gap-x-4 gap-y-2', isWebDesktop ? 'grid-cols-3' : 'grid-cols-2')}>
             {segments.map((segment) => (
               <div key={segment.key} className="flex items-center justify-between gap-2 text-xs">
                 <span className="flex min-w-0 items-center gap-1.5 text-muted-foreground">
@@ -1050,10 +1052,65 @@ export function MobileStorageView({ desktop = false }: { desktop?: boolean } = {
       </IosSection>
   )
 
+  const webDataManagementSection = (
+      <IosSection header={t('profile.dataManagement', { defaultValue: '数据管理' })}>
+        <IosRow
+          icon={Trash2}
+          iconBg="bg-orange-500"
+          right={false}
+          label={clearing === 'practice' ? t('common.clearing', { defaultValue: '清除中...' }) : t('settings.storage.clearPracticeTestData')}
+          subtitle={t('settings.storage.clearPracticeTestDataHint')}
+          onTap={clearing ? undefined : () => handleClear('practice')}
+        />
+        <IosRow
+          icon={Trash2}
+          iconBg="bg-red-500"
+          right={false}
+          label={clearing === 'all' ? t('common.clearing', { defaultValue: '清除中...' }) : t('profile.clearAll', { defaultValue: '全部清除' })}
+          subtitle={t('profile.clearAllHint', { defaultValue: '清除学习包、资源文件、词典缓存和本地模型；不会删除学习记录或学习库数据' })}
+          last
+          onTap={clearing ? undefined : () => handleClear('all')}
+        />
+      </IosSection>
+  )
+
+  const pendingOpsDialog = (
+    <Dialog open={pendingOpsOpen} onOpenChange={setPendingOpsOpen}>
+      <DialogContent className="w-[90vw] max-w-md gap-4 rounded-2xl p-5">
+        <DialogHeader>
+          <DialogTitle>{t('profile.pendingSync', { defaultValue: '待同步操作' })}</DialogTitle>
+          <DialogDescription className="text-xs">
+            {t('settings.storage.pendingOpsCount', {
+              count: details?.outbox.length ?? 0,
+              defaultValue: `${details?.outbox.length ?? 0} 条待同步操作`,
+            })}
+          </DialogDescription>
+        </DialogHeader>
+        <div className="min-h-0 max-h-[60dvh] overflow-y-auto">
+          {outboxList}
+        </div>
+      </DialogContent>
+    </Dialog>
+  )
+
   return (
-    <div className={cn(desktop ? 'grid grid-cols-2 items-stretch gap-5' : 'space-y-5')}>
+    <div className={cn(isWebDesktop ? 'flex flex-col gap-5' : desktop ? 'grid grid-cols-2 items-stretch gap-5' : 'space-y-5')}>
       {refreshingBar}
-      {desktop ? (
+      {isWebDesktop ? (
+        <>
+          {cacheDistributionSection}
+          <div className="grid grid-cols-2 items-start gap-5">
+            <div className="flex min-w-0 flex-col gap-5">
+              {localLearningDataSection}
+            </div>
+            <div className="flex min-w-0 flex-col gap-5">
+              {syncStatusSection}
+              {webDataManagementSection}
+            </div>
+          </div>
+          {pendingOpsDialog}
+        </>
+      ) : desktop ? (
         <>
           <div className="flex h-full min-w-0 flex-col justify-between gap-5">
             {cacheDistributionSection}
@@ -1065,22 +1122,7 @@ export function MobileStorageView({ desktop = false }: { desktop?: boolean } = {
             {testDataSection}
             {clearAllSection}
           </div>
-          <Dialog open={pendingOpsOpen} onOpenChange={setPendingOpsOpen}>
-            <DialogContent className="w-[90vw] max-w-md gap-4 rounded-2xl p-5">
-              <DialogHeader>
-                <DialogTitle>{t('profile.pendingSync', { defaultValue: '待同步操作' })}</DialogTitle>
-                <DialogDescription className="text-xs">
-                  {t('settings.storage.pendingOpsCount', {
-                    count: details?.outbox.length ?? 0,
-                    defaultValue: `${details?.outbox.length ?? 0} 条待同步操作`,
-                  })}
-                </DialogDescription>
-              </DialogHeader>
-              <div className="min-h-0 max-h-[60dvh] overflow-y-auto">
-                {outboxList}
-              </div>
-            </DialogContent>
-          </Dialog>
+          {pendingOpsDialog}
         </>
       ) : (
         <>

@@ -24,6 +24,17 @@ module.exports = {
     // 安装包固定名，不带版本号：漫语町 Setup.exe
     artifactName: '${productName} Setup.${ext}',
   },
+  // 多步安装向导：可选安装目录、桌面/开始菜单快捷方式（oneClick 下无法改盘符）
+  nsis: {
+    oneClick: false,
+    perMachine: false,
+    allowToChangeInstallationDirectory: true,
+    allowElevation: true,
+    createDesktopShortcut: true,
+    createStartMenuShortcut: true,
+    shortcutName: '漫语町',
+    deleteAppDataOnUninstall: false,
+  },
   mac: {
     // mac 专用：视觉重心居中；Win/Linux 仍用 assets/icon.png
     icon: 'assets/icon-mac.png',

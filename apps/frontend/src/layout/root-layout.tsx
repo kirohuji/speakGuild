@@ -101,7 +101,8 @@ export function RootLayout() {
     const container = mainRef.current
     if (!container) return
     const savePosition = () => {
-      scrollPositionsRef.current[location.key] = container.scrollTop
+      const maxTop = Math.max(0, container.scrollHeight - container.clientHeight)
+      scrollPositionsRef.current[location.key] = Math.min(maxTop, Math.max(0, container.scrollTop))
     }
     container.addEventListener('scroll', savePosition, { passive: true })
     return () => {
@@ -118,12 +119,20 @@ export function RootLayout() {
   React.useLayoutEffect(() => {
     // Only restore browser-history returns. Fresh navigation should begin at
     // the top, while Back returns the learner to the topic they just opened.
+    const container = mainRef.current
     if (navigationType !== 'POP') {
       setIsRestoringScroll(false)
+      if (container && container.scrollTop !== 0) {
+        container.scrollTop = 0
+        // Cancel residual iOS momentum scroll so the next route starts steady at top.
+        const prevOverflowY = container.style.overflowY
+        container.style.overflowY = 'hidden'
+        void container.offsetHeight
+        container.style.overflowY = prevOverflowY
+      }
       return
     }
     const targetTop = scrollPositionsRef.current[location.key]
-    const container = mainRef.current
     if (!container || !targetTop) {
       setIsRestoringScroll(false)
       return
@@ -131,6 +140,8 @@ export function RootLayout() {
 
     let timer: number | undefined
     let attempts = 0
+    let stableChecks = 0
+    let lastScrollHeight = -1
     let cancelled = false
     const finishRestore = () => {
       cancelled = true
@@ -142,10 +153,18 @@ export function RootLayout() {
     }
     const restore = () => {
       if (cancelled) return
+      const currentHeight = container.scrollHeight
       container.scrollTop = targetTop
-      // The unit detail can render asynchronously. Retry briefly until its
-      // height can accommodate the saved offset, without fighting user input.
-      if (Math.abs(container.scrollTop - targetTop) < 1 || attempts++ >= 40) {
+      if (currentHeight === lastScrollHeight) {
+        stableChecks++
+      } else {
+        lastScrollHeight = currentHeight
+        stableChecks = 0
+      }
+      // The unit detail can render asynchronously. Stop retrying once the
+      // offset sticks (allowing subpixel rounding), layout height stabilizes,
+      // or a short cap passes — so a shorter page never stays invisible for 2s.
+      if (Math.abs(container.scrollTop - targetTop) < 2 || stableChecks >= 3 || attempts++ >= 16) {
         finishRestore()
         return
       }

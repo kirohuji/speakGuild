@@ -171,7 +171,7 @@ export function MyLearningView({
               {inProgress.length}/{MAX_CONCURRENT_LEARNING_UNITS}
             </span>
           </div>
-          <div className="space-y-2">
+          <div className="space-y-2" data-mobile-gesture-allow>
             {inProgress.map((unit) => (
               <InProgressUnitCard
                 key={unit.id}
@@ -199,7 +199,7 @@ export function MyLearningView({
               </button>
             )}
           </div>
-          <div className="space-y-2.5">
+          <div className="space-y-2.5" data-mobile-gesture-allow>
             {(showAllCompleted ? completed : completed.slice(0, 3)).map((unit) => (
               <MyUnitCard
                 key={unit.id}

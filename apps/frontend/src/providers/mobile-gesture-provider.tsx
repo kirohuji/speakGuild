@@ -9,11 +9,16 @@ type SwipeDirection = 'left' | 'right'
 const PRIMARY_ROUTES = ['/', '/today', '/learning', '/expressions'] as const
 const MIN_SWIPE_DISTANCE = 70
 const MAX_VERTICAL_DRIFT = 90
-const EDGE_GUARD = 12
+const EDGE_GUARD = 4
+const LOCK_SLOP = 5
+const HORIZONTAL_LOCK_RATIO = 1.15
+const MAX_SCROLL_DRIFT = 12
 /** Pull-to-open word search (like pull-to-refresh). */
 const MIN_PULL_DOWN = 28
 const MAX_PULL_HORIZONTAL = 90
 const PULL_LOCK_DY = 8
+
+type GesturePhase = 'idle' | 'pending' | 'horizontal' | 'vertical-pull' | 'native'
 
 function normalizePath(pathname: string) {
   if (pathname !== '/' && pathname.endsWith('/')) return pathname.slice(0, -1)
@@ -37,7 +42,6 @@ function isGestureBlockedTarget(target: EventTarget | null) {
       '[data-mobile-gesture-block]',
       '[data-horizontal-scroll]',
       '.overflow-x-auto',
-      '.scrollbar-hide',
     ].join(','),
   )
   if (explicitBlock) return true
@@ -107,10 +111,30 @@ function shouldBackInsteadOfPrimary(pathname: string) {
   return !isPrimaryRoute(current)
 }
 
-function getMainScrollTop() {
+function findVerticalScroller(target: EventTarget | null): HTMLElement | null {
+  let node = target instanceof HTMLElement ? target : null
+  while (node && node !== document.body && node !== document.documentElement) {
+    if (node.scrollHeight > node.clientHeight + 1) {
+      const overflowY = window.getComputedStyle(node).overflowY
+      if (overflowY === 'auto' || overflowY === 'scroll' || overflowY === 'overlay') {
+        return node
+      }
+    }
+    node = node.parentElement
+  }
   const main = document.querySelector('main')
-  if (main instanceof HTMLElement) return main.scrollTop
+  return main instanceof HTMLElement ? main : null
+}
+
+function getScrollTop(scroller: HTMLElement | null) {
+  if (scroller) return scroller.scrollTop
   return window.scrollY || document.documentElement.scrollTop || 0
+}
+
+function hasHorizontalTarget(pathname: string, direction: SwipeDirection) {
+  if (direction === 'right' && shouldBackInsteadOfPrimary(pathname)) return true
+  if (shouldLetExpressionTabsHandle(pathname)) return false
+  return Boolean(getPrimaryNavigation(pathname, direction))
 }
 
 export function MobileGestureProvider({ children }: { children: ReactNode }) {
@@ -120,194 +144,218 @@ export function MobileGestureProvider({ children }: { children: ReactNode }) {
   const openSearch = useSearchStore((s) => s.openSearch)
   const searchOpen = useSearchStore((s) => s.open)
 
-  // Horizontal: native primary tab / back swipe
+  // Single touch state machine combining:
+  // 1) Horizontal tab / back swipe (Capacitor mobile) with early axis lock so
+  //    iOS does not jitter vertically during a horizontal drag.
+  // 2) Vertical pull-down at page top -> word search (mobile).
   useEffect(() => {
-    if (!isCapacitorMobile()) return
+    const enableHorizontal = isCapacitorMobile()
+    const enablePull = isMobile
+    if (!enableHorizontal && !enablePull) return
 
+    let phase: GesturePhase = 'idle'
     let startX = 0
     let startY = 0
     let startTime = 0
-    let blocked = false
+    let startScrollTop = 0
+    let scroller: HTMLElement | null = null
+    let canHorizontal = false
+    let canPull = false
+    let openedPull = false
+    let mouseTracking = false
+
+    const resetTouch = () => {
+      phase = 'idle'
+      scroller = null
+      canHorizontal = false
+      canPull = false
+      openedPull = false
+    }
+
+    const canStartPull = (target: EventTarget | null, activeScroller: HTMLElement | null) => {
+      if (!enablePull || searchOpen) return false
+      if (!isPrimaryRoute(location.pathname)) return false
+      if (hasOpenOverlay()) return false
+      if (isPullSearchBlockedTarget(target)) return false
+      if (getScrollTop(activeScroller) > 4) return false
+      return true
+    }
+
+    const maybeOpenPull = (clientX: number, clientY: number) => {
+      if (openedPull) return false
+      const dx = clientX - startX
+      const dy = clientY - startY
+      if (Math.abs(dx) > MAX_PULL_HORIZONTAL && dy < MIN_PULL_DOWN) {
+        return false
+      }
+      if (dy < MIN_PULL_DOWN) return false
+      if (dy < Math.abs(dx) * 1.05) return false
+      openedPull = true
+      openSearch()
+      return true
+    }
 
     const onTouchStart = (event: TouchEvent) => {
+      resetTouch()
+      if (event.touches.length !== 1) return
       const touch = event.touches[0]
       if (!touch) return
 
       startX = touch.clientX
       startY = touch.clientY
       startTime = Date.now()
-      blocked = isGestureBlockedTarget(event.target) || hasOpenOverlay()
+      scroller = findVerticalScroller(event.target)
+      startScrollTop = getScrollTop(scroller)
 
-      if (startX < EDGE_GUARD || startX > window.innerWidth - EDGE_GUARD) {
-        blocked = true
+      const overlayOpen = hasOpenOverlay()
+      const inEdgeGuard = startX < EDGE_GUARD || startX > window.innerWidth - EDGE_GUARD
+      canHorizontal = enableHorizontal && !overlayOpen && !inEdgeGuard && !isGestureBlockedTarget(event.target)
+      canPull = !overlayOpen && canStartPull(event.target, scroller)
+
+      if (canHorizontal || canPull) {
+        phase = 'pending'
       }
     }
 
-    const onTouchEnd = (event: TouchEvent) => {
-      if (blocked) return
-
-      const touch = event.changedTouches[0]
+    const onTouchMove = (event: TouchEvent) => {
+      if (phase === 'idle' || phase === 'native') return
+      if (event.touches.length !== 1) {
+        resetTouch()
+        return
+      }
+      const touch = event.touches[0]
       if (!touch) return
+
+      if (phase === 'horizontal') {
+        if (event.cancelable) event.preventDefault()
+        return
+      }
+
+      if (phase === 'vertical-pull') {
+        if (event.cancelable) event.preventDefault()
+        if (maybeOpenPull(touch.clientX, touch.clientY)) {
+          resetTouch()
+        }
+        return
+      }
 
       const dx = touch.clientX - startX
       const dy = touch.clientY - startY
       const absX = Math.abs(dx)
       const absY = Math.abs(dy)
+      if (absX < LOCK_SLOP && absY < LOCK_SLOP) return
 
-      if (absX < MIN_SWIPE_DISTANCE || absY > MAX_VERTICAL_DRIFT || absX < absY * 1.4) return
-
-      const direction: SwipeDirection = dx < 0 ? 'left' : 'right'
-      const elapsed = Date.now() - startTime
-      if (elapsed > 850 && absX < 120) return
-
-      if (direction === 'right' && shouldBackInsteadOfPrimary(location.pathname)) {
-        navigate(-1)
+      if (canHorizontal && absX > absY * HORIZONTAL_LOCK_RATIO) {
+        const direction: SwipeDirection = dx < 0 ? 'left' : 'right'
+        if (hasHorizontalTarget(location.pathname, direction) && event.cancelable) {
+          phase = 'horizontal'
+          event.preventDefault()
+        } else {
+          // No route in this direction, or iOS already claimed native scrolling.
+          phase = 'native'
+        }
         return
       }
 
-      if (shouldLetExpressionTabsHandle(location.pathname)) {
+      if (canPull && dy > 0 && dy >= absX) {
+        if (dy > PULL_LOCK_DY) {
+          phase = 'vertical-pull'
+          if (event.cancelable) event.preventDefault()
+          if (maybeOpenPull(touch.clientX, touch.clientY)) {
+            resetTouch()
+          }
+        }
         return
       }
 
-      const nextPath = getPrimaryNavigation(location.pathname, direction)
-      if (nextPath) {
-        navigate(nextPath)
-      }
-    }
-
-    window.addEventListener('touchstart', onTouchStart, { passive: true })
-    window.addEventListener('touchend', onTouchEnd, { passive: true })
-
-    return () => {
-      window.removeEventListener('touchstart', onTouchStart)
-      window.removeEventListener('touchend', onTouchEnd)
-    }
-  }, [location.pathname, navigate])
-
-  // Vertical: page at top + pull down anywhere → word search.
-  // Use non-passive touchmove + preventDefault so the browser cannot steal the
-  // gesture for scrolling (that was firing pointercancel around dy≈10–17).
-  useEffect(() => {
-    if (!isMobile) return
-
-    let startX = 0
-    let startY = 0
-    let tracking = false
-    let locked = false
-    let opened = false
-
-    const reset = () => {
-      tracking = false
-      locked = false
-      opened = false
-    }
-
-    const canStartPull = (target: EventTarget | null) => {
-      if (searchOpen) return false
-      if (!isPrimaryRoute(location.pathname)) return false
-      if (hasOpenOverlay()) return false
-      if (isPullSearchBlockedTarget(target)) return false
-      if (getMainScrollTop() > 4) return false
-      return true
-    }
-
-    const maybeOpen = (clientX: number, clientY: number) => {
-      if (!tracking || opened) return false
-      const dx = clientX - startX
-      const dy = clientY - startY
-      if (Math.abs(dx) > MAX_PULL_HORIZONTAL && dy < MIN_PULL_DOWN) {
-        reset()
-        return false
-      }
-      if (dy < MIN_PULL_DOWN) return false
-      if (dy < Math.abs(dx) * 1.05) return false
-      opened = true
-      tracking = false
-      openSearch()
-      return true
-    }
-
-    const onTouchStart = (event: TouchEvent) => {
-      reset()
-      const touch = event.touches[0]
-      if (!touch) return
-      if (!canStartPull(event.target)) return
-      startX = touch.clientX
-      startY = touch.clientY
-      tracking = true
-    }
-
-    const onTouchMove = (event: TouchEvent) => {
-      if (!tracking || opened) return
-      const touch = event.touches[0]
-      if (!touch) return
-      const dx = touch.clientX - startX
-      const dy = touch.clientY - startY
-
-      // Once clearly pulling down at page top, lock scroll so the browser
-      // cannot cancel the gesture.
-      if (!locked && dy > PULL_LOCK_DY && dy >= Math.abs(dx)) {
-        locked = true
-      }
-      if (locked) {
-        event.preventDefault()
-      }
-
-      maybeOpen(touch.clientX, touch.clientY)
+      phase = 'native'
     }
 
     const onTouchEnd = (event: TouchEvent) => {
-      if (!tracking) return
+      const currentPhase = phase
+      const activeScroller = scroller
       const touch = event.changedTouches[0]
-      if (touch && !opened) maybeOpen(touch.clientX, touch.clientY)
-      reset()
+
+      if (touch && currentPhase === 'horizontal') {
+        const dx = touch.clientX - startX
+        const dy = touch.clientY - startY
+        const absX = Math.abs(dx)
+        const absY = Math.abs(dy)
+        const elapsed = Date.now() - startTime
+        const scrollDrift = Math.abs(getScrollTop(activeScroller) - startScrollTop)
+
+        const validDistance = absX >= MIN_SWIPE_DISTANCE && absY <= MAX_VERTICAL_DRIFT && absX >= absY * 1.4
+        const validSpeed = elapsed <= 850 || absX >= 120
+
+        if (validDistance && validSpeed && scrollDrift <= MAX_SCROLL_DRIFT) {
+          const direction: SwipeDirection = dx < 0 ? 'left' : 'right'
+          if (direction === 'right' && shouldBackInsteadOfPrimary(location.pathname)) {
+            navigate(-1)
+          } else if (!shouldLetExpressionTabsHandle(location.pathname)) {
+            const nextPath = getPrimaryNavigation(location.pathname, direction)
+            if (nextPath) navigate(nextPath)
+          }
+        }
+      } else if (touch && (currentPhase === 'vertical-pull' || (currentPhase === 'pending' && canPull)) && !openedPull) {
+        maybeOpenPull(touch.clientX, touch.clientY)
+      }
+
+      resetTouch()
     }
 
     const onTouchCancel = () => {
-      reset()
+      resetTouch()
     }
 
     // Mouse / Chrome device-mode without touch emulation
     const onMouseDown = (event: MouseEvent) => {
       if (event.button !== 0) return
-      // Prefer touch path when the device also emits touch events.
       if (window.matchMedia('(pointer: coarse)').matches) return
-      reset()
-      if (!canStartPull(event.target)) return
+      mouseTracking = false
+      openedPull = false
+      const activeScroller = findVerticalScroller(event.target)
+      if (!canStartPull(event.target, activeScroller)) return
       startX = event.clientX
       startY = event.clientY
-      tracking = true
+      mouseTracking = true
     }
 
     const onMouseMove = (event: MouseEvent) => {
-      if (!tracking || opened) return
-      maybeOpen(event.clientX, event.clientY)
+      if (!mouseTracking || openedPull) return
+      if (maybeOpenPull(event.clientX, event.clientY)) {
+        mouseTracking = false
+      }
     }
 
     const onMouseUp = (event: MouseEvent) => {
-      if (!tracking) return
-      if (!opened) maybeOpen(event.clientX, event.clientY)
-      reset()
+      if (!mouseTracking) return
+      if (!openedPull) maybeOpenPull(event.clientX, event.clientY)
+      mouseTracking = false
+      openedPull = false
     }
 
     window.addEventListener('touchstart', onTouchStart, { passive: true })
     window.addEventListener('touchmove', onTouchMove, { passive: false })
     window.addEventListener('touchend', onTouchEnd, { passive: true })
     window.addEventListener('touchcancel', onTouchCancel, { passive: true })
-    window.addEventListener('mousedown', onMouseDown)
-    window.addEventListener('mousemove', onMouseMove)
-    window.addEventListener('mouseup', onMouseUp)
+    if (enablePull) {
+      window.addEventListener('mousedown', onMouseDown)
+      window.addEventListener('mousemove', onMouseMove)
+      window.addEventListener('mouseup', onMouseUp)
+    }
 
     return () => {
       window.removeEventListener('touchstart', onTouchStart)
       window.removeEventListener('touchmove', onTouchMove)
       window.removeEventListener('touchend', onTouchEnd)
       window.removeEventListener('touchcancel', onTouchCancel)
-      window.removeEventListener('mousedown', onMouseDown)
-      window.removeEventListener('mousemove', onMouseMove)
-      window.removeEventListener('mouseup', onMouseUp)
+      if (enablePull) {
+        window.removeEventListener('mousedown', onMouseDown)
+        window.removeEventListener('mousemove', onMouseMove)
+        window.removeEventListener('mouseup', onMouseUp)
+      }
     }
-  }, [isMobile, location.pathname, openSearch, searchOpen])
+  }, [isMobile, location.pathname, navigate, openSearch, searchOpen])
 
   return <>{children}</>
 }

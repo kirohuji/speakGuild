@@ -89,6 +89,17 @@ interface PageResult {
 }
 
 const PAGE_SIZE = 30
+const EMPTY_PAGE_RESULT: PageResult = { items: [], total: 0, page: 1, pageSize: PAGE_SIZE, totalPages: 0 }
+const lastExpressionPage = new Map<string, PageResult>()
+
+function rememberExpressionPage(key: string, value: PageResult) {
+  lastExpressionPage.delete(key)
+  lastExpressionPage.set(key, value)
+  if (lastExpressionPage.size > 20) {
+    const oldest = lastExpressionPage.keys().next().value
+    if (oldest !== undefined) lastExpressionPage.delete(oldest)
+  }
+}
 
 type ExportMode = PracticeSheetExportMode
 
@@ -142,9 +153,20 @@ function ExpressionLibraryPageContent() {
     }
   }, [notebookId])
 
-  // 后端分页数据
-  const [result, setResult] = useState<PageResult>({ items: [], total: 0, page: 1, pageSize: PAGE_SIZE, totalPages: 0 })
-  const [loading, setLoading] = useState(true)
+  const localListRequest = useMemo(() => ({
+    type: libraryTab === 'words' ? 'word' as const : libraryTab === 'pattern' ? 'scene_phrase' as const : 'chunk' as const,
+    reviewState: reviewState === 'all' ? undefined : reviewState,
+    notebookId: notebookId ?? '',
+    search: search.trim() || undefined,
+    sort: listSort,
+  }), [libraryTab, listSort, notebookId, reviewState, search])
+  const listCacheKey = `${session?.user?.id ?? ''}:${JSON.stringify(localListRequest)}`
+
+  // 后端分页数据（保留上次内容作默认值，回头由 SQLite 异步替换）
+  const [result, setResult] = useState<PageResult>(() =>
+    (notebookId && session?.user?.id ? lastExpressionPage.get(listCacheKey) : undefined) ?? EMPTY_PAGE_RESULT,
+  )
+  const [loading, setLoading] = useState(() => !(notebookId && session?.user?.id && lastExpressionPage.has(listCacheKey)))
   const [loadingMore, setLoadingMore] = useState(false)
   const [notebookSyncing, setNotebookSyncing] = useState(false)
   const [online, setOnline] = useState(() => navigator.onLine)
@@ -199,14 +221,6 @@ function ExpressionLibraryPageContent() {
     }
   }, [isMobile, setBottomNavVisible])
 
-  const localListRequest = useMemo(() => ({
-    type: libraryTab === 'words' ? 'word' as const : libraryTab === 'pattern' ? 'scene_phrase' as const : 'chunk' as const,
-    reviewState: reviewState === 'all' ? undefined : reviewState,
-    notebookId: notebookId ?? '',
-    search: search.trim() || undefined,
-    sort: listSort,
-  }), [libraryTab, listSort, notebookId, reviewState, search])
-
   const localListKeyRef = useRef('')
   localListKeyRef.current = JSON.stringify(localListRequest)
 
@@ -218,15 +232,17 @@ function ExpressionLibraryPageContent() {
       offset: 0,
     })
     if (localListKeyRef.current !== JSON.stringify(localListRequest)) return []
-    setResult({
+    const nextResult: PageResult = {
       items: page.items as Expression[],
       total: page.total,
       page: 1,
       pageSize: PAGE_SIZE,
       totalPages: Math.ceil(page.total / PAGE_SIZE),
-    })
+    }
+    if (session?.user?.id) rememberExpressionPage(listCacheKey, nextResult)
+    setResult(nextResult)
     return page.items
-  }, [localListRequest, notebookId])
+  }, [listCacheKey, localListRequest, notebookId, session?.user?.id])
 
   const loadNextPage = useCallback(async () => {
     if (!notebookId || loading || loadingMore || result.items.length >= result.total) return
@@ -302,7 +318,13 @@ function ExpressionLibraryPageContent() {
       setLoading(false)
       return
     }
-    setLoading(true)
+    const cached = session?.user?.id ? lastExpressionPage.get(listCacheKey) : undefined
+    if (cached) {
+      setResult(cached)
+      setLoading(false)
+    } else {
+      setLoading(true)
+    }
     setHeaderCondensed(false)
     listScrollTopRef.current = 0
     headerScrollIntentRef.current = { down: 0, up: 0 }
@@ -315,7 +337,7 @@ function ExpressionLibraryPageContent() {
     } finally {
       setLoading(false)
     }
-  }, [notebookId, refreshLocalList, t])
+  }, [listCacheKey, notebookId, refreshLocalList, session?.user?.id, t])
 
   useEffect(() => {
     if (!notebookId) return
@@ -1191,7 +1213,7 @@ function ExpressionLibraryPageContent() {
         </div>
 
         {/* 移动端 forceMount 保滑动切 tab；桌面只挂载当前 tab，列表区单独滚动 */}
-        <TabsContent value="words" forceMount={isMobile ? true : undefined} className="mt-0 flex min-h-0 flex-1 flex-col overflow-hidden data-[state=inactive]:hidden">
+        <TabsContent value="words" forceMount={isMobile ? true : undefined} className="mt-0 flex min-h-0 flex-1 flex-col overflow-hidden data-[state=inactive]:hidden" data-mobile-gesture-allow>
           {loading ? (
             <MobilePageLoading rows={3} minHeightClassName="min-h-[32vh]" />
           ) : result.items.length === 0 ? (
@@ -1201,7 +1223,7 @@ function ExpressionLibraryPageContent() {
           )}
         </TabsContent>
 
-        <TabsContent value="chunk" forceMount={isMobile ? true : undefined} className="mt-0 flex min-h-0 flex-1 flex-col overflow-hidden data-[state=inactive]:hidden">
+        <TabsContent value="chunk" forceMount={isMobile ? true : undefined} className="mt-0 flex min-h-0 flex-1 flex-col overflow-hidden data-[state=inactive]:hidden" data-mobile-gesture-allow>
           {loading ? (
             <MobilePageLoading rows={3} minHeightClassName="min-h-[32vh]" />
           ) : result.items.length === 0 ? (
@@ -1211,7 +1233,7 @@ function ExpressionLibraryPageContent() {
           )}
         </TabsContent>
 
-        <TabsContent value="pattern" forceMount={isMobile ? true : undefined} className="mt-0 flex min-h-0 flex-1 flex-col overflow-hidden data-[state=inactive]:hidden">
+        <TabsContent value="pattern" forceMount={isMobile ? true : undefined} className="mt-0 flex min-h-0 flex-1 flex-col overflow-hidden data-[state=inactive]:hidden" data-mobile-gesture-allow>
           {loading ? (
             <MobilePageLoading rows={3} minHeightClassName="min-h-[32vh]" />
           ) : result.items.length === 0 ? (

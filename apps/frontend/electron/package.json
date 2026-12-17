@@ -2,7 +2,7 @@
   "name": "app-electron",
   "productName": "漫语町",
   "private": true,
-  "version": "0.0.0",
+  "version": "1.0.0",
   "description": "Electron platform project for 漫语町.",
   "main": "build/main.js",
   "scripts": {

@@ -337,6 +337,18 @@ export function PatternPrepCard({
   )
 }
 
+const EMPTY_REMOTE_PREP = { items: [] as any[], total: 0 }
+const lastPrepSectionPage = new Map<string, { items: any[]; total: number }>()
+
+function rememberPrepSectionPage(key: string, value: { items: any[]; total: number }) {
+  lastPrepSectionPage.delete(key)
+  lastPrepSectionPage.set(key, value)
+  if (lastPrepSectionPage.size > 30) {
+    const oldest = lastPrepSectionPage.keys().next().value
+    if (oldest !== undefined) lastPrepSectionPage.delete(oldest)
+  }
+}
+
 export function ExpressionPrepSection({
   vocabularies = [],
   chunks = [],
@@ -390,9 +402,16 @@ export function ExpressionPrepSection({
   const [saveDrawerOpen, setSaveDrawerOpen] = useState(false)
   const [pendingSave, setPendingSave] = useState<PendingSave | null>(null)
   const [collectedTexts, setCollectedTexts] = useState<Set<string>>(new Set())
-  const [remoteVocab, setRemoteVocab] = useState<{ items: VocabItem[]; total: number }>({ items: [], total: 0 })
-  const [remoteChunk, setRemoteChunk] = useState<{ items: ChunkItem[]; total: number }>({ items: [], total: 0 })
-  const [remotePattern, setRemotePattern] = useState<{ items: SentencePattern[]; total: number }>({ items: [], total: 0 })
+  const sourceKey = contentSource?.topicId ? `t:${contentSource.topicId}` : contentSource?.unitId ? `u:${contentSource.unitId}` : ''
+  const [remoteVocab, setRemoteVocab] = useState<{ items: VocabItem[]; total: number }>(() =>
+    (sourceKey ? lastPrepSectionPage.get(`${sourceKey}:vocab:1:${pageSize}`) : undefined) ?? EMPTY_REMOTE_PREP,
+  )
+  const [remoteChunk, setRemoteChunk] = useState<{ items: ChunkItem[]; total: number }>(() =>
+    (sourceKey ? lastPrepSectionPage.get(`${sourceKey}:chunk:1:${pageSize}`) : undefined) ?? EMPTY_REMOTE_PREP,
+  )
+  const [remotePattern, setRemotePattern] = useState<{ items: SentencePattern[]; total: number }>(() =>
+    (sourceKey ? lastPrepSectionPage.get(`${sourceKey}:pattern:1:${pageSize}`) : undefined) ?? EMPTY_REMOTE_PREP,
+  )
 
   const inlineVocabItems = useMemo(() => vocabularies.map(normalizeVocabItem), [vocabularies])
   const inlineChunkItems = useMemo(() => chunks.map(normalizeChunkItem), [chunks])
@@ -402,24 +421,33 @@ export function ExpressionPrepSection({
   )
 
   useEffect(() => {
-    if (!useLocalIndex || (!contentSource?.topicId && !contentSource?.unitId)) return
+    if (!useLocalIndex || !sourceKey) return
     const kind = activeTab === 'chunk' ? 'chunk' : activeTab === 'pattern' ? 'pattern' : 'vocab'
     const page = collapsed ? 1 : prepPage[kind]
+    const cacheKey = `${sourceKey}:${kind}:${page}:${pageSize}`
+    const cached = lastPrepSectionPage.get(cacheKey)
+    if (cached) {
+      if (kind === 'vocab') setRemoteVocab(cached)
+      else if (kind === 'chunk') setRemoteChunk(cached)
+      else setRemotePattern(cached)
+    }
     let cancelled = false
     listContentPage({
-      unitId: contentSource.topicId ? undefined : contentSource.unitId,
-      topicId: contentSource.topicId,
+      unitId: contentSource?.topicId ? undefined : contentSource?.unitId,
+      topicId: contentSource?.topicId,
       kind,
       page,
       pageSize,
     }).then((result) => {
       if (cancelled) return
-      if (kind === 'vocab') setRemoteVocab(result as { items: VocabItem[]; total: number })
-      else if (kind === 'chunk') setRemoteChunk(result as { items: ChunkItem[]; total: number })
-      else setRemotePattern(result as { items: SentencePattern[]; total: number })
+      const next = { items: result.items, total: result.total }
+      rememberPrepSectionPage(cacheKey, next)
+      if (kind === 'vocab') setRemoteVocab(next)
+      else if (kind === 'chunk') setRemoteChunk(next)
+      else setRemotePattern(next)
     }).catch(() => {})
     return () => { cancelled = true }
-  }, [activeTab, collapsed, contentSource?.topicId, contentSource?.unitId, pageSize, prepPage, useLocalIndex])
+  }, [activeTab, collapsed, contentSource?.topicId, contentSource?.unitId, pageSize, prepPage, sourceKey, useLocalIndex])
 
   const vocabItems = useMemo(
     () => (useLocalIndex ? remoteVocab.items.map(normalizeVocabItem) : inlineVocabItems),
