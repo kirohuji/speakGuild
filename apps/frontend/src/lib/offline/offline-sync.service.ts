@@ -1042,7 +1042,7 @@ export const offlineSyncService = {
         const parseMs = Date.now() - parseStartedAt
         if (userId && payload.userId !== userId) throw new Error('Account changed')
         const summary = summarizePullBatch(payload.changed, payload.deleted, payload.hasMore)
-        reportSnapshotProgress(1, `正在写入本地（变更 ${summary.changedTotal} / 删除 ${summary.deletedTotal}）`)
+        reportSnapshotProgress(1, '正在同步数据')
         const applyStartedAt = Date.now()
         await serializeNotebookWrite(() => batchStatisticsNotifications(() => applyUserPullChanges(
           payload.changed,
