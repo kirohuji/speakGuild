@@ -10,7 +10,6 @@ import {
 } from './user-recordings'
 import {
   replayNotebookMutation,
-  findPulledNotebook,
   selectNotebookPushBatch,
   ackNotebookPushResults,
   rebaseConflictedNotebookMutations,
@@ -313,22 +312,54 @@ async function applyWarmupRecordItem(item: any): Promise<void> {
   await upsertWarmupRecordEntries(record)
 }
 
-async function applyUserPullChanges(changed: any, deleted: any, checkpoint?: { id: string; value: string }): Promise<void> {
+/** Exported for unit tests (cold-start batch apply semantics). */
+export async function applyUserPullChanges(changed: any, deleted: any, checkpoint?: { id: string; value: string }): Promise<void> {
   const notebookWrites: import('./unified-storage').LocalWrite[] = []
   const pending = (await localDb.list<SyncOutboxItem>('outbox')).filter(op => op.status !== 'synced')
   const pendingIds = new Set(pending.map(op => op.entityId))
   const pendingExpressions = new Set(pending.filter(op => ['word_entry', 'chunk_entry', 'pattern_entry'].includes(op.entityType))
     .map(op => `${op.entityType.replace('_entry', '')}:${op.entityId}`))
   const hasPending = (row: any) => row && (pendingIds.has(row.id) || pendingExpressions.has(row.expressionEntryId))
+
   const remoteExpressions = new Map<string, any>((changed?.expressions ?? changed?.expressionItems ?? []).map((item: any) => [item.id, item]))
-  const savedExpressions = new Map<string, Awaited<ReturnType<typeof learningContentRepository.saveRemoteExpressionEntry>>>()
-  for (const item of remoteExpressions.values()) savedExpressions.set(item.id, await learningContentRepository.saveRemoteExpressionEntry(item))
+  for (const item of changed?.learningNotebookItems ?? []) {
+    const embedded = item?.expressionItem
+    if (embedded?.id && !remoteExpressions.has(embedded.id)) remoteExpressions.set(embedded.id, embedded)
+  }
+  const savedExpressions = await learningContentRepository.saveRemoteExpressionEntries([...remoteExpressions.values()])
 
   {
+    const notebooks = (changed?.learningNotebooks ?? []).filter((notebook: any) => notebook?.id)
+    const notebookRemoteIds = notebooks.map((notebook: any) => String(notebook.id))
+    const notebooksByRemote = new Map<string, any[]>()
+    if (notebookRemoteIds.length > 0) {
+      for (const row of await localDb.findByIndexIn<any>('learning_notebooks', 'remote_id', notebookRemoteIds)) {
+        const key = String(row.remoteId ?? '')
+        const list = notebooksByRemote.get(key)
+        if (list) list.push(row)
+        else notebooksByRemote.set(key, [row])
+      }
+    }
+    const notebooksById = new Map<string, any>()
+    if (notebookRemoteIds.length > 0) {
+      for (const row of await localDb.findByIndexIn<any>('learning_notebooks', 'id', notebookRemoteIds)) {
+        notebooksById.set(String(row.id), row)
+      }
+    }
+    let uncategorizedFallback: any | undefined
+    let uncategorizedLoaded = false
+    const loadUncategorizedFallback = async () => {
+      if (uncategorizedLoaded) return uncategorizedFallback
+      uncategorizedLoaded = true
+      uncategorizedFallback = (await localDb.list<any>('learning_notebooks')).find((row) =>
+        row.kind === 'uncategorized' && !row.deletedAt && !row.remoteId)
+      return uncategorizedFallback
+    }
+
     const notebookAliases = new Map<string, string>()
-    for (const notebook of changed?.learningNotebooks ?? []) {
-      if (!notebook?.id) continue
-      const existing = await findPulledNotebook(notebook)
+    for (const notebook of notebooks) {
+      let existing = notebooksByRemote.get(String(notebook.id))?.[0] ?? notebooksById.get(String(notebook.id)) ?? null
+      if (!existing && notebook.kind === 'uncategorized') existing = await loadUncategorizedFallback() ?? null
       notebookAliases.set(notebook.id, existing?.id ?? notebook.id)
       if (hasPending(existing)) {
         // Keep local field edits queued, but refresh concurrency metadata so conflicts can rebase.
@@ -346,17 +377,45 @@ async function applyUserPullChanges(changed: any, deleted: any, checkpoint?: { i
       notebookWrites.push({ table: 'learning_notebooks', value: { ...notebook, id: existing?.id ?? notebook.id,
         remoteId: notebook.id, remoteUpdatedAt: notebook.updatedAt, remoteVersion: notebook.version, syncStatus: 'synced' } })
     }
-    for (const item of changed?.learningNotebookItems ?? []) {
-      if (!item?.id) continue
+
+    const notebookItems = (changed?.learningNotebookItems ?? []).filter((item: any) => item?.id)
+    const aliasNotebookIds = [...new Set(notebookItems.map((item: any) => String(item.notebookId)).filter(Boolean))]
+    const notebookAliasByRemote = new Map<string, any[]>()
+    if (aliasNotebookIds.length > 0) {
+      for (const row of await localDb.findByIndexIn<any>('learning_notebooks', 'remote_id', aliasNotebookIds)) {
+        const key = String(row.remoteId ?? '')
+        const list = notebookAliasByRemote.get(key)
+        if (list) list.push(row)
+        else notebookAliasByRemote.set(key, [row])
+      }
+    }
+    const resolvedNotebookIds = [...new Set(notebookItems.map((item: any) => {
+      const fromAlias = notebookAliases.get(item.notebookId)
+      if (fromAlias) return fromAlias
+      return notebookAliasByRemote.get(String(item.notebookId))?.[0]?.id ?? item.notebookId
+    }).filter(Boolean))]
+    const itemsByNotebookId = new Map<string, any[]>()
+    if (resolvedNotebookIds.length > 0) {
+      for (const row of await localDb.findByIndexIn<any>('learning_notebook_items', 'notebook_id', resolvedNotebookIds)) {
+        const key = String(row.notebookId ?? '')
+        const list = itemsByNotebookId.get(key)
+        if (list) list.push(row)
+        else itemsByNotebookId.set(key, [row])
+      }
+    }
+
+    for (const item of notebookItems) {
       const remoteExpression = item.expressionItem ?? remoteExpressions.get(item.expressionItemId)
       if (!remoteExpression) throw new Error('Missing notebook expression dependency')
-      const expression = savedExpressions.get(remoteExpression.id) ?? await learningContentRepository.saveRemoteExpressionEntry(remoteExpression)
+      const expression = savedExpressions.get(String(remoteExpression.id))
+        ?? await learningContentRepository.saveRemoteExpressionEntry(remoteExpression)
       if (!expression) continue
-      const aliases = await localDb.findByIndex<any>('learning_notebooks', 'remote_id', item.notebookId)
-      const notebookId = notebookAliases.get(item.notebookId) ?? aliases[0]?.id ?? item.notebookId
-      const rows = (await localDb.findByIndex<any>('learning_notebook_items', 'notebook_id', notebookId))
-        .filter(row => row.expressionEntryId === expression.id)
-      const existing = rows.find(row => row.remoteId === item.id) ?? rows[0]
+      const notebookId = notebookAliases.get(item.notebookId)
+        ?? notebookAliasByRemote.get(String(item.notebookId))?.[0]?.id
+        ?? item.notebookId
+      const rows = (itemsByNotebookId.get(String(notebookId)) ?? [])
+        .filter((row) => row.expressionEntryId === expression.id)
+      const existing = rows.find((row) => row.remoteId === item.id) ?? rows[0]
       if (rows.some(hasPending)) {
         // Refresh every pending duplicate so rebase reads the correct remote base.
         for (const row of rows.filter(hasPending)) {
@@ -381,9 +440,10 @@ async function applyUserPullChanges(changed: any, deleted: any, checkpoint?: { i
     }
   }
 
+  const progressRows: any[] = []
   for (const item of changed?.sceneProgresses ?? []) {
     if (!item.sceneId) continue
-    await localDb.put('user_progress', {
+    progressRows.push({
       id: `scene:${item.sceneId}`,
       type: 'scene',
       remoteId: item.id,
@@ -401,10 +461,9 @@ async function applyUserPullChanges(changed: any, deleted: any, checkpoint?: { i
       syncStatus: 'synced',
     })
   }
-
   for (const item of changed?.chunkProgresses ?? []) {
     if (!item.chunkId) continue
-    await localDb.put('user_progress', {
+    progressRows.push({
       id: `chunk:${item.chunkId}`,
       type: 'chunk',
       remoteId: item.id,
@@ -419,6 +478,7 @@ async function applyUserPullChanges(changed: any, deleted: any, checkpoint?: { i
       syncStatus: 'synced',
     })
   }
+  if (progressRows.length > 0) await localDb.putMany('user_progress', progressRows)
 
   for (const item of changed?.practiceSessions ?? []) {
     await applyPracticeSessionItem(item)
@@ -431,9 +491,11 @@ async function applyUserPullChanges(changed: any, deleted: any, checkpoint?: { i
   await learningStatisticsRepository.saveRemoteRuns(changed?.dailyPracticeRuns ?? [])
   for (const item of changed?.dailyPracticeRuns ?? []) await restoreRemoteDailyPracticeRun(item)
 
+  const topicSessions: any[] = []
+  const topicSubmissions: any[] = []
   for (const session of changed?.topicSessions ?? []) {
     if (!session?.id) continue
-    await localDb.put('topic_sessions', {
+    topicSessions.push({
       id: `session:${session.id}`,
       remoteId: session.id,
       topicId: session.topicId,
@@ -450,7 +512,7 @@ async function applyUserPullChanges(changed: any, deleted: any, checkpoint?: { i
     })
     for (const sub of session.submissions ?? []) {
       if (!sub?.id) continue
-      await localDb.put('topic_submissions', {
+      topicSubmissions.push({
         id: `sub:${sub.id}`,
         remoteId: sub.id,
         sessionId: session.id,
@@ -461,12 +523,25 @@ async function applyUserPullChanges(changed: any, deleted: any, checkpoint?: { i
       })
     }
   }
+  if (topicSessions.length > 0) await localDb.putMany('topic_sessions', topicSessions)
+  if (topicSubmissions.length > 0) await localDb.putMany('topic_submissions', topicSubmissions)
 
   const expressionsToUnpin: string[] = []
-  for (const id of deleted?.expressionItems ?? []) {
-    const entries = await localDb.findByIndex<any>('expression_entries', 'remote_id', id)
-    for (const entry of entries) {
-      const related = await localDb.findByIndex<any>('learning_notebook_items', 'expression_entry_id', entry.id)
+  const deletedExpressionRemoteIds = [...new Set((deleted?.expressionItems ?? []).map(String).filter(Boolean))]
+  if (deletedExpressionRemoteIds.length > 0) {
+    const deletedEntries = await localDb.findByIndexIn<any>('expression_entries', 'remote_id', deletedExpressionRemoteIds)
+    const entryIds = [...new Set(deletedEntries.map((entry) => String(entry.id)))]
+    const relatedByEntryId = new Map<string, any[]>()
+    if (entryIds.length > 0) {
+      for (const row of await localDb.findByIndexIn<any>('learning_notebook_items', 'expression_entry_id', entryIds)) {
+        const key = String(row.expressionEntryId ?? '')
+        const list = relatedByEntryId.get(key)
+        if (list) list.push(row)
+        else relatedByEntryId.set(key, [row])
+      }
+    }
+    for (const entry of deletedEntries) {
+      const related = relatedByEntryId.get(String(entry.id)) ?? []
       if (!related.some(hasPending)) {
         notebookWrites.push({ table: 'expression_entries', deleteId: entry.id })
         expressionsToUnpin.push(entry.id)
@@ -480,11 +555,26 @@ async function applyUserPullChanges(changed: any, deleted: any, checkpoint?: { i
       [deleted?.learningNotebookItems ?? [], 'learning_notebook_items'],
       [deleted?.learningNotebooks ?? [], 'learning_notebooks'],
     ] as const) {
-      for (const raw of rawIds) {
-        const ref = normalizeDeletedNotebookRef(raw)
-        if (!ref) continue
-        const aliases = await localDb.findByIndex<any>(table, 'remote_id', ref.id)
-        const direct = await localDb.get<any>(table, ref.id)
+      const refs = rawIds.map((raw: unknown) => normalizeDeletedNotebookRef(raw)).filter(Boolean) as Array<NonNullable<ReturnType<typeof normalizeDeletedNotebookRef>>>
+      const refIds = [...new Set(refs.map((ref) => ref.id))]
+      const aliasesByRemote = new Map<string, any[]>()
+      if (refIds.length > 0) {
+        for (const row of await localDb.findByIndexIn<any>(table, 'remote_id', refIds)) {
+          const key = String(row.remoteId ?? '')
+          const list = aliasesByRemote.get(key)
+          if (list) list.push(row)
+          else aliasesByRemote.set(key, [row])
+        }
+      }
+      const directsById = new Map<string, any>()
+      if (refIds.length > 0) {
+        for (const row of await localDb.findByIndexIn<any>(table, 'id', refIds)) {
+          directsById.set(String(row.id), row)
+        }
+      }
+      for (const ref of refs) {
+        const aliases = aliasesByRemote.get(ref.id) ?? []
+        const direct = directsById.get(ref.id)
         for (const row of direct ? [...aliases, direct] : aliases) {
           if (table === 'learning_notebook_items' && hasPending(row)) {
             notebookWrites.push({
@@ -508,24 +598,18 @@ async function applyUserPullChanges(changed: any, deleted: any, checkpoint?: { i
       }
     }
   }
-  // 批量删除 user_progress：一次 scan 替代逐条 list()
-  const deletedSceneIds = new Set<string>((deleted?.sceneProgresses ?? []).map(String))
-  const deletedChunkIds = new Set<string>((deleted?.chunkProgresses ?? []).map(String))
-  if (deletedSceneIds.size > 0 || deletedChunkIds.size > 0) {
-    for (const id of deletedSceneIds) {
-      const matches = await localDb.findByIndex<any>('user_progress', 'remote_id', id)
-      const fallback = await localDb.get<any>('user_progress', id)
-      for (const item of fallback ? [...matches, fallback] : matches) {
-        await localDb.delete('user_progress', item.id)
-      }
-    }
-    for (const id of deletedChunkIds) {
-      const matches = await localDb.findByIndex<any>('user_progress', 'remote_id', id)
-      const fallback = await localDb.get<any>('user_progress', id)
-      for (const item of fallback ? [...matches, fallback] : matches) {
-        await localDb.delete('user_progress', item.id)
-      }
-    }
+
+  const deletedProgressRemoteIds = [
+    ...new Set([
+      ...(deleted?.sceneProgresses ?? []).map(String),
+      ...(deleted?.chunkProgresses ?? []).map(String),
+    ].filter(Boolean)),
+  ]
+  if (deletedProgressRemoteIds.length > 0) {
+    const byRemote = await localDb.findByIndexIn<any>('user_progress', 'remote_id', deletedProgressRemoteIds)
+    const byId = await localDb.findByIndexIn<any>('user_progress', 'id', deletedProgressRemoteIds)
+    const deleteIds = [...new Set([...byRemote, ...byId].map((row) => String(row.id)))]
+    if (deleteIds.length > 0) await localDb.deleteMany('user_progress', deleteIds)
   }
   if (checkpoint) notebookWrites.push({ table: 'kv', value: { ...checkpoint, updatedAt: new Date().toISOString() } })
   await localDb.commitLocalWrites(notebookWrites)
@@ -886,7 +970,8 @@ export const offlineSyncService = {
     }
 
     const countChanged = (changed: PullResult['changed']) =>
-      (changed.expressionItems?.length ?? 0)
+      (changed.expressions?.length ?? 0)
+      + (changed.expressionItems?.length ?? 0)
       + (changed.sceneProgresses?.length ?? 0)
       + (changed.chunkProgresses?.length ?? 0)
       + (changed.practiceSessions?.length ?? 0)
@@ -904,34 +989,72 @@ export const offlineSyncService = {
       + (deleted.learningNotebooks?.length ?? 0)
       + (deleted.learningNotebookItems?.length ?? 0)
 
+    const len = (value: unknown) => (Array.isArray(value) ? value.length : 0)
+    const nonzeroCounts = (counts: Record<string, number>) =>
+      Object.fromEntries(Object.entries(counts).filter(([, n]) => n > 0))
+    const summarizePullBatch = (changed: PullResult['changed'], deleted: PullResult['deleted'], hasMore?: Record<string, boolean>) => {
+      const changedByType = nonzeroCounts({
+        expressions: len(changed.expressions),
+        expressionItems: len(changed.expressionItems),
+        sceneProgresses: len(changed.sceneProgresses),
+        chunkProgresses: len(changed.chunkProgresses),
+        topicSessions: len(changed.topicSessions),
+        practiceSessions: len(changed.practiceSessions),
+        practiceTurns: len(changed.practiceTurns),
+        practiceWarmupRecords: len(changed.practiceWarmupRecords),
+        dailyPracticeRuns: len(changed.dailyPracticeRuns),
+        learningNotebooks: len(changed.learningNotebooks),
+        learningNotebookItems: len(changed.learningNotebookItems),
+      })
+      const deletedByType = nonzeroCounts({
+        expressionItems: len(deleted.expressionItems),
+        sceneProgresses: len(deleted.sceneProgresses),
+        chunkProgresses: len(deleted.chunkProgresses),
+        learningNotebooks: len(deleted.learningNotebooks),
+        learningNotebookItems: len(deleted.learningNotebookItems),
+      })
+      const remainingHasMore = Object.entries(hasMore ?? {})
+        .filter(([, more]) => Boolean(more))
+        .map(([type]) => type)
+      return {
+        changedTotal: countChanged(changed),
+        deletedTotal: countDeleted(deleted),
+        changedByType,
+        deletedByType,
+        remainingHasMore,
+      }
+    }
+
     // Cold start (no cursors, full pull): prefer one zip snapshot, then resume with pages.
     const notebooksComplete = (await localDb.get<{ value?: boolean }>('kv', 'sync:user:notebooks-complete'))?.value
     const isColdStart = !types && Object.keys(cursors).length === 0 && !notebooksComplete
     if (isColdStart) {
       try {
         reportSnapshotProgress(0, '正在同步数据')
+        const downloadStartedAt = Date.now()
         const snapshot = await syncApi.pullSnapshot()
+        const downloadMs = Date.now() - downloadStartedAt
         const zipBytes = snapshot.buffer.byteLength
         const zipKb = (zipBytes / 1024).toFixed(1)
         const zipMb = (zipBytes / (1024 * 1024)).toFixed(2)
-        logger.info(`cold-start sync zip: ${zipBytes} bytes (${zipKb} KB / ${zipMb} MB), complete=${snapshot.complete}`)
-        console.info(`[offline-sync] cold-start zip size: ${zipBytes} bytes (${zipKb} KB / ${zipMb} MB), complete=${snapshot.complete}`)
+        const parseStartedAt = Date.now()
         const payload = await readSyncSnapshotZip(snapshot.buffer)
+        const parseMs = Date.now() - parseStartedAt
         if (userId && payload.userId !== userId) throw new Error('Account changed')
-        const changedCount = countChanged(payload.changed)
-        const deletedCount = countDeleted(payload.deleted)
-        console.info(`[offline-sync] cold-start zip payload: changed=${changedCount}, deleted=${deletedCount}, complete=${payload.complete}`)
-        reportSnapshotProgress(1, '正在同步数据')
+        const summary = summarizePullBatch(payload.changed, payload.deleted, payload.hasMore)
+        reportSnapshotProgress(1, `正在写入本地（变更 ${summary.changedTotal} / 删除 ${summary.deletedTotal}）`)
+        const applyStartedAt = Date.now()
         await serializeNotebookWrite(() => batchStatisticsNotifications(() => applyUserPullChanges(
           payload.changed,
           payload.deleted,
           { id: cursorKey, value: JSON.stringify(payload.cursors) },
         )))
+        const applyMs = Date.now() - applyStartedAt
         for (const run of payload.changed.dailyPracticeRuns ?? []) {
           if (typeof run?.clientRunId === 'string' && run.clientRunId) dailyPracticeRunIds.add(run.clientRunId)
         }
-        totalChanged += changedCount
-        totalDeleted += deletedCount
+        totalChanged += summary.changedTotal
+        totalDeleted += summary.deletedTotal
         finalCursors = payload.cursors
         cursors = Object.fromEntries(
           Object.entries(payload.cursors).filter((entry): entry is [string, string] => typeof entry[1] === 'string' && entry[1].length > 0),
@@ -940,6 +1063,23 @@ export const offlineSyncService = {
         if (payload.complete || snapshot.complete || !Object.values(payload.hasMore ?? {}).some(Boolean)) {
           complete = true
         }
+        logger.info('cold-start snapshot applied', {
+          zipBytes,
+          zipSize: `${zipKb} KB / ${zipMb} MB`,
+          downloadMs,
+          parseMs,
+          applyMs,
+          totalMs: downloadMs + parseMs + applyMs,
+          headerComplete: snapshot.complete,
+          payloadComplete: payload.complete,
+          appliedComplete: complete,
+          changedTotal: summary.changedTotal,
+          deletedTotal: summary.deletedTotal,
+          changedByType: summary.changedByType,
+          deletedByType: summary.deletedByType,
+          remainingHasMore: summary.remainingHasMore,
+          willContinuePagedPull: !complete,
+        })
         syncStore.setRestoreProgress(null)
       } catch (error) {
         syncStore.setRestoreProgress(null)
@@ -1003,6 +1143,18 @@ export const offlineSyncService = {
     if (complete && (!types || types.includes('learningNotebookItems'))) {
       await localDb.put('kv', { id: 'sync:user:notebooks-complete', value: true })
       notifyLearningLibraryChanged()
+    }
+    if (isColdStart || pullPages > 0 || totalChanged > 0 || totalDeleted > 0) {
+      logger.info('pull finished', {
+        coldStart: isColdStart,
+        complete,
+        changed: totalChanged,
+        deleted: totalDeleted,
+        pagedPullPages: pullPages,
+        pagedPullMs: pullPages > 0 ? Date.now() - pullStartedAt : 0,
+        dailyPracticeRunIds: dailyPracticeRunIds.size,
+        scopedTypes: types ?? null,
+      })
     }
     return { cursors: finalCursors, changed: totalChanged, deleted: totalDeleted, dailyPracticeRunIds: [...dailyPracticeRunIds], complete }
   },

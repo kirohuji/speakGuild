@@ -339,18 +339,26 @@ function remoteExpressionToEntry(item: any): ExpressionEntry | null {
     syncStatus: 'synced',
   })
 
-  if (kind === 'word') {
-    console.log(
-      '[remoteExpressionToEntry]',
-      `word=${text}`,
-      `hasVocab=${!!item.vocabulary}`,
-      `snapshotKeys=${vocabSnapshot ? Object.keys(vocabSnapshot).join(',') : 'none'}`,
-      `hasDescription=${!!vocabSnapshot?.description}`,
-      `hasExamples=${Array.isArray(vocabSnapshot?.examples) ? vocabSnapshot.examples.length : 0}`,
-    )
-  }
-
   return entry
+}
+
+/** Merge a remote-mapped entry onto an existing local row (serial and batch share this). */
+function mergeRemoteExpression(
+  existing: ExpressionEntry | null | undefined,
+  next: ExpressionEntry,
+): ExpressionEntry {
+  return {
+    ...existing,
+    ...next,
+    original: keepText(next.original, existing?.original),
+    corrected: keepText(next.corrected, existing?.corrected),
+    chunkText: keepText(next.chunkText, existing?.chunkText),
+    contentSnapshot: mergeContentSnapshot(existing?.contentSnapshot, next.contentSnapshot),
+    sourceSnapshot: mergeContentSnapshot(existing?.sourceSnapshot, next.sourceSnapshot),
+    createdAt: existing?.createdAt ?? next.createdAt,
+    updatedAt: next.updatedAt,
+    syncStatus: 'synced',
+  }
 }
 
 export function createPayload(entry: ExpressionEntry) {
@@ -886,30 +894,69 @@ export const learningContentRepository = {
   },
 
   async saveRemoteExpressionEntry(item: any): Promise<ExpressionEntry | null> {
-    const next = remoteExpressionToEntry(item)
-    if (!next) return null
-    const existing = await localDb.get<ExpressionEntry>('expression_entries', next.id)
-    const contentSnapshot = mergeContentSnapshot(existing?.contentSnapshot, next.contentSnapshot)
-    const entry: ExpressionEntry = {
-      ...existing,
-      ...next,
-      original: keepText(next.original, existing?.original),
-      corrected: keepText(next.corrected, existing?.corrected),
-      chunkText: keepText(next.chunkText, existing?.chunkText),
-      contentSnapshot,
-      sourceSnapshot: mergeContentSnapshot(existing?.sourceSnapshot, next.sourceSnapshot),
-      createdAt: existing?.createdAt ?? next.createdAt,
-      updatedAt: next.updatedAt,
-      syncStatus: 'synced',
+    const saved = await this.saveRemoteExpressionEntries([item])
+    return saved.get(String(item?.id ?? '')) ?? null
+  },
+
+  /**
+   * Batch remote expression upserts for cold-start / pull apply.
+   * Returns a map keyed by remote item id (same as serial saveRemoteExpressionEntry loop).
+   * Multiple remotes that fold to one local id keep last-write-wins on the row; earlier
+   * remote keys still point at the entry object returned at that step (serial-compatible).
+   */
+  async saveRemoteExpressionEntries(
+    items: any[],
+  ): Promise<Map<string, ExpressionEntry | null>> {
+    const byRemoteId = new Map<string, ExpressionEntry | null>()
+    if (items.length === 0) return byRemoteId
+
+    const prepared: Array<{ remoteId: string; next: ExpressionEntry | null }> = []
+    const localIds = new Set<string>()
+    for (const item of items) {
+      const remoteId = String(item?.id ?? '')
+      if (!remoteId) continue
+      const next = remoteExpressionToEntry(item)
+      prepared.push({ remoteId, next })
+      if (next) localIds.add(next.id)
     }
-    await localDb.put('expression_entries', entry)
-    const active = await localDb.activeNotebookItems()
-    if (active.some((row) => row.expressionEntryId === entry.id)) {
-      void import('./favorite-audio-pin.service')
-        .then((mod) => mod.favoriteAudioPinService?.pinExpressionAudio(entry))
-        .catch(() => undefined)
+
+    const existingRows = localIds.size > 0
+      ? await localDb.findByIndexIn<ExpressionEntry>('expression_entries', 'id', [...localIds])
+      : []
+    const existingById = new Map(existingRows.map((row) => [row.id, row]))
+    const foldedByLocalId = new Map<string, ExpressionEntry>()
+    const toWrite = new Map<string, ExpressionEntry>()
+
+    for (const { remoteId, next } of prepared) {
+      if (!next) {
+        byRemoteId.set(remoteId, null)
+        continue
+      }
+      const existing = foldedByLocalId.get(next.id) ?? existingById.get(next.id) ?? null
+      const entry = mergeRemoteExpression(existing, next)
+      foldedByLocalId.set(next.id, entry)
+      toWrite.set(next.id, entry)
+      byRemoteId.set(remoteId, entry)
     }
-    return entry
+
+    if (toWrite.size > 0) {
+      await localDb.putMany('expression_entries', [...toWrite.values()])
+      const activeIds = new Set(
+        (await localDb.activeNotebookItems()).map((row) => row.expressionEntryId),
+      )
+      const pinTargets = [...toWrite.values()].filter((entry) => activeIds.has(entry.id))
+      if (pinTargets.length > 0) {
+        void import('./favorite-audio-pin.service')
+          .then(async (mod) => {
+            for (const entry of pinTargets) {
+              await mod.favoriteAudioPinService?.pinExpressionAudio(entry).catch(() => undefined)
+            }
+          })
+          .catch(() => undefined)
+      }
+    }
+
+    return byRemoteId
   },
 
   async clearExpressionCacheMarkers(): Promise<void> {
