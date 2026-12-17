@@ -2083,6 +2083,9 @@ const en = {
       resultRegenerated: 'Updated',
       resultRejected: 'Issue not confirmed',
       resultFixFailed: 'Fix failed — logged',
+      alreadyReported: 'Already reported for this item',
+      reportedLocked: 'This item was reported and is view-only',
+      reportedHint: 'Already reported',
       practice: {
         judgmentMismatch: 'Wrong judge',
         badPromptOrAnswer: 'Bad prompt',

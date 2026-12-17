@@ -2083,6 +2083,9 @@ const ja = {
       resultRegenerated: '更新しました',
       resultRejected: '問題を確認できませんでした',
       resultFixFailed: '修正に失敗しました（記録済み）',
+      alreadyReported: 'この問題はすでに報告済みです',
+      reportedLocked: 'この問題は報告済みのため閲覧のみです',
+      reportedHint: '報告済み',
       practice: {
         judgmentMismatch: '採点誤り',
         badPromptOrAnswer: '設問/解答',

@@ -1,7 +1,7 @@
 import { get, post } from '@/lib/request'
 
 export type ContentIssueSurface = 'practice' | 'insight'
-export type ContentIssueAction = 'skipped' | 'regenerated' | 'rejected' | 'fix_failed'
+export type ContentIssueAction = 'skipped' | 'regenerated' | 'rejected' | 'fix_failed' | 'already_reported'
 
 export type PracticeIssueType =
   | 'judgment_mismatch'
@@ -89,10 +89,16 @@ export interface SubmitContentIssueResponse {
   issue: ContentIssueResult
   action: ContentIssueAction
   patch?: Record<string, unknown> | null
+  alreadyReported?: boolean
+  reportKey?: string
 }
 
 export function submitContentIssue(data: SubmitContentIssuePayload) {
   return post<SubmitContentIssueResponse>('/content-issues', data, { timeout: 180_000 })
+}
+
+export function getMyContentIssueReportKeys(params?: { topicId?: string; surface?: string }) {
+  return get<{ keys: string[]; items: ContentIssueResult[] }>('/content-issues/mine', params)
 }
 
 export function getAdminContentIssues(params?: {

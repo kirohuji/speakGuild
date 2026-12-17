@@ -2083,6 +2083,9 @@ const zhCN = {
       resultRegenerated: '已更新',
       resultRejected: '暂未确认问题',
       resultFixFailed: '修复失败，已记录',
+      alreadyReported: '本题已提交纠错',
+      reportedLocked: '本题已报错处理，仅可查看',
+      reportedHint: '已提交纠错',
       practice: {
         judgmentMismatch: '判题有误',
         badPromptOrAnswer: '题干/答案错',

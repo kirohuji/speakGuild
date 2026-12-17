@@ -15,6 +15,17 @@ export class ContentIssueController {
     return this.contentIssueService.createAndResolve(session.user.id, body)
   }
 
+  /** 当前用户已提交的纠错指纹，用于前端锁定报错入口、避免重复提交 */
+  @Get('content-issues/mine')
+  async mine(
+    @Req() req: Request,
+    @Query('topicId') topicId?: string,
+    @Query('surface') surface?: string,
+  ) {
+    const session = await requireAuthSession(req)
+    return this.contentIssueService.listMyReportKeys(session.user.id, { topicId, surface })
+  }
+
   @Get('admin/content-issues')
   async list(
     @Req() req: Request,

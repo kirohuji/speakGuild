@@ -92,12 +92,19 @@ export function ContentIssueDialog({
       const result = await submitContentIssue(payload)
       onResolved?.(result)
 
-      // 纠错成功：短提示后立刻关掉，由练习页自动下一题
-      if (result.action === 'skipped' || result.action === 'regenerated') {
+      // 已报过 / 修复成功：短提示后立刻关掉
+      if (
+        result.action === 'skipped'
+        || result.action === 'regenerated'
+        || result.action === 'already_reported'
+        || result.alreadyReported
+      ) {
         toast.success(
-          result.action === 'skipped'
-            ? t('contentIssue.fixedAndSkipped', { defaultValue: '已修复' })
-            : t('contentIssue.fixedAndRegenerated', { defaultValue: '已更新' }),
+          result.action === 'already_reported' || result.alreadyReported
+            ? t('contentIssue.alreadyReported', { defaultValue: '本题已提交纠错' })
+            : result.action === 'regenerated'
+              ? t('contentIssue.fixedAndRegenerated', { defaultValue: '已更新' })
+              : t('contentIssue.fixedAndSkipped', { defaultValue: '已修复' }),
         )
         handleClose()
         return

@@ -28,7 +28,18 @@ import { PatternDrillCard } from './pattern-drill-card'
 import { SentenceDecompositionCard } from './sentence-decomposition-card'
 import { VocabOutputCard } from './vocab-output-card'
 import { ContentIssueDialog } from '@/features/feedback/components/content-issue-dialog'
-import type { ContentIssueType, SubmitContentIssuePayload, SubmitContentIssueResponse } from '@/features/feedback/api-content-issues'
+import {
+  getMyContentIssueReportKeys,
+  type ContentIssueType,
+  type SubmitContentIssuePayload,
+  type SubmitContentIssueResponse,
+} from '@/features/feedback/api-content-issues'
+import {
+  buildContentIssueReportKey,
+  loadReportedContentIssueKeys,
+  markContentIssueReported,
+  mergeReportedContentIssueKeys,
+} from '@/features/feedback/lib/content-issue-report-key'
 
 /** Interactive guided warmup — uses ChunkOutputDrillCard and VocabOutputCard */
 function getWarmupStepStatusLabel(params: {
@@ -586,6 +597,22 @@ function getSimplePromptReference(prompt: SimplePromptItem, direction: 'zh_to_en
   const [playlistOpen, setPlaylistOpen] = useState(false)
   const [autoNextEnabled, setAutoNextEnabled] = useState(false)
   const [contentIssueOpen, setContentIssueOpen] = useState(false)
+  const [reportedIssueKeys, setReportedIssueKeys] = useState<Set<string>>(() => new Set())
+
+  useEffect(() => {
+    const userId = session?.user?.id
+    if (!userId) {
+      setReportedIssueKeys(new Set())
+      return
+    }
+    const local = loadReportedContentIssueKeys(userId)
+    setReportedIssueKeys(local)
+    void getMyContentIssueReportKeys({ topicId, surface: 'practice' })
+      .then((res) => {
+        setReportedIssueKeys(mergeReportedContentIssueKeys(userId, res.keys || []))
+      })
+      .catch(() => undefined)
+  }, [session?.user?.id, topicId])
 
   const buildPracticeIssuePayload = useCallback((issueType: ContentIssueType, userNote?: string): SubmitContentIssuePayload => {
     const current = flatSteps[currentIdx]
@@ -620,15 +647,39 @@ function getSimplePromptReference(prompt: SimplePromptItem, direction: 'zh_to_en
     }
   }, [currentIdx, flatSteps, packId, topicId])
 
+  const currentReportKey = useMemo(() => {
+    const current = flatSteps[currentIdx]
+    const candidate = current?.candidate
+    const item = candidate?.item as Record<string, unknown> | undefined
+    return buildContentIssueReportKey({
+      surface: 'practice',
+      topicId: candidate?.topicId || topicId,
+      contentId: item?.id ? String(item.id) : current?.itemId,
+      promptIndex: typeof candidate?.promptIndex === 'number' ? candidate.promptIndex : null,
+    })
+  }, [currentIdx, flatSteps, topicId])
+
+  const currentIssueReported = reportedIssueKeys.has(currentReportKey)
+
   const handlePracticeIssueResolved = useCallback((result: SubmitContentIssueResponse) => {
-    if (result.action !== 'skipped') return
+    const userId = session?.user?.id
+    const key = result.reportKey || currentReportKey
+    if (userId && key && result.action !== 'rejected') {
+      markContentIssueReported(userId, key)
+      setReportedIssueKeys((prev) => {
+        const next = new Set(prev)
+        next.add(key)
+        return next
+      })
+    }
+    if (result.action !== 'skipped' && result.action !== 'already_reported' && !result.alreadyReported) return
     const current = flatSteps[currentIdx]
     if (!current) return
     markDone(current.id, 'ok', true)
     if (currentIdx < totalSteps - 1) {
       setCurrentIdx((prev) => Math.min(totalSteps - 1, prev + 1))
     }
-  }, [currentIdx, flatSteps, markDone, totalSteps])
+  }, [currentIdx, currentReportKey, flatSteps, markDone, session?.user?.id, totalSteps])
 
   useEffect(() => {
     if (!autoNextEnabled || !hasNext || allDone || !currentStepPassed) return
@@ -824,8 +875,13 @@ function getSimplePromptReference(prompt: SimplePromptItem, direction: 'zh_to_en
               size="icon"
               className="size-8 shrink-0"
               onClick={() => setContentIssueOpen(true)}
-              aria-label={t('contentIssue.title', { defaultValue: '内容纠错' })}
-              title={t('contentIssue.title', { defaultValue: '内容纠错' })}
+              disabled={currentIssueReported}
+              aria-label={currentIssueReported
+                ? t('contentIssue.reportedHint', { defaultValue: '已提交纠错' })
+                : t('contentIssue.title', { defaultValue: '内容纠错' })}
+              title={currentIssueReported
+                ? t('contentIssue.reportedHint', { defaultValue: '已提交纠错' })
+                : t('contentIssue.title', { defaultValue: '内容纠错' })}
             >
               <Siren className="size-4" />
             </Button>
@@ -839,7 +895,16 @@ function getSimplePromptReference(prompt: SimplePromptItem, direction: 'zh_to_en
 
       {/* Current card — scrollable */}
       <div className="min-h-0 min-w-0 flex-1 overscroll-contain overflow-x-hidden overflow-y-auto px-4 pb-4">
-        <div key={`${flatSteps[currentIdx]?.id}:${reviewRunNonce}`}>
+        {currentIssueReported && (
+          <div className="mb-3 flex items-center gap-2 rounded-lg bg-muted/50 px-3 py-2 text-xs text-muted-foreground">
+            <Siren className="size-3.5 shrink-0 opacity-50" />
+            <span>{t('contentIssue.reportedLocked', { defaultValue: '本题已报错处理，仅可查看' })}</span>
+          </div>
+        )}
+        <div
+          key={`${flatSteps[currentIdx]?.id}:${reviewRunNonce}`}
+          className={cn(currentIssueReported && 'pointer-events-none select-none opacity-80')}
+        >
           {flatSteps[currentIdx]?.render() ?? null}
         </div>
       </div>

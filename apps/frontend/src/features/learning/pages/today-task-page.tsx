@@ -51,7 +51,18 @@ import { useOfflineSyncStore } from '@/stores/offline-sync.store'
 import { useOnlineStatus } from '@/hooks/use-online-status'
 import { localDateKey } from '@/lib/date/calendar-date'
 import { ContentIssueDialog } from '@/features/feedback/components/content-issue-dialog'
-import type { ContentIssueType, SubmitContentIssuePayload, SubmitContentIssueResponse } from '@/features/feedback/api-content-issues'
+import {
+  getMyContentIssueReportKeys,
+  type ContentIssueType,
+  type SubmitContentIssuePayload,
+  type SubmitContentIssueResponse,
+} from '@/features/feedback/api-content-issues'
+import {
+  buildContentIssueReportKey,
+  loadReportedContentIssueKeys,
+  markContentIssueReported,
+  mergeReportedContentIssueKeys,
+} from '@/features/feedback/lib/content-issue-report-key'
 // ── 类型 ──
 type SimplePromptItem = { zh?: string; en?: string; answer?: string; hint?: string; imageUrl?: string; audioUrl?: string; audioAssetId?: string }
 type VocabPromptItem = {
@@ -270,6 +281,7 @@ export function TodayTaskPage() {
   const [historicalTodayRecords, setHistoricalTodayRecords] = useState<WarmupRecordEntry[]>([])
   const [autoNextEnabled, setAutoNextEnabled] = useState(false)
   const [contentIssueOpen, setContentIssueOpen] = useState(false)
+  const [reportedIssueKeys, setReportedIssueKeys] = useState<Set<string>>(() => new Set())
   const [reviewRunNonce, setReviewRunNonce] = useState(0)
   const [reviewDismissal, setReviewDismissal] = useState<{ runId: string | null; dismissed: boolean }>({ runId: null, dismissed: false })
   const [rehearsalAll, setRehearsalAll] = useState(false)
@@ -1337,8 +1349,57 @@ export function TodayTaskPage() {
     }
   }, [currentStep, plan?.steps])
 
+  const currentReportKey = useMemo(() => {
+    const source = plan?.steps.find((step) => step.itemId === currentStep?.id)
+    const item = source?.item as Record<string, unknown> | undefined
+    return buildContentIssueReportKey({
+      surface: 'practice',
+      topicId: source?.topicId || currentStep?.topicId,
+      contentId: item?.id ? String(item.id) : (source?.itemId || currentStep?.id),
+      promptIndex: typeof source?.promptIndex === 'number' ? source.promptIndex : null,
+    })
+  }, [currentStep, plan?.steps])
+
+  const currentIssueReported = reportedIssueKeys.has(currentReportKey)
+
+  useEffect(() => {
+    const userId = session?.user?.id
+    if (!userId) {
+      setReportedIssueKeys(new Set())
+      return
+    }
+    setReportedIssueKeys(loadReportedContentIssueKeys(userId))
+    const topicIds = [...new Set(
+      (plan?.steps || [])
+        .map((step) => step.topicId)
+        .filter((id): id is string => Boolean(id)),
+    )]
+    if (!topicIds.length) return
+    void Promise.all(
+      topicIds.map((topicId) => getMyContentIssueReportKeys({ topicId, surface: 'practice' })),
+    )
+      .then((results) => {
+        const keys = results.flatMap((res) => res.keys || [])
+        setReportedIssueKeys(mergeReportedContentIssueKeys(userId, keys))
+      })
+      .catch(() => undefined)
+  }, [plan?.steps, session?.user?.id])
+
   const handlePracticeIssueResolved = useCallback(async (result: SubmitContentIssueResponse) => {
-    if (result.action !== 'skipped' || !currentStep) return
+    const userId = session?.user?.id
+    const key = result.reportKey || currentReportKey
+    if (userId && key && result.action !== 'rejected') {
+      markContentIssueReported(userId, key)
+      setReportedIssueKeys((prev) => {
+        const next = new Set(prev)
+        next.add(key)
+        return next
+      })
+    }
+    if (
+      (result.action !== 'skipped' && result.action !== 'already_reported' && !result.alreadyReported)
+      || !currentStep
+    ) return
     const stepId = currentStep.id
     const nextIndex = currentIdxRef.current + 1
     try {
@@ -1353,7 +1414,7 @@ export function TodayTaskPage() {
     } catch (error) {
       console.error('[today-task] content-issue skip failed:', error)
     }
-  }, [activeSteps.length, currentStep, handleAttempt, moveToIndex])
+  }, [activeSteps.length, currentReportKey, currentStep, handleAttempt, moveToIndex, session?.user?.id])
 
   useEffect(() => {
     const stepId = todayState.currentStepId
@@ -2009,8 +2070,13 @@ export function TodayTaskPage() {
                     size="icon"
                     className="size-8 shrink-0"
                     onClick={() => setContentIssueOpen(true)}
-                    aria-label={t('contentIssue.title', { defaultValue: '内容纠错' })}
-                    title={t('contentIssue.title', { defaultValue: '内容纠错' })}
+                    disabled={currentIssueReported}
+                    aria-label={currentIssueReported
+                      ? t('contentIssue.reportedHint', { defaultValue: '已提交纠错' })
+                      : t('contentIssue.title', { defaultValue: '内容纠错' })}
+                    title={currentIssueReported
+                      ? t('contentIssue.reportedHint', { defaultValue: '已提交纠错' })
+                      : t('contentIssue.title', { defaultValue: '内容纠错' })}
                   >
                     <Siren className="size-4" />
                   </Button>
@@ -2033,7 +2099,16 @@ export function TodayTaskPage() {
             />
 
             <div className="min-h-0 min-w-0 flex-1 overscroll-contain overflow-x-hidden overflow-y-auto px-4 pb-4">
-              <div key={`${currentStep?.id}:${reviewRunNonce}:${currentStep ? (todayState.retryCycles[currentStep.id]?.cycle ?? 0) : 0}`}>
+              {currentIssueReported && (
+                <div className="mb-3 flex items-center gap-2 rounded-lg bg-muted/50 px-3 py-2 text-xs text-muted-foreground">
+                  <Siren className="size-3.5 shrink-0 opacity-50" />
+                  <span>{t('contentIssue.reportedLocked', { defaultValue: '本题已报错处理，仅可查看' })}</span>
+                </div>
+              )}
+              <div
+                key={`${currentStep?.id}:${reviewRunNonce}:${currentStep ? (todayState.retryCycles[currentStep.id]?.cycle ?? 0) : 0}`}
+                className={cn(currentIssueReported && 'pointer-events-none select-none opacity-80')}
+              >
                 {currentStep?.render()}
               </div>
             </div>

@@ -48,7 +48,19 @@ import { WordMeaningInline, WordMeaningLines } from '@/features/learning/compone
 import { InsightPracticeButton } from './insight-practice-button'
 import { InsightRegenerateButton, useInsightRegeneration } from './insight-regeneration'
 import { ContentIssueDialog } from '@/features/feedback/components/content-issue-dialog'
-import type { ContentIssueType, SubmitContentIssuePayload, SubmitContentIssueResponse } from '@/features/feedback/api-content-issues'
+import {
+  getMyContentIssueReportKeys,
+  type ContentIssueType,
+  type SubmitContentIssuePayload,
+  type SubmitContentIssueResponse,
+} from '@/features/feedback/api-content-issues'
+import {
+  buildContentIssueReportKey,
+  loadReportedContentIssueKeys,
+  markContentIssueReported,
+  mergeReportedContentIssueKeys,
+} from '@/features/feedback/lib/content-issue-report-key'
+import { useAuth } from '@/providers/auth-provider'
 import { cacheInsightContentPatch, type InsightContentPatch } from '@/lib/offline/insight-content'
 import { patternSlotLabel, type PatternSlot } from '@/features/learning/lib/pattern-slot'
 import { InsightListLoadMoreSentinel, insightLoadMoreAfterIndex } from './insight-list-load-more'
@@ -315,6 +327,7 @@ export function LearningInsightDialog({
   presentation = 'modal',
 }: LearningInsightDialogProps) {
   const { t } = useTranslation()
+  const { session } = useAuth()
   useBgmSuppress('learning-insight-dialog', open)
   const current = items[index] ?? null
   const playlistTotal = Math.max(total ?? items.length, items.length)
@@ -325,6 +338,7 @@ export function LearningInsightDialog({
   const isMobile = useIsMobile()
   const [playlistOpen, setPlaylistOpen] = useState(false)
   const [contentIssueOpen, setContentIssueOpen] = useState(false)
+  const [reportedIssueKeys, setReportedIssueKeys] = useState<Set<string>>(() => new Set())
   const [practiceView, setPracticeView] = useState<ReactNode>(null)
   const touchStartX = useRef(0)
   const touchStartY = useRef(0)
@@ -333,6 +347,31 @@ export function LearningInsightDialog({
   useEffect(() => {
     if (!open) setPracticeView(null)
   }, [open])
+
+  useEffect(() => {
+    const userId = session?.user?.id
+    if (!open || !userId) {
+      if (!userId) setReportedIssueKeys(new Set())
+      return
+    }
+    setReportedIssueKeys(loadReportedContentIssueKeys(userId))
+    void getMyContentIssueReportKeys({ surface: 'insight' })
+      .then((res) => {
+        setReportedIssueKeys(mergeReportedContentIssueKeys(userId, res.keys || []))
+      })
+      .catch(() => undefined)
+  }, [open, session?.user?.id])
+
+  const currentReportKey = useMemo(() => {
+    if (!current) return ''
+    return buildContentIssueReportKey({
+      surface: 'insight',
+      contentKind: current.kind,
+      contentId: current.id,
+    })
+  }, [current])
+
+  const currentIssueReported = Boolean(currentReportKey && reportedIssueKeys.has(currentReportKey))
 
   const practiceHost = useMemo(() => ({
     openPractice: (node: ReactNode) => setPracticeView(node),
@@ -397,6 +436,16 @@ export function LearningInsightDialog({
   }, [current, practiceUnitId])
 
   const handleInsightIssueResolved = useCallback(async (result: SubmitContentIssueResponse) => {
+    const userId = session?.user?.id
+    const key = result.reportKey || currentReportKey
+    if (userId && key && result.action !== 'rejected') {
+      markContentIssueReported(userId, key)
+      setReportedIssueKeys((prev) => {
+        const next = new Set(prev)
+        next.add(key)
+        return next
+      })
+    }
     if (result.action !== 'regenerated' || !current || !result.patch) return
     const patch: InsightContentPatch = {}
     if ('description' in result.patch) patch.description = result.patch.description as string | undefined
@@ -407,7 +456,7 @@ export function LearningInsightDialog({
     } catch (error) {
       console.error('[insight] failed to cache content-issue patch', error)
     }
-  }, [current])
+  }, [current, currentReportKey, session?.user?.id])
 
   // 键盘导航
   useEffect(() => {
@@ -531,13 +580,22 @@ export function LearningInsightDialog({
               item={current}
               surface={hideSaveActions ? 'library' : 'pack'}
               onClose={() => onOpenChange(false)}
-              onReport={() => setContentIssueOpen(true)}
+              onReport={currentIssueReported ? undefined : () => setContentIssueOpen(true)}
+              reported={currentIssueReported}
               compact={useRail}
             />
+            {currentIssueReported && (
+              <div className="mx-4 mb-2 flex items-center gap-2 rounded-lg bg-muted/50 px-3 py-2 text-xs text-muted-foreground">
+                <Siren className="size-3.5 shrink-0 opacity-50" />
+                <span>{t('contentIssue.reportedLocked', { defaultValue: '本题已报错处理，仅可查看' })}</span>
+              </div>
+            )}
             <div className="scrollbar-hide min-h-0 flex-1 overflow-y-auto overscroll-contain">
-              {current.kind === 'word' && <WordInsight item={current} hideSave={hideSaveActions} practiceUnitId={practiceUnitId} />}
-              {current.kind === 'chunk' && <ChunkInsightView item={current} hideSave={hideSaveActions} practiceUnitId={practiceUnitId} />}
-              {current.kind === 'pattern' && <PatternInsightView item={current} hideSave={hideSaveActions} practiceUnitId={practiceUnitId} />}
+              <div className={cn(currentIssueReported && 'pointer-events-none select-none opacity-80')}>
+                {current.kind === 'word' && <WordInsight item={current} hideSave={hideSaveActions} practiceUnitId={practiceUnitId} />}
+                {current.kind === 'chunk' && <ChunkInsightView item={current} hideSave={hideSaveActions} practiceUnitId={practiceUnitId} />}
+                {current.kind === 'pattern' && <PatternInsightView item={current} hideSave={hideSaveActions} practiceUnitId={practiceUnitId} />}
+              </div>
             </div>
             <div className={cn('flex shrink-0 items-center justify-between gap-3 bg-muted/10 px-3 py-2.5', !useRail && isIOS() && 'pb-safe')}>
               <Button variant="ghost" size="sm" onClick={gotoPrev} disabled={!hasPrev} className="gap-1 border-0 bg-primary/10 text-primary shadow-none hover:bg-primary/16 hover:text-primary">
@@ -639,12 +697,14 @@ function InsightHeader({
   surface,
   onClose,
   onReport,
+  reported = false,
   compact = false,
 }: {
   item: LearningInsightItem
   surface: 'pack' | 'library'
   onClose: () => void
   onReport?: () => void
+  reported?: boolean
   compact?: boolean
 }) {
   const { t } = useTranslation()
@@ -723,13 +783,18 @@ function InsightHeader({
           )}
         </div>
         <div className="flex shrink-0 items-center gap-1">
-          {onReport && (
+          {(onReport || reported) && (
             <button
               type="button"
-              onClick={onReport}
-              className="flex size-8 items-center justify-center rounded-full bg-background/60 text-muted-foreground transition-colors hover:bg-background hover:text-foreground"
-              aria-label={t('contentIssue.title', { defaultValue: '内容纠错' })}
-              title={t('contentIssue.title', { defaultValue: '内容纠错' })}
+              onClick={() => onReport?.()}
+              disabled={reported}
+              className="flex size-8 items-center justify-center rounded-full bg-background/60 text-muted-foreground transition-colors hover:bg-background hover:text-foreground disabled:pointer-events-none disabled:opacity-50"
+              aria-label={reported
+                ? t('contentIssue.reportedHint', { defaultValue: '已提交纠错' })
+                : t('contentIssue.title', { defaultValue: '内容纠错' })}
+              title={reported
+                ? t('contentIssue.reportedHint', { defaultValue: '已提交纠错' })
+                : t('contentIssue.title', { defaultValue: '内容纠错' })}
             >
               <Siren className="size-4" />
             </button>

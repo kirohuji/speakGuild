@@ -10,7 +10,7 @@ import { FileAssetsService } from '../file-assets/file-assets.service'
 import type { CreateContentIssueDto } from './dto/create-content-issue.dto'
 import { normalizeJudgeAnswer } from '../practice-ai/warmup-judge-target'
 
-export type ContentIssueAction = 'skipped' | 'regenerated' | 'rejected' | 'fix_failed'
+export type ContentIssueAction = 'skipped' | 'regenerated' | 'rejected' | 'fix_failed' | 'already_reported'
 
 type PipelineLocateResult = {
   metadata: Record<string, any>
@@ -41,6 +41,18 @@ export class ContentIssueService {
       throw new BadRequestException('洞察场景的问题类型不正确')
     }
 
+    const reportKey = this.buildReportKey(dto)
+    const existing = await this.findExistingOpenIssue(userId, dto)
+    if (existing) {
+      return {
+        issue: existing,
+        action: this.actionForExisting(existing.status) as ContentIssueAction,
+        patch: null,
+        alreadyReported: true,
+        reportKey,
+      }
+    }
+
     const issue = await this.prisma.contentIssue.create({
       data: {
         userId,
@@ -55,7 +67,10 @@ export class ContentIssueService {
         contentKind: dto.contentKind || null,
         contentId: dto.contentId || null,
         itemPath: dto.itemPath || null,
-        context: (dto.context ?? {}) as Prisma.InputJsonValue,
+        context: {
+          ...(dto.context ?? {}),
+          reportKey,
+        } as Prisma.InputJsonValue,
       },
     })
 
@@ -65,14 +80,16 @@ export class ContentIssueService {
       summary: '提交内容纠错',
       targetType: 'content_issue',
       targetId: issue.id,
-      meta: { surface: dto.surface, issueType: dto.issueType, topicId: dto.topicId, contentId: dto.contentId },
+      meta: { surface: dto.surface, issueType: dto.issueType, topicId: dto.topicId, contentId: dto.contentId, reportKey },
     })
 
     try {
       if (dto.surface === 'practice') {
-        return await this.resolvePractice(userId, issue.id, dto)
+        const result = await this.resolvePractice(userId, issue.id, dto)
+        return { ...result, alreadyReported: false, reportKey }
       }
-      return await this.resolveInsight(userId, issue.id, dto)
+      const result = await this.resolveInsight(userId, issue.id, dto)
+      return { ...result, alreadyReported: false, reportKey }
     } catch (error: any) {
       const message = error?.message || '修复失败'
       const failed = await this.prisma.contentIssue.update({
@@ -91,8 +108,103 @@ export class ContentIssueService {
         targetId: issue.id,
         meta: { error: message },
       })
-      return { issue: failed, action: 'fix_failed' as ContentIssueAction, patch: null }
+      return { issue: failed, action: 'fix_failed' as ContentIssueAction, patch: null, alreadyReported: false, reportKey }
     }
+  }
+
+  /** 当前用户在某话题下已提交过的纠错指纹（用于前端锁定报错入口） */
+  async listMyReportKeys(userId: string, params?: { topicId?: string; surface?: string }) {
+    const where: Prisma.ContentIssueWhereInput = {
+      userId,
+      status: { not: ContentIssueStatus.rejected },
+    }
+    if (params?.topicId) where.topicId = params.topicId
+    if (params?.surface) where.surface = params.surface
+    const rows = await this.prisma.contentIssue.findMany({
+      where,
+      select: {
+        id: true,
+        surface: true,
+        topicId: true,
+        contentId: true,
+        contentKind: true,
+        status: true,
+        context: true,
+        createdAt: true,
+      },
+      orderBy: { createdAt: 'desc' },
+      take: 500,
+    })
+    const keys = rows.map((row) => {
+      const fromContext = row.context && typeof row.context === 'object' && !Array.isArray(row.context)
+        ? String((row.context as any).reportKey || '')
+        : ''
+      return fromContext || this.buildReportKey({
+        surface: row.surface as CreateContentIssueDto['surface'],
+        topicId: row.topicId || undefined,
+        contentId: row.contentId || undefined,
+        contentKind: row.contentKind || undefined,
+        context: (row.context && typeof row.context === 'object' ? row.context : {}) as Record<string, unknown>,
+      })
+    }).filter(Boolean)
+    return { keys: [...new Set(keys)], items: rows }
+  }
+
+  private actionForExisting(status: ContentIssueStatus): ContentIssueAction {
+    if (status === ContentIssueStatus.fixed) return 'skipped'
+    if (status === ContentIssueStatus.rejected) return 'rejected'
+    if (status === ContentIssueStatus.fix_failed) return 'fix_failed'
+    return 'already_reported'
+  }
+
+  private buildReportKey(dto: Pick<CreateContentIssueDto, 'surface' | 'topicId' | 'contentId' | 'contentKind' | 'context'>): string {
+    const promptIndex = this.readPromptIndex(dto as CreateContentIssueDto)
+    const contentId = (dto.contentId || '').trim() || 'unknown'
+    if (dto.surface === 'insight') {
+      return `insight:${dto.contentKind || 'content'}:${contentId}`
+    }
+    const topicId = (dto.topicId || '').trim() || 'unknown'
+    const idx = promptIndex == null ? 'step' : String(promptIndex)
+    return `practice:${topicId}:${contentId}:${idx}`
+  }
+
+  private async findExistingOpenIssue(userId: string, dto: CreateContentIssueDto) {
+    const promptIndex = this.readPromptIndex(dto)
+    const where: Prisma.ContentIssueWhereInput = {
+      userId,
+      surface: dto.surface,
+      status: { not: ContentIssueStatus.rejected },
+    }
+    if (dto.topicId) where.topicId = dto.topicId
+    if (dto.contentId) where.contentId = dto.contentId
+    if (dto.surface === 'insight' && dto.contentKind) where.contentKind = dto.contentKind
+
+    const candidates = await this.prisma.contentIssue.findMany({
+      where,
+      orderBy: { createdAt: 'desc' },
+      take: 20,
+    })
+    if (!candidates.length) return null
+
+    // 精确匹配 promptIndex / itemId，避免同 step 不同小题误伤
+    const itemId = typeof dto.context?.itemId === 'string' ? dto.context.itemId : null
+    for (const row of candidates) {
+      const ctx = (row.context && typeof row.context === 'object' && !Array.isArray(row.context))
+        ? row.context as Record<string, unknown>
+        : {}
+      const rowKey = typeof ctx.reportKey === 'string' ? ctx.reportKey : ''
+      if (rowKey && rowKey === this.buildReportKey(dto)) return row
+      const rowPromptIndex = typeof ctx.promptIndex === 'number'
+        ? ctx.promptIndex
+        : typeof ctx.promptIndex === 'string' && /^\d+$/.test(ctx.promptIndex)
+          ? Number(ctx.promptIndex)
+          : null
+      const rowItemId = typeof ctx.itemId === 'string' ? ctx.itemId : null
+      if (itemId && rowItemId && itemId === rowItemId) return row
+      if (promptIndex != null && rowPromptIndex != null && promptIndex === rowPromptIndex) return row
+      if (promptIndex == null && rowPromptIndex == null && dto.contentId && row.contentId === dto.contentId) return row
+    }
+    return null
   }
 
   async findAll(params: {
