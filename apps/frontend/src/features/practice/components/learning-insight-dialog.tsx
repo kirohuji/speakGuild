@@ -16,6 +16,7 @@ import {
   Save,
   TextQuote,
   Volume2,
+  Siren,
   X,
 } from 'lucide-react'
 import { toast } from 'sonner'
@@ -46,6 +47,9 @@ import { SaveToNotebookDrawer } from '@/features/expression/components/save-to-n
 import { WordMeaningInline, WordMeaningLines } from '@/features/learning/components/word-meaning-lines'
 import { InsightPracticeButton } from './insight-practice-button'
 import { InsightRegenerateButton, useInsightRegeneration } from './insight-regeneration'
+import { ContentIssueDialog } from '@/features/feedback/components/content-issue-dialog'
+import type { ContentIssueType, SubmitContentIssuePayload, SubmitContentIssueResponse } from '@/features/feedback/api-content-issues'
+import { cacheInsightContentPatch, type InsightContentPatch } from '@/lib/offline/insight-content'
 import { patternSlotLabel, type PatternSlot } from '@/features/learning/lib/pattern-slot'
 import { InsightListLoadMoreSentinel, insightLoadMoreAfterIndex } from './insight-list-load-more'
 import { useDoubleTapTabSwitch } from '../hooks/use-double-tap-tab-switch'
@@ -320,6 +324,7 @@ export function LearningInsightDialog({
   const hasNext = absoluteIndex < playlistTotal - 1
   const isMobile = useIsMobile()
   const [playlistOpen, setPlaylistOpen] = useState(false)
+  const [contentIssueOpen, setContentIssueOpen] = useState(false)
   const [practiceView, setPracticeView] = useState<ReactNode>(null)
   const touchStartX = useRef(0)
   const touchStartY = useRef(0)
@@ -361,6 +366,48 @@ export function LearningInsightDialog({
   const gotoNext = useCallback(() => {
     if (hasNext) emitIndexChange(absoluteIndex + 1)
   }, [absoluteIndex, emitIndexChange, hasNext])
+
+  const buildInsightIssuePayload = useCallback((issueType: ContentIssueType, userNote?: string): SubmitContentIssuePayload => {
+    if (!current) {
+      return { surface: 'insight', issueType, userNote }
+    }
+    const text = current.kind === 'word'
+      ? current.word
+      : current.kind === 'chunk'
+        ? current.text
+        : current.pattern
+    return {
+      surface: 'insight',
+      issueType,
+      userNote,
+      summary: text,
+      contentKind: current.kind,
+      contentId: current.id,
+      packId: practiceUnitId,
+      context: {
+        kind: current.kind,
+        text,
+        meaning: current.meaning,
+        exampleText: Array.isArray(current.examples)
+          ? String((current.examples[0] as any)?.en ?? '')
+          : '',
+        word: current.kind === 'word' ? current.word : undefined,
+      },
+    }
+  }, [current, practiceUnitId])
+
+  const handleInsightIssueResolved = useCallback(async (result: SubmitContentIssueResponse) => {
+    if (result.action !== 'regenerated' || !current || !result.patch) return
+    const patch: InsightContentPatch = {}
+    if ('description' in result.patch) patch.description = result.patch.description as string | undefined
+    if ('examples' in result.patch) patch.examples = result.patch.examples
+    if (!patch.description && !patch.examples) return
+    try {
+      await cacheInsightContentPatch(current.kind, current.id, patch)
+    } catch (error) {
+      console.error('[insight] failed to cache content-issue patch', error)
+    }
+  }, [current])
 
   // 键盘导航
   useEffect(() => {
@@ -484,6 +531,7 @@ export function LearningInsightDialog({
               item={current}
               surface={hideSaveActions ? 'library' : 'pack'}
               onClose={() => onOpenChange(false)}
+              onReport={() => setContentIssueOpen(true)}
               compact={useRail}
             />
             <div className="scrollbar-hide min-h-0 flex-1 overflow-y-auto overscroll-contain">
@@ -574,6 +622,14 @@ export function LearningInsightDialog({
           </DialogContent>
         </Dialog>
       )}
+
+      <ContentIssueDialog
+        open={contentIssueOpen}
+        onOpenChange={setContentIssueOpen}
+        surface="insight"
+        buildPayload={buildInsightIssuePayload}
+        onResolved={(result) => { void handleInsightIssueResolved(result) }}
+      />
     </>
   )
 }
@@ -582,11 +638,13 @@ function InsightHeader({
   item,
   surface,
   onClose,
+  onReport,
   compact = false,
 }: {
   item: LearningInsightItem
   surface: 'pack' | 'library'
   onClose: () => void
+  onReport?: () => void
   compact?: boolean
 }) {
   const { t } = useTranslation()
@@ -664,13 +722,26 @@ function InsightHeader({
             </div>
           )}
         </div>
-        {/* 关闭按钮放在 Header 右侧 */}
-        <button
-          onClick={onClose}
-          className="flex size-8 shrink-0 items-center justify-center rounded-full bg-background/60 text-muted-foreground transition-colors hover:bg-background hover:text-foreground"
-        >
-          <X className="size-4" />
-        </button>
+        <div className="flex shrink-0 items-center gap-1">
+          {onReport && (
+            <button
+              type="button"
+              onClick={onReport}
+              className="flex size-8 items-center justify-center rounded-full bg-background/60 text-muted-foreground transition-colors hover:bg-background hover:text-foreground"
+              aria-label={t('contentIssue.title', { defaultValue: '内容纠错' })}
+              title={t('contentIssue.title', { defaultValue: '内容纠错' })}
+            >
+              <Siren className="size-4" />
+            </button>
+          )}
+          <button
+            type="button"
+            onClick={onClose}
+            className="flex size-8 items-center justify-center rounded-full bg-background/60 text-muted-foreground transition-colors hover:bg-background hover:text-foreground"
+          >
+            <X className="size-4" />
+          </button>
+        </div>
       </div>
     </div>
   )

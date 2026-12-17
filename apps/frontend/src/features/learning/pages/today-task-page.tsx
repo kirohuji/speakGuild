@@ -8,7 +8,7 @@ import { useShallow } from 'zustand/react/shallow'
 import { useTranslation } from 'react-i18next'
 import {
   ArrowRight, Blocks, Braces, ChevronDown, ChevronLeft, ChevronRight,
-  ClipboardList, ListChecks, ListMusic, PenLine, Replace, Split, Target,
+  ClipboardList, ListChecks, ListMusic, PenLine, Replace, Siren, Split, Target,
   AlertCircle, CheckCircle2, Loader2, RefreshCw, WifiOff,
 } from 'lucide-react'
 import { Button } from '@/components/ui/button'
@@ -50,6 +50,8 @@ import {
 import { useOfflineSyncStore } from '@/stores/offline-sync.store'
 import { useOnlineStatus } from '@/hooks/use-online-status'
 import { localDateKey } from '@/lib/date/calendar-date'
+import { ContentIssueDialog } from '@/features/feedback/components/content-issue-dialog'
+import type { ContentIssueType, SubmitContentIssuePayload, SubmitContentIssueResponse } from '@/features/feedback/api-content-issues'
 // ── 类型 ──
 type SimplePromptItem = { zh?: string; en?: string; answer?: string; hint?: string; imageUrl?: string; audioUrl?: string; audioAssetId?: string }
 type VocabPromptItem = {
@@ -267,6 +269,7 @@ export function TodayTaskPage() {
   })
   const [historicalTodayRecords, setHistoricalTodayRecords] = useState<WarmupRecordEntry[]>([])
   const [autoNextEnabled, setAutoNextEnabled] = useState(false)
+  const [contentIssueOpen, setContentIssueOpen] = useState(false)
   const [reviewRunNonce, setReviewRunNonce] = useState(0)
   const [reviewDismissal, setReviewDismissal] = useState<{ runId: string | null; dismissed: boolean }>({ runId: null, dismissed: false })
   const [rehearsalAll, setRehearsalAll] = useState(false)
@@ -1289,6 +1292,63 @@ export function TodayTaskPage() {
     moveToIndex(currentIdxRef.current + 1)
   }, [moveToIndex])
 
+  const buildPracticeIssuePayload = useCallback((issueType: ContentIssueType, userNote?: string): SubmitContentIssuePayload => {
+    const source = plan?.steps.find((step) => step.itemId === currentStep?.id)
+    const prompt = source?.prompt as Record<string, unknown> | undefined
+    const item = source?.item as Record<string, unknown> | undefined
+    const expectedAnswer = String(
+      prompt?.answer ?? prompt?.en ?? prompt?.suggestedAnswer ?? item?.answer ?? '',
+    )
+    const targetText = String(
+      currentStep?.headerContent
+      || item?.chunk
+      || item?.vocabWord
+      || item?.pattern
+      || '',
+    )
+    return {
+      surface: 'practice',
+      issueType,
+      userNote,
+      summary: currentStep?.displayLabel || currentStep?.label,
+      sceneId: source?.packId,
+      packId: source?.packId,
+      topicId: source?.topicId || currentStep?.topicId,
+      contentKind: 'pipeline_item',
+      contentId: source?.item?.id ? String(source.item.id) : source?.itemId,
+      itemPath: source ? String(source.promptIndex ?? '') : undefined,
+      context: {
+        stepType: source?.type || currentStep?.type,
+        itemId: source?.itemId || currentStep?.id,
+        prompt: prompt?.zh ?? prompt?.promptZh ?? prompt?.prompt,
+        expectedAnswer,
+        targetText,
+        requiredWords: Array.isArray((prompt as any)?.targetWords)
+          ? (prompt as any).targetWords
+          : source?.type === 'vocab_sentence_building' && item?.vocabWord
+            ? [String(item.vocabWord)]
+            : undefined,
+        direction: item?.direction,
+        promptIndex: source?.promptIndex,
+        en: prompt?.en,
+        zh: prompt?.zh ?? prompt?.promptZh,
+      },
+    }
+  }, [currentStep, plan?.steps])
+
+  const handlePracticeIssueResolved = useCallback(async (result: SubmitContentIssueResponse) => {
+    if (result.action !== 'skipped' || !currentStep) return
+    try {
+      await handleAttempt({
+        stepId: currentStep.id,
+        outcome: 'correct',
+        assistance: 'none',
+      })
+    } catch (error) {
+      console.error('[today-task] content-issue skip failed:', error)
+    }
+  }, [currentStep, handleAttempt])
+
   useEffect(() => {
     const stepId = todayState.currentStepId
     if (!stepId) return
@@ -1917,24 +1977,37 @@ export function TodayTaskPage() {
 
           <div className="flex h-full min-h-0 flex-1 flex-col overflow-hidden pt-[calc(1rem+env(safe-area-inset-top,0px))]">
             <div data-keyboard-practice-header className="mb-4 grid shrink-0 grid-cols-[minmax(0,1fr)_2.25rem] items-start gap-3 px-4">
-              <div className="grid min-w-0 grid-cols-[minmax(0,1fr)_auto] items-start gap-x-2 gap-y-2">
+              <div className="grid min-w-0 grid-cols-[minmax(0,1fr)_auto] items-center gap-x-2 gap-y-2">
                 <p className="min-w-0 truncate text-xs text-muted-foreground">
                   {currentMeta.label} · {currentIdx + 1}/{activeTotal}
                 </p>
-                <div
-                  className="flex shrink-0 items-center gap-1.5 rounded-full bg-muted/50 px-2 py-1 text-[11px] font-medium text-muted-foreground"
-                  title={!isMobile ? 'Alt+S' : undefined}
-                >
-                  <span>{t('todayTask.autoNext')}</span>
-                  {!isMobile && <span className="text-[10px] text-muted-foreground/70">Alt+S</span>}
-                  <Switch
-                    checked={autoNextEnabled}
-                    onCheckedChange={setAutoNextEnabled}
-                    disabled={activeTotal <= 1}
-                    className="origin-right scale-90"
-                    aria-label={t('todayTask.autoNext')}
+                <div className="flex h-8 shrink-0 items-center gap-1">
+                  <div
+                    className="flex h-8 items-center gap-1.5 rounded-full bg-muted/50 px-2 text-[11px] font-medium text-muted-foreground"
                     title={!isMobile ? 'Alt+S' : undefined}
-                  />
+                  >
+                    <span>{t('todayTask.autoNext')}</span>
+                    {!isMobile && <span className="text-[10px] text-muted-foreground/70">Alt+S</span>}
+                    <Switch
+                      checked={autoNextEnabled}
+                      onCheckedChange={setAutoNextEnabled}
+                      disabled={activeTotal <= 1}
+                      className="origin-right scale-90"
+                      aria-label={t('todayTask.autoNext')}
+                      title={!isMobile ? 'Alt+S' : undefined}
+                    />
+                  </div>
+                  <Button
+                    type="button"
+                    variant="ghost"
+                    size="icon"
+                    className="size-8 shrink-0"
+                    onClick={() => setContentIssueOpen(true)}
+                    aria-label={t('contentIssue.title', { defaultValue: '内容纠错' })}
+                    title={t('contentIssue.title', { defaultValue: '内容纠错' })}
+                  >
+                    <Siren className="size-4" />
+                  </Button>
                 </div>
                 <h2 data-keyboard-practice-title className="col-span-2 line-clamp-2 break-words text-lg font-bold leading-snug text-foreground">
                   {currentStep?.headerContent || currentStep?.label}
@@ -1943,7 +2016,7 @@ export function TodayTaskPage() {
                   {currentStep?.topicTitle}
                 </p>
               </div>
-              <Button variant="ghost" size="icon" onClick={closePracticeDrawer} className="mt-0.5">
+              <Button variant="ghost" size="icon" onClick={closePracticeDrawer} className="size-8">
                 <ChevronDown className="size-5" />
               </Button>
             </div>
@@ -2139,6 +2212,14 @@ export function TodayTaskPage() {
         onOpenChange={setRecordsOpen}
         records={todayRecords}
         steps={steps}
+      />
+
+      <ContentIssueDialog
+        open={contentIssueOpen}
+        onOpenChange={setContentIssueOpen}
+        surface="practice"
+        buildPayload={buildPracticeIssuePayload}
+        onResolved={(result) => { void handlePracticeIssueResolved(result) }}
       />
     </div>
   )

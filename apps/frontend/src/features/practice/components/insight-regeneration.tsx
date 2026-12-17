@@ -16,7 +16,7 @@ export function useInsightRegeneration<T extends { kind: InsightContentKind; id:
   const [edit, setEdit] = useState<{ identity: string; id: string; patch: InsightContentPatch } | null>(null)
   const identity = `${original.kind}:${original.id}`
   useEffect(() => {
-    if (!isAdmin) return
+    // 管理员 regenerate 与用户内容纠错都会写入本地 patch；两侧都要能读到最新讲解/例句。
     let canceled = false
     const refresh = () => { void (async () => {
       const value = original as any
@@ -27,10 +27,16 @@ export function useInsightRegeneration<T extends { kind: InsightContentKind; id:
     refresh()
     window.addEventListener(LEARNING_LIBRARY_CHANGED_EVENT, refresh)
     return () => { canceled = true; window.removeEventListener(LEARNING_LIBRARY_CHANGED_EVENT, refresh) }
-  }, [identity, isAdmin])
-  return { item: isAdmin && edit?.identity === identity ? { ...original, id: edit.id, ...edit.patch } as T : original,
-    onUpdated: (patch: InsightContentPatch) => setEdit(previous => ({ identity, id: previous?.identity === identity ? previous.id : original.id,
-      patch: { ...(previous?.identity === identity ? previous.patch : {}), ...patch } })) }
+  }, [identity, original])
+  return {
+    item: edit?.identity === identity ? { ...original, id: edit.id, ...edit.patch } as T : original,
+    isAdmin,
+    onUpdated: (patch: InsightContentPatch) => setEdit(previous => ({
+      identity,
+      id: previous?.identity === identity ? previous.id : original.id,
+      patch: { ...(previous?.identity === identity ? previous.patch : {}), ...patch },
+    })),
+  }
 }
 
 export function InsightRegenerateButton({ item, field, onUpdated }: {

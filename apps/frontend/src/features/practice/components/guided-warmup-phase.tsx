@@ -1,7 +1,7 @@
 import { sentenceBuildingPrompts } from '../lib/warmup-reference'
 import { useCallback, useEffect, useMemo, useRef, useState, type ReactNode } from 'react'
 import { useTranslation } from 'react-i18next'
-import { ArrowLeft, BookOpen, CheckCircle2, ChevronDown, ChevronLeft, ChevronRight, Lightbulb, ListMusic, Loader2 } from 'lucide-react'
+import { ArrowLeft, BookOpen, CheckCircle2, ChevronDown, ChevronLeft, ChevronRight, Lightbulb, ListMusic, Loader2, Siren } from 'lucide-react'
 import { Badge } from '@/components/ui/badge'
 import { Button } from '@/components/ui/button'
 import { Dialog, DialogContent, DialogTitle } from '@/components/ui/dialog'
@@ -27,6 +27,8 @@ import { ChunkOutputDrillCard } from './chunk-output-drill-card'
 import { PatternDrillCard } from './pattern-drill-card'
 import { SentenceDecompositionCard } from './sentence-decomposition-card'
 import { VocabOutputCard } from './vocab-output-card'
+import { ContentIssueDialog } from '@/features/feedback/components/content-issue-dialog'
+import type { ContentIssueType, SubmitContentIssuePayload, SubmitContentIssueResponse } from '@/features/feedback/api-content-issues'
 
 /** Interactive guided warmup — uses ChunkOutputDrillCard and VocabOutputCard */
 function getWarmupStepStatusLabel(params: {
@@ -583,6 +585,46 @@ function getSimplePromptReference(prompt: SimplePromptItem, direction: 'zh_to_en
     : false
   const [playlistOpen, setPlaylistOpen] = useState(false)
   const [autoNextEnabled, setAutoNextEnabled] = useState(false)
+  const [contentIssueOpen, setContentIssueOpen] = useState(false)
+
+  const buildPracticeIssuePayload = useCallback((issueType: ContentIssueType, userNote?: string): SubmitContentIssuePayload => {
+    const current = flatSteps[currentIdx]
+    const candidate = current?.candidate
+    const prompt = candidate?.prompt as Record<string, unknown> | undefined
+    const item = candidate?.item as Record<string, unknown> | undefined
+    const expectedAnswer = String(prompt?.answer ?? prompt?.en ?? prompt?.suggestedAnswer ?? '')
+    const targetText = String(candidate?.headerContent || item?.chunk || item?.vocabWord || item?.pattern || '')
+    return {
+      surface: 'practice',
+      issueType,
+      userNote,
+      summary: candidate?.displayLabel || candidate?.label || current?.label,
+      packId: candidate?.packId || packId,
+      topicId: candidate?.topicId || topicId,
+      contentKind: 'pipeline_item',
+      contentId: item?.id ? String(item.id) : current?.itemId,
+      itemPath: candidate ? String(candidate.promptIndex ?? '') : undefined,
+      context: {
+        stepType: candidate?.type || current?.type,
+        itemId: current?.itemId,
+        prompt: prompt?.zh ?? prompt?.promptZh ?? prompt?.prompt,
+        expectedAnswer,
+        targetText,
+        requiredWords: Array.isArray((prompt as any)?.targetWords) ? (prompt as any).targetWords : undefined,
+        direction: item?.direction,
+        promptIndex: candidate?.promptIndex,
+        en: prompt?.en,
+        zh: prompt?.zh ?? prompt?.promptZh,
+      },
+    }
+  }, [currentIdx, flatSteps, packId, topicId])
+
+  const handlePracticeIssueResolved = useCallback((result: SubmitContentIssueResponse) => {
+    if (result.action !== 'skipped') return
+    const current = flatSteps[currentIdx]
+    if (!current) return
+    markDone(current.id, 'ok', true)
+  }, [currentIdx, flatSteps, markDone])
 
   useEffect(() => {
     if (!autoNextEnabled || !hasNext || allDone || !currentStepPassed) return
@@ -759,22 +801,35 @@ function getSimplePromptReference(prompt: SimplePromptItem, direction: 'zh_to_en
     <div className="flex h-full min-h-0 flex-col overflow-hidden pt-[calc(1rem+env(safe-area-inset-top,0px))]">
       {/* Header */}
       <div data-keyboard-practice-header className="mb-4 grid shrink-0 grid-cols-[minmax(0,1fr)_2.25rem] items-start gap-3 px-4">
-        <div className="grid min-w-0 grid-cols-[minmax(0,1fr)_auto] items-start gap-x-2 gap-y-2">
+        <div className="grid min-w-0 grid-cols-[minmax(0,1fr)_auto] items-center gap-x-2 gap-y-2">
           <p className="min-w-0 truncate text-xs text-muted-foreground">{t('practiceSession.warmupTitle')} · {currentIdx + 1}/{totalSteps}</p>
-          <div className="flex shrink-0 items-center gap-1.5 rounded-full bg-muted/50 px-2 py-1 text-[11px] font-medium text-muted-foreground">
-            <span>{t('todayTask.autoNext')}</span>
-            <Switch
-              checked={autoNextEnabled}
-              onCheckedChange={setAutoNextEnabled}
-              disabled={totalSteps <= 1}
-              className="origin-right scale-90"
-              aria-label={t('todayTask.autoNext')}
-            />
+          <div className="flex h-8 shrink-0 items-center gap-1">
+            <div className="flex h-8 items-center gap-1.5 rounded-full bg-muted/50 px-2 text-[11px] font-medium text-muted-foreground">
+              <span>{t('todayTask.autoNext')}</span>
+              <Switch
+                checked={autoNextEnabled}
+                onCheckedChange={setAutoNextEnabled}
+                disabled={totalSteps <= 1}
+                className="origin-right scale-90"
+                aria-label={t('todayTask.autoNext')}
+              />
+            </div>
+            <Button
+              type="button"
+              variant="ghost"
+              size="icon"
+              className="size-8 shrink-0"
+              onClick={() => setContentIssueOpen(true)}
+              aria-label={t('contentIssue.title', { defaultValue: '内容纠错' })}
+              title={t('contentIssue.title', { defaultValue: '内容纠错' })}
+            >
+              <Siren className="size-4" />
+            </Button>
           </div>
           <h1 data-keyboard-practice-title className="col-span-2 line-clamp-2 break-words text-lg font-bold leading-snug text-foreground">{topicTitle}</h1>
           <p data-keyboard-practice-title className="col-span-2 line-clamp-2 break-words text-xs text-muted-foreground/70">{flatSteps[currentIdx]?.label ?? ''}</p>
         </div>
-        <Button variant="ghost" size="icon" onClick={onBack} className="mt-0.5"><ChevronDown className="size-5" /></Button>
+        <Button variant="ghost" size="icon" onClick={onBack} className="size-8"><ChevronDown className="size-5" /></Button>
       </div>
       <Progress data-keyboard-practice-progress value={((currentIdx + 1) / totalSteps) * 100} className="mb-4 h-1.5 shrink-0 px-4" />
 
@@ -900,6 +955,14 @@ function getSimplePromptReference(prompt: SimplePromptItem, direction: 'zh_to_en
           </Dialog>
         )
       })()}
+
+      <ContentIssueDialog
+        open={contentIssueOpen}
+        onOpenChange={setContentIssueOpen}
+        surface="practice"
+        buildPayload={buildPracticeIssuePayload}
+        onResolved={handlePracticeIssueResolved}
+      />
     </div>
   )
 }

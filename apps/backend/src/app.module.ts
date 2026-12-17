@@ -16,6 +16,7 @@ import { AdminModule } from './modules/admin/admin.module';
 import { PayModule } from './modules/pay/pay.module';
 import { NotificationModule } from './modules/notification/notification.module';
 import { FeedbackModule } from './modules/feedback/feedback.module';
+import { ContentIssueModule } from './modules/content-issue/content-issue.module';
 import { LeaderboardModule } from './modules/leaderboard/leaderboard.module';
 import { ReferralModule } from './modules/referral/referral.module';
 import { AchievementModule } from './modules/achievement/achievement.module';
@@ -62,6 +63,7 @@ import { NqtrModule } from './modules/nqtr/nqtr.module';
     PayModule,
     NotificationModule,
     FeedbackModule,
+    ContentIssueModule,
     LeaderboardModule,
     ReferralModule,
     AchievementModule,

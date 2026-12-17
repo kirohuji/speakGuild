@@ -34,6 +34,6 @@ import { LearningStatisticsModule } from '../../common/learning-statistics/learn
   imports: [PayModule, PracticeAiModule, DictionaryModule, ThemeManageModule, DailySentenceModule, TtsModule, FileAssetsModule, LearningModule, NotificationModule, AdminTasksModule, AiModelModule, ContentExperienceModule, LearningStatisticsModule],
   controllers: [AdminController, ContentAdminController, SystemConfigController, PublicSystemConfigController, LearningPackAdminController, PackageDataController, NarrativeVideoController, AdminFileAssetsController, ContentReviewController, InsightContentController],
   providers: [AdminService, AdminStatsService, SystemConfigService, LearningPackAdminService, AdminContentAiService, ContentAccessService, ContentReviewService, InsightContentService],
-  exports: [SystemConfigService],
+  exports: [SystemConfigService, InsightContentService, AdminContentAiService],
 })
 export class AdminModule {}

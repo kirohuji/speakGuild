@@ -156,6 +156,49 @@ export class AdminContentAiService {
     return chunkRefs;
   }
 
+  /**
+   * 就地重写一道 warmup pipeline 题目（prompt / expectedAnswer 等），对齐 target / chunk / pattern。
+   * 供内容纠错核实通过后立即修库使用。
+   */
+  async rewriteWarmupPipelineItem(input: {
+    stepType?: string;
+    item: Record<string, unknown>;
+    targetText?: string | null;
+    requiredWords?: string[];
+    issueType: string;
+    userNote?: string | null;
+    context?: Record<string, unknown> | null;
+  }): Promise<Record<string, unknown>> {
+    const model = await this.getLlmModel();
+    const prompt = `You are fixing a broken English warmup practice item for Chinese learners.
+Issue type: ${input.issueType}
+Step type: ${input.stepType ?? 'unknown'}
+Target / required expression that the learner MUST produce: ${JSON.stringify(input.targetText ?? '')}
+Required words: ${JSON.stringify(input.requiredWords ?? [])}
+User note: ${JSON.stringify(input.userNote ?? '')}
+Reported context: ${JSON.stringify(input.context ?? {})}
+Current item JSON:
+${JSON.stringify(input.item)}
+
+Fix the item so:
+1. The expected English answer (en / answer / expectedAnswer fields as present) MUST naturally include the target expression / required words.
+2. The Chinese prompt (zh / prompt) must match the intended meaning of that answer.
+3. Keep the same JSON shape and keys; only correct broken fields.
+4. Do not invent unrelated new keys. Preserve id, audioAssetId, imageUrl, direction, levels structure when present.
+5. Return one raw JSON object of the full corrected item. No markdown.`;
+    const response = await generateText({
+      model,
+      temperature: 0.2,
+      maxOutputTokens: 1200,
+      prompt,
+    });
+    const parsed = this.parseJsonText(response.text);
+    if (!parsed || typeof parsed !== 'object' || Array.isArray(parsed)) {
+      throw new BadRequestException('题目修复结果格式无效');
+    }
+    return { ...input.item, ...parsed };
+  }
+
   /** Shared by the insight repair button and backend field regeneration. */
   async regenerateLearningFields(input: LearningFieldInput, onUsage?: (usage: AiUsage) => void, maxAttempts = 2): Promise<{ description?: string; examples?: Array<{ en: string; zh: string; level: string }> }> {
     if (!input.fields.length || input.fields.some(field => field !== 'description' && field !== 'examples')) throw new Error('不支持的生成字段');

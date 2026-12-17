@@ -124,6 +124,7 @@ model User {
   referralCode            ReferralCode?
   referredBy              Referral?
   feedbacks               Feedback[]
+  contentIssues           ContentIssue[]
   mobileOtaTester         MobileOtaTester?
   loginLogs               UserLoginLog[]
   operationLogs           UserOperationLog[]
@@ -720,6 +721,47 @@ model Feedback {
   @@index([status])
   @@index([isCritical, status])
   @@map("feedback")
+}
+
+enum ContentIssueStatus {
+  pending
+  verified
+  rejected
+  fixed
+  fix_failed
+}
+
+/// 用户举报的练习题 / 洞察内容问题；核实通过后立即写回题库，并保留修复前后快照。
+model ContentIssue {
+  id             String             @id @default(cuid())
+  userId         String?
+  user           User?              @relation(fields: [userId], references: [id], onDelete: SetNull)
+  surface        String
+  issueType      String
+  status         ContentIssueStatus @default(pending)
+  summary        String?
+  userNote       String?            @db.Text
+  sceneId        String?
+  topicId        String?
+  packId         String?
+  contentKind    String?
+  contentId      String?
+  itemPath       String?
+  context        Json?
+  beforeSnapshot Json?
+  afterSnapshot  Json?
+  verifyResult   Json?
+  errorMessage   String?            @db.Text
+  fixedAt        DateTime?
+  createdAt      DateTime           @default(now())
+  updatedAt      DateTime           @updatedAt
+
+  @@index([status, createdAt(sort: Desc)])
+  @@index([surface, issueType])
+  @@index([topicId])
+  @@index([contentKind, contentId])
+  @@index([userId, createdAt(sort: Desc)])
+  @@map("content_issue")
 }
 
 // ════════════════════════════════════════════════════════════
