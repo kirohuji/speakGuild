@@ -662,6 +662,56 @@ export class FileAssetsService {
     };
   }
 
+  /**
+   * 批量获取用户在 App 内上传的当前头像签名 URL（单次查询 + 按 cosKey 去重签名）。
+   * 未上传或签名失败的用户不会出现在返回的 Map 中，调用方可回退到 user.image（OAuth 头像）。
+   */
+  async getCurrentAvatarUrlMap(userIds: string[]): Promise<Map<string, string>> {
+    const uniqueIds = [...new Set(userIds.filter(Boolean))];
+    const result = new Map<string, string>();
+    if (uniqueIds.length === 0) return result;
+
+    const refs = await this.prisma.fileReference.findMany({
+      where: {
+        bizType: 'avatar',
+        bizId: { in: uniqueIds },
+      },
+      orderBy: { createdAt: 'desc' },
+      select: {
+        bizId: true,
+        asset: { select: { cosKey: true } },
+      },
+    });
+
+    const userKeyMap = new Map<string, string>();
+    for (const ref of refs) {
+      if (!userKeyMap.has(ref.bizId) && ref.asset?.cosKey) {
+        userKeyMap.set(ref.bizId, ref.asset.cosKey);
+      }
+    }
+    if (userKeyMap.size === 0) return result;
+
+    const uniqueKeys = [...new Set(userKeyMap.values())];
+    const signedByKey = new Map<string, string>();
+    await Promise.all(
+      uniqueKeys.map(async (cosKey) => {
+        try {
+          signedByKey.set(cosKey, await this.getSignedDownloadUrl(cosKey));
+        } catch (err) {
+          this.logger.warn(
+            `Failed to sign avatar url for key=${cosKey}: ${err instanceof Error ? err.message : String(err)}`,
+          );
+        }
+      }),
+    );
+
+    for (const [userId, cosKey] of userKeyMap) {
+      const signed = signedByKey.get(cosKey);
+      if (signed) result.set(userId, signed);
+    }
+    return result;
+  }
+
   /** Stream large model files from disk instead of buffering model weights in memory. */
   async createAssetFromPath(input: { path: string; filename: string; mimeType: string; group: FileAssetGroup }): Promise<FileAsset> {
     this.ensureGroup(input.group);

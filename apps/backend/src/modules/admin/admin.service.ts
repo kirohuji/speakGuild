@@ -7,6 +7,7 @@ import { UpdateUserRoleDto } from './dto/update-user-role.dto';
 import { UpdateUserOtaTestDto } from './dto/update-user-ota-test.dto';
 import { NotificationGateway } from '../notification/notification.gateway';
 import { RevenueCatService } from '../pay/revenuecat/revenuecat.service';
+import { FileAssetsService } from '../file-assets/file-assets.service';
 
 @Injectable()
 export class AdminService {
@@ -15,6 +16,7 @@ export class AdminService {
     private readonly notificationGateway: NotificationGateway,
     private readonly revenueCatService: RevenueCatService,
     private readonly learningStatistics: LearningStatisticsService,
+    private readonly fileAssetsService: FileAssetsService,
   ) {}
 
   // ─── 用户管理 ──────────────────────────────────────────────
@@ -78,10 +80,12 @@ export class AdminService {
     ]);
 
     const onlineUserIds = new Set(this.notificationGateway.getOnlineUserIds());
+    const avatarMap = await this.fileAssetsService.getCurrentAvatarUrlMap(list.map((u) => u.id));
 
     return toPageResult(
       list.map((user) => ({
         ...user,
+        image: avatarMap.get(user.id) ?? user.image,
         online: onlineUserIds.has(user.id),
         activeSessionCount: user._count.sessions,
         recentSession: user.sessions[0] ?? null,
@@ -121,6 +125,7 @@ export class AdminService {
       },
     });
 
+    const avatarMap = await this.fileAssetsService.getCurrentAvatarUrlMap(users.map((u) => u.id));
     const byId = new Map(users.map((u) => [u.id, u]));
     const list = previewIds
       .map((id) => {
@@ -128,6 +133,7 @@ export class AdminService {
         if (!user) return null;
         return {
           ...user,
+          image: avatarMap.get(user.id) ?? user.image,
           socketCount: this.notificationGateway.getUserPresence(id).socketCount,
         };
       })
@@ -210,8 +216,11 @@ export class AdminService {
       throw new NotFoundException('用户不存在');
     }
 
+    const avatarMap = await this.fileAssetsService.getCurrentAvatarUrlMap([user.id]);
+
     return {
       ...user,
+      image: avatarMap.get(user.id) ?? user.image,
       presence: this.notificationGateway.getUserPresence(user.id),
     };
   }
