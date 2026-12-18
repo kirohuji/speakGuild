@@ -1230,6 +1230,7 @@ export const offlineSyncService = {
           dailyPracticeRunIds: string[]
           complete: boolean
         } | null = null
+        let dailyProgressFailed = false
 
         if (durability === 'push') {
           // Logout / push-only: skip full pull unless notebook version conflicts need a rebase base.
@@ -1275,11 +1276,10 @@ export const offlineSyncService = {
             }
           }
 
-          // 今日任务 item 进度：全量或今日范围同步时拉取
+          // 今日任务 item 进度：全量或今日范围同步时全量拉取（不传本地 itemIds 过滤，避免漏拉其他设备新练的题）
           if (!options?.scope || options.scope === 'all' || options.scope === 'today') {
-            const localDailyItems = await localDb.list<{ itemId?: string; id: string }>('daily_practice_items')
-            const dailyItemIds = localDailyItems.map((item) => item.itemId ?? item.id).filter(Boolean)
-            await pullRemoteDailyProgress(dailyItemIds)
+            const ok = await pullRemoteDailyProgress()
+            if (!ok) dailyProgressFailed = true
           }
         }
 
@@ -1298,8 +1298,11 @@ export const offlineSyncService = {
           }).catch(error => logger.warn('pack update check failed', error))
         }
         if (durability === 'full') {
-          if (pull?.complete) lastAutomaticSync.set(automaticKey, Date.now())
-          else {
+          if (pull?.complete) {
+            // 今日进度拉取失败时不进入自动同步冷却，但不改 pull.complete，避免触发 1s continuationTimer 无限重试
+            if (dailyProgressFailed) lastAutomaticSync.delete(automaticKey)
+            else lastAutomaticSync.set(automaticKey, Date.now())
+          } else {
             lastAutomaticSync.delete(automaticKey)
             clearTimeout(continuationTimer)
             continuationTimer = setTimeout(() => {
@@ -1317,26 +1320,31 @@ export const offlineSyncService = {
           ? { changed: pull.changed, deleted: pull.deleted, complete: pull.complete }
           : null
         const result = { push, pull: pullSummary, refreshedPacks }
-        // success：拉取完整（或 push-only 无拉取）且无遗留失败；partial：拉取完整但仍有失败 / 隔离项；
+        // success：拉取完整（或 push-only 无拉取）且无遗留失败；partial：拉取完整但仍有失败 / 隔离项 / 今日进度拉取失败；
         // failed：拉取没跑完，下次继续。
-        const hasLeftovers = push.remaining > 0 || failures.length > 0
+        const hasLeftovers = push.remaining > 0 || failures.length > 0 || dailyProgressFailed
         const pullIncomplete = Boolean(pull && !pull.complete)
         const status = pullIncomplete ? 'failed' : hasLeftovers ? 'partial' : 'success'
         const pulledCount = pull ? pull.changed + pull.deleted : 0
         const counts = durability === 'push'
           ? `上传 ${push.synced}${pull ? `，冲突拉取 ${pulledCount}` : ''}`
           : `上传 ${push.synced}，拉取 ${pulledCount}，更新学习包 ${refreshedPacks.length}`
+        const partialSuffix = dailyProgressFailed ? '，今日练习进度拉取失败' : ''
         const summary = status === 'success'
           ? `同步完成：${counts}`
           : status === 'partial'
-            ? `部分完成：${counts}；失败 ${failures.length - quarantinedCount}，已暂停重试 ${quarantinedCount}`
+            ? `部分完成：${counts}；失败 ${failures.length - quarantinedCount}，已暂停重试 ${quarantinedCount}${partialSuffix}`
             : `同步未完成，下次继续：${counts}`
+        const errorMessage = [
+          failures.length ? summarizeFailures(failures) : null,
+          dailyProgressFailed ? '今日练习进度拉取失败' : null,
+        ].filter(Boolean).join('；') || undefined
         useOfflineSyncStore.getState().finish(logId, {
           status,
           summary,
           // 日志会持久化到 localStorage，逐条失败只保留前 50 条，总数单独记录。
           detail: { ...result, failures: failures.slice(0, MAX_LOGGED_FAILURES), failureTotal: failures.length },
-          error: failures.length ? summarizeFailures(failures) : undefined,
+          error: errorMessage,
           pulledDailyPracticeRunIds: pull?.dailyPracticeRunIds,
         })
         return result

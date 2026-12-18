@@ -17,7 +17,8 @@ const state = vi.hoisted(() => {
     sessionUserId: 'user-a' as string | null,
     rebase: vi.fn(async () => 0),
     isConflict: vi.fn((error?: string | null) => String(error ?? '').includes('version conflict')),
-    pullRemoteDailyProgress: vi.fn(async () => undefined),
+    pullRemoteDailyProgress: vi.fn(async () => true),
+    finish: vi.fn(),
   }
 })
 
@@ -39,7 +40,7 @@ vi.mock('@/stores/offline-sync.store', () => ({
   useOfflineSyncStore: {
     getState: () => ({
       begin: () => 'log-1',
-      finish: vi.fn(),
+      finish: (...args: unknown[]) => state.finish(...args),
     }),
   },
 }))
@@ -73,7 +74,8 @@ beforeEach(async () => {
   state.db = (await statisticsDb()).store
   state.sessionUserId = 'user-a'
   state.rebase.mockClear().mockResolvedValue(0)
-  state.pullRemoteDailyProgress.mockClear()
+  state.pullRemoteDailyProgress.mockClear().mockResolvedValue(true)
+  state.finish.mockClear()
   offlineSyncService.resumeForAccount()
   await offlineSyncService.waitForIdle()
   Object.defineProperty(navigator, 'onLine', { configurable: true, value: true })
@@ -184,7 +186,98 @@ describe('offlineSyncService durability:push', () => {
 
     expect(pull).toHaveBeenCalledTimes(1)
     expect(state.pullRemoteDailyProgress).toHaveBeenCalledTimes(1)
+    expect(state.pullRemoteDailyProgress).toHaveBeenCalledWith()
     expect(result.pull).toEqual({ changed: 3, deleted: 1, complete: true })
+
+    flush.mockRestore()
+    pull.mockRestore()
+  })
+})
+
+describe('offlineSyncService daily progress pull', () => {
+  const emptyFlush = { synced: 0, failed: 0, skipped: 0, remaining: 0, operations: {} }
+  const completePull = { cursors: {}, changed: 0, deleted: 0, dailyPracticeRunIds: [], complete: true }
+
+  it('calls pullRemoteDailyProgress without itemIds for full and today scopes even when local items exist', async () => {
+    await state.db.put('daily_practice_items', {
+      id: 'existing-item',
+      itemId: 'existing-item',
+      packId: 'pack-1',
+      topicId: 'topic-1',
+      type: 'chunk',
+      status: 'learning',
+      dueDate: '2026-12-19',
+      bestScoreRank: 0,
+      lastScoreRank: 0,
+      attempts: 0,
+      correctCount: 0,
+      reviewCount: 0,
+      lapseCount: 0,
+      intervalDays: 0,
+      easeFactor: 2.5,
+      updatedAt: '2026-12-18T00:00:00.000Z',
+    })
+    const flush = vi.spyOn(offlineSyncService, 'flush').mockResolvedValue(emptyFlush)
+    const pull = vi.spyOn(offlineSyncService, 'pull').mockResolvedValue(completePull)
+
+    state.sessionUserId = 'user-daily-full'
+    await offlineSyncService.sync('user-daily-full', { quiet: true })
+    await offlineSyncService.sync('user-daily-full', { quiet: true, scope: 'today' })
+
+    expect(state.pullRemoteDailyProgress).toHaveBeenCalledTimes(2)
+    expect(state.pullRemoteDailyProgress).toHaveBeenNthCalledWith(1)
+    expect(state.pullRemoteDailyProgress).toHaveBeenNthCalledWith(2)
+
+    flush.mockRestore()
+    pull.mockRestore()
+  })
+
+  it('marks sync log partial, skips automatic cooldown, and does not schedule continuation timer when pullRemoteDailyProgress returns false', async () => {
+    vi.useFakeTimers()
+    try {
+      const flush = vi.spyOn(offlineSyncService, 'flush').mockResolvedValue(emptyFlush)
+      const pull = vi.spyOn(offlineSyncService, 'pull').mockResolvedValue(completePull)
+      state.pullRemoteDailyProgress.mockResolvedValueOnce(false).mockResolvedValueOnce(true)
+      state.sessionUserId = 'user-daily-fail'
+
+      const first = await offlineSyncService.sync('user-daily-fail', { quiet: true, automatic: true })
+      expect(first.pull?.complete).toBe(true)
+      expect(state.finish).toHaveBeenLastCalledWith('log-1', expect.objectContaining({
+        status: 'partial',
+        summary: expect.stringContaining('今日练习进度拉取失败'),
+        error: expect.stringContaining('今日练习进度拉取失败'),
+      }))
+
+      // 不应触发 1s continuationTimer
+      await vi.advanceTimersByTimeAsync(2500)
+      expect(pull).toHaveBeenCalledTimes(1)
+
+      // 未进入 30s 自动同步冷却：下一次 automatic: true 立即执行
+      await offlineSyncService.sync('user-daily-fail', { quiet: true, automatic: true })
+      expect(pull).toHaveBeenCalledTimes(2)
+      expect(state.finish).toHaveBeenLastCalledWith('log-1', expect.objectContaining({
+        status: 'success',
+        error: undefined,
+      }))
+
+      flush.mockRestore()
+      pull.mockRestore()
+    } finally {
+      vi.useRealTimers()
+    }
+  })
+
+  it('skips pullRemoteDailyProgress for notebook scope and reports success', async () => {
+    const flush = vi.spyOn(offlineSyncService, 'flush').mockResolvedValue(emptyFlush)
+    const pull = vi.spyOn(offlineSyncService, 'pull').mockResolvedValue(completePull)
+    state.sessionUserId = 'user-daily-notebook'
+
+    await offlineSyncService.sync('user-daily-notebook', { quiet: true, scope: 'notebook' })
+
+    expect(state.pullRemoteDailyProgress).not.toHaveBeenCalled()
+    expect(state.finish).toHaveBeenLastCalledWith('log-1', expect.objectContaining({
+      status: 'success',
+    }))
 
     flush.mockRestore()
     pull.mockRestore()

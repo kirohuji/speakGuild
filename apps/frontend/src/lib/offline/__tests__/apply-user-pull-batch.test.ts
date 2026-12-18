@@ -37,7 +37,7 @@ vi.mock('../learning-statistics.repository', () => ({
 }))
 vi.mock('../daily-practice.repository', () => ({
   dailyPracticeRepository: {},
-  pullRemoteDailyProgress: vi.fn(async () => undefined),
+  pullRemoteDailyProgress: vi.fn(async () => true),
   restoreRemoteDailyPracticeRun: vi.fn(async () => undefined),
 }))
 vi.mock('../check-in.repository', () => ({

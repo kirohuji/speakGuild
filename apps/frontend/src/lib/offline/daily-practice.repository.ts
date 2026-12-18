@@ -13,6 +13,7 @@ import { applyProgressToPlan, buildTopicStats } from './daily-practice/stats'
 import { practiceRepository } from './practice.repository'
 import { localDb } from './unified-storage'
 import { syncOutbox } from './sync-outbox'
+import { createLogger } from './logger'
 import { createId, toIsoString } from './utils'
 import { localDateKey, normalizeCalendarDate, utcDateKey } from '@/lib/date/calendar-date'
 import { scheduleReview, warmupScoreToReviewRating } from '@/lib/spaced-repetition'
@@ -598,23 +599,59 @@ function shuffleWithinTrainingStages<T>(items: T[], getType: (item: T) => string
 /**
  * 从服务端拉取今日任务 item 的权威进度并写回本地。
  *
- * 规则：不覆盖本地存在未同步 attempt 的 item（pending 优先），避免离线更新的进度被远端旧值覆盖。
- * 此函数同时被 buildTodayPlan（旁路快速刷新）和 offlineSyncService.sync()（完整同步）调用，
- * 确保服务端进度最终收敛到本地。
+ * 规则：
+ * 1. 不覆盖也不删除本地存在未同步 attempt 的 item（pending 优先）；在请求前后各读一次 pending
+ *    （且在全量读取 localItems 之后再读 pendingAfter）并取并集，防止请求期间的新作答或旁路
+ *    syncAdHocRun 刚完成的 synced 写入被较旧的远端快照覆盖或误删。
+ * 2. 仅在全量拉取（未传 itemIds）且响应有效时，清理远端已不存在且未受保护的残留项
+ *    （如跨端 restartUnit / quitUnit）。
+ * 由 offlineSyncService.sync() 在 flush + pull 之后调用，返回是否拉取成功。
  */
-export async function pullRemoteDailyProgress(itemIds?: string[]): Promise<void> {
+const logger = createLogger('daily-practice')
+
+async function readPendingAttemptItemIds(): Promise<Set<string>> {
+  const pendingAttempts = await localDb.findByIndex<DailyPracticeAttempt>('daily_practice_attempts', 'sync_status', 'pending')
+  return new Set(
+    pendingAttempts.filter((attempt) => attempt.syncStatus !== 'synced').map((attempt) => attempt.itemId),
+  )
+}
+
+export async function pullRemoteDailyProgress(itemIds?: string[]): Promise<boolean> {
   try {
+    const isFullPull = !itemIds?.length
+    const pendingBefore = await readPendingAttemptItemIds()
     const remote = await dailyPracticeApi.progress(itemIds)
-    const pendingAttempts = await localDb.findByIndex<DailyPracticeAttempt>('daily_practice_attempts', 'sync_status', 'pending')
-    const pendingItemIds = new Set(
-      pendingAttempts.filter((attempt) => attempt.syncStatus !== 'synced').map((attempt) => attempt.itemId),
-    )
+    if (!Array.isArray(remote?.items)) {
+      logger.warn('pullRemoteDailyProgress returned invalid payload', remote)
+      return false
+    }
+    const localItems = isFullPull
+      ? await localDb.list<DailyPracticeProgress>('daily_practice_items')
+      : []
+    const pendingAfter = await readPendingAttemptItemIds()
+    const protectedItemIds = new Set([...pendingBefore, ...pendingAfter])
     const safeItems = remote.items
-      .filter((item) => !pendingItemIds.has(item.itemId))
+      .filter((item) => Boolean(item?.itemId) && !protectedItemIds.has(item.itemId))
       .map((item) => ({ ...item, id: item.itemId }))
     if (safeItems.length > 0) await localDb.putMany('daily_practice_items', safeItems)
-  } catch {
+
+    if (isFullPull) {
+      const remoteItemIds = new Set(
+        remote.items.map((item) => item?.itemId).filter((id): id is string => Boolean(id)),
+      )
+      const staleIds = localItems
+        .filter((item) => {
+          const key = item.itemId || item.id
+          return Boolean(item.id) && !remoteItemIds.has(key) && !protectedItemIds.has(key)
+        })
+        .map((item) => item.id)
+      if (staleIds.length > 0) await localDb.deleteMany('daily_practice_items', staleIds)
+    }
+    return true
+  } catch (error) {
     // 离线或网络错误：保留本地进度，等待下次同步
+    logger.warn('pullRemoteDailyProgress failed', error)
+    return false
   }
 }
 
@@ -1124,8 +1161,6 @@ export const dailyPracticeRepository = {
     const practicedAt = practicedAtForDate(date)
     const existing = await localDb.get<DailyPracticeProgress>('daily_practice_items', candidate.itemId)
     const updated = nextProgress(existing ?? emptyProgress(candidate, date), score, date)
-    await localDb.put('daily_practice_items', updated)
-
     const attempt: DailyPracticeAttempt = {
       id: createId('attempt'),
       clientAttemptId: createId('client_attempt'),
@@ -1139,7 +1174,10 @@ export const dailyPracticeRepository = {
       practicedAt,
       syncStatus: 'pending',
     }
+    // 与 applySrsRatingOnce 一致：先写 pending attempt 日志，再写 daily_practice_items，
+    // 避免并发全量 pull 在两步之间把刚写入的本地进度当成残留行清理或覆盖。
     await localDb.put('daily_practice_attempts', attempt)
+    await localDb.put('daily_practice_items', updated)
 
     return updated
   },
