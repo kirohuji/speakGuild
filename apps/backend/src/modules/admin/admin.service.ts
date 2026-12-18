@@ -8,6 +8,7 @@ import { UpdateUserOtaTestDto } from './dto/update-user-ota-test.dto';
 import { NotificationGateway } from '../notification/notification.gateway';
 import { RevenueCatService } from '../pay/revenuecat/revenuecat.service';
 import { FileAssetsService } from '../file-assets/file-assets.service';
+import { OperationLogService } from '../operation-log/operation-log.service';
 
 @Injectable()
 export class AdminService {
@@ -17,6 +18,7 @@ export class AdminService {
     private readonly revenueCatService: RevenueCatService,
     private readonly learningStatistics: LearningStatisticsService,
     private readonly fileAssetsService: FileAssetsService,
+    private readonly operationLogService: OperationLogService,
   ) {}
 
   // ─── 用户管理 ──────────────────────────────────────────────
@@ -140,6 +142,30 @@ export class AdminService {
       .filter((item): item is NonNullable<typeof item> => item != null);
 
     return { total, limit, list };
+  }
+
+  /** 管理员：操作日志列表（在此处补齐上传头像，避免 OperationLogModule 与 FileAssetsModule 循环依赖） */
+  async listOperationLogs(params: Parameters<OperationLogService['list']>[0]) {
+    const res = await this.operationLogService.list(params);
+    const userIds = res.list
+      .map((item) => item.user?.id)
+      .filter((id): id is string => Boolean(id));
+    if (userIds.length === 0) return res;
+    const avatarMap = await this.fileAssetsService.getCurrentAvatarUrlMap(userIds);
+    return {
+      ...res,
+      list: res.list.map((item) => (
+        item.user
+          ? {
+              ...item,
+              user: {
+                ...item.user,
+                image: avatarMap.get(item.user.id) ?? item.user.image,
+              },
+            }
+          : item
+      )),
+    };
   }
 
   async getUserDetail(userId: string) {

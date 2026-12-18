@@ -332,7 +332,7 @@ export class NotificationService {
   /** 管理员：搜索用户（用于指定通知目标） */
   async searchUsers(keyword: string) {
     if (!keyword || keyword.length < 1) return [];
-    return this.prisma.user.findMany({
+    const users = await this.prisma.user.findMany({
       where: {
         OR: [
           { email: { contains: keyword, mode: 'insensitive' } },
@@ -343,6 +343,11 @@ export class NotificationService {
       select: { id: true, email: true, name: true, username: true, image: true },
       take: 20,
     });
+    const avatarMap = await this.fileAssets.getCurrentAvatarUrlMap(users.map((u) => u.id));
+    return users.map((u) => ({
+      ...u,
+      image: avatarMap.get(u.id) ?? u.image,
+    }));
   }
 
   /** 管理员：上传通知内嵌图片（返回 7 天有效签名 URL） */
@@ -377,7 +382,17 @@ export class NotificationService {
       },
     });
     if (!n) throw new NotFoundException('通知不存在');
-    return n;
+    const avatarMap = await this.fileAssets.getCurrentAvatarUrlMap(n.targets.map((t) => t.user.id));
+    return {
+      ...n,
+      targets: n.targets.map((t) => ({
+        ...t,
+        user: {
+          ...t.user,
+          image: avatarMap.get(t.user.id) ?? t.user.image,
+        },
+      })),
+    };
   }
 
   /** 管理员：更新通知 */

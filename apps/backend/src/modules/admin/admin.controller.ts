@@ -10,7 +10,6 @@ import { PaginationDto } from '../../common/dto/pagination.dto';
 import { UpdateUserRoleDto } from './dto/update-user-role.dto';
 import { UpdateUserOtaTestDto } from './dto/update-user-ota-test.dto';
 import { requireAuthSession } from '../auth/session.util';
-import { OperationLogService } from '../operation-log/operation-log.service';
 import { ListOperationLogsDto } from '../operation-log/dto/list-operation-logs.dto';
 
 @Controller('admin')
@@ -19,7 +18,6 @@ export class AdminController {
     private readonly adminService: AdminService,
     private readonly adminStatsService: AdminStatsService,
     private readonly payService: PayService,
-    private readonly operationLogService: OperationLogService,
   ) {}
 
   private async requireAdmin(req: Request) {
@@ -79,7 +77,7 @@ export class AdminController {
   @Get('operation-logs')
   async listOperationLogs(@Req() req: Request, @Query() query: ListOperationLogsDto) {
     await this.requireAdmin(req);
-    return this.operationLogService.list(query);
+    return this.adminService.listOperationLogs(query);
   }
 
   @Get('users/:id/learning-overview')

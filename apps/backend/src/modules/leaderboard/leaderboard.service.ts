@@ -1,9 +1,13 @@
 import { Injectable } from '@nestjs/common'
 import { PrismaService } from '../../common/prisma/prisma.service'
+import { FileAssetsService } from '../file-assets/file-assets.service'
 
 @Injectable()
 export class LeaderboardService {
-  constructor(private readonly prisma: PrismaService) {}
+  constructor(
+    private readonly prisma: PrismaService,
+    private readonly fileAssetsService: FileAssetsService,
+  ) {}
 
   async getPracticeLeaderboard(limit = 50) {
     const items = await this.prisma.practiceSession.groupBy({
@@ -13,16 +17,19 @@ export class LeaderboardService {
       take: limit,
     })
     const userIds = items.map((i) => i.userId)
-    const users = await this.prisma.user.findMany({
-      where: { id: { in: userIds } },
-      select: { id: true, name: true, image: true },
-    })
+    const [users, avatarMap] = await Promise.all([
+      this.prisma.user.findMany({
+        where: { id: { in: userIds } },
+        select: { id: true, name: true, image: true },
+      }),
+      this.fileAssetsService.getCurrentAvatarUrlMap(userIds),
+    ])
     const userMap = new Map(users.map((u) => [u.id, u]))
     return items.map((item, idx) => ({
       rank: idx + 1,
       userId: item.userId,
       userName: userMap.get(item.userId)?.name || '未知用户',
-      userImage: userMap.get(item.userId)?.image,
+      userImage: avatarMap.get(item.userId) ?? userMap.get(item.userId)?.image,
       score: item._count.id,
     }))
   }
@@ -69,17 +76,20 @@ export class LeaderboardService {
       .slice(0, limit)
 
     const userIds = sorted.map(([id]) => id)
-    const users = await this.prisma.user.findMany({
-      where: { id: { in: userIds } },
-      select: { id: true, name: true, image: true },
-    })
+    const [users, avatarMap] = await Promise.all([
+      this.prisma.user.findMany({
+        where: { id: { in: userIds } },
+        select: { id: true, name: true, image: true },
+      }),
+      this.fileAssetsService.getCurrentAvatarUrlMap(userIds),
+    ])
     const userMap = new Map(users.map((u) => [u.id, u]))
 
     return sorted.map(([userId, streak], idx) => ({
       rank: idx + 1,
       userId,
       userName: userMap.get(userId)?.name || '未知用户',
-      userImage: userMap.get(userId)?.image,
+      userImage: avatarMap.get(userId) ?? userMap.get(userId)?.image,
       score: streak,
     }))
   }

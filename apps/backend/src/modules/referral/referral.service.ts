@@ -2,6 +2,7 @@ import { Injectable, BadRequestException } from '@nestjs/common'
 import { PrismaService } from '../../common/prisma/prisma.service'
 import { NotificationService } from '../notification/notification.service'
 import { OperationLogService } from '../operation-log/operation-log.service'
+import { FileAssetsService } from '../file-assets/file-assets.service'
 import * as crypto from 'crypto'
 
 @Injectable()
@@ -10,6 +11,7 @@ export class ReferralService {
     private readonly prisma: PrismaService,
     private readonly notificationService: NotificationService,
     private readonly operationLog: OperationLogService,
+    private readonly fileAssetsService: FileAssetsService,
   ) {}
 
   private generateCode(): string {
@@ -36,6 +38,9 @@ export class ReferralService {
       },
     })
     if (!code) return { code: null, totalInvited: 0, totalReward: 0, referrals: [] }
+    const avatarMap = await this.fileAssetsService.getCurrentAvatarUrlMap(
+      code.referrals.map((r) => r.referredUser.id),
+    )
     return {
       code: code.code,
       totalInvited: code.totalInvited,
@@ -43,7 +48,7 @@ export class ReferralService {
       referrals: code.referrals.map((r) => ({
         userId: r.referredUser.id,
         userName: r.referredUser.name,
-        userImage: r.referredUser.image,
+        userImage: avatarMap.get(r.referredUser.id) ?? r.referredUser.image,
         joinedAt: r.referredUser.createdAt,
         rewarded: !!r.rewardedAt,
       })),

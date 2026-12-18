@@ -895,9 +895,9 @@ export class ScriptCommunityService {
       orderBy: { createdAt: 'desc' },
       include: feedInclude,
     })
-    if (existing) return existing
+    if (existing) return this.withResolvedAuthorAvatar(existing)
 
-    return this.prisma.scriptWork.create({
+    const created = await this.prisma.scriptWork.create({
       data: {
         userId,
         episodeId: record.episodeId,
@@ -919,6 +919,7 @@ export class ScriptCommunityService {
       },
       include: feedInclude,
     })
+    return this.withResolvedAuthorAvatar(created)
   }
 
   async myWorks(userId: string, cursor?: string, requestedLimit = 20) {
@@ -950,7 +951,7 @@ export class ScriptCommunityService {
     ])
     const videoAssetId = dto.videoAssetId ?? work.videoAssetId
     const nextStatus = videoAssetId ? ScriptWorkStatus.ready : work.status
-    return this.prisma.scriptWork.update({
+    const updated = await this.prisma.scriptWork.update({
       where: { id },
       data: {
         title: dto.title?.trim(),
@@ -962,6 +963,7 @@ export class ScriptCommunityService {
       },
       include: feedInclude,
     })
+    return this.withResolvedAuthorAvatar(updated)
   }
 
   async publishWork(userId: string, id: string) {
@@ -996,7 +998,7 @@ export class ScriptCommunityService {
       targetType: 'script_work',
       targetId: id,
     })
-    return published
+    return this.withResolvedAuthorAvatar(published)
   }
 
   async unpublishWork(userId: string, id: string) {
@@ -1015,7 +1017,7 @@ export class ScriptCommunityService {
       targetType: 'script_work',
       targetId: id,
     })
-    return unpublished
+    return this.withResolvedAuthorAvatar(unpublished)
   }
 
   async deleteWork(userId: string, id: string) {
@@ -1112,16 +1114,31 @@ export class ScriptCommunityService {
     return { success: true }
   }
 
+  private async withResolvedAuthorAvatar(work: FeedWork): Promise<FeedWork> {
+    const avatarMap = await this.fileAssetsService.getCurrentAvatarUrlMap(
+      [work.user.id],
+      SCRIPT_ASSET_URL_EXPIRES_SECONDS,
+    )
+    const resolved = avatarMap.get(work.user.id)
+    if (!resolved) return work
+    return {
+      ...work,
+      user: { ...work.user, image: resolved },
+    }
+  }
+
   /**
-   * 批量序列化作品列表：资产 URL、点赞、我的表情、表情分组全部批量查询，
-   * 避免每项一次 DB 查询的 N+1（原来 20 条列表 ≈ 100 次查询，现在固定 4 次）。
+   * 批量序列化作品列表：资产 URL、作者头像、点赞、我的表情、表情分组全部批量查询，
+   * 避免每项一次 DB 查询的 N+1（原来 20 条列表 ≈ 100 次查询，现在固定 5 次）。
    */
   private async serializeWorks(works: FeedWork[], currentUserId: string) {
     if (works.length === 0) return []
     const workIds = works.map((work) => work.id)
     const assetIds = works.flatMap((work) => [work.videoAssetId, work.coverAssetId])
-    const [urlByAsset, likedRows, myReactionRows, reactionGroupRows] = await Promise.all([
+    const authorIds = works.map((work) => work.user.id)
+    const [urlByAsset, avatarByUser, likedRows, myReactionRows, reactionGroupRows] = await Promise.all([
       this.fileAssetsService.getPrivateUrlsByAssetIds(assetIds, SCRIPT_ASSET_URL_EXPIRES_SECONDS),
+      this.fileAssetsService.getCurrentAvatarUrlMap(authorIds, SCRIPT_ASSET_URL_EXPIRES_SECONDS),
       this.prisma.scriptWorkLike.findMany({
         where: { workId: { in: workIds }, userId: currentUserId },
         select: { workId: true },
@@ -1147,6 +1164,10 @@ export class ScriptCommunityService {
 
     return works.map((work) => ({
       ...work,
+      user: {
+        ...work.user,
+        image: avatarByUser.get(work.user.id) ?? work.user.image,
+      },
       videoUrl: work.videoAssetId ? (urlByAsset.get(work.videoAssetId) ?? null) : null,
       videoMimeType: work.videoAsset?.mimeType ?? null,
       // A work-specific cover remains authoritative.  Older works did not
