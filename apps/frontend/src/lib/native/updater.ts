@@ -153,6 +153,8 @@ class UpdaterService implements UpdaterAPI {
   private _listenersRegistered = false;
   /** 防止 checkUpdate() 重复调用 */
   private _checking = false;
+  /** 记录同一次运行中已安排回退到内置包的 bundleId，保证幂等 */
+  private _rollbackScheduledForBundle: string | null = null;
 
   private emitStage(stage: string): void {
     stageListeners.forEach((cb) => cb(stage));
@@ -224,9 +226,9 @@ class UpdaterService implements UpdaterAPI {
   }
 
   /** 获取当前包版本信息 */
-  async getCurrent(): Promise<{ version: string; downloaded: string; builtinVersion: string }> {
+  async getCurrent(): Promise<{ version: string; downloaded: string; builtinVersion: string; isBuiltin: boolean }> {
     if (!supportsOta()) {
-      return { version: 'web', downloaded: 'web', builtinVersion: 'web' };
+      return { version: 'web', downloaded: 'web', builtinVersion: 'web', isBuiltin: true };
     }
 
     try {
@@ -236,6 +238,7 @@ class UpdaterService implements UpdaterAPI {
           LiveUpdate.getVersionName().catch(() => ({ versionName: '' })),
         ]);
         const builtin = versionNameResult.versionName || '';
+        const isBuiltin = !current.bundleId || current.bundleId === 'builtin';
         const currentBundle = current.bundleId || builtin || '';
         const pending = readPendingDownloadedUpdate();
         if (pending?.version && currentBundle && compareVersions(currentBundle, pending.version) >= 0) {
@@ -245,11 +248,13 @@ class UpdaterService implements UpdaterAPI {
           version: currentBundle,
           downloaded: currentBundle,
           builtinVersion: builtin,
+          isBuiltin,
         };
       }
 
       const current = await CapacitorUpdater.current();
       const bundle = (current as any)?.bundle;
+      const isBuiltin = !bundle?.id || bundle.id === 'builtin';
       const currentBundle = bundle?.version || (current as any)?.current || '';
       const builtin = (current as any)?.native || (current as any)?.builtin || bundle?.version || '';
       const pending = readPendingDownloadedUpdate();
@@ -261,10 +266,11 @@ class UpdaterService implements UpdaterAPI {
         version: currentBundle,
         downloaded: currentBundle,
         builtinVersion: builtin,
+        isBuiltin,
       };
     } catch {
-      // 首次安装时插件可能尚未初始化，返回空字符串让后端识别为首次安装
-      return { version: '', downloaded: '', builtinVersion: '' };
+      // 首次安装或读取失败时保守视为内置包，避免误触发回退
+      return { version: '', downloaded: '', builtinVersion: '', isBuiltin: true };
     }
   }
 
@@ -294,6 +300,7 @@ class UpdaterService implements UpdaterAPI {
       console.log(`[Updater] 🔥 [electron] Mandatory — setNext + reload: v${data.version}`);
       this.emitStage('applyingUpdate');
       await LiveUpdate.setNextBundle({ bundleId: data.version });
+      this._rollbackScheduledForBundle = null;
       await LiveUpdate.reload();
       return;
     }
@@ -301,6 +308,7 @@ class UpdaterService implements UpdaterAPI {
     console.log(`[Updater] 📦 [electron] Normal — setNextBundle: v${data.version}`);
     this.emitStage('preparingNextLaunch');
     await LiveUpdate.setNextBundle({ bundleId: data.version });
+    this._rollbackScheduledForBundle = null;
     writePendingDownloadedUpdate({
       version: data.version,
       bundleId: data.version,
@@ -327,6 +335,7 @@ class UpdaterService implements UpdaterAPI {
       console.log(`[Updater] 🔥 Mandatory — applying NOW: v${data.version}`);
       logDiagnosticEvent('ota', `mandatory CapacitorUpdater.set v${data.version} id=${bundle.id}`, undefined, 'warn');
       this.emitStage('applyingUpdate');
+      this._rollbackScheduledForBundle = null;
       await CapacitorUpdater.set({ id: bundle.id });
       return;
     }
@@ -335,6 +344,7 @@ class UpdaterService implements UpdaterAPI {
     logDiagnosticEvent('ota', `normal CapacitorUpdater.next v${data.version} id=${bundle.id}`);
     this.emitStage('preparingNextLaunch');
     await CapacitorUpdater.next({ id: bundle.id });
+    this._rollbackScheduledForBundle = null;
     writePendingDownloadedUpdate({
       version: data.version,
       bundleId: bundle.id,
@@ -374,6 +384,41 @@ class UpdaterService implements UpdaterAPI {
       await CapacitorUpdater.delete({ id: nextId });
     } catch (err) {
       console.warn('[Updater] Failed to clear pending native bundle:', err);
+    }
+  }
+
+  /** 安排下次启动/切后台时切回内置包（不立即重载，不强删正在运行的 bundle，幂等） */
+  private async scheduleRollbackToBuiltin(): Promise<void> {
+    if (!supportsOta()) return;
+    try {
+      if (isElectron()) {
+        const current = await LiveUpdate.getCurrentBundle();
+        const currentId = current?.bundleId ?? null;
+        if (!currentId || currentId === 'builtin') return;
+        if (this._rollbackScheduledForBundle === currentId) return;
+        await LiveUpdate.reset();
+        this._rollbackScheduledForBundle = currentId;
+        console.warn(`[Updater] [electron] Current OTA v${currentId} disabled; scheduled rollback to builtin`);
+        logDiagnosticEvent('ota', `scheduled electron rollback to builtin from ${currentId}`, undefined, 'warn');
+        return;
+      }
+
+      const current = await CapacitorUpdater.current();
+      const currentId = (current as any)?.bundle?.id;
+      if (!currentId || currentId === 'builtin') return;
+      if (this._rollbackScheduledForBundle === currentId) return;
+      const next = await CapacitorUpdater.getNextBundle();
+      if (next?.id === 'builtin') {
+        this._rollbackScheduledForBundle = currentId;
+        return;
+      }
+      await CapacitorUpdater.next({ id: 'builtin' });
+      this._rollbackScheduledForBundle = currentId;
+      console.warn(`[Updater] Current OTA id=${currentId} disabled; scheduled rollback to builtin`);
+      logDiagnosticEvent('ota', `scheduled mobile rollback to builtin from ${currentId}`, undefined, 'warn');
+    } catch (err) {
+      console.warn('[Updater] Failed to schedule rollback to builtin:', err);
+      logDiagnosticEvent('ota', 'scheduleRollbackToBuiltin failed', err, 'error');
     }
   }
 
@@ -451,6 +496,7 @@ class UpdaterService implements UpdaterAPI {
           nativeVersion: nativeInfo.nativeVersion,
           nativeBuild: nativeInfo.nativeBuild,
           currentBundleVersion: current.version,
+          isBuiltin: current.isBuiltin,
           deviceModel: deviceInfo.deviceModel,
           deviceName: deviceInfo.deviceName,
           manufacturer: deviceInfo.manufacturer,
@@ -460,12 +506,19 @@ class UpdaterService implements UpdaterAPI {
         }),
       });
 
+      if (!res.ok) {
+        throw new Error(`Update check failed with HTTP ${res.status}`);
+      }
+
       const data = await res.json();
 
       if (!data.version || !data.url) {
         console.log('[Updater] 📡 No update available');
         clearPendingDownloadedUpdate();
         await this.clearPendingNativeBundle();
+        if (data.rollbackToBuiltin === true && !current.isBuiltin) {
+          await this.scheduleRollbackToBuiltin();
+        }
         this.emitStage('noUpdate');
         return {};
       }
@@ -561,7 +614,15 @@ class UpdaterService implements UpdaterAPI {
     this.registerListeners();
     failedListeners.push(callback);
   }
+  /** @internal */
+  __resetForTests(): void {
+    this._checking = false;
+    this._rollbackScheduledForBundle = null;
+  }
 }
 
 export const updater = new UpdaterService();
+export function __resetUpdaterStateForTests(): void {
+  updater.__resetForTests();
+}
 export type { UpdaterService, UpdateInfo };

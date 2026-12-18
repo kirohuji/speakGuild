@@ -107,6 +107,7 @@ const config: CapacitorConfig = {
     // ── OTA 热更新（Capgo CapacitorUpdater，iOS/Android self-hosted）──
     CapacitorUpdater: {
       autoUpdate: false,                // 关闭自动检查，完全由 updater.ts 手动控制（兼容旧原生壳 boolean 校验）
+      resetWhenUpdate: true,            // 原生版本号/Build 号变化时自动重置回内置包并清理旧 OTA
       updateUrl: '',                    // 显式清空，阻止旧壳或意外路径回退到 Capgo 云端默认地址
       statsUrl: '',                     // 关闭向 Capgo 云端上报统计，避免自托管场景触发 429 限流
       channelUrl: '',                   // 关闭向 Capgo 云端请求频道信息

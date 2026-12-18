@@ -1,0 +1,239 @@
+import { describe, it } from 'node:test';
+import * as assert from 'node:assert/strict';
+import { MobileUpdatesService } from './mobile-updates.service';
+
+interface BundleRow {
+  id: string;
+  version: string;
+  platform: string;
+  channel: string;
+  enabled: boolean;
+  isMandatory: boolean;
+  rolloutPercent: number;
+  allowMajorUpgrade: boolean;
+  minNativeVersion: string | null;
+  releaseLine: string | null;
+  notifyPolicy: string | null;
+  assetId: string;
+}
+
+function makeBundle(overrides: Partial<BundleRow> = {}): BundleRow {
+  return {
+    id: 'b-1',
+    version: '1.0.3',
+    platform: 'electron',
+    channel: 'production',
+    enabled: true,
+    isMandatory: false,
+    rolloutPercent: 100,
+    allowMajorUpgrade: false,
+    minNativeVersion: null,
+    releaseLine: null,
+    notifyPolicy: 'auto',
+    assetId: 'asset-1',
+    ...overrides,
+  };
+}
+
+function createService(bundles: BundleRow[], tester: any = null) {
+  let findUniqueCalls = 0;
+  const prisma = {
+    mobileOtaTester: {
+      findUnique: async () => tester,
+      upsert: async () => ({}),
+    },
+    userLoginLog: {
+      findFirst: async () => null,
+      update: async () => ({}),
+    },
+    mobileBundle: {
+      findMany: async ({ where }: any) =>
+        bundles.filter(
+          (b) =>
+            b.platform === where.platform &&
+            b.channel === where.channel &&
+            b.enabled === where.enabled,
+        ),
+      findUnique: async ({ where }: any) => {
+        findUniqueCalls += 1;
+        const key = where.version_platform_channel;
+        return (
+          bundles.find(
+            (b) =>
+              b.version === key.version &&
+              b.platform === key.platform &&
+              b.channel === key.channel,
+          ) ?? null
+        );
+      },
+    },
+  };
+  const fileAssets = {
+    getPrivateUrlByAssetId: async (assetId: string) => ({
+      url: `https://cos.example.com/${assetId}.zip`,
+    }),
+  };
+  return {
+    service: new MobileUpdatesService(prisma as any, fileAssets as any),
+    getFindUniqueCalls: () => findUniqueCalls,
+  };
+}
+
+describe('MobileUpdatesService.checkUpdate rollbackToBuiltin', () => {
+  it('never rolls back when client reports isBuiltin=true', async () => {
+    const { service, getFindUniqueCalls } = createService([
+      makeBundle({ version: '1.0.0', enabled: false }),
+    ]);
+
+    const res = await service.checkUpdate({
+      platform: 'electron',
+      nativeVersion: '1.0.0',
+      currentBundleVersion: '1.0.0',
+      isBuiltin: true,
+    });
+
+    assert.deepEqual(res, { message: 'No update available' });
+    assert.equal(getFindUniqueCalls(), 0);
+  });
+
+  it('never rolls back for legacy client without isBuiltin when current matches nativeVersion or nativeVersion is missing', async () => {
+    const { service, getFindUniqueCalls } = createService([
+      makeBundle({ version: '1.0.0', enabled: false }),
+    ]);
+
+    const same = await service.checkUpdate({
+      platform: 'ios',
+      nativeVersion: '1.0.0',
+      currentBundleVersion: '1.0.0',
+    });
+    assert.deepEqual(same, { message: 'No update available' });
+
+    const missingNative = await service.checkUpdate({
+      platform: 'ios',
+      currentBundleVersion: '1.0.3',
+    });
+    assert.deepEqual(missingNative, { message: 'No update available' });
+    assert.equal(getFindUniqueCalls(), 0);
+  });
+
+  it('returns rollbackToBuiltin=true when running OTA is disabled and no newer bundle exists', async () => {
+    const { service } = createService([
+      makeBundle({ version: '1.0.3', enabled: false }),
+    ]);
+
+    const res = await service.checkUpdate({
+      platform: 'electron',
+      nativeVersion: '1.0.0',
+      currentBundleVersion: '1.0.3',
+      isBuiltin: false,
+    });
+
+    assert.deepEqual(res, { message: 'No update available', rollbackToBuiltin: true });
+  });
+
+  it('returns rollbackToBuiltin=true when running OTA was deleted from database', async () => {
+    const { service } = createService([]);
+
+    const res = await service.checkUpdate({
+      platform: 'ios',
+      nativeVersion: '1.0.0',
+      currentBundleVersion: '1.0.3',
+      isBuiltin: false,
+    });
+
+    assert.deepEqual(res, { message: 'No update available', rollbackToBuiltin: true });
+  });
+
+  it('returns rollbackToBuiltin=true even when OTA version equals nativeVersion if isBuiltin=false', async () => {
+    const { service } = createService([
+      makeBundle({ version: '1.0.0', enabled: false }),
+    ]);
+
+    const res = await service.checkUpdate({
+      platform: 'electron',
+      nativeVersion: '1.0.0',
+      currentBundleVersion: '1.0.0',
+      isBuiltin: false,
+    });
+
+    assert.deepEqual(res, { message: 'No update available', rollbackToBuiltin: true });
+  });
+
+  it('stays on current OTA when it is still enabled and no newer bundle exists', async () => {
+    const { service } = createService([
+      makeBundle({ version: '1.0.3', enabled: true }),
+    ]);
+
+    const res = await service.checkUpdate({
+      platform: 'electron',
+      nativeVersion: '1.0.0',
+      currentBundleVersion: '1.0.3',
+      isBuiltin: false,
+    });
+
+    assert.deepEqual(res, { message: 'No update available' });
+  });
+
+  it('prefers upgrading to a newer enabled bundle instead of rolling back disabled current OTA', async () => {
+    const { service, getFindUniqueCalls } = createService([
+      makeBundle({ id: 'b-3', version: '1.0.3', enabled: false }),
+      makeBundle({ id: 'b-4', version: '1.0.4', enabled: true, assetId: 'asset-4' }),
+    ]);
+
+    const res = await service.checkUpdate({
+      platform: 'electron',
+      nativeVersion: '1.0.0',
+      currentBundleVersion: '1.0.3',
+      isBuiltin: false,
+    });
+
+    assert.equal((res as any).version, '1.0.4');
+    assert.equal((res as any).url, 'https://cos.example.com/asset-4.zip');
+    assert.equal((res as any).rollbackToBuiltin, undefined);
+    assert.equal(getFindUniqueCalls(), 0);
+  });
+
+  it('rolls back disabled current OTA when newer bundle rollout skips the device', async () => {
+    const { service } = createService([
+      makeBundle({ id: 'b-3', version: '1.0.3', enabled: false }),
+      makeBundle({ id: 'b-4', version: '1.0.4', enabled: true, rolloutPercent: 0 }),
+    ]);
+
+    const res = await service.checkUpdate({
+      platform: 'electron',
+      deviceId: 'device-1',
+      nativeVersion: '1.0.0',
+      currentBundleVersion: '1.0.3',
+      isBuiltin: false,
+    });
+
+    assert.deepEqual(res, { message: 'No update available', rollbackToBuiltin: true });
+  });
+
+  it('scopes disabled-bundle lookup by effective channel', async () => {
+    const { service } = createService(
+      [
+        makeBundle({ id: 'b-prod', version: '1.0.3', channel: 'production', enabled: false }),
+        makeBundle({ id: 'b-stg', version: '1.0.3', channel: 'staging', enabled: true }),
+      ],
+      { enabled: true, channel: 'staging' },
+    );
+
+    const stagingRes = await service.checkUpdate({
+      platform: 'electron',
+      userId: 'tester-1',
+      nativeVersion: '1.0.0',
+      currentBundleVersion: '1.0.3',
+      isBuiltin: false,
+    });
+    assert.deepEqual(stagingRes, { message: 'No update available' });
+
+    const prodRes = await service.checkUpdate({
+      platform: 'electron',
+      nativeVersion: '1.0.0',
+      currentBundleVersion: '1.0.3',
+      isBuiltin: false,
+    });
+    assert.deepEqual(prodRes, { message: 'No update available', rollbackToBuiltin: true });
+  });
+});

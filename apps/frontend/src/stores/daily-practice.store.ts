@@ -270,14 +270,25 @@ export const useDailyPracticeStore = create<DailyPracticeState>((set, get) => ({
       // （手动同步按钮 / 自动同步 / 登录同步）负责。
       const plan = await dailyPracticeRepository.buildTodayPlan(targetPackId, targetDate, mode, { forceNew })
       const previousPlan = get().plan
-      if (
+      const shouldPreserve = Boolean(
         forceNew
         && plan.scheduledItemIds.length === 0
         && previousPlan
         && previousPlan.scheduledItemIds.length > 0
         && previousPlan.mode === mode
-        && previousPlan.date === plan.date
-      ) {
+        && previousPlan.date === plan.date,
+      )
+      if (forceNew || plan.scheduledItemIds.length === 0) {
+        console.info('[daily-practice-diag] store-loadToday', {
+          forceNew, mode, cacheKey,
+          prevRunId: previousPlan?.runId?.slice(-8) ?? null, prevLen: previousPlan?.scheduledItemIds.length ?? null,
+          prevMode: previousPlan?.mode ?? null, prevDate: previousPlan?.date ?? null,
+          builtRunId: plan.runId.slice(-8), builtDate: plan.date,
+          builtLen: plan.scheduledItemIds.length, builtStepsLen: plan.steps.length,
+          poolCount: plan.practicePoolCount, shouldPreserve,
+        })
+      }
+      if (shouldPreserve && previousPlan) {
         const preserved: DailyPracticePlan = {
           ...previousPlan,
           practicePoolCount: plan.practicePoolCount,

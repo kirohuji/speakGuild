@@ -24,6 +24,7 @@ export class MobileUpdatesService {
     nativeVersion?: string;
     nativeBuild?: string;
     currentBundleVersion?: string;
+    isBuiltin?: boolean;
     channel?: string;
     deviceModel?: string;
     deviceName?: string;
@@ -36,6 +37,7 @@ export class MobileUpdatesService {
       platform,
       nativeVersion,
       currentBundleVersion,
+      isBuiltin,
       channel = 'production',
       userId,
     } = params;
@@ -118,7 +120,13 @@ export class MobileUpdatesService {
     });
 
     if (bundles.length === 0) {
-      return { message: 'No update available' };
+      return this.buildNoUpdateResponse({
+        platform,
+        channel: effectiveChannel,
+        nativeVersion,
+        currentBundleVersion,
+        isBuiltin,
+      });
     }
 
     bundles.sort((a, b) => this.compareVersions(b.version, a.version));
@@ -156,14 +164,26 @@ export class MobileUpdatesService {
     });
 
     if (!candidate) {
-      return { message: 'No update available' };
+      return this.buildNoUpdateResponse({
+        platform,
+        channel: effectiveChannel,
+        nativeVersion,
+        currentBundleVersion,
+        isBuiltin,
+      });
     }
 
     if (!candidate.isMandatory) {
       if (candidate.rolloutPercent < 100 && params.deviceId) {
         const hash = this.hashDeviceId(params.deviceId);
         if (hash % 100 >= candidate.rolloutPercent) {
-          return { message: 'No update available' };
+          return this.buildNoUpdateResponse({
+            platform,
+            channel: effectiveChannel,
+            nativeVersion,
+            currentBundleVersion,
+            isBuiltin,
+          });
         }
       }
     }
@@ -239,6 +259,46 @@ export class MobileUpdatesService {
       where: { id },
       data: { enabled: !bundle.enabled },
     });
+  }
+
+  private async buildNoUpdateResponse(params: {
+    platform: string;
+    channel: string;
+    nativeVersion?: string;
+    currentBundleVersion?: string;
+    isBuiltin?: boolean;
+  }): Promise<{ message: string; rollbackToBuiltin?: boolean }> {
+    const { platform, channel, nativeVersion, currentBundleVersion, isBuiltin } = params;
+    const hasOtaVersion = Boolean(currentBundleVersion) && currentBundleVersion !== 'builtin';
+    // Old clients omit `isBuiltin`: only treat them as running an OTA when we
+    // can safely compare against a non-empty `nativeVersion`.
+    const runningOta = isBuiltin === false
+      ? hasOtaVersion
+      : isBuiltin === undefined
+        && hasOtaVersion
+        && Boolean(nativeVersion)
+        && currentBundleVersion !== nativeVersion;
+
+    if (!runningOta || !currentBundleVersion) {
+      return { message: 'No update available' };
+    }
+
+    const currentRecord = await this.prisma.mobileBundle.findUnique({
+      where: {
+        version_platform_channel: {
+          version: currentBundleVersion,
+          platform,
+          channel,
+        },
+      },
+      select: { enabled: true },
+    });
+
+    if (!currentRecord || !currentRecord.enabled) {
+      return { message: 'No update available', rollbackToBuiltin: true };
+    }
+
+    return { message: 'No update available' };
   }
 
   private compareVersions(a: string, b: string): number {

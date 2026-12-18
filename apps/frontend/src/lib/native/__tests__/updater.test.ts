@@ -9,6 +9,7 @@ const mocks = vi.hoisted(() => ({
   capSetBundleError: vi.fn(),
   capDelete: vi.fn(),
   capReload: vi.fn(),
+  capReset: vi.fn(),
   capDownload: vi.fn(),
   capNext: vi.fn(),
   capSet: vi.fn(),
@@ -20,6 +21,7 @@ const mocks = vi.hoisted(() => ({
   liveDeleteBundle: vi.fn(),
   liveGetVersionName: vi.fn(async () => ({ versionName: '1.0.0' })),
   liveReload: vi.fn(),
+  liveReset: vi.fn(),
   liveDownloadBundle: vi.fn(),
   appGetInfo: vi.fn(async () => ({ version: '1.0.0', build: '1' })),
   deviceGetInfo: vi.fn(async () => ({ model: 'iPhone', operatingSystem: 'ios', osVersion: '18.0' })),
@@ -35,6 +37,7 @@ vi.mock('@capgo/capacitor-updater', () => ({
     setBundleError: mocks.capSetBundleError,
     delete: mocks.capDelete,
     reload: mocks.capReload,
+    reset: mocks.capReset,
     download: mocks.capDownload,
     next: mocks.capNext,
     set: mocks.capSet,
@@ -51,6 +54,7 @@ vi.mock('@capawesome/capacitor-live-update', () => ({
     deleteBundle: mocks.liveDeleteBundle,
     getVersionName: mocks.liveGetVersionName,
     reload: mocks.liveReload,
+    reset: mocks.liveReset,
     downloadBundle: mocks.liveDownloadBundle,
   },
 }))
@@ -69,7 +73,7 @@ vi.mock('../platform', () => ({
   isElectron: () => mocks.platform === 'electron',
 }))
 
-import { updater } from '../updater'
+import { __resetUpdaterStateForTests, updater } from '../updater'
 import { useAppUpdateStore } from '@/stores/app-update.store'
 
 function createStorage() {
@@ -88,6 +92,7 @@ describe('UpdaterService reload & pending bundle cleanup', () => {
 
   beforeEach(() => {
     vi.clearAllMocks()
+    __resetUpdaterStateForTests()
     storage.clear()
     mocks.platform = 'ios'
     mocks.capCurrent.mockResolvedValue({ bundle: { id: 'bundle-cur', version: '1.0.0' }, native: '1.0.0' })
@@ -95,12 +100,17 @@ describe('UpdaterService reload & pending bundle cleanup', () => {
     mocks.capSetBundleError.mockResolvedValue({})
     mocks.capDelete.mockResolvedValue({})
     mocks.capReload.mockResolvedValue(undefined)
+    mocks.capReset.mockResolvedValue(undefined)
+    mocks.capNext.mockResolvedValue({})
+    mocks.capDownload.mockResolvedValue({ id: 'bundle-new', version: '1.0.4' })
     mocks.liveGetCurrentBundle.mockResolvedValue({ bundleId: '1.0.0' })
     mocks.liveGetNextBundle.mockResolvedValue({ bundleId: null })
     mocks.liveSetNextBundle.mockResolvedValue(undefined)
     mocks.liveDeleteBundle.mockResolvedValue(undefined)
     mocks.liveReload.mockResolvedValue(undefined)
-    mocks.fetch.mockResolvedValue({ json: async () => ({ message: 'No update available' }) })
+    mocks.liveReset.mockResolvedValue(undefined)
+    mocks.liveDownloadBundle.mockResolvedValue(undefined)
+    mocks.fetch.mockResolvedValue({ ok: true, status: 200, json: async () => ({ message: 'No update available' }) })
     vi.stubGlobal('localStorage', storage)
     vi.stubGlobal('fetch', mocks.fetch)
     vi.stubGlobal('window', { location: { reload: locationReload } })
@@ -173,5 +183,183 @@ describe('UpdaterService reload & pending bundle cleanup', () => {
 
     expect(mocks.liveSetNextBundle).toHaveBeenCalledWith({ bundleId: '1.0.0' })
     expect(mocks.liveDeleteBundle).toHaveBeenCalledWith({ bundleId: '1.1.0' })
+    expect(mocks.liveReset).not.toHaveBeenCalled()
+  })
+
+  it('reports isBuiltin accurately for mobile and electron and forwards it to checkUpdate', async () => {
+    mocks.platform = 'ios'
+    mocks.capCurrent.mockResolvedValueOnce({ bundle: { id: 'builtin', version: '1.0.0' }, native: '1.0.0' })
+    expect((await updater.getCurrent()).isBuiltin).toBe(true)
+
+    mocks.capCurrent.mockResolvedValue({ bundle: { id: 'bundle-103', version: '1.0.3' }, native: '1.0.0' })
+    await updater.checkUpdate()
+    const mobileBody = JSON.parse(mocks.fetch.mock.calls[0][1].body)
+    expect(mobileBody.isBuiltin).toBe(false)
+    expect(mobileBody.currentBundleVersion).toBe('1.0.3')
+
+    mocks.platform = 'electron'
+    mocks.liveGetCurrentBundle.mockResolvedValue({ bundleId: null })
+    await updater.checkUpdate()
+    const electronBody = JSON.parse(mocks.fetch.mock.calls[1][1].body)
+    expect(electronBody.isBuiltin).toBe(true)
+    expect(electronBody.currentBundleVersion).toBe('1.0.0')
+  })
+
+  it('schedules electron rollback via LiveUpdate.reset() without reloading, and stays idempotent', async () => {
+    mocks.platform = 'electron'
+    mocks.liveGetCurrentBundle.mockResolvedValue({ bundleId: '1.0.3' })
+    mocks.fetch.mockResolvedValue({
+      ok: true,
+      status: 200,
+      json: async () => ({ message: 'No update available', rollbackToBuiltin: true }),
+    })
+
+    await updater.checkUpdate()
+    await updater.checkUpdate()
+
+    expect(mocks.liveReset).toHaveBeenCalledTimes(1)
+    expect(mocks.liveReload).not.toHaveBeenCalled()
+    expect(mocks.liveDeleteBundle).not.toHaveBeenCalled()
+  })
+
+  it('schedules mobile rollback via CapacitorUpdater.next(builtin) without calling reset(), and stays idempotent', async () => {
+    mocks.platform = 'ios'
+    mocks.capCurrent.mockResolvedValue({ bundle: { id: 'bundle-103', version: '1.0.3' }, native: '1.0.0' })
+    mocks.capGetNextBundle.mockResolvedValue(null)
+    mocks.fetch.mockResolvedValue({
+      ok: true,
+      status: 200,
+      json: async () => ({ message: 'No update available', rollbackToBuiltin: true }),
+    })
+
+    await updater.checkUpdate()
+    await updater.checkUpdate()
+
+    expect(mocks.capNext).toHaveBeenCalledTimes(1)
+    expect(mocks.capNext).toHaveBeenCalledWith({ id: 'builtin' })
+    expect(mocks.capReset).not.toHaveBeenCalled()
+    expect(mocks.capReload).not.toHaveBeenCalled()
+  })
+
+  it('skips mobile next(builtin) when native next bundle is already builtin', async () => {
+    mocks.platform = 'ios'
+    mocks.capCurrent.mockResolvedValue({ bundle: { id: 'bundle-103', version: '1.0.3' }, native: '1.0.0' })
+    mocks.capGetNextBundle.mockResolvedValue({ id: 'builtin', version: '1.0.0' })
+    mocks.fetch.mockResolvedValue({
+      ok: true,
+      status: 200,
+      json: async () => ({ message: 'No update available', rollbackToBuiltin: true }),
+    })
+
+    await updater.checkUpdate()
+
+    expect(mocks.capNext).not.toHaveBeenCalled()
+    expect(mocks.capReset).not.toHaveBeenCalled()
+  })
+
+  it('never schedules rollback when current bundle is already builtin', async () => {
+    mocks.fetch.mockResolvedValue({
+      ok: true,
+      status: 200,
+      json: async () => ({ message: 'No update available', rollbackToBuiltin: true }),
+    })
+
+    mocks.platform = 'ios'
+    mocks.capCurrent.mockResolvedValue({ bundle: { id: 'builtin', version: '1.0.0' }, native: '1.0.0' })
+    await updater.checkUpdate()
+    expect(mocks.capNext).not.toHaveBeenCalled()
+    expect(mocks.capReset).not.toHaveBeenCalled()
+
+    mocks.platform = 'electron'
+    mocks.liveGetCurrentBundle.mockResolvedValue({ bundleId: null })
+    await updater.checkUpdate()
+    expect(mocks.liveReset).not.toHaveBeenCalled()
+  })
+
+  it('clears a stale pending OTA before scheduling rollback to builtin', async () => {
+    mocks.platform = 'electron'
+    mocks.liveGetCurrentBundle.mockResolvedValue({ bundleId: '1.0.3' })
+    mocks.liveGetNextBundle.mockResolvedValue({ bundleId: '1.0.4' })
+    storage.setItem('manyu-pending-downloaded-update', JSON.stringify({ version: '1.0.4', bundleId: '1.0.4' }))
+    mocks.fetch.mockResolvedValue({
+      ok: true,
+      status: 200,
+      json: async () => ({ message: 'No update available', rollbackToBuiltin: true }),
+    })
+
+    await updater.checkUpdate()
+
+    expect(mocks.liveSetNextBundle).toHaveBeenCalledWith({ bundleId: '1.0.3' })
+    expect(mocks.liveDeleteBundle).toHaveBeenCalledWith({ bundleId: '1.0.4' })
+    expect(mocks.liveReset).toHaveBeenCalledTimes(1)
+    expect(mocks.liveSetNextBundle.mock.invocationCallOrder[0]).toBeLessThan(mocks.liveReset.mock.invocationCallOrder[0])
+    expect(storage.getItem('manyu-pending-downloaded-update')).toBeNull()
+  })
+
+  it('does not roll back or clear pending update on HTTP error or network failure', async () => {
+    storage.setItem('manyu-pending-downloaded-update', JSON.stringify({ version: '1.0.4', bundleId: 'bundle-104' }))
+    mocks.capGetNextBundle.mockResolvedValue({ id: 'bundle-104', version: '1.0.4' })
+
+    mocks.fetch.mockResolvedValueOnce({
+      ok: false,
+      status: 502,
+      json: async () => ({ rollbackToBuiltin: true }),
+    })
+    await updater.checkUpdate()
+
+    mocks.fetch.mockRejectedValueOnce(new Error('offline'))
+    await updater.checkUpdate()
+
+    expect(mocks.capNext).not.toHaveBeenCalled()
+    expect(mocks.capReset).not.toHaveBeenCalled()
+    expect(mocks.capDelete).not.toHaveBeenCalled()
+    expect(storage.getItem('manyu-pending-downloaded-update')).not.toBeNull()
+  })
+
+  it('degrades gracefully when native rollback rejects', async () => {
+    mocks.platform = 'electron'
+    mocks.liveGetCurrentBundle.mockResolvedValue({ bundleId: '1.0.3' })
+    mocks.liveReset.mockRejectedValueOnce(new Error('unsupported'))
+    mocks.fetch.mockResolvedValue({
+      ok: true,
+      status: 200,
+      json: async () => ({ message: 'No update available', rollbackToBuiltin: true }),
+    })
+
+    await expect(updater.checkUpdate()).resolves.toEqual({})
+    // Because reset failed, a subsequent check retries instead of being stuck as scheduled.
+    await expect(updater.checkUpdate()).resolves.toEqual({})
+    expect(mocks.liveReset).toHaveBeenCalledTimes(2)
+  })
+
+  it('upgrades normally and resets rollback idempotency when a newer bundle is later published', async () => {
+    mocks.platform = 'electron'
+    mocks.liveGetCurrentBundle.mockResolvedValue({ bundleId: '1.0.3' })
+    mocks.fetch.mockResolvedValueOnce({
+      ok: true,
+      status: 200,
+      json: async () => ({ message: 'No update available', rollbackToBuiltin: true }),
+    })
+    await updater.checkUpdate()
+    expect(mocks.liveReset).toHaveBeenCalledTimes(1)
+
+    mocks.fetch.mockResolvedValueOnce({
+      ok: true,
+      status: 200,
+      json: async () => ({ version: '1.0.4', url: 'https://cos.example.com/1.0.4.zip', isMandatory: false, shouldNotify: false }),
+    })
+    const upgradeRes = await updater.checkUpdate()
+    expect(upgradeRes.newVersion).toBe('1.0.4')
+    expect(mocks.liveSetNextBundle).toHaveBeenCalledWith({ bundleId: '1.0.4' })
+
+    // If 1.0.4 is later unpublished before relaunch, rollback can be scheduled again.
+    mocks.liveGetNextBundle.mockResolvedValue({ bundleId: '1.0.4' })
+    mocks.fetch.mockResolvedValueOnce({
+      ok: true,
+      status: 200,
+      json: async () => ({ message: 'No update available', rollbackToBuiltin: true }),
+    })
+    await updater.checkUpdate()
+    expect(mocks.liveReset).toHaveBeenCalledTimes(2)
   })
 })

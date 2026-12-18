@@ -28,7 +28,7 @@ export interface UpdaterAPI {
   /** 通知插件当前 bundle 启动成功（必须在 appReadyTimeout 内调用） */
   notifyAppReady(): Promise<void>;
   /** 获取当前包版本信息 */
-  getCurrent(): Promise<{ version: string; downloaded: string; builtinVersion: string }>;
+  getCurrent(): Promise<{ version: string; downloaded: string; builtinVersion: string; isBuiltin?: boolean }>;
   /** 手动检查更新（由插件自动处理的补充入口） */
   checkUpdate(): Promise<{ newVersion?: string; url?: string; isMandatory?: boolean; shouldNotify?: boolean }>;
   /** 应用待生效 bundle 并重启 Web 层（Web 或插件失败时回退 location.reload） */

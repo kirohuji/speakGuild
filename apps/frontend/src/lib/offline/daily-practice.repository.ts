@@ -896,6 +896,12 @@ export const dailyPracticeRepository = {
       mixed: preferences.dailyPracticeMixedPacks,
     })
     if (units.length === 0 || candidates.length === 0) {
+      if (!options.scheduleOnly) {
+        console.info('[daily-practice-diag] empty-context', {
+          forceNew: Boolean(options.forceNew), mode, date, targetPackId, activePackId, recoveredPackId,
+          packIds, unitsLen: units.length, candidatesLen: candidates.length,
+        })
+      }
       if (!options.readOnly && date === todayKey()) void refreshLearningBadgeFromTodayRun().catch(() => {})
       return {
         runId: createId('today_run'),
@@ -1008,6 +1014,39 @@ export const dailyPracticeRepository = {
     const effectiveItemIds = materialized
       ? materialized.steps.map((step) => step.itemId)
       : scheduledSource.map((item) => item.candidate.itemId)
+    if (!options.scheduleOnly && (options.forceNew || effectiveItemIds.length === 0)) {
+      const statusCounts: Record<string, number> = {}
+      const topicAgg = new Map<string, { total: number; newCnt: number; unsched: number; unattempt: number }>()
+      for (const x of withStatus) {
+        statusCounts[x.progress.status] = (statusCounts[x.progress.status] ?? 0) + 1
+        const tid = x.candidate.topicId || '(none)'
+        const entry = topicAgg.get(tid) ?? { total: 0, newCnt: 0, unsched: 0, unattempt: 0 }
+        entry.total += 1
+        if (x.progress.status === 'new' && !latestHistoricalState.has(x.candidate.itemId)) {
+          entry.newCnt += 1
+          if (!todayScheduledPracticeIds.has(x.candidate.itemId)) entry.unsched += 1
+          if (!todayAttemptedPracticeIds.has(x.candidate.itemId)) entry.unattempt += 1
+        }
+        topicAgg.set(tid, entry)
+      }
+      console.info('[daily-practice-diag] build-pool', {
+        forceNew: Boolean(options.forceNew), mode, date, packIds,
+        candidatesLen: candidates.length, statusCounts, histCount: latestHistoricalState.size,
+        carryoverU: carryoverUnresolved.length, carryoverN: carryoverUnattempted.length,
+        practicePoolLen: practicePool.length, todaySchedLen: todayScheduledPracticeIds.size,
+        todayAttemptLen: todayAttemptedPracticeIds.size, remainingPool: remainingPracticePoolCount,
+        allRunsToday: allRuns
+          .filter((r) => r.date === date && r.mode === mode)
+          .map((r) => ({ id: r.id.slice(-8), s: r.scheduledItemIds.length, a: (r.attemptedItemIds ?? []).length, m: r.stats?.startedManually === true })),
+      })
+      console.info('[daily-practice-diag] build-result', {
+        canReuseCachedRun, cachedRunId: cachedRun?.id?.slice(-8) ?? null,
+        scheduledSrcLen: scheduledSource.length, materializedLen: materialized?.steps.length ?? null,
+        staleUnits: materialized?.staleUnitIds ?? [], effectiveLen: effectiveItemIds.length,
+        random: preferences.dailyPracticeRandomOrder, goal: dailyGoal,
+        topics: [...topicAgg.entries()].slice(0, 12).map(([tid, v]) => `${tid.slice(-6)}:${v.total}/${v.newCnt}/${v.unsched}/${v.unattempt}`),
+      })
+    }
     const now = new Date().toISOString()
     const run: StoredDailyPracticeRun = canReuseCachedRun ? cachedRun! : {
       id: createId('today_run'), date, scope: packScope, mode,

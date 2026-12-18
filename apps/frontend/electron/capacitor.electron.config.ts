@@ -12,6 +12,7 @@ import {
 import { existsSync } from 'node:fs'
 import { join, normalize, resolve, sep } from 'node:path'
 import { pathToFileURL } from 'node:url'
+import { syncBuiltinOtaState } from './builtin-ota-guard.js'
 
 const SPLASH_MIN_MS = 400
 let tray: Tray | null = null
@@ -242,6 +243,18 @@ export default defineConfig({
   },
   hooks: {
     beforeReady: () => {
+      try {
+        syncBuiltinOtaState({
+          appPath: app.getAppPath(),
+          userDataPath: app.getPath('userData'),
+          appVersion: app.getVersion(),
+          isDev: Boolean(
+            process.env.CAPACITOR_ELECTRON_DEV_SERVER_URL || process.env.CAP_LIVE_RELOAD_URL,
+          ),
+        })
+      } catch (error) {
+        console.warn('[builtin-ota-guard] Unexpected error during startup check:', error)
+      }
       // Drop Electron's default File/Edit/View/Window menu before it is installed.
       Menu.setApplicationMenu(null)
     },

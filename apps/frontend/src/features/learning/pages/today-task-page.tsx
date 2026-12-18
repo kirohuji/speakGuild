@@ -636,6 +636,11 @@ export function TodayTaskPage() {
   }, [isOnline, loadToday, manualSyncing, planMode, refreshPendingSyncBadge, session?.user?.id, targetDate, targetPackId, waitForPendingWrites])
 
   const startNewPracticeSet = useCallback(async () => {
+    console.info('[daily-practice-diag] click-next-set', {
+      loading, targetPackId, targetDate, planMode, randomOrder: dailyPracticeRandomOrder,
+      prevRunId: plan?.runId?.slice(-8) ?? null, prevLen: plan?.scheduledItemIds.length ?? null,
+      prevPoolCount: plan?.practicePoolCount ?? null,
+    })
     if (loading) return
     const previousRunId = plan?.runId ?? null
     closeSession()
@@ -645,13 +650,18 @@ export function TodayTaskPage() {
     setPlaylistOpen(false)
     setRecordsOpen(false)
     const nextPlan = await loadToday(targetPackId, targetDate, 'practice', true)
+    console.info('[daily-practice-diag] click-next-set-done', {
+      nextRunId: nextPlan?.runId?.slice(-8) ?? null, nextLen: nextPlan?.scheduledItemIds.length ?? null,
+      nextStepsLen: nextPlan?.steps.length ?? null, nextPoolCount: nextPlan?.practicePoolCount ?? null,
+      sameRun: Boolean(previousRunId && nextPlan?.runId === previousRunId),
+    })
     if (nextPlan && (nextPlan.scheduledItemIds.length === 0 || (previousRunId && nextPlan.runId === previousRunId))) {
       toast.info(t('todayTask.noMoreNewPractice'))
       return
     }
     setCurrentIdx(0)
     setReviewRunNonce(0)
-  }, [closeSession, loadToday, loading, plan?.runId, t, targetDate, targetPackId])
+  }, [closeSession, dailyPracticeRandomOrder, loadToday, loading, plan?.practicePoolCount, plan?.runId, plan?.scheduledItemIds.length, planMode, t, targetDate, targetPackId])
 
   const startRePractice = useCallback(() => {
     closeSession()
