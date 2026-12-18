@@ -19,7 +19,13 @@ import { useLearningStore } from '@/stores/learning.store'
 import { useIsMobile } from '@/hooks/use-mobile'
 import { useDailyPracticeStore } from '@/stores/daily-practice.store'
 import { usePackDisplayUrl } from '@/hooks/use-pack-display-url'
+import { resolveFileAssetUrl } from '@/lib/file-asset-reference'
 import { displayLearningUnitLocation } from '../lib/learning-unit-display'
+
+function isLocalCoverUrl(url: string) {
+  return /^(data:|blob:|file:|capacitor:|manyu-local:)/i.test(url)
+    || /^https?:\/\/localhost\/_capacitor_file_/i.test(url)
+}
 
 function PlanCoverImage({
   src,
@@ -33,14 +39,18 @@ function PlanCoverImage({
   icon: ComponentType<{ className?: string }>
 }) {
   const resolvedSrc = usePackDisplayUrl(src, packId)
+  const remoteFallback = src ? (resolveFileAssetUrl(src) || src) : null
+  const [displaySrc, setDisplaySrc] = useState<string | null>(null)
   const [imgFailed, setImgFailed] = useState(false)
-  const showCover = Boolean(resolvedSrc) && !imgFailed
 
   useEffect(() => {
+    setDisplaySrc(resolvedSrc)
     setImgFailed(false)
   }, [resolvedSrc])
 
-  if (!showCover || !resolvedSrc) {
+  const showCover = Boolean(displaySrc) && !imgFailed
+
+  if (!showCover || !displaySrc) {
     return (
       <>
         <div className="absolute inset-x-0 bottom-0 h-1/2 bg-background/20" />
@@ -51,12 +61,26 @@ function PlanCoverImage({
 
   return (
     <img
-      src={resolvedSrc}
+      src={displaySrc}
       alt={alt}
       className="absolute inset-0 size-full object-cover"
       loading="eager"
       decoding="sync"
-      onError={() => setImgFailed(true)}
+      onError={() => {
+        const local = isLocalCoverUrl(displaySrc)
+        console.warn('[MANYU_COVER] img.error', {
+          packId,
+          local,
+          src: displaySrc.slice(0, 140),
+          willFallbackRemote: local && Boolean(remoteFallback) && remoteFallback !== displaySrc,
+        })
+        // Local capacitor/file URL failed after paint — fall back to content URL once.
+        if (local && remoteFallback && remoteFallback !== displaySrc) {
+          setDisplaySrc(remoteFallback)
+          return
+        }
+        setImgFailed(true)
+      }}
     />
   )
 }

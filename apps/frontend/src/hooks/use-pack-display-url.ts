@@ -24,7 +24,13 @@ export function usePackDisplayUrl(
     let cancelled = false
     void resolvePackDisplayUrl(url, packId).then((next) => {
       if (cancelled) return
-      setResolvedUrl(next || resolveFileAssetUrl(url) || url)
+      const value = next || resolveFileAssetUrl(url) || url
+      console.warn('[MANYU_COVER] hook.set', {
+        packId,
+        identity: url.slice(0, 96),
+        resolved: value.slice(0, 140),
+      })
+      setResolvedUrl(value)
     })
 
     return () => {

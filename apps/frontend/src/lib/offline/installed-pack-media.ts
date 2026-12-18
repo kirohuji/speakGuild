@@ -3,9 +3,15 @@ import { Directory, Filesystem } from '@capacitor/filesystem'
 import type { StoryEpisodePlayerData } from '@/features/learning/api/learning-api'
 import { createFileAssetReference, fileAssetIdFromUrl, resolveFileAssetUrl } from '@/lib/file-asset-reference'
 import { hasAppFilesystem } from '@/lib/native'
-import { OFFLINE_RESOURCE_MISSING } from '@/lib/offline/asset-cache.service'
+import { assetCacheService, OFFLINE_RESOURCE_MISSING } from '@/lib/offline/asset-cache.service'
 import { deferredPackAssetService } from '@/lib/offline/deferred-pack-asset.service'
 import { localDb } from '@/lib/offline/unified-storage'
+
+/** Always-on cover diagnostics — filter Xcode/Safari console by MANYU_COVER. */
+function coverDiag(step: string, data?: Record<string, unknown>) {
+  if (data === undefined) console.warn(`[MANYU_COVER] ${step}`)
+  else console.warn(`[MANYU_COVER] ${step}`, data)
+}
 
 /**
  * Playback for an installed learning pack.
@@ -116,7 +122,12 @@ async function playbackUrlForRow(id?: string | null): Promise<string | undefined
           })
         }
         return toWebViewPlaybackUrl(fresh.uri)
-      } catch {
+      } catch (error) {
+        coverDiag('playback.stale_local_removed', {
+          id,
+          localPath: row.localPath,
+          error: error instanceof Error ? error.message : String(error),
+        })
         await localDb.delete('local_assets', id)
         if (row.assetId && row.assetId !== id) return playbackUrlForRow(row.assetId)
         return undefined
@@ -130,7 +141,7 @@ async function playbackUrlForRow(id?: string | null): Promise<string | undefined
   return undefined
 }
 
-function isInstalledPlaybackUrl(url?: string | null): url is string {
+function isInstalledPlaybackUrl(url?: string | null): boolean {
   if (!url || url === OFFLINE_RESOURCE_MISSING) return false
   return INSTALLED_FILE_URL.test(url) || CAPACITOR_LOCAL_HTTP.test(url)
 }
@@ -163,16 +174,66 @@ export async function resolveInstalledMedia(packId: string, identity: MediaIdent
 /**
  * Prefer an installed pack's local file for UI (covers, cards). Fall back to the
  * stable content URL when the pack is not installed on this device.
+ *
+ * Uses assetCacheService.resolve (localPath refresh + deferred materialize +
+ * remote fallback) instead of resolveInstalledMedia, which is offline-only and
+ * would stick to a broken capacitor:// URL without falling back.
  */
 export async function resolvePackDisplayUrl(
   url?: string | null,
   packId?: string | null,
 ): Promise<string | undefined> {
   if (!url) return undefined
-  if (isInstalledPlaybackUrl(url)) return toWebViewPlaybackUrl(url)
-  const local = await resolveInstalledMedia(packId ?? '', { url })
-  if (local) return local
-  return resolveFileAssetUrl(url) || url
+  if (isInstalledPlaybackUrl(url)) {
+    const local = toWebViewPlaybackUrl(url)
+    coverDiag('already_local', { packId, resolved: local.slice(0, 120) })
+    return local
+  }
+
+  const remote = resolveFileAssetUrl(url) || url
+  const fileAssetId = fileAssetIdFromUrl(url) || undefined
+  let listed: PackManifestAsset | undefined
+  if (packId) {
+    try {
+      listed = manifestAssetFor(await assetsForPack(packId), { url, fileAssetId })
+    } catch (error) {
+      coverDiag('manifest_failed', { packId, error: error instanceof Error ? error.message : String(error) })
+    }
+  }
+
+  coverDiag('resolve.start', {
+    packId,
+    identity: url.slice(0, 96),
+    fileAssetId: fileAssetId ?? listed?.fileAssetId ?? null,
+    sha12: listed?.sha256?.slice(0, 12) ?? null,
+    hasManifestAsset: Boolean(listed),
+  })
+
+  try {
+    const resolved = await assetCacheService.resolve({
+      url: remote,
+      fileAssetId: fileAssetId || listed?.fileAssetId || undefined,
+      sha256: listed?.sha256,
+      role: 'cover',
+    })
+    if (resolved && resolved !== OFFLINE_RESOURCE_MISSING) {
+      coverDiag('resolve.done', {
+        packId,
+        kind: isInstalledPlaybackUrl(resolved) ? 'local' : 'remote',
+        resolved: resolved.slice(0, 140),
+      })
+      return resolved
+    }
+    coverDiag('resolve.missing', { packId })
+  } catch (error) {
+    coverDiag('resolve.error', {
+      packId,
+      error: error instanceof Error ? error.message : String(error),
+    })
+  }
+
+  coverDiag('resolve.fallback_remote', { packId, remote: remote.slice(0, 140) })
+  return remote
 }
 
 export async function resolveInstalledAssetMap(packId: string, assetMap?: InstalledAssetMap | null): Promise<InstalledAssetMap> {
