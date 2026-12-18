@@ -94,6 +94,7 @@ function manifestAssetFor(assets: PackManifestAsset[], identity: MediaIdentity) 
 async function playbackUrlForRow(id?: string | null): Promise<string | undefined> {
   if (!id) return undefined
   const row = await localDb.get<{
+    id: string
     localUri?: string | null
     localPath?: string | null
     assetId?: string | null
@@ -109,6 +110,7 @@ async function playbackUrlForRow(id?: string | null): Promise<string | undefined
         if (row.localUri !== fresh.uri) {
           await localDb.put('local_assets', {
             ...row,
+            id: row.id,
             localUri: fresh.uri,
             lastAccessedAt: new Date().toISOString(),
           })
