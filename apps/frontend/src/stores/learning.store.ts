@@ -24,6 +24,7 @@ import {
   type LearningPackInstallProgress,
 } from '@/lib/offline'
 import { localDb } from '@/lib/offline/unified-storage'
+import { clearCoverCache } from '@/lib/offline/cover-cache'
 import { hasAppFilesystem } from '@/lib/native/platform'
 import { usePreferencesStore } from '@/stores/preferences.store'
 import { useDailyPracticeStore } from '@/stores/daily-practice.store'
@@ -61,9 +62,14 @@ let packCheckPromise: Promise<void> | null = null
 let packCheckGeneration = 0
 let lastPackCheckKey = ''
 let lastPackCheckAt = 0
+let lastShopParamsKey = ''
+let lastShopFetchedAt = 0
+const SHOP_CACHE_TTL_MS = 2 * 60 * 1000
 const PACK_TASKS_STORAGE_KEY = 'manyu.learning-pack.tasks.v1'
 const activePackTaskIds = new Set<string>()
 const activePackTaskControllers = new Map<string, AbortController>()
+/** 已在入队前经用户确认的蜂窝下载包 ID（纯内存，队列拉起时消费以防重复弹窗） */
+const cellularApprovedPackIds = new Set<string>()
 
 function packTaskStepLabel(step: string, kind: DownloadTask['kind'] = 'download', phase?: string) {
   if (kind === 'uninstall') {
@@ -131,7 +137,7 @@ interface LearningStore {
   fetchTags: (packageType?: LearningPackageType) => Promise<void>
   fetchUnitDetail: (unitId: string) => Promise<void>
   fetchShop: (params?: { tag?: string; packageType?: LearningPackageType; excludePackageType?: LearningPackageType; search?: string; page?: number }) => Promise<void>
-  refreshShop: (params?: { tag?: string; packageType?: LearningPackageType; excludePackageType?: LearningPackageType; search?: string; page?: number }) => Promise<void>
+  refreshShop: (params?: { tag?: string; packageType?: LearningPackageType; excludePackageType?: LearningPackageType; search?: string; page?: number; force?: boolean }) => Promise<void>
   loadMoreShop: (params?: { tag?: string; packageType?: LearningPackageType; excludePackageType?: LearningPackageType; search?: string }) => Promise<void>
   fetchCheckInCalendar: (startDate: string, endDate: string) => Promise<CheckInCalendar | null>
   invalidateCheckInCalendar: (status?: CheckInStatus) => Promise<void>
@@ -165,7 +171,7 @@ interface LearningStore {
  *
  * @returns true = 允许继续下载，false = 用户取消或阻止
  */
-async function checkNetworkBeforeDownload(): Promise<boolean> {
+async function checkNetworkBeforeDownload(packId?: string): Promise<boolean> {
   if (!hasAppFilesystem()) return true
 
   const wifiOnlyMedia = usePreferencesStore.getState().wifiOnlyMedia
@@ -177,12 +183,16 @@ async function checkNetworkBeforeDownload(): Promise<boolean> {
     // 当前是蜂窝网络
     if (wifiOnlyMedia) {
       // 仅 WiFi 模式 → 阻止下载
-      toast.error(i18n.t('profile.wifiOnlyBlocked'))
+      toast.error(i18n.t('profile.wifiOnlyBlockedHint'))
       return false
     }
 
     // 允许移动网络 → 由应用根部的 Dialog 进行明确确认。
-    return await confirmCellularDownload()
+    const approved = await confirmCellularDownload()
+    if (approved && packId) {
+      cellularApprovedPackIds.add(packId)
+    }
+    return approved
   } catch {
     // 无法获取网络状态时放行
     return true
@@ -276,10 +286,28 @@ export const useLearningStore = create<LearningStore>()((set, getState) => ({
   },
 
   async refreshShop(params) {
+    const { force = true, ...queryParams } = params ?? {}
+    const paramsKey = JSON.stringify({
+      tag: queryParams.tag ?? null,
+      packageType: queryParams.packageType ?? null,
+      excludePackageType: queryParams.excludePackageType ?? null,
+      search: queryParams.search ?? null,
+      page: queryParams.page ?? 1,
+    })
+    if (
+      !force
+      && getState().shopUnits.length > 0
+      && lastShopParamsKey === paramsKey
+      && Date.now() - lastShopFetchedAt < SHOP_CACHE_TTL_MS
+    ) {
+      return
+    }
     set({ shopLoading: true })
     try {
       const pageSize = 20
-      const result = await learningApi.getUnits({ ...params, page: params?.page ?? 1, pageSize })
+      const result = await learningApi.getUnits({ ...queryParams, page: queryParams.page ?? 1, pageSize })
+      lastShopParamsKey = paramsKey
+      lastShopFetchedAt = Date.now()
       set({
         shopUnits: result.list,
         shopTotal: result.total,
@@ -395,9 +423,14 @@ export const useLearningStore = create<LearningStore>()((set, getState) => ({
       return false
     }
 
+    if (!await checkNetworkBeforeDownload(unitId)) {
+      return false
+    }
+
     try {
       await learningRepository.enrollUnit(unitId, sourceUnit)
     } catch (error) {
+      cellularApprovedPackIds.delete(unitId)
       const message = error instanceof ApiRequestError && error.apiCode === 'LEARNING_UNIT_LIMIT_REACHED'
         ? i18n.t('learning.concurrentUnitLimit')
         : error instanceof Error ? error.message : i18n.t('learning.enrollFailed')
@@ -585,6 +618,10 @@ export const useLearningStore = create<LearningStore>()((set, getState) => ({
       return
     }
 
+    if (!await checkNetworkBeforeDownload(unitId)) {
+      return
+    }
+
     const unitTitle =
       state.myUnits.find((unit) => unit.id === unitId)?.title ??
       state.shopUnits.find((unit) => unit.id === unitId)?.title ??
@@ -728,6 +765,7 @@ export const useLearningStore = create<LearningStore>()((set, getState) => ({
   cancelPackTask(packId) {
     const task = getState().downloadTasks.find((item) => item.packId === packId)
     if (!task || task.kind === 'uninstall') return
+    cellularApprovedPackIds.delete(packId)
     activePackTaskControllers.get(packId)?.abort()
     set((s) => ({
       downloadTasks: s.downloadTasks.filter((item) => item.packId !== packId),
@@ -760,6 +798,10 @@ export const useLearningStore = create<LearningStore>()((set, getState) => ({
       return
     }
 
+    if (!await checkNetworkBeforeDownload(packId)) {
+      return
+    }
+
     enqueueDownloadTask(packId, task.title, task.coverImage)
     processDownloadQueue()
   },
@@ -769,6 +811,9 @@ export const useLearningStore = create<LearningStore>()((set, getState) => ({
     packCheckPromise = null
     lastPackCheckKey = ''
     lastPackCheckAt = 0
+    lastShopParamsKey = ''
+    lastShopFetchedAt = 0
+    cellularApprovedPackIds.clear()
     checkInRequestGeneration++
     set({
       myUnits: [],
@@ -794,6 +839,7 @@ export const useLearningStore = create<LearningStore>()((set, getState) => ({
       await learningPackService.uninstallMetadata(pack.packId)
     }
     await learningPackService.drainPackGcQueue()
+    await clearCoverCache().catch(() => undefined)
     useDailyPracticeStore.getState().invalidatePlans()
     await getState().syncPackStateAfterLocalChange()
     set({
@@ -904,7 +950,9 @@ async function processDownloadQueue() {
     activePackTaskIds.add(next.packId)
     const controller = new AbortController()
     activePackTaskControllers.set(next.packId, controller)
-    if (!await checkNetworkBeforeDownload()) {
+    const wasPreApproved = cellularApprovedPackIds.delete(next.packId)
+    const skipNetworkCheck = wasPreApproved && !usePreferencesStore.getState().wifiOnlyMedia
+    if (!skipNetworkCheck && !await checkNetworkBeforeDownload()) {
       useLearningStore.setState((s) => ({
         downloadTasks: s.downloadTasks.filter((t) => t.packId !== next.packId),
         packInstallingIds: s.packInstallingIds.filter((id) => id !== next.packId),

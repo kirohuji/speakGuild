@@ -13,7 +13,7 @@ export function DesktopShopSection() {
   const storeEnrollUnit = useLearningStore((s) => s.enrollUnit)
 
   useEffect(() => {
-    void refreshShop({ excludePackageType: 'story' })
+    void refreshShop({ excludePackageType: 'story', force: false })
     void fetchTags()
   }, [refreshShop, fetchTags])
 

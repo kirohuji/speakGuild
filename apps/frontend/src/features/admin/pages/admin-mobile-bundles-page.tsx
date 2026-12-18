@@ -158,7 +158,7 @@ function BundleFormDialog({
           minNativeVersion: minNativeVersion || undefined,
           rolloutPercent,
           enabled,
-          isMandatory: isMandatory || undefined,
+          isMandatory,
           releaseNotes: releaseNotes || undefined,
         });
       } else {
@@ -173,7 +173,7 @@ function BundleFormDialog({
           minNativeVersion: minNativeVersion || undefined,
           rolloutPercent,
           enabled,
-          isMandatory: isMandatory || undefined,
+          isMandatory,
           releaseNotes: releaseNotes || undefined,
         });
       }

@@ -656,7 +656,8 @@ export function ScriptCenterPage() {
 
   const enroll = async (unit: LearningUnitSummary) => {
     try {
-      await enrollUnit(unit.id, unit.title, unit)
+      const enrolled = await enrollUnit(unit.id, unit.title, unit)
+      if (!enrolled) return
       await refreshMyUnits()
       toast.success(t('scripts.joinDownloadStarted', { title: unit.title }))
     } catch {

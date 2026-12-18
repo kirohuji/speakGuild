@@ -65,7 +65,6 @@ export function ShopUnitDetailPanel({
   const [restarting, setRestarting] = useState(false)
   const [restartAfterDownload, setRestartAfterDownload] = useState(false)
   const [topicPage, setTopicPage] = useState(1)
-  const [justEnrolled, setJustEnrolled] = useState(false)
   const pageSize = 6
   const Icon = (unit.isUnlocked && !unit.isLocked) ? getCategoryIcon(unit.categoryName ?? '') : Lock
   const totalTopicPages = Math.max(1, Math.ceil((unit.topics?.length ?? 0) / pageSize))
@@ -88,7 +87,6 @@ export function ShopUnitDetailPanel({
 
   useEffect(() => {
     setTopicPage(1)
-    setJustEnrolled(false)
     setRestartAfterDownload(false)
   }, [unit.id])
 
@@ -96,8 +94,7 @@ export function ShopUnitDetailPanel({
     if (acquiring || !unit.isUnlocked || unit.isLocked) return
     setAcquiring(true)
     try {
-      const enrolled = await onEnroll?.(unit.id)
-      if (enrolled) setJustEnrolled(true)
+      await onEnroll?.(unit.id)
     } catch {
       // 学习计划 store 已展示具体错误
     } finally {
@@ -139,9 +136,20 @@ export function ShopUnitDetailPanel({
   }, [acquiring, installedPack, onEnroll, restartLearning, restarting, unit.id])
 
   useEffect(() => {
-    if (!restartAfterDownload || !installedPack || restarting) return
-    void restartLearning().finally(() => setRestartAfterDownload(false))
-  }, [installedPack, restartAfterDownload, restartLearning, restarting])
+    if (!restartAfterDownload) return
+    if (installedPack && !restarting) {
+      void restartLearning().finally(() => setRestartAfterDownload(false))
+      return
+    }
+    if (
+      !acquiring
+      && !isDownloading
+      && downloadTask?.status !== 'queued'
+      && (!downloadTask || downloadTask.status === 'error' || downloadTask.status === 'paused')
+    ) {
+      setRestartAfterDownload(false)
+    }
+  }, [acquiring, downloadTask, installedPack, isDownloading, restartAfterDownload, restartLearning, restarting])
 
   const goContinue = () => {
     onClose?.()
@@ -225,7 +233,7 @@ export function ShopUnitDetailPanel({
                 ? t('learning.learnAgain')
                 : isPackReady ? t('learning.learnAgain') : t('learning.redownloadPack')}
           </Button>
-        ) : downloadTask?.status === 'done' || justEnrolled || isJoined ? (
+        ) : downloadTask?.status === 'done' || isJoined ? (
           <Button variant="secondary" className="w-full gap-2 border-0 shadow-none" onClick={goContinue}>
             <ArrowRight className="size-4" />
             {t('learning.continue')}

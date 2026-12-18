@@ -10,6 +10,7 @@ import {
   DialogTitle,
 } from '@/components/ui/dialog'
 import { useAppUpdateStore } from '@/stores/app-update.store'
+import { updater } from '@/lib/native/updater'
 
 export function AppUpdateDialog() {
   const { t } = useTranslation()
@@ -23,9 +24,9 @@ export function AppUpdateDialog() {
   const downloaded = status === 'ready'
   const percent = downloaded ? 100 : Math.round(displayPercent)
 
-  const handleRestartApp = () => {
+  const handleRestartApp = async () => {
     resetAfterRestart()
-    window.location.reload()
+    await updater.reload()
   }
 
   return (

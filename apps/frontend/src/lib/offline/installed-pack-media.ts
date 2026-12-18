@@ -2,16 +2,11 @@ import { Capacitor } from '@capacitor/core'
 import { Directory, Filesystem } from '@capacitor/filesystem'
 import type { StoryEpisodePlayerData } from '@/features/learning/api/learning-api'
 import { createFileAssetReference, fileAssetIdFromUrl, resolveFileAssetUrl } from '@/lib/file-asset-reference'
-import { hasAppFilesystem } from '@/lib/native'
+import { hasAppFilesystem } from '@/lib/native/platform'
 import { assetCacheService, OFFLINE_RESOURCE_MISSING } from '@/lib/offline/asset-cache.service'
+import { invalidateDisplayUrlCache, resolveOrCacheCover, setCachedDisplayUrl } from '@/lib/offline/cover-cache'
 import { deferredPackAssetService } from '@/lib/offline/deferred-pack-asset.service'
 import { localDb } from '@/lib/offline/unified-storage'
-
-/** Always-on cover diagnostics — filter Xcode/Safari console by MANYU_COVER. */
-function coverDiag(step: string, data?: Record<string, unknown>) {
-  if (data === undefined) console.warn(`[MANYU_COVER] ${step}`)
-  else console.warn(`[MANYU_COVER] ${step}`, data)
-}
 
 /**
  * Playback for an installed learning pack.
@@ -43,6 +38,7 @@ const manifestAssets = new Map<string, Promise<PackManifestAsset[]>>()
 
 /** Drop cached pack manifests after install/uninstall so remaps see fresh rows. */
 export function invalidateInstalledPackMediaCache(packId?: string) {
+  invalidateDisplayUrlCache(packId)
   if (!packId) {
     manifestAssets.clear()
     return
@@ -122,12 +118,7 @@ async function playbackUrlForRow(id?: string | null): Promise<string | undefined
           })
         }
         return toWebViewPlaybackUrl(fresh.uri)
-      } catch (error) {
-        coverDiag('playback.stale_local_removed', {
-          id,
-          localPath: row.localPath,
-          error: error instanceof Error ? error.message : String(error),
-        })
+      } catch {
         await localDb.delete('local_assets', id)
         if (row.assetId && row.assetId !== id) return playbackUrlForRow(row.assetId)
         return undefined
@@ -186,7 +177,7 @@ export async function resolvePackDisplayUrl(
   if (!url) return undefined
   if (isInstalledPlaybackUrl(url)) {
     const local = toWebViewPlaybackUrl(url)
-    coverDiag('already_local', { packId, resolved: local.slice(0, 120) })
+    setCachedDisplayUrl(url, packId, local)
     return local
   }
 
@@ -196,43 +187,44 @@ export async function resolvePackDisplayUrl(
   if (packId) {
     try {
       listed = manifestAssetFor(await assetsForPack(packId), { url, fileAssetId })
-    } catch (error) {
-      coverDiag('manifest_failed', { packId, error: error instanceof Error ? error.message : String(error) })
+    } catch {
+      // Fall through to asset cache / cover cache lookup.
     }
   }
 
-  coverDiag('resolve.start', {
-    packId,
-    identity: url.slice(0, 96),
-    fileAssetId: fileAssetId ?? listed?.fileAssetId ?? null,
-    sha12: listed?.sha256?.slice(0, 12) ?? null,
-    hasManifestAsset: Boolean(listed),
-  })
+  const effectiveAssetId = fileAssetId || listed?.fileAssetId || undefined
 
   try {
     const resolved = await assetCacheService.resolve({
       url: remote,
-      fileAssetId: fileAssetId || listed?.fileAssetId || undefined,
+      fileAssetId: effectiveAssetId,
       sha256: listed?.sha256,
       role: 'cover',
     })
     if (resolved && resolved !== OFFLINE_RESOURCE_MISSING) {
-      coverDiag('resolve.done', {
-        packId,
-        kind: isInstalledPlaybackUrl(resolved) ? 'local' : 'remote',
-        resolved: resolved.slice(0, 140),
-      })
+      if (isInstalledPlaybackUrl(resolved)) {
+        setCachedDisplayUrl(url, packId, resolved)
+        return resolved
+      }
+      if (hasAppFilesystem()) {
+        const cachedCover = await resolveOrCacheCover(resolved, effectiveAssetId)
+        setCachedDisplayUrl(url, packId, cachedCover)
+        return cachedCover
+      }
+      setCachedDisplayUrl(url, packId, resolved)
       return resolved
     }
-    coverDiag('resolve.missing', { packId })
-  } catch (error) {
-    coverDiag('resolve.error', {
-      packId,
-      error: error instanceof Error ? error.message : String(error),
-    })
+  } catch {
+    // Fall through to cover cache / remote URL.
   }
 
-  coverDiag('resolve.fallback_remote', { packId, remote: remote.slice(0, 140) })
+  if (hasAppFilesystem()) {
+    const cachedCover = await resolveOrCacheCover(remote, effectiveAssetId)
+    setCachedDisplayUrl(url, packId, cachedCover)
+    return cachedCover
+  }
+
+  setCachedDisplayUrl(url, packId, remote)
   return remote
 }
 

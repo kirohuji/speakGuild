@@ -106,13 +106,13 @@ const config: CapacitorConfig = {
 
     // ── OTA 热更新（Capgo CapacitorUpdater，iOS/Android self-hosted）──
     CapacitorUpdater: {
-      autoUpdate: 'off',                // 关闭自动检查，完全由 updater.ts 手动控制
+      autoUpdate: false,                // 关闭自动检查，完全由 updater.ts 手动控制（兼容旧原生壳 boolean 校验）
+      updateUrl: '',                    // 显式清空，阻止旧壳或意外路径回退到 Capgo 云端默认地址
+      allowManualBundleError: true,     // 允许手动模式通过 setBundleError 取消已下架的待生效包
+      keepUrlPathAfterReload: true,     // 重载时保留当前 Hash 路由，避免强制跳回首页
       appReadyTimeout: 10000,           // 10 秒内必须调用 notifyAppReady，否则回滚
       autoDeleteFailed: true,           // 自动清理下载失败的包
       autoDeletePrevious: true,         // 安装成功后自动清理旧包
-      // 自托管模式：指向自己的后端，阻止插件连接 Capgo 云端
-      // updateUrl: 'https://hope.lourd.top:3605/api/mobile-updates',
-      // statsUrl: 'https://hope.lourd.top:3605/api/mobile-updates',
     },
 
     // ── Electron OTA（Capawesome Live Update，self-hosted zip；不用 Cloud）──

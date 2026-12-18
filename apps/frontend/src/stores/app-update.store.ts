@@ -117,12 +117,24 @@ export const useAppUpdateStore = create<AppUpdateState>((set, get) => ({
     updater.onStage((nextStage) => {
       const stage = normalizeStage(nextStage)
       set((state) => {
+        if (stage === 'noUpdate') {
+          return {
+            status: 'idle',
+            stage: 'noUpdate',
+            dialogOpen: false,
+            version: '',
+            url: '',
+            isMandatory: false,
+            displayPercent: 0,
+            checking: false,
+            error: null,
+          }
+        }
         const status: UpdateStatus =
           stage === 'failed' ? 'failed'
-            : stage === 'noUpdate' ? 'idle'
-              : stage === 'checkingCurrent' || stage === 'collectingDeviceInfo' || stage === 'requestingUpdateInfo' ? 'checking'
-                : stage === 'ready' ? 'ready'
-                  : 'downloading'
+            : stage === 'checkingCurrent' || stage === 'collectingDeviceInfo' || stage === 'requestingUpdateInfo' ? 'checking'
+              : stage === 'ready' ? 'ready'
+                : 'downloading'
         return {
           status: state.status === 'ready' ? state.status : status,
           stage: state.status === 'ready' ? state.stage : stage,

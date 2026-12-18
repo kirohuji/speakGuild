@@ -8,6 +8,7 @@ vi.mock('@capacitor/core', () => ({
   Capacitor: {
     convertFileSrc: (url: string) => url.replace(/^file:\/\//, 'capacitor://localhost/_capacitor_file_'),
     isNativePlatform: () => true,
+    getPlatform: () => 'ios',
     registerPlugin: vi.fn(),
   },
   registerPlugin: vi.fn(),

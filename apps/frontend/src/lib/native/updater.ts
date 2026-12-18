@@ -339,6 +339,58 @@ class UpdaterService implements UpdaterAPI {
     });
   }
 
+  /** 清除原生层待生效但尚未切换的 bundle（例如后台已下架） */
+  private async clearPendingNativeBundle(): Promise<void> {
+    if (!supportsOta()) return;
+    try {
+      if (isElectron()) {
+        const [next, current] = await Promise.all([
+          LiveUpdate.getNextBundle(),
+          LiveUpdate.getCurrentBundle(),
+        ]);
+        const nextId = next?.bundleId ?? null;
+        const currentId = current?.bundleId ?? null;
+        if (!nextId || nextId === currentId) return;
+        await LiveUpdate.setNextBundle({ bundleId: currentId });
+        await LiveUpdate.deleteBundle({ bundleId: nextId });
+        return;
+      }
+
+      const next = await CapacitorUpdater.getNextBundle();
+      const nextId = next?.id;
+      if (!nextId || nextId === 'builtin') return;
+      const current = await CapacitorUpdater.current();
+      const currentId = (current as any)?.bundle?.id;
+      if (currentId && nextId === currentId) return;
+      // Capgo delete() refuses active `next` unless marked error first,
+      // and next({ id: currentId }) would demote current to PENDING.
+      await CapacitorUpdater.setBundleError({ id: nextId });
+      await CapacitorUpdater.delete({ id: nextId });
+    } catch (err) {
+      console.warn('[Updater] Failed to clear pending native bundle:', err);
+    }
+  }
+
+  /** 应用待生效 bundle 并重启 Web 层；Web 或插件失败时回退 window.location.reload */
+  async reload(): Promise<void> {
+    if (isElectron()) {
+      try {
+        await LiveUpdate.reload();
+        return;
+      } catch (err) {
+        console.warn('[Updater] LiveUpdate.reload failed, falling back to location.reload:', err);
+      }
+    } else if (isCapacitorMobile()) {
+      try {
+        await CapacitorUpdater.reload();
+        return;
+      } catch (err) {
+        console.warn('[Updater] CapacitorUpdater.reload failed, falling back to location.reload:', err);
+      }
+    }
+    window.location.reload();
+  }
+
   /**
    * ★ 核心方法：手动检查并应用更新。
    *
@@ -405,6 +457,8 @@ class UpdaterService implements UpdaterAPI {
 
       if (!data.version || !data.url) {
         console.log('[Updater] 📡 No update available');
+        clearPendingDownloadedUpdate();
+        await this.clearPendingNativeBundle();
         this.emitStage('noUpdate');
         return {};
       }

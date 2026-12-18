@@ -182,7 +182,7 @@ function extensionFrom(url: string, mimeType?: string | null) {
  * 通过 fetch PUT 以二进制流方式直传数据，完全绕过 Capacitor bridge，
  * 无 base64 编码、无消息大小限制。失败时自动 fallback 到分块 appendFile。
  */
-async function nativeWriteBuffer(
+export async function nativeWriteBuffer(
   path: string,
   directory: Directory,
   buffer: ArrayBuffer,
@@ -377,21 +377,24 @@ export const assetCacheService = {
         // Relative localPath is the source of truth. Absolute localUri can retain
         // a previous iOS container UUID after reinstall/live-reload and break HTMLAudio.
         const fresh = await Filesystem.getUri({ path: cached.localPath, directory: Directory.Data })
-        const now = new Date().toISOString()
-        const next = {
-          ...cached,
-          localUri: fresh.uri,
-          lastAccessedAt: now,
-        }
-        if (cached.localUri !== fresh.uri) {
-          await localDb.put('local_assets', next)
-        } else {
-          await localDb.put('local_assets', { ...cached, lastAccessedAt: now })
+        const nowMs = Date.now()
+        const lastAccessedMs = cached.lastAccessedAt ? Date.parse(cached.lastAccessedAt) : 0
+        const shouldTouchAccess = !Number.isFinite(lastAccessedMs) || nowMs - lastAccessedMs >= 24 * 60 * 60 * 1000
+        if (cached.localUri !== fresh.uri || shouldTouchAccess) {
+          await localDb.put('local_assets', {
+            ...cached,
+            localUri: fresh.uri,
+            lastAccessedAt: new Date(nowMs).toISOString(),
+          })
         }
         if (ref.asFileUri) return fresh.uri
         return toLoadableUrl(fresh.uri)
       }
-      await localDb.put('local_assets', { ...cached, lastAccessedAt: new Date().toISOString() })
+      const nowMs = Date.now()
+      const lastAccessedMs = cached.lastAccessedAt ? Date.parse(cached.lastAccessedAt) : 0
+      if (!Number.isFinite(lastAccessedMs) || nowMs - lastAccessedMs >= 24 * 60 * 60 * 1000) {
+        await localDb.put('local_assets', { ...cached, lastAccessedAt: new Date(nowMs).toISOString() })
+      }
       if (ref.asFileUri) return cached.localUri
       return hasAppFilesystem() ? toLoadableUrl(cached.localUri) : cached.localUri
     }

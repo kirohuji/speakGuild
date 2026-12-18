@@ -78,7 +78,7 @@ export function LearningPlanPage() {
       return
     }
     setShopOpen(true)
-    void refreshShop({ excludePackageType: 'story' })
+    void refreshShop({ excludePackageType: 'story', force: false })
     void fetchTags()
   }
 
