@@ -26,10 +26,10 @@ import type {
   StoredTodayRunFacts,
   SubmissionStatus,
 } from '@/stores/today-practice.store'
-import { compareReviewDebt, deriveTodayScheduledPracticeIds, isTodayTaskRunId, selectBestDailyPracticeRun, selectPracticeBatch, selectReviewBatch } from './daily-practice.planner'
+import { compareReviewDebt, deriveTodayAttemptedPracticeIds, deriveTodayScheduledPracticeIds, isTodayTaskRunId, pickPracticeBatchForContext, selectBestDailyPracticeRun, selectReviewBatch } from './daily-practice.planner'
 import { createWarmupPracticeItemId, stableHash } from './warmup-practice-item-id'
 export { createWarmupPracticeItemId } from './warmup-practice-item-id'
-export { compareReviewDebt, deriveTodayScheduledPracticeIds, isDailyPracticeRunCompleted, isTodayTaskRunId, selectBestDailyPracticeRun, selectPracticeBatch, selectReviewBatch } from './daily-practice.planner'
+export { compareReviewDebt, deriveTodayAttemptedPracticeIds, deriveTodayScheduledPracticeIds, isDailyPracticeRunCompleted, isTodayTaskRunId, pickPracticeBatchForContext, selectBestDailyPracticeRun, selectPracticeBatch, selectReviewBatch } from './daily-practice.planner'
 
 export type DailyPracticeStatus = 'new' | 'review' | 'overdue' | 'done' | 'mastered'
 export type DailyPracticeScope = 'single' | 'mixed'
@@ -885,7 +885,7 @@ export const dailyPracticeRepository = {
     const { packs: units, refs: candidates, packIds } = context
     const packIdsKey = packKey(packIds)
     const allRuns = (await localDb.findByIndex<StoredDailyPracticeRun>('daily_practice_runs', 'pack_ids', packIdsKey))
-      .filter((run) => run.id !== ACTIVE_DAILY_PRACTICE_PACK_ID && Array.isArray(run.scheduledItemIds))
+      .filter((run) => isTodayTaskRunId(run.id) && Array.isArray(run.scheduledItemIds))
     const configFingerprint = stableHash({
       mode,
       scope: packScope,
@@ -945,19 +945,9 @@ export const dailyPracticeRepository = {
       .map(([id]) => candidateById.get(id))
       .filter(Boolean) as typeof withStatus
     const todayScheduledPracticeIds = deriveTodayScheduledPracticeIds(allRuns, date, packScope, packIds)
+    const todayAttemptedPracticeIds = deriveTodayAttemptedPracticeIds(allRuns, date, packScope, packIds)
     const practicePool = withStatus.filter((x) => x.progress.status === 'new' && !latestHistoricalState.has(x.candidate.itemId))
-    // 新学只推进当前包中的一个话题，避免教学上下文在多个话题之间跳转。
-    const currentTopicId = practicePool[0]?.candidate.topicId
-    const currentTopicPool = currentTopicId
-      ? practicePool.filter((x) => x.candidate.topicId === currentTopicId)
-      : []
-    // 随机仅发生在同一话题的同一训练阶段内，不改变阶段的教学顺序。
-    const orderedPracticePool = preferences.dailyPracticeRandomOrder
-      ? shuffleWithinTrainingStages(
-          currentTopicPool,
-          (item: (typeof currentTopicPool)[number]) => item.candidate.type,
-        )
-      : currentTopicPool
+    const remainingPracticePoolCount = practicePool.filter((x) => !todayAttemptedPracticeIds.has(x.candidate.itemId)).length
     const pointerId = activeRunPointerId(date, mode, packScope, packIds)
     const pointer = !options.forceNew
       ? await localDb.get<StoredActiveRunPointer>('daily_practice_runs', pointerId).catch(() => null)
@@ -989,13 +979,19 @@ export const dailyPracticeRepository = {
       ? cachedRun!.scheduledItemIds.map((itemId) => candidateById.get(itemId)!)
       : mode === 'review'
         ? selectReviewBatch(reviewBacklog, reviewBatchSize)
-        : selectPracticeBatch<(typeof withStatus)[number]>({
+        : pickPracticeBatchForContext<(typeof withStatus)[number]>({
           carryoverUnresolved,
           carryoverUnattempted,
-          fresh: orderedPracticePool,
+          practicePool,
           todayScheduledIds: todayScheduledPracticeIds,
+          todayAttemptedIds: todayAttemptedPracticeIds,
           goal: dailyGoal,
           getId: (item) => item.candidate.itemId,
+          getTopicId: (item) => item.candidate.topicId,
+          // 随机仅发生在同一话题的同一训练阶段内，不改变阶段的教学顺序。
+          orderTopicPool: preferences.dailyPracticeRandomOrder
+            ? (topicItems) => shuffleWithinTrainingStages(topicItems, (item) => item.candidate.type)
+            : undefined,
         })
     // 物化：只读取被排进队列的那几道题所在话题的内容。必须在落盘 run 之前完成：
     // 索引过期（包被就地改写）时作废后重来，不会留下指向错位题目的 run。
@@ -1009,11 +1005,14 @@ export const dailyPracticeRepository = {
       return this.buildTodayPlan(targetPackId, targetDate, mode, { ...options, staleRetried: true })
     }
 
+    const effectiveItemIds = materialized
+      ? materialized.steps.map((step) => step.itemId)
+      : scheduledSource.map((item) => item.candidate.itemId)
     const now = new Date().toISOString()
     const run: StoredDailyPracticeRun = canReuseCachedRun ? cachedRun! : {
       id: createId('today_run'), date, scope: packScope, mode,
       dailyPracticeGoal: dailyGoal, reviewBatchSize, configFingerprint,
-      packIds, packIdsKey, scheduledItemIds: scheduledSource.map((item) => item.candidate.itemId),
+      packIds, packIdsKey, scheduledItemIds: effectiveItemIds,
       attemptedItemIds: [], unresolvedItemIds: [], srsAppliedItemIds: [],
       initialRecallResults: {}, continuationResults: {}, remediationResults: {}, attemptHistory: [],
       createdAt: now, updatedAt: now, syncStatus: 'pending', submissionStatus: 'idle', activityMarked: false,
@@ -1024,10 +1023,12 @@ export const dailyPracticeRepository = {
         ...(options.forceNew ? { startedManually: true } : {}),
       },
     }
-    if (!options.readOnly && !canReuseCachedRun) {
+    // Never persist an empty 0/0 run or point `daily-active` at it; otherwise
+    // clicking "next set" with no remaining items wipes out a completed batch.
+    if (!options.readOnly && !canReuseCachedRun && run.scheduledItemIds.length > 0) {
       await localDb.put('daily_practice_runs', run)
       await localDb.put('daily_practice_runs', { id: pointerId, runId: run.id, updatedAt: now } satisfies StoredActiveRunPointer)
-    } else if (!options.readOnly && pointer?.runId !== run.id) {
+    } else if (!options.readOnly && run.scheduledItemIds.length > 0 && pointer?.runId !== run.id) {
       await localDb.put('daily_practice_runs', { id: pointerId, runId: run.id, updatedAt: now } satisfies StoredActiveRunPointer)
     }
     if (!options.readOnly && date === todayKey()) {
@@ -1043,7 +1044,7 @@ export const dailyPracticeRepository = {
       reviewBatchSize: run.reviewBatchSize,
       configFingerprint: run.configFingerprint,
       availableReviewCount: reviewBacklog.length,
-      practicePoolCount: practicePool.length,
+      practicePoolCount: remainingPracticePoolCount,
       units,
       steps: [],
       topicStats: [],

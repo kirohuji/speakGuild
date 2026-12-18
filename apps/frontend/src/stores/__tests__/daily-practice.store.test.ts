@@ -243,4 +243,31 @@ describe('plan cache invalidation', () => {
     expect(useTodayPracticeStore.getState().runId).toBeNull()
     expect(useTodayPracticeStore.getState().attemptedIds.size).toBe(0)
   })
+
+  it('preserves the previous non-empty plan when forceNew builds an empty 0/0 plan', async () => {
+    await useDailyPracticeStore.getState().loadToday(null, null, 'practice')
+    const initial = useDailyPracticeStore.getState().plan!
+    const emptyNext = { ...plan('practice', []), runId: 'empty-run', practicePoolCount: 0 }
+    repo.buildTodayPlan.mockImplementationOnce(async () => emptyNext)
+
+    const result = await useDailyPracticeStore.getState().loadToday(null, null, 'practice', true)
+
+    expect(result?.runId).toBe(initial.runId)
+    expect(useDailyPracticeStore.getState().plan?.runId).toBe(initial.runId)
+    expect(useDailyPracticeStore.getState().plan?.scheduledItemIds).toEqual(initial.scheduledItemIds)
+    expect(useDailyPracticeStore.getState().plan?.practicePoolCount).toBe(0)
+    expect(useDailyPracticeStore.getState().loading).toBe(false)
+  })
+
+  it('replaces the plan when forceNew builds a non-empty next set', async () => {
+    await useDailyPracticeStore.getState().loadToday(null, null, 'practice')
+    const nextSet = { ...plan('practice', ['d', 'e']), runId: 'next-run' }
+    repo.buildTodayPlan.mockImplementationOnce(async () => nextSet)
+
+    const result = await useDailyPracticeStore.getState().loadToday(null, null, 'practice', true)
+
+    expect(result?.runId).toBe('next-run')
+    expect(useDailyPracticeStore.getState().plan?.runId).toBe('next-run')
+    expect(useDailyPracticeStore.getState().plan?.scheduledItemIds).toEqual(['d', 'e'])
+  })
 })

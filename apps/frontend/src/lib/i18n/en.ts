@@ -2322,6 +2322,7 @@ const en = {
       questions: 'questions',
       randomAgain: 'Random Set',
       practiceAgain: 'Next Set',
+      noMoreNewPractice: 'No more new items in this pack. Re-practice this set or switch packs.',
       continuePractice: 'Continue Practice',
       startReview: 'Start Review',
       continueReview: 'Continue Review',

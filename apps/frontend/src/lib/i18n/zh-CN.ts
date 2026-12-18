@@ -2322,6 +2322,7 @@ const zhCN = {
       questions: '题',
       randomAgain: '再随机一组',
       practiceAgain: '再练下一组',
+      noMoreNewPractice: '当前学习包已没有更多新题，可重新练习或切换学习包',
       continuePractice: '继续练习',
       startReview: '开始复习',
       continueReview: '继续复习',

@@ -2322,6 +2322,7 @@ const ja = {
       questions: '問',
       randomAgain: 'ランダムでもう一组',
       practiceAgain: '次の組を練習',
+      noMoreNewPractice: 'このパックに新しい問題は残っていません。再練習するかパックを切り替えてください。',
       continuePractice: '練習を続ける',
       startReview: '復習を開始',
       continueReview: '復習を続ける',

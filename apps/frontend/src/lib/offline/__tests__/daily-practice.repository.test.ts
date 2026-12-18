@@ -1,9 +1,11 @@
 import { describe, expect, it } from 'vitest'
 import {
   compareReviewDebt,
+  deriveTodayAttemptedPracticeIds,
   deriveTodayScheduledPracticeIds,
   isDailyPracticeRunCompleted,
   isTodayTaskRunId,
+  pickPracticeBatchForContext,
   selectBestDailyPracticeRun,
   selectPracticeBatch,
   selectReviewBatch,
@@ -228,5 +230,90 @@ describe('daily practice V2.5.1 planning helpers', () => {
     })
     expect(selectBestDailyPracticeRun([completed, guided])?.id).toBe('today_run_1')
     expect(selectBestDailyPracticeRun([guided])).toBeNull()
+  })
+
+  it('ignores non-today-task runs when deriving scheduled and attempted ids', () => {
+    const runs = [
+      storedRun({ id: 'today_run_1', scheduledItemIds: ['a', 'b'], attemptedItemIds: ['a'] }),
+      { ...storedRun({ id: 'today_run_2', scheduledItemIds: ['c'] }), srsAppliedItemIds: ['c'] },
+      storedRun({ id: 'guided:topic:2026-08-20', scheduledItemIds: ['g1'], attemptedItemIds: ['g1'] }),
+      storedRun({ id: 'activity:2026-08-20:timer', scheduledItemIds: ['act1'], attemptedItemIds: ['act1'] }),
+    ]
+    expect([...deriveTodayScheduledPracticeIds(runs, '2026-08-20', 'single', ['pack'])].sort()).toEqual(['a', 'b', 'c'])
+    expect([...deriveTodayAttemptedPracticeIds(runs, '2026-08-20', 'single', ['pack'])].sort()).toEqual(['a', 'c'])
+  })
+
+  it('advances to the next topic when the first topic has no unscheduled new items left', () => {
+    const pool = [
+      { id: 't1-1', topicId: 't1' },
+      { id: 't1-2', topicId: 't1' },
+      { id: 't2-1', topicId: 't2' },
+      { id: 't2-2', topicId: 't2' },
+      { id: 't3-1', topicId: 't3' },
+    ]
+    const picked = pickPracticeBatchForContext({
+      carryoverUnresolved: [],
+      carryoverUnattempted: [],
+      practicePool: pool,
+      todayScheduledIds: new Set(['t1-1', 't1-2']),
+      todayAttemptedIds: new Set(['t1-1']),
+      goal: 10,
+      getId: (item) => item.id,
+      getTopicId: (item) => item.topicId,
+    })
+    expect(picked.map((item) => item.id)).toEqual(['t2-1', 't2-2'])
+  })
+
+  it('releases unattempted cross-device empty forks instead of returning 0/0', () => {
+    const pool = [
+      { id: 't1-1', topicId: 't1' },
+      { id: 't1-2', topicId: 't1' },
+      { id: 't1-3', topicId: 't1' },
+    ]
+    const picked = pickPracticeBatchForContext({
+      carryoverUnresolved: [],
+      carryoverUnattempted: [],
+      practicePool: pool,
+      // Phone scheduled t1-1 (completed), desktop empty fork scheduled t1-2 & t1-3 (0 attempted).
+      todayScheduledIds: new Set(['t1-1', 't1-2', 't1-3']),
+      todayAttemptedIds: new Set(['t1-1']),
+      goal: 10,
+      getId: (item) => item.id,
+      getTopicId: (item) => item.topicId,
+    })
+    expect(picked.map((item) => item.id)).toEqual(['t1-2', 't1-3'])
+  })
+
+  it('returns empty only when every remaining item was already attempted today', () => {
+    const pool = [{ id: 't1-1', topicId: 't1' }]
+    const picked = pickPracticeBatchForContext({
+      carryoverUnresolved: [],
+      carryoverUnattempted: [],
+      practicePool: pool,
+      todayScheduledIds: new Set(['t1-1']),
+      todayAttemptedIds: new Set(['t1-1']),
+      goal: 10,
+      getId: (item) => item.id,
+      getTopicId: (item) => item.topicId,
+    })
+    expect(picked).toEqual([])
+  })
+
+  it('does not drop items whose topicId is missing or empty', () => {
+    const pool = [
+      { id: 'orphan-1', topicId: '' },
+      { id: 'orphan-2', topicId: undefined as string | undefined },
+    ]
+    const picked = pickPracticeBatchForContext({
+      carryoverUnresolved: [],
+      carryoverUnattempted: [],
+      practicePool: pool,
+      todayScheduledIds: new Set(),
+      todayAttemptedIds: new Set(),
+      goal: 10,
+      getId: (item) => item.id,
+      getTopicId: (item) => item.topicId,
+    })
+    expect(picked.map((item) => item.id)).toEqual(['orphan-1', 'orphan-2'])
   })
 })

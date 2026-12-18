@@ -152,8 +152,58 @@ export function deriveTodayScheduledPracticeIds(
 ) {
   const requestedPackKey = normalizedPackKey(packIds)
   return new Set(runs
-    .filter((run) => run.mode === 'practice' && run.date === date && run.scope === scope && run.packIdsKey === requestedPackKey)
+    .filter((run) => isTodayTaskRunId(run.id) && run.mode === 'practice' && run.date === date && run.scope === scope && run.packIdsKey === requestedPackKey)
     .flatMap((run) => run.scheduledItemIds ?? []))
+}
+
+export function deriveTodayAttemptedPracticeIds(
+  runs: Array<PracticeRunForPlanning & { srsAppliedItemIds?: string[] }>,
+  date: string,
+  scope: 'single' | 'mixed',
+  packIds: string[],
+) {
+  const requestedPackKey = normalizedPackKey(packIds)
+  return new Set(runs
+    .filter((run) => isTodayTaskRunId(run.id) && run.mode === 'practice' && run.date === date && run.scope === scope && run.packIdsKey === requestedPackKey)
+    .flatMap((run) => [...(run.attemptedItemIds ?? []), ...(run.srsAppliedItemIds ?? [])]))
+}
+
+export function pickPracticeBatchForContext<T>(params: {
+  carryoverUnresolved: T[]
+  carryoverUnattempted: T[]
+  practicePool: T[]
+  todayScheduledIds: Set<string>
+  todayAttemptedIds: Set<string>
+  goal: number
+  getId: (item: T) => string
+  getTopicId: (item: T) => string | undefined | null
+  orderTopicPool?: (items: T[]) => T[]
+}): T[] {
+  const order = params.orderTopicPool ?? ((items: T[]) => items)
+  const pickWithExclusions = (excludedIds: Set<string>) => {
+    const availableFresh = params.practicePool.filter((item) => !excludedIds.has(params.getId(item)))
+    const currentTopicId = availableFresh.map(params.getTopicId).find((topicId): topicId is string => Boolean(topicId))
+    const topicPool = currentTopicId
+      ? order(availableFresh.filter((item) => params.getTopicId(item) === currentTopicId))
+      : order(availableFresh)
+    return selectPracticeBatch({
+      carryoverUnresolved: params.carryoverUnresolved,
+      carryoverUnattempted: params.carryoverUnattempted,
+      fresh: topicPool,
+      todayScheduledIds: excludedIds,
+      goal: params.goal,
+      getId: params.getId,
+    })
+  }
+
+  // First prefer items not scheduled in any same-day run, advancing past topics
+  // whose remaining new items are already scheduled today.
+  const strict = pickWithExclusions(params.todayScheduledIds)
+  if (strict.length > 0) return strict
+
+  // Fallback: if unattempted cross-device empty forks consumed all remaining
+  // items, release them and exclude only items actually attempted today.
+  return pickWithExclusions(params.todayAttemptedIds)
 }
 
 export function compareReviewDebt<

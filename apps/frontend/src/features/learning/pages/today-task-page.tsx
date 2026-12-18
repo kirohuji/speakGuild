@@ -335,7 +335,6 @@ export function TodayTaskPage() {
   const planMode = searchParams.has('mode')
     ? normalizePlanMode(searchParams.get('mode'))
     : normalizePlanMode(typeof window === 'undefined' ? dailyPracticeLastMode : (window.sessionStorage.getItem(TODAY_TASK_MODE_SESSION_KEY) ?? dailyPracticeLastMode))
-  const [planRunSeed, setPlanRunSeed] = useState(0)
   const [observedToday, setObservedToday] = useState(localTodayKey)
   useEffect(() => {
     const checkDate = () => {
@@ -357,7 +356,6 @@ export function TodayTaskPage() {
   })
   const currentPlanReusable = Boolean(
     plan &&
-    planRunSeed === 0 &&
     plan.mode === planMode &&
     plan.date === (targetDate || observedToday) &&
     (!targetPackId || plan.units.some((unit) => unit.id === targetPackId)),
@@ -406,7 +404,7 @@ export function TodayTaskPage() {
     if (currentPlanReusable) return
     // 命中内存缓存：同步还原目标模式的计划 / 状态机 / 热身会话，不清空、不重新 hydrate，
     // 切换「今日复习 ↔ 今日练习」不再出现 loading。校验在 store 内后台完成。
-    const cached = activateCachedPlan(targetPackId, targetDate, planMode, planRunSeed > 0)
+    const cached = activateCachedPlan(targetPackId, targetDate, planMode, false)
     if (cached) {
       warmupSessionHydratedKeyRef.current = `today-warmup:${cached.runId}`
       setReviewRunNonce(0)
@@ -415,10 +413,10 @@ export function TodayTaskPage() {
     clearWarmupSession()
     setReviewRunNonce(0)
     let cancelled = false
-    loadToday(targetPackId, targetDate, planMode, planRunSeed > 0)
+    loadToday(targetPackId, targetDate, planMode, false)
       .then(() => { if (cancelled) return })
     return () => { cancelled = true }
-  }, [activateCachedPlan, clearWarmupSession, currentPlanReusable, loadToday, loginRestorePending, targetPackId, targetDate, planMode, planRunSeed])
+  }, [activateCachedPlan, clearWarmupSession, currentPlanReusable, loadToday, loginRestorePending, targetPackId, targetDate, planMode])
 
   // 当前模式加载完成后，在应用空闲时预热另一个模式：随后点 Tab 命中缓存、同步切换。
   // 抽屉打开（正在作答）时不做，避免和作答争抢主线程/数据库。
@@ -601,7 +599,6 @@ export function TodayTaskPage() {
       return next
     })
     setRehearsalAll(false)
-    setPlanRunSeed(0)
     setCurrentIdx(0)
     setDrawerOpen(false)
     setWeakReviewPromptOpen(false)
@@ -638,18 +635,23 @@ export function TodayTaskPage() {
     }
   }, [isOnline, loadToday, manualSyncing, planMode, refreshPendingSyncBadge, session?.user?.id, targetDate, targetPackId, waitForPendingWrites])
 
-  const startNewPracticeSet = useCallback(() => {
+  const startNewPracticeSet = useCallback(async () => {
+    if (loading) return
+    const previousRunId = plan?.runId ?? null
     closeSession()
     setRehearsalAll(false)
-    setPlanRunSeed(Date.now())
-    setCurrentIdx(0)
     setDrawerOpen(false)
     setWeakReviewPromptOpen(false)
     setPlaylistOpen(false)
     setRecordsOpen(false)
+    const nextPlan = await loadToday(targetPackId, targetDate, 'practice', true)
+    if (nextPlan && (nextPlan.scheduledItemIds.length === 0 || (previousRunId && nextPlan.runId === previousRunId))) {
+      toast.info(t('todayTask.noMoreNewPractice'))
+      return
+    }
+    setCurrentIdx(0)
     setReviewRunNonce(0)
-    clearWarmupSession()
-  }, [clearWarmupSession, closeSession])
+  }, [closeSession, loadToday, loading, plan?.runId, t, targetDate, targetPackId])
 
   const startRePractice = useCallback(() => {
     closeSession()
@@ -1698,8 +1700,9 @@ export function TodayTaskPage() {
           {!isReviewMode && allDone && weakStepIds.size === 0 && !reviewRoundActive && (
             <button
               type="button"
-              onClick={startNewPracticeSet}
-              className="mt-2 flex w-full items-center justify-center gap-1 rounded-md bg-muted/60 px-3 py-1.5 text-[11px] font-medium text-muted-foreground transition-colors hover:bg-muted active:scale-[0.99]"
+              disabled={loading}
+              onClick={() => { void startNewPracticeSet() }}
+              className="mt-2 flex w-full items-center justify-center gap-1 rounded-md bg-muted/60 px-3 py-1.5 text-[11px] font-medium text-muted-foreground transition-colors hover:bg-muted active:scale-[0.99] disabled:opacity-50"
             >
               {dailyPracticeRandomOrder ? t('todayTask.randomAgain') : t('todayTask.practiceAgain')}
               <ArrowRight className="size-3.5" />

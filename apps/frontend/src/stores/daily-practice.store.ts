@@ -35,7 +35,7 @@ interface DailyPracticeState {
   submitting: boolean
   /** 后台校验发现缓存失效并重建时递增，页面据此重新恢复热身会话。 */
   reloadEpoch: number
-  loadToday: (targetPackId?: string | null, targetDate?: string | null, mode?: DailyPracticePlanMode, forceNew?: boolean) => Promise<void>
+  loadToday: (targetPackId?: string | null, targetDate?: string | null, mode?: DailyPracticePlanMode, forceNew?: boolean) => Promise<DailyPracticePlan | null>
   /**
    * 同步切换到已缓存的计划（含状态机 / 热身会话内存快照），命中返回该 plan，
    * 未命中返回 null（调用方回退到 loadToday）。命中后在后台做轻量校验。
@@ -262,19 +262,42 @@ export const useDailyPracticeStore = create<DailyPracticeState>((set, get) => ({
           if (cachedFacts) {
             const hydrated = await hydratePlanIntoStore(cachedPlan)
             set({ plan: hydrated, plansByMode: { ...get().plansByMode, [cacheKey]: hydrated }, loading: false })
-            return
+            return hydrated
           }
         }
       }
       // 离线优先：构建计划纯本地；本地上传 / 服务端拉取统一由同步机制
       // （手动同步按钮 / 自动同步 / 登录同步）负责。
       const plan = await dailyPracticeRepository.buildTodayPlan(targetPackId, targetDate, mode, { forceNew })
+      const previousPlan = get().plan
+      if (
+        forceNew
+        && plan.scheduledItemIds.length === 0
+        && previousPlan
+        && previousPlan.scheduledItemIds.length > 0
+        && previousPlan.mode === mode
+        && previousPlan.date === plan.date
+      ) {
+        const preserved: DailyPracticePlan = {
+          ...previousPlan,
+          practicePoolCount: plan.practicePoolCount,
+          availableReviewCount: plan.availableReviewCount,
+        }
+        set((state) => ({
+          plan: preserved,
+          plansByMode: { ...state.plansByMode, [cacheKey]: preserved },
+          loading: false,
+        }))
+        return preserved
+      }
       const hydrated = await hydratePlanIntoStore(plan)
       if (hydrated.scheduledItemIds.length === 0) emptyPlanStamps.set(cacheKey, stampBeforeBuild)
       else emptyPlanStamps.delete(cacheKey)
       set({ plan: hydrated, plansByMode: { ...get().plansByMode, [cacheKey]: hydrated }, loading: false })
+      return hydrated
     } catch (error: any) {
       set({ error: error?.message || '加载失败', loading: false, plan: null })
+      return null
     }
   },
 
