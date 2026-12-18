@@ -1,5 +1,5 @@
 import { showRequestError } from '@/lib/request-feedback'
-import { useEffect, useState, useCallback, useMemo } from 'react'
+import { useEffect, useState, useCallback, useMemo, type ComponentType } from 'react'
 import { useTranslation } from 'react-i18next'
 import { Link } from 'react-router-dom'
 import { AlertCircle, BookOpen, CheckCircle2, ChevronRight, Download, Loader2, RotateCcw, X } from 'lucide-react'
@@ -21,32 +21,33 @@ import { useDailyPracticeStore } from '@/stores/daily-practice.store'
 import { usePackDisplayUrl } from '@/hooks/use-pack-display-url'
 import { displayLearningUnitLocation } from '../lib/learning-unit-display'
 
-const retainedCovers = new Map<string, HTMLImageElement>()
-
-function retainCover(src: string) {
-  if (retainedCovers.has(src)) return
-  const image = new Image()
-  image.decoding = 'sync'
-  image.src = src
-  retainedCovers.set(src, image)
-}
-
 function PlanCoverImage({
   src,
   packId,
   alt,
-  onError,
+  icon: Icon,
 }: {
-  src: string
+  src?: string | null
   packId: string
   alt: string
-  onError: () => void
+  icon: ComponentType<{ className?: string }>
 }) {
-  const resolvedSrc = usePackDisplayUrl(src, packId) || src
+  const resolvedSrc = usePackDisplayUrl(src, packId)
+  const [imgFailed, setImgFailed] = useState(false)
+  const showCover = Boolean(resolvedSrc) && !imgFailed
 
   useEffect(() => {
-    retainCover(resolvedSrc)
+    setImgFailed(false)
   }, [resolvedSrc])
+
+  if (!showCover || !resolvedSrc) {
+    return (
+      <>
+        <div className="absolute inset-x-0 bottom-0 h-1/2 bg-background/20" />
+        <Icon className="relative size-7" />
+      </>
+    )
+  }
 
   return (
     <img
@@ -55,11 +56,7 @@ function PlanCoverImage({
       className="absolute inset-0 size-full object-cover"
       loading="eager"
       decoding="sync"
-      onLoad={() => retainCover(resolvedSrc)}
-      onError={() => {
-        retainedCovers.delete(resolvedSrc)
-        onError()
-      }}
+      onError={() => setImgFailed(true)}
     />
   )
 }
@@ -241,9 +238,7 @@ function InProgressUnitCard({
   const [confirmSwitch, setConfirmSwitch] = useState(false)
   const [switchingPractice, setSwitchingPractice] = useState(false)
   const [markingComplete, setMarkingComplete] = useState(false)
-  const [imgFailed, setImgFailed] = useState(false)
   const Icon = getCategoryIcon(unit.categoryName)
-  const showCover = unit.coverImage && !imgFailed
   const needsDownload = !isPackDownloaded
   const pct = Math.max(0, Math.min(100, unit.completionPercent ?? 0))
   const manualCompletionReady = unit.completion?.kind === 'manual'
@@ -355,14 +350,7 @@ function InProgressUnitCard({
           )}
         >
           <div className="relative flex aspect-square size-[72px] shrink-0 items-center justify-center overflow-hidden rounded-md bg-gradient-to-br from-sky-100 via-emerald-50 to-amber-100 text-primary dark:from-sky-950/50 dark:via-emerald-950/30 dark:to-amber-950/40">
-            {showCover ? (
-              <PlanCoverImage src={unit.coverImage!} packId={unit.id} alt={unit.title} onError={() => setImgFailed(true)} />
-            ) : (
-              <>
-                <div className="absolute inset-x-0 bottom-0 h-1/2 bg-background/20" />
-                <Icon className="relative size-7" />
-              </>
-            )}
+            <PlanCoverImage src={unit.coverImage} packId={unit.id} alt={unit.title} icon={Icon} />
           </div>
 
           <div className="min-w-0 flex-1">
@@ -531,10 +519,8 @@ function MyUnitCard({
   const pct = Math.max(0, Math.min(100, unit.completionPercent ?? 0))
   const isCompleted = unit.status === 'completed' || pct >= 100
   const Icon = isCompleted ? CheckCircle2 : getCategoryIcon(unit.categoryName)
-  const [imgFailed, setImgFailed] = useState(false)
   const [confirmRestart, setConfirmRestart] = useState(false)
   const [restarting, setRestarting] = useState(false)
-  const showCover = unit.coverImage && !imgFailed
   const progressText = completionProgressText(t, unit)
   const showCompletionLine = !(isCompleted && unit.completion?.kind === 'manual' && unit.completion.total <= 1)
   const downloadTask = useLearningStore((state) => state.downloadTasks.find((task) => task.packId === unit.id))
@@ -583,14 +569,7 @@ function MyUnitCard({
           'relative flex aspect-square size-[72px] shrink-0 items-center justify-center overflow-hidden rounded-md bg-gradient-to-br from-sky-100 via-emerald-50 to-amber-100 text-primary dark:from-sky-950/50 dark:via-emerald-950/30 dark:to-amber-950/40',
           isCompleted && 'from-slate-100 via-emerald-50 to-slate-100 text-emerald-600 opacity-80 dark:from-slate-900/70 dark:via-emerald-950/30 dark:to-slate-950/40',
         )}>
-          {showCover ? (
-            <PlanCoverImage src={unit.coverImage!} packId={unit.id} alt={unit.title} onError={() => setImgFailed(true)} />
-          ) : (
-            <>
-              <div className="absolute inset-x-0 bottom-0 h-1/2 bg-background/20" />
-              <Icon className="relative size-7" />
-            </>
-          )}
+          <PlanCoverImage src={unit.coverImage} packId={unit.id} alt={unit.title} icon={Icon} />
         </div>
         <div className="min-w-0 flex-1">
           <div className="flex items-start gap-2">

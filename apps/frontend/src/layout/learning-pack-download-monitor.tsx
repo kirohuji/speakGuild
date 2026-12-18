@@ -71,6 +71,10 @@ function PackTaskCover({ task }: { task: DownloadTask }) {
   const [imgFailed, setImgFailed] = useState(false)
   const showCover = Boolean(coverUrl) && !imgFailed
 
+  useEffect(() => {
+    setImgFailed(false)
+  }, [coverUrl])
+
   return (
     <div className="relative flex aspect-square size-[44px] shrink-0 items-center justify-center overflow-hidden rounded-md bg-gradient-to-br from-sky-100 via-emerald-50 to-amber-100 text-primary dark:from-sky-950/50 dark:via-emerald-950/30 dark:to-amber-950/40">
       {showCover ? (

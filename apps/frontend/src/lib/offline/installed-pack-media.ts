@@ -1,6 +1,8 @@
 import { Capacitor } from '@capacitor/core'
+import { Directory, Filesystem } from '@capacitor/filesystem'
 import type { StoryEpisodePlayerData } from '@/features/learning/api/learning-api'
 import { createFileAssetReference, fileAssetIdFromUrl, resolveFileAssetUrl } from '@/lib/file-asset-reference'
+import { hasAppFilesystem } from '@/lib/native'
 import { OFFLINE_RESOURCE_MISSING } from '@/lib/offline/asset-cache.service'
 import { deferredPackAssetService } from '@/lib/offline/deferred-pack-asset.service'
 import { localDb } from '@/lib/offline/unified-storage'
@@ -91,9 +93,36 @@ function manifestAssetFor(assets: PackManifestAsset[], identity: MediaIdentity) 
 
 async function playbackUrlForRow(id?: string | null): Promise<string | undefined> {
   if (!id) return undefined
-  const row = await localDb.get<{ localUri?: string | null; assetId?: string | null; status?: string }>('local_assets', id)
-  if (row?.status === 'ready' && isInstalledPlaybackUrl(row.localUri)) {
-    return toWebViewPlaybackUrl(row.localUri)
+  const row = await localDb.get<{
+    localUri?: string | null
+    localPath?: string | null
+    assetId?: string | null
+    status?: string
+  }>('local_assets', id)
+  if (row?.status === 'ready') {
+    // Relative localPath is the source of truth. Absolute localUri can retain a
+    // previous iOS container UUID after reinstall/live-reload and break <img>.
+    if (hasAppFilesystem() && row.localPath) {
+      try {
+        await Filesystem.stat({ path: row.localPath, directory: Directory.Data })
+        const fresh = await Filesystem.getUri({ path: row.localPath, directory: Directory.Data })
+        if (row.localUri !== fresh.uri) {
+          await localDb.put('local_assets', {
+            ...row,
+            localUri: fresh.uri,
+            lastAccessedAt: new Date().toISOString(),
+          })
+        }
+        return toWebViewPlaybackUrl(fresh.uri)
+      } catch {
+        await localDb.delete('local_assets', id)
+        if (row.assetId && row.assetId !== id) return playbackUrlForRow(row.assetId)
+        return undefined
+      }
+    }
+    if (isInstalledPlaybackUrl(row.localUri)) {
+      return toWebViewPlaybackUrl(row.localUri)
+    }
   }
   if (row?.assetId && row.assetId !== id) return playbackUrlForRow(row.assetId)
   return undefined
