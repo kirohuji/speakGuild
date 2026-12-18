@@ -108,6 +108,8 @@ const config: CapacitorConfig = {
     CapacitorUpdater: {
       autoUpdate: false,                // 关闭自动检查，完全由 updater.ts 手动控制（兼容旧原生壳 boolean 校验）
       updateUrl: '',                    // 显式清空，阻止旧壳或意外路径回退到 Capgo 云端默认地址
+      statsUrl: '',                     // 关闭向 Capgo 云端上报统计，避免自托管场景触发 429 限流
+      channelUrl: '',                   // 关闭向 Capgo 云端请求频道信息
       allowManualBundleError: true,     // 允许手动模式通过 setBundleError 取消已下架的待生效包
       keepUrlPathAfterReload: true,     // 重载时保留当前 Hash 路由，避免强制跳回首页
       appReadyTimeout: 10000,           // 10 秒内必须调用 notifyAppReady，否则回滚

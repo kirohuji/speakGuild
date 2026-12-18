@@ -59,15 +59,12 @@ const IMMEDIATE_TAGS = new Set([
   'crash-recovery',
   'appState',
   'ota.snapshot',
-  'ota.bundles',
   'ota.appReady',
   'ota.set',
   'ota.setNext',
   'ota.updateAvailable',
   'ota.downloadFailed',
-  'bridge.call',
   'bridge.err',
-  'bridge.event',
 ])
 
 const IGNORED_BRIDGE_PLUGINS = new Set([
@@ -784,7 +781,6 @@ function captureOtaSnapshotOnce(): void {
         nextBundle,
         autoUpdateEnabled,
         autoUpdateAvailable,
-        channel,
         listRes,
         appInfo,
         devInfo,
@@ -795,7 +791,6 @@ function captureOtaSnapshotOnce(): void {
         settled(() => CapacitorUpdater.getNextBundle()),
         settled(() => CapacitorUpdater.isAutoUpdateEnabled()),
         settled(() => CapacitorUpdater.isAutoUpdateAvailable()),
-        settled(() => CapacitorUpdater.getChannel()),
         settled(() => CapacitorUpdater.list()),
         settled(() => App.getInfo()),
         settled(() => Device.getInfo()),
@@ -810,7 +805,6 @@ function captureOtaSnapshotOnce(): void {
             builtin: builtinVersion,
             autoUpdate: autoUpdateEnabled,
             autoUpdateAvail: autoUpdateAvailable,
-            channel,
             next:
               nextBundle && !('err' in nextBundle)
                 ? { id: nextBundle.id, v: nextBundle.version, s: nextBundle.status }
