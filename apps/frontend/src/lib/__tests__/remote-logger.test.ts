@@ -135,10 +135,63 @@ describe('remote-logger', () => {
     expect(recovery.sessionId).toBe('old-sess')
     expect(recovery.entries[0].message).toBe('last-breath')
 
-    // After pagehide, buffer should be marked inactive
+    // After pagehide, buffer should stay inactive even if visibilitychange=hidden or a log follows
     window.dispatchEvent(new Event('pagehide'))
+    Object.defineProperty(document, 'visibilityState', { value: 'hidden', configurable: true })
+    document.dispatchEvent(new Event('visibilitychange'))
+    console.log('late-log-after-pagehide')
     const persisted = JSON.parse(localStorage.getItem('manyu-remote-log-buffer') || '{}')
     expect(persisted.active).toBe(false)
+    Object.defineProperty(document, 'visibilityState', { value: 'visible', configurable: true })
+  })
+
+  it('traces and restores Capacitor bridge methods only while active', async () => {
+    mocks.platform = 'ios'
+    const origToNative = vi.fn(() => 'cb-1')
+    const origFromNative = vi.fn()
+    const origTriggerEvent = vi.fn(() => true)
+    const cap = {
+      toNative: origToNative,
+      fromNative: origFromNative,
+      triggerEvent: origTriggerEvent,
+    }
+    ;(window as unknown as { Capacitor?: typeof cap }).Capacitor = cap
+
+    initRemoteLogger()
+    // Pending mode must not touch the native bridge
+    expect(cap.toNative).toBe(origToNative)
+
+    fetchMock.mockResolvedValue(jsonResponse({ data: { accepted: true, enabled: true, expiresAt: new Date(Date.now() + 60_000).toISOString(), count: 1 } }))
+    await syncRemoteLogConfig('user-1')
+    await flushMicrotasks()
+
+    expect(cap.toNative).not.toBe(origToNative)
+    cap.toNative('CapacitorUpdater', 'notifyAppReady', {}, undefined)
+    cap.toNative('Console', 'log', {}, undefined)
+    cap.fromNative({ pluginId: 'CapacitorUpdater', methodName: 'notifyAppReady', success: true, data: { ok: 1 } })
+    cap.triggerEvent('appReady', 'window', { status: 'ok' })
+
+    expect(origToNative).toHaveBeenCalledTimes(2)
+    expect(origFromNative).toHaveBeenCalledTimes(1)
+    expect(origTriggerEvent).toHaveBeenCalledTimes(1)
+
+    await flushMicrotasks()
+    vi.advanceTimersByTime(600)
+    await flushMicrotasks()
+
+    const messages = fetchMock.mock.calls
+      .filter(([, init]) => init?.method === 'POST')
+      .flatMap(([, init]) => JSON.parse(String(init.body)).entries.map((e: { message: string }) => e.message))
+    expect(messages.some((m) => m.includes('-> CapacitorUpdater.notifyAppReady'))).toBe(true)
+    expect(messages.some((m) => m.includes('Console.log'))).toBe(false)
+    expect(messages.some((m) => m.includes('<- CapacitorUpdater.notifyAppReady'))).toBe(true)
+    expect(messages.some((m) => m.includes('evt appReady'))).toBe(true)
+
+    stopRemoteLogger(true)
+    expect(cap.toNative).toBe(origToNative)
+    expect(cap.fromNative).toBe(origFromNative)
+    expect(cap.triggerEvent).toBe(origTriggerEvent)
+    delete (window as unknown as { Capacitor?: typeof cap }).Capacitor
   })
 
   it('skips capturing completely on admin hash routes', async () => {

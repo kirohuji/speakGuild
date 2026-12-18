@@ -32,7 +32,7 @@ import { useLearningStore } from '@/stores/learning.store';
 import { useAppUpdateStore } from '@/stores/app-update.store';
 import { isDevHost } from '@/lib/dev-host';
 import { localDb } from '@/lib/offline/unified-storage';
-import { syncRemoteLogConfig } from '@/lib/remote-logger';
+import { logDiagnosticEvent, syncRemoteLogConfig } from '@/lib/remote-logger';
 import { getCurrentSessionSnapshot } from '@/providers/auth-session';
 
 const capabilities: NativeCapabilities = {
@@ -99,6 +99,7 @@ export function NativeBridgeProvider({ children }: { children: React.ReactNode }
     // ── 延迟的重任务（避免竞争首帧渲染）──
     const t1 = mobile
       ? setTimeout(() => {
+          logDiagnosticEvent('native', 'startup timer t1 (+10s) checkPackUpdates');
           void useLearningStore.getState().checkPackUpdates(true).catch((err) => {
             console.warn('[NativeBridge] Startup learning pack check failed:', err);
           });
@@ -106,6 +107,7 @@ export function NativeBridgeProvider({ children }: { children: React.ReactNode }
       : null;
 
     const t2 = setTimeout(() => {
+      logDiagnosticEvent('native', 'startup timer t2 (+15s) updater.checkUpdate');
       void capabilities.updater.checkUpdate().catch((err) => {
         console.warn('[NativeBridge] Startup checkUpdate failed:', err);
       });

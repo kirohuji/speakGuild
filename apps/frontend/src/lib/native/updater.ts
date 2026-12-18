@@ -325,12 +325,14 @@ class UpdaterService implements UpdaterAPI {
 
     if (data.isMandatory) {
       console.log(`[Updater] 🔥 Mandatory — applying NOW: v${data.version}`);
+      logDiagnosticEvent('ota', `mandatory CapacitorUpdater.set v${data.version} id=${bundle.id}`, undefined, 'warn');
       this.emitStage('applyingUpdate');
       await CapacitorUpdater.set({ id: bundle.id });
       return;
     }
 
     console.log(`[Updater] 📦 Normal — set as next bundle: v${data.version}`);
+    logDiagnosticEvent('ota', `normal CapacitorUpdater.next v${data.version} id=${bundle.id}`);
     this.emitStage('preparingNextLaunch');
     await CapacitorUpdater.next({ id: bundle.id });
     writePendingDownloadedUpdate({
@@ -367,6 +369,7 @@ class UpdaterService implements UpdaterAPI {
       if (currentId && nextId === currentId) return;
       // Capgo delete() refuses active `next` unless marked error first,
       // and next({ id: currentId }) would demote current to PENDING.
+      logDiagnosticEvent('ota', `clearPendingNativeBundle nextId=${nextId} currentId=${currentId ?? ''}`, undefined, 'warn');
       await CapacitorUpdater.setBundleError({ id: nextId });
       await CapacitorUpdater.delete({ id: nextId });
     } catch (err) {
@@ -376,6 +379,7 @@ class UpdaterService implements UpdaterAPI {
 
   /** 应用待生效 bundle 并重启 Web 层；Web 或插件失败时回退 window.location.reload */
   async reload(): Promise<void> {
+    logDiagnosticEvent('ota', `updater.reload called`, new Error('reload-trace').stack?.split('\n').slice(1, 4).join(' <- '), 'warn');
     if (isElectron()) {
       try {
         await LiveUpdate.reload();

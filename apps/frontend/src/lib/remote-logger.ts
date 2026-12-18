@@ -49,7 +49,69 @@ const FLUSH_INTERVAL_MS = 500
 const FLUSH_BATCH_SIZE = 10
 const PERSIST_THROTTLE_MS = 500
 const MAX_MESSAGE_LENGTH = 1024
-const IMMEDIATE_TAGS = new Set(['boot', 'appReloaded', 'updateFailed', 'pagehide', 'crash-recovery'])
+const IMMEDIATE_TAGS = new Set([
+  'boot',
+  'appReloaded',
+  'updateFailed',
+  'pagehide',
+  'beforeunload',
+  'freeze',
+  'crash-recovery',
+  'appState',
+  'ota.snapshot',
+  'ota.bundles',
+  'ota.appReady',
+  'ota.set',
+  'ota.setNext',
+  'ota.updateAvailable',
+  'ota.downloadFailed',
+  'bridge.call',
+  'bridge.err',
+  'bridge.event',
+])
+
+const IGNORED_BRIDGE_PLUGINS = new Set([
+  'Console',
+  'CapacitorHttp',
+  'CapacitorCookies',
+  'Preferences',
+  'CapacitorSQLite',
+  'Filesystem',
+])
+
+const TRACE_RESPONSE_PLUGINS = new Set([
+  'CapacitorUpdater',
+  'LiveUpdate',
+  'App',
+  'SplashScreen',
+  'Browser',
+])
+
+const UPDATER_STACK_METHODS = new Set([
+  'reload',
+  'set',
+  'reset',
+  'next',
+  'setBundleError',
+  'delete',
+  'download',
+  'setChannel',
+])
+
+const CAPGO_ALL_EVENTS = [
+  'appReloaded',
+  'appReady',
+  'updateFailed',
+  'downloadFailed',
+  'updateAvailable',
+  'downloadComplete',
+  'noNeedUpdate',
+  'updateCheckResult',
+  'set',
+  'setNext',
+  'breakingAvailable',
+  'majorAvailable',
+] as const
 
 const BEARER_PATTERN = /\bBearer\s+[A-Za-z0-9._~+/=-]+/gi
 const SECRET_KV_PATTERN =
@@ -68,6 +130,9 @@ let deviceMetaLoading = false
 let deviceMetaLoaded = false
 let crashRecoveryChecked = false
 let inHook = false
+let inBridgeHook = false
+let pageHidden = false
+let otaSnapshotLogged = false
 
 let pendingEntries: RemoteLogEntry[] = []
 let pendingTimer: ReturnType<typeof setTimeout> | null = null
@@ -82,6 +147,10 @@ let consoleWrapped = false
 let globalListenersAttached = false
 let capgoListenersAttached = false
 let capgoHandles: Array<{ remove: () => Promise<void> | void }> = []
+let appListenersAttached = false
+let appHandles: Array<{ remove: () => Promise<void> | void }> = []
+let bridgeTraceAttached = false
+let restoreBridgeFns: Array<() => void> = []
 
 function apiBaseUrl(): string {
   return (import.meta.env.VITE_API_BASE_URL || '/api/v1/manyu').replace(/\/$/, '')
@@ -109,6 +178,61 @@ function getOrReadDeviceId(): string | undefined {
 function currentRoute(): string {
   if (typeof window === 'undefined') return ''
   return window.location.hash || window.location.pathname || ''
+}
+
+function uptimeMs(): number {
+  if (typeof performance !== 'undefined' && typeof performance.now === 'function') {
+    return Math.round(performance.now())
+  }
+  return -1
+}
+
+function currentHref(): string {
+  if (typeof window === 'undefined') return ''
+  return redactSensitiveText(window.location.href || '').slice(0, 200)
+}
+
+function currentNavType(): string {
+  try {
+    if (typeof performance === 'undefined' || typeof performance.getEntriesByType !== 'function') {
+      return 'unknown'
+    }
+    const nav = performance.getEntriesByType('navigation')[0] as PerformanceNavigationTiming | undefined
+    return nav?.type || 'unknown'
+  } catch {
+    return 'unknown'
+  }
+}
+
+function shortCallerStack(skip = 2, limit = 3): string {
+  try {
+    const raw = new Error().stack
+    if (!raw) return ''
+    return raw
+      .split('\n')
+      .map((line) => line.trim())
+      .filter((line) => line && !line.startsWith('Error'))
+      .slice(skip, skip + limit)
+      .join(' <- ')
+      .slice(0, 320)
+  } catch {
+    return ''
+  }
+}
+
+function readCapgoWebViewSession(): string {
+  try {
+    const raw = localStorage.getItem('CapacitorUpdater.webViewSession')
+    if (!raw) return 'none'
+    const parsed = JSON.parse(raw) as { id?: string; active?: boolean; updated_at?: string }
+    return JSON.stringify({
+      id: typeof parsed?.id === 'string' ? parsed.id.slice(0, 24) : undefined,
+      active: parsed?.active,
+      updatedAt: parsed?.updated_at,
+    })
+  } catch {
+    return 'err'
+  }
 }
 
 export function redactSensitiveText(input: string): string {
@@ -322,15 +446,23 @@ const onUnhandledRejection = (event: PromiseRejectionEvent) => {
 
 const onVisibilityChange = () => {
   const state = typeof document !== 'undefined' ? document.visibilityState : 'unknown'
-  recordEntry('info', `visibility=${state}`, 'visibility')
+  recordEntry('info', `visibility=${state} uptimeMs=${uptimeMs()} pageHidden=${pageHidden}`, 'visibility')
   if (state === 'hidden' && mode === 'active') {
-    schedulePersist(true)
+    if (!pageHidden) {
+      schedulePersist(true)
+    }
     void flushQueue(true)
   }
 }
 
 const onPageHide = (event: PageTransitionEvent) => {
-  recordEntry('info', `pagehide persisted=${Boolean(event.persisted)}`, 'pagehide')
+  pageHidden = true
+  const vis = typeof document !== 'undefined' ? document.visibilityState : 'unknown'
+  recordEntry(
+    'info',
+    `pagehide persisted=${Boolean(event.persisted)} visibility=${vis} uptimeMs=${uptimeMs()} nav=${currentNavType()} href=${currentHref()}`,
+    'pagehide',
+  )
   if (mode === 'active') {
     if (persistTimer) {
       clearTimeout(persistTimer)
@@ -341,12 +473,65 @@ const onPageHide = (event: PageTransitionEvent) => {
   }
 }
 
+const onPageShow = (event: PageTransitionEvent) => {
+  pageHidden = false
+  if (mode === 'active') {
+    recordEntry('info', `pageshow persisted=${Boolean(event.persisted)} uptimeMs=${uptimeMs()}`, 'pageshow')
+  }
+}
+
+const onBeforeUnload = () => {
+  recordEntry('warn', `beforeunload uptimeMs=${uptimeMs()} href=${currentHref()}`, 'beforeunload')
+  if (mode === 'active') {
+    void flushQueue(true)
+  }
+}
+
+const onFreeze = () => {
+  recordEntry('warn', `freeze uptimeMs=${uptimeMs()}`, 'freeze')
+  if (mode === 'active') {
+    void flushQueue(true)
+  }
+}
+
+const onDocumentResume = () => {
+  if (mode === 'active') {
+    recordEntry('info', `document.resume uptimeMs=${uptimeMs()}`, 'resume')
+  }
+}
+
+const onWindowFocus = () => {
+  if (mode === 'active') {
+    recordEntry('info', `window.focus uptimeMs=${uptimeMs()}`, 'focus')
+  }
+}
+
+const onWindowBlur = () => {
+  if (mode === 'active') {
+    recordEntry('info', `window.blur uptimeMs=${uptimeMs()}`, 'blur')
+  }
+}
+
+const onRouteChange = () => {
+  if (mode === 'active') {
+    recordEntry('info', `route=${currentRoute()} uptimeMs=${uptimeMs()}`, 'route')
+  }
+}
+
 function attachGlobalListeners(): void {
   if (globalListenersAttached || typeof window === 'undefined') return
   window.addEventListener('error', onWindowError)
   window.addEventListener('unhandledrejection', onUnhandledRejection)
   document.addEventListener('visibilitychange', onVisibilityChange)
   window.addEventListener('pagehide', onPageHide)
+  window.addEventListener('pageshow', onPageShow)
+  window.addEventListener('beforeunload', onBeforeUnload)
+  document.addEventListener('freeze', onFreeze)
+  document.addEventListener('resume', onDocumentResume)
+  window.addEventListener('focus', onWindowFocus)
+  window.addEventListener('blur', onWindowBlur)
+  window.addEventListener('hashchange', onRouteChange)
+  window.addEventListener('popstate', onRouteChange)
   globalListenersAttached = true
 }
 
@@ -356,6 +541,14 @@ function detachGlobalListeners(): void {
   window.removeEventListener('unhandledrejection', onUnhandledRejection)
   document.removeEventListener('visibilitychange', onVisibilityChange)
   window.removeEventListener('pagehide', onPageHide)
+  window.removeEventListener('pageshow', onPageShow)
+  window.removeEventListener('beforeunload', onBeforeUnload)
+  document.removeEventListener('freeze', onFreeze)
+  document.removeEventListener('resume', onDocumentResume)
+  window.removeEventListener('focus', onWindowFocus)
+  window.removeEventListener('blur', onWindowBlur)
+  window.removeEventListener('hashchange', onRouteChange)
+  window.removeEventListener('popstate', onRouteChange)
   globalListenersAttached = false
 }
 
@@ -368,23 +561,46 @@ function attachCapgoListeners(): void {
         capgoListenersAttached = false
         return
       }
-      const handles = await Promise.all([
-        CapacitorUpdater.addListener('appReloaded', () => {
-          recordEntry('warn', 'CapacitorUpdater appReloaded', 'appReloaded')
-        }),
-        CapacitorUpdater.addListener('updateFailed', (state: unknown) => {
-          recordEntry('error', formatMessage(['CapacitorUpdater updateFailed', state]), 'updateFailed')
-        }),
-        CapacitorUpdater.addListener('set', (state: unknown) => {
-          recordEntry('info', formatMessage(['CapacitorUpdater set', state]), 'ota.set')
-        }),
-      ])
+      const addAnyListener = CapacitorUpdater.addListener.bind(CapacitorUpdater) as (
+        eventName: string,
+        listenerFunc: (state: unknown) => void,
+      ) => Promise<{ remove: () => Promise<void> | void }>
+
+      const results = await Promise.allSettled(
+        CAPGO_ALL_EVENTS.map((eventName) =>
+          addAnyListener(eventName, (state: unknown) => {
+            const level: RemoteLogLevel =
+              eventName === 'updateFailed' || eventName === 'downloadFailed'
+                ? 'error'
+                : eventName === 'appReloaded' || eventName === 'breakingAvailable'
+                  ? 'warn'
+                  : 'info'
+            const tag = eventName === 'appReloaded' || eventName === 'updateFailed' ? eventName : `ota.${eventName}`
+            const msg =
+              state === undefined
+                ? `CapacitorUpdater ${eventName} uptimeMs=${uptimeMs()}`
+                : formatMessage([`CapacitorUpdater ${eventName} uptimeMs=${uptimeMs()}`, state])
+            recordEntry(level, msg, tag)
+          }),
+        ),
+      )
+
+      const handles: Array<{ remove: () => Promise<void> | void }> = []
+      const failed: string[] = []
+      results.forEach((res, idx) => {
+        if (res.status === 'fulfilled') handles.push(res.value)
+        else failed.push(CAPGO_ALL_EVENTS[idx])
+      })
+
       if (mode !== 'active') {
         handles.forEach((h) => void Promise.resolve(h.remove()).catch(() => undefined))
         capgoListenersAttached = false
         return
       }
       capgoHandles = handles
+      if (failed.length > 0) {
+        recordEntry('warn', `capgo listener skipped: ${failed.join(',')}`, 'ota.listeners')
+      }
     })
     .catch((err) => {
       capgoListenersAttached = false
@@ -397,6 +613,240 @@ function detachCapgoListeners(): void {
   capgoHandles = []
   capgoListenersAttached = false
   handles.forEach((h) => void Promise.resolve(h.remove()).catch(() => undefined))
+}
+
+function attachAppListeners(): void {
+  if (appListenersAttached || (!isCapacitorMobile() && !isElectron())) return
+  appListenersAttached = true
+  void import('@capacitor/app')
+    .then(async ({ App }) => {
+      if (mode !== 'active') {
+        appListenersAttached = false
+        return
+      }
+      const results = await Promise.allSettled([
+        App.addListener('appStateChange', (state) => {
+          recordEntry('info', `App.appStateChange isActive=${state?.isActive} uptimeMs=${uptimeMs()}`, 'appState')
+        }),
+        App.addListener('pause', () => {
+          recordEntry('info', `App.pause uptimeMs=${uptimeMs()}`, 'appState')
+        }),
+        App.addListener('resume', () => {
+          recordEntry('info', `App.resume uptimeMs=${uptimeMs()}`, 'appState')
+        }),
+        App.addListener('appUrlOpen', (data) => {
+          recordEntry('warn', formatMessage([`App.appUrlOpen uptimeMs=${uptimeMs()}`, data]), 'appState')
+        }),
+        App.addListener('appRestoredResult', (data) => {
+          recordEntry('info', formatMessage([`App.appRestoredResult uptimeMs=${uptimeMs()}`, data]), 'appState')
+        }),
+      ])
+      const handles: Array<{ remove: () => Promise<void> | void }> = []
+      results.forEach((r) => {
+        if (r.status === 'fulfilled') handles.push(r.value)
+      })
+      if (mode !== 'active') {
+        handles.forEach((h) => void Promise.resolve(h.remove()).catch(() => undefined))
+        appListenersAttached = false
+        return
+      }
+      appHandles = handles
+    })
+    .catch((err) => {
+      appListenersAttached = false
+      warnInternal('failed to attach App listeners', err)
+    })
+}
+
+function detachAppListeners(): void {
+  const handles = appHandles
+  appHandles = []
+  appListenersAttached = false
+  handles.forEach((h) => void Promise.resolve(h.remove()).catch(() => undefined))
+}
+
+function attachBridgeTrace(): void {
+  if (bridgeTraceAttached || typeof window === 'undefined' || (!isCapacitorMobile() && !isElectron())) return
+  const cap = (window as unknown as { Capacitor?: Record<string, unknown> }).Capacitor
+  if (!cap || typeof cap !== 'object') return
+
+  const wrapMethod = (key: 'toNative' | 'fromNative' | 'triggerEvent', factory: (orig: (...args: any[]) => any) => (...args: any[]) => any) => {
+    try {
+      const orig = cap[key]
+      const desc = Object.getOwnPropertyDescriptor(cap, key)
+      if (typeof orig !== 'function' || (desc && desc.writable === false && !desc.set)) return
+      const wrapped = factory(orig as (...args: any[]) => any)
+      cap[key] = wrapped
+      restoreBridgeFns.push(() => {
+        try {
+          if (cap[key] === wrapped) cap[key] = orig
+        } catch {
+          // ignore
+        }
+      })
+    } catch {
+      // ignore if non-configurable
+    }
+  }
+
+  wrapMethod('toNative', (orig) => function tracedToNative(this: unknown, pluginName: string, methodName: string, options: unknown, storedCallback: unknown) {
+    if (mode === 'active' && !inBridgeHook && !IGNORED_BRIDGE_PLUGINS.has(pluginName)) {
+      inBridgeHook = true
+      try {
+        const parts = [`-> ${pluginName}.${methodName} uptimeMs=${uptimeMs()}`]
+        if (TRACE_RESPONSE_PLUGINS.has(pluginName) && options !== undefined && options !== null) {
+          parts.push(safeSerializeArg(options).slice(0, 220))
+        }
+        if ((pluginName === 'CapacitorUpdater' || pluginName === 'LiveUpdate') && UPDATER_STACK_METHODS.has(methodName)) {
+          const stack = shortCallerStack(2, 3)
+          if (stack) parts.push(`stack=${stack}`)
+        }
+        recordEntry('info', redactSensitiveText(parts.join(' ')), 'bridge.call')
+      } finally {
+        inBridgeHook = false
+      }
+    }
+    return orig.call(this, pluginName, methodName, options, storedCallback)
+  })
+
+  wrapMethod('fromNative', (orig) => function tracedFromNative(this: unknown, result: Record<string, unknown>) {
+    if (mode === 'active' && !inBridgeHook && result && typeof result === 'object') {
+      const pluginId = String(result.pluginId ?? '')
+      const methodName = String(result.methodName ?? '')
+      const hasError = Boolean(result.error)
+      if (!IGNORED_BRIDGE_PLUGINS.has(pluginId) && (hasError || TRACE_RESPONSE_PLUGINS.has(pluginId))) {
+        inBridgeHook = true
+        try {
+          const summary = hasError
+            ? `err=${safeSerializeArg(result.error).slice(0, 240)}`
+            : `ok=${String(result.success ?? true)} data=${safeSerializeArg(result.data).slice(0, 240)}`
+          recordEntry(
+            hasError ? 'error' : 'info',
+            redactSensitiveText(`<- ${pluginId}.${methodName} uptimeMs=${uptimeMs()} ${summary}`),
+            hasError ? 'bridge.err' : 'bridge.res',
+          )
+        } finally {
+          inBridgeHook = false
+        }
+      }
+    }
+    return orig.call(this, result)
+  })
+
+  wrapMethod('triggerEvent', (orig) => function tracedTriggerEvent(this: unknown, eventName: string, target: string, eventData: unknown) {
+    if (mode === 'active' && !inBridgeHook) {
+      inBridgeHook = true
+      try {
+        const extra = eventData !== undefined ? ` data=${safeSerializeArg(eventData).slice(0, 200)}` : ''
+        recordEntry(
+          'info',
+          redactSensitiveText(`evt ${eventName} target=${target} uptimeMs=${uptimeMs()}${extra}`),
+          'bridge.event',
+        )
+      } finally {
+        inBridgeHook = false
+      }
+    }
+    return orig.call(this, eventName, target, eventData)
+  })
+
+  bridgeTraceAttached = true
+}
+
+function detachBridgeTrace(): void {
+  const fns = restoreBridgeFns
+  restoreBridgeFns = []
+  bridgeTraceAttached = false
+  fns.forEach((fn) => fn())
+}
+
+function captureOtaSnapshotOnce(): void {
+  if (otaSnapshotLogged || !isCapacitorMobile()) return
+  otaSnapshotLogged = true
+  void Promise.all([
+    import('@capgo/capacitor-updater'),
+    import('@capacitor/app'),
+    import('@capacitor/device'),
+  ])
+    .then(async ([{ CapacitorUpdater }, { App }, { Device }]) => {
+      if (mode !== 'active') return
+      const settled = async <T,>(fn: () => Promise<T>): Promise<T | { err: string }> => {
+        try {
+          return await fn()
+        } catch (err) {
+          return { err: err instanceof Error ? err.message : String(err) }
+        }
+      }
+      const [
+        pluginVersion,
+        builtinVersion,
+        current,
+        nextBundle,
+        autoUpdateEnabled,
+        autoUpdateAvailable,
+        channel,
+        listRes,
+        appInfo,
+        devInfo,
+      ] = await Promise.all([
+        settled(() => CapacitorUpdater.getPluginVersion()),
+        settled(() => CapacitorUpdater.getBuiltinVersion()),
+        settled(() => CapacitorUpdater.current()),
+        settled(() => CapacitorUpdater.getNextBundle()),
+        settled(() => CapacitorUpdater.isAutoUpdateEnabled()),
+        settled(() => CapacitorUpdater.isAutoUpdateAvailable()),
+        settled(() => CapacitorUpdater.getChannel()),
+        settled(() => CapacitorUpdater.list()),
+        settled(() => App.getInfo()),
+        settled(() => Device.getInfo()),
+      ])
+
+      if (mode !== 'active') return
+      recordEntry(
+        'info',
+        formatMessage([
+          {
+            plugin: pluginVersion,
+            builtin: builtinVersion,
+            autoUpdate: autoUpdateEnabled,
+            autoUpdateAvail: autoUpdateAvailable,
+            channel,
+            next:
+              nextBundle && !('err' in nextBundle)
+                ? { id: nextBundle.id, v: nextBundle.version, s: nextBundle.status }
+                : nextBundle,
+            current:
+              current && !('err' in current)
+                ? {
+                    native: current.native,
+                    id: current.bundle?.id,
+                    v: current.bundle?.version,
+                    s: current.bundle?.status,
+                    dl: current.bundle?.downloaded,
+                  }
+                : current,
+            app: 'err' in appInfo ? appInfo : { v: appInfo.version, b: appInfo.build, id: appInfo.id },
+            dev: 'err' in devInfo ? devInfo : { model: devInfo.model, os: devInfo.osVersion },
+            href: currentHref(),
+            capgoSession: readCapgoWebViewSession(),
+          },
+        ]),
+        'ota.snapshot',
+      )
+
+      if (!('err' in listRes) && Array.isArray(listRes?.bundles)) {
+        const compact = listRes.bundles.map((b) => ({
+          id: b.id,
+          v: b.version,
+          s: b.status,
+          dl: b.downloaded,
+        }))
+        recordEntry('info', formatMessage([{ count: compact.length, bundles: compact }]), 'ota.bundles')
+      }
+    })
+    .catch((err) => {
+      warnInternal('captureOtaSnapshotOnce failed', err)
+    })
 }
 
 function loadDeviceMetaOnce(): void {
@@ -578,7 +1028,9 @@ function recordEntry(level: RemoteLogLevel, message: string, tag?: string): void
   sendQueue.push(entry)
 
   const immediate = level === 'error' || (tag !== undefined && IMMEDIATE_TAGS.has(tag))
-  schedulePersist(immediate)
+  if (!pageHidden) {
+    schedulePersist(immediate)
+  }
   scheduleFlush(immediate)
 }
 
@@ -602,7 +1054,10 @@ function activate(userId: string, expiresAt: number): void {
   wrapConsole()
   attachGlobalListeners()
   attachCapgoListeners()
+  attachAppListeners()
+  attachBridgeTrace()
   loadDeviceMetaOnce()
+  captureOtaSnapshotOnce()
 
   if (pendingEntries.length > 0) {
     for (const entry of pendingEntries) {
@@ -643,17 +1098,19 @@ export function initRemoteLogger(): void {
     return
   }
 
+  const bootMeta = `platform=${getPlatform()} route=${currentRoute()} nav=${currentNavType()} vis=${typeof document !== 'undefined' ? document.visibilityState : 'unknown'} href=${currentHref()}`
+
   const cached = readCachedConfig()
   if (cached) {
     activate(cached.userId, cached.expiresAt)
-    recordEntry('info', `boot (cached active) platform=${getPlatform()} route=${currentRoute()}`, 'boot')
+    recordEntry('info', `boot (cached active) ${bootMeta}`, 'boot')
     return
   }
 
   mode = 'pending'
   wrapConsole()
   attachGlobalListeners()
-  recordEntry('info', `boot (pending) platform=${getPlatform()} route=${currentRoute()}`, 'boot')
+  recordEntry('info', `boot (pending) ${bootMeta}`, 'boot')
 
   pendingTimer = setTimeout(() => {
     pendingTimer = null
@@ -731,9 +1188,13 @@ export function stopRemoteLogger(clearCache = false): void {
   ringEntries = []
   activeUserId = null
   activeExpiresAt = null
+  pageHidden = false
+  otaSnapshotLogged = false
   unwrapConsole()
   detachGlobalListeners()
   detachCapgoListeners()
+  detachAppListeners()
+  detachBridgeTrace()
 
   if (clearCache) {
     clearCachedConfig()
@@ -768,5 +1229,8 @@ export function __resetRemoteLoggerForTests(): void {
   crashRecoveryChecked = false
   flushing = false
   inHook = false
+  inBridgeHook = false
+  pageHidden = false
+  otaSnapshotLogged = false
   originalConsole = null
 }
