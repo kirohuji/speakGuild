@@ -2,6 +2,8 @@ import { describe, expect, it } from 'vitest'
 import {
   compareReviewDebt,
   deriveTodayScheduledPracticeIds,
+  isDailyPracticeRunCompleted,
+  isTodayTaskRunId,
   selectBestDailyPracticeRun,
   selectPracticeBatch,
   selectReviewBatch,
@@ -70,5 +72,161 @@ describe('daily practice V2.5.1 planning helpers', () => {
       id: 'newer', mode: 'review', scheduledItemIds: ['a'], attemptedItemIds: ['a'], updatedAt: '2026-08-20T12:00:00.000Z',
     })
     expect(selectBestDailyPracticeRun([older, newer])?.id).toBe('newer')
+  })
+
+  it('prefers an active disjoint next set over a completed earlier set even with clock skew', () => {
+    const first = storedRun({
+      id: 'set-1',
+      scheduledItemIds: Array.from({ length: 20 }, (_, i) => `a${i}`),
+      attemptedItemIds: Array.from({ length: 20 }, (_, i) => `a${i}`),
+      updatedAt: '2026-08-20T12:00:00.000Z',
+    })
+    const second = storedRun({
+      id: 'set-2',
+      scheduledItemIds: Array.from({ length: 20 }, (_, i) => `b${i}`),
+      attemptedItemIds: ['b0', 'b1', 'b2'],
+      updatedAt: '2026-08-20T10:00:00.000Z',
+    })
+    expect(selectBestDailyPracticeRun([first, second])?.id).toBe('set-2')
+    expect(selectBestDailyPracticeRun([second, first])?.id).toBe('set-2')
+  })
+
+  it('keeps a manually started empty next set over a completed earlier set', () => {
+    const first = storedRun({
+      id: 'set-1',
+      scheduledItemIds: ['a1', 'a2'],
+      attemptedItemIds: ['a1', 'a2'],
+      updatedAt: '2026-08-20T09:30:00.000Z',
+    })
+    const manualEmpty = storedRun({
+      id: 'set-2',
+      scheduledItemIds: ['b1', 'b2'],
+      attemptedItemIds: [],
+      stats: { startedManually: true },
+      updatedAt: '2026-08-20T09:31:00.000Z',
+    })
+    expect(selectBestDailyPracticeRun([first, manualEmpty])?.id).toBe('set-2')
+  })
+
+  it('prefers a completed remote set over an unrelated auto-created empty offline fork', () => {
+    const completed = storedRun({
+      id: 'phone-done',
+      scheduledItemIds: ['a1', 'a2'],
+      attemptedItemIds: ['a1', 'a2'],
+      updatedAt: '2026-08-20T09:30:00.000Z',
+    })
+    const disjointAutoEmpty = storedRun({
+      id: 'desktop-random-empty',
+      scheduledItemIds: ['b1', 'b2'],
+      attemptedItemIds: [],
+      updatedAt: '2026-08-20T12:00:00.000Z',
+    })
+    const overlappingAutoEmpty = storedRun({
+      id: 'desktop-same-empty',
+      scheduledItemIds: ['a1', 'a2'],
+      attemptedItemIds: [],
+      updatedAt: '2026-08-20T12:00:00.000Z',
+    })
+    expect(selectBestDailyPracticeRun([completed, disjointAutoEmpty])?.id).toBe('phone-done')
+    expect(selectBestDailyPracticeRun([completed, overlappingAutoEmpty])?.id).toBe('phone-done')
+  })
+
+  it('prefers the most recently completed set even when it has fewer items', () => {
+    const first = storedRun({
+      id: 'set-1',
+      scheduledItemIds: Array.from({ length: 20 }, (_, i) => `a${i}`),
+      attemptedItemIds: Array.from({ length: 20 }, (_, i) => `a${i}`),
+      updatedAt: '2026-08-20T09:30:00.000Z',
+    })
+    const second = storedRun({
+      id: 'set-2',
+      scheduledItemIds: Array.from({ length: 10 }, (_, i) => `b${i}`),
+      attemptedItemIds: Array.from({ length: 10 }, (_, i) => `b${i}`),
+      updatedAt: '2026-08-20T11:00:00.000Z',
+    })
+    expect(selectBestDailyPracticeRun([first, second])?.id).toBe('set-2')
+  })
+
+  it('does not treat a run with unresolved items or out-of-schedule attempts as completed', () => {
+    const withMistake = storedRun({
+      id: 'mistake',
+      scheduledItemIds: ['a1', 'a2'],
+      attemptedItemIds: ['a1', 'a2'],
+      unresolvedItemIds: ['a2'],
+      submissionStatus: 'synced',
+    })
+    const withExtraAttemptId = storedRun({
+      id: 'extra-id',
+      scheduledItemIds: ['a1', 'a2'],
+      attemptedItemIds: ['a1', 'stale'],
+    })
+    const resolved = storedRun({
+      id: 'resolved',
+      scheduledItemIds: ['a1', 'a2'],
+      attemptedItemIds: ['a1', 'a2'],
+      unresolvedItemIds: [],
+    })
+    expect(isDailyPracticeRunCompleted(withMistake)).toBe(false)
+    expect(isDailyPracticeRunCompleted(withExtraAttemptId)).toBe(false)
+    expect(isDailyPracticeRunCompleted(resolved)).toBe(true)
+    expect(selectBestDailyPracticeRun([withMistake, resolved])?.id).toBe('resolved')
+  })
+
+  it('prevents an empty auto-created fork from bridging two disjoint sets', () => {
+    const first = storedRun({
+      id: 'set-1',
+      scheduledItemIds: Array.from({ length: 10 }, (_, i) => `q${i + 1}`),
+      attemptedItemIds: Array.from({ length: 10 }, (_, i) => `q${i + 1}`),
+      updatedAt: '2026-08-20T09:00:00.000Z',
+    })
+    const emptyBridge = storedRun({
+      id: 'offline-bridge',
+      scheduledItemIds: Array.from({ length: 11 }, (_, i) => `q${i + 5}`),
+      attemptedItemIds: [],
+      updatedAt: '2026-08-20T09:30:00.000Z',
+    })
+    const second = storedRun({
+      id: 'set-2',
+      scheduledItemIds: Array.from({ length: 10 }, (_, i) => `q${i + 11}`),
+      attemptedItemIds: ['q11', 'q12', 'q13'],
+      stats: { startedManually: true },
+      updatedAt: '2026-08-20T10:00:00.000Z',
+    })
+    const permutations = [
+      [first, emptyBridge, second],
+      [first, second, emptyBridge],
+      [emptyBridge, first, second],
+      [emptyBridge, second, first],
+      [second, first, emptyBridge],
+      [second, emptyBridge, first],
+    ]
+    for (const order of permutations) {
+      expect(selectBestDailyPracticeRun(order)?.id).toBe('set-2')
+    }
+  })
+
+  it('excludes guided, activity, and metadata rows from today-task run selection', () => {
+    expect(isTodayTaskRunId('today_run_1')).toBe(true)
+    expect(isTodayTaskRunId('guided:topic:2026-08-20')).toBe(false)
+    expect(isTodayTaskRunId('activity:2026-08-20:timer')).toBe(false)
+    expect(isTodayTaskRunId('daily-active:2026-08-20:practice:single:pack')).toBe(false)
+    expect(isTodayTaskRunId('daily:active-pack')).toBe(false)
+    expect(isTodayTaskRunId('')).toBe(false)
+    expect(isTodayTaskRunId(null)).toBe(false)
+
+    const completed = storedRun({
+      id: 'today_run_1',
+      scheduledItemIds: ['a1'],
+      attemptedItemIds: ['a1'],
+      updatedAt: '2026-08-20T09:00:00.000Z',
+    })
+    const guided = storedRun({
+      id: 'guided:topic:2026-08-20',
+      scheduledItemIds: ['g1', 'g2'],
+      attemptedItemIds: ['g1'],
+      updatedAt: '2026-08-20T12:00:00.000Z',
+    })
+    expect(selectBestDailyPracticeRun([completed, guided])?.id).toBe('today_run_1')
+    expect(selectBestDailyPracticeRun([guided])).toBeNull()
   })
 })

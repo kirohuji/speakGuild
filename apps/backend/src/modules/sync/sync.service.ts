@@ -1,5 +1,5 @@
 import { applyNotebookMutation } from './notebook-sync';
-import { Injectable, Logger, Optional } from '@nestjs/common';
+import { Injectable, Optional } from '@nestjs/common';
 import { Prisma } from '@prisma/client';
 import AdmZip = require('adm-zip');
 import { PrismaService } from '../../common/prisma/prisma.service';
@@ -7,6 +7,8 @@ import { hasContentText, keepRicher, looksLikeContentSnapshot, mergeContentSnaps
 import { PointsService } from '../points/points.service';
 import { ContentExperienceService } from '../content-experiences/content-experience.service';
 import { DailyPracticeService } from '../practice-ai/daily-practice.service';
+import { SyncEventService, type RecordSyncEventInput, type SyncEventDirection } from './sync-event.service';
+export type { RecordSyncEventInput, SyncEventDirection } from './sync-event.service';
 
 interface OutboxItem {
   id?: string;
@@ -17,92 +19,19 @@ interface OutboxItem {
   clientMutationId?: string;
 }
 
-export type SyncEventDirection = 'push' | 'pull' | 'snapshot'
-
-export type RecordSyncEventInput = {
-  userId: string
-  direction: SyncEventDirection
-  status?: string
-  itemCount?: number
-  syncedCount?: number | null
-  failedCount?: number | null
-  skippedCount?: number | null
-  changedCount?: number | null
-  deletedCount?: number | null
-  bytesIn?: number | null
-  bytesOut?: number | null
-  durationMs?: number | null
-  complete?: boolean | null
-  types?: string[]
-  ipAddress?: string | null
-  userAgent?: string | null
-  meta?: Record<string, unknown> | null
-}
-
 @Injectable()
 export class SyncService {
-  private readonly logger = new Logger(SyncService.name)
-
   constructor(
     private readonly prisma: PrismaService,
     @Optional() private readonly pointsService?: PointsService,
     @Optional() private readonly contentExperiences?: ContentExperienceService,
     @Optional() private readonly dailyPractice?: DailyPracticeService,
+    @Optional() private readonly syncEvents?: SyncEventService,
   ) {}
 
   /** Fire-and-forget audit row for admin sync analysis. Never throw to callers. */
   async recordSyncEvent(input: RecordSyncEventInput): Promise<void> {
-    try {
-      const latestLogin = await this.prisma.userLoginLog.findFirst({
-        where: { userId: input.userId },
-        orderBy: { loginAt: 'desc' },
-        select: {
-          deviceId: true,
-          platform: true,
-          deviceModel: true,
-          deviceName: true,
-          manufacturer: true,
-          operatingSystem: true,
-          osVersion: true,
-          nativeBuild: true,
-          nativeVersion: true,
-          bundleVersion: true,
-        },
-      })
-      await this.prisma.userSyncEvent.create({
-        data: {
-          userId: input.userId,
-          direction: input.direction,
-          status: input.status || 'ok',
-          itemCount: input.itemCount ?? 0,
-          syncedCount: input.syncedCount ?? null,
-          failedCount: input.failedCount ?? null,
-          skippedCount: input.skippedCount ?? null,
-          changedCount: input.changedCount ?? null,
-          deletedCount: input.deletedCount ?? null,
-          bytesIn: input.bytesIn ?? null,
-          bytesOut: input.bytesOut ?? null,
-          durationMs: input.durationMs ?? null,
-          complete: input.complete ?? null,
-          types: input.types ?? [],
-          ipAddress: input.ipAddress || null,
-          userAgent: input.userAgent || null,
-          platform: latestLogin?.platform || null,
-          deviceId: latestLogin?.deviceId || null,
-          deviceModel: latestLogin?.deviceModel || null,
-          deviceName: latestLogin?.deviceName || null,
-          manufacturer: latestLogin?.manufacturer || null,
-          operatingSystem: latestLogin?.operatingSystem || null,
-          osVersion: latestLogin?.osVersion || null,
-          nativeBuild: latestLogin?.nativeBuild || null,
-          nativeVersion: latestLogin?.nativeVersion || null,
-          bundleVersion: latestLogin?.bundleVersion || null,
-          meta: (input.meta ?? undefined) as Prisma.InputJsonValue | undefined,
-        },
-      })
-    } catch (error) {
-      this.logger.warn(`recordSyncEvent failed: ${(error as Error)?.message || error}`)
-    }
+    await this.syncEvents?.recordSyncEvent(input);
   }
 
   countPullRows(payload: { changed?: Record<string, unknown>; deleted?: Record<string, unknown> }): {
@@ -114,6 +43,31 @@ export class SyncService {
     return {
       changedCount: countMap(payload.changed),
       deletedCount: countMap(payload.deleted),
+    }
+  }
+
+  summarizePullPayload(payload: { changed?: Record<string, unknown>; deleted?: Record<string, unknown> }): {
+    changedByType: Record<string, number>
+    deletedByType: Record<string, number>
+    dailyPracticeRunIds: string[]
+  } {
+    const byType = (map?: Record<string, unknown>): Record<string, number> => {
+      const out: Record<string, number> = {}
+      for (const [key, value] of Object.entries(map ?? {})) {
+        if (Array.isArray(value) && value.length > 0) out[key] = value.length
+      }
+      return out
+    }
+    const runs = Array.isArray(payload.changed?.dailyPracticeRuns) ? payload.changed?.dailyPracticeRuns : []
+    const dailyPracticeRunIds = [...new Set(
+      runs
+        .map((item: any) => (typeof item?.clientRunId === 'string' ? item.clientRunId : ''))
+        .filter((id: string) => id.length > 0 && !id.startsWith('activity:')),
+    )].slice(0, 50)
+    return {
+      changedByType: byType(payload.changed),
+      deletedByType: byType(payload.deleted),
+      dailyPracticeRunIds,
     }
   }
 
@@ -925,6 +879,9 @@ export class SyncService {
     bytes: number
     changedCount: number
     deletedCount: number
+    changedByType: Record<string, number>
+    deletedByType: Record<string, number>
+    dailyPracticeRunIds: string[]
     pages: number
   }> {
     const MAX_UNCOMPRESSED_BYTES = 8 * 1024 * 1024;
@@ -989,12 +946,16 @@ export class SyncService {
     zip.addFile('payload.json', Buffer.from(JSON.stringify(payload), 'utf8'));
     const buffer = zip.toBuffer();
     const { changedCount, deletedCount } = this.countPullRows({ changed, deleted });
+    const { changedByType, deletedByType, dailyPracticeRunIds } = this.summarizePullPayload({ changed, deleted });
     return {
       buffer,
       complete,
       bytes: buffer.length,
       changedCount,
       deletedCount,
+      changedByType,
+      deletedByType,
+      dailyPracticeRunIds,
       pages,
     };
   }

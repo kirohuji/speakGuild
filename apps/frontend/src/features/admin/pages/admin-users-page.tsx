@@ -7,6 +7,7 @@ import {
   Mail, Phone, Calendar, Loader2, ArrowLeft, CheckCircle2, XCircle,
   MessageSquare, Clapperboard, Star, Target, BarChart3, MonitorSmartphone, Link2,
   GitBranch, TestTube2, Wifi, Clock3, RefreshCw, ArrowUp, ArrowDown, ArrowLeftRight, Terminal,
+  Flame, CheckSquare, Layers, ChevronDown, ChevronRight, RotateCcw,
 } from 'lucide-react';
 import { Card, CardContent, CardHeader, CardTitle } from '@/components/ui/card';
 import { Button } from '@/components/ui/button';
@@ -30,12 +31,13 @@ import {
   TableRow,
 } from '@/components/ui/table';
 import { cn } from '@/lib/cn';
+import { localDateKey } from '@/lib/date/calendar-date';
 import {
   listUsers, getOnlineUsers, updateUserRole, getUserDetail, getUserAiUsage, getUserLearningOverview, getUserLoginHistory,
   getUserSyncHistory,
   updateUserOtaTest,
   type AdminUser, type AdminUserDetail, type AdminUsersResult, type UserAiUsage, type AdminUserLearningOverview,
-  type AdminLoginHistoryResult, type AdminOnlineUser, type AdminSyncHistoryResult,
+  type AdminLoginHistoryResult, type AdminOnlineUser, type AdminSyncHistoryResult, type AdminSyncHistoryItem,
 } from '@/features/admin/api';
 import { AdminPagination } from '@/features/admin/components/admin-pagination';
 import { useAuth } from '@/providers/auth-provider';
@@ -211,31 +213,93 @@ const syncStatusLabel = (status: string, complete?: boolean | null) => {
   return complete === false ? `${base} · 未完成` : base;
 };
 
-const syncVolumeSummary = (row: {
-  direction: string;
-  itemCount: number;
-  syncedCount: number | null;
-  failedCount: number | null;
-  skippedCount: number | null;
-  changedCount: number | null;
-  deletedCount: number | null;
-  bytesIn: number | null;
-  bytesOut: number | null;
-  types?: string[];
-}) => {
+const SYNC_ENTITY_LABELS: Record<string, string> = {
+  daily_practice: '今日练习',
+  dailyPracticeRuns: '每日分组',
+  practiceWarmupRecords: '热身记录',
+  warmup_records: '热身记录',
+  warmup_record: '热身记录',
+  expressionItems: '表达/生词',
+  expression_item: '表达/生词',
+  learningNotebooks: '学习本',
+  learning_notebook: '学习本',
+  notebook_item: '学习本条目',
+  notebookItems: '学习本条目',
+  userProgress: '学习包进度',
+  user_progress: '学习包进度',
+  practiceSessions: 'VN 会话',
+  practice_session: 'VN 会话',
+  practice_turn: 'VN 回合',
+  topicSessions: '话题会话',
+  topic_session: '话题会话',
+  storyRecords: '剧本记录',
+  story_record: '剧本记录',
+  nqtrSaves: 'NQTR 存档',
+  nqtr_save: 'NQTR 存档',
+  checkIns: '打卡',
+  check_in: '打卡',
+  learning_activity: '学习时长',
+  dailyActivity: '每日活跃',
+  userPreferences: '偏好设置',
+  user_preferences: '偏好设置',
+  achievements: '成就',
+};
+
+const syncEntityLabel = (type: string) => SYNC_ENTITY_LABELS[type] ?? type;
+
+const syncVolumeSummary = (row: AdminSyncHistoryItem) => {
   const traffic = [row.bytesIn ? `↑${fmtBytes(row.bytesIn)}` : null, row.bytesOut ? `↓${fmtBytes(row.bytesOut)}` : null]
     .filter(Boolean)
     .join(' ');
+  const meta = row.meta ?? null;
   let detail = '';
-  if (row.direction === 'push') {
+  let breakdown: string | null = null;
+
+  if (meta?.source === 'daily_practice_complete') {
+    const modeLabel = meta.mode === 'review' ? '今日复习' : '今日练习';
+    const progress = typeof meta.scheduledCount === 'number'
+      ? `${meta.attemptedCount ?? 0}/${meta.scheduledCount} 题`
+      : `${row.itemCount} 条`;
+    const extras = [
+      meta.date || null,
+      progress,
+      meta.unresolvedCount ? `错 ${meta.unresolvedCount}` : null,
+      meta.attemptDelta ? `+${meta.attemptDelta} 答题` : null,
+      meta.startedManually ? '新开组' : null,
+      meta.hasWarmupRecord ? '含作答原文' : null,
+    ].filter(Boolean).join(' · ');
+    detail = `${modeLabel} · ${extras}`;
+    breakdown = meta.clientRunId ? `Run: ${meta.clientRunId}` : null;
+  } else if (row.direction === 'push') {
     detail = `${row.itemCount} 条 · 成${row.syncedCount ?? 0}/败${row.failedCount ?? 0}/跳${row.skippedCount ?? 0}`;
+    if (meta?.byType && Object.keys(meta.byType).length > 0) {
+      breakdown = Object.entries(meta.byType)
+        .map(([type, counts]) => {
+          const total = (counts.synced ?? 0) + (counts.failed ?? 0) + (counts.skipped ?? 0);
+          const suffix = counts.failed ? ` (败${counts.failed})` : '';
+          return `${syncEntityLabel(type)} ×${total}${suffix}`;
+        })
+        .join(' · ');
+    }
   } else if (row.direction === 'pull') {
     detail = `变更 ${row.changedCount ?? 0} · 删除 ${row.deletedCount ?? 0}`;
+    const parts = [
+      ...Object.entries(meta?.changedByType ?? {}).map(([type, count]) => `${syncEntityLabel(type)} ×${count}`),
+      ...Object.entries(meta?.deletedByType ?? {}).map(([type, count]) => `删 ${syncEntityLabel(type)} ×${count}`),
+    ];
+    if (parts.length > 0) breakdown = parts.join(' · ');
   } else {
-    detail = row.itemCount ? `${row.itemCount} 条` : '冷启动快照';
+    detail = row.itemCount ? `冷启动快照 · ${row.itemCount} 条` : '冷启动快照';
+    const parts = [
+      ...Object.entries(meta?.changedByType ?? {}).map(([type, count]) => `${syncEntityLabel(type)} ×${count}`),
+      ...Object.entries(meta?.deletedByType ?? {}).map(([type, count]) => `删 ${syncEntityLabel(type)} ×${count}`),
+    ];
+    if (parts.length > 0) breakdown = parts.join(' · ');
   }
-  const types = row.types?.length ? row.types.join(', ') : null;
-  return { detail, traffic: traffic || '—', types };
+
+  const rawTypes = row.types?.length ? row.types : (Array.isArray(meta?.entityTypes) ? meta.entityTypes : []);
+  const types = !breakdown && rawTypes.length ? rawTypes.map(syncEntityLabel).join('、') : null;
+  return { detail, traffic: traffic || '—', breakdown, types };
 };
 
 function StatDot({
@@ -268,6 +332,119 @@ function StatDot({
   );
 }
 
+function SyncEventDetailPanel({ row }: { row: AdminSyncHistoryItem }) {
+  const meta = row.meta ?? null;
+  const isDailyPractice = meta?.source === 'daily_practice_complete';
+  const runIds = Array.isArray(meta?.dailyPracticeRunIds) ? meta.dailyPracticeRunIds : [];
+  const failures = Array.isArray(meta?.failures) ? meta.failures : [];
+  const requestedTypes = row.types?.length ? row.types : (Array.isArray(meta?.entityTypes) ? meta.entityTypes : []);
+  const byTypeEntries = Object.entries(meta?.byType ?? {});
+  const changedEntries = Object.entries(meta?.changedByType ?? {});
+  const deletedEntries = Object.entries(meta?.deletedByType ?? {});
+
+  return (
+    <div className="flex flex-col gap-2 rounded-lg bg-muted/35 p-3 text-xs">
+      <div className="flex flex-wrap gap-x-4 gap-y-1 text-[11px] text-muted-foreground">
+        <span>事件 ID：<code className="font-mono text-foreground">{row.id}</code></span>
+        {row.deviceId && <span>设备 ID：<code className="font-mono text-foreground">{row.deviceId}</code></span>}
+        {row.bundleVersion && <span>热更版本：<code className="font-mono text-foreground">{row.bundleVersion}</code></span>}
+        {row.manufacturer && <span>厂商：{row.manufacturer}</span>}
+        {meta?.compact !== undefined && <span>压缩模式：{meta.compact ? '是' : '否'}</span>}
+        {meta?.pages !== undefined && <span>快照页数：{meta.pages}</span>}
+        {requestedTypes.length > 0 && (
+          <span>涉及类型：{requestedTypes.map(syncEntityLabel).join('、')}</span>
+        )}
+      </div>
+
+      {isDailyPractice && meta && (
+        <div className="flex flex-col gap-1 rounded-md border bg-background/70 p-2 text-[11px]">
+          <div className="flex flex-wrap gap-x-4 gap-y-1">
+            <span>Run ID：<code className="font-mono text-foreground">{meta.clientRunId || '—'}</code></span>
+            <span>日期：{meta.date || '—'}</span>
+            <span>模式：{meta.mode === 'review' ? '今日复习' : '今日练习'}</span>
+            <span>范围：{meta.scope === 'mixed' ? '跨包混合' : '单包'}</span>
+            <span>提交状态：{meta.submissionStatus || '—'}</span>
+            <span>手动新开：{meta.startedManually ? '是' : '否'}</span>
+          </div>
+          <div className="flex flex-wrap gap-x-4 gap-y-1 text-muted-foreground">
+            <span>进度：{meta.attemptedCount ?? 0}/{meta.scheduledCount ?? 0}</span>
+            <span>未解决错题：{meta.unresolvedCount ?? 0}</span>
+            <span>本次历史增量：{meta.attemptDelta ?? 0}</span>
+            <span>本次 SRS 入库：{meta.syncedAttempts ?? 0}</span>
+            <span>携带作答原文：{meta.hasWarmupRecord ? '是' : '否'}</span>
+          </div>
+          {Array.isArray(meta.packIds) && meta.packIds.length > 0 && (
+            <p className="break-all text-muted-foreground">
+              学习包 ID：<code className="font-mono text-foreground">{meta.packIds.join(', ')}</code>
+            </p>
+          )}
+        </div>
+      )}
+
+      {byTypeEntries.length > 0 && (
+        <div className="flex flex-wrap gap-1.5">
+          {byTypeEntries.map(([type, counts]) => (
+            <Badge key={type} variant="outline" className="text-[10px] font-normal">
+              {syncEntityLabel(type)}：成 {counts.synced} / 败 {counts.failed} / 跳 {counts.skipped}
+            </Badge>
+          ))}
+        </div>
+      )}
+
+      {(changedEntries.length > 0 || deletedEntries.length > 0) && (
+        <div className="flex flex-wrap gap-1.5">
+          {changedEntries.map(([type, count]) => (
+            <Badge key={`c-${type}`} variant="outline" className="text-[10px] font-normal">
+              +{syncEntityLabel(type)} {count}
+            </Badge>
+          ))}
+          {deletedEntries.map(([type, count]) => (
+            <Badge key={`d-${type}`} variant="secondary" className="text-[10px] font-normal">
+              -{syncEntityLabel(type)} {count}
+            </Badge>
+          ))}
+        </div>
+      )}
+
+      {runIds.length > 0 && (
+        <div className="flex flex-col gap-1">
+          <p className="text-[11px] font-medium text-muted-foreground">拉回的每日分组（{runIds.length}）</p>
+          <div className="flex flex-wrap gap-1">
+            {runIds.map((runId) => (
+              <code key={runId} className="rounded bg-background/80 px-1.5 py-0.5 font-mono text-[10px]">
+                {runId}
+              </code>
+            ))}
+          </div>
+        </div>
+      )}
+
+      {failures.length > 0 && (
+        <div className="flex flex-col gap-1 rounded-md border border-destructive/30 bg-destructive/5 p-2 text-[11px]">
+          <p className="font-medium text-destructive">失败明细（最多显示 10 条）</p>
+          {failures.map((item, idx) => (
+            <p key={`${item.entityId}-${idx}`} className="break-all text-destructive/90">
+              [{syncEntityLabel(item.entityType)}] {item.entityId || '—'}：{item.error}
+            </p>
+          ))}
+        </div>
+      )}
+
+      {row.userAgent && (
+        <p className="break-all text-[10px] text-muted-foreground">UA：{row.userAgent}</p>
+      )}
+    </div>
+  );
+}
+
+const attemptScoreLabel = (score?: string | null) => {
+  if (score === 'strong') return { label: '熟练', variant: 'default' as const };
+  if (score === 'ok') return { label: '通过', variant: 'secondary' as const };
+  if (score === 'weak') return { label: '偏弱', variant: 'outline' as const };
+  if (score === 'miss') return { label: '未掌握', variant: 'destructive' as const };
+  return { label: score || '—', variant: 'outline' as const };
+};
+
 function UserLearningTabs({ overview }: { overview: AdminUserLearningOverview | null }) {
   if (!overview) {
     return (
@@ -280,23 +457,114 @@ function UserLearningTabs({ overview }: { overview: AdminUserLearningOverview | 
   const warmupPct = overview.warmup.totalItems > 0
     ? Math.round((overview.warmup.masteredItems / overview.warmup.totalItems) * 100)
     : 0;
+  const today = overview.today;
+  const recentRuns = overview.recentRuns ?? [];
 
   return (
-    <Tabs defaultValue="packages" className="rounded-xl border p-3">
-      <TabsList className="grid w-full grid-cols-4">
+    <Tabs defaultValue="today" className="rounded-xl border p-3">
+      <TabsList className="grid w-full grid-cols-5">
+        <TabsTrigger value="today" className="text-xs">今日任务</TabsTrigger>
         <TabsTrigger value="packages" className="text-xs">学习包</TabsTrigger>
         <TabsTrigger value="warmup" className="text-xs">知识点</TabsTrigger>
         <TabsTrigger value="vn" className="text-xs">VN</TabsTrigger>
         <TabsTrigger value="story" className="text-xs">剧本</TabsTrigger>
       </TabsList>
 
-      <TabsContent value="packages" className="mt-3 max-h-64 space-y-2 overflow-y-auto">
+      <TabsContent value="today" className="mt-3 flex flex-col gap-3">
+        {today && (
+          <div className="grid grid-cols-2 gap-2">
+            <div className="rounded-lg bg-muted/35 px-3 py-2">
+              <div className="flex items-center justify-between text-[11px] text-muted-foreground">
+                <span>今日练习（{today.date}）</span>
+                <span>{today.practiceRunCount} 组</span>
+              </div>
+              <p className="mt-1 text-base font-bold tabular-nums">
+                {today.practiceAttempted}/{today.practiceScheduled} 题
+                {today.practiceUnresolved > 0 && (
+                  <span className="ml-2 text-xs font-medium text-destructive">未解决错题 {today.practiceUnresolved}</span>
+                )}
+              </p>
+            </div>
+            <div className="rounded-lg bg-muted/35 px-3 py-2">
+              <div className="flex items-center justify-between text-[11px] text-muted-foreground">
+                <span>今日复习（{today.date}）</span>
+                <span>{today.reviewRunCount} 组</span>
+              </div>
+              <p className="mt-1 text-base font-bold tabular-nums">
+                {today.reviewAttempted}/{today.reviewScheduled} 题
+                {today.reviewUnresolved > 0 && (
+                  <span className="ml-2 text-xs font-medium text-destructive">未解决错题 {today.reviewUnresolved}</span>
+                )}
+              </p>
+            </div>
+          </div>
+        )}
+
+        <div className="flex max-h-64 flex-col gap-2 overflow-y-auto">
+          {recentRuns.length ? recentRuns.map((run) => {
+            const statusText = run.completed
+              ? '已完成'
+              : run.unresolvedCount > 0 && run.attemptedCount >= run.scheduledCount
+                ? '待重练错题'
+                : run.attemptedCount > 0
+                  ? '进行中'
+                  : '未作答';
+            const statusVariant = run.completed
+              ? 'default'
+              : run.unresolvedCount > 0
+                ? 'destructive'
+                : run.attemptedCount > 0
+                  ? 'secondary'
+                  : 'outline';
+            return (
+              <div key={run.clientRunId} className="flex flex-col gap-1 rounded-lg bg-muted/35 px-3 py-2">
+                <div className="flex items-center justify-between gap-2">
+                  <div className="flex min-w-0 flex-wrap items-center gap-1.5">
+                    <span className="whitespace-nowrap font-mono text-xs text-muted-foreground">{run.date}</span>
+                    <Badge variant="outline" className="text-[10px]">
+                      {run.mode === 'review' ? '复习' : '练习'}
+                    </Badge>
+                    {run.isGuided && <Badge variant="secondary" className="text-[10px]">引导热身</Badge>}
+                    {run.startedManually && <Badge variant="secondary" className="text-[10px]">手动新开</Badge>}
+                    <span className="truncate text-xs font-medium">
+                      {run.packTitles.length ? run.packTitles.join('、') : '未关联学习包'}
+                    </span>
+                  </div>
+                  <div className="flex shrink-0 items-center gap-1.5">
+                    <span className="text-xs font-semibold tabular-nums">
+                      {run.attemptedCount}/{run.scheduledCount}
+                    </span>
+                    <Badge variant={statusVariant} className="text-[10px]">{statusText}</Badge>
+                  </div>
+                </div>
+                <div className="flex flex-wrap items-center justify-between gap-2 text-[10px] text-muted-foreground">
+                  <code className="truncate font-mono">{run.clientRunId}</code>
+                  <span className="whitespace-nowrap">
+                    {run.unresolvedCount > 0 ? `错题 ${run.unresolvedCount} · ` : ''}
+                    {run.submissionStatus} · {fmtDateTime(run.updatedAt)}
+                  </span>
+                </div>
+              </div>
+            );
+          }) : <p className="py-4 text-center text-xs text-muted-foreground">最近 7 天暂无今日任务分组</p>}
+        </div>
+      </TabsContent>
+
+      <TabsContent value="packages" className="mt-3 flex max-h-64 flex-col gap-2 overflow-y-auto">
         {overview.packages.length ? overview.packages.map((pack) => (
           <div key={pack.sceneId} className="rounded-lg bg-muted/35 px-3 py-2">
             <div className="flex items-center justify-between gap-2">
               <div className="min-w-0">
                 <p className="truncate text-sm font-medium">{pack.title}</p>
-                <p className="text-[11px] text-muted-foreground">{pack.topicCount} 话题 · 知识点 {pack.warmup.mastered}/{pack.warmup.total}</p>
+                <p className="text-[11px] text-muted-foreground">
+                  {pack.topicCount} 话题 · 已练 {pack.warmup.practiced ?? pack.warmup.total} 题
+                  {pack.warmup.todayPracticed ? `（今日 ${pack.warmup.todayPracticed}）` : ''}
+                  {' · '}掌握 {pack.warmup.mastered}/{pack.warmup.total}
+                  {' · '}作答 {pack.warmup.attempts} 次
+                  {(pack.warmup.due > 0 || pack.warmup.overdue > 0)
+                    ? ` · 到期 ${pack.warmup.due} / 逾期 ${pack.warmup.overdue}`
+                    : ''}
+                </p>
               </div>
               <Badge variant="outline" className="shrink-0 text-[10px]">{pack.mastery}%</Badge>
             </div>
@@ -305,14 +573,32 @@ function UserLearningTabs({ overview }: { overview: AdminUserLearningOverview | 
         )) : <p className="py-4 text-center text-xs text-muted-foreground">暂无学习包</p>}
       </TabsContent>
 
-      <TabsContent value="warmup" className="mt-3 space-y-3">
+      <TabsContent value="warmup" className="mt-3 flex flex-col gap-3">
         <div className="grid grid-cols-4 gap-2 text-center">
-          <div className="rounded-lg bg-muted/35 py-2"><p className="text-base font-bold">{overview.warmup.totalItems}</p><p className="text-[10px] text-muted-foreground">题目</p></div>
+          <div className="rounded-lg bg-muted/35 py-2"><p className="text-base font-bold">{overview.warmup.totalItems}</p><p className="text-[10px] text-muted-foreground">已接触题</p></div>
           <div className="rounded-lg bg-muted/35 py-2"><p className="text-base font-bold text-emerald-600">{overview.warmup.masteredItems}</p><p className="text-[10px] text-muted-foreground">掌握</p></div>
           <div className="rounded-lg bg-muted/35 py-2"><p className="text-base font-bold text-amber-600">{overview.warmup.dueItems}</p><p className="text-[10px] text-muted-foreground">今日到期</p></div>
           <div className="rounded-lg bg-muted/35 py-2"><p className="text-base font-bold text-red-600">{overview.warmup.overdueItems}</p><p className="text-[10px] text-muted-foreground">已逾期</p></div>
         </div>
         <Progress value={warmupPct} className="h-1.5" />
+        <div className="flex max-h-44 flex-col gap-1.5 overflow-y-auto">
+          <p className="text-[11px] font-medium text-muted-foreground">最近答题记录（最近 {overview.warmup.recentAttempts.length} 条）</p>
+          {overview.warmup.recentAttempts.length ? overview.warmup.recentAttempts.map((attempt: any) => {
+            const score = attemptScoreLabel(attempt.score);
+            const title = attempt.payload?.displayLabel || attempt.payload?.label || attempt.itemId || '—';
+            return (
+              <div key={attempt.id || attempt.clientAttemptId} className="flex items-center justify-between gap-2 rounded-md bg-muted/30 px-2.5 py-1.5 text-xs">
+                <div className="min-w-0">
+                  <p className="truncate font-medium">{title}</p>
+                  <p className="truncate text-[10px] text-muted-foreground">
+                    {attempt.type || '—'} · {fmtDateTime(attempt.practicedAt)}
+                  </p>
+                </div>
+                <Badge variant={score.variant} className="shrink-0 text-[10px]">{score.label}</Badge>
+              </div>
+            );
+          }) : <p className="py-3 text-center text-xs text-muted-foreground">暂无最近答题记录</p>}
+        </div>
       </TabsContent>
 
       <TabsContent value="vn" className="mt-3 grid grid-cols-3 gap-2 text-center">
@@ -756,6 +1042,7 @@ function UserRow({
   const [syncHistory, setSyncHistory] = useState<AdminSyncHistoryResult | null>(null);
   const [syncHistoryLoading, setSyncHistoryLoading] = useState(false);
   const [syncDirectionFilter, setSyncDirectionFilter] = useState('');
+  const [expandedSyncIds, setExpandedSyncIds] = useState<Set<string>>(() => new Set());
   const [clientLogOpen, setClientLogOpen] = useState(false);
   const loadedForOpenRef = useRef(false);
 
@@ -790,11 +1077,12 @@ function UserRow({
     setLearningOverview(null);
     setLoginHistory(null);
     setSyncHistory(null);
+    setExpandedSyncIds(new Set());
     setAiUsage(null);
     try {
       const [d, overview, history, usage, sync] = await Promise.all([
         getUserDetail(user.id),
-        getUserLearningOverview(user.id).catch(() => null),
+        getUserLearningOverview(user.id, localDateKey()).catch(() => null),
         getUserLoginHistory(user.id, { page: 1, pageSize: 10 }).catch(() => null),
         getUserAiUsage(user.id).catch(() => null),
         getUserSyncHistory(user.id, { page: 1, pageSize: 20 }).catch(() => null),
@@ -1189,8 +1477,8 @@ function UserRow({
                   </div>
 
                   <div className="min-h-0 flex-1 overflow-y-auto px-5 py-5">
-                    <TabsContent value="learning" className="m-0 space-y-4">
-                      <div className="grid grid-cols-2 gap-3 sm:grid-cols-3 lg:grid-cols-5">
+                    <TabsContent value="learning" className="m-0 flex flex-col gap-4">
+                      <div className="grid grid-cols-2 gap-3 sm:grid-cols-4">
                         <StatDot
                           icon={Clock3}
                           label="累计学习时长"
@@ -1203,13 +1491,45 @@ function UserRow({
                           value={learningOverview?.statistics?.activeDays ?? 0}
                           accent="rose"
                         />
-                        <StatDot icon={Target} label="知识点题目" value={learningOverview?.warmup.totalItems ?? 0} accent="cyan" />
-                        <StatDot icon={CheckCircle2} label="已掌握" value={learningOverview?.warmup.masteredItems ?? 0} accent="emerald" />
                         <StatDot
-                          icon={MessageSquare}
-                          label="VN 会话"
-                          value={learningOverview?.practice.sessionCount ?? detail._count.practiceSessions}
+                          icon={Flame}
+                          label="连续天数"
+                          value={learningOverview?.statistics?.currentStreakDays ?? 0}
+                          accent="amber"
+                        />
+                        <StatDot
+                          icon={CheckSquare}
+                          label="累计答题（去重）"
+                          value={learningOverview?.statistics?.uniqueQuestionsAnswered ?? 0}
+                          accent="emerald"
+                        />
+                        <StatDot
+                          icon={Layers}
+                          label="总作答次数"
+                          value={learningOverview?.warmup.attemptCount ?? 0}
+                          accent="violet"
+                        />
+                        <StatDot
+                          icon={Target}
+                          label="今日练习"
+                          value={learningOverview?.today
+                            ? `${learningOverview.today.practiceAttempted}/${learningOverview.today.practiceScheduled}`
+                            : '0/0'}
+                          accent="cyan"
+                        />
+                        <StatDot
+                          icon={RotateCcw}
+                          label="今日复习"
+                          value={learningOverview?.today
+                            ? `${learningOverview.today.reviewAttempted}/${learningOverview.today.reviewScheduled}`
+                            : '0/0'}
                           accent="blue"
+                        />
+                        <StatDot
+                          icon={CheckCircle2}
+                          label="已掌握"
+                          value={learningOverview?.warmup.masteredItems ?? 0}
+                          accent="emerald"
                         />
                       </div>
                       <UserLearningTabs overview={learningOverview} />
@@ -1370,10 +1690,10 @@ function UserRow({
                           <Table>
                             <TableHeader>
                               <TableRow>
-                                <TableHead className="w-[150px]">时间</TableHead>
-                                <TableHead className="w-[108px]">方向</TableHead>
-                                <TableHead>设备</TableHead>
-                                <TableHead>数据量</TableHead>
+                                <TableHead className="w-[164px]">时间</TableHead>
+                                <TableHead className="w-[140px]">方向</TableHead>
+                                <TableHead className="w-[220px]">设备</TableHead>
+                                <TableHead>同步内容与数据量</TableHead>
                               </TableRow>
                             </TableHeader>
                             <TableBody>
@@ -1387,6 +1707,7 @@ function UserRow({
                               ) : syncHistory?.list.length ? syncHistory.list.map((row) => {
                                 const direction = syncDirectionMeta(row.direction);
                                 const volume = syncVolumeSummary(row);
+                                const expanded = expandedSyncIds.has(row.id);
                                 const deviceTitle = row.deviceName || row.deviceModel || summarizeUserAgent(row.userAgent);
                                 const deviceMeta = [
                                   platformLabel(row.platform),
@@ -1394,40 +1715,77 @@ function UserRow({
                                   row.nativeVersion ? `App ${versionWithBuild(row.nativeVersion, row.nativeBuild)}` : null,
                                   row.ipAddress,
                                 ].filter(Boolean).join(' · ');
+                                const toggleExpand = () => {
+                                  setExpandedSyncIds((prev) => {
+                                    const next = new Set(prev);
+                                    if (next.has(row.id)) next.delete(row.id);
+                                    else next.add(row.id);
+                                    return next;
+                                  });
+                                };
                                 return (
-                                  <TableRow key={row.id}>
-                                    <TableCell className="align-top">
-                                      <p className="whitespace-nowrap text-xs tabular-nums">{fmtDateTime(row.createdAt)}</p>
-                                      <p className="mt-0.5 text-[11px] text-muted-foreground">
-                                        {row.durationMs != null ? `${row.durationMs} ms` : '—'}
-                                        {' · '}
-                                        <span className={cn(
-                                          row.status === 'failed' && 'text-rose-600',
-                                          row.status === 'partial' && 'text-amber-700',
-                                          row.status === 'ok' && 'text-emerald-700',
-                                        )}>
-                                          {syncStatusLabel(row.status, row.complete)}
-                                        </span>
-                                      </p>
-                                    </TableCell>
-                                    <TableCell className="align-top">
-                                      <span className={cn('inline-flex items-center gap-1 rounded-md px-2 py-1 text-xs font-medium', direction.tone)}>
-                                        <direction.Icon className="size-3.5" />
-                                        {direction.label}
-                                      </span>
-                                    </TableCell>
-                                    <TableCell className="align-top">
-                                      <p className="truncate text-sm font-medium">{deviceTitle}</p>
-                                      <p className="mt-0.5 truncate text-[11px] text-muted-foreground">{deviceMeta || '—'}</p>
-                                    </TableCell>
-                                    <TableCell className="align-top">
-                                      <p className="text-xs">{volume.detail}</p>
-                                      <p className="mt-0.5 text-[11px] tabular-nums text-muted-foreground">
-                                        {volume.traffic}
-                                        {volume.types ? ` · ${volume.types}` : ''}
-                                      </p>
-                                    </TableCell>
-                                  </TableRow>
+                                  <React.Fragment key={row.id}>
+                                    <TableRow
+                                      onClick={toggleExpand}
+                                      className="cursor-pointer hover:bg-muted/40"
+                                    >
+                                      <TableCell className="align-top">
+                                        <div className="flex items-start gap-1.5">
+                                          {expanded
+                                            ? <ChevronDown className="mt-0.5 size-3.5 shrink-0 text-muted-foreground" />
+                                            : <ChevronRight className="mt-0.5 size-3.5 shrink-0 text-muted-foreground" />}
+                                          <div className="min-w-0">
+                                            <p className="whitespace-nowrap text-xs tabular-nums">{fmtDateTime(row.createdAt)}</p>
+                                            <p className="mt-0.5 text-[11px] text-muted-foreground">
+                                              {row.durationMs != null ? `${row.durationMs} ms` : '—'}
+                                              {' · '}
+                                              <span className={cn(
+                                                row.status === 'failed' && 'text-rose-600',
+                                                row.status === 'partial' && 'text-amber-700',
+                                                row.status === 'ok' && 'text-emerald-700',
+                                              )}>
+                                                {syncStatusLabel(row.status, row.complete)}
+                                              </span>
+                                            </p>
+                                          </div>
+                                        </div>
+                                      </TableCell>
+                                      <TableCell className="align-top">
+                                        <div className="flex flex-col items-start gap-1">
+                                          <span className={cn('inline-flex items-center gap-1 whitespace-nowrap rounded-md px-2.5 py-1 text-xs font-medium', direction.tone)}>
+                                            <direction.Icon className="size-3.5 shrink-0" />
+                                            {direction.label}
+                                          </span>
+                                          {row.meta?.source === 'daily_practice_complete' && (
+                                            <Badge variant="outline" className="whitespace-nowrap text-[10px]">
+                                              {row.meta.mode === 'review' ? '今日复习' : '今日练习'}
+                                            </Badge>
+                                          )}
+                                        </div>
+                                      </TableCell>
+                                      <TableCell className="max-w-[220px] align-top">
+                                        <p className="truncate text-sm font-medium">{deviceTitle}</p>
+                                        <p className="mt-0.5 truncate text-[11px] text-muted-foreground">{deviceMeta || '—'}</p>
+                                      </TableCell>
+                                      <TableCell className="align-top">
+                                        <p className="text-xs font-medium">{volume.detail}</p>
+                                        {volume.breakdown && (
+                                          <p className="mt-0.5 break-all text-[11px] text-muted-foreground">{volume.breakdown}</p>
+                                        )}
+                                        <p className="mt-0.5 text-[11px] tabular-nums text-muted-foreground">
+                                          {volume.traffic}
+                                          {volume.types ? ` · ${volume.types}` : ''}
+                                        </p>
+                                      </TableCell>
+                                    </TableRow>
+                                    {expanded && (
+                                      <TableRow className="bg-muted/15 hover:bg-muted/15">
+                                        <TableCell colSpan={4} className="pt-0 pb-3">
+                                          <SyncEventDetailPanel row={row} />
+                                        </TableCell>
+                                      </TableRow>
+                                    )}
+                                  </React.Fragment>
                                 );
                               }) : (
                                 <TableRow>

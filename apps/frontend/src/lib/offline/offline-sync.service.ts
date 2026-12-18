@@ -1,3 +1,4 @@
+import i18n from '@/lib/i18n'
 import { checkInRepository, type CheckInPayload } from './check-in.repository'
 import { pointsApi } from '@/features/points/api'
 import { useUserStore } from '@/stores/user.store'
@@ -1284,7 +1285,7 @@ export const offlineSyncService = {
         }
 
         if (push.remaining > 0 && !options?.quiet && navigator.onLine) {
-          toast.error(`还有 ${push.remaining} 条数据待同步，将在后续同步时继续处理`)
+          toast.error(i18n.t('offlineSync.pendingRemaining', { count: push.remaining }))
         }
 
         // Content updates use the existing version check and download queue.

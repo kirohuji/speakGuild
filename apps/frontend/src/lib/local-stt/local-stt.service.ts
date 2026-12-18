@@ -1,3 +1,4 @@
+import i18n from '@/lib/i18n'
 import { toast } from 'sonner'
 import { transcribeRecording, type TranscribeRecordingResult } from '@/lib/practice-ai-api'
 import { usePreferencesStore } from '@/stores/preferences.store'
@@ -148,7 +149,7 @@ export async function transcribeVoiceInput(
     const status = await localSttModelManager.getStatus(variantId)
 
     if (status.installing) {
-      toast.info('本地 STT 模型正在下载，下载完成后将自动用于语音识别')
+      toast.info(i18n.t('offlineSync.localSttDownloading'))
       if (canUseCloud(fallbackToCloud)) return cloudTranscribe(audioBlob, filename, language)
       throw new Error('本地 STT 模型正在下载中，离线时暂时无法识别')
     }

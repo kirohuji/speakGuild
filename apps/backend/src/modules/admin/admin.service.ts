@@ -216,12 +216,25 @@ export class AdminService {
     };
   }
 
-  async getUserLearningOverview(userId: string) {
+  async getUserLearningOverview(userId: string, date?: string) {
     const user = await this.prisma.user.findUnique({
       where: { id: userId },
       select: { id: true },
     });
     if (!user) throw new NotFoundException('用户不存在');
+
+    const todayKey = typeof date === 'string' && /^\d{4}-\d{2}-\d{2}$/.test(date)
+      ? date
+      : new Date(Date.now() + 8 * 60 * 60 * 1000).toISOString().slice(0, 10);
+    const [ty, tm, td] = todayKey.split('-').map(Number);
+    const todayUtcStart = new Date(Date.UTC(ty, tm - 1, td));
+    const sevenDaysAgoUtc = new Date(Date.UTC(ty, tm - 1, td - 6));
+    const toDateKey = (value: unknown): string | null => {
+      if (!value) return null;
+      if (value instanceof Date) return Number.isNaN(value.getTime()) ? null : value.toISOString().slice(0, 10);
+      if (typeof value === 'string') return value.length >= 10 ? value.slice(0, 10) : null;
+      return null;
+    };
 
     const [
       sceneProgresses,
@@ -236,6 +249,7 @@ export class AdminService {
       practiceSessions,
       storyRecords,
       learningStats,
+      rawRecentRuns,
     ] = await Promise.all([
       this.prisma.userSceneProgress.findMany({
         where: { userId },
@@ -299,14 +313,35 @@ export class AdminService {
         take: 10,
       }),
       this.learningStatistics.get(userId),
+      (this.prisma as any).userDailyPracticeRun.findMany({
+        where: {
+          userId,
+          date: { gte: sevenDaysAgoUtc, lte: todayUtcStart },
+          clientRunId: { not: { startsWith: 'activity:' } },
+        },
+        orderBy: [{ date: 'desc' }, { updatedAt: 'desc' }],
+        take: 50,
+        select: {
+          clientRunId: true,
+          date: true,
+          mode: true,
+          scope: true,
+          packIds: true,
+          scheduledItemIds: true,
+          attemptedItemIds: true,
+          unresolvedItemIds: true,
+          submissionStatus: true,
+          stats: true,
+          updatedAt: true,
+        },
+      }),
     ]);
-
-    const today = new Date();
-    today.setHours(0, 0, 0, 0);
 
     const warmupByPack = new Map<string, {
       packId: string;
       total: number;
+      practiced: number;
+      todayPracticed: number;
       mastered: number;
       due: number;
       overdue: number;
@@ -316,18 +351,21 @@ export class AdminService {
       const row = warmupByPack.get(item.packId) ?? {
         packId: item.packId,
         total: 0,
+        practiced: 0,
+        todayPracticed: 0,
         mastered: 0,
         due: 0,
         overdue: 0,
         attempts: 0,
       };
       row.total += 1;
+      if ((item.attempts ?? 0) > 0) row.practiced += 1;
+      if (toDateKey(item.lastPracticedAt) === todayKey) row.todayPracticed += 1;
       if (item.status === 'mastered') row.mastered += 1;
-      const due = item.dueDate ? new Date(item.dueDate) : null;
-      if (due) {
-        due.setHours(0, 0, 0, 0);
-        if (due.getTime() < today.getTime()) row.overdue += 1;
-        else if (due.getTime() === today.getTime()) row.due += 1;
+      const dueKey = toDateKey(item.dueDate);
+      if (dueKey) {
+        if (dueKey < todayKey) row.overdue += 1;
+        else if (dueKey === todayKey) row.due += 1;
       }
       row.attempts += item.attempts ?? 0;
       warmupByPack.set(item.packId, row);
@@ -345,9 +383,13 @@ export class AdminService {
 
     const progressSceneIds = new Set(sceneProgresses.map((progress) => progress.sceneId));
     const orphanPackIds = Array.from(warmupByPack.keys()).filter((id) => !progressSceneIds.has(id));
-    const orphanScenes = orphanPackIds.length
+    const runPackIds: string[] = (rawRecentRuns as any[]).flatMap((run) =>
+      Array.isArray(run.packIds) ? run.packIds.filter((id: unknown): id is string => typeof id === 'string') : [],
+    );
+    const missingSceneIds = Array.from(new Set([...orphanPackIds, ...runPackIds])).filter((id) => !progressSceneIds.has(id));
+    const orphanScenes = missingSceneIds.length
       ? await this.prisma.scene.findMany({
-          where: { id: { in: orphanPackIds } },
+          where: { id: { in: missingSceneIds } },
           select: {
             id: true,
             title: true,
@@ -358,6 +400,10 @@ export class AdminService {
         })
       : [];
     const orphanSceneById = new Map(orphanScenes.map((scene) => [scene.id, scene]));
+    const sceneTitleById = new Map<string, string>([
+      ...sceneProgresses.map((progress): [string, string] => [progress.sceneId, progress.scene.title]),
+      ...orphanScenes.map((scene): [string, string] => [scene.id, scene.title]),
+    ]);
 
     const packages = [
       ...sceneProgresses.map((progress) => {
@@ -372,7 +418,7 @@ export class AdminService {
           updatedAt: progress.updatedAt,
           topicCount: progress.scene._count.trainingTopics,
           storyCount: progress.scene._count.storyEpisodes,
-          warmup: warmup ?? { total: 0, mastered: 0, due: 0, overdue: 0, attempts: 0 },
+          warmup: warmup ?? { total: 0, practiced: 0, todayPracticed: 0, mastered: 0, due: 0, overdue: 0, attempts: 0 },
         };
       }),
       ...orphanPackIds.map((packId) => {
@@ -393,8 +439,69 @@ export class AdminService {
       }),
     ];
 
+    const recentRuns = (rawRecentRuns as any[]).map((run) => {
+      const clientRunId = String(run.clientRunId ?? '');
+      const packIds = Array.isArray(run.packIds)
+        ? run.packIds.filter((id: unknown): id is string => typeof id === 'string')
+        : [];
+      const scheduledSet = new Set<string>(Array.isArray(run.scheduledItemIds) ? run.scheduledItemIds : []);
+      const attemptedSet = new Set<string>(
+        (Array.isArray(run.attemptedItemIds) ? run.attemptedItemIds : []).filter((id: string) => scheduledSet.has(id)),
+      );
+      const unresolvedSet = new Set<string>(
+        (Array.isArray(run.unresolvedItemIds) ? run.unresolvedItemIds : []).filter((id: string) => attemptedSet.has(id)),
+      );
+      return {
+        clientRunId,
+        date: toDateKey(run.date) ?? todayKey,
+        mode: run.mode === 'review' ? 'review' : 'practice',
+        scope: run.scope === 'mixed' ? 'mixed' : 'single',
+        packIds,
+        packTitles: packIds.map((id) => sceneTitleById.get(id) ?? `学习包 ${id.slice(0, 8)}`),
+        scheduledCount: scheduledSet.size,
+        attemptedCount: attemptedSet.size,
+        unresolvedCount: unresolvedSet.size,
+        completed: scheduledSet.size > 0 && attemptedSet.size >= scheduledSet.size && unresolvedSet.size === 0,
+        submissionStatus: String(run.submissionStatus ?? 'idle'),
+        startedManually: (run.stats as any)?.startedManually === true,
+        isGuided: clientRunId.startsWith('guided:'),
+        updatedAt: run.updatedAt,
+      };
+    });
+
+    const todaySummary = recentRuns.reduce(
+      (acc, run) => {
+        if (run.date !== todayKey || run.isGuided) return acc;
+        if (run.mode === 'review') {
+          acc.reviewRunCount += 1;
+          acc.reviewAttempted += run.attemptedCount;
+          acc.reviewScheduled += run.scheduledCount;
+          acc.reviewUnresolved += run.unresolvedCount;
+        } else {
+          acc.practiceRunCount += 1;
+          acc.practiceAttempted += run.attemptedCount;
+          acc.practiceScheduled += run.scheduledCount;
+          acc.practiceUnresolved += run.unresolvedCount;
+        }
+        return acc;
+      },
+      {
+        date: todayKey,
+        practiceRunCount: 0,
+        practiceAttempted: 0,
+        practiceScheduled: 0,
+        practiceUnresolved: 0,
+        reviewRunCount: 0,
+        reviewAttempted: 0,
+        reviewScheduled: 0,
+        reviewUnresolved: 0,
+      },
+    );
+
     return {
       packages,
+      today: todaySummary,
+      recentRuns,
       warmup: {
         totalItems: warmupProgresses.length,
         masteredItems: warmupProgresses.filter((item) => item.status === 'mastered').length,

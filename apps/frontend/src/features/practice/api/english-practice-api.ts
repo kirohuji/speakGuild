@@ -3,6 +3,7 @@ import { del, get, patch, post } from '@/lib/request'
 import { judgeExactWarmupAnswer, judgeWarmupTurnLocally, type WarmupTurnJudgeInput } from '@/lib/local-ai/warmup-local-judge'
 import { getCurrentSessionSnapshot } from '@/providers/auth-session'
 import { toast } from 'sonner'
+import i18n from '@/lib/i18n'
 
 function isBrowserOffline() {
   return typeof navigator !== 'undefined' && navigator.onLine === false
@@ -21,7 +22,9 @@ async function judgeWarmupTurnRemotely(dto: WarmupTurnJudgeInput, reason?: strin
   }
   const remote = await post<WarmupTurnRemoteJudgeOutput>('/practice-ai/warmup-turn', dto)
   if (getCurrentSessionSnapshot()?.user?.role === 'admin') {
-    toast.info(`云端 AI 已判断：${remote.passed ? '通过' : '未通过'} · ${remote.score}`)
+    toast.info(remote.passed
+      ? i18n.t('offlineSync.cloudAiJudgedPassed', { score: remote.score })
+      : i18n.t('offlineSync.cloudAiJudgedFailed', { score: remote.score }))
   }
   return remote
 }

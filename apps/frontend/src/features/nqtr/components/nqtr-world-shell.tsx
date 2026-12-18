@@ -1,6 +1,7 @@
 import { useCallback, useEffect, useMemo, useRef, useState, type ReactNode } from 'react'
 import { Loader2, MessageCircle, X } from 'lucide-react'
 import { toast } from 'sonner'
+import i18n from '@/lib/i18n'
 import { Avatar, AvatarFallback, AvatarImage } from '@/components/ui/avatar'
 import { Badge } from '@/components/ui/badge'
 import { Button } from '@/components/ui/button'
@@ -206,7 +207,7 @@ export function NqtrWorldShell({
   const applySave = useCallback(async (announce: boolean) => {
     const save = await readSave(sceneId)
     if (!save) {
-      if (announce) toast.message('还没有存档')
+      if (announce) toast.message(i18n.t('nqtr.noSave'))
       else reset(rooms)
       saveReadyRef.current = true
       return
@@ -234,7 +235,7 @@ export function NqtrWorldShell({
     else if (sameChapter && save.currentLocationId) setPlace({ mode: 'location', locationId: save.currentLocationId })
     else setPlace({ mode: 'map' })
     saveReadyRef.current = true
-    if (announce) toast.success(sameChapter ? '已读取存档' : '已读档。这一章还没有单独的进度，标记和任务带了过来')
+    if (announce) toast.success(sameChapter ? i18n.t('nqtr.saveLoaded') : i18n.t('nqtr.saveLoadedCarryover'))
   }, [chapterId, readSave, reset, rooms, sceneId])
 
   useEffect(() => {
@@ -433,7 +434,7 @@ export function NqtrWorldShell({
       next = addSpent(next, talk.spend, time)
       next = syncStages(next, questsRef.current)
       next = withChapterPass(next)
-      void remember(next, met, talk.roomId, rooms.find((item) => item.id === talk.roomId)?.locationId ?? null).catch(() => toast.error('进度保存失败'))
+      void remember(next, met, talk.roomId, rooms.find((item) => item.id === talk.roomId)?.locationId ?? null).catch(() => toast.error(i18n.t('nqtr.saveFailed')))
       return next
     })
     setInkJson(null)
@@ -452,7 +453,7 @@ export function NqtrWorldShell({
     if (!talk.scriptId) {
       closedTalk.current = token
       finishTalk(nextTalk)
-      toast.message('这条没有对白，只推进了任务和时间')
+      toast.message(i18n.t('nqtr.noDialogueAdvance'))
       return
     }
     setPlace({ mode: 'talk', roomId: talk.roomId, talk: nextTalk })
@@ -464,9 +465,9 @@ export function NqtrWorldShell({
       setInkJson(story.inkJson ?? null)
       setInkSource(story.inkJson ? '' : story.inkSource ?? '')
       setInkAssetMap(story.assetMap ?? null)
-      if (!story.inkJson && !story.inkSource) toast.error('这段 Ink 是空的')
+      if (!story.inkJson && !story.inkSource) toast.error(i18n.t('nqtr.emptyInk'))
     } catch {
-      toast.error('对白加载失败')
+      toast.error(i18n.t('nqtr.dialogueLoadFailed'))
       setPlace({ mode: 'room', roomId: talk.roomId })
     }
   }, [finishTalk, loadStory])
@@ -599,14 +600,14 @@ export function NqtrWorldShell({
                 onClick={() => {
                   reset(rooms)
                   const fresh = freshSession(time)
-                  void remember(fresh, [], null, null).catch(() => toast.error('进度保存失败'))
+                  void remember(fresh, [], null, null).catch(() => toast.error(i18n.t('nqtr.saveFailed')))
                 }}
               >
                 重置
               </Button>
             )}
             {!hotspotsOpen && (
-              <Button size="sm" variant="outline" onClick={() => void applySave(true).catch(() => toast.error('读取存档失败'))}>
+              <Button size="sm" variant="outline" onClick={() => void applySave(true).catch(() => toast.error(i18n.t('nqtr.loadSaveFailed')))}>
                 读取存档
               </Button>
             )}
@@ -620,8 +621,8 @@ export function NqtrWorldShell({
                     ? place.locationId
                     : roomId ? rooms.find((item) => item.id === roomId)?.locationId ?? null : null
                   void remember(session, metCommitmentKeys, roomId, locationId)
-                    .then(() => toast.success('进度已保存'))
-                    .catch((error: Error) => toast.error(error.message || '进度保存失败'))
+                    .then(() => toast.success(i18n.t('nqtr.saveSuccess')))
+                    .catch((error: Error) => toast.error(error.message || i18n.t('nqtr.saveFailed')))
                 }}
               >
                 保存进度

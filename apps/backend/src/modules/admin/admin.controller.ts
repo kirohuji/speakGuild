@@ -83,9 +83,13 @@ export class AdminController {
   }
 
   @Get('users/:id/learning-overview')
-  async getUserLearningOverview(@Req() req: Request, @Param('id') id: string) {
+  async getUserLearningOverview(
+    @Req() req: Request,
+    @Param('id') id: string,
+    @Query('date') date?: string,
+  ) {
     await this.requireAdmin(req);
-    return this.adminService.getUserLearningOverview(id);
+    return this.adminService.getUserLearningOverview(id, date);
   }
 
   @Patch('users/:id/role')

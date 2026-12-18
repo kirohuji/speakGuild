@@ -1,3 +1,4 @@
+import i18n from '@/lib/i18n'
 import { checkInRepository } from '@/lib/offline/check-in.repository'
 import { useHomeStore } from '@/stores/home.store'
 import { getOutboxVersion, subscribeOutboxChanged } from '@/lib/offline/storage-events'
@@ -232,7 +233,7 @@ async function prepareOfflineDataForUser(userId: string) {
     await checkInRepository.waitForWrites()
     await serializeNotebookWrite(async () => undefined)
     const { reused, archiveId } = await prepareAccountData(userId, { ownerId, cachedUserId: readCachedSession()?.user.id ?? null }, () => clearUserScopedClientData())
-    if (archiveId) toast('旧版本地数据已单独保留，未合并到当前账号')
+    if (archiveId) toast(i18n.t('offlineSync.legacyDataArchived'))
     activateAccountLearningPreferences(userId, { migrateCurrentDeviceValues: reused })
     setOfflineDataOwner(userId)
     offlineSyncService.resumeForAccount()

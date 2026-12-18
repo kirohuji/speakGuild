@@ -114,7 +114,42 @@ export interface AdminUserLearningOverview {
     updatedAt: string
     topicCount: number
     storyCount: number
-    warmup: { total: number; mastered: number; due: number; overdue: number; attempts: number }
+    warmup: {
+      total: number
+      practiced?: number
+      todayPracticed?: number
+      mastered: number
+      due: number
+      overdue: number
+      attempts: number
+    }
+  }>
+  today?: {
+    date: string
+    practiceRunCount: number
+    practiceAttempted: number
+    practiceScheduled: number
+    practiceUnresolved: number
+    reviewRunCount: number
+    reviewAttempted: number
+    reviewScheduled: number
+    reviewUnresolved: number
+  }
+  recentRuns?: Array<{
+    clientRunId: string
+    date: string
+    mode: 'practice' | 'review' | string
+    scope: 'single' | 'mixed' | string
+    packIds: string[]
+    packTitles: string[]
+    scheduledCount: number
+    attemptedCount: number
+    unresolvedCount: number
+    completed: boolean
+    submissionStatus: string
+    startedManually: boolean
+    isGuided: boolean
+    updatedAt: string
   }>
   warmup: {
     totalItems: number
@@ -177,6 +212,34 @@ export interface AdminLoginHistoryResult {
   pageSize: number;
 }
 
+export interface AdminSyncEventMeta {
+  source?: string;
+  entityTypes?: string[];
+  byType?: Record<string, { synced: number; failed: number; skipped: number }>;
+  failures?: Array<{ entityType: string; entityId: string; error: string }>;
+  changedByType?: Record<string, number>;
+  deletedByType?: Record<string, number>;
+  dailyPracticeRunIds?: string[];
+  compact?: boolean;
+  hasMore?: boolean;
+  zipBytes?: number;
+  pages?: number;
+  clientRunId?: string | null;
+  date?: string | null;
+  mode?: string | null;
+  scope?: string | null;
+  packIds?: string[];
+  scheduledCount?: number;
+  attemptedCount?: number;
+  unresolvedCount?: number;
+  submissionStatus?: string | null;
+  startedManually?: boolean;
+  attemptDelta?: number;
+  syncedAttempts?: number;
+  hasWarmupRecord?: boolean;
+  [key: string]: unknown;
+}
+
 export interface AdminSyncHistoryItem {
   id: string;
   direction: 'push' | 'pull' | 'snapshot' | string;
@@ -204,7 +267,7 @@ export interface AdminSyncHistoryItem {
   nativeBuild: string | null;
   nativeVersion: string | null;
   bundleVersion: string | null;
-  meta: Record<string, unknown> | null;
+  meta: AdminSyncEventMeta | null;
   createdAt: string;
 }
 
@@ -323,8 +386,11 @@ export async function getUserSyncHistory(
   return get<AdminSyncHistoryResult>(`/admin/users/${id}/sync-history`, params);
 }
 
-export async function getUserLearningOverview(id: string) {
-  return get<AdminUserLearningOverview>(`/admin/users/${id}/learning-overview`);
+export async function getUserLearningOverview(id: string, date?: string) {
+  return get<AdminUserLearningOverview>(
+    `/admin/users/${id}/learning-overview`,
+    date ? { date } : undefined,
+  );
 }
 
 export async function updateUserRole(id: string, role: 'user' | 'creator' | 'admin') {

@@ -2,6 +2,7 @@ import { lazy, Suspense, useState } from 'react'
 import { useParams } from 'react-router-dom'
 import { Dumbbell, Loader2 } from 'lucide-react'
 import { toast } from 'sonner'
+import i18n from '@/lib/i18n'
 import { Button } from '@/components/ui/button'
 import { Dialog, DialogContent, DialogDescription, DialogTitle } from '@/components/ui/dialog'
 import { localDb } from '@/lib/offline/unified-storage'
@@ -107,7 +108,7 @@ export function InsightPracticeButton({ item, unitId }: { item: Point; unitId?: 
       if (!items.length) {
         if (!host) setOpen(false)
         else host.closePractice()
-        toast.info('这个学习包中暂无关联的知识点练习')
+        toast.info(i18n.t('insight.noPracticeInPack'))
         return
       }
       presentPractice({
@@ -119,7 +120,7 @@ export function InsightPracticeButton({ item, unitId }: { item: Point; unitId?: 
     } catch {
       if (!host) setOpen(false)
       else host.closePractice()
-      toast.error('无法读取本地练习，请重试')
+      toast.error(i18n.t('insight.readLocalPracticeFailed'))
     } finally {
       setLoading(false)
     }
@@ -151,7 +152,7 @@ export function InsightPracticeButton({ item, unitId }: { item: Point; unitId?: 
       }
       if (!units.length) {
         if (!host) setOpen(false)
-        toast.info('请先下载包含这个知识点的学习包')
+        toast.info(i18n.t('insight.downloadPackForPractice'))
         return
       }
       const options = await Promise.all(units.map(async (id) => {
@@ -161,7 +162,7 @@ export function InsightPracticeButton({ item, unitId }: { item: Point; unitId?: 
       presentChoices(options, point)
     } catch {
       if (!host) setOpen(false)
-      toast.error('无法读取本地练习，请重试')
+      toast.error(i18n.t('insight.readLocalPracticeFailed'))
     } finally {
       setLoading(false)
     }

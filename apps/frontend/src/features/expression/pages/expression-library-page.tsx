@@ -302,10 +302,10 @@ function ExpressionLibraryPageContent() {
       const pulled = (result.pull?.changed ?? 0) + (result.pull?.deleted ?? 0)
       if (result.offline) return
       if ((result.push.remaining ?? 0) > 0 || result.push.failed > 0 || result.pull?.complete === false) { toast(t('learningNotebooks.syncIncomplete')); return }
-      if (result.push.synced === 0 && pulled === 0) toast.success('学习本已是最新')
-      else toast.success(`学习本同步完成：上传 ${result.push.synced}，下载 ${pulled}`)
+      if (result.push.synced === 0 && pulled === 0) toast.success(t('learningNotebooks.syncUpToDate'))
+      else toast.success(t('learningNotebooks.syncDone', { synced: result.push.synced, pulled }))
     } catch (error) {
-      showRequestError(error, '学习本同步失败，请稍后重试')
+      showRequestError(error, t('learningNotebooks.syncFailed'))
     } finally {
       setNotebookSyncing(false)
     }

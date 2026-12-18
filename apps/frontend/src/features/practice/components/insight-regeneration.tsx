@@ -1,6 +1,7 @@
 import { useEffect, useRef, useState } from 'react'
 import { RefreshCw } from 'lucide-react'
 import { toast } from 'sonner'
+import i18n from '@/lib/i18n'
 import { Button } from '@/components/ui/button'
 import { useAuth } from '@/providers/auth-provider'
 import { getCurrentSessionSnapshot } from '@/providers/auth-session'
@@ -75,10 +76,10 @@ function AdminInsightRegenerateButton({ item, field, onUpdated, owner }: {
       if (getCurrentSessionSnapshot()?.user?.id !== owner) return
       await cacheInsightContentPatch(result.kind, result.id, result.patch)
       if (mounted.current && current.current === identity) onUpdated(result.patch)
-      toast.success(field === 'description' ? '讲解已更新' : '例句已更新')
+      toast.success(field === 'description' ? i18n.t('insight.descriptionUpdated') : i18n.t('insight.examplesUpdated'))
     } catch (error) {
-      if (saved) toast.error('后端已保存，本地缓存更新失败，请同步后重试')
-      else showRequestError(error, '重新生成未完成，请稍后重试')
+      if (saved) toast.error(i18n.t('insight.regenerateCacheFailed'))
+      else showRequestError(error, i18n.t('insight.regenerateFailed'))
     } finally { working.current = false; if (mounted.current) setBusy(false) }
   }
   return <Button type="button" variant="ghost" size="icon" className="size-8 shrink-0" disabled={!online || busy}

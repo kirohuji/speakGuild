@@ -10,18 +10,134 @@ export interface PracticeRunForPlanning {
   submissionStatus?: string
   updatedAt?: string
   createdAt?: string
+  stats?: Record<string, unknown>
 }
 
-/** Prefer the fork with the most progress, then the freshest write. */
+interface SummarizedRun<T extends PracticeRunForPlanning> {
+  run: T
+  scheduledSet: Set<string>
+  attemptedCount: number
+  unresolvedCount: number
+  completed: boolean
+  tier: 1 | 2 | 3
+  timestamp: string
+}
+
+/** Exclude non-Today-task rows sharing the daily_practice_runs store. */
+export function isTodayTaskRunId(id?: string | null): boolean {
+  return typeof id === 'string'
+    && id.length > 0
+    && id !== 'daily:active-pack'
+    && !id.startsWith('activity:')
+    && !id.startsWith('guided:')
+    && !id.startsWith('daily-active:')
+}
+
+function summarizeRun<T extends PracticeRunForPlanning>(run: T): SummarizedRun<T> {
+  const scheduledSet = new Set(run.scheduledItemIds ?? [])
+  const attemptedSet = new Set((run.attemptedItemIds ?? []).filter((id) => scheduledSet.has(id)))
+  const unresolvedSet = new Set((run.unresolvedItemIds ?? []).filter((id) => attemptedSet.has(id)))
+  const attemptedCount = attemptedSet.size
+  const unresolvedCount = unresolvedSet.size
+  const completed = scheduledSet.size > 0 && attemptedCount >= scheduledSet.size && unresolvedCount === 0
+  const startedManually = run.stats?.startedManually === true
+  const tier: 1 | 2 | 3 = completed ? 2 : (attemptedCount > 0 || startedManually ? 3 : 1)
+  return {
+    run,
+    scheduledSet,
+    attemptedCount,
+    unresolvedCount,
+    completed,
+    tier,
+    timestamp: String(run.updatedAt ?? run.createdAt ?? run.date),
+  }
+}
+
+export function isDailyPracticeRunCompleted(run: PracticeRunForPlanning): boolean {
+  return summarizeRun(run).completed
+}
+
+function compareWithinCluster<T extends PracticeRunForPlanning>(left: SummarizedRun<T>, right: SummarizedRun<T>): number {
+  if (left.attemptedCount !== right.attemptedCount) return right.attemptedCount - left.attemptedCount
+  if (left.completed !== right.completed) return Number(right.completed) - Number(left.completed)
+  if (left.unresolvedCount !== right.unresolvedCount) return left.unresolvedCount - right.unresolvedCount
+  return right.timestamp.localeCompare(left.timestamp) || right.run.id.localeCompare(left.run.id)
+}
+
+function compareAcrossClusters<T extends PracticeRunForPlanning>(left: SummarizedRun<T>, right: SummarizedRun<T>): number {
+  if (left.tier !== right.tier) return right.tier - left.tier
+  const byTime = right.timestamp.localeCompare(left.timestamp)
+  if (byTime !== 0) return byTime
+  if (left.attemptedCount !== right.attemptedCount) return right.attemptedCount - left.attemptedCount
+  return right.run.id.localeCompare(left.run.id)
+}
+
+/**
+ * Pick the active daily-practice run for one (date, mode, scope, packIds) context.
+ *
+ * - Overlapping runs are cross-device forks of the same batch; pick the fork
+ *   with the most progress so an empty desktop fork never hides phone work.
+ * - Disjoint runs are separate same-day sets (e.g. clicking "next set"); prefer
+ *   an active/manually-started incomplete set (tier 3) over a completed set
+ *   (tier 2), and both over an empty auto-created fork (tier 1).
+ * - Order-independent and deterministic via union-find clustering and id tie-breaks.
+ */
 export function selectBestDailyPracticeRun<T extends PracticeRunForPlanning>(runs: T[]): T | null {
-  if (runs.length === 0) return null
-  return [...runs].sort((left, right) => {
-    const leftAttempted = new Set(left.attemptedItemIds ?? []).size
-    const rightAttempted = new Set(right.attemptedItemIds ?? []).size
-    if (leftAttempted !== rightAttempted) return rightAttempted - leftAttempted
-    return String(right.updatedAt ?? right.createdAt ?? right.date)
-      .localeCompare(String(left.updatedAt ?? left.createdAt ?? left.date))
-  })[0] ?? null
+  const summaries = runs
+    .filter((run) => isTodayTaskRunId(run.id) && Array.isArray(run.scheduledItemIds) && run.scheduledItemIds.length > 0)
+    .map(summarizeRun)
+  if (summaries.length === 0) return null
+
+  const higherTierItems = new Set<string>()
+  for (const summary of summaries) {
+    if (summary.tier > 1) {
+      for (const itemId of summary.scheduledSet) higherTierItems.add(itemId)
+    }
+  }
+  // Drop empty auto-created forks that overlap a higher-tier run so they cannot
+  // bridge two disjoint same-day sets into a single cluster.
+  const candidates = summaries.filter((summary) =>
+    summary.tier > 1 || ![...summary.scheduledSet].some((itemId) => higherTierItems.has(itemId)),
+  )
+
+  const parent = candidates.map((_, index) => index)
+  const find = (index: number): number => {
+    let root = index
+    while (parent[root] !== root) root = parent[root]
+    let current = index
+    while (parent[current] !== root) {
+      const next = parent[current]
+      parent[current] = root
+      current = next
+    }
+    return root
+  }
+  const union = (left: number, right: number) => {
+    const leftRoot = find(left)
+    const rightRoot = find(right)
+    if (leftRoot !== rightRoot) parent[rightRoot] = leftRoot
+  }
+
+  const ownerByItem = new Map<string, number>()
+  candidates.forEach((candidate, index) => {
+    for (const itemId of candidate.scheduledSet) {
+      const owner = ownerByItem.get(itemId)
+      if (owner === undefined) ownerByItem.set(itemId, index)
+      else union(owner, index)
+    }
+  })
+
+  const clusters = new Map<number, SummarizedRun<T>[]>()
+  candidates.forEach((candidate, index) => {
+    const root = find(index)
+    const group = clusters.get(root)
+    if (group) group.push(candidate)
+    else clusters.set(root, [candidate])
+  })
+
+  const representatives = [...clusters.values()].map((group) => [...group].sort(compareWithinCluster)[0])
+  representatives.sort(compareAcrossClusters)
+  return representatives[0]?.run ?? null
 }
 
 function normalizedPackKey(packIds: string[]) {

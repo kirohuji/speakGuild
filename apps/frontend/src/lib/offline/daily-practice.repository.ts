@@ -26,10 +26,10 @@ import type {
   StoredTodayRunFacts,
   SubmissionStatus,
 } from '@/stores/today-practice.store'
-import { compareReviewDebt, deriveTodayScheduledPracticeIds, selectBestDailyPracticeRun, selectPracticeBatch, selectReviewBatch } from './daily-practice.planner'
+import { compareReviewDebt, deriveTodayScheduledPracticeIds, isTodayTaskRunId, selectBestDailyPracticeRun, selectPracticeBatch, selectReviewBatch } from './daily-practice.planner'
 import { createWarmupPracticeItemId, stableHash } from './warmup-practice-item-id'
 export { createWarmupPracticeItemId } from './warmup-practice-item-id'
-export { compareReviewDebt, deriveTodayScheduledPracticeIds, selectBestDailyPracticeRun, selectPracticeBatch, selectReviewBatch } from './daily-practice.planner'
+export { compareReviewDebt, deriveTodayScheduledPracticeIds, isDailyPracticeRunCompleted, isTodayTaskRunId, selectBestDailyPracticeRun, selectPracticeBatch, selectReviewBatch } from './daily-practice.planner'
 
 export type DailyPracticeStatus = 'new' | 'review' | 'overdue' | 'done' | 'mastered'
 export type DailyPracticeScope = 'single' | 'mixed'
@@ -406,7 +406,7 @@ export async function restoreRemoteDailyPracticeRun(item: any, acknowledgedHisto
     stats: mergeStats(local?.stats, item.stats),
   } satisfies StoredDailyPracticeRun)
 
-  if (date && mergedPackIds.length > 0) {
+  if (date && mergedPackIds.length > 0 && isTodayTaskRunId(runId)) {
     if (scope === 'single' && mergedPackIds.length === 1) {
       await localDb.put('daily_practice_runs', {
         id: ACTIVE_DAILY_PRACTICE_PACK_ID,
@@ -414,11 +414,26 @@ export async function restoreRemoteDailyPracticeRun(item: any, acknowledgedHisto
         updatedAt: remoteUpdatedAt,
       } satisfies StoredActiveDailyPracticePack)
     }
-    await localDb.put('daily_practice_runs', {
-      id: activeRunPointerId(date, mode, scope, mergedPackIds),
-      runId,
-      updatedAt: remoteUpdatedAt,
-    } satisfies StoredActiveRunPointer)
+    const pointerId = activeRunPointerId(date, mode, scope, mergedPackIds)
+    const [sameDayRuns, currentPointer] = await Promise.all([
+      localDb.findByIndex<StoredDailyPracticeRun>('daily_practice_runs', 'date', date),
+      localDb.get<StoredActiveRunPointer>('daily_practice_runs', pointerId).catch(() => null),
+    ])
+    const winner = selectBestDailyPracticeRun(
+      sameDayRuns.filter((candidate) => isTodayTaskRunId(candidate.id)
+        && candidate.date === date
+        && candidate.mode === mode
+        && runMatchesScope(candidate, scope, mergedPackIds)
+        && Array.isArray(candidate.scheduledItemIds)
+        && candidate.scheduledItemIds.length > 0),
+    )
+    if (winner && currentPointer?.runId !== winner.id) {
+      await localDb.put('daily_practice_runs', {
+        id: pointerId,
+        runId: winner.id,
+        updatedAt: winner.updatedAt ?? winner.createdAt ?? remoteUpdatedAt,
+      } satisfies StoredActiveRunPointer)
+    }
   }
 }
 
@@ -785,16 +800,18 @@ export const dailyPracticeRepository = {
   ): Promise<DailyPracticeRunSummary | null> {
     const context = await resolveContext(scope)
     if (context.itemIds.size === 0) return null
-    const run = (await localDb.findByIndex<StoredDailyPracticeRun>('daily_practice_runs', 'date', date))
-      .filter((item) => item.id !== ACTIVE_DAILY_PRACTICE_PACK_ID
-        && item.date === date
-        && item.mode === mode
-        && runMatchesScope(item, scope, context.packIds)
-        && Array.isArray(item.scheduledItemIds))
-      .sort((a, b) => (b.updatedAt ?? b.createdAt).localeCompare(a.updatedAt ?? a.createdAt))[0]
+    const run = selectBestDailyPracticeRun(
+      (await localDb.findByIndex<StoredDailyPracticeRun>('daily_practice_runs', 'date', date))
+        .filter((item) => isTodayTaskRunId(item.id)
+          && item.date === date
+          && item.mode === mode
+          && runMatchesScope(item, scope, context.packIds)
+          && Array.isArray(item.scheduledItemIds)),
+    )
     if (!run) return null
+    const scheduled = new Set(run.scheduledItemIds)
     return {
-      attemptedCount: new Set(run.attemptedItemIds ?? []).size,
+      attemptedCount: new Set((run.attemptedItemIds ?? []).filter((id) => scheduled.has(id))).size,
       totalCount: run.scheduledItemIds.length,
     }
   },
@@ -834,7 +851,7 @@ export const dailyPracticeRepository = {
     // （dailyPracticeRuns → restoreRemoteDailyPracticeRun，progress →
     // pullRemoteDailyProgress），不再在每次构建时请求网络。
     const storedRuns = (await localDb.findByIndex<StoredDailyPracticeRun>('daily_practice_runs', 'date', date))
-      .filter((run) => run.id !== ACTIVE_DAILY_PRACTICE_PACK_ID && Array.isArray(run.scheduledItemIds))
+      .filter((run) => isTodayTaskRunId(run.id) && Array.isArray(run.scheduledItemIds))
     const resumableStoredRun = !options.forceNew && !targetPackId
       ? storedRuns
         .filter((run) => run.date === date
@@ -952,7 +969,8 @@ export const dailyPracticeRepository = {
     // the run with the most progress (then freshest write) so a phone session is
     // not hidden behind an empty desktop fork after sync.
     const reusableCandidates = !options.forceNew
-      ? allRuns.filter((run) => run.date === date
+      ? allRuns.filter((run) => isTodayTaskRunId(run.id)
+        && run.date === date
         && run.mode === mode
         && runMatchesScope(run, packScope, packIds)
         && run.scheduledItemIds.length > 0
@@ -999,7 +1017,12 @@ export const dailyPracticeRepository = {
       attemptedItemIds: [], unresolvedItemIds: [], srsAppliedItemIds: [],
       initialRecallResults: {}, continuationResults: {}, remediationResults: {}, attemptHistory: [],
       createdAt: now, updatedAt: now, syncStatus: 'pending', submissionStatus: 'idle', activityMarked: false,
-      stats: { reviewDebt: reviewBacklog.length, carryover: carryoverUnresolved.length + carryoverUnattempted.length },
+      stats: {
+        reviewDebt: reviewBacklog.length,
+        carryover: carryoverUnresolved.length + carryoverUnattempted.length,
+        // Never write `false`: mergeStats orders booleans lexicographically ("false" < "true").
+        ...(options.forceNew ? { startedManually: true } : {}),
+      },
     }
     if (!options.readOnly && !canReuseCachedRun) {
       await localDb.put('daily_practice_runs', run)

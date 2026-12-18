@@ -1,29 +1,8 @@
 import { BadRequestException, Body, Controller, Get, Header, Post, Query, Req, Res } from '@nestjs/common';
 import type { Request, Response } from 'express';
 import { SyncService } from './sync.service';
+import { estimateJsonBytes, extractClientIp } from './sync-event.service';
 import { requireAuthSession } from '../auth/session.util';
-
-function clientIp(req: Request) {
-  const forwarded = req.headers?.['x-forwarded-for'];
-  const forwardedValue = Array.isArray(forwarded) ? forwarded[0] : forwarded;
-  if (typeof forwardedValue === 'string' && forwardedValue.trim()) {
-    return forwardedValue.split(',')[0]?.trim();
-  }
-  const realIp = req.headers?.['x-real-ip'];
-  const realIpValue = Array.isArray(realIp) ? realIp[0] : realIp;
-  if (typeof realIpValue === 'string' && realIpValue.trim()) {
-    return realIpValue.trim();
-  }
-  return req.ip || undefined;
-}
-
-function requestBytes(payload: unknown) {
-  try {
-    return Buffer.byteLength(JSON.stringify(payload ?? null), 'utf8');
-  } catch {
-    return null;
-  }
-}
 
 @Controller('sync')
 export class SyncController {
@@ -39,6 +18,28 @@ export class SyncController {
     const syncedCount = result.results.filter((row) => row.status === 'synced').length;
     const failedCount = result.results.filter((row) => row.status === 'failed').length;
     const skippedCount = result.results.filter((row) => row.status === 'skipped').length;
+    const byType: Record<string, { synced: number; failed: number; skipped: number }> = {};
+    const failures: Array<{ entityType: string; entityId: string; error: string }> = [];
+    for (let i = 0; i < items.length; i += 1) {
+      const entityType = String(items[i]?.entityType || 'unknown');
+      const row = result.results[i];
+      if (!row) continue;
+      const bucket = byType[entityType] ?? (byType[entityType] = { synced: 0, failed: 0, skipped: 0 });
+      if (row.status === 'synced') bucket.synced += 1;
+      else if (row.status === 'failed') {
+        bucket.failed += 1;
+        if (failures.length < 10) {
+          failures.push({
+            entityType,
+            entityId: String(items[i]?.entityId || ''),
+            error: String(row.error || 'Unknown error').slice(0, 200),
+          });
+        }
+      } else {
+        bucket.skipped += 1;
+      }
+    }
+    const entityTypes = [...new Set(items.map((item) => String(item?.entityType || '')).filter(Boolean))];
     void this.syncService.recordSyncEvent({
       userId: session.user.id,
       direction: 'push',
@@ -47,13 +48,16 @@ export class SyncController {
       syncedCount,
       failedCount,
       skippedCount,
-      bytesIn: requestBytes(body),
-      bytesOut: requestBytes(result),
+      bytesIn: estimateJsonBytes(body),
+      bytesOut: estimateJsonBytes(result),
       durationMs: Date.now() - started,
-      ipAddress: clientIp(req),
+      types: entityTypes,
+      ipAddress: extractClientIp(req),
       userAgent: typeof req.headers['user-agent'] === 'string' ? req.headers['user-agent'] : null,
       meta: {
-        entityTypes: [...new Set(items.map((item) => String(item?.entityType || '')).filter(Boolean))],
+        entityTypes,
+        byType,
+        ...(failures.length > 0 ? { failures } : {}),
       },
     });
     return result;
@@ -85,6 +89,7 @@ export class SyncController {
     const started = Date.now();
     const result = await this.syncService.pull(session.user.id, cursors, types, compact === 'true');
     const { changedCount, deletedCount } = this.syncService.countPullRows(result);
+    const { changedByType, deletedByType, dailyPracticeRunIds } = this.syncService.summarizePullPayload(result);
     const hasMore = Object.values(result.hasMore || {}).some(Boolean);
     void this.syncService.recordSyncEvent({
       userId: session.user.id,
@@ -93,14 +98,20 @@ export class SyncController {
       itemCount: changedCount + deletedCount,
       changedCount,
       deletedCount,
-      bytesIn: requestBytes({ cursors, types, compact }),
-      bytesOut: requestBytes(result),
+      bytesIn: estimateJsonBytes({ cursors, types, compact }),
+      bytesOut: estimateJsonBytes(result),
       durationMs: Date.now() - started,
       complete: !hasMore,
       types: types ?? [],
-      ipAddress: clientIp(req),
+      ipAddress: extractClientIp(req),
       userAgent: typeof req.headers['user-agent'] === 'string' ? req.headers['user-agent'] : null,
-      meta: { compact: compact === 'true', hasMore },
+      meta: {
+        compact: compact === 'true',
+        hasMore,
+        changedByType,
+        deletedByType,
+        ...(dailyPracticeRunIds.length > 0 ? { dailyPracticeRunIds } : {}),
+      },
     });
     return result;
   }
@@ -111,7 +122,7 @@ export class SyncController {
   async pullSnapshot(@Req() req: Request, @Res() res: Response) {
     const session = await requireAuthSession(req);
     const started = Date.now();
-    const { buffer, complete, bytes, changedCount, deletedCount, pages } =
+    const { buffer, complete, bytes, changedCount, deletedCount, changedByType, deletedByType, dailyPracticeRunIds, pages } =
       await this.syncService.buildPullSnapshotZip(session.user.id);
     void this.syncService.recordSyncEvent({
       userId: session.user.id,
@@ -123,9 +134,15 @@ export class SyncController {
       bytesOut: bytes,
       durationMs: Date.now() - started,
       complete,
-      ipAddress: clientIp(req),
+      ipAddress: extractClientIp(req),
       userAgent: typeof req.headers['user-agent'] === 'string' ? req.headers['user-agent'] : null,
-      meta: { zipBytes: bytes, pages },
+      meta: {
+        zipBytes: bytes,
+        pages,
+        changedByType,
+        deletedByType,
+        ...(dailyPracticeRunIds.length > 0 ? { dailyPracticeRunIds } : {}),
+      },
     });
     res.setHeader('Content-Type', 'application/zip');
     res.setHeader('Content-Disposition', 'attachment; filename="sync-snapshot.zip"');

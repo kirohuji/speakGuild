@@ -624,14 +624,14 @@ export function TodayTaskPage() {
       const result = await offlineSyncService.sync(userId, { quiet: true, scope: 'today' })
       if (result.offline) return
       if (result.pull?.complete === false || (result.push.remaining ?? 0) > 0) { toast(t('learningNotebooks.syncIncomplete')); return }
-      if (result.push.failed > 0) throw new Error(`${result.push.failed} 条数据未同步`)
+      if (result.push.failed > 0) throw new Error(t('todayTask.syncPartialFailed', { count: result.push.failed }))
       // Soft-drop in-memory mode cache so pointer / best-run selection after pull can win,
       // while keeping the current plan visible (no full-screen "fetching plan" flash).
       useDailyPracticeStore.getState().invalidatePlanCaches()
       await loadToday(targetPackId, targetDate, planMode)
-      toast.success('今日任务已同步')
+      toast.success(t('todayTask.syncDone'))
     } catch (error) {
-      showRequestError(error, '今日任务同步失败')
+      showRequestError(error, t('todayTask.syncFailed'))
     } finally {
       setManualSyncing(false)
       void refreshPendingSyncBadge()
