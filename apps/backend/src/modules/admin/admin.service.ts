@@ -968,9 +968,6 @@ export class AdminService {
       { dialogue: 0, summary: 0, tokens: 0 },
     );
 
-    // Dictionary 缓存词条数（来自 dictionary_entry 表）
-    const cachedWordCount = await this.prisma.dictionaryEntry.count();
-
     return {
       user,
       totals,
@@ -980,7 +977,6 @@ export class AdminService {
         summary: d.summary,
         tokens: d.tokens,
       })),
-      cachedWordCount: cachedWordCount,
     };
   }
 

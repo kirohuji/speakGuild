@@ -331,10 +331,57 @@ export function dateGroupLabel(value: string, now = new Date()) {
   return `${date.getFullYear()}年${date.getMonth() + 1}月${date.getDate()}日 ${weekday}`;
 }
 
-export function groupLogsByDate(list: OperationLogItem[]) {
-  const groups: { key: string; label: string; items: OperationLogItem[] }[] = [];
+export type CollapsedOperationLogItem = OperationLogItem & {
+  count: number;
+  /** 合并组中最早一条时间（ISO） */
+  firstAt: string;
+  /** 合并组中最晚一条时间（ISO） */
+  lastAt: string;
+};
+
+function collapseKey(item: Pick<OperationLogItem, 'userId' | 'action' | 'targetType' | 'targetId'>) {
+  return `${item.userId ?? ''}|${item.action}|${item.targetType ?? ''}|${item.targetId ?? ''}`;
+}
+
+/** 将已按 createdAt desc 的列表折叠相邻重复操作（同用户/动作/对象，间隔 ≤ windowMs）。 */
+export function collapseAdjacentLogs(
+  list: OperationLogItem[],
+  windowMs = 5 * 60 * 1000,
+): CollapsedOperationLogItem[] {
+  const result: CollapsedOperationLogItem[] = [];
   for (const item of list) {
-    const date = new Date(item.createdAt);
+    const last = result[result.length - 1];
+    if (last && collapseKey(last) === collapseKey(item)) {
+      const olderMs = new Date(item.createdAt).getTime();
+      const groupOldestMs = new Date(last.firstAt).getTime();
+      if (
+        Number.isFinite(olderMs) &&
+        Number.isFinite(groupOldestMs) &&
+        groupOldestMs - olderMs <= windowMs
+      ) {
+        last.count += 1;
+        last.firstAt = item.createdAt;
+        continue;
+      }
+    }
+    result.push({
+      ...item,
+      count: 1,
+      firstAt: item.createdAt,
+      lastAt: item.createdAt,
+    });
+  }
+  return result;
+}
+
+export function groupLogsByDate(list: CollapsedOperationLogItem[] | OperationLogItem[]) {
+  const groups: { key: string; label: string; items: CollapsedOperationLogItem[] }[] = [];
+  for (const raw of list) {
+    const item: CollapsedOperationLogItem =
+      'count' in raw && typeof raw.count === 'number'
+        ? (raw as CollapsedOperationLogItem)
+        : { ...raw, count: 1, firstAt: raw.createdAt, lastAt: raw.createdAt };
+    const date = new Date(item.lastAt || item.createdAt);
     const key = Number.isFinite(date.getTime())
       ? `${date.getFullYear()}-${date.getMonth()}-${date.getDate()}`
       : 'unknown';
@@ -342,10 +389,20 @@ export function groupLogsByDate(list: OperationLogItem[]) {
     if (last && last.key === key) {
       last.items.push(item);
     } else {
-      groups.push({ key, label: dateGroupLabel(item.createdAt), items: [item] });
+      groups.push({ key, label: dateGroupLabel(item.lastAt || item.createdAt), items: [item] });
     }
   }
   return groups;
+}
+
+/** 日历日 YYYY-MM-DD → 上海时区当天起止 ISO（结束含整天）。 */
+export function shanghaiDayRangeIso(fromKey: string, toKey: string) {
+  const from = new Date(`${fromKey}T00:00:00+08:00`);
+  const to = new Date(`${toKey}T23:59:59.999+08:00`);
+  return {
+    from: Number.isFinite(from.getTime()) ? from.toISOString() : undefined,
+    to: Number.isFinite(to.getTime()) ? to.toISOString() : undefined,
+  };
 }
 
 export function describeTarget(item: OperationLogItem): TargetDisplay {

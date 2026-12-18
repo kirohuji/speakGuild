@@ -1,13 +1,30 @@
 import { useCallback, useEffect, useMemo, useState } from 'react';
-import { useNavigate } from 'react-router-dom';
-import { ArrowLeft, Copy, ScrollText, Search, ShieldAlert } from 'lucide-react';
+import { useNavigate, useSearchParams } from 'react-router-dom';
+import type { DateRange } from 'react-day-picker';
+import {
+  ArrowLeft,
+  CalendarDays,
+  Copy,
+  Loader2,
+  ScrollText,
+  Search,
+  ShieldAlert,
+  Users,
+  X,
+} from 'lucide-react';
 import { toast } from 'sonner';
 import { Button } from '@/components/ui/button';
+import { Calendar } from '@/components/ui/calendar';
 import { Card, CardContent, CardHeader, CardTitle } from '@/components/ui/card';
 import { Input } from '@/components/ui/input';
 import { Select, SelectItem } from '@/components/ui/select';
 import { Skeleton } from '@/components/ui/skeleton';
 import { Avatar, AvatarFallback, AvatarImage } from '@/components/ui/avatar';
+import {
+  Popover,
+  PopoverContent,
+  PopoverTrigger,
+} from '@/components/ui/popover';
 import {
   Sheet,
   SheetContent,
@@ -37,10 +54,16 @@ import {
   type OperationLogsResult,
 } from '@/features/admin/api-operation-logs';
 import {
+  searchUsers,
+  type SearchUserResult,
+} from '@/features/admin/api-notifications';
+import {
   actionCategory,
   actionLabel,
   actionVerb,
   categoryLabel,
+  collapseAdjacentLogs,
+  type CollapsedOperationLogItem,
   describeMetaChips,
   describeTarget,
   describeUserAgent,
@@ -48,11 +71,13 @@ import {
   formatDateTime,
   groupLogsByDate,
   OPERATION_LOG_ACTION_GROUPS,
+  shanghaiDayRangeIso,
   targetSubtitle,
   userAvatarSrc,
   userInitials,
   userLabel,
 } from '@/features/admin/operation-log-display';
+import { localDateKey } from '@/lib/date/calendar-date';
 
 function FieldText({ primary, secondary }: { primary: string; secondary?: string | null }) {
   return (
@@ -167,9 +192,35 @@ function SourceCell({ item }: { item: OperationLogItem }) {
   );
 }
 
+function TimeCell({ item }: { item: CollapsedOperationLogItem }) {
+  if (item.count > 1) {
+    return (
+      <div className="flex flex-col gap-0.5 tabular-nums">
+        <span className="text-sm text-muted-foreground">{formatClock(item.lastAt)}</span>
+        <span className="text-xs text-muted-foreground">
+          ×{item.count} · 至 {formatClock(item.firstAt)}
+        </span>
+      </div>
+    );
+  }
+  return (
+    <span className="tabular-nums text-sm text-muted-foreground">{formatClock(item.lastAt)}</span>
+  );
+}
+
+function formatRangeLabel(range: DateRange | undefined) {
+  if (!range?.from) return '选择日期区间';
+  const fromKey = localDateKey(range.from);
+  if (!range.to) return fromKey;
+  const toKey = localDateKey(range.to);
+  if (fromKey === toKey) return fromKey;
+  return `${fromKey} ~ ${toKey}`;
+}
+
 export function AdminOperationLogsPage() {
   const { session } = useAuth();
   const navigate = useNavigate();
+  const [searchParams] = useSearchParams();
   const [data, setData] = useState<OperationLogsResult | null>(null);
   const [loading, setLoading] = useState(true);
   const [page, setPage] = useState(1);
@@ -177,9 +228,23 @@ export function AdminOperationLogsPage() {
   const [action, setAction] = useState('');
   const [searchInput, setSearchInput] = useState('');
   const [keyword, setKeyword] = useState('');
-  const [from, setFrom] = useState('');
-  const [to, setTo] = useState('');
-  const [selected, setSelected] = useState<OperationLogItem | null>(null);
+  const [dateRange, setDateRange] = useState<DateRange | undefined>();
+  const [datePopoverOpen, setDatePopoverOpen] = useState(false);
+  const [selected, setSelected] = useState<CollapsedOperationLogItem | null>(null);
+
+  const [filterUserId, setFilterUserId] = useState(() => searchParams.get('userId')?.trim() || '');
+  const [filterUserName, setFilterUserName] = useState(() => searchParams.get('userName')?.trim() || '');
+  const [filterUserInput, setFilterUserInput] = useState('');
+  const [filterUserResults, setFilterUserResults] = useState<SearchUserResult[]>([]);
+  const [filterUserSearching, setFilterUserSearching] = useState(false);
+  const [filterUserPopoverOpen, setFilterUserPopoverOpen] = useState(false);
+
+  const dateQuery = useMemo(() => {
+    if (!dateRange?.from) return { from: undefined as string | undefined, to: undefined as string | undefined };
+    const fromKey = localDateKey(dateRange.from);
+    const toKey = localDateKey(dateRange.to ?? dateRange.from);
+    return shanghaiDayRangeIso(fromKey, toKey);
+  }, [dateRange]);
 
   const fetchData = useCallback(async () => {
     setLoading(true);
@@ -189,8 +254,9 @@ export function AdminOperationLogsPage() {
         pageSize,
         action: action || undefined,
         keyword: keyword || undefined,
-        from: from || undefined,
-        to: to || undefined,
+        userId: filterUserId || undefined,
+        from: dateQuery.from,
+        to: dateQuery.to,
       });
       setData(result);
     } catch {
@@ -198,13 +264,25 @@ export function AdminOperationLogsPage() {
     } finally {
       setLoading(false);
     }
-  }, [page, pageSize, action, keyword, from, to]);
+  }, [page, pageSize, action, keyword, filterUserId, dateQuery.from, dateQuery.to]);
 
   useEffect(() => {
     void fetchData();
   }, [fetchData]);
 
-  const grouped = useMemo(() => groupLogsByDate(data?.list ?? []), [data]);
+  useEffect(() => {
+    const userId = searchParams.get('userId')?.trim() || '';
+    if (!userId) return;
+    setFilterUserId(userId);
+    const name = searchParams.get('userName')?.trim() || '';
+    if (name) setFilterUserName(name);
+  }, [searchParams]);
+
+  const collapsed = useMemo(
+    () => collapseAdjacentLogs(data?.list ?? []),
+    [data],
+  );
+  const grouped = useMemo(() => groupLogsByDate(collapsed), [collapsed]);
   const selectedTarget = selected ? describeTarget(selected) : null;
   const selectedChips = selected ? describeMetaChips(selected) : [];
 
@@ -225,6 +303,42 @@ export function AdminOperationLogsPage() {
   const handleSearch = () => {
     setPage(1);
     setKeyword(searchInput.trim());
+  };
+
+  const handleFilterUserSearch = async () => {
+    if (!filterUserInput.trim()) return;
+    setFilterUserSearching(true);
+    try {
+      const results = await searchUsers(filterUserInput.trim());
+      setFilterUserResults(results);
+      setFilterUserPopoverOpen(true);
+    } catch {
+      setFilterUserResults([]);
+    } finally {
+      setFilterUserSearching(false);
+    }
+  };
+
+  const selectFilterUser = (user: SearchUserResult) => {
+    setFilterUserId(user.id);
+    setFilterUserName(user.name || user.email);
+    setFilterUserInput('');
+    setFilterUserResults([]);
+    setFilterUserPopoverOpen(false);
+    setPage(1);
+  };
+
+  const clearFilterUser = () => {
+    setFilterUserId('');
+    setFilterUserName('');
+    setFilterUserInput('');
+    setFilterUserResults([]);
+    setPage(1);
+  };
+
+  const clearDateRange = () => {
+    setDateRange(undefined);
+    setPage(1);
   };
 
   const totalPages = data ? Math.max(1, Math.ceil(data.total / pageSize)) : 1;
@@ -260,6 +374,81 @@ export function AdminOperationLogsPage() {
                   </Button>
                 </div>
               </div>
+
+              <div className="flex w-56 flex-col gap-1.5">
+                <label className="text-xs text-muted-foreground">指定用户</label>
+                {filterUserId ? (
+                  <div className="flex h-9 items-center gap-2 rounded-md border border-input px-3 text-sm">
+                    <Users className="size-3.5 shrink-0 text-muted-foreground" />
+                    <span className="min-w-0 flex-1 truncate">{filterUserName || filterUserId}</span>
+                    <Button
+                      type="button"
+                      variant="ghost"
+                      size="icon-xs"
+                      aria-label="清除用户筛选"
+                      onClick={clearFilterUser}
+                    >
+                      <X data-icon="inline-start" />
+                    </Button>
+                  </div>
+                ) : (
+                  <Popover open={filterUserPopoverOpen} onOpenChange={setFilterUserPopoverOpen}>
+                    <PopoverTrigger asChild>
+                      <div className="relative">
+                        <Users className="pointer-events-none absolute left-3 top-1/2 size-3.5 -translate-y-1/2 text-muted-foreground" />
+                        <Input
+                          className="pl-9"
+                          placeholder="搜用户后选中"
+                          value={filterUserInput}
+                          onChange={(e) => {
+                            setFilterUserInput(e.target.value);
+                            if (e.target.value.trim()) setFilterUserPopoverOpen(true);
+                          }}
+                          onKeyDown={(e) => {
+                            if (e.key === 'Enter') void handleFilterUserSearch();
+                          }}
+                        />
+                      </div>
+                    </PopoverTrigger>
+                    <PopoverContent
+                      className="w-[280px] p-0"
+                      align="start"
+                      sideOffset={4}
+                      onOpenAutoFocus={(e) => e.preventDefault()}
+                    >
+                      {filterUserSearching ? (
+                        <div className="flex items-center justify-center py-4">
+                          <Loader2 className="size-4 animate-spin text-muted-foreground" />
+                        </div>
+                      ) : filterUserResults.length > 0 ? (
+                        <div className="max-h-[200px] overflow-y-auto">
+                          {filterUserResults.map((user) => (
+                            <button
+                              key={user.id}
+                              type="button"
+                              onClick={() => selectFilterUser(user)}
+                              className="flex w-full items-center gap-2 px-3 py-2 text-sm transition-colors hover:bg-muted"
+                            >
+                              <span className="font-medium">{user.name || '未命名'}</span>
+                              <span className="truncate text-xs text-muted-foreground">{user.email}</span>
+                            </button>
+                          ))}
+                        </div>
+                      ) : filterUserInput.trim() ? (
+                        <div className="flex items-center justify-between px-3 py-2">
+                          <span className="text-xs text-muted-foreground">按 Enter 搜索用户</span>
+                          <Button size="sm" variant="ghost" className="h-7 text-xs" onClick={() => void handleFilterUserSearch()}>
+                            搜索
+                          </Button>
+                        </div>
+                      ) : (
+                        <div className="px-3 py-2 text-xs text-muted-foreground">输入用户名或邮箱搜索</div>
+                      )}
+                    </PopoverContent>
+                  </Popover>
+                )}
+              </div>
+
               <div className="flex w-52 flex-col gap-1.5">
                 <label className="text-xs text-muted-foreground">动作</label>
                 <Select
@@ -281,27 +470,37 @@ export function AdminOperationLogsPage() {
                   ))}
                 </Select>
               </div>
-              <div className="flex w-44 flex-col gap-1.5">
-                <label className="text-xs text-muted-foreground">开始时间</label>
-                <Input
-                  type="datetime-local"
-                  value={from}
-                  onChange={(e) => {
-                    setFrom(e.target.value);
-                    setPage(1);
-                  }}
-                />
-              </div>
-              <div className="flex w-44 flex-col gap-1.5">
-                <label className="text-xs text-muted-foreground">结束时间</label>
-                <Input
-                  type="datetime-local"
-                  value={to}
-                  onChange={(e) => {
-                    setTo(e.target.value);
-                    setPage(1);
-                  }}
-                />
+
+              <div className="flex w-64 flex-col gap-1.5">
+                <label className="text-xs text-muted-foreground">日期区间</label>
+                <div className="flex gap-2">
+                  <Popover open={datePopoverOpen} onOpenChange={setDatePopoverOpen}>
+                    <PopoverTrigger asChild>
+                      <Button type="button" variant="outline" className="min-w-0 flex-1 justify-start">
+                        <CalendarDays data-icon="inline-start" />
+                        <span className="truncate">{formatRangeLabel(dateRange)}</span>
+                      </Button>
+                    </PopoverTrigger>
+                    <PopoverContent className="w-auto p-0" align="start">
+                      <Calendar
+                        mode="range"
+                        numberOfMonths={1}
+                        selected={dateRange}
+                        onSelect={(next) => {
+                          setDateRange(next);
+                          setPage(1);
+                          if (next?.from && next?.to) setDatePopoverOpen(false);
+                        }}
+                        defaultMonth={dateRange?.from}
+                      />
+                    </PopoverContent>
+                  </Popover>
+                  {dateRange?.from ? (
+                    <Button type="button" variant="ghost" size="icon" aria-label="清除日期" onClick={clearDateRange}>
+                      <X />
+                    </Button>
+                  ) : null}
+                </div>
               </div>
             </div>
           </CardContent>
@@ -314,7 +513,11 @@ export function AdminOperationLogsPage() {
                 <ScrollText className="h-4 w-4 text-muted-foreground" />
                 操作记录
               </CardTitle>
-              <span className="text-xs text-muted-foreground">{data?.total ?? 0} 条</span>
+              <span className="text-xs text-muted-foreground">
+                {data
+                  ? `本页展示 ${collapsed.length} 组 · 原始 ${data.list.length} 条 / 共 ${data.total} 条`
+                  : '0 条'}
+              </span>
             </div>
           </CardHeader>
           <CardContent className="pt-0">
@@ -332,7 +535,7 @@ export function AdminOperationLogsPage() {
                   <Table>
                     <TableHeader>
                       <TableRow>
-                        <TableHead className="w-[92px]">时间</TableHead>
+                        <TableHead className="w-[108px]">时间</TableHead>
                         <TableHead className="w-[180px]">用户</TableHead>
                         <TableHead className="w-[160px]">做了什么</TableHead>
                         <TableHead className="w-[140px]">对象</TableHead>
@@ -358,20 +561,20 @@ export function AdminOperationLogsPage() {
                   {grouped.map((group) => (
                     <section key={group.key} className="flex flex-col gap-2">
                       <p className="text-xs font-medium text-muted-foreground">
-                        {group.label} · {group.items.length} 条
+                        {group.label} · {group.items.length} 组
                       </p>
                       {group.items.map((item) => {
                         const chips = describeMetaChips(item);
                         return (
                           <button
-                            key={item.id}
+                            key={`${item.id}-${item.count}-${item.firstAt}`}
                             type="button"
                             onClick={() => setSelected(item)}
                             className="grid grid-cols-2 gap-x-3 gap-y-2 rounded-xl border border-border/70 px-3 py-3 text-left"
                           >
                             <div>
                               <p className="text-[11px] text-muted-foreground">时间</p>
-                              <p className="text-sm">{formatClock(item.createdAt)}</p>
+                              <TimeCell item={item} />
                             </div>
                             <div className="min-w-0">
                               <p className="text-[11px] text-muted-foreground">用户</p>
@@ -436,6 +639,11 @@ export function AdminOperationLogsPage() {
                   <p className="mt-1 text-sm text-muted-foreground">
                     {selected.summary || `${userLabel(selected)} ${actionVerb(selected.action)}`}
                   </p>
+                  {selected.count > 1 ? (
+                    <p className="mt-2 text-xs text-muted-foreground">
+                      已合并相近重复 {selected.count} 次（{formatDateTime(selected.lastAt)} → {formatDateTime(selected.firstAt)}）
+                    </p>
+                  ) : null}
                 </div>
 
                 <div className="rounded-2xl border border-border/70 p-4">
@@ -460,7 +668,14 @@ export function AdminOperationLogsPage() {
 
                 <div className="rounded-2xl border border-border/70 p-4">
                   <p className="mb-2 text-xs text-muted-foreground">操作环境</p>
-                  <DetailRow label="时间" value={formatDateTime(selected.createdAt)} />
+                  <DetailRow
+                    label="时间"
+                    value={
+                      selected.count > 1
+                        ? `${formatDateTime(selected.lastAt)} → ${formatDateTime(selected.firstAt)}（×${selected.count}）`
+                        : formatDateTime(selected.createdAt)
+                    }
+                  />
                   <div className="py-2">
                     <UserCell item={selected} />
                   </div>
@@ -484,24 +699,24 @@ function FragmentGroup({
 }: {
   label: string;
   count: number;
-  items: OperationLogItem[];
-  onOpen: (item: OperationLogItem) => void;
+  items: CollapsedOperationLogItem[];
+  onOpen: (item: CollapsedOperationLogItem) => void;
 }) {
   return (
     <>
       <TableRow className="hover:bg-transparent">
         <TableCell colSpan={6} className="bg-muted/40 py-2 text-xs font-medium text-muted-foreground">
-          {label} · {count} 条
+          {label} · {count} 组
         </TableCell>
       </TableRow>
       {items.map((item) => (
         <TableRow
-          key={item.id}
+          key={`${item.id}-${item.count}-${item.firstAt}`}
           className="cursor-pointer"
           onClick={() => onOpen(item)}
         >
-          <TableCell className="align-middle tabular-nums text-sm text-muted-foreground">
-            {formatClock(item.createdAt)}
+          <TableCell className="align-middle">
+            <TimeCell item={item} />
           </TableCell>
           <TableCell className="align-middle">
             <UserCell item={item} />

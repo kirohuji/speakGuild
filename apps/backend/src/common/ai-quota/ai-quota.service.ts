@@ -41,17 +41,18 @@ export class AiQuotaService {
 
   constructor(private readonly prisma: PrismaService) {}
 
-  /** 检查并扣减配额 */
+  /** 检查并扣减配额；放行时一律记用量（含 admin / 会员无限额度）。 */
   async checkAndDeduct(
     userId: string,
     type: 'dialogue' | 'summary',
   ): Promise<QuotaCheckResult> {
-    // 0. 管理员直接放行（无限配额）
+    // 0. 管理员直接放行（无限配额），仍记用量
     const adminCheck = await this.prisma.user.findUnique({
       where: { id: userId },
       select: { role: true },
     });
     if (adminCheck?.role === 'admin') {
+      await this.incrementUsage(userId, type);
       return { allowed: true, remaining: -1, canExchange: false, exchangeCost: 0 };
     }
 
@@ -66,8 +67,9 @@ export class AiQuotaService {
       membership?.status === 'active' && membership.expiredAt > new Date();
     const effectiveLevel = isActive ? level : 'free';
 
-    // 2. 会员直接放行（-1 = 无限）
+    // 2. 会员直接放行（-1 = 无限），仍记用量
     if (effectiveLevel !== 'free') {
+      await this.incrementUsage(userId, type);
       return { allowed: true, remaining: -1, canExchange: false, exchangeCost: 0 };
     }
 
@@ -101,11 +103,8 @@ export class AiQuotaService {
       };
     }
 
-    // 5. 扣减
-    await this.prisma.aiUsageDaily.update({
-      where: { userId_date: { userId, date: today } },
-      data: { [type]: { increment: 1 } },
-    });
+    // 5. 扣减并记账
+    await this.incrementUsage(userId, type);
 
     return {
       allowed: true,
@@ -113,6 +112,16 @@ export class AiQuotaService {
       canExchange: false,
       exchangeCost: 0,
     };
+  }
+
+  /** 当日用量 +1（dialogue / summary） */
+  private async incrementUsage(userId: string, type: 'dialogue' | 'summary'): Promise<void> {
+    const today = parseDateKey(todayDateKey(DEFAULT_CLIENT_TIME_ZONE))!;
+    await this.prisma.aiUsageDaily.upsert({
+      where: { userId_date: { userId, date: today } },
+      create: { userId, date: today, [type]: 1 },
+      update: { [type]: { increment: 1 } },
+    });
   }
 
   /** 积分兑换 AI 次数 */

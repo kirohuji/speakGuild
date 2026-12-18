@@ -549,7 +549,6 @@ export interface UserAiUsage {
   user: { id: string; name: string; email: string; role: string }
   totals: { dialogue: number; summary: number; tokens: number }
   dailyUsages: UserAiUsageDaily[]
-  cachedWordCount: number
 }
 
 export async function getAiUsageStats(): Promise<AiUsageStats> {

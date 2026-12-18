@@ -50,6 +50,8 @@ module.exports = {
     identity: unsigned ? null : macIdentity,
     hardenedRuntime: !unsigned,
     gatekeeperAssess: false,
+    // 公证只走 afterSign（scripts/notarize.cjs）。这里关掉 builder 内置公证，避免同一份 .app 送审两次。
+    notarize: false,
     entitlements: 'entitlements.mac.plist',
     entitlementsInherit: 'entitlements.mac.plist',
   },

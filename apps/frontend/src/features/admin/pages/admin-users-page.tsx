@@ -5,7 +5,7 @@ import { useNavigate } from 'react-router-dom';
 import {
   Users, Search, Shield, ShieldAlert,
   Mail, Phone, Calendar, Loader2, ArrowLeft, CheckCircle2, XCircle,
-  MessageSquare, Clapperboard, Star, Target, BarChart3, MonitorSmartphone, Link2,
+  MessageSquare, Clapperboard, Target, BarChart3, MonitorSmartphone, Link2,
   GitBranch, TestTube2, Wifi, Clock3, RefreshCw, ArrowUp, ArrowDown, ArrowLeftRight, Terminal,
   Flame, CheckSquare, Layers, ChevronDown, ChevronRight, RotateCcw,
 } from 'lucide-react';
@@ -1914,11 +1914,10 @@ function UserRow({
                         </div>
                       ) : aiUsage ? (
                         <>
-                          <div className="grid grid-cols-4 gap-3">
+                          <div className="grid grid-cols-3 gap-3">
                             <StatDot icon={MessageSquare} label="对话判定" value={aiUsage.totals.dialogue} accent="violet" />
                             <StatDot icon={BarChart3} label="汇总分析" value={aiUsage.totals.summary} accent="blue" />
                             <StatDot icon={Target} label="Tokens" value={aiUsage.totals.tokens} accent="amber" />
-                            <StatDot icon={Star} label="缓存单词" value={aiUsage.cachedWordCount} accent="emerald" />
                           </div>
                           <div className="overflow-hidden rounded-lg border">
                             <table className="w-full text-xs">

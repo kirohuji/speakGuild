@@ -3,10 +3,17 @@
  * 未设置时默认走 npmmirror，避免直连 GitHub 卡住。
  */
 import { spawnSync } from 'node:child_process'
+import { existsSync } from 'node:fs'
 import { dirname, join } from 'node:path'
 import { fileURLToPath } from 'node:url'
 
 const root = join(dirname(fileURLToPath(import.meta.url)), '..')
+
+// 公证凭据放在 apps/frontend/.env，不进仓库。已有的 shell 环境变量优先。
+const frontendEnv = join(root, '..', '.env')
+if (existsSync(frontendEnv)) {
+  process.loadEnvFile(frontendEnv)
+}
 
 process.env.ELECTRON_MIRROR ??= 'https://npmmirror.com/mirrors/electron/'
 process.env.ELECTRON_BUILDER_BINARIES_MIRROR ??=
