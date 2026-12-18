@@ -590,12 +590,15 @@ export function LearningInsightDialog({
                 <span>{t('contentIssue.reportedLocked', { defaultValue: '本题已报错处理，仅可查看' })}</span>
               </div>
             )}
-            <div className="scrollbar-hide min-h-0 flex-1 overflow-y-auto overscroll-contain">
-              <div className={cn(currentIssueReported && 'pointer-events-none select-none opacity-80')}>
-                {current.kind === 'word' && <WordInsight item={current} hideSave={hideSaveActions} practiceUnitId={practiceUnitId} />}
-                {current.kind === 'chunk' && <ChunkInsightView item={current} hideSave={hideSaveActions} practiceUnitId={practiceUnitId} />}
-                {current.kind === 'pattern' && <PatternInsightView item={current} hideSave={hideSaveActions} practiceUnitId={practiceUnitId} />}
-              </div>
+            <div
+              className={cn(
+                'scrollbar-hide min-h-0 flex-1 overflow-y-auto overscroll-contain',
+                currentIssueReported && 'pointer-events-none select-none opacity-80',
+              )}
+            >
+              {current.kind === 'word' && <WordInsight item={current} hideSave={hideSaveActions} practiceUnitId={practiceUnitId} />}
+              {current.kind === 'chunk' && <ChunkInsightView item={current} hideSave={hideSaveActions} practiceUnitId={practiceUnitId} />}
+              {current.kind === 'pattern' && <PatternInsightView item={current} hideSave={hideSaveActions} practiceUnitId={practiceUnitId} />}
             </div>
             <div className={cn('flex shrink-0 items-center justify-between gap-3 bg-muted/10 px-3 py-2.5', !useRail && isIOS() && 'pb-safe')}>
               <Button variant="ghost" size="sm" onClick={gotoPrev} disabled={!hasPrev} className="gap-1 border-0 bg-primary/10 text-primary shadow-none hover:bg-primary/16 hover:text-primary">
