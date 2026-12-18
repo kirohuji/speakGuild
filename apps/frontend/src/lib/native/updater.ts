@@ -23,6 +23,7 @@ import { LiveUpdate } from '@capawesome/capacitor-live-update';
 import { App } from '@capacitor/app';
 import { getPlatform, isCapacitorMobile, isElectron } from './platform';
 import type { UpdaterAPI } from './types';
+import { logDiagnosticEvent } from '@/lib/remote-logger';
 
 type UpdateInfo = { version: string; url?: string; isMandatory?: boolean; shouldNotify?: boolean };
 type UpdateListener = (info: UpdateInfo) => void;
@@ -215,8 +216,10 @@ class UpdaterService implements UpdaterAPI {
       }
       this._readyNotified = true;
       console.log('[Updater] notifyAppReady succeeded ✅');
+      logDiagnosticEvent('ota', 'notifyAppReady succeeded');
     } catch (err) {
       console.warn('[Updater] notifyAppReady failed:', err);
+      logDiagnosticEvent('ota', 'notifyAppReady failed', err, 'error');
     }
   }
 

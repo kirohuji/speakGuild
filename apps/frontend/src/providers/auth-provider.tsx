@@ -25,6 +25,7 @@ import { isManagementHashRoute, useManagementHashRoute } from '@/hooks/use-manag
 import { setCurrentSessionSnapshot } from '@/providers/auth-session'
 import { AccountDataIsolationError, prepareAccountData, clearAccountDataForLogout } from '@/lib/offline/account-data-ownership'
 import { serializeNotebookWrite } from '@/lib/offline/notebook-mutations'
+import { syncRemoteLogConfig, stopRemoteLogger } from '@/lib/remote-logger'
 import { toast } from 'sonner'
 
 const OTA_USER_ID_KEY = 'manyu-ota-user-id'
@@ -316,6 +317,7 @@ export function AuthProvider({ children }: { children: ReactNode }) {
       setCurrentSessionSnapshot(null)
       writeCachedSession(null)
       localStorage.removeItem(OTA_USER_ID_KEY)
+      stopRemoteLogger(true)
       setSession(null)
       useUserStore.getState().reset()
       // The token is no longer usable, so an upload cannot be guaranteed here.
@@ -350,10 +352,12 @@ export function AuthProvider({ children }: { children: ReactNode }) {
 
       if (nextSession?.user?.id) {
         localStorage.setItem(OTA_USER_ID_KEY, nextSession.user.id)
+        void syncRemoteLogConfig(nextSession.user.id)
         // 用户信息：先本地快照回显，再后台拉远程覆盖（离线时静默失败）
         if (!isManagementHashRoute()) void useUserStore.getState().ensureLoaded(nextSession.user.id)
       } else {
         localStorage.removeItem(OTA_USER_ID_KEY)
+        stopRemoteLogger(true)
         useUserStore.getState().reset()
       }
 
@@ -374,6 +378,7 @@ export function AuthProvider({ children }: { children: ReactNode }) {
         setSession(cached)
         if (!isManagementHashRoute()) startBackgroundLoginRestore(cached.user.id)
         localStorage.setItem(OTA_USER_ID_KEY, cached.user.id)
+        void syncRemoteLogConfig(cached.user.id)
         if (!isManagementHashRoute()) void useUserStore.getState().ensureLoaded(cached.user.id)
         console.warn('[auth] session refresh failed; using cached session:', error)
         return cached
@@ -510,6 +515,7 @@ export function AuthProvider({ children }: { children: ReactNode }) {
       setOfflineDataOwner(null)
     }
     clearBearerToken()
+    stopRemoteLogger(true)
     useUserStore.getState().reset()
     localStorage.removeItem(OTA_USER_ID_KEY)
     writeCachedSession(null)

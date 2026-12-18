@@ -32,6 +32,8 @@ import { useLearningStore } from '@/stores/learning.store';
 import { useAppUpdateStore } from '@/stores/app-update.store';
 import { isDevHost } from '@/lib/dev-host';
 import { localDb } from '@/lib/offline/unified-storage';
+import { syncRemoteLogConfig } from '@/lib/remote-logger';
+import { getCurrentSessionSnapshot } from '@/providers/auth-session';
 
 const capabilities: NativeCapabilities = {
   splashScreen,
@@ -47,6 +49,7 @@ const NativeBridgeContext = createContext<NativeCapabilities | null>(null);
 
 const RESUME_THROTTLE_MS = 5 * 60 * 1000; // 5 分钟
 const REVENUECAT_RESUME_THROTTLE_MS = 5 * 60 * 1000;
+const REMOTE_LOG_RESUME_THROTTLE_MS = 30 * 1000;
 
 function scheduleIdleWork(task: () => void, timeout = 2_000) {
   if (typeof requestIdleCallback !== 'undefined') {
@@ -59,6 +62,7 @@ function scheduleIdleWork(task: () => void, timeout = 2_000) {
 export function NativeBridgeProvider({ children }: { children: React.ReactNode }) {
   const lastResumeCheckRef = useRef(0);
   const lastRevenueCatRefreshRef = useRef(0);
+  const lastRemoteLogSyncRef = useRef(0);
 
   useEffect(() => {
     const mobile = isCapacitorMobile();
@@ -119,6 +123,12 @@ export function NativeBridgeProvider({ children }: { children: React.ReactNode }
 
       resumeHandle = await App.addListener('resume', () => {
         const now = Date.now();
+
+        if (now - lastRemoteLogSyncRef.current >= REMOTE_LOG_RESUME_THROTTLE_MS) {
+          lastRemoteLogSyncRef.current = now;
+          const uid = getCurrentSessionSnapshot()?.user?.id;
+          if (uid) void syncRemoteLogConfig(uid);
+        }
 
         if (mobile) {
           // Continue pack file GC on resume. Deferred assets stay on-demand

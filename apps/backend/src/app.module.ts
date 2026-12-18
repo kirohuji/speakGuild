@@ -38,6 +38,7 @@ import { ScriptCommunityModule } from './modules/script-community/script-communi
 import { AdminTasksModule } from './modules/admin-tasks/admin-tasks.module';
 import { ContentExperienceModule } from './modules/content-experiences/content-experience.module';
 import { NqtrModule } from './modules/nqtr/nqtr.module';
+import { ClientLogModule } from './modules/client-log/client-log.module';
 
 @Module({
   imports: [
@@ -82,6 +83,7 @@ import { NqtrModule } from './modules/nqtr/nqtr.module';
     AdminTasksModule,
     ContentExperienceModule,
     NqtrModule,
+    ClientLogModule,
   ],
   providers: [
     {

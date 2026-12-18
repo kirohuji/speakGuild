@@ -3,8 +3,10 @@ import ReactDOM from 'react-dom/client'
 import App from './App'
 import './index.css'
 import './lib/i18n'
+import { initRemoteLogger } from './lib/remote-logger'
 import { installMonitoring } from './lib/monitoring'
 
+initRemoteLogger()
 installMonitoring()
 
 // 🔍 开发调试：暴露学习包状态到 window

@@ -1,11 +1,12 @@
 import { MembershipEditor } from '@/features/admin/components/membership-editor'
+import { ClientLogDialog } from '@/features/admin/components/client-log-dialog'
 import React, { useEffect, useState, useCallback, useRef } from 'react';
 import { useNavigate } from 'react-router-dom';
 import {
   Users, Search, Shield, ShieldAlert,
   Mail, Phone, Calendar, Loader2, ArrowLeft, CheckCircle2, XCircle,
   MessageSquare, Clapperboard, Star, Target, BarChart3, MonitorSmartphone, Link2,
-  GitBranch, TestTube2, Wifi, Clock3, RefreshCw, ArrowUp, ArrowDown, ArrowLeftRight,
+  GitBranch, TestTube2, Wifi, Clock3, RefreshCw, ArrowUp, ArrowDown, ArrowLeftRight, Terminal,
 } from 'lucide-react';
 import { Card, CardContent, CardHeader, CardTitle } from '@/components/ui/card';
 import { Button } from '@/components/ui/button';
@@ -755,6 +756,7 @@ function UserRow({
   const [syncHistory, setSyncHistory] = useState<AdminSyncHistoryResult | null>(null);
   const [syncHistoryLoading, setSyncHistoryLoading] = useState(false);
   const [syncDirectionFilter, setSyncDirectionFilter] = useState('');
+  const [clientLogOpen, setClientLogOpen] = useState(false);
   const loadedForOpenRef = useRef(false);
 
   const loadLoginHistory = async (page = 1, pageSize = loginHistory?.pageSize ?? 10) => {
@@ -823,6 +825,7 @@ function UserRow({
   useEffect(() => {
     if (!detailOpen) {
       loadedForOpenRef.current = false;
+      setClientLogOpen(false);
       return;
     }
     if (loadedForOpenRef.current) return;
@@ -1039,12 +1042,24 @@ function UserRow({
                         </Badge>
                       </div>
                       {detail.username && <p className="truncate text-sm text-muted-foreground">@{detail.username}</p>}
-                      <Badge
-                        variant="outline"
-                        className={cn('mt-2 text-xs', detail.presence?.online ? 'border-emerald-300 text-emerald-600' : 'text-muted-foreground')}
-                      >
-                        {detail.presence?.online ? `在线 · ${detail.presence.socketCount} 连接` : '离线'}
-                      </Badge>
+                      <div className="mt-2 flex flex-wrap items-center gap-2">
+                        <Badge
+                          variant="outline"
+                          className={cn('text-xs', detail.presence?.online ? 'border-emerald-300 text-emerald-600' : 'text-muted-foreground')}
+                        >
+                          {detail.presence?.online ? `在线 · ${detail.presence.socketCount} 连接` : '离线'}
+                        </Badge>
+                        <Button
+                          type="button"
+                          variant="outline"
+                          size="sm"
+                          className="h-6 gap-1 px-2 text-xs"
+                          onClick={() => setClientLogOpen(true)}
+                        >
+                          <Terminal className="h-3 w-3" />
+                          实时日志
+                        </Button>
+                      </div>
                     </div>
                   </div>
 
@@ -1605,6 +1620,12 @@ function UserRow({
           </DialogFooter>
         </DialogContent>
       </Dialog>
+
+      <ClientLogDialog
+        open={detailOpen && clientLogOpen}
+        onOpenChange={setClientLogOpen}
+        user={user}
+      />
     </>
   );
 }
