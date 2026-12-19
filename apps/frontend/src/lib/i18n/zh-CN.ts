@@ -1566,7 +1566,7 @@ const zhCN = {
       wordAlreadyAdded: '已在生词本中',
       quitUnit: '退出学习',
       quitConfirmTitle: '确认退出',
-      quitConfirmDesc: '确定退出「{{title}}」吗？退出后学习进度将被清除。',
+      quitConfirmDesc: '确定退出「{{title}}」吗？退出后学习计划里不再显示该包，已学进度会保留，重新加入并下载后可继续。',
       quitConfirm: '确认退出',
       quitSuccess: '已退出学习',
       quitFailed: '退出失败，请重试',

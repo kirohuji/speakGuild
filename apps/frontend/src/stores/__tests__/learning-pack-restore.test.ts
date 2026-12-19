@@ -74,7 +74,7 @@ vi.mock('@/lib/offline/learning-pack-diagnostics', () => ({
 }))
 
 vi.mock('@/stores/daily-practice.store', () => ({
-  useDailyPracticeStore: { getState: () => ({ reset: vi.fn(), invalidatePlans: vi.fn() }) },
+  useDailyPracticeStore: { getState: () => ({ reset: vi.fn(), invalidatePlans: vi.fn(), waitForPendingWrites: vi.fn(async () => undefined) }) },
 }))
 
 vi.mock('@/features/points/api', () => ({
@@ -109,6 +109,7 @@ vi.mock('@/lib/offline', () => ({
 }))
 
 import { useLearningStore } from '../learning.store'
+import { useOfflineSyncStore } from '../offline-sync.store'
 
 async function waitFor(predicate: () => boolean, timeoutMs = 2000) {
   const start = Date.now()
@@ -136,8 +137,8 @@ describe('learning.store pack install restore', () => {
       packInstallingIds: [],
       downloadedPacks: [],
       availablePackUpdates: [],
-      packProgressRestorePending: false,
     })
+    useOfflineSyncStore.getState().setPackProgressRestorePending(false)
   })
 
   it('enters restoring_progress after install and only toasts after restore succeeds', async () => {
@@ -145,7 +146,7 @@ describe('learning.store pack install restore', () => {
     mocks.restorePackDailyPractice.mockImplementation(async () => {
       const task = useLearningStore.getState().downloadTasks.find((item) => item.packId === 'pack-1')
       sawRestoreStep = task?.step === 'restoring_progress'
-      expect(useLearningStore.getState().packProgressRestorePending).toBe(true)
+      expect(useOfflineSyncStore.getState().packProgressRestorePending).toBe(true)
       expect(mocks.toastSuccess).not.toHaveBeenCalled()
     })
 
@@ -155,7 +156,7 @@ describe('learning.store pack install restore', () => {
     expect(mocks.installUnit).toHaveBeenCalledTimes(1)
     expect(mocks.restorePackDailyPractice).toHaveBeenCalledWith('pack-1')
     expect(sawRestoreStep).toBe(true)
-    expect(useLearningStore.getState().packProgressRestorePending).toBe(false)
+    expect(useOfflineSyncStore.getState().packProgressRestorePending).toBe(false)
   })
 
   it('keeps the pack installed and retries restore only after a restore failure', async () => {

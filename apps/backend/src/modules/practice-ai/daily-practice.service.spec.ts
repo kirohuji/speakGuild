@@ -2,8 +2,94 @@ import { describe, it } from 'node:test';
 import * as assert from 'node:assert/strict';
 import { DailyPracticeService } from './daily-practice.service';
 
-function createService(prisma: any) {
-  return new DailyPracticeService(prisma, {} as any, {} as any);
+function createService(prisma: any, files: any = {}, operationLog: any = { record: () => undefined }) {
+  return new DailyPracticeService(prisma, files, operationLog);
+}
+
+function completeSnapshot(packId = 'pack-a') {
+  return {
+    run: {
+      clientRunId: 'run-late',
+      date: '2026-12-19',
+      scope: 'single',
+      packIds: [packId],
+      scheduledItemIds: ['item-1'],
+      completedItemIds: ['item-1'],
+    },
+    attempts: [{
+      clientAttemptId: 'attempt-1',
+      itemId: 'item-1',
+      packId,
+      topicId: 'topic-1',
+      type: 'vocab',
+      score: 'ok' as const,
+      practicedAt: '2026-12-19T10:00:00.000Z',
+    }],
+  };
+}
+
+function createCompletePrisma({ enrolled }: { enrolled: boolean }) {
+  const calls = {
+    runCreated: 0,
+    progressUpserted: 0,
+    sceneUpdated: 0,
+    sceneUpserted: 0,
+    sceneCreated: 0,
+  };
+  const prisma: any = {
+    calls,
+    scene: {
+      findFirst: async () => null,
+      findUnique: async () => ({
+        id: 'pack-a',
+        trainingTopics: [{ _count: { topicVocabs: 2, activeChunks: 1 } }],
+      }),
+    },
+    $transaction: async (fn: any) => fn({
+      userDailyPracticeRun: {
+        findUnique: async () => null,
+        create: async ({ data }: any) => {
+          calls.runCreated += 1;
+          return { id: 'run-db', ...data };
+        },
+      },
+    }),
+    userDailyPracticeAttempt: {
+      create: async () => ({}),
+      findMany: async () => [{
+        packId: 'pack-a',
+        topicId: 'topic-1',
+        type: 'vocab',
+        score: 'ok',
+        scoreRank: 2,
+        practicedAt: new Date('2026-12-19T10:00:00.000Z'),
+      }],
+    },
+    userWarmupItemProgress: {
+      upsert: async ({ create }: any) => {
+        calls.progressUpserted += 1;
+        return { itemId: create.itemId, ...create };
+      },
+      findMany: async () => [{ itemId: 'item-1', packId: 'pack-a', bestScoreRank: 2 }],
+      count: async () => 1,
+    },
+    userSceneProgress: {
+      findUnique: async () => (enrolled ? { id: 'enroll-1' } : null),
+      update: async ({ data }: any) => {
+        calls.sceneUpdated += 1;
+        return { id: 'enroll-1', ...data };
+      },
+      upsert: async () => {
+        calls.sceneUpserted += 1;
+        return {};
+      },
+      create: async () => {
+        calls.sceneCreated += 1;
+        return {};
+      },
+    },
+  };
+  return prisma;
 }
 
 describe('DailyPracticeService pack restore reads', () => {
@@ -46,3 +132,35 @@ describe('DailyPracticeService pack restore reads', () => {
     assert.deepEqual(result.runs.map((item: any) => item.clientRunId), ['run-2', 'run-1']);
   });
 });
+
+describe('DailyPracticeService complete enrollment', () => {
+  it('keeps practice records after quit and does not recreate enrollment', async () => {
+    const prisma = createCompletePrisma({ enrolled: false });
+    const service = createService(prisma, {
+      normalizePersistentAssetUrls: async (body: unknown) => body,
+    });
+
+    const result = await service.complete('u1', completeSnapshot());
+
+    assert.equal(prisma.calls.runCreated, 1);
+    assert.equal(prisma.calls.progressUpserted, 1);
+    assert.equal(prisma.calls.sceneUpdated, 0);
+    assert.equal(prisma.calls.sceneUpserted, 0);
+    assert.equal(prisma.calls.sceneCreated, 0);
+    assert.equal(result.itemProgresses[0]?.itemId, 'item-1');
+  });
+
+  it('updates existing enrollment counts when the pack is still on the study plan', async () => {
+    const prisma = createCompletePrisma({ enrolled: true });
+    const service = createService(prisma, {
+      normalizePersistentAssetUrls: async (body: unknown) => body,
+    });
+
+    await service.complete('u1', completeSnapshot());
+
+    assert.equal(prisma.calls.sceneUpdated, 1);
+    assert.equal(prisma.calls.sceneUpserted, 0);
+    assert.equal(prisma.calls.sceneCreated, 0);
+  });
+});
+

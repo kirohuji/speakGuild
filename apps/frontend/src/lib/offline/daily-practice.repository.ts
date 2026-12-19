@@ -26,6 +26,7 @@ import type {
   StoredTodayRunFacts,
   SubmissionStatus,
 } from '@/stores/today-practice.store'
+import { learningPackService } from './learning-pack.service'
 import { compareReviewDebt, deriveTodayAttemptedPracticeIds, deriveTodayScheduledPracticeIds, isTodayTaskRunId, pickPracticeBatchForContext, selectBestDailyPracticeRun, selectReviewBatch } from './daily-practice.planner'
 import { createWarmupPracticeItemId, stableHash } from './warmup-practice-item-id'
 export { createWarmupPracticeItemId } from './warmup-practice-item-id'
@@ -619,7 +620,7 @@ function shuffleWithinTrainingStages<T>(items: T[], getType: (item: T) => string
  *    （且在全量读取 localItems 之后再读 pendingAfter）并取并集，防止请求期间的新作答或旁路
  *    syncAdHocRun 刚完成的 synced 写入被较旧的远端快照覆盖或误删。
  * 2. 仅在全量拉取（未传 itemIds）且响应有效时，清理远端已不存在且未受保护的残留项
- *    （如跨端 restartUnit / quitUnit）。
+ *    （如跨端 restartUnit）。
  * 由 offlineSyncService.sync() 在 flush + pull 之后调用，返回是否拉取成功。
  */
 const logger = createLogger('daily-practice')
@@ -674,18 +675,6 @@ export async function pullRemoteDailyProgress(itemIds?: string[], packId?: strin
   }
 }
 
-async function waitForTodayLocalWrites() {
-  try {
-    const { useDailyPracticeStore } = await import('@/stores/daily-practice.store')
-    const deadline = Date.now() + 5000
-    while (useDailyPracticeStore.getState().submitting && Date.now() < deadline) {
-      await new Promise((resolve) => setTimeout(resolve, 30))
-    }
-  } catch {
-    // Store may be unavailable in isolated tests; pending-attempt protection still applies.
-  }
-}
-
 function packAffectsTodayPractice(pack?: { manifest?: { contentMode?: string; packageType?: string } } | null) {
   const contentMode = pack?.manifest?.contentMode
   const packageType = pack?.manifest?.packageType
@@ -701,13 +690,11 @@ export async function restorePackDailyPractice(packId: string): Promise<void> {
   const id = String(packId ?? '').trim()
   if (!id) return
 
-  const { learningPackService } = await import('./learning-pack.service')
   const installed = (await learningPackService.listInstalled().catch(() => []))
     .filter((pack) => pack.status === 'installed')
   const pack = installed.find((item) => item.packId === id)
   if (!packAffectsTodayPractice(pack)) return
 
-  await waitForTodayLocalWrites()
   try {
     const { offlineSyncService } = await import('./offline-sync.service')
     await offlineSyncService.flush(new Set(['daily_practice']))

@@ -48,7 +48,6 @@ import {
   usePracticeDesktopHotkeys,
 } from '@/features/practice/lib/use-practice-desktop-hotkeys'
 import { useOfflineSyncStore } from '@/stores/offline-sync.store'
-import { useLearningStore } from '@/stores/learning.store'
 import { useOnlineStatus } from '@/hooks/use-online-status'
 import { localDateKey } from '@/lib/date/calendar-date'
 import { ContentIssueDialog } from '@/features/feedback/components/content-issue-dialog'
@@ -299,7 +298,7 @@ export function TodayTaskPage() {
   // 登录后后台恢复未完成前，不创建新的今日 run，避免覆盖云端进度。
   const loginRestorePending = useOfflineSyncStore((s) => s.loginRestorePending)
   // 学习包安装后的按包恢复完成前，不排新题，避免覆盖云端今日进度。
-  const packProgressRestorePending = useLearningStore((s) => s.packProgressRestorePending)
+  const packProgressRestorePending = useOfflineSyncStore((s) => s.packProgressRestorePending)
   const todayRestorePending = loginRestorePending || packProgressRestorePending
   // 只有 pull 实际带回当前 run，才有资格被视为“今日任务更新”。
   const lastPulledDailyPracticeRunIds = useOfflineSyncStore((s) => s.lastPulledDailyPracticeRunIds)

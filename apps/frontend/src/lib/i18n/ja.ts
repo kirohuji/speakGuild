@@ -1565,7 +1565,7 @@ const ja = {
       wordAlreadyAdded: 'すでに単語帳にあります',
       quitUnit: '学習をやめる',
       quitConfirmTitle: '確認',
-      quitConfirmDesc: '「{{title}}」をやめますか？進捗は削除されます。',
+      quitConfirmDesc: '「{{title}}」をやめますか？学習計画には表示されなくなります。学習済みの進捗は残り、再参加してダウンロードすれば続けられます。',
       quitConfirm: 'やめる',
       quitSuccess: '学習をやめました',
       quitFailed: 'エラーが発生しました',

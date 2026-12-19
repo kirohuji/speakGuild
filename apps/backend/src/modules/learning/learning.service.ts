@@ -3029,6 +3029,20 @@ export class LearningService {
     });
 
     if (!existing) {
+      const completedPracticeCount = await (this.prisma as any).userWarmupItemProgress.count({
+        where: {
+          userId,
+          packId: unitId,
+          bestScoreRank: { gte: 2 },
+        },
+      });
+      const restored = completedPracticeCount > 0
+        ? await this.prisma.userSceneProgress.update({
+            where: { userId_sceneId: { userId, sceneId: unitId } },
+            data: { completedPracticeCount },
+          })
+        : record;
+
       this.operationLog.record({
         userId,
         action: 'learning.unit_start',
@@ -3036,6 +3050,7 @@ export class LearningService {
         targetType: 'learning_unit',
         targetId: unitId,
       });
+      return restored;
     }
 
     return record;
@@ -3063,21 +3078,16 @@ export class LearningService {
   }
 
   /**
-   * 退出学习——删除用户在该单元的进度记录。
+   * 退出学习——只取消该包报名。
    *
-   * 知识点练习的 SRS 状态、答题记录和今日计划也都归属于学习包；若只
-   * 删除 userSceneProgress，它们会在客户端下次同步时重新出现并被计入
-   * “到期/逾期”。历史 warmup record 仍保留，供学习记录查看。
+   * 云端题目进度、答题记录和今日 run 全部保留，重新加入并下载后可恢复。
+   * 退出后今日任务不再排这个包，靠未报名且未安装过滤，不靠删除云端记录。
+   * 真正清空练习进度只发生在 restartUnit。
    */
   async quitUnit(userId: string, unitId: string) {
-    await this.prisma.$transaction([
-      this.prisma.userSceneProgress.deleteMany({
-        where: { userId, sceneId: unitId },
-      }),
-      (this.prisma as any).userWarmupItemProgress.deleteMany({ where: { userId, packId: unitId } }),
-      (this.prisma as any).userDailyPracticeAttempt.deleteMany({ where: { userId, packId: unitId } }),
-      (this.prisma as any).userDailyPracticeRun.deleteMany({ where: { userId, packIds: { has: unitId } } }),
-    ]);
+    await this.prisma.userSceneProgress.deleteMany({
+      where: { userId, sceneId: unitId },
+    });
     this.operationLog.record({
       userId,
       action: 'learning.unit_quit',

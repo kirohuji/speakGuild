@@ -80,7 +80,7 @@ vi.mock('@/lib/offline/learning-pack-diagnostics', () => ({
 }))
 
 vi.mock('@/stores/daily-practice.store', () => ({
-  useDailyPracticeStore: { getState: () => ({ reset: vi.fn(), invalidatePlans: vi.fn() }) },
+  useDailyPracticeStore: { getState: () => ({ reset: vi.fn(), invalidatePlans: vi.fn(), waitForPendingWrites: vi.fn(async () => undefined) }) },
 }))
 
 vi.mock('@/features/points/api', () => ({

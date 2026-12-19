@@ -51,9 +51,6 @@ vi.mock('@/lib/native/learning-reminder', () => ({
 vi.mock('@/stores/preferences.store', () => ({
   usePreferencesStore: { getState: () => ({ dailyPracticeGoal: 10, reviewBatchSize: 10, dailyPracticeMixedPacks: false }) },
 }))
-vi.mock('@/stores/daily-practice.store', () => ({
-  useDailyPracticeStore: { getState: () => ({ submitting: false }) },
-}))
 vi.mock('../user-recordings', () => ({
   prepareRecordingPayload: vi.fn(async (payload: unknown) => payload),
 }))

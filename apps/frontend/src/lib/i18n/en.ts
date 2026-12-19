@@ -1567,7 +1567,7 @@ const en = {
       wordAdded: 'Added to vocabulary',
       quitUnit: 'Quit',
       quitConfirmTitle: 'Confirm Quit',
-      quitConfirmDesc: 'Are you sure you want to quit「{{title}}」? Progress will be cleared.',
+      quitConfirmDesc: 'Are you sure you want to quit「{{title}}」? It will leave your study plan. Practiced progress stays saved, and you can continue after joining and downloading again.',
       quitConfirm: 'Confirm Quit',
       quitSuccess: 'Quit successfully',
       quitFailed: 'Quit failed, please try again',

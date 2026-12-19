@@ -46,6 +46,11 @@ interface OfflineSyncState {
    * Memory-only; not persisted.
    */
   loginRestorePending: boolean
+  /**
+   * Pack install is restoring that pack's Today progress. Today-task must not
+   * create a new local run until this clears. Memory-only; not persisted.
+   */
+  packProgressRestorePending: boolean
   /** Memory-only: cold-start zip snapshot UI (large first pull only). */
   restoreProgress: OfflineRestoreProgress | null
   currentLogId: string | null
@@ -63,6 +68,7 @@ interface OfflineSyncState {
     pulledDailyPracticeRunIds?: string[]
   }) => void
   setLoginRestorePending: (pending: boolean) => void
+  setPackProgressRestorePending: (pending: boolean) => void
   setRestoreProgress: (progress: OfflineRestoreProgress | null) => void
   clearLogs: () => void
   reset: () => void
@@ -87,6 +93,7 @@ export const useOfflineSyncStore = create<OfflineSyncState>()(
     (set) => ({
       isSyncing: false,
       loginRestorePending: false,
+      packProgressRestorePending: false,
       restoreProgress: null,
       currentLogId: null,
       lastSyncedAt: null,
@@ -145,6 +152,10 @@ export const useOfflineSyncStore = create<OfflineSyncState>()(
           : { loginRestorePending: false, restoreProgress: null })
       },
 
+      setPackProgressRestorePending(pending) {
+        set({ packProgressRestorePending: pending })
+      },
+
       setRestoreProgress(progress) {
         set({ restoreProgress: progress })
       },
@@ -157,6 +168,7 @@ export const useOfflineSyncStore = create<OfflineSyncState>()(
         set({
           isSyncing: false,
           loginRestorePending: false,
+          packProgressRestorePending: false,
           restoreProgress: null,
           currentLogId: null,
           lastSyncedAt: null,

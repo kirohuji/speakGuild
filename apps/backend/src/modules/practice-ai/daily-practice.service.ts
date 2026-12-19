@@ -571,6 +571,14 @@ export class DailyPracticeService {
       ]);
       if (!scene) return;
 
+      const enrolled = await this.prisma.userSceneProgress.findUnique({
+        where: { userId_sceneId: { userId, sceneId } },
+        select: { id: true },
+      });
+      // Late uploads after quit must keep item/run records, and must not
+      // recreate enrollment that would put the pack back on the study plan.
+      if (!enrolled) return;
+
       let vocabTotal = 0;
       let chunkTotal = 0;
       for (const topic of scene.trainingTopics) {
@@ -578,16 +586,9 @@ export class DailyPracticeService {
         chunkTotal += (topic as any)._count?.activeChunks ?? 0;
       }
 
-      await this.prisma.userSceneProgress.upsert({
+      await this.prisma.userSceneProgress.update({
         where: { userId_sceneId: { userId, sceneId } },
-        create: {
-          userId,
-          sceneId,
-          vocabTotal,
-          chunkTotal,
-          completedPracticeCount,
-        },
-        update: {
+        data: {
           vocabTotal,
           chunkTotal,
           completedPracticeCount,

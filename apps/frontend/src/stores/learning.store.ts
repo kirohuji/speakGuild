@@ -24,7 +24,7 @@ import {
   type LearningPackInstallProgress,
 } from '@/lib/offline'
 import { restorePackDailyPractice } from '@/lib/offline/daily-practice.repository'
-import { setPackProgressRestorePending } from '@/lib/offline/pack-progress-restore-state'
+import { useOfflineSyncStore } from '@/stores/offline-sync.store'
 import { localDb } from '@/lib/offline/unified-storage'
 import { clearCoverCache } from '@/lib/offline/cover-cache'
 import { hasAppFilesystem } from '@/lib/native/platform'
@@ -74,8 +74,7 @@ const activePackTaskControllers = new Map<string, AbortController>()
 const cellularApprovedPackIds = new Set<string>()
 
 function markPackProgressRestorePending(pending: boolean) {
-  setPackProgressRestorePending(pending)
-  useLearningStore.setState({ packProgressRestorePending: pending })
+  useOfflineSyncStore.getState().setPackProgressRestorePending(pending)
 }
 
 function packTaskStepLabel(step: string, kind: DownloadTask['kind'] = 'download', phase?: string) {
@@ -134,8 +133,6 @@ interface LearningStore {
   unitDetailLoading: boolean
   downloadedPacks: InstalledLearningPack[]
   packInstallingIds: string[]
-  /** True while an install task is restoring that pack's Today practice progress. */
-  packProgressRestorePending: boolean
   availablePackUpdates: PackUpdateInfo[]
 
   // 下载队列
@@ -229,7 +226,6 @@ export const useLearningStore = create<LearningStore>()((set, getState) => ({
   unitDetailLoading: false,
   downloadedPacks: [],
   packInstallingIds: [],
-  packProgressRestorePending: false,
   availablePackUpdates: [],
   downloadTasks: readPersistedPackTasks(),
 
@@ -515,8 +511,16 @@ export const useLearningStore = create<LearningStore>()((set, getState) => ({
       }))
     }
     try {
-      // “退出学习”是放弃该学习包，而非仅移除下载的素材。先清本地 SRS
-      // 与 run，避免卸载期间 Today 继续显示旧包的到期/逾期题。
+      // 退出学习只移出计划并卸本地包。先等本地写入并尽量把未上传作答推上云端，
+      // 再清本地练习缓存；云端已练记录保留，重新加入并下载后可恢复。
+      updateUninstallProgress(8, 'clearing_progress')
+      await useDailyPracticeStore.getState().waitForPendingWrites()
+      try {
+        const { offlineSyncService } = await import('@/lib/offline/offline-sync.service')
+        await offlineSyncService.flush(new Set(['daily_practice']))
+      } catch (error) {
+        console.warn('[learning-store] quitUnit flush daily_practice failed', { unitId, error })
+      }
       updateUninstallProgress(12, 'clearing_progress')
       await learningRepository.clearPackPracticeProgress(unitId)
       useDailyPracticeStore.getState().invalidatePlans()
@@ -841,9 +845,8 @@ export const useLearningStore = create<LearningStore>()((set, getState) => ({
       tags: [],
       unitDetail: null,
       unitDetailLoading: false,
-      packProgressRestorePending: false,
     })
-    setPackProgressRestorePending(false)
+    markPackProgressRestorePending(false)
   },
 
   async clearAllOfflineData() {
@@ -1001,9 +1004,6 @@ async function processDownloadQueue() {
     const installedPack = (await learningPackService.listInstalled())
       .find((pack) => pack.packId === next.packId && pack.status === 'installed')
     const needsInstall = !installedPack || Boolean(update && installedPack.version < update.toVersion)
-    // Gate Today planning before content becomes visible, so a newly installed
-    // pack cannot schedule a fresh run before remote progress is restored.
-    markPackProgressRestorePending(true)
     if (needsInstall) {
       if (update?.updateType === 'delta' && update.deltaDownloadUrl) {
         try {
@@ -1020,6 +1020,7 @@ async function processDownloadQueue() {
     }
 
     const restoreLabel = packTaskStepLabel('restoring_progress', 'download')
+    markPackProgressRestorePending(true)
     useLearningStore.setState((s) => ({
       downloadTasks: s.downloadTasks.map((t) =>
         t.packId === next.packId
@@ -1035,6 +1036,7 @@ async function processDownloadQueue() {
       ),
     }))
     try {
+      await useDailyPracticeStore.getState().waitForPendingWrites()
       await restorePackDailyPractice(next.packId)
     } catch (error) {
       markPackProgressRestorePending(false)
@@ -1126,7 +1128,7 @@ async function processDownloadQueue() {
     markPackProgressRestorePending(false)
     showRequestError(error, i18n.t('learning.packDownloadFailed'))
   } finally {
-    if (useLearningStore.getState().packProgressRestorePending) {
+    if (useOfflineSyncStore.getState().packProgressRestorePending) {
       markPackProgressRestorePending(false)
     }
     activePackTaskIds.delete(next.packId)
