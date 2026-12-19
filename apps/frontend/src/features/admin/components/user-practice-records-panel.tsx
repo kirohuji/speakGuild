@@ -268,6 +268,7 @@ export function UserPracticeRecordsPanel({ userId }: { userId: string }) {
           kindLabel={selected ? sourceLabel(selected.source) : null}
           contentClassName="!z-[10002]"
           overlayClassName="!z-[10002]"
+          showOverviewWaveform
         />
       </Suspense>
     </div>

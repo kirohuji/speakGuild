@@ -1,10 +1,11 @@
 import { resolveLocalRecording, saveUserRecording } from '@/lib/offline/user-recordings'
 import { useRecordingPlaybackUrl } from '@/hooks/use-recording-playback-url'
+import { getFileAssetContentUrl, parseFileAssetContentUrl, parseFileAssetReference } from '@/lib/file-asset-reference'
 import { RecordingAudio } from '@/components/common/recording-audio'
 import { AudioLineWaveform } from '@/components/common/audio-line-waveform'
 import { scoreDecompositionRecording, wordTone, type PronunciationScoreResult, type PronunciationWordResult } from '@/lib/local-pronunciation/score-recording'
 import { cn } from '@/lib/cn'
-import { useState, useCallback, useRef, useMemo, useEffect } from 'react'
+import { useState, useCallback, useRef, useMemo, useEffect, type RefObject } from 'react'
 import { useTranslation } from 'react-i18next'
 import { ChevronLeft, ChevronRight, Mic, Square, Play, Pause, Repeat2, Split } from 'lucide-react'
 import { Button } from '@/components/ui/button'
@@ -47,6 +48,42 @@ function toScoreRecord(source: Map<number, PronunciationScoreResult>) {
   const next: Record<number, PronunciationScoreResult> = {}
   source.forEach((value, key) => { next[key] = value })
   return next
+}
+
+/** Admin recordings are stored as asset:// and redirect to COS without CORS. */
+function adminWaveformDecodeUrl(audioUrl: string) {
+  const reference = parseFileAssetContentUrl(audioUrl) ?? parseFileAssetReference(audioUrl)
+  if (!reference) return audioUrl
+  const url = new URL(getFileAssetContentUrl(reference.assetId, reference.suffix), 'http://manyu.local')
+  url.searchParams.set('inline', '1')
+  return url.toString()
+}
+
+function DecompositionRecordedWaveform({
+  audioReference,
+  currentTime = 0,
+  playing = false,
+  audioRef,
+  words,
+}: {
+  audioReference?: string | null
+  currentTime?: number
+  playing?: boolean
+  audioRef?: RefObject<HTMLAudioElement | null>
+  words?: PronunciationWordResult[]
+}) {
+  const playbackUrl = useRecordingPlaybackUrl(audioReference)
+  const audioUrl = playbackUrl ? adminWaveformDecodeUrl(playbackUrl) : ''
+  if (!audioUrl) return null
+  return (
+    <AudioLineWaveform
+      audioUrl={audioUrl}
+      currentTime={currentTime}
+      playing={playing}
+      audioRef={audioRef}
+      markers={words?.map((word) => ({ start: word.start, end: word.end, tone: wordTone(word), text: word.text }))}
+    />
+  )
 }
 
 function restoreSentenceWordForms(sentence: string, words: PronunciationWordResult[]) {
@@ -153,6 +190,8 @@ interface SentenceDecompositionCardProps {
     /** 每级发音分与逐词结果 */
     levelScores?: Record<number, PronunciationScoreResult> | null
   } | null
+  /** 后台练习记录总览：在每级句子下展示录音音波图 */
+  showOverviewWaveform?: boolean
 }
 
 /** 长句拆解 — 从简单句逐级扩展到复杂长句 */
@@ -164,6 +203,7 @@ export function SentenceDecompositionCard({
   onAttempt,
   hideHeader = false,
   reviewData,
+  showOverviewWaveform = false,
 }: SentenceDecompositionCardProps) {
   const { t } = useTranslation()
   const store = useWarmupSessionStore()
@@ -199,6 +239,7 @@ export function SentenceDecompositionCard({
   const current = levels[currentIdx]
   const exerciseAudio = useCachedAudio()
   const overviewAudioRefs = useRef(new Map<number, HTMLAudioElement>())
+  const overviewWaveformRefs = useRef(new Map<number, { current: HTMLAudioElement | null }>())
   const [overviewPlayingIdx, setOverviewPlayingIdx] = useState<number | null>(null)
   const previous = currentIdx > 0 ? levels[currentIdx - 1] : null
   const isDone = currentIdx >= totalLevels
@@ -269,6 +310,15 @@ export function SentenceDecompositionCard({
       setOverviewPlaybackTime(0)
     }
   }, [exerciseAudio.stop])
+
+  const overviewWaveformRef = (idx: number) => {
+    let ref = overviewWaveformRefs.current.get(idx)
+    if (!ref) {
+      ref = { current: null }
+      overviewWaveformRefs.current.set(idx, ref)
+    }
+    return ref
+  }
 
   const toggleOverviewPlay = useCallback((idx: number) => {
     const audio = overviewAudioRefs.current.get(idx)
@@ -555,7 +605,7 @@ export function SentenceDecompositionCard({
             return (
               <div key={`${level.level}-${idx}`} className="rounded-lg bg-muted/20 px-3 py-2.5">
                 <div className="flex items-start justify-between gap-3">
-                  <div className="min-w-0">
+                  <div className={showOverviewWaveform ? 'min-w-0 flex-1' : 'min-w-0'}>
                     <p className="text-[10px] font-medium text-muted-foreground">
                       第 {level.level} 级 · {level.label}
                     </p>
@@ -566,6 +616,15 @@ export function SentenceDecompositionCard({
                       scanning={scanningLevel}
                       className="mt-0.5 text-base font-bold leading-relaxed text-foreground"
                     />
+                    {showOverviewWaveform && audioUrl && (
+                      <DecompositionRecordedWaveform
+                        audioReference={audioUrl}
+                        currentTime={playing ? overviewPlaybackTime : 0}
+                        playing={playing}
+                        audioRef={overviewWaveformRef(idx)}
+                        words={levelScore?.words}
+                      />
+                    )}
                     <p className="mt-0.5 text-[11px] text-muted-foreground">{level.zh}</p>
                   </div>
                   <div className="flex shrink-0 items-center gap-1.5">
@@ -603,6 +662,7 @@ export function SentenceDecompositionCard({
                     ref={(node) => {
                       if (node) overviewAudioRefs.current.set(idx, node)
                       else overviewAudioRefs.current.delete(idx)
+                      if (showOverviewWaveform) overviewWaveformRef(idx).current = node
                     }}
                     src={audioUrl}
                     preload="metadata"

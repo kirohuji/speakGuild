@@ -355,6 +355,46 @@ it('opens reviewData with saved pronunciation scores', () => {
   )
   expect(screen.getByText('The').className).toContain('text-emerald-600')
   expect(screen.queryByText('practiceSession.decomp.sentenceScore')).toBeNull()
+  expect(screen.queryByTestId('line-waveform')).toBeNull()
+})
+
+it('keeps overview waveforms off unless the admin review asks for them', () => {
+  render(
+    <SentenceDecompositionCard
+      title="拆解"
+      levels={levels}
+      stepId="sd-review-wave"
+      reviewData={{
+        levelAudios: { 0: 'blob:l1', 1: 'blob:l2', 2: 'blob:l3' },
+        levelScores: {
+          0: scoredLevel1.result,
+          1: scoredLevel1.result,
+          2: scoredLevel1.result,
+        },
+      }}
+    />,
+  )
+  expect(screen.queryByTestId('line-waveform')).toBeNull()
+})
+
+it('shows a recorded waveform under each overview sentence in admin review', () => {
+  render(
+    <SentenceDecompositionCard
+      title="拆解"
+      levels={levels}
+      stepId="sd-admin-wave"
+      showOverviewWaveform
+      reviewData={{
+        levelAudios: { 0: 'blob:l1', 1: 'blob:l2', 2: 'blob:l3' },
+        levelScores: {
+          0: scoredLevel1.result,
+          1: scoredLevel1.result,
+          2: scoredLevel1.result,
+        },
+      }}
+    />,
+  )
+  expect(screen.getAllByTestId('line-waveform')).toHaveLength(3)
 })
 
 it('plays only one overview recording at a time without native mute or speed controls', async () => {

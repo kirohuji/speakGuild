@@ -43,6 +43,7 @@ interface WarmupRecordDetailDialogProps {
   contentClassName?: string
   overlayClassName?: string
   kindLabel?: string | null
+  showOverviewWaveform?: boolean
 }
 
 export function WarmupRecordDetailDialog({
@@ -55,6 +56,7 @@ export function WarmupRecordDetailDialog({
   contentClassName,
   overlayClassName,
   kindLabel,
+  showOverviewWaveform = false,
 }: WarmupRecordDetailDialogProps) {
   const { t } = useTranslation()
   const [currentIdx, setCurrentIdx] = useState(0)
@@ -129,6 +131,7 @@ export function WarmupRecordDetailDialog({
           levels={levels.length > 0 ? levels : [{ level: 1, label: '', en: answer || prompt, zh: '' }]}
           stepId={stepId}
           reviewData={{ levelAudios, levelScores }}
+          showOverviewWaveform={showOverviewWaveform}
         />
       )
     }
