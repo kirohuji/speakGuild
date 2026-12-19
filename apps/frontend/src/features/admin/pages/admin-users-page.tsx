@@ -1,6 +1,7 @@
 import { MembershipEditor } from '@/features/admin/components/membership-editor'
 import { ClientLogDialog } from '@/features/admin/components/client-log-dialog'
 import { UserLearningNotebooksPanel } from '@/features/admin/components/user-learning-notebooks-panel'
+import { UserPracticeRecordsPanel } from '@/features/admin/components/user-practice-records-panel'
 import React, { useEffect, useState, useCallback, useRef } from 'react';
 import { useNavigate } from 'react-router-dom';
 import {
@@ -446,7 +447,15 @@ const attemptScoreLabel = (score?: string | null) => {
   return { label: score || '—', variant: 'outline' as const };
 };
 
-function UserLearningTabs({ overview }: { overview: AdminUserLearningOverview | null }) {
+function UserLearningTabs({ overview, loading }: { overview: AdminUserLearningOverview | null; loading?: boolean }) {
+  if (loading) {
+    return (
+      <div className="space-y-3 rounded-xl border p-4">
+        <Skeleton className="h-8 w-full" />
+        <Skeleton className="h-40 w-full" />
+      </div>
+    );
+  }
   if (!overview) {
     return (
       <div className="rounded-xl border p-4 text-sm text-muted-foreground">
@@ -1029,6 +1038,8 @@ function UserRow({
   const [detail, setDetail] = useState<AdminUserDetail | null>(null);
   const [detailLoading, setDetailLoading] = useState(false);
   const [learningOverview, setLearningOverview] = useState<AdminUserLearningOverview | null>(null);
+  const [learningOverviewLoading, setLearningOverviewLoading] = useState(false);
+  const [detailTab, setDetailTab] = useState('learning');
   const [aiUsage, setAiUsage] = useState<UserAiUsage | null>(null);
   const [aiUsageLoading, setAiUsageLoading] = useState(false);
   const [otaSaving, setOtaSaving] = useState(false);
@@ -1073,38 +1084,60 @@ function UserRow({
     }
   };
 
+  const loadLearningOverview = useCallback(async () => {
+    setLearningOverviewLoading(true);
+    try {
+      setLearningOverview(await getUserLearningOverview(user.id, localDateKey()));
+    } catch {
+      setLearningOverview(null);
+    } finally {
+      setLearningOverviewLoading(false);
+    }
+  }, [user.id]);
+
+  const loadAiUsage = useCallback(async () => {
+    setAiUsageLoading(true);
+    try {
+      setAiUsage(await getUserAiUsage(user.id));
+    } catch {
+      setAiUsage(null);
+    } finally {
+      setAiUsageLoading(false);
+    }
+  }, [user.id]);
+
   const loadDetail = useCallback(async () => {
     setDetailLoading(true);
+    setDetailTab('learning');
     setLearningOverview(null);
     setLoginHistory(null);
     setSyncHistory(null);
     setExpandedSyncIds(new Set());
     setAiUsage(null);
     try {
-      const [d, overview, history, usage, sync] = await Promise.all([
-        getUserDetail(user.id),
-        getUserLearningOverview(user.id, localDateKey()).catch(() => null),
-        getUserLoginHistory(user.id, { page: 1, pageSize: 10 }).catch(() => null),
-        getUserAiUsage(user.id).catch(() => null),
-        getUserSyncHistory(user.id, { page: 1, pageSize: 20 }).catch(() => null),
-      ]);
+      const d = await getUserDetail(user.id);
       setDetail(d);
-      setAiUsage(usage);
       setOtaEnabled(Boolean(d.mobileOtaTester?.enabled));
       setOtaChannel(d.mobileOtaTester?.channel || 'production');
       setOtaPlatform(d.mobileOtaTester?.platform || '');
       setOtaReleaseLine(d.mobileOtaTester?.targetReleaseLine || '');
       setOtaTargetVersion(d.mobileOtaTester?.targetVersion || '');
       setOtaNotes(d.mobileOtaTester?.notes || '');
-      setLearningOverview(overview);
-      setLoginHistory(history);
-      setSyncHistory(sync);
+      void loadLearningOverview();
     } catch {
       setDetail(null);
     } finally {
       setDetailLoading(false);
     }
-  }, [user.id]);
+  }, [user.id, loadLearningOverview]);
+
+  const handleDetailTabChange = (tab: string) => {
+    setDetailTab(tab);
+    if (tab === 'learning' && !learningOverview && !learningOverviewLoading) void loadLearningOverview();
+    if (tab === 'access' && !loginHistory && !loginHistoryLoading) void loadLoginHistory();
+    if (tab === 'sync' && !syncHistory && !syncHistoryLoading) void loadSyncHistory();
+    if (tab === 'ai' && !aiUsage && !aiUsageLoading) void loadAiUsage();
+  };
 
   const openDetail = () => {
     loadedForOpenRef.current = false;
@@ -1115,6 +1148,11 @@ function UserRow({
     if (!detailOpen) {
       loadedForOpenRef.current = false;
       setClientLogOpen(false);
+      setDetailTab('learning');
+      setLearningOverview(null);
+      setLoginHistory(null);
+      setSyncHistory(null);
+      setAiUsage(null);
       return;
     }
     if (loadedForOpenRef.current) return;
@@ -1292,7 +1330,7 @@ function UserRow({
                 <Skeleton className="mt-5 h-40 w-full" />
                 <Skeleton className="mt-5 h-28 w-full" />
               </div>
-              <div className="p-5">
+              <div className="p-5 pr-14">
                 <Skeleton className="h-10 w-72" />
                 <Skeleton className="mt-5 h-[520px] w-full" />
               </div>
@@ -1466,11 +1504,12 @@ function UserRow({
               </aside>
 
               <section className="flex min-h-0 flex-col">
-                <Tabs defaultValue="learning" className="flex min-h-0 flex-1 flex-col">
-                  <div className="border-b px-5 py-3">
-                    <TabsList className="grid w-full max-w-4xl grid-cols-3 sm:grid-cols-6">
+                <Tabs value={detailTab} onValueChange={handleDetailTabChange} className="flex min-h-0 flex-1 flex-col">
+                  <div className="border-b py-3 pl-5 pr-14">
+                    <TabsList className="grid w-full max-w-5xl grid-cols-3 sm:grid-cols-7">
                       <TabsTrigger value="learning">学习追踪</TabsTrigger>
                       <TabsTrigger value="notebooks">学习本</TabsTrigger>
+                      <TabsTrigger value="practice">练习记录</TabsTrigger>
                       <TabsTrigger value="access">设备账号</TabsTrigger>
                       <TabsTrigger value="sync">同步记录</TabsTrigger>
                       <TabsTrigger value="ota">内测配置</TabsTrigger>
@@ -1480,6 +1519,13 @@ function UserRow({
 
                   <div className="min-h-0 flex-1 overflow-y-auto px-5 py-5">
                     <TabsContent value="learning" className="m-0 flex flex-col gap-4">
+                      {learningOverviewLoading ? (
+                        <div className="grid grid-cols-2 gap-3 sm:grid-cols-4">
+                          {Array.from({ length: 8 }).map((_, index) => (
+                            <Skeleton key={index} className="h-[72px] w-full" />
+                          ))}
+                        </div>
+                      ) : (
                       <div className="grid grid-cols-2 gap-3 sm:grid-cols-4">
                         <StatDot
                           icon={Clock3}
@@ -1534,7 +1580,8 @@ function UserRow({
                           accent="emerald"
                         />
                       </div>
-                      <UserLearningTabs overview={learningOverview} />
+                      )}
+                      <UserLearningTabs overview={learningOverview} loading={learningOverviewLoading} />
                       {detail.outputLevelDetail && (
                         <div className="rounded-lg border bg-muted/20 px-3 py-2 text-xs text-muted-foreground">
                           <span>输出等级来源：{detail.outputLevelDetail.source === 'self_assessment' ? '用户自评' : String(detail.outputLevelDetail.source || '未知')}</span>
@@ -1817,6 +1864,10 @@ function UserRow({
                       <UserLearningNotebooksPanel userId={detail.id} />
                     </TabsContent>
 
+                    <TabsContent value="practice" className="m-0 h-full">
+                      <UserPracticeRecordsPanel userId={detail.id} />
+                    </TabsContent>
+
                     <TabsContent value="ota" className="m-0 space-y-4">
                       <div className="flex items-center justify-between rounded-lg border px-4 py-3">
                         <div>
@@ -1899,17 +1950,12 @@ function UserRow({
                           <Button
                             variant="outline"
                             size="sm"
-                            onClick={async (e) => {
+                            onClick={(e) => {
                               e.stopPropagation()
-                              setAiUsageLoading(true)
-                              try {
-                                const data = await getUserAiUsage(user.id)
-                                setAiUsage(data)
-                              } catch { setAiUsage(null) }
-                              finally { setAiUsageLoading(false) }
+                              void loadAiUsage()
                             }}
                           >
-                            加载 AI 用量
+                            重新加载
                           </Button>
                         )}
                       </div>
@@ -1949,7 +1995,7 @@ function UserRow({
                           </div>
                         </>
                       ) : (
-                        <p className="rounded-lg border border-dashed px-4 py-10 text-center text-sm text-muted-foreground">点击加载后查看该用户的 AI 调用情况</p>
+                        <p className="rounded-lg border border-dashed px-4 py-10 text-center text-sm text-muted-foreground">暂无 AI 用量数据</p>
                       )}
                     </TabsContent>
                   </div>

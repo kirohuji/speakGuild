@@ -6,7 +6,7 @@ function createService(prisma: any, files: any = {}, operationLog: any = { recor
   return new DailyPracticeService(prisma, files, operationLog);
 }
 
-function completeSnapshot(packId = 'pack-a') {
+function completeSnapshot(packId = 'pack-a', extras: Record<string, unknown> = {}) {
   return {
     run: {
       clientRunId: 'run-late',
@@ -25,16 +25,34 @@ function completeSnapshot(packId = 'pack-a') {
       score: 'ok' as const,
       practicedAt: '2026-12-19T10:00:00.000Z',
     }],
+    ...extras,
   };
 }
 
-function createCompletePrisma({ enrolled }: { enrolled: boolean }) {
+function createCompletePrisma({
+  enrolled,
+  attempts,
+}: {
+  enrolled: boolean;
+  attempts?: any[];
+}) {
+  const storedAttempts = attempts ?? [{
+    packId: 'pack-a',
+    topicId: 'topic-1',
+    type: 'vocab',
+    score: 'ok',
+    scoreRank: 2,
+    practicedAt: new Date('2026-12-19T10:00:00.000Z'),
+  }];
+  const warmupRecords = new Map<string, any>();
   const calls = {
     runCreated: 0,
     progressUpserted: 0,
     sceneUpdated: 0,
     sceneUpserted: 0,
     sceneCreated: 0,
+    lastProgress: null as any,
+    lastWarmup: null as any,
   };
   const prisma: any = {
     calls,
@@ -53,24 +71,34 @@ function createCompletePrisma({ enrolled }: { enrolled: boolean }) {
           return { id: 'run-db', ...data };
         },
       },
+      practiceWarmupRecord: {
+        findUnique: async ({ where }: any) => warmupRecords.get(where.clientRunId) ?? null,
+        create: async ({ data }: any) => {
+          const record = { id: 'warmup-1', ...data };
+          warmupRecords.set(data.clientRunId, record);
+          calls.lastWarmup = record;
+          return record;
+        },
+        update: async ({ data }: any) => {
+          const previous = [...warmupRecords.values()][0];
+          const record = { ...previous, ...data };
+          warmupRecords.set(record.clientRunId, record);
+          calls.lastWarmup = record;
+          return record;
+        },
+      },
     }),
     userDailyPracticeAttempt: {
       create: async () => ({}),
-      findMany: async () => [{
-        packId: 'pack-a',
-        topicId: 'topic-1',
-        type: 'vocab',
-        score: 'ok',
-        scoreRank: 2,
-        practicedAt: new Date('2026-12-19T10:00:00.000Z'),
-      }],
+      findMany: async () => storedAttempts,
     },
     userWarmupItemProgress: {
       upsert: async ({ create }: any) => {
         calls.progressUpserted += 1;
+        calls.lastProgress = create;
         return { itemId: create.itemId, ...create };
       },
-      findMany: async () => [{ itemId: 'item-1', packId: 'pack-a', bestScoreRank: 2 }],
+      findMany: async () => [{ itemId: 'item-1', packId: 'pack-a', ...(calls.lastProgress ?? { bestScoreRank: 2 }) }],
       count: async () => 1,
     },
     userSceneProgress: {
@@ -164,3 +192,74 @@ describe('DailyPracticeService complete enrollment', () => {
   });
 });
 
+describe('DailyPracticeService rebuildItemProgress', () => {
+  it('rebuilds a failed review into learning with lapseCount and next due date', async () => {
+    const prisma = createCompletePrisma({
+      enrolled: true,
+      attempts: [{
+        packId: 'pack-a',
+        topicId: 'topic-1',
+        type: 'vocab',
+        score: 'miss',
+        scoreRank: 0,
+        practicedAt: new Date('2026-12-19T12:00:00.000Z'),
+      }],
+    });
+    const service = createService(prisma, {
+      normalizePersistentAssetUrls: async (body: unknown) => body,
+    });
+
+    await service.complete('u1', completeSnapshot('pack-a', {
+      attempts: [{
+        clientAttemptId: 'attempt-miss',
+        itemId: 'item-1',
+        packId: 'pack-a',
+        topicId: 'topic-1',
+        type: 'vocab',
+        score: 'miss',
+        practicedAt: '2026-12-19T12:00:00.000Z',
+      }],
+    }));
+
+    assert.equal(prisma.calls.lastProgress.lapseCount, 1);
+    assert.equal(prisma.calls.lastProgress.reviewCount, 0);
+    assert.equal(prisma.calls.lastProgress.intervalDays, 1);
+    assert.equal(prisma.calls.lastProgress.status, 'learning');
+    assert.equal(prisma.calls.lastProgress.lastScore, 'miss');
+    assert.equal(new Date(prisma.calls.lastProgress.dueDate).toISOString().slice(0, 10), '2026-12-20');
+  });
+
+  it('keeps a completed warmup answer when a later snapshot only contains a draft', async () => {
+    const prisma = createCompletePrisma({ enrolled: true });
+    const files = {
+      normalizePersistentAssetUrls: async (body: unknown) => body,
+      syncPersistentAssetReferences: async () => undefined,
+    };
+    const service = createService(prisma, files);
+    const completed = {
+      stepId: 'item-1',
+      userAnswer: '{"0":"user-recording://a","1":"user-recording://b"}',
+      passed: true,
+      draft: false,
+      practiceCount: 1,
+      score: 'strong',
+    };
+    const draft = {
+      stepId: 'item-1',
+      userAnswer: '{"0":"user-recording://a"}',
+      passed: false,
+      draft: true,
+    };
+
+    await service.complete('u1', completeSnapshot('pack-a', {
+      warmupRecord: { topicId: 'topic-1', items: [completed], packId: 'pack-a' },
+    }));
+    await service.complete('u1', completeSnapshot('pack-a', {
+      warmupRecord: { topicId: 'topic-1', items: [draft], packId: 'pack-a' },
+    }));
+
+    assert.equal(prisma.calls.lastWarmup.items[0].passed, true);
+    assert.equal(prisma.calls.lastWarmup.items[0].draft, false);
+    assert.equal(prisma.calls.lastWarmup.items[0].userAnswer, completed.userAnswer);
+  });
+});

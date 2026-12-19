@@ -5,7 +5,7 @@ import {
   type DailyPracticePlanMode,
   type ScheduledDailyPracticeItem,
 } from '@/lib/offline/daily-practice.repository'
-import { useWarmupSessionStore, type WarmupRecordEntry } from '@/stores/warmup-session.store'
+import { getPersistableWarmupRecords, useWarmupSessionStore, type WarmupRecordEntry } from '@/stores/warmup-session.store'
 import { refreshLearningBadgeFromTodayRun } from '@/lib/native/learning-reminder'
 import { syncOutbox } from '@/lib/offline/sync-outbox'
 import { localDateKey } from '@/lib/date/calendar-date'
@@ -109,7 +109,7 @@ async function hydratePlanIntoStore(plan: DailyPracticePlan) {
 /** 离开某个计划前暂存其状态机与热身会话（内存），切回时可同步还原。 */
 interface RunSnapshot {
   machine: TodayPracticeState
-  warmup: Pick<ReturnType<typeof useWarmupSessionStore.getState>, 'stepStates' | 'records' | 'attemptHistory'>
+  warmup: Pick<ReturnType<typeof useWarmupSessionStore.getState>, 'stepStates' | 'records' | 'attemptHistory' | 'decompositionProgress'>
 }
 const runSnapshots = new Map<string, RunSnapshot>()
 /** 空队列计划只在「同步状态戳」未变时才可复用；同步后再次进入会重建。 */
@@ -129,7 +129,7 @@ function stashActiveRun(plan: DailyPracticePlan | null) {
   const warmup = useWarmupSessionStore.getState()
   runSnapshots.set(plan.runId, {
     machine: captureTodayPracticeSnapshot(machine),
-    warmup: { stepStates: warmup.stepStates, records: warmup.records, attemptHistory: warmup.attemptHistory },
+    warmup: { stepStates: warmup.stepStates, records: warmup.records, attemptHistory: warmup.attemptHistory, decompositionProgress: warmup.decompositionProgress },
   })
 }
 
@@ -219,7 +219,7 @@ export const useDailyPracticeStore = create<DailyPracticeState>((set, get) => ({
         // 已有作答的 run 走正常 loadToday（从落盘记录恢复热身会话）。
         if (facts && (facts.attemptedItemIds.length > 0 || facts.sessionStepIds.length > 0)) return
         const machine = todayPracticeReducer(initialTodayPracticeState, { type: 'RUN_LOADED', run: facts ?? emptyFacts(plan) })
-        runSnapshots.set(plan.runId, { machine, warmup: { stepStates: {}, records: [], attemptHistory: [] } })
+        runSnapshots.set(plan.runId, { machine, warmup: { stepStates: {}, records: [], attemptHistory: [], decompositionProgress: {} } })
         if (plan.scheduledItemIds.length === 0) emptyPlanStamps.set(key, stampBefore)
         set((state) => ({ plansByMode: { ...state.plansByMode, [key]: plan } }))
       })().finally(() => prewarming.delete(key))
@@ -335,7 +335,7 @@ export const useDailyPracticeStore = create<DailyPracticeState>((set, get) => ({
 
     let after = useTodayPracticeStore.getState()
     const factsAtAttempt = serializeTodayRunFacts(after)
-    const recordsAtAttempt = useWarmupSessionStore.getState().records
+    const recordsAtAttempt = getPersistableWarmupRecords()
     if (!factsAtAttempt || factsAtAttempt.id !== planAtAttempt.runId) return
     attemptChain = attemptChain.catch(() => undefined).then(async () => {
       await dailyPracticeRepository.persistRunFacts(factsAtAttempt, { plan: planAtAttempt, records: recordsAtAttempt })

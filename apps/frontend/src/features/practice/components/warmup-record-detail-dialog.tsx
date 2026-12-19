@@ -29,6 +29,8 @@ export interface WarmupReviewItem {
   audioUrl?: string | null
   practiceCount?: number
   skipped?: boolean
+  levelAudios?: Record<number, string> | null
+  levelScores?: Record<number, { prob: number; words: Array<{ text: string; prob: number; start: number; end: number; omitted?: boolean }> }> | null
 }
 
 interface WarmupRecordDetailDialogProps {
@@ -40,6 +42,7 @@ interface WarmupRecordDetailDialogProps {
   initialIndex?: number
   contentClassName?: string
   overlayClassName?: string
+  kindLabel?: string | null
 }
 
 export function WarmupRecordDetailDialog({
@@ -51,6 +54,7 @@ export function WarmupRecordDetailDialog({
   initialIndex = 0,
   contentClassName,
   overlayClassName,
+  kindLabel,
 }: WarmupRecordDetailDialogProps) {
   const { t } = useTranslation()
   const [currentIdx, setCurrentIdx] = useState(0)
@@ -118,12 +122,13 @@ export function WarmupRecordDetailDialog({
       try { levels = JSON.parse(current.correction || '[]') } catch {}
       let levelAudios: Record<number, string> | null = (current as any).levelAudios ?? null
       if (!levelAudios) try { levelAudios = JSON.parse(current.userAnswer || '{}') } catch {}
+      const levelScores = (current as any).levelScores ?? null
       return (
         <SentenceDecompositionCard
           title={prompt || t('learning.sentenceBreakdown')}
           levels={levels.length > 0 ? levels : [{ level: 1, label: '', en: answer || prompt, zh: '' }]}
           stepId={stepId}
-          reviewData={{ levelAudios }}
+          reviewData={{ levelAudios, levelScores }}
         />
       )
     }
@@ -162,14 +167,14 @@ export function WarmupRecordDetailDialog({
         className={cn('app-surface drawer-surface !z-[10001] h-[100dvh] w-screen max-w-none gap-0 overflow-hidden rounded-none p-0 pt-safe md:h-[88vh] md:max-w-3xl md:rounded-2xl md:pt-0 [&>button]:hidden', contentClassName)}
         overlayClassName={overlayClassName}
       >
-        <DialogTitle className="sr-only">{t('learning.reviewTitle')}</DialogTitle>
+        <DialogTitle className="sr-only">{kindLabel ? `${kindLabel}回顾` : t('learning.reviewTitle')}</DialogTitle>
         <DialogDescription className="sr-only">{t('learning.reviewSubtitle')}</DialogDescription>
 
         <div className="flex h-full flex-col">
           <div className="mb-4 grid shrink-0 grid-cols-[minmax(0,1fr)_2.25rem] items-start gap-3 px-4 pt-4">
             <div className="min-w-0">
               <p className="truncate text-xs text-muted-foreground">
-                {t('learning.warmupPractice')} · {total > 0 ? currentIdx + 1 : 0}/{total}
+                {kindLabel || t('learning.warmupPractice')} · {total > 0 ? currentIdx + 1 : 0}/{total}
                 {score != null ? ` · ${score} ${t('learning.scoreUnit')}` : ''}
               </p>
               <h1 className="mt-2 line-clamp-2 break-words text-lg font-bold leading-snug text-foreground">

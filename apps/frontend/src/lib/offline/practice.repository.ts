@@ -390,7 +390,7 @@ export const practiceRepository = {
   },
 
   // ── Warmup Records (今日任务练习记录) ──
-  // 统一同步入口：今日任务 → completeRun，引导式 → syncAdHocRun（均走 dailyPracticeApi.complete）。
+  // 统一同步入口：今日任务 → completeRun / syncRunSnapshot，引导式 → syncAdHocRun（均入 daily_practice 队列，flush 时走 dailyPracticeApi.complete）。
   // 旧的 submitWarmupRecords / syncLocalWarmupRecord 已删除（无调用方，且绕过 SM-2 排期）。
 
   async upsertLocalWarmupRecord(params: {
@@ -401,6 +401,8 @@ export const practiceRepository = {
     createdAt?: string
     practicedDate?: string
     syncStatus?: 'pending' | 'synced'
+    clientRunId?: string | null
+    packId?: string | null
   }) {
     const existing = await localDb.get<any>('warmup_records', params.id).catch(() => null)
     const now = new Date().toISOString()
@@ -410,6 +412,8 @@ export const practiceRepository = {
       topicTitle: params.topicTitle ?? existing?.topicTitle ?? '',
       items: params.items,
       remoteId: existing?.remoteId ?? null,
+      clientRunId: params.clientRunId ?? existing?.clientRunId ?? null,
+      packId: params.packId ?? existing?.packId ?? null,
       createdAt: existing?.createdAt ?? params.createdAt ?? now,
       updatedAt: now,
       practicedDate: normalizeCalendarDate(params.practicedDate, existing?.practicedDate ?? localDateKey()),

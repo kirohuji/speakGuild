@@ -21,7 +21,7 @@ import { practiceRepository } from '@/lib/offline'
 import { createWarmupPracticeItemId, dailyPracticeRepository, type DailyPracticeCandidate } from '@/lib/offline/daily-practice.repository'
 import { useAuth } from '@/providers/auth-provider'
 import { usePreferencesStore } from '@/stores/preferences.store'
-import { useWarmupSessionStore, type WarmupRecordEntry, type WarmupScore } from '@/stores/warmup-session.store'
+import { getPersistableWarmupRecords, useWarmupSessionStore, type WarmupRecordEntry, type WarmupScore } from '@/stores/warmup-session.store'
 import { toast } from 'sonner'
 import { ChunkOutputDrillCard } from './chunk-output-drill-card'
 import { PatternDrillCard } from './pattern-drill-card'
@@ -387,6 +387,26 @@ function getSimplePromptReference(prompt: SimplePromptItem, direction: 'zh_to_en
 
   const totalSteps = flatSteps.length
   const warmupReferencePreloads = useMemo(() => buildWarmupReferencePreloads(warmupItems), [buildWarmupReferencePreloads, warmupItems])
+  const guidedItemIds = useMemo(() => flatSteps
+    .map((step) => step.candidate?.itemId)
+    .filter((itemId): itemId is string => Boolean(itemId)), [flatSteps])
+  const guidedSyncChainRef = useRef(Promise.resolve())
+
+  const enqueueGuidedSnapshot = useCallback((records = getPersistableWarmupRecords()) => {
+    if (!packId || guidedItemIds.length === 0 || records.length === 0) return guidedSyncChainRef.current
+    guidedSyncChainRef.current = guidedSyncChainRef.current.catch(() => undefined).then(async () => {
+      await dailyPracticeRepository.syncAdHocRun({
+        packId,
+        topicId,
+        topicTitle,
+        itemIds: guidedItemIds,
+        records,
+        clientRunKey: sessionId,
+        localWarmupRecordId: recordStorageKey,
+      })
+    }).catch(() => undefined)
+    return guidedSyncChainRef.current
+  }, [guidedItemIds, packId, recordStorageKey, sessionId, topicId, topicTitle])
 
   useEffect(() => {
     if (totalSteps === 0) return
@@ -402,7 +422,7 @@ function getSimplePromptReference(prompt: SimplePromptItem, direction: 'zh_to_en
       if (currentRecords.length > 0) {
         hydrateWarmupSession(currentRecords)
         setPassedIds(new Set(
-          currentRecords.filter((record) => record.passed).map((record) => record.stepId),
+          currentRecords.filter((record) => record.passed && !record.draft).map((record) => record.stepId),
         ))
       } else {
         clearWarmupSession()
@@ -427,15 +447,29 @@ function getSimplePromptReference(prompt: SimplePromptItem, direction: 'zh_to_en
       warmupSessionSkipSaveRef.current = null
       return
     }
-    if (warmupStore.records.length === 0) return
-    void practiceRepository.upsertLocalWarmupRecord({
-      id: recordStorageKey,
-      topicId,
-      topicTitle,
-      items: warmupStore.records,
-      syncStatus: 'pending',
+    guidedSyncChainRef.current = guidedSyncChainRef.current.catch(() => undefined).then(async () => {
+      const persistable = getPersistableWarmupRecords()
+      if (persistable.length === 0) return
+      await dailyPracticeRepository.persistGuidedWarmup({
+        localWarmupRecordId: recordStorageKey,
+        topicId,
+        topicTitle,
+        packId: packId ?? null,
+        clientRunId: dailyPracticeRepository.guidedClientRunId(sessionId, topicId),
+        records: persistable,
+      })
+      if (!packId || guidedItemIds.length === 0) return
+      await dailyPracticeRepository.syncAdHocRun({
+        packId,
+        topicId,
+        topicTitle,
+        itemIds: guidedItemIds,
+        records: persistable,
+        clientRunKey: sessionId,
+        localWarmupRecordId: recordStorageKey,
+      })
     }).catch(() => undefined)
-  }, [recordStorageKey, topicId, topicTitle, totalSteps, warmupStore.records])
+  }, [guidedItemIds, packId, recordStorageKey, sessionId, topicId, topicTitle, totalSteps, warmupStore.decompositionProgress, warmupStore.records])
 
   useEffect(() => {
     if (!localAiWarmupJudgeEnabled) return
@@ -474,8 +508,6 @@ function getSimplePromptReference(prompt: SimplePromptItem, direction: 'zh_to_en
 
   const markDone = useCallback((stepId: string, score: WarmupScore = 'strong', passed = true) => {
     const candidate = flatSteps.find((step) => step.id === stepId)?.candidate
-    // 只有通过才写 SM-2 进度（不会/答错不消耗新题池）
-    if (candidate && passed) void dailyPracticeRepository.completeAdHocItem(candidate, score)
     setDoneIds(prev => {
       const next = new Set(prev)
       next.add(stepId)
@@ -490,7 +522,32 @@ function getSimplePromptReference(prompt: SimplePromptItem, direction: 'zh_to_en
         return next
       })
     }
-  }, [flatSteps, persistDone])
+    guidedSyncChainRef.current = guidedSyncChainRef.current.catch(() => undefined).then(async () => {
+      // 只有通过才写 SM-2 进度（不会/答错不消耗新题池）；作答原文无论对错都入队。
+      const clientRunId = dailyPracticeRepository.guidedClientRunId(sessionId, topicId)
+      if (candidate && passed) await dailyPracticeRepository.completeAdHocItem(candidate, score, undefined, clientRunId)
+      const records = getPersistableWarmupRecords()
+      if (records.length === 0) return
+      await dailyPracticeRepository.persistGuidedWarmup({
+        localWarmupRecordId: recordStorageKey,
+        topicId,
+        topicTitle,
+        packId: packId ?? null,
+        clientRunId,
+        records,
+      })
+      if (!packId || guidedItemIds.length === 0) return
+      await dailyPracticeRepository.syncAdHocRun({
+        packId,
+        topicId,
+        topicTitle,
+        itemIds: guidedItemIds,
+        records,
+        clientRunKey: sessionId,
+        localWarmupRecordId: recordStorageKey,
+      })
+    }).catch(() => undefined)
+  }, [flatSteps, guidedItemIds, packId, persistDone, recordStorageKey, sessionId, topicId, topicTitle])
 
   const doneCount = doneIds.size
   const allDone = totalSteps > 0 && doneCount >= totalSteps
@@ -550,34 +607,19 @@ function getSimplePromptReference(prompt: SimplePromptItem, direction: 'zh_to_en
 
   useEffect(() => {
     if (allDone && !needsReviewRound && !assessing && !lastAssessment) {
-      const records = warmupStore.getAssessmentRecords()
+      const records = getPersistableWarmupRecords()
       if (records.length === 0) return
       setAssessing(true)
-      const itemIds = flatSteps
-        .map((step) => step.candidate?.itemId)
-        .filter((itemId): itemId is string => Boolean(itemId))
-      // 统一 warmup 同步：syncAdHocRun 通过 complete 同时创建 run + attempts + practiceWarmupRecord，
-      // 不再单独调 warmupRecordApi.assess（旧逻辑会重复创建记录且无 SM-2 排期）。
+      // 每题作答已经入队；这里只查漏补缺。记录、attempt、队列都已同步时 syncAdHocRun 会跳过。
       const finish = () => {
         const rankValues = records.map((record) => record.score === 'strong' ? 3 : record.score === 'ok' ? 2 : record.score === 'weak' ? 1 : 0).filter((rank) => rank > 0)
         const localScore = rankValues.length > 0 ? Math.round(rankValues.reduce((a, b) => a + b, 0) / rankValues.length / 3 * 100) : 0
         setLastAssessment({ score: localScore, feedback: t('practiceSession.warmupSummary.completedAssessment', { title: topicTitle, count: records.length }) })
         setAssessing(false)
       }
-      if (packId && itemIds.length) {
-        dailyPracticeRepository.syncAdHocRun({ packId, topicId, topicTitle, itemIds, records, clientRunKey: sessionId })
-          .then((res) => {
-            if (res.warmupRecordId) {
-              practiceRepository.markWarmupRecordSynced(recordStorageKey, res.warmupRecordId).catch(() => undefined)
-            }
-          })
-          .catch(() => { /* offline: syncAdHocRun 已入 daily_practice outbox，等待 flush */ })
-          .finally(finish)
-      } else {
-        finish()
-      }
+      void enqueueGuidedSnapshot(records).finally(finish)
     }
-  }, [allDone, flatSteps, needsReviewRound, packId, recordStorageKey, sessionId, t, topicId, topicTitle, assessing, lastAssessment, warmupStore])
+  }, [allDone, enqueueGuidedSnapshot, needsReviewRound, t, topicTitle, assessing, lastAssessment])
 
   // ── Carousel state ──
   const [currentIdx, setCurrentIdx] = useState(0)

@@ -13,6 +13,7 @@ import {
   ListUserLearningNotebookItemsDto,
   ListUserLearningNotebooksDto,
 } from './dto/list-user-learning-notebooks.dto';
+import { ListUserPracticeRecordsDto } from './dto/list-user-practice-records.dto';
 import { requireAuthSession } from '../auth/session.util';
 import { ListOperationLogsDto } from '../operation-log/dto/list-operation-logs.dto';
 
@@ -74,6 +75,16 @@ export class AdminController {
   ) {
     await this.requireAdmin(req);
     return this.adminService.getUserSyncHistory(id, pagination, direction);
+  }
+
+  @Get('users/:id/practice-records')
+  async getUserPracticeRecords(
+    @Req() req: Request,
+    @Param('id') id: string,
+    @Query() query: ListUserPracticeRecordsDto,
+  ) {
+    await this.requireAdmin(req);
+    return this.adminService.getUserPracticeRecords(id, query);
   }
 
   @Get('users/:id/learning-notebooks')

@@ -1,4 +1,3 @@
-import { prepareRecordingPayload } from './user-recordings'
 import { upsertWarmupRecordEntries } from './warmup-record-index'
 import { dailyPracticeApi } from '@/features/practice/api/english-practice-api'
 import type { WarmupRecordEntry, WarmupScore } from '@/stores/warmup-session.store'
@@ -29,6 +28,7 @@ import type {
 import { learningPackService } from './learning-pack.service'
 import { compareReviewDebt, deriveTodayAttemptedPracticeIds, deriveTodayScheduledPracticeIds, isTodayTaskRunId, pickPracticeBatchForContext, selectBestDailyPracticeRun, selectReviewBatch } from './daily-practice.planner'
 import { createWarmupPracticeItemId, stableHash } from './warmup-practice-item-id'
+import { mergeWarmupRecordItems } from './warmup-record-merge'
 export { createWarmupPracticeItemId } from './warmup-practice-item-id'
 export { compareReviewDebt, deriveTodayAttemptedPracticeIds, deriveTodayScheduledPracticeIds, isDailyPracticeRunCompleted, isTodayTaskRunId, pickPracticeBatchForContext, selectBestDailyPracticeRun, selectPracticeBatch, selectReviewBatch } from './daily-practice.planner'
 
@@ -251,9 +251,8 @@ function todayWarmupSnapshot(plan: DailyPracticePlan, records: WarmupRecordEntry
   const topic = plan.topicStats.find(item => item.scheduledTodayCount > 0) ?? plan.topicStats[0]
   if (!topic) return null
   const attributed = attributeWarmupRecords(plan.steps, records)
-  const incomingIds = new Set(attributed.map(item => item.stepId))
   return { topicId: topic.topicId, topicTitle: topic.topicTitle,
-    items: [...attributed, ...existingItems.filter(item => !incomingIds.has(item.stepId))] }
+    items: mergeWarmupRecordItems(existingItems, attributed) }
 }
 
 function scoreRankForMerge(score?: string | null) {
@@ -525,11 +524,12 @@ function averageWarmupScore(records: WarmupRecordEntry[]): number | null {
 function createTodayRunSyncPayload(params: {
   run: StoredDailyPracticeRun
   attempts: DailyPracticeAttempt[]
-  records: WarmupRecordEntry[]
+      records: WarmupRecordEntry[]
   topic: { topicId: string; topicTitle: string } | null
   localWarmupRecordId?: string | null
   submissionStatus: SubmissionStatus
   stats: Record<string, unknown>
+  includeAllRecords?: boolean
 }) {
   const bootstrap = !params.run.incrementalSyncReady
   const delivered = new Set(params.run.syncedHistoryEventIds ?? [])
@@ -546,7 +546,9 @@ function createTodayRunSyncPayload(params: {
     if (!recordsByStepId.has(record.stepId)) recordsByStepId.set(record.stepId, record)
   }
   const records = [...recordsByStepId.values()]
-  const recordDelta = bootstrap ? records : records.filter((record) => changedStepIds.has(record.stepId))
+  const recordDelta = bootstrap || params.includeAllRecords
+    ? records
+    : records.filter((record) => changedStepIds.has(record.stepId))
   const score = averageWarmupScore(records)
   return {
     run: {
@@ -1275,7 +1277,7 @@ export const dailyPracticeRepository = {
     return { applied: true, progress: progressAfter }
   },
 
-  async completeAdHocItem(candidate: DailyPracticeCandidate, score: WarmupScore, targetDate?: string | null): Promise<DailyPracticeProgress> {
+  async completeAdHocItem(candidate: DailyPracticeCandidate, score: WarmupScore, targetDate?: string | null, runId?: string | null): Promise<DailyPracticeProgress> {
     const date = normalizePlanDate(targetDate)
     const practicedAt = practicedAtForDate(date)
     const existing = await localDb.get<DailyPracticeProgress>('daily_practice_items', candidate.itemId)
@@ -1292,6 +1294,7 @@ export const dailyPracticeRepository = {
       payload: { label: candidate.label, displayLabel: candidate.displayLabel },
       practicedAt,
       syncStatus: 'pending',
+      ...(runId ? { runId } : {}),
     }
     // 与 applySrsRatingOnce 一致：先写 pending attempt 日志，再写 daily_practice_items，
     // 避免并发全量 pull 在两步之间把刚写入的本地进度当成残留行清理或覆盖。
@@ -1299,6 +1302,56 @@ export const dailyPracticeRepository = {
     await localDb.put('daily_practice_items', updated)
 
     return updated
+  },
+
+  guidedClientRunId(clientRunKey: string | undefined, topicId: string, date?: string | null) {
+    return `guided:${clientRunKey ?? topicId}:${normalizePlanDate(date)}`
+  },
+
+  async persistGuidedWarmup(params: {
+    localWarmupRecordId: string
+    topicId: string
+    topicTitle: string
+    packId?: string | null
+    clientRunId: string
+    records: WarmupRecordEntry[]
+  }) {
+    if (!params.localWarmupRecordId || params.records.length === 0) return null
+    const existing = await practiceRepository.getLocalWarmupRecord(params.localWarmupRecordId) as {
+      items?: WarmupRecordEntry[]
+      syncStatus?: 'pending' | 'synced'
+      clientRunId?: string | null
+      packId?: string | null
+      topicId?: string
+      topicTitle?: string
+    } | null
+    const mergedItems = mergeWarmupRecordItems(existing?.items ?? [], params.records)
+    const sameItems = Boolean(existing?.items && stableJson(existing.items) === stableJson(mergedItems))
+    if (sameItems && existing) {
+      if (existing.clientRunId !== params.clientRunId || (params.packId && existing.packId !== params.packId)) {
+        await practiceRepository.upsertLocalWarmupRecord({
+          id: params.localWarmupRecordId,
+          topicId: params.topicId,
+          topicTitle: params.topicTitle,
+          items: mergedItems,
+          packId: params.packId ?? existing.packId ?? null,
+          clientRunId: params.clientRunId,
+          syncStatus: existing.syncStatus ?? 'pending',
+        })
+        return practiceRepository.getLocalWarmupRecord(params.localWarmupRecordId)
+      }
+      return existing
+    }
+    await practiceRepository.upsertLocalWarmupRecord({
+      id: params.localWarmupRecordId,
+      topicId: params.topicId,
+      topicTitle: params.topicTitle,
+      items: mergedItems,
+      packId: params.packId ?? null,
+      clientRunId: params.clientRunId,
+      syncStatus: 'pending',
+    })
+    return practiceRepository.getLocalWarmupRecord(params.localWarmupRecordId)
   },
 
   async syncAdHocRun(params: {
@@ -1312,17 +1365,57 @@ export const dailyPracticeRepository = {
     localWarmupRecordId?: string | null
   }) {
     const date = normalizePlanDate(params.date)
+    const clientRunId = this.guidedClientRunId(params.clientRunKey, params.topicId, date)
+    if (params.localWarmupRecordId && params.records.length > 0) {
+      await this.persistGuidedWarmup({
+        localWarmupRecordId: params.localWarmupRecordId,
+        topicId: params.topicId,
+        topicTitle: params.topicTitle,
+        packId: params.packId,
+        clientRunId,
+        records: params.records,
+      })
+    }
+
+    const warmup = params.localWarmupRecordId
+      ? await practiceRepository.getLocalWarmupRecord(params.localWarmupRecordId) as {
+        topicId?: string
+        topicTitle?: string
+        items?: WarmupRecordEntry[]
+        syncStatus?: 'pending' | 'synced'
+      } | null
+      : null
+    const records = Array.isArray(warmup?.items) && warmup.items.length > 0 ? warmup.items : params.records
     const itemIdSet = new Set(params.itemIds)
-    const attempts = await localDb.findByIndexIn<DailyPracticeAttempt>('daily_practice_attempts', 'item_id', params.itemIds)
-    const pending = attempts.filter((attempt) => attempt.syncStatus !== 'synced' && itemIdSet.has(attempt.itemId))
-    const progresses = await localDb.findByIndexIn<DailyPracticeProgress>('daily_practice_items', 'item_id', params.itemIds)
+    const attempts = params.itemIds.length > 0
+      ? await localDb.findByIndexIn<DailyPracticeAttempt>('daily_practice_attempts', 'item_id', params.itemIds)
+      : []
+    const pending = attempts.filter((attempt) =>
+      attempt.syncStatus !== 'synced'
+      && itemIdSet.has(attempt.itemId)
+      && (!attempt.runId || attempt.runId === clientRunId),
+    )
+    const progresses = params.itemIds.length > 0
+      ? await localDb.findByIndexIn<DailyPracticeProgress>('daily_practice_items', 'item_id', params.itemIds)
+      : []
     const itemProgresses = progresses.filter((progress) => itemIdSet.has(progress.itemId))
     const completedIds = itemProgresses
       .filter((progress) => progress.lastPracticedAt?.slice(0, 10) === date || progress.bestScoreRank >= 2)
       .map((progress) => progress.itemId)
-    const scoreValues = params.records.map((record) => scoreRank(record.score)).filter((rank) => rank > 0)
+    const scoreValues = records.map((record) => scoreRank(record.score)).filter((rank) => rank > 0)
     const score = scoreValues.length > 0 ? Math.round(scoreValues.reduce((a, b) => a + b, 0) / scoreValues.length / 3 * 100) : null
-    const clientRunId = `guided:${params.clientRunKey ?? params.topicId}:${date}`
+    const warmupPending = warmup?.syncStatus === 'pending' && records.length > 0
+    const queued = await localDb.findByIndex<any>('outbox', 'entity_id', clientRunId)
+    const hasPendingSnapshot = queued.some((entry) =>
+      entry.entityType === 'daily_practice' && entry.entityId === clientRunId && entry.status !== 'synced')
+    // 与今日任务相同：没有待传 attempt、记录已同步、队列里也没有这份快照时，查漏补缺直接跳过。
+    if (pending.length === 0 && !warmupPending && !hasPendingSnapshot) {
+      return { skipped: true as const, clientRunId, enqueued: false as const }
+    }
+    if (records.length === 0 && pending.length === 0) {
+      return { skipped: true as const, clientRunId, enqueued: false as const }
+    }
+
     const payload = {
       run: {
         id: clientRunId,
@@ -1334,57 +1427,31 @@ export const dailyPracticeRepository = {
         scheduledItemIds: params.itemIds,
         completedItemIds: completedIds,
         stats: {
-          records: params.records.length,
+          records: records.length,
           completed: completedIds.length,
           source: 'guided_warmup',
         },
       },
       attempts: pending,
-      // 统一 warmup 记录创建：与 completeRun 对齐，由后端 complete 同时创建 practiceWarmupRecord
-      warmupRecord: params.records.length > 0 ? {
+      warmupRecord: records.length > 0 ? {
         topicId: params.topicId,
         topicTitle: params.topicTitle,
-        items: params.records,
+        items: records,
         score,
         feedback: null,
-        // 归属学习包：与 completeRun 一致，记录这条记录所属的学习包。
         packId: params.packId,
       } : undefined,
-      // 供离线重放时回写本地 warmup 记录（markWarmupRecordSynced）
       localWarmupRecordId: params.localWarmupRecordId ?? null,
     }
 
-    await practiceRepository.markTodayActivity(completedIds.length || params.records.length || 1, date)
-    if (params.localWarmupRecordId && params.records.length > 0) {
-      await practiceRepository.upsertLocalWarmupRecord({
-        id: params.localWarmupRecordId,
-        topicId: params.topicId,
-        topicTitle: params.topicTitle,
-        items: params.records,
-        syncStatus: 'pending',
-      })
-    }
-
-    try {
-      const result = await dailyPracticeApi.complete(await prepareRecordingPayload(payload))
-      await localDb.putMany('daily_practice_items', result.itemProgresses.map((item) => ({ ...item, id: item.itemId })))
-      if (params.localWarmupRecordId && params.records.length > 0) {
-        await practiceRepository.markWarmupRecordSynced(params.localWarmupRecordId, result.warmupRecordId)
-      }
-      await Promise.all(result.syncedAttempts.map(async (clientAttemptId) => {
-        const attempt = pending.find((item) => item.clientAttemptId === clientAttemptId)
-        if (attempt) await localDb.put('daily_practice_attempts', { ...attempt, syncStatus: 'synced' as const })
-      }))
-      return result
-    } catch (error) {
-      await syncOutbox.enqueue({
-        entityType: 'daily_practice',
-        entityId: `guided:${params.topicId}:${date}`,
-        operation: 'create',
-        payload,
-      })
-      throw error
-    }
+    await practiceRepository.markTodayActivity(completedIds.length || records.length || 1, date, clientRunId)
+    await syncOutbox.enqueue({
+      entityType: 'daily_practice',
+      entityId: clientRunId,
+      operation: 'update',
+      payload,
+    })
+    return { skipped: false as const, clientRunId, enqueued: true as const }
   },
 
   /**
@@ -1394,9 +1461,16 @@ export const dailyPracticeRepository = {
    */
   async persistTodayWarmup(plan: DailyPracticePlan, records: WarmupRecordEntry[], localWarmupRecordId?: string | null) {
     if (!localWarmupRecordId || records.length === 0) return null
-    const existing = await practiceRepository.getLocalWarmupRecord(localWarmupRecordId)
+    const existing = await practiceRepository.getLocalWarmupRecord(localWarmupRecordId) as {
+      items?: WarmupRecordEntry[]
+      syncStatus?: 'pending' | 'synced'
+      topicId?: string
+      topicTitle?: string
+    } | null
     const snapshot = todayWarmupSnapshot(plan, records, existing?.items ?? [])
     if (!snapshot) return null
+    const sameItems = Boolean(existing?.items && stableJson(existing.items) === stableJson(snapshot.items))
+    if (sameItems && existing) return snapshot
     await practiceRepository.upsertLocalWarmupRecord({ id: localWarmupRecordId, ...snapshot, syncStatus: 'pending' })
     return snapshot
   },
@@ -1412,6 +1486,7 @@ export const dailyPracticeRepository = {
       topicId?: string
       topicTitle?: string
       items?: WarmupRecordEntry[]
+      syncStatus?: 'pending' | 'synced'
     } | null
     const records = Array.isArray(warmup?.items) ? warmup.items : []
     if (records.length === 0) {
@@ -1427,6 +1502,7 @@ export const dailyPracticeRepository = {
       && attempt.syncStatus !== 'synced'
       && attempt.applyStatus === 'applied',
     )
+    const warmupPending = warmup?.syncStatus === 'pending' && records.length > 0
     const payload = createTodayRunSyncPayload({
       run,
       attempts: pendingAttempts,
@@ -1435,10 +1511,12 @@ export const dailyPracticeRepository = {
       localWarmupRecordId,
       submissionStatus: run.submissionStatus,
       stats: run.stats ?? {},
+      includeAllRecords: warmupPending,
     })
     const historyDelta = payload.run.attemptHistory ?? []
     // 入队只看历史游标。首次上传时 incrementalSyncReady 为 false，historyDelta 就是完整历史。
-    if (pendingAttempts.length === 0 && historyDelta.length === 0) return
+    // 评分晚到时没有新的作答事件，但仍要把已落盘的 warmup 记录补传上去。
+    if (pendingAttempts.length === 0 && historyDelta.length === 0 && !warmupPending) return
     // 今日任务每个 run 只有一条队列记录。enqueue 会把同一条更新成最新快照。
     await syncOutbox.enqueue({
       entityType: 'daily_practice',
@@ -1470,6 +1548,7 @@ export const dailyPracticeRepository = {
         records: records.length,
         completed: completedIds.length,
       },
+      includeAllRecords: true,
     })
 
     if (!run.activityMarked) {

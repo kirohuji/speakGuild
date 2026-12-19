@@ -1,4 +1,4 @@
-import { useEffect, useMemo, useRef, useState } from 'react'
+import { useEffect, useMemo, useRef, useState, type RefObject } from 'react'
 import { cn } from '@/lib/cn'
 import { readLocalUrlBlob } from '@/lib/offline/read-local-file-blob'
 
@@ -7,6 +7,8 @@ export type LineWaveformMarker = { start: number; end: number; tone?: 'high' | '
 type AudioLineWaveformProps = {
   audioUrl: string
   currentTime?: number
+  playing?: boolean
+  audioRef?: RefObject<HTMLAudioElement | null>
   markers?: LineWaveformMarker[]
   className?: string
 }
@@ -46,10 +48,22 @@ function toneClass(tone?: LineWaveformMarker['tone']) {
   return 'text-muted-foreground'
 }
 
-export function AudioLineWaveform({ audioUrl, currentTime = 0, markers = [], className }: AudioLineWaveformProps) {
+export function AudioLineWaveform({
+  audioUrl,
+  currentTime = 0,
+  playing = false,
+  audioRef,
+  markers = [],
+  className,
+}: AudioLineWaveformProps) {
   const canvasRef = useRef<HTMLCanvasElement>(null)
+  const playheadRef = useRef<HTMLDivElement>(null)
+  const currentTimeRef = useRef(currentTime)
+  const playingRef = useRef(playing)
   const [envelope, setEnvelope] = useState<number[]>([])
   const [duration, setDuration] = useState(0)
+  currentTimeRef.current = currentTime
+  playingRef.current = playing
 
   useEffect(() => {
     let cancelled = false
@@ -76,37 +90,32 @@ export function AudioLineWaveform({ audioUrl, currentTime = 0, markers = [], cla
   useEffect(() => {
     const canvas = canvasRef.current
     if (!canvas || !envelope.length || !duration) return
-    const width = canvas.clientWidth || 280
-    const height = canvas.clientHeight || 16
-    const ratio = window.devicePixelRatio || 1
-    canvas.width = Math.floor(width * ratio)
-    canvas.height = Math.floor(height * ratio)
-    const ctx = canvas.getContext('2d')
-    if (!ctx) return
-    ctx.setTransform(ratio, 0, 0, ratio, 0, 0)
-    ctx.clearRect(0, 0, width, height)
-    for (const marker of markers) {
-      const x = (marker.start / duration) * width
-      const w = Math.max(2, ((marker.end - marker.start) / duration) * width)
-      ctx.fillStyle = marker.tone === 'low' ? 'rgba(239,68,68,0.10)' : marker.tone === 'mid' ? 'rgba(245,158,11,0.10)' : 'rgba(16,185,129,0.08)'
-      ctx.fillRect(x, 0, w, height)
+
+    const readTime = () => {
+      if (playingRef.current && audioRef?.current) return audioRef.current.currentTime
+      return currentTimeRef.current
     }
-    ctx.beginPath()
-    envelope.forEach((value, index) => {
-      const x = (index / Math.max(1, envelope.length - 1)) * width
-      const y = height - 1 - value * (height - 2)
-      if (index === 0) ctx.moveTo(x, y)
-      else ctx.lineTo(x, y)
-    })
-    ctx.strokeStyle = 'rgba(37,99,235,0.9)'
-    ctx.lineWidth = 1
-    ctx.stroke()
-    if (currentTime > 0) {
-      const played = Math.max(0, Math.min(width, (currentTime / duration) * width))
-      ctx.save()
-      ctx.beginPath()
-      ctx.rect(0, 0, played, height)
-      ctx.clip()
+
+    const draw = (time: number) => {
+      const width = canvas.clientWidth || 280
+      const height = canvas.clientHeight || 16
+      const ratio = window.devicePixelRatio || 1
+      const nextWidth = Math.floor(width * ratio)
+      const nextHeight = Math.floor(height * ratio)
+      if (canvas.width !== nextWidth || canvas.height !== nextHeight) {
+        canvas.width = nextWidth
+        canvas.height = nextHeight
+      }
+      const ctx = canvas.getContext('2d')
+      if (!ctx) return
+      ctx.setTransform(ratio, 0, 0, ratio, 0, 0)
+      ctx.clearRect(0, 0, width, height)
+      for (const marker of markers) {
+        const x = (marker.start / duration) * width
+        const w = Math.max(2, ((marker.end - marker.start) / duration) * width)
+        ctx.fillStyle = marker.tone === 'low' ? 'rgba(239,68,68,0.10)' : marker.tone === 'mid' ? 'rgba(245,158,11,0.10)' : 'rgba(16,185,129,0.08)'
+        ctx.fillRect(x, 0, w, height)
+      }
       ctx.beginPath()
       envelope.forEach((value, index) => {
         const x = (index / Math.max(1, envelope.length - 1)) * width
@@ -114,16 +123,48 @@ export function AudioLineWaveform({ audioUrl, currentTime = 0, markers = [], cla
         if (index === 0) ctx.moveTo(x, y)
         else ctx.lineTo(x, y)
       })
-      ctx.strokeStyle = 'rgba(37,99,235,1)'
-      ctx.lineWidth = 1.25
+      ctx.strokeStyle = 'rgba(37,99,235,0.9)'
+      ctx.lineWidth = 1
       ctx.stroke()
-      ctx.restore()
+      if (time > 0) {
+        const played = Math.max(0, Math.min(width, (time / duration) * width))
+        ctx.save()
+        ctx.beginPath()
+        ctx.rect(0, 0, played, height)
+        ctx.clip()
+        ctx.beginPath()
+        envelope.forEach((value, index) => {
+          const x = (index / Math.max(1, envelope.length - 1)) * width
+          const y = height - 1 - value * (height - 2)
+          if (index === 0) ctx.moveTo(x, y)
+          else ctx.lineTo(x, y)
+        })
+        ctx.strokeStyle = 'rgba(37,99,235,1)'
+        ctx.lineWidth = 1.25
+        ctx.stroke()
+        ctx.restore()
+      }
+
+      const playhead = playheadRef.current
+      if (playhead) {
+        const pct = Math.max(0, Math.min(100, (time / duration) * 100))
+        playhead.style.left = `${pct}%`
+        playhead.style.opacity = time > 0 || playingRef.current ? '1' : '0'
+      }
     }
-  }, [currentTime, duration, envelope, markers])
+
+    let raf = 0
+    const tick = () => {
+      draw(readTime())
+      if (playingRef.current) raf = requestAnimationFrame(tick)
+    }
+    tick()
+    return () => cancelAnimationFrame(raf)
+  }, [audioRef, duration, envelope, markers, playing])
 
   if (!envelope.length) return null
   return (
-    <div className={cn('mt-1.5 w-full', className)}>
+    <div className={cn('relative mt-1.5 w-full', className)}>
       {labels.length > 0 && (
         <div className="relative h-2.5 w-full">
           {labels.map((label, index) => (
@@ -138,6 +179,11 @@ export function AudioLineWaveform({ audioUrl, currentTime = 0, markers = [], cla
         </div>
       )}
       <canvas ref={canvasRef} className="h-4 w-full" aria-hidden />
+      <div
+        ref={playheadRef}
+        aria-hidden
+        className="pointer-events-none absolute inset-y-0 w-0.5 -translate-x-1/2 rounded-full bg-red-500 opacity-0"
+      />
     </div>
   )
 }

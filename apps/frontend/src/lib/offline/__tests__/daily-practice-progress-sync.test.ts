@@ -59,6 +59,8 @@ import {
   pullRemoteDailyProgress,
   type DailyPracticeCandidate,
   type DailyPracticeProgress,
+  type ScheduledDailyPracticeItem,
+  type StoredDailyPracticeRun,
 } from '../daily-practice.repository'
 
 function makeProgress(itemId: string, overrides: Partial<DailyPracticeProgress> = {}): DailyPracticeProgress {
@@ -306,5 +308,112 @@ describe('dailyPracticeRepository.completeAdHocItem', () => {
       { table: 'daily_practice_attempts', syncStatus: 'pending' },
       { table: 'daily_practice_items', syncStatus: undefined },
     ])
+  })
+})
+
+describe('dailyPracticeRepository.applySrsRatingOnce', () => {
+  const step: ScheduledDailyPracticeItem = {
+    itemId: 'item-review-1',
+    packId: 'pack-1',
+    packTitle: 'Pack 1',
+    topicId: 'topic-1',
+    topicTitle: 'Topic 1',
+    type: 'chunk',
+    item: {},
+    prompt: {},
+    promptIndex: 0,
+    label: 'take off',
+    displayLabel: 'take off',
+    headerContent: 'take off',
+    scheduleStatus: 'review',
+    progress: makeProgress('item-review-1', {
+      reviewCount: 2,
+      lapseCount: 0,
+      intervalDays: 6,
+      easeFactor: 2.5,
+      dueDate: '2026-12-19',
+    }),
+  }
+
+  async function seedReviewRun() {
+    const run: StoredDailyPracticeRun = {
+      id: 'run-review',
+      date: '2026-12-19',
+      scope: 'single',
+      mode: 'review',
+      dailyPracticeGoal: 10,
+      reviewBatchSize: 10,
+      configFingerprint: 'test',
+      packIds: ['pack-1'],
+      packIdsKey: 'pack-1',
+      scheduledItemIds: [step.itemId],
+      attemptedItemIds: [],
+      unresolvedItemIds: [],
+      srsAppliedItemIds: [],
+      initialRecallResults: {},
+      continuationResults: {},
+      remediationResults: {},
+      attemptHistory: [],
+      createdAt: '2026-12-19T00:00:00.000Z',
+      updatedAt: '2026-12-19T00:00:00.000Z',
+      syncStatus: 'pending',
+      submissionStatus: 'dirty',
+      activityMarked: false,
+    }
+    await state.db.put('daily_practice_runs', run)
+    await state.db.put('daily_practice_items', step.progress)
+  }
+
+  it('writes lapseCount and next dueDate when a review answer fails', async () => {
+    await seedReviewRun()
+
+    const result = await dailyPracticeRepository.applySrsRatingOnce({
+      runId: 'run-review',
+      step,
+      rating: 'again',
+      targetDate: '2026-12-19',
+    })
+
+    expect(result.applied).toBe(true)
+    expect(result.progress).toMatchObject({
+      itemId: 'item-review-1',
+      lastScore: 'miss',
+      lapseCount: 1,
+      reviewCount: 0,
+      intervalDays: 1,
+      dueDate: '2026-12-20',
+      status: 'learning',
+    })
+    expect(await state.db.get('daily_practice_items', 'item-review-1')).toMatchObject({
+      lapseCount: 1,
+      dueDate: '2026-12-20',
+    })
+    expect(await state.db.get('daily_practice_runs', 'run-review')).toMatchObject({
+      srsAppliedItemIds: ['item-review-1'],
+    })
+  })
+
+  it('does not apply the same review rating twice for one run item', async () => {
+    await seedReviewRun()
+    await dailyPracticeRepository.applySrsRatingOnce({
+      runId: 'run-review',
+      step,
+      rating: 'again',
+      targetDate: '2026-12-19',
+    })
+
+    const second = await dailyPracticeRepository.applySrsRatingOnce({
+      runId: 'run-review',
+      step,
+      rating: 'easy',
+      targetDate: '2026-12-19',
+    })
+
+    expect(second.applied).toBe(false)
+    expect(await state.db.get('daily_practice_items', 'item-review-1')).toMatchObject({
+      lapseCount: 1,
+      dueDate: '2026-12-20',
+      lastScore: 'miss',
+    })
   })
 })

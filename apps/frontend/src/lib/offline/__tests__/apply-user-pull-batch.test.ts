@@ -201,6 +201,98 @@ describe('applyUserPullChanges batch paths', () => {
     }, {})).rejects.toThrow(/Missing notebook expression dependency/)
   })
 
+  it('restores guided warmup records onto the local guided-warmup key', async () => {
+    await state.db.put('warmup_records', {
+      id: 'guided-warmup:topic-1:1:records',
+      clientRunId: 'guided:topic-1:2026-12-19',
+      topicId: 'topic-1',
+      items: [{ stepId: 's1', userAnswer: 'local-new' }],
+      syncStatus: 'synced',
+      createdAt: '2026-12-19T00:00:00.000Z',
+      updatedAt: '2026-12-19T00:00:00.000Z',
+    })
+
+    await applyUserPullChanges({
+      practiceWarmupRecords: [{
+        id: 'remote-guided-1',
+        clientRunId: 'guided:topic-1:2026-12-19',
+        topicId: 'topic-1',
+        packId: 'pack-1',
+        items: [{ stepId: 's1', userAnswer: 'remote' }],
+        createdAt: '2026-12-19T01:00:00.000Z',
+        updatedAt: '2026-12-19T01:00:00.000Z',
+      }],
+    }, {})
+
+    expect(await state.db.get('warmup_records', 'today-warmup:guided:topic-1:2026-12-19')).toBeNull()
+    expect(await state.db.get('warmup_records', 'guided-warmup:topic-1:1:records')).toMatchObject({
+      remoteId: 'remote-guided-1',
+      clientRunId: 'guided:topic-1:2026-12-19',
+      items: [{ stepId: 's1', userAnswer: 'remote' }],
+      syncStatus: 'synced',
+    })
+  })
+
+  it('does not overwrite a pending guided warmup record during pull', async () => {
+    await state.db.put('warmup_records', {
+      id: 'guided-warmup:topic-1:1:records',
+      clientRunId: 'guided:topic-1:2026-12-19',
+      topicId: 'topic-1',
+      items: [{ stepId: 's1', userAnswer: 'still-pending' }],
+      syncStatus: 'pending',
+      createdAt: '2026-12-19T00:00:00.000Z',
+      updatedAt: '2026-12-19T02:00:00.000Z',
+    })
+
+    await applyUserPullChanges({
+      practiceWarmupRecords: [{
+        id: 'remote-guided-1',
+        clientRunId: 'guided:topic-1:2026-12-19',
+        topicId: 'topic-1',
+        items: [{ stepId: 's1', userAnswer: 'stale-remote' }],
+        createdAt: '2026-12-19T01:00:00.000Z',
+        updatedAt: '2026-12-19T01:00:00.000Z',
+      }],
+    }, {})
+
+    expect(await state.db.get('warmup_records', 'guided-warmup:topic-1:1:records')).toMatchObject({
+      items: [{ stepId: 's1', userAnswer: 'still-pending' }],
+      syncStatus: 'pending',
+    })
+  })
+
+  it('does not reuse a today-warmup row just because the remoteId matches', async () => {
+    await state.db.put('warmup_records', {
+      id: 'today-warmup:run-review',
+      remoteId: 'remote-guided-1',
+      clientRunId: 'run-review',
+      topicId: 'topic-1',
+      items: [{ stepId: 's1', userAnswer: 'today-answer' }],
+      syncStatus: 'synced',
+      createdAt: '2026-12-19T00:00:00.000Z',
+      updatedAt: '2026-12-19T00:00:00.000Z',
+    })
+
+    await applyUserPullChanges({
+      practiceWarmupRecords: [{
+        id: 'remote-guided-1',
+        clientRunId: 'guided:topic-1:2026-12-19',
+        topicId: 'topic-1',
+        items: [{ stepId: 's1', userAnswer: 'guided-answer' }],
+        createdAt: '2026-12-19T01:00:00.000Z',
+        updatedAt: '2026-12-19T01:00:00.000Z',
+      }],
+    }, {})
+
+    expect(await state.db.get('warmup_records', 'today-warmup:run-review')).toMatchObject({
+      items: [{ stepId: 's1', userAnswer: 'today-answer' }],
+    })
+    expect(await state.db.get('warmup_records', 'remote-warmup:remote-guided-1')).toMatchObject({
+      items: [{ stepId: 's1', userAnswer: 'guided-answer' }],
+      clientRunId: 'guided:topic-1:2026-12-19',
+    })
+  })
+
   it('does not persist checkpoint when commit fails after content writes', async () => {
     const commit = vi.spyOn(state.db, 'commitLocalWrites').mockRejectedValueOnce(new Error('disk busy'))
     await expect(applyUserPullChanges(

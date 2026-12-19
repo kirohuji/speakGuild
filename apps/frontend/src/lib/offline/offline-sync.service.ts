@@ -282,16 +282,30 @@ async function applyPracticeSessionItem(item: any, localSessionId?: string | nul
   })
 }
 
+async function findLocalGuidedWarmupRecord(clientRunId: string, remoteId: string) {
+  const all = await localDb.list<any>('warmup_records').catch(() => [])
+  return all.find((record) => record?.clientRunId === clientRunId)
+    ?? all.find((record) => record?.remoteId === remoteId && String(record?.id ?? '').startsWith('guided-warmup:'))
+    ?? all.find((record) => record?.remoteId === remoteId && String(record?.id ?? '').startsWith('remote-warmup:'))
+    ?? null
+}
+
 async function applyWarmupRecordItem(item: any): Promise<void> {
   if (!item?.id || !Array.isArray(item.items) || item.items.length === 0) return
   // 今日任务记录由 complete 按 clientRunId 关联 run。pull 时落回本地
   // `today-warmup:<clientRunId>`，与本地作答使用同一 key —— loadToday 恢复
   // 时才能读到完整作答（含 userAnswer），而不是用空占位快照覆盖服务端。
+  // 话题页 guided: 记录落回原来的 guided-warmup:... key，避免再复制成 today-warmup。
   const clientRunId = typeof item.clientRunId === 'string' && item.clientRunId && !item.clientRunId.startsWith('activity:')
     ? item.clientRunId
     : null
-  const localId = clientRunId ? `today-warmup:${clientRunId}` : `remote-warmup:${item.id}`
-  const existing = await localDb.get<any>('warmup_records', localId).catch(() => null)
+  const guided = Boolean(clientRunId?.startsWith('guided:'))
+  const existingGuided = guided && clientRunId
+    ? await findLocalGuidedWarmupRecord(clientRunId, item.id)
+    : null
+  const localId = existingGuided?.id
+    ?? (guided ? `remote-warmup:${item.id}` : (clientRunId ? `today-warmup:${clientRunId}` : `remote-warmup:${item.id}`))
+  const existing = existingGuided ?? await localDb.get<any>('warmup_records', localId).catch(() => null)
   // 本地还有未同步的新作答（离线/错题重练刚答）时，服务端旧快照不得覆盖。
   if (existing?.syncStatus === 'pending') return
   const createdAt = toIsoString(item.createdAt) ?? new Date().toISOString()
@@ -299,14 +313,16 @@ async function applyWarmupRecordItem(item: any): Promise<void> {
   const record = {
     id: localId,
     remoteId: item.id,
-    packId: item.packId ?? null,
+    clientRunId: clientRunId ?? existing?.clientRunId ?? null,
+    packId: item.packId ?? existing?.packId ?? null,
     topicId: item.topicId,
-    topicTitle: item.topicTitle ?? '',
+    topicTitle: item.topicTitle ?? existing?.topicTitle ?? '',
     score: item.score ?? null,
     feedback: item.feedback ?? null,
     items: item.items,
-    createdAt,
+    createdAt: existing?.createdAt ?? createdAt,
     updatedAt,
+    practicedDate: existing?.practicedDate,
     syncStatus: 'synced',
   }
   await localDb.put('warmup_records', record)

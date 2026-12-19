@@ -2,7 +2,7 @@ import { resolveLocalRecording, saveUserRecording } from '@/lib/offline/user-rec
 import { useRecordingPlaybackUrl } from '@/hooks/use-recording-playback-url'
 import { RecordingAudio } from '@/components/common/recording-audio'
 import { AudioLineWaveform } from '@/components/common/audio-line-waveform'
-import { scoreDecompositionRecording, wordTone, type PronunciationScoreResult } from '@/lib/local-pronunciation/score-recording'
+import { scoreDecompositionRecording, wordTone, type PronunciationScoreResult, type PronunciationWordResult } from '@/lib/local-pronunciation/score-recording'
 import { cn } from '@/lib/cn'
 import { useState, useCallback, useRef, useMemo, useEffect } from 'react'
 import { useTranslation } from 'react-i18next'
@@ -11,7 +11,7 @@ import { Button } from '@/components/ui/button'
 import { Badge } from '@/components/ui/badge'
 import { Progress } from '@/components/ui/progress'
 import { startBestNativeVoiceInput, type NativeVoiceInputSession } from '@/lib/native/vn-voice-input'
-import { useWarmupSessionStore, type WarmupScore } from '@/stores/warmup-session.store'
+import { useWarmupSessionStore, type DecompositionProgress, type WarmupScore } from '@/stores/warmup-session.store'
 import type { TodayCardAttempt } from '@/stores/today-practice.store'
 import { useCachedAudio } from '@/hooks/use-cached-audio'
 
@@ -30,6 +30,101 @@ function parseLevelAudios(raw?: string | Record<number, string> | null): Record<
 function toAudioMap(source?: Record<number, string> | null) {
   if (!source) return new Map<number, { audioUrl: string }>()
   return new Map(Object.entries(source).map(([key, value]) => [Number(key), { audioUrl: value }]))
+}
+
+function toScoreMap(source?: Record<number, PronunciationScoreResult> | null) {
+  if (!source) return new Map<number, PronunciationScoreResult>()
+  return new Map(Object.entries(source).map(([key, value]) => [Number(key), value]))
+}
+
+function toAudioRecord(source: Map<number, { audioUrl: string }>) {
+  const next: Record<number, string> = {}
+  source.forEach((value, key) => { next[key] = value.audioUrl })
+  return next
+}
+
+function toScoreRecord(source: Map<number, PronunciationScoreResult>) {
+  const next: Record<number, PronunciationScoreResult> = {}
+  source.forEach((value, key) => { next[key] = value })
+  return next
+}
+
+function restoreSentenceWordForms(sentence: string, words: PronunciationWordResult[]) {
+  let cursor = 0
+  return words.map((word) => {
+    const needle = word.text.replace(/[^A-Za-z0-9']+/g, '')
+    if (!needle) return word
+    const slice = sentence.slice(cursor)
+    const index = slice.toLowerCase().indexOf(needle.toLowerCase())
+    if (index < 0) return word
+    const start = cursor + index
+    let end = start + needle.length
+    while (end < sentence.length && /[^A-Za-z0-9'\s]/.test(sentence[end] ?? '')) end += 1
+    cursor = end
+    return { ...word, text: sentence.slice(start, end) }
+  })
+}
+
+function wordScanProgress(word: PronunciationWordResult, time: number) {
+  if (!(time > 0) || time <= word.start) return 0
+  const end = Math.max(word.end, word.start + 0.04)
+  if (time >= end) return 1
+  return (time - word.start) / (end - word.start)
+}
+
+function toneTextClass(tone: ReturnType<typeof wordTone>) {
+  if (tone === 'high') return 'text-emerald-600'
+  if (tone === 'mid') return 'text-amber-600'
+  return 'text-red-500'
+}
+
+function ScoredSentence({
+  sentence,
+  words,
+  playbackTime,
+  scanning,
+  className,
+}: {
+  sentence: string
+  words?: PronunciationWordResult[]
+  playbackTime: number
+  scanning: boolean
+  className?: string
+}) {
+  if (!words?.length) {
+    return <p className={className}>{sentence}</p>
+  }
+  const displayWords = restoreSentenceWordForms(sentence, words)
+  return (
+    <p className={className}>
+      {displayWords.map((word, index) => {
+        const tone = wordTone(word)
+        const colorClass = toneTextClass(tone)
+        const progress = scanning ? wordScanProgress(word, playbackTime) : 1
+        return (
+          <span key={`${word.text}-${index}`}>
+            {progress >= 1 ? (
+              <span className={colorClass}>{word.text}</span>
+            ) : progress <= 0 ? (
+              <span className="text-foreground/35">{word.text}</span>
+            ) : (
+              <span className="relative inline-block">
+                <span className="text-foreground/35">{word.text}</span>
+                <span
+                  aria-hidden
+                  className={cn('absolute inset-y-0 left-0 overflow-hidden whitespace-nowrap', colorClass)}
+                  style={{ width: `${Math.round(progress * 1000) / 10}%` }}
+                >
+                  {word.text}
+                </span>
+              </span>
+            )}
+            {index < displayWords.length - 1 ? ' ' : ''}
+          </span>
+        )
+      })}
+    </p>
+  )
 }
 
 interface DecompositionLevel {
@@ -55,6 +150,8 @@ interface SentenceDecompositionCardProps {
   reviewData?: {
     /** 每级的录音 URL，JSON 序列化的 Record<levelIndex, audioUrl> */
     levelAudios?: Record<number, string> | null
+    /** 每级发音分与逐词结果 */
+    levelScores?: Record<number, PronunciationScoreResult> | null
   } | null
 }
 
@@ -72,20 +169,32 @@ export function SentenceDecompositionCard({
   const store = useWarmupSessionStore()
   const saved = store.stepStates[stepId]
   const savedRecord = store.records.find((record) => record.stepId === stepId)
+  const savedProgress = store.decompositionProgress[stepId]
   const completed = saved?.status === 'passed'
   // 已完成或外部回顾：只读，并直接落到全部句子总览。重练后 store 会清掉 completed，不再从旧记录回填。
   const isReview = !!reviewData || completed
   const restoredAudios = useMemo(() => {
-    if (!reviewData && !completed) return new Map<number, { audioUrl: string }>()
-    const source = reviewData?.levelAudios
-      ?? savedRecord?.levelAudios
-      ?? parseLevelAudios(saved?.userAnswer)
-      ?? parseLevelAudios(savedRecord?.userAnswer)
-    return toAudioMap(source)
-  }, [completed, reviewData, saved?.userAnswer, savedRecord])
+    if (reviewData) return toAudioMap(reviewData.levelAudios)
+    if (completed) {
+      const source = savedRecord?.levelAudios
+        ?? parseLevelAudios(saved?.userAnswer)
+        ?? parseLevelAudios(savedRecord?.userAnswer)
+      return toAudioMap(source)
+    }
+    return toAudioMap(savedProgress?.levelAudios)
+  }, [completed, reviewData, saved?.userAnswer, savedProgress, savedRecord])
+  const restoredScores = useMemo(() => {
+    if (reviewData) return toScoreMap(reviewData.levelScores)
+    if (completed) return toScoreMap(savedRecord?.levelScores)
+    return toScoreMap(savedProgress?.levelScores)
+  }, [completed, reviewData, savedProgress, savedRecord])
 
   const totalLevels = levels.length
-  const [currentIdx, setCurrentIdx] = useState(() => (isReview ? levels.length : 0))
+  const [currentIdx, setCurrentIdx] = useState(() => (
+    isReview ? levels.length : (savedProgress?.currentIdx ?? 0)
+  ))
+  const [reviewingFromSummary, setReviewingFromSummary] = useState(false)
+  const readOnly = isReview || reviewingFromSummary
 
   const current = levels[currentIdx]
   const exerciseAudio = useCachedAudio()
@@ -101,11 +210,11 @@ export function SentenceDecompositionCard({
   const [recordingError, setRecordingError] = useState('')
   const [recordingElapsed, setRecordingElapsed] = useState(0)
   const [levelRecordings, setLevelRecordings] = useState<Map<number, { audioUrl: string }>>(() => restoredAudios)
-  const [levelScores, setLevelScores] = useState<Map<number, PronunciationScoreResult>>(new Map())
+  const [levelScores, setLevelScores] = useState<Map<number, PronunciationScoreResult>>(() => restoredScores)
   const [scoreHint, setScoreHint] = useState('')
-  const [scoring, setScoring] = useState(false)
   const [playbackTime, setPlaybackTime] = useState(0)
   const [isPlaying, setIsPlaying] = useState(false)
+  const [overviewPlaybackTime, setOverviewPlaybackTime] = useState(0)
   const nativeSessionRef = useRef<NativeVoiceInputSession | null>(null)
   const mediaRecorderRef = useRef<MediaRecorder | null>(null)
   const chunksRef = useRef<Blob[]>([])
@@ -113,7 +222,36 @@ export function SentenceDecompositionCard({
   const timerRef = useRef<ReturnType<typeof setInterval> | null>(null)
   const audioRef = useRef<HTMLAudioElement | null>(null)
   const levelRecordingsRef = useRef(levelRecordings)
+  const levelScoresRef = useRef(levelScores)
+  const currentIdxRef = useRef(currentIdx)
   const rehearsalRef = useRef(false)
+  const mountedRef = useRef(true)
+
+  const persistDecomposition = useCallback((
+    recordings: Map<number, { audioUrl: string }>,
+    scores: Map<number, PronunciationScoreResult>,
+    idx: number,
+  ) => {
+    if (reviewData) return
+    if (recordings.size === 0 && scores.size === 0) return
+    const session = useWarmupSessionStore.getState()
+    const levelAudioObj = toAudioRecord(recordings)
+    const levelScoreObj = toScoreRecord(scores)
+    if (session.stepStates[stepId]?.status === 'passed') {
+      session.patchRecord(stepId, {
+        levelAudios: levelAudioObj,
+        levelScores: levelScoreObj,
+        userAnswer: JSON.stringify(levelAudioObj),
+      })
+      return
+    }
+    const progress: DecompositionProgress = {
+      levelAudios: levelAudioObj,
+      levelScores: levelScoreObj,
+      currentIdx: idx,
+    }
+    session.saveDecompositionProgress(stepId, progress)
+  }, [reviewData, stepId])
 
   const stopLevelPlayback = useCallback(() => {
     audioRef.current?.pause()
@@ -128,6 +266,7 @@ export function SentenceDecompositionCard({
     if (exceptIdx === undefined) {
       exerciseAudio.stop()
       setOverviewPlayingIdx(null)
+      setOverviewPlaybackTime(0)
     }
   }, [exerciseAudio.stop])
 
@@ -142,6 +281,7 @@ export function SentenceDecompositionCard({
     } else {
       audio.pause()
       setOverviewPlayingIdx(null)
+      setOverviewPlaybackTime(0)
     }
   }, [exerciseAudio.stop, pauseOverviewAudios])
 
@@ -163,14 +303,15 @@ export function SentenceDecompositionCard({
       setCurrentIdx(prev => prev + 1)
     } else {
       setCurrentIdx(totalLevels)
+      setReviewingFromSummary(false)
       // 保存记录到 warmup store（levels 数据存入 correction 字段）
       if (!isReview) {
         const finalSentence = levels[totalLevels - 1].en
-        const levelAudioObj: Record<number, string> = {}
-        levelRecordings.forEach((v, k) => { levelAudioObj[k] = v.audioUrl })
+        const levelAudioObj = toAudioRecord(levelRecordingsRef.current)
+        const levelScoreObj = toScoreRecord(levelScoresRef.current)
         const levelsData = JSON.stringify(levels)
         store.recordStep(stepId, { userAnswer: JSON.stringify(levelAudioObj), passed: true, feedback: '', score: 'strong', correction: levelsData })
-        store.recordEntry({ stepId, stepType: 'sentence_decomposition', zh: title, answer: finalSentence, userAnswer: JSON.stringify(levelAudioObj), passed: true, feedback: '', displayLabel: t('todayTask.sentenceDecomposition'), score: 'strong', correction: levelsData, levelAudios: levelAudioObj })
+        store.recordEntry({ stepId, stepType: 'sentence_decomposition', zh: title, answer: finalSentence, userAnswer: JSON.stringify(levelAudioObj), passed: true, feedback: '', displayLabel: t('todayTask.sentenceDecomposition'), score: 'strong', correction: levelsData, levelAudios: levelAudioObj, levelScores: levelScoreObj })
         onComplete?.(true, 'strong')
         onAttempt?.({ stepId, outcome: 'correct', assistance: 'none', purpose: rehearsalRef.current ? 'rehearsal' : 'scheduled' })
         return
@@ -178,7 +319,7 @@ export function SentenceDecompositionCard({
       onComplete?.(true, 'strong')
       onAttempt?.({ stepId, outcome: 'correct', assistance: 'none', purpose: rehearsalRef.current ? 'rehearsal' : 'scheduled' })
     }
-  }, [currentIdx, totalLevels, onAttempt, onComplete, isReview, store, stepId, title, levels, levelRecordings, t])
+  }, [currentIdx, totalLevels, onAttempt, onComplete, isReview, store, stepId, title, levels, t])
 
   const goBack = useCallback(() => {
     if (currentIdx > 0) {
@@ -187,40 +328,39 @@ export function SentenceDecompositionCard({
   }, [currentIdx])
 
   const saveLevelRecording = useCallback((levelIndex: number, audioUrl: string) => {
-    setLevelRecordings((prev) => {
-      const previous = prev.get(levelIndex)?.audioUrl
-      if (previous && previous !== audioUrl) URL.revokeObjectURL(previous)
-      const next = new Map(prev)
-      next.set(levelIndex, { audioUrl })
-      return next
-    })
-    setLevelScores((prev) => {
-      if (!prev.has(levelIndex)) return prev
-      const next = new Map(prev)
-      next.delete(levelIndex)
-      return next
-    })
-  }, [])
+    const nextRecordings = new Map(levelRecordingsRef.current)
+    const previous = nextRecordings.get(levelIndex)?.audioUrl
+    if (previous && previous !== audioUrl) URL.revokeObjectURL(previous)
+    nextRecordings.set(levelIndex, { audioUrl })
+    levelRecordingsRef.current = nextRecordings
+    const nextScores = new Map(levelScoresRef.current)
+    nextScores.delete(levelIndex)
+    levelScoresRef.current = nextScores
+    setLevelRecordings(nextRecordings)
+    setLevelScores(nextScores)
+    persistDecomposition(nextRecordings, nextScores, currentIdxRef.current)
+  }, [persistDecomposition])
 
   const scoreSavedRecording = useCallback(async (levelIndex: number, audioUrl: string, sentence: string) => {
-    setScoring(true)
-    setScoreHint('')
+    if (mountedRef.current) setScoreHint('')
     try {
       const playable = await resolveLocalRecording(audioUrl)
       const outcome = await scoreDecompositionRecording(playable, sentence)
       if (outcome.status === 'scored') {
-        setLevelScores((prev) => new Map(prev).set(levelIndex, outcome.result))
+        const nextScores = new Map(levelScoresRef.current).set(levelIndex, outcome.result)
+        levelScoresRef.current = nextScores
+        persistDecomposition(levelRecordingsRef.current, nextScores, currentIdxRef.current)
+        if (mountedRef.current) setLevelScores(nextScores)
         return
       }
+      if (!mountedRef.current) return
       if (outcome.reason === 'model_missing') setScoreHint(t('practiceSession.decomp.modelMissing'))
       else if (outcome.reason === 'target_failed') setScoreHint(t('practiceSession.decomp.targetFailed'))
       else setScoreHint(t('practiceSession.decomp.scoreFailed'))
     } catch {
-      setScoreHint('')
-    } finally {
-      setScoring(false)
+      if (mountedRef.current) setScoreHint('')
     }
-  }, [t])
+  }, [persistDecomposition, t])
 
   const cleanupRecording = useCallback(() => {
     nativeSessionRef.current?.cancel().catch(() => undefined)
@@ -235,13 +375,17 @@ export function SentenceDecompositionCard({
     if (reviewData || recordingStatus !== 'idle') return
     cleanupRecording()
     store.resetSteps([stepId])
+    store.clearDecompositionProgress(stepId)
     pauseOverviewAudios()
     setLevelRecordings(new Map())
     setLevelScores(new Map())
+    levelRecordingsRef.current = new Map()
+    levelScoresRef.current = new Map()
     setScoreHint('')
     setCurrentIdx(0)
     setRecordingError('')
     setRecordingElapsed(0)
+    setReviewingFromSummary(false)
     rehearsalRef.current = true
   }, [cleanupRecording, pauseOverviewAudios, recordingStatus, reviewData, stepId, store])
 
@@ -249,18 +393,41 @@ export function SentenceDecompositionCard({
     levelRecordingsRef.current = levelRecordings
   }, [levelRecordings])
 
+  useEffect(() => {
+    levelScoresRef.current = levelScores
+  }, [levelScores])
+
+  useEffect(() => {
+    currentIdxRef.current = currentIdx
+    if (!isReview && !reviewData) {
+      persistDecomposition(levelRecordingsRef.current, levelScoresRef.current, currentIdx)
+    }
+  }, [currentIdx, isReview, persistDecomposition, reviewData])
+
   // 会话 hydrate 可能晚于首屏：若本题其实已完成且用户还停在第 1 级，落到总览。
   useEffect(() => {
-    if (!isReview) return
-    setCurrentIdx((idx) => (idx === 0 ? totalLevels : idx))
+    if (isReview) {
+      setCurrentIdx((idx) => (idx === 0 ? totalLevels : idx))
+    } else if (savedProgress) {
+      setCurrentIdx((idx) => (idx === 0 && savedProgress.currentIdx > 0 ? savedProgress.currentIdx : idx))
+    }
     if (restoredAudios.size > 0) {
       setLevelRecordings((prev) => (prev.size > 0 ? prev : restoredAudios))
     }
-  }, [isReview, restoredAudios, totalLevels])
+    if (restoredScores.size > 0) {
+      setLevelScores((prev) => (prev.size > 0 ? prev : restoredScores))
+    }
+  }, [isReview, restoredAudios, restoredScores, savedProgress, totalLevels])
 
-  useEffect(() => () => {
-    cleanupRecording()
-    levelRecordingsRef.current.forEach((recording) => URL.revokeObjectURL(recording.audioUrl))
+  useEffect(() => {
+    mountedRef.current = true
+    return () => {
+      mountedRef.current = false
+      cleanupRecording()
+      levelRecordingsRef.current.forEach((recording) => {
+        if (recording.audioUrl.startsWith('blob:')) URL.revokeObjectURL(recording.audioUrl)
+      })
+    }
   }, [cleanupRecording])
 
   const startRecording = useCallback(async () => {
@@ -383,6 +550,8 @@ export function SentenceDecompositionCard({
           {levels.map((level, idx) => {
             const audioUrl = doneLevelAudios.get(idx)?.audioUrl ?? null
             const playing = overviewPlayingIdx === idx
+            const levelScore = levelScores.get(idx)
+            const scanningLevel = playing && Boolean(levelScore?.words.length)
             return (
               <div key={`${level.level}-${idx}`} className="rounded-lg bg-muted/20 px-3 py-2.5">
                 <div className="flex items-start justify-between gap-3">
@@ -390,7 +559,13 @@ export function SentenceDecompositionCard({
                     <p className="text-[10px] font-medium text-muted-foreground">
                       第 {level.level} 级 · {level.label}
                     </p>
-                    <p className="mt-0.5 text-sm font-medium leading-relaxed text-foreground">{level.en}</p>
+                    <ScoredSentence
+                      sentence={level.en}
+                      words={levelScore?.words}
+                      playbackTime={playing ? overviewPlaybackTime : 0}
+                      scanning={scanningLevel}
+                      className="mt-0.5 text-base font-bold leading-relaxed text-foreground"
+                    />
                     <p className="mt-0.5 text-[11px] text-muted-foreground">{level.zh}</p>
                   </div>
                   <div className="flex shrink-0 items-center gap-1.5">
@@ -432,12 +607,20 @@ export function SentenceDecompositionCard({
                     src={audioUrl}
                     preload="metadata"
                     className="hidden"
-                    onEnded={() => setOverviewPlayingIdx((current) => (current === idx ? null : current))}
+                    onEnded={() => {
+                      setOverviewPlayingIdx((current) => (current === idx ? null : current))
+                      setOverviewPlaybackTime(0)
+                    }}
                     onPause={() => setOverviewPlayingIdx((current) => (current === idx ? null : current))}
                     onPlay={() => {
                       exerciseAudio.stop()
                       pauseOverviewAudios(idx)
                       setOverviewPlayingIdx(idx)
+                    }}
+                    onTimeUpdate={(event) => {
+                      if (overviewPlayingIdx === idx || !event.currentTarget.paused) {
+                        setOverviewPlaybackTime(event.currentTarget.currentTime)
+                      }
                     }}
                   />
                 )}
@@ -445,12 +628,28 @@ export function SentenceDecompositionCard({
             )
           })}
         </div>
-        {!reviewData && (
-          <Button className="min-h-9 w-full gap-1.5 rounded-xl border-0 bg-foreground/10 text-foreground shadow-none hover:bg-foreground/15 hover:text-foreground" size="sm" variant="ghost" onClick={retryCurrent}>
-            <Repeat2 className="size-3.5" />
-            {t('practiceSession.warmupDrill.retryCurrent')}
+        <div className="flex gap-2">
+          <Button
+            className="min-h-9 flex-1 gap-1.5 rounded-xl border-0 bg-primary/10 text-primary shadow-none hover:bg-primary/16 hover:text-primary"
+            size="sm"
+            variant="ghost"
+            onClick={() => {
+              pauseOverviewAudios()
+              setReviewingFromSummary(true)
+              setCurrentIdx(Math.max(0, totalLevels - 1))
+            }}
+            disabled={totalLevels === 0}
+          >
+            <ChevronLeft className="size-3.5" />
+            {t('practiceSession.decomp.previousLevel')}
           </Button>
-        )}
+          {!reviewData && (
+            <Button className="min-h-9 flex-1 gap-1.5 rounded-xl border-0 bg-foreground/10 text-foreground shadow-none hover:bg-foreground/15 hover:text-foreground" size="sm" variant="ghost" onClick={retryCurrent}>
+              <Repeat2 className="size-3.5" />
+              {t('practiceSession.warmupDrill.retryCurrent')}
+            </Button>
+          )}
+        </div>
       </div>
     )
   }
@@ -468,28 +667,21 @@ export function SentenceDecompositionCard({
 
   // 构建本级展示文字（高亮部分用 primary 色标记）
   const currentScore = levelScores.get(currentIdx)
+  const scanningCurrent = Boolean(currentScore?.words.length) && (isPlaying || playbackTime > 0)
   const renderCurrentLine = () => {
     if (currentScore?.words.length) {
       return (
-        <p className="text-base font-semibold leading-relaxed text-foreground">
-          {currentScore.words.map((word, index) => (
-            <span
-              key={`${word.text}-${index}`}
-              className={cn(
-                'mr-1',
-                wordTone(word) === 'high' && 'text-emerald-600',
-                wordTone(word) === 'mid' && 'text-amber-600',
-                wordTone(word) === 'low' && 'text-red-500',
-              )}
-            >
-              {word.text}
-            </span>
-          ))}
-        </p>
+        <ScoredSentence
+          sentence={current.en}
+          words={currentScore.words}
+          playbackTime={playbackTime}
+          scanning={scanningCurrent}
+          className="text-lg font-bold leading-relaxed text-foreground"
+        />
       )
     }
     if (!current.highlight) {
-      return <p className="text-base font-semibold text-foreground">{current.en}</p>
+      return <p className="text-lg font-bold text-foreground">{current.en}</p>
     }
     // 在句子中标记 highlight 部分
     const idx = current.en.toLowerCase().indexOf(current.highlight.toLowerCase())
@@ -498,7 +690,7 @@ export function SentenceDecompositionCard({
     const match = current.en.slice(idx, idx + current.highlight.length)
     const after = current.en.slice(idx + current.highlight.length)
     return (
-      <p className="text-base font-semibold text-foreground">
+      <p className="text-lg font-bold text-foreground">
         {before}
         <span className="rounded bg-primary/15 px-0.5 text-primary font-bold">{match}</span>
         {after}
@@ -530,6 +722,8 @@ export function SentenceDecompositionCard({
               <AudioLineWaveform
                 audioUrl={displayAudioUrl}
                 currentTime={playbackTime}
+                playing={isPlaying}
+                audioRef={audioRef}
                 markers={currentScore?.words.map((word) => ({ start: word.start, end: word.end, tone: wordTone(word), text: word.text }))}
               />
             )}
@@ -555,11 +749,16 @@ export function SentenceDecompositionCard({
         {current.hint && (
           <p className="mt-1 text-[11px] text-primary/70">{current.hint}</p>
         )}
+        {currentScore && (
+          <p className="mt-2 text-right text-xs text-muted-foreground">
+            {t('practiceSession.decomp.sentenceScore', { score: Math.round(currentScore.prob * 100) })}
+          </p>
+        )}
       </div>
 
       {/* ── 录音 & 回放（回顾模式只显示回放）── */}
       <div className="flex items-center gap-2">
-        {!isReview && recordingStatus === 'idle' && (
+        {!readOnly && recordingStatus === 'idle' && (
           <Button
             variant="ghost"
             size="sm"
@@ -570,7 +769,7 @@ export function SentenceDecompositionCard({
             {displayAudioUrl ? t('practiceSession.decomp.reRecord') : t('practiceSession.decomp.record')}
           </Button>
         )}
-        {!isReview && recordingStatus === 'recording' && (
+        {!readOnly && recordingStatus === 'recording' && (
           <>
             <Button
               variant="destructive"
@@ -608,18 +807,11 @@ export function SentenceDecompositionCard({
               onTimeUpdate={(event) => setPlaybackTime(event.currentTarget.currentTime)}
               preload="auto"
             />
-            <span className="text-[11px] text-muted-foreground">{isReview ? t('practiceSession.warmupDrill.audioPlayback') : ''}</span>
+            <span className="text-[11px] text-muted-foreground">{readOnly ? t('practiceSession.warmupDrill.audioPlayback') : ''}</span>
           </>
         )}
       </div>
-      {currentScore && (
-        <p className="text-xs text-muted-foreground">
-          {t('practiceSession.decomp.sentenceScore', { score: Math.round(currentScore.prob * 100) })}
-        </p>
-      )}
       {recordingError && <p role="alert" className="text-xs text-destructive">{recordingError}</p>}
-      {recordingStatus === 'saving' && <p className="text-xs text-muted-foreground">{t('recording.saving')}</p>}
-      {scoring && <p className="text-xs text-muted-foreground">{t('practiceSession.decomp.scoring')}</p>}
       {scoreHint && <p className="text-xs text-muted-foreground">{scoreHint}</p>}
       {/* Navigation: 上一级 / 下一级 */}
       <div className="flex gap-2">

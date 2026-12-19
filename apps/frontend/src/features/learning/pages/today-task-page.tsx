@@ -27,7 +27,7 @@ import { ChunkOutputDrillCard } from '@/features/practice/components/chunk-outpu
 import { VocabOutputCard } from '@/features/practice/components/vocab-output-card'
 import { PatternDrillCard } from '@/features/practice/components/pattern-drill-card'
 import { SentenceDecompositionCard } from '@/features/practice/components/sentence-decomposition-card'
-import { toWarmupReviewData, useWarmupSessionStore, type WarmupRecordEntry } from '@/stores/warmup-session.store'
+import { getPersistableWarmupRecords, toWarmupReviewData, useWarmupSessionStore, type WarmupRecordEntry } from '@/stores/warmup-session.store'
 import { useDailyPracticeStore } from '@/stores/daily-practice.store'
 import { deriveTodayPractice, useTodayPracticeStore, type TodayCardAttempt } from '@/stores/today-practice.store'
 import { dailyPracticeRepository, type DailyPracticePlanMode, type DailyPracticeStatus } from '@/lib/offline/daily-practice.repository'
@@ -224,6 +224,7 @@ export function TodayTaskPage() {
   const isAdmin = session?.user?.role === 'admin'
   const TYPE_META = useTypeMeta(t)
   const warmupRecords = useWarmupSessionStore((s) => s.records)
+  const decompositionProgress = useWarmupSessionStore((s) => s.decompositionProgress)
   const warmupStepStates = useWarmupSessionStore((s) => s.stepStates)
   const clearWarmupSession = useWarmupSessionStore((s) => s.clearSession)
   const resetRetryCycleUi = useWarmupSessionStore((s) => s.resetRetryCycleUi)
@@ -799,7 +800,7 @@ export function TodayTaskPage() {
                 stepId={sid}
                 onAttempt={(attempt) => { void handleAttempt(attempt) }}
                 hideHeader
-                reviewData={historicalReview ? { levelAudios: savedRecord?.levelAudios ?? null } : null}
+                reviewData={historicalReview ? { levelAudios: savedRecord?.levelAudios ?? null, levelScores: savedRecord?.levelScores ?? null } : null}
               />
             ),
         }
@@ -838,6 +839,7 @@ export function TodayTaskPage() {
     if (!plan || plan.scheduledItemIds.length === 0) return null
     return `today-warmup:${plan.runId}`
   }, [plan])
+  const todayPersistChainRef = useRef(Promise.resolve())
 
   useEffect(() => {
     if (!warmupRecordId || steps.length === 0) return
@@ -856,6 +858,17 @@ export function TodayTaskPage() {
     }).catch(() => undefined)
     return () => { cancelled = true }
   }, [hydrateWarmupSession, reviewRoundActive, steps, warmupRecordId])
+
+  useEffect(() => {
+    if (!plan || !warmupRecordId) return
+    if (warmupSessionHydratedKeyRef.current !== warmupRecordId) return
+    todayPersistChainRef.current = todayPersistChainRef.current.catch(() => undefined).then(async () => {
+      if (warmupSessionHydratedKeyRef.current !== warmupRecordId) return
+      const persistable = getPersistableWarmupRecords()
+      if (persistable.length === 0) return
+      await useDailyPracticeStore.getState().syncRunSnapshot(persistable, warmupRecordId)
+    }).catch(() => undefined)
+  }, [decompositionProgress, plan, warmupRecordId, warmupRecords])
 
   const enrichedWarmupRecords = useMemo(() => {
     // 用 plan.steps（ScheduledDailyPracticeItem）补全学习包归属，保证练习记录
@@ -1144,7 +1157,7 @@ export function TodayTaskPage() {
 
     const submit = async () => {
       try {
-        await submitToday(enrichedWarmupRecords, warmupRecordId)
+        await submitToday(getPersistableWarmupRecords().filter((record) => !record.draft), warmupRecordId)
         console.log('[today-task] ✅ 本组练习已提交 |', activeDoneCount, '题')
         // Preserve the final feedback card, matching the main-practice flow.
         // The learner can close the drawer after reading it.
@@ -1288,6 +1301,7 @@ export function TodayTaskPage() {
   const todayRecords = useMemo(() => {
     const latestByStep = new Map<string, WarmupRecordEntry>()
     for (const record of [...enrichedWarmupRecords, ...historicalTodayRecords]) {
+      if (record.draft) continue
       const key = record.stepId || `${record.zh}|${record.answer}`
       latestByStep.set(key, record)
     }

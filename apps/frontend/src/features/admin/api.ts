@@ -457,6 +457,75 @@ export interface AdminLearningNotebookItemsResult {
   pageSize: number;
 }
 
+export interface AdminPracticeRecordSync {
+  itemCount: number
+  recordingCount: number
+  syncedRecordingCount: number
+  localRecordingCount: number
+  missingRecordingCount: number
+  syncStatus: 'synced' | 'incomplete' | 'empty'
+}
+
+export type AdminPracticeRecordSource = 'today' | 'topic'
+
+export interface AdminPracticeRecord {
+  id: string
+  topicId: string
+  topicTitle: string
+  packId: string | null
+  packTitle: string
+  score: number | null
+  feedback: string | null
+  items: any[]
+  clientRunId: string | null
+  createdAt: string
+  updatedAt: string
+  source: AdminPracticeRecordSource
+  runSubmissionStatus: string | null
+  runDate: string | null
+  runMode: string | null
+  sync: AdminPracticeRecordSync
+}
+
+export interface AdminPracticeRecordGroup {
+  packId: string | null
+  packTitle: string
+  recordCount: number
+  incompleteCount: number
+  topics: Array<{
+    topicId: string
+    topicTitle: string
+    recordCount: number
+    incompleteCount: number
+  }>
+}
+
+export interface AdminPracticeRecordListResult {
+  groups: AdminPracticeRecordGroup[]
+  summary: {
+    recordCount: number
+    itemCount: number
+    recordingCount: number
+    syncedRecordingCount: number
+    localRecordingCount: number
+    missingRecordingCount: number
+    incompleteCount: number
+    todayCount: number
+    topicCount: number
+  }
+  list: AdminPracticeRecord[]
+  total: number
+  page: number
+  pageSize: number
+}
+
+export async function getUserPracticeRecords(
+  id: string,
+  params: { page?: number; pageSize?: number; packId?: string; topicId?: string; keyword?: string; source?: AdminPracticeRecordSource },
+) {
+  return get<AdminPracticeRecordListResult>(`/admin/users/${id}/practice-records`, params)
+}
+
 export async function getUserLearningNotebooks(
   id: string,
   params: { page?: number; pageSize?: number; keyword?: string; includeDeleted?: boolean },

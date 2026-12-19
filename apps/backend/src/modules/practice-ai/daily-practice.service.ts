@@ -160,6 +160,16 @@ function mergeStats(existing: unknown, incoming: unknown): Record<string, unknow
   return merge(oldValue, newValue);
 }
 
+function warmupItemStrength(entry: any): number {
+  if (!entry || typeof entry !== 'object') return -1;
+  if (entry.draft === true) {
+    const audios = entry.levelAudios && typeof entry.levelAudios === 'object' ? Object.keys(entry.levelAudios).length : 0;
+    const scores = entry.levelScores && typeof entry.levelScores === 'object' ? Object.keys(entry.levelScores).length : 0;
+    return audios + scores;
+  }
+  return 1000 + (Number(entry.practiceCount) || 0);
+}
+
 function mergeWarmupItems(existing: unknown, incoming: unknown): any[] {
   const byStep = new Map<string, any>();
   for (const entry of [...(Array.isArray(existing) ? existing : []), ...(Array.isArray(incoming) ? incoming : [])]) {
@@ -167,14 +177,15 @@ function mergeWarmupItems(existing: unknown, incoming: unknown): any[] {
     const key = String((entry as any).stepId ?? stableJson(entry));
     const previous = byStep.get(key);
     if (!previous) { byStep.set(key, entry); continue; }
-    // Preserve fields supplied by either device.  For two real answers to the
-    // same card choose a stable non-empty representation instead of arrival
-    // order; the complete event history remains in the run above.
-    const merged: Record<string, any> = { ...previous, ...entry };
+    // Completed answers always beat drafts.  Equal-strength updates keep the
+    // incoming snapshot so late pronunciation scores can fill in.
+    const winner = warmupItemStrength(entry) >= warmupItemStrength(previous) ? entry : previous;
+    const loser = winner === entry ? previous : entry;
+    const merged: Record<string, any> = { ...loser, ...winner };
     for (const field of new Set([...Object.keys(previous), ...Object.keys(entry)])) {
       const left = previous[field]; const right = entry[field];
       if (Array.isArray(left) && Array.isArray(right)) merged[field] = [...new Map([...left, ...right].map((v) => [stableJson(v), v])).values()];
-      else if (typeof left === 'string' && typeof right === 'string') merged[field] = left && right ? (stableJson(left) <= stableJson(right) ? left : right) : (left || right);
+      else if (typeof left === 'string' && typeof right === 'string') merged[field] = winner[field] || left || right;
       else if (left && right && typeof left === 'object' && typeof right === 'object') merged[field] = { ...left, ...right };
     }
     // A card has one display slot, but two devices may contain different real

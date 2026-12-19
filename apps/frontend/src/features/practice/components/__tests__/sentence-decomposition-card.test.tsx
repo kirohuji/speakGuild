@@ -118,6 +118,7 @@ it('opens reviewData directly on the read-only summary', () => {
   expect(screen.getByText('If the train is late, I will call the hotel.')).toBeTruthy()
   expect(screen.queryByRole('button', { name: /practiceSession.decomp.record/ })).toBeNull()
   expect(screen.queryByRole('button', { name: /practiceSession.warmupDrill.retryCurrent/ })).toBeNull()
+  expect(screen.getByRole('button', { name: /practiceSession.decomp.previousLevel/ })).toBeTruthy()
   expect(screen.getByText('practiceSession.sentenceDecomposition')).toBeTruthy()
   expect(screen.getByText('3/3')).toBeTruthy()
 })
@@ -152,6 +153,7 @@ it('keeps recording when cloud scoring fails and shows the score hint', async ()
   await recordCurrentLevel()
   expect(await screen.findByText('practiceSession.decomp.scoreFailed')).toBeTruthy()
   expect(screen.getByTestId('line-waveform')).toBeTruthy()
+  expect(screen.queryByText('practiceSession.decomp.scoring')).toBeNull()
 })
 
 it('colors scored words and shows the sentence score after local scoring', async () => {
@@ -169,13 +171,86 @@ it('colors scored words and shows the sentence score after local scoring', async
   })
   render(<SentenceDecompositionCard title="拆解" levels={levels} stepId="sd-score" />)
   await recordCurrentLevel()
-  expect(await screen.findByText('practiceSession.decomp.sentenceScore')).toBeTruthy()
+  await waitFor(() => {
+    expect(screen.getByText('The').className).toContain('text-emerald-600')
+  })
+  expect(screen.getByText('practiceSession.decomp.sentenceScore')).toBeTruthy()
+  expect(screen.queryByText('practiceSession.decomp.scoring')).toBeNull()
   const words = ['The', 'train', 'is', 'late.'].map((text) => screen.getByText(text))
   expect(words[0].className).toContain('text-emerald-600')
   expect(words[1].className).toContain('text-amber-600')
   expect(words[2].className).toContain('text-red-500')
   expect(words[3].className).toContain('text-emerald-600')
   expect(screen.getByTestId('line-waveform')).toBeTruthy()
+})
+
+it('keeps the original sentence capitalization after scoring', async () => {
+  vi.mocked(scoreDecompositionRecording).mockResolvedValue({
+    status: 'scored',
+    result: {
+      prob: 0.81,
+      words: [
+        { text: 'the', prob: 0.92, start: 0, end: 0.2 },
+        { text: 'train', prob: 0.55, start: 0.2, end: 0.5 },
+        { text: 'is', prob: 0.2, start: 0.5, end: 0.7, omitted: true },
+        { text: 'late', prob: 0.88, start: 0.7, end: 1 },
+      ],
+    },
+  })
+  render(<SentenceDecompositionCard title="拆解" levels={levels} stepId="sd-case" />)
+  await recordCurrentLevel()
+  expect(await screen.findByText('The')).toBeTruthy()
+  expect(screen.getByText('late.')).toBeTruthy()
+  expect(screen.queryByText('the')).toBeNull()
+})
+
+it('scans scored word colors along the sentence while the recording plays', async () => {
+  vi.mocked(scoreDecompositionRecording).mockResolvedValue({
+    status: 'scored',
+    result: {
+      prob: 0.81,
+      words: [
+        { text: 'The', prob: 0.92, start: 0, end: 0.2 },
+        { text: 'train', prob: 0.55, start: 0.2, end: 0.5 },
+        { text: 'is', prob: 0.2, start: 0.5, end: 0.7, omitted: true },
+        { text: 'late.', prob: 0.88, start: 0.7, end: 1 },
+      ],
+    },
+  })
+  render(<SentenceDecompositionCard title="拆解" levels={levels} stepId="sd-scan" />)
+  await recordCurrentLevel()
+  await waitFor(() => {
+    expect(screen.getByText('late.').className).toContain('text-emerald-600')
+  })
+
+  fireEvent.click(screen.getByRole('button', { name: /vnSettings.playbackRecording/ }))
+  const audio = document.querySelector('audio') as HTMLAudioElement
+  Object.defineProperty(audio, 'currentTime', { configurable: true, writable: true, value: 0.3 })
+  fireEvent.timeUpdate(audio)
+
+  expect(screen.getByText('The').className).toContain('text-emerald-600')
+  const trainParts = screen.getAllByText('train')
+  expect(trainParts.some((node) => node.className.includes('text-amber-600'))).toBe(true)
+  expect(trainParts.some((node) => node.className.includes('text-foreground/35'))).toBe(true)
+  expect(trainParts.every((node) => !node.className.includes('bg-primary/15'))).toBe(true)
+  expect(screen.getByText('is').className).toContain('text-foreground/35')
+  expect(screen.getByText('late.').className).toContain('text-foreground/35')
+})
+
+it('lets a submitted summary go back to previous levels in read-only mode', () => {
+  render(<SentenceDecompositionCard title="拆解" levels={levels} stepId="sd-back" />)
+  fireEvent.click(screen.getByRole('button', { name: /practiceSession.decomp.nextLevel/ }))
+  fireEvent.click(screen.getByRole('button', { name: /practiceSession.decomp.nextLevel/ }))
+  fireEvent.click(screen.getByRole('button', { name: /practiceSession.decomp.complete/ }))
+
+  fireEvent.click(screen.getByRole('button', { name: /practiceSession.decomp.previousLevel/ }))
+  expect(screen.getByText('If the train is late, I will call the hotel and reschedule my reservation.')).toBeTruthy()
+  expect(screen.queryByRole('button', { name: /practiceSession.decomp.record/ })).toBeNull()
+  expect(screen.getByText('3/3')).toBeTruthy()
+
+  fireEvent.click(screen.getByRole('button', { name: /practiceSession.decomp.complete/ }))
+  expect(screen.getByText('The train is late.')).toBeTruthy()
+  expect(screen.getByRole('button', { name: /practiceSession.warmupDrill.retryCurrent/ })).toBeTruthy()
 })
 
 it('resets the playback button after moving to the next level', async () => {
@@ -188,6 +263,98 @@ it('resets the playback button after moving to the next level', async () => {
   await recordCurrentLevel()
   expect(screen.getByRole('button', { name: /vnSettings.playbackRecording/ })).toBeTruthy()
   expect(screen.queryByRole('button', { name: /vnSettings.pausePlayback/ })).toBeNull()
+})
+
+const scoredLevel1 = {
+  status: 'scored' as const,
+  result: {
+    prob: 0.81,
+    words: [
+      { text: 'The', prob: 0.92, start: 0, end: 0.2 },
+      { text: 'train', prob: 0.55, start: 0.2, end: 0.5 },
+      { text: 'is', prob: 0.2, start: 0.5, end: 0.7, omitted: true },
+      { text: 'late.', prob: 0.88, start: 0.7, end: 1 },
+    ],
+  },
+}
+
+it('restores recordings, word colors and sentence score after leaving and coming back', async () => {
+  vi.mocked(scoreDecompositionRecording).mockResolvedValue(scoredLevel1)
+  const { unmount } = render(<SentenceDecompositionCard title="拆解" levels={levels} stepId="sd-restore" />)
+  await recordCurrentLevel()
+  await waitFor(() => {
+    expect(screen.getByText('The').className).toContain('text-emerald-600')
+  })
+  fireEvent.click(screen.getByRole('button', { name: /practiceSession.decomp.nextLevel/ }))
+  expect(screen.getByText('If the train is late, I will call the hotel.')).toBeTruthy()
+  unmount()
+
+  render(<SentenceDecompositionCard title="拆解" levels={levels} stepId="sd-restore" />)
+  expect(screen.getByText('If the train is late, I will call the hotel.')).toBeTruthy()
+  fireEvent.click(screen.getByRole('button', { name: /practiceSession.decomp.previousLevel/ }))
+  expect(screen.getByRole('button', { name: /vnSettings.playbackRecording/ })).toBeTruthy()
+  expect(screen.getByText('The').className).toContain('text-emerald-600')
+  expect(screen.getByText('practiceSession.decomp.sentenceScore')).toBeTruthy()
+  expect(useWarmupSessionStore.getState().decompositionProgress['sd-restore']?.levelAudios[0]).toBeTruthy()
+})
+
+it('restores scored review after finishing, leaving and coming back', async () => {
+  vi.mocked(scoreDecompositionRecording).mockResolvedValue(scoredLevel1)
+  const { unmount } = render(<SentenceDecompositionCard title="拆解" levels={levels} stepId="sd-history" />)
+  await recordCurrentLevel()
+  await waitFor(() => {
+    expect(screen.getByText('late.').className).toContain('text-emerald-600')
+  })
+  fireEvent.click(screen.getByRole('button', { name: /practiceSession.decomp.nextLevel/ }))
+  fireEvent.click(screen.getByRole('button', { name: /practiceSession.decomp.nextLevel/ }))
+  fireEvent.click(screen.getByRole('button', { name: /practiceSession.decomp.complete/ }))
+  unmount()
+
+  render(<SentenceDecompositionCard title="拆解" levels={levels} stepId="sd-history" />)
+  expect(screen.getByText('The').className).toContain('text-emerald-600')
+  fireEvent.click(screen.getByRole('button', { name: /practiceSession.decomp.previousLevel/ }))
+  fireEvent.click(screen.getByRole('button', { name: /practiceSession.decomp.previousLevel/ }))
+  fireEvent.click(screen.getByRole('button', { name: /practiceSession.decomp.previousLevel/ }))
+  expect(screen.getByText('1/3')).toBeTruthy()
+  expect(screen.getByText('practiceSession.decomp.sentenceScore')).toBeTruthy()
+  expect(screen.getByRole('button', { name: /vnSettings.playbackRecording/ })).toBeTruthy()
+  expect(useWarmupSessionStore.getState().records.find((record) => record.stepId === 'sd-history')?.levelScores?.[0]?.prob).toBe(0.81)
+})
+
+it('keeps a late score in history after the question is already completed', async () => {
+  let resolveScore: ((value: typeof scoredLevel1) => void) | undefined
+  vi.mocked(scoreDecompositionRecording).mockImplementation(() => new Promise((resolve) => {
+    resolveScore = resolve
+  }))
+  const { unmount } = render(<SentenceDecompositionCard title="拆解" levels={levels} stepId="sd-late" />)
+  await recordCurrentLevel()
+  fireEvent.click(screen.getByRole('button', { name: /practiceSession.decomp.nextLevel/ }))
+  fireEvent.click(screen.getByRole('button', { name: /practiceSession.decomp.nextLevel/ }))
+  fireEvent.click(screen.getByRole('button', { name: /practiceSession.decomp.complete/ }))
+  resolveScore?.(scoredLevel1)
+  await waitFor(() => {
+    expect(useWarmupSessionStore.getState().records.find((record) => record.stepId === 'sd-late')?.levelScores?.[0]?.prob).toBe(0.81)
+  })
+  unmount()
+
+  render(<SentenceDecompositionCard title="拆解" levels={levels} stepId="sd-late" />)
+  expect(screen.getByText('The').className).toContain('text-emerald-600')
+})
+
+it('opens reviewData with saved pronunciation scores', () => {
+  render(
+    <SentenceDecompositionCard
+      title="拆解"
+      levels={levels}
+      stepId="sd-review-score"
+      reviewData={{
+        levelAudios: { 0: 'blob:saved' },
+        levelScores: { 0: scoredLevel1.result },
+      }}
+    />,
+  )
+  expect(screen.getByText('The').className).toContain('text-emerald-600')
+  expect(screen.queryByText('practiceSession.decomp.sentenceScore')).toBeNull()
 })
 
 it('plays only one overview recording at a time without native mute or speed controls', async () => {
