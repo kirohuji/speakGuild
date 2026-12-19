@@ -450,7 +450,7 @@ export function AccountTab({ desktop = false }: { desktop?: boolean }) {
                 {t('profile.unbind')}
               </Button>
             ) : (
-              <Button variant="outline" size="sm" className="border-emerald-500/30 text-emerald-600 hover:bg-emerald-500/10" onClick={() => setPhoneBindOpen(true)}>
+              <Button variant="ghost" size="sm" className="bg-emerald-500/10 text-emerald-600 hover:bg-emerald-500/15 hover:text-emerald-600" onClick={() => setPhoneBindOpen(true)}>
                 <ExternalLink className="mr-1 size-3" />
                 {t('profile.bind')}
               </Button>
@@ -475,7 +475,7 @@ export function AccountTab({ desktop = false }: { desktop?: boolean }) {
                     {unlinkingId === wechatAccount?.id ? <Loader2 className="size-3.5 animate-spin" /> : t('profile.unbind')}
                   </Button>
                 ) : (
-                  <Button variant="outline" size="sm" className="border-[#07C160]/30 text-[#07C160] hover:bg-[#07C160]/10" disabled={linkingProvider === 'wechat'} onClick={() => handleLinkSocial('wechat')}>
+                  <Button variant="ghost" size="sm" className="bg-[#07C160]/10 text-[#07C160] hover:bg-[#07C160]/15 hover:text-[#07C160]" disabled={linkingProvider === 'wechat'} onClick={() => handleLinkSocial('wechat')}>
                     {linkingProvider === 'wechat' ? <Loader2 className="mr-1 size-3 animate-spin" /> : <ExternalLink className="mr-1 size-3" />}
                     {t('profile.bind')}
                   </Button>
@@ -498,7 +498,7 @@ export function AccountTab({ desktop = false }: { desktop?: boolean }) {
                     {unlinkingId === appleAccount?.id ? <Loader2 className="size-3.5 animate-spin" /> : t('profile.unbind')}
                   </Button>
                 ) : (
-                  <Button variant="outline" size="sm" disabled={linkingProvider === 'apple'} onClick={() => handleLinkSocial('apple')}>
+                  <Button variant="ghost" size="sm" className="bg-foreground/10 text-foreground hover:bg-foreground/15 hover:text-foreground" disabled={linkingProvider === 'apple'} onClick={() => handleLinkSocial('apple')}>
                     {linkingProvider === 'apple' ? <Loader2 className="mr-1 size-3 animate-spin" /> : <ExternalLink className="mr-1 size-3" />}
                     {t('profile.bind')}
                   </Button>
