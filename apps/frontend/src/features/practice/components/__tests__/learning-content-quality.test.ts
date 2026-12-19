@@ -25,7 +25,7 @@ function fixture(responses: any[] = [valid()]) {
   const model = { specificationVersion: 'v3', provider: 'local-test', modelId: 'fake', supportedUrls: {}, doGenerate: generate }
   const dictionary = vi.fn(async () => ({ senseClusters: [{ senses: [{ partOfSpeech: 'noun', definition: 'a careful examination', translations: { zh: '仔细检验' }, examples: [{ en: 'A reference dictionary sentence.' }] }] }] }))
   const service = new AdminContentAiService({ dictionaryEntry: { findUnique: dictionary }, chunk: { findMany: async () => [] } } as any,
-    { getLlmConfig: async () => ({ apiKey: 'test-key' }) } as any, { create: () => model } as any)
+    { getLlmConfig: async () => ({ apiKey: 'test-key' }) } as any, { create: () => model } as any, { generateDrills: vi.fn() } as any)
   const prompt = (index = 0) => JSON.stringify(generate.mock.calls[index]?.[0]?.prompt)
   return { service, generate, prompt, dictionary }
 }

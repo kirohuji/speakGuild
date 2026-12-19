@@ -1086,13 +1086,22 @@ For correction/upgraded/retryRequired: only populate these when the response is 
       };
     }).filter((level: any) => this.isEnglishSentence(level.en) && this.isChinesePrompt(level.zh));
 
-    if (levels.length < 3 || levels.length > 5) return null;
+    if (levels.length !== 3) return null;
     if (normalizeEnglish(levels[levels.length - 1].en) !== normalizeEnglish(fullSentence)) return null;
-    // 每一级都必须比前一级增加信息，避免“拆解”变成三句互不相关的例句。
+    // 每一级都必须接着上一级往上加，不能换成另一句无关例句。
+    const previousWordsAreKept = (previous: string[], current: string[]) => {
+      let matched = 0;
+      for (const word of current) {
+        if (word === previous[matched]) matched += 1;
+        if (matched === previous.length) return true;
+      }
+      return previous.length === 0;
+    };
     for (let index = 1; index < levels.length; index += 1) {
       const previousWords = normalizeEnglish(levels[index - 1].en).split(' ').filter(Boolean);
       const currentWords = normalizeEnglish(levels[index].en).split(' ').filter(Boolean);
       if (currentWords.length <= previousWords.length) return null;
+      if (!previousWordsAreKept(previousWords, currentWords)) return null;
     }
     return { ...raw, fullSentence, fullSentenceZh, levels };
   }
@@ -2930,13 +2939,13 @@ Return ONLY a JSON object (no markdown):
       const fullSentence = dto.sentence ?? dto.keyword;
       const fullZh = dto.zh ?? '';
       const system = `You are an ESL exercise generator.
-Decompose a long English sentence into 3-5 progressive levels, from simple to complete.
-Adapt the level count to the sentence's actual grammar structure — a simple sentence may need only 3 well-chosen levels; never force 5.
+Decompose a long English sentence into exactly 3 progressive levels, from simple to complete.
+Do not output 4 or 5 levels.
 
-Each level builds on the previous, adding one new element (object, adverb, degree, time, place, reason, manner, etc.).
+Each level builds on the previous, adding the next chunk of meaning:
 - level 1: core sentence (subject + verb + essential complement, simplest grammatically complete form)
-- intermediate levels: add ONE element per level, innermost modifier first
-- last level: full complex sentence (the original)
+- level 2: add the main missing element(s) so the sentence is clearly closer to the full version
+- level 3: the full original sentence
 
 Each level needs:
 - "level": number 1-N

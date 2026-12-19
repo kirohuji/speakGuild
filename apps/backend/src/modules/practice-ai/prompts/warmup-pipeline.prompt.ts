@@ -51,7 +51,7 @@ Title rule: title is a short Chinese teaching label that describes the daily con
 
    ── Progressive decomposition rules (CRITICAL) ──
    - ALL levels decompose the SAME fullSentence, from simple to complete. Never generate different sentences per level.
-   - Level count (N) should be 3-5, adapting to the sentence's actual grammar structure. Do NOT force 5 levels if the sentence is simple — 3 well-chosen levels are better than 5 forced ones.
+   - Level count (N) must be exactly 3: core sentence → one expanded middle step → full sentence. Do not output 4 or 5 levels.
    - DO NOT rigidly follow a fixed "L1 skeleton → L2 object → L3 degree → L4 time/place → L5 full" formula.
      Instead, ANALYZE the sentence and decide the most natural decomposition path:
      * Identify the core clause (subject + verb + essential complement).
@@ -69,9 +69,8 @@ Title rule: title is a short Chinese teaching label that describes the daily con
    ── Good decomposition example ──
    Full: "I went to the store with my friend yesterday to buy some milk."
    L1: "I went to the store." → label:"核心句" highlight:"" hint:"先说出主语和核心动作，去了哪里？"
-   L2: "I went to the store to buy some milk." → label:"加目的" highlight:"to buy some milk" hint:"去商店做什么？加上目的。"
-   L3: "I went to the store with my friend to buy some milk." → label:"加伴随" highlight:"with my friend" hint:"和谁一起去的？加上伴随。"
-   L4 (full): "I went to the store with my friend yesterday to buy some milk." → label:"完整句" highlight:"yesterday" hint:"什么时候去的？加上时间，形成完整句。"
+   L2: "I went to the store with my friend to buy some milk." → label:"加伴随和目的" highlight:"with my friend to buy some milk" hint:"和谁一起、去做什么？"
+   L3 (full): "I went to the store with my friend yesterday to buy some milk." → label:"完整句" highlight:"yesterday" hint:"什么时候去的？加上时间，形成完整句。"
 
    ── Bad example (DO NOT do this) ──
    Full: "She is happy because she passed the exam."
@@ -140,7 +139,7 @@ The material-pool count is NOT a required number of groups or exercises. Plan fo
   * chunk_substitution: 2-3 groups, 2 items each. Use for high-value chunks and output activation; include one en_to_zh check only when it genuinely checks a chunk.
   * pattern_drill: 2-3 groups, 3 items each. Use each pattern's variable slots to cover several missing words in meaningful sentences.
   * vocab_sentence_building: 1-2 groups, 2 items each. Use only for vocabulary that needs contrasting contexts; do not create one group per word.
-  * sentence_decomposition: 0-1 group, 3-4 levels. Use one representative, richer sentence to consolidate several already-selected materials; never make a decomposition for every material.
+  * sentence_decomposition: 0-1 group, exactly 3 levels. Use one representative, richer sentence to consolidate several already-selected materials; never make a decomposition for every material.
 - Before writing JSON, silently make a coverage ledger of all count=0 materials and assign each to a primary group or a concrete slot. Do not claim coverage through a title, hint, or metadata alone.
 
 ## ══ SENTENCE PATTERN DRIVEN WORD ALLOCATION ══
@@ -174,7 +173,7 @@ Rules:
 - When generating sentence_decomposition, choose one of this batch's target words/chunks/patterns as sourceText and ensure its final fullSentence contains that source material.
 - IMPORTANT — en_to_zh comprehension check: Always include multiple en_to_zh items (chunk_substitution and, when natural, pattern_drill with direction="en_to_zh"). These confirm the learner can read/hear English and understand it — not just produce it. Use natural English sentences, not textbook examples.
 - Avoid homogeneous output and near-duplicate sentences.
-- Keep each group compact: 2-3 translation items per group, 1-2 pattern groups for vocab_sentence_building, 3-4 progressive levels for sentence_decomposition.
+- Keep each group compact: 2-3 translation items per group, 1-2 pattern groups for vocab_sentence_building, exactly 3 progressive levels for sentence_decomposition.
 - CRITICAL: Every group MUST have at least 2 items — never generate a group with only 1 item (that creates a "single-item section" which is invalid). If you can only fill 1 item for a material, combine it with another material in the same group.
 - STRUCTURE TARGETS (coverage first; no artificial small cap that leaves materials uncovered):
   * Total practice items / groups: follow the calculated learner-action budget when provided, but COVERAGE ALWAYS WINS. Generate as many groups as needed for complete count=0 coverage.

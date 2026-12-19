@@ -444,7 +444,9 @@ export class ContentIssueService {
     const newEn = this.readItemEnglish(fixedItem)
     if (oldEn && newEn && normalizeJudgeAnswer(oldEn) !== normalizeJudgeAnswer(newEn)) {
       try {
-        fixedItem = await this.fixPracticeAudio(userId, fixedItem, dto)
+        fixedItem = this.isSentenceDecompositionItem(fixedItem)
+          ? await this.fixDecompositionAudio(fixedItem, dto)
+          : await this.fixPracticeAudio(userId, fixedItem, dto)
       } catch {
         // 文本修复优先；音频失败不阻断
       }
@@ -473,6 +475,14 @@ export class ContentIssueService {
       push(item?.answer)
       push(item?.expectedAnswer)
       push(item?.prompt)
+      push(item?.fullSentence)
+      push(item?.fullSentenceZh)
+      if (Array.isArray(item?.levels)) {
+        for (const level of item.levels) {
+          push(level?.en)
+          push(level?.zh)
+        }
+      }
       if (!isCurrent && item && typeof item === 'object') {
         // no-op: already pushed
       }
@@ -828,7 +838,15 @@ export class ContentIssueService {
     return []
   }
 
+  private isSentenceDecompositionItem(item: Record<string, any> | null | undefined) {
+    return item?.type === 'sentence_decomposition'
+      || (typeof item?.fullSentence === 'string' && Array.isArray(item?.levels))
+  }
+
   private readItemEnglish(item: Record<string, any>) {
+    if (this.isSentenceDecompositionItem(item) && typeof item.fullSentence === 'string' && item.fullSentence.trim()) {
+      return item.fullSentence.trim()
+    }
     for (const key of ['en', 'answer', 'expectedAnswer', 'example', 'text']) {
       const value = item[key]
       if (typeof value === 'string' && value.trim()) return value.trim()
@@ -851,6 +869,38 @@ export class ContentIssueService {
       ...item,
       audioAssetId: result.assetId,
       audioUrl: result.url,
+    }
+  }
+
+  private async fixDecompositionAudio(item: Record<string, any>, dto: CreateContentIssueDto) {
+    const levels = Array.isArray(item.levels) ? item.levels : []
+    const nextLevels = []
+    for (const [index, level] of levels.entries()) {
+      const text = String(level?.en ?? '').trim()
+      if (!text) {
+        nextLevels.push(level)
+        continue
+      }
+      const result = await this.tts.synthesizeActiveAsset({
+        text,
+        bizType: 'warmup_audio',
+        bizId: `content-issue:${dto.topicId || 'topic'}:${dto.contentId || dto.itemPath || 'item'}:lv${index}:${Date.now()}`,
+        accent: 'us',
+        gender: 'female',
+        voiceSeed: text,
+      })
+      nextLevels.push({
+        ...level,
+        audioAssetId: result.assetId,
+        audioUrl: result.url,
+      })
+    }
+    const last = nextLevels[nextLevels.length - 1]
+    return {
+      ...item,
+      levels: nextLevels,
+      audioAssetId: last?.audioAssetId ?? item.audioAssetId,
+      audioUrl: last?.audioUrl ?? item.audioUrl,
     }
   }
 
@@ -1049,7 +1099,16 @@ export class ContentIssueService {
     const nextStep = nextPipeline[stepIndex]
 
     if (itemIndex == null) {
-      nextPipeline[stepIndex] = { ...nextStep, ...fixedItem }
+      const merged = { ...nextStep, ...fixedItem }
+      if (this.isSentenceDecompositionItem(merged)) {
+        delete merged.en
+        delete merged.zh
+        delete merged.answer
+        delete merged.hint
+        delete merged.expectedAnswer
+        delete merged.prompt
+      }
+      nextPipeline[stepIndex] = merged
     } else if (Array.isArray(nextStep?.items) && nextStep.items[itemIndex]) {
       nextStep.items[itemIndex] = { ...nextStep.items[itemIndex], ...fixedItem }
     } else if (Array.isArray(nextStep?.levels)) {

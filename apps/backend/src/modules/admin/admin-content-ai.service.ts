@@ -6,6 +6,7 @@ import { AiModelService } from '../ai-model/ai-model.service';
 import { DESCRIPTION_LAYOUT_RULE } from './description-layout';
 import { LEARNER_EXAMPLE_RULE, normalizeTeachingDescription, normalizeTeachingExamples, teachingDescriptionIssue, teachingExamplesIssue } from './learning-content-quality';
 import { DRILL_TRANSLATION_ITEM_CONTRACT } from '../practice-ai/prompts/drill-hints.prompt';
+import { EnglishPracticeAiService } from '../practice-ai/english-practice-ai.service';
 
 export type LearningField = 'description' | 'examples';
 export interface LearningFieldInput {
@@ -123,6 +124,7 @@ export class AdminContentAiService {
     private readonly prisma: PrismaService,
     private readonly aiModel: AiModelService,
     private readonly llmFactory: LlmProviderFactory,
+    private readonly practiceAi: EnglishPracticeAiService,
   ) {}
 
   /** 使用大模型管理中当前激活的 LLM */
@@ -173,6 +175,10 @@ export class AdminContentAiService {
     /** 本话题 pipeline 里已有的中英句子，修复结果不得复用/近义复写 */
     avoidSentences?: string[];
   }): Promise<Record<string, unknown>> {
+    if (this.isSentenceDecompositionItem(input)) {
+      return this.rewriteSentenceDecompositionItem(input);
+    }
+
     const model = await this.getLlmModel();
     const direction = String(
       input.parentStep?.direction
@@ -403,6 +409,113 @@ Hard novelty rules:
       throw new BadRequestException(lastParseError || '题目修复结果与已有题目重复或格式无效，请再试一次');
     }
     return merged;
+  }
+
+  private isSentenceDecompositionItem(input: {
+    stepType?: string;
+    item: Record<string, unknown>;
+    parentStep?: Record<string, unknown> | null;
+  }) {
+    const type = String(input.stepType ?? input.parentStep?.type ?? input.item?.type ?? '');
+    return type === 'sentence_decomposition'
+      || (typeof input.item?.fullSentence === 'string' && Array.isArray(input.item?.levels));
+  }
+
+  /** 动词形式阶梯如 overcome / overcame / overcome，拆解长句只需其中一种可落地的形式。 */
+  private decompositionKeyword(sourceText: string, fullSentence?: string) {
+    const forms = sourceText.split('/').map((part) => part.trim()).filter(Boolean);
+    if (forms.length <= 1) return sourceText.trim();
+    const sentence = String(fullSentence ?? '').toLowerCase();
+    return forms.find((form) => sentence.includes(form.toLowerCase())) || forms[0];
+  }
+
+  private async rewriteSentenceDecompositionItem(input: {
+    item: Record<string, unknown>;
+    targetText?: string | null;
+    parentStep?: Record<string, unknown> | null;
+    context?: Record<string, unknown> | null;
+    avoidSentences?: string[];
+  }): Promise<Record<string, unknown>> {
+    const item = input.item;
+    const sourceText = String(
+      item.sourceText
+      || input.targetText
+      || input.parentStep?.pattern
+      || input.parentStep?.chunk
+      || input.parentStep?.vocabWord
+      || '',
+    ).trim();
+    const keyword = this.decompositionKeyword(sourceText, String(item.fullSentence ?? ''));
+    if (!keyword) throw new BadRequestException('句子拆解缺少可练习的目标表达');
+
+    const avoid = new Set(
+      [...(input.avoidSentences ?? []), String(item.fullSentence ?? '')]
+        .map((text) => String(text || '').trim().toLowerCase())
+        .filter(Boolean),
+    );
+    const meaning = String(
+      input.parentStep?.patternMeaning
+      || input.parentStep?.chunkMeaning
+      || input.parentStep?.vocabMeaning
+      || '',
+    ).trim();
+    const topicTitle = typeof input.context?.topicTitle === 'string' ? input.context.topicTitle : undefined;
+
+    let lastError = '句子拆解重新生成失败';
+    for (let attempt = 0; attempt < 3; attempt += 1) {
+      const generated = await this.practiceAi.generateDrills({
+        type: 'sentence_decomposition',
+        keyword,
+        meaning: meaning || undefined,
+        generateSentence: true,
+        topicTitle,
+      }) as { fullSentence?: string; fullSentenceZh?: string };
+      const fullSentence = String(generated?.fullSentence ?? '').trim();
+      const fullSentenceZh = String(generated?.fullSentenceZh ?? '').trim();
+      if (!fullSentence || !fullSentenceZh) {
+        lastError = '未能生成完整长句';
+        continue;
+      }
+      if (avoid.has(fullSentence.toLowerCase())) {
+        lastError = '生成长句与已有题目重复';
+        continue;
+      }
+
+      const decomposed = await this.practiceAi.generateDrills({
+        type: 'sentence_decomposition',
+        keyword: fullSentence,
+        sentence: fullSentence,
+        zh: fullSentenceZh,
+      }) as { levels?: Array<Record<string, unknown>> };
+      const levels = Array.isArray(decomposed?.levels) ? decomposed.levels : [];
+      if (levels.length !== 3) {
+        lastError = '拆解层级没有落在同一句上';
+        continue;
+      }
+
+      const next: Record<string, unknown> = {
+        ...item,
+        type: 'sentence_decomposition',
+        sourceText: item.sourceText || sourceText || keyword,
+        fullSentence,
+        fullSentenceZh,
+        levels: levels.map((level) => {
+          const { audioUrl: _audioUrl, audioAssetId: _audioAssetId, ...rest } = level;
+          return rest;
+        }),
+      };
+      delete next.en;
+      delete next.zh;
+      delete next.answer;
+      delete next.hint;
+      delete next.expectedAnswer;
+      delete next.prompt;
+      delete next.audioUrl;
+      delete next.audioAssetId;
+      return next;
+    }
+
+    throw new BadRequestException(lastError);
   }
 
   /** Shared by the insight repair button and backend field regeneration. */

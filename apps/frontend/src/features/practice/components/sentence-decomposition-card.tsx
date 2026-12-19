@@ -3,16 +3,31 @@ import { useRecordingPlaybackUrl } from '@/hooks/use-recording-playback-url'
 import { RecordingAudio } from '@/components/common/recording-audio'
 import { useState, useCallback, useRef, useMemo, useEffect } from 'react'
 import { useTranslation } from 'react-i18next'
-import { ChevronLeft, ChevronRight, CheckCircle2, Mic, Square, Play, Pause } from 'lucide-react'
+import { ChevronLeft, ChevronRight, Mic, Square, Play, Pause, Repeat2, Split } from 'lucide-react'
 import { Button } from '@/components/ui/button'
-import { Card, CardContent } from '@/components/ui/card'
 import { Badge } from '@/components/ui/badge'
 import { Progress } from '@/components/ui/progress'
-import { cn } from '@/lib/cn'
 import { startBestNativeVoiceInput, type NativeVoiceInputSession } from '@/lib/native/vn-voice-input'
 import { useWarmupSessionStore, type WarmupScore } from '@/stores/warmup-session.store'
 import type { TodayCardAttempt } from '@/stores/today-practice.store'
 import { useCachedAudio } from '@/hooks/use-cached-audio'
+
+function parseLevelAudios(raw?: string | Record<number, string> | null): Record<number, string> | null {
+  if (!raw) return null
+  if (typeof raw === 'object') return raw
+  try {
+    const parsed = JSON.parse(raw)
+    if (!parsed || typeof parsed !== 'object' || Array.isArray(parsed)) return null
+    return parsed as Record<number, string>
+  } catch {
+    return null
+  }
+}
+
+function toAudioMap(source?: Record<number, string> | null) {
+  if (!source) return new Map<number, { audioUrl: string }>()
+  return new Map(Object.entries(source).map(([key, value]) => [Number(key), { audioUrl: value }]))
+}
 
 interface DecompositionLevel {
   level: number
@@ -51,20 +66,28 @@ export function SentenceDecompositionCard({
   reviewData,
 }: SentenceDecompositionCardProps) {
   const { t } = useTranslation()
-  const isReview = !!reviewData
   const store = useWarmupSessionStore()
-
-  // 回顾模式：从 reviewData 恢复录音
-  const reviewAudios = useMemo(() => {
-    if (!reviewData?.levelAudios) return new Map<number, { audioUrl: string }>()
-    return new Map(Object.entries(reviewData.levelAudios).map(([k, v]) => [Number(k), { audioUrl: v }]))
-  }, [reviewData])
+  const saved = store.stepStates[stepId]
+  const savedRecord = store.records.find((record) => record.stepId === stepId)
+  const completed = saved?.status === 'passed'
+  // 已完成或外部回顾：只读，并直接落到全部句子总览。重练后 store 会清掉 completed，不再从旧记录回填。
+  const isReview = !!reviewData || completed
+  const restoredAudios = useMemo(() => {
+    if (!reviewData && !completed) return new Map<number, { audioUrl: string }>()
+    const source = reviewData?.levelAudios
+      ?? savedRecord?.levelAudios
+      ?? parseLevelAudios(saved?.userAnswer)
+      ?? parseLevelAudios(savedRecord?.userAnswer)
+    return toAudioMap(source)
+  }, [completed, reviewData, saved?.userAnswer, savedRecord])
 
   const totalLevels = levels.length
-  const [currentIdx, setCurrentIdx] = useState(0)
+  const [currentIdx, setCurrentIdx] = useState(() => (isReview ? levels.length : 0))
 
   const current = levels[currentIdx]
   const exerciseAudio = useCachedAudio()
+  const overviewAudioRefs = useRef(new Map<number, HTMLAudioElement>())
+  const [overviewPlayingIdx, setOverviewPlayingIdx] = useState<number | null>(null)
   const previous = currentIdx > 0 ? levels[currentIdx - 1] : null
   const isDone = currentIdx >= totalLevels
   const isFirst = currentIdx === 0
@@ -74,7 +97,7 @@ export function SentenceDecompositionCard({
   const [recordingStatus, setRecordingStatus] = useState<'idle' | 'recording' | 'saving'>('idle')
   const [recordingError, setRecordingError] = useState('')
   const [recordingElapsed, setRecordingElapsed] = useState(0)
-  const [levelRecordings, setLevelRecordings] = useState<Map<number, { audioUrl: string }>>(() => new Map())
+  const [levelRecordings, setLevelRecordings] = useState<Map<number, { audioUrl: string }>>(() => restoredAudios)
   const [isPlaying, setIsPlaying] = useState(false)
   const nativeSessionRef = useRef<NativeVoiceInputSession | null>(null)
   const mediaRecorderRef = useRef<MediaRecorder | null>(null)
@@ -83,6 +106,50 @@ export function SentenceDecompositionCard({
   const timerRef = useRef<ReturnType<typeof setInterval> | null>(null)
   const audioRef = useRef<HTMLAudioElement | null>(null)
   const levelRecordingsRef = useRef(levelRecordings)
+  const rehearsalRef = useRef(false)
+
+  const stopLevelPlayback = useCallback(() => {
+    audioRef.current?.pause()
+    setIsPlaying(false)
+    exerciseAudio.stop()
+  }, [exerciseAudio.stop])
+
+  const pauseOverviewAudios = useCallback((exceptIdx?: number) => {
+    overviewAudioRefs.current.forEach((audio, idx) => {
+      if (idx !== exceptIdx) audio.pause()
+    })
+    if (exceptIdx === undefined) {
+      exerciseAudio.stop()
+      setOverviewPlayingIdx(null)
+    }
+  }, [exerciseAudio.stop])
+
+  const toggleOverviewPlay = useCallback((idx: number) => {
+    const audio = overviewAudioRefs.current.get(idx)
+    if (!audio) return
+    if (audio.paused) {
+      exerciseAudio.stop()
+      pauseOverviewAudios(idx)
+      audio.play().catch(() => {})
+      setOverviewPlayingIdx(idx)
+    } else {
+      audio.pause()
+      setOverviewPlayingIdx(null)
+    }
+  }, [exerciseAudio.stop, pauseOverviewAudios])
+
+  const togglePlay = useCallback(() => {
+    const audio = audioRef.current
+    if (!audio) return
+    if (audio.paused) {
+      exerciseAudio.stop()
+      audio.play().catch(() => {})
+      setIsPlaying(true)
+    } else {
+      audio.pause()
+      setIsPlaying(false)
+    }
+  }, [exerciseAudio.stop])
 
   const advance = useCallback(() => {
     if (currentIdx < totalLevels - 1) {
@@ -98,13 +165,13 @@ export function SentenceDecompositionCard({
         store.recordStep(stepId, { userAnswer: JSON.stringify(levelAudioObj), passed: true, feedback: '', score: 'strong', correction: levelsData })
         store.recordEntry({ stepId, stepType: 'sentence_decomposition', zh: title, answer: finalSentence, userAnswer: JSON.stringify(levelAudioObj), passed: true, feedback: '', displayLabel: t('todayTask.sentenceDecomposition'), score: 'strong', correction: levelsData, levelAudios: levelAudioObj })
         onComplete?.(true, 'strong')
-        onAttempt?.({ stepId, outcome: 'correct', assistance: 'none' })
+        onAttempt?.({ stepId, outcome: 'correct', assistance: 'none', purpose: rehearsalRef.current ? 'rehearsal' : 'scheduled' })
         return
       }
       onComplete?.(true, 'strong')
-      onAttempt?.({ stepId, outcome: 'correct', assistance: 'none' })
+      onAttempt?.({ stepId, outcome: 'correct', assistance: 'none', purpose: rehearsalRef.current ? 'rehearsal' : 'scheduled' })
     }
-  }, [currentIdx, totalLevels, onAttempt, onComplete, isReview, store, stepId, title, levels, levelRecordings])
+  }, [currentIdx, totalLevels, onAttempt, onComplete, isReview, store, stepId, title, levels, levelRecordings, t])
 
   const goBack = useCallback(() => {
     if (currentIdx > 0) {
@@ -131,9 +198,30 @@ export function SentenceDecompositionCard({
     if (timerRef.current) { clearInterval(timerRef.current); timerRef.current = null }
   }, [])
 
+  const retryCurrent = useCallback(() => {
+    if (reviewData || recordingStatus !== 'idle') return
+    cleanupRecording()
+    store.resetSteps([stepId])
+    pauseOverviewAudios()
+    setLevelRecordings(new Map())
+    setCurrentIdx(0)
+    setRecordingError('')
+    setRecordingElapsed(0)
+    rehearsalRef.current = true
+  }, [cleanupRecording, pauseOverviewAudios, recordingStatus, reviewData, stepId, store])
+
   useEffect(() => {
     levelRecordingsRef.current = levelRecordings
   }, [levelRecordings])
+
+  // 会话 hydrate 可能晚于首屏：若本题其实已完成且用户还停在第 1 级，落到总览。
+  useEffect(() => {
+    if (!isReview) return
+    setCurrentIdx((idx) => (idx === 0 ? totalLevels : idx))
+    if (restoredAudios.size > 0) {
+      setLevelRecordings((prev) => (prev.size > 0 ? prev : restoredAudios))
+    }
+  }, [isReview, restoredAudios, totalLevels])
 
   useEffect(() => () => {
     cleanupRecording()
@@ -209,12 +297,10 @@ export function SentenceDecompositionCard({
     }
   }, [currentIdx, saveLevelRecording, t])
 
-  const togglePlay = useCallback(() => {
-    const audio = audioRef.current
-    if (!audio) return
-    if (audio.paused) { audio.play().catch(() => {}); setIsPlaying(true) }
-    else { audio.pause(); setIsPlaying(false) }
-  }, [])
+  // 切级后播放按钮要回到未播放；上一句录音不能带到下一级。
+  useEffect(() => {
+    stopLevelPlayback()
+  }, [currentIdx, stopLevelPlayback])
 
   const formatElapsed = (ms: number) => {
     const s = Math.floor(ms / 1000)
@@ -222,61 +308,106 @@ export function SentenceDecompositionCard({
   }
 
   // 切换 level 时加载该级的录音（回顾模式优先用 reviewData）
-  const displayAudioReference = isReview
-    ? (reviewAudios.get(currentIdx)?.audioUrl ?? null)
-    : (levelRecordings.get(currentIdx)?.audioUrl ?? null)
+  const displayAudioReference = (isReview ? restoredAudios : levelRecordings).get(currentIdx)?.audioUrl
+    ?? levelRecordings.get(currentIdx)?.audioUrl
+    ?? null
 
   const displayAudioUrl = useRecordingPlaybackUrl(displayAudioReference)
 
-  const doneLevelAudios = isReview ? reviewAudios : levelRecordings
+  const doneLevelAudios = restoredAudios.size > 0 ? restoredAudios : levelRecordings
+
+  const header = !hideHeader ? (
+    <div className="flex items-center gap-2">
+      <Badge variant="secondary" className="gap-1 border-0 text-[10px] shadow-none">
+        <Split className="size-3" />
+        {t('practiceSession.sentenceDecomposition')}
+      </Badge>
+      <Badge variant="outline" className="border-0 bg-muted/50 text-[10px] shadow-none">{title}</Badge>
+      <span className="ml-auto text-[10px] text-muted-foreground">
+        {isDone ? totalLevels : current?.level}/{totalLevels}
+      </span>
+    </div>
+  ) : null
 
   // 全部完成
   if (isDone) {
     return (
-      <Card className="border-0 bg-muted/30 shadow-none">
-        <CardContent className="flex flex-col items-center gap-3 py-6">
-          {/* <CheckCircle2 className="size-10 text-green-500" /> */}
-          {/* <p className="text-sm font-semibold text-foreground">已掌握完整长句</p>
-          <div className="w-full rounded-md bg-muted/50 px-4 py-2">
-            <p className="text-sm text-foreground">{levels[totalLevels - 1].en}</p>
-            <p className="mt-0.5 text-[11px] text-muted-foreground">{levels[totalLevels - 1].zh}</p>
-          </div> */}
-          <div className="w-full space-y-2">
-            {levels.map((level, idx) => {
-              const audioUrl = doneLevelAudios.get(idx)?.audioUrl ?? null
-              return (
-                <div key={`${level.level}-${idx}`} className="rounded-md bg-muted/40 px-3 py-2">
-                  <div className="flex items-start justify-between gap-3">
-                    <div className="min-w-0">
-                      <p className="text-[10px] font-medium text-muted-foreground">
-                        第 {level.level} 级 · {level.label}
-                      </p>
-                      <p className="mt-0.5 text-sm font-medium leading-relaxed text-foreground">{level.en}</p>
-                      <p className="mt-0.5 text-[11px] text-muted-foreground">{level.zh}</p>
-                    </div>
+      <div className="space-y-2.5">
+        {header}
+        <Progress value={100} className="h-1" />
+        <div className="space-y-2">
+          {levels.map((level, idx) => {
+            const audioUrl = doneLevelAudios.get(idx)?.audioUrl ?? null
+            const playing = overviewPlayingIdx === idx
+            return (
+              <div key={`${level.level}-${idx}`} className="rounded-lg bg-muted/20 px-3 py-2.5">
+                <div className="flex items-start justify-between gap-3">
+                  <div className="min-w-0">
+                    <p className="text-[10px] font-medium text-muted-foreground">
+                      第 {level.level} 级 · {level.label}
+                    </p>
+                    <p className="mt-0.5 text-sm font-medium leading-relaxed text-foreground">{level.en}</p>
+                    <p className="mt-0.5 text-[11px] text-muted-foreground">{level.zh}</p>
+                  </div>
+                  <div className="flex shrink-0 items-center gap-1.5">
+                    {(level.audioUrl || level.audioAssetId) && (
+                      <Button
+                        type="button"
+                        variant="ghost"
+                        size="icon-sm"
+                        className="size-8 rounded-full"
+                        title={t('practiceSession.warmupDrill.playAudio')}
+                        onClick={() => {
+                          pauseOverviewAudios()
+                          void exerciseAudio.play(level.audioUrl, level.audioAssetId, 'warmup_audio')
+                        }}
+                      >
+                        <Play className="size-3.5" />
+                      </Button>
+                    )}
                     {audioUrl && (
-                      <Badge variant="secondary" className="shrink-0 text-[10px]">已录音</Badge>
+                      <button
+                        type="button"
+                        onClick={() => toggleOverviewPlay(idx)}
+                        aria-label={playing ? t('vnSettings.pausePlayback') : t('vnSettings.playbackRecording')}
+                        title={playing ? t('vnSettings.pausePlayback') : t('vnSettings.playbackRecording')}
+                        className="flex size-8 shrink-0 items-center justify-center rounded-full bg-muted text-muted-foreground transition-colors hover:bg-primary/10 hover:text-primary"
+                      >
+                        {playing ? <Pause className="size-3.5" /> : <Play className="size-3.5 ml-0.5" />}
+                      </button>
                     )}
                   </div>
-                  {audioUrl && (
-                    // biome-ignore lint/a11y/useMediaCaption: short self-recording replay
-                    <RecordingAudio src={audioUrl} controls preload="metadata" className="mt-2 h-8 w-full" />
-                  )}
                 </div>
-              )
-            })}
-          </div>
-          <Button
-            size="default"
-            variant="ghost"
-            className="mt-1 gap-1.5 border-0 bg-primary/10 text-sm text-primary shadow-none hover:bg-primary/16 hover:text-primary"
-            onClick={goBack}
-          >
-            <ChevronLeft className="size-4" />
-            上一级
+                {audioUrl && (
+                  // biome-ignore lint/a11y/useMediaCaption: short self-recording replay
+                  <RecordingAudio
+                    ref={(node) => {
+                      if (node) overviewAudioRefs.current.set(idx, node)
+                      else overviewAudioRefs.current.delete(idx)
+                    }}
+                    src={audioUrl}
+                    preload="metadata"
+                    className="hidden"
+                    onEnded={() => setOverviewPlayingIdx((current) => (current === idx ? null : current))}
+                    onPause={() => setOverviewPlayingIdx((current) => (current === idx ? null : current))}
+                    onPlay={() => {
+                      exerciseAudio.stop()
+                      pauseOverviewAudios(idx)
+                      setOverviewPlayingIdx(idx)
+                    }}
+                  />
+                )}
+              </div>
+            )
+          })}
+        </div>
+        {!reviewData && (
+          <Button className="min-h-9 w-full gap-1.5 rounded-xl border-0 bg-foreground/10 text-foreground shadow-none hover:bg-foreground/15 hover:text-foreground" size="sm" variant="ghost" onClick={retryCurrent}>
+            <Repeat2 className="size-3.5" />
+            {t('practiceSession.warmupDrill.retryCurrent')}
           </Button>
-        </CardContent>
-      </Card>
+        )}
+      </div>
     )
   }
 
@@ -284,7 +415,7 @@ export function SentenceDecompositionCard({
 
   // 构建上一级展示文字（高亮当前新增部分）
   const renderPreviousLine = previous ? (
-    <div className="rounded-md bg-muted/60 px-3 py-2">
+    <div className="rounded-lg bg-muted/20 px-3 py-2.5">
       <p className="text-[10px] text-muted-foreground mb-0.5">{t('practiceSession.previousLevel')}</p>
       <p className="text-sm text-foreground/60">{previous.en}</p>
       <p className="text-[11px] text-muted-foreground/60 mt-0.5">{previous.zh}</p>
@@ -313,14 +444,7 @@ export function SentenceDecompositionCard({
 
   return (
     <div className="space-y-2.5">
-      {/* Header */}
-      {!hideHeader && (
-        <div className="flex items-center gap-2">
-          <Badge variant="secondary" className="text-[10px]">{t('practiceSession.sentenceDecomposition')}</Badge>
-          <Badge variant="outline" className="text-[10px]">{title}</Badge>
-          <span className="ml-auto text-[10px] text-muted-foreground">{current.level}/{totalLevels}</span>
-        </div>
-      )}
+      {header}
 
       {/* Progress */}
       <Progress value={(current.level / totalLevels) * 100} className="h-1" />
@@ -334,7 +458,7 @@ export function SentenceDecompositionCard({
       {renderPreviousLine}
 
       {/* 本级 — 高亮新增 */}
-      <div className="rounded-md bg-primary/[0.04] px-3 py-2">
+      <div className="rounded-lg bg-primary/[0.04] px-3 py-2.5">
         <div className="flex items-start gap-2">
           <div className="min-w-0 flex-1">{renderCurrentLine()}</div>
           {(current.audioUrl || current.audioAssetId) && (
@@ -344,7 +468,11 @@ export function SentenceDecompositionCard({
               size="icon-sm"
               className="size-8 shrink-0 rounded-full"
               title={t('practiceSession.warmupDrill.playAudio')}
-              onClick={() => exerciseAudio.play(current.audioUrl, current.audioAssetId, 'warmup_audio')}
+              onClick={() => {
+                audioRef.current?.pause()
+                setIsPlaying(false)
+                void exerciseAudio.play(current.audioUrl, current.audioAssetId, 'warmup_audio')
+              }}
             >
               <Play className="size-3.5" />
             </Button>
@@ -391,6 +519,8 @@ export function SentenceDecompositionCard({
             <button
               type="button"
               onClick={togglePlay}
+              aria-label={isPlaying ? t('vnSettings.pausePlayback') : t('vnSettings.playbackRecording')}
+              title={isPlaying ? t('vnSettings.pausePlayback') : t('vnSettings.playbackRecording')}
               className="flex size-8 shrink-0 items-center justify-center rounded-full bg-muted text-muted-foreground transition-colors hover:bg-primary/10 hover:text-primary"
             >
               {isPlaying ? <Pause className="size-3.5" /> : <Play className="size-3.5 ml-0.5" />}

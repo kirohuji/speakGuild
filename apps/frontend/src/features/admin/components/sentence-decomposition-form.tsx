@@ -157,7 +157,7 @@ export function SentenceDecompositionForm({ value, onChange, onDelete, chunks = 
         keyword: local.fullSentence,
         sentence: local.fullSentence,
         zh: local.fullSentenceZh,
-        count: 5,
+        count: 3,
         ...(generationContext ?? {}),
       })
       if (res?.levels?.length) {

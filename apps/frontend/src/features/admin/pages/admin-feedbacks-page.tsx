@@ -7,6 +7,7 @@ import { Skeleton } from '@/components/ui/skeleton'
 import { Dialog, DialogContent, DialogHeader, DialogTitle } from '@/components/ui/dialog'
 import { Select, SelectItem } from '@/components/ui/select'
 import { Tabs, TabsContent, TabsList, TabsTrigger } from '@/components/ui/tabs'
+import { JsonPreview } from '@/components/common/json-preview'
 import { getAllFeedbacks, notifyFeedbackStatsChanged, updateFeedback, replyFeedback } from '@/features/feedback/api'
 import type { FeedbackResult } from '@/features/feedback/api'
 import {
@@ -59,14 +60,41 @@ const ISSUE_TYPE_MAP: Record<string, string> = {
 
 const PAGE_SIZES = [10, 20, 50]
 
-function SnapshotBlock({ title, value }: { title: string; value: unknown }) {
+const SNAPSHOT_SECTIONS = [
+  { key: 'verify', title: '核实结果', field: 'verifyResult' },
+  { key: 'context', title: '上报上下文', field: 'context' },
+  { key: 'before', title: '修复前', field: 'beforeSnapshot' },
+  { key: 'after', title: '修复后', field: 'afterSnapshot' },
+] as const
+
+function SnapshotTabs({
+  issue,
+}: {
+  issue: ContentIssueResult
+}) {
   return (
-    <div className="min-w-0">
-      <p className="mb-1 text-xs text-muted-foreground">{title}</p>
-      <pre className="max-h-40 overflow-auto rounded-lg bg-muted/40 p-2.5 text-[11px] leading-relaxed whitespace-pre-wrap break-all">
-        {value == null ? '—' : JSON.stringify(value, null, 2)}
-      </pre>
-    </div>
+    <Tabs key={issue.id} defaultValue="verify" className="flex min-h-0 flex-1 flex-col">
+      <TabsList className="h-8 w-full shrink-0 justify-start overflow-x-auto">
+        {SNAPSHOT_SECTIONS.map((section) => (
+          <TabsTrigger key={section.key} value={section.key} className="px-2.5 text-xs">
+            {section.title}
+          </TabsTrigger>
+        ))}
+      </TabsList>
+      {SNAPSHOT_SECTIONS.map((section) => (
+        <TabsContent
+          key={section.key}
+          value={section.key}
+          className="mt-2 min-h-0 flex-1 overflow-hidden data-[state=inactive]:hidden"
+        >
+          <JsonPreview
+            key={`${issue.id}-${section.key}-${issue.updatedAt}`}
+            value={issue[section.field]}
+            className="h-full"
+          />
+        </TabsContent>
+      ))}
+    </Tabs>
   )
 }
 
@@ -636,14 +664,14 @@ export function AdminFeedbacksPage() {
       </Dialog>
 
       <Dialog open={!!selectedIssue} onOpenChange={(v) => { if (!v) { setSelectedIssue(null); setIssueActionLoading(null) } }}>
-        <DialogContent className="max-w-5xl">
+        <DialogContent className="flex h-[90vh] max-h-[90vh] max-w-5xl flex-col overflow-hidden">
           <DialogHeader>
             <DialogTitle>内容纠错详情</DialogTitle>
           </DialogHeader>
           {selectedIssue && (
-            <div className="mt-2 grid max-h-[75vh] gap-5 md:grid-cols-2">
+            <div className="mt-2 grid min-h-0 flex-1 gap-4 overflow-y-auto md:grid-cols-[minmax(14rem,0.62fr)_minmax(0,1.38fr)] md:overflow-hidden">
               {/* 左：坐标与操作 */}
-              <div className="flex min-h-0 flex-col gap-3 overflow-y-auto pr-1 md:border-r md:border-border/60 md:pr-5">
+              <div className="flex min-h-0 flex-col gap-3 overflow-y-auto pr-1 md:border-r md:border-border/60 md:pr-4">
                 <div className="flex flex-wrap items-center gap-2">
                   <Badge variant="outline">{selectedIssue.surface === 'practice' ? '练习' : '洞察'}</Badge>
                   <Badge variant="outline">{ISSUE_TYPE_MAP[selectedIssue.issueType] || selectedIssue.issueType}</Badge>
@@ -706,11 +734,8 @@ export function AdminFeedbacksPage() {
               </div>
 
               {/* 右：核实与快照 */}
-              <div className="flex min-h-0 flex-col gap-3 overflow-y-auto pl-0 md:pl-1">
-                <SnapshotBlock title="核实结果" value={selectedIssue.verifyResult} />
-                <SnapshotBlock title="上报上下文" value={selectedIssue.context} />
-                <SnapshotBlock title="修复前" value={selectedIssue.beforeSnapshot} />
-                <SnapshotBlock title="修复后" value={selectedIssue.afterSnapshot} />
+              <div className="flex min-h-0 flex-col overflow-hidden pl-0 md:pl-1">
+                <SnapshotTabs issue={selectedIssue} />
               </div>
             </div>
           )}

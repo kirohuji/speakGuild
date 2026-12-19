@@ -796,7 +796,7 @@ export function TodayTaskPage() {
                 stepId={sid}
                 onAttempt={(attempt) => { void handleAttempt(attempt) }}
                 hideHeader
-                reviewData={historicalReview ? { levelAudios: null } : null}
+                reviewData={historicalReview ? { levelAudios: savedRecord?.levelAudios ?? null } : null}
               />
             ),
         }
