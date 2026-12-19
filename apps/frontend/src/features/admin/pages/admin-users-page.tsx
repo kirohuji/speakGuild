@@ -1,5 +1,6 @@
 import { MembershipEditor } from '@/features/admin/components/membership-editor'
 import { ClientLogDialog } from '@/features/admin/components/client-log-dialog'
+import { UserLearningNotebooksPanel } from '@/features/admin/components/user-learning-notebooks-panel'
 import React, { useEffect, useState, useCallback, useRef } from 'react';
 import { useNavigate } from 'react-router-dom';
 import {
@@ -1467,8 +1468,9 @@ function UserRow({
               <section className="flex min-h-0 flex-col">
                 <Tabs defaultValue="learning" className="flex min-h-0 flex-1 flex-col">
                   <div className="border-b px-5 py-3">
-                    <TabsList className="grid w-full max-w-3xl grid-cols-5">
+                    <TabsList className="grid w-full max-w-4xl grid-cols-3 sm:grid-cols-6">
                       <TabsTrigger value="learning">学习追踪</TabsTrigger>
+                      <TabsTrigger value="notebooks">学习本</TabsTrigger>
                       <TabsTrigger value="access">设备账号</TabsTrigger>
                       <TabsTrigger value="sync">同步记录</TabsTrigger>
                       <TabsTrigger value="ota">内测配置</TabsTrigger>
@@ -1809,6 +1811,10 @@ function UserRow({
                           />
                         )}
                       </div>
+                    </TabsContent>
+
+                    <TabsContent value="notebooks" className="m-0 h-full">
+                      <UserLearningNotebooksPanel userId={detail.id} />
                     </TabsContent>
 
                     <TabsContent value="ota" className="m-0 space-y-4">

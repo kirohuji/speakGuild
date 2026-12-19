@@ -48,6 +48,7 @@ import {
   usePracticeDesktopHotkeys,
 } from '@/features/practice/lib/use-practice-desktop-hotkeys'
 import { useOfflineSyncStore } from '@/stores/offline-sync.store'
+import { useLearningStore } from '@/stores/learning.store'
 import { useOnlineStatus } from '@/hooks/use-online-status'
 import { localDateKey } from '@/lib/date/calendar-date'
 import { ContentIssueDialog } from '@/features/feedback/components/content-issue-dialog'
@@ -297,6 +298,9 @@ export function TodayTaskPage() {
   const lastSyncedAt = useOfflineSyncStore((s) => s.lastSyncedAt)
   // 登录后后台恢复未完成前，不创建新的今日 run，避免覆盖云端进度。
   const loginRestorePending = useOfflineSyncStore((s) => s.loginRestorePending)
+  // 学习包安装后的按包恢复完成前，不排新题，避免覆盖云端今日进度。
+  const packProgressRestorePending = useLearningStore((s) => s.packProgressRestorePending)
+  const todayRestorePending = loginRestorePending || packProgressRestorePending
   // 只有 pull 实际带回当前 run，才有资格被视为“今日任务更新”。
   const lastPulledDailyPracticeRunIds = useOfflineSyncStore((s) => s.lastPulledDailyPracticeRunIds)
   // 只订阅页面真正用到的字段（浅比较）：状态机里与渲染无关的字段变化不再触发整页重渲染。
@@ -400,7 +404,7 @@ export function TodayTaskPage() {
   const displayedReviewDebtCount = reviewDebtCount ?? plan?.availableReviewCount ?? 0
 
   useEffect(() => {
-    if (loginRestorePending) return
+    if (todayRestorePending) return
     if (currentPlanReusable) return
     // 命中内存缓存：同步还原目标模式的计划 / 状态机 / 热身会话，不清空、不重新 hydrate，
     // 切换「今日复习 ↔ 今日练习」不再出现 loading。校验在 store 内后台完成。
@@ -416,13 +420,13 @@ export function TodayTaskPage() {
     loadToday(targetPackId, targetDate, planMode, false)
       .then(() => { if (cancelled) return })
     return () => { cancelled = true }
-  }, [activateCachedPlan, clearWarmupSession, currentPlanReusable, loadToday, loginRestorePending, targetPackId, targetDate, planMode])
+  }, [activateCachedPlan, clearWarmupSession, currentPlanReusable, loadToday, todayRestorePending, targetPackId, targetDate, planMode])
 
   // 当前模式加载完成后，在应用空闲时预热另一个模式：随后点 Tab 命中缓存、同步切换。
   // 抽屉打开（正在作答）时不做，避免和作答争抢主线程/数据库。
   const planReadyMode = plan && !loading ? plan.mode : null
   useEffect(() => {
-    if (!planReadyMode || planReadyMode !== planMode || loginRestorePending || drawerOpen) return
+    if (!planReadyMode || planReadyMode !== planMode || todayRestorePending || drawerOpen) return
     const other: DailyPracticePlanMode = planMode === 'review' ? 'practice' : 'review'
     const run = () => { void prewarmMode(targetPackId, targetDate, other) }
     const idle = (window as any).requestIdleCallback as undefined | ((cb: () => void, opts?: { timeout: number }) => number)
@@ -432,7 +436,7 @@ export function TodayTaskPage() {
     }
     const handle = window.setTimeout(run, 800)
     return () => window.clearTimeout(handle)
-  }, [drawerOpen, loginRestorePending, planMode, planReadyMode, prewarmMode, targetDate, targetPackId, plan?.runId])
+  }, [drawerOpen, todayRestorePending, planMode, planReadyMode, prewarmMode, targetDate, targetPackId, plan?.runId])
 
   // 后台校验发现缓存过期并重建后，需要重新恢复热身会话。
   useEffect(() => {
@@ -1474,7 +1478,7 @@ export function TodayTaskPage() {
   })
 
   // ── 加载态：登录恢复中，或无缓存数据时展示 ──
-  if ((loginRestorePending || loading) && !plan) {
+  if ((todayRestorePending || loading) && !plan) {
     return (
       <div className={cn(isMobile ? 'mx-auto max-w-2xl px-4 pb-[calc(7rem+env(safe-area-inset-bottom,0px))] pt-3' : 'w-full pb-2', isMobile && 'md:pb-24')} data-spotlight="today-overview">
         <div className="rounded-lg bg-muted/30 px-5 py-6">
@@ -1484,10 +1488,10 @@ export function TodayTaskPage() {
             </div>
             <div className="min-w-0 flex-1">
               <p className="text-sm font-medium text-foreground">
-                {loginRestorePending ? t('todayTask.restoringProgress') : t('todayTask.fetchingPlan')}
+                {todayRestorePending ? t('todayTask.restoringProgress') : t('todayTask.fetchingPlan')}
               </p>
               <p className="mt-0.5 text-xs leading-5 text-muted-foreground">
-                {loginRestorePending ? t('todayTask.restoringProgressHint') : t('todayTask.fetchingPlanHint')}
+                {todayRestorePending ? t('todayTask.restoringProgressHint') : t('todayTask.fetchingPlanHint')}
               </p>
             </div>
           </div>
@@ -1497,7 +1501,7 @@ export function TodayTaskPage() {
   }
 
   // ── 空态 ──
-  if (error || (!loading && !loginRestorePending && !plan)) {
+  if (error || (!loading && !todayRestorePending && !plan)) {
     return (
       <div className={cn(isMobile ? 'mx-auto max-w-2xl px-4 pb-[calc(7rem+env(safe-area-inset-bottom,0px))] pt-3' : 'w-full pb-2', isMobile && 'md:pb-24')} data-spotlight="today-overview">
         <div className="flex flex-col items-center justify-center py-16 text-center">

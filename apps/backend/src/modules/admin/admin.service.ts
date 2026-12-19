@@ -1,10 +1,15 @@
 import { UpdateMembershipDto } from './dto/update-membership.dto';
 import { Injectable, NotFoundException, ForbiddenException, BadRequestException } from '@nestjs/common';
+import { ExpressionType } from '@prisma/client';
 import { PrismaService } from '../../common/prisma/prisma.service';
 import { PaginationDto, toPageResult } from '../../common/dto/pagination.dto';
 import { LearningStatisticsService } from '../../common/learning-statistics/learning-statistics.service';
 import { UpdateUserRoleDto } from './dto/update-user-role.dto';
 import { UpdateUserOtaTestDto } from './dto/update-user-ota-test.dto';
+import {
+  ListUserLearningNotebookItemsDto,
+  ListUserLearningNotebooksDto,
+} from './dto/list-user-learning-notebooks.dto';
 import { NotificationGateway } from '../notification/notification.gateway';
 import { RevenueCatService } from '../pay/revenuecat/revenuecat.service';
 import { FileAssetsService } from '../file-assets/file-assets.service';
@@ -675,6 +680,164 @@ export class AdminService {
     ]);
 
     return { list, total, page, pageSize };
+  }
+
+  async getUserLearningNotebooks(userId: string, query: ListUserLearningNotebooksDto) {
+    const user = await this.prisma.user.findUnique({ where: { id: userId }, select: { id: true } });
+    if (!user) throw new NotFoundException('用户不存在');
+
+    const page = query.page ?? 1;
+    const pageSize = Math.min(query.pageSize ?? 20, 100);
+    const includeDeleted = query.includeDeleted !== false;
+    const keyword = query.keyword?.trim();
+    const where = {
+      userId,
+      ...(includeDeleted ? {} : { deletedAt: null }),
+      ...(keyword ? { name: { contains: keyword, mode: 'insensitive' as const } } : {}),
+    };
+
+    const [notebooks, total] = await this.prisma.$transaction([
+      this.prisma.learningNotebook.findMany({
+        where,
+        orderBy: [{ kind: 'asc' }, { sortOrder: 'asc' }, { createdAt: 'asc' }],
+        skip: (page - 1) * pageSize,
+        take: pageSize,
+      }),
+      this.prisma.learningNotebook.count({ where }),
+    ]);
+
+    const notebookIds = notebooks.map((notebook) => notebook.id);
+    const items = notebookIds.length
+      ? await this.prisma.learningNotebookItem.findMany({
+          where: {
+            notebookId: { in: notebookIds },
+            ...(includeDeleted ? {} : { deletedAt: null, expressionItem: { deletedAt: null } }),
+          },
+          select: {
+            notebookId: true,
+            deletedAt: true,
+            expressionItem: { select: { type: true, deletedAt: true } },
+          },
+        })
+      : [];
+
+    const countsByNotebook = new Map<string, { total: number; word: number; chunk: number; pattern: number; deleted: number }>();
+    for (const notebook of notebooks) {
+      countsByNotebook.set(notebook.id, { total: 0, word: 0, chunk: 0, pattern: 0, deleted: 0 });
+    }
+    for (const item of items) {
+      const counts = countsByNotebook.get(item.notebookId);
+      if (!counts) continue;
+      const deleted = Boolean(item.deletedAt || item.expressionItem.deletedAt);
+      if (deleted) counts.deleted += 1;
+      if (!includeDeleted && deleted) continue;
+      counts.total += 1;
+      if (item.expressionItem.type === 'word') counts.word += 1;
+      else if (item.expressionItem.type === 'chunk') counts.chunk += 1;
+      else counts.pattern += 1;
+    }
+
+    return {
+      list: notebooks.map((notebook) => ({
+        ...notebook,
+        counts: countsByNotebook.get(notebook.id) ?? { total: 0, word: 0, chunk: 0, pattern: 0, deleted: 0 },
+      })),
+      total,
+      page,
+      pageSize,
+    };
+  }
+
+  async getUserLearningNotebookItems(
+    userId: string,
+    notebookId: string,
+    query: ListUserLearningNotebookItemsDto,
+  ) {
+    const notebook = await this.prisma.learningNotebook.findFirst({
+      where: { id: notebookId, userId },
+      select: { id: true, name: true, kind: true, deletedAt: true },
+    });
+    if (!notebook) throw new NotFoundException('学习本不存在');
+
+    const page = query.page ?? 1;
+    const pageSize = Math.min(query.pageSize ?? 20, 100);
+    const includeDeleted = query.includeDeleted !== false;
+    const keyword = query.keyword?.trim();
+    const typeFilter =
+      query.type === 'word' || query.type === 'chunk'
+        ? { type: query.type }
+        : query.type === 'pattern'
+          ? { type: { notIn: [ExpressionType.word, ExpressionType.chunk] } }
+          : {};
+
+    const where = {
+      notebookId,
+      ...(includeDeleted ? {} : { deletedAt: null }),
+      expressionItem: {
+        userId,
+        ...(includeDeleted ? {} : { deletedAt: null }),
+        ...typeFilter,
+        ...(keyword
+          ? {
+              OR: [
+                { original: { contains: keyword, mode: 'insensitive' as const } },
+                { corrected: { contains: keyword, mode: 'insensitive' as const } },
+                { chunkText: { contains: keyword, mode: 'insensitive' as const } },
+                { sceneName: { contains: keyword, mode: 'insensitive' as const } },
+              ],
+            }
+          : {}),
+      },
+    };
+
+    const [rows, total] = await this.prisma.$transaction([
+      this.prisma.learningNotebookItem.findMany({
+        where,
+        include: {
+          expressionItem: {
+            select: {
+              id: true,
+              type: true,
+              original: true,
+              corrected: true,
+              chunkText: true,
+              sceneName: true,
+              sourceType: true,
+              sourceId: true,
+              createdAt: true,
+              updatedAt: true,
+              deletedAt: true,
+            },
+          },
+        },
+        orderBy: { updatedAt: 'desc' },
+        skip: (page - 1) * pageSize,
+        take: pageSize,
+      }),
+      this.prisma.learningNotebookItem.count({ where }),
+    ]);
+
+    return {
+      notebook,
+      list: rows.map((row) => ({
+        id: row.id,
+        notebookId: row.notebookId,
+        expressionItemId: row.expressionItemId,
+        masteryStatus: row.masteryStatus,
+        reviewCount: row.reviewCount,
+        intervalDays: row.intervalDays,
+        lastReviewedAt: row.lastReviewedAt,
+        nextReviewAt: row.nextReviewAt,
+        version: row.version,
+        createdAt: row.createdAt,
+        updatedAt: row.updatedAt,
+        deletedAt: row.deletedAt,
+        expression: row.expressionItem,
+      })),
+      total,
+      page,
+      pageSize,
+    };
   }
 
   async updateUserOtaTest(userId: string, dto: UpdateUserOtaTestDto) {

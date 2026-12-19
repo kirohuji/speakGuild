@@ -313,22 +313,14 @@ export function LearningPackDownloadDrawer({
                 <div className="space-y-2">
                   <div className="flex items-center justify-between gap-3 text-muted-foreground">
                     <span>{task.kind === 'uninstall' ? t('learning.packTaskCurrentStep') : t('learning.packTaskCurrentResource')}</span>
-                    {secondaryCount ? (
-                      <span className="tabular-nums">{secondaryCount}</span>
-                    ) : null}
                   </div>
                   <code
                     title={task.kind === 'uninstall' ? undefined : (task.currentItem ?? undefined)}
                     className="block truncate rounded-md bg-muted px-2 py-1.5 font-mono text-[11px] text-foreground"
                   >
                     {task.kind === 'uninstall'
-                      ? [
-                          task.stepLabel || task.step || t('learning.packTaskWaiting'),
-                          secondaryCount,
-                        ].filter(Boolean).join(' · ')
-                      : task.step === 'downloading' && secondaryCount
-                        ? secondaryCount
-                        : (compactPath(task.currentItem) || task.step || t('learning.packTaskWaiting'))}
+                      ? (task.stepLabel || task.step || t('learning.packTaskWaiting'))
+                      : (compactPath(task.currentItem) || task.stepLabel || task.step || t('learning.packTaskWaiting'))}
                   </code>
                   {task.kind === 'uninstall' && task.status === 'paused' && (
                     <Button

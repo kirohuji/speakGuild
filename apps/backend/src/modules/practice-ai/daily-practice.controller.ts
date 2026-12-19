@@ -12,9 +12,9 @@ export class DailyPracticeController {
   ) {}
 
   @Post('progress')
-  async progress(@Req() req: Request, @Body() body: { itemIds?: string[] }) {
+  async progress(@Req() req: Request, @Body() body: { itemIds?: string[]; packId?: string }) {
     const session = await requireAuthSession(req);
-    return this.service.getProgress(session.user.id, body.itemIds);
+    return this.service.getProgress(session.user.id, body.itemIds, body.packId);
   }
 
   /**
@@ -26,8 +26,8 @@ export class DailyPracticeController {
   async currentRun(
     @Req() req: Request,
     @Query('date') date: string,
-    @Query('mode') mode: 'practice' | 'review',
-    @Query('scope') scope: 'single' | 'mixed',
+    @Query('mode') mode?: 'practice' | 'review',
+    @Query('scope') scope?: 'single' | 'mixed',
     @Query('packId') packId?: string,
   ) {
     const session = await requireAuthSession(req);

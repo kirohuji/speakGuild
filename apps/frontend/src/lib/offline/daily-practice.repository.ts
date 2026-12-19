@@ -631,11 +631,15 @@ async function readPendingAttemptItemIds(): Promise<Set<string>> {
   )
 }
 
-export async function pullRemoteDailyProgress(itemIds?: string[]): Promise<boolean> {
+export async function pullRemoteDailyProgress(itemIds?: string[], packId?: string): Promise<boolean> {
   try {
-    const isFullPull = !itemIds?.length
+    const scopedPackId = packId?.trim() || undefined
+    // Pack-scoped pulls are not a full snapshot: never prune other packs' items.
+    const isFullPull = !itemIds?.length && !scopedPackId
     const pendingBefore = await readPendingAttemptItemIds()
-    const remote = await dailyPracticeApi.progress(itemIds)
+    const remote = scopedPackId
+      ? await dailyPracticeApi.progress(itemIds, scopedPackId)
+      : await dailyPracticeApi.progress(itemIds)
     if (!Array.isArray(remote?.items)) {
       logger.warn('pullRemoteDailyProgress returned invalid payload', remote)
       return false
@@ -667,6 +671,71 @@ export async function pullRemoteDailyProgress(itemIds?: string[]): Promise<boole
     // 离线或网络错误：保留本地进度，等待下次同步
     logger.warn('pullRemoteDailyProgress failed', error)
     return false
+  }
+}
+
+async function waitForTodayLocalWrites() {
+  try {
+    const { useDailyPracticeStore } = await import('@/stores/daily-practice.store')
+    const deadline = Date.now() + 5000
+    while (useDailyPracticeStore.getState().submitting && Date.now() < deadline) {
+      await new Promise((resolve) => setTimeout(resolve, 30))
+    }
+  } catch {
+    // Store may be unavailable in isolated tests; pending-attempt protection still applies.
+  }
+}
+
+function packAffectsTodayPractice(pack?: { manifest?: { contentMode?: string; packageType?: string } } | null) {
+  const contentMode = pack?.manifest?.contentMode
+  const packageType = pack?.manifest?.packageType
+  return contentMode ? contentMode === 'practice' : packageType !== 'story'
+}
+
+/**
+ * Restore one installed practice pack's item progress and today's runs.
+ * Reuses the same merge rules as login/incremental sync. Throws on network
+ * failure so the install task can retry without rolling back the pack.
+ */
+export async function restorePackDailyPractice(packId: string): Promise<void> {
+  const id = String(packId ?? '').trim()
+  if (!id) return
+
+  const { learningPackService } = await import('./learning-pack.service')
+  const installed = (await learningPackService.listInstalled().catch(() => []))
+    .filter((pack) => pack.status === 'installed')
+  const pack = installed.find((item) => item.packId === id)
+  if (!packAffectsTodayPractice(pack)) return
+
+  await waitForTodayLocalWrites()
+  try {
+    const { offlineSyncService } = await import('./offline-sync.service')
+    await offlineSyncService.flush(new Set(['daily_practice']))
+  } catch (error) {
+    logger.warn('restorePackDailyPractice flush failed', error)
+  }
+
+  const previousActivePackId = await getActivePracticePackId()
+  const pulled = await pullRemoteDailyProgress(undefined, id)
+  if (!pulled) {
+    throw new Error('Failed to restore pack practice progress')
+  }
+
+  const remote = await dailyPracticeApi.currentRun({ date: localDateKey(), packId: id })
+  const runs = Array.isArray(remote?.runs)
+    ? remote.runs
+    : (remote?.run ? [remote.run] : [])
+  for (const run of runs) {
+    await restoreRemoteDailyPracticeRun(run)
+  }
+
+  const installedIds = new Set(installed.map((item) => item.packId))
+  if (
+    previousActivePackId
+    && previousActivePackId !== id
+    && installedIds.has(previousActivePackId)
+  ) {
+    await setActivePracticePackId(previousActivePackId)
   }
 }
 

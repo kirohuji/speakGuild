@@ -22,6 +22,7 @@ export function AdminPagination({
   onPageSizeChange,
   pageSizes = ADMIN_PAGE_SIZES,
   className,
+  compact = false,
 }: {
   total: number
   page: number
@@ -30,6 +31,7 @@ export function AdminPagination({
   onPageSizeChange: (pageSize: number) => void
   pageSizes?: number[]
   className?: string
+  compact?: boolean
 }) {
   const totalPages = getTotalPages(total, pageSize)
   const safePage = Math.min(Math.max(1, page), totalPages)
@@ -38,6 +40,44 @@ export function AdminPagination({
   const numberFormat = new Intl.NumberFormat('zh-CN')
 
   if (total <= 0) return null
+
+  if (compact) {
+    return (
+      <nav
+        aria-label="列表分页"
+        className={cn(
+          'flex items-center justify-between gap-1 border-t border-border/70 bg-muted/10 px-2 py-1.5',
+          className,
+        )}
+      >
+        <Button
+          variant="outline"
+          size="icon"
+          className="size-7 bg-background"
+          aria-label="上一页"
+          title="上一页"
+          disabled={safePage <= 1}
+          onClick={() => onPageChange(safePage - 1)}
+        >
+          <ChevronLeft aria-hidden="true" className="size-3.5" />
+        </Button>
+        <span className="text-[11px] tabular-nums text-muted-foreground">
+          {safePage} / {totalPages}
+        </span>
+        <Button
+          variant="outline"
+          size="icon"
+          className="size-7 bg-background"
+          aria-label="下一页"
+          title="下一页"
+          disabled={safePage >= totalPages}
+          onClick={() => onPageChange(safePage + 1)}
+        >
+          <ChevronRight aria-hidden="true" className="size-3.5" />
+        </Button>
+      </nav>
+    )
+  }
 
   return (
     <nav

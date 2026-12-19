@@ -64,6 +64,8 @@ export function MobileSettingsView({
     setLearningReminderEnabled,
     learningReminderTime,
     setLearningReminderTime,
+    wordPronunciationAccent,
+    setWordPronunciationAccent,
   } = usePreferencesStore()
   const { config } = useConfigStore()
   const isAdmin = session?.user?.role === 'admin'
@@ -347,12 +349,35 @@ export function MobileSettingsView({
         <IosRow
           label={t('settings.randomOrder')}
           subtitle={dailyPracticeRandomOrder ? t('settings.randomOrderOn') : t('settings.randomOrderOff')}
-          last={desktop}
           right={
             <Switch
               checked={dailyPracticeRandomOrder}
               onCheckedChange={setDailyPracticeRandomOrder}
             />
+          }
+        />
+        <IosRow
+          label={t('profile.pronunciationType')}
+          subtitle={wordPronunciationAccent === 'uk' ? t('profile.pronunciationUk') : t('profile.pronunciationUs')}
+          last={desktop}
+          right={
+            <div className="flex rounded-full bg-muted p-0.5">
+              {(['us', 'uk'] as const).map((value) => (
+                <button
+                  key={value}
+                  type="button"
+                  onClick={() => setWordPronunciationAccent(value)}
+                  className={cn(
+                    'h-7 min-w-9 rounded-full px-2 text-xs font-medium transition-colors',
+                    wordPronunciationAccent === value
+                      ? 'bg-primary text-primary-foreground shadow-sm'
+                      : 'text-muted-foreground hover:text-foreground',
+                  )}
+                >
+                  {value === 'uk' ? t('immersivePlayer.settings.accentUk') : t('immersivePlayer.settings.accentUs')}
+                </button>
+              ))}
+            </div>
           }
         />
         {!desktop && isAdmin && (

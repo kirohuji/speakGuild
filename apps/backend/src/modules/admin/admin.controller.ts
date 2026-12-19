@@ -9,6 +9,10 @@ import { PayService } from '../pay/pay.service';
 import { PaginationDto } from '../../common/dto/pagination.dto';
 import { UpdateUserRoleDto } from './dto/update-user-role.dto';
 import { UpdateUserOtaTestDto } from './dto/update-user-ota-test.dto';
+import {
+  ListUserLearningNotebookItemsDto,
+  ListUserLearningNotebooksDto,
+} from './dto/list-user-learning-notebooks.dto';
 import { requireAuthSession } from '../auth/session.util';
 import { ListOperationLogsDto } from '../operation-log/dto/list-operation-logs.dto';
 
@@ -70,6 +74,27 @@ export class AdminController {
   ) {
     await this.requireAdmin(req);
     return this.adminService.getUserSyncHistory(id, pagination, direction);
+  }
+
+  @Get('users/:id/learning-notebooks')
+  async getUserLearningNotebooks(
+    @Req() req: Request,
+    @Param('id') id: string,
+    @Query() query: ListUserLearningNotebooksDto,
+  ) {
+    await this.requireAdmin(req);
+    return this.adminService.getUserLearningNotebooks(id, query);
+  }
+
+  @Get('users/:id/learning-notebooks/:notebookId/items')
+  async getUserLearningNotebookItems(
+    @Req() req: Request,
+    @Param('id') id: string,
+    @Param('notebookId') notebookId: string,
+    @Query() query: ListUserLearningNotebookItemsDto,
+  ) {
+    await this.requireAdmin(req);
+    return this.adminService.getUserLearningNotebookItems(id, notebookId, query);
   }
 
   // ─── 用户操作日志 ──────────────────────────────────────────

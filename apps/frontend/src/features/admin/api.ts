@@ -386,6 +386,101 @@ export async function getUserSyncHistory(
   return get<AdminSyncHistoryResult>(`/admin/users/${id}/sync-history`, params);
 }
 
+export type AdminLearningNotebookKind = 'custom' | 'uncategorized';
+export type AdminLearningNotebookItemType = 'word' | 'chunk' | 'pattern';
+
+export interface AdminLearningNotebook {
+  id: string;
+  userId: string;
+  name: string;
+  kind: AdminLearningNotebookKind;
+  color: string;
+  sortOrder: number;
+  version: number;
+  createdAt: string;
+  updatedAt: string;
+  deletedAt: string | null;
+  counts: {
+    total: number;
+    word: number;
+    chunk: number;
+    pattern: number;
+    deleted: number;
+  };
+}
+
+export interface AdminLearningNotebookListResult {
+  list: AdminLearningNotebook[];
+  total: number;
+  page: number;
+  pageSize: number;
+}
+
+export interface AdminLearningNotebookItem {
+  id: string;
+  notebookId: string;
+  expressionItemId: string;
+  masteryStatus: string;
+  reviewCount: number;
+  intervalDays: number;
+  lastReviewedAt: string | null;
+  nextReviewAt: string | null;
+  version: number;
+  createdAt: string;
+  updatedAt: string;
+  deletedAt: string | null;
+  expression: {
+    id: string;
+    type: string;
+    original: string | null;
+    corrected: string | null;
+    chunkText: string | null;
+    sceneName: string | null;
+    sourceType: string | null;
+    sourceId: string | null;
+    createdAt: string;
+    updatedAt: string;
+    deletedAt: string | null;
+  };
+}
+
+export interface AdminLearningNotebookItemsResult {
+  notebook: {
+    id: string;
+    name: string;
+    kind: AdminLearningNotebookKind;
+    deletedAt: string | null;
+  };
+  list: AdminLearningNotebookItem[];
+  total: number;
+  page: number;
+  pageSize: number;
+}
+
+export async function getUserLearningNotebooks(
+  id: string,
+  params: { page?: number; pageSize?: number; keyword?: string; includeDeleted?: boolean },
+) {
+  return get<AdminLearningNotebookListResult>(`/admin/users/${id}/learning-notebooks`, params);
+}
+
+export async function getUserLearningNotebookItems(
+  id: string,
+  notebookId: string,
+  params: {
+    page?: number;
+    pageSize?: number;
+    keyword?: string;
+    includeDeleted?: boolean;
+    type?: AdminLearningNotebookItemType;
+  },
+) {
+  return get<AdminLearningNotebookItemsResult>(
+    `/admin/users/${id}/learning-notebooks/${notebookId}/items`,
+    params,
+  );
+}
+
 export async function getUserLearningOverview(id: string, date?: string) {
   return get<AdminUserLearningOverview>(
     `/admin/users/${id}/learning-overview`,

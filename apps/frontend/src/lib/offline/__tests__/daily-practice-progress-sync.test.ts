@@ -161,6 +161,33 @@ describe('pullRemoteDailyProgress', () => {
     expect(rows.map((row) => row.itemId)).toEqual(['pending-a'])
   })
 
+  it('writes pack-scoped remote progress without pruning other packs or pending items', async () => {
+    await state.db.putMany('daily_practice_items', [
+      makeProgress('pack-a-old', { packId: 'pack-a', intervalDays: 1 }),
+      makeProgress('pack-b-keep', { packId: 'pack-b', intervalDays: 4 }),
+      makeProgress('pack-a-pending', { packId: 'pack-a', intervalDays: 9 }),
+    ])
+    await state.db.put('daily_practice_attempts', makeAttempt('pack-a-pending', 'pending'))
+    state.progressApi.mockResolvedValue({
+      items: [
+        makeProgress('pack-a-old', { packId: 'pack-a', intervalDays: 6 }),
+        makeProgress('pack-a-new', { packId: 'pack-a', intervalDays: 2 }),
+        makeProgress('pack-a-pending', { packId: 'pack-a', intervalDays: 1 }),
+      ],
+    })
+
+    expect(await pullRemoteDailyProgress(undefined, 'pack-a')).toBe(true)
+    expect(state.progressApi).toHaveBeenCalledWith(undefined, 'pack-a')
+
+    const rows = await state.db.list('daily_practice_items') as DailyPracticeProgress[]
+    const byId = new Map(rows.map((row) => [row.itemId, row]))
+    expect([...byId.keys()].sort()).toEqual(['pack-a-new', 'pack-a-old', 'pack-a-pending', 'pack-b-keep'])
+    expect(byId.get('pack-a-old')?.intervalDays).toBe(6)
+    expect(byId.get('pack-a-new')?.intervalDays).toBe(2)
+    expect(byId.get('pack-a-pending')?.intervalDays).toBe(9)
+    expect(byId.get('pack-b-keep')?.intervalDays).toBe(4)
+  })
+
   it('never deletes local items when called with explicit itemIds (partial pull)', async () => {
     await state.db.putMany('daily_practice_items', [
       makeProgress('item-a', { intervalDays: 1 }),

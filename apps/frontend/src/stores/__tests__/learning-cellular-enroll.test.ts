@@ -96,6 +96,10 @@ vi.mock('@/features/learning/api/learning-api', () => ({
   MAX_CONCURRENT_LEARNING_UNITS: 5,
 }))
 
+vi.mock('@/lib/offline/daily-practice.repository', () => ({
+  restorePackDailyPractice: vi.fn(async () => undefined),
+}))
+
 vi.mock('@/lib/offline', () => ({
   learningRepository: {
     enrollUnit: (...args: unknown[]) => mocks.enrollRepo(...args),

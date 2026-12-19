@@ -10,6 +10,7 @@ import { refreshLearningBadgeFromTodayRun } from '@/lib/native/learning-reminder
 import { syncOutbox } from '@/lib/offline/sync-outbox'
 import { localDateKey } from '@/lib/date/calendar-date'
 import { useOfflineSyncStore } from '@/stores/offline-sync.store'
+import { isPackProgressRestorePending } from '@/lib/offline/pack-progress-restore-state'
 import {
   captureTodayPracticeSnapshot,
   deriveTodayPractice,
@@ -201,6 +202,7 @@ export const useDailyPracticeStore = create<DailyPracticeState>((set, get) => ({
 
   prewarmMode(targetPackId, targetDate, mode) {
     const task = (async () => {
+      if (isPackProgressRestorePending()) return
       // 优先用已解析的当前包，让登记 in-flight 的动作同步完成（loadToday 不会错过它）。
       const resolvedPackId = targetPackId
         ?? (lastResolvedPackId !== undefined ? lastResolvedPackId : await dailyPracticeRepository.getActivePracticePackId().catch(() => null))
@@ -230,6 +232,10 @@ export const useDailyPracticeStore = create<DailyPracticeState>((set, get) => ({
   },
 
   async loadToday(targetPackId, targetDate, mode = 'practice', forceNew = false) {
+    if (isPackProgressRestorePending()) {
+      set({ loading: true, error: null })
+      return get().plan
+    }
     stashActiveRun(get().plan)
     set({ loading: true, error: null })
     try {

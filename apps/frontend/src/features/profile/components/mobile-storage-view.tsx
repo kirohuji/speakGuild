@@ -2,7 +2,7 @@ import { showRequestError } from '@/lib/request-feedback'
 import React, { useEffect, useState, useCallback } from 'react'
 import { useTranslation } from 'react-i18next'
 import { toast } from 'sonner'
-import { AudioLines, BrainCircuit, ChevronDown, ChevronRight, Database, Download, Globe2, HardDrive, Loader2, Mic, Smartphone, Trash2 } from 'lucide-react'
+import { AudioLines, BrainCircuit, ChevronDown, ChevronRight, Database, Download, HardDrive, Loader2, Mic, Trash2 } from 'lucide-react'
 import { Button } from '@/components/ui/button'
 import { Switch } from '@/components/ui/switch'
 import {
@@ -56,6 +56,34 @@ function formatDateTime(value?: string | null) {
     hour: '2-digit',
     minute: '2-digit',
   })
+}
+
+const WARMUP_MODEL_SIZE: Record<LocalWarmupModelVariantId, 'small' | 'medium' | 'large'> = {
+  q8: 'small',
+  fp16: 'medium',
+  fp32: 'large',
+}
+
+const STT_MODEL_SIZE: Record<LocalSttModelVariantId, 'small' | 'medium' | 'large'> = {
+  'tiny-en-q8': 'small',
+  'base-en-q8': 'medium',
+  'small-en-q8': 'large',
+}
+
+function modelSizeLabel(
+  size: 'small' | 'medium' | 'large',
+  t: ReturnType<typeof useTranslation>['t'],
+) {
+  if (size === 'small') return t('settings.storage.localModelSizeSmall', { defaultValue: '小型' })
+  if (size === 'medium') return t('settings.storage.localModelSizeMedium', { defaultValue: '中型' })
+  return t('settings.storage.localModelSizeLarge', { defaultValue: '大型' })
+}
+
+function variantOptionClass(active: boolean) {
+  return cn(
+    'rounded-md px-3 py-2 text-left transition-colors',
+    active ? 'bg-primary/10 text-primary' : 'bg-background/60 active:bg-muted/60',
+  )
 }
 
 export function MobileStorageView({ desktop = false }: { desktop?: boolean } = {}) {
@@ -221,12 +249,12 @@ export function MobileStorageView({ desktop = false }: { desktop?: boolean } = {
 
   const handleDownloadModel = useCallback(async () => {
     setModelDownload({ active: true, percent: 0 })
-    toast.info(t('settings.storage.localModelDownloadStarted', { defaultValue: '本地 AI 模型开始下载' }))
+    toast.info(t('settings.storage.localModelDownloadStarted', { defaultValue: '本地离线模型开始下载' }))
     try {
       await warmupModelManager.download(localAiWarmupModelVariant, (progress) => {
         setModelDownload({ active: true, percent: progress.percent, file: progress.file })
       })
-      toast.success(t('settings.storage.localModelDownloaded', { defaultValue: '本地 AI 模型已下载' }))
+      toast.success(t('settings.storage.localModelDownloaded', { defaultValue: '本地离线模型已下载' }))
       refreshModelStatus(localAiWarmupModelVariant)
     } catch (error: any) {
       showRequestError(error, t('settings.storage.localModelDownloadFailed', { defaultValue: '模型下载失败' }))
@@ -243,7 +271,7 @@ export function MobileStorageView({ desktop = false }: { desktop?: boolean } = {
       await warmupModelManager.remove()
       if (currentModelKey) await warmupEmbeddingCacheRepository.clear(currentModelKey)
       setLocalAiWarmupJudgeEnabled(false)
-      toast.success(t('settings.storage.localModelDeleted', { defaultValue: '本地 AI 模型已删除' }))
+      toast.success(t('settings.storage.localModelDeleted', { defaultValue: '本地离线模型已删除' }))
       refresh()
       refreshModelStatus(localAiWarmupModelVariant)
     } catch (error: any) {
@@ -341,6 +369,12 @@ export function MobileStorageView({ desktop = false }: { desktop?: boolean } = {
   const activeSegments = segments.filter((segment) => segment.value > 0)
   const selectedVariant = LOCAL_WARMUP_MODEL_VARIANTS.find((variant) => variant.id === localAiWarmupModelVariant) ?? LOCAL_WARMUP_MODEL_VARIANTS[0]
   const selectedSttVariant = LOCAL_STT_MODEL_VARIANTS.find((variant) => variant.id === localSttModelVariant) ?? LOCAL_STT_MODEL_VARIANTS[0]
+  const selectedWarmupLabel = isAdmin
+    ? t(`settings.storage.localModelVariants.${selectedVariant.id}.label`)
+    : modelSizeLabel(WARMUP_MODEL_SIZE[selectedVariant.id], t)
+  const selectedSttLabel = isAdmin
+    ? selectedSttVariant.label
+    : modelSizeLabel(STT_MODEL_SIZE[selectedSttVariant.id], t)
   const modelInstalled = Boolean(modelStatus?.installed)
   const sttModelInstalled = Boolean(sttModelStatus?.installed)
   const pronunciationModelInstalled = Boolean(pronunciationModelStatus?.installed)
@@ -348,9 +382,10 @@ export function MobileStorageView({ desktop = false }: { desktop?: boolean } = {
   const sttModelUnavailable = sttModelStatus?.nativeAvailable === false
   const pronunciationModelUnavailable = pronunciationModelStatus?.nativeAvailable === false
   const isNativeRuntime = hasAppFilesystem()
-  const modelRuntimeLabel = isNativeRuntime
-    ? t('settings.storage.localModelRuntimeCapacitor', { defaultValue: 'Capacitor 端' })
-    : t('settings.storage.localModelRuntimeWeb', { defaultValue: 'Web 端' })
+
+  function withAdminModelBytes(label: string, bytes?: number) {
+    return isAdmin ? `${label} · ${formatBytes(bytes)}` : label
+  }
 
   function getModelStatusText(): string {
     // Web 端有浏览器缓存能力
@@ -372,14 +407,14 @@ export function MobileStorageView({ desktop = false }: { desktop?: boolean } = {
     if (modelLoading) return '...'
     // 已下载
     if (modelInstalled) {
-      return `${t('settings.storage.localModelInstalled', { defaultValue: '已下载' })} · ${formatBytes(modelStatus?.bytes)}`
+      return withAdminModelBytes(t('settings.storage.localModelInstalled', { defaultValue: '已下载' }), modelStatus?.bytes)
     }
     // 需要重新下载
     if (modelStatus?.health === 'manifest_missing' || modelStatus?.health === 'manifest_mismatch') {
-      return `${t('settings.storage.localModelNeedsRedownload', { defaultValue: '需要重新下载' })} · ${formatBytes(modelStatus?.bytes)}`
+      return withAdminModelBytes(t('settings.storage.localModelNeedsRedownload', { defaultValue: '需要重新下载' }), modelStatus?.bytes)
     }
     // 未下载
-    return `${t('settings.storage.localModelNotInstalled', { defaultValue: '未下载' })} · ${formatBytes(selectedVariant.estimatedBytes)}`
+    return withAdminModelBytes(t('settings.storage.localModelNotInstalled', { defaultValue: '未下载' }), selectedVariant.estimatedBytes)
   }
 
   function getSttModelStatusText(): string {
@@ -397,12 +432,12 @@ export function MobileStorageView({ desktop = false }: { desktop?: boolean } = {
     }
     if (sttModelLoading) return '...'
     if (sttModelInstalled) {
-      return `${t('settings.storage.localModelInstalled', { defaultValue: '已下载' })} · ${formatBytes(sttModelStatus?.bytes)}`
+      return withAdminModelBytes(t('settings.storage.localModelInstalled', { defaultValue: '已下载' }), sttModelStatus?.bytes)
     }
     if (sttModelStatus?.health === 'manifest_missing' || sttModelStatus?.health === 'manifest_mismatch') {
-      return `${t('settings.storage.localModelNeedsRedownload', { defaultValue: '需要重新下载' })} · ${formatBytes(sttModelStatus?.bytes)}`
+      return withAdminModelBytes(t('settings.storage.localModelNeedsRedownload', { defaultValue: '需要重新下载' }), sttModelStatus?.bytes)
     }
-    return `${t('settings.storage.localModelNotInstalled', { defaultValue: '未下载' })} · ${formatBytes(selectedSttVariant.estimatedBytes)}`
+    return withAdminModelBytes(t('settings.storage.localModelNotInstalled', { defaultValue: '未下载' }), selectedSttVariant.estimatedBytes)
   }
 
   function getPronunciationModelStatusText(): string {
@@ -420,12 +455,12 @@ export function MobileStorageView({ desktop = false }: { desktop?: boolean } = {
     }
     if (pronunciationModelLoading) return '...'
     if (pronunciationModelInstalled) {
-      return `${t('settings.storage.localModelInstalled', { defaultValue: '已下载' })} · ${formatBytes(pronunciationModelStatus?.bytes)}`
+      return withAdminModelBytes(t('settings.storage.localModelInstalled', { defaultValue: '已下载' }), pronunciationModelStatus?.bytes)
     }
     if (pronunciationModelStatus?.health === 'manifest_missing' || pronunciationModelStatus?.health === 'manifest_mismatch') {
-      return `${t('settings.storage.localModelNeedsRedownload', { defaultValue: '需要重新下载' })} · ${formatBytes(pronunciationModelStatus?.bytes)}`
+      return withAdminModelBytes(t('settings.storage.localModelNeedsRedownload', { defaultValue: '需要重新下载' }), pronunciationModelStatus?.bytes)
     }
-    return `${t('settings.storage.localModelNotInstalled', { defaultValue: '未下载' })} · ${formatBytes(pronunciationModelManager.estimatedBytes)}`
+    return withAdminModelBytes(t('settings.storage.localModelNotInstalled', { defaultValue: '未下载' }), pronunciationModelManager.estimatedBytes)
   }
 
   const modelStatusText = getModelStatusText()
@@ -584,15 +619,15 @@ export function MobileStorageView({ desktop = false }: { desktop?: boolean } = {
   )
 
   const localAiModelsSection = (
-      <IosSection header={t('settings.storage.localAiModels', { defaultValue: '本地 AI 模型' })}>
+      <IosSection header={t('settings.storage.localAiModels', { defaultValue: '本地离线模型' })}>
         <IosRow
           icon={BrainCircuit}
           iconBg="bg-indigo-500"
           label={t('settings.storage.warmupJudgeModel', { defaultValue: '知识点判题模型' })}
-          subtitle={`${t(`settings.storage.localModelVariants.${selectedVariant.id}.label`)} · ${modelStatusText}`}
+          subtitle={isAdmin ? `${selectedWarmupLabel} · ${modelStatusText}` : modelStatusText}
           right={(
             <div className="flex items-center gap-1.5">
-              {isNativeRuntime && modelInstalled ? (
+              {isNativeRuntime && (modelInstalled ? (
                 <Button
                   type="button"
                   variant="ghost"
@@ -606,26 +641,23 @@ export function MobileStorageView({ desktop = false }: { desktop?: boolean } = {
                 >
                   {modelDeleting ? t('settings.storage.deleting') : t('settings.storage.deleteText')}
                 </Button>
-              ) : isNativeRuntime ? (
+              ) : (
                 <Button
                   type="button"
                   variant="ghost"
-                  size="sm"
+                  size="icon-sm"
                   disabled={modelUnavailable || modelDownload.active}
+                  aria-label={modelDownload.active ? t('settings.storage.downloading', { defaultValue: '下载中' }) : t('settings.storage.download', { defaultValue: '下载' })}
+                  title={modelDownload.active ? t('settings.storage.downloading', { defaultValue: '下载中' }) : t('settings.storage.download', { defaultValue: '下载' })}
                   onClick={(event) => {
                     event.stopPropagation()
                     void handleDownloadModel()
                   }}
-                  className="h-8 px-2 text-xs text-primary"
+                  className="text-primary"
                 >
-                  <Download className="mr-1 size-3.5" />
-                  {modelDownload.active ? t('settings.storage.downloading', { defaultValue: '下载中' }) : t('settings.storage.download', { defaultValue: '下载' })}
+                  {modelDownload.active ? <Loader2 className="animate-spin" /> : <Download />}
                 </Button>
-              ) : (
-                <span className="rounded-full bg-muted px-2 py-1 text-[11px] font-medium text-muted-foreground">
-                  {modelRuntimeLabel}
-                </span>
-              )}
+              ))}
               <button
                 type="button"
                 onClick={(event) => {
@@ -645,21 +677,20 @@ export function MobileStorageView({ desktop = false }: { desktop?: boolean } = {
               <div className="grid grid-cols-1 gap-2">
                 {LOCAL_WARMUP_MODEL_VARIANTS.map((variant) => {
                   const active = variant.id === localAiWarmupModelVariant
+                  const sizeLabel = modelSizeLabel(WARMUP_MODEL_SIZE[variant.id], t)
                   return (
                     <button
                       key={variant.id}
                       type="button"
                       disabled={modelDownload.active}
                       onClick={() => setLocalAiWarmupModelVariant(variant.id)}
-                      className={cn(
-                        'rounded-md border px-3 py-2 text-left transition-colors',
-                        active ? 'border-primary bg-primary/10 text-primary' : 'border-border/60 bg-background/60 active:bg-muted/60',
-                      )}
+                      className={variantOptionClass(active)}
                     >
-                      <div className="flex items-center justify-between gap-3">
-                        <span className="text-xs font-semibold">{t(`settings.storage.localModelVariants.${variant.id}.label`)}</span>
-                        <span className="text-[11px] text-muted-foreground">{formatBytes(variant.estimatedBytes)}</span>
-                      </div>
+                      <span className="text-xs font-semibold">
+                        {isAdmin
+                          ? t(`settings.storage.localModelVariants.${variant.id}.label`)
+                          : sizeLabel}
+                      </span>
                       <p className="mt-0.5 text-[11px] leading-4 text-muted-foreground">{t(`settings.storage.localModelVariants.${variant.id}.description`)}</p>
                     </button>
                   )
@@ -669,7 +700,11 @@ export function MobileStorageView({ desktop = false }: { desktop?: boolean } = {
               {modelDownload.active && (
                 <div className="space-y-1.5">
                   <div className="flex items-center justify-between text-[11px] text-muted-foreground">
-                    <span className="truncate">{modelDownload.file ?? t('settings.storage.downloading', { defaultValue: '下载中' })}</span>
+                    <span className="truncate">
+                      {isAdmin
+                        ? (modelDownload.file ?? t('settings.storage.downloading', { defaultValue: '下载中' }))
+                        : t('settings.storage.downloading', { defaultValue: '下载中' })}
+                    </span>
                     <span>{modelDownload.percent}%</span>
                   </div>
                   <div className="h-1.5 overflow-hidden rounded-full bg-muted">
@@ -678,37 +713,14 @@ export function MobileStorageView({ desktop = false }: { desktop?: boolean } = {
                 </div>
               )}
 
-              <div className="grid grid-cols-1 gap-2 sm:grid-cols-2">
-                <div className={cn(
-                  'rounded-md border px-3 py-2',
-                  !isNativeRuntime ? 'border-primary/45 bg-primary/10' : 'border-border/60 bg-background/60',
-                )}>
-                  <div className="flex items-center gap-2 text-xs font-semibold">
-                    <Globe2 className="size-3.5" />
-                    {t('settings.storage.localModelRuntimeWeb', { defaultValue: 'Web 端' })}
-                  </div>
-                  <p className="mt-1 text-[11px] leading-4 text-muted-foreground">
-                    {t('settings.storage.localModelWebModeDesc', { defaultValue: '首次判题时在线加载，之后复用浏览器模型缓存。' })}
-                  </p>
-                </div>
-                <div className={cn(
-                  'rounded-md border px-3 py-2',
-                  isNativeRuntime ? 'border-primary/45 bg-primary/10' : 'border-border/60 bg-background/60',
-                )}>
-                  <div className="flex items-center gap-2 text-xs font-semibold">
-                    <Smartphone className="size-3.5" />
-                    {t('settings.storage.localModelRuntimeCapacitor', { defaultValue: 'Capacitor 端' })}
-                  </div>
-                  <p className="mt-1 text-[11px] leading-4 text-muted-foreground">
-                    {t('settings.storage.localModelCapacitorModeDesc', { defaultValue: '模型文件下载到 App 数据目录，校验完整后可离线判题。' })}
-                  </p>
-                </div>
-              </div>
-
               <div className="space-y-1.5 text-[11px] leading-5 text-muted-foreground">
-                <p>{t('settings.storage.localModelPath', { defaultValue: '存储位置' })}: {isNativeRuntime ? 'Directory.Data / ai-models' : t('settings.storage.localModelBrowserCache', { defaultValue: '浏览器模型缓存' })}</p>
-                <p>{t('settings.storage.localModelFiles', { defaultValue: '文件' })}: config.json · tokenizer.json · onnx/{selectedVariant.modelFile.split('/').pop()}</p>
-                {modelStatus?.updatedAt && <p>{t('settings.storage.updated', { updated: formatDateTime(modelStatus.updatedAt) || t('settings.storage.unknownTime') })}</p>}
+                {isAdmin && (
+                  <>
+                    <p>{t('settings.storage.localModelPath', { defaultValue: '存储位置' })}: {isNativeRuntime ? 'Directory.Data / ai-models' : t('settings.storage.localModelBrowserCache', { defaultValue: '浏览器模型缓存' })}</p>
+                    <p>{t('settings.storage.localModelFiles', { defaultValue: '文件' })}: config.json · tokenizer.json · onnx/{selectedVariant.modelFile.split('/').pop()}</p>
+                    {modelStatus?.updatedAt && <p>{t('settings.storage.updated', { updated: formatDateTime(modelStatus.updatedAt) || t('settings.storage.unknownTime') })}</p>}
+                  </>
+                )}
                 {!modelDownload.active && (modelStatus?.bytes ?? 0) > 0 && modelStatus?.missingFiles.length ? (
                   <p className="line-clamp-2 text-amber-600">{t('recording.modelIncomplete')}</p>
                 ) : null}
@@ -717,7 +729,7 @@ export function MobileStorageView({ desktop = false }: { desktop?: boolean } = {
                 ) : null}
               </div>
 
-              <div className="flex items-center justify-between gap-3 rounded-md border border-border/60 bg-background/60 px-3 py-2">
+              <div className="flex items-center justify-between gap-3 rounded-md bg-background/60 px-3 py-2">
                 <div className="min-w-0">
                   <p className="text-xs font-semibold">{t('settings.storage.embeddingCache', { defaultValue: '判题向量缓存' })}</p>
                   <p className="mt-0.5 text-[11px] leading-4 text-muted-foreground">
@@ -725,7 +737,7 @@ export function MobileStorageView({ desktop = false }: { desktop?: boolean } = {
                       ? '...'
                       : `${embeddingCacheCount} ${t('profile.recordCount', { defaultValue: '条记录' })} · ${formatBytes(embeddingCacheBytes)}`}
                   </p>
-                  {(embeddingStats?.count ?? 0) > embeddingCacheCount && (
+                  {isAdmin && (embeddingStats?.count ?? 0) > embeddingCacheCount && (
                     <p className="mt-0.5 text-[10px] leading-4 text-muted-foreground/75">
                       {t('settings.storage.embeddingCacheOtherModels', {
                         count: (embeddingStats?.count ?? 0) - embeddingCacheCount,
@@ -771,10 +783,10 @@ export function MobileStorageView({ desktop = false }: { desktop?: boolean } = {
           icon={Mic}
           iconBg="bg-emerald-500"
           label={t('settings.storage.localSttModel', { defaultValue: '本地语音识别模型' })}
-          subtitle={`${selectedSttVariant.label} · ${sttModelStatusText}`}
+          subtitle={isAdmin ? `${selectedSttLabel} · ${sttModelStatusText}` : sttModelStatusText}
           right={(
             <div className="flex items-center gap-1.5">
-              {isNativeRuntime && sttModelInstalled ? (
+              {isNativeRuntime && (sttModelInstalled ? (
                 <Button
                   type="button"
                   variant="ghost"
@@ -788,26 +800,23 @@ export function MobileStorageView({ desktop = false }: { desktop?: boolean } = {
                 >
                   {sttModelDeleting ? t('settings.storage.deleting') : t('settings.storage.deleteText')}
                 </Button>
-              ) : isNativeRuntime ? (
+              ) : (
                 <Button
                   type="button"
                   variant="ghost"
-                  size="sm"
+                  size="icon-sm"
                   disabled={sttModelUnavailable || sttModelDownload.active}
+                  aria-label={sttModelDownload.active ? t('settings.storage.downloading', { defaultValue: '下载中' }) : t('settings.storage.download', { defaultValue: '下载' })}
+                  title={sttModelDownload.active ? t('settings.storage.downloading', { defaultValue: '下载中' }) : t('settings.storage.download', { defaultValue: '下载' })}
                   onClick={(event) => {
                     event.stopPropagation()
                     void handleDownloadSttModel()
                   }}
-                  className="h-8 px-2 text-xs text-primary"
+                  className="text-primary"
                 >
-                  <Download className="mr-1 size-3.5" />
-                  {sttModelDownload.active ? t('settings.storage.downloading', { defaultValue: '下载中' }) : t('settings.storage.download', { defaultValue: '下载' })}
+                  {sttModelDownload.active ? <Loader2 className="animate-spin" /> : <Download />}
                 </Button>
-              ) : (
-                <span className="rounded-full bg-muted px-2 py-1 text-[11px] font-medium text-muted-foreground">
-                  {modelRuntimeLabel}
-                </span>
-              )}
+              ))}
               <button
                 type="button"
                 onClick={(event) => {
@@ -833,15 +842,11 @@ export function MobileStorageView({ desktop = false }: { desktop?: boolean } = {
                       type="button"
                       disabled={sttModelDownload.active}
                       onClick={() => setLocalSttModelVariant(variant.id)}
-                      className={cn(
-                        'rounded-md border px-3 py-2 text-left transition-colors',
-                        active ? 'border-primary bg-primary/10 text-primary' : 'border-border/60 bg-background/60 active:bg-muted/60',
-                      )}
+                      className={variantOptionClass(active)}
                     >
-                      <div className="flex items-center justify-between gap-3">
-                        <span className="text-xs font-semibold">{variant.label}</span>
-                        <span className="text-[11px] text-muted-foreground">{formatBytes(variant.estimatedBytes)}</span>
-                      </div>
+                      <span className="text-xs font-semibold">
+                        {isAdmin ? variant.label : modelSizeLabel(STT_MODEL_SIZE[variant.id], t)}
+                      </span>
                       <p className="mt-0.5 text-[11px] leading-4 text-muted-foreground">
                         {variant.id === 'tiny-en-q8'
                           ? t('settings.storage.localSttTinyDesc', { defaultValue: '更轻，适合移动端快速识别。' })
@@ -857,7 +862,11 @@ export function MobileStorageView({ desktop = false }: { desktop?: boolean } = {
               {sttModelDownload.active && (
                 <div className="space-y-1.5">
                   <div className="flex items-center justify-between text-[11px] text-muted-foreground">
-                    <span className="truncate">{sttModelDownload.file ?? t('settings.storage.downloading', { defaultValue: '下载中' })}</span>
+                    <span className="truncate">
+                      {isAdmin
+                        ? (sttModelDownload.file ?? t('settings.storage.downloading', { defaultValue: '下载中' }))
+                        : t('settings.storage.downloading', { defaultValue: '下载中' })}
+                    </span>
                     <span>{sttModelDownload.percent}%</span>
                   </div>
                   <div className="h-1.5 overflow-hidden rounded-full bg-muted">
@@ -866,14 +875,20 @@ export function MobileStorageView({ desktop = false }: { desktop?: boolean } = {
                 </div>
               )}
 
-              <div className="space-y-1.5 text-[11px] leading-5 text-muted-foreground">
-                <p>{t('settings.storage.localModelPath', { defaultValue: '存储位置' })}: {isNativeRuntime ? 'Directory.Data / local-stt-models' : t('settings.storage.localModelBrowserCache', { defaultValue: '浏览器模型缓存' })}</p>
-                <p>{t('settings.storage.localModelFiles', { defaultValue: '文件' })}: config.json · tokenizer.json · onnx/encoder_model_quantized.onnx · onnx/decoder_model_merged_quantized.onnx</p>
-                {sttModelStatus?.updatedAt && <p>{t('settings.storage.updated', { updated: formatDateTime(sttModelStatus.updatedAt) || t('settings.storage.unknownTime') })}</p>}
-                {!sttModelDownload.active && (sttModelStatus?.bytes ?? 0) > 0 && sttModelStatus?.missingFiles.length ? (
-                  <p className="line-clamp-2 text-amber-600">{t('recording.modelIncomplete')}</p>
-                ) : null}
-              </div>
+              {(isAdmin || (!sttModelDownload.active && (sttModelStatus?.bytes ?? 0) > 0 && Boolean(sttModelStatus?.missingFiles.length))) && (
+                <div className="space-y-1.5 text-[11px] leading-5 text-muted-foreground">
+                  {isAdmin && (
+                    <>
+                      <p>{t('settings.storage.localModelPath', { defaultValue: '存储位置' })}: {isNativeRuntime ? 'Directory.Data / local-stt-models' : t('settings.storage.localModelBrowserCache', { defaultValue: '浏览器模型缓存' })}</p>
+                      <p>{t('settings.storage.localModelFiles', { defaultValue: '文件' })}: config.json · tokenizer.json · onnx/encoder_model_quantized.onnx · onnx/decoder_model_merged_quantized.onnx</p>
+                      {sttModelStatus?.updatedAt && <p>{t('settings.storage.updated', { updated: formatDateTime(sttModelStatus.updatedAt) || t('settings.storage.unknownTime') })}</p>}
+                    </>
+                  )}
+                  {!sttModelDownload.active && (sttModelStatus?.bytes ?? 0) > 0 && sttModelStatus?.missingFiles.length ? (
+                    <p className="line-clamp-2 text-amber-600">{t('recording.modelIncomplete')}</p>
+                  ) : null}
+                </div>
+              )}
 
               <div className="space-y-3 border-t border-border/50 pt-3">
                 <div className="flex items-center justify-between gap-3">
@@ -910,10 +925,10 @@ export function MobileStorageView({ desktop = false }: { desktop?: boolean } = {
           icon={AudioLines}
           iconBg="bg-sky-500"
           label={t('settings.storage.localPronunciationModel', { defaultValue: '发音评分模型' })}
-          subtitle={`Pronunciada EN · ${pronunciationModelStatusText}`}
+          subtitle={isAdmin ? `Pronunciada EN · ${pronunciationModelStatusText}` : pronunciationModelStatusText}
           right={(
             <div className="flex items-center gap-1.5">
-              {isNativeRuntime && pronunciationModelInstalled ? (
+              {isNativeRuntime && (pronunciationModelInstalled ? (
                 <Button
                   type="button"
                   variant="ghost"
@@ -927,26 +942,23 @@ export function MobileStorageView({ desktop = false }: { desktop?: boolean } = {
                 >
                   {pronunciationModelDeleting ? t('settings.storage.deleting') : t('settings.storage.deleteText')}
                 </Button>
-              ) : isNativeRuntime ? (
+              ) : (
                 <Button
                   type="button"
                   variant="ghost"
-                  size="sm"
+                  size="icon-sm"
                   disabled={pronunciationModelUnavailable || pronunciationModelDownload.active}
+                  aria-label={pronunciationModelDownload.active ? t('settings.storage.downloading', { defaultValue: '下载中' }) : t('settings.storage.download', { defaultValue: '下载' })}
+                  title={pronunciationModelDownload.active ? t('settings.storage.downloading', { defaultValue: '下载中' }) : t('settings.storage.download', { defaultValue: '下载' })}
                   onClick={(event) => {
                     event.stopPropagation()
                     void handleDownloadPronunciationModel()
                   }}
-                  className="h-8 px-2 text-xs text-primary"
+                  className="text-primary"
                 >
-                  <Download className="mr-1 size-3.5" />
-                  {pronunciationModelDownload.active ? t('settings.storage.downloading', { defaultValue: '下载中' }) : t('settings.storage.download', { defaultValue: '下载' })}
+                  {pronunciationModelDownload.active ? <Loader2 className="animate-spin" /> : <Download />}
                 </Button>
-              ) : (
-                <span className="rounded-full bg-muted px-2 py-1 text-[11px] font-medium text-muted-foreground">
-                  {modelRuntimeLabel}
-                </span>
-              )}
+              ))}
               <button
                 type="button"
                 onClick={(event) => {
@@ -967,7 +979,11 @@ export function MobileStorageView({ desktop = false }: { desktop?: boolean } = {
               {pronunciationModelDownload.active && (
                 <div className="space-y-1.5">
                   <div className="flex items-center justify-between text-[11px] text-muted-foreground">
-                    <span className="truncate">{pronunciationModelDownload.file ?? t('settings.storage.downloading', { defaultValue: '下载中' })}</span>
+                    <span className="truncate">
+                      {isAdmin
+                        ? (pronunciationModelDownload.file ?? t('settings.storage.downloading', { defaultValue: '下载中' }))
+                        : t('settings.storage.downloading', { defaultValue: '下载中' })}
+                    </span>
                     <span>{pronunciationModelDownload.percent}%</span>
                   </div>
                   <div className="h-1.5 overflow-hidden rounded-full bg-muted">
@@ -975,11 +991,13 @@ export function MobileStorageView({ desktop = false }: { desktop?: boolean } = {
                   </div>
                 </div>
               )}
-              <div className="space-y-1.5 text-[11px] leading-5 text-muted-foreground">
-                <p>{t('settings.storage.localModelPath', { defaultValue: '存储位置' })}: {isNativeRuntime ? 'Directory.Data / pronunciation-models' : t('settings.storage.localModelNativeOnly', { defaultValue: '仅支持 iOS / Android App' })}</p>
-                <p>{t('settings.storage.localModelFiles', { defaultValue: '文件' })}: model.onnx · pronunciada-en.bin</p>
-                {pronunciationModelStatus?.updatedAt && <p>{t('settings.storage.updated', { updated: formatDateTime(pronunciationModelStatus.updatedAt) || t('settings.storage.unknownTime') })}</p>}
-              </div>
+              {isAdmin && (
+                <div className="space-y-1.5 text-[11px] leading-5 text-muted-foreground">
+                  <p>{t('settings.storage.localModelPath', { defaultValue: '存储位置' })}: {isNativeRuntime ? 'Directory.Data / pronunciation-models' : t('settings.storage.localModelNativeOnly', { defaultValue: '仅支持 iOS / Android App' })}</p>
+                  <p>{t('settings.storage.localModelFiles', { defaultValue: '文件' })}: model.onnx · pronunciada-en.bin</p>
+                  {pronunciationModelStatus?.updatedAt && <p>{t('settings.storage.updated', { updated: formatDateTime(pronunciationModelStatus.updatedAt) || t('settings.storage.unknownTime') })}</p>}
+                </div>
+              )}
             </div>
           </div>
         )}

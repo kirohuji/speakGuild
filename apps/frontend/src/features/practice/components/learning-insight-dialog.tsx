@@ -61,6 +61,7 @@ import {
   mergeReportedContentIssueKeys,
 } from '@/features/feedback/lib/content-issue-report-key'
 import { useAuth } from '@/providers/auth-provider'
+import { usePreferencesStore } from '@/stores/preferences.store'
 import { cacheInsightContentPatch, type InsightContentPatch } from '@/lib/offline/insight-content'
 import { patternSlotLabel, type PatternSlot } from '@/features/learning/lib/pattern-slot'
 import { InsightListLoadMoreSentinel, insightLoadMoreAfterIndex } from './insight-list-load-more'
@@ -722,7 +723,12 @@ function InsightHeader({
   const label = item.kind === 'word' ? t('insight.vocabulary') : item.kind === 'chunk' ? t('insight.chunk') : t('insight.pattern')
   const isWord = item.kind === 'word'
   const hasBothPhonetics = isWord && item.phoneticUs && item.phoneticUk
-  const [showUk, setShowUk] = useState(false)
+  const preferredUk = usePreferencesStore((state) => state.wordPronunciationAccent === 'uk')
+  const [showUk, setShowUk] = useState(preferredUk)
+
+  useEffect(() => {
+    setShowUk(preferredUk)
+  }, [preferredUk, item.id])
 
   const { play: playCachedAudio, stop: stopAudio, isPlaying } = useCachedAudio()
   const playAudio = useCallback(async (url?: string | null, assetId?: string | null, role = 'voice') => {

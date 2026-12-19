@@ -476,11 +476,14 @@ export interface RemoteDailyPracticeProgress {
 }
 
 export const dailyPracticeApi = {
-  currentRun: (params: { date: string; mode: 'practice' | 'review'; scope: 'single' | 'mixed'; packId?: string | null }) =>
-    get<{ run: any | null }>('/practice/daily-practice/run', params),
+  currentRun: (params: { date: string; mode?: 'practice' | 'review'; scope?: 'single' | 'mixed'; packId?: string | null }) =>
+    get<{ run: any | null; runs?: any[] }>('/practice/daily-practice/run', params),
 
-  progress: (itemIds?: string[]) =>
-    post<{ items: RemoteDailyPracticeProgress[] }>('/practice/daily-practice/progress', { itemIds }),
+  progress: (itemIds?: string[], packId?: string) =>
+    post<{ items: RemoteDailyPracticeProgress[] }>('/practice/daily-practice/progress', {
+      itemIds,
+      ...(packId ? { packId } : {}),
+    }),
 
   complete: (payload: any) =>
     post<{ runId: string; run: any | null; syncedAttempts: string[]; itemProgresses: RemoteDailyPracticeProgress[]; warmupRecordId: string | null }>('/practice/daily-practice/complete', payload),

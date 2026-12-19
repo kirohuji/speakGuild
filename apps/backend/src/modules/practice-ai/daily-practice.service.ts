@@ -216,12 +216,14 @@ export class DailyPracticeService {
     packId?: string;
   }) {
     const packId = String(params.packId ?? '').trim();
-    const run = await (this.prisma as any).userDailyPracticeRun.findFirst({
+    const runs = await (this.prisma as any).userDailyPracticeRun.findMany({
       where: {
         userId,
         date: startOfDate(params.date),
-        mode: params.mode === 'review' ? 'review' : 'practice',
-        scope: params.scope === 'mixed' ? 'mixed' : 'single',
+        // Omit mode/scope to return every matching run for the day. Pack restore
+        // needs both practice and review, and both single/mixed scopes.
+        ...(params.mode ? { mode: params.mode === 'review' ? 'review' : 'practice' } : {}),
+        ...(params.scope ? { scope: params.scope === 'mixed' ? 'mixed' : 'single' } : {}),
         ...(packId ? { packIds: { has: packId } } : {}),
         clientRunId: { not: { startsWith: 'activity:' } },
       },
@@ -247,12 +249,14 @@ export class DailyPracticeService {
         updatedAt: true,
       },
     });
-    return { run };
+    return { run: runs[0] ?? null, runs };
   }
 
-  async getProgress(userId: string, itemIds?: string[]) {
+  async getProgress(userId: string, itemIds?: string[], packId?: string) {
     const where: any = { userId };
     if (itemIds?.length) where.itemId = { in: itemIds };
+    const scopedPackId = String(packId ?? '').trim();
+    if (scopedPackId) where.packId = scopedPackId;
     const items = await (this.prisma as any).userWarmupItemProgress.findMany({
       where,
       orderBy: { updatedAt: 'desc' },

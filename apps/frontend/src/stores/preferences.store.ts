@@ -4,6 +4,8 @@ import type { LocalWarmupModelVariantId } from '@/lib/local-ai/warmup-model-mana
 import type { LocalSttModelVariantId } from '@/lib/local-stt/local-stt-model-manager'
 import type { TtsProviderKey } from '@/lib/tts-api'
 
+export type WordPronunciationAccent = 'us' | 'uk'
+
 // ---- Web Speech API（浏览器原生，无需后端） ----
 export interface TtsSettings {
   voiceURI: string   // 声音标识符，空字符串 = 系统默认
@@ -43,6 +45,7 @@ interface Preferences {
   localAiWarmupModelVariant: LocalWarmupModelVariantId
   learningReminderEnabled: boolean
   learningReminderTime: string
+  wordPronunciationAccent: WordPronunciationAccent
 }
 
 interface PreferencesStore extends Preferences {
@@ -68,6 +71,7 @@ interface PreferencesStore extends Preferences {
   setLocalAiWarmupModelVariant: (value: LocalWarmupModelVariantId) => void
   setLearningReminderEnabled: (value: boolean) => void
   setLearningReminderTime: (value: string) => void
+  setWordPronunciationAccent: (value: WordPronunciationAccent) => void
 }
 
 export const DEFAULT_TTS: TtsSettings = {
@@ -117,6 +121,7 @@ const DEFAULT_PREFERENCES: Preferences = {
   localAiWarmupModelVariant: 'q8',
   learningReminderEnabled: true,
   learningReminderTime: '20:00',
+  wordPronunciationAccent: 'us',
 }
 
 // These values change the account's learning plan. Keep device capabilities
@@ -194,10 +199,11 @@ export const usePreferencesStore = create<PreferencesStore>()(
       setLocalAiWarmupModelVariant: (value) => set({ localAiWarmupModelVariant: value }),
       setLearningReminderEnabled: (value) => set({ learningReminderEnabled: value }),
       setLearningReminderTime: (value) => set({ learningReminderTime: value }),
+      setWordPronunciationAccent: (value) => set({ wordPronunciationAccent: value === 'uk' ? 'uk' : 'us' }),
     }),
     {
       name: 'manyu-preferences',
-      version: 4,
+      version: 5,
       migrate: (persistedState, version) => {
         const state = persistedState as Partial<PreferencesStore>
         const base = version >= 2
@@ -226,6 +232,7 @@ export const usePreferencesStore = create<PreferencesStore>()(
           dailyGoal: dailyPracticeGoal,
           dailyPracticeGoal,
           reviewBatchSize: normalizePracticeBatchSize(base.reviewBatchSize, DEFAULT_PREFERENCES.reviewBatchSize),
+          wordPronunciationAccent: base.wordPronunciationAccent === 'uk' ? 'uk' : 'us',
         }
       },
     }

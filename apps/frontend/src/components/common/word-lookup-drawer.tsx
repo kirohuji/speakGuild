@@ -30,6 +30,7 @@ import { WordMeaningLines } from '@/features/learning/components/word-meaning-li
 import { ManagedDictionaryPanel } from '@/components/common/managed-dictionary-view'
 import { toast } from 'sonner'
 import { showRequestError } from '@/lib/request-feedback'
+import { usePreferencesStore } from '@/stores/preferences.store'
 
 const TAB_SCROLL_PAD = 'pb-[calc(1.5rem+env(safe-area-inset-bottom,0px))] pt-5'
 
@@ -321,12 +322,13 @@ export function WordLookupWordHeader({
 }) {
   const { t } = useTranslation()
   const { play: playCachedAudio, stop: stopAudio, isPlaying } = useCachedAudio()
-  const [showUk, setShowUk] = useState(false)
+  const preferredUk = usePreferencesStore((state) => state.wordPronunciationAccent === 'uk')
+  const [showUk, setShowUk] = useState(preferredUk)
 
   useEffect(() => {
-    setShowUk(false)
+    setShowUk(preferredUk)
     stopAudio()
-  }, [entry, stopAudio, word])
+  }, [entry, preferredUk, stopAudio, word])
 
   const usPron = preferredAccent(entry, 'us')
   const ukPron = preferredAccent(entry, 'uk')

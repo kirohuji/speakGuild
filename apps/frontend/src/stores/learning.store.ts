@@ -23,6 +23,8 @@ import {
   type InstalledLearningPack,
   type LearningPackInstallProgress,
 } from '@/lib/offline'
+import { restorePackDailyPractice } from '@/lib/offline/daily-practice.repository'
+import { setPackProgressRestorePending } from '@/lib/offline/pack-progress-restore-state'
 import { localDb } from '@/lib/offline/unified-storage'
 import { clearCoverCache } from '@/lib/offline/cover-cache'
 import { hasAppFilesystem } from '@/lib/native/platform'
@@ -71,6 +73,11 @@ const activePackTaskControllers = new Map<string, AbortController>()
 /** 已在入队前经用户确认的蜂窝下载包 ID（纯内存，队列拉起时消费以防重复弹窗） */
 const cellularApprovedPackIds = new Set<string>()
 
+function markPackProgressRestorePending(pending: boolean) {
+  setPackProgressRestorePending(pending)
+  useLearningStore.setState({ packProgressRestorePending: pending })
+}
+
 function packTaskStepLabel(step: string, kind: DownloadTask['kind'] = 'download', phase?: string) {
   if (kind === 'uninstall') {
     if (step === 'preparing') return i18n.t('learning.packTaskStepPreparingUninstall')
@@ -97,6 +104,7 @@ function packTaskStepLabel(step: string, kind: DownloadTask['kind'] = 'download'
   if (step === 'indexing') return i18n.t('learning.packTaskStepIndexing')
   if (step === 'extracting_assets') return i18n.t('learning.packTaskStepExtractingAssets')
   if (step === 'finishing') return i18n.t('learning.packTaskStepFinishing')
+  if (step === 'restoring_progress') return i18n.t('learning.packTaskStepRestoringProgress')
   if (step === 'paused') return i18n.t('learning.packTaskPaused')
   return i18n.t('learning.packTaskDownloading')
 }
@@ -126,6 +134,8 @@ interface LearningStore {
   unitDetailLoading: boolean
   downloadedPacks: InstalledLearningPack[]
   packInstallingIds: string[]
+  /** True while an install task is restoring that pack's Today practice progress. */
+  packProgressRestorePending: boolean
   availablePackUpdates: PackUpdateInfo[]
 
   // 下载队列
@@ -219,6 +229,7 @@ export const useLearningStore = create<LearningStore>()((set, getState) => ({
   unitDetailLoading: false,
   downloadedPacks: [],
   packInstallingIds: [],
+  packProgressRestorePending: false,
   availablePackUpdates: [],
   downloadTasks: readPersistedPackTasks(),
 
@@ -830,7 +841,9 @@ export const useLearningStore = create<LearningStore>()((set, getState) => ({
       tags: [],
       unitDetail: null,
       unitDetailLoading: false,
+      packProgressRestorePending: false,
     })
+    setPackProgressRestorePending(false)
   },
 
   async clearAllOfflineData() {
@@ -985,18 +998,58 @@ async function processDownloadQueue() {
     }
 
     const update = useLearningStore.getState().availablePackUpdates.find((u) => u.packId === next.packId)
-    if (update?.updateType === 'delta' && update.deltaDownloadUrl) {
-      try {
-        await learningPackService.installDelta(next.packId, update.fromVersion, update.toVersion, controller.signal, onProgress)
-      } catch (error) {
-        if (controller.signal.aborted) throw error
-        console.warn('[learning-store] delta failed; falling back to full package', error)
+    const installedPack = (await learningPackService.listInstalled())
+      .find((pack) => pack.packId === next.packId && pack.status === 'installed')
+    const needsInstall = !installedPack || Boolean(update && installedPack.version < update.toVersion)
+    // Gate Today planning before content becomes visible, so a newly installed
+    // pack cannot schedule a fresh run before remote progress is restored.
+    markPackProgressRestorePending(true)
+    if (needsInstall) {
+      if (update?.updateType === 'delta' && update.deltaDownloadUrl) {
+        try {
+          await learningPackService.installDelta(next.packId, update.fromVersion, update.toVersion, controller.signal, onProgress)
+        } catch (error) {
+          if (controller.signal.aborted) throw error
+          console.warn('[learning-store] delta failed; falling back to full package', error)
+          await learningPackService.installUnit(next.packId, onProgress, controller.signal)
+        }
+      } else {
+        // Native install awaits content + foreground asset materialize (with progress).
         await learningPackService.installUnit(next.packId, onProgress, controller.signal)
       }
-    } else {
-      // Native install awaits content + foreground asset materialize (with progress).
-      await learningPackService.installUnit(next.packId, onProgress, controller.signal)
     }
+
+    const restoreLabel = packTaskStepLabel('restoring_progress', 'download')
+    useLearningStore.setState((s) => ({
+      downloadTasks: s.downloadTasks.map((t) =>
+        t.packId === next.packId
+          ? {
+              ...t,
+              progress: Math.max(t.progress ?? 0, 96),
+              step: 'restoring_progress',
+              status: 'downloading' as const,
+              stepLabel: restoreLabel,
+              currentItem: restoreLabel,
+            }
+          : t,
+      ),
+    }))
+    try {
+      await restorePackDailyPractice(next.packId)
+    } catch (error) {
+      markPackProgressRestorePending(false)
+      throw error
+    }
+    if (controller.signal.aborted) {
+      markPackProgressRestorePending(false)
+      throw Object.assign(new Error('aborted'), { name: 'AbortError' })
+    }
+
+    useLearningStore.setState((s) => ({
+      downloadTasks: s.downloadTasks.map((t) =>
+        t.packId === next.packId ? { ...t, progress: Math.max(t.progress ?? 0, 99) } : t,
+      ),
+    }))
 
     // 先跳到 100% 进度，短暂停留让用户感知完成
     useLearningStore.setState((s) => ({
@@ -1021,6 +1074,7 @@ async function processDownloadQueue() {
     useLearningStore.setState({
       availablePackUpdates: updates.filter((u) => u.packId !== next.packId),
     })
+    markPackProgressRestorePending(false)
 
     setTimeout(() => {
       useLearningStore.setState((s) => ({
@@ -1048,6 +1102,7 @@ async function processDownloadQueue() {
         ),
         packInstallingIds: s.packInstallingIds.filter((id) => id !== next.packId),
       }))
+      markPackProgressRestorePending(false)
       return
     }
     console.error(`[learning-store] ❌ 下载失败: ${next.title}`, error)
@@ -1068,8 +1123,12 @@ async function processDownloadQueue() {
       ),
       packInstallingIds: s.packInstallingIds.filter((id) => id !== next.packId),
     }))
+    markPackProgressRestorePending(false)
     showRequestError(error, i18n.t('learning.packDownloadFailed'))
   } finally {
+    if (useLearningStore.getState().packProgressRestorePending) {
+      markPackProgressRestorePending(false)
+    }
     activePackTaskIds.delete(next.packId)
     activePackTaskControllers.delete(next.packId)
     isProcessingQueue = false
