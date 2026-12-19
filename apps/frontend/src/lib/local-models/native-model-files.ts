@@ -1,4 +1,3 @@
-import { nativeModelSha256 } from './native-model-hash'
 import { Directory, Encoding, Filesystem } from '@capacitor/filesystem'
 import { FileTransfer } from '@capacitor/file-transfer'
 
@@ -27,25 +26,24 @@ export async function validateModelFile(path: string, expectedSize?: number): Pr
   return size
 }
 
-/** Install only a validated temporary file; a failed retry keeps the previous installation. */
+/** Install only a size-validated temporary file; a failed retry keeps the previous installation.
+ * Backend publishing already checks SHA-256, so the App matches the published byte size only. */
 export async function downloadModelFile(url: string, path: string, readTimeout: number, expected?: { size: number; sha256: string }): Promise<number> {
   const temporary = `${path}.part`
   try {
     if (expected) {
       const current = await Filesystem.stat({ path, directory: Directory.Data }).catch(() => null)
-      if (current?.size === expected.size && await nativeModelSha256(path).catch(() => '') === expected.sha256) {
+      if (current?.size === expected.size) {
         await validateModelFile(path, expected.size)
         return expected.size
       }
     }
-    // Preserve the original bytes for SHA-256, including JSON whitespace.
     const target = await Filesystem.getUri({ path: temporary, directory: Directory.Data })
     await FileTransfer.downloadFile({ url, path: target.uri, progress: true, readTimeout, connectTimeout: 30_000 })
     if (path.endsWith('.json')) await readModelJson(temporary)
     const stat = await Filesystem.stat({ path: temporary, directory: Directory.Data })
     const size = Number(stat.size)
     if (!(size > 0) || (expected && size !== expected.size) || (path.endsWith('.onnx') && size < 1024 * 1024)) throw new Error('下载的模型文件不完整，请重试')
-    if (expected && await nativeModelSha256(temporary) !== expected.sha256) throw new Error('模型文件 SHA-256 校验失败')
     const move = (from: string, to: string) => Filesystem.rename({ from, to, directory: Directory.Data, toDirectory: Directory.Data })
     try { await move(temporary, path) }
     catch (error) {

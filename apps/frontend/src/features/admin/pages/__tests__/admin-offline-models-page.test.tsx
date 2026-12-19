@@ -39,6 +39,12 @@ it('uses a selected resource ZIP for import rather than contacting the source re
   await user.click(screen.getByRole('button', { name: '开始导入校验' }))
   await waitFor(() => expect(state.prepare).toHaveBeenCalledWith({ variantId: 'tiny-en-q8', version: 'import-v1', importAssetId: 'zip-resource' }))
 })
+it('shows the pronunciation scoring catalog tab', async () => {
+  mount()
+  await screen.findByRole('button', { name: 'Whisper Tiny EN' })
+  expect(screen.getByRole('tab', { name: '发音评分' })).toBeTruthy()
+  expect(screen.getByText(/语音识别、知识点判断和发音评分模型/)).toBeTruthy()
+})
 it('does not let an administrator publish a version marked as failing device validation', async () => {
   state.failedValidation = true; mount()
   const publish = await screen.findByRole('button', { name: '发布' }) as HTMLButtonElement

@@ -1026,6 +1026,11 @@ const zhCN = {
         record: '录音',
         reRecord: '重录',
         stop: '停止',
+        scoring: '正在评分…',
+        sentenceScore: '发音 {{score}} 分',
+        modelMissing: '发音评分模型未下载，可到存储管理下载后重新录音。',
+        targetFailed: '这句暂时无法生成发音目标，已保留录音。',
+        scoreFailed: '这句暂时无法完成发音评分，已保留录音。',
       },
     },
     insight: {
@@ -2645,6 +2650,11 @@ const zhCN = {
         localSttTinyDesc: '更轻，适合移动端快速识别。',
         localSttBaseDesc: '准确率和体积更均衡。',
         localSttSmallDesc: '更准但更大，适合高频口语练习。',
+        localPronunciationModel: '发音评分模型',
+        localPronunciationModelDownloadStarted: '发音评分模型开始下载',
+        localPronunciationModelDownloaded: '发音评分模型已下载',
+        localPronunciationModelDeleted: '发音评分模型已删除',
+        localPronunciationModelDesc: '句子拆解录音后在本地打分，不上传录音。',
         localModelVariants: {
           q8: {
             label: 'Q8 / Quantized',

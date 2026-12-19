@@ -56,9 +56,19 @@ vi.mock('../published-models', async importOriginal => {
 })
 import { warmupModelManager } from '../../local-ai/warmup-model-manager'
 import { localSttModelManager } from '../../local-stt/local-stt-model-manager'
+import { pronunciationModelManager } from '../../local-pronunciation/pronunciation-model-manager'
 import { downloadModelFile } from '../native-model-files'
 import { modelFetch } from '../model-fetch'
-beforeEach(() => { state.files.clear(); state.failWeights = false; state.badJson = false; state.newRelease = false; state.failInstall = false; vi.clearAllMocks() })
+beforeEach(() => {
+  state.files.clear(); state.failWeights = false; state.badJson = false; state.newRelease = false; state.failInstall = false; vi.clearAllMocks()
+  vi.mocked(Filesystem.readFileInChunks).mockImplementation(async ({ path }: any, callback: any) => {
+    const row = state.files.get(path)
+    if (!row) throw new Error('missing file')
+    for (let i = 0; i < row.data.length; i += 1024 * 1024) callback({ data: btoa(row.data.slice(i, i + 1024 * 1024)) })
+    callback({ data: '' })
+    return 'callback'
+  })
+})
 
 describe('iOS model downloads', () => {
   it('installs every embedding dependency and provides native JSON to the worker', async () => {
@@ -72,6 +82,25 @@ describe('iOS model downloads', () => {
     const status = await localSttModelManager.getStatus('tiny-en-q8')
     expect(status.health).toBe('ready')
     expect(status.manifestFiles).toHaveLength(7)
+  })
+  it('installs pronunciation weights with the same native file pipeline', async () => {
+    await pronunciationModelManager.download()
+    const status = await pronunciationModelManager.getStatus()
+    expect(status.health).toBe('ready')
+    expect(status.manifestFiles).toEqual(['model.onnx', 'pronunciada-en.bin'])
+    const config = await pronunciationModelManager.getLoadConfig()
+    expect(config?.model).toContain('pronunciada-en/kimitonatsu/pronunciada/model.onnx')
+    expect(config?.bundle).toContain('pronunciada-en/kimitonatsu/pronunciada/pronunciada-en.bin')
+  })
+  it('installs local models without hashing weights on device', async () => {
+    vi.mocked(Filesystem.readFileInChunks).mockImplementation(async () => { throw new Error('model install should not hash on device') })
+    await warmupModelManager.download('q8')
+    await localSttModelManager.download('tiny-en-q8')
+    await pronunciationModelManager.download()
+    expect((await warmupModelManager.getStatus('q8')).installed).toBe(true)
+    expect((await localSttModelManager.getStatus('tiny-en-q8')).health).toBe('ready')
+    expect((await pronunciationModelManager.getStatus()).health).toBe('ready')
+    expect(Filesystem.readFileInChunks).not.toHaveBeenCalled()
   })
   it('rejects error pages without replacing an existing valid config', async () => {
     state.files.set('config.json', { data: '{"old":true}', size: 12 }); state.badJson = true
@@ -101,16 +130,16 @@ describe('iOS model downloads', () => {
   })
 })
 
-it('reuses a complete checksum-matching installation without downloading the files again', async () => {
+it('reuses a complete size-matching installation without downloading the files again', async () => {
   await warmupModelManager.download('q8')
   vi.mocked(FileTransfer.downloadFile).mockClear()
   await warmupModelManager.download('q8')
   expect(FileTransfer.downloadFile).not.toHaveBeenCalled()
 })
-it('rejects a wrong SHA-256 without replacing the previous file', async () => {
+it('rejects a wrong published size without replacing the previous file', async () => {
   state.files.set('config.json', { data: '{"old":true}', size: 12 })
-  await expect(downloadModelFile('https://resources.example/config.json', 'config.json', 1000, { size: goodJson.length, sha256: '0'.repeat(64) }))
-    .rejects.toMatchObject({ cause: { message: '模型文件 SHA-256 校验失败' } })
+  await expect(downloadModelFile('https://resources.example/config.json', 'config.json', 1000, { size: goodJson.length + 1, sha256: hex(goodJson) }))
+    .rejects.toMatchObject({ cause: { message: '下载的模型文件不完整，请重试' } })
   expect(state.files.get('config.json')?.data).toBe('{"old":true}')
 })
 

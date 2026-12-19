@@ -1,9 +1,9 @@
 import { get, post, put, del } from '@/lib/request'
 import type { AdminTaskDetail, AdminTask } from './api-admin-tasks'
-export interface OfflineModelPreset { variantId: string; modelId: string; label: string; purpose: 'stt' | 'embedding'; dtype: string; files: string[] }
+export interface OfflineModelPreset { variantId: string; modelId: string; label: string; purpose: 'stt' | 'embedding' | 'pronunciation'; dtype: string; files: string[] }
 export interface OfflineModelFile { path: string; assetId: string; size: number; sha256: string }
 export interface OfflineModelVersion {
-  id: string; variantId: string; version: string; modelId: string; purpose: 'stt' | 'embedding'; dtype: string
+  id: string; variantId: string; version: string; modelId: string; purpose: 'stt' | 'embedding' | 'pronunciation'; dtype: string
   sourceRevision: string; sourceCommit?: string; status: string; isPublished: boolean; publishedAt?: string
   files: OfflineModelFile[]; totalBytes: number; bundleAssetId?: string; bundleUrl?: string; importAssetId?: string
   taskId?: string; task?: AdminTaskDetail | AdminTask | null; errorMessage?: string; createdAt: string

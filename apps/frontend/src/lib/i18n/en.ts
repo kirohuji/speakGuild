@@ -1026,6 +1026,11 @@ const en = {
         record: 'Record',
         reRecord: 'Re-record',
         stop: 'Stop',
+        scoring: 'Scoring…',
+        sentenceScore: 'Pronunciation {{score}}',
+        modelMissing: 'Pronunciation model is not downloaded. Download it in Storage, then record again.',
+        targetFailed: 'Could not build a pronunciation target for this sentence. The recording was kept.',
+        scoreFailed: 'Could not score this recording. The recording was kept.',
       },
     },
     insight: {
@@ -2645,6 +2650,11 @@ const en = {
         localSttTinyDesc: 'Lighter and suited for fast recognition on mobile.',
         localSttBaseDesc: 'Balanced accuracy and size.',
         localSttSmallDesc: 'More accurate but larger, suited for frequent speaking practice.',
+        localPronunciationModel: 'Pronunciation scoring model',
+        localPronunciationModelDownloadStarted: 'Pronunciation model download started',
+        localPronunciationModelDownloaded: 'Pronunciation model downloaded',
+        localPronunciationModelDeleted: 'Pronunciation model deleted',
+        localPronunciationModelDesc: 'Scores sentence-decomposition recordings locally without uploading audio.',
         localModelVariants: {
           q8: {
             label: 'Q8 / Quantized',

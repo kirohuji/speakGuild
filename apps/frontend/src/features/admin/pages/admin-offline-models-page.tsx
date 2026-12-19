@@ -1,6 +1,6 @@
 import { useCallback, useEffect, useRef, useState } from 'react'
 import { Link, useSearchParams } from 'react-router-dom'
-import { Cpu, Download, ExternalLink, FileArchive, HardDrive, Loader2, Mic, Plus, RefreshCw, ShieldCheck, Upload } from 'lucide-react'
+import { AudioLines, Cpu, Download, ExternalLink, FileArchive, HardDrive, Loader2, Mic, Plus, RefreshCw, ShieldCheck, Upload } from 'lucide-react'
 import { toast } from 'sonner'
 import { Button } from '@/components/ui/button'
 import { Badge } from '@/components/ui/badge'
@@ -21,6 +21,8 @@ const statusLabels: Record<string, string> = { queued: '排队中', downloading:
 const validationLabels = { unverified: '未验证', passed: '验证通过', failed: '验证失败' }
 const sizeLabel = (bytes: number) => !bytes ? '—' : bytes < 1024 ? `${bytes} B` : bytes < 1024 * 1024 ? `${(bytes / 1024).toFixed(1)} KB` : `${(bytes / 1024 / 1024).toFixed(1)} MB`
 const active = (row: OfflineModelVersion) => ['queued', 'downloading'].includes(row.status) && !['failed', 'canceled', 'completed'].includes(row.task?.status ?? '')
+const purposeLabel = (purpose: string) => purpose === 'stt' ? '语音识别' : purpose === 'embedding' ? '知识点判断' : '发音评分'
+const defaultVariant = (purpose: string) => purpose === 'stt' ? 'tiny-en-q8' : purpose === 'embedding' ? 'q8' : 'pronunciada-en'
 
 export function AdminOfflineModelsPage() {
   const [searchParams, setSearchParams] = useSearchParams()
@@ -78,7 +80,7 @@ export function AdminOfflineModelsPage() {
     finally { setBusy(false) }
   }
   const openCreate = () => {
-    setVariantId(purpose === 'stt' ? 'tiny-en-q8' : 'q8')
+    setVariantId(defaultVariant(purpose))
     setVersion(`v${new Date().toISOString().replace(/[-:.TZ]/g, '').slice(0, 14)}`)
     setRevision('main'); setImportAssetId(''); setMode('download'); setCreateOpen(true)
   }
@@ -106,13 +108,13 @@ export function AdminOfflineModelsPage() {
   return (
     <div className="flex flex-col gap-6 p-4 md:p-6">
       <div className="flex flex-wrap items-start justify-between gap-4">
-        <div className="flex flex-col gap-1.5"><p className="text-xs font-medium tracking-widest text-muted-foreground">设备端 AI / 资源发布</p><h1 className="text-2xl font-semibold tracking-tight">离线模型管理</h1><p className="max-w-2xl text-sm text-muted-foreground">将语音识别与知识点判断模型保存到资源库，校验后发布给 App 下载。</p></div>
+        <div className="flex flex-col gap-1.5"><p className="text-xs font-medium tracking-widest text-muted-foreground">设备端 AI / 资源发布</p><h1 className="text-2xl font-semibold tracking-tight">离线模型管理</h1><p className="max-w-2xl text-sm text-muted-foreground">将语音识别、知识点判断和发音评分模型保存到资源库，校验后发布给 App 下载。</p></div>
         <div className="flex gap-2"><Button variant="outline" asChild><Link to="/admin/file-assets?group=offline_model"><HardDrive data-icon="inline-start" />资源库</Link></Button><Button variant="outline" onClick={() => void load()} disabled={loading || busy}><RefreshCw data-icon="inline-start" />刷新</Button><Button onClick={openCreate}><Plus data-icon="inline-start" />准备新版本</Button></div>
       </div>
       <div className="grid gap-3 sm:grid-cols-3">
         {[['模型版本', versions.length], ['已发布型号', published], ['后台准备中', processing]].map(([label, value]) => <div key={String(label)} className="rounded-lg border bg-card px-5 py-4"><p className="text-xs text-muted-foreground">{label}</p><p className="mt-2 text-2xl font-semibold tabular-nums">{value}</p></div>)}
       </div>
-      <Tabs value={purpose} onValueChange={setPurpose}><TabsList><TabsTrigger value="stt"><Mic className="mr-2 size-4" />语音识别</TabsTrigger><TabsTrigger value="embedding"><Cpu className="mr-2 size-4" />知识点判断</TabsTrigger></TabsList></Tabs>
+      <Tabs value={purpose} onValueChange={setPurpose}><TabsList><TabsTrigger value="stt"><Mic className="mr-2 size-4" />语音识别</TabsTrigger><TabsTrigger value="embedding"><Cpu className="mr-2 size-4" />知识点判断</TabsTrigger><TabsTrigger value="pronunciation"><AudioLines className="mr-2 size-4" />发音评分</TabsTrigger></TabsList></Tabs>
       <div className="overflow-hidden rounded-lg border bg-card">
         <Table><TableHeader><TableRow><TableHead>模型 / 版本</TableHead><TableHead>资源大小</TableHead><TableHead>准备状态</TableHead><TableHead>iOS 真机验证</TableHead><TableHead>发布状态</TableHead><TableHead className="text-right">操作</TableHead></TableRow></TableHeader><TableBody>
           {loading ? <TableRow><TableCell colSpan={6} className="h-32 text-center text-muted-foreground">正在读取模型版本…</TableCell></TableRow> : filtered.length === 0 ? <TableRow><TableCell colSpan={6} className="h-44 text-center"><FileArchive className="mx-auto mb-3 size-8 text-muted-foreground" /><p className="font-medium">还没有模型版本</p><p className="mt-1 text-sm text-muted-foreground">从服务器下载，或导入已有模型包，再发布到 App。</p><Button variant="outline" className="mt-4" onClick={openCreate}>准备第一个版本</Button></TableCell></TableRow> : filtered.map(row => <TableRow key={row.id}>
@@ -128,9 +130,9 @@ export function AdminOfflineModelsPage() {
       <Dialog open={createOpen} onOpenChange={open => { if (!busy && !uploading) setCreateOpen(open) }}><DialogContent className="max-w-xl"><DialogHeader><DialogTitle>准备离线模型版本</DialogTitle><DialogDescription>服务器下载或资源库导入均由后台任务执行，完成文件校验后才能发布。</DialogDescription></DialogHeader>
         <div className="flex flex-col gap-4">
           <Tabs value={mode} onValueChange={setMode}><TabsList className="w-full"><TabsTrigger value="download" className="flex-1">下载到资源库</TabsTrigger><TabsTrigger value="import" className="flex-1">导入模型包</TabsTrigger></TabsList></Tabs>
-          <div className="flex flex-col gap-2"><Label>型号与精度</Label><Select aria-label="型号与精度" value={variantId} onChange={event => setVariantId(event.target.value)}>{catalog.map(item => <SelectItem key={item.variantId} value={item.variantId}>{item.purpose === 'stt' ? '语音识别' : '知识点判断'} · {item.label}</SelectItem>)}</Select></div>
+          <div className="flex flex-col gap-2"><Label>型号与精度</Label><Select aria-label="型号与精度" value={variantId} onChange={event => setVariantId(event.target.value)}>{catalog.map(item => <SelectItem key={item.variantId} value={item.variantId}>{purposeLabel(item.purpose)} · {item.label}</SelectItem>)}</Select></div>
           <div className="flex flex-col gap-2"><Label htmlFor="offline-model-version">版本号</Label><Input id="offline-model-version" maxLength={64} value={version} onChange={e => setVersion(e.target.value)} placeholder="例如 v1.0.0" /></div>
-          {mode === 'download' ? <div className="flex flex-col gap-2"><Label htmlFor="model-revision">来源版本</Label><Input id="model-revision" value={revision} onChange={e => setRevision(e.target.value)} maxLength={100} /><p className="text-xs leading-5 text-muted-foreground">下载 Hugging Face 仓库模型，默认使用 HF-Mirror 国内镜像，可通过后端 HF_ENDPOINT 配置下载源。任务会固定实际提交版本并校验文件。</p></div> : <div className="flex flex-col gap-3"><Label>资源库中的模型包</Label><Select aria-label="资源库模型包" value={importAssetId} onChange={event => setImportAssetId(event.target.value)}><SelectItem value="">选择 ZIP 模型包</SelectItem>{archives.map(file => <SelectItem key={file.id} value={file.id}>{file.filename} · {sizeLabel(file.size)}</SelectItem>)}</Select><input ref={inputRef} type="file" accept=".zip" className="hidden" onChange={e => void upload(e.target.files?.[0])} /><Button variant="outline" onClick={() => inputRef.current?.click()} disabled={uploading}>{uploading ? <Loader2 data-icon="inline-start" className="animate-spin" /> : <Upload data-icon="inline-start" />}{uploading ? '正在上传资源库…' : '上传新的 ZIP 包'}</Button><p className="text-xs leading-5 text-muted-foreground">最大 600 MB。包内需包含所选型号的 JSON 配置、分词器和 onnx 目录；保持文件名及相对目录结构。</p></div>}
+          {mode === 'download' ? <div className="flex flex-col gap-2"><Label htmlFor="model-revision">来源版本</Label><Input id="model-revision" value={revision} onChange={e => setRevision(e.target.value)} maxLength={100} /><p className="text-xs leading-5 text-muted-foreground">下载 Hugging Face 仓库模型，默认使用 HF-Mirror 国内镜像，可通过后端 HF_ENDPOINT 配置下载源。任务会固定实际提交版本并校验文件。</p></div> : <div className="flex flex-col gap-3"><Label>资源库中的模型包</Label><Select aria-label="资源库模型包" value={importAssetId} onChange={event => setImportAssetId(event.target.value)}><SelectItem value="">选择 ZIP 模型包</SelectItem>{archives.map(file => <SelectItem key={file.id} value={file.id}>{file.filename} · {sizeLabel(file.size)}</SelectItem>)}</Select><input ref={inputRef} type="file" accept=".zip" className="hidden" onChange={e => void upload(e.target.files?.[0])} /><Button variant="outline" onClick={() => inputRef.current?.click()} disabled={uploading}>{uploading ? <Loader2 data-icon="inline-start" className="animate-spin" /> : <Upload data-icon="inline-start" />}{uploading ? '正在上传资源库…' : '上传新的 ZIP 包'}</Button><p className="text-xs leading-5 text-muted-foreground">最大 600 MB。语音识别和知识点判断需包含 JSON 配置、分词器和 onnx 目录；发音评分需包含 model.onnx 和 pronunciada-en.bin。保持文件名及相对目录结构。</p></div>}
         </div><DialogFooter><Button variant="outline" onClick={() => setCreateOpen(false)} disabled={busy || uploading}>取消</Button><Button onClick={() => void prepare()} disabled={busy || uploading || !variantId}>{busy && <Loader2 data-icon="inline-start" className="animate-spin" />}{mode === 'download' ? '开始后台下载' : '开始导入校验'}</Button></DialogFooter>
       </DialogContent></Dialog>
       <Dialog open={Boolean(detailId)} onOpenChange={open => { if (!open) setSearchParams({}) }}><DialogContent className="max-h-[90vh] max-w-4xl overflow-y-auto"><DialogHeader><DialogTitle>模型版本详情{detail ? ` · ${detail.version}` : ''}</DialogTitle><DialogDescription>{detail?.modelId ?? '正在加载…'}</DialogDescription></DialogHeader>

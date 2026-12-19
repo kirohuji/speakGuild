@@ -10,10 +10,19 @@ let recordingSeq = 0
 vi.mock('react-i18next', () => ({ useTranslation: () => ({ t: (key: string) => key }) }))
 vi.mock('@/hooks/use-cached-audio', () => ({ useCachedAudio: () => ({ play: playExample, stop: stopExample }) }))
 vi.mock('@/hooks/use-recording-playback-url', () => ({ useRecordingPlaybackUrl: (src?: string | null) => src ?? undefined }))
-vi.mock('@/lib/offline/user-recordings', () => ({ saveUserRecording: vi.fn(async () => `blob:level-${++recordingSeq}`) }))
 vi.mock('@/lib/native/vn-voice-input', () => ({ startBestNativeVoiceInput: vi.fn(async () => null) }))
+vi.mock('@/lib/offline/user-recordings', () => ({
+  saveUserRecording: vi.fn(async () => `blob:level-${++recordingSeq}`),
+  resolveLocalRecording: vi.fn(async (reference: string) => reference),
+}))
+vi.mock('@/lib/local-pronunciation/score-recording', () => ({
+  scoreDecompositionRecording: vi.fn(async () => ({ status: 'skipped', reason: 'score_failed' })),
+  wordTone: (word: { omitted?: boolean; prob: number }) => word.omitted || word.prob < 0.4 ? 'low' : word.prob < 0.75 ? 'mid' : 'high',
+}))
+vi.mock('@/components/common/audio-line-waveform', () => ({ AudioLineWaveform: () => <div data-testid="line-waveform" /> }))
 
 import { SentenceDecompositionCard } from '../sentence-decomposition-card'
+import { scoreDecompositionRecording } from '@/lib/local-pronunciation/score-recording'
 
 const levels = [
   { level: 1, label: '核心', en: 'The train is late.', zh: '火车晚点。' },
@@ -25,6 +34,8 @@ beforeEach(() => {
   recordingSeq = 0
   playExample.mockReset()
   stopExample.mockReset()
+  vi.mocked(scoreDecompositionRecording).mockReset()
+  vi.mocked(scoreDecompositionRecording).mockResolvedValue({ status: 'skipped', reason: 'score_failed' })
   useWarmupSessionStore.getState().clearSession()
   Object.defineProperty(HTMLMediaElement.prototype, 'paused', {
     configurable: true,
@@ -134,6 +145,37 @@ it('hides the card header when the page already provides one', () => {
   expect(screen.queryByText('practiceSession.sentenceDecomposition')).toBeNull()
   expect(screen.getByText('The train is late.')).toBeTruthy()
   expect(screen.getByRole('button', { name: /practiceSession.warmupDrill.retryCurrent/ })).toBeTruthy()
+})
+
+it('keeps recording when cloud scoring fails and shows the score hint', async () => {
+  render(<SentenceDecompositionCard title="拆解" levels={levels} stepId="sd-score-failed" />)
+  await recordCurrentLevel()
+  expect(await screen.findByText('practiceSession.decomp.scoreFailed')).toBeTruthy()
+  expect(screen.getByTestId('line-waveform')).toBeTruthy()
+})
+
+it('colors scored words and shows the sentence score after local scoring', async () => {
+  vi.mocked(scoreDecompositionRecording).mockResolvedValue({
+    status: 'scored',
+    result: {
+      prob: 0.81,
+      words: [
+        { text: 'The', prob: 0.92, start: 0, end: 0.2 },
+        { text: 'train', prob: 0.55, start: 0.2, end: 0.5 },
+        { text: 'is', prob: 0.2, start: 0.5, end: 0.7, omitted: true },
+        { text: 'late.', prob: 0.88, start: 0.7, end: 1 },
+      ],
+    },
+  })
+  render(<SentenceDecompositionCard title="拆解" levels={levels} stepId="sd-score" />)
+  await recordCurrentLevel()
+  expect(await screen.findByText('practiceSession.decomp.sentenceScore')).toBeTruthy()
+  const words = ['The', 'train', 'is', 'late.'].map((text) => screen.getByText(text))
+  expect(words[0].className).toContain('text-emerald-600')
+  expect(words[1].className).toContain('text-amber-600')
+  expect(words[2].className).toContain('text-red-500')
+  expect(words[3].className).toContain('text-emerald-600')
+  expect(screen.getByTestId('line-waveform')).toBeTruthy()
 })
 
 it('resets the playback button after moving to the next level', async () => {

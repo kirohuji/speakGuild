@@ -12,7 +12,7 @@ import { Readable, Transform } from 'node:stream';
 import AdmZip = require('adm-zip');
 import { PrismaService } from '../../common/prisma/prisma.service';
 import { FileAssetsService } from '../file-assets/file-assets.service';
-import { OFFLINE_MODEL_CATALOG, OFFLINE_MODEL_JOB, OFFLINE_MODEL_QUEUE, modelPreset, ModelResourceFile, validateModelContents, validateResourceManifest } from './offline-model-catalog';
+import { OFFLINE_MODEL_CATALOG, OFFLINE_MODEL_JOB, OFFLINE_MODEL_QUEUE, minBinaryFileBytes, modelFileUrl, modelPreset, modelRemotePath, modelRevisionUrl, ModelResourceFile, validateModelContents, validateResourceManifest } from './offline-model-catalog';
 import { PrepareOfflineModelDto, ValidateOfflineModelDto } from './offline-models.dto';
 import { writeModelArchive } from './model-archive';
 import { modelSourceEndpoint } from './model-source';
@@ -221,7 +221,7 @@ export class OfflineModelsService implements OnModuleInit {
         await this.step(taskId, `连接下载源 ${sourceEndpoint}，固定模型版本`, 1);
         await this.prisma.adminTaskLog.create({ data: { taskId, level: 'info', step: 'model-source', message: `模型下载源：${sourceEndpoint}` } });
         const revision = version.sourceCommit || version.sourceRevision;
-        const response = await fetch(`${sourceEndpoint}/api/models/${preset.modelId}/revision/${encodeURIComponent(revision)}?blobs=true`, { signal: AbortSignal.any([abort.signal, AbortSignal.timeout(30_000)]) });
+        const response = await fetch(modelRevisionUrl(sourceEndpoint, preset, revision), { signal: AbortSignal.any([abort.signal, AbortSignal.timeout(30_000)]) });
         if (!response.ok) throw new Error(`读取模型版本失败，下载源 HTTP ${response.status}`);
         sourceMetadata = await response.json();
         if (!/^[a-f0-9]{40}$/.test(sourceMetadata.sha)) throw new Error('下载源没有返回可固定的模型版本');
@@ -246,10 +246,10 @@ export class OfflineModelsService implements OnModuleInit {
           validateModelContents(path, data, preset.purpose);
           await mkdir(dirname(target), { recursive: true }); await writeFile(target, data);
         } else {
-          const source = sourceMetadata.siblings?.find((entry: any) => entry.rfilename === path);
+          const source = sourceMetadata.siblings?.find((entry: any) => entry.rfilename === modelRemotePath(preset, path));
           if (!source) throw new Error(`固定版本缺少 ${path}`);
           const expected = Number(source.lfs?.size ?? source.size ?? 0);
-          await this.fetchToFile(`${sourceEndpoint}/${preset.modelId}/resolve/${version.sourceCommit}/${path}`, target, AbortSignal.any([abort.signal, AbortSignal.timeout(10 * 60_000)]), (path.endsWith('.json') ? 8 : 600) * 1024 * 1024,
+          await this.fetchToFile(modelFileUrl(sourceEndpoint, preset, version.sourceCommit!, path), target, AbortSignal.any([abort.signal, AbortSignal.timeout(10 * 60_000)]), (path.endsWith('.json') ? 8 : 600) * 1024 * 1024,
             (loaded, total, bytesPerSecond) => this.step(taskId, `下载 ${path}`, 10 + Math.round((index + (total || expected ? loaded / (total || expected) : 0)) / preset.files.length * 75), { file: path, loadedBytes: loaded, expectedBytes: total || expected, bytesPerSecond }));
           const size = (await stat(target)).size;
           if (expected && size !== expected) throw new Error(`文件大小不匹配：${path}`);
@@ -265,7 +265,7 @@ export class OfflineModelsService implements OnModuleInit {
         }
         const size = (await stat(target)).size;
         if (path.endsWith('.json')) validateModelContents(path, await readFile(target), preset.purpose);
-        else if (size < 1024 * 1024) throw new Error(`权重文件不完整：${path}`);
+        else if (size < minBinaryFileBytes(preset.purpose)) throw new Error(`权重文件不完整：${path}`);
         const asset = await this.assets.createAssetFromPath({ path: target, filename: path.split('/').at(-1)!, mimeType: path.endsWith('.json') ? 'application/json' : 'application/octet-stream', group: FileAssetGroup.offline_model });
         // Pin each successful file immediately; failed jobs can resume using these resources.
         await this.assets.createSystemReference(asset.id, 'offline_model_version', id);

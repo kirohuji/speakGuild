@@ -2,7 +2,7 @@ import { showRequestError } from '@/lib/request-feedback'
 import React, { useEffect, useState, useCallback } from 'react'
 import { useTranslation } from 'react-i18next'
 import { toast } from 'sonner'
-import { BrainCircuit, ChevronDown, ChevronRight, Database, Download, Globe2, HardDrive, Loader2, Mic, Smartphone, Trash2 } from 'lucide-react'
+import { AudioLines, BrainCircuit, ChevronDown, ChevronRight, Database, Download, Globe2, HardDrive, Loader2, Mic, Smartphone, Trash2 } from 'lucide-react'
 import { Button } from '@/components/ui/button'
 import { Switch } from '@/components/ui/switch'
 import {
@@ -33,6 +33,11 @@ import {
   type LocalSttModelStatus,
   type LocalSttModelVariantId,
 } from '@/lib/local-stt/local-stt-model-manager'
+import {
+  pronunciationModelManager,
+  type PronunciationModelStatus,
+} from '@/lib/local-pronunciation/pronunciation-model-manager'
+import { resetPronunciationScorer } from '@/lib/local-pronunciation/score-recording'
 import { useLearningStore } from '@/stores/learning.store'
 
 function formatBytes(bytes?: number) {
@@ -61,19 +66,23 @@ export function MobileStorageView({ desktop = false }: { desktop?: boolean } = {
   const [details, setDetails] = useState<OfflineStorageDetails | null>(null)
   const [modelStatus, setModelStatus] = useState<LocalWarmupModelStatus | null>(null)
   const [sttModelStatus, setSttModelStatus] = useState<LocalSttModelStatus | null>(null)
+  const [pronunciationModelStatus, setPronunciationModelStatus] = useState<PronunciationModelStatus | null>(null)
   const [embeddingStats, setEmbeddingStats] = useState<WarmupEmbeddingCacheStats | null>(null)
   const [embeddingModelKey, setEmbeddingModelKey] = useState<string | null>(null)
   const [loading, setLoading] = useState(true)
   const [modelLoading, setModelLoading] = useState(true)
   const [sttModelLoading, setSttModelLoading] = useState(true)
+  const [pronunciationModelLoading, setPronunciationModelLoading] = useState(true)
   const [clearing, setClearing] = useState<OfflineCacheCategory | null>(null)
   const [embeddingClearing, setEmbeddingClearing] = useState(false)
   const [deletingPackId, setDeletingPackId] = useState<string | null>(null)
   const [modelDeleting, setModelDeleting] = useState(false)
   const [sttModelDeleting, setSttModelDeleting] = useState(false)
+  const [pronunciationModelDeleting, setPronunciationModelDeleting] = useState(false)
   const [modelDownload, setModelDownload] = useState<{ active: boolean; percent: number; file?: string }>({ active: false, percent: 0 })
   const [sttModelDownload, setSttModelDownload] = useState<{ active: boolean; percent: number; file?: string }>({ active: false, percent: 0 })
-  const [expanded, setExpanded] = useState<{ packs: boolean; assets: boolean; sync: boolean; models: boolean; sttModels: boolean }>({ packs: false, assets: false, sync: false, models: false, sttModels: false })
+  const [pronunciationModelDownload, setPronunciationModelDownload] = useState<{ active: boolean; percent: number; file?: string }>({ active: false, percent: 0 })
+  const [expanded, setExpanded] = useState<{ packs: boolean; assets: boolean; sync: boolean; models: boolean; sttModels: boolean; pronunciationModels: boolean }>({ packs: false, assets: false, sync: false, models: false, sttModels: false, pronunciationModels: false })
   const [pendingOpsOpen, setPendingOpsOpen] = useState(false)
   const [packVisibleCount, setPackVisibleCount] = useState(10)
   const [outboxVisibleCount, setOutboxVisibleCount] = useState(10)
@@ -143,6 +152,17 @@ export function MobileStorageView({ desktop = false }: { desktop?: boolean } = {
   useEffect(() => {
     refreshSttModelStatus(localSttModelVariant)
   }, [localSttModelVariant, refreshSttModelStatus])
+
+  const refreshPronunciationModelStatus = useCallback(() => {
+    setPronunciationModelLoading(true)
+    pronunciationModelManager.getStatus()
+      .then(setPronunciationModelStatus)
+      .finally(() => setPronunciationModelLoading(false))
+  }, [])
+
+  useEffect(() => {
+    refreshPronunciationModelStatus()
+  }, [refreshPronunciationModelStatus])
 
   const handleClear = useCallback(async (category: OfflineCacheCategory) => {
     setClearing(category)
@@ -278,6 +298,38 @@ export function MobileStorageView({ desktop = false }: { desktop?: boolean } = {
     }
   }, [localSttModelVariant, refreshSttModelStatus, setLocalSttEnabled, t])
 
+  const handleDownloadPronunciationModel = useCallback(async () => {
+    setPronunciationModelDownload({ active: true, percent: 0 })
+    toast.info(t('settings.storage.localPronunciationModelDownloadStarted', { defaultValue: '发音评分模型开始下载' }))
+    try {
+      await pronunciationModelManager.download((progress) => {
+        setPronunciationModelDownload({ active: true, percent: progress.percent, file: progress.file })
+      })
+      resetPronunciationScorer()
+      toast.success(t('settings.storage.localPronunciationModelDownloaded', { defaultValue: '发音评分模型已下载' }))
+      refreshPronunciationModelStatus()
+    } catch (error: any) {
+      showRequestError(error, t('settings.storage.localModelDownloadFailed', { defaultValue: '模型下载失败' }))
+    } finally {
+      setPronunciationModelDownload({ active: false, percent: 0 })
+      refreshPronunciationModelStatus()
+    }
+  }, [refreshPronunciationModelStatus, t])
+
+  const handleDeletePronunciationModel = useCallback(async () => {
+    setPronunciationModelDeleting(true)
+    try {
+      await pronunciationModelManager.remove()
+      resetPronunciationScorer()
+      toast.success(t('settings.storage.localPronunciationModelDeleted', { defaultValue: '发音评分模型已删除' }))
+      refreshPronunciationModelStatus()
+    } catch (error: any) {
+      showRequestError(error, t('profile.cleanupFailed', { defaultValue: '清理失败' }))
+    } finally {
+      setPronunciationModelDeleting(false)
+    }
+  }, [refreshPronunciationModelStatus, t])
+
   const totalBytes = stats?.totalCacheBytes ?? 0
   const segments = [
     { key: 'packs' as const, label: t('profile.cachePacks', { defaultValue: '学习包内容' }), value: stats?.downloadedPackBytes ?? 0, color: 'bg-blue-500' },
@@ -291,8 +343,10 @@ export function MobileStorageView({ desktop = false }: { desktop?: boolean } = {
   const selectedSttVariant = LOCAL_STT_MODEL_VARIANTS.find((variant) => variant.id === localSttModelVariant) ?? LOCAL_STT_MODEL_VARIANTS[0]
   const modelInstalled = Boolean(modelStatus?.installed)
   const sttModelInstalled = Boolean(sttModelStatus?.installed)
+  const pronunciationModelInstalled = Boolean(pronunciationModelStatus?.installed)
   const modelUnavailable = modelStatus?.nativeAvailable === false
   const sttModelUnavailable = sttModelStatus?.nativeAvailable === false
+  const pronunciationModelUnavailable = pronunciationModelStatus?.nativeAvailable === false
   const isNativeRuntime = hasAppFilesystem()
   const modelRuntimeLabel = isNativeRuntime
     ? t('settings.storage.localModelRuntimeCapacitor', { defaultValue: 'Capacitor 端' })
@@ -351,8 +405,32 @@ export function MobileStorageView({ desktop = false }: { desktop?: boolean } = {
     return `${t('settings.storage.localModelNotInstalled', { defaultValue: '未下载' })} · ${formatBytes(selectedSttVariant.estimatedBytes)}`
   }
 
+  function getPronunciationModelStatusText(): string {
+    if (!isNativeRuntime) {
+      return t('settings.storage.localModelNativeOnly', { defaultValue: '仅支持 iOS / Android App' })
+    }
+    if (pronunciationModelUnavailable) {
+      return t('settings.storage.localModelNativeOnly', { defaultValue: '仅支持 iOS / Android App' })
+    }
+    if (pronunciationModelDownload.active) {
+      return t('settings.storage.localModelDownloading', {
+        percent: pronunciationModelDownload.percent,
+        defaultValue: `下载中 ${pronunciationModelDownload.percent}%`,
+      })
+    }
+    if (pronunciationModelLoading) return '...'
+    if (pronunciationModelInstalled) {
+      return `${t('settings.storage.localModelInstalled', { defaultValue: '已下载' })} · ${formatBytes(pronunciationModelStatus?.bytes)}`
+    }
+    if (pronunciationModelStatus?.health === 'manifest_missing' || pronunciationModelStatus?.health === 'manifest_mismatch') {
+      return `${t('settings.storage.localModelNeedsRedownload', { defaultValue: '需要重新下载' })} · ${formatBytes(pronunciationModelStatus?.bytes)}`
+    }
+    return `${t('settings.storage.localModelNotInstalled', { defaultValue: '未下载' })} · ${formatBytes(pronunciationModelManager.estimatedBytes)}`
+  }
+
   const modelStatusText = getModelStatusText()
   const sttModelStatusText = getSttModelStatusText()
+  const pronunciationModelStatusText = getPronunciationModelStatusText()
   const embeddingCacheCount = embeddingModelKey ? embeddingStats?.currentModelCount ?? 0 : embeddingStats?.count ?? 0
   const embeddingCacheBytes = embeddingModelKey ? embeddingStats?.currentModelBytes ?? 0 : embeddingStats?.bytes ?? 0
 
@@ -505,7 +583,7 @@ export function MobileStorageView({ desktop = false }: { desktop?: boolean } = {
       </IosSection>
   )
 
-  const localAiModelsSection = hasAppFilesystem() ? (
+  const localAiModelsSection = (
       <IosSection header={t('settings.storage.localAiModels', { defaultValue: '本地 AI 模型' })}>
         <IosRow
           icon={BrainCircuit}
@@ -828,8 +906,85 @@ export function MobileStorageView({ desktop = false }: { desktop?: boolean } = {
             </div>
           </div>
         )}
+        <IosRow
+          icon={AudioLines}
+          iconBg="bg-sky-500"
+          label={t('settings.storage.localPronunciationModel', { defaultValue: '发音评分模型' })}
+          subtitle={`Pronunciada EN · ${pronunciationModelStatusText}`}
+          right={(
+            <div className="flex items-center gap-1.5">
+              {isNativeRuntime && pronunciationModelInstalled ? (
+                <Button
+                  type="button"
+                  variant="ghost"
+                  size="sm"
+                  disabled={pronunciationModelDeleting || pronunciationModelDownload.active}
+                  onClick={(event) => {
+                    event.stopPropagation()
+                    void handleDeletePronunciationModel()
+                  }}
+                  className="h-8 px-2 text-xs text-red-500 hover:text-red-600"
+                >
+                  {pronunciationModelDeleting ? t('settings.storage.deleting') : t('settings.storage.deleteText')}
+                </Button>
+              ) : isNativeRuntime ? (
+                <Button
+                  type="button"
+                  variant="ghost"
+                  size="sm"
+                  disabled={pronunciationModelUnavailable || pronunciationModelDownload.active}
+                  onClick={(event) => {
+                    event.stopPropagation()
+                    void handleDownloadPronunciationModel()
+                  }}
+                  className="h-8 px-2 text-xs text-primary"
+                >
+                  <Download className="mr-1 size-3.5" />
+                  {pronunciationModelDownload.active ? t('settings.storage.downloading', { defaultValue: '下载中' }) : t('settings.storage.download', { defaultValue: '下载' })}
+                </Button>
+              ) : (
+                <span className="rounded-full bg-muted px-2 py-1 text-[11px] font-medium text-muted-foreground">
+                  {modelRuntimeLabel}
+                </span>
+              )}
+              <button
+                type="button"
+                onClick={(event) => {
+                  event.stopPropagation()
+                  setExpanded((current) => ({ ...current, pronunciationModels: !current.pronunciationModels }))
+                }}
+                className="flex size-8 items-center justify-center rounded-full text-muted-foreground active:bg-muted/60"
+              >
+                <ToggleIcon open={expanded.pronunciationModels} />
+              </button>
+            </div>
+          )}
+        />
+        {expanded.pronunciationModels && (
+          <div className={detailContainerClass}>
+            <div className="space-y-3 py-3">
+              <p className="text-[11px] leading-4 text-muted-foreground">{t('settings.storage.localPronunciationModelDesc', { defaultValue: '句子拆解录音后在本地打分，不上传录音。' })}</p>
+              {pronunciationModelDownload.active && (
+                <div className="space-y-1.5">
+                  <div className="flex items-center justify-between text-[11px] text-muted-foreground">
+                    <span className="truncate">{pronunciationModelDownload.file ?? t('settings.storage.downloading', { defaultValue: '下载中' })}</span>
+                    <span>{pronunciationModelDownload.percent}%</span>
+                  </div>
+                  <div className="h-1.5 overflow-hidden rounded-full bg-muted">
+                    <div className="h-full rounded-full bg-primary transition-all" style={{ width: `${Math.min(100, Math.max(0, pronunciationModelDownload.percent))}%` }} />
+                  </div>
+                </div>
+              )}
+              <div className="space-y-1.5 text-[11px] leading-5 text-muted-foreground">
+                <p>{t('settings.storage.localModelPath', { defaultValue: '存储位置' })}: {isNativeRuntime ? 'Directory.Data / pronunciation-models' : t('settings.storage.localModelNativeOnly', { defaultValue: '仅支持 iOS / Android App' })}</p>
+                <p>{t('settings.storage.localModelFiles', { defaultValue: '文件' })}: model.onnx · pronunciada-en.bin</p>
+                {pronunciationModelStatus?.updatedAt && <p>{t('settings.storage.updated', { updated: formatDateTime(pronunciationModelStatus.updatedAt) || t('settings.storage.unknownTime') })}</p>}
+              </div>
+            </div>
+          </div>
+        )}
       </IosSection>
-  ) : null
+  )
 
   const localLearningDataSection = (
       <IosSection header={t('profile.localLearningData', { defaultValue: '本地学习数据' })}>
@@ -1105,6 +1260,7 @@ export function MobileStorageView({ desktop = false }: { desktop?: boolean } = {
             </div>
             <div className="flex min-w-0 flex-col gap-5">
               {syncStatusSection}
+              {localAiModelsSection}
               {webDataManagementSection}
             </div>
           </div>

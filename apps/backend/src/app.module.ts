@@ -39,6 +39,7 @@ import { AdminTasksModule } from './modules/admin-tasks/admin-tasks.module';
 import { ContentExperienceModule } from './modules/content-experiences/content-experience.module';
 import { NqtrModule } from './modules/nqtr/nqtr.module';
 import { ClientLogModule } from './modules/client-log/client-log.module';
+import { PronunciationEvalModule } from './modules/pronunciation-eval/pronunciation-eval.module';
 
 @Module({
   imports: [
@@ -84,6 +85,7 @@ import { ClientLogModule } from './modules/client-log/client-log.module';
     ContentExperienceModule,
     NqtrModule,
     ClientLogModule,
+    PronunciationEvalModule,
   ],
   providers: [
     {

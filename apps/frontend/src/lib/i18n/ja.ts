@@ -1026,6 +1026,11 @@ const ja = {
         record: '録音',
         reRecord: '再録音',
         stop: '停止',
+        scoring: '採点しています…',
+        sentenceScore: '発音 {{score}} 点',
+        modelMissing: '発音採点モデルが未ダウンロードです。ストレージ管理でダウンロードしてから再度録音してください。',
+        targetFailed: 'この文の発音ターゲットを作れませんでした。録音は保存されています。',
+        scoreFailed: 'この録音の発音採点を完了できませんでした。録音は保存されています。',
       },
     },
     insight: {
@@ -2645,6 +2650,11 @@ const ja = {
         localSttTinyDesc: '軽量で、モバイルでの高速認識に適しています。',
         localSttBaseDesc: '精度とサイズのバランスが良いモデルです。',
         localSttSmallDesc: 'より高精度ですが大きめで、頻繁な会話練習に適しています。',
+        localPronunciationModel: '発音採点モデル',
+        localPronunciationModelDownloadStarted: '発音採点モデルのダウンロードを開始しました',
+        localPronunciationModelDownloaded: '発音採点モデルをダウンロードしました',
+        localPronunciationModelDeleted: '発音採点モデルを削除しました',
+        localPronunciationModelDesc: '文の分解練習の録音を端末内で採点し、音声はアップロードしません。',
         localModelVariants: {
           q8: {
             label: 'Q8 / Quantized',
