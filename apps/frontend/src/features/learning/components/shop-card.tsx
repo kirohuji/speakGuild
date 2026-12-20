@@ -84,6 +84,7 @@ export function ShopUnitDetailPanel({
   const isCompleted = progressUnit.status === 'completed' || (progressUnit.completionPercent ?? 0) >= 100
   const displayLocation = displayLearningUnitLocation(unit.location, contentModeLabel(t, unit.contentMode))
   const downloadProgress = downloadTask?.progress ?? 0
+  const downloadPercent = Math.max(0, Math.min(100, Math.round(downloadProgress)))
 
   useEffect(() => {
     setTopicPage(1)
@@ -213,7 +214,7 @@ export function ShopUnitDetailPanel({
                 style={{ width: `${downloadProgress}%` }}
               />
             </div>
-            <span className="text-xs text-muted-foreground tabular-nums">{downloadProgress}%</span>
+            <span className="w-8 shrink-0 text-right text-xs text-muted-foreground tabular-nums">{downloadPercent}%</span>
           </div>
         ) : downloadTask?.status === 'queued' ? (
           <Button className="w-full gap-2" disabled>

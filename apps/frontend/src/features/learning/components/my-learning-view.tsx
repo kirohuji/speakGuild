@@ -452,8 +452,8 @@ function InProgressUnitCard({
                   : 'text-foreground hover:bg-muted hover:text-foreground',
                 isPackBusy || isPaused || isTaskError ? 'min-w-14 gap-1.5' : 'w-8 px-0',
               )}
-              aria-label={isTaskError ? t('learning.downloadFailedRetry') : isPaused ? packActionText : isPackBusy ? t('learning.packDownloading') : t('learning.downloadPack')}
-              title={isTaskError ? t('learning.downloadFailedRetry') : isPaused ? packActionText : isPackBusy ? t('learning.packDownloading') : t('learning.downloadPack')}
+              aria-label={isTaskError ? t('learning.downloadFailedRetry') : isPaused ? packActionText : isPackBusy ? (isUninstalling ? packActionText : t('learning.packDownloading')) : t('learning.downloadPack')}
+              title={isTaskError ? t('learning.downloadFailedRetry') : isPaused ? packActionText : isPackBusy ? (isUninstalling ? packActionText : t('learning.packDownloading')) : t('learning.downloadPack')}
             >
               {isTaskError ? (
                 <>

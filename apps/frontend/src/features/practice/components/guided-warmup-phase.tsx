@@ -197,10 +197,19 @@ function getSimplePromptReference(prompt: SimplePromptItem, direction: 'zh_to_en
     return references
   }, [])
 
-  const shuffleSteps = useCallback((steps: FlatStep[]) => {
+  const shuffleSteps = useCallback((steps: FlatStep[], seed: string) => {
     const shuffled = [...steps]
+    let state = 2166136261
+    for (let i = 0; i < seed.length; i += 1) {
+      state ^= seed.charCodeAt(i)
+      state = Math.imul(state, 16777619)
+    }
+    const random = () => {
+      state = (Math.imul(state, 1664525) + 1013904223) >>> 0
+      return state / 4294967296
+    }
     for (let i = shuffled.length - 1; i > 0; i -= 1) {
-      const j = Math.floor(Math.random() * (i + 1))
+      const j = Math.floor(random() * (i + 1))
       ;[shuffled[i], shuffled[j]] = [shuffled[j], shuffled[i]]
     }
     return shuffled
@@ -382,7 +391,7 @@ function getSimplePromptReference(prompt: SimplePromptItem, direction: 'zh_to_en
         })
       }
     }
-    return shuffleSteps(steps)
+    return shuffleSteps(steps, warmupRunSeed)
   }, [packId, shuffleSteps, t, topicId, topicTitle, warmupItems, warmupRunSeed])
 
   const totalSteps = flatSteps.length
@@ -572,6 +581,8 @@ function getSimplePromptReference(prompt: SimplePromptItem, direction: 'zh_to_en
     const nextSession = String(Date.now())
     try { localStorage.setItem(sessionStorageKey, nextSession) } catch {}
     setWarmupRunSeed(nextSession)
+    setCurrentIdx(0)
+    positionRestoredRef.current = false
     setDoneIds(new Set())
     setPassedIds(new Set())
     try { localStorage.removeItem(storageKey) } catch {}
@@ -622,7 +633,52 @@ function getSimplePromptReference(prompt: SimplePromptItem, direction: 'zh_to_en
   }, [allDone, enqueueGuidedSnapshot, needsReviewRound, t, topicTitle, assessing, lastAssessment])
 
   // ── Carousel state ──
-  const [currentIdx, setCurrentIdx] = useState(0)
+  const positionStorageKey = `guided-session:${sessionId ?? topicId}:position:${warmupRunSeed}`
+  const [currentIdx, setCurrentIdx] = useState(() => {
+    try {
+      const raw = localStorage.getItem(positionStorageKey)
+      if (!raw) return 0
+      const saved = JSON.parse(raw) as { id?: string; index?: number }
+      if (typeof saved.index === 'number' && saved.index >= 0) return saved.index
+    } catch {
+      // Ignore unreadable saved positions and start from the first question.
+    }
+    return 0
+  })
+  const positionRestoredRef = useRef(false)
+
+  useEffect(() => {
+    if (flatSteps.length === 0 || positionRestoredRef.current) return
+    positionRestoredRef.current = true
+    try {
+      const raw = localStorage.getItem(positionStorageKey)
+      if (!raw) {
+        setCurrentIdx((prev) => Math.min(prev, flatSteps.length - 1))
+        return
+      }
+      const saved = JSON.parse(raw) as { id?: string; index?: number }
+      const byId = saved.id ? flatSteps.findIndex((step) => step.id === saved.id) : -1
+      if (byId >= 0) {
+        setCurrentIdx(byId)
+        return
+      }
+      const fallback = typeof saved.index === 'number' ? saved.index : 0
+      setCurrentIdx(Math.max(0, Math.min(flatSteps.length - 1, fallback)))
+    } catch {
+      setCurrentIdx(0)
+    }
+  }, [flatSteps, positionStorageKey])
+
+  useEffect(() => {
+    if (!positionRestoredRef.current || flatSteps.length === 0) return
+    const step = flatSteps[currentIdx]
+    if (!step) return
+    try {
+      localStorage.setItem(positionStorageKey, JSON.stringify({ id: step.id, index: currentIdx }))
+    } catch {
+      // Position restore is best-effort when storage is unavailable.
+    }
+  }, [currentIdx, flatSteps, positionStorageKey])
   const gotoPrev = useCallback(() => {
     // 用户主动回退是在回看内容，取消自动下一题及其尚未结束的倒计时。
     setAutoNextEnabled(false)

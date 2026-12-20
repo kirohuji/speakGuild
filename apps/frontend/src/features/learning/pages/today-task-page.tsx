@@ -289,6 +289,7 @@ export function TodayTaskPage() {
   const [manualSyncing, setManualSyncing] = useState(false)
   const isOnline = useOnlineStatus()
   const [practiceTabSummary, setPracticeTabSummary] = useState<{ attemptedCount: number; totalCount: number } | null>(null)
+  const [practiceTabSummaryLoaded, setPracticeTabSummaryLoaded] = useState(false)
   const [reviewDebtCount, setReviewDebtCount] = useState<number | null>(null)
   // 在线时提示待同步改动；离线时只显示断网状态。
   const [hasPendingSync, setHasPendingSync] = useState(false)
@@ -371,12 +372,17 @@ export function TodayTaskPage() {
   useEffect(() => {
     if (!plan?.date) {
       setPracticeTabSummary(null)
+      setPracticeTabSummaryLoaded(false)
       return
     }
     let cancelled = false
+    setPracticeTabSummaryLoaded(false)
     void dailyPracticeRepository.getRunSummary(plan.date, 'practice', 'single').then((practiceSummary) => {
       if (cancelled) return
       setPracticeTabSummary(practiceSummary)
+      setPracticeTabSummaryLoaded(true)
+    }).catch(() => {
+      if (!cancelled) setPracticeTabSummaryLoaded(true)
     })
     return () => { cancelled = true }
   }, [plan?.date, plan?.runId])
@@ -1806,7 +1812,9 @@ export function TodayTaskPage() {
           </p>
           <p className="mt-1 text-xs leading-5 text-muted-foreground">
             {plan.mode === 'review'
-              ? t('todayTask.switchToPractice', { modeName: dailyPracticeRandomOrder ? t('todayTask.randomPick') : t('todayTask.sequentialPick') })
+              ? (practiceTabSummaryLoaded && practiceTabTotalCount === 0
+                ? t('todayTask.downloadOrSelect')
+                : t('todayTask.switchToPractice', { modeName: dailyPracticeRandomOrder ? t('todayTask.randomPick') : t('todayTask.sequentialPick') }))
               : t('todayTask.downloadOrSelect')}
           </p>
         </div>
