@@ -65,6 +65,7 @@ import { ListeningTranscriptSegment } from '../tts/tts.service';
 import type { TtsProviderKey } from '../tts/tts-provider.keys';
 import { MaterialConstraintService, type MaterialKind, type GroupSceneInfo } from '../content-experiences/material-constraint.service';
 import { SuggestTopicSupportsDto, SuggestTopicVocabsDto } from './dto/scene-admin.dto';
+import { TeachingDialogueService } from './teaching-dialogue.service';
 
 /** 语法功能词（代词/介词/冠词/连词/助动词/虚副词/限定词等），无实际学习价值，不进入推荐 */
 const FUNCTION_WORDS = new Set([
@@ -192,6 +193,7 @@ export class ContentAdminController {
     private readonly materialConstraints: MaterialConstraintService,
     private readonly contentAccess: ContentAccessService,
     private readonly listeningPipelineService: ListeningPipelineService,
+    private readonly teachingDialogueService: TeachingDialogueService,
   ) {}
 
   private async requireAdmin(req: Request) {
@@ -762,9 +764,32 @@ export class ContentAdminController {
         difficulty: true,
         sortOrder: true,
         teachingMarkdown: true,
+        contentConfig: true,
         createdAt: true,
       },
     });
+  }
+
+  @Patch('training-topics/:id/teaching-dialogue')
+  async saveTopicTeachingDialogue(
+    @Req() req: Request,
+    @Param('id') id: string,
+    @Body() dto: { speakers?: Record<string, string> },
+  ) {
+    const session = await this.requireManager(req);
+    await this.contentAccess.assertTopicAccess(session, id);
+    return this.teachingDialogueService.saveSpeakers(id, dto.speakers ?? {});
+  }
+
+  @Post('training-topics/:id/teaching-dialogue/generate')
+  async generateTopicTeachingDialogue(
+    @Req() req: Request,
+    @Param('id') id: string,
+    @Body() dto: { teachingMarkdown?: string },
+  ) {
+    const session = await this.requireManager(req);
+    await this.contentAccess.assertTopicAccess(session, id);
+    return this.teachingDialogueService.generate(id, dto);
   }
 
   @Get('training-topics/:id/navigation')

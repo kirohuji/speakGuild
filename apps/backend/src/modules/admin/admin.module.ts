@@ -28,12 +28,13 @@ import { ContentReviewController } from './content-review.controller';
 import { ContentReviewService } from './content-review.service';
 import { InsightContentController } from './insight-content.controller';
 import { InsightContentService } from './insight-content.service';
+import { TeachingDialogueService } from './teaching-dialogue.service';
 import { LearningStatisticsModule } from '../../common/learning-statistics/learning-statistics.module';
 
 @Module({
   imports: [PayModule, PracticeAiModule, DictionaryModule, ThemeManageModule, DailySentenceModule, TtsModule, FileAssetsModule, LearningModule, NotificationModule, AdminTasksModule, AiModelModule, ContentExperienceModule, LearningStatisticsModule],
   controllers: [AdminController, ContentAdminController, SystemConfigController, PublicSystemConfigController, LearningPackAdminController, PackageDataController, NarrativeVideoController, AdminFileAssetsController, ContentReviewController, InsightContentController],
-  providers: [AdminService, AdminStatsService, SystemConfigService, LearningPackAdminService, AdminContentAiService, ContentAccessService, ContentReviewService, InsightContentService],
+  providers: [AdminService, AdminStatsService, SystemConfigService, LearningPackAdminService, AdminContentAiService, ContentAccessService, ContentReviewService, InsightContentService, TeachingDialogueService],
   exports: [SystemConfigService, InsightContentService, AdminContentAiService],
 })
 export class AdminModule {}

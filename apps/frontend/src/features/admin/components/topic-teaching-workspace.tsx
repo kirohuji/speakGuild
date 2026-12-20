@@ -7,12 +7,17 @@ import { Textarea } from '@/components/ui/textarea'
 import { Popover, PopoverContent, PopoverTrigger } from '@/components/ui/popover'
 import { Tabs, TabsContent, TabsList, TabsTrigger } from '@/components/ui/tabs'
 import { MarkdownEditor } from '@/components/common/markdown-editor'
+import { TeachingDialogueProvider } from '@/components/common/dialogue-playback'
+import { TeachingDialogueConfigPanel } from '@/features/admin/components/teaching-dialogue-config'
+import { resolveTeachingDialogueConfig } from '@/lib/teaching-dialogue'
 import { cn } from '@/lib/cn'
 import { bindSyncedScroll, resolvePreviewPaneScrollPair } from '@/lib/synced-scroll'
 import {
   getSceneMaterialUsage,
   type GroupMaterialUsageEntry,
+  listCharacters,
   listTopicTeachingDocuments,
+  type GameCharacter,
   type TopicTeachingDocument,
 } from '@/features/admin/api-content-admin'
 
@@ -25,6 +30,8 @@ interface TopicTeachingWorkspaceProps {
   currentTitle: string
   currentDifficulty: string
   value: string
+  contentConfig?: unknown
+  onContentConfigChange?: (contentConfig: Record<string, unknown>) => void
   onChange: (value: string) => void
   onTitleChange: (value: string) => void
   onOpenDocument?: (topicId: string) => void
@@ -154,6 +161,8 @@ export function TopicTeachingWorkspace({
   currentTitle,
   currentDifficulty,
   value,
+  contentConfig,
+  onContentConfigChange,
   onChange,
   onTitleChange,
   onOpenDocument,
@@ -190,6 +199,20 @@ export function TopicTeachingWorkspace({
   const [materialSourceText, setMaterialSourceText] = useState('')
   const [savedMaterialUsage, setSavedMaterialUsage] = useState<Record<string, GroupMaterialUsageEntry[]>>({})
   const [currentSceneTitle, setCurrentSceneTitle] = useState('当前学习包')
+  const [characters, setCharacters] = useState<GameCharacter[]>([])
+
+  useEffect(() => {
+    let cancelled = false
+    listCharacters()
+      .then((items) => { if (!cancelled) setCharacters(items) })
+      .catch(() => { if (!cancelled) setCharacters([]) })
+    return () => { cancelled = true }
+  }, [])
+
+  const currentDialogueConfig = useMemo(
+    () => resolveTeachingDialogueConfig(value, contentConfig, characters),
+    [characters, contentConfig, value],
+  )
 
   useEffect(() => {
     let cancelled = false
@@ -601,21 +624,35 @@ export function TopicTeachingWorkspace({
                     <GitCompareArrows className="size-3.5 shrink-0 text-muted-foreground" />
                   </div>
                   <div className="p-1.5">
-                    <MarkdownEditor value={document.teachingMarkdown ?? ''} height={640} preview="preview" minimal />
+                    <TeachingDialogueProvider markdown={document.teachingMarkdown} config={resolveTeachingDialogueConfig(document.teachingMarkdown ?? '', document.contentConfig, characters)}>
+                      <MarkdownEditor value={document.teachingMarkdown ?? ''} height={640} preview="preview" minimal />
+                    </TeachingDialogueProvider>
                   </div>
                 </div>
               ))}
             </div>
           ) : (
-            <MarkdownEditor
-              value={value}
-              onChange={onChange}
-              height={editorHeight}
-              preview={mode === 'preview' ? 'preview' : 'edit'}
-              // 长文档逐字重做语法高亮会阻塞输入；预览模式仍保留完整 Markdown 渲染。
-              highlightEnable={false}
-              placeholder="从教学目标开始，依次写明核心概念、表达结构、示例、易错点和练习迁移……"
-            />
+            <>
+              {onContentConfigChange && (
+                <TeachingDialogueConfigPanel
+                  topicId={currentTopicId}
+                  markdown={value}
+                  contentConfig={contentConfig}
+                  onContentConfigChange={onContentConfigChange}
+                />
+              )}
+              <TeachingDialogueProvider markdown={value} config={currentDialogueConfig}>
+                <MarkdownEditor
+                  value={value}
+                  onChange={onChange}
+                  height={editorHeight}
+                  preview={mode === 'preview' ? 'preview' : 'edit'}
+                  // 长文档逐字重做语法高亮会阻塞输入；预览模式仍保留完整 Markdown 渲染。
+                  highlightEnable={false}
+                  placeholder="从教学目标开始，依次写明核心概念、表达结构、示例、易错点和练习迁移……"
+                />
+              </TeachingDialogueProvider>
+            </>
           )}
         </div>
       </section>

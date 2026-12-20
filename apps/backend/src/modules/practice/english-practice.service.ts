@@ -2,6 +2,11 @@ import { Injectable, Logger, NotFoundException } from '@nestjs/common';
 import { PrismaService } from '../../common/prisma/prisma.service';
 import { SubmitPracticeTurnDto, SubmitRecordingDto } from './dto/english-practice.dto';
 import { OperationLogService } from '../operation-log/operation-log.service';
+import {
+  matchCharacterBySpeakerName,
+  readTeachingDialogueConfig,
+  speechSpeakersFromMarkdown,
+} from '../admin/teaching-dialogue';
 
 @Injectable()
 export class EnglishPracticeService {
@@ -51,10 +56,31 @@ export class EnglishPracticeService {
   async getTopicTeachingMarkdown(topicId: string) {
     const topic = await this.prisma.trainingTopic.findUnique({
       where: { id: topicId },
-      select: { teachingMarkdown: true },
+      select: { teachingMarkdown: true, contentConfig: true },
     });
     if (!topic) throw new NotFoundException('话题不存在');
-    return { teachingMarkdown: topic.teachingMarkdown };
+    const stored = readTeachingDialogueConfig(topic.contentConfig);
+    const markdown = topic.teachingMarkdown ?? '';
+    const characters = await this.prisma.gameCharacter.findMany({
+      select: { id: true, displayName: true, name: true, avatarUrl: true },
+    });
+    const speakers = { ...stored.speakers };
+    for (const speaker of speechSpeakersFromMarkdown(markdown)) {
+      const character = matchCharacterBySpeakerName(speaker, characters);
+      if (!character) continue;
+      speakers[speaker] = {
+        characterId: character.id,
+        displayName: character.displayName || character.name,
+        avatarUrl: character.avatarUrl,
+      };
+    }
+    return {
+      teachingMarkdown: topic.teachingMarkdown,
+      teachingDialogue: {
+        ...stored,
+        speakers,
+      },
+    };
   }
 
   /** 话题详情 — 练习准备页 */

@@ -252,7 +252,7 @@ export const practiceApi = {
     get<TopicDetail>(`/practice/topics/${topicId}`),
 
   getTopicTeachingMarkdown: (topicId: string) =>
-    get<{ teachingMarkdown?: string | null }>(`/practice/topics/${topicId}/teaching`),
+    get<{ teachingMarkdown?: string | null; teachingDialogue?: unknown }>(`/practice/topics/${topicId}/teaching`),
 
   /** 获取话题关联的 Ink 脚本 */
   getTopicInk: (topicId: string) =>

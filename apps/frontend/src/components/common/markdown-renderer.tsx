@@ -1,10 +1,11 @@
 import React from 'react'
-import ReactMarkdown from 'react-markdown'
+import ReactMarkdown, { type Components } from 'react-markdown'
 import remarkGfm from 'remark-gfm'
 import rehypeRaw from 'rehype-raw'
 import rehypeSanitize from 'rehype-sanitize'
 import { DialogueChat, DialogueNarration } from '@/components/common/dialogue-chat'
-import { hastText, isNarrationParagraph, parseDialogueFromHast, reactNodeText } from '@/lib/dialogue-markdown'
+import { DialogueSection } from '@/components/common/dialogue-section'
+import { hastText, isNarrationParagraph, parseDialogueFromHast, reactNodeText, rehypeWrapComprehensiveDialogue, stripNarrationLabel, type HastNode } from '@/lib/dialogue-markdown'
 import { cn } from '@/lib/cn'
 
 interface Props {
@@ -113,8 +114,11 @@ export function MarkdownRenderer({ content, className, variant = 'default', head
     >
       <ReactMarkdown
         remarkPlugins={isTeaching ? [remarkGfm, removeTeachingIndexColumn] : [remarkGfm]}
-        rehypePlugins={[rehypeRaw, rehypeSanitize]}
+        rehypePlugins={[rehypeRaw, rehypeSanitize, rehypeWrapComprehensiveDialogue]}
         components={{
+          dialoguesection: ({ node, children }: { node?: HastNode; children?: React.ReactNode }) => (
+            <DialogueSection title={String(node?.properties?.title ?? '')}>{children}</DialogueSection>
+          ),
           h1: ({ node, children }) => <h1 id={headingId(node?.position?.start.line)}>{children}</h1>,
           h2: ({ node, children }) => <h2 id={headingId(node?.position?.start.line)}>{children}</h2>,
           h3: ({ node, children }) => <h3 id={headingId(node?.position?.start.line)}>{children}</h3>,
@@ -154,11 +158,12 @@ export function MarkdownRenderer({ content, className, variant = 'default', head
               </pre>
             )
           },
-          p: ({ node, children }) => (
-            isNarrationParagraph(hastText(node) || reactNodeText(children))
-              ? <DialogueNarration className={isTeaching ? 'my-2' : undefined}>{children}</DialogueNarration>
+          p: ({ node, children }) => {
+            const text = hastText(node) || reactNodeText(children)
+            return isNarrationParagraph(text)
+              ? <DialogueNarration className={isTeaching ? 'my-2' : undefined}>{stripNarrationLabel(text)}</DialogueNarration>
               : <p>{children}</p>
-          ),
+          },
           blockquote: ({ children }) => (
             <blockquote className={cn(
               'border-l-2 border-primary/30 pl-4 italic text-muted-foreground my-2',
@@ -193,7 +198,7 @@ export function MarkdownRenderer({ content, className, variant = 'default', head
               isTeaching ? 'align-middle border-x-0 border-b-0' : 'align-top',
             )}>{children}</td>
           ),
-        }}
+        } as Components}
       >
         {content}
       </ReactMarkdown>

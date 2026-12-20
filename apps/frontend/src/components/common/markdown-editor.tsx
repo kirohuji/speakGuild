@@ -2,22 +2,28 @@ import { useEffect, useRef, type ReactNode } from 'react'
 import MDEditor, { type MDEditorProps } from '@uiw/react-md-editor'
 import '@uiw/react-md-editor/markdown-editor.css'
 import { DialogueChat, DialogueNarration } from '@/components/common/dialogue-chat'
-import { hastText, isNarrationParagraph, parseDialogueFromHast, reactNodeText } from '@/lib/dialogue-markdown'
+import { DialogueSection } from '@/components/common/dialogue-section'
+import { hastText, isNarrationParagraph, parseDialogueFromHast, reactNodeText, rehypeWrapComprehensiveDialogue, stripNarrationLabel, type HastNode } from '@/lib/dialogue-markdown'
 import { cn } from '@/lib/cn'
 import { bindSyncedScroll, resolveMarkdownLiveScrollPair } from '@/lib/synced-scroll'
 
 const markdownPreviewOptions = {
+  rehypePlugins: [rehypeWrapComprehensiveDialogue],
   components: {
+    dialoguesection: ({ node, children }: { node?: HastNode; children?: ReactNode }) => (
+      <DialogueSection title={String(node?.properties?.title ?? '')}>{children}</DialogueSection>
+    ),
     table: ({ node, children }: { node?: unknown; children?: ReactNode }) => {
       const dialogue = parseDialogueFromHast(node as Parameters<typeof parseDialogueFromHast>[0])
       if (dialogue) return <DialogueChat turns={dialogue} />
       return <table>{children}</table>
     },
-    p: ({ node, children }: { node?: unknown; children?: ReactNode }) => (
-      isNarrationParagraph(hastText(node as Parameters<typeof hastText>[0]) || reactNodeText(children))
-        ? <DialogueNarration>{children}</DialogueNarration>
+    p: ({ node, children }: { node?: unknown; children?: ReactNode }) => {
+      const text = hastText(node as Parameters<typeof hastText>[0]) || reactNodeText(children)
+      return isNarrationParagraph(text)
+        ? <DialogueNarration>{stripNarrationLabel(text)}</DialogueNarration>
         : <p>{children}</p>
-    ),
+    },
   },
 }
 
@@ -77,6 +83,10 @@ export function MarkdownEditor({
           previewOptions={{
             ...markdownPreviewOptions,
             ...rest.previewOptions,
+            rehypePlugins: [
+              ...(markdownPreviewOptions.rehypePlugins ?? []),
+              ...(rest.previewOptions?.rehypePlugins ?? []),
+            ],
             components: {
               ...markdownPreviewOptions.components,
               ...rest.previewOptions?.components,

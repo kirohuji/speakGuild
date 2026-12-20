@@ -1,4 +1,5 @@
 import { get, post, patch, put, del as _delete } from '@/lib/request'
+import type { TeachingDialogueConfig } from '@/lib/teaching-dialogue'
 import type { NqtrChrome, NqtrTimeSettings } from './components/maps/nqtr-model'
 
 export interface PreviewDialogueTurnResult {
@@ -334,11 +335,24 @@ export interface TopicTeachingDocument {
   difficulty: string
   sortOrder: number
   teachingMarkdown?: string | null
+  contentConfig?: Record<string, unknown> | null
   createdAt: string
 }
 
 export function listTopicTeachingDocuments(sceneId: string): Promise<TopicTeachingDocument[]> {
   return get('/admin/content/training-topics/teaching-documents', { sceneId })
+}
+
+export function saveTopicTeachingDialogue(topicId: string, speakers: Record<string, string>) {
+  return patch<TeachingDialogueConfig>(`/admin/content/training-topics/${topicId}/teaching-dialogue`, { speakers })
+}
+
+export function generateTopicTeachingDialogue(topicId: string, data?: { teachingMarkdown?: string }) {
+  return post<TeachingDialogueConfig>(
+    `/admin/content/training-topics/${topicId}/teaching-dialogue/generate`,
+    data ?? {},
+    { timeout: 180000 },
+  )
 }
 
 export async function createTrainingTopic(data: any): Promise<TopicSaveResult> {

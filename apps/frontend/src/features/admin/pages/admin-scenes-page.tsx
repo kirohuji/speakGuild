@@ -1799,6 +1799,8 @@ function TrainingTopicDialog({
                 currentTitle={form.title ?? edit?.title ?? ''}
                 currentDifficulty={form.difficulty ?? edit?.difficulty ?? 'L2'}
                 value={form.teachingMarkdown ?? ''}
+                contentConfig={form.contentConfig}
+                onContentConfigChange={(contentConfig) => setForm((current: any) => ({ ...current, contentConfig }))}
                 onChange={(teachingMarkdown) => setForm({ ...form, teachingMarkdown })}
                 onTitleChange={(title) => setForm((current: any) => ({ ...current, title }))}
                 onOpenDocument={(topicId) => void openTeachingDocument(topicId)}

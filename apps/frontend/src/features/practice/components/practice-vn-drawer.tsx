@@ -10,6 +10,10 @@ import { Drawer, DrawerContent, DrawerDescription, DrawerHeader, DrawerTitle, se
 import { Dialog, DialogContent, DialogTitle } from '@/components/ui/dialog'
 import { Sheet, SheetContent, SheetHeader, SheetTitle } from '@/components/ui/sheet'
 import { MarkdownRenderer } from '@/components/common/markdown-renderer'
+import { TeachingDialogueProvider } from '@/components/common/dialogue-playback'
+import { practiceApi } from '@/features/practice/api/english-practice-api'
+import { readTopicTeaching } from '@/lib/offline/learning-pack-read-model'
+import { readTeachingDialogueConfig, type TeachingDialogueConfig } from '@/lib/teaching-dialogue'
 import { cn } from '@/lib/cn'
 import { localDateKey } from '@/lib/date/calendar-date'
 import { hasAppFilesystem } from '@/lib/native'
@@ -227,12 +231,29 @@ export function PracticeVnDrawer({ teachingMarkdown, loading = false, onOpen, hi
   const open = isControlled ? controlledOpen : internalOpen
   const setOpen = isControlled ? controlledOnOpenChange! : setInternalOpen
   const document = useMemo(() => splitTeachingDocument(teachingMarkdown ?? ''), [teachingMarkdown])
+  const [teachingDialogue, setTeachingDialogue] = useState<TeachingDialogueConfig | null>(null)
   const storageKey = useMemo(() => documentStorageKey(teachingMarkdown ?? ''), [teachingMarkdown])
   useEffect(() => {
     if (!previewOpen) return
     setRecordDetailOverlay(true)
     return () => setRecordDetailOverlay(false)
   }, [previewOpen])
+  useEffect(() => {
+    if (!open || !topicId) {
+      setTeachingDialogue(null)
+      return
+    }
+    let cancelled = false
+    const load = async () => {
+      const local = await readTopicTeaching(topicId).catch(() => null)
+      const localConfig = readTeachingDialogueConfig(local?.contentConfig)
+      const remote = await practiceApi.getTopicTeachingMarkdown(topicId).catch(() => null)
+      const remoteConfig = readTeachingDialogueConfig({ teachingDialogue: remote?.teachingDialogue })
+      if (!cancelled) setTeachingDialogue(remoteConfig ?? localConfig)
+    }
+    void load()
+    return () => { cancelled = true }
+  }, [open, topicId])
   const printDate = useMemo(() => localDateKey(), [previewOpen])
   const printTitle = useMemo(() => teachingDocumentTitle(teachingMarkdown ?? '', t('practiceVn.teaching')), [t, teachingMarkdown])
   const printPages = useMemo(() => buildTeachingDocumentPages(teachingMarkdown ?? ''), [teachingMarkdown])
@@ -512,7 +533,7 @@ export function PracticeVnDrawer({ teachingMarkdown, loading = false, onOpen, hi
       <div className="min-h-0 flex-1 overflow-hidden">
         <div className="flex h-full min-h-0">
           {inlineToc && document.toc.length > 0 && <aside className="flex w-60 shrink-0 flex-col border-r border-border/45"><div className="flex shrink-0 items-center justify-between border-b border-border/45 bg-muted/35 px-3 py-2"><p className="px-1 text-xs font-semibold tracking-wide text-muted-foreground">{t('practiceVn.contents')}</p><div className="flex items-center"><button type="button" onClick={expandAllTocSections} className={cn('flex size-7 items-center justify-center rounded-md text-muted-foreground hover:bg-muted hover:text-foreground', allTocExpanded && 'bg-primary/[0.10] text-primary hover:bg-primary/[0.14] hover:text-primary')} aria-label={t('practiceVn.expandAll')} aria-pressed={allTocExpanded}><ChevronsDown className="size-4" /></button><button type="button" onClick={collapseAllTocSections} className={cn('flex size-7 items-center justify-center rounded-md text-muted-foreground hover:bg-muted hover:text-foreground', allTocCollapsed && 'bg-primary/[0.10] text-primary hover:bg-primary/[0.14] hover:text-primary')} aria-label={t('practiceVn.collapseAll')} aria-pressed={allTocCollapsed}><ChevronsUp className="size-4" /></button></div></div><TeachingToc rows={tocRows} activeSectionIndex={visibleSectionIndex} onSelect={handleTocSelect} onToggle={toggleTocSection} className="flex-1" /></aside>}
-          <div className="relative h-full min-h-0 min-w-0 flex-1 overflow-hidden">{loading ? <TeachingStatus text={t('practiceVn.loadingTeaching')} /> : teachingMarkdown ? contentReady ? <><Virtuoso ref={documentRef} scrollerRef={setScrollerRef} className="scrollbar-hide h-full" data={document.sections} restoreStateFrom={savedVirtuosoState ?? undefined} increaseViewportBy={{ top: 900, bottom: 1200 }} rangeChanged={handleRangeChanged} isScrolling={(isScrolling) => { if (!isScrolling && !restoringRef.current) persistReadingPosition() }} itemContent={(index, section) => <TeachingSectionView section={section} sectionIndex={index} isLast={index === document.sections.length - 1} />} />{restoringReadingPosition && <div className="app-surface drawer-surface absolute inset-0 z-10 flex flex-col items-center justify-center gap-3"><Loader2 className="size-5 animate-spin text-muted-foreground" /><p className="text-xs text-muted-foreground">{t('common.loading')}</p></div>}</> : <div className="px-4 pt-4"><TeachingContentPlaceholder /></div> : <TeachingStatus text={t('practiceVn.noTeaching')} />}</div>
+          <div className="relative h-full min-h-0 min-w-0 flex-1 overflow-hidden">{loading ? <TeachingStatus text={t('practiceVn.loadingTeaching')} /> : teachingMarkdown ? contentReady ? <TeachingDialogueProvider markdown={teachingMarkdown} config={teachingDialogue}><><Virtuoso ref={documentRef} scrollerRef={setScrollerRef} className="scrollbar-hide h-full" data={document.sections} restoreStateFrom={savedVirtuosoState ?? undefined} increaseViewportBy={{ top: 900, bottom: 1200 }} rangeChanged={handleRangeChanged} isScrolling={(isScrolling) => { if (!isScrolling && !restoringRef.current) persistReadingPosition() }} itemContent={(index, section) => <TeachingSectionView section={section} sectionIndex={index} isLast={index === document.sections.length - 1} />} />{restoringReadingPosition && <div className="app-surface drawer-surface absolute inset-0 z-10 flex flex-col items-center justify-center gap-3"><Loader2 className="size-5 animate-spin text-muted-foreground" /><p className="text-xs text-muted-foreground">{t('common.loading')}</p></div>}</></TeachingDialogueProvider> : <div className="px-4 pt-4"><TeachingContentPlaceholder /></div> : <TeachingStatus text={t('practiceVn.noTeaching')} />}</div>
         </div>
       </div>
     </>
