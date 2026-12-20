@@ -16,7 +16,7 @@ function normalizeUrl(url: string) {
  */
 function isPlayable(url: string, asFileUri: boolean) {
   if (asFileUri) return url.startsWith('file://')
-  return isCachedPlaybackUrl(url)
+  return isCachedPlaybackUrl(url) || url.startsWith('data:') || url.startsWith('blob:')
 }
 
 export async function resolvePlaybackAudio(input: {
@@ -35,6 +35,20 @@ export async function resolvePlaybackAudio(input: {
   audioDiag('resolve.start', { url: rawUrl || null, assetId, role, asFileUri, native: hasAppFilesystem() })
 
   if (!hasAppFilesystem()) {
+    const lookupUrl = rawUrl || (assetId ? `asset://${encodeURIComponent(assetId)}` : '')
+    if (lookupUrl) {
+      const local = await assetCacheService.resolve({
+        url: lookupUrl,
+        assetId: assetId ?? undefined,
+        fileAssetId: assetId ?? undefined,
+        role,
+        asFileUri,
+      }).catch(() => '')
+      if (local && local !== OFFLINE_RESOURCE_MISSING && isPlayable(local, asFileUri)) {
+        audioDiag('resolve.web_local', { url: lookupUrl, assetId, got: local })
+        return local
+      }
+    }
     if (!assetId) {
       audioDiag('resolve.web_raw', { url: rawUrl || null })
       return rawUrl || null

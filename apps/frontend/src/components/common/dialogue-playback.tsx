@@ -16,10 +16,11 @@ import {
 } from '@/lib/dialogue-markdown'
 import {
   teachingDialogueAvatarUrl,
-  teachingDialogueClipUrl,
+  teachingDialogueClip,
   teachingDialogueDisplayName,
   type TeachingDialogueConfig,
 } from '@/lib/teaching-dialogue'
+import { resolvePlaybackAudio } from '@/lib/offline/playback-audio'
 
 interface TeachingDialogueContextValue {
   config: TeachingDialogueConfig | null
@@ -101,6 +102,7 @@ export function DialogueTimelineProvider({
   const rafRef = useRef<number | null>(null)
   const playingRef = useRef(false)
   const clipPlayingRef = useRef(false)
+  const playGenerationRef = useRef(0)
   const itemsRef = useRef(items)
   itemsRef.current = items
 
@@ -127,6 +129,7 @@ export function DialogueTimelineProvider({
   }, [stopProgress])
 
   const clearPlayback = useCallback(() => {
+    playGenerationRef.current += 1
     playingRef.current = false
     clipPlayingRef.current = false
     stopProgress()
@@ -160,28 +163,44 @@ export function DialogueTimelineProvider({
     setProgress(0)
     const item = list[index]!
     const seen = list.slice(0, index).filter((entry) => itemKey(entry) === itemKey(item)).length
-    const url = teachingDialogueClipUrl(config, item, seen)
+    const clip = teachingDialogueClip(config, item, seen)
     const durationMs = estimateMs(item.text)
     const goNext = () => {
       if (!playingRef.current) return
       playAt(index + 1)
     }
-    if (url) {
-      const audio = new Audio(url)
-      audioRef.current = audio
-      audio.onended = goNext
-      audio.onerror = () => {
-        timerRef.current = window.setTimeout(goNext, durationMs)
-      }
-      watchProgress(audio, durationMs, () => playingRef.current && audioRef.current === audio)
-      void audio.play().catch(() => {
-        watchProgress(null, durationMs, () => playingRef.current)
-        timerRef.current = window.setTimeout(goNext, durationMs)
+    const playFallback = () => {
+      watchProgress(null, durationMs, () => playingRef.current)
+      timerRef.current = window.setTimeout(goNext, durationMs)
+    }
+    if (clip) {
+      const generation = playGenerationRef.current
+      void resolvePlaybackAudio({
+        url: clip.url,
+        assetId: clip.assetId,
+        role: 'teaching_dialogue',
+      }).then((url) => {
+        if (!playingRef.current || playGenerationRef.current !== generation) return
+        if (!url) {
+          playFallback()
+          return
+        }
+        const audio = new Audio(url)
+        audioRef.current = audio
+        audio.onended = goNext
+        audio.onerror = () => {
+          timerRef.current = window.setTimeout(goNext, durationMs)
+        }
+        watchProgress(audio, durationMs, () => playingRef.current && audioRef.current === audio)
+        void audio.play().catch(() => {
+          playFallback()
+        })
+      }).catch(() => {
+        if (playingRef.current && playGenerationRef.current === generation) playFallback()
       })
       return
     }
-    watchProgress(null, durationMs, () => playingRef.current)
-    timerRef.current = window.setTimeout(goNext, durationMs)
+    playFallback()
   }, [config, stop, watchProgress])
 
   const start = useCallback(() => {
@@ -205,8 +224,8 @@ export function DialogueTimelineProvider({
     setPlaying(false)
     setCurrent(-1)
     setRevealed(itemsRef.current.length)
-    const url = teachingDialogueClipUrl(config, item, occurrence)
-    if (!url) {
+    const clip = teachingDialogueClip(config, item, occurrence)
+    if (!clip) {
       setActiveClipKey(null)
       setProgress(1)
       return
@@ -214,19 +233,31 @@ export function DialogueTimelineProvider({
     clipPlayingRef.current = true
     setActiveClipKey(key)
     setProgress(1)
-    const audio = new Audio(url)
-    audioRef.current = audio
+    const generation = playGenerationRef.current
     const finish = () => {
-      if (!clipPlayingRef.current) return
+      if (!clipPlayingRef.current || playGenerationRef.current !== generation) return
       clipPlayingRef.current = false
       stopProgress()
       setActiveClipKey(null)
       setProgress(1)
       audioRef.current = null
     }
-    audio.onended = finish
-    audio.onerror = finish
-    void audio.play().catch(finish)
+    void resolvePlaybackAudio({
+      url: clip.url,
+      assetId: clip.assetId,
+      role: 'teaching_dialogue',
+    }).then((url) => {
+      if (!clipPlayingRef.current || playGenerationRef.current !== generation) return
+      if (!url) {
+        finish()
+        return
+      }
+      const audio = new Audio(url)
+      audioRef.current = audio
+      audio.onended = finish
+      audio.onerror = finish
+      void audio.play().catch(finish)
+    }).catch(finish)
   }, [activeClipKey, clearPlayback, config, stop, stopProgress])
 
   useEffect(() => () => clearPlayback(), [clearPlayback])

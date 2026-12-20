@@ -51,7 +51,7 @@ export function followDialogueLine(line: HTMLElement) {
   }
   const scrollerRect = scroller.getBoundingClientRect()
   const lineRect = line.getBoundingClientRect()
-  const bottomGap = 28
+  const bottomGap = 88
   const topGap = 12
   if (lineRect.bottom > scrollerRect.bottom - bottomGap) {
     scroller.scrollTo({

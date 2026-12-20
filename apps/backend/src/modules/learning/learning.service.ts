@@ -5,6 +5,11 @@ import { createHash } from 'crypto';
 import { FileAssetsService } from '../file-assets/file-assets.service';
 import { DictionaryAudioService } from '../dictionary/dictionary-audio.service';
 import { OperationLogService } from '../operation-log/operation-log.service';
+import {
+  matchCharacterBySpeakerName,
+  readTeachingDialogueConfig,
+  speechSpeakersFromMarkdown,
+} from '../admin/teaching-dialogue';
 
 export type ListeningTopicSkipReason = '缺少音频' | '缺少逐句时间戳';
 
@@ -81,6 +86,19 @@ function stableHash(value: any): string {
 function compactKey(value: any, fallback: string) {
   if (value == null) return fallback;
   return String(value).trim() || fallback;
+}
+
+function teachingClipAssetId(clip: { assetId?: unknown; url?: unknown }) {
+  const raw = String(clip?.assetId ?? '').trim() || String(clip?.url ?? '').trim();
+  if (!raw) return '';
+  if (raw.startsWith('asset://')) {
+    try {
+      return decodeURIComponent(raw.slice('asset://'.length).split(/[?#]/)[0] ?? '');
+    } catch {
+      return '';
+    }
+  }
+  return raw;
 }
 
 function sanitizeTopicContentConfig(activityType: string, value: any) {
@@ -392,6 +410,66 @@ export class LearningService {
       }
     }
     return [...byId.values()];
+  }
+
+  /**
+   * Offline topic JSON must carry speaker avatars and stable clip identities.
+   * Learners should not need a live GameCharacter lookup, and Native deferred
+   * indexing only sees `asset://` strings in packed content.
+   */
+  private hydratePackedTeachingDialogue(
+    topic: { teachingMarkdown?: string | null; contentConfig?: unknown; activityType: string },
+    characters: Array<{ id: string; name: string; displayName: string; avatarUrl?: string | null }>,
+  ) {
+    const sanitized = sanitizeTopicContentConfig(topic.activityType, topic.contentConfig);
+    const markdown = topic.teachingMarkdown ?? '';
+    const stored = readTeachingDialogueConfig(sanitized);
+    const speakers = { ...stored.speakers };
+    for (const speaker of speechSpeakersFromMarkdown(markdown)) {
+      const character = matchCharacterBySpeakerName(speaker, characters);
+      if (!character) continue;
+      speakers[speaker] = {
+        characterId: character.id,
+        displayName: character.displayName || character.name,
+        avatarUrl: character.avatarUrl ?? speakers[speaker]?.avatarUrl ?? null,
+      };
+    }
+    const clips = (stored.clips ?? []).map((clip) => {
+      const assetId = teachingClipAssetId(clip);
+      return assetId
+        ? { ...clip, assetId, url: this.fileAssets.getAssetReference(assetId) }
+        : clip;
+    });
+    if (!Object.keys(speakers).length && !clips.length) return sanitized;
+    return {
+      ...(sanitized && typeof sanitized === 'object' ? sanitized : {}),
+      teachingDialogue: {
+        ...stored,
+        speakers,
+        clips,
+      },
+    };
+  }
+
+  private async collectPackedTeachingDialogueAssets(assets: any[], contentConfig: unknown) {
+    const teaching = readTeachingDialogueConfig(contentConfig);
+    for (const clip of teaching.clips ?? []) {
+      const assetId = teachingClipAssetId(clip);
+      if (!assetId) continue;
+      try {
+        const signed = await this.fileAssets.getPrivateUrlByAssetId(assetId);
+        const asset = this.pushAsset(assets, signed.url, 'teaching_dialogue');
+        if (asset) {
+          asset.assetId = assetId;
+          asset.fileAssetId = assetId;
+          asset.mimeType = signed.mimeType ?? asset.mimeType;
+          asset.size = signed.size ?? asset.size;
+        }
+      } catch { /* missing clip files follow the same skip path as topic media */ }
+    }
+    for (const speaker of Object.values(teaching.speakers ?? {})) {
+      this.pushAsset(assets, speaker?.avatarUrl, 'thumbnail');
+    }
   }
 
   private pushCharacterVisualAssets(assets: any[], characters: Array<{
@@ -2080,6 +2158,10 @@ export class LearningService {
       }
     }
 
+    const teachingCharacters = await this.prisma.gameCharacter.findMany({
+      select: { id: true, name: true, displayName: true, avatarUrl: true },
+    });
+
     let offlineNqtrBundle: any = null;
     if (this.isNqtrLearningPack(unitDetail)) {
       offlineNqtrBundle = await this.buildOfflineNqtrBundle(unitId, assets);
@@ -2133,6 +2215,8 @@ export class LearningService {
 
     // ── topicDetails: per-topic data (each topic has its own vocabs & activeChunks) ──
     const topicDetails = await Promise.all(topics.map(async (topic) => {
+      const packedContentConfig = this.hydratePackedTeachingDialogue(topic, teachingCharacters);
+      await this.collectPackedTeachingDialogueAssets(assets, packedContentConfig);
       if (topic.mediaAssetId) {
         try {
           const signed = await this.fileAssets.getPrivateUrlByAssetId(topic.mediaAssetId);
@@ -2200,7 +2284,7 @@ export class LearningService {
           inkScriptId: topic.inkScriptId,
           metadata: topic.metadata,
           activityType: topic.activityType,
-          contentConfig: sanitizeTopicContentConfig(topic.activityType, topic.contentConfig),
+          contentConfig: packedContentConfig,
           mediaAssetId: topic.mediaAssetId,
           transcript: topic.transcript,
         },

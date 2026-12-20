@@ -1,4 +1,4 @@
-import { createFileAssetReference, resolveDisplayAssetUrl, resolveFileAssetUrl } from '@/lib/file-asset-reference'
+import { createFileAssetReference, fileAssetIdFromUrl } from '@/lib/file-asset-reference'
 import { normalizeDialogueMatch, parseTeachingDialogueSections, type TeachingDialogueItem } from '@/lib/dialogue-markdown'
 
 export interface TeachingDialogueSpeakerBind {
@@ -13,6 +13,7 @@ export interface TeachingDialogueClip {
   kind: 'speech' | 'narration'
   text: string
   assetId: string
+  url?: string
 }
 
 export interface TeachingDialogueConfig {
@@ -88,11 +89,10 @@ export function teachingDialogueDisplayName(config: TeachingDialogueConfig | nul
 }
 
 export function teachingDialogueAvatarUrl(config: TeachingDialogueConfig | null | undefined, speaker: string) {
-  const avatarUrl = config?.speakers?.[speaker]?.avatarUrl
-  return avatarUrl ? (resolveDisplayAssetUrl(avatarUrl) ?? resolveFileAssetUrl(avatarUrl)) : ''
+  return config?.speakers?.[speaker]?.avatarUrl?.trim() || ''
 }
 
-export function teachingDialogueClipUrl(config: TeachingDialogueConfig | null | undefined, item: TeachingDialogueItem, occurrence: number) {
+export function teachingDialogueClip(config: TeachingDialogueConfig | null | undefined, item: TeachingDialogueItem, occurrence: number) {
   const clips = config?.clips ?? []
   const matched = clips.filter((clip) => (
     clip.kind === item.kind
@@ -100,8 +100,18 @@ export function teachingDialogueClipUrl(config: TeachingDialogueConfig | null | 
     && normalizeDialogueMatch(clip.text) === normalizeDialogueMatch(item.text)
   ))
   const clip = matched[occurrence] ?? clips.find((entry) => entry.index === occurrence && entry.speaker === item.speaker)
-  if (!clip?.assetId) return ''
-  return resolveFileAssetUrl(createFileAssetReference(clip.assetId))
+  if (!clip) return null
+  const assetId = clip.assetId?.trim() || fileAssetIdFromUrl(clip.url) || ''
+  if (!assetId && !clip.url) return null
+  return {
+    ...clip,
+    assetId,
+    url: clip.url?.trim() || (assetId ? createFileAssetReference(assetId) : ''),
+  }
+}
+
+export function teachingDialogueClipUrl(config: TeachingDialogueConfig | null | undefined, item: TeachingDialogueItem, occurrence: number) {
+  return teachingDialogueClip(config, item, occurrence)?.url ?? ''
 }
 
 export function withTeachingDialogueConfig(contentConfig: unknown, teachingDialogue: TeachingDialogueConfig) {

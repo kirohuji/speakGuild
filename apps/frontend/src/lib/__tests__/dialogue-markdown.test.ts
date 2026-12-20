@@ -1,6 +1,6 @@
 import { describe, expect, it } from 'vitest'
 import { extractTeachingDialogueSpeakers, hastText, isComprehensiveDialogueHeading, isDialogueHeaders, isNarrationParagraph, parseDialogueFromCells, parseDialogueFromHast, parseTeachingDialogueSections, rehypeWrapComprehensiveDialogue, sliceHastByChars, splitDialogueBilingual, splitHastDialogue, stripNarrationLabel } from '../dialogue-markdown'
-import { bindTeachingDialogueSpeakers, matchCharacterBySpeakerName, speechSpeakersFromMarkdown } from '../teaching-dialogue'
+import { bindTeachingDialogueSpeakers, matchCharacterBySpeakerName, speechSpeakersFromMarkdown, teachingDialogueClipUrl } from '../teaching-dialogue'
 
 describe('dialogue markdown', () => {
   it('recognizes the teaching dialogue table header', () => {
@@ -179,5 +179,13 @@ describe('dialogue markdown', () => {
     expect(matchCharacterBySpeakerName('Emma', characters)?.id).toBe('1')
     expect(matchCharacterBySpeakerName('Daniel', characters)?.id).toBe('2')
     expect(bindTeachingDialogueSpeakers('# 综合对话\n\n| 角色 | 对话内容 |\n|---|---|\n| Emma | Hi |', characters).Emma?.displayName).toBe('Emma')
+  })
+
+  it('resolves packed teaching clips to stable asset references', () => {
+    const url = teachingDialogueClipUrl({
+      speakers: {},
+      clips: [{ index: 0, speaker: 'Emma', kind: 'speech', text: 'Hi', assetId: 'clip-1' }],
+    }, { kind: 'speech', speaker: 'Emma', text: 'Hi' }, 0)
+    expect(url).toBe('asset://clip-1')
   })
 })
