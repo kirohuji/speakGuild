@@ -274,6 +274,14 @@ export class WarmupPipelineGenerationService {
     const raw = await this.requestPipeline(context, prompt);
     const normalized = this.practiceAi.normalizeWarmupPipeline(raw);
     this.logger.log(`[warmup-generate] 模型返回 ${raw.length} 组，结构校验后 ${normalized.length} 组`);
+    if (normalized.length < raw.length) {
+      const keptTargets = new Set(normalized.map((item) => String(item?.vocabWord ?? item?.chunk ?? item?.pattern ?? item?.sourceText ?? '')));
+      const dropped = raw
+        .map((item) => String(item?.vocabWord ?? item?.chunk ?? item?.pattern ?? item?.sourceText ?? item?.type ?? 'unknown'))
+        .filter((target) => !keptTargets.has(target))
+        .slice(0, 8);
+      this.logger.warn(`[warmup-generate] 结构校验丢掉 ${raw.length - normalized.length} 组${dropped.length ? `：${dropped.join(', ')}` : ''}`);
+    }
     return this.acceptGenerated(context, normalized, alreadyAccepted);
   }
 

@@ -191,6 +191,8 @@ const warmupGroupEnglishText = (item: Record<string, unknown>) => {
 const groupCoversMaterial = (item: Record<string, unknown>, material: string, kind: 'vocab' | 'chunk' | 'pattern') => {
   const target = material.trim()
   if (!target) return false
+  const declaredTarget = String(item.chunk ?? item.pattern ?? item.vocabWord ?? item.sourceText ?? '').trim()
+  if (declaredTarget && declaredTarget.toLowerCase() === target.toLowerCase()) return true
   const english = warmupGroupEnglishText(item)
   return kind === 'vocab' && !target.includes(' ')
     ? countInflectedWordMatches(english, target) > 0

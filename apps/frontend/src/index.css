@@ -153,6 +153,26 @@
 
     /* 圆角 */
     --radius: 1rem;
+
+    /* 综合对话气泡：浅色纸面配色，深色模式在 .dark 中覆盖 */
+    --dialogue-sand-bubble: 32 52% 89%;
+    --dialogue-sand-text: 22 37% 18%;
+    --dialogue-sand-name: 26 46% 37%;
+    --dialogue-sky-bubble: 207 52% 91%;
+    --dialogue-sky-text: 210 45% 19%;
+    --dialogue-sky-name: 207 61% 30%;
+    --dialogue-sage-bubble: 125 26% 91%;
+    --dialogue-sage-text: 145 29% 19%;
+    --dialogue-sage-name: 142 39% 30%;
+    --dialogue-clay-bubble: 10 46% 91%;
+    --dialogue-clay-text: 7 30% 22%;
+    --dialogue-clay-name: 7 36% 41%;
+    --dialogue-mist-bubble: 245 27% 93%;
+    --dialogue-mist-text: 242 22% 22%;
+    --dialogue-mist-name: 243 23% 38%;
+    --dialogue-olive-bubble: 50 36% 88%;
+    --dialogue-olive-text: 52 23% 18%;
+    --dialogue-olive-name: 56 25% 33%;
   }
 
   /* ═══════════════════════════════════════════════════════
@@ -212,6 +232,25 @@
     --sidebar-accent-foreground: 0 0% 100%;
     --sidebar-border:     260 22% 22%;
     --sidebar-ring:       var(--brand-coral);
+
+    --dialogue-sand-bubble: 26 22% 18%;
+    --dialogue-sand-text: 32 40% 90%;
+    --dialogue-sand-name: 28 42% 68%;
+    --dialogue-sky-bubble: 210 28% 18%;
+    --dialogue-sky-text: 207 40% 90%;
+    --dialogue-sky-name: 207 55% 70%;
+    --dialogue-sage-bubble: 145 18% 17%;
+    --dialogue-sage-text: 125 28% 90%;
+    --dialogue-sage-name: 142 36% 66%;
+    --dialogue-clay-bubble: 8 22% 18%;
+    --dialogue-clay-text: 10 36% 90%;
+    --dialogue-clay-name: 8 42% 70%;
+    --dialogue-mist-bubble: 245 18% 18%;
+    --dialogue-mist-text: 245 28% 92%;
+    --dialogue-mist-name: 243 32% 74%;
+    --dialogue-olive-bubble: 52 16% 17%;
+    --dialogue-olive-text: 50 28% 90%;
+    --dialogue-olive-name: 54 28% 68%;
   }
 
   /* ── 动画 keyframes ── */
@@ -743,3 +782,92 @@
     }
   }
 }
+
+/* Markdown 编辑器 / 预览必须压过 uiw 后加载的 GitHub 色板，跟随应用主题 */
+[data-color-mode] .w-md-editor,
+[data-color-mode] .wmde-markdown,
+[data-color-mode] .wmde-markdown-var,
+.w-md-editor,
+.wmde-markdown,
+.wmde-markdown-var {
+  --color-canvas-default: hsl(var(--background)) !important;
+  --color-canvas-subtle: hsl(var(--muted)) !important;
+  --color-fg-default: hsl(var(--foreground)) !important;
+  --color-fg-muted: hsl(var(--muted-foreground)) !important;
+  --color-border-default: hsl(var(--border)) !important;
+  --color-border-muted: hsl(var(--border)) !important;
+  --color-neutral-muted: hsl(var(--muted) / 0.72) !important;
+  --color-accent-fg: hsl(var(--primary)) !important;
+  --md-editor-background-color: hsl(var(--background)) !important;
+  --md-editor-box-shadow-color: hsl(var(--border)) !important;
+}
+
+.w-md-editor,
+.w-md-editor-toolbar,
+.w-md-editor-toolbar-child,
+.w-md-editor-content,
+.w-md-editor-input,
+.w-md-editor-preview,
+.w-md-editor-text {
+  background-color: hsl(var(--background)) !important;
+  color: hsl(var(--foreground)) !important;
+}
+
+.w-md-editor {
+  box-shadow: none !important;
+  border-color: hsl(var(--border)) !important;
+}
+
+.w-md-editor-toolbar,
+.w-md-editor-toolbar.bottom {
+  background-color: hsl(var(--muted) / 0.28) !important;
+  border-color: hsl(var(--border)) !important;
+}
+
+.w-md-editor-preview {
+  box-shadow: inset 1px 0 0 0 hsl(var(--border)) !important;
+}
+
+.wmde-markdown {
+  background-color: transparent !important;
+  color: hsl(var(--foreground)) !important;
+}
+
+.wmde-markdown h1,
+.wmde-markdown h2,
+.wmde-markdown table th,
+.wmde-markdown table td,
+.wmde-markdown blockquote {
+  border-color: hsl(var(--border)) !important;
+}
+
+.wmde-markdown table tr,
+.wmde-markdown pre,
+.wmde-markdown code,
+.wmde-markdown kbd {
+  background-color: hsl(var(--muted) / 0.45) !important;
+  color: hsl(var(--foreground)) !important;
+}
+
+.wmde-markdown table tr:nth-child(2n) {
+  background-color: hsl(var(--muted) / 0.7) !important;
+}
+
+.wmde-markdown [data-dialogue-chat] code,
+.wmde-markdown [data-dialogue-narration] code {
+  background-color: hsl(var(--foreground) / 0.1) !important;
+  color: inherit !important;
+}
+
+.dialogue-bubble-sand { background-color: hsl(var(--dialogue-sand-bubble)); color: hsl(var(--dialogue-sand-text)); }
+.dialogue-name-sand { color: hsl(var(--dialogue-sand-name)); }
+.dialogue-bubble-sky { background-color: hsl(var(--dialogue-sky-bubble)); color: hsl(var(--dialogue-sky-text)); }
+.dialogue-name-sky { color: hsl(var(--dialogue-sky-name)); }
+.dialogue-bubble-sage { background-color: hsl(var(--dialogue-sage-bubble)); color: hsl(var(--dialogue-sage-text)); }
+.dialogue-name-sage { color: hsl(var(--dialogue-sage-name)); }
+.dialogue-bubble-clay { background-color: hsl(var(--dialogue-clay-bubble)); color: hsl(var(--dialogue-clay-text)); }
+.dialogue-name-clay { color: hsl(var(--dialogue-clay-name)); }
+.dialogue-bubble-mist { background-color: hsl(var(--dialogue-mist-bubble)); color: hsl(var(--dialogue-mist-text)); }
+.dialogue-name-mist { color: hsl(var(--dialogue-mist-name)); }
+.dialogue-bubble-olive { background-color: hsl(var(--dialogue-olive-bubble)); color: hsl(var(--dialogue-olive-text)); }
+.dialogue-name-olive { color: hsl(var(--dialogue-olive-name)); }

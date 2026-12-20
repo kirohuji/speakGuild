@@ -205,9 +205,19 @@ export function AdminLearningPacksPage({ mode = 'learning' }: AdminLearningPacks
     });
   };
 
+  const upsertPack = useCallback((pack: LearningPackItem) => {
+    setPacks((prev) => {
+      const index = prev.findIndex((item) => item.id === pack.id);
+      if (index < 0) return [pack, ...prev];
+      const next = [...prev];
+      next[index] = { ...next[index], ...pack };
+      return next;
+    });
+  }, []);
+
   // ── Load data ──
-  const load = useCallback(async () => {
-    setLoading(true);
+  const load = useCallback(async (options?: { silent?: boolean }) => {
+    if (!options?.silent) setLoading(true);
     try {
       const listParams: any = { pageSize: 200 };
       if (isScriptMode) {
@@ -242,7 +252,7 @@ export function AdminLearningPacksPage({ mode = 'learning' }: AdminLearningPacks
     } catch {
       toast.error(`加载${entityLabel}失败`);
     } finally {
-      setLoading(false);
+      if (!options?.silent) setLoading(false);
     }
   }, [packageTypeFilter, categoryFilter, isScriptMode, entityLabel, isCreator]);
 
@@ -343,7 +353,7 @@ export function AdminLearningPacksPage({ mode = 'learning' }: AdminLearningPacks
     if (!createSceneId || generating) return;
     setGenerating(true);
     try {
-      await learningPackAdminApi.generate({
+      const created = await learningPackAdminApi.generate({
         sceneId: createSceneId,
         version: createVersion ? Number(createVersion) : undefined,
         title: createTitle || undefined,
@@ -352,9 +362,11 @@ export function AdminLearningPacksPage({ mode = 'learning' }: AdminLearningPacks
       setCreateVersion('');
       setCreateTitle('');
       toast.success(`${entityLabel}版本已生成，请确认后发布`);
-      await load();
+      upsertPack(created);
+      setExpandedScenes((prev) => new Set(prev).add(createSceneId));
     } catch (error: any) {
       toast.error(error?.message || `生成${entityLabel}失败`);
+      void load({ silent: true });
     } finally {
       setGenerating(false);
     }
@@ -368,14 +380,17 @@ export function AdminLearningPacksPage({ mode = 'learning' }: AdminLearningPacks
           sceneId,
           kind: isScriptMode ? 'narrative_package' : 'learning_package',
         });
+        setPendingReviewSceneIds((prev) => new Set(prev).add(sceneId));
         toast.success('已提交管理员审核');
       } else {
-        await learningPackAdminApi.generate({ sceneId, publish: false });
+        const created = await learningPackAdminApi.generate({ sceneId, publish: false });
+        upsertPack(created);
+        setExpandedScenes((prev) => new Set(prev).add(sceneId));
         toast.success(`最新版${entityLabel}已生成，请确认后发布`);
       }
-      await load();
     } catch (error: any) {
       toast.error(error?.message || '生成失败');
+      void load({ silent: true });
     } finally {
       setMutatingId(null);
     }
@@ -385,7 +400,7 @@ export function AdminLearningPacksPage({ mode = 'learning' }: AdminLearningPacks
     if (!uploadSceneId || !uploadAssetId || uploading) return;
     setUploading(true);
     try {
-      await learningPackAdminApi.upload({
+      const created = await learningPackAdminApi.upload({
         sceneId: uploadSceneId,
         assetId: uploadAssetId,
         version: uploadVersion ? Number(uploadVersion) : undefined,
@@ -397,9 +412,10 @@ export function AdminLearningPacksPage({ mode = 'learning' }: AdminLearningPacks
       setUploadAssetId('');
       setUploadOpen(false);
       toast.success(`${entityLabel}版本已上传，请确认后发布`);
-      await load();
+      upsertPack(created);
     } catch (error: any) {
       toast.error(error?.message || `上传${entityLabel}失败`);
+      void load({ silent: true });
     } finally {
       setUploading(false);
     }
@@ -408,9 +424,14 @@ export function AdminLearningPacksPage({ mode = 'learning' }: AdminLearningPacks
   const publish = async (pack: LearningPackItem) => {
     setMutatingId(pack.id);
     try {
-      await learningPackAdminApi.publish(pack.id);
+      const published = await learningPackAdminApi.publish(pack.id);
+      setPacks((prev) => prev.map((item) => {
+        if (item.sceneId !== published.sceneId) return item;
+        if (item.id === published.id) return { ...item, ...published };
+        if (item.status === 'published') return { ...item, status: 'draft', publishedAt: null };
+        return item;
+      }));
       toast.success(`v${pack.version} 已发布，原发布版本已自动下架`);
-      await load();
     } catch (error: any) {
       toast.error(error?.message || '发布失败');
     } finally {
@@ -423,8 +444,12 @@ export function AdminLearningPacksPage({ mode = 'learning' }: AdminLearningPacks
     setMutatingId(scene.id);
     try {
       await learningPackAdminApi.unpublishScene(scene.id);
+      setPacks((prev) => prev.map((item) => (
+        item.sceneId === scene.id && item.status === 'published'
+          ? { ...item, status: 'draft', publishedAt: null }
+          : item
+      )));
       toast.success('已下架，移动端学习商店将不再显示');
-      await load();
     } catch (error: any) {
       toast.error(error?.message || '下架失败');
     } finally {
@@ -449,8 +474,8 @@ export function AdminLearningPacksPage({ mode = 'learning' }: AdminLearningPacks
     setMutatingId(pack.id);
     try {
       await learningPackAdminApi.remove(pack.id);
+      setPacks((prev) => prev.filter((item) => item.id !== pack.id));
       toast.success('已删除');
-      await load();
     } catch (error: any) {
       toast.error(error?.message || '删除失败');
     } finally {

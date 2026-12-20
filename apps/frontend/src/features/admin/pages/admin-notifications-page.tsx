@@ -28,6 +28,7 @@ import {
 } from '@/features/admin/api-notifications'
 import { toast } from 'sonner'
 import { MarkdownRenderer } from '@/components/common/markdown-renderer'
+import { useMarkdownColorMode } from '@/components/common/markdown-editor'
 import { useAuth } from '@/providers/auth-provider'
 import { AdminPagination } from '@/features/admin/components/admin-pagination'
 import { NotificationAiWriter } from '@/features/admin/components/notification-ai-writer'
@@ -164,6 +165,7 @@ function EditNotificationDialog({
 }: {
   item: AdminNotificationItem | null; open: boolean; onClose: () => void; onSaved: () => void
 }) {
+  const colorMode = useMarkdownColorMode()
   const [title, setTitle] = useState('')
   const [content, setContent] = useState('')
   const [type, setType] = useState<'broadcast' | 'targeted'>('broadcast')
@@ -250,7 +252,7 @@ function EditNotificationDialog({
           </div>
           <div className="space-y-1.5">
             <label className="text-xs font-medium">内容（Markdown）</label>
-            <div data-color-mode="light" className="[&_.w-md-editor]:shadow-none [&_.w-md-editor]:border [&_.w-md-editor]:border-border [&_.w-md-editor]:rounded-lg">
+            <div data-color-mode={colorMode} className="[&_.w-md-editor]:shadow-none [&_.w-md-editor]:border [&_.w-md-editor]:border-border [&_.w-md-editor]:rounded-lg">
               <MDEditor value={content} onChange={(val) => setContent(val || '')} height={300} preview="live" visibleDragbar={false} hideToolbar={false} />
             </div>
           </div>
@@ -368,6 +370,7 @@ function EditNotificationDialog({
 export function AdminNotificationsPage() {
   const navigate = useNavigate()
   const { session } = useAuth()
+  const colorMode = useMarkdownColorMode()
 
   const [data, setData] = useState<AdminNotificationItem[]>([])
   const [loading, setLoading] = useState(true)
@@ -822,7 +825,7 @@ export function AdminNotificationsPage() {
                 </div>
               </div>
               <input ref={fileInputRef} type="file" accept="image/*" className="hidden" onChange={(e) => { const f = e.target.files?.[0]; if (f) handleImageFile(f); e.target.value = '' }} />
-              <div data-color-mode="light" className="[&_.w-md-editor]:shadow-none [&_.w-md-editor]:border [&_.w-md-editor]:border-border [&_.w-md-editor]:rounded-lg [&_.w-md-editor-toolbar]:rounded-t-lg [&_.w-md-editor-text-pre>code]:!text-sm [&_.w-md-editor-text-input]:!text-sm">
+              <div data-color-mode={colorMode} className="[&_.w-md-editor]:shadow-none [&_.w-md-editor]:border [&_.w-md-editor]:border-border [&_.w-md-editor]:rounded-lg [&_.w-md-editor-toolbar]:rounded-t-lg [&_.w-md-editor-text-pre>code]:!text-sm [&_.w-md-editor-text-input]:!text-sm">
                 <MDEditor value={formContent} onChange={(val) => setFormContent(val || '')} height={360} preview="live" visibleDragbar={false} hideToolbar={false} />
               </div>
             </div>

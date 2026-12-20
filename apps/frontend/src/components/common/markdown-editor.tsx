@@ -1,4 +1,5 @@
 import { useEffect, useRef, type ReactNode } from 'react'
+import { useTheme } from 'next-themes'
 import MDEditor, { type MDEditorProps } from '@uiw/react-md-editor'
 import '@uiw/react-md-editor/markdown-editor.css'
 import { DialogueChat, DialogueNarration } from '@/components/common/dialogue-chat'
@@ -6,6 +7,13 @@ import { DialogueSection } from '@/components/common/dialogue-section'
 import { hastText, isNarrationParagraph, parseDialogueFromHast, reactNodeText, rehypeWrapComprehensiveDialogue, stripNarrationLabel, type HastNode } from '@/lib/dialogue-markdown'
 import { cn } from '@/lib/cn'
 import { bindSyncedScroll, resolveMarkdownLiveScrollPair } from '@/lib/synced-scroll'
+
+export function useMarkdownColorMode(): 'light' | 'dark' {
+  const { resolvedTheme } = useTheme()
+  if (resolvedTheme === 'dark' || resolvedTheme === 'light') return resolvedTheme
+  if (typeof document !== 'undefined' && document.documentElement.classList.contains('dark')) return 'dark'
+  return 'light'
+}
 
 const markdownPreviewOptions = {
   rehypePlugins: [rehypeWrapComprehensiveDialogue],
@@ -51,6 +59,7 @@ export function MarkdownEditor({
   ...rest
 }: MarkdownEditorProps) {
   const rootRef = useRef<HTMLDivElement>(null)
+  const colorMode = useMarkdownColorMode()
 
   useEffect(() => {
     const root = rootRef.current
@@ -65,7 +74,7 @@ export function MarkdownEditor({
       )}
       <div
         ref={rootRef}
-        data-color-mode="light"
+        data-color-mode={colorMode}
         className={cn(
           '[&_.w-md-editor]:shadow-none [&_.w-md-editor]:border [&_.w-md-editor]:border-border [&_.w-md-editor]:rounded-lg [&_.w-md-editor-text]:!min-h-full [&_.w-md-editor-preview]:pb-8 [&_.w-md-editor-text-input]:pb-8',
           minimal && '[&_.w-md-editor-toolbar]:hidden',

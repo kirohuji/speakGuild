@@ -38,7 +38,7 @@ export function DialogueAvatar({
       src={src || fallback}
       alt=""
       className={cn(
-        'size-8 shrink-0 self-start rounded-full bg-[#f6efe4] object-cover object-[center_22%] ring-1 ring-black/5',
+        'size-8 shrink-0 self-start rounded-full bg-muted object-cover object-[center_22%] ring-1 ring-border',
         className,
       )}
     />

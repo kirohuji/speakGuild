@@ -1,6 +1,6 @@
 {
   "version": 2,
-  "generatedAt": "2026-12-15T08:53:06.998Z",
+  "generatedAt": "2026-12-20T11:02:06.921Z",
   "documents": [
     {
       "topicId": "cmu296m4h000b15lcpn4zp30w",
@@ -2429,7 +2429,7 @@
       "packageTitle": "不规则动词专区",
       "topicTitle": "01｜不规则动词的基本结构",
       "path": "学习包/不规则动词专区/01｜不规则动词的基本结构.md",
-      "exportedSha256": "39bb8f515a5ee5a4557c531956eb622f8e38b881366b992e0536a881ce1093eb",
+      "exportedSha256": "2b74361662f254a7484eb75421cc4cdd7be8ba2c001ef39391f58da534b55486",
       "learningPath": "学习包/不规则动词专区/01｜不规则动词的基本结构.learning.md",
       "exportedLearningSha256": "9239abfec8cb0bbb4f59bc3c894cfa7f1a3518dc9f49f0db464847e89678f217"
     },
@@ -2440,7 +2440,7 @@
       "packageTitle": "不规则动词专区",
       "topicTitle": "02｜三种形式相同的动词",
       "path": "学习包/不规则动词专区/02｜三种形式相同的动词.md",
-      "exportedSha256": "cce80006d50f9e934a43e4b97bb7ea64a80cb8151228e101294062641f85fe54",
+      "exportedSha256": "d3000d952f6baf47982616231e4b0625e4bcb8263b3757dec165fccb831e75b4",
       "learningPath": "学习包/不规则动词专区/02｜三种形式相同的动词.learning.md",
       "exportedLearningSha256": "c35154e05596c643cf6b27bca60ddc7c29f181221a2736e51bf2ed89b6957c25"
     },
@@ -2451,7 +2451,7 @@
       "packageTitle": "不规则动词专区",
       "topicTitle": "03｜过去式与过去分词相同的动词",
       "path": "学习包/不规则动词专区/03｜过去式与过去分词相同的动词.md",
-      "exportedSha256": "fdf473b238660f4ed0cc43ec1d95fdc3fc0b61389a5f36482316a65d7054792e",
+      "exportedSha256": "c9a3ccf74089943989d71c933c776852dd43f7fe1ba2b1fb7e188b0b9428e5e4",
       "learningPath": "学习包/不规则动词专区/03｜过去式与过去分词相同的动词.learning.md",
       "exportedLearningSha256": "9dc3063e9d57939e2f032029bbe5967182be86be96f9d77560a34ffad27e222c"
     },
@@ -2462,7 +2462,7 @@
       "packageTitle": "不规则动词专区",
       "topicTitle": "04｜三种形式不同的动词",
       "path": "学习包/不规则动词专区/04｜三种形式不同的动词.md",
-      "exportedSha256": "d32854baa86faf4438456052074c4cb8fcda1505ad2f149a3bccb96609c9d3b9",
+      "exportedSha256": "a6b92b2ee154d6393c789e3d154ee7baee4e820eea7a5beb0b444eb0dc57f107",
       "learningPath": "学习包/不规则动词专区/04｜三种形式不同的动词.learning.md",
       "exportedLearningSha256": "d05d45d427498dbebb0a18520063364046892665b98d0d9df72bc24c56198cdc"
     },

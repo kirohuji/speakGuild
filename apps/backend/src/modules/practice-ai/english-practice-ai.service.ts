@@ -2083,46 +2083,88 @@ Rules:
     }
   }
 
-  /** 批量生成与单题生成复用相同题型校验，不能让批量入口绕过完整句/语言方向规则。 */
+  /**
+   * Warmup batch generation only needs a usable teaching shape.
+   * Target-form matching, bilingual tightness, and pedagogy are left to the
+   * later AI alignment / quality review instead of dropping the whole group.
+   */
   normalizeWarmupPipeline(pipeline: unknown): any[] {
     return (Array.isArray(pipeline) ? pipeline : []).flatMap((raw: any) => {
       const direction = raw?.direction === 'en_to_zh' ? 'en_to_zh' : 'zh_to_en';
       if (raw?.type === 'chunk_substitution' || raw?.type === 'pattern_drill') {
         const keyword = String(raw.type === 'chunk_substitution' ? raw.chunk ?? '' : raw.pattern ?? '').trim();
-        const items = this.normalizeGeneratedTranslationItems(raw.items, {
+        const items = this.normalizeWarmupTranslationItems(raw.items, direction, {
           type: raw.type,
           keyword,
           meaning: raw.type === 'chunk_substitution' ? raw.chunkMeaning : raw.patternMeaning,
           direction,
           kind: raw.kind,
         });
-        return keyword && items.length >= 2 ? [{ ...raw, direction, items }] : [];
+        return keyword && items.length ? [{ ...raw, direction, items }] : [];
       }
       if (raw?.type === 'vocab_sentence_building') {
         const keyword = String(raw.vocabWord ?? '').trim();
         const patterns = (Array.isArray(raw.patterns) ? raw.patterns : [])
           .map((pattern: any) => ({
             ...pattern,
-            items: this.normalizeGeneratedTranslationItems(pattern?.items, {
+            items: this.normalizeWarmupTranslationItems(pattern?.items, direction, {
               type: 'vocab_sentence_building', keyword, meaning: raw.vocabMeaning, direction,
             }),
           }))
-          .filter((pattern: any) => String(pattern.chunk ?? '').trim() && pattern.items.length >= 2);
+          .filter((pattern: any) => String(pattern.chunk ?? '').trim() && pattern.items.length);
         return keyword && patterns.length ? [{ ...raw, direction, patterns }] : [];
       }
       if (raw?.type === 'sentence_decomposition') {
-        const normalized = this.normalizeSentenceDecomposition(raw);
-        const sourceText = String(raw?.sourceText ?? '').trim();
-        // A decomposition sourced from a chunk/word/pattern must keep that
-        // source in its final sentence; otherwise it looks like practice but
-        // does not actually train the selected knowledge point.
-        const sourceIsUsed = !sourceText || (raw?.sourceKind === 'chunk'
-          ? this.englishTextUsesChunkOrSentencePattern(normalized?.fullSentence ?? '', sourceText)
-          : this.answerUsesTarget(normalized?.fullSentence ?? '', sourceText));
-        return normalized && sourceIsUsed ? [normalized] : [];
+        const normalized = this.normalizeWarmupSentenceDecomposition(raw);
+        return normalized ? [normalized] : [];
       }
       return [];
     });
+  }
+
+  private normalizeWarmupTranslationItems(
+    rawItems: unknown,
+    direction: 'zh_to_en' | 'en_to_zh',
+    dto: DrillGenerationDto,
+  ) {
+    return (Array.isArray(rawItems) ? rawItems : []).flatMap((raw: any) => {
+      const answer = String(raw?.answer ?? '').trim();
+      const zh = String(raw?.zh ?? '').trim();
+      const en = String(raw?.en ?? '').trim();
+      const prompt = direction === 'en_to_zh' ? (en || zh) : (zh || en);
+      const resolvedAnswer = answer || (direction === 'en_to_zh' ? zh : en);
+      if (!prompt || !resolvedAnswer) return [];
+      const item = direction === 'en_to_zh'
+        ? { en: prompt, answer: resolvedAnswer }
+        : { zh: prompt, answer: resolvedAnswer };
+      return [{ ...item, hint: this.sanitizeGeneratedHint(raw?.hint, dto, item) }];
+    });
+  }
+
+  private normalizeWarmupSentenceDecomposition(raw: any) {
+    const fullSentence = String(raw?.fullSentence ?? '').trim();
+    const fullSentenceZh = String(raw?.fullSentenceZh ?? '').trim();
+    const levels = (Array.isArray(raw?.levels) ? raw.levels : [])
+      .map((level: any, index: number) => ({
+        ...level,
+        level: index + 1,
+        label: String(level?.label ?? '').trim() || `第 ${index + 1} 步`,
+        en: String(level?.en ?? '').trim(),
+        zh: String(level?.zh ?? '').trim(),
+        highlight: String(level?.highlight ?? '').trim(),
+        hint: this.sanitizeGeneratedHint(level?.hint, {
+          type: 'sentence_decomposition',
+          keyword: String(raw?.sourceText ?? '').trim(),
+        }, { zh: level?.zh, en: level?.en, answer: level?.en }),
+      }))
+      .filter((level: any) => level.en || level.zh);
+    if (!fullSentence && !levels.length) return null;
+    return {
+      ...raw,
+      fullSentence: fullSentence || levels[levels.length - 1]?.en || '',
+      fullSentenceZh: fullSentenceZh || levels[levels.length - 1]?.zh || '',
+      levels,
+    };
   }
 
   private warmupPipelineStructureKey(pipeline: any[]) {

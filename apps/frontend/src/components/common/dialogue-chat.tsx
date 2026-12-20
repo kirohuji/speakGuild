@@ -31,9 +31,9 @@ function HastInline({ node }: { node: HastNode }) {
   if (node.tagName === 'br') return <br />
 
   const children = (node.children ?? []).map((child, index) => <HastInline key={index} node={child} />)
-  if (node.tagName === 'strong' || node.tagName === 'b') return <strong className="font-bold text-foreground">{children}</strong>
+  if (node.tagName === 'strong' || node.tagName === 'b') return <strong className="font-bold text-current">{children}</strong>
   if (node.tagName === 'em' || node.tagName === 'i') return <em>{children}</em>
-  if (node.tagName === 'code') return <code className="rounded bg-background/70 px-1 py-0.5 font-mono text-[0.82em]">{children}</code>
+  if (node.tagName === 'code') return <code className="rounded bg-current/10 px-1 py-0.5 font-mono text-[0.82em]">{children}</code>
   if (node.tagName === 'del' || node.tagName === 's') return <s>{children}</s>
   if (node.tagName === 'p') return <>{children}</>
   return <>{children}</>
@@ -50,7 +50,7 @@ function visibleCharCount(total: number, typing: boolean, progress: number) {
 }
 
 const NARRATION_CARD =
-  'not-prose mx-auto my-3 max-w-[34rem] rounded-xl border border-dashed border-[#e0d6c4]/45 bg-[#f6f1e7]/40 px-4 py-2.5 text-center text-[14px] italic leading-7 text-[#6a6358]/75'
+  'not-prose mx-auto my-3 max-w-[34rem] rounded-xl border border-dashed border-border/70 bg-muted/40 px-4 py-2.5 text-center text-[14px] italic leading-7 text-muted-foreground'
 
 function itemFromTurn(turn: DialogueHastTurn): TeachingDialogueItem {
   return teachingDialogueItemsFromTurns([{
@@ -83,7 +83,7 @@ export function DialogueNarration({ children, className }: { children: ReactNode
     <div
       data-dialogue-narration
       data-dialogue-active={matched.active ? 'true' : undefined}
-      className={cn(NARRATION_CARD, matched.active && 'shadow-[0_8px_18px_rgba(90,62,38,0.16)]', className)}
+      className={cn(NARRATION_CARD, matched.active && 'shadow-md', className)}
     >
       {typing && text ? (
         <>
@@ -118,12 +118,12 @@ function DialogueSpeech({
 
   return (
     <>
-      <div className="min-h-6 font-bold leading-6 text-foreground [&_strong]:font-bold">
+      <div className="min-h-6 font-bold leading-6 text-current [&_strong]:font-bold">
         <HastInline node={typing ? sliceHastByChars(english, englishVisible) : english} />
         {!(showChinese && chineseText && englishVisible >= englishLen) && <TypeCaret show={showCaret} />}
       </div>
       {showChinese && chineseText && (!typing || englishVisible >= englishLen) && (
-        <div className="mt-1 min-h-6 text-[13px] font-normal leading-6 text-foreground/70">
+        <div className="mt-1 min-h-6 text-[13px] font-normal leading-6 text-current/70">
           <HastInline node={typing ? sliceHastByChars(chineseText, chineseVisible) : chineseText} />
           {englishVisible >= englishLen && <TypeCaret show={showCaret} />}
         </div>
@@ -162,7 +162,7 @@ function TimelineTurn({
       <div
         data-dialogue-narration
         data-dialogue-active={state.active ? 'true' : undefined}
-        className={cn(NARRATION_CARD, 'my-0 max-w-[92%]', state.active && 'shadow-[0_8px_18px_rgba(90,62,38,0.16)]')}
+        className={cn(NARRATION_CARD, 'my-0 max-w-[92%]', state.active && 'shadow-md')}
       >
         {typing ? (
           <>
@@ -209,8 +209,8 @@ function TimelineTurn({
             'rounded-2xl px-3.5 py-2 text-left text-[14px] leading-6 transition-[box-shadow,filter,transform]',
             right ? 'rounded-tr-md' : 'rounded-tl-md',
             bubble ?? 'bg-muted/55 text-foreground',
-            'cursor-pointer hover:brightness-[0.98]',
-            (state.active || clipPlaying) && 'brightness-[1.02] shadow-[0_8px_18px_rgba(90,62,38,0.22),0_2px_6px_rgba(90,62,38,0.12)]',
+            'cursor-pointer hover:opacity-95',
+            (state.active || clipPlaying) && 'shadow-md',
           )}
           aria-label={clipPlaying ? '停止播放这句' : '播放这句'}
           aria-pressed={clipPlaying}

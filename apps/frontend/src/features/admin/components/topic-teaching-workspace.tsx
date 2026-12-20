@@ -542,7 +542,7 @@ export function TopicTeachingWorkspace({
                     </div>
                     <div className="mt-1 flex items-center gap-1">
                       <Badge variant="outline" className="h-4 px-1 text-[8px]">{document.difficulty}</Badge>
-                      <span className={cn('text-[8px]', hasContent ? 'text-emerald-600' : 'text-amber-600')}>
+                      <span className={cn('text-[8px]', hasContent ? 'text-success' : 'text-warning')}>
                         {hasContent ? `${document.teachingMarkdown!.length} 字符` : '待编写'}
                       </span>
                     </div>
@@ -564,11 +564,11 @@ export function TopicTeachingWorkspace({
       </aside>
 
       <section className="flex min-h-0 min-w-0 flex-col">
-        <div className="border-b border-border/70 bg-gradient-to-r from-sky-500/[0.07] via-background to-background px-3 py-2">
+        <div className="border-b border-border/70 bg-gradient-to-r from-primary/[0.07] via-background to-background px-3 py-2">
           <div className="flex flex-wrap items-center justify-between gap-2">
             <div className="min-w-0">
               <div className="flex items-center gap-2">
-                <BookOpen className="size-4 text-sky-600" />
+                <BookOpen className="size-4 text-primary" />
                 {mode === 'compare' ? (
                   <p className="truncate text-sm font-semibold">教学文档左右对比</p>
                 ) : (

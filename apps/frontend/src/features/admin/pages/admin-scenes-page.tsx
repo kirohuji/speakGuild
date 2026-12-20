@@ -5,7 +5,7 @@ import {
   ChevronLeft, ChevronRight, ChevronsUpDown, X, Code2, Type, BookOpen,
   Volume2, Sparkles, ExternalLink, Loader2,
   CheckCircle2, Link2, Clock3, FileText, Settings2,
-  Film, Target, Dumbbell, Upload, Download, FileArchive, RefreshCw, ClipboardCheck,
+  Film, Dumbbell, Upload, Download, FileArchive, RefreshCw, ClipboardCheck,
 } from 'lucide-react'
 import { Button } from '@/components/ui/button'
 import { Input } from '@/components/ui/input'
@@ -2425,35 +2425,42 @@ function SceneDetailView({ sceneId, onBack, chunks }: { sceneId: string; onBack:
   }, [sceneId, searchParams])
 
   if (loading) return (
-    <div className="space-y-3">
-      {[1, 2, 3].map((i) => <Skeleton key={i} className="h-16 w-full" />)}
+    <div className="flex flex-col gap-2">
+      {[1, 2, 3].map((i) => <Skeleton key={i} className="h-10 w-full" />)}
     </div>
   )
   if (!scene) return <p className="text-muted-foreground py-8 text-center">学习包未找到</p>
 
   return (
-    <div className="space-y-6">
-      <div className="flex items-center justify-between gap-4">
-        <div className="flex min-w-0 items-center gap-3">
-          <Button variant="ghost" size="icon" onClick={onBack}><ChevronRight className="size-4 rotate-180" /></Button>
+    <div className="flex flex-col gap-3">
+      <div className="flex flex-wrap items-center justify-between gap-2">
+        <div className="flex min-w-0 items-center gap-2">
+          <Button variant="ghost" size="icon-sm" onClick={onBack} aria-label="返回学习包列表">
+            <ChevronRight className="rotate-180" />
+          </Button>
           <div className="min-w-0">
-            <h2 className="truncate text-lg font-bold">{scene.title}</h2>
-            <p className="text-sm text-muted-foreground">{currentPackageTypeLabel} · {contentModeLabel(scene.contentMode)} · {scene.requiredOutputLevel}</p>
-            {!['story', 'novel'].includes(scene.contentMode) && (
-              <p className="mt-1 text-sm font-medium tabular-nums">
-                总计 {scene.contentStats?.exerciseCount ?? 0} 题 · {scene.contentStats?.groupCount ?? 0} 组 · {topicTotal} 个话题
-              </p>
-            )}
+            <h2 className="truncate text-base font-semibold">{scene.title}</h2>
+            <p className="truncate text-xs text-muted-foreground">
+              {currentPackageTypeLabel} · {contentModeLabel(scene.contentMode)} · {scene.requiredOutputLevel}
+              {!['story', 'novel'].includes(scene.contentMode) && (
+                <>
+                  {' · '}
+                  <span className="tabular-nums text-foreground/80">
+                    {scene.contentStats?.exerciseCount ?? 0} 题 · {scene.contentStats?.groupCount ?? 0} 组 · {topicTotal} 话题
+                  </span>
+                </>
+              )}
+            </p>
           </div>
         </div>
         {!['story', 'novel'].includes(scene.contentMode) && (
-          <div className="flex flex-wrap items-center gap-2">
-            <Button variant="outline" onClick={() => setQualityDialog(true)}>
+          <div className="flex flex-wrap items-center gap-1.5">
+            <Button size="sm" variant="outline" onClick={() => setQualityDialog(true)}>
               <ClipboardCheck data-icon="inline-start" />
               质量审查
             </Button>
-            <Button variant="outline" onClick={() => void handleBatchGenerate()} disabled={batchGenerating || !topicTotal}>
-              {batchGenerating ? <Loader2 className="size-4 animate-spin" data-icon="inline-start" /> : <Sparkles data-icon="inline-start" />}
+            <Button size="sm" variant="outline" onClick={() => void handleBatchGenerate()} disabled={batchGenerating || !topicTotal}>
+              {batchGenerating ? <Loader2 className="animate-spin" data-icon="inline-start" /> : <Sparkles data-icon="inline-start" />}
               批量生成
             </Button>
           </div>
@@ -2465,17 +2472,18 @@ function SceneDetailView({ sceneId, onBack, chunks }: { sceneId: string; onBack:
       {/* Training Topics — 非 story 类型的学习包 */}
       {!['story', 'novel'].includes(scene.contentMode) && (
         <Card>
-          <CardHeader className="flex flex-row items-center justify-between pb-2">
-            <CardTitle className="text-base flex items-center gap-2">
-              <Layers className="size-4" /> 训练话题 ({topicTotal})
+          <CardHeader className="flex flex-row items-center justify-between px-3 py-2">
+            <CardTitle className="flex items-center gap-2 text-sm">
+              <Layers className="size-3.5" /> 训练话题
             </CardTitle>
             <Button size="sm" variant="outline" onClick={() => openTopicEditor(null)} disabled={materialsLoading}>
-              {materialsLoading ? <Loader2 className="size-3.5 mr-1 animate-spin" /> : <Plus className="size-3.5 mr-1" />} 添加
+              {materialsLoading ? <Loader2 className="animate-spin" data-icon="inline-start" /> : <Plus data-icon="inline-start" />}
+              添加
             </Button>
           </CardHeader>
           <CardContent className="p-0">
             {topicTotal === 0 ? (
-              <div className="py-12 text-center">
+              <div className="py-8 text-center">
                 <p className="text-sm font-medium text-muted-foreground">暂无话题</p>
                 <p className="mt-1 text-xs text-muted-foreground/60">添加后会显示在这里</p>
               </div>
@@ -2484,34 +2492,37 @@ function SceneDetailView({ sceneId, onBack, chunks }: { sceneId: string; onBack:
                 <table className="w-full">
                   <thead>
                     <tr className="border-b border-border bg-muted/40">
-                      <th className="px-4 py-3 text-left text-xs font-semibold uppercase tracking-wider text-muted-foreground">话题</th>
-                      <th className="hidden px-4 py-3 text-left text-xs font-semibold uppercase tracking-wider text-muted-foreground md:table-cell">关联内容</th>
-                      <th className="hidden px-4 py-3 text-left text-xs font-semibold uppercase tracking-wider text-muted-foreground lg:table-cell">配置</th>
-                      <th className="px-4 py-3 text-right text-xs font-semibold uppercase tracking-wider text-muted-foreground">题目</th>
-                      <th className="px-4 py-3 text-right text-xs font-semibold uppercase tracking-wider text-muted-foreground">操作</th>
+                      <th className="px-3 py-1.5 text-left text-xs font-medium text-muted-foreground">话题</th>
+                      <th className="hidden px-3 py-1.5 text-left text-xs font-medium text-muted-foreground md:table-cell">关联内容</th>
+                      <th className="px-3 py-1.5 text-right text-xs font-medium text-muted-foreground">题目</th>
+                      <th className="w-10 px-2 py-1.5 text-right text-xs font-medium text-muted-foreground"><span className="sr-only">操作</span></th>
                     </tr>
                   </thead>
                   <tbody className="divide-y divide-border">
                     {topicItems.map((t) => (
                       <tr key={t.id} className="cursor-pointer transition-colors hover:bg-muted/30"
                         onClick={() => openTopicEditor(t)}>
-                        <td className="px-4 py-3">
+                        <td className="px-3 py-1.5">
                           <div className="min-w-0">
-                            <div className="flex flex-wrap items-center gap-2">
-                              <span className="text-sm font-medium">{t.title}</span>
-                              <Badge variant={t.type && t.type !== 'daily' ? 'default' : 'outline'} className="text-xs">
-                                {t.type === 'ielts' ? (scene.contentMode === 'listening' ? '雅思听力' : '雅思')
-                                  : t.type === 'cet4' ? '四级'
-                                    : t.type === 'cet6' ? '六级'
-                                      : '日常'}
-                              </Badge>
-                              <Badge variant="outline" className="text-xs">{t.difficulty}</Badge>
-                              <Badge variant="secondary" className="text-xs tabular-nums">{t.exerciseCount ?? 0} 题</Badge>
+                            <div className="flex min-w-0 items-center gap-1.5">
+                              <span className="truncate text-sm font-medium" title={t.title}>{t.title}</span>
+                              {t.type && t.type !== 'daily' && (
+                                <Badge variant="outline" className="h-5 px-1.5 text-[10px]">
+                                  {t.type === 'ielts' ? (scene.contentMode === 'listening' ? '雅思听力' : '雅思')
+                                    : t.type === 'cet4' ? '四级'
+                                      : t.type === 'cet6' ? '六级'
+                                        : t.type}
+                                </Badge>
+                              )}
+                              <Badge variant="outline" className="h-5 px-1.5 text-[10px]">{t.difficulty}</Badge>
+                              {openingTopicId === t.id && <Loader2 className="size-3.5 animate-spin text-muted-foreground" />}
                             </div>
-                            <p className="mt-1 max-w-xl truncate text-xs text-muted-foreground">{t.promptEn}</p>
+                            {t.promptEn && (
+                              <p className="max-w-xl truncate text-[11px] text-muted-foreground">{t.promptEn}</p>
+                            )}
                           </div>
                         </td>
-                        <td className="hidden px-4 py-3 md:table-cell">
+                        <td className="hidden px-3 py-1.5 md:table-cell">
                           <div className="flex max-w-xs flex-wrap gap-1">
                             {(t.topicPatterns ?? []).slice(0, 2).map((tp: any) => (
                               <Badge key={tp.id} variant="outline" className="font-mono text-[10px]">{tp.pattern.pattern}</Badge>
@@ -2527,24 +2538,15 @@ function SceneDetailView({ sceneId, onBack, chunks }: { sceneId: string; onBack:
                             )}
                           </div>
                         </td>
-                        <td className="hidden px-4 py-3 text-sm text-muted-foreground lg:table-cell">
-                          排序 {t.sortOrder}
+                        <td className="px-3 py-1.5 text-right text-xs tabular-nums text-muted-foreground">
+                          {t.exerciseCount ?? 0}
                         </td>
-                        <td className="px-4 py-3 text-right text-sm tabular-nums text-muted-foreground">
-                          {t.exerciseCount ?? 0} 题
-                        </td>
-                        <td className="px-4 py-3 text-right">
-                          <div className="flex justify-end gap-1">
-                            <Button size="icon" variant="ghost" className="size-8"
-                              disabled={openingTopicId === t.id}
-                              onClick={(e) => { e.stopPropagation(); openTopicEditor(t) }}>
-                              {openingTopicId === t.id ? <Loader2 className="size-3.5 animate-spin" /> : <Edit3 className="size-3.5" />}
-                            </Button>
-                            <Button size="icon" variant="ghost" className="size-8 text-destructive"
-                              onClick={async (e) => { e.stopPropagation(); await deleteTrainingTopic(t.id); void refreshSceneStats(); loadTopics() }}>
-                              <Trash2 className="size-3.5" />
-                            </Button>
-                          </div>
+                        <td className="px-2 py-1.5 text-right">
+                          <Button size="icon-xs" variant="ghost" className="text-destructive"
+                            aria-label={`删除话题 ${t.title}`}
+                            onClick={async (e) => { e.stopPropagation(); await deleteTrainingTopic(t.id); void refreshSceneStats(); loadTopics() }}>
+                            <Trash2 />
+                          </Button>
                         </td>
                       </tr>
                     ))}
@@ -2558,6 +2560,7 @@ function SceneDetailView({ sceneId, onBack, chunks }: { sceneId: string; onBack:
               pageSize={topicPageSize}
               onPageChange={setTopicPage}
               onPageSizeChange={(size) => { setTopicPageSize(size); setTopicPage(1) }}
+              className="gap-2 px-3 py-2"
             />
           </CardContent>
         </Card>
@@ -2566,68 +2569,65 @@ function SceneDetailView({ sceneId, onBack, chunks }: { sceneId: string; onBack:
       {/* Story Episodes — 仅 story 类型的学习包 */}
       {scene.contentMode === 'story' && (
         <Card>
-          <CardHeader className="flex flex-row items-center justify-between pb-2">
-            <CardTitle className="flex items-center gap-2 text-base">
-              <Film className="size-4" /> 故事关卡 ({storyEpisodes.length})
+          <CardHeader className="flex flex-row items-center justify-between px-3 py-2">
+            <CardTitle className="flex items-center gap-2 text-sm">
+              <Film className="size-3.5" /> 故事关卡 ({storyEpisodes.length})
             </CardTitle>
             <Button size="sm" variant="outline" onClick={() => { setEditStoryEpisode(null); setStoryDialog(true) }}>
-              <Plus className="mr-1 size-3.5" /> 添加
+              <Plus data-icon="inline-start" /> 添加
             </Button>
           </CardHeader>
           <CardContent className="p-0">
             {storyEpisodes.length === 0 ? (
-              <div className="py-12 text-center">
+              <div className="py-8 text-center">
                 <p className="text-sm font-medium text-muted-foreground">暂无故事关卡</p>
-                <p className="mt-1 text-xs text-muted-foreground/60">在这里配置互动剧情对话关卡，包含 NPC 角色、任务目标和通关条件。</p>
+                <p className="mt-1 text-xs text-muted-foreground/60">配置互动剧情对话关卡</p>
               </div>
             ) : (
               <div className="overflow-x-auto">
                 <table className="w-full">
                   <thead>
                     <tr className="border-b border-border bg-muted/40">
-                      <th className="px-4 py-3 text-left text-xs font-semibold uppercase tracking-wider text-muted-foreground">关卡</th>
-                      <th className="hidden px-4 py-3 text-left text-xs font-semibold uppercase tracking-wider text-muted-foreground md:table-cell">章节</th>
-                      <th className="hidden px-4 py-3 text-left text-xs font-semibold uppercase tracking-wider text-muted-foreground lg:table-cell">通关目标</th>
-                      <th className="px-4 py-3 text-right text-xs font-semibold uppercase tracking-wider text-muted-foreground">操作</th>
+                      <th className="px-3 py-1.5 text-left text-xs font-medium text-muted-foreground">关卡</th>
+                      <th className="hidden px-3 py-1.5 text-left text-xs font-medium text-muted-foreground md:table-cell">章节</th>
+                      <th className="hidden px-3 py-1.5 text-left text-xs font-medium text-muted-foreground lg:table-cell">通关目标</th>
+                      <th className="px-3 py-1.5 text-right text-xs font-medium text-muted-foreground">操作</th>
                     </tr>
                   </thead>
                   <tbody className="divide-y divide-border">
                     {storyEpisodes.map((episode) => (
                       <tr key={episode.id} className="transition-colors hover:bg-muted/30">
-                        <td className="px-4 py-3">
+                        <td className="px-3 py-1.5">
                           <div className="min-w-0">
-                            <div className="flex flex-wrap items-center gap-2">
+                            <div className="flex flex-wrap items-center gap-1.5">
                               <span className="text-sm font-medium">{episode.title}</span>
-                              {episode.isPreview && <Badge variant="secondary" className="text-xs">体验</Badge>}
-                              <Badge variant="outline" className="text-xs">{episode.requiredOutputLevel}</Badge>
+                              {episode.isPreview && <Badge variant="secondary" className="h-5 px-1.5 text-[10px]">体验</Badge>}
+                              <Badge variant="outline" className="h-5 px-1.5 text-[10px]">{episode.requiredOutputLevel}</Badge>
                             </div>
-                            <p className="mt-1 max-w-xl truncate text-xs text-muted-foreground">
+                            <p className="max-w-xl truncate text-[11px] text-muted-foreground">
                               {episode.npcName || '未设置角色'} · {episode.description || '未设置说明'}
                             </p>
                           </div>
                         </td>
-                        <td className="hidden px-4 py-3 md:table-cell">
+                        <td className="hidden px-3 py-1.5 md:table-cell">
                           <div className="text-sm font-medium">{episode.chapterTitle}</div>
                           <div className="text-xs text-muted-foreground">{episode.chapterId} · 第 {episode.episodeOrder} 关</div>
                         </td>
-                        <td className="hidden px-4 py-3 text-sm text-muted-foreground lg:table-cell">
-                          <div className="flex items-center gap-2">
-                            <Target className="size-3.5" />
-                            {episode.passObjectiveCount} 目标 · {episode.passChunkCount} Chunk · {episode.passMinDialogues} 轮
-                          </div>
+                        <td className="hidden px-3 py-1.5 text-xs text-muted-foreground lg:table-cell">
+                          {episode.passObjectiveCount} 目标 · {episode.passChunkCount} Chunk · {episode.passMinDialogues} 轮
                         </td>
-                        <td className="px-4 py-3 text-right">
+                        <td className="px-3 py-1.5 text-right">
                           <div className="flex justify-end gap-1">
-                            <Button size="icon" variant="ghost" className="size-8" onClick={() => { setEditStoryEpisode(episode); setStoryDialog(true) }}>
-                              <Edit3 className="size-3.5" />
+                            <Button size="icon-xs" variant="ghost" onClick={() => { setEditStoryEpisode(episode); setStoryDialog(true) }}>
+                              <Edit3 />
                             </Button>
                             <Button
-                              size="icon"
+                              size="icon-xs"
                               variant="ghost"
-                              className="size-8 text-destructive"
+                              className="text-destructive"
                               onClick={async () => { if (confirm('确认删除这个故事关卡？')) { await deleteScriptEpisode(episode.id); loadScene() } }}
                             >
-                              <Trash2 className="size-3.5" />
+                              <Trash2 />
                             </Button>
                           </div>
                         </td>
@@ -2796,7 +2796,7 @@ export function AdminScenesPage() {
 
   if (detailSceneId) {
     return (
-      <div className="space-y-4">
+      <div className="flex flex-col gap-3">
         <SceneDetailView sceneId={detailSceneId} onBack={() => {
           const next = new URLSearchParams(searchParams)
           for (const key of ['sceneId', 'topicId', 'dialog', 'tab']) next.delete(key)

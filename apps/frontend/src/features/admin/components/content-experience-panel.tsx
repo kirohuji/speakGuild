@@ -17,10 +17,6 @@ import type { Chunk, Scene, SentencePatternFull, Vocabulary } from '../api-conte
 import { contentExperienceAdminApi, type AdminSceneExperience, type PackageGroup, type UpdateKnowledgeResult } from '../api-content-experiences'
 import { FileUploadField } from './file-upload-field'
 
-function modeName(mode: Scene['contentMode']) {
-  return ({ practice: '知识点练习', writing: '写作', reading: '阅读', listening: '听力', novel: '小说', story: '剧情' } as const)[mode]
-}
-
 function KnowledgePicker({
   items,
   selectedIds,
@@ -202,50 +198,72 @@ export function ContentExperiencePanel({
     setSeriesDialog(true)
   }
 
-  if (loading) return <Card><CardContent className="flex h-32 items-center justify-center"><Loader2 className="size-5 animate-spin text-muted-foreground" /></CardContent></Card>
+  if (loading) {
+    return (
+      <div className="flex h-8 items-center text-muted-foreground">
+        <Loader2 className="size-4 animate-spin" />
+      </div>
+    )
+  }
 
   const persistedGroup = experience?.groupItem
+  const seriesSummary = persistedGroup
+    ? `${persistedGroup.group.name}${persistedGroup.volumeLabel ? ` · ${persistedGroup.volumeLabel}` : ''} · 第 ${persistedGroup.sortOrder + 1} 包${persistedGroup.requiredPrevious ? ' · 需完成前一包' : ''}`
+    : '未加入系列'
 
   return (
     <>
-      <Card className="overflow-hidden border-border/70">
-        <CardHeader className={cn('bg-gradient-to-r from-amber-500/[0.08] via-background to-background', scene.contentMode === 'novel' && 'border-b border-border/60')}>
-          <div className="flex flex-wrap items-center justify-between gap-3">
-            <div>
-              <CardTitle className="flex items-center gap-2 text-base"><FolderKanban className="size-4 text-amber-600" />统一包配置</CardTitle>
-              <p className="mt-1 text-xs text-muted-foreground">
-                {persistedGroup
-                  ? `${persistedGroup.group.name}${persistedGroup.volumeLabel ? ` · ${persistedGroup.volumeLabel}` : ''} · 顺序 ${persistedGroup.sortOrder + 1}${persistedGroup.requiredPrevious ? ' · 需完成前一包' : ''}`
-                  : `${modeName(scene.contentMode)}体验 · 暂未加入强关联系列`}
-              </p>
+      {scene.contentMode === 'novel' ? (
+        <Card>
+          <CardHeader className="flex flex-row items-center justify-between gap-2 px-3 py-2">
+            <div className="min-w-0">
+              <CardTitle className="flex items-center gap-2 text-sm">
+                <FolderKanban className="size-3.5" />
+                小说包
+              </CardTitle>
+              <p className="truncate text-xs text-muted-foreground">{seriesSummary}</p>
             </div>
             <Button size="sm" variant="outline" onClick={openSeriesSettings}>
-              <Settings2 className="mr-1.5 size-3.5" />系列设置
+              <Settings2 data-icon="inline-start" />
+              系列设置
             </Button>
-          </div>
-        </CardHeader>
-        {scene.contentMode === 'novel' && <CardContent className="space-y-4 p-5">
-          <div className="flex flex-wrap items-center justify-between gap-3">
-            <div><p className="text-sm font-semibold">整本小说知识</p><p className="text-xs text-muted-foreground">小说没有训练话题，因此在这里维护整书的单词、句块和句型。</p></div>
-            <Button size="sm" onClick={() => saveNovelKnowledge()} disabled={saving}>{saving ? <Loader2 className="mr-1.5 size-3.5 animate-spin" /> : <Save className="mr-1.5 size-3.5" />}保存小说知识</Button>
-          </div>
-          <Tabs defaultValue="vocabulary">
-            <TabsList>
-              <TabsTrigger value="vocabulary">包级单词 <Badge variant="secondary" className="ml-1.5">{vocabularyIds.length}</Badge></TabsTrigger>
-              <TabsTrigger value="chunks">句块 <Badge variant="secondary" className="ml-1.5">{chunkIds.length}</Badge></TabsTrigger>
-              <TabsTrigger value="patterns">句型 <Badge variant="secondary" className="ml-1.5">{patternIds.length}</Badge></TabsTrigger>
-            </TabsList>
-            <TabsContent value="vocabulary"><KnowledgePicker items={vocabularies.map((item) => ({ id: item.id, label: item.word, description: item.meaning }))} selectedIds={vocabularyIds} onChange={setVocabularyIds} placeholder="搜索包级单词" /></TabsContent>
-            <TabsContent value="chunks"><KnowledgePicker items={chunks.map((item) => ({ id: item.id, label: item.text, description: item.meaning }))} selectedIds={chunkIds} onChange={setChunkIds} placeholder="搜索包级句块" /></TabsContent>
-            <TabsContent value="patterns"><KnowledgePicker items={patterns.map((item) => ({ id: item.id, label: item.pattern, description: item.meaning ?? '' }))} selectedIds={patternIds} onChange={setPatternIds} placeholder="搜索包级句型" /></TabsContent>
-          </Tabs>
-        </CardContent>}
-      </Card>
+          </CardHeader>
+          <CardContent className="flex flex-col gap-3 px-3 pb-3 pt-0">
+            <div className="flex flex-wrap items-center justify-between gap-2">
+              <p className="text-sm font-medium">整本小说知识</p>
+              <Button size="sm" onClick={() => saveNovelKnowledge()} disabled={saving}>
+                {saving ? <Loader2 className="animate-spin" data-icon="inline-start" /> : <Save data-icon="inline-start" />}
+                保存小说知识
+              </Button>
+            </div>
+            <Tabs defaultValue="vocabulary">
+              <TabsList>
+                <TabsTrigger value="vocabulary">单词 <Badge variant="secondary">{vocabularyIds.length}</Badge></TabsTrigger>
+                <TabsTrigger value="chunks">句块 <Badge variant="secondary">{chunkIds.length}</Badge></TabsTrigger>
+                <TabsTrigger value="patterns">句型 <Badge variant="secondary">{patternIds.length}</Badge></TabsTrigger>
+              </TabsList>
+              <TabsContent value="vocabulary"><KnowledgePicker items={vocabularies.map((item) => ({ id: item.id, label: item.word, description: item.meaning }))} selectedIds={vocabularyIds} onChange={setVocabularyIds} placeholder="搜索包级单词" /></TabsContent>
+              <TabsContent value="chunks"><KnowledgePicker items={chunks.map((item) => ({ id: item.id, label: item.text, description: item.meaning }))} selectedIds={chunkIds} onChange={setChunkIds} placeholder="搜索包级句块" /></TabsContent>
+              <TabsContent value="patterns"><KnowledgePicker items={patterns.map((item) => ({ id: item.id, label: item.pattern, description: item.meaning ?? '' }))} selectedIds={patternIds} onChange={setPatternIds} placeholder="搜索包级句型" /></TabsContent>
+            </Tabs>
+          </CardContent>
+        </Card>
+      ) : (
+        <div className="flex flex-wrap items-center justify-between gap-2 rounded-lg bg-muted/30 px-3 py-1.5">
+          <p className="min-w-0 truncate text-xs text-muted-foreground">{seriesSummary}</p>
+          <Button size="sm" variant="ghost" onClick={openSeriesSettings}>
+            <Settings2 data-icon="inline-start" />
+            系列设置
+          </Button>
+        </div>
+      )}
 
       {scene.contentMode === 'novel' && (
-        <Card className="overflow-hidden border-border/70">
-          <CardHeader className="border-b border-border/60"><CardTitle className="flex items-center gap-2 text-base"><BookOpen className="size-4" />EPUB 内容</CardTitle></CardHeader>
-          <CardContent className="space-y-4 p-5">
+        <Card>
+          <CardHeader className="px-3 py-2">
+            <CardTitle className="flex items-center gap-2 text-sm"><BookOpen className="size-3.5" />EPUB 内容</CardTitle>
+          </CardHeader>
+          <CardContent className="flex flex-col gap-3 px-3 pb-3 pt-0">
             <FileUploadField
               value={experience?.novelPackage?.epubUrl ?? ''}
               accept=".epub,application/epub+zip"
@@ -266,14 +284,14 @@ export function ContentExperiencePanel({
               }}
             />
             {experience?.novelPackage && (
-              <div className="grid gap-4 xl:grid-cols-[280px_1fr]">
-                <div className="rounded-xl border border-border/70 bg-muted/20 p-3">
-                  <div className="mb-3 flex items-center gap-2"><FileArchive className="size-4" /><span className="text-sm font-semibold">{experience.novelPackage.metadata?.title ?? 'EPUB 目录'}</span></div>
-                  <div className="max-h-[520px] space-y-1 overflow-y-auto">
-                    {(experience.novelPackage.toc ?? []).map((item, index) => <div key={`${item.href}-${index}`} className="rounded-md px-2 py-1.5 text-xs hover:bg-muted">{index + 1}. {item.label}</div>)}
+              <div className="grid gap-3 xl:grid-cols-[240px_1fr]">
+                <div className="rounded-lg border border-border/70 bg-muted/20 p-2">
+                  <div className="mb-2 flex items-center gap-2"><FileArchive className="size-3.5" /><span className="text-sm font-medium">{experience.novelPackage.metadata?.title ?? 'EPUB 目录'}</span></div>
+                  <div className="flex max-h-[420px] flex-col gap-0.5 overflow-y-auto">
+                    {(experience.novelPackage.toc ?? []).map((item, index) => <div key={`${item.href}-${index}`} className="rounded-md px-2 py-1 text-xs hover:bg-muted">{index + 1}. {item.label}</div>)}
                   </div>
                 </div>
-                <div className="h-[620px] overflow-hidden rounded-xl border border-border/70 bg-white text-black">
+                <div className="h-[520px] overflow-hidden rounded-lg border border-border/70 bg-background">
                   <ReactReader
                     url={experience.novelPackage.epubUrl}
                     location={readerLocation}

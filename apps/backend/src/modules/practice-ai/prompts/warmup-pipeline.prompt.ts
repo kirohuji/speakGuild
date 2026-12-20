@@ -36,6 +36,8 @@ Hard generation rules:
 - Combine compatible missing materials in one natural sentence when possible. Do not leave a missing material uncovered just to keep the batch small.
 - Each group needs at least 2 items. Prefer 2-3 items. Decomposition uses exactly 3 levels.
 - If the topic title names a grammar focus such as past tense or past participle, every English sentence must actually use that grammar.
+- Irregular past and participle forms still count as the target verb. If the target is bind, answers such as bound are required and valid. Do not avoid the past form just to repeat the base verb.
+- Use the exact item fields: zh_to_en items are {zh, answer, hint}; en_to_zh items are {en, answer, hint}. Do not rename these keys.
 - Write spoken English a person would actually say. Do not reuse textbook frames or scenarios already present in the existing exercises.
 - Diversity is required, not optional. Across the new groups, vary exercise type, translation direction, situation, speaker, and speech act. Do not stack only vocab_sentence_building or only zh_to_en.
 - Do not copy chunk-model example sentences. Those examples only show the verb form.
@@ -80,6 +82,8 @@ Hard expansion rules:
 - Do not copy existing sentences or chunk-model example sentences.
 - Each group needs at least 2 items. Prefer 2-3 items. Decomposition uses exactly 3 levels.
 - If the topic title names a grammar focus such as past tense or past participle, every English sentence must actually use that grammar.
+- Irregular past and participle forms still count as the target verb. If the target is bind, answers such as bound are required and valid.
+- Use the exact item fields: zh_to_en items are {zh, answer, hint}; en_to_zh items are {en, answer, hint}. Do not rename these keys.
 - Write spoken English a person would actually say.
 - A target must carry the meaning of the sentence. Do not paste it into an unrelated template.
 - Chinese and English must match on actor, action, object, time, place, tense, modality, negation, and intent.

@@ -228,6 +228,8 @@ export function warmupPipelineCoversMaterial(
   if (!target) return false;
   return (Array.isArray(pipeline) ? pipeline : []).some((raw) => {
     const item = asRecord(raw);
+    const declaredTarget = warmupGroupTarget(item);
+    if (declaredTarget && warmupTargetsMatch(declaredTarget, target)) return true;
     const english = warmupGroupEnglishText(item);
     return kind === 'vocab' && !target.includes(' ')
       ? englishTextUsesTarget(english, target)
@@ -256,7 +258,11 @@ export function filterGeneratedWarmupToMissingCoverage(
   let droppedGroups = 0;
   for (const raw of Array.isArray(generated) ? generated : []) {
     const item = asRecord(raw);
-    const coversMissing = missingMaterials.some((material) => warmupPipelineCoversMaterial([item], material.text, material.kind));
+    const declaredTarget = warmupGroupTarget(item);
+    const coversMissing = missingMaterials.some((material) => (
+      warmupPipelineCoversMaterial([item], material.text, material.kind)
+      || (declaredTarget && warmupTargetsMatch(declaredTarget, material.text))
+    ));
     if (!coversMissing) {
       droppedGroups += 1;
       continue;

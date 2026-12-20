@@ -8,12 +8,12 @@ export interface DialogueSpeakerTheme {
 }
 
 const THEMES: DialogueSpeakerTheme[] = [
-  { id: 'sand', bubble: 'bg-[#f4e6d4] text-[#3f2a1d]', name: 'text-[#8a5a32]', avatarBg: '#f0c9a0', pdfBubble: '#f4e6d4', pdfName: '#8a5a32' },
-  { id: 'sky', bubble: 'bg-[#dceaf6] text-[#1b3348]', name: 'text-[#1d4f7a]', avatarBg: '#b9d4ee', pdfBubble: '#dceaf6', pdfName: '#1d4f7a' },
-  { id: 'sage', bubble: 'bg-[#e3efe4] text-[#234032]', name: 'text-[#2f6b45]', avatarBg: '#c5dfc8', pdfBubble: '#e3efe4', pdfName: '#2f6b45' },
-  { id: 'clay', bubble: 'bg-[#f3e0dc] text-[#4a2c28]', name: 'text-[#8d4b42]', avatarBg: '#ebc4bc', pdfBubble: '#f3e0dc', pdfName: '#8d4b42' },
-  { id: 'mist', bubble: 'bg-[#e7e6f2] text-[#2d2c45]', name: 'text-[#4d4b78]', avatarBg: '#cdcbe4', pdfBubble: '#e7e6f2', pdfName: '#4d4b78' },
-  { id: 'olive', bubble: 'bg-[#ece8d4] text-[#3a3724]', name: 'text-[#6b6840]', avatarBg: '#ddd6b4', pdfBubble: '#ece8d4', pdfName: '#6b6840' },
+  { id: 'sand', bubble: 'dialogue-bubble-sand', name: 'dialogue-name-sand', avatarBg: '#f0c9a0', pdfBubble: '#f4e6d4', pdfName: '#8a5a32' },
+  { id: 'sky', bubble: 'dialogue-bubble-sky', name: 'dialogue-name-sky', avatarBg: '#b9d4ee', pdfBubble: '#dceaf6', pdfName: '#1d4f7a' },
+  { id: 'sage', bubble: 'dialogue-bubble-sage', name: 'dialogue-name-sage', avatarBg: '#c5dfc8', pdfBubble: '#e3efe4', pdfName: '#2f6b45' },
+  { id: 'clay', bubble: 'dialogue-bubble-clay', name: 'dialogue-name-clay', avatarBg: '#ebc4bc', pdfBubble: '#f3e0dc', pdfName: '#8d4b42' },
+  { id: 'mist', bubble: 'dialogue-bubble-mist', name: 'dialogue-name-mist', avatarBg: '#cdcbe4', pdfBubble: '#e7e6f2', pdfName: '#4d4b78' },
+  { id: 'olive', bubble: 'dialogue-bubble-olive', name: 'dialogue-name-olive', avatarBg: '#ddd6b4', pdfBubble: '#ece8d4', pdfName: '#6b6840' },
 ]
 
 const KNOWN_THEME: Record<string, number> = {
