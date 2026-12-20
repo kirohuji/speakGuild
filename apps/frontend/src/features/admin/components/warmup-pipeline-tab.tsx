@@ -33,6 +33,7 @@ import { cn } from '@/lib/cn'
 import { toast } from 'sonner'
 import { synthesizeAdminAudio } from '@/lib/admin-tts-helpers'
 import { getSceneMaterialContext, type SceneMaterialContext } from '@/features/admin/api-content-admin'
+import { countInflectedWordMatches, englishTextUsesPhrase, englishWordsMatch } from '@/features/admin/lib/english-material-match'
 
 import {
   ChunkSubstitutionForm,
@@ -238,7 +239,7 @@ const hasOrderedTokens = (textTokens: string[], patternTokens: string[]) => {
   if (!patternTokens.length) return false
   let cursor = 0
   for (const token of textTokens) {
-    if (token === patternTokens[cursor]) cursor += 1
+    if (englishWordsMatch(token, patternTokens[cursor])) cursor += 1
     if (cursor >= patternTokens.length) return true
   }
   return false
@@ -261,6 +262,14 @@ const countMaterialInText = (text: string, needle: string, mode: 'word' | 'phras
   if (!normalizedNeedle) return 0
   const normalizedText = normalizeForUsage(text)
   if (!normalizedText) return 0
+  if (mode === 'word') {
+    const inflectedCount = countInflectedWordMatches(normalizedText, normalizedNeedle)
+    if (inflectedCount > 0) return inflectedCount
+  } else if (englishTextUsesPhrase(normalizedText, normalizedNeedle)) {
+    const escaped = escapeRegExp(normalizedNeedle)
+    const exactCount = [...normalizedText.matchAll(new RegExp(escaped, 'gi'))].length
+    return exactCount || 1
+  }
   const escaped = escapeRegExp(normalizedNeedle)
   const pattern = mode === 'word'
     ? new RegExp(`(^|[^a-z0-9])${escaped}([^a-z0-9]|$)`, 'gi')

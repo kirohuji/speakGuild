@@ -28,6 +28,7 @@ import {
   DRILL_TRANSLATION_ITEM_CONTRACT,
   buildDrillHintsSystemPrompt,
 } from './prompts/drill-hints.prompt';
+import { englishTextUsesPhrase, englishTextUsesTarget, englishWordsMatch } from './english-material-match';
 
 const PLACEMENT_GOAL_PACKAGE_TYPES: Record<string, string> = {
   foundation_start: 'foundation',
@@ -905,19 +906,7 @@ For correction/upgraded/retryRequired: only populate these when the response is 
   }
 
   private answerUsesTarget(answer: string, target: string) {
-    const normalizedAnswer = answer.toLowerCase().replace(/[’‘]/g, "'");
-    const fixedTarget = target
-      .toLowerCase()
-      .replace(/[’‘]/g, "'")
-      .replace(/\[[^\]]*\]|\{[^}]*\}|<[^>]*>|_{2,}|\.{2,}/g, ' ')
-      .replace(/[^a-z0-9'\s]/g, ' ')
-      .replace(/\s+/g, ' ')
-      .trim();
-    if (!fixedTarget) return true;
-    const targetWords = fixedTarget.split(' ').filter((word) => word.length > 1);
-    return targetWords.length
-      ? targetWords.every((word) => new RegExp(`(^|[^a-z])${word.replace(/[.*+?^${}()|[\]\\]/g, '\\$&')}([^a-z]|$)`, 'i').test(normalizedAnswer))
-      : normalizedAnswer.includes(fixedTarget);
+    return englishTextUsesTarget(answer, target);
   }
 
   /** 句块是固定表达：不能只命中其中几个词，英文题干/答案必须含完整句块。 */
@@ -934,26 +923,14 @@ For correction/upgraded/retryRequired: only populate these when the response is 
   }
 
   /**
-   * A short chunk must be preserved verbatim. A material which is already a
-   * complete sentence can be the anchor of a conversational turn or a natural
-   * clause: either form can break a literal substring match. In that case,
-   * preserve all target words in order while practising a coherent utterance.
+   * A short chunk must keep its lexical core. Natural inflections still count:
+   * "build" is practised by "built", and "get to work" by "got to work".
+   * A material which is already a complete sentence can be the anchor of a
+   * conversational turn; ordered word matching covers that case too.
    */
   private englishTextUsesChunkOrSentencePattern(text: string, target: string) {
     if (this.englishTextUsesExactChunk(text, target)) return true;
-    if (!this.isStandaloneEnglishUtterance(target)) return false;
-
-    const words = (value: string) => value.toLowerCase().match(/[a-z]+(?:'[a-z]+)?/g) ?? [];
-    const targetWords = words(target);
-    const textWords = words(text);
-    if (!targetWords.length || textWords.length < targetWords.length) return false;
-
-    let cursor = 0;
-    for (const word of textWords) {
-      if (word === targetWords[cursor]) cursor += 1;
-      if (cursor === targetWords.length) return true;
-    }
-    return false;
+    return englishTextUsesPhrase(text, target);
   }
 
   private isTargetRepeatedByItself(text: string, target: string) {
@@ -962,7 +939,7 @@ For correction/upgraded/retryRequired: only populate these when the response is 
     const targetWords = words(target);
     return textWords.length > 0
       && textWords.length === targetWords.length
-      && textWords.every((word, index) => word === targetWords[index]);
+      && textWords.every((word, index) => englishWordsMatch(word, targetWords[index]));
   }
 
   private sanitizeGeneratedHint(rawHint: unknown, dto: DrillGenerationDto, item: { zh?: string; en?: string; answer?: string }) {
@@ -2592,6 +2569,7 @@ Rules:
       }
 
       let normalized = this.normalizeWarmupPipeline(generated);
+      this.logger.log(`[generate-warmup-pipeline] 首次生成 ${generated.length} 组，校验后保留 ${normalized.length} 组`);
       // 例句扩展只改变题目的表达来源与场景，不降低材料覆盖要求；首轮遗漏的
       // 词、句块或句型仍必须进入补漏轮次，确保新增练习真正能支撑学习。
       const uncovered = this.findUncoveredWarmupMaterials(normalized, {
@@ -2635,6 +2613,7 @@ Rules:
             repaired = Array.isArray(parsed.pipeline) ? parsed.pipeline as Array<Record<string, unknown>> : [];
           }
           normalized = this.normalizeWarmupPipeline([...normalized, ...repaired]);
+          this.logger.log(`[generate-warmup-pipeline] 覆盖修复后保留 ${normalized.length} 组`);
         } catch (repairError) {
           this.logger.warn(`[generate-warmup-pipeline] 覆盖修复失败: ${repairError instanceof Error ? repairError.message : String(repairError)}`);
         }
@@ -2647,10 +2626,15 @@ Rules:
         topicTitle: dto.topicTitle || 'Untitled topic',
         difficulty,
       });
+      if (!pipeline.length) {
+        this.logger.warn('[generate-warmup-pipeline] 校验后没有可用题组');
+      }
       return { pipeline };
     } catch (error) {
       this.logger.warn(`Warmup pipeline generation failed: ${error instanceof Error ? error.message : String(error)}`);
-      return { pipeline: [] };
+      throw new ServiceUnavailableException(
+        error instanceof Error ? error.message : '知识点练习生成失败，请稍后重试',
+      );
     }
   }
 

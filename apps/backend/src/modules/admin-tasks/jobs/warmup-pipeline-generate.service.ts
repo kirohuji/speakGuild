@@ -3,6 +3,7 @@ import { Injectable, NotFoundException } from '@nestjs/common';
 import { Prisma } from '@prisma/client';
 import { PrismaService } from '../../../common/prisma/prisma.service';
 import { EnglishPracticeAiService } from '../../practice-ai/english-practice-ai.service';
+import { englishTextUsesPhrase, englishTextUsesTarget } from '../../practice-ai/english-material-match';
 import { AdminTasksService } from '../admin-tasks.service';
 
 type JsonRecord = Record<string, any>;
@@ -193,9 +194,11 @@ export class WarmupPipelineGenerateService {
   private materialCounts(pipeline: JsonRecord[], topic: any): { vocabs: Map<string, number>; chunks: Map<string, number>; patterns: Map<string, number> } {
     const count = (target: string): number => pipeline.reduce<number>((total, item) => {
       const direct = [item.chunk, item.pattern, item.vocabWord, item.sourceText].some((value) => this.normalizeText(value) === this.normalizeText(target));
-      const text = this.normalizeText(this.itemEnglishText(item));
-      const escaped = this.normalizeText(target).replace(/[.*+?^${}()|[\]\\]/g, '\\$&');
-      return total + (direct || (escaped && new RegExp(`(^|[^a-z])${escaped}([^a-z]|$)`, 'i').test(text)) ? 1 : 0);
+      const text = this.itemEnglishText(item);
+      const used = target.trim().includes(' ')
+        ? englishTextUsesPhrase(text, target)
+        : englishTextUsesTarget(text, target);
+      return total + (direct || used ? 1 : 0);
     }, 0);
     return {
       vocabs: new Map<string, number>(topic.topicVocabs.map(({ vocab }: any) => [vocab.id, count(vocab.word)])),
