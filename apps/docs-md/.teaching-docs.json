@@ -1,6 +1,6 @@
 {
   "version": 2,
-  "generatedAt": "2026-12-20T11:02:06.921Z",
+  "generatedAt": "2026-12-20T13:43:04.374Z",
   "documents": [
     {
       "topicId": "cmu296m4h000b15lcpn4zp30w",
@@ -22,7 +22,7 @@
       "path": "学习包/常用动词300个 高频核心/核心动作与日常表达.md",
       "exportedSha256": "941649ebfb04fd1e3637fcd153bd296944a2ac7692eacf52f64f5ef5ffa3a31e",
       "learningPath": "学习包/常用动词300个 高频核心/核心动作与日常表达.learning.md",
-      "exportedLearningSha256": "62d3eeac8e196faf2c104d5dd84b9a5bd11d2072ab50bbdf8fd14a48a617163f"
+      "exportedLearningSha256": "7e71908b619fdd004c486ab784be81dcef8604efcaa384a901ac3cbef594c939"
     },
     {
       "topicId": "cmuz4bd4424e13e54e608843f",
@@ -99,7 +99,7 @@
       "path": "学习包/常用动词300个 高频核心/移动、位置与变化.md",
       "exportedSha256": "fae685f06c98e9e2d9edc0b1f9257f6cf46d48a8a4b3d8033ea12c112685eca6",
       "learningPath": "学习包/常用动词300个 高频核心/移动、位置与变化.learning.md",
-      "exportedLearningSha256": "c67caf227f0bb61bcf420903652c9b75b8908fab207c11e029fafd932e075607"
+      "exportedLearningSha256": "4c1edfd8329ccf65f96b32142937f039d0c3159a84567d81a2919b0f435e147e"
     },
     {
       "topicId": "cmuza06210493e94472b97dc5",
@@ -165,7 +165,7 @@
       "path": "学习包/常用动词300个 高频核心/思考与判断.md",
       "exportedSha256": "abc45154e5687b6eb9409b59bd8165bf50583916f57d4a0c40cbd039bc41356c",
       "learningPath": "学习包/常用动词300个 高频核心/思考与判断.learning.md",
-      "exportedLearningSha256": "cb8a1718461c0e1008dd5647592eb202ba9475fdb150af5037b2fea0306c1a67"
+      "exportedLearningSha256": "89fb4a26ad770f24176548caf8df3169862371679e70e2d57fe6e3879041873c"
     },
     {
       "topicId": "cmuzhyuck002msbr091n3b9iq",
@@ -231,7 +231,7 @@
       "path": "学习包/常用动词300个 高频核心/沟通与表达.md",
       "exportedSha256": "cb4689117614c3489995e0445e82d083decd6c2d5e44c38989465b7a60a8bf76",
       "learningPath": "学习包/常用动词300个 高频核心/沟通与表达.learning.md",
-      "exportedLearningSha256": "744a89d7cad3a994600d69e01c518821905e9b2786db41975a855c11e5568c54"
+      "exportedLearningSha256": "9038f6e861783d48d3771253405fc8fcc931dd21b29bfa38824e0e19ccf1e328"
     },
     {
       "topicId": "cmuza742db284c924669a9ffe",
@@ -297,7 +297,7 @@
       "path": "学习包/常用动词300个 高频核心/选择与意图.md",
       "exportedSha256": "c003f8536ab20949e5471a0e00c5023b8d918659d2316d462b545f0d41f7180d",
       "learningPath": "学习包/常用动词300个 高频核心/选择与意图.learning.md",
-      "exportedLearningSha256": "4f79ee99160c4d440a9e29d913a2f4c2b27514f33164596973fc46231e79a066"
+      "exportedLearningSha256": "f57ba2a13aab7950fdee969630da4ff99dd0b94e165055e7dc9db85f4501cd8d"
     },
     {
       "topicId": "cmuz355004a32ad143bdad13c",
@@ -374,7 +374,7 @@
       "path": "学习包/常用动词300个 高频核心/行动、尝试与完成.md",
       "exportedSha256": "751f9e8a75b095fca328980b262107283ebd746aaa147c634b56cdb000bc6883",
       "learningPath": "学习包/常用动词300个 高频核心/行动、尝试与完成.learning.md",
-      "exportedLearningSha256": "745f3f2505884fc3da606bf4fffcb8312fc254f6ad960c0bcd3340ee01bad621"
+      "exportedLearningSha256": "31379f6a31483f39a5e51d42ef74748c48ac16bd288b84621f7a3607663d4d80"
     },
     {
       "topicId": "cmuzhys8r0026sbr0kw8mjn48",
@@ -429,7 +429,7 @@
       "path": "学习包/常用动词300个 高频核心/人际关系与影响.md",
       "exportedSha256": "70f27568db417966d7d1b542f395e1e92be89e44ae6fc27126c05315f2882b84",
       "learningPath": "学习包/常用动词300个 高频核心/人际关系与影响.learning.md",
-      "exportedLearningSha256": "77f521283b2e4c1f083fe34cb6dcfe1513e26db224186e268e71dd995bf15c4c"
+      "exportedLearningSha256": "d6b1e426ac98083411e51332b57db54a9857452a0d1b5822fcaaee55905e31d9"
     },
     {
       "topicId": "cmuz07fea02e4198450db8daf",
@@ -484,7 +484,7 @@
       "path": "学习包/常用动词300个 高频核心/情绪、态度与经历.md",
       "exportedSha256": "d283a222239c9f36cec1d7ea8da8c0e26afc0ac67a4acfaaca8cbad0cb4f26b3",
       "learningPath": "学习包/常用动词300个 高频核心/情绪、态度与经历.learning.md",
-      "exportedLearningSha256": "e85aba5c899e86e9ce73c8653c248864317440cdf20e125897f5cb80ca8796c8"
+      "exportedLearningSha256": "adb62fbe80aa1f8d817b70757adf6cc4810891c84d63d94e374d6b9dd18e67b5"
     },
     {
       "topicId": "cmuz973af08d24d54fe3909e1",
@@ -539,7 +539,7 @@
       "path": "学习包/常用动词300个 高频核心/工作、学习与解决问题.md",
       "exportedSha256": "83591f46207be158c3f0d1e117027795c24261d6eb579564432ad30b6dc31e43",
       "learningPath": "学习包/常用动词300个 高频核心/工作、学习与解决问题.learning.md",
-      "exportedLearningSha256": "ee6afbcbf999424d70a65a41497bf5d1a8bdc9376b89fbbb8f15e02cf0c91d2f"
+      "exportedLearningSha256": "626befc9eee8edb21cbf287e909af64f5be37c7675a7cb3a642ad7788add7e79"
     },
     {
       "topicId": "cmuz32d5ef8ffb64426786949",
@@ -594,7 +594,7 @@
       "path": "学习包/常用动词300个 高频核心/变化、趋势与结果.md",
       "exportedSha256": "5e66a32317e4cfa1c2067084f67fc2a6e628f3b4a79340a81a53432e43556e0b",
       "learningPath": "学习包/常用动词300个 高频核心/变化、趋势与结果.learning.md",
-      "exportedLearningSha256": "6a52263a2f3b1db188121b4ac10adb9a66809fe066f9ba3487584c70eeb8c332"
+      "exportedLearningSha256": "1f2f588d7180c1a65a7cd47f873daf5606d29429666cbb9c2ddc61b73f452b5c"
     },
     {
       "topicId": "cmuz59214264675e4be4bd1d7",
@@ -660,7 +660,7 @@
       "path": "学习包/常用动词300个 高频核心/分析与说明.md",
       "exportedSha256": "2840335bb5de07a0f9928e4b3b80e0873ae2ad9f8146b6cd8f17cfbe27372d8c",
       "learningPath": "学习包/常用动词300个 高频核心/分析与说明.learning.md",
-      "exportedLearningSha256": "922427b9c14c79c2673fbd4187e985daeaee5780918ad0d5a3c1a975bba22889"
+      "exportedLearningSha256": "5841ef164b578ef9a03617660f2a5bfef34141ec957e12d74f18519f6aac5126"
     },
     {
       "topicId": "cmuzhyt07002csbr0w8ev2sd0",
@@ -726,7 +726,7 @@
       "path": "学习包/常用动词300个 高频核心/中高级观点与抽象表达.md",
       "exportedSha256": "15afc9be17a2288883470c05373ed479ec71576c4cf4315df1d2e2cc6b20033f",
       "learningPath": "学习包/常用动词300个 高频核心/中高级观点与抽象表达.learning.md",
-      "exportedLearningSha256": "babf680a419a705de5f5bb05bbd7a7cb9bfba0eafaebd8495d99b06dca6fce2a"
+      "exportedLearningSha256": "a2fe40f5f2be113e835c0ccb6d27fd636c2e6800af3064074462ee413c738cd5"
     },
     {
       "topicId": "cmuz007312f4902c4c909d4e5",
