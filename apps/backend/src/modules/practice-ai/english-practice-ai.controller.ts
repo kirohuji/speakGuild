@@ -1,6 +1,7 @@
 import { Body, Controller, Param, Post, Req, HttpException } from '@nestjs/common';
 import type { Request } from 'express';
 import { EnglishPracticeAiService } from './english-practice-ai.service';
+import { WarmupPipelineGenerationService } from './warmup-pipeline-generation.service';
 import { DialogueTurnJudgeDto, PlacementAssessmentDto, GenerateDrillsDto, GenerateWarmupPipelineDto, SceneRoleplayTurnDto, WarmupTurnJudgeDto } from './dto/english-feedback.dto';
 import { EnglishPracticeService } from '../practice/english-practice.service';
 import { requireAuthSession } from '../auth/session.util';
@@ -11,6 +12,7 @@ import { AiQuotaService } from '../../common/ai-quota/ai-quota.service';
 export class EnglishPracticeAiController {
   constructor(
     private readonly service: EnglishPracticeAiService,
+    private readonly warmupGeneration: WarmupPipelineGenerationService,
     private readonly practiceService: EnglishPracticeService,
     private readonly quotaService: AiQuotaService,
   ) {}
@@ -113,7 +115,7 @@ export class EnglishPracticeAiController {
   @Post('generate-warmup-pipeline')
   async generateWarmupPipeline(@Req() req: Request, @Body() dto: GenerateWarmupPipelineDto) {
     await requireAuthSession(req);
-    return this.service.generateWarmupPipeline(dto);
+    return this.warmupGeneration.generate(dto);
   }
 
   /** 管理后台：逐题审查知识点练习，并给出可确认的替换建议。 */

@@ -253,6 +253,10 @@ export class GenerateDrillsDto {
 export class GenerateWarmupPipelineDto {
   @IsString()
   @IsOptional()
+  topicId?: string;
+
+  @IsString()
+  @IsOptional()
   topicTitle?: string;
 
   @IsString()
@@ -265,6 +269,13 @@ export class GenerateWarmupPipelineDto {
     vocabs?: Array<{ id?: string; word?: string; meaning?: string; count?: number; tier?: 'core' | 'ext' | 'carry' }>;
     chunks?: Array<{ id?: string; text?: string; meaning?: string; count?: number }>;
     patterns?: Array<{ id?: string; pattern?: string; meaning?: string; count?: number }>;
+    chunkModels?: Array<{
+      id?: string;
+      structure?: string;
+      meaning?: string;
+      notes?: string[];
+      examples?: Array<{ id?: string; text?: string }>;
+    }>;
   };
 
   @IsObject()

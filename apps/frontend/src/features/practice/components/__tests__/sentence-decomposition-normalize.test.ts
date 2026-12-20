@@ -10,7 +10,6 @@ function service() {
     { create: () => ({}) } as any,
     { prefersNativeJsonMode: () => false } as any,
     { getLlmConfig: async () => ({ apiKey: 'fake' }) } as any,
-    {} as any,
   )
 }
 

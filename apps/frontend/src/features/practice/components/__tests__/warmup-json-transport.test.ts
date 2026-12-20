@@ -24,7 +24,7 @@ function fixture(provider = 'deepseek', content = JSON.stringify(raw), finishRea
   const prisma = { chunkModelExample: { findMany: vi.fn(async () => []) } }
   const service = new EnglishPracticeAiService(prisma as any, quota as any,
     { create: () => ({ doGenerate: sdkGenerate }) } as any, new LlmChatClient(registry),
-    { getLlmConfig: async () => ({ provider, apiKey: 'fake', baseUrl: 'https://example.test/v1', model: 'test' }) } as any, {} as any)
+    { getLlmConfig: async () => ({ provider, apiKey: 'fake', baseUrl: 'https://example.test/v1', model: 'test' }) } as any)
   return { service, fetchMock, quota, sdkGenerate, prisma }
 }
 afterEach(() => vi.unstubAllGlobals())

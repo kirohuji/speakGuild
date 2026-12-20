@@ -2116,6 +2116,7 @@ function TrainingTopicDialog({
                 value={form.metadata?.outputTraining ?? { version: 1, enabled: true, pipeline: [] }}
                 onChange={(v) => setForm({ ...form, metadata: { ...(form.metadata ?? {}), outputTraining: v } })}
                 sceneId={sceneId}
+                topicId={form.id ?? edit?.id}
                 vocabs={boundVocabs}
                 chunks={boundChunks}
                 patterns={boundPatterns}

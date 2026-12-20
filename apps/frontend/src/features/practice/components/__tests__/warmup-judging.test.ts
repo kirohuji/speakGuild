@@ -13,7 +13,7 @@ function fixture(raw: unknown = assessment, fail = false) {
   })
   const model = { specificationVersion: 'v3', provider: 'test', modelId: 'test', supportedUrls: {}, doGenerate: generate }
   const prisma = { chunkModelExample: { findMany: vi.fn(async () => []) } }
-  const service = new EnglishPracticeAiService(prisma as any, { recordTokens: vi.fn() } as any, { create: () => model } as any, { prefersNativeJsonMode: () => false } as any, { getLlmConfig: async () => ({ apiKey: 'fake' }) } as any, {} as any)
+  const service = new EnglishPracticeAiService(prisma as any, { recordTokens: vi.fn() } as any, { create: () => model } as any, { prefersNativeJsonMode: () => false } as any, { getLlmConfig: async () => ({ apiKey: 'fake' }) } as any)
   return { service, generate, prisma }
 }
 it.each(['strong', 'ok', 'weak', 'miss'] as const)('derives one consistent verdict from %s', score => {

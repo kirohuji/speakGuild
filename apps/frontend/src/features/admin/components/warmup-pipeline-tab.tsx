@@ -34,6 +34,7 @@ import { toast } from 'sonner'
 import { synthesizeAdminAudio } from '@/lib/admin-tts-helpers'
 import { getSceneMaterialContext, type SceneMaterialContext } from '@/features/admin/api-content-admin'
 import { countInflectedWordMatches, englishTextUsesPhrase, englishWordsMatch } from '@/features/admin/lib/english-material-match'
+import { filterGeneratedWarmupPipeline, filterGeneratedWarmupToMissingCoverage } from '@/features/admin/lib/warmup-pipeline-dedupe'
 
 import {
   ChunkSubstitutionForm,
@@ -88,6 +89,7 @@ interface Props {
   onChange: (value: WarmupPipelineData) => void
   /** 学习包 id：用于后端按引用表计算组顺序约束（后序包知识点排除 / 前序包复习） */
   sceneId?: string
+  topicId?: string
   vocabs?: { id: string; word: string; meaning: string; tier?: 'core' | 'ext' | 'carry' }[]
   chunks?: { id: string; text: string; meaning: string }[]
   patterns?: { id: string; pattern: string; meaning?: string }[]
@@ -139,8 +141,6 @@ const itemTypeOptions: Array<{
 ]
 
 const WARMUP_BATCH_AI_TIMEOUT_MS = 300_000
-const WARMUP_MATERIALS_PER_BATCH = 20
-
 type ValidationTone = 'ok' | 'warn' | 'error'
 
 interface ValidationItem {
@@ -617,6 +617,7 @@ export function WarmupPipelineTab({
   value,
   onChange,
   sceneId,
+  topicId,
   vocabs = [],
   chunks = [],
   patterns = [],
@@ -921,18 +922,11 @@ export function WarmupPipelineTab({
       return sum + item.items.length
     }, 0)
 
-    const structureMissing =
-      Math.max(0, 3 - currentZhItems)
-      + Math.max(0, 2 - currentEnItems)
-      + Math.max(0, 2 - currentPatternItems)
-      + Math.max(0, 1 - currentExpansionUnits)
-      + Math.max(0, 3 - pipelineSnapshot.length)
-      + Math.max(0, 6 - currentPracticeItems)
     const missingVocabs = usageSnapshot.totals.vocabs.filter((entry) => entry.count === 0)
     const missingChunks = usageSnapshot.totals.chunks.filter((entry) => entry.count === 0)
     const missingPatterns = usageSnapshot.totals.patterns.filter((entry) => entry.count === 0)
     const missingCount = missingVocabs.length + missingChunks.length + missingPatterns.length
-    if (!isExampleVariation && !missingCount && !structureMissing) {
+    if (!isExampleVariation && !missingCount) {
       generationSessionRef.current = false
       previousBatchMissingRef.current = null
       noProgressBatchesRef.current = 0
@@ -956,22 +950,10 @@ export function WarmupPipelineTab({
       }
     }
 
-    // 例句扩展要保留完整材料池供模型按语义择用；常规补齐则按缺口分批，
-    // 避免一次请求带入过多待覆盖材料。
-    const preferredChunks = missingChunks.slice(0, Math.min(missingChunks.length, 6))
-    const preferredPatterns = missingPatterns.slice(0, Math.min(missingPatterns.length, 4))
-    const coverageVocabs = [
-      ...missingVocabs.filter((item) => item.tier === 'core'),
-      ...missingVocabs.filter((item) => item.tier !== 'core' && item.tier !== 'carry'),
-      ...missingVocabs.filter((item) => item.tier === 'carry'),
-    ].slice(0, Math.max(0, WARMUP_MATERIALS_PER_BATCH - preferredChunks.length - preferredPatterns.length))
-    let remainingMaterialSlots = WARMUP_MATERIALS_PER_BATCH - coverageVocabs.length - preferredChunks.length - preferredPatterns.length
-    const coverageChunks = [...preferredChunks, ...missingChunks.slice(preferredChunks.length, preferredChunks.length + Math.max(0, remainingMaterialSlots))]
-    remainingMaterialSlots -= Math.max(0, coverageChunks.length - preferredChunks.length)
-    const coveragePatterns = [...preferredPatterns, ...missingPatterns.slice(preferredPatterns.length, preferredPatterns.length + Math.max(0, remainingMaterialSlots))]
-    const scopedVocabs = isExampleVariation ? usageSnapshot.totals.vocabs.slice(0, 40) : coverageVocabs
-    const scopedChunks = isExampleVariation ? usageSnapshot.totals.chunks.slice(0, 30) : coverageChunks
-    const scopedPatterns = isExampleVariation ? usageSnapshot.totals.patterns.slice(0, 20) : coveragePatterns
+    // 始终发送完整材料池和当前题目。后端会按现有练习重算覆盖，只补缺口。
+    const scopedVocabs = usageSnapshot.totals.vocabs
+    const scopedChunks = usageSnapshot.totals.chunks
+    const scopedPatterns = usageSnapshot.totals.patterns
 
     setAiGeneratingMissing(true)
     try {
@@ -1085,6 +1067,7 @@ export function WarmupPipelineTab({
       }
 
       const res: any = await post('/practice-ai/generate-warmup-pipeline', {
+        ...(topicId ? { topicId } : {}),
         topicTitle,
         difficulty,
         ...(isExampleVariation ? {
@@ -1110,7 +1093,6 @@ export function WarmupPipelineTab({
           steps: pipelineSnapshot.length,
           totalItems: currentPracticeItems,
         },
-        // 把当前已生成的 pipeline 内容传给后端，AI 可以参考/改进
         previousPipeline: pipelineSnapshot.map((item) => {
           const { id, audioUrl, audioAssetId, ...rest } = item as any
           // 递归清理子项中的音频字段
@@ -1133,20 +1115,39 @@ export function WarmupPipelineTab({
       const generatedItems = (Array.isArray(res?.pipeline) ? res.pipeline : [])
         .map(normalizeGeneratedItem)
         .filter((item): item is WarmupPipelineItem => Boolean(item))
+      const uniqueItems = filterGeneratedWarmupPipeline(
+        generatedItems as unknown as Array<Record<string, unknown>>,
+        pipelineSnapshot,
+        { allowRepeatedTargets: isExampleVariation },
+      )
+      const usefulItems = (isExampleVariation
+        ? uniqueItems
+        : filterGeneratedWarmupToMissingCoverage(uniqueItems, {
+            vocabs: missingVocabs,
+            chunks: missingChunks,
+            patterns: missingPatterns,
+          })
+      ) as unknown as WarmupPipelineItem[]
 
-      if (!generatedItems.length) {
-        toast.error('AI 没有生成可用题目，请稍后重试')
+      if (!usefulItems.length) {
+        if (!isExampleVariation && !missingCount) {
+          toast.success('当前材料都已经覆盖')
+          return
+        }
+        toast.error(generatedItems.length
+          ? '这次生成的题组和现有题目重复，或没有覆盖剩余材料，请再试一次'
+          : 'AI 没有生成可用题目，请稍后重试')
         return
       }
 
       // Do not append the whole result: render the first group in the editor
       // and keep the rest behind an explicit review gate.
-      const [firstItem, ...pendingItems] = generatedItems
+      const [firstItem, ...pendingItems] = usefulItems
       commit({ pipeline: [...pipelineSnapshot, firstItem] })
       setSelectedItemId(firstItem.id)
       setReviewingItemId(firstItem.id)
       setReviewQueue(pendingItems)
-      toast.success(`已生成第 1/${generatedItems.length} 个题组，请在右侧检查并修改后确认`)
+      toast.success(`已生成第 1/${usefulItems.length} 个题组，请在右侧检查并修改后确认`)
     } catch (err: any) {
       toast.error(err?.message || '全部 AI 生成失败')
     } finally {
@@ -1636,7 +1637,7 @@ export function WarmupPipelineTab({
             type="button"
             size="sm"
             className="h-9 gap-1.5 shadow-sm"
-            disabled={aiGeneratingMissing || aiHintingAll || aiAudioAll || qualityChecking || Boolean(reviewingItemId)}
+            disabled={aiGeneratingMissing || aiHintingAll || aiAudioAll || qualityChecking || Boolean(reviewingItemId) || !missingMaterialCount}
             onClick={() => void generateMissingPracticeItems(false)}
           >
             {aiGeneratingMissing ? <Loader2 className="size-3.5 animate-spin" /> : <Sparkles className="size-3.5" />}

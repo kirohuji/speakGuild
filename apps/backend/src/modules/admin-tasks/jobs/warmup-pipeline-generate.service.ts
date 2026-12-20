@@ -2,8 +2,9 @@ import { randomUUID } from 'node:crypto';
 import { Injectable, NotFoundException } from '@nestjs/common';
 import { Prisma } from '@prisma/client';
 import { PrismaService } from '../../../common/prisma/prisma.service';
-import { EnglishPracticeAiService } from '../../practice-ai/english-practice-ai.service';
 import { englishTextUsesPhrase, englishTextUsesTarget } from '../../practice-ai/english-material-match';
+import { filterGeneratedWarmupPipeline } from '../../practice-ai/warmup-pipeline-dedupe';
+import { WarmupPipelineGenerationService } from '../../practice-ai/warmup-pipeline-generation.service';
 import { AdminTasksService } from '../admin-tasks.service';
 
 type JsonRecord = Record<string, any>;
@@ -12,7 +13,7 @@ type JsonRecord = Record<string, any>;
 export class WarmupPipelineGenerateService {
   constructor(
     private readonly prisma: PrismaService,
-    private readonly practiceAi: EnglishPracticeAiService,
+    private readonly warmupGeneration: WarmupPipelineGenerationService,
     private readonly tasks: AdminTasksService,
   ) {}
 
@@ -78,7 +79,8 @@ export class WarmupPipelineGenerateService {
     // Recompute from the actual pipeline before every generation.
     const currentCounts = this.materialCounts(currentPipeline, topic);
 
-    const result = await this.practiceAi.generateWarmupPipeline({
+    const result = await this.warmupGeneration.generate({
+      topicId: topic.id,
       topicTitle: topic.title,
       difficulty: topic.difficulty,
       materials: {
@@ -101,7 +103,29 @@ export class WarmupPipelineGenerateService {
     const generated = (Array.isArray(result.pipeline) ? result.pipeline : [])
       .map((item) => this.normalizeItem(item))
       .filter((item): item is JsonRecord => Boolean(item));
-    if (!generated.length) throw new Error('AI 没有生成可用题目，请稍后重试');
+    const stillMissing = [
+      ...topic.topicVocabs.map(({ vocab }) => currentCounts.vocabs.get(vocab.id) ?? 0),
+      ...topic.activeChunks.map(({ chunk }) => currentCounts.chunks.get(chunk.id) ?? 0),
+      ...topic.topicPatterns.map(({ pattern }) => currentCounts.patterns.get(pattern.id) ?? 0),
+    ].some((count) => count === 0);
+    if (!generated.length) {
+      if (!stillMissing) {
+        const actionUrl = `/admin/learning-content?sceneId=${encodeURIComponent(topic.sceneId)}&topicId=${encodeURIComponent(topic.id)}&dialog=topic&tab=warmup`;
+        return {
+          sceneId: topic.sceneId,
+          sceneTitle: topic.scene.title,
+          topicId: topic.id,
+          topicTitle: topic.title,
+          actionUrl,
+          generatedGroups: 0,
+          beforeGroups: currentPipeline.length,
+          afterGroups: currentPipeline.length,
+          beforeItems: this.countPracticeItems(currentPipeline),
+          afterItems: this.countPracticeItems(currentPipeline),
+        };
+      }
+      throw new Error('AI 没有生成可用题目，请稍后重试');
+    }
 
     if (shouldCancel && (await shouldCancel())) return null;
 
@@ -113,7 +137,8 @@ export class WarmupPipelineGenerateService {
     const latestOutputTraining = this.asRecord(latestMetadata.outputTraining);
     const latestPipeline = Array.isArray(latestOutputTraining.pipeline) ? latestOutputTraining.pipeline as JsonRecord[] : [];
     const beforeItems = this.countPracticeItems(latestPipeline);
-    const nextPipeline = this.dedupe([...latestPipeline, ...generated]);
+    const freshGenerated = filterGeneratedWarmupPipeline(generated, latestPipeline).pipeline;
+    const nextPipeline = this.dedupe([...latestPipeline, ...freshGenerated]);
     const nextOutputTraining: JsonRecord = {
       ...latestOutputTraining,
       version: Number(latestOutputTraining.version ?? 1),

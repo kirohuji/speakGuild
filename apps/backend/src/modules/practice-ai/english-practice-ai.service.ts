@@ -15,12 +15,9 @@ import { AiQuotaService } from '../../common/ai-quota/ai-quota.service';
 import { LlmChatClient } from '../../common/llm/llm-chat.client';
 import { LlmProviderFactory, type LlmConfig } from '../../common/llm/llm-provider.factory';
 import { AiModelService } from '../ai-model/ai-model.service';
-import { MaterialConstraintService } from '../content-experiences/material-constraint.service';
 import {
   WARMUP_PIPELINE_ALIGNMENT_SYSTEM_PROMPT,
-  WARMUP_PIPELINE_SYSTEM_PROMPT,
   buildWarmupPipelineAlignmentPrompt,
-  buildWarmupPipelineUserPrompt,
 } from './prompts/warmup-pipeline.prompt';
 import {
   DRILL_HINT_OUTPUT_REQUIREMENT,
@@ -74,54 +71,13 @@ type DrillGenerationDto = {
   };
 };
 
-type WarmupPipelineGenerationDto = {
-  topicTitle?: string;
-  difficulty?: string;
-  materials?: {
-    vocabs?: Array<{ id?: string; word?: string; meaning?: string; count?: number; tier?: 'core' | 'ext' | 'carry' }>;
-    chunks?: Array<{ id?: string; text?: string; meaning?: string; count?: number }>;
-    patterns?: Array<{ id?: string; pattern?: string; meaning?: string; count?: number }>;
-    chunkModels?: Array<{
-      id?: string;
-      structure?: string;
-      meaning?: string;
-      notes?: string[];
-      examples?: Array<{ id?: string; text?: string }>;
-    }>;
-  };
-  structure?: {
-    zhToEnItems?: number;
-    enToZhItems?: number;
-    patternItems?: number;
-    expansionUnits?: number;
-    steps?: number;
-    totalItems?: number;
-  };
-  /** 之前已生成的 pipeline 内容，供 AI 参考避免重复并改进质量 */
-  previousPipeline?: Array<Record<string, unknown>>;
-  generationMode?: 'coverage' | 'example_variation';
-  exampleSentences?: string[];
-  requestedGroupCount?: number;
-  /** 学习包组顺序约束：excluded（后序包知识点，禁止出现）/ review（前序包知识点，仅复习）/ 目标难度 */
-  constraints?: {
-    sceneId?: string;
-    excludedMaterialIds?: string[];
-    reviewMaterialIds?: string[];
-    difficulty?: string;
-  };
-};
-
 type WarmupPipelineQualityDto = {
   pipeline?: Array<Record<string, unknown>>;
   topicTitle?: string;
   difficulty?: string;
 };
 
-// 覆盖优先：一个题组可组合多个材料；若材料本身不可组合，也必须允许足够题组完成覆盖。
 const WARMUP_PIPELINE_MAX_OUTPUT_TOKENS = 20_000;
-// Repeated “generate next batch” calls need enough history to avoid falling
-// back to the same stock situations after the first few groups.
-const WARMUP_PIPELINE_MAX_PREVIOUS_ITEMS = 30;
 
 @Injectable()
 export class EnglishPracticeAiService {
@@ -133,7 +89,6 @@ export class EnglishPracticeAiService {
     private readonly llmFactory: LlmProviderFactory,
     private readonly llmChat: LlmChatClient,
     private readonly aiModel: AiModelService,
-    private readonly materialConstraints: MaterialConstraintService,
   ) {}
 
   private async getLlmConfigOrThrow() {
@@ -148,7 +103,7 @@ export class EnglishPracticeAiService {
     return () => model;
   }
 
-  private async getLlmRuntime() {
+  async getLlmRuntime() {
     const config = await this.getLlmConfigOrThrow();
     const model = this.llmFactory.create(config);
     return { config, provider: () => model };
@@ -159,32 +114,18 @@ export class EnglishPracticeAiService {
     return match ? match[0].toUpperCase() : 'L1';
   }
 
-  private extractJson(text: string) {
+  extractJson(text: string) {
     return text.match(/```json\s*([\s\S]*?)\s*```/)?.[1] ?? text;
   }
 
-  /** Convert a material mix into a learner-action budget, rather than using a flat ratio. */
-  private buildWarmupPracticeBudget(input: {
-    coreVocabs: number;
-    extVocabs: number;
-    carryVocabs: number;
-    chunks: number;
-    patterns: number;
-  }) {
-    const vocabActions = input.coreVocabs + Math.ceil(input.extVocabs * 0.75) + Math.ceil(input.carryVocabs * 0.5);
-    const chunkActions = input.chunks * 2; // output retrieval + revisit
-    const patternActions = input.patterns * 3; // varied slot fillers
-    const targetActions = Math.min(60, Math.max(10, vocabActions + chunkActions + patternActions));
-    const targetGroups = Math.min(30, Math.max(3,
-      input.chunks + input.patterns + Math.ceil((input.coreVocabs + input.extVocabs + input.carryVocabs) / 3),
-    ));
-    return { targetActions, targetGroups, vocabActions, chunkActions, patternActions };
+  prefersNativeWarmupJson(config: LlmConfig) {
+    return this.llmChat.prefersNativeJsonMode(config);
   }
 
   /**
    * 长 JSON 流水线：通过 LlmChatClient + Adapter，避免业务层写厂商字段。
    */
-  private async generateHybridWarmupPipeline(config: LlmConfig, system: string, prompt: string, temperature = 0.35) {
+  async generateHybridWarmupPipeline(config: LlmConfig, system: string, prompt: string, temperature = 0.35) {
     let lastError: unknown = null;
     for (let attempt = 0; attempt < 2; attempt += 1) {
       try {
@@ -2076,24 +2017,8 @@ Rules:
     }
   }
 
-  /** 解析无类型信息的材料 id（显式约束兜底）：在三种材料表中查找归属类型 */
-  private async resolveMaterialTextsForIds(ids: string[]): Promise<Array<{ kind: 'vocab' | 'chunk' | 'pattern'; materialId: string }>> {
-    const uniqueIds = [...new Set(ids)];
-    if (!uniqueIds.length) return [];
-    const [vocabs, chunks, patterns] = await Promise.all([
-      this.prisma.vocabulary.findMany({ where: { id: { in: uniqueIds } }, select: { id: true } }),
-      this.prisma.chunk.findMany({ where: { id: { in: uniqueIds } }, select: { id: true } }),
-      this.prisma.sentencePattern.findMany({ where: { id: { in: uniqueIds } }, select: { id: true } }),
-    ]);
-    return [
-      ...vocabs.map((v) => ({ kind: 'vocab' as const, materialId: v.id })),
-      ...chunks.map((c) => ({ kind: 'chunk' as const, materialId: c.id })),
-      ...patterns.map((p) => ({ kind: 'pattern' as const, materialId: p.id })),
-    ];
-  }
-
   /** 批量生成与单题生成复用相同题型校验，不能让批量入口绕过完整句/语言方向规则。 */
-  private normalizeWarmupPipeline(pipeline: unknown): any[] {
+  normalizeWarmupPipeline(pipeline: unknown): any[] {
     return (Array.isArray(pipeline) ? pipeline : []).flatMap((raw: any) => {
       const direction = raw?.direction === 'en_to_zh' ? 'en_to_zh' : 'zh_to_en';
       if (raw?.type === 'chunk_substitution' || raw?.type === 'pattern_drill') {
@@ -2222,14 +2147,13 @@ Rules:
   }
 
   /** 二次低温修订只处理双语错配；结构或目标材料一旦漂移，就安全回退到首次生成结果。 */
-  private async refineWarmupPipelineAlignment(params: {
-    config: LlmConfig;
-    provider: () => ReturnType<LlmProviderFactory['create']>;
+  async refineWarmupPipelineAlignment(params: {
     pipeline: any[];
     topicTitle: string;
     difficulty: string;
   }) {
     if (!params.pipeline.length) return params.pipeline;
+    const runtime = await this.getLlmRuntime();
     const prompt = buildWarmupPipelineAlignmentPrompt({
       topicTitle: params.topicTitle,
       difficulty: params.difficulty,
@@ -2238,16 +2162,16 @@ Rules:
 
     try {
       let refinedRaw: Array<Record<string, unknown>>;
-      if (this.llmChat.prefersNativeJsonMode(params.config)) {
+      if (this.prefersNativeWarmupJson(runtime.config)) {
         refinedRaw = await this.generateHybridWarmupPipeline(
-          params.config,
+          runtime.config,
           WARMUP_PIPELINE_ALIGNMENT_SYSTEM_PROMPT,
           prompt,
           0,
         );
       } else {
         const { text } = await generateText({
-          model: params.provider(),
+          model: runtime.provider(),
           system: WARMUP_PIPELINE_ALIGNMENT_SYSTEM_PROMPT,
           prompt,
           temperature: 0,
@@ -2260,381 +2184,13 @@ Rules:
 
       const refined = this.normalizeWarmupPipeline(refinedRaw);
       if (this.warmupPipelineStructureKey(refined) !== this.warmupPipelineStructureKey(params.pipeline)) {
-        this.logger.warn('[generate-warmup-pipeline] 语义修订改变了题组结构或目标材料，已回退首次生成结果');
+        this.logger.warn('[warmup-align] 语义修订改变了题组结构或目标材料，已回退首次生成结果');
         return params.pipeline;
       }
       return this.restoreWarmupPipelineMetadata(params.pipeline, refined);
     } catch (error) {
-      this.logger.warn(`[generate-warmup-pipeline] 语义修订失败，已回退首次生成结果: ${error instanceof Error ? error.message : String(error)}`);
+      this.logger.warn(`[warmup-align] 语义修订失败，已回退首次生成结果: ${error instanceof Error ? error.message : String(error)}`);
       return params.pipeline;
-    }
-  }
-
-  /** Verify actual English exercise content, not titles/hints, before a batch is returned. */
-  private findUncoveredWarmupMaterials(
-    pipeline: any[],
-    materials: {
-      vocabs: Array<{ word?: string }>;
-      chunks: Array<{ text?: string }>;
-      patterns: Array<{ pattern?: string }>;
-    },
-  ) {
-    const englishFor = (item: any) => {
-      if (item.type === 'sentence_decomposition') return [item.fullSentence, ...(item.levels ?? []).map((level: any) => level?.en)].join(' ');
-      const english = (entry: any) => item.direction === 'en_to_zh' ? entry?.en : entry?.answer;
-      if (item.type === 'vocab_sentence_building') return (item.patterns ?? []).flatMap((pattern: any) => (pattern?.items ?? []).map(english)).join(' ');
-      return (item.items ?? []).map(english).join(' ');
-    };
-    const directTarget = (item: any, target: string) => [item.chunk, item.pattern, item.vocabWord, item.sourceText]
-      .some((value) => String(value ?? '').trim().toLowerCase() === target.trim().toLowerCase());
-    const has = (target: string, kind: 'vocab' | 'chunk' | 'pattern') => pipeline.some((item) => {
-      const text = englishFor(item);
-      if (directTarget(item, target)) return true;
-      return kind === 'chunk'
-        ? this.englishTextUsesChunkOrSentencePattern(text, target)
-        : this.answerUsesTarget(text, target);
-    });
-    return [
-      ...materials.vocabs.map((item) => ({ kind: 'vocab' as const, text: String(item.word ?? '') })),
-      ...materials.chunks.map((item) => ({ kind: 'chunk' as const, text: String(item.text ?? '') })),
-      ...materials.patterns.map((item) => ({ kind: 'pattern' as const, text: String(item.pattern ?? '') })),
-    ].filter((item) => item.text && !has(item.text, item.kind));
-  }
-
-  /** 一次性生成知识点练习补齐题组：同时考虑结构要求和材料覆盖 */
-  async generateWarmupPipeline(dto: WarmupPipelineGenerationDto) {
-    const runtime = await this.getLlmRuntime();
-    const provider = runtime.provider;
-    const exampleVariation = dto.generationMode === 'example_variation';
-    const exampleSentences = (dto.exampleSentences ?? []).map((item) => String(item).trim()).filter(Boolean).slice(0, 12);
-    if (exampleVariation && !exampleSentences.length) return { pipeline: [] };
-    const vocabs = dto.materials?.vocabs ?? [];
-    const chunks = dto.materials?.chunks ?? [];
-    const patterns = dto.materials?.patterns ?? [];
-    const chunkModels = dto.materials?.chunkModels ?? [];
-
-    // ── 学习包组顺序约束（M2） ──
-    // excluded：组内后序包认领（learn）→ 禁止出现在任何题目/例句/提示中
-    // review：组内前序包认领（learn + review）→ 仅允许作为复习复现（carry）
-    const constraints = dto.constraints;
-    let excludedClaims: Array<{ kind: 'vocab' | 'chunk' | 'pattern'; materialId: string }> = [];
-    let reviewClaims: Array<{ kind: 'vocab' | 'chunk' | 'pattern'; materialId: string }> = [];
-    let difficulty = dto.difficulty || constraints?.difficulty || 'L2';
-    if (constraints?.sceneId) {
-      try {
-        const context = await this.materialConstraints.getGroupContext(constraints.sceneId);
-        excludedClaims = context.laterScenes
-          .flatMap((scene) => scene.claims)
-          .filter((claim) => claim.role === 'learn')
-          .map((claim) => ({ kind: claim.kind, materialId: claim.materialId }));
-        reviewClaims = context.earlierScenes
-          .flatMap((scene) => scene.claims)
-          .map((claim) => ({ kind: claim.kind, materialId: claim.materialId }));
-        if (constraints.difficulty) difficulty = constraints.difficulty;
-      } catch (error: any) {
-        this.logger.warn(`[generate-warmup-pipeline] 读取组上下文失败，退回显式约束: ${error.message}`);
-      }
-    }
-    // 显式兜底：id 无类型信息，尝试三种材料表解析
-    if (constraints?.excludedMaterialIds?.length) {
-      const found = await this.resolveMaterialTextsForIds(constraints.excludedMaterialIds);
-      for (const claim of found) if (!excludedClaims.some((c) => c.materialId === claim.materialId)) excludedClaims.push(claim);
-    }
-    if (constraints?.reviewMaterialIds?.length) {
-      const found = await this.resolveMaterialTextsForIds(constraints.reviewMaterialIds);
-      for (const claim of found) if (!reviewClaims.some((c) => c.materialId === claim.materialId)) reviewClaims.push(claim);
-    }
-    const excludedSet = new Set(excludedClaims.map((claim) => claim.materialId));
-    const reviewSet = new Set(reviewClaims.map((claim) => claim.materialId));
-
-    // 过滤：被后序包认领的材料不出现在材料池与缺口列表中（后端强制，不信任前端）
-    const filterVocabs = vocabs.filter((v) => !excludedSet.has(v.id ?? ''));
-    const filterChunks = chunks.filter((c) => !excludedSet.has(c.id ?? ''));
-    const filterPatterns = patterns.filter((p) => !excludedSet.has(p.id ?? ''));
-    const missingVocabs = filterVocabs.filter((item) => (item.count ?? 0) === 0);
-    const missingChunks = filterChunks.filter((item) => (item.count ?? 0) === 0);
-    const missingPatterns = filterPatterns.filter((item) => (item.count ?? 0) === 0);
-    const structure = dto.structure ?? {};
-    const previousPipeline = dto.previousPipeline ?? [];
-
-    // 前序包知识点：作为 carry 复习候选，标注 tier=carry（若原本是 core/ext 且未覆盖）
-    const reviewVocabs = vocabs
-      .filter((v) => reviewSet.has(v.id ?? '') && !excludedSet.has(v.id ?? ''))
-      .map((v) => ({ ...v, tier: 'carry' as const, count: v.count ?? 0 }));
-
-    /** 把已有的 pipeline item 压缩成一行摘要（去掉 id/audio 等冗余字段） */
-    const summarizePreviousItem = (item: Record<string, unknown>): string => {
-      const type = String(item.type ?? '');
-      const title = String(item.title ?? '');
-      const direction = item.direction ? `[${item.direction}]` : '';
-      const base = `${type} ${direction} ${title}`.trim();
-
-      if (type === 'chunk_substitution') {
-        const chunk = String(item.chunk ?? '');
-        const chunkMeaning = item.chunkMeaning ? `(${item.chunkMeaning})` : '';
-        const kind = item.kind ? ` kind=${item.kind}` : '';
-        const sampleItems = (item.items as Array<Record<string, unknown>> ?? [])
-          .slice(0, 3)
-          .map((it: Record<string, unknown>) => {
-            const prompt = String(it.zh ?? it.en ?? '');
-            const answer = String(it.answer ?? '');
-            return `${prompt} → ${answer}`;
-          })
-          .join(' | ');
-        return `${base}: ${chunk}${chunkMeaning}${kind} | items: ${sampleItems}`;
-      }
-
-      if (type === 'pattern_drill') {
-        const pattern = String(item.pattern ?? '');
-        const patternMeaning = item.patternMeaning ? `(${item.patternMeaning})` : '';
-        const sampleItems = (item.items as Array<Record<string, unknown>> ?? [])
-          .slice(0, 3)
-          .map((it: Record<string, unknown>) => {
-            const prompt = String(it.zh ?? it.en ?? '');
-            const answer = String(it.answer ?? '');
-            return `${prompt} → ${answer}`;
-          })
-          .join(' | ');
-        return `${base}: ${pattern}${patternMeaning} | items: ${sampleItems}`;
-      }
-
-      if (type === 'vocab_sentence_building') {
-        const vocabWord = String(item.vocabWord ?? '');
-        const vocabMeaning = item.vocabMeaning ? `(${item.vocabMeaning})` : '';
-        const patternSummaries = (item.patterns as Array<Record<string, unknown>> ?? [])
-          .map((p: Record<string, unknown>) => {
-            const chunk = String(p.chunk ?? '');
-            const sampleItems = (p.items as Array<Record<string, unknown>> ?? [])
-              .slice(0, 2)
-              .map((it: Record<string, unknown>) => `${String(it.zh ?? '')} → ${String(it.answer ?? '')}`)
-              .join(' | ');
-            return `${chunk}: ${sampleItems}`;
-          })
-          .join(' ;; ');
-        return `${base}: ${vocabWord}${vocabMeaning} | patterns: ${patternSummaries}`;
-      }
-
-      if (type === 'sentence_decomposition') {
-        const fullSentence = String(item.fullSentence ?? '');
-        const fullSentenceZh = item.fullSentenceZh ? ` (${item.fullSentenceZh})` : '';
-        const sourceText = item.sourceText ? ` src=${item.sourceText}` : '';
-        const levelsPreview = (item.levels as Array<Record<string, unknown>> ?? [])
-          .slice(0, 3)
-          .map((l: Record<string, unknown>) => `${String(l.en ?? '')} [${String(l.zh ?? '')}]`)
-          .join(' | ');
-        return `${base}: ${fullSentence}${fullSentenceZh}${sourceText} | levels: ${levelsPreview}`;
-      }
-
-      return base;
-    };
-
-    // 历史题组只用于去重。限制摘要数量，避免在材料较多、反复补齐时无限膨胀请求。
-    const previousSummary = previousPipeline.length
-      ? [
-          '',
-          '=== PREVIOUSLY GENERATED ITEMS (DO NOT duplicate; improve upon these) ===',
-          ...previousPipeline
-            .slice(-WARMUP_PIPELINE_MAX_PREVIOUS_ITEMS)
-            .map((item, i) => `  ${i + 1}. ${summarizePreviousItem(item).slice(0, 420)}`),
-          '=== END PREVIOUS ITEMS ===',
-          '',
-        ].join('\n')
-      : '';
-
-    // ── Classify vocabs by tier ──
-    const tier = (t?: string): 'core' | 'ext' | 'carry' => {
-      if (t === 'ext' || t === 'carry') return t;
-      return 'core'; // default
-    };
-    // 前序包复习词从 core/ext 缺口移除，仅作为 carry 复习候选
-    const isReview = (v: { id?: string }) => reviewSet.has(v.id ?? '');
-    const missingCoreVocabs = missingVocabs.filter((v) => !isReview(v) && tier(v.tier) === 'core');
-    const missingExtVocabs = missingVocabs.filter((v) => !isReview(v) && tier(v.tier) === 'ext');
-    const missingCarryVocabs = [
-      ...missingVocabs.filter((v) => !isReview(v) && tier(v.tier) === 'carry'),
-      ...reviewVocabs.filter((v) => (v.count ?? 0) === 0),
-    ];
-    const totalMissing = missingCoreVocabs.length + missingExtVocabs.length + missingCarryVocabs.length
-      + missingChunks.length + missingPatterns.length;
-    const practiceBudget = this.buildWarmupPracticeBudget({
-      coreVocabs: missingCoreVocabs.length,
-      extVocabs: missingExtVocabs.length,
-      carryVocabs: missingCarryVocabs.length,
-      chunks: missingChunks.length,
-      patterns: missingPatterns.length,
-    });
-
-    const vocabPoolSummary = filterVocabs.length
-      ? filterVocabs.map((v) => {
-          const status = (v.count ?? 0) > 0 ? 'used' : 'missing';
-          const tag = reviewSet.has(v.id ?? '') ? 'carry' : tier(v.tier);
-          return `${v.word} [${tag}] [${status}]`;
-        }).join(', ')
-      : 'none';
-
-    const chunkPoolSummary = filterChunks.length
-      ? filterChunks.map((c) => `${c.text}${(c.count ?? 0) > 0 ? ' [used]' : ' [missing]'}`).join(' | ')
-      : 'none';
-
-    const patternPoolSummary = filterPatterns.length
-      ? filterPatterns.map((p) => `${p.pattern}${(p.count ?? 0) > 0 ? ' [used]' : ' [missing]'}`).join(' | ')
-      : 'none';
-
-    const chunkModelSummary = chunkModels.length
-      ? chunkModels.map((model) => {
-          const structure = model.structure?.trim() || '(missing structure)';
-          const meaning = model.meaning?.trim() ? ` — ${model.meaning.trim()}` : '';
-          const examples = (model.examples ?? [])
-            .map((example) => example.text?.trim())
-            .filter(Boolean)
-            .join(', ');
-          const notes = (model.notes ?? []).map((note) => note.trim()).filter(Boolean).join('; ');
-          const examplePart = examples ? ` | examples: ${examples}` : '';
-          const notesPart = notes ? ` | notes: ${notes}` : '';
-          return `- ${structure}${meaning}${examplePart}${notesPart}`;
-        }).join('\n')
-      : '';
-
-    // 后序包知识点文本（禁止出现），用于 prompt 的 Forbidden 清单
-    let forbiddenMaterialTexts: string[] = [];
-    if (excludedClaims.length) {
-      try {
-        const texts = await this.materialConstraints.resolveMaterialTexts(excludedClaims);
-        forbiddenMaterialTexts = [...texts.values()].filter(Boolean);
-      } catch {
-        forbiddenMaterialTexts = [];
-      }
-    }
-    let reviewMaterialTexts: string[] = [];
-    if (reviewClaims.length) {
-      try {
-        const texts = await this.materialConstraints.resolveMaterialTexts(reviewClaims);
-        reviewMaterialTexts = [...texts.values()].filter(Boolean);
-      } catch {
-        reviewMaterialTexts = [];
-      }
-    }
-
-    const prompt = buildWarmupPipelineUserPrompt({
-      topicTitle: dto.topicTitle || 'Untitled topic',
-      difficulty,
-      previousSummary,
-      generationMode: exampleVariation ? 'example_variation' : 'coverage',
-      exampleSentences,
-      requestedGroupCount: Math.max(1, dto.requestedGroupCount ?? 1),
-      totalMissing,
-      practiceBudget,
-      forbiddenMaterials: forbiddenMaterialTexts,
-      reviewMaterials: reviewMaterialTexts,
-      structure: {
-        totalItems: structure.totalItems ?? 0,
-        steps: structure.steps ?? 0,
-        zhToEnItems: structure.zhToEnItems ?? 0,
-        enToZhItems: structure.enToZhItems ?? 0,
-        patternItems: structure.patternItems ?? 0,
-        expansionUnits: structure.expansionUnits ?? 0,
-      },
-      materials: {
-        missingCoreVocabs: missingCoreVocabs.map((v) => ({ word: v.word ?? '', meaning: v.meaning })),
-        missingExtVocabs: missingExtVocabs.map((v) => ({ word: v.word ?? '', meaning: v.meaning })),
-        missingCarryVocabs: missingCarryVocabs.map((v) => ({ word: v.word ?? '', meaning: v.meaning })),
-        missingChunks: missingChunks.map((c) => ({ text: c.text ?? '', meaning: c.meaning })),
-        missingPatterns: missingPatterns.map((p) => ({ pattern: p.pattern ?? '', meaning: p.meaning })),
-        vocabPoolSummary,
-        chunkPoolSummary,
-        patternPoolSummary,
-        chunkModelSummary,
-      },
-    });
-
-    try {
-      let generated: Array<Record<string, unknown>>;
-      if (this.llmChat.prefersNativeJsonMode(runtime.config)) {
-        generated = await this.generateHybridWarmupPipeline(
-          runtime.config,
-          WARMUP_PIPELINE_SYSTEM_PROMPT,
-          prompt,
-        );
-      } else {
-        const { text } = await generateText({
-          model: provider(),
-          system: WARMUP_PIPELINE_SYSTEM_PROMPT,
-          prompt,
-          temperature: 0.25,
-          maxOutputTokens: WARMUP_PIPELINE_MAX_OUTPUT_TOKENS,
-        });
-        const parsed = JSON.parse(this.extractJson(text).trim()) as { pipeline?: unknown };
-        if (!Array.isArray(parsed.pipeline)) throw new Error('Warmup pipeline output is missing pipeline');
-        generated = parsed.pipeline as Array<Record<string, unknown>>;
-      }
-
-      let normalized = this.normalizeWarmupPipeline(generated);
-      this.logger.log(`[generate-warmup-pipeline] 首次生成 ${generated.length} 组，校验后保留 ${normalized.length} 组`);
-      // 例句扩展只改变题目的表达来源与场景，不降低材料覆盖要求；首轮遗漏的
-      // 词、句块或句型仍必须进入补漏轮次，确保新增练习真正能支撑学习。
-      const uncovered = this.findUncoveredWarmupMaterials(normalized, {
-        vocabs: missingVocabs,
-        chunks: missingChunks,
-        patterns: missingPatterns,
-      });
-
-      // 多组例句扩展若仍全部落在中译英／单一题型，补一组不同的检索路径。
-      // 不要求每一种题型都出现，只阻止“看起来有多组、实际反复做同一题”的结果。
-      const requestedGroups = Math.max(1, dto.requestedGroupCount ?? 1);
-      const generatedDirections = new Set(normalized
-        .map((item: any) => item?.direction)
-        .filter((direction): direction is string => direction === 'zh_to_en' || direction === 'en_to_zh'));
-      const generatedTypes = new Set(normalized.map((item: any) => String(item?.type ?? '')).filter(Boolean));
-      const needsExampleDiversity = exampleVariation && requestedGroups >= 2 && (
-        !generatedDirections.has('en_to_zh')
-        || (requestedGroups >= 3 && generatedTypes.size < 2)
-      );
-
-      // A prompt alone cannot guarantee coverage. Ask once more for exactly
-      // the targets the first pass failed to put in real English content.
-      if (uncovered.length || needsExampleDiversity) {
-        const coverageRepair = uncovered.length
-          ? `The first draft missed these targets in actual English exercises (titles and hints do not count):\n${uncovered.map((item) => `- [${item.kind}] ${item.text}`).join('\n')}\n`
-          : '';
-        const diversityRepair = needsExampleDiversity
-          ? `The first draft is too one-dimensional: directions=${[...generatedDirections].join(', ') || 'none'}; types=${[...generatedTypes].join(', ') || 'none'}. Add compact, non-duplicate groups that introduce ${!generatedDirections.has('en_to_zh') ? 'an en_to_zh recognition check' : 'a genuinely useful second exercise type'} for the highest-value expressions. Keep scenarios different and do not add filler groups.\n`
-          : '';
-        const repairPrompt = `${prompt}\n\n## REQUIRED PRACTICE REPAIR\n${coverageRepair}${diversityRepair}\nReturn ONLY additional, non-duplicate groups. Keep the same JSON schema, preserve direct bilingual translation fidelity, and use natural combinations where slot meaning permits. Avoid every target already present in this first draft:\n${JSON.stringify({ pipeline: normalized })}`;
-        try {
-          let repaired: Array<Record<string, unknown>>;
-          if (this.llmChat.prefersNativeJsonMode(runtime.config)) {
-            repaired = await this.generateHybridWarmupPipeline(runtime.config, WARMUP_PIPELINE_SYSTEM_PROMPT, repairPrompt);
-          } else {
-            const { text } = await generateText({
-              model: provider(), system: WARMUP_PIPELINE_SYSTEM_PROMPT, prompt: repairPrompt,
-              temperature: 0.15, maxOutputTokens: WARMUP_PIPELINE_MAX_OUTPUT_TOKENS,
-            });
-            const parsed = JSON.parse(this.extractJson(text).trim()) as { pipeline?: unknown };
-            repaired = Array.isArray(parsed.pipeline) ? parsed.pipeline as Array<Record<string, unknown>> : [];
-          }
-          normalized = this.normalizeWarmupPipeline([...normalized, ...repaired]);
-          this.logger.log(`[generate-warmup-pipeline] 覆盖修复后保留 ${normalized.length} 组`);
-        } catch (repairError) {
-          this.logger.warn(`[generate-warmup-pipeline] 覆盖修复失败: ${repairError instanceof Error ? repairError.message : String(repairError)}`);
-        }
-      }
-
-      const pipeline = await this.refineWarmupPipelineAlignment({
-        config: runtime.config,
-        provider,
-        pipeline: normalized,
-        topicTitle: dto.topicTitle || 'Untitled topic',
-        difficulty,
-      });
-      if (!pipeline.length) {
-        this.logger.warn('[generate-warmup-pipeline] 校验后没有可用题组');
-      }
-      return { pipeline };
-    } catch (error) {
-      this.logger.warn(`Warmup pipeline generation failed: ${error instanceof Error ? error.message : String(error)}`);
-      throw new ServiceUnavailableException(
-        error instanceof Error ? error.message : '知识点练习生成失败，请稍后重试',
-      );
     }
   }
 

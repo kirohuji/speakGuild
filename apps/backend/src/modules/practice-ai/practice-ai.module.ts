@@ -7,6 +7,7 @@ import { ContentExperienceModule } from '../content-experiences/content-experien
 import { SyncEventModule } from '../sync/sync-event.module';
 import { EnglishPracticeAiController } from './english-practice-ai.controller';
 import { EnglishPracticeAiService } from './english-practice-ai.service';
+import { WarmupPipelineGenerationService } from './warmup-pipeline-generation.service';
 import { WarmupRecordController } from './warmup-record.controller';
 import { WarmupRecordService } from './warmup-record.service';
 import { DailyPracticeController } from './daily-practice.controller';
@@ -15,7 +16,7 @@ import { DailyPracticeService } from './daily-practice.service';
 @Module({
   imports: [FileAssetsModule, PrismaModule, PracticeModule, AiModelModule, ContentExperienceModule, SyncEventModule],
   controllers: [EnglishPracticeAiController, WarmupRecordController, DailyPracticeController],
-  providers: [EnglishPracticeAiService, WarmupRecordService, DailyPracticeService],
-  exports: [EnglishPracticeAiService, DailyPracticeService],
+  providers: [EnglishPracticeAiService, WarmupPipelineGenerationService, WarmupRecordService, DailyPracticeService],
+  exports: [EnglishPracticeAiService, WarmupPipelineGenerationService, DailyPracticeService],
 })
 export class PracticeAiModule {}
