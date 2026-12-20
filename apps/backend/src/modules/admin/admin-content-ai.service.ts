@@ -5,7 +5,7 @@ import { LlmProviderFactory } from '../../common/llm/llm-provider.factory';
 import { AiModelService } from '../ai-model/ai-model.service';
 import { DESCRIPTION_LAYOUT_RULE } from './description-layout';
 import { LEARNER_EXAMPLE_RULE, normalizeTeachingDescription, normalizeTeachingExamples, teachingDescriptionIssue, teachingExamplesIssue } from './learning-content-quality';
-import { DRILL_TRANSLATION_ITEM_CONTRACT } from '../practice-ai/prompts/drill-hints.prompt';
+import { DRILL_HINT_WRITING_RULES, DRILL_TRANSLATION_ITEM_CONTRACT } from '../practice-ai/prompts/drill-hints.prompt';
 import { EnglishPracticeAiService } from '../practice-ai/english-practice-ai.service';
 
 export type LearningField = 'description' | 'examples';
@@ -209,11 +209,11 @@ export class AdminContentAiService {
     const formLabel = String(slimParent.requiredFormLabel || '').trim();
     const schemaHint = isZhToEn
       ? (formLabel
-        ? `{"zh":"中文题干。（${formLabel}）","answer":"English answer","hint":"yesterday；on radio"}`
-        : '{"zh":"中文题干","answer":"English answer","hint":"yesterday；on radio"}')
+        ? `{"zh":"中文题干。（${formLabel}）","answer":"English answer","hint":"yesterday; on radio"}`
+        : '{"zh":"中文题干","answer":"English answer","hint":"yesterday; on radio"}')
       : (formLabel
-        ? `{"en":"English prompt","answer":"中文答案。（${formLabel}）","hint":"yesterday；on radio"}`
-        : '{"en":"English prompt","answer":"中文答案","hint":"yesterday；on radio"}');
+        ? `{"en":"English prompt","answer":"中文答案。（${formLabel}）","hint":"yesterday; on radio"}`
+        : '{"en":"English prompt","answer":"中文答案","hint":"yesterday; on radio"}');
 
     // 不要把坏题当“改写模板”，否则模型只会微调旧句 → 必重复
     const brokenReason = {
@@ -227,6 +227,7 @@ export class AdminContentAiService {
     const buildPrompt = (extraAvoidHint?: string) => `Create ONE brand-new warmup translation item. Return ONLY raw JSON, no markdown.
 
 ${DRILL_TRANSLATION_ITEM_CONTRACT}
+${DRILL_HINT_WRITING_RULES}
 
 Teaching target that MUST appear in the English side: ${JSON.stringify(input.targetText ?? '')}
 Required grammar/form role: ${JSON.stringify(formLabel || 'keep natural for the group')}
@@ -242,7 +243,7 @@ Hard novelty rules:
 - Invent a NEW everyday scenario. Change speaker + place/object + communicative move vs every forbidden/sibling sentence.
 - Same topic words like "program/programme + countries + broadcast" count as DUPLICATE even if numbers/time words change.
 - Keep only the teaching target; never introduce a different verb/chunk (no quit/bet/etc.).
-- Faithful zh↔answer (or en↔answer). Hint = non-target footholds only.
+- Faithful zh↔answer (or en↔answer). Hint = English supporting words only, such as yesterday; on radio. Never write Chinese in the hint.
 - JSON only.`;
 
     const EN_STOP = new Set([
@@ -361,6 +362,7 @@ Hard novelty rules:
       for (const key of ['zh', 'en', 'answer', 'expectedAnswer', 'prompt', 'hint']) {
         if (typeof parsed[key] === 'string' && parsed[key].trim()) patch[key] = parsed[key].trim();
       }
+      if (typeof patch.hint === 'string' && /[\u4e00-\u9fff]/.test(patch.hint)) delete patch.hint;
       if (!Object.keys(patch).length) {
         lastRejectHint = `Missing zh/en/answer fields. Return ${schemaHint}`;
         continue;

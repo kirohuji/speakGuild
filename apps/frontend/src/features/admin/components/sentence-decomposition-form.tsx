@@ -50,6 +50,7 @@ export function SentenceDecompositionForm({ value, onChange, onDelete, chunks = 
   const [sourceChunk, setSourceChunk] = useState('')
   const [generatingLong, setGeneratingLong] = useState(false)
   const [decomposing, setDecomposing] = useState(false)
+  const [hinting, setHinting] = useState(false)
   const [ttsGenerating, setTtsGenerating] = useState<string | null>(null)
 
   useEffect(() => {
@@ -168,6 +169,41 @@ export function SentenceDecompositionForm({ value, onChange, onDelete, chunks = 
     finally { setDecomposing(false) }
   }
 
+  const aiGenerateHints = async () => {
+    if (!local.levels.length) {
+      toast.error('请先添加拆解层级')
+      return
+    }
+    setHinting(true)
+    try {
+      const { post } = await import('@/lib/request')
+      const res: any = await post('/practice-ai/generate-drills', {
+        type: 'sentence_decomposition',
+        keyword: local.sourceText || '',
+        direction: 'zh_to_en',
+        generateHints: true,
+        itemCount: local.levels.length,
+        items: local.levels.map((level) => ({ zh: level.zh, en: level.en, answer: level.en })),
+        ...(generationContext ?? {}),
+      })
+      if (res?.hints?.length) {
+        commit({
+          levels: local.levels.map((level, index) => ({
+            ...level,
+            hint: String(res.hints[index] ?? '').trim() || (/[\u4e00-\u9fff]/.test(level.hint ?? '') ? '' : (level.hint ?? '')),
+          })),
+        })
+        toast.success(`已为 ${res.hints.length} 级生成提示`)
+      } else {
+        toast.error('AI 未返回教学提示，请稍后重试')
+      }
+    } catch {
+      toast.error('AI 生成提示失败')
+    } finally {
+      setHinting(false)
+    }
+  }
+
   return (
     <div className="space-y-3">
       {/* Auto-generated title */}
@@ -269,9 +305,13 @@ export function SentenceDecompositionForm({ value, onChange, onDelete, chunks = 
         <div className="flex items-center justify-between">
           <Label className="text-xs">拆解层级 ({local.levels.length})</Label>
           <div className="flex gap-2">
-            <Button size="sm" variant="outline" className="h-7 text-[11px] gap-1" onClick={aiGenerate} disabled={decomposing || generatingLong}>
+            <Button size="sm" variant="outline" className="h-7 text-[11px] gap-1" onClick={aiGenerate} disabled={decomposing || generatingLong || hinting}>
               {decomposing ? <Loader2 className="size-3 animate-spin" /> : <Zap className="size-3" />}
               {decomposing ? '拆解中' : 'AI 拆解'}
+            </Button>
+            <Button size="sm" variant="outline" className="h-7 text-[11px] gap-1" onClick={aiGenerateHints} disabled={hinting || decomposing || generatingLong || !local.levels.length}>
+              {hinting ? <Loader2 className="size-3 animate-spin" /> : <Zap className="size-3" />}
+              {hinting ? '提示中' : 'AI 提示'}
             </Button>
             <Button size="sm" variant="outline" className="h-7 text-[11px]" onClick={addLevel}>
               <Plus className="size-3" />添加层级
@@ -331,7 +371,7 @@ export function SentenceDecompositionForm({ value, onChange, onDelete, chunks = 
                   <div className="space-y-1">
                     <Label className="text-[10px] text-muted-foreground">提示文字</Label>
                     <Input className="h-7 text-xs" value={level.hint ?? ''}
-                      onChange={e => updateLevel(idx, { hint: e.target.value })} placeholder="试着加入地点" />
+                      onChange={e => updateLevel(idx, { hint: e.target.value })} placeholder="yesterday; at home" />
                   </div>
                 </div>
               </div>

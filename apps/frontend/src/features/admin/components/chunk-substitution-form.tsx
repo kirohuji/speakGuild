@@ -244,7 +244,11 @@ export function ChunkSubstitutionForm({ value, onChange, onDelete, vocabs = [], 
         ...(generationContext ?? {}),
       })
       if (res?.hints?.length) {
-        const updated = targetItems.map((it, i) => ({ ...it, hint: res.hints[i] ?? it.hint ?? '' }))
+        const updated = targetItems.map((it, i) => {
+          const nextHint = String(res.hints[i] ?? '').trim()
+          const previous = String(it.hint ?? '').trim()
+          return { ...it, hint: nextHint || (/[\u4e00-\u9fff]/.test(previous) ? '' : previous) }
+        })
         commit({ items: updated })
         toast.success(`已为 ${res.hints.length} 道题生成提示`)
       } else {
@@ -413,7 +417,7 @@ export function ChunkSubstitutionForm({ value, onChange, onDelete, vocabs = [], 
                     )}
                   </div>
                   <Input className="h-7 text-xs text-muted-foreground" value={item.hint ?? ''} onChange={e => updateItem(idx, 'hint', e.target.value)}
-                    placeholder="教学提示（选填）" />
+                    placeholder="yesterday; at home" />
                   <WarmupItemPreview
                     type="chunk_substitution"
                     displayText={local.chunk}

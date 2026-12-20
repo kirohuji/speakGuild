@@ -307,10 +307,10 @@ export class GenerateWarmupPipelineDto {
   @IsOptional()
   previousPipeline?: Array<Record<string, unknown>>;
 
-  /** 例句扩展：优先仿照管理员提供的句子生成变式，不读取教学文档。 */
+  /** coverage=补缺口；example_variation=按参考例句变式；practice_expand=基于现有合格题扩展题型与句型搭配。 */
   @IsOptional()
-  @IsIn(['coverage', 'example_variation'])
-  generationMode?: 'coverage' | 'example_variation';
+  @IsIn(['coverage', 'example_variation', 'practice_expand'])
+  generationMode?: 'coverage' | 'example_variation' | 'practice_expand';
 
   @IsArray()
   @IsOptional()

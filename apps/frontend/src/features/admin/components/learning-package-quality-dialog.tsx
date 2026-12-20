@@ -284,7 +284,7 @@ function buildCoverageGroups(topic: TrainingTopic, materials: MaterialItem[], us
     const items = material.examples.slice(0, 2).map((example) => ({
       zh: example.zh,
       answer: example.en,
-      hint: `使用 ${material.text} 完成表达。`,
+      hint: '',
     }))
     const id = `audit_${topic.id}_${material.kind}_${material.id}`
     if (material.kind === 'pattern') {

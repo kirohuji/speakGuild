@@ -55,7 +55,7 @@ export type WarmupGenerationDto = {
     difficulty?: string;
   };
   previousPipeline?: Array<Record<string, unknown>>;
-  generationMode?: 'coverage' | 'example_variation';
+  generationMode?: 'coverage' | 'example_variation' | 'practice_expand';
   exampleSentences?: string[];
   requestedGroupCount?: number;
 };
@@ -69,6 +69,7 @@ export type WarmupGenerationContext = {
   topicTitle: string;
   difficulty: string;
   exampleVariation: boolean;
+  practiceExpand: boolean;
   exampleSentences: string[];
   requestedGroupCount: number;
   previousPipeline: Array<Record<string, unknown>>;
@@ -149,8 +150,9 @@ export function buildWarmupGenerationContext(input: {
     topicTitle: input.dto.topicTitle?.trim() || 'Untitled topic',
     difficulty: input.difficulty,
     exampleVariation: input.dto.generationMode === 'example_variation',
+    practiceExpand: input.dto.generationMode === 'practice_expand',
     exampleSentences,
-    requestedGroupCount: Math.max(1, input.dto.requestedGroupCount ?? 1),
+    requestedGroupCount: Math.max(1, input.dto.requestedGroupCount ?? (input.dto.generationMode === 'practice_expand' ? 4 : 1)),
     previousPipeline,
     vocabs,
     chunks,

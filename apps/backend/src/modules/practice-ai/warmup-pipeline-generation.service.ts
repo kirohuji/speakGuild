@@ -4,8 +4,8 @@ import { PrismaService } from '../../common/prisma/prisma.service';
 import { MaterialConstraintService } from '../content-experiences/material-constraint.service';
 import { EnglishPracticeAiService } from './english-practice-ai.service';
 import {
-  WARMUP_PIPELINE_SYSTEM_PROMPT,
   buildWarmupPipelineUserPrompt,
+  warmupPipelineSystemPrompt,
 } from './prompts/warmup-pipeline.prompt';
 import {
   buildWarmupGenerationContext,
@@ -20,6 +20,7 @@ import {
   filterGeneratedWarmupPipeline,
   filterGeneratedWarmupToMissingCoverage,
 } from './warmup-pipeline-dedupe';
+import { warmupBatchLacksDiversity } from './warmup-pipeline-diversity';
 
 const WARMUP_PIPELINE_MAX_OUTPUT_TOKENS = 20_000;
 
@@ -38,7 +39,10 @@ export class WarmupPipelineGenerationService {
     if (context.exampleVariation && !context.exampleSentences.length) return { pipeline: [] };
 
     const hasMissing = context.missingVocabs.length + context.missingChunks.length + context.missingPatterns.length > 0;
-    if (!context.exampleVariation && !hasMissing) {
+    if (context.practiceExpand && !context.previousPipeline.length) {
+      throw new BadRequestException('请先准备现有题目，再扩展练习');
+    }
+    if (!context.exampleVariation && !context.practiceExpand && !hasMissing) {
       this.logger.log('[warmup-generate] 现有题目已覆盖当前话题材料，无需再生成');
       return { pipeline: [] };
     }
@@ -48,7 +52,7 @@ export class WarmupPipelineGenerationService {
       let uncovered = warmupUncoveredMaterials(context, pipeline);
       this.logger.log(`[warmup-generate] 首轮保留 ${pipeline.length} 组，仍缺 ${uncovered.length} 个材料`);
 
-      if (uncovered.length) {
+      if (uncovered.length && !context.practiceExpand) {
         const repaired = await this.generateNewGroups(
           context,
           buildWarmupPipelineUserPrompt(context, { repairMissing: uncovered, acceptedPipeline: pipeline }),
@@ -59,11 +63,31 @@ export class WarmupPipelineGenerationService {
         this.logger.log(`[warmup-generate] 补漏后保留 ${pipeline.length} 组，仍缺 ${uncovered.length} 个材料`);
       }
 
-      if (!pipeline.length && (hasMissing || context.exampleVariation)) {
+      if (!pipeline.length && (hasMissing || context.exampleVariation || context.practiceExpand)) {
         pipeline = await this.generateNewGroups(
           context,
-          `${buildWarmupPipelineUserPrompt(context)}\n\nThe previous attempt returned no usable groups. Generate fresh spoken groups only for the missing materials listed above. Do not reuse any existing sentence.`,
+          `${buildWarmupPipelineUserPrompt(context)}\n\nThe previous attempt returned no usable groups. Generate fresh spoken groups. Do not reuse any existing sentence.`,
         );
+      }
+
+      if (!context.exampleVariation && pipeline.length >= 3 && warmupBatchLacksDiversity(pipeline)) {
+        this.logger.log('[warmup-generate] 本轮题型、方向或句式过于单一，开始多样性重写');
+        const diversified = await this.generateNewGroups(
+          context,
+          buildWarmupPipelineUserPrompt(context, { diversityRepair: true, acceptedPipeline: pipeline }),
+        );
+        const diversifiedUncovered = warmupUncoveredMaterials(context, diversified);
+        if (
+          diversified.length
+          && diversifiedUncovered.length <= uncovered.length
+          && !warmupBatchLacksDiversity(diversified)
+        ) {
+          pipeline = diversified;
+          uncovered = diversifiedUncovered;
+          this.logger.log(`[warmup-generate] 多样性重写后保留 ${pipeline.length} 组，仍缺 ${uncovered.length} 个材料`);
+        } else {
+          this.logger.warn('[warmup-generate] 多样性重写没有同时保住覆盖和变化，沿用上一稿');
+        }
       }
 
       if (pipeline.length) {
@@ -75,10 +99,13 @@ export class WarmupPipelineGenerationService {
         pipeline = this.acceptGenerated(context, aligned);
       }
 
-      if (!pipeline.length && hasMissing) {
+      if (!pipeline.length && hasMissing && !context.practiceExpand) {
         throw new ServiceUnavailableException('这次没有生成覆盖剩余材料的新题目，请重试');
       }
-      if (uncovered.length) {
+      if (!pipeline.length && context.practiceExpand) {
+        throw new ServiceUnavailableException('这次没有生成可用的扩展题目，请重试');
+      }
+      if (uncovered.length && !context.practiceExpand) {
         this.logger.warn(`[warmup-generate] 本轮仍有 ${uncovered.length} 个材料未覆盖: ${uncovered.map((item) => item.text).join(', ')}`);
       }
       return { pipeline };
@@ -244,7 +271,7 @@ export class WarmupPipelineGenerationService {
     prompt: string,
     alreadyAccepted: unknown[] = [],
   ) {
-    const raw = await this.requestPipeline(prompt);
+    const raw = await this.requestPipeline(context, prompt);
     const normalized = this.practiceAi.normalizeWarmupPipeline(raw);
     this.logger.log(`[warmup-generate] 模型返回 ${raw.length} 组，结构校验后 ${normalized.length} 组`);
     return this.acceptGenerated(context, normalized, alreadyAccepted);
@@ -257,11 +284,11 @@ export class WarmupPipelineGenerationService {
   ) {
     const existing = [...context.previousPipeline, ...alreadyAccepted];
     const deduped = filterGeneratedWarmupPipeline(generated, existing, {
-      allowRepeatedTargets: context.exampleVariation,
+      allowRepeatedTargets: context.exampleVariation || context.practiceExpand,
     });
     const missing = warmupMissingMaterials(context);
     const hasMissing = missing.vocabs.length + missing.chunks.length + missing.patterns.length > 0;
-    const useful = context.exampleVariation || !hasMissing
+    const useful = context.exampleVariation || context.practiceExpand || !hasMissing
       ? { pipeline: deduped.pipeline, droppedGroups: 0 }
       : filterGeneratedWarmupToMissingCoverage(deduped.pipeline, missing);
     if (deduped.droppedGroups || deduped.droppedItems || useful.droppedGroups) {
@@ -272,19 +299,23 @@ export class WarmupPipelineGenerationService {
     return useful.pipeline;
   }
 
-  private async requestPipeline(prompt: string): Promise<Array<Record<string, unknown>>> {
+  private async requestPipeline(
+    context: WarmupGenerationContext,
+    prompt: string,
+  ): Promise<Array<Record<string, unknown>>> {
     const runtime = await this.practiceAi.getLlmRuntime();
+    const system = warmupPipelineSystemPrompt(context);
     if (this.practiceAi.prefersNativeWarmupJson(runtime.config)) {
       return this.practiceAi.generateHybridWarmupPipeline(
         runtime.config,
-        WARMUP_PIPELINE_SYSTEM_PROMPT,
+        system,
         prompt,
         0.4,
       );
     }
     const { text } = await generateText({
       model: runtime.provider(),
-      system: WARMUP_PIPELINE_SYSTEM_PROMPT,
+      system,
       prompt,
       temperature: 0.4,
       maxOutputTokens: WARMUP_PIPELINE_MAX_OUTPUT_TOKENS,

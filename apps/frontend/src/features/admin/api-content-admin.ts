@@ -102,7 +102,7 @@ export interface Scene {
   sortOrder?: number
   group?: { id: string; name: string } | null
   _count?: { trainingTopics: number; storyEpisodes?: number }
-  contentStats?: { vocabCount: number; chunkCount: number; patternCount: number; exerciseCount: number }
+  contentStats?: { vocabCount?: number; chunkCount?: number; patternCount?: number; exerciseCount: number; groupCount?: number }
   trainingTopics?: TrainingTopic[]
 }
 
@@ -308,6 +308,8 @@ export interface TrainingTopic {
   sentencePatterns: SentencePattern[]  // still sent as sentencePatterns from API for compat
   inkScriptId?: string | null
   sortOrder: number
+  exerciseCount?: number
+  groupCount?: number
   scene?: { id: string; title: string; packageType?: string }
   activeChunks?: { id: string; chunk: { id: string; text: string } }[]
   topicPatterns?: { id: string; pattern: SentencePattern; sortOrder: number }[]

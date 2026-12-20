@@ -769,9 +769,16 @@ export function WarmupPipelineTab({
     }
   }
 
+  const keepEnglishHint = (nextHint: unknown, previousHint?: string) => {
+    const generated = String(nextHint ?? '').trim()
+    if (generated) return generated
+    const previous = String(previousHint ?? '').trim()
+    return /[\u4e00-\u9fff]/.test(previous) ? '' : previous
+  }
+
   const generateAllHints = async () => {
     const hintableCount = local.pipeline.reduce((sum, item) => {
-      if (item.type === 'sentence_decomposition') return sum
+      if (item.type === 'sentence_decomposition') return sum + item.levels.length
       if (item.type === 'vocab_sentence_building') {
         return sum + item.patterns.reduce((inner, pattern) => inner + pattern.items.length, 0)
       }
@@ -815,7 +822,7 @@ export function WarmupPipelineTab({
           appliedCount += hints.filter(Boolean).length
           nextPipeline.push({
             ...item,
-            items: item.items.map((it, index) => ({ ...it, hint: hints[index] ?? it.hint ?? '' })),
+            items: item.items.map((it, index) => ({ ...it, hint: keepEnglishHint(hints[index], it.hint) })),
           })
           continue
         }
@@ -844,7 +851,7 @@ export function WarmupPipelineTab({
           appliedCount += hints.filter(Boolean).length
           nextPipeline.push({
             ...item,
-            items: item.items.map((it, index) => ({ ...it, hint: hints[index] ?? it.hint ?? '' })),
+            items: item.items.map((it, index) => ({ ...it, hint: keepEnglishHint(hints[index], it.hint) })),
           })
           continue
         }
@@ -877,8 +884,31 @@ export function WarmupPipelineTab({
             ...item,
             patterns: item.patterns.map((pattern) => ({
               ...pattern,
-              items: pattern.items.map((it) => ({ ...it, hint: hints[hintIndex++] ?? it.hint ?? '' })),
+              items: pattern.items.map((it) => ({ ...it, hint: keepEnglishHint(hints[hintIndex++], it.hint) })),
             })),
+          })
+          continue
+        }
+
+        if (item.type === 'sentence_decomposition') {
+          if (!item.levels.length) {
+            nextPipeline.push(item)
+            continue
+          }
+          const res: any = await post('/practice-ai/generate-drills', {
+            type: 'sentence_decomposition',
+            keyword: item.sourceText || '',
+            direction: 'zh_to_en',
+            generateHints: true,
+            itemCount: item.levels.length,
+            items: item.levels.map((level) => ({ zh: level.zh, en: level.en, answer: level.en })),
+            ...generationContext,
+          })
+          const hints = Array.isArray(res?.hints) ? res.hints : []
+          appliedCount += hints.filter(Boolean).length
+          nextPipeline.push({
+            ...item,
+            levels: item.levels.map((level, index) => ({ ...level, hint: keepEnglishHint(hints[index], level.hint) })),
           })
           continue
         }
@@ -896,8 +926,13 @@ export function WarmupPipelineTab({
     }
   }
 
-  const generateMissingPracticeItems = async (continuing = false, exampleInput?: { sentences: string[]; groupCount: number }) => {
+  const generateMissingPracticeItems = async (
+    continuing = false,
+    exampleInput?: { sentences: string[]; groupCount: number },
+    expandExisting = false,
+  ) => {
     const isExampleVariation = Boolean(exampleInput?.sentences.length)
+    const isPracticeExpand = expandExisting && !isExampleVariation
     if (reviewingItemId && !continuing) {
       toast.error('请先审核当前 AI 题组，再继续生成')
       return
@@ -926,7 +961,11 @@ export function WarmupPipelineTab({
     const missingChunks = usageSnapshot.totals.chunks.filter((entry) => entry.count === 0)
     const missingPatterns = usageSnapshot.totals.patterns.filter((entry) => entry.count === 0)
     const missingCount = missingVocabs.length + missingChunks.length + missingPatterns.length
-    if (!isExampleVariation && !missingCount) {
+    if (isPracticeExpand && !currentPracticeItems) {
+      toast.error('请先准备现有题目，再扩展练习')
+      return
+    }
+    if (!isExampleVariation && !isPracticeExpand && !missingCount) {
       generationSessionRef.current = false
       previousBatchMissingRef.current = null
       noProgressBatchesRef.current = 0
@@ -934,7 +973,7 @@ export function WarmupPipelineTab({
       return
     }
 
-    if (!continuing && !isExampleVariation) {
+    if (!continuing && !isExampleVariation && !isPracticeExpand) {
       generationSessionRef.current = true
       previousBatchMissingRef.current = missingCount
       noProgressBatchesRef.current = 0
@@ -1075,6 +1114,10 @@ export function WarmupPipelineTab({
           exampleSentences: exampleInput!.sentences,
           requestedGroupCount: exampleInput!.groupCount,
         } : {}),
+        ...(isPracticeExpand ? {
+          generationMode: 'practice_expand',
+          requestedGroupCount: 4,
+        } : {}),
         materials: {
           vocabs: scopedVocabs,
           chunks: scopedChunks,
@@ -1118,9 +1161,9 @@ export function WarmupPipelineTab({
       const uniqueItems = filterGeneratedWarmupPipeline(
         generatedItems as unknown as Array<Record<string, unknown>>,
         pipelineSnapshot,
-        { allowRepeatedTargets: isExampleVariation },
+        { allowRepeatedTargets: isExampleVariation || isPracticeExpand },
       )
-      const usefulItems = (isExampleVariation
+      const usefulItems = (isExampleVariation || isPracticeExpand
         ? uniqueItems
         : filterGeneratedWarmupToMissingCoverage(uniqueItems, {
             vocabs: missingVocabs,
@@ -1130,12 +1173,14 @@ export function WarmupPipelineTab({
       ) as unknown as WarmupPipelineItem[]
 
       if (!usefulItems.length) {
-        if (!isExampleVariation && !missingCount) {
+        if (!isExampleVariation && !isPracticeExpand && !missingCount) {
           toast.success('当前材料都已经覆盖')
           return
         }
         toast.error(generatedItems.length
-          ? '这次生成的题组和现有题目重复，或没有覆盖剩余材料，请再试一次'
+          ? (isPracticeExpand
+            ? '这次扩展题组和现有题目重复，请再试一次'
+            : '这次生成的题组和现有题目重复，或没有覆盖剩余材料，请再试一次')
           : 'AI 没有生成可用题目，请稍后重试')
         return
       }
@@ -1385,7 +1430,7 @@ export function WarmupPipelineTab({
     .reduce((sum, item) => sum + item.levels.length, 0)
   const totalPracticeItems = local.pipeline.reduce((sum, item) => sum + getPracticeItemCount(item), 0)
   const totalHintableItems = local.pipeline.reduce((sum, item) => {
-    if (item.type === 'sentence_decomposition') return sum
+    if (item.type === 'sentence_decomposition') return sum + item.levels.length
     if (item.type === 'vocab_sentence_building') {
       return sum + item.patterns.reduce((inner, pattern) => inner + pattern.items.length, 0)
     }
@@ -1628,7 +1673,7 @@ export function WarmupPipelineTab({
             <p className="truncate text-sm font-semibold">{topicTitle?.trim() || '未命名话题'}</p>
           </div>
           <p className="mt-0.5 text-xs text-muted-foreground">
-            {totalPracticeItems} 题 · {local.pipeline.length} 组 · 材料覆盖 {usedMaterialCount}/{totalMaterialCount || 0}
+            总计 {totalPracticeItems} 题 · {local.pipeline.length} 组 · 材料覆盖 {usedMaterialCount}/{totalMaterialCount || 0}
           </p>
         </div>
         <div className="flex flex-wrap items-center gap-2">
@@ -1642,6 +1687,18 @@ export function WarmupPipelineTab({
           >
             {aiGeneratingMissing ? <Loader2 className="size-3.5 animate-spin" /> : <Sparkles className="size-3.5" />}
             {reviewingItemId ? `审核中 · 余 ${reviewQueue.length}` : `AI 逐条生成${missingMaterialCount ? ` ${missingMaterialCount}` : ''}`}
+          </Button>
+          <Button
+            type="button"
+            size="sm"
+            variant="outline"
+            className="h-9 gap-1.5"
+            disabled={aiGeneratingMissing || aiHintingAll || aiAudioAll || qualityChecking || Boolean(reviewingItemId) || totalPracticeItems === 0}
+            title="在现有合格题目基础上，补不同题型、方向和句型搭配"
+            onClick={() => void generateMissingPracticeItems(false, undefined, true)}
+          >
+            {aiGeneratingMissing ? <Loader2 className="size-3.5 animate-spin" /> : <Layers className="size-3.5" />}
+            扩展练习
           </Button>
           <Popover open={exampleGeneratorOpen} onOpenChange={setExampleGeneratorOpen}>
             <PopoverTrigger asChild>

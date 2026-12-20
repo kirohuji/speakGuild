@@ -747,7 +747,7 @@ For correction/upgraded/retryRequired: only populate these when the response is 
     return result.object as { hints: string[] };
   }
 
-  /** 从英文句中提取非目标支撑词，用作精简 hint（just / usually；at nine）。 */
+  /** 从英文句中提取非目标支撑词，用作精简 hint（just / usually; at nine）。 */
   private extractNonTargetHintTips(english: string, target: string) {
     const wordsOf = (value: string) => value.toLowerCase().replace(/[’‘]/g, "'").match(/[a-z]+(?:'[a-z]+)?/g) ?? [];
     const targetSet = new Set(wordsOf(target));
@@ -785,6 +785,11 @@ For correction/upgraded/retryRequired: only populate these when the response is 
       /\bhow can(?: we)?\b/i,
       /\bif that fails\b/i,
       /\bat (?:\d+|nine|ten|eleven|twelve|one|two|three|four|five|six|seven|eight)\b/i,
+      /\blast week\b/i,
+      /\blast weekend\b/i,
+      /\bat home\b/i,
+      /\bon the bus\b/i,
+      /\bat (?:the )?university\b/i,
     ];
     for (const pattern of phrasePatterns) {
       const matched = english.match(pattern)?.[0];
@@ -816,14 +821,16 @@ For correction/upgraded/retryRequired: only populate these when the response is 
       ? dto.items
       : Array.from({ length: dto.itemCount ?? 0 }, () => ({}));
     return items.map((item) => {
-      if (item.hint?.trim()) return item.hint.trim();
-      const english = isEnToZh
-        ? String(item.en ?? '').trim()
-        : String(item.answer ?? '').trim();
+      const existing = String(item.hint ?? '').trim();
+      if (existing && !/[\u4e00-\u9fff]/.test(existing) && /[A-Za-z]/.test(existing)) {
+        return existing.split(/[；;]+/).map((part) => part.trim()).filter(Boolean).join('; ');
+      }
+      const english = dto.type === 'sentence_decomposition' || isEnToZh
+        ? String(item.en ?? item.answer ?? '').trim()
+        : String(item.answer ?? item.en ?? '').trim();
       const tips = this.extractNonTargetHintTips(english, dto.keyword);
-      if (tips.length) return tips.join('；');
-      if (dto.type === 'sentence_decomposition') return '补上新信息';
-      return isEnToZh ? '注意语气' : '注意时态';
+      if (tips.length) return tips.join('; ');
+      return '';
     });
   }
 
@@ -885,20 +892,21 @@ For correction/upgraded/retryRequired: only populate these when the response is 
 
   private sanitizeGeneratedHint(rawHint: unknown, dto: DrillGenerationDto, item: { zh?: string; en?: string; answer?: string }) {
     let hint = String(rawHint ?? '').trim();
-    // Strip legacy labels so older model output can still be salvaged.
     hint = hint
       .replace(/^(?:关键词|句块线索|句型线索|搭配|结构)\s*[:：]\s*/u, '')
       .replace(/「[^」]+」用\s*/g, '')
-      .replace(/先译出[^；。]*[；。]?/g, '')
-      .replace(/把题干中的[^；。]*[；。]?/g, '')
+      .replace(/先译出[^；;。]*[；;。]?/g, '')
+      .replace(/把题干中的[^；;。]*[；;。]?/g, '')
       .trim()
-      .replace(/^；+|；+$/g, '')
+      .replace(/^[；;]+|[；;]+$/g, '')
       .trim();
 
-    const answer = String(item.answer ?? '').toLowerCase().replace(/[’‘]/g, "'");
-    const englishSide = (dto.direction === 'en_to_zh'
+    const englishSource = dto.type === 'sentence_decomposition'
       ? String(item.en ?? item.answer ?? '')
-      : String(item.answer ?? '')).toLowerCase().replace(/[’‘]/g, "'");
+      : dto.direction === 'en_to_zh'
+        ? String(item.en ?? item.answer ?? '')
+        : String(item.answer ?? item.en ?? '');
+    const answer = englishSource.toLowerCase().replace(/[’‘]/g, "'");
     const target = dto.keyword.trim().toLowerCase().replace(/[’‘]/g, "'");
     const answerWords = answer.match(/[a-z]+(?:'[a-z]+)?/g) ?? [];
     const targetWords = target
@@ -924,27 +932,84 @@ For correction/upgraded/retryRequired: only populate these when the response is 
       && normalizeEnglish(answer)
       && normalizedHint.includes(normalizeEnglish(answer));
     const restatesTarget = /句块线索|句型线索|关键词|结构迁移|结构 get|结构 take|搭配 /.test(String(rawHint ?? ''));
-    const generic = /用目标词造句|注意语法|参考句型|按照提示完成|参考答案|结合语境|想想要表达什么|先译出核心|补上时间$/.test(hint);
+    const hasChinese = /[\u4e00-\u9fff]/.test(hint);
+    const restatesSingleTarget = targetWords.length === 1
+      && hintWords.length === 1
+      && englishWordsMatch(hintWords[0], targetWords[0]);
+    const onlyRestatesTarget = hintWords.length > 0
+      && hintWords.every((word) => targetWords.some((targetWord) => englishWordsMatch(word, targetWord)));
     const segments = hint.split(/[；;]+/).map((part) => part.trim()).filter(Boolean);
     const segmentsOk = segments.length > 0
-      && segments.length <= 4
+      && segments.length <= 3
       && segments.every((part) => {
         const words = part.toLowerCase().match(/[a-z]+(?:'[a-z]+)?/g) ?? [];
-        return part.length <= 28 && words.length <= 4;
+        return part.length <= 28 && words.length >= 1 && words.length <= 4 && !/[\u4e00-\u9fff]/.test(part);
       });
     const valid = hint.length >= 1
       && hint.length <= 48
+      && hintWords.length >= 1
       && segmentsOk
+      && !hasChinese
       && !revealsWholeTarget
       && !revealsTargetBigram
       && !leaksFullAnswer
       && !restatesTarget
-      && !generic;
-    if (valid) return segments.join('；');
+      && !restatesSingleTarget
+      && !onlyRestatesTarget;
+    if (valid) return segments.join('; ');
 
-    const tips = this.extractNonTargetHintTips(englishSide || answer, dto.keyword);
-    if (tips.length) return tips.join('；');
-    return this.buildFallbackDrillHints({ ...dto, itemCount: 1, items: [{ ...item, hint: '' }] })[0];
+    const tips = this.extractNonTargetHintTips(englishSource, dto.keyword);
+    if (tips.length) return tips.join('; ');
+    return this.buildFallbackDrillHints({ ...dto, itemCount: 1, items: [{ ...item, hint: '' }] })[0] || '';
+  }
+
+  private sanitizeWarmupReplacementHints(raw: any) {
+    if (!raw || typeof raw !== 'object') return raw;
+    if (raw.type === 'chunk_substitution' || raw.type === 'pattern_drill') {
+      const keyword = String(raw.type === 'chunk_substitution' ? raw.chunk ?? '' : raw.pattern ?? '').trim();
+      return {
+        ...raw,
+        items: (Array.isArray(raw.items) ? raw.items : []).map((item: any) => ({
+          ...item,
+          hint: this.sanitizeGeneratedHint(item?.hint, {
+            type: raw.type,
+            keyword,
+            direction: raw.direction,
+          }, item ?? {}),
+        })),
+      };
+    }
+    if (raw.type === 'vocab_sentence_building') {
+      const keyword = String(raw.vocabWord ?? '').trim();
+      return {
+        ...raw,
+        patterns: (Array.isArray(raw.patterns) ? raw.patterns : []).map((pattern: any) => ({
+          ...pattern,
+          items: (Array.isArray(pattern?.items) ? pattern.items : []).map((item: any) => ({
+            ...item,
+            hint: this.sanitizeGeneratedHint(item?.hint, {
+              type: 'vocab_sentence_building',
+              keyword,
+              direction: raw.direction,
+            }, item ?? {}),
+          })),
+        })),
+      };
+    }
+    if (raw.type === 'sentence_decomposition') {
+      const keyword = String(raw.sourceText ?? '').trim();
+      return {
+        ...raw,
+        levels: (Array.isArray(raw.levels) ? raw.levels : []).map((level: any) => ({
+          ...level,
+          hint: this.sanitizeGeneratedHint(level?.hint, {
+            type: 'sentence_decomposition',
+            keyword,
+          }, { zh: level?.zh, en: level?.en, answer: level?.en }),
+        })),
+      };
+    }
+    return raw;
   }
 
   private normalizeGeneratedTranslationItems(rawItems: unknown, dto: DrillGenerationDto) {
@@ -991,8 +1056,9 @@ For correction/upgraded/retryRequired: only populate these when the response is 
       const zh = String(level?.zh ?? '').trim();
       const label = String(level?.label ?? '').trim() || `第 ${index + 1} 步`;
       const hint = this.sanitizeGeneratedHint(level?.hint, {
-        type: 'sentence_decomposition', keyword: fullSentence,
-      }, { zh, answer: '' });
+        type: 'sentence_decomposition',
+        keyword: String(raw?.sourceText ?? '').trim(),
+      }, { zh, en, answer: en });
       return {
         ...level,
         level: index + 1,
@@ -2215,8 +2281,8 @@ Rules:
 Audit the ENTIRE warmup pipeline, not isolated groups. Check: Chinese-to-English prompts are direct translations of their English answers (not vague scenarios); each target word/chunk/pattern is actually practised in the English side; every answer sounds like something a speaker would naturally say for the target's own meaning, speech act, and grammar — never a mechanically padded sentence, bare repetition, invented scene, or generic template applied to an incompatible target; directions and fields are correct; titles describe the teaching goal rather than only repeating the target; the pipeline should include meaningful variety across exercise types and both zh_to_en / en_to_zh when the material supports it.
 
 HINT QUALITY CHECK (required):
-- Hints must tip NON-TARGET supporting elements only (e.g. usually；at nine / just / couldn't；on time).
-- Bad hints: restating the target chunk/pattern, or using labels like 关键词：/句块线索：/句型线索：/结构迁移.
+- Hints must be English words only (e.g. usually; at nine / just / yesterday; at home). Chinese hints are invalid.
+- Bad hints: restating the target chunk/pattern, writing Chinese, or using labels like 关键词：/句块线索：/句型线索：/结构迁移.
 - When rewriting a replacement, rewrite every item hint to the compact non-target style.
 ${DRILL_HINT_WRITING_RULES}
 
@@ -2246,7 +2312,7 @@ Only return a review when a change is genuinely needed. Return ZERO OR ONE revie
           severity: ['high', 'medium', 'low'].includes(review.severity) ? review.severity : 'medium',
           summary: String(review.summary ?? '建议调整此题组').trim(),
           issues: (Array.isArray(review.issues) ? review.issues : []).map((issue) => String(issue).trim()).filter(Boolean).slice(0, 4),
-          replacement: { ...review.replacement, id: String(review.itemId) },
+          replacement: this.sanitizeWarmupReplacementHints({ ...review.replacement, id: String(review.itemId) }),
         }));
       return { reviews };
     } catch (error) {
@@ -2269,15 +2335,19 @@ Only return a review when a change is genuinely needed. Return ZERO OR ONE revie
       const system = buildDrillHintsSystemPrompt(dto.type, dto.items.length, dto.keyword);
 
       const isEnToZh = dto.direction === 'en_to_zh';
+      const isDecomposition = dto.type === 'sentence_decomposition';
       const promptLabel = isEnToZh ? 'English prompt' : 'Chinese prompt';
       const answerLabel = isEnToZh ? 'Chinese answer' : 'English answer';
       const itemsJson = dto.items.map((it, i) => {
+        if (isDecomposition) {
+          return `[${i + 1}] Chinese: ${it.zh || '(missing)'} | English: ${it.en || it.answer || '(missing)'}`;
+        }
         const promptText = this.getDrillPromptText(it, dto.direction);
         const answerText = this.getDrillAnswerText(it, dto.direction);
         return `[${i + 1}] ${promptLabel}: ${promptText || '(missing)'} | ${answerLabel}: ${answerText || '(missing)'}`;
       }).join('\n')
       const user = `Type: ${dto.type}, Target (already known — DO NOT tip it): "${dto.keyword}"${dto.meaning ? `, Meaning: ${dto.meaning}` : ''}, Direction: ${dto.direction ?? 'zh_to_en'}${generationContext}
-For each item, tip ONLY non-target supporting words/phrases from the sentence (examples: just / finally / usually；at nine / couldn't；on time). No 关键词： labels.
+For each item, give ONLY non-target English supporting words from the sentence (examples: just / finally / yesterday; at home / last night). No Chinese. No 关键词： labels.${isDecomposition ? '\nThis is sentence decomposition. For each level, tip only the English words newly added at THAT level.' : ''}
 Exercises:
 ${itemsJson}`;
 
@@ -2321,12 +2391,12 @@ Rules:
 - For en_to_zh direction, use the "en" field for the English sentence and "answer" for Chinese — polish both accordingly.
 - Fix any grammar issues, awkward phrasing, or unnatural collocations.
 - Each answer MUST still naturally include the target chunk/pattern: "${dto.keyword}".
-- Also rewrite each item's hint following HINT WRITING RULES: tip ONLY non-target supporting parts; never restate "${dto.keyword}"; no 关键词：/句块线索： labels.
+- Also rewrite each item's hint following HINT WRITING RULES: English supporting words only, such as yesterday; at home. Never write Chinese. Never restate "${dto.keyword}".
 ${DRILL_HINT_WRITING_RULES}
 ${DRILL_TRANSLATION_ITEM_CONTRACT}
 
 Return ONLY a JSON object (no markdown):
-{ "items": [{ "zh": "Chinese prompt", "en": "English prompt only for en_to_zh", "answer": "answer in the required direction", "hint": "compact non-target tip" }, ...] }`;
+{ "items": [{ "zh": "Chinese prompt", "en": "English prompt only for en_to_zh", "answer": "answer in the required direction", "hint": "yesterday; at home" }, ...] }`;
 
       const itemsJson = dto.items.map((it, i) =>
         `[${i + 1}] ZH: ${it.zh ?? ''} | EN: ${it.en ?? ''} | Answer: ${it.answer ?? ''} | Hint: ${it.hint ?? ''}`
@@ -2364,8 +2434,8 @@ Rules:
 - Use the topic material pool below. Prefer unused vocabulary/chunks when they fit.
 
 Return ONLY a JSON object (no markdown):
-For zh_to_en use { "items": [{ "zh": "完整英文句的准确中文翻译", "answer": "完整英文句", "hint": "usually；at nine" }] }.
-For en_to_zh use { "items": [{ "en": "complete English sentence", "answer": "中文答案", "hint": "but；late" }] }.
+For zh_to_en use { "items": [{ "zh": "完整英文句的准确中文翻译", "answer": "完整英文句", "hint": "usually; at nine" }] }.
+For en_to_zh use { "items": [{ "en": "complete English sentence", "answer": "中文答案", "hint": "but; late" }] }.
 Hints tip non-target parts only.`;
 
       const user = `Target: "${dto.keyword}"${dto.meaning ? ` (${dto.meaning})` : ''}
@@ -2406,7 +2476,7 @@ For each pattern:
 ${availableChunks ? `You may use these available chunks as inspiration: ${availableChunks}` : ''}
 
 Return ONLY a JSON object (no markdown):
-For zh_to_en use { "patterns": [{ "chunk": "sentence starter", "items": [{ "zh": "完整英文句的准确中文翻译", "answer": "完整英文句", "hint": "finally；more" }] }] }.
+For zh_to_en use { "patterns": [{ "chunk": "sentence starter", "items": [{ "zh": "完整英文句的准确中文翻译", "answer": "完整英文句", "hint": "finally; more" }] }] }.
 For en_to_zh use "en" instead of "zh" and make answer Chinese.
 Hints tip non-target parts only.`;
 
@@ -2493,10 +2563,10 @@ Each level needs:
 - "en": English sentence at this level
 - "zh": Chinese translation of THIS level (progressive, not the same every level)
 - "highlight": the exact newly added part (text that differentiates from previous level)
-- "hint": compact tip for what to ADD at THIS step only (e.g. 补上昨天 / 补上因为堵车). Do not restate the target material or reveal the full English of this level.
+- "hint": English words newly added at THIS step only (e.g. yesterday / because of the traffic). Do not write Chinese. Do not restate the target material or reveal the full English of this level.
 
 Return ONLY a JSON object (no markdown):
-{ "levels": [{ "level": 1, "label": "...", "en": "...", "zh": "...", "highlight": "...", "hint": "补上昨天" }, ...] }`;
+{ "levels": [{ "level": 1, "label": "...", "en": "...", "zh": "...", "highlight": "...", "hint": "yesterday" }, ...] }`;
 
       const user = `Full sentence: "${fullSentence}"${fullZh ? `\nChinese: ${fullZh}` : ''}${generationContext}`;
 

@@ -45,6 +45,14 @@ function countPipelineExercises(pipeline: any[] | undefined): number {
     return sum + (Array.isArray(item?.items) ? item.items.length : 0);
   }, 0);
 }
+
+function topicExerciseStats(metadata: unknown) {
+  const pipeline = (metadata as any)?.outputTraining?.pipeline;
+  return {
+    exerciseCount: countPipelineExercises(pipeline),
+    groupCount: Array.isArray(pipeline) ? pipeline.length : 0,
+  };
+}
 import { EnglishPracticeAiService } from '../practice-ai/english-practice-ai.service';
 import { DialogueTurnJudgeDto } from '../practice-ai/dto/english-feedback.dto';
 import { DictionaryService } from '../dictionary/dictionary.service';
@@ -399,7 +407,7 @@ export class ContentAdminController {
   @Get('scenes/:id')
   async getScene(@Req() req: Request, @Param('id') id: string) {
     const session = await this.requireManager(req);
-    return this.prisma.scene.findFirst({
+    const scene = await this.prisma.scene.findFirst({
       where: { id, ...this.contentAccess.ownerWhere(session) },
       include: {
         category: true,
@@ -409,6 +417,19 @@ export class ContentAdminController {
         _count: { select: { trainingTopics: true, storyEpisodes: true } },
       },
     });
+    if (!scene) return scene;
+    const topics = await this.prisma.trainingTopic.findMany({
+      where: { sceneId: id },
+      select: { metadata: true },
+    });
+    const pipelines = topics.map((topic) => (topic.metadata as any)?.outputTraining?.pipeline);
+    return {
+      ...scene,
+      contentStats: {
+        exerciseCount: pipelines.reduce((sum, pipeline) => sum + countPipelineExercises(pipeline), 0),
+        groupCount: pipelines.reduce((sum, pipeline) => sum + (Array.isArray(pipeline) ? pipeline.length : 0), 0),
+      },
+    };
   }
 
   /**
@@ -692,12 +713,21 @@ export class ContentAdminController {
         },
         ...(pagination ?? {}),
       };
-      if (!hasPagination) return this.prisma.trainingTopic.findMany(query);
+      if (!hasPagination) {
+        const items = await this.prisma.trainingTopic.findMany(query);
+        return items.map((item) => ({ ...item, ...topicExerciseStats(item.metadata) }));
+      }
       const [items, total] = await Promise.all([
         this.prisma.trainingTopic.findMany(query),
         this.prisma.trainingTopic.count({ where }),
       ]);
-      return { items, total, page: p, pageSize: ps, totalPages: Math.ceil(total / ps) };
+      return {
+        items: items.map((item) => ({ ...item, ...topicExerciseStats(item.metadata) })),
+        total,
+        page: p,
+        pageSize: ps,
+        totalPages: Math.ceil(total / ps),
+      };
     }
 
     const query = {
@@ -714,6 +744,7 @@ export class ContentAdminController {
         difficulty: true,
         inkScriptId: true,
         sortOrder: true,
+        metadata: true,
         scene: { select: { id: true, title: true } },
         topicPatterns: {
           select: {
@@ -742,12 +773,16 @@ export class ContentAdminController {
       },
       ...(pagination ?? {}),
     };
-    if (!hasPagination) return this.prisma.trainingTopic.findMany(query);
+    const decorateSummary = (rows: Array<{ metadata?: unknown }>) => rows.map(({ metadata, ...item }) => ({
+      ...item,
+      ...topicExerciseStats(metadata),
+    }));
+    if (!hasPagination) return decorateSummary(await this.prisma.trainingTopic.findMany(query));
     const [items, total] = await Promise.all([
       this.prisma.trainingTopic.findMany(query),
       this.prisma.trainingTopic.count({ where }),
     ]);
-    return { items, total, page: p, pageSize: ps, totalPages: Math.ceil(total / ps) };
+    return { items: decorateSummary(items), total, page: p, pageSize: ps, totalPages: Math.ceil(total / ps) };
   }
 
   @Get('training-topics/teaching-documents')

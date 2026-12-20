@@ -2309,6 +2309,12 @@ function SceneDetailView({ sceneId, onBack, chunks }: { sceneId: string; onBack:
     } catch {}
   }
 
+  const refreshSceneStats = async () => {
+    try {
+      setScene(await getScene(sceneId))
+    } catch {}
+  }
+
   useEffect(() => { void loadScene() }, [sceneId])
   useEffect(() => { setTopicPage(1) }, [sceneId])
   useEffect(() => { void loadTopics() }, [sceneId, topicPage, topicPageSize])
@@ -2318,12 +2324,17 @@ function SceneDetailView({ sceneId, onBack, chunks }: { sceneId: string; onBack:
   const currentPackageTypeLabel = packageTypeLabel(scene?.packageType)
 
   const handleTopicSaved = (saved: TrainingTopic) => {
+    void refreshSceneStats()
     void loadTopics(topicPage, topicPageSize)
     setTopics((prev) => {
       const existingIndex = prev.findIndex((topic) => topic.id === saved.id)
       if (existingIndex >= 0) {
         const next = [...prev]
-        next[existingIndex] = saved
+        next[existingIndex] = {
+          ...saved,
+          exerciseCount: saved.exerciseCount ?? prev[existingIndex].exerciseCount,
+          groupCount: saved.groupCount ?? prev[existingIndex].groupCount,
+        }
         return next
       }
       return [...prev, saved].sort((a, b) => (a.sortOrder ?? 0) - (b.sortOrder ?? 0))
@@ -2428,6 +2439,11 @@ function SceneDetailView({ sceneId, onBack, chunks }: { sceneId: string; onBack:
           <div className="min-w-0">
             <h2 className="truncate text-lg font-bold">{scene.title}</h2>
             <p className="text-sm text-muted-foreground">{currentPackageTypeLabel} · {contentModeLabel(scene.contentMode)} · {scene.requiredOutputLevel}</p>
+            {!['story', 'novel'].includes(scene.contentMode) && (
+              <p className="mt-1 text-sm font-medium tabular-nums">
+                总计 {scene.contentStats?.exerciseCount ?? 0} 题 · {scene.contentStats?.groupCount ?? 0} 组 · {topicTotal} 个话题
+              </p>
+            )}
           </div>
         </div>
         {!['story', 'novel'].includes(scene.contentMode) && (
@@ -2471,6 +2487,7 @@ function SceneDetailView({ sceneId, onBack, chunks }: { sceneId: string; onBack:
                       <th className="px-4 py-3 text-left text-xs font-semibold uppercase tracking-wider text-muted-foreground">话题</th>
                       <th className="hidden px-4 py-3 text-left text-xs font-semibold uppercase tracking-wider text-muted-foreground md:table-cell">关联内容</th>
                       <th className="hidden px-4 py-3 text-left text-xs font-semibold uppercase tracking-wider text-muted-foreground lg:table-cell">配置</th>
+                      <th className="px-4 py-3 text-right text-xs font-semibold uppercase tracking-wider text-muted-foreground">题目</th>
                       <th className="px-4 py-3 text-right text-xs font-semibold uppercase tracking-wider text-muted-foreground">操作</th>
                     </tr>
                   </thead>
@@ -2489,6 +2506,7 @@ function SceneDetailView({ sceneId, onBack, chunks }: { sceneId: string; onBack:
                                       : '日常'}
                               </Badge>
                               <Badge variant="outline" className="text-xs">{t.difficulty}</Badge>
+                              <Badge variant="secondary" className="text-xs tabular-nums">{t.exerciseCount ?? 0} 题</Badge>
                             </div>
                             <p className="mt-1 max-w-xl truncate text-xs text-muted-foreground">{t.promptEn}</p>
                           </div>
@@ -2512,6 +2530,9 @@ function SceneDetailView({ sceneId, onBack, chunks }: { sceneId: string; onBack:
                         <td className="hidden px-4 py-3 text-sm text-muted-foreground lg:table-cell">
                           排序 {t.sortOrder}
                         </td>
+                        <td className="px-4 py-3 text-right text-sm tabular-nums text-muted-foreground">
+                          {t.exerciseCount ?? 0} 题
+                        </td>
                         <td className="px-4 py-3 text-right">
                           <div className="flex justify-end gap-1">
                             <Button size="icon" variant="ghost" className="size-8"
@@ -2520,7 +2541,7 @@ function SceneDetailView({ sceneId, onBack, chunks }: { sceneId: string; onBack:
                               {openingTopicId === t.id ? <Loader2 className="size-3.5 animate-spin" /> : <Edit3 className="size-3.5" />}
                             </Button>
                             <Button size="icon" variant="ghost" className="size-8 text-destructive"
-                              onClick={async (e) => { e.stopPropagation(); await deleteTrainingTopic(t.id); loadTopics() }}>
+                              onClick={async (e) => { e.stopPropagation(); await deleteTrainingTopic(t.id); void refreshSceneStats(); loadTopics() }}>
                               <Trash2 className="size-3.5" />
                             </Button>
                           </div>
@@ -2638,7 +2659,7 @@ function SceneDetailView({ sceneId, onBack, chunks }: { sceneId: string; onBack:
         open={qualityDialog}
         scene={scene}
         onOpenChange={setQualityDialog}
-        onApplied={() => void loadTopics(topicPage, topicPageSize)}
+        onApplied={() => { void refreshSceneStats(); void loadTopics(topicPage, topicPageSize) }}
       />
     </div>
   )

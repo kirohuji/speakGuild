@@ -250,7 +250,11 @@ export function VocabSentenceBuildingForm({ value, onChange, onDelete, vocabs = 
         let hintIdx = 0
         const updated = targetPatterns.map(p => ({
           ...p,
-          items: p.items.map(it => ({ ...it, hint: res.hints[hintIdx++] ?? it.hint ?? '' })),
+          items: p.items.map((it) => {
+            const nextHint = String(res.hints[hintIdx++] ?? '').trim()
+            const previous = String(it.hint ?? '').trim()
+            return { ...it, hint: nextHint || (/[\u4e00-\u9fff]/.test(previous) ? '' : previous) }
+          }),
         }))
         commit({ patterns: updated })
         toast.success(`已为 ${res.hints.length} 道题生成提示`)
@@ -416,7 +420,7 @@ export function VocabSentenceBuildingForm({ value, onChange, onDelete, vocabs = 
                           </Button>
                         )}
                       </div>
-                      <Input className="h-7 text-xs text-muted-foreground" value={item.hint ?? ''} onChange={e => updatePatternItem(pIdx, iIdx, 'hint', e.target.value)} placeholder="教学提示（选填）" />
+                      <Input className="h-7 text-xs text-muted-foreground" value={item.hint ?? ''} onChange={e => updatePatternItem(pIdx, iIdx, 'hint', e.target.value)} placeholder="yesterday; at home" />
                       <WarmupItemPreview
                         type="vocab_sentence_building"
                         displayText={pattern.chunk}
