@@ -1582,7 +1582,7 @@ function TrainingTopicDialog({
             </TabsList>
           </div>
 
-          <div className={cn('min-h-0 flex-1 overflow-y-auto', activeTab === 'teaching' ? 'p-1.5' : 'px-5 py-4')}>
+          <div className={cn('min-h-0 flex-1 overflow-y-auto', activeTab === 'teaching' ? 'px-1.5 pb-5 pt-1.5' : 'px-5 py-4')}>
             <TabsContent value="basic" className="mt-0 space-y-4">
               <div className="grid gap-3 lg:grid-cols-[1fr_0.8fr]">
                 <div className="space-y-1">

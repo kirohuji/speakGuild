@@ -3,6 +3,8 @@ import ReactMarkdown from 'react-markdown'
 import remarkGfm from 'remark-gfm'
 import rehypeRaw from 'rehype-raw'
 import rehypeSanitize from 'rehype-sanitize'
+import { DialogueChat, DialogueNarration } from '@/components/common/dialogue-chat'
+import { hastText, isNarrationParagraph, parseDialogueFromHast, reactNodeText } from '@/lib/dialogue-markdown'
 import { cn } from '@/lib/cn'
 
 interface Props {
@@ -152,6 +154,11 @@ export function MarkdownRenderer({ content, className, variant = 'default', head
               </pre>
             )
           },
+          p: ({ node, children }) => (
+            isNarrationParagraph(hastText(node) || reactNodeText(children))
+              ? <DialogueNarration className={isTeaching ? 'my-2' : undefined}>{children}</DialogueNarration>
+              : <p>{children}</p>
+          ),
           blockquote: ({ children }) => (
             <blockquote className={cn(
               'border-l-2 border-primary/30 pl-4 italic text-muted-foreground my-2',
@@ -160,13 +167,17 @@ export function MarkdownRenderer({ content, className, variant = 'default', head
               {children}
             </blockquote>
           ),
-          table: ({ children }) => (
-            <div className={cn('my-3 overflow-x-auto', isTeaching && 'my-0 rounded-xl border border-border/65')}>
-              <table className={cn('w-full border-collapse rounded-lg border border-border text-xs', isTeaching && '!my-0 border-0 text-sm')}>
-                {children}
-              </table>
-            </div>
-          ),
+          table: ({ node, children }) => {
+            const dialogue = parseDialogueFromHast(node)
+            if (dialogue) return <DialogueChat turns={dialogue} className={isTeaching ? 'my-1' : undefined} />
+            return (
+              <div className={cn('my-3 overflow-x-auto', isTeaching && 'my-0 rounded-xl border border-border/65')}>
+                <table className={cn('w-full border-collapse rounded-lg border border-border text-xs', isTeaching && '!my-0 border-0 text-sm')}>
+                  {children}
+                </table>
+              </div>
+            )
+          },
           thead: ({ children }) => (
             <thead className={cn('bg-muted/50', isTeaching && 'bg-primary/[0.07]')}>{children}</thead>
           ),

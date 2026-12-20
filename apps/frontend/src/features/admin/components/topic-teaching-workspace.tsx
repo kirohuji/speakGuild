@@ -8,6 +8,7 @@ import { Popover, PopoverContent, PopoverTrigger } from '@/components/ui/popover
 import { Tabs, TabsContent, TabsList, TabsTrigger } from '@/components/ui/tabs'
 import { MarkdownEditor } from '@/components/common/markdown-editor'
 import { cn } from '@/lib/cn'
+import { bindSyncedScroll, resolvePreviewPaneScrollPair } from '@/lib/synced-scroll'
 import {
   getSceneMaterialUsage,
   type GroupMaterialUsageEntry,
@@ -182,6 +183,7 @@ export function TopicTeachingWorkspace({
   const [sidebarOpen, setSidebarOpen] = useState(false)
   const [materialsOpen, setMaterialsOpen] = useState(false)
   const editorViewportRef = useRef<HTMLDivElement>(null)
+  const compareViewportRef = useRef<HTMLDivElement>(null)
   const [editorHeight, setEditorHeight] = useState(560)
   const [materialQueries, setMaterialQueries] = useState<Record<MaterialKind, string>>({ pattern: '', chunk: '', vocab: '' })
   const [materialGeneratorOpen, setMaterialGeneratorOpen] = useState(false)
@@ -206,7 +208,7 @@ export function TopicTeachingWorkspace({
   useEffect(() => {
     const viewport = editorViewportRef.current
     if (!viewport) return
-    const updateHeight = () => setEditorHeight(Math.max(280, Math.floor(viewport.clientHeight - 16)))
+    const updateHeight = () => setEditorHeight(Math.max(280, Math.floor(viewport.clientHeight - 32)))
     updateHeight()
     const observer = new ResizeObserver(updateHeight)
     observer.observe(viewport)
@@ -277,6 +279,13 @@ export function TopicTeachingWorkspace({
   const compareDocuments = compareIds
     .map((id) => mergedDocuments.find((item) => item.id === id))
     .filter((item): item is TopicTeachingDocument => Boolean(item))
+
+  useEffect(() => {
+    if (mode !== 'compare' || compareDocuments.length !== 2) return
+    const root = compareViewportRef.current
+    if (!root) return
+    return bindSyncedScroll(root, (target) => resolvePreviewPaneScrollPair(root, target))
+  }, [compareDocuments.length, mode])
 
   const completedCount = mergedDocuments.filter((item) => (item.teachingMarkdown ?? '').trim()).length
 
@@ -579,9 +588,9 @@ export function TopicTeachingWorkspace({
           </div>
         </div>
 
-        <div ref={editorViewportRef} className="min-h-0 flex-1 overflow-y-auto overscroll-contain p-2">
+        <div ref={editorViewportRef} className="min-h-0 flex-1 overflow-y-auto overscroll-contain px-2 pb-6 pt-2">
           {mode === 'compare' && compareDocuments.length === 2 ? (
-            <div className="grid gap-2 lg:grid-cols-2">
+            <div ref={compareViewportRef} className="grid gap-2 lg:grid-cols-2">
               {compareDocuments.map((document, index) => (
                 <div key={document.id} className="min-w-0 overflow-hidden rounded-lg border border-border/70 bg-background">
                   <div className="flex items-center justify-between gap-2 border-b border-border/70 bg-muted/25 px-2.5 py-1.5">
