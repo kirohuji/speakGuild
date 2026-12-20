@@ -113,3 +113,9 @@ it('does not add a third request after the full word generator already retried m
   await expect(service.enrichVocabulary({ word: 'test', definitions: ['examine'], examples: [] })).rejects.toThrow('原内容未修改')
   expect(generate).toHaveBeenCalledTimes(2)
 })
+it('keeps Chinese quotation marks inside a valid description JSON payload', async () => {
+  const quoted = description.replace('检验能力或性能', '“检验能力或性能”')
+  const { service } = fixture([`{"description":${JSON.stringify(quoted)}}`])
+  const result = await service.regenerateLearningFields({ kind: 'word', text: 'test', fields: ['description'] })
+  expect(result.description).toContain('“检验能力或性能”')
+})

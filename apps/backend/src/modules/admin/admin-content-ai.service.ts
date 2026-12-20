@@ -5,6 +5,7 @@ import { LlmProviderFactory } from '../../common/llm/llm-provider.factory';
 import { AiModelService } from '../ai-model/ai-model.service';
 import { DESCRIPTION_LAYOUT_RULE } from './description-layout';
 import { LEARNER_EXAMPLE_RULE, normalizeTeachingDescription, normalizeTeachingExamples, teachingDescriptionIssue, teachingExamplesIssue } from './learning-content-quality';
+import { parseAiJson } from './parse-ai-json';
 import { DRILL_HINT_WRITING_RULES, DRILL_TRANSLATION_ITEM_CONTRACT } from '../practice-ai/prompts/drill-hints.prompt';
 import { EnglishPracticeAiService } from '../practice-ai/english-practice-ai.service';
 
@@ -595,44 +596,7 @@ ${JSON.stringify({ ...(input.fields.includes('description') ? { description: '�
   }
 
   private parseJsonText(text: string) {
-    const tryParse = (raw: string) => {
-      const cleaned = raw
-        .replace(/```json\s*/gi, '')
-        .replace(/```\s*/g, '')
-        .replace(/^\s*json\s*/i, '')
-        .replace(/\/\/[^\n]*/g, '')
-        .replace(/\/\*[\s\S]*?\*\//g, '')
-        .replace(/[“”]/g, '"')
-        .replace(/[‘’]/g, "'")
-        // 尾逗号：{"a":1,} / [1,2,]
-        .replace(/,\s*([}\]])/g, '$1')
-        .trim();
-      try {
-        return JSON.parse(cleaned);
-      } catch {
-        const startObj = cleaned.indexOf('{');
-        const endObj = cleaned.lastIndexOf('}');
-        if (startObj >= 0 && endObj > startObj) {
-          try {
-            return JSON.parse(cleaned.slice(startObj, endObj + 1));
-          } catch {
-            // fall through
-          }
-        }
-        const startArr = cleaned.indexOf('[');
-        const endArr = cleaned.lastIndexOf(']');
-        if (startArr >= 0 && endArr > startArr) {
-          try {
-            return JSON.parse(cleaned.slice(startArr, endArr + 1));
-          } catch {
-            // fall through
-          }
-        }
-        return null;
-      }
-    };
-
-    const parsed = tryParse(String(text ?? ''));
+    const parsed = parseAiJson(text);
     if (parsed == null) throw new Error('AI 输出不是有效 JSON');
     return parsed;
   }
@@ -1454,23 +1418,8 @@ Return exactly a raw JSON array of Chinese translations, one per sentence, in th
   }
 
   private parseJsonArrayText(text: string) {
-    const cleaned = text
-      .replace(/```json\s*/gi, '')
-      .replace(/```\s*/g, '')
-      .replace(/\/\/[^\n]*/g, '')
-      .replace(/\/\*[\s\S]*?\*\//g, '')
-      .trim();
-    try {
-      const parsed = JSON.parse(cleaned);
-      return Array.isArray(parsed) ? parsed : [parsed];
-    } catch {
-      // 容错：截取第一个 [ 到最后一个 ] 再解析，避免 AI 输出多余文字导致整次调用作废
-      const start = cleaned.indexOf('[');
-      const end = cleaned.lastIndexOf(']');
-      if (start >= 0 && end > start) {
-        return JSON.parse(cleaned.slice(start, end + 1));
-      }
-      throw new Error('AI 输出不是有效 JSON 数组');
-    }
+    const parsed = parseAiJson(text);
+    if (parsed == null) throw new Error('AI 输出不是有效 JSON 数组');
+    return Array.isArray(parsed) ? parsed : [parsed];
   }
 }
