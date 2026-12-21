@@ -20,6 +20,7 @@ import { Slider } from '@/components/ui/slider';
 import { cn } from '@/lib/cn';
 import { useAuth } from '@/providers/auth-provider';
 import { AdminPagination } from '@/features/admin/components/admin-pagination';
+import { readQueryInt, readQueryText, useAdminQueryPatch } from '@/features/admin/lib/admin-query';
 import { get, post, patch, del } from '@/lib/request';
 import { FileUploadField } from '@/features/admin/components/file-upload-field';
 
@@ -383,10 +384,11 @@ export function AdminMobileBundlesPage() {
 
   const [data, setData] = useState<BundleListResult | null>(null);
   const [isLoading, setIsLoading] = useState(true);
-  const [page, setPage] = useState(1);
-  const [pageSize, setPageSize] = useState(20);
-  const [platformFilter, setPlatformFilter] = useState('');
-  const [channelFilter, setChannelFilter] = useState('');
+  const { searchParams, updateQuery } = useAdminQueryPatch();
+  const page = readQueryInt(searchParams.get('page'), 1);
+  const pageSize = readQueryInt(searchParams.get('pageSize'), 20);
+  const platformFilter = readQueryText(searchParams.get('platform'));
+  const channelFilter = readQueryText(searchParams.get('channel'));
   const [dialogOpen, setDialogOpen] = useState(false);
   const [editingBundle, setEditingBundle] = useState<MobileBundle | null>(null);
 
@@ -470,7 +472,7 @@ export function AdminMobileBundlesPage() {
           <select
             className="flex h-9 rounded-md border border-input bg-transparent px-3 py-1 text-sm"
             value={platformFilter}
-            onChange={(e) => { setPlatformFilter(e.target.value); setPage(1); }}
+            onChange={(e) => updateQuery({ platform: e.target.value, page: 1 }, { pageSize: '20' })}
           >
             <option value="">全部平台</option>
             <option value="ios">iOS</option>
@@ -480,7 +482,7 @@ export function AdminMobileBundlesPage() {
           <select
             className="flex h-9 rounded-md border border-input bg-transparent px-3 py-1 text-sm"
             value={channelFilter}
-            onChange={(e) => { setChannelFilter(e.target.value); setPage(1); }}
+            onChange={(e) => updateQuery({ channel: e.target.value, page: 1 }, { pageSize: '20' })}
           >
             <option value="">全部渠道</option>
             <option value="production">正式版</option>
@@ -641,8 +643,8 @@ export function AdminMobileBundlesPage() {
                   page={Math.min(page, Math.max(1, totalPages))}
                   pageSize={pageSize}
                   pageSizes={[10, 20, 50]}
-                  onPageChange={setPage}
-                  onPageSizeChange={(size) => { setPageSize(size); setPage(1); }}
+                  onPageChange={(nextPage) => updateQuery({ page: nextPage }, { pageSize: '20' })}
+                  onPageSizeChange={(size) => updateQuery({ pageSize: size, page: 1 }, { pageSize: '20' })}
                 />
               )}
             </>

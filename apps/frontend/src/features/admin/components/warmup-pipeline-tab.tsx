@@ -1,4 +1,5 @@
 import { useState, useEffect, useRef, useMemo } from 'react'
+import { readQueryText, useAdminQueryPatch } from '@/features/admin/lib/admin-query'
 import {
   ArrowLeftRight,
   AlertTriangle,
@@ -564,12 +565,43 @@ export function WarmupPipelineTab({
 }: Props) {
   const [local, setLocal] = useState<WarmupPipelineData>(value)
   const [selectedItemId, setSelectedItemId] = useState<string | null>(value.pipeline[0]?.id ?? null)
-  const [listView, setListView] = useState<'groups' | 'materials'>('groups')
-  const [typeFilter, setTypeFilter] = useState<'all' | WarmupPipelineItem['type']>('all')
-  const [unlinkedOnly, setUnlinkedOnly] = useState(false)
-  const [materialScope, setMaterialScope] = useState<'all' | 'missing'>('all')
-  const [materialFilter, setMaterialFilter] = useState<{ kind: 'vocab' | 'chunk' | 'pattern'; id: string; label: string } | null>(null)
-  const [issueFilter, setIssueFilter] = useState<ValidationFilter | null>(null)
+  const { searchParams, updateQuery } = useAdminQueryPatch()
+  const listView = searchParams.get('warmupView') === 'materials' ? 'materials' as const : 'groups' as const
+  const typeFilterRaw = readQueryText(searchParams.get('warmupType'), 'all')
+  const typeFilter = (['all', 'chunk_substitution', 'vocab_sentence_building', 'sentence_decomposition', 'pattern_drill'].includes(typeFilterRaw)
+    ? typeFilterRaw
+    : 'all') as 'all' | WarmupPipelineItem['type']
+  const unlinkedOnly = searchParams.get('warmupUnlinked') === '1'
+  const setListView = (next: 'groups' | 'materials') => updateQuery({ warmupView: next }, { warmupView: 'groups' })
+  const setTypeFilter = (next: 'all' | WarmupPipelineItem['type']) => updateQuery({ warmupType: next }, { warmupType: 'all' })
+  const setUnlinkedOnly = (next: boolean | ((current: boolean) => boolean)) => {
+    const value = typeof next === 'function' ? next(unlinkedOnly) : next
+    updateQuery({ warmupUnlinked: value ? '1' : null })
+  }
+  const materialScope = searchParams.get('warmupScope') === 'missing' ? 'missing' as const : 'all' as const
+  const materialKindRaw = readQueryText(searchParams.get('warmupKind'))
+  const materialId = readQueryText(searchParams.get('warmupMaterial'))
+  const materialFilter = useMemo(() => {
+    if (!materialId || (materialKindRaw !== 'vocab' && materialKindRaw !== 'chunk' && materialKindRaw !== 'pattern')) return null
+    const label = materialKindRaw === 'vocab'
+      ? (vocabs.find((item) => item.id === materialId)?.word ?? materialId)
+      : materialKindRaw === 'chunk'
+        ? (chunks.find((item) => item.id === materialId)?.text ?? materialId)
+        : (patterns.find((item) => item.id === materialId)?.pattern ?? materialId)
+    return { kind: materialKindRaw, id: materialId, label }
+  }, [chunks, materialId, materialKindRaw, patterns, vocabs])
+  const issueFilterRaw = readQueryText(searchParams.get('warmupIssue'))
+  const issueFilter = (['all', 'coverage', 'zh_chunk', 'en_chunk', 'pattern', 'single', 'surplus'].includes(issueFilterRaw)
+    ? issueFilterRaw
+    : null) as ValidationFilter | null
+  const setMaterialScope = (next: 'all' | 'missing') => updateQuery({ warmupScope: next }, { warmupScope: 'all' })
+  const setMaterialFilter = (next: { kind: 'vocab' | 'chunk' | 'pattern'; id: string; label: string } | null) => {
+    updateQuery({ warmupKind: next?.kind ?? null, warmupMaterial: next?.id ?? null })
+  }
+  const setIssueFilter = (next: ValidationFilter | null | ((current: ValidationFilter | null) => ValidationFilter | null)) => {
+    const value = typeof next === 'function' ? next(issueFilter) : next
+    updateQuery({ warmupIssue: value })
+  }
   const [validationOpen, setValidationOpen] = useState(false)
   const [aiGeneratingMissing, setAiGeneratingMissing] = useState(false)
   const [exampleGeneratorOpen, setExampleGeneratorOpen] = useState(false)

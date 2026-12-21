@@ -19,6 +19,7 @@ import {
 import { InkStoryEditor } from './ink-story-editor'
 import { cn } from '@/lib/cn'
 import { AdminPagination } from './admin-pagination'
+import { readQueryInt, readQueryText, useAdminQueryPatch } from '@/features/admin/lib/admin-query'
 import { useAuth } from '@/providers/auth-provider'
 
 const PAGE_SIZE = 20
@@ -42,11 +43,12 @@ export function StoryWorkshopTab({ locations, characters, initialStoryId, worksp
   const [isCreating, setIsCreating] = useState(false)
 
   // ── List filters ──
-  const [search, setSearch] = useState('')
-  const [packageTypeFilter, setPackageTypeFilter] = useState<string>('all')
-  const [categoryFilter, setCategoryFilter] = useState<string>('all')
-  const [page, setPage] = useState(1)
-  const [pageSize, setPageSize] = useState(PAGE_SIZE)
+  const { searchParams, updateQuery } = useAdminQueryPatch()
+  const search = readQueryText(searchParams.get('q'))
+  const packageTypeFilter = readQueryText(searchParams.get('type'), 'all')
+  const categoryFilter = readQueryText(searchParams.get('category'), 'all')
+  const page = readQueryInt(searchParams.get('page'), 1)
+  const pageSize = readQueryInt(searchParams.get('pageSize'), PAGE_SIZE)
   const [filters, setFilters] = useState<StoryFilters>({ scriptTypes: [], packageTypes: [], categories: [] })
   // 二级分类 — 按一级分类过滤（与学习包内容管理一致，使用 listSceneCategories）
   const [categories, setCategories] = useState<SceneCategory[]>([])
@@ -87,26 +89,33 @@ export function StoryWorkshopTab({ locations, characters, initialStoryId, worksp
       setEditingStory(full)
       setSelectedId(full.id)
       setIsCreating(false)
+      updateQuery({ storyId: full.id }, { type: 'all', category: 'all', pageSize: String(PAGE_SIZE) })
     } catch {
       setEditingStory(story)
       setSelectedId(story.id)
       setIsCreating(false)
+      updateQuery({ storyId: story.id }, { type: 'all', category: 'all', pageSize: String(PAGE_SIZE) })
     }
-  }, [])
+  }, [updateQuery])
 
   // Auto-open story from URL param (cross-page navigation) — fetch directly to bypass pagination
-  const autoOpenedRef = useRef(false)
+  const urlStoryId = searchParams.get('storyId') || initialStoryId || ''
+  const autoOpenedRef = useRef('')
   useEffect(() => {
-    if (!initialStoryId || autoOpenedRef.current) return
-    autoOpenedRef.current = true
-    getStory(initialStoryId)
+    if (!urlStoryId) {
+      autoOpenedRef.current = ''
+      return
+    }
+    if (autoOpenedRef.current === urlStoryId) return
+    autoOpenedRef.current = urlStoryId
+    getStory(urlStoryId)
       .then((full) => {
         setEditingStory(full)
         setSelectedId(full.id)
         setIsCreating(false)
       })
       .catch(() => {})
-  }, [initialStoryId])
+  }, [urlStoryId])
 
   const openCreate = useCallback(() => {
     setEditingStory(null)
@@ -118,7 +127,8 @@ export function StoryWorkshopTab({ locations, characters, initialStoryId, worksp
     setEditingStory(null)
     setSelectedId(null)
     setIsCreating(false)
-  }, [])
+    updateQuery({ storyId: null }, { type: 'all', category: 'all', pageSize: String(PAGE_SIZE) })
+  }, [updateQuery])
 
   const handleSave = useCallback(async (data: {
     key: string
@@ -152,6 +162,7 @@ export function StoryWorkshopTab({ locations, characters, initialStoryId, worksp
         const saved = await createStory(payload)
         setEditingStory(saved)
         setSelectedId(saved.id)
+        updateQuery({ storyId: saved.id }, { type: 'all', category: 'all', pageSize: String(PAGE_SIZE) })
         if (!options?.silent) toast.success('故事已创建')
         setIsCreating(false)
       }
@@ -161,7 +172,7 @@ export function StoryWorkshopTab({ locations, characters, initialStoryId, worksp
       throw new Error('保存失败')
     }
     finally { setSaving(false) }
-  }, [editingStory, load, workspace])
+  }, [editingStory, load, updateQuery, workspace])
 
   const handleDelete = useCallback(async (story: StoryData) => {
     if (!confirm(`确定删除故事 "${story.title}"？此操作不可撤销。`)) return
@@ -221,16 +232,12 @@ export function StoryWorkshopTab({ locations, characters, initialStoryId, worksp
   const getCharacterName = (id?: string | null) =>
     characters.find((c) => c.id === id)?.displayName ?? null
 
-  // ── Filters & pagination (must be before any early return!) ──
-  useEffect(() => { setPage(1) }, [search, packageTypeFilter, categoryFilter])
-  // Reset secondary filter when primary filter changes
-  useEffect(() => { setCategoryFilter('all') }, [packageTypeFilter])
   // Safeguard: reset category if it no longer exists in filtered list
   useEffect(() => {
     if (categoryFilter !== 'all' && !categories.some((c) => c.id === categoryFilter)) {
-      setCategoryFilter('all')
+      updateQuery({ category: 'all', page: 1 }, { type: 'all', category: 'all', pageSize: String(PAGE_SIZE) })
     }
-  }, [categories, categoryFilter])
+  }, [categories, categoryFilter, updateQuery])
 
   // ─── packageType label helper ───
   const packageTypeLabel = (t: string) =>
@@ -377,18 +384,18 @@ export function StoryWorkshopTab({ locations, characters, initialStoryId, worksp
           <Search className="absolute left-3 top-1/2 size-4 -translate-y-1/2 text-muted-foreground" />
           <Input
             value={search}
-            onChange={(e) => setSearch(e.target.value)}
+            onChange={(e) => updateQuery({ q: e.target.value, page: 1 }, { type: 'all', category: 'all', pageSize: String(PAGE_SIZE) })}
             placeholder={workspace === 'practice' ? '搜索标题、Key 或关联话题...' : '搜索剧情标题或 Key...'}
             className="pl-9"
           />
         </div>
-        <Select value={packageTypeFilter} onChange={(e) => setPackageTypeFilter((e.target as HTMLSelectElement).value)} className="w-[110px]">
+        <Select value={packageTypeFilter} onChange={(e) => updateQuery({ type: (e.target as HTMLSelectElement).value, category: 'all', page: 1 }, { type: 'all', category: 'all', pageSize: String(PAGE_SIZE) })} className="w-[110px]">
           <SelectItem value="all">全部一级分类</SelectItem>
           {filters.packageTypes.map((t) => (
             <SelectItem key={t} value={t}>{packageTypeLabel(t)}</SelectItem>
           ))}
         </Select>
-        <Select value={categoryFilter} onChange={(e) => setCategoryFilter((e.target as HTMLSelectElement).value)} className="w-[140px]">
+        <Select value={categoryFilter} onChange={(e) => updateQuery({ category: (e.target as HTMLSelectElement).value, page: 1 }, { type: 'all', category: 'all', pageSize: String(PAGE_SIZE) })} className="w-[140px]">
           <SelectItem value="all">全部二级分类</SelectItem>
           {categories.map((c) => (
             <SelectItem key={c.id} value={c.id}>{c.name}</SelectItem>
@@ -565,8 +572,8 @@ export function StoryWorkshopTab({ locations, characters, initialStoryId, worksp
             total={total}
             page={page}
             pageSize={pageSize}
-            onPageChange={setPage}
-            onPageSizeChange={(size) => { setPageSize(size); setPage(1) }}
+            onPageChange={(nextPage) => updateQuery({ page: nextPage }, { type: 'all', category: 'all', pageSize: String(PAGE_SIZE) })}
+            onPageSizeChange={(size) => updateQuery({ pageSize: size, page: 1 }, { type: 'all', category: 'all', pageSize: String(PAGE_SIZE) })}
           />
         </>
       )}

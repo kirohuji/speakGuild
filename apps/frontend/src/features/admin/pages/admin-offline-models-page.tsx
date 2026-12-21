@@ -1,5 +1,6 @@
 import { useCallback, useEffect, useRef, useState } from 'react'
-import { Link, useSearchParams } from 'react-router-dom'
+import { Link } from 'react-router-dom'
+import { readQueryText, useAdminQueryPatch } from '@/features/admin/lib/admin-query'
 import { AudioLines, Cpu, Download, ExternalLink, FileArchive, HardDrive, Loader2, Mic, Plus, RefreshCw, ShieldCheck, Upload } from 'lucide-react'
 import { toast } from 'sonner'
 import { Button } from '@/components/ui/button'
@@ -25,11 +26,11 @@ const purposeLabel = (purpose: string) => purpose === 'stt' ? '语音识别' : p
 const defaultVariant = (purpose: string) => purpose === 'stt' ? 'tiny-en-q8' : purpose === 'embedding' ? 'q8' : 'pronunciada-en'
 
 export function AdminOfflineModelsPage() {
-  const [searchParams, setSearchParams] = useSearchParams()
+  const { searchParams, updateQuery } = useAdminQueryPatch()
   const detailId = searchParams.get('version')
   const [catalog, setCatalog] = useState<OfflineModelPreset[]>([])
   const [versions, setVersions] = useState<OfflineModelVersion[]>([])
-  const [purpose, setPurpose] = useState('stt')
+  const purpose = ['stt', 'embedding', 'pronunciation'].includes(readQueryText(searchParams.get('purpose'))) ? readQueryText(searchParams.get('purpose')) : 'stt'
   const [loading, setLoading] = useState(true)
   const [detail, setDetail] = useState<OfflineModelVersion | null>(null)
   const [busy, setBusy] = useState(false)
@@ -66,7 +67,7 @@ export function AdminOfflineModelsPage() {
     return () => clearInterval(timer)
   }, [versions, load])
   useEffect(() => { setDetail(null) }, [detailId])
-  useEffect(() => { if (detail) { setPurpose(detail.purpose); setDeviceValidation(detail.deviceValidation); setValidationNote(detail.validationNote ?? '') } }, [detail?.id, detail?.deviceValidation, detail?.validationNote])
+  useEffect(() => { if (detail) { setDeviceValidation(detail.deviceValidation); setValidationNote(detail.validationNote ?? '') } }, [detail?.id, detail?.deviceValidation, detail?.validationNote])
   useEffect(() => {
     if (!createOpen) return
     let canceled = false
@@ -88,7 +89,7 @@ export function AdminOfflineModelsPage() {
     if (!/^[a-zA-Z0-9._-]{1,64}$/.test(version)) throw new Error('版本号仅支持字母、数字、点、横线和下划线，最多 64 字符')
     if (mode === 'import' && !importAssetId) throw new Error('请选择或上传模型 ZIP 包')
     const result = await offlineModelsApi.prepare({ variantId, version, ...(mode === 'import' ? { importAssetId } : { sourceRevision: revision }) })
-    setCreateOpen(false); setSearchParams({ version: result.id })
+    setCreateOpen(false); updateQuery({ version: result.id }, { purpose: 'stt' })
   }, '任务已创建，关闭页面后仍会继续执行')
   const upload = async (file?: File) => {
     if (!file) return
@@ -101,7 +102,7 @@ export function AdminOfflineModelsPage() {
     } catch (error) { showRequestError(error, '模型包上传失败') }
     finally { setUploading(false); if (inputRef.current) inputRef.current.value = '' }
   }
-  const openDetail = (id: string) => setSearchParams({ version: id })
+  const openDetail = (id: string) => updateQuery({ version: id }, { purpose: 'stt' })
   const filtered = versions.filter(row => row.purpose === purpose)
   const published = versions.filter(row => row.isPublished).length
   const processing = versions.filter(active).length
@@ -114,7 +115,7 @@ export function AdminOfflineModelsPage() {
       <div className="grid gap-3 sm:grid-cols-3">
         {[['模型版本', versions.length], ['已发布型号', published], ['后台准备中', processing]].map(([label, value]) => <div key={String(label)} className="rounded-lg border bg-card px-5 py-4"><p className="text-xs text-muted-foreground">{label}</p><p className="mt-2 text-2xl font-semibold tabular-nums">{value}</p></div>)}
       </div>
-      <Tabs value={purpose} onValueChange={setPurpose}><TabsList><TabsTrigger value="stt"><Mic className="mr-2 size-4" />语音识别</TabsTrigger><TabsTrigger value="embedding"><Cpu className="mr-2 size-4" />知识点判断</TabsTrigger><TabsTrigger value="pronunciation"><AudioLines className="mr-2 size-4" />发音评分</TabsTrigger></TabsList></Tabs>
+      <Tabs value={purpose} onValueChange={(value) => updateQuery({ purpose: value }, { purpose: 'stt' })}><TabsList><TabsTrigger value="stt"><Mic className="mr-2 size-4" />语音识别</TabsTrigger><TabsTrigger value="embedding"><Cpu className="mr-2 size-4" />知识点判断</TabsTrigger><TabsTrigger value="pronunciation"><AudioLines className="mr-2 size-4" />发音评分</TabsTrigger></TabsList></Tabs>
       <div className="overflow-hidden rounded-lg border bg-card">
         <Table><TableHeader><TableRow><TableHead>模型 / 版本</TableHead><TableHead>资源大小</TableHead><TableHead>准备状态</TableHead><TableHead>iOS 真机验证</TableHead><TableHead>发布状态</TableHead><TableHead className="text-right">操作</TableHead></TableRow></TableHeader><TableBody>
           {loading ? <TableRow><TableCell colSpan={6} className="h-32 text-center text-muted-foreground">正在读取模型版本…</TableCell></TableRow> : filtered.length === 0 ? <TableRow><TableCell colSpan={6} className="h-44 text-center"><FileArchive className="mx-auto mb-3 size-8 text-muted-foreground" /><p className="font-medium">还没有模型版本</p><p className="mt-1 text-sm text-muted-foreground">从服务器下载，或导入已有模型包，再发布到 App。</p><Button variant="outline" className="mt-4" onClick={openCreate}>准备第一个版本</Button></TableCell></TableRow> : filtered.map(row => <TableRow key={row.id}>
@@ -135,7 +136,7 @@ export function AdminOfflineModelsPage() {
           {mode === 'download' ? <div className="flex flex-col gap-2"><Label htmlFor="model-revision">来源版本</Label><Input id="model-revision" value={revision} onChange={e => setRevision(e.target.value)} maxLength={100} /><p className="text-xs leading-5 text-muted-foreground">下载 Hugging Face 仓库模型，默认使用 HF-Mirror 国内镜像，可通过后端 HF_ENDPOINT 配置下载源。任务会固定实际提交版本并校验文件。</p></div> : <div className="flex flex-col gap-3"><Label>资源库中的模型包</Label><Select aria-label="资源库模型包" value={importAssetId} onChange={event => setImportAssetId(event.target.value)}><SelectItem value="">选择 ZIP 模型包</SelectItem>{archives.map(file => <SelectItem key={file.id} value={file.id}>{file.filename} · {sizeLabel(file.size)}</SelectItem>)}</Select><input ref={inputRef} type="file" accept=".zip" className="hidden" onChange={e => void upload(e.target.files?.[0])} /><Button variant="outline" onClick={() => inputRef.current?.click()} disabled={uploading}>{uploading ? <Loader2 data-icon="inline-start" className="animate-spin" /> : <Upload data-icon="inline-start" />}{uploading ? '正在上传资源库…' : '上传新的 ZIP 包'}</Button><p className="text-xs leading-5 text-muted-foreground">最大 600 MB。语音识别和知识点判断需包含 JSON 配置、分词器和 onnx 目录；发音评分需包含 model.onnx 和 pronunciada-en.bin。保持文件名及相对目录结构。</p></div>}
         </div><DialogFooter><Button variant="outline" onClick={() => setCreateOpen(false)} disabled={busy || uploading}>取消</Button><Button onClick={() => void prepare()} disabled={busy || uploading || !variantId}>{busy && <Loader2 data-icon="inline-start" className="animate-spin" />}{mode === 'download' ? '开始后台下载' : '开始导入校验'}</Button></DialogFooter>
       </DialogContent></Dialog>
-      <Dialog open={Boolean(detailId)} onOpenChange={open => { if (!open) setSearchParams({}) }}><DialogContent className="max-h-[90vh] max-w-4xl overflow-y-auto"><DialogHeader><DialogTitle>模型版本详情{detail ? ` · ${detail.version}` : ''}</DialogTitle><DialogDescription>{detail?.modelId ?? '正在加载…'}</DialogDescription></DialogHeader>
+      <Dialog open={Boolean(detailId)} onOpenChange={open => { if (!open) updateQuery({ version: null }, { purpose: 'stt' }) }}><DialogContent className="max-h-[90vh] max-w-4xl overflow-y-auto"><DialogHeader><DialogTitle>模型版本详情{detail ? ` · ${detail.version}` : ''}</DialogTitle><DialogDescription>{detail?.modelId ?? '正在加载…'}</DialogDescription></DialogHeader>
         {detail && <div className="flex flex-col gap-5"><div className="flex flex-wrap items-center gap-2"><Badge variant="secondary">{statusLabels[detail.status]}</Badge>{detail.isPublished && <Badge>App 可下载</Badge>}<span className="text-sm text-muted-foreground">{sizeLabel(detail.totalBytes)} · {detail.dtype}</span>{detail.bundleAssetId && <Button size="sm" variant="outline" asChild><a href={getFileAssetContentUrl(detail.bundleAssetId)} download><Download data-icon="inline-start" />导出完整模型包</a></Button>}{detail.taskId && <Button size="sm" variant="outline" asChild><Link to={`/admin/tasks?taskId=${detail.taskId}`}><ExternalLink data-icon="inline-start" />任务中心</Link></Button>}</div>
           <div className="rounded-lg bg-muted/40 px-4 py-3 text-sm"><p>来源：{detail.importAssetId ? '资源库导入' : '模型源下载'}</p><p className="mt-1 break-all text-xs text-muted-foreground">固定来源版本：{detail.sourceCommit ?? (detail.importAssetId ? '手动导入' : detail.sourceRevision)}</p>{detail.task?.currentStep && <p className="mt-2">{detail.task.currentStep} · {detail.task.progress}%</p>}{detail.task?.currentStep?.startsWith('下载') && detail.task?.summary?.loadedBytes > 0 && <p className="mt-1 text-xs text-muted-foreground">{sizeLabel(detail.task.summary.loadedBytes)} / {sizeLabel(detail.task.summary.expectedBytes)} · {sizeLabel(detail.task.summary.bytesPerSecond)}/s</p>}{detail.errorMessage && <p className="mt-2 text-destructive">{detail.errorMessage}</p>}</div>
           <div className="overflow-x-auto rounded-lg border"><Table><TableHeader><TableRow><TableHead>文件</TableHead><TableHead>大小</TableHead><TableHead>SHA-256</TableHead><TableHead>资源关联</TableHead></TableRow></TableHeader><TableBody>{detail.files.map(file => <TableRow key={file.path}><TableCell className="font-mono text-xs">{file.path}</TableCell><TableCell>{sizeLabel(file.size)}</TableCell><TableCell className="font-mono text-xs" title={file.sha256}>{file.sha256.slice(0, 16)}…</TableCell><TableCell><Link className="text-sm text-primary hover:underline" to={`/admin/file-assets?assetId=${file.assetId}`}>查看资源</Link></TableCell></TableRow>)}</TableBody></Table></div>
@@ -144,7 +145,7 @@ export function AdminOfflineModelsPage() {
           {!detail.isPublished && !active(detail) && <Button className="self-start" variant="destructive" disabled={busy} onClick={() => setConfirm({ kind: 'remove', row: detail })}>删除此版本</Button>}
         </div>}
       </DialogContent></Dialog>
-      <Dialog open={Boolean(confirm)} onOpenChange={open => { if (!open && !busy) setConfirm(null) }}><DialogContent><DialogHeader><DialogTitle>{confirm?.kind === 'publish' ? '发布此模型版本？' : confirm?.kind === 'unpublish' ? '下架此模型版本？' : '删除此模型版本？'}</DialogTitle><DialogDescription>{confirm?.kind === 'publish' ? `${confirm.row.deviceValidation === 'unverified' ? '该版本尚未完成 iOS 真机验证。' : ''}发布后 App 将下载此版本，同型号先前发布的版本会下架。` : confirm?.kind === 'unpublish' ? '停止提供新的下载，用户本机已安装的模型继续可用。' : '删除版本并解除其资源引用；其他版本引用的共享文件会保留。'}</DialogDescription></DialogHeader><DialogFooter><Button variant="outline" disabled={busy} onClick={() => setConfirm(null)}>取消</Button><Button disabled={busy} onClick={() => { if (!confirm) return; const value = confirm; setConfirm(null); void perform(async () => { await offlineModelsApi[value.kind](value.row.id); if (value.kind === 'remove') { setSearchParams({}); setDetail(null) } }, '操作完成') }}>确认</Button></DialogFooter></DialogContent></Dialog>
+      <Dialog open={Boolean(confirm)} onOpenChange={open => { if (!open && !busy) setConfirm(null) }}><DialogContent><DialogHeader><DialogTitle>{confirm?.kind === 'publish' ? '发布此模型版本？' : confirm?.kind === 'unpublish' ? '下架此模型版本？' : '删除此模型版本？'}</DialogTitle><DialogDescription>{confirm?.kind === 'publish' ? `${confirm.row.deviceValidation === 'unverified' ? '该版本尚未完成 iOS 真机验证。' : ''}发布后 App 将下载此版本，同型号先前发布的版本会下架。` : confirm?.kind === 'unpublish' ? '停止提供新的下载，用户本机已安装的模型继续可用。' : '删除版本并解除其资源引用；其他版本引用的共享文件会保留。'}</DialogDescription></DialogHeader><DialogFooter><Button variant="outline" disabled={busy} onClick={() => setConfirm(null)}>取消</Button><Button disabled={busy} onClick={() => { if (!confirm) return; const value = confirm; setConfirm(null); void perform(async () => { await offlineModelsApi[value.kind](value.row.id); if (value.kind === 'remove') { updateQuery({ version: null }, { purpose: 'stt' }); setDetail(null) } }, '操作完成') }}>确认</Button></DialogFooter></DialogContent></Dialog>
     </div>
   )
 }

@@ -1,4 +1,5 @@
 import { useState, useEffect } from 'react'
+import { readQueryInt, readQueryText, useAdminQueryPatch } from '@/features/admin/lib/admin-query'
 import {
     Plus, Trash2, Edit3, Search, Film, Target, CheckCircle,
 } from 'lucide-react'
@@ -25,12 +26,13 @@ import {
 } from '../api-content-admin'
 
 export function AdminScriptPage({ sceneId }: { sceneId?: string } = {}) {
+    const { searchParams, updateQuery } = useAdminQueryPatch()
+    const search = readQueryText(searchParams.get('q'))
+    const page = readQueryInt(searchParams.get('page'), 1)
+    const pageSize = readQueryInt(searchParams.get('pageSize'), 10)
     const [episodes, setEpisodes] = useState<StoryEpisode[]>([])
     const [loading, setLoading] = useState(true)
-    const [search, setSearch] = useState('')
     const [detail, setDetail] = useState<StoryEpisode | null>(null)
-    const [page, setPage] = useState(1)
-    const [pageSize, setPageSize] = useState(10)
 
     const load = async () => {
         setLoading(true)
@@ -57,8 +59,6 @@ export function AdminScriptPage({ sceneId }: { sceneId?: string } = {}) {
     )
     const totalPages = getTotalPages(filteredEpisodes.length, pageSize)
     const pageItems = getPageItems(filteredEpisodes, Math.min(page, totalPages), pageSize)
-
-    useEffect(() => { setPage(1) }, [search])
 
     if (detail) {
         return (
@@ -89,7 +89,7 @@ export function AdminScriptPage({ sceneId }: { sceneId?: string } = {}) {
 
             <div className="relative max-w-sm">
                 <Search className="absolute left-3 top-1/2 -translate-y-1/2 size-4 text-muted-foreground" />
-                <Input className="pl-9" placeholder="搜索章节或剧集..." value={search} onChange={(e) => setSearch(e.target.value)} />
+                <Input className="pl-9" placeholder="搜索章节或剧集..." value={search} onChange={(e) => updateQuery({ q: e.target.value, page: 1 }, { pageSize: '10' })} />
             </div>
 
             <Card>
@@ -168,8 +168,8 @@ export function AdminScriptPage({ sceneId }: { sceneId?: string } = {}) {
                         total={filteredEpisodes.length}
                         page={Math.min(page, totalPages)}
                         pageSize={pageSize}
-                        onPageChange={setPage}
-                        onPageSizeChange={(size) => { setPageSize(size); setPage(1) }}
+                        onPageChange={(nextPage) => updateQuery({ page: nextPage }, { pageSize: '10' })}
+                        onPageSizeChange={(size) => updateQuery({ pageSize: size, page: 1 }, { pageSize: '10' })}
                     />
                 </CardContent>
             </Card>

@@ -7,6 +7,7 @@ import { Card, CardContent } from '@/components/ui/card'
 import { Skeleton } from '@/components/ui/skeleton'
 import { Select, SelectItem } from '@/components/ui/select'
 import { AdminPagination } from '@/features/admin/components/admin-pagination'
+import { readQueryInt, useAdminQueryPatch } from '@/features/admin/lib/admin-query'
 import {
   getAllFeedbacks,
   notifyFeedbackStatsChanged,
@@ -26,11 +27,13 @@ const STATUS_MAP: Record<string, { label: string; className: string }> = {
 const PAGE_SIZES = [10, 20, 50]
 
 export function AdminTestflightPage() {
+  const { searchParams, updateQuery } = useAdminQueryPatch()
+  const rawStatus = searchParams.get('status')
+  const statusFilter = rawStatus == null ? 'pending' : rawStatus === 'all' ? '' : rawStatus
+  const page = readQueryInt(searchParams.get('page'), 1)
+  const pageSize = readQueryInt(searchParams.get('pageSize'), 20)
   const [items, setItems] = useState<FeedbackItem[]>([])
   const [loading, setLoading] = useState(true)
-  const [statusFilter, setStatusFilter] = useState('pending')
-  const [page, setPage] = useState(1)
-  const [pageSize, setPageSize] = useState(20)
   const [total, setTotal] = useState(0)
   const [updatingId, setUpdatingId] = useState<string | null>(null)
 
@@ -92,8 +95,7 @@ export function AdminTestflightPage() {
         <Select
           value={statusFilter}
           onChange={(e) => {
-            setStatusFilter(e.target.value)
-            setPage(1)
+            updateQuery({ status: e.target.value || 'all', page: 1 }, { status: 'pending', pageSize: '20' })
           }}
           className="w-full sm:w-40"
         >
@@ -236,11 +238,8 @@ export function AdminTestflightPage() {
             page={page}
             pageSize={pageSize}
             pageSizes={PAGE_SIZES}
-            onPageChange={setPage}
-            onPageSizeChange={(size) => {
-              setPageSize(size)
-              setPage(1)
-            }}
+            onPageChange={(nextPage) => updateQuery({ page: nextPage }, { status: 'pending', pageSize: '20' })}
+            onPageSizeChange={(size) => updateQuery({ pageSize: size, page: 1 }, { status: 'pending', pageSize: '20' })}
           />
         </div>
       )}

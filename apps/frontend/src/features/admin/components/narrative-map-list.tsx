@@ -30,6 +30,7 @@ import {
   type GameMapData,
 } from '../api-content-admin'
 import { AdminPagination, getPageItems, getTotalPages } from './admin-pagination'
+import { readQueryInt, readQueryText, useAdminQueryPatch } from '@/features/admin/lib/admin-query'
 import { ImageUploadField } from './image-upload-field'
 import { makeExplorationKey } from './maps/exploration-map-model'
 
@@ -43,9 +44,10 @@ export function NarrativeMapList({
   onMapsChangeRef.current = onMapsChange
   const [maps, setMaps] = useState<GameMapData[]>([])
   const [loading, setLoading] = useState(true)
-  const [search, setSearch] = useState('')
-  const [page, setPage] = useState(1)
-  const [pageSize, setPageSize] = useState(20)
+  const { searchParams, updateQuery } = useAdminQueryPatch()
+  const search = readQueryText(searchParams.get('q'))
+  const page = readQueryInt(searchParams.get('page'), 1)
+  const pageSize = readQueryInt(searchParams.get('pageSize'), 20)
   const [dialogOpen, setDialogOpen] = useState(false)
   const [saving, setSaving] = useState(false)
   const [deleting, setDeleting] = useState<GameMapData | null>(null)
@@ -139,10 +141,7 @@ export function NarrativeMapList({
           <Search className="absolute left-3 top-1/2 size-4 -translate-y-1/2 text-muted-foreground" />
           <Input
             value={search}
-            onChange={(event) => {
-              setSearch(event.target.value)
-              setPage(1)
-            }}
+            onChange={(event) => updateQuery({ q: event.target.value, page: 1 }, { pageSize: '20' })}
             placeholder="搜索世界地图..."
             className="pl-9"
           />
@@ -253,11 +252,8 @@ export function NarrativeMapList({
           total={filtered.length}
           page={currentPage}
           pageSize={pageSize}
-          onPageChange={setPage}
-          onPageSizeChange={(next) => {
-            setPageSize(next)
-            setPage(1)
-          }}
+          onPageChange={(nextPage) => updateQuery({ page: nextPage }, { pageSize: '20' })}
+          onPageSizeChange={(next) => updateQuery({ pageSize: next, page: 1 }, { pageSize: '20' })}
         />
       )}
 

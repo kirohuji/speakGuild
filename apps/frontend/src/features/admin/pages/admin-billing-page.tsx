@@ -1,5 +1,6 @@
 import React, { useEffect, useState, useCallback } from 'react'
-import { useNavigate, useSearchParams } from 'react-router-dom'
+import { useNavigate } from 'react-router-dom'
+import { readQueryInt, readQueryText, useAdminQueryPatch } from '@/features/admin/lib/admin-query'
 import {
   Receipt, Search,
   ArrowLeft, TrendingUp, DollarSign, ShoppingCart, CheckCircle2,
@@ -67,40 +68,36 @@ type BillingTab = 'local' | 'revenuecat'
 
 export function AdminBillingPage() {
   const navigate = useNavigate()
-  const [searchParams, setSearchParams] = useSearchParams()
+  const { searchParams, updateQuery } = useAdminQueryPatch()
   const { session } = useAuth()
   const tab: BillingTab = searchParams.get('tab') === 'revenuecat' ? 'revenuecat' : 'local'
   const selectTab = (next: BillingTab) => {
-    const nextParams = new URLSearchParams(searchParams)
-    nextParams.set('tab', next)
-    setSearchParams(nextParams)
+    updateQuery({ tab: next }, { tab: 'local', pageSize: '20', rcPageSize: '20' })
   }
 
   useEffect(() => {
     const current = searchParams.get('tab')
     if (current === 'local' || current === 'revenuecat') return
-    const nextParams = new URLSearchParams(searchParams)
-    nextParams.set('tab', 'local')
-    setSearchParams(nextParams, { replace: true })
-  }, [searchParams, setSearchParams])
+    updateQuery({ tab: 'local' }, { tab: 'local', pageSize: '20', rcPageSize: '20' })
+  }, [searchParams, updateQuery])
 
   // ── 本地订单状态 ──
+  const page = readQueryInt(searchParams.get('page'), 1)
+  const pageSize = readQueryInt(searchParams.get('pageSize'), 20)
+  const keyword = readQueryText(searchParams.get('q'))
+  const statusFilter = readQueryText(searchParams.get('status'))
   const [data, setData] = useState<AdminOrdersResult | null>(null)
   const [stats, setStats] = useState<AdminOrderStats | null>(null)
   const [isLoading, setIsLoading] = useState(true)
-  const [page, setPage] = useState(1)
-  const [pageSize, setPageSize] = useState(20)
-  const [keyword, setKeyword] = useState('')
-  const [searchInput, setSearchInput] = useState('')
-  const [statusFilter, setStatusFilter] = useState('')
+  const [searchInput, setSearchInput] = useState(keyword)
   const [testLoading, setTestLoading] = useState(false)
   const [testResult, setTestResult] = useState<string | null>(null)
 
   // ── RevenueCat 状态 ──
+  const rcPage = readQueryInt(searchParams.get('rcPage'), 1)
+  const rcPageSize = readQueryInt(searchParams.get('rcPageSize'), 20)
   const [rcData, setRcData] = useState<{ list: RCSubscriber[]; total: number; message?: string } | null>(null)
   const [rcLoading, setRcLoading] = useState(false)
-  const [rcPage, setRcPage] = useState(1)
-  const [rcPageSize, setRcPageSize] = useState(20)
   const [rcDetail, setRcDetail] = useState<RCSubscriberDetail | null>(null)
   const [rcDetailLoading, setRcDetailLoading] = useState(false)
 
@@ -136,6 +133,8 @@ export function AdminBillingPage() {
     if (tab === 'local') fetchOrders()
     else fetchRCSubscribers()
   }, [tab, fetchOrders, fetchRCSubscribers])
+
+  useEffect(() => { setSearchInput(keyword) }, [keyword])
 
   const handleTestPayment = async () => {
     setTestLoading(true)
@@ -183,8 +182,7 @@ export function AdminBillingPage() {
   }
 
   const handleSearch = () => {
-    setPage(1)
-    setKeyword(searchInput)
+    updateQuery({ q: searchInput, page: 1 }, { pageSize: '20' })
   }
 
   const handleKeyDown = (e: React.KeyboardEvent) => {
@@ -348,7 +346,7 @@ export function AdminBillingPage() {
                 <button
                   key={s}
                   type="button"
-                  onClick={() => { setStatusFilter(s); setPage(1) }}
+                  onClick={() => updateQuery({ status: s, page: 1 }, { pageSize: '20' })}
                   className={cn(
                     'rounded-md px-3 py-1 text-xs font-medium transition-all',
                     statusFilter === s ? 'bg-background shadow-sm text-foreground' : 'text-muted-foreground hover:text-foreground'
@@ -360,7 +358,7 @@ export function AdminBillingPage() {
             </div>
             <Button onClick={handleSearch} size="sm">搜索</Button>
             {keyword && (
-              <Button variant="ghost" size="sm" onClick={() => { setSearchInput(''); setKeyword(''); setPage(1) }}>
+              <Button variant="ghost" size="sm" onClick={() => { setSearchInput(''); updateQuery({ q: null, page: 1 }, { pageSize: '20' }) }}>
                 清除
               </Button>
             )}
@@ -427,8 +425,8 @@ export function AdminBillingPage() {
               )}
               {data && data.total > 0 && (
                 <AdminPagination total={data.total} page={Math.min(page, Math.max(1, totalPages))} pageSize={pageSize}
-                  pageSizes={[10, 20, 50]} onPageChange={setPage}
-                  onPageSizeChange={(size) => { setPageSize(size); setPage(1); }} />
+                  pageSizes={[10, 20, 50]} onPageChange={(nextPage) => updateQuery({ page: nextPage }, { pageSize: '20' })}
+                  onPageSizeChange={(size) => updateQuery({ pageSize: size, page: 1 }, { pageSize: '20' })} />
               )}
             </CardContent>
           </Card>
@@ -519,8 +517,8 @@ export function AdminBillingPage() {
               )}
               {rcData && rcData.total > 0 && (
                 <AdminPagination total={rcData.total} page={Math.min(rcPage, Math.max(1, rcTotalPages))} pageSize={rcPageSize}
-                  pageSizes={[10, 20, 50]} onPageChange={setRcPage}
-                  onPageSizeChange={(size) => { setRcPageSize(size); setRcPage(1); }} />
+                  pageSizes={[10, 20, 50]} onPageChange={(nextPage) => updateQuery({ rcPage: nextPage }, { rcPageSize: '20' })}
+                  onPageSizeChange={(size) => updateQuery({ rcPageSize: size, rcPage: 1 }, { rcPageSize: '20' })} />
               )}
             </CardContent>
           </Card>

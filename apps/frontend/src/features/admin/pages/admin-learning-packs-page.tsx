@@ -17,6 +17,7 @@ import { Input } from '@/components/ui/input';
 import { Label } from '@/components/ui/label';
 import { FileUploadField } from '@/features/admin/components/file-upload-field';
 import { AdminPagination, getPageItems } from '@/features/admin/components/admin-pagination';
+import { readQueryInt, readQueryText, useAdminQueryPatch } from '@/features/admin/lib/admin-query';
 import {
   learningPackAdminApi,
   type LearningPackItem,
@@ -109,17 +110,17 @@ export function AdminLearningPacksPage({ mode = 'learning' }: AdminLearningPacks
   const [pendingReviewSceneIds, setPendingReviewSceneIds] = useState<Set<string>>(new Set());
 
   // ── List filters ──
-  const [packageTypeFilter, setPackageTypeFilter] = useState<string>(isScriptMode ? 'all' : 'all');
-  const [categoryFilter, setCategoryFilter] = useState<string>('all');
-  const [publishFilter, setPublishFilter] = useState<'all' | 'published'>('all');
-  // 所属系列（学习包分组）过滤
+  const { searchParams, updateQuery } = useAdminQueryPatch();
+  const packageTypeFilter = readQueryText(searchParams.get('packageType'), 'all');
+  const categoryFilter = readQueryText(searchParams.get('categoryId'), 'all');
+  const groupFilter = readQueryText(searchParams.get('group'), 'all');
+  const publishFilter = searchParams.get('publish') === 'published' ? 'published' as const : 'all' as const;
   const [groups, setGroups] = useState<PackageGroup[]>([]);
-  const [groupFilter, setGroupFilter] = useState<string>('all');
   const [categories, setCategories] = useState<SceneCategory[]>([]);
 
   // ── Pagination (场景组列表分页) ──
-  const [page, setPage] = useState(1);
-  const [pageSize, setPageSize] = useState(15);
+  const page = readQueryInt(searchParams.get('page'), 1);
+  const pageSize = readQueryInt(searchParams.get('pageSize'), 15);
 
   // ── Expand/collapse ──
   const [expandedScenes, setExpandedScenes] = useState<Set<string>>(new Set());
@@ -258,19 +259,6 @@ export function AdminLearningPacksPage({ mode = 'learning' }: AdminLearningPacks
 
   useEffect(() => { void load(); }, [load]);
 
-  // 筛选条件变化时回到第一页
-  useEffect(() => { setPage(1); }, [packageTypeFilter, categoryFilter, groupFilter, publishFilter]);
-
-  // ── Read URL params on mount for cross-page navigation (parse from hash for HashRouter) ──
-  useEffect(() => {
-    const hashQuery = location.hash.includes('?') ? location.hash.split('?')[1] : ''
-    const params = new URLSearchParams(hashQuery)
-    const pt = params.get('packageType')
-    const cid = params.get('categoryId')
-    if (pt && (isScriptMode ? isScriptPackType(pt) : !isScriptPackType(pt))) setPackageTypeFilter(pt)
-    if (cid) setCategoryFilter(cid)
-  }, [isScriptMode])
-
   // ── Cascading filters ──
   useEffect(() => {
     const categoryPackageType = isScriptMode
@@ -293,13 +281,13 @@ export function AdminLearningPacksPage({ mode = 'learning' }: AdminLearningPacks
   }, [packageTypeFilter, isScriptMode]);
   useEffect(() => {
     if (categoryFilter !== 'all' && categories.length > 0 && !categories.some((c) => c.id === categoryFilter))
-      setCategoryFilter('all');
-  }, [categories, categoryFilter]);
+      updateQuery({ categoryId: 'all', page: 1 }, { packageType: 'all', categoryId: 'all', group: 'all', publish: 'all', pageSize: '15' });
+  }, [categories, categoryFilter, updateQuery]);
   useEffect(() => {
     if (groupFilter !== 'all' && !availableGroups.some((group) => group.id === groupFilter)) {
-      setGroupFilter('all');
+      updateQuery({ group: 'all', page: 1 }, { packageType: 'all', categoryId: 'all', group: 'all', publish: 'all', pageSize: '15' });
     }
-  }, [availableGroups, groupFilter]);
+  }, [availableGroups, groupFilter, updateQuery]);
 
   // Dialog cascading
   useEffect(() => {
@@ -515,9 +503,12 @@ export function AdminLearningPacksPage({ mode = 'learning' }: AdminLearningPacks
           <Select
             value={packageTypeFilter}
             onChange={(e) => {
-              setPackageTypeFilter((e.target as HTMLSelectElement).value);
-              setCategoryFilter('all');
-              setGroupFilter('all');
+              updateQuery({
+                packageType: (e.target as HTMLSelectElement).value,
+                categoryId: 'all',
+                group: 'all',
+                page: 1,
+              }, { packageType: 'all', categoryId: 'all', group: 'all', publish: 'all', pageSize: '15' });
             }}
           >
             {isScriptMode ? (
@@ -538,7 +529,7 @@ export function AdminLearningPacksPage({ mode = 'learning' }: AdminLearningPacks
           <Select
             value={categoryFilter}
             disabled={categories.length === 0}
-            onChange={(e) => setCategoryFilter((e.target as HTMLSelectElement).value)}
+            onChange={(e) => updateQuery({ categoryId: (e.target as HTMLSelectElement).value, page: 1 }, { packageType: 'all', categoryId: 'all', group: 'all', publish: 'all', pageSize: '15' })}
           >
             <SelectItem value="all">全部主题</SelectItem>
             {categories.map((c) => (
@@ -551,7 +542,7 @@ export function AdminLearningPacksPage({ mode = 'learning' }: AdminLearningPacks
             value={groupFilter}
             disabled={availableGroups.length === 0}
             aria-label="按所属系列筛选"
-            onChange={(e) => setGroupFilter((e.target as HTMLSelectElement).value)}
+            onChange={(e) => updateQuery({ group: (e.target as HTMLSelectElement).value, page: 1 }, { packageType: 'all', categoryId: 'all', group: 'all', publish: 'all', pageSize: '15' })}
           >
             <SelectItem value="all">{availableGroups.length === 0 ? '当前筛选下没有系列' : '全部系列'}</SelectItem>
             {availableGroups.map((g) => (
@@ -563,7 +554,7 @@ export function AdminLearningPacksPage({ mode = 'learning' }: AdminLearningPacks
           <Select
             value={publishFilter}
             aria-label="按发布状态筛选"
-            onChange={(e) => setPublishFilter((e.target as HTMLSelectElement).value as 'all' | 'published')}
+            onChange={(e) => updateQuery({ publish: (e.target as HTMLSelectElement).value, page: 1 }, { packageType: 'all', categoryId: 'all', group: 'all', publish: 'all', pageSize: '15' })}
           >
             <SelectItem value="all">全部状态</SelectItem>
             <SelectItem value="published">仅已发布</SelectItem>
@@ -577,10 +568,13 @@ export function AdminLearningPacksPage({ mode = 'learning' }: AdminLearningPacks
           title="清除筛选"
           disabled={packageTypeFilter === 'all' && categoryFilter === 'all' && groupFilter === 'all' && publishFilter === 'all'}
           onClick={() => {
-            setPackageTypeFilter('all');
-            setCategoryFilter('all');
-            setGroupFilter('all');
-            setPublishFilter('all');
+            updateQuery({
+              packageType: 'all',
+              categoryId: 'all',
+              group: 'all',
+              publish: 'all',
+              page: 1,
+            }, { packageType: 'all', categoryId: 'all', group: 'all', publish: 'all', pageSize: '15' });
           }}
         >
           <X className="size-4" />
@@ -770,8 +764,8 @@ export function AdminLearningPacksPage({ mode = 'learning' }: AdminLearningPacks
               total={filteredGroupedPacks.length}
               page={page}
               pageSize={pageSize}
-              onPageChange={setPage}
-              onPageSizeChange={(size) => { setPageSize(size); setPage(1) }}
+              onPageChange={(nextPage) => updateQuery({ page: nextPage }, { packageType: 'all', categoryId: 'all', group: 'all', publish: 'all', pageSize: '15' })}
+              onPageSizeChange={(size) => updateQuery({ pageSize: size, page: 1 }, { packageType: 'all', categoryId: 'all', group: 'all', publish: 'all', pageSize: '15' })}
             />
           )}
         </CardContent>

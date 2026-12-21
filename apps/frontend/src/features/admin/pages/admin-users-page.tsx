@@ -4,6 +4,7 @@ import { UserLearningNotebooksPanel } from '@/features/admin/components/user-lea
 import { UserPracticeRecordsPanel } from '@/features/admin/components/user-practice-records-panel'
 import React, { useEffect, useState, useCallback, useRef } from 'react';
 import { useNavigate } from 'react-router-dom';
+import { emptyQueryPatch, readQueryInt, readQueryText, USER_INSPECT_QUERY_KEYS, useAdminQueryPatch } from '@/features/admin/lib/admin-query';
 import {
   Users, Search, Shield, ShieldAlert,
   Mail, Phone, Calendar, Loader2, ArrowLeft, CheckCircle2, XCircle,
@@ -632,17 +633,45 @@ export function AdminUsersPage() {
   const navigate = useNavigate();
   const { session } = useAuth();
 
+  const { searchParams, updateQuery } = useAdminQueryPatch();
+  const page = readQueryInt(searchParams.get('page'), 1);
+  const pageSize = readQueryInt(searchParams.get('pageSize'), 10);
+  const keyword = readQueryText(searchParams.get('q'));
   const [data, setData] = useState<AdminUsersResult | null>(null);
   const [isLoading, setIsLoading] = useState(true);
-  const [page, setPage] = useState(1);
-  const [pageSize, setPageSize] = useState(10);
-  const [keyword, setKeyword] = useState('');
-  const [searchInput, setSearchInput] = useState('');
+  const [searchInput, setSearchInput] = useState(keyword);
   const [onlineCount, setOnlineCount] = useState(0);
   const [onlinePreview, setOnlinePreview] = useState<AdminOnlineUser[]>([]);
   const [onlineLoading, setOnlineLoading] = useState(true);
   const [inspectUser, setInspectUser] = useState<AdminUser | null>(null);
+  const inspectUserId = readQueryText(searchParams.get('userId'));
   const snapshotInFlight = useRef<Promise<void> | null>(null);
+
+  useEffect(() => {
+    if (!session || session.user.role !== 'admin') return;
+    if (!inspectUserId) {
+      setInspectUser(null);
+      return;
+    }
+    if (inspectUser?.id === inspectUserId) return;
+    let cancelled = false;
+    void getUserDetail(inspectUserId).then((detail) => {
+      if (!cancelled) setInspectUser(detail);
+    }).catch(() => {
+      if (!cancelled) updateQuery(emptyQueryPatch(USER_INSPECT_QUERY_KEYS), { pageSize: '10' });
+    });
+    return () => { cancelled = true };
+  }, [inspectUserId, inspectUser?.id, session, updateQuery]);
+
+  const openInspectUser = (user: AdminUser) => {
+    setInspectUser(user);
+    updateQuery({ userId: user.id }, { pageSize: '10' });
+  };
+
+  const closeInspectUser = () => {
+    setInspectUser(null);
+    updateQuery(emptyQueryPatch(USER_INSPECT_QUERY_KEYS), { pageSize: '10' });
+  };
 
   const fetchUsers = useCallback(async () => {
     setIsLoading(true);
@@ -691,6 +720,8 @@ export function AdminUsersPage() {
   useEffect(() => {
     fetchUsers();
   }, [fetchUsers]);
+
+  useEffect(() => { setSearchInput(keyword); }, [keyword]);
 
   useEffect(() => {
     if (!session || session.user.role !== 'admin') return;
@@ -756,8 +787,7 @@ export function AdminUsersPage() {
   }
 
   const handleSearch = () => {
-    setPage(1);
-    setKeyword(searchInput);
+    updateQuery({ q: searchInput, page: 1 }, { pageSize: '10' });
   };
 
   const handleKeyDown = (e: React.KeyboardEvent) => {
@@ -829,7 +859,7 @@ export function AdminUsersPage() {
                   key={user.id}
                   type="button"
                   title={user.email}
-                  onClick={() => setInspectUser(onlineUserToAdminUser(user))}
+                  onClick={() => openInspectUser(onlineUserToAdminUser(user))}
                   className="inline-flex max-w-[140px] items-center gap-1.5 rounded-full border bg-background px-1.5 py-1 text-left transition-colors hover:bg-muted/50"
                 >
                   <AdminUserAvatar
@@ -855,7 +885,7 @@ export function AdminUsersPage() {
           user={inspectUser}
           hideRow
           detailOpen
-          onDetailOpenChange={(open) => { if (!open) setInspectUser(null); }}
+          onDetailOpenChange={(open) => { if (!open) closeInspectUser(); }}
           onRoleUpdated={fetchUsers}
         />
       )}
@@ -881,8 +911,7 @@ export function AdminUsersPage() {
             size="sm"
             onClick={() => {
               setSearchInput('');
-              setKeyword('');
-              setPage(1);
+              updateQuery({ q: null, page: 1 }, { pageSize: '10' });
             }}
           >
             清除
@@ -946,6 +975,7 @@ export function AdminUsersPage() {
                       key={user.id}
                       user={user}
                       onRoleUpdated={fetchUsers}
+                      onInspect={() => openInspectUser(user)}
                     />
                   ))}
                 </tbody>
@@ -959,8 +989,8 @@ export function AdminUsersPage() {
               total={data.total}
               page={Math.min(page, Math.max(1, totalPages))}
               pageSize={pageSize}
-              onPageChange={setPage}
-              onPageSizeChange={(size) => { setPageSize(size); setPage(1); }}
+              onPageChange={(nextPage) => updateQuery({ page: nextPage }, { pageSize: '10' })}
+              onPageSizeChange={(size) => updateQuery({ pageSize: size, page: 1 }, { pageSize: '10' })}
             />
           )}
         </CardContent>
@@ -1013,19 +1043,24 @@ function OtaToggle({
   );
 }
 
+const USER_DETAIL_TABS = ['learning', 'notebooks', 'practice', 'access', 'sync', 'ota', 'ai'] as const
+
 function UserRow({
   user,
   onRoleUpdated,
   hideRow = false,
   detailOpen: controlledOpen,
   onDetailOpenChange,
+  onInspect,
 }: {
   user: AdminUser;
   onRoleUpdated: () => void;
   hideRow?: boolean;
   detailOpen?: boolean;
   onDetailOpenChange?: (open: boolean) => void;
+  onInspect?: () => void;
 }) {
+  const { searchParams, updateQuery } = useAdminQueryPatch();
   const [uncontrolledOpen, setUncontrolledOpen] = useState(false);
   const detailOpen = controlledOpen ?? uncontrolledOpen;
   const setDetailOpen = (open: boolean) => {
@@ -1039,7 +1074,13 @@ function UserRow({
   const [detailLoading, setDetailLoading] = useState(false);
   const [learningOverview, setLearningOverview] = useState<AdminUserLearningOverview | null>(null);
   const [learningOverviewLoading, setLearningOverviewLoading] = useState(false);
-  const [detailTab, setDetailTab] = useState('learning');
+  const detailTabRaw = readQueryText(searchParams.get('userTab'), 'learning');
+  const detailTab = (USER_DETAIL_TABS as readonly string[]).includes(detailTabRaw) ? detailTabRaw : 'learning';
+  const loginPage = readQueryInt(searchParams.get('loginPage'), 1);
+  const loginPageSize = readQueryInt(searchParams.get('loginPageSize'), 10);
+  const syncPage = readQueryInt(searchParams.get('syncPage'), 1);
+  const syncPageSize = readQueryInt(searchParams.get('syncPageSize'), 20);
+  const syncDirectionFilter = readQueryText(searchParams.get('syncDir'));
   const [aiUsage, setAiUsage] = useState<UserAiUsage | null>(null);
   const [aiUsageLoading, setAiUsageLoading] = useState(false);
   const [otaSaving, setOtaSaving] = useState(false);
@@ -1053,7 +1094,6 @@ function UserRow({
   const [loginHistoryLoading, setLoginHistoryLoading] = useState(false);
   const [syncHistory, setSyncHistory] = useState<AdminSyncHistoryResult | null>(null);
   const [syncHistoryLoading, setSyncHistoryLoading] = useState(false);
-  const [syncDirectionFilter, setSyncDirectionFilter] = useState('');
   const [expandedSyncIds, setExpandedSyncIds] = useState<Set<string>>(() => new Set());
   const [clientLogOpen, setClientLogOpen] = useState(false);
   const loadedForOpenRef = useRef(false);
@@ -1108,7 +1148,6 @@ function UserRow({
 
   const loadDetail = useCallback(async () => {
     setDetailLoading(true);
-    setDetailTab('learning');
     setLearningOverview(null);
     setLoginHistory(null);
     setSyncHistory(null);
@@ -1132,14 +1171,16 @@ function UserRow({
   }, [user.id, loadLearningOverview]);
 
   const handleDetailTabChange = (tab: string) => {
-    setDetailTab(tab);
+    updateQuery({ userTab: tab }, { userTab: 'learning', pageSize: '10', loginPageSize: '10', syncPageSize: '20' });
     if (tab === 'learning' && !learningOverview && !learningOverviewLoading) void loadLearningOverview();
-    if (tab === 'access' && !loginHistory && !loginHistoryLoading) void loadLoginHistory();
-    if (tab === 'sync' && !syncHistory && !syncHistoryLoading) void loadSyncHistory();
     if (tab === 'ai' && !aiUsage && !aiUsageLoading) void loadAiUsage();
   };
 
   const openDetail = () => {
+    if (onInspect) {
+      onInspect();
+      return;
+    }
     loadedForOpenRef.current = false;
     setDetailOpen(true);
   };
@@ -1148,7 +1189,6 @@ function UserRow({
     if (!detailOpen) {
       loadedForOpenRef.current = false;
       setClientLogOpen(false);
-      setDetailTab('learning');
       setLearningOverview(null);
       setLoginHistory(null);
       setSyncHistory(null);
@@ -1159,6 +1199,16 @@ function UserRow({
     loadedForOpenRef.current = true;
     void loadDetail();
   }, [detailOpen, loadDetail, user.id]);
+
+  useEffect(() => {
+    if (!detailOpen) return;
+    if (detailTab === 'learning' && !learningOverview && !learningOverviewLoading) void loadLearningOverview();
+    if (detailTab === 'access') void loadLoginHistory(loginPage, loginPageSize);
+    if (detailTab === 'sync') void loadSyncHistory(syncPage, syncPageSize, syncDirectionFilter);
+    if (detailTab === 'ai' && !aiUsage && !aiUsageLoading) void loadAiUsage();
+    // History loaders read current query page/size; identity is stable enough for this panel.
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, [detailOpen, detailTab, loginPage, loginPageSize, syncPage, syncPageSize, syncDirectionFilter, user.id]);
 
   useEffect(() => {
     if (!detailOpen) return;
@@ -1635,8 +1685,8 @@ function UserRow({
                               page={loginHistory.page}
                               pageSize={loginHistory.pageSize}
                               pageSizes={[5, 10, 20, 50]}
-                              onPageChange={(page) => void loadLoginHistory(page, loginHistory.pageSize)}
-                              onPageSizeChange={(pageSize) => void loadLoginHistory(1, pageSize)}
+                              onPageChange={(page) => updateQuery({ loginPage: page }, { loginPageSize: '10', userTab: 'learning', pageSize: '10' })}
+                              onPageSizeChange={(pageSize) => updateQuery({ loginPageSize: pageSize, loginPage: 1 }, { loginPageSize: '10', userTab: 'learning', pageSize: '10' })}
                             />
                           )}
                         </div>
@@ -1721,9 +1771,7 @@ function UserRow({
                               className="w-[140px]"
                               value={syncDirectionFilter}
                               onChange={(e) => {
-                                const next = e.target.value;
-                                setSyncDirectionFilter(next);
-                                void loadSyncHistory(1, syncHistory?.pageSize ?? 20, next);
+                                updateQuery({ syncDir: e.target.value, syncPage: 1 }, { syncPageSize: '20', userTab: 'learning', pageSize: '10' });
                               }}
                             >
                               <option value="">全部方向</option>
@@ -1853,8 +1901,8 @@ function UserRow({
                             page={syncHistory.page}
                             pageSize={syncHistory.pageSize}
                             pageSizes={[10, 20, 50, 100]}
-                            onPageChange={(page) => void loadSyncHistory(page, syncHistory.pageSize)}
-                            onPageSizeChange={(pageSize) => void loadSyncHistory(1, pageSize)}
+                            onPageChange={(page) => updateQuery({ syncPage: page }, { syncPageSize: '20', userTab: 'learning', pageSize: '10' })}
+                            onPageSizeChange={(pageSize) => updateQuery({ syncPageSize: pageSize, syncPage: 1 }, { syncPageSize: '20', userTab: 'learning', pageSize: '10' })}
                           />
                         )}
                       </div>

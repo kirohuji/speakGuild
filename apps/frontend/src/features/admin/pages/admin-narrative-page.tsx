@@ -1,5 +1,5 @@
 import { useCallback, useEffect, useState } from 'react'
-import { useSearchParams } from 'react-router-dom'
+import { readQueryText, useAdminQueryPatch } from '@/features/admin/lib/admin-query'
 import { ArrowLeft, BookOpen, Loader2, PackageCheck, Pencil, Plus, Search, Trash2 } from 'lucide-react'
 import { Button } from '@/components/ui/button'
 import { Card, CardContent } from '@/components/ui/card'
@@ -39,7 +39,7 @@ type NqtrSection = 'segments' | 'chapters' | 'activities' | 'commitments' | 'que
 
 /** 剧情包工作区：只管理剧情包与章节，并引用全局角色、地图资产。 */
 export function AdminNarrativePage() {
-  const [searchParams, setSearchParams] = useSearchParams()
+  const { searchParams, updateQuery } = useAdminQueryPatch()
   const [characters, setCharacters] = useState<GameCharacter[]>([])
   const [locations, setLocations] = useState<GameLocationData[]>([])
   const [packages, setPackages] = useState<Scene[]>([])
@@ -50,11 +50,13 @@ export function AdminNarrativePage() {
   const [deletingPackage, setDeletingPackage] = useState<Scene | null>(null)
   const [packageDeleting, setPackageDeleting] = useState(false)
   const [maps, setMaps] = useState<GameMapData[]>([])
-  const [nqtrSection, setNqtrSection] = useState<NqtrSection>('setup')
+  const NQTR_SECTIONS: NqtrSection[] = ['segments', 'chapters', 'activities', 'commitments', 'quests', 'setup', 'preview', 'chrome']
+  const rawSection = searchParams.get('section')
+  const nqtrSection: NqtrSection = NQTR_SECTIONS.includes(rawSection as NqtrSection) ? rawSection as NqtrSection : 'setup'
   const [packageForm, setPackageForm] = useState({ title: '', description: '', categoryId: '', isFree: false, coverImage: '', kind: 'story' as 'story' | 'nqtr' })
-  const [search, setSearch] = useState('')
-  const [categoryFilter, setCategoryFilter] = useState('all')
-  const [accessFilter, setAccessFilter] = useState('all')
+  const search = readQueryText(searchParams.get('q'))
+  const categoryFilter = readQueryText(searchParams.get('category'), 'all')
+  const accessFilter = readQueryText(searchParams.get('access'), 'all')
   const packageId = searchParams.get('packageId') || ''
   const selectedPackage = packages.find((item) => item.id === packageId)
   const filteredPackages = packages.filter((item) => {
@@ -83,10 +85,10 @@ export function AdminNarrativePage() {
   useEffect(() => { void loadAssets() }, [loadAssets])
 
   const openPackage = (id: string) => {
-    setSearchParams({ packageId: id })
+    updateQuery({ packageId: id, section: 'setup' }, { category: 'all', access: 'all', section: 'setup' })
   }
 
-  const leavePackage = () => setSearchParams({})
+  const leavePackage = () => updateQuery({ packageId: null, section: null, chapter: null, chapterQ: null }, { category: 'all', access: 'all' })
 
   const openPackageDialog = (item?: Scene) => {
     setEditingPackage(item ?? null)
@@ -117,7 +119,7 @@ export function AdminNarrativePage() {
       toast.success(editingPackage ? '剧情包已更新' : '剧情包已创建')
       setPackageDialogOpen(false)
       await loadAssets()
-      if (!editingPackage) setSearchParams({ packageId: saved.id })
+      if (!editingPackage) updateQuery({ packageId: saved.id, section: 'setup' }, { category: 'all', access: 'all', section: 'setup' })
     } catch { toast.error('剧情包保存失败') }
     finally { setPackageSaving(false) }
   }
@@ -160,9 +162,9 @@ export function AdminNarrativePage() {
       {!selectedPackage ? (
         <div className="space-y-4">
           <div className="flex flex-wrap items-center gap-3">
-            <div className="relative w-full sm:w-[280px]"><Search className="absolute left-3 top-1/2 size-4 -translate-y-1/2 text-muted-foreground" /><Input value={search} onChange={(event) => setSearch(event.target.value)} placeholder="搜索剧情包..." className="pl-9" /></div>
-            <Select value={categoryFilter} onChange={(event) => setCategoryFilter(event.target.value)} className="w-[150px]"><SelectItem value="all">全部分类</SelectItem>{categories.map((item) => <SelectItem key={item.id} value={item.id}>{item.name}</SelectItem>)}</Select>
-            <Select value={accessFilter} onChange={(event) => setAccessFilter(event.target.value)} className="w-[130px]"><SelectItem value="all">全部权限</SelectItem><SelectItem value="free">免费体验</SelectItem><SelectItem value="member">会员内容</SelectItem></Select>
+            <div className="relative w-full sm:w-[280px]"><Search className="absolute left-3 top-1/2 size-4 -translate-y-1/2 text-muted-foreground" /><Input value={search} onChange={(event) => updateQuery({ q: event.target.value }, { category: 'all', access: 'all' })} placeholder="搜索剧情包..." className="pl-9" /></div>
+            <Select value={categoryFilter} onChange={(event) => updateQuery({ category: event.target.value }, { category: 'all', access: 'all' })} className="w-[150px]"><SelectItem value="all">全部分类</SelectItem>{categories.map((item) => <SelectItem key={item.id} value={item.id}>{item.name}</SelectItem>)}</Select>
+            <Select value={accessFilter} onChange={(event) => updateQuery({ access: event.target.value }, { category: 'all', access: 'all' })} className="w-[130px]"><SelectItem value="all">全部权限</SelectItem><SelectItem value="free">免费体验</SelectItem><SelectItem value="member">会员内容</SelectItem></Select>
             <span className="text-sm text-muted-foreground">共 {filteredPackages.length} 个剧情包</span>
           </div>
           {filteredPackages.length ? <div className="grid gap-4 md:grid-cols-2 xl:grid-cols-3">{filteredPackages.map((item) => (
@@ -187,7 +189,7 @@ export function AdminNarrativePage() {
           characters={characters}
           locations={locations}
           section={nqtrSection}
-          onSection={setNqtrSection}
+          onSection={(section) => updateQuery({ section }, { category: 'all', access: 'all', section: 'setup' })}
           onSaved={loadAssets}
         />
       ) : <StoryChapterStudio
@@ -273,19 +275,33 @@ function NqtrPackageWorkspace({
   const [time, setTime] = useState<NqtrTimeSettings>(() => parseNqtrTime(timeSettings))
   const [chrome, setChrome] = useState<NqtrChrome>(() => parseNqtrChrome(chromeSettings))
   const [chapters, setChapters] = useState<NqtrChapter[]>([])
-  const [chapterId, setChapterId] = useState('')
+  const { searchParams, updateQuery } = useAdminQueryPatch()
+  const chapterFromUrl = readQueryText(searchParams.get('chapter'))
+  const [chapterId, setChapterId] = useState(chapterFromUrl)
   const [saving, setSaving] = useState(false)
   const rememberChapters = useCallback((next: NqtrChapter[]) => setChapters(next), [])
-  const rememberChapter = useCallback((id: string) => setChapterId(id), [])
+  const rememberChapter = useCallback((id: string) => {
+    setChapterId(id)
+    updateQuery({ chapter: id })
+  }, [updateQuery])
   useEffect(() => {
     let cancelled = false
     void listNqtrChapters(packageId).then((next) => {
       if (cancelled) return
       setChapters(next)
-      setChapterId((current) => current && next.some((item) => item.id === current) ? current : (next[0]?.id ?? ''))
+      const preferred = chapterFromUrl || chapterId
+      const nextId = preferred && next.some((item) => item.id === preferred) ? preferred : (next[0]?.id ?? '')
+      setChapterId(nextId)
+      if (nextId && nextId !== chapterFromUrl) updateQuery({ chapter: nextId })
     }).catch(() => toast.error('章节加载失败'))
     return () => { cancelled = true }
+    // chapterFromUrl/chapterId are read once per package load; later URL changes are handled below.
+    // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [packageId])
+  useEffect(() => {
+    if (!chapterFromUrl || chapterFromUrl === chapterId) return
+    if (chapters.some((item) => item.id === chapterFromUrl)) setChapterId(chapterFromUrl)
+  }, [chapterFromUrl, chapterId, chapters])
   const chapter = chapters.find((item) => item.id === chapterId)
   const sections = [
     ['setup', '设定'],

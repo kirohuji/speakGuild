@@ -1,4 +1,5 @@
-import { Link, useSearchParams } from 'react-router-dom'
+import { Link } from 'react-router-dom'
+import { readQueryInt, readQueryText, useAdminQueryPatch } from '@/features/admin/lib/admin-query'
 import { useState, useEffect, useCallback } from 'react'
 import {
   Search, Copy, Check, Loader2, ShieldCheck,
@@ -73,13 +74,13 @@ function mimeIcon(mimeType: string) {
 type ViewMode = 'table' | 'card'
 
 export function AdminFileAssetsPage() {
-  const [searchParams] = useSearchParams()
+  const { searchParams, updateQuery } = useAdminQueryPatch()
+  const search = readQueryText(searchParams.get('q'))
+  const groupFilter = readQueryText(searchParams.get('group'), 'all')
+  const page = readQueryInt(searchParams.get('page'), 1)
+  const pageSize = readQueryInt(searchParams.get('pageSize'), 20)
   const [data, setData] = useState<{ items: FileAssetItem[]; total: number; page: number; pageSize: number; totalPages: number } | null>(null)
   const [loading, setLoading] = useState(true)
-  const [search, setSearch] = useState('')
-  const [groupFilter, setGroupFilter] = useState(() => searchParams.get('group') ?? 'all')
-  const [page, setPage] = useState(1)
-  const [pageSize, setPageSize] = useState(20)
   const [groupStats, setGroupStats] = useState<FileAssetGroupStat[]>([])
   const [viewMode, setViewMode] = useState<ViewMode>('table')
 
@@ -232,12 +233,12 @@ export function AdminFileAssetsPage() {
               className="pl-9"
               placeholder="搜索文件名、SHA256 或 COS Key..."
               value={search}
-              onChange={(e) => { setSearch(e.target.value); setPage(1) }}
+              onChange={(e) => updateQuery({ q: e.target.value, page: 1 }, { group: 'all', pageSize: '20' })}
             />
           </div>
           <Select
             value={groupFilter}
-            onChange={(e) => { setGroupFilter(e.target.value); setPage(1) }}
+            onChange={(e) => updateQuery({ group: e.target.value, page: 1 }, { group: 'all', pageSize: '20' })}
           >
             <SelectItem value="all">全部分组 ({data?.total ?? 0})</SelectItem>
             {groupStats.map((gs) => (
@@ -377,8 +378,8 @@ export function AdminFileAssetsPage() {
             page={Math.min(page, totalPages)}
             pageSize={pageSize}
             pageSizes={PAGE_SIZE_OPTIONS}
-            onPageChange={setPage}
-            onPageSizeChange={(size) => { setPageSize(size); setPage(1) }}
+            onPageChange={(nextPage) => updateQuery({ page: nextPage }, { group: 'all', pageSize: '20' })}
+            onPageSizeChange={(size) => updateQuery({ pageSize: size, page: 1 }, { group: 'all', pageSize: '20' })}
           />
         </div>
       )}
@@ -468,8 +469,8 @@ export function AdminFileAssetsPage() {
             page={Math.min(page, totalPages)}
             pageSize={pageSize}
             pageSizes={PAGE_SIZE_OPTIONS}
-            onPageChange={setPage}
-            onPageSizeChange={(size) => { setPageSize(size); setPage(1) }}
+            onPageChange={(nextPage) => updateQuery({ page: nextPage }, { group: 'all', pageSize: '20' })}
+            onPageSizeChange={(size) => updateQuery({ pageSize: size, page: 1 }, { group: 'all', pageSize: '20' })}
           />
         </>
       )}

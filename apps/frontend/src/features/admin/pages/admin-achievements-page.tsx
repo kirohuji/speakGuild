@@ -1,4 +1,5 @@
 import { useState, useEffect } from 'react'
+import { readQueryInt, readQueryText, useAdminQueryPatch } from '@/features/admin/lib/admin-query'
 import {
   Plus, Trash2, Edit3, Search, Award,
 } from 'lucide-react'
@@ -37,12 +38,13 @@ const CATEGORY_LABELS: Record<string, string> = {
 }
 
 export function AdminAchievementsPage() {
+  const { searchParams, updateQuery } = useAdminQueryPatch()
+  const search = readQueryText(searchParams.get('q'))
+  const filterCat = readQueryText(searchParams.get('category'))
+  const page = readQueryInt(searchParams.get('page'), 1)
+  const pageSize = readQueryInt(searchParams.get('pageSize'), 10)
   const [achievements, setAchievements] = useState<AchievementDef[]>([])
   const [loading, setLoading] = useState(true)
-  const [search, setSearch] = useState('')
-  const [filterCat, setFilterCat] = useState('')
-  const [page, setPage] = useState(1)
-  const [pageSize, setPageSize] = useState(10)
 
   const load = async () => {
     setLoading(true)
@@ -63,8 +65,6 @@ export function AdminAchievementsPage() {
   const totalPages = getTotalPages(filtered.length, pageSize)
   const pageItems = getPageItems(filtered, Math.min(page, totalPages), pageSize)
 
-  useEffect(() => { setPage(1) }, [search, filterCat])
-
   return (
     <div className="space-y-6">
       <div className="flex items-center justify-between">
@@ -78,9 +78,9 @@ export function AdminAchievementsPage() {
       <div className="flex gap-3">
         <div className="relative max-w-sm flex-1">
           <Search className="absolute left-3 top-1/2 -translate-y-1/2 size-4 text-muted-foreground" />
-          <Input className="pl-9" placeholder="搜索成就..." value={search} onChange={(e) => setSearch(e.target.value)} />
+          <Input className="pl-9" placeholder="搜索成就..." value={search} onChange={(e) => updateQuery({ q: e.target.value, page: 1 }, { pageSize: '10' })} />
         </div>
-        <Select value={filterCat} onChange={(e) => setFilterCat(e.target.value)} className="w-40">
+        <Select value={filterCat} onChange={(e) => updateQuery({ category: e.target.value, page: 1 }, { pageSize: '10' })} className="w-40">
           <option value="">全部分类</option>
             {Object.entries(CATEGORY_LABELS).map(([k, v]) => (
               <option key={k} value={k}>{v}</option>
@@ -161,8 +161,8 @@ export function AdminAchievementsPage() {
             total={filtered.length}
             page={Math.min(page, totalPages)}
             pageSize={pageSize}
-            onPageChange={setPage}
-            onPageSizeChange={(size) => { setPageSize(size); setPage(1) }}
+            onPageChange={(nextPage) => updateQuery({ page: nextPage }, { pageSize: '10' })}
+            onPageSizeChange={(size) => updateQuery({ pageSize: size, page: 1 }, { pageSize: '10' })}
           />
         </CardContent>
       </Card>

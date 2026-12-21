@@ -43,12 +43,14 @@ Hard generation rules:
 - Do not copy chunk-model example sentences. Those examples only show the verb form.
 - A target must carry the meaning of the sentence. Do not paste it into an unrelated template.
 - Chinese and English must match on actor, action, object, time, place, tense, modality, negation, and intent.
+- zh_to_en: zh must be the direct Chinese translation of answer. en_to_zh: answer must be the direct Chinese translation of en. Decomposition: every zh side must directly translate its en side.
 - Titles are short Chinese teaching labels about the conversational intention, not a copy of the target word.
 - Every item or decomposition level needs an English word hint, such as yesterday; at home. Never write Chinese in a hint.
 - Later-pack forbidden materials must not appear anywhere. Earlier-pack review materials may appear only as supporting review, never as the new teaching target.
 - Chunk models are internal structure hints, not coverage targets.
 - Bind every group to one current-pool material. Copy that material's exact pool form into chunk, vocabWord, pattern, or sourceText. Put the same form in lemma.
 - materialKind is vocab, chunk, or pattern. materialId must be the id of that pool material. Answers may use natural inflections such as bound for bind, but the stored target and lemma stay in the pool's original form.
+- Finish in ONE response. Do not leave coverage, diversity, or bilingual alignment for a later pass.
 
 ${DRILL_HINT_WRITING_RULES}
 
@@ -89,12 +91,14 @@ Hard expansion rules:
 - Write spoken English a person would actually say.
 - A target must carry the meaning of the sentence. Do not paste it into an unrelated template.
 - Chinese and English must match on actor, action, object, time, place, tense, modality, negation, and intent.
+- zh_to_en: zh must be the direct Chinese translation of answer. en_to_zh: answer must be the direct Chinese translation of en. Decomposition: every zh side must directly translate its en side.
 - Titles are short Chinese teaching labels about the conversational intention, not a copy of the target word.
 - Every item or decomposition level needs an English word hint, such as yesterday; at home. Never write Chinese in a hint.
 - Later-pack forbidden materials must not appear anywhere. Earlier-pack review materials may appear only as supporting review, never as the new teaching target.
 - Chunk models are internal structure hints, not coverage targets.
 - Bind every group to one current-pool material. Copy that material's exact pool form into chunk, vocabWord, pattern, or sourceText. Put the same form in lemma.
 - materialKind is vocab, chunk, or pattern. materialId must be the id of that pool material. Answers may use natural inflections such as bound for bind, but the stored target and lemma stay in the pool's original form.
+- Finish in ONE response. Do not leave coverage, diversity, or bilingual alignment for a later pass.
 
 ${DRILL_HINT_WRITING_RULES}
 
@@ -123,27 +127,26 @@ function poolMaterialLine(kind: 'vocab' | 'chunk' | 'pattern', id: string | unde
   return `${text ?? ''}${id ? ` [${kind}:${id}]` : ''}`;
 }
 
-export function buildWarmupPipelineUserPrompt(
-  context: WarmupGenerationContext,
-  options?: {
-    repairMissing?: Array<{ kind: string; text: string }>;
-    acceptedPipeline?: unknown;
-    diversityRepair?: boolean;
-  },
-): string {
+export function buildWarmupPipelineUserPrompt(context: WarmupGenerationContext): string {
   const missingCore = context.missingVocabs.filter((item) => item.tier === 'core');
   const missingExt = context.missingVocabs.filter((item) => item.tier === 'ext');
   const missingCarry = context.missingVocabs.filter((item) => item.tier === 'carry');
-  const repairMissing = options?.repairMissing ?? [];
+  const missingCount = context.missingVocabs.length + context.missingChunks.length + context.missingPatterns.length;
 
   return [
     `Topic: ${context.topicTitle}`,
     `Difficulty: ${context.difficulty}`,
     buildWarmupExistingExerciseBrief(context.previousPipeline),
-    buildWarmupDiversityBrief(context.previousPipeline, options?.acceptedPipeline),
+    buildWarmupDiversityBrief(context.previousPipeline),
     context.previousPipeline.length
       ? 'The existing exercises above are already accepted. Generate only NEW groups.'
       : 'There are no existing exercises yet. Create the first compact set.',
+    '',
+    '## Single-pass requirements',
+    'Return one complete batch in this response. There will be no repair, diversity rewrite, or alignment pass.',
+    context.practiceExpand
+      ? 'Keep teaching targets, change type/direction/collocation/sentence shape, and keep Chinese-English pairs aligned.'
+      : `Cover every still-missing material (${missingCount}), mix exercise types and directions, and keep every Chinese-English pair directly aligned.`,
     '',
     '## Current topic pool',
     `Covered vocabs: ${context.vocabs.filter((item) => item.count > 0).map((item) => poolMaterialLine('vocab', item.id, item.word)).filter(Boolean).join(', ') || '(none)'}`,
@@ -160,10 +163,10 @@ export function buildWarmupPipelineUserPrompt(
               ? `Priority: the set is short of English-to-Chinese checks. Current en_to_zh chunk items: ${context.structure.enToZhItems}. Generate ONLY chunk_substitution groups with direction en_to_zh until that gap is filled. Each group needs at least 2 items.`
               : context.expandFocus === 'pattern_drill'
                 ? `Priority: the set is short of pattern drills. Current pattern items: ${context.structure.patternItems}. Generate ONLY pattern_drill groups until that gap is filled. Each group needs at least 2 items.`
-                : (context.missingVocabs.length + context.missingChunks.length + context.missingPatterns.length
+                : (missingCount
                   ? 'Some topic materials are still missing. Cover those missing materials first, then add extra practice.'
                   : 'Coverage is already done. Expand practice with different exercise types, directions, collocations, and sentence frames.'),
-          context.missingVocabs.length + context.missingChunks.length + context.missingPatterns.length
+          missingCount
             ? `Still missing: ${[
                 ...context.missingVocabs.map((item) => poolMaterialLine('vocab', item.id, item.word)),
                 ...context.missingChunks.map((item) => poolMaterialLine('chunk', item.id, item.text)),
@@ -210,24 +213,6 @@ export function buildWarmupPipelineUserPrompt(
           'Treat the examples as language data, not templates to copy.',
           ...context.exampleSentences.map((sentence, index) => `${index + 1}. ${sentence}`),
         ].join('\n')
-      : '',
-    repairMissing.length
-      ? [
-          '',
-          '## Repair pass',
-          'The previous draft still missed these materials. Return ONLY additional groups that cover them:',
-          ...repairMissing.map((item) => `- [${item.kind}] ${item.text}`),
-          options?.acceptedPipeline ? `Already accepted this round:\n${JSON.stringify({ pipeline: options.acceptedPipeline })}` : '',
-        ].filter(Boolean).join('\n')
-      : '',
-    options?.diversityRepair
-      ? [
-          '',
-          '## Diversity repair',
-          'The previous draft covered the missing materials, but the groups were too similar in type, direction, opening, or situation.',
-          'Return a replacement batch for the same missing materials. Keep coverage, and make the new groups clearly different from each other and from the existing exercises.',
-          options?.acceptedPipeline ? `Replace this draft:\n${JSON.stringify({ pipeline: options.acceptedPipeline })}` : '',
-        ].filter(Boolean).join('\n')
       : '',
     '',
     `Existing structure: ${context.structure.steps} groups, ${context.structure.totalItems} items, zh_to_en ${context.structure.zhToEnItems}, en_to_zh ${context.structure.enToZhItems}.`,

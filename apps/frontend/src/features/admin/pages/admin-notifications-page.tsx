@@ -1,5 +1,6 @@
 import React, { useEffect, useState, useCallback, useRef } from 'react'
 import { useNavigate } from 'react-router-dom'
+import { readQueryInt, readQueryText, useAdminQueryPatch } from '@/features/admin/lib/admin-query'
 import {
   Bell, Plus, Send, Search, Users, Globe, X, Eye, Pencil, Trash2,
   Loader2, ArrowLeft, UserPlus, ImageIcon, Library, Check,
@@ -372,19 +373,20 @@ export function AdminNotificationsPage() {
   const { session } = useAuth()
   const colorMode = useMarkdownColorMode()
 
+  const { searchParams, updateQuery } = useAdminQueryPatch()
+  const page = readQueryInt(searchParams.get('page'), 1)
+  const pageSize = readQueryInt(searchParams.get('pageSize'), 10)
+  const keyword = readQueryText(searchParams.get('q'))
+  const filterUserId = readQueryText(searchParams.get('userId'))
   const [data, setData] = useState<AdminNotificationItem[]>([])
   const [loading, setLoading] = useState(true)
-  const [page, setPage] = useState(1)
-  const [pageSize, setPageSize] = useState(10)
   const [total, setTotal] = useState(0)
 
   // Search
-  const [keyword, setKeyword] = useState('')
-  const [searchInput, setSearchInput] = useState('')
+  const [searchInput, setSearchInput] = useState(keyword)
 
   // User filter
-  const [filterUserId, setFilterUserId] = useState('')
-  const [filterUserName, setFilterUserName] = useState('')
+  const [filterUserName, setFilterUserName] = useState(() => readQueryText(searchParams.get('userName')))
   const [filterUserInput, setFilterUserInput] = useState('')
   const [filterUserResults, setFilterUserResults] = useState<SearchUserResult[]>([])
   const [filterUserSearching, setFilterUserSearching] = useState(false)
@@ -432,10 +434,15 @@ export function AdminNotificationsPage() {
 
   useEffect(() => { fetchList() }, [fetchList])
   useEffect(() => { fetchStats() }, [fetchStats])
+  useEffect(() => { setSearchInput(keyword) }, [keyword])
+  useEffect(() => {
+    const name = readQueryText(searchParams.get('userName'))
+    if (name) setFilterUserName(name)
+    if (!filterUserId) setFilterUserName('')
+  }, [filterUserId, searchParams])
 
   const handleSearch = () => {
-    setPage(1)
-    setKeyword(searchInput)
+    updateQuery({ q: searchInput, page: 1 }, { pageSize: '10' })
   }
 
   const handleSearchKeyDown = (e: React.KeyboardEvent) => {
@@ -454,20 +461,18 @@ export function AdminNotificationsPage() {
   }
 
   const selectFilterUser = (user: SearchUserResult) => {
-    setFilterUserId(user.id)
     setFilterUserName(user.name || user.email)
     setFilterUserInput('')
     setFilterUserResults([])
     setFilterUserPopoverOpen(false)
-    setPage(1)
+    updateQuery({ userId: user.id, userName: user.name || user.email, page: 1 }, { pageSize: '10' })
   }
 
   const clearFilterUser = () => {
-    setFilterUserId('')
     setFilterUserName('')
     setFilterUserInput('')
     setFilterUserResults([])
-    setPage(1)
+    updateQuery({ userId: null, userName: null, page: 1 }, { pageSize: '10' })
   }
 
   const handleDelete = async () => {
@@ -689,9 +694,8 @@ export function AdminNotificationsPage() {
             size="sm"
             onClick={() => {
               setSearchInput('')
-              setKeyword('')
               clearFilterUser()
-              setPage(1)
+              updateQuery({ q: null, page: 1 }, { pageSize: '10' })
             }}
           >
             清除
@@ -794,8 +798,8 @@ export function AdminNotificationsPage() {
 
           {/* 分页 */}
           {total > 0 && (
-            <AdminPagination total={total} page={page} pageSize={pageSize} onPageChange={setPage}
-              onPageSizeChange={(size) => { setPageSize(size); setPage(1); }} />
+            <AdminPagination total={total} page={page} pageSize={pageSize} onPageChange={(nextPage) => updateQuery({ page: nextPage }, { pageSize: '10' })}
+              onPageSizeChange={(size) => updateQuery({ pageSize: size, page: 1 }, { pageSize: '10' })} />
           )}
         </CardContent>
       </Card>

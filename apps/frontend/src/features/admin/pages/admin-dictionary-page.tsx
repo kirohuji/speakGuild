@@ -1,4 +1,5 @@
 import { useState, useEffect, useCallback } from 'react';
+import { readQueryInt, readQueryText, useAdminQueryPatch } from '@/features/admin/lib/admin-query';
 import {
   Search, Plus, Trash2, Eye, Sparkles, Loader2,
   ExternalLink, ShieldCheck, ShieldX, ChevronDown, ClipboardCheck,
@@ -33,11 +34,12 @@ const POS_COLORS: Record<string, string> = {
 const PAGE_SIZE_OPTIONS = [10, 20, 50];
 
 export function AdminDictionaryPage() {
+  const { searchParams, updateQuery } = useAdminQueryPatch();
+  const search = readQueryText(searchParams.get('q'));
+  const page = readQueryInt(searchParams.get('page'), 1);
+  const pageSize = readQueryInt(searchParams.get('pageSize'), 20);
   const [data, setData] = useState<{ items: DictionaryEntry[]; total: number; page: number; pageSize: number; totalPages: number } | null>(null);
   const [loading, setLoading] = useState(true);
-  const [search, setSearch] = useState('');
-  const [page, setPage] = useState(1);
-  const [pageSize, setPageSize] = useState(20);
   const [pronunciationAuditOpen, setPronunciationAuditOpen] = useState(false);
 
   // Add word dialog
@@ -131,7 +133,7 @@ export function AdminDictionaryPage() {
             className="pl-9"
             placeholder="搜索单词..."
             value={search}
-            onChange={(e) => { setSearch(e.target.value); setPage(1); }}
+            onChange={(e) => updateQuery({ q: e.target.value, page: 1 }, { pageSize: '20' })}
           />
         </div>
       </div>
@@ -211,8 +213,8 @@ export function AdminDictionaryPage() {
             page={Math.min(page, totalPages)}
             pageSize={pageSize}
             pageSizes={PAGE_SIZE_OPTIONS}
-            onPageChange={setPage}
-            onPageSizeChange={(size) => { setPageSize(size); setPage(1); }}
+            onPageChange={(nextPage) => updateQuery({ page: nextPage }, { pageSize: '20' })}
+            onPageSizeChange={(size) => updateQuery({ pageSize: size, page: 1 }, { pageSize: '20' })}
           />
         </div>
       )}

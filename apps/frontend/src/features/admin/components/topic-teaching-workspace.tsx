@@ -11,6 +11,7 @@ import { TeachingDialogueProvider } from '@/components/common/dialogue-playback'
 import { TeachingDialogueConfigPanel } from '@/features/admin/components/teaching-dialogue-config'
 import { resolveTeachingDialogueConfig } from '@/lib/teaching-dialogue'
 import { cn } from '@/lib/cn'
+import { readQueryText, useAdminQueryPatch } from '@/features/admin/lib/admin-query'
 import { bindSyncedScroll, resolvePreviewPaneScrollPair } from '@/lib/synced-scroll'
 import {
   getSceneMaterialUsage,
@@ -182,7 +183,8 @@ export function TopicTeachingWorkspace({
 }: TopicTeachingWorkspaceProps) {
   const [documents, setDocuments] = useState<TopicTeachingDocument[]>([])
   const [loading, setLoading] = useState(true)
-  const [search, setSearch] = useState('')
+  const { searchParams, updateQuery } = useAdminQueryPatch()
+  const search = readQueryText(searchParams.get('teachQ'))
   const [mode, setMode] = useState<WorkspaceMode>('edit')
   const [compareMode, setCompareMode] = useState(false)
   const [compareIds, setCompareIds] = useState<string[]>([])
@@ -440,7 +442,7 @@ export function TopicTeachingWorkspace({
 
   const generateMaterials = async () => {
     const text = materialSourceText.trim()
-    if (!text || !onGenerateMaterials || generatingMaterials) return
+    if ((!text && !value.trim()) || !onGenerateMaterials || generatingMaterials) return
     await onGenerateMaterials(text)
     setMaterialGeneratorOpen(false)
   }
@@ -489,7 +491,7 @@ export function TopicTeachingWorkspace({
           </div>
           <div className="relative mt-1.5">
             <Search className="pointer-events-none absolute left-2 top-1/2 size-3 -translate-y-1/2 text-muted-foreground" />
-            <Input value={search} onChange={(event) => setSearch(event.target.value)} className="h-6 pl-6 text-[10px]" placeholder="搜索文档" />
+            <Input value={search} onChange={(event) => updateQuery({ teachQ: event.target.value })} className="h-6 pl-6 text-[10px]" placeholder="搜索文档" />
           </div>
           <p className="mt-1 text-[8px] leading-3 text-muted-foreground">
             {compareMode
@@ -671,7 +673,7 @@ export function TopicTeachingWorkspace({
       <aside className={cn('min-h-0 min-w-0 flex-col overflow-hidden border-t border-border/70 bg-muted/10 lg:border-l lg:border-t-0', materialsOpen ? 'flex' : 'hidden')}>
         <div className="shrink-0 border-b border-border/70 px-2 py-2">
           <div className="flex items-start justify-between gap-2"><div><p className="text-xs font-semibold">当前语言材料</p><p className="mt-0.5 text-[9px] leading-[0.875rem] text-muted-foreground">搜索库中内容即可添加；点击已选内容可移除。</p></div>
-          {onGenerateMaterials && <Popover open={materialGeneratorOpen} onOpenChange={setMaterialGeneratorOpen}><PopoverTrigger asChild><Button type="button" size="sm" variant="outline" className="h-7 shrink-0 gap-1 px-2 text-[9px]" disabled={generatingMaterials}>{generatingMaterials ? <Loader2 className="size-3 animate-spin" /> : <Sparkles className="size-3 text-primary" />}文本生成</Button></PopoverTrigger><PopoverContent align="end" className="w-[min(30rem,calc(100vw-2rem))] space-y-3 p-4"><div><p className="text-sm font-semibold">根据文本创建语言材料</p><p className="mt-1 text-xs leading-5 text-muted-foreground">粘贴例句、对话或任意文本。AI 会选择已有的同类句型／句块；没有时按已被引用的库内格式标准化新建并关联当前话题，不读取教学文档。</p></div><Textarea value={materialSourceText} onChange={(event) => setMaterialSourceText(event.target.value)} className="min-h-36 resize-y" maxLength={12000} placeholder={'例如：I was going to call you, but my phone ran out of battery.\nCould we talk after dinner instead?'} /><Button type="button" size="sm" className="w-full" disabled={!materialSourceText.trim() || generatingMaterials} onClick={() => void generateMaterials()}>{generatingMaterials ? <Loader2 className="mr-1.5 size-3.5 animate-spin" /> : <Sparkles className="mr-1.5 size-3.5" />}生成并关联</Button></PopoverContent></Popover>}</div>
+          {onGenerateMaterials && <Popover open={materialGeneratorOpen} onOpenChange={setMaterialGeneratorOpen}><PopoverTrigger asChild><Button type="button" size="sm" variant="outline" className="h-7 shrink-0 gap-1 px-2 text-[9px]" disabled={generatingMaterials}>{generatingMaterials ? <Loader2 className="size-3 animate-spin" /> : <Sparkles className="size-3 text-primary" />}文本生成</Button></PopoverTrigger><PopoverContent align="end" className="w-[min(30rem,calc(100vw-2rem))] space-y-3 p-4"><div><p className="text-sm font-semibold">根据教学文档提炼语言材料</p><p className="mt-1 text-xs leading-5 text-muted-foreground">会先阅读当前教学文档，再结合可选补充文本提炼词汇、句块和句型。同一学习包其他话题已认领的材料会跳过，不同学习包可以复用。</p></div><Textarea value={materialSourceText} onChange={(event) => setMaterialSourceText(event.target.value)} className="min-h-36 resize-y" maxLength={12000} placeholder={'可选。可粘贴例句、对话或补充文本。'} /><Button type="button" size="sm" className="w-full" disabled={(!materialSourceText.trim() && !value.trim()) || generatingMaterials} onClick={() => void generateMaterials()}>{generatingMaterials ? <Loader2 className="mr-1.5 size-3.5 animate-spin" /> : <Sparkles className="mr-1.5 size-3.5" />}从教学文档生成并关联</Button></PopoverContent></Popover>}</div>
         </div>
         <Tabs defaultValue="pattern" className="flex min-h-0 min-w-0 flex-1 flex-col overflow-hidden">
           <TabsList className="grid h-8 w-full shrink-0 grid-cols-3 rounded-none border-b border-border/70 bg-muted/30 p-0.5">

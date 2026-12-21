@@ -1,4 +1,5 @@
 import { lazy, Suspense, useEffect, useState } from 'react'
+import { readQueryInt, readQueryText, useAdminQueryPatch } from '@/features/admin/lib/admin-query'
 import { Loader2, Search } from 'lucide-react'
 import { Badge } from '@/components/ui/badge'
 import { Button } from '@/components/ui/button'
@@ -55,17 +56,21 @@ function todayMeta(record: AdminPracticeRecord) {
 }
 
 export function UserPracticeRecordsPanel({ userId }: { userId: string }) {
-  const [keyword, setKeyword] = useState('')
-  const [query, setQuery] = useState('')
-  const [source, setSource] = useState<'' | AdminPracticeRecordSource>('')
-  const [packKey, setPackKey] = useState<string | null>(null)
-  const [topicId, setTopicId] = useState<string | null>(null)
-  const [page, setPage] = useState(1)
-  const [pageSize, setPageSize] = useState(20)
+  const { searchParams, updateQuery } = useAdminQueryPatch()
+  const query = readQueryText(searchParams.get('pq'))
+  const sourceRaw = readQueryText(searchParams.get('psource'))
+  const source: '' | AdminPracticeRecordSource = sourceRaw === 'today' || sourceRaw === 'topic' ? sourceRaw : ''
+  const packKey = readQueryText(searchParams.get('ppack')) || null
+  const topicId = readQueryText(searchParams.get('ptopic')) || null
+  const page = readQueryInt(searchParams.get('ppage'), 1)
+  const pageSize = readQueryInt(searchParams.get('ppageSize'), 20)
+  const [keyword, setKeyword] = useState(query)
   const [data, setData] = useState<AdminPracticeRecordListResult | null>(null)
   const [loading, setLoading] = useState(false)
   const [selected, setSelected] = useState<AdminPracticeRecord | null>(null)
   const [selectedIndex, setSelectedIndex] = useState(0)
+
+  useEffect(() => { setKeyword(query) }, [query])
 
   useEffect(() => {
     let cancelled = false
@@ -124,10 +129,7 @@ export function UserPracticeRecordsPanel({ userId }: { userId: string }) {
               variant={source === filter.id ? 'secondary' : 'ghost'}
               className="h-7 px-2 text-xs"
               onClick={() => {
-                setSource(filter.id)
-                setPackKey(null)
-                setTopicId(null)
-                setPage(1)
+                updateQuery({ psource: filter.id, ppack: null, ptopic: null, ppage: 1 }, { ppageSize: '20' })
               }}
             >
               {filter.label}
@@ -143,8 +145,7 @@ export function UserPracticeRecordsPanel({ userId }: { userId: string }) {
             className="flex items-center gap-1 border-b p-1.5"
             onSubmit={(event) => {
               event.preventDefault()
-              setPage(1)
-              setQuery(keyword.trim())
+              updateQuery({ pq: keyword.trim(), ppage: 1 }, { ppageSize: '20' })
             }}
           >
             <div className="relative min-w-0 flex-1">
@@ -160,7 +161,7 @@ export function UserPracticeRecordsPanel({ userId }: { userId: string }) {
           <div className="min-h-0 flex-1 overflow-y-auto">
             <button
               type="button"
-              onClick={() => { setPackKey(null); setTopicId(null); setPage(1) }}
+              onClick={() => updateQuery({ ppack: null, ptopic: null, ppage: 1 }, { ppageSize: '20' })}
               className={cn('flex w-full items-center justify-between border-b px-2 py-1.5 text-left text-xs hover:bg-muted/40', !packKey && !topicId && 'bg-muted/50')}
             >
               <span className="font-medium">全部记录</span>
@@ -172,7 +173,7 @@ export function UserPracticeRecordsPanel({ userId }: { userId: string }) {
               <div key={key} className="border-b">
                 <button
                   type="button"
-                  onClick={() => { setPackKey(key); setTopicId(null); setPage(1) }}
+                  onClick={() => updateQuery({ ppack: key, ptopic: null, ppage: 1 }, { ppageSize: '20' })}
                   className={cn(
                     'flex w-full flex-col gap-0.5 px-2 py-1.5 text-left hover:bg-muted/40',
                     packKey === key && !topicId && 'bg-muted/50',
@@ -188,7 +189,7 @@ export function UserPracticeRecordsPanel({ userId }: { userId: string }) {
                   <button
                     key={topic.topicId}
                     type="button"
-                    onClick={() => { setPackKey(key); setTopicId(topic.topicId); setPage(1) }}
+                    onClick={() => updateQuery({ ppack: key, ptopic: topic.topicId, ppage: 1 }, { ppageSize: '20' })}
                     className={cn(
                       'flex w-full items-center justify-between px-3 py-1 text-left text-[11px] hover:bg-muted/40',
                       topicId === topic.topicId && 'bg-muted/50',
@@ -249,8 +250,8 @@ export function UserPracticeRecordsPanel({ userId }: { userId: string }) {
                 total={data.total}
                 page={data.page}
                 pageSize={data.pageSize}
-                onPageChange={setPage}
-                onPageSizeChange={(size) => { setPageSize(size); setPage(1) }}
+                onPageChange={(nextPage) => updateQuery({ ppage: nextPage }, { ppageSize: '20' })}
+                onPageSizeChange={(size) => updateQuery({ ppageSize: size, ppage: 1 }, { ppageSize: '20' })}
               />
             </div>
           )}

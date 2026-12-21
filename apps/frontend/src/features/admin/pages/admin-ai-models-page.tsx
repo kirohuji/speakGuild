@@ -1,4 +1,5 @@
 import React, { useCallback, useEffect, useMemo, useState } from 'react';
+import { readQueryText, useAdminQueryPatch } from '@/features/admin/lib/admin-query';
 import {
   AlertCircle,
   Brain,
@@ -1206,7 +1207,8 @@ function TestDialog({ item, open, onOpenChange }: { item: AiProviderItem | null;
 export function AdminAiModelsPage() {
   const [grouped, setGrouped] = useState<Record<string, AiProviderItem[]>>({});
   const [loading, setLoading] = useState(true);
-  const [activeTab, setActiveTab] = useState('stt');
+  const { searchParams, updateQuery } = useAdminQueryPatch();
+  const activeTab = ['stt', 'tts', 'llm'].includes(readQueryText(searchParams.get('tab'))) ? readQueryText(searchParams.get('tab')) : 'stt';
   const [configItem, setConfigItem] = useState<AiProviderItem | null>(null);
   const [testItem, setTestItem] = useState<AiProviderItem | null>(null);
   const [deleteItem, setDeleteItem] = useState<AiProviderItem | null>(null);
@@ -1250,7 +1252,7 @@ export function AdminAiModelsPage() {
         <Button variant="outline" size="sm" onClick={fetchData} className="h-8 shrink-0"><RefreshCw className="mr-1.5 size-3.5" />Refresh</Button>
       </div>
 
-      <Tabs value={activeTab} onValueChange={setActiveTab} className="min-w-0">
+      <Tabs value={activeTab} onValueChange={(value) => updateQuery({ tab: value }, { tab: 'stt' })} className="min-w-0">
         <TabsList className="grid h-10 w-full grid-cols-3 rounded-md bg-muted/50 p-1">
           {TABS.map((tab) => {
             const active = activeByType(tab.key);

@@ -169,9 +169,11 @@ export async function getSceneMaterialUsage(sceneId: string): Promise<GroupMater
   return get(`/admin/content/scenes/${sceneId}/material-usage`)
 }
 
-export async function generateTopicLanguageMaterials(topicId: string, data: { text: string; difficulty?: string }): Promise<{
+export async function generateTopicLanguageMaterials(topicId: string, data: { text?: string; teachingMarkdown?: string; difficulty?: string }): Promise<{
+  vocabulary: Vocabulary[]
   patterns: SentencePatternFull[]
   chunks: Chunk[]
+  skipped?: Array<{ kind: 'vocab' | 'chunk' | 'pattern'; text: string; reason: string }>
 }> {
   return post(`/admin/content/training-topics/${topicId}/generate-language-materials`, data, { timeout: 300_000 })
 }

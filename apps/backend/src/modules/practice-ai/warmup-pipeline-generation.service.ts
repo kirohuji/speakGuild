@@ -15,7 +15,6 @@ import {
   type WarmupGenerationDto,
   type WarmupMaterialClaim,
 } from './warmup-pipeline-context';
-import { warmupBatchLacksDiversity } from './warmup-pipeline-diversity';
 import { attachWarmupMaterialRefs } from './warmup-material-ref';
 
 const WARMUP_PIPELINE_MAX_OUTPUT_TOKENS = 20_000;
@@ -44,62 +43,20 @@ export class WarmupPipelineGenerationService {
     }
 
     try {
-      let pipeline = await this.generateNewGroups(context, buildWarmupPipelineUserPrompt(context));
-      let uncovered = warmupUncoveredMaterials(context, pipeline);
-      this.logger.log(`[warmup-generate] 首轮保留 ${pipeline.length} 组，仍缺 ${uncovered.length} 个材料`);
-
-      if (uncovered.length && !context.practiceExpand) {
-        const repaired = await this.generateNewGroups(
-          context,
-          buildWarmupPipelineUserPrompt(context, { repairMissing: uncovered, acceptedPipeline: pipeline }),
-          pipeline,
-        );
-        pipeline = this.acceptGenerated(context, [...pipeline, ...repaired]);
-        uncovered = warmupUncoveredMaterials(context, pipeline);
-        this.logger.log(`[warmup-generate] 补漏后保留 ${pipeline.length} 组，仍缺 ${uncovered.length} 个材料`);
-      }
-
-      if (!pipeline.length && (hasMissing || context.exampleVariation || context.practiceExpand)) {
-        pipeline = await this.generateNewGroups(
-          context,
-          `${buildWarmupPipelineUserPrompt(context)}\n\nThe previous attempt returned no usable groups. Generate fresh spoken groups. Do not reuse any existing sentence.`,
-        );
-      }
-
-      if (!context.exampleVariation && pipeline.length >= 3 && warmupBatchLacksDiversity(pipeline)) {
-        this.logger.log('[warmup-generate] 本轮题型、方向或句式过于单一，开始多样性重写');
-        const diversified = await this.generateNewGroups(
-          context,
-          buildWarmupPipelineUserPrompt(context, { diversityRepair: true, acceptedPipeline: pipeline }),
-        );
-        const diversifiedUncovered = warmupUncoveredMaterials(context, diversified);
-        if (
-          diversified.length
-          && diversifiedUncovered.length <= uncovered.length
-          && !warmupBatchLacksDiversity(diversified)
-        ) {
-          pipeline = diversified;
-          uncovered = diversifiedUncovered;
-          this.logger.log(`[warmup-generate] 多样性重写后保留 ${pipeline.length} 组，仍缺 ${uncovered.length} 个材料`);
-        } else {
-          this.logger.warn('[warmup-generate] 多样性重写没有同时保住覆盖和变化，沿用上一稿');
-        }
-      }
-
-      if (pipeline.length) {
-        const aligned = await this.practiceAi.refineWarmupPipelineAlignment({
-          pipeline,
-          topicTitle: context.topicTitle,
-          difficulty: context.difficulty,
-        });
-        pipeline = this.acceptGenerated(context, aligned);
-      }
+      // One LLM call only: coverage, diversity, and bilingual alignment are all
+      // required in the same prompt. No repair / diversity rewrite / align pass.
+      const pipeline = await this.generateNewGroups(context, buildWarmupPipelineUserPrompt(context));
+      const uncovered = warmupUncoveredMaterials(context, pipeline);
+      this.logger.log(`[warmup-generate] 单次生成保留 ${pipeline.length} 组，仍缺 ${uncovered.length} 个材料`);
 
       if (!pipeline.length && hasMissing && !context.practiceExpand) {
         throw new ServiceUnavailableException('这次没有生成覆盖剩余材料的新题目，请重试');
       }
       if (!pipeline.length && context.practiceExpand) {
         throw new ServiceUnavailableException('这次没有生成可用的扩展题目，请重试');
+      }
+      if (!pipeline.length && context.exampleVariation) {
+        throw new ServiceUnavailableException('这次没有生成可用的例句变式题目，请重试');
       }
       if (uncovered.length && !context.practiceExpand) {
         this.logger.warn(`[warmup-generate] 本轮仍有 ${uncovered.length} 个材料未覆盖: ${uncovered.map((item) => item.text).join(', ')}`);
@@ -271,7 +228,6 @@ export class WarmupPipelineGenerationService {
   private async generateNewGroups(
     context: WarmupGenerationContext,
     prompt: string,
-    alreadyAccepted: unknown[] = [],
   ) {
     const raw = await this.requestPipeline(context, prompt);
     const normalized = this.practiceAi.normalizeWarmupPipeline(raw);
@@ -284,15 +240,7 @@ export class WarmupPipelineGenerationService {
         .slice(0, 8);
       this.logger.warn(`[warmup-generate] 结构校验丢掉 ${raw.length - normalized.length} 组${dropped.length ? `：${dropped.join(', ')}` : ''}`);
     }
-    return this.acceptGenerated(context, normalized, alreadyAccepted);
-  }
-
-  private acceptGenerated(
-    context: WarmupGenerationContext,
-    generated: unknown[],
-    alreadyAccepted: unknown[] = [],
-  ) {
-    const pipeline = (Array.isArray(generated) ? generated : [])
+    const pipeline = (Array.isArray(normalized) ? normalized : [])
       .filter((item) => item && typeof item === 'object') as Array<Record<string, unknown>>;
     this.logger.log(`[warmup-generate] 本轮先保留 ${pipeline.length} 组，重复题交给前台审核`);
     return pipeline;

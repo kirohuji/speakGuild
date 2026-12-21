@@ -36,6 +36,7 @@ import { Tabs, TabsContent, TabsList, TabsTrigger } from '@/components/ui/tabs'
 import { cn } from '@/lib/cn'
 import { get } from '@/lib/request'
 import { getAiUsageStats, type AiUsageStats } from '@/features/admin/api'
+import { readQueryText, useAdminQueryPatch } from '@/features/admin/lib/admin-query'
 
 interface TrendPoint {
   date: string
@@ -180,6 +181,8 @@ function ChartCard({
 }
 
 export function AdminAnalyticsPage() {
+  const { searchParams, updateQuery } = useAdminQueryPatch()
+  const tab = ['overview', 'growth', 'revenue', 'product', 'ai'].includes(readQueryText(searchParams.get('tab'))) ? readQueryText(searchParams.get('tab')) : 'overview'
   const [stats, setStats] = useState<DashboardStats | null>(null)
   const [aiStats, setAiStats] = useState<AiUsageStats | null>(null)
   const [loading, setLoading] = useState(true)
@@ -279,7 +282,7 @@ export function AdminAnalyticsPage() {
         </p>
       </div>
 
-      <Tabs defaultValue="overview" className="space-y-4">
+      <Tabs value={tab} onValueChange={(value) => updateQuery({ tab: value }, { tab: 'overview' })} className="space-y-4">
         <TabsList className="grid h-auto w-full grid-cols-2 gap-1 sm:grid-cols-5 sm:gap-0">
           <TabsTrigger value="overview">总览</TabsTrigger>
           <TabsTrigger value="growth">增长</TabsTrigger>

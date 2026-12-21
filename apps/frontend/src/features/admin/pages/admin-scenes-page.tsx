@@ -1,5 +1,6 @@
 import { useState, useEffect, useMemo, useRef, useCallback } from 'react'
 import { useNavigate, useSearchParams } from 'react-router-dom'
+import { readQueryInt, readQueryText, TOPIC_EDITOR_QUERY_KEYS, useAdminQueryPatch } from '@/features/admin/lib/admin-query'
 import {
   Plus, Trash2, Edit3, Search, Layers, MapPin,
   ChevronLeft, ChevronRight, ChevronsUpDown, X, Code2, Type, BookOpen,
@@ -231,6 +232,40 @@ const PACKAGE_TYPE_FILTERS: Array<{ id: Scene['packageType']; label: string }> =
 ]
 
 type PackageTypeFilter = Scene['packageType'] | 'all'
+
+const PACKAGE_TYPE_FILTER_IDS = new Set<PackageTypeFilter>(['all', ...PACKAGE_TYPE_FILTERS.map((item) => item.id)])
+
+function readPackageTypeFilter(value: string | null): PackageTypeFilter {
+  return value && PACKAGE_TYPE_FILTER_IDS.has(value as PackageTypeFilter) ? value as PackageTypeFilter : 'all'
+}
+
+function readPositiveInt(value: string | null, fallback: number) {
+  const parsed = Number(value)
+  return Number.isInteger(parsed) && parsed > 0 ? parsed : fallback
+}
+
+type LearningContentQueryPatch = {
+  type?: string | null
+  category?: string | null
+  group?: string | null
+  q?: string | null
+  page?: string | null
+  pageSize?: string | null
+}
+
+function applyLearningContentQuery(params: URLSearchParams, patch: LearningContentQueryPatch) {
+  const apply = (key: string, value: string | null | undefined, omit?: string) => {
+    if (value === undefined) return
+    if (!value || value === omit) params.delete(key)
+    else params.set(key, value)
+  }
+  apply('type', patch.type, 'all')
+  apply('category', patch.category)
+  apply('group', patch.group)
+  apply('q', patch.q)
+  apply('page', patch.page, '1')
+  apply('pageSize', patch.pageSize, '20')
+}
 
 // ─── Category Dialog ────────────────────────────────────────
 
@@ -739,6 +774,7 @@ function TrainingTopicDialog({
   const [form, setForm] = useState<any>({})
   const [saving, setSaving] = useState(false)
   const [activeTab, setActiveTab] = useState('basic')
+  const { searchParams, updateQuery } = useAdminQueryPatch()
   const [topicPickerOpen, setTopicPickerOpen] = useState(false)
   const [topicPickerSearch, setTopicPickerSearch] = useState('')
   const [topicPickerPage, setTopicPickerPage] = useState(1)
@@ -773,10 +809,10 @@ function TrainingTopicDialog({
   }, [suggestions])
   const [stories, setStories] = useState<StoryData[]>([])
   const [storiesLoading, setStoriesLoading] = useState(false)
-  const [storySearch, setStorySearch] = useState('')
-  const [storyType, setStoryType] = useState('all')
-  const [storyPage, setStoryPage] = useState(1)
-  const [storyPageSize, setStoryPageSize] = useState(20)
+  const storySearch = readQueryText(searchParams.get('storyQ'))
+  const storyType = readQueryText(searchParams.get('storyType'), 'all')
+  const storyPage = readQueryInt(searchParams.get('storyPage'), 1)
+  const storyPageSize = readQueryInt(searchParams.get('storyPageSize'), 20)
   const [storyTotal, setStoryTotal] = useState(0)
   const storiesLoadedRef = useRef(false)
   const nextInitialTabRef = useRef<TopicEditorTab>('basic')
@@ -926,8 +962,6 @@ function TrainingTopicDialog({
       setForm(nextForm)
       savedFormSnapshotRef.current = serializeTrainingTopicForm(nextForm)
     }
-    setStorySearch('')
-    setStoryType('all')
     setSuggestions(null)
     setSupportSuggestions({ pattern: null, chunk: null })
     setActiveTab(initialTab === 'basic' ? nextInitialTabRef.current : initialTab)
@@ -1056,20 +1090,24 @@ function TrainingTopicDialog({
   const storyTotalPages = Math.max(1, Math.ceil(storyTotal / storyPageSize))
 
   // 切换到 Ink 故事 tab 时才懒加载
-  const loadStoriesIfNeeded = (page = 1) => {
-    if (!storiesLoadedRef.current && page === 1) {
-      storiesLoadedRef.current = true
-    }
+  const loadStoriesIfNeeded = (page = storyPage) => {
+    storiesLoadedRef.current = true
     setStoriesLoading(true)
     listStories({ page, pageSize: storyPageSize })
       .then((res) => {
         setStories(res.items)
         setStoryTotal(res.total)
-        setStoryPage(res.page)
       })
       .catch(() => toast.error('Ink 故事加载失败'))
       .finally(() => setStoriesLoading(false))
   }
+
+  useEffect(() => {
+    if (!open || activeTab !== 'ink') return
+    loadStoriesIfNeeded(storyPage)
+    // Reload when the ink tab is visible and pagination query changes.
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, [open, activeTab, storyPage, storyPageSize])
 
   const selectedStory = useMemo(
     () => stories.find((story) => story.id === form.inkScriptId) ?? null,
@@ -1384,19 +1422,29 @@ function TrainingTopicDialog({
     }
     setGeneratingLanguageMaterials(true)
     try {
-      const result = await generateTopicLanguageMaterials(topicId, { text, difficulty: form.difficulty ?? 'L2' })
-      if (!result.patterns.length && !result.chunks.length) {
-        toast.info('未从文本中识别出可复用的句型或句块')
+      const result = await generateTopicLanguageMaterials(topicId, {
+        text,
+        teachingMarkdown: form.teachingMarkdown ?? '',
+        difficulty: form.difficulty ?? 'L2',
+      })
+      const vocabulary = result.vocabulary ?? []
+      const skippedCount = result.skipped?.length ?? 0
+      if (!vocabulary.length && !result.patterns.length && !result.chunks.length) {
+        toast.info(skippedCount
+          ? `没有可新增的材料，已跳过 ${skippedCount} 个本包已认领项`
+          : '未从教学文档中识别出可复用的词汇、句块或句型')
         return
       }
+      setVocabPool((current) => mergeById(current, vocabulary))
       setCreatedPatterns((current) => mergeById(current, result.patterns))
       setCreatedChunks((current) => mergeById(current, result.chunks as Chunk[]))
       setForm((current: any) => ({
         ...current,
+        vocabIds: [...new Set([...(current.vocabIds ?? []), ...vocabulary.map((item) => item.id)])],
         patternIds: [...new Set([...(current.patternIds ?? []), ...result.patterns.map((item) => item.id)])],
         chunkIds: [...new Set([...(current.chunkIds ?? []), ...result.chunks.map((item) => item.id)])],
       }))
-      toast.success(`已关联 ${result.patterns.length} 个句型、${result.chunks.length} 个句块`)
+      toast.success(`已关联 ${vocabulary.length} 个词汇、${result.chunks.length} 个句块、${result.patterns.length} 个句型${skippedCount ? `，跳过 ${skippedCount} 个本包已认领材料` : ''}`)
     } catch (error: any) {
       toast.error(error?.message || '文本生成语言材料失败')
       throw error
@@ -1633,7 +1681,7 @@ function TrainingTopicDialog({
             </div>
           </div>
         </DialogHeader>
-        <Tabs value={activeTab} onValueChange={(v) => { setActiveTab(v); onTabChange?.(v); if (v === 'ink') loadStoriesIfNeeded() }} className="flex min-h-0 flex-1 flex-col">
+        <Tabs value={activeTab} onValueChange={(v) => { setActiveTab(v); onTabChange?.(v) }} className="flex min-h-0 flex-1 flex-col">
           <div className={cn('shrink-0 border-b bg-muted/20 px-5', activeTab === 'teaching' || activeTab === 'warmup' ? 'py-1.5' : 'py-2.5')}>
             <TabsList className="h-9 w-full justify-start overflow-x-auto bg-background/80">
               <TabsTrigger value="basic" className="gap-1.5">
@@ -2085,7 +2133,7 @@ function TrainingTopicDialog({
                       <Input
                         className="pl-9"
                         value={storySearch}
-                        onChange={(e) => setStorySearch(e.target.value)}
+                        onChange={(e) => updateQuery({ storyQ: e.target.value }, { storyType: 'all', storyPageSize: '20' })}
                         placeholder="搜索标题、key、类型或已绑定话题"
                       />
                     </div>
@@ -2093,11 +2141,11 @@ function TrainingTopicDialog({
                   <div className="space-y-2">
                     <Label>类型筛选</Label>
                     <div className="flex flex-wrap gap-2">
-                      <Button type="button" size="sm" variant={storyType === 'all' ? 'default' : 'outline'} onClick={() => setStoryType('all')}>
+                      <Button type="button" size="sm" variant={storyType === 'all' ? 'default' : 'outline'} onClick={() => updateQuery({ storyType: 'all' }, { storyType: 'all', storyPageSize: '20' })}>
                         全部
                       </Button>
                       {storyTypes.map((type) => (
-                        <Button key={type} type="button" size="sm" variant={storyType === type ? 'default' : 'outline'} onClick={() => setStoryType(type)}>
+                        <Button key={type} type="button" size="sm" variant={storyType === type ? 'default' : 'outline'} onClick={() => updateQuery({ storyType: type }, { storyType: 'all', storyPageSize: '20' })}>
                           {storyTypeLabel(type)}
                         </Button>
                       ))}
@@ -2186,8 +2234,8 @@ function TrainingTopicDialog({
                     total={storyTotal}
                     page={storyPage}
                     pageSize={storyPageSize}
-                    onPageChange={(p) => loadStoriesIfNeeded(p)}
-                    onPageSizeChange={(size) => { setStoryPageSize(size); setStoryPage(1); loadStoriesIfNeeded(1) }}
+                    onPageChange={(p) => updateQuery({ storyPage: p }, { storyType: 'all', storyPageSize: '20' })}
+                    onPageSizeChange={(size) => updateQuery({ storyPageSize: size, storyPage: 1 }, { storyType: 'all', storyPageSize: '20' })}
                   />
                 </div>
               </div>
@@ -2355,8 +2403,18 @@ function SceneDetailView({ sceneId, onBack, chunks }: { sceneId: string; onBack:
   const requestedTopicIdRef = useRef<string | null>(null)
   const [storyDialog, setStoryDialog] = useState(false)
   const [editStoryEpisode, setEditStoryEpisode] = useState<StoryEpisode | null>(null)
-  const [topicPage, setTopicPage] = useState(1)
-  const [topicPageSize, setTopicPageSize] = useState(10)
+  const topicPage = readPositiveInt(searchParams.get('topicPage'), 1)
+  const topicPageSize = readPositiveInt(searchParams.get('topicPageSize'), 10)
+  const updateTopicQuery = (patch: Record<string, string | number | null>) => {
+    const next = new URLSearchParams(searchParams)
+    for (const [key, raw] of Object.entries(patch)) {
+      const value = raw == null ? '' : String(raw)
+      const fallback = key === 'topicPage' ? '1' : key === 'topicPageSize' ? '10' : ''
+      if (!value || value === fallback) next.delete(key)
+      else next.set(key, value)
+    }
+    setSearchParams(next, { replace: true })
+  }
   const [materialsLoading, setMaterialsLoading] = useState(false)
   const [qualityDialog, setQualityDialog] = useState(false)
   const [batchGenerating, setBatchGenerating] = useState(false)
@@ -2406,7 +2464,12 @@ function SceneDetailView({ sceneId, onBack, chunks }: { sceneId: string; onBack:
   }
 
   useEffect(() => { void loadScene() }, [sceneId])
-  useEffect(() => { setTopicPage(1) }, [sceneId])
+  const topicSceneRef = useRef(sceneId)
+  useEffect(() => {
+    if (topicSceneRef.current === sceneId) return
+    topicSceneRef.current = sceneId
+    updateTopicQuery({ topicPage: 1 })
+  }, [sceneId])
   useEffect(() => { void loadTopics() }, [sceneId, topicPage, topicPageSize])
 
   const topicTotalPages = getTotalPages(topicTotal, topicPageSize)
@@ -2461,9 +2524,7 @@ function SceneDetailView({ sceneId, onBack, chunks }: { sceneId: string; onBack:
       next.set('dialog', 'topic')
       next.set('tab', linkedTab)
     } else {
-      next.delete('topicId')
-      next.delete('dialog')
-      next.delete('tab')
+      for (const key of TOPIC_EDITOR_QUERY_KEYS) next.delete(key)
     }
     setSearchParams(next, { replace: true })
   }
@@ -2749,8 +2810,8 @@ function SceneDetailView({ sceneId, onBack, chunks }: { sceneId: string; onBack:
               total={topicTotal}
               page={Math.min(topicPage, topicTotalPages)}
               pageSize={topicPageSize}
-              onPageChange={setTopicPage}
-              onPageSizeChange={(size) => { setTopicPageSize(size); setTopicPage(1) }}
+              onPageChange={(nextPage) => updateTopicQuery({ topicPage: nextPage })}
+              onPageSizeChange={(size) => updateTopicQuery({ topicPageSize: size, topicPage: 1 })}
               className="gap-2 px-3 py-2"
             />
           </CardContent>
@@ -2881,12 +2942,19 @@ export function AdminScenesPage() {
   const [deletePackageTarget, setDeletePackageTarget] = useState<Scene | null>(null)
   const [deletingPackage, setDeletingPackage] = useState(false)
   const [loading, setLoading] = useState(true)
-  const [search, setSearch] = useState('')
-  const [selectedCat, setSelectedCat] = useState<string | null>(null)
-  const [selectedPackageType, setSelectedPackageType] = useState<PackageTypeFilter>('all')
-  const [selectedGroup, setSelectedGroup] = useState<string | null>(null)
-  const [page, setPage] = useState(1)
-  const [pageSize, setPageSize] = useState(20)
+  const selectedPackageType = readPackageTypeFilter(searchParams.get('type'))
+  const selectedCat = searchParams.get('category')
+  const selectedGroup = searchParams.get('group')
+  const search = searchParams.get('q') ?? ''
+  const page = readPositiveInt(searchParams.get('page'), 1)
+  const pageSize = readPositiveInt(searchParams.get('pageSize'), 20)
+  const updateListQuery = useCallback((patch: LearningContentQueryPatch) => {
+    setSearchParams((current) => {
+      const next = new URLSearchParams(current)
+      applyLearningContentQuery(next, patch)
+      return next
+    }, { replace: true })
+  }, [setSearchParams])
 
   const [catDialog, setCatDialog] = useState(false)
   const [editCat, setEditCat] = useState<SceneCategory | null>(null)
@@ -2950,12 +3018,17 @@ export function AdminScenesPage() {
   useEffect(() => { load() }, [selectedCat, selectedPackageType])
   // 详情视图以 URL 的 sceneId 为唯一数据源，避免 state 与 URL 异步竞争导致返回后页面不切换
   const detailSceneId = searchParams.get('sceneId')
-  useEffect(() => { setPage(1) }, [search, selectedCat, selectedPackageType, selectedGroup])
   useEffect(() => {
-    if (selectedCat && !categories.some((category) => category.id === selectedCat)) {
-      setSelectedCat(null)
+    const rawType = searchParams.get('type')
+    if (rawType && readPackageTypeFilter(rawType) === 'all' && rawType !== 'all') {
+      updateListQuery({ type: null })
     }
-  }, [categories, selectedCat])
+  }, [searchParams, updateListQuery])
+  useEffect(() => {
+    if (selectedCat && categories.length > 0 && !categories.some((category) => category.id === selectedCat)) {
+      updateListQuery({ category: null, page: null })
+    }
+  }, [categories, selectedCat, updateListQuery])
 
   const groupNameById = useMemo(() => {
     const map = new Map<string, string>()
@@ -2983,10 +3056,10 @@ export function AdminScenesPage() {
     return groups.filter((group) => group.items?.some((item) => sceneIds.has(item.sceneId)))
   }, [groups, scenes])
   useEffect(() => {
-    if (selectedGroup && !availableGroups.some((group) => group.id === selectedGroup)) {
-      setSelectedGroup(null)
+    if (selectedGroup && availableGroups.length > 0 && !availableGroups.some((group) => group.id === selectedGroup)) {
+      updateListQuery({ group: null, page: null })
     }
-  }, [availableGroups, selectedGroup])
+  }, [availableGroups, selectedGroup, updateListQuery])
 
   const totalPages = getTotalPages(filteredScenes.length, pageSize)
   const pageItems = getPageItems(filteredScenes, Math.min(page, totalPages), pageSize)
@@ -2996,7 +3069,7 @@ export function AdminScenesPage() {
       <div className="flex flex-col gap-3">
         <SceneDetailView sceneId={detailSceneId} onBack={() => {
           const next = new URLSearchParams(searchParams)
-          for (const key of ['sceneId', 'topicId', 'dialog', 'tab']) next.delete(key)
+          for (const key of ['sceneId', 'topicPage', 'topicPageSize', ...TOPIC_EDITOR_QUERY_KEYS]) next.delete(key)
           setSearchParams(next, { replace: true })
         }} chunks={chunks} />
       </div>
@@ -3016,9 +3089,12 @@ export function AdminScenesPage() {
             id="package-type-filter"
             value={selectedPackageType}
             onChange={(event) => {
-              setSelectedPackageType(event.target.value as PackageTypeFilter)
-              setSelectedCat(null)
-              setSelectedGroup(null)
+              updateListQuery({
+                type: event.target.value,
+                category: null,
+                group: null,
+                page: null,
+              })
             }}
           >
             <option value="all">全部类型</option>
@@ -3034,7 +3110,10 @@ export function AdminScenesPage() {
                 id="category-filter"
                 value={selectedCat ?? 'all'}
                 disabled={categories.length === 0}
-                onChange={(event) => setSelectedCat(event.target.value === 'all' ? null : event.target.value)}
+                onChange={(event) => updateListQuery({
+                  category: event.target.value === 'all' ? null : event.target.value,
+                  page: null,
+                })}
               >
                 <option value="all">全部主题</option>
                 {categories.map((category) => (
@@ -3071,7 +3150,7 @@ export function AdminScenesPage() {
               onClick={async () => {
                 if (!selectedCat || !confirm('确认删除？')) return
                 await deleteSceneCategory(selectedCat)
-                setSelectedCat(null)
+                updateListQuery({ category: null, page: null })
                 await load()
               }}
             >
@@ -3085,7 +3164,10 @@ export function AdminScenesPage() {
             value={selectedGroup ?? 'all'}
             disabled={availableGroups.length === 0}
             aria-label="按所属系列筛选"
-            onChange={(event) => setSelectedGroup(event.target.value === 'all' ? null : event.target.value)}
+            onChange={(event) => updateListQuery({
+              group: event.target.value === 'all' ? null : event.target.value,
+              page: null,
+            })}
           >
             <option value="all">
               {availableGroups.length === 0 ? '当前筛选下没有系列' : '全部系列'}
@@ -3107,9 +3189,7 @@ export function AdminScenesPage() {
             variant="ghost"
             disabled={selectedPackageType === 'all' && !selectedCat && !selectedGroup}
             onClick={() => {
-              setSelectedPackageType('all')
-              setSelectedCat(null)
-              setSelectedGroup(null)
+              updateListQuery({ type: null, category: null, group: null, page: null })
             }}
           >
             <X data-icon="inline-start" />
@@ -3180,7 +3260,7 @@ export function AdminScenesPage() {
                       onClick={() => {
                         const next = new URLSearchParams(searchParams)
                         next.set('sceneId', s.id)
-                        for (const key of ['topicId', 'dialog', 'tab']) next.delete(key)
+                        for (const key of TOPIC_EDITOR_QUERY_KEYS) next.delete(key)
                         setSearchParams(next, { replace: true })
                       }}
                     >
@@ -3318,8 +3398,8 @@ export function AdminScenesPage() {
             total={filteredScenes.length}
             page={Math.min(page, totalPages)}
             pageSize={pageSize}
-            onPageChange={setPage}
-            onPageSizeChange={(size) => { setPageSize(size); setPage(1) }}
+            onPageChange={(nextPage) => updateListQuery({ page: String(nextPage) })}
+            onPageSizeChange={(size) => updateListQuery({ pageSize: String(size), page: null })}
           />
         </CardContent>
       </Card>

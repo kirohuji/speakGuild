@@ -1,10 +1,16 @@
 import { IsString, IsOptional, IsInt, IsArray, ArrayMaxSize, MaxLength } from 'class-validator';
 
-/** 从管理员提供的文本提炼句型与句块，并直接关联当前话题。 */
+/** 从教学文档和可选补充文本提炼词汇、句块与句型，并关联当前话题。 */
 export class GenerateTopicLanguageMaterialsDto {
+  @IsOptional()
   @IsString()
   @MaxLength(12000)
-  text: string;
+  text?: string;
+
+  @IsOptional()
+  @IsString()
+  @MaxLength(20000)
+  teachingMarkdown?: string;
 
   @IsOptional()
   @IsString()

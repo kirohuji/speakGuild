@@ -1,5 +1,6 @@
 import { useState, useEffect, useCallback, useMemo, useRef, type ReactNode } from 'react'
 import { useSearchParams } from 'react-router-dom'
+import { readQueryInt, readQueryText } from '@/features/admin/lib/admin-query'
 import {
   Search, Plus, Trash2, Edit3, BookOpen, Sparkles, Loader2,
   Type, Code2, ChevronLeft, ChevronRight, Play, Pause, Upload, Globe, Volume2,
@@ -269,6 +270,13 @@ type LibraryQueryPatch = {
   group?: string | null
   scene?: string | null
   topic?: string | null
+  q?: string | null
+  page?: string | null
+  pageSize?: string | null
+  match?: string | null
+  difficulty?: string | null
+  tag?: string | null
+  pronunciation?: string | null
 }
 
 function readHashSearchParams() {
@@ -290,6 +298,46 @@ function applyLibraryQuery(params: URLSearchParams, patch: LibraryQueryPatch) {
   apply('group', patch.group)
   apply('scene', patch.scene)
   apply('topic', patch.topic)
+  apply('q', patch.q)
+  apply('page', patch.page, '1')
+  apply('pageSize', patch.pageSize)
+  apply('match', patch.match, 'fuzzy')
+  apply('difficulty', patch.difficulty)
+  apply('tag', patch.tag)
+  apply('pronunciation', patch.pronunciation)
+}
+
+function useLibraryListQuery(defaultPageSize: number) {
+  const [searchParams, setSearchParams] = useSearchParams()
+  const search = readQueryText(searchParams.get('q'))
+  const page = readQueryInt(searchParams.get('page'), 1)
+  const pageSize = readQueryInt(searchParams.get('pageSize'), defaultPageSize)
+  const difficulty = readQueryText(searchParams.get('difficulty'))
+  const matchType = searchParams.get('match') === 'exact' ? 'exact' as const : 'fuzzy' as const
+  const tag = readQueryText(searchParams.get('tag'))
+  const pronunciationRaw = searchParams.get('pronunciation')
+  const pronunciationStatus = pronunciationRaw === 'missing-phonetic' || pronunciationRaw === 'missing-audio' || pronunciationRaw === 'incomplete'
+    ? pronunciationRaw
+    : '' as const
+
+  const updateList = useCallback((patch: Record<string, string | number | null>) => {
+    setSearchParams(() => {
+      const next = readHashSearchParams()
+      for (const [key, raw] of Object.entries(patch)) {
+        const value = raw == null ? '' : String(raw).trim()
+        const fallback = key === 'page' ? '1' : key === 'pageSize' ? String(defaultPageSize) : key === 'match' ? 'fuzzy' : ''
+        if (!value || value === fallback) next.delete(key)
+        else next.set(key, value)
+      }
+      return next
+    }, { replace: true })
+  }, [defaultPageSize, setSearchParams])
+
+  const setPage = useCallback((nextPage: number) => {
+    updateList({ page: nextPage })
+  }, [updateList])
+
+  return { search, page, pageSize, difficulty, matchType, tag, pronunciationStatus, updateList, setPage }
 }
 
 function emptyLibraryText(kind: '词汇' | '句块' | '句式', scope: LibraryScope) {
@@ -505,7 +553,16 @@ export function AdminContentLibraryPage() {
         onClear={clearScope}
       />
 
-      <Tabs value={tab} onValueChange={(value) => updateQuery({ tab: readLibraryTab(value) })}>
+      <Tabs value={tab} onValueChange={(value) => updateQuery({
+        tab: readLibraryTab(value),
+        q: null,
+        page: null,
+        pageSize: null,
+        match: null,
+        difficulty: null,
+        tag: null,
+        pronunciation: null,
+      })}>
         <TabsList>
           <TabsTrigger value="vocabularies"><BookOpen className="mr-1.5 size-4" />词汇</TabsTrigger>
           <TabsTrigger value="chunks"><Type className="mr-1.5 size-4" />句块 Chunk</TabsTrigger>
@@ -531,17 +588,11 @@ export function AdminContentLibraryPage() {
 // ═══════════════════════════════════════════════════════════════
 
 function VocabularyTab({ scope }: { scope: LibraryScope }) {
+  const { search, page, pageSize, difficulty, matchType, tag, pronunciationStatus, updateList, setPage } = useLibraryListQuery(20)
   const [data, setData] = useState<api.PaginatedResult<api.VocabularyFull> | null>(null)
   const [loading, setLoading] = useState(true)
-  const [search, setSearch] = useState('')
-  const [matchType, setMatchType] = useState<'fuzzy' | 'exact'>('fuzzy')
-  const [difficulty, setDifficulty] = useState('')
-  const [tag, setTag] = useState('')
   const [availableTags, setAvailableTags] = useState<Array<{ tag: string; count: number }>>([])
-  const [pronunciationStatus, setPronunciationStatus] = useState<'' | 'missing-phonetic' | 'missing-audio' | 'incomplete'>('')
   const [screen, setScreen] = useState<{ mode: LibraryBatchMode; fields: LibraryBatchField[] } | null>(null)
-  const [page, setPage] = useState(1)
-  const [pageSize, setPageSize] = useState(20)
   const [dialogOpen, setDialogOpen] = useState(false)
   const [editing, setEditing] = useState<api.VocabularyFull | null>(null)
 
@@ -659,18 +710,18 @@ function VocabularyTab({ scope }: { scope: LibraryScope }) {
           <div className="relative min-w-[220px] flex-1 sm:max-w-xs">
             <Search className="absolute left-3 top-1/2 -translate-y-1/2 size-4 text-muted-foreground" />
             <Input className="pl-9" placeholder="搜索词汇..." value={search}
-              onChange={(e) => { setSearch(e.target.value); setPage(1) }} />
+              onChange={(e) => updateList({ q: e.target.value, page: 1 })} />
           </div>
           <ToggleGroup type="single" size="sm" variant="outline" value={matchType}
-            onValueChange={(v) => { if (v) { setMatchType(v as 'fuzzy' | 'exact'); setPage(1) } }}>
+            onValueChange={(v) => { if (v) updateList({ match: v, page: 1 }) }}>
             <ToggleGroupItem value="fuzzy" title="包含关键字即命中">模糊</ToggleGroupItem>
             <ToggleGroupItem value="exact" title="单词或释义完全一致才命中">精确</ToggleGroupItem>
           </ToggleGroup>
-          <Select value={difficulty} onChange={(e) => { setDifficulty(e.target.value); setPage(1) }} className="w-28">
+          <Select value={difficulty} onChange={(e) => updateList({ difficulty: e.target.value, page: 1 })} className="w-28">
             <option value="">全部等级</option>
             {DIFFICULTIES.map(d => <option key={d} value={d}>{d}</option>)}
           </Select>
-          <Select value={tag} onChange={(e) => { setTag(e.target.value); setPage(1) }} className="w-44">
+          <Select value={tag} onChange={(e) => updateList({ tag: e.target.value, page: 1 })} className="w-44">
             <option value="">全部标签</option>
             <option value="oxford-5k">oxford-5k</option>
             {availableTags
@@ -679,7 +730,7 @@ function VocabularyTab({ scope }: { scope: LibraryScope }) {
                 <option key={item.tag} value={item.tag}>{item.tag}（{item.count}）</option>
               ))}
           </Select>
-          <Select value={pronunciationStatus} onChange={(e) => { setPronunciationStatus(e.target.value as typeof pronunciationStatus); setPage(1) }} className="w-40">
+          <Select value={pronunciationStatus} onChange={(e) => updateList({ pronunciation: e.target.value, page: 1 })} className="w-40">
             <option value="">全部发音状态</option>
             <option value="incomplete">音标或发音缺失</option>
             <option value="missing-phonetic">缺音标（美/英任一）</option>
@@ -785,7 +836,7 @@ function VocabularyTab({ scope }: { scope: LibraryScope }) {
             </table>
           </div>}
           <AdminPagination total={data?.total ?? 0} page={Math.min(page, totalPages)} pageSize={pageSize}
-            onPageChange={setPage} onPageSizeChange={(s) => { setPageSize(s); setPage(1) }} />
+            onPageChange={setPage} onPageSizeChange={(s) => updateList({ pageSize: s, page: 1 })} />
         </CardContent>
       </Card>
 
@@ -820,12 +871,9 @@ function VocabularyTab({ scope }: { scope: LibraryScope }) {
 // ═══════════════════════════════════════════════════════════════
 
 function ChunkTab({ scope }: { scope: LibraryScope }) {
+  const { search, page, pageSize, difficulty, updateList, setPage } = useLibraryListQuery(100)
   const [data, setData] = useState<api.PaginatedResult<api.ChunkFull> | null>(null)
   const [loading, setLoading] = useState(true)
-  const [search, setSearch] = useState('')
-  const [difficulty, setDifficulty] = useState('')
-  const [page, setPage] = useState(1)
-  const [pageSize, setPageSize] = useState(100)
   const [dialogOpen, setDialogOpen] = useState(false)
   const [editing, setEditing] = useState<api.ChunkFull | null>(null)
   const [screen, setScreen] = useState<{ mode: LibraryBatchMode; fields: LibraryBatchField[] } | null>(null)
@@ -872,9 +920,9 @@ function ChunkTab({ scope }: { scope: LibraryScope }) {
           <div className="relative min-w-[220px] flex-1 sm:max-w-xs">
             <Search className="absolute left-3 top-1/2 -translate-y-1/2 size-4 text-muted-foreground" />
             <Input className="pl-9" placeholder="搜索句块..." value={search}
-              onChange={(e) => { setSearch(e.target.value); setPage(1) }} />
+              onChange={(e) => updateList({ q: e.target.value, page: 1 })} />
           </div>
-          <Select value={difficulty} onChange={(e) => { setDifficulty(e.target.value); setPage(1) }} className="w-28">
+          <Select value={difficulty} onChange={(e) => updateList({ difficulty: e.target.value, page: 1 })} className="w-28">
             <option value="">全部等级</option>
             {DIFFICULTIES.map(d => <option key={d} value={d}>{d}</option>)}
           </Select>
@@ -950,7 +998,7 @@ function ChunkTab({ scope }: { scope: LibraryScope }) {
             </table>
           </div>}
           <AdminPagination total={data?.total ?? 0} page={Math.min(page, totalPages)} pageSize={pageSize}
-            onPageChange={setPage} onPageSizeChange={(s) => { setPageSize(s); setPage(1) }} />
+            onPageChange={setPage} onPageSizeChange={(s) => updateList({ pageSize: s, page: 1 })} />
         </CardContent>
       </Card>
 
@@ -982,12 +1030,9 @@ function ChunkTab({ scope }: { scope: LibraryScope }) {
 // ═══════════════════════════════════════════════════════════════
 
 function PatternTab({ scope }: { scope: LibraryScope }) {
+  const { search, page, pageSize, difficulty, updateList, setPage } = useLibraryListQuery(20)
   const [data, setData] = useState<api.PaginatedResult<api.SentencePatternFull> | null>(null)
   const [loading, setLoading] = useState(true)
-  const [search, setSearch] = useState('')
-  const [difficulty, setDifficulty] = useState('')
-  const [page, setPage] = useState(1)
-  const [pageSize, setPageSize] = useState(20)
   const [dialogOpen, setDialogOpen] = useState(false)
   const [editing, setEditing] = useState<api.SentencePatternFull | null>(null)
   const [screen, setScreen] = useState<{ mode: LibraryBatchMode; fields: LibraryBatchField[] } | null>(null)
@@ -1051,9 +1096,9 @@ function PatternTab({ scope }: { scope: LibraryScope }) {
           <div className="relative min-w-[220px] flex-1 sm:max-w-xs">
             <Search className="absolute left-3 top-1/2 -translate-y-1/2 size-4 text-muted-foreground" />
             <Input className="pl-9" placeholder="搜索句式..." value={search}
-              onChange={(e) => { setSearch(e.target.value); setPage(1) }} />
+              onChange={(e) => updateList({ q: e.target.value, page: 1 })} />
           </div>
-          <Select value={difficulty} onChange={(e) => { setDifficulty(e.target.value); setPage(1) }} className="w-28">
+          <Select value={difficulty} onChange={(e) => updateList({ difficulty: e.target.value, page: 1 })} className="w-28">
             <option value="">全部等级</option>
             {DIFFICULTIES.map(d => <option key={d} value={d}>{d}</option>)}
           </Select>
@@ -1129,7 +1174,7 @@ function PatternTab({ scope }: { scope: LibraryScope }) {
             </table>
           </div>}
           <AdminPagination total={data?.total ?? 0} page={Math.min(page, totalPages)} pageSize={pageSize}
-            onPageChange={setPage} onPageSizeChange={(s) => { setPageSize(s); setPage(1) }} />
+            onPageChange={setPage} onPageSizeChange={(s) => updateList({ pageSize: s, page: 1 })} />
         </CardContent>
       </Card>
 

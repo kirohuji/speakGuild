@@ -27,6 +27,7 @@ import {
   resolveFileAssetUrl,
 } from '@/lib/file-asset-reference'
 import { AdminPagination } from './admin-pagination'
+import { readQueryInt, useAdminQueryPatch } from '@/features/admin/lib/admin-query'
 import { useAuth } from '@/providers/auth-provider'
 
 /** 支持的角色状态预设 */
@@ -83,8 +84,9 @@ export function CharactersTab({ onCharactersChange }: CharactersTabProps) {
   const [dialogOpen, setDialogOpen] = useState(false)
   const [editItem, setEditItem] = useState<GameCharacter | null>(null)
   const [saving, setSaving] = useState(false)
-  const [page, setPage] = useState(1)
-  const [pageSize, setPageSize] = useState(20)
+  const { searchParams, updateQuery } = useAdminQueryPatch()
+  const page = readQueryInt(searchParams.get('page'), 1)
+  const pageSize = readQueryInt(searchParams.get('pageSize'), 20)
   const [total, setTotal] = useState(0)
 
   // Form
@@ -390,8 +392,8 @@ export function CharactersTab({ onCharactersChange }: CharactersTabProps) {
         total={total}
         page={page}
         pageSize={pageSize}
-        onPageChange={setPage}
-        onPageSizeChange={(size) => { setPageSize(size); setPage(1) }}
+        onPageChange={(nextPage) => updateQuery({ page: nextPage }, { pageSize: '20' })}
+        onPageSizeChange={(size) => updateQuery({ pageSize: size, page: 1 }, { pageSize: '20' })}
       />
 
       {/* Create/Edit Dialog */}

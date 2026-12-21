@@ -2,6 +2,7 @@ import { toast } from 'sonner'
 import { MembershipEditor } from '@/features/admin/components/membership-editor'
 import React, { useEffect, useState, useCallback } from 'react'
 import { useNavigate } from 'react-router-dom'
+import { readQueryInt, readQueryText, useAdminQueryPatch } from '@/features/admin/lib/admin-query'
 import {
   Users, Search, Crown, Shield, ShieldAlert,
   Loader2, ArrowLeft, Calendar, Mail, Ban, CreditCard,
@@ -45,12 +46,13 @@ export function AdminMembersPage() {
   const navigate = useNavigate()
   const { session } = useAuth()
 
+  const { searchParams, updateQuery } = useAdminQueryPatch()
+  const page = readQueryInt(searchParams.get('page'), 1)
+  const pageSize = readQueryInt(searchParams.get('pageSize'), 10)
+  const keyword = readQueryText(searchParams.get('q'))
   const [data, setData] = useState<AdminMembersResult | null>(null)
   const [isLoading, setIsLoading] = useState(true)
-  const [page, setPage] = useState(1)
-  const [pageSize, setPageSize] = useState(10)
-  const [keyword, setKeyword] = useState('')
-  const [searchInput, setSearchInput] = useState('')
+  const [searchInput, setSearchInput] = useState(keyword)
 
   const fetchMembers = useCallback(async () => {
     setIsLoading(true)
@@ -68,6 +70,8 @@ export function AdminMembersPage() {
     fetchMembers()
   }, [fetchMembers])
 
+  useEffect(() => { setSearchInput(keyword) }, [keyword])
+
   if (session && session.user.role !== 'admin') {
     return (
       <div className="flex flex-col items-center justify-center py-20">
@@ -82,8 +86,7 @@ export function AdminMembersPage() {
   }
 
   const handleSearch = () => {
-    setPage(1)
-    setKeyword(searchInput)
+    updateQuery({ q: searchInput, page: 1 }, { pageSize: '10' })
   }
 
   const handleKeyDown = (e: React.KeyboardEvent) => {
@@ -175,7 +178,7 @@ export function AdminMembersPage() {
         </div>
         <Button onClick={handleSearch} size="sm">搜索</Button>
         {keyword && (
-          <Button variant="ghost" size="sm" onClick={() => { setSearchInput(''); setKeyword(''); setPage(1) }}>
+          <Button variant="ghost" size="sm" onClick={() => { setSearchInput(''); updateQuery({ q: null, page: 1 }, { pageSize: '10' }) }}>
             清除
           </Button>
         )}
@@ -224,8 +227,8 @@ export function AdminMembersPage() {
               page={Math.min(page, Math.max(1, totalPages))}
               pageSize={pageSize}
               pageSizes={[10, 20, 50]}
-              onPageChange={setPage}
-              onPageSizeChange={(size) => { setPageSize(size); setPage(1); }}
+              onPageChange={(nextPage) => updateQuery({ page: nextPage }, { pageSize: '10' })}
+              onPageSizeChange={(size) => updateQuery({ pageSize: size, page: 1 }, { pageSize: '10' })}
             />
           )}
         </CardContent>
@@ -235,7 +238,8 @@ export function AdminMembersPage() {
 }
 
 function MemberRow({ member, onRefresh }: { member: AdminMember; onRefresh: () => void }) {
-  const [detailOpen, setDetailOpen] = useState(false)
+  const { searchParams, updateQuery } = useAdminQueryPatch()
+  const detailOpen = searchParams.get('userId') === member.userId
   const [cancelOpen, setCancelOpen] = useState(false)
   const [detail, setDetail] = useState<AdminMemberDetail | null>(null)
   const [detailLoading, setDetailLoading] = useState(false)
@@ -244,7 +248,7 @@ function MemberRow({ member, onRefresh }: { member: AdminMember; onRefresh: () =
   const isActive = member.status === 'active' && new Date(member.expiredAt) > new Date()
 
   const openDetail = async () => {
-    setDetailOpen(true)
+    updateQuery({ userId: member.userId }, { pageSize: '10' })
     setDetailLoading(true)
     try {
       const d = await getMemberDetail(member.userId)
@@ -256,12 +260,24 @@ function MemberRow({ member, onRefresh }: { member: AdminMember; onRefresh: () =
     }
   }
 
+  const closeDetail = () => {
+    updateQuery({ userId: null }, { pageSize: '10' })
+    setDetail(null)
+  }
+
+  useEffect(() => {
+    if (!detailOpen || detail?.user.id === member.userId) return
+    void openDetail()
+    // Restore the member dialog from the route after refresh.
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, [detailOpen, member.userId])
+
   const handleCancel = async () => {
     setCancelling(true)
     try {
       await cancelMembership(member.userId)
       setCancelOpen(false)
-      setDetailOpen(false)
+      closeDetail()
       toast.success('已取消会员权益')
       onRefresh()
     } catch {
@@ -326,7 +342,7 @@ function MemberRow({ member, onRefresh }: { member: AdminMember; onRefresh: () =
       </tr>
 
       {/* 详情弹窗 */}
-      <Dialog open={detailOpen} onOpenChange={setDetailOpen}>
+      <Dialog open={detailOpen} onOpenChange={(open) => { if (!open) closeDetail() }}>
         <DialogContent className="sm:max-w-lg">
           <DialogHeader>
             <DialogTitle>会员详情</DialogTitle>

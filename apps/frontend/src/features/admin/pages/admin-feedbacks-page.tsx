@@ -21,6 +21,7 @@ import {
 import { MarkdownEditor } from '@/components/common/markdown-editor'
 import { cn } from '@/lib/cn'
 import { AdminPagination } from '@/features/admin/components/admin-pagination'
+import { readQueryInt, readQueryText, useAdminQueryPatch } from '@/features/admin/lib/admin-query'
 import { contentReviewApi, type ContentReviewRequest } from '../api-content-reviews'
 
 const STATUS_MAP: Record<string, { label: string; variant: 'outline' | 'secondary' | 'default' }> = {
@@ -153,12 +154,13 @@ function IssueCoordsPanel({ coords }: { coords?: ContentIssueCoords | null }) {
 }
 
 export function AdminFeedbacksPage() {
-  const [tab, setTab] = useState('feedbacks')
+  const { searchParams, updateQuery } = useAdminQueryPatch()
+  const tab = ['feedbacks', 'reviews', 'issues'].includes(searchParams.get('tab') ?? '') ? (searchParams.get('tab') as string) : 'feedbacks'
+  const filter = readQueryText(searchParams.get('status'))
+  const page = readQueryInt(searchParams.get('page'), 1)
+  const pageSize = readQueryInt(searchParams.get('pageSize'), 20)
   const [feedbacks, setFeedbacks] = useState<(FeedbackResult & { user?: { name: string; email: string } })[]>([])
   const [loading, setLoading] = useState(true)
-  const [filter, setFilter] = useState('')
-  const [page, setPage] = useState(1)
-  const [pageSize, setPageSize] = useState(20)
   const [total, setTotal] = useState(0)
   const [selected, setSelected] = useState<typeof feedbacks[0] | null>(null)
   const [replyText, setReplyText] = useState('')
@@ -169,10 +171,10 @@ export function AdminFeedbacksPage() {
 
   const [issues, setIssues] = useState<ContentIssueResult[]>([])
   const [issuesLoading, setIssuesLoading] = useState(false)
-  const [issueFilter, setIssueFilter] = useState('')
-  const [issueSurface, setIssueSurface] = useState('')
-  const [issuePage, setIssuePage] = useState(1)
-  const [issuePageSize, setIssuePageSize] = useState(20)
+  const issueFilter = readQueryText(searchParams.get('issueStatus'))
+  const issueSurface = readQueryText(searchParams.get('surface'))
+  const issuePage = readQueryInt(searchParams.get('issuePage'), 1)
+  const issuePageSize = readQueryInt(searchParams.get('issuePageSize'), 20)
   const [issueTotal, setIssueTotal] = useState(0)
   const [selectedIssue, setSelectedIssue] = useState<ContentIssueResult | null>(null)
   const [issueDetailLoading, setIssueDetailLoading] = useState(false)
@@ -314,7 +316,7 @@ export function AdminFeedbacksPage() {
         <p className="text-xs text-muted-foreground">用户反馈、创作者内容审核，以及练习/洞察内容纠错修复痕迹</p>
       </div>
 
-      <Tabs value={tab} onValueChange={setTab}>
+      <Tabs value={tab} onValueChange={(value) => updateQuery({ tab: value, page: 1, issuePage: 1 }, { tab: 'feedbacks', pageSize: '20', issuePageSize: '20' })}>
         <TabsList className="h-9 w-full justify-start overflow-x-auto bg-background/80">
           <TabsTrigger value="feedbacks" className="gap-1.5">
             <MessageSquare className="size-3.5" />
@@ -334,7 +336,7 @@ export function AdminFeedbacksPage() {
 
         <TabsContent value="feedbacks" className="mt-4 flex flex-col gap-4">
           <div className="flex gap-2">
-            <Select value={filter} onChange={(e) => { setFilter(e.target.value); setPage(1) }} className="w-40">
+            <Select value={filter} onChange={(e) => updateQuery({ status: e.target.value, page: 1 }, { pageSize: '20' })} className="w-40">
               <SelectItem value="">全部</SelectItem>
               <SelectItem value="pending">待处理</SelectItem>
               <SelectItem value="resolved">已解决</SelectItem>
@@ -437,7 +439,7 @@ export function AdminFeedbacksPage() {
           {!loading && total > 0 && (
             <div className="overflow-hidden rounded-lg border bg-card">
               <AdminPagination total={total} page={page} pageSize={pageSize} pageSizes={PAGE_SIZES}
-                onPageChange={setPage} onPageSizeChange={(size) => { setPageSize(size); setPage(1) }} />
+                onPageChange={(nextPage) => updateQuery({ page: nextPage }, { pageSize: '20' })} onPageSizeChange={(size) => updateQuery({ pageSize: size, page: 1 }, { pageSize: '20' })} />
             </div>
           )}
         </TabsContent>
@@ -480,7 +482,7 @@ export function AdminFeedbacksPage() {
 
         <TabsContent value="issues" className="mt-4 flex flex-col gap-4">
           <div className="flex flex-wrap gap-2">
-            <Select value={issueFilter} onChange={(e) => { setIssueFilter(e.target.value); setIssuePage(1) }} className="w-36">
+            <Select value={issueFilter} onChange={(e) => updateQuery({ issueStatus: e.target.value, issuePage: 1 }, { issuePageSize: '20' })} className="w-36">
               <SelectItem value="">全部状态</SelectItem>
               <SelectItem value="pending">待核实</SelectItem>
               <SelectItem value="verified">已核实</SelectItem>
@@ -488,7 +490,7 @@ export function AdminFeedbacksPage() {
               <SelectItem value="fixed">已修复</SelectItem>
               <SelectItem value="fix_failed">修复失败</SelectItem>
             </Select>
-            <Select value={issueSurface} onChange={(e) => { setIssueSurface(e.target.value); setIssuePage(1) }} className="w-36">
+            <Select value={issueSurface} onChange={(e) => updateQuery({ surface: e.target.value, issuePage: 1 }, { issuePageSize: '20' })} className="w-36">
               <SelectItem value="">全部场景</SelectItem>
               <SelectItem value="practice">练习题</SelectItem>
               <SelectItem value="insight">洞察</SelectItem>
@@ -556,8 +558,8 @@ export function AdminFeedbacksPage() {
                 page={issuePage}
                 pageSize={issuePageSize}
                 pageSizes={PAGE_SIZES}
-                onPageChange={setIssuePage}
-                onPageSizeChange={(size) => { setIssuePageSize(size); setIssuePage(1) }}
+                onPageChange={(nextPage) => updateQuery({ issuePage: nextPage }, { issuePageSize: '20' })}
+                onPageSizeChange={(size) => updateQuery({ issuePageSize: size, issuePage: 1 }, { issuePageSize: '20' })}
               />
             </div>
           )}

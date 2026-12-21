@@ -1,5 +1,7 @@
 import { useCallback, useEffect, useMemo, useState } from 'react';
-import { useNavigate, useSearchParams } from 'react-router-dom';
+import { useNavigate } from 'react-router-dom';
+import { readQueryInt, readQueryText, useAdminQueryPatch } from '@/features/admin/lib/admin-query';
+import { isCalendarDate, localDateKey } from '@/lib/date/calendar-date';
 import type { DateRange } from 'react-day-picker';
 import {
   ArrowLeft,
@@ -77,7 +79,6 @@ import {
   userInitials,
   userLabel,
 } from '@/features/admin/operation-log-display';
-import { localDateKey } from '@/lib/date/calendar-date';
 
 function FieldText({ primary, secondary }: { primary: string; secondary?: string | null }) {
   return (
@@ -220,19 +221,26 @@ function formatRangeLabel(range: DateRange | undefined) {
 export function AdminOperationLogsPage() {
   const { session } = useAuth();
   const navigate = useNavigate();
-  const [searchParams] = useSearchParams();
+  const { searchParams, updateQuery } = useAdminQueryPatch();
+  const page = readQueryInt(searchParams.get('page'), 1);
+  const pageSize = readQueryInt(searchParams.get('pageSize'), 20);
+  const action = readQueryText(searchParams.get('action'));
+  const keyword = readQueryText(searchParams.get('q'));
+  const fromKey = searchParams.get('from');
+  const toKey = searchParams.get('to');
+  const dateRange = useMemo<DateRange | undefined>(() => {
+    if (!isCalendarDate(fromKey)) return undefined;
+    const from = new Date(`${fromKey}T00:00:00`);
+    const to = isCalendarDate(toKey) ? new Date(`${toKey}T00:00:00`) : from;
+    return { from, to };
+  }, [fromKey, toKey]);
   const [data, setData] = useState<OperationLogsResult | null>(null);
   const [loading, setLoading] = useState(true);
-  const [page, setPage] = useState(1);
-  const [pageSize, setPageSize] = useState(20);
-  const [action, setAction] = useState('');
-  const [searchInput, setSearchInput] = useState('');
-  const [keyword, setKeyword] = useState('');
-  const [dateRange, setDateRange] = useState<DateRange | undefined>();
+  const [searchInput, setSearchInput] = useState(keyword);
   const [datePopoverOpen, setDatePopoverOpen] = useState(false);
   const [selected, setSelected] = useState<CollapsedOperationLogItem | null>(null);
 
-  const [filterUserId, setFilterUserId] = useState(() => searchParams.get('userId')?.trim() || '');
+  const filterUserId = readQueryText(searchParams.get('userId'));
   const [filterUserName, setFilterUserName] = useState(() => searchParams.get('userName')?.trim() || '');
   const [filterUserInput, setFilterUserInput] = useState('');
   const [filterUserResults, setFilterUserResults] = useState<SearchUserResult[]>([]);
@@ -270,13 +278,13 @@ export function AdminOperationLogsPage() {
     void fetchData();
   }, [fetchData]);
 
+  useEffect(() => { setSearchInput(keyword); }, [keyword]);
+
   useEffect(() => {
-    const userId = searchParams.get('userId')?.trim() || '';
-    if (!userId) return;
-    setFilterUserId(userId);
     const name = searchParams.get('userName')?.trim() || '';
     if (name) setFilterUserName(name);
-  }, [searchParams]);
+    if (!filterUserId) setFilterUserName('');
+  }, [filterUserId, searchParams]);
 
   const collapsed = useMemo(
     () => collapseAdjacentLogs(data?.list ?? []),
@@ -301,8 +309,7 @@ export function AdminOperationLogsPage() {
   }
 
   const handleSearch = () => {
-    setPage(1);
-    setKeyword(searchInput.trim());
+    updateQuery({ q: searchInput.trim(), page: 1 }, { pageSize: '20' });
   };
 
   const handleFilterUserSearch = async () => {
@@ -320,25 +327,22 @@ export function AdminOperationLogsPage() {
   };
 
   const selectFilterUser = (user: SearchUserResult) => {
-    setFilterUserId(user.id);
     setFilterUserName(user.name || user.email);
     setFilterUserInput('');
     setFilterUserResults([]);
     setFilterUserPopoverOpen(false);
-    setPage(1);
+    updateQuery({ userId: user.id, userName: user.name || user.email, page: 1 }, { pageSize: '20' });
   };
 
   const clearFilterUser = () => {
-    setFilterUserId('');
     setFilterUserName('');
     setFilterUserInput('');
     setFilterUserResults([]);
-    setPage(1);
+    updateQuery({ userId: null, userName: null, page: 1 }, { pageSize: '20' });
   };
 
   const clearDateRange = () => {
-    setDateRange(undefined);
-    setPage(1);
+    updateQuery({ from: null, to: null, page: 1 }, { pageSize: '20' });
   };
 
   const totalPages = data ? Math.max(1, Math.ceil(data.total / pageSize)) : 1;
@@ -454,8 +458,7 @@ export function AdminOperationLogsPage() {
                 <Select
                   value={action}
                   onChange={(e) => {
-                    setAction(e.target.value);
-                    setPage(1);
+                    updateQuery({ action: e.target.value, page: 1 }, { pageSize: '20' });
                   }}
                 >
                   <SelectItem value="">全部动作</SelectItem>
@@ -487,8 +490,11 @@ export function AdminOperationLogsPage() {
                         numberOfMonths={1}
                         selected={dateRange}
                         onSelect={(next) => {
-                          setDateRange(next);
-                          setPage(1);
+                          updateQuery({
+                            from: next?.from ? localDateKey(next.from) : null,
+                            to: next?.to ? localDateKey(next.to) : next?.from ? localDateKey(next.from) : null,
+                            page: 1,
+                          }, { pageSize: '20' });
                           if (next?.from && next?.to) setDatePopoverOpen(false);
                         }}
                         defaultMonth={dateRange?.from}
@@ -611,11 +617,8 @@ export function AdminOperationLogsPage() {
                   total={data.total}
                   page={Math.min(page, totalPages)}
                   pageSize={pageSize}
-                  onPageChange={setPage}
-                  onPageSizeChange={(size) => {
-                    setPageSize(size);
-                    setPage(1);
-                  }}
+                  onPageChange={(nextPage) => updateQuery({ page: nextPage }, { pageSize: '20' })}
+                  onPageSizeChange={(size) => updateQuery({ pageSize: size, page: 1 }, { pageSize: '20' })}
                 />
               </div>
             ) : null}

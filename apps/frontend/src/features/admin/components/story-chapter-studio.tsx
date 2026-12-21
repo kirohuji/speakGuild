@@ -8,6 +8,7 @@ import { Input } from '@/components/ui/input'
 import { Label } from '@/components/ui/label'
 import { Textarea } from '@/components/ui/textarea'
 import { cn } from '@/lib/cn'
+import { readQueryText, useAdminQueryPatch } from '@/features/admin/lib/admin-query'
 import {
   createScriptEpisode,
   createStory,
@@ -67,7 +68,9 @@ export function StoryChapterStudio({ packageId, characters, locations }: StoryCh
   const [chapters, setChapters] = useState<StoryEpisode[]>([])
   const [selected, setSelected] = useState<StoryEpisode | null>(null)
   const [story, setStory] = useState<StoryData | null>(null)
-  const [search, setSearch] = useState('')
+  const { searchParams, updateQuery } = useAdminQueryPatch()
+  const search = readQueryText(searchParams.get('chapterQ'))
+  const selectedChapterId = readQueryText(searchParams.get('chapter'))
   const [loading, setLoading] = useState(true)
   const [savingStory, setSavingStory] = useState(false)
   const [savingChapter, setSavingChapter] = useState(false)
@@ -112,18 +115,22 @@ export function StoryChapterStudio({ packageId, characters, locations }: StoryCh
     setMaterialQueries({ pattern: '', chunk: '', vocab: '' })
   }, [])
 
+  const selectedChapterIdRef = useRef(selectedChapterId)
+  selectedChapterIdRef.current = selectedChapterId
+
   const loadChapters = useCallback(async (selectId?: string) => {
     setLoading(true)
     try {
       const items = await listScriptEpisodes(packageId)
       setChapters(items)
-      const target = items.find((item) => item.id === selectId) ?? items[0]
+      const target = items.find((item) => item.id === (selectId || selectedChapterIdRef.current)) ?? items[0]
       const detail = target ? await getScriptEpisode(target.id) : null
       setSelected(detail)
       syncMaterialsFromEpisode(detail)
       setStory(null)
+      if (target && target.id !== selectedChapterIdRef.current) updateQuery({ chapter: target.id })
     } finally { setLoading(false) }
-  }, [packageId, syncMaterialsFromEpisode])
+  }, [packageId, syncMaterialsFromEpisode, updateQuery])
 
   useEffect(() => { void loadChapters() }, [loadChapters])
 
@@ -211,6 +218,7 @@ export function StoryChapterStudio({ packageId, characters, locations }: StoryCh
   ), [chapters, search])
 
   const selectChapter = async (item: StoryEpisode) => {
+    updateQuery({ chapter: item.id })
     try {
       const detail = await getScriptEpisode(item.id)
       setSelected(detail)
@@ -220,6 +228,12 @@ export function StoryChapterStudio({ packageId, characters, locations }: StoryCh
       syncMaterialsFromEpisode(item)
     }
   }
+
+  useEffect(() => {
+    if (!selectedChapterId || selected?.id === selectedChapterId) return
+    const item = chapters.find((chapter) => chapter.id === selectedChapterId)
+    if (item) void selectChapter(item)
+  }, [selectedChapterId, chapters, selected?.id])
 
   const openCreate = () => {
     setCreateForm({ name: '', description: '', order: Math.max(0, ...chapters.map((item) => item.episodeOrder)) + 1 })
@@ -357,7 +371,7 @@ export function StoryChapterStudio({ packageId, characters, locations }: StoryCh
       <div className="grid min-h-[720px] overflow-hidden rounded-xl border bg-background xl:grid-cols-[210px_minmax(0,1fr)]">
         <aside className="border-b bg-muted/20 xl:border-b-0 xl:border-r">
           <div className="space-y-3 border-b p-3">
-            <div className="relative"><Search className="absolute left-3 top-1/2 size-3.5 -translate-y-1/2 text-muted-foreground" /><Input value={search} onChange={(event) => setSearch(event.target.value)} placeholder="搜索章节..." className="h-9 pl-8 text-xs" /></div>
+            <div className="relative"><Search className="absolute left-3 top-1/2 size-3.5 -translate-y-1/2 text-muted-foreground" /><Input value={search} onChange={(event) => updateQuery({ chapterQ: event.target.value })} placeholder="搜索章节..." className="h-9 pl-8 text-xs" /></div>
             <Button size="sm" className="w-full" onClick={openCreate}><Plus className="mr-1.5 size-3.5" />新建章节</Button>
           </div>
           <div className="max-h-[650px] overflow-y-auto p-2">

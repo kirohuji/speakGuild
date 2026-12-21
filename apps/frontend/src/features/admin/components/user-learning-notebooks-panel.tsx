@@ -1,4 +1,5 @@
 import { useEffect, useState } from 'react'
+import { readQueryInt, readQueryText, useAdminQueryPatch } from '@/features/admin/lib/admin-query'
 import { Loader2, Search } from 'lucide-react'
 import { Badge } from '@/components/ui/badge'
 import { Button } from '@/components/ui/button'
@@ -69,19 +70,28 @@ function itemSecondaryText(item: AdminLearningNotebookItemsResult['list'][number
 }
 
 export function UserLearningNotebooksPanel({ userId }: { userId: string }) {
-  const [includeDeleted, setIncludeDeleted] = useState(true)
-  const [notebookKeyword, setNotebookKeyword] = useState('')
-  const [notebookQuery, setNotebookQuery] = useState('')
+  const { searchParams, updateQuery } = useAdminQueryPatch()
+  const includeDeleted = searchParams.get('ndeleted') !== '0'
+  const notebookQuery = readQueryText(searchParams.get('nq'))
+  const notebookPage = readQueryInt(searchParams.get('npage'), 1)
+  const notebookPageSize = readQueryInt(searchParams.get('npageSize'), 20)
+  const selectedId = readQueryText(searchParams.get('notebook')) || null
+  const itemTypeRaw = readQueryText(searchParams.get('itype'))
+  const itemType: '' | AdminLearningNotebookItemType = itemTypeRaw === 'word' || itemTypeRaw === 'chunk' || itemTypeRaw === 'pattern' ? itemTypeRaw : ''
+  const itemQuery = readQueryText(searchParams.get('iq'))
+  const itemPage = readQueryInt(searchParams.get('ipage'), 1)
+  const itemPageSize = readQueryInt(searchParams.get('ipageSize'), 20)
+  const [notebookKeyword, setNotebookKeyword] = useState(notebookQuery)
   const [notebooks, setNotebooks] = useState<AdminLearningNotebookListResult | null>(null)
   const [notebooksLoading, setNotebooksLoading] = useState(false)
-  const [selectedId, setSelectedId] = useState<string | null>(null)
-  const [itemType, setItemType] = useState<'' | AdminLearningNotebookItemType>('')
-  const [itemKeyword, setItemKeyword] = useState('')
-  const [itemQuery, setItemQuery] = useState('')
+  const [itemKeyword, setItemKeyword] = useState(itemQuery)
   const [items, setItems] = useState<AdminLearningNotebookItemsResult | null>(null)
   const [itemsLoading, setItemsLoading] = useState(false)
 
-  const loadNotebooks = async (page = 1, pageSize = notebooks?.pageSize ?? 20) => {
+  useEffect(() => { setNotebookKeyword(notebookQuery) }, [notebookQuery])
+  useEffect(() => { setItemKeyword(itemQuery) }, [itemQuery])
+
+  const loadNotebooks = async (page = notebookPage, pageSize = notebookPageSize) => {
     setNotebooksLoading(true)
     try {
       const result = await getUserLearningNotebooks(userId, {
@@ -91,10 +101,10 @@ export function UserLearningNotebooksPanel({ userId }: { userId: string }) {
         includeDeleted,
       })
       setNotebooks(result)
-      setSelectedId((current) => {
-        if (current && result.list.some((notebook) => notebook.id === current)) return current
-        return result.list[0]?.id ?? null
-      })
+      const nextId = selectedId && result.list.some((notebook) => notebook.id === selectedId)
+        ? selectedId
+        : (result.list[0]?.id ?? null)
+      if (nextId !== selectedId) updateQuery({ notebook: nextId, ipage: 1 }, { npageSize: '20', ipageSize: '20' })
     } finally {
       setNotebooksLoading(false)
     }
@@ -102,8 +112,8 @@ export function UserLearningNotebooksPanel({ userId }: { userId: string }) {
 
   const loadItems = async (
     notebookId: string,
-    page = 1,
-    pageSize = items?.pageSize ?? 20,
+    page = itemPage,
+    pageSize = itemPageSize,
     type = itemType,
     keyword = itemQuery,
   ) => {
@@ -122,19 +132,19 @@ export function UserLearningNotebooksPanel({ userId }: { userId: string }) {
   }
 
   useEffect(() => {
-    void loadNotebooks(1, notebooks?.pageSize ?? 20)
+    void loadNotebooks(notebookPage, notebookPageSize)
     // Reload when the inspected user or deleted-item visibility changes.
     // eslint-disable-next-line react-hooks/exhaustive-deps
-  }, [userId, includeDeleted, notebookQuery])
+  }, [userId, includeDeleted, notebookQuery, notebookPage, notebookPageSize])
 
   useEffect(() => {
     if (!selectedId) {
       setItems(null)
       return
     }
-    void loadItems(selectedId, 1, items?.pageSize ?? 20, itemType, itemQuery)
+    void loadItems(selectedId, itemPage, itemPageSize, itemType, itemQuery)
     // eslint-disable-next-line react-hooks/exhaustive-deps
-  }, [selectedId, includeDeleted, itemType, itemQuery])
+  }, [selectedId, includeDeleted, itemType, itemQuery, itemPage, itemPageSize])
 
   const selected = notebooks?.list.find((notebook) => notebook.id === selectedId) ?? null
 
@@ -146,7 +156,7 @@ export function UserLearningNotebooksPanel({ userId }: { userId: string }) {
         </p>
         <label className="flex shrink-0 items-center gap-2 text-xs text-muted-foreground">
           含已删除
-          <Switch checked={includeDeleted} onCheckedChange={setIncludeDeleted} />
+          <Switch checked={includeDeleted} onCheckedChange={(checked) => updateQuery({ ndeleted: checked ? null : '0', npage: 1, ipage: 1 }, { npageSize: '20', ipageSize: '20' })} />
         </label>
       </div>
 
@@ -156,7 +166,7 @@ export function UserLearningNotebooksPanel({ userId }: { userId: string }) {
             className="flex items-center gap-1 border-b p-1.5"
             onSubmit={(event) => {
               event.preventDefault()
-              setNotebookQuery(notebookKeyword.trim())
+              updateQuery({ nq: notebookKeyword.trim(), npage: 1 }, { npageSize: '20', ipageSize: '20' })
             }}
           >
             <div className="relative min-w-0 flex-1">
@@ -182,7 +192,7 @@ export function UserLearningNotebooksPanel({ userId }: { userId: string }) {
               <button
                 key={notebook.id}
                 type="button"
-                onClick={() => setSelectedId(notebook.id)}
+                onClick={() => updateQuery({ notebook: notebook.id, ipage: 1 }, { npageSize: '20', ipageSize: '20' })}
                 className={cn(
                   'flex w-full flex-col gap-0.5 border-b px-2 py-1.5 text-left hover:bg-muted/40',
                   selectedId === notebook.id && 'bg-muted/50',
@@ -210,8 +220,8 @@ export function UserLearningNotebooksPanel({ userId }: { userId: string }) {
               page={notebooks.page}
               pageSize={notebooks.pageSize}
               pageSizes={[20, 50]}
-              onPageChange={(page) => void loadNotebooks(page, notebooks.pageSize)}
-              onPageSizeChange={(pageSize) => void loadNotebooks(1, pageSize)}
+              onPageChange={(page) => updateQuery({ npage: page }, { npageSize: '20', ipageSize: '20' })}
+              onPageSizeChange={(pageSize) => updateQuery({ npageSize: pageSize, npage: 1 }, { npageSize: '20', ipageSize: '20' })}
             />
           )}
         </div>
@@ -239,7 +249,7 @@ export function UserLearningNotebooksPanel({ userId }: { userId: string }) {
                     size="sm"
                     variant={itemType === filter.id ? 'default' : 'ghost'}
                     className="h-7 px-2 text-xs"
-                    onClick={() => setItemType(filter.id)}
+                    onClick={() => updateQuery({ itype: filter.id, ipage: 1 }, { npageSize: '20', ipageSize: '20' })}
                   >
                     {filter.label}
                   </Button>
@@ -249,7 +259,7 @@ export function UserLearningNotebooksPanel({ userId }: { userId: string }) {
                 className="relative min-w-0 flex-1 sm:max-w-[220px]"
                 onSubmit={(event) => {
                   event.preventDefault()
-                  setItemQuery(itemKeyword.trim())
+                  updateQuery({ iq: itemKeyword.trim(), ipage: 1 }, { npageSize: '20', ipageSize: '20' })
                 }}
               >
                 <Search className="pointer-events-none absolute top-1/2 left-2 size-3.5 -translate-y-1/2 text-muted-foreground" />
@@ -330,8 +340,8 @@ export function UserLearningNotebooksPanel({ userId }: { userId: string }) {
               pageSize={items.pageSize}
               pageSizes={[10, 20, 50, 100]}
               className="gap-2 px-2 py-1.5 sm:px-2"
-              onPageChange={(page) => void loadItems(selectedId, page, items.pageSize)}
-              onPageSizeChange={(pageSize) => void loadItems(selectedId, 1, pageSize)}
+              onPageChange={(page) => updateQuery({ ipage: page }, { npageSize: '20', ipageSize: '20' })}
+              onPageSizeChange={(pageSize) => updateQuery({ ipageSize: pageSize, ipage: 1 }, { npageSize: '20', ipageSize: '20' })}
             />
           )}
         </div>

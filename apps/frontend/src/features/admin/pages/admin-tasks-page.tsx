@@ -1,4 +1,4 @@
-import { useSearchParams } from 'react-router-dom';
+import { readQueryInt, readQueryText, useAdminQueryPatch } from '@/features/admin/lib/admin-query';
 import { useCallback, useEffect, useMemo, useRef, useState } from 'react';
 import {
   Activity,
@@ -624,15 +624,15 @@ function SummaryPanel({ task }: { task: AdminTask }) {
 }
 
 export function AdminTasksPage() {
-  const [searchParams] = useSearchParams();
-  const [status, setStatus] = useState<AdminTaskStatus | 'all' | 'active'>('active');
-  const [type, setType] = useState<'all' | 'learning-package-content-prepare' | 'warmup-pipeline-generate' | 'scene-topic-batch-generate' | 'vocabulary-csv-import' | 'vocabulary-missing-meaning-enrich' | 'vocabulary-polish' | 'vocabulary-meaning-other-rewrite' | 'vocabulary-meaning-pos-rewrite' | 'vocabulary-bilingual-definition-enrich' | 'vocabulary-difficulty-reclassify' | 'chunk-missing-meaning-enrich' | 'chunk-meaning-rewrite' | 'pattern-missing-meaning-enrich' | 'script-video-render' | 'narrative-video-render' | 'listening-pipeline-from-text' | 'listening-pipeline-from-audio' | 'listening-translate-transcript'>('all');
+  const { searchParams, updateQuery } = useAdminQueryPatch();
+  const status = (readQueryText(searchParams.get('status'), 'active') as AdminTaskStatus | 'all' | 'active');
+  const type = (readQueryText(searchParams.get('type'), 'all') as 'all' | 'learning-package-content-prepare' | 'warmup-pipeline-generate' | 'scene-topic-batch-generate' | 'vocabulary-csv-import' | 'vocabulary-missing-meaning-enrich' | 'vocabulary-polish' | 'vocabulary-meaning-other-rewrite' | 'vocabulary-meaning-pos-rewrite' | 'vocabulary-bilingual-definition-enrich' | 'vocabulary-difficulty-reclassify' | 'chunk-missing-meaning-enrich' | 'chunk-meaning-rewrite' | 'pattern-missing-meaning-enrich' | 'script-video-render' | 'narrative-video-render' | 'listening-pipeline-from-text' | 'listening-pipeline-from-audio' | 'listening-translate-transcript');
+  const page = readQueryInt(searchParams.get('page'), 1);
   const [items, setItems] = useState<AdminTask[]>([]);
   const [selectedId, setSelectedId] = useState<string | null>(() => searchParams.get('taskId'));
   const [detail, setDetail] = useState<AdminTaskDetail | null>(null);
   const [loading, setLoading] = useState(false);
   const [detailLoading, setDetailLoading] = useState(false);
-  const [page, setPage] = useState(1);
   const [total, setTotal] = useState(0);
   const [totalPages, setTotalPages] = useState(1);
 
@@ -680,7 +680,7 @@ export function AdminTasksPage() {
       setTotal(result.total);
       setTotalPages(Math.max(1, result.totalPages));
       if (page > Math.max(1, result.totalPages)) {
-        setPage(Math.max(1, result.totalPages));
+        updateQuery({ page: Math.max(1, result.totalPages) }, { status: 'active', type: 'all' });
         return;
       }
       setSelectedId((currentId) => {
@@ -692,7 +692,7 @@ export function AdminTasksPage() {
     } finally {
       if (requestId === listRequestRef.current) setLoading(false);
     }
-  }, [page, status, type]);
+  }, [page, status, type, updateQuery]);
 
   const loadDetail = useCallback(async (id: string) => {
     const requestId = detailRequestRef.current + 1;
@@ -711,6 +711,11 @@ export function AdminTasksPage() {
   useEffect(() => {
     void load();
   }, [load]);
+
+  useEffect(() => {
+    const taskId = searchParams.get('taskId');
+    if (taskId) setSelectedId(taskId);
+  }, [searchParams]);
 
   useEffect(() => {
     let cancelled = false;
@@ -750,6 +755,7 @@ export function AdminTasksPage() {
       const created = await adminTasksApi.retry(task.id);
       toast.success(selectedErrors.length ? '已创建失败项重试任务' : '已创建重试任务');
       setSelectedId(created.id);
+      updateQuery({ taskId: created.id }, { status: 'active', type: 'all' });
       void load();
     } catch (error: any) {
       toast.error(error?.message || '重试失败');
@@ -784,7 +790,7 @@ export function AdminTasksPage() {
     try {
       const result = await adminTasksApi.forceRun(task.id);
       toast.success('任务已强制执行，新任务已插队');
-      setPage(1);
+      updateQuery({ page: 1, taskId: result.id }, { status: 'active', type: 'all' });
       setSelectedId(result.id);
       void load();
       void loadQueuesStatus();
@@ -824,7 +830,7 @@ export function AdminTasksPage() {
           <p className="text-sm text-muted-foreground">跟踪内容准备、AI 富化与视频渲染任务，支持查看日志、取消与重试。</p>
         </div>
         <div className="flex items-center gap-2">
-          <Select value={type} onChange={(event) => { setType(event.target.value as typeof type); setPage(1); }}>
+          <Select value={type} onChange={(event) => { updateQuery({ type: event.target.value, page: 1 }, { status: 'active', type: 'all' }); }}>
             <option value="all">全部任务类型</option>
             <option value="scene-topic-batch-generate">学习包批量生成（教学文档+知识点训练）</option>
             <option value="learning-package-content-prepare">学习包内容准备</option>
@@ -849,7 +855,7 @@ export function AdminTasksPage() {
             <option value="listening-pipeline-from-audio">听力上传音频提取时间轴</option>
             <option value="listening-translate-transcript">听力字幕自动翻译</option>
           </Select>
-          <Select value={status} onChange={(event) => { setStatus(event.target.value as AdminTaskStatus | 'all' | 'active'); setPage(1); }}>
+          <Select value={status} onChange={(event) => { updateQuery({ status: event.target.value, page: 1 }, { status: 'active', type: 'all' }); }}>
             <option value="active">进行中（执行中 + 排队中）</option>
             <option value="all">全部历史记录</option>
             <option value="queued">排队中</option>
@@ -962,7 +968,7 @@ export function AdminTasksPage() {
                     <button
                       key={task.id}
                       type="button"
-                      onClick={() => setSelectedId(task.id)}
+                      onClick={() => { setSelectedId(task.id); updateQuery({ taskId: task.id }, { status: 'active', type: 'all' }); }}
                       className={cn(
                         'flex w-full items-center gap-3 px-4 py-3 text-left transition-colors hover:bg-muted/50',
                         selectedId === task.id && 'bg-muted',
@@ -996,10 +1002,10 @@ export function AdminTasksPage() {
               <div className="flex items-center justify-between border-t px-4 py-2">
                 <span className="text-xs text-muted-foreground">第 {page} / {totalPages} 页 · 每页 12 条</span>
                 <div className="flex gap-1">
-                  <Button variant="outline" size="sm" className="h-7 px-2" disabled={page <= 1 || loading} onClick={() => setPage((value) => Math.max(1, value - 1))}>
+                  <Button variant="outline" size="sm" className="h-7 px-2" disabled={page <= 1 || loading} onClick={() => updateQuery({ page: Math.max(1, page - 1) }, { status: 'active', type: 'all' })}>
                     <ChevronLeft className="mr-1 size-3.5" />上一页
                   </Button>
-                  <Button variant="outline" size="sm" className="h-7 px-2" disabled={page >= totalPages || loading} onClick={() => setPage((value) => Math.min(totalPages, value + 1))}>
+                  <Button variant="outline" size="sm" className="h-7 px-2" disabled={page >= totalPages || loading} onClick={() => updateQuery({ page: Math.min(totalPages, page + 1) }, { status: 'active', type: 'all' })}>
                     下一页<ChevronRight className="ml-1 size-3.5" />
                   </Button>
                 </div>
