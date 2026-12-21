@@ -42,6 +42,12 @@ const DIFFICULTY_COLORS: Record<string, string> = {
 }
 
 type TtsAccent = 'us' | 'uk' | 'neutral'
+type LibraryPronunciationStatus = NonNullable<api.LibraryVocabularyScope['pronunciationStatus']>
+
+function readPronunciationStatus(value: string | null): LibraryPronunciationStatus | '' {
+  if (value === 'missing-phonetic' || value === 'missing-audio' || value === 'incomplete') return value
+  return ''
+}
 
 function batchModeText(mode: LibraryBatchMode, usage: 'badge' | 'task') {
   if (usage === 'badge') return mode === 'fill' ? '缺失' : mode === 'normalize' ? '不规范' : '可重新生成'
@@ -315,10 +321,7 @@ function useLibraryListQuery(defaultPageSize: number) {
   const difficulty = readQueryText(searchParams.get('difficulty'))
   const matchType = searchParams.get('match') === 'exact' ? 'exact' as const : 'fuzzy' as const
   const tag = readQueryText(searchParams.get('tag'))
-  const pronunciationRaw = searchParams.get('pronunciation')
-  const pronunciationStatus = pronunciationRaw === 'missing-phonetic' || pronunciationRaw === 'missing-audio' || pronunciationRaw === 'incomplete'
-    ? pronunciationRaw
-    : '' as const
+  const pronunciationStatus = readPronunciationStatus(searchParams.get('pronunciation'))
 
   const updateList = useCallback((patch: Record<string, string | number | null>) => {
     setSearchParams(() => {

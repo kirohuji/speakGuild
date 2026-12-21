@@ -313,8 +313,35 @@ export interface TrainingTopic {
   exerciseCount?: number
   groupCount?: number
   scene?: { id: string; title: string; packageType?: string }
-  activeChunks?: { id: string; chunk: { id: string; text: string } }[]
-  topicPatterns?: { id: string; pattern: SentencePattern; sortOrder: number }[]
+  activeChunks?: Array<{
+    id: string
+    sortOrder?: number
+    chunk: {
+      id: string
+      text: string
+      meaning: string
+      description?: string | null
+      category?: string | null
+      difficulty?: string
+      examples?: ChunkExample[]
+    }
+  }>
+  topicPatterns?: Array<{
+    id: string
+    sortOrder: number
+    pattern: {
+      id: string
+      pattern: string
+      meaning?: string | null
+      category?: string | null
+      description?: string | null
+      slots?: unknown
+      examples?: unknown
+      difficulty?: string
+      createdAt?: string
+      updatedAt?: string
+    }
+  }>
   topicVocabs?: { id: string; vocab: Vocabulary; sortOrder: number }[]
 }
 
