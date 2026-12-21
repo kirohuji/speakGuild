@@ -50,6 +50,7 @@ import {
 } from '../api-content-admin'
 import { EpisodeEditDialog } from './admin-script-page'
 import { WarmupPipelineTab, buildWarmupMaterialUsage, type WarmupPipelineData } from '../components/warmup-pipeline-tab'
+import { attachWarmupMaterialRefs } from '../lib/warmup-material-ref'
 import { TopicTeachingWorkspace } from '../components/topic-teaching-workspace'
 import { packageDataAdminApi } from '../api-package-data'
 import { ContentExperiencePanel } from '../components/content-experience-panel'
@@ -1131,13 +1132,19 @@ function TrainingTopicDialog({
   const withRecomputedWarmupUsage = (sourceForm: Record<string, any>) => {
     const outputTraining = sourceForm.metadata?.outputTraining as WarmupPipelineData | undefined
     if (!outputTraining?.pipeline) return sourceForm
-    const materialUsage = buildWarmupMaterialUsage(outputTraining, boundVocabs, boundChunks, boundPatterns)
+    const pipeline = attachWarmupMaterialRefs(outputTraining.pipeline, {
+      vocabs: boundVocabs,
+      chunks: boundChunks,
+      patterns: boundPatterns,
+    })
+    const nextTraining = { ...outputTraining, pipeline }
+    const materialUsage = buildWarmupMaterialUsage(nextTraining, boundVocabs, boundChunks, boundPatterns)
     return {
       ...sourceForm,
       metadata: {
         ...(sourceForm.metadata ?? {}),
         outputTraining: {
-          ...outputTraining,
+          ...nextTraining,
           materialUsage,
         },
       },

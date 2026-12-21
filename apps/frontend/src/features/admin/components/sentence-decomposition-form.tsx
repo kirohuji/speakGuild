@@ -15,6 +15,7 @@ export interface SentenceDecompositionItem {
   title: string
   sourceText?: string
   sourceKind?: 'vocab' | 'chunk' | 'pattern'
+  materialRef?: { kind: 'vocab' | 'chunk' | 'pattern'; id: string; lemma: string }
   fullSentence: string
   fullSentenceZh: string
   levels: Array<{

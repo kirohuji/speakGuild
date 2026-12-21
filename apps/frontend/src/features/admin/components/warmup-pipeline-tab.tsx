@@ -32,8 +32,17 @@ import { cn } from '@/lib/cn'
 import { toast } from 'sonner'
 import { synthesizeAdminAudio } from '@/lib/admin-tts-helpers'
 import { getSceneMaterialContext, type SceneMaterialContext } from '@/features/admin/api-content-admin'
-import { countInflectedWordMatches, englishTextUsesPhrase, englishWordsMatch } from '@/features/admin/lib/english-material-match'
 import { filterGeneratedWarmupPipeline, filterGeneratedWarmupToMissingCoverage } from '@/features/admin/lib/warmup-pipeline-dedupe'
+import {
+  attachWarmupMaterialRef,
+  attachWarmupMaterialRefs,
+  resolveWarmupMaterialRef,
+  warmupDeclaredTarget,
+  warmupMaterialKindLabel,
+  warmupMaterialRefInPool,
+  type WarmupMaterialPool,
+  type WarmupMaterialRef,
+} from '@/features/admin/lib/warmup-material-ref'
 
 import {
   ChunkSubstitutionForm,
@@ -142,7 +151,7 @@ const itemTypeOptions: Array<{
 const WARMUP_BATCH_AI_TIMEOUT_MS = 300_000
 type ValidationTone = 'ok' | 'warn' | 'error'
 
-type ValidationFilter = 'all' | 'coverage' | 'zh_chunk' | 'en_chunk' | 'pattern' | 'single'
+type ValidationFilter = 'all' | 'coverage' | 'zh_chunk' | 'en_chunk' | 'pattern' | 'single' | 'surplus'
 
 interface ValidationItem {
   id: string
@@ -224,129 +233,39 @@ const getAnswerText = (item: HintableWarmupItem, direction?: string) => {
   return item.answer ?? ''
 }
 
-const escapeRegExp = (value: string) => value.replace(/[.*+?^${}()|[\]\\]/g, '\\$&')
-
 const normalizeForUsage = (value: string) => value
   .toLowerCase()
   .replace(/[’‘]/g, "'")
   .replace(/\s+/g, ' ')
   .trim()
 
-const isSameMaterial = (left?: string, right?: string) => normalizeForUsage(left ?? '') === normalizeForUsage(right ?? '')
-
-const tokenizeUsageText = (value: string) => normalizeForUsage(value)
-  .replace(/['"]/g, '')
-  .match(/[a-z0-9]+/g) ?? []
-
-const hasOrderedTokens = (textTokens: string[], patternTokens: string[]) => {
-  if (!patternTokens.length) return false
-  let cursor = 0
-  for (const token of textTokens) {
-    if (englishWordsMatch(token, patternTokens[cursor])) cursor += 1
-    if (cursor >= patternTokens.length) return true
+const warmupPracticeCount = (item: WarmupPipelineItem) => {
+  if (item.type === 'sentence_decomposition') return item.levels.length
+  if (item.type === 'vocab_sentence_building') {
+    return item.patterns.reduce((sum, pattern) => sum + pattern.items.length, 0)
   }
-  return false
+  return item.items.length
 }
 
-const getPatternFixedParts = (pattern: string) => normalizeForUsage(pattern)
-  .replace(/\[[^\]]*]/g, '|')
-  .replace(/\{[^}]*}/g, '|')
-  .replace(/<[^>]*>/g, '|')
-  .replace(/\([^)]*\)/g, '|')
-  .replace(/_{2,}/g, '|')
-  .replace(/\.{2,}/g, '|')
-  .replace(/\s*\/\s*/g, '|')
-  .split('|')
-  .map((part) => part.replace(/[^a-z0-9'\s]/g, ' ').replace(/\s+/g, ' ').trim())
-  .filter((part) => tokenizeUsageText(part).length >= 2 || part.length >= 4)
-
-const countMaterialInText = (text: string, needle: string, mode: 'word' | 'phrase') => {
-  const normalizedNeedle = normalizeForUsage(needle)
-  if (!normalizedNeedle) return 0
-  const normalizedText = normalizeForUsage(text)
-  if (!normalizedText) return 0
-  if (mode === 'word') {
-    const inflectedCount = countInflectedWordMatches(normalizedText, normalizedNeedle)
-    if (inflectedCount > 0) return inflectedCount
-  } else if (englishTextUsesPhrase(normalizedText, normalizedNeedle)) {
-    const escaped = escapeRegExp(normalizedNeedle)
-    const exactCount = [...normalizedText.matchAll(new RegExp(escaped, 'gi'))].length
-    return exactCount || 1
+const warmupGroupTargetKey = (item: WarmupPipelineItem) => {
+  if (item.materialRef?.id) return `${item.type}|${item.materialRef.kind}|${item.materialRef.id}`
+  if (item.type === 'chunk_substitution') {
+    return `${item.type}|${item.direction ?? 'zh_to_en'}|${item.kind ?? 'chunk'}|${normalizeForUsage(item.chunk)}`
   }
-  const escaped = escapeRegExp(normalizedNeedle)
-  const pattern = mode === 'word'
-    ? new RegExp(`(^|[^a-z0-9])${escaped}([^a-z0-9]|$)`, 'gi')
-    : new RegExp(escaped, 'gi')
-  return [...normalizedText.matchAll(pattern)].length
-}
-
-const countPatternInText = (text: string, pattern: string) => {
-  const exactCount = countMaterialInText(text, pattern, 'phrase')
-  if (exactCount > 0) return exactCount
-
-  const normalizedText = normalizeForUsage(text)
-  const fixedParts = getPatternFixedParts(pattern)
-  if (fixedParts.length) {
-    const matchedParts = fixedParts.filter((part) => normalizedText.includes(part))
-    if (matchedParts.length === fixedParts.length) return 1
-    if (fixedParts.length >= 2 && matchedParts.length >= Math.ceil(fixedParts.length * 0.7)) return 1
-  }
-
-  const patternTokens = tokenizeUsageText(pattern)
-    .filter((token) => !['slot', 'slots', 'someone', 'something', 'somebody', 'noun', 'verb', 'adj', 'adjective', 'object'].includes(token))
-  const usefulTokens = patternTokens.filter((token) => token.length > 1)
-  if (usefulTokens.length >= 3 && hasOrderedTokens(tokenizeUsageText(text), usefulTokens)) return 1
-
-  return 0
-}
-
-const countDirectMaterialUse = (item: WarmupPipelineItem, material: string, group: 'vocab' | 'chunk' | 'pattern') => {
-  if (item.type === 'sentence_decomposition') {
-    return item.sourceKind === group && isSameMaterial(item.sourceText, material)
-      ? Math.max(1, item.levels.length)
-      : 0
-  }
-
-  if (group === 'vocab') {
-    if (item.type === 'vocab_sentence_building' && isSameMaterial(item.vocabWord, material)) {
-      return Math.max(1, item.patterns.reduce((sum, pattern) => sum + pattern.items.length, 0))
-    }
-    if (item.type === 'chunk_substitution' && item.kind === 'word' && isSameMaterial(item.chunk, material)) {
-      return Math.max(1, item.items.length)
-    }
-    return 0
-  }
-
-  if (group === 'chunk') {
-    if (item.type === 'chunk_substitution' && item.kind !== 'word' && isSameMaterial(item.chunk, material)) {
-      return Math.max(1, item.items.length)
-    }
-    if (item.type === 'vocab_sentence_building') {
-      return item.patterns.reduce((sum, pattern) => (
-        sum + (isSameMaterial(pattern.chunk, material) ? Math.max(1, pattern.items.length) : 0)
-      ), 0)
-    }
-    return 0
-  }
-
-  if (item.type === 'pattern_drill' && isSameMaterial(item.pattern, material)) {
-    return Math.max(1, item.items.length)
+  if (item.type === 'pattern_drill') {
+    return `${item.type}|${item.direction ?? 'zh_to_en'}|${normalizeForUsage(item.pattern)}`
   }
   if (item.type === 'vocab_sentence_building') {
-    return item.patterns.reduce((sum, pattern) => (
-      sum + (isSameMaterial(pattern.chunk, material) ? Math.max(1, pattern.items.length) : 0)
-    ), 0)
+    return `${item.type}|${normalizeForUsage(item.vocabWord)}`
   }
-  return 0
+  return `${item.type}|${item.sourceKind ?? 'any'}|${normalizeForUsage(item.sourceText || item.fullSentence)}`
 }
 
-const materialCount = (item: WarmupPipelineItem, text: string, material: string, group: 'vocab' | 'chunk' | 'pattern') => {
-  const directCount = countDirectMaterialUse(item, material, group)
-  const textCount = group === 'pattern'
-    ? countPatternInText(text, material)
-    : countMaterialInText(text, material, group === 'vocab' ? 'word' : 'phrase')
-  return Math.max(directCount, textCount)
-}
+const toWarmupMaterialPool = (
+  vocabs: { id: string; word: string }[],
+  chunks: { id: string; text: string }[],
+  patterns: { id: string; pattern: string }[],
+): WarmupMaterialPool => ({ vocabs, chunks, patterns })
 
 const getWarmupItemText = (item: WarmupPipelineItem) => {
   if (item.type === 'sentence_decomposition') {
@@ -564,21 +483,20 @@ export function buildWarmupMaterialUsage(
   chunks: { id: string; text: string; meaning?: string }[] = [],
   patterns: { id: string; pattern: string; meaning?: string }[] = [],
 ): WarmupMaterialUsage {
+  const pool = toWarmupMaterialPool(vocabs, chunks, patterns)
   const itemStats = (value.pipeline ?? []).map((item) => {
-    const text = getWarmupItemText(item)
+    const ref = resolveWarmupMaterialRef(item, pool)
+    const count = ref ? Math.max(1, warmupPracticeCount(item)) : 0
+    const vocab = ref?.kind === 'vocab' ? vocabs.find((entry) => entry.id === ref.id) : undefined
+    const chunk = ref?.kind === 'chunk' ? chunks.find((entry) => entry.id === ref.id) : undefined
+    const pattern = ref?.kind === 'pattern' ? patterns.find((entry) => entry.id === ref.id) : undefined
     return {
       id: item.id,
       type: item.type,
       title: item.title,
-      vocabs: vocabs
-        .map((vocab) => ({ id: vocab.id, word: vocab.word, meaning: vocab.meaning, tier: vocab.tier, count: materialCount(item, text, vocab.word, 'vocab') }))
-        .filter((entry) => entry.count > 0),
-      chunks: chunks
-        .map((chunk) => ({ id: chunk.id, text: chunk.text, meaning: chunk.meaning, count: materialCount(item, text, chunk.text, 'chunk') }))
-        .filter((entry) => entry.count > 0),
-      patterns: patterns
-        .map((pattern) => ({ id: pattern.id, pattern: pattern.pattern, meaning: pattern.meaning, count: materialCount(item, text, pattern.pattern, 'pattern') }))
-        .filter((entry) => entry.count > 0),
+      vocabs: vocab ? [{ id: vocab.id, word: vocab.word, meaning: vocab.meaning, tier: vocab.tier, count }] : [],
+      chunks: chunk ? [{ id: chunk.id, text: chunk.text, meaning: chunk.meaning, count }] : [],
+      patterns: pattern ? [{ id: pattern.id, pattern: pattern.pattern, meaning: pattern.meaning, count }] : [],
     }
   })
 
@@ -631,6 +549,7 @@ export function WarmupPipelineTab({
   const [selectedItemId, setSelectedItemId] = useState<string | null>(value.pipeline[0]?.id ?? null)
   const [listView, setListView] = useState<'groups' | 'materials'>('groups')
   const [typeFilter, setTypeFilter] = useState<'all' | WarmupPipelineItem['type']>('all')
+  const [unlinkedOnly, setUnlinkedOnly] = useState(false)
   const [materialScope, setMaterialScope] = useState<'all' | 'missing'>('all')
   const [materialFilter, setMaterialFilter] = useState<{ kind: 'vocab' | 'chunk' | 'pattern'; id: string; label: string } | null>(null)
   const [issueFilter, setIssueFilter] = useState<ValidationFilter | null>(null)
@@ -683,11 +602,15 @@ export function WarmupPipelineTab({
     }
   }, [value])
 
+  const materialPool = toWarmupMaterialPool(vocabs, chunks, patterns)
+
   const commit = (patch: Partial<WarmupPipelineData>) => {
     const base = { ...localRef.current, ...patch }
+    const pipeline = attachWarmupMaterialRefs(base.pipeline ?? [], materialPool) as WarmupPipelineItem[]
     const next = {
       ...base,
-      materialUsage: buildWarmupMaterialUsage(base, vocabs, chunks, patterns),
+      pipeline,
+      materialUsage: buildWarmupMaterialUsage({ ...base, pipeline }, vocabs, chunks, patterns),
     }
     localRef.current = next
     setLocal(next)
@@ -696,7 +619,7 @@ export function WarmupPipelineTab({
 
   const updateItem = (idx: number, item: WarmupPipelineItem) => {
     const next = [...local.pipeline]
-    next[idx] = item
+    next[idx] = attachWarmupMaterialRef(item, materialPool)
     commit({ pipeline: next })
   }
 
@@ -1032,14 +955,33 @@ export function WarmupPipelineTab({
           .filter((it) => Boolean((direction === 'en_to_zh' ? it.en : it.zh)?.trim()) && Boolean(it.answer.trim()))
       }
 
+      const readGeneratedMaterialRef = (item: any): WarmupMaterialRef | undefined => {
+        if (item?.materialRef?.id && item?.materialRef?.kind) {
+          return {
+            kind: item.materialRef.kind,
+            id: String(item.materialRef.id),
+            lemma: String(item.materialRef.lemma ?? ''),
+          }
+        }
+        if (item?.materialId && ['vocab', 'chunk', 'pattern'].includes(item.materialKind)) {
+          return {
+            kind: item.materialKind,
+            id: String(item.materialId),
+            lemma: String(item.lemma ?? ''),
+          }
+        }
+        return undefined
+      }
+
       const normalizeGeneratedItem = (item: any): WarmupPipelineItem | null => {
+        const materialRef = readGeneratedMaterialRef(item)
         if (item?.type === 'chunk_substitution') {
           const direction: 'zh_to_en' | 'en_to_zh' = item.direction === 'en_to_zh' ? 'en_to_zh' : 'zh_to_en'
           const kind: 'word' | 'chunk' = item.kind === 'word' ? 'word' : 'chunk'
           const chunk = String(item.chunk ?? '').trim()
           const items = normalizeTranslationItems(item.items, direction)
           if (!chunk || !items.length) return null
-          return {
+          return attachWarmupMaterialRef({
             id: genId(),
             type: 'chunk_substitution',
             title: String(item.title ?? `${chunk} ${kind === 'word' ? '单词替换' : '句块替换'}`).trim(),
@@ -1047,8 +989,9 @@ export function WarmupPipelineTab({
             chunkMeaning: String(item.chunkMeaning ?? '').trim(),
             direction,
             kind,
+            materialRef,
             items,
-          }
+          }, materialPool)
         }
 
         if (item?.type === 'vocab_sentence_building') {
@@ -1061,15 +1004,16 @@ export function WarmupPipelineTab({
             }))
             .filter((pattern) => pattern.chunk && pattern.items.length)
           if (!vocabWord || !nextPatterns.length) return null
-          return {
+          return attachWarmupMaterialRef({
             id: genId(),
             type: 'vocab_sentence_building',
             title: String(item.title ?? `${vocabWord} 一词多句`).trim(),
             vocabWord,
             vocabMeaning: String(item.vocabMeaning ?? '').trim(),
             direction,
+            materialRef,
             patterns: nextPatterns,
-          }
+          }, materialPool)
         }
 
         if (item?.type === 'pattern_drill') {
@@ -1077,15 +1021,16 @@ export function WarmupPipelineTab({
           const pattern = String(item.pattern ?? '').trim()
           const items = normalizeTranslationItems(item.items, direction)
           if (!pattern || !items.length) return null
-          return {
+          return attachWarmupMaterialRef({
             id: genId(),
             type: 'pattern_drill',
             title: String(item.title ?? `${pattern} 句型操练`).trim(),
             pattern,
             patternMeaning: String(item.patternMeaning ?? '').trim(),
             direction,
+            materialRef,
             items,
-          }
+          }, materialPool)
         }
 
         if (item?.type === 'sentence_decomposition') {
@@ -1103,16 +1048,17 @@ export function WarmupPipelineTab({
             .filter((level) => level.en && level.zh)
             .map((level, index) => ({ ...level, level: index + 1 }))
           if (!fullSentence || !levels.length) return null
-          return {
+          return attachWarmupMaterialRef({
             id: genId(),
             type: 'sentence_decomposition',
             title: String(item.title ?? `${fullSentence.slice(0, 20)}${fullSentence.length > 20 ? '...' : ''} 句子拆解`).trim(),
             sourceText: String(item.sourceText ?? '').trim(),
             sourceKind,
+            materialRef,
             fullSentence,
             fullSentenceZh: String(item.fullSentenceZh ?? '').trim(),
             levels,
-          }
+          }, materialPool)
         }
 
         return null
@@ -1472,6 +1418,40 @@ export function WarmupPipelineTab({
     + materialCoverage.chunkIds.length
     + materialCoverage.patternIds.length
   const coverageComplete = totalMaterialCount > 0 && missingMaterialCount === 0
+  const getItemMaterialStats = (itemId: string) => materialUsageStats.itemStats.find((stat) => stat.id === itemId)
+  const itemUnlinkedToPool = (item: WarmupPipelineItem) => !resolveWarmupMaterialRef(item, materialPool)
+  const getItemUnlinkedReason = (item: WarmupPipelineItem) => {
+    if (!itemUnlinkedToPool(item)) return null
+    const target = warmupDeclaredTarget(item)
+    if (item.materialRef?.id && !warmupMaterialRefInPool(item.materialRef, materialPool)) {
+      return `${warmupMaterialKindLabel(item.materialRef.kind)}「${item.materialRef.lemma || target || item.materialRef.id}」已不在当前话题材料池`
+    }
+    if (!target) return '这组题还没有绑定单词库、句块库或句型库中的材料'
+    return `目标「${target}」没有对应到当前话题的单词库、句块库或句型库`
+  }
+  const surplusGroupIds = (() => {
+    const seenTargets = new Set<string>()
+    const coveredMaterials = new Set<string>()
+    const surplus = new Set<string>()
+    for (const item of local.pipeline) {
+      const stats = getItemMaterialStats(item.id)
+      const materials = [
+        ...(stats?.vocabs ?? []).map((entry) => `vocab:${entry.id}`),
+        ...(stats?.chunks ?? []).map((entry) => `chunk:${entry.id}`),
+        ...(stats?.patterns ?? []).map((entry) => `pattern:${entry.id}`),
+      ]
+      const targetKey = warmupGroupTargetKey(item)
+      const unlinked = itemUnlinkedToPool(item)
+      const duplicate = seenTargets.has(targetKey)
+      const addsCoverage = materials.some((material) => !coveredMaterials.has(material))
+      if (unlinked || duplicate || !addsCoverage) surplus.add(item.id)
+      seenTargets.add(targetKey)
+      if (!unlinked) materials.forEach((material) => coveredMaterials.add(material))
+    }
+    return surplus
+  })()
+  const surplusGroupCount = surplusGroupIds.size
+  const unlinkedGroupCount = local.pipeline.filter(itemUnlinkedToPool).length
 
   const validationItems: ValidationItem[] = [
     local.enabled
@@ -1483,11 +1463,11 @@ export function WarmupPipelineTab({
           label: '步骤数量',
           detail: local.pipeline.length <= 5
             ? '符合推荐 3-5 步。'
-            : coverageComplete
-              ? `${local.pipeline.length} 步，已覆盖材料池，可作为完整练习组。`
-              : '超过推荐上限，建议先确认材料覆盖是否必要。',
-          tone: local.pipeline.length <= 5 || coverageComplete ? 'ok' : 'warn',
-          filter: 'all',
+            : surplusGroupCount
+              ? `${local.pipeline.length} 步，超出推荐 3-5 步，可核对 ${surplusGroupCount} 组多余题组。`
+              : `${local.pipeline.length} 步，超出推荐上限；当前各组都在覆盖不同材料。`,
+          tone: local.pipeline.length <= 5 ? 'ok' : 'warn',
+          filter: local.pipeline.length <= 5 ? 'all' : 'surplus',
         }
       : { id: 'steps', label: '步骤数量', detail: '至少需要 3 个练习步骤。', tone: 'error', filter: 'all' },
     totalPracticeItems >= 6
@@ -1496,11 +1476,11 @@ export function WarmupPipelineTab({
           label: '题目总量',
           detail: totalPracticeItems <= 15
             ? '符合推荐 8-15 题附近。'
-            : coverageComplete
-              ? `${totalPracticeItems} 题，已覆盖当前材料池。`
-              : '题量较大，建议拆分或精简。',
-          tone: (totalPracticeItems >= 8 && totalPracticeItems <= 15) || coverageComplete ? 'ok' : 'warn',
-          filter: 'all',
+            : surplusGroupCount
+              ? `${totalPracticeItems} 题，超出推荐 8-15 题，可核对 ${surplusGroupCount} 组多余题组。`
+              : `${totalPracticeItems} 题，题量较大；当前各组都在覆盖不同材料。`,
+          tone: totalPracticeItems >= 8 && totalPracticeItems <= 15 ? 'ok' : 'warn',
+          filter: totalPracticeItems <= 15 ? 'all' : 'surplus',
         }
       : { id: 'questions', label: '题目总量', detail: '最低需要 6 个输出条目。', tone: 'error', filter: 'all' },
     totalMaterialCount === 0
@@ -1534,7 +1514,6 @@ export function WarmupPipelineTab({
   const selectedItem = selectedIndex >= 0 ? local.pipeline[selectedIndex] : null
   const activeQualityReview = qualityReviews[qualityReviewIndex]
   const qualityOriginal = activeQualityReview ? local.pipeline.find((item) => item.id === activeQualityReview.itemId) : null
-  const getItemMaterialStats = (itemId: string) => materialUsageStats.itemStats.find((stat) => stat.id === itemId)
   const itemMatchesMaterial = (itemId: string, filter: typeof materialFilter) => {
     if (!filter) return true
     const stats = getItemMaterialStats(itemId)
@@ -1556,6 +1535,7 @@ export function WarmupPipelineTab({
     if (issueFilter === 'en_chunk') return item.type === 'chunk_substitution' && item.direction === 'en_to_zh'
     if (issueFilter === 'pattern') return item.type === 'pattern_drill'
     if (issueFilter === 'single') return getPracticeItemCount(item) === 1
+    if (issueFilter === 'surplus') return surplusGroupIds.has(item.id)
     const stats = getItemMaterialStats(item.id)
     const matched = (stats?.vocabs.length ?? 0) + (stats?.chunks.length ?? 0) + (stats?.patterns.length ?? 0)
     return matched === 0
@@ -1565,12 +1545,14 @@ export function WarmupPipelineTab({
       : issueFilter === 'en_chunk' ? '英译中检查'
         : issueFilter === 'pattern' ? '句型操练'
           : issueFilter === 'single' ? '单题 section'
-            : issueFilter === 'all' ? '全部题组'
-              : null
+            : issueFilter === 'surplus' ? '多余题组'
+              : issueFilter === 'all' ? '全部题组'
+                : null
   const applyIssueFilter = (item: ValidationItem) => {
     if (item.tone === 'ok' || !item.filter) return
     setValidationOpen(false)
     setMaterialFilter(null)
+    setUnlinkedOnly(false)
     if (item.filter === 'coverage') {
       const unmatchedCount = local.pipeline.filter((pipelineItem) => {
         const stats = getItemMaterialStats(pipelineItem.id)
@@ -1594,7 +1576,7 @@ export function WarmupPipelineTab({
       void generateMissingPracticeItems(false)
       return
     }
-    if (item.filter === 'single') return
+    if (item.filter === 'single' || item.filter === 'surplus') return
     const expandFocus = item.filter === 'zh_chunk' ? 'zh_to_en'
       : item.filter === 'en_chunk' ? 'en_to_zh'
         : item.filter === 'pattern' ? 'pattern_drill'
@@ -1607,6 +1589,7 @@ export function WarmupPipelineTab({
     .filter(({ item }) => typeFilter === 'all' || item.type === typeFilter)
     .filter(({ item }) => itemMatchesMaterial(item.id, materialFilter))
     .filter(({ item }) => itemMatchesIssue(item))
+    .filter(({ item }) => !unlinkedOnly || itemUnlinkedToPool(item))
   const selectedMaterialCount = materialFilter
     ? (materialFilter.kind === 'vocab'
       ? materialUsageStats.totals.vocabs.find((entry) => entry.id === materialFilter.id)?.count
@@ -1742,6 +1725,11 @@ export function WarmupPipelineTab({
       ...(stats?.patterns ?? []).slice(0, 1).map((entry) => entry.pattern),
     ]
     const total = (stats?.vocabs.length ?? 0) + (stats?.chunks.length ?? 0) + (stats?.patterns.length ?? 0)
+    const unlinkedReason = getItemUnlinkedReason(item)
+    const liveRef = resolveWarmupMaterialRef(item, materialPool)
+    const linkedSummary = liveRef
+      ? `${warmupMaterialKindLabel(liveRef.kind)} · ${liveRef.lemma}`
+      : summary.join(' / ')
 
     return (
       <Popover>
@@ -1752,12 +1740,23 @@ export function WarmupPipelineTab({
             onClick={() => setSelectedItemId(item.id)}
           >
             <BarChart3 className="size-3 shrink-0" />
-            <span className="truncate">{summary.length ? summary.join(' / ') : '未匹配材料'}</span>
-            {total > summary.length ? <span className="shrink-0">+{total - summary.length}</span> : null}
+            <span className={cn('truncate', unlinkedReason && 'text-warning')}>
+              {unlinkedReason ?? (linkedSummary || '未关联材料库')}
+            </span>
+            {!unlinkedReason && total > summary.length ? <span className="shrink-0">+{total - summary.length}</span> : null}
           </button>
         </PopoverTrigger>
         <PopoverContent className="w-72 p-2" align="start" side="right">
           <div className="space-y-2">
+            {unlinkedReason ? (
+              <p className="rounded-md border border-warning/40 bg-warning/5 px-2 py-1.5 text-[10px] leading-snug text-foreground">
+                {unlinkedReason}
+              </p>
+            ) : liveRef ? (
+              <p className="rounded-md border border-border/60 bg-muted/20 px-2 py-1.5 text-[10px] leading-snug text-muted-foreground">
+                已绑定{warmupMaterialKindLabel(liveRef.kind)}原形「{liveRef.lemma}」
+              </p>
+            ) : null}
             {[
               ['单词', stats?.vocabs ?? [], (entry: any) => entry.word],
               ['句块', stats?.chunks ?? [], (entry: any) => entry.text],
@@ -1988,6 +1987,42 @@ export function WarmupPipelineTab({
                   {label}
                 </button>
               ))}
+              <button
+                type="button"
+                className={cn(
+                  'h-5 rounded-md border px-1.5 text-[10px]',
+                  unlinkedOnly
+                    ? 'border-warning/50 bg-warning/10 text-foreground'
+                    : unlinkedGroupCount > 0
+                      ? 'border-warning/40 bg-warning/5 text-warning'
+                      : 'border-border/60 bg-background text-muted-foreground',
+                )}
+                onClick={() => {
+                  setUnlinkedOnly((current) => !current)
+                  setIssueFilter(null)
+                  setMaterialFilter(null)
+                }}
+              >
+                未关联 {unlinkedGroupCount}
+              </button>
+              <button
+                type="button"
+                className={cn(
+                  'h-5 rounded-md border px-1.5 text-[10px]',
+                  issueFilter === 'surplus'
+                    ? 'border-warning/50 bg-warning/10 text-foreground'
+                    : surplusGroupCount > 0
+                      ? 'border-warning/40 bg-warning/5 text-warning'
+                      : 'border-border/60 bg-background text-muted-foreground',
+                )}
+                onClick={() => {
+                  setIssueFilter((current) => current === 'surplus' ? null : 'surplus')
+                  setUnlinkedOnly(false)
+                  setMaterialFilter(null)
+                }}
+              >
+                多余 {surplusGroupCount}
+              </button>
             </div>
           ) : (
             <div className="flex flex-wrap gap-1">
@@ -2026,6 +2061,16 @@ export function WarmupPipelineTab({
               onClick={() => setIssueFilter(null)}
             >
               <span className="truncate">{issueFilterLabel}</span>
+              <span className="shrink-0 text-muted-foreground">清除</span>
+            </button>
+          )}
+          {unlinkedOnly && listView === 'groups' && (
+            <button
+              type="button"
+              className="flex h-6 items-center justify-between gap-1 rounded-md border border-warning/50 bg-warning/10 px-1.5 text-left text-[10px]"
+              onClick={() => setUnlinkedOnly(false)}
+            >
+              <span className="truncate">未关联材料池</span>
               <span className="shrink-0 text-muted-foreground">清除</span>
             </button>
           )}
@@ -2085,7 +2130,11 @@ export function WarmupPipelineTab({
                     : '当前筛选下没有题组'
                   : issueFilterLabel
                     ? `「${issueFilterLabel}」下没有题组`
-                    : '当前筛选下没有题组'}
+                    : unlinkedOnly
+                      ? '没有未关联材料池的题组'
+                      : issueFilter === 'surplus'
+                        ? '没有可精简的多余题组'
+                        : '当前筛选下没有题组'}
               </p>
               {((materialFilter && selectedMaterialCount === 0) || issueFilter === 'zh_chunk' || issueFilter === 'en_chunk' || issueFilter === 'pattern' || issueFilter === 'coverage') && (
                 <Button

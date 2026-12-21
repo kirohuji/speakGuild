@@ -21,6 +21,7 @@ import {
   filterGeneratedWarmupToMissingCoverage,
 } from './warmup-pipeline-dedupe';
 import { warmupBatchLacksDiversity } from './warmup-pipeline-diversity';
+import { attachWarmupMaterialRefs } from './warmup-material-ref';
 
 const WARMUP_PIPELINE_MAX_OUTPUT_TOKENS = 20_000;
 
@@ -108,7 +109,13 @@ export class WarmupPipelineGenerationService {
       if (uncovered.length && !context.practiceExpand) {
         this.logger.warn(`[warmup-generate] 本轮仍有 ${uncovered.length} 个材料未覆盖: ${uncovered.map((item) => item.text).join(', ')}`);
       }
-      return { pipeline };
+      return {
+        pipeline: attachWarmupMaterialRefs(pipeline, {
+          vocabs: context.vocabs,
+          chunks: context.chunks,
+          patterns: context.patterns,
+        }),
+      };
     } catch (error) {
       if (error instanceof ServiceUnavailableException || error instanceof BadRequestException) throw error;
       this.logger.warn(`[warmup-generate] 失败: ${error instanceof Error ? error.message : String(error)}`);

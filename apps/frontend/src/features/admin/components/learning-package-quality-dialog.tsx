@@ -44,6 +44,7 @@ import {
   type WarmupPipelineData,
   type WarmupPipelineItem,
 } from './warmup-pipeline-tab'
+import { attachWarmupMaterialRefs } from '../lib/warmup-material-ref'
 
 type Severity = 'critical' | 'warning' | 'notice'
 type MaterialKind = 'vocab' | 'chunk' | 'pattern'
@@ -295,6 +296,7 @@ function buildCoverageGroups(topic: TrainingTopic, materials: MaterialItem[], us
         pattern: material.text,
         patternMeaning: material.meaning,
         direction: 'zh_to_en',
+        materialRef: { kind: 'pattern', id: material.id, lemma: material.text },
         items,
       }]
     }
@@ -306,6 +308,7 @@ function buildCoverageGroups(topic: TrainingTopic, materials: MaterialItem[], us
       chunkMeaning: material.meaning,
       direction: 'zh_to_en',
       kind: material.kind === 'vocab' ? 'word' : 'chunk',
+      materialRef: { kind: material.kind, id: material.id, lemma: material.text },
       items,
     }]
   })
@@ -574,7 +577,11 @@ export function LearningPackageQualityDialog({ open, scene, onOpenChange, onAppl
         const materials = topicMaterials(topic)
         const nextWarmup: WarmupPipelineData = {
           ...(topic.metadata?.outputTraining ?? { version: 1, enabled: true }),
-          pipeline: proposal.after,
+          pipeline: attachWarmupMaterialRefs(proposal.after, {
+            vocabs: materials.filter((item) => item.kind === 'vocab').map((item) => ({ id: item.id, word: item.text })),
+            chunks: materials.filter((item) => item.kind === 'chunk').map((item) => ({ id: item.id, text: item.text })),
+            patterns: materials.filter((item) => item.kind === 'pattern').map((item) => ({ id: item.id, pattern: item.text })),
+          }) as WarmupPipelineItem[],
         }
         const materialUsage = buildWarmupMaterialUsage(
           nextWarmup,

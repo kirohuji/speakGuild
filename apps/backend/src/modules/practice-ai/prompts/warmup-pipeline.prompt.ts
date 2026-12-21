@@ -15,10 +15,10 @@ Read the existing exercises first, then generate ONLY new groups for materials t
 Return JSON: { "pipeline": [groups...] }
 
 Group types:
-1. chunk_substitution — type, title, chunk, chunkMeaning, direction("zh_to_en"|"en_to_zh"), kind("word"|"chunk"), items[]
-2. vocab_sentence_building — type, title, vocabWord, vocabMeaning, direction("zh_to_en"), patterns[{chunk, items[]}]
-3. pattern_drill — type, title, pattern, patternMeaning, direction("zh_to_en"|"en_to_zh"), items[]
-4. sentence_decomposition — type, title, sourceText, sourceKind("vocab"|"chunk"|"pattern"), fullSentence, fullSentenceZh, levels[exactly 3]
+1. chunk_substitution — type, title, chunk, chunkMeaning, direction("zh_to_en"|"en_to_zh"), kind("word"|"chunk"), materialId, materialKind("vocab"|"chunk"), lemma, items[]
+2. vocab_sentence_building — type, title, vocabWord, vocabMeaning, direction("zh_to_en"), materialId, materialKind("vocab"), lemma, patterns[{chunk, items[]}]
+3. pattern_drill — type, title, pattern, patternMeaning, direction("zh_to_en"|"en_to_zh"), materialId, materialKind("pattern"), lemma, items[]
+4. sentence_decomposition — type, title, sourceText, sourceKind("vocab"|"chunk"|"pattern"), materialId, materialKind, lemma, fullSentence, fullSentenceZh, levels[exactly 3]
    Levels: {level, label, en, zh, highlight, hint}. All levels decompose the SAME fullSentence. Last level is the full sentence.
 
 Item fields:
@@ -47,10 +47,12 @@ Hard generation rules:
 - Every item or decomposition level needs an English word hint, such as yesterday; at home. Never write Chinese in a hint.
 - Later-pack forbidden materials must not appear anywhere. Earlier-pack review materials may appear only as supporting review, never as the new teaching target.
 - Chunk models are internal structure hints, not coverage targets.
+- Bind every group to one current-pool material. Copy that material's exact pool form into chunk, vocabWord, pattern, or sourceText. Put the same form in lemma.
+- materialKind is vocab, chunk, or pattern. materialId must be the id of that pool material. Answers may use natural inflections such as bound for bind, but the stored target and lemma stay in the pool's original form.
 
 ${DRILL_HINT_WRITING_RULES}
 
-Return only valid JSON. Do not include ids.`;
+Return only valid JSON. Do not invent exercise ids.`;
 
 export const WARMUP_PIPELINE_EXPAND_SYSTEM_PROMPT = `You are an ESL exercise planner for Chinese learners.
 The existing exercises are already accepted and good. Do not rewrite, replace, or paraphrase them.
@@ -59,10 +61,10 @@ Generate ONLY additional groups that give learners more ways to practise the SAM
 Return JSON: { "pipeline": [groups...] }
 
 Group types:
-1. chunk_substitution — type, title, chunk, chunkMeaning, direction("zh_to_en"|"en_to_zh"), kind("word"|"chunk"), items[]
-2. vocab_sentence_building — type, title, vocabWord, vocabMeaning, direction("zh_to_en"), patterns[{chunk, items[]}]
-3. pattern_drill — type, title, pattern, patternMeaning, direction("zh_to_en"|"en_to_zh"), items[]
-4. sentence_decomposition — type, title, sourceText, sourceKind("vocab"|"chunk"|"pattern"), fullSentence, fullSentenceZh, levels[exactly 3]
+1. chunk_substitution — type, title, chunk, chunkMeaning, direction("zh_to_en"|"en_to_zh"), kind("word"|"chunk"), materialId, materialKind("vocab"|"chunk"), lemma, items[]
+2. vocab_sentence_building — type, title, vocabWord, vocabMeaning, direction("zh_to_en"), materialId, materialKind("vocab"), lemma, patterns[{chunk, items[]}]
+3. pattern_drill — type, title, pattern, patternMeaning, direction("zh_to_en"|"en_to_zh"), materialId, materialKind("pattern"), lemma, items[]
+4. sentence_decomposition — type, title, sourceText, sourceKind("vocab"|"chunk"|"pattern"), materialId, materialKind, lemma, fullSentence, fullSentenceZh, levels[exactly 3]
    Levels: {level, label, en, zh, highlight, hint}. All levels decompose the SAME fullSentence. Last level is the full sentence.
 
 Item fields:
@@ -91,10 +93,12 @@ Hard expansion rules:
 - Every item or decomposition level needs an English word hint, such as yesterday; at home. Never write Chinese in a hint.
 - Later-pack forbidden materials must not appear anywhere. Earlier-pack review materials may appear only as supporting review, never as the new teaching target.
 - Chunk models are internal structure hints, not coverage targets.
+- Bind every group to one current-pool material. Copy that material's exact pool form into chunk, vocabWord, pattern, or sourceText. Put the same form in lemma.
+- materialKind is vocab, chunk, or pattern. materialId must be the id of that pool material. Answers may use natural inflections such as bound for bind, but the stored target and lemma stay in the pool's original form.
 
 ${DRILL_HINT_WRITING_RULES}
 
-Return only valid JSON. Do not include ids.`;
+Return only valid JSON. Do not invent exercise ids.`;
 
 export function warmupPipelineSystemPrompt(context: WarmupGenerationContext) {
   return context.practiceExpand ? WARMUP_PIPELINE_EXPAND_SYSTEM_PROMPT : WARMUP_PIPELINE_SYSTEM_PROMPT;
@@ -111,8 +115,12 @@ function chunkModelForWord(context: WarmupGenerationContext, word?: string) {
     || String(model.structure ?? '').toLowerCase().startsWith(`${target} `));
 }
 
-function missingVocabLine(item: { word?: string; meaning?: string }) {
-  return `- ${item.word}${item.meaning ? `: ${item.meaning}` : ''}`;
+function missingVocabLine(item: { id?: string; word?: string; meaning?: string }) {
+  return `- ${item.word}${item.meaning ? `: ${item.meaning}` : ''}${item.id ? ` [vocab:${item.id}]` : ''}`;
+}
+
+function poolMaterialLine(kind: 'vocab' | 'chunk' | 'pattern', id: string | undefined, text: string | undefined) {
+  return `${text ?? ''}${id ? ` [${kind}:${id}]` : ''}`;
 }
 
 export function buildWarmupPipelineUserPrompt(
@@ -126,9 +134,6 @@ export function buildWarmupPipelineUserPrompt(
   const missingCore = context.missingVocabs.filter((item) => item.tier === 'core');
   const missingExt = context.missingVocabs.filter((item) => item.tier === 'ext');
   const missingCarry = context.missingVocabs.filter((item) => item.tier === 'carry');
-  const coveredVocabs = context.vocabs.filter((item) => item.count > 0).map((item) => item.word).filter(Boolean);
-  const coveredChunks = context.chunks.filter((item) => item.count > 0).map((item) => item.text).filter(Boolean);
-  const coveredPatterns = context.patterns.filter((item) => item.count > 0).map((item) => item.pattern).filter(Boolean);
   const repairMissing = options?.repairMissing ?? [];
 
   return [
@@ -141,9 +146,9 @@ export function buildWarmupPipelineUserPrompt(
       : 'There are no existing exercises yet. Create the first compact set.',
     '',
     '## Current topic pool',
-    `Covered vocabs: ${coveredVocabs.join(', ') || '(none)'}`,
-    `Covered chunks: ${coveredChunks.join(' | ') || '(none)'}`,
-    `Covered patterns: ${coveredPatterns.join(' | ') || '(none)'}`,
+    `Covered vocabs: ${context.vocabs.filter((item) => item.count > 0).map((item) => poolMaterialLine('vocab', item.id, item.word)).filter(Boolean).join(', ') || '(none)'}`,
+    `Covered chunks: ${context.chunks.filter((item) => item.count > 0).map((item) => poolMaterialLine('chunk', item.id, item.text)).filter(Boolean).join(' | ') || '(none)'}`,
+    `Covered patterns: ${context.patterns.filter((item) => item.count > 0).map((item) => poolMaterialLine('pattern', item.id, item.pattern)).filter(Boolean).join(' | ') || '(none)'}`,
     '',
     context.practiceExpand
       ? [
@@ -157,9 +162,9 @@ export function buildWarmupPipelineUserPrompt(
                 ? `Priority: the set is short of pattern drills. Current pattern items: ${context.structure.patternItems}. Generate ONLY pattern_drill groups until that gap is filled. Each group needs at least 2 items.`
                 : 'Coverage is already done. Expand practice with different exercise types, directions, collocations, and sentence frames.',
           'Reuse the covered topic materials. Do not invent materials outside the current topic pool.',
-          `All current vocabs: ${context.vocabs.map((item) => item.word).filter(Boolean).join(', ') || '(none)'}`,
-          `All current chunks: ${context.chunks.map((item) => item.text).filter(Boolean).join(' | ') || '(none)'}`,
-          `All current patterns: ${context.patterns.map((item) => item.pattern).filter(Boolean).join(' | ') || '(none)'}`,
+          `All current vocabs: ${context.vocabs.map((item) => poolMaterialLine('vocab', item.id, item.word)).filter(Boolean).join(', ') || '(none)'}`,
+          `All current chunks: ${context.chunks.map((item) => poolMaterialLine('chunk', item.id, item.text)).filter(Boolean).join(' | ') || '(none)'}`,
+          `All current patterns: ${context.patterns.map((item) => poolMaterialLine('pattern', item.id, item.pattern)).filter(Boolean).join(' | ') || '(none)'}`,
         ].join('\n')
       : [
           '## Still missing — every one must be practised in this round',
@@ -170,9 +175,9 @@ export function buildWarmupPipelineUserPrompt(
           'Carry-over words:',
           formatMissingList(missingCarry.map((item) => missingVocabLine(item))),
           'Chunks:',
-          formatMissingList(context.missingChunks.map((item) => `- ${item.text}${item.meaning ? `: ${item.meaning}` : ''}`)),
+          formatMissingList(context.missingChunks.map((item) => `- ${item.text}${item.meaning ? `: ${item.meaning}` : ''}${item.id ? ` [chunk:${item.id}]` : ''}`)),
           'Patterns:',
-          formatMissingList(context.missingPatterns.map((item) => `- ${item.pattern}${item.meaning ? `: ${item.meaning}` : ''}`)),
+          formatMissingList(context.missingPatterns.map((item) => `- ${item.pattern}${item.meaning ? `: ${item.meaning}` : ''}${item.id ? ` [pattern:${item.id}]` : ''}`)),
         ].join('\n'),
     '',
     context.chunkModels.length
@@ -229,7 +234,7 @@ You receive an already-generated warmup pipeline. Return the same JSON structure
 
 NON-NEGOTIABLE PRESERVATION RULES:
 - Preserve every group's order, type, target material, direction, title, and item count.
-- Preserve chunk, chunkMeaning, kind, pattern, patternMeaning, vocabWord, vocabMeaning, sourceText, and sourceKind exactly.
+- Preserve chunk, chunkMeaning, kind, pattern, patternMeaning, vocabWord, vocabMeaning, sourceText, sourceKind, materialId, materialKind, lemma, and materialRef exactly.
 - Keep the assigned English target word/chunk/pattern in every English exercise side. Never replace it with a synonym.
 - Do not add or remove groups, items, patterns, or decomposition levels.
 

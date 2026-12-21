@@ -18,6 +18,7 @@ export interface PatternDrillItem {
   pattern: string
   patternMeaning?: string
   direction?: 'zh_to_en' | 'en_to_zh'
+  materialRef?: { kind: 'vocab' | 'chunk' | 'pattern'; id: string; lemma: string }
   items: Array<{ zh?: string; en?: string; answer: string; hint?: string; audioUrl?: string; audioAssetId?: string; imageUrl?: string }>
 }
 
