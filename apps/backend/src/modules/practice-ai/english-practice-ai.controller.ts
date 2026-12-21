@@ -2,7 +2,7 @@ import { Body, Controller, Param, Post, Req, HttpException } from '@nestjs/commo
 import type { Request } from 'express';
 import { EnglishPracticeAiService } from './english-practice-ai.service';
 import { WarmupPipelineGenerationService } from './warmup-pipeline-generation.service';
-import { DialogueTurnJudgeDto, PlacementAssessmentDto, GenerateDrillsDto, GenerateWarmupPipelineDto, SceneRoleplayTurnDto, WarmupTurnJudgeDto } from './dto/english-feedback.dto';
+import { DialogueTurnJudgeDto, PlacementAssessmentDto, GenerateDrillsDto, GenerateWarmupPipelineDto, BindWarmupMaterialRefsDto, SceneRoleplayTurnDto, WarmupTurnJudgeDto } from './dto/english-feedback.dto';
 import { EnglishPracticeService } from '../practice/english-practice.service';
 import { requireAuthSession } from '../auth/session.util';
 import { AiQuotaService } from '../../common/ai-quota/ai-quota.service';
@@ -123,5 +123,12 @@ export class EnglishPracticeAiController {
   async validateWarmupPipeline(@Req() req: Request, @Body() dto: { pipeline?: Array<Record<string, unknown>>; topicTitle?: string; difficulty?: string }) {
     await requireAuthSession(req);
     return this.service.validateWarmupPipeline(dto);
+  }
+
+  /** 管理后台：给老题检查并补上材料库 materialRef。 */
+  @Post('bind-warmup-material-refs')
+  async bindWarmupMaterialRefs(@Req() req: Request, @Body() dto: BindWarmupMaterialRefsDto) {
+    await requireAuthSession(req);
+    return this.service.bindWarmupMaterialRefs(dto);
   }
 }

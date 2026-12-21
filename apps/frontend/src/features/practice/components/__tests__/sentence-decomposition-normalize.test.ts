@@ -55,7 +55,28 @@ it('rejects later levels that are unrelated longer sentences', () => {
   })).toBeNull()
 })
 
-it('rejects decompositions that are not exactly 3 levels', () => {
+it('accepts a 2-level decomposition when the middle step would already be the full sentence', () => {
+  expect(normalize({
+    ...coherent,
+    levels: [
+      { en: 'I will call the hotel.', zh: '我会给酒店打电话。' },
+      { en: 'If the train is late, I will call the hotel and reschedule my reservation.', zh: '如果火车晚点，我会给酒店打电话并更改预订。' },
+    ],
+  })?.levels).toHaveLength(2)
+})
+
+it('collapses a duplicated final level into 2 progressive levels', () => {
+  expect(normalize({
+    ...coherent,
+    levels: [
+      { en: 'I will call the hotel.', zh: '我会给酒店打电话。' },
+      { en: 'If the train is late, I will call the hotel and reschedule my reservation.', zh: '如果火车晚点，我会给酒店打电话并更改预订。' },
+      { en: 'If the train is late, I will call the hotel and reschedule my reservation.', zh: '如果火车晚点，我会给酒店打电话并更改预订。' },
+    ],
+  })?.levels).toHaveLength(2)
+})
+
+it('rejects decompositions with more than 3 levels', () => {
   expect(normalize({
     ...coherent,
     levels: [

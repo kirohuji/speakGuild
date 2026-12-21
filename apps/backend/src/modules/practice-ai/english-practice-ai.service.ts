@@ -9,7 +9,7 @@ import {
 import { BadRequestException, Injectable, Logger, ServiceUnavailableException } from '@nestjs/common';
 import { generateObject, generateText } from 'ai';
 import { z } from 'zod';
-import { DialogueTurnJudgeDto, SceneRoleplayTurnDto, WarmupTurnJudgeDto } from './dto/english-feedback.dto';
+import { BindWarmupMaterialRefsDto, DialogueTurnJudgeDto, SceneRoleplayTurnDto, WarmupTurnJudgeDto } from './dto/english-feedback.dto';
 import { PrismaService } from '../../common/prisma/prisma.service';
 import { AiQuotaService } from '../../common/ai-quota/ai-quota.service';
 import { LlmChatClient } from '../../common/llm/llm-chat.client';
@@ -26,7 +26,6 @@ import {
   buildDrillHintsSystemPrompt,
 } from './prompts/drill-hints.prompt';
 import { englishTextUsesPhrase, englishTextUsesTarget, englishWordsMatch } from './english-material-match';
-
 const PLACEMENT_GOAL_PACKAGE_TYPES: Record<string, string> = {
   foundation_start: 'foundation',
   daily_scenes: 'daily',
@@ -1070,9 +1069,46 @@ For correction/upgraded/retryRequired: only populate these when the response is 
       };
     }).filter((level: any) => this.isEnglishSentence(level.en) && this.isChinesePrompt(level.zh));
 
-    if (levels.length !== 3) return null;
-    if (normalizeEnglish(levels[levels.length - 1].en) !== normalizeEnglish(fullSentence)) return null;
-    // 每一级都必须接着上一级往上加，不能换成另一句无关例句。
+    const progressiveLevels = this.finalizeDecompositionLevels(levels, fullSentence, fullSentenceZh, normalizeEnglish);
+    if (!progressiveLevels) return null;
+    return { ...raw, fullSentence, fullSentenceZh, levels: progressiveLevels };
+  }
+
+  private finalizeDecompositionLevels(
+    levels: Array<Record<string, unknown> & { en: string; zh?: string }>,
+    fullSentence: string,
+    fullSentenceZh: string,
+    normalizeEnglish: (value: string) => string,
+  ) {
+    const collapsed: Array<Record<string, unknown> & { en: string; zh?: string; level?: number; label?: string }> = [];
+    for (const level of levels) {
+      const en = String(level.en ?? '').trim();
+      if (!en) continue;
+      if (collapsed.length && normalizeEnglish(String(collapsed[collapsed.length - 1].en)) === normalizeEnglish(en)) continue;
+      collapsed.push({ ...level, en });
+    }
+    if (!collapsed.length) return null;
+
+    const last = collapsed[collapsed.length - 1];
+    if (normalizeEnglish(String(last.en)) !== normalizeEnglish(fullSentence)) {
+      const previousWords = collapsed.length > 1
+        ? normalizeEnglish(String(collapsed[collapsed.length - 2].en)).split(' ').filter(Boolean)
+        : [];
+      const fullWords = normalizeEnglish(fullSentence).split(' ').filter(Boolean);
+      if (fullWords.length <= previousWords.length) return null;
+      collapsed[collapsed.length - 1] = {
+        ...last,
+        en: fullSentence,
+        zh: fullSentenceZh || last.zh,
+        label: String(last.label ?? '').trim() || '完整句',
+      };
+    } else if (fullSentenceZh && !String(last.zh ?? '').trim()) {
+      collapsed[collapsed.length - 1] = { ...last, zh: fullSentenceZh };
+    }
+
+    if (collapsed.length < 2 || collapsed.length > 3) return null;
+    if (normalizeEnglish(String(collapsed[collapsed.length - 1].en)) !== normalizeEnglish(fullSentence)) return null;
+
     const previousWordsAreKept = (previous: string[], current: string[]) => {
       let matched = 0;
       for (const word of current) {
@@ -1081,13 +1117,17 @@ For correction/upgraded/retryRequired: only populate these when the response is 
       }
       return previous.length === 0;
     };
-    for (let index = 1; index < levels.length; index += 1) {
-      const previousWords = normalizeEnglish(levels[index - 1].en).split(' ').filter(Boolean);
-      const currentWords = normalizeEnglish(levels[index].en).split(' ').filter(Boolean);
+    for (let index = 1; index < collapsed.length; index += 1) {
+      const previousWords = normalizeEnglish(String(collapsed[index - 1].en)).split(' ').filter(Boolean);
+      const currentWords = normalizeEnglish(String(collapsed[index].en)).split(' ').filter(Boolean);
       if (currentWords.length <= previousWords.length) return null;
       if (!previousWordsAreKept(previousWords, currentWords)) return null;
     }
-    return { ...raw, fullSentence, fullSentenceZh, levels };
+    return collapsed.map((level, index) => ({
+      ...level,
+      level: index + 1,
+      label: String(level.label ?? '').trim() || (index === collapsed.length - 1 ? '完整句' : `第 ${index + 1} 步`),
+    }));
   }
 
   private normalizeGeneratedLongSentence(raw: any, target: string) {
@@ -2159,11 +2199,16 @@ Rules:
       }))
       .filter((level: any) => level.en || level.zh);
     if (!fullSentence && !levels.length) return null;
+    const resolvedFull = fullSentence || levels[levels.length - 1]?.en || '';
+    const resolvedFullZh = fullSentenceZh || levels[levels.length - 1]?.zh || '';
+    const normalizeEnglish = (value: string) => value.toLowerCase().replace(/[^a-z0-9'\s]/g, ' ').replace(/\s+/g, ' ').trim();
+    const progressiveLevels = this.finalizeDecompositionLevels(levels, resolvedFull, resolvedFullZh, normalizeEnglish);
+    if (!progressiveLevels) return null;
     return {
       ...raw,
-      fullSentence: fullSentence || levels[levels.length - 1]?.en || '',
-      fullSentenceZh: fullSentenceZh || levels[levels.length - 1]?.zh || '',
-      levels,
+      fullSentence: resolvedFull,
+      fullSentenceZh: resolvedFullZh,
+      levels: progressiveLevels,
     };
   }
 
@@ -2360,6 +2405,139 @@ Only return a review when a change is genuinely needed. Return ZERO OR ONE revie
     } catch (error) {
       this.logger.warn(`Warmup pipeline quality check failed: ${error instanceof Error ? error.message : String(error)}`);
       throw new BadRequestException('质量校验失败，请稍后重试');
+    }
+  }
+
+  /** Bind old warmup groups to the current topic pool and write materialRef. */
+  async bindWarmupMaterialRefs(dto: BindWarmupMaterialRefsDto) {
+    const pipeline = Array.isArray(dto.pipeline) ? dto.pipeline : [];
+    if (!pipeline.length) return { bindings: [] };
+
+    const pool = {
+      vocabs: (dto.materials?.vocabs ?? []).filter((item) => item.id && item.word),
+      chunks: (dto.materials?.chunks ?? []).filter((item) => item.id && item.text),
+      patterns: (dto.materials?.patterns ?? []).filter((item) => item.id && item.pattern),
+    };
+    if (!pool.vocabs.length && !pool.chunks.length && !pool.patterns.length) {
+      throw new BadRequestException('当前话题还没有可绑定的材料池');
+    }
+
+    const poolIds = {
+      vocab: new Set(pool.vocabs.map((item) => String(item.id))),
+      chunk: new Set(pool.chunks.map((item) => String(item.id))),
+      pattern: new Set(pool.patterns.map((item) => String(item.id))),
+    };
+    const lemmaOf = (kind: 'vocab' | 'chunk' | 'pattern', id: string) => {
+      if (kind === 'vocab') return pool.vocabs.find((item) => item.id === id)?.word ?? '';
+      if (kind === 'chunk') return pool.chunks.find((item) => item.id === id)?.text ?? '';
+      return pool.patterns.find((item) => item.id === id)?.pattern ?? '';
+    };
+
+    const compactItem = (item: Record<string, unknown>) => {
+      const type = String(item.type ?? '');
+      const direction = item.direction === 'en_to_zh' ? 'en_to_zh' : 'zh_to_en';
+      const samples = type === 'sentence_decomposition'
+        ? [item.fullSentence, ...(Array.isArray(item.levels) ? item.levels.map((level) => (level as Record<string, unknown>)?.en) : [])]
+        : type === 'vocab_sentence_building'
+          ? (Array.isArray(item.patterns) ? item.patterns : []).flatMap((pattern) => {
+              const group = pattern as Record<string, unknown>;
+              return Array.isArray(group.items)
+                ? group.items.map((row) => {
+                    const entry = row as Record<string, unknown>;
+                    return direction === 'en_to_zh' ? entry.en : entry.answer;
+                  })
+                : [];
+            })
+          : (Array.isArray(item.items) ? item.items : []).map((row) => {
+              const entry = row as Record<string, unknown>;
+              return direction === 'en_to_zh' ? entry.en : entry.answer;
+            });
+      return {
+        id: String(item.id ?? ''),
+        type,
+        kind: item.kind,
+        direction: item.direction,
+        title: item.title,
+        target: item.chunk ?? item.pattern ?? item.vocabWord ?? item.sourceText ?? '',
+        sourceKind: item.sourceKind,
+        samples: samples.map((text) => String(text ?? '').trim()).filter(Boolean).slice(0, 4),
+      };
+    };
+
+    const items = pipeline
+      .map((item) => ({ ...item, id: String(item.id ?? '') }) as Record<string, unknown> & { id: string })
+      .filter((item) => item.id);
+    const alreadyBound = items.flatMap((item) => {
+      const ref = item.materialRef as { kind?: string; id?: string; lemma?: string } | undefined;
+      if (ref?.id && (ref.kind === 'vocab' || ref.kind === 'chunk' || ref.kind === 'pattern') && poolIds[ref.kind].has(ref.id)) {
+        return [{
+          itemId: item.id,
+          materialRef: { kind: ref.kind, id: ref.id, lemma: lemmaOf(ref.kind, ref.id) || ref.lemma || '' },
+          reason: `已确认绑定${ref.kind === 'vocab' ? '单词库' : ref.kind === 'chunk' ? '句块库' : '句型库'}「${lemmaOf(ref.kind, ref.id) || ref.lemma}」`,
+        }];
+      }
+      return [];
+    });
+    const pending = items.filter((item) => !alreadyBound.some((binding) => binding.itemId === item.id));
+    if (!pending.length) return { bindings: alreadyBound };
+
+    const runtime = await this.getLlmRuntime();
+    const system = `You bind existing ESL warmup exercise groups to ONE material from the current topic pool.
+Read each group's declared target and sample English sentences. The sentences may use inflected forms, but you must bind the pool's original material.
+Only use ids that appear in the pool. Never invent a material.
+If a group does not practise any current pool material, return materialId null and explain why in Chinese.
+
+Return ONLY valid JSON:
+{"bindings":[{"itemId":"existing id","materialKind":"vocab"|"chunk"|"pattern"|null,"materialId":"pool id"|null,"lemma":"pool original form"|null,"reason":"short Chinese reason"}]}`;
+    const prompt = `Topic: ${dto.topicTitle || '未命名话题'}
+Difficulty: ${dto.difficulty || 'L2'}
+
+Current pool:
+Vocabs:
+${pool.vocabs.map((item) => `- [vocab:${item.id}] ${item.word}${item.meaning ? ` (${item.meaning})` : ''}`).join('\n') || '- (none)'}
+Chunks:
+${pool.chunks.map((item) => `- [chunk:${item.id}] ${item.text}${item.meaning ? ` (${item.meaning})` : ''}`).join('\n') || '- (none)'}
+Patterns:
+${pool.patterns.map((item) => `- [pattern:${item.id}] ${item.pattern}${item.meaning ? ` (${item.meaning})` : ''}`).join('\n') || '- (none)'}
+
+Groups to bind:
+${JSON.stringify(pending.map(compactItem), null, 2)}`;
+
+    try {
+      const { text } = await generateText({
+        model: runtime.provider(),
+        system,
+        prompt,
+        temperature: 0.1,
+        maxOutputTokens: 6_000,
+      });
+      const parsed = JSON.parse(this.extractJson(text).trim()) as { bindings?: Array<Record<string, unknown>> };
+      const pendingIds = new Set(pending.map((item) => item.id));
+      const aiBindings = (Array.isArray(parsed.bindings) ? parsed.bindings : [])
+        .filter((binding) => pendingIds.has(String(binding?.itemId ?? '')))
+        .map((binding) => {
+          const itemId = String(binding.itemId);
+          const kind = binding.materialKind === 'vocab' || binding.materialKind === 'chunk' || binding.materialKind === 'pattern'
+            ? binding.materialKind
+            : null;
+          const materialId = String(binding.materialId ?? '').trim();
+          const valid = Boolean(kind && materialId && poolIds[kind].has(materialId));
+          return {
+            itemId,
+            materialRef: valid && kind
+              ? { kind, id: materialId, lemma: lemmaOf(kind, materialId) }
+              : null,
+            reason: String(binding.reason ?? (valid ? '已绑定材料库' : '没有对应到当前材料池')).trim(),
+          };
+        });
+      const returnedIds = new Set(aiBindings.map((binding) => binding.itemId));
+      const missing = pending
+        .filter((item) => !returnedIds.has(item.id))
+        .map((item) => ({ itemId: item.id, materialRef: null, reason: 'AI 没有返回这组题的绑定结果' }));
+      return { bindings: [...alreadyBound, ...aiBindings, ...missing] };
+    } catch (error) {
+      this.logger.warn(`Warmup materialRef bind failed: ${error instanceof Error ? error.message : String(error)}`);
+      throw new BadRequestException('材料库绑定检查失败，请稍后重试');
     }
   }
 
@@ -2591,13 +2769,15 @@ Return ONLY a JSON object (no markdown):
       const fullSentence = dto.sentence ?? dto.keyword;
       const fullZh = dto.zh ?? '';
       const system = `You are an ESL exercise generator.
-Decompose a long English sentence into exactly 3 progressive levels, from simple to complete.
+Decompose a long English sentence into 2 or 3 progressive levels, from simple to complete.
 Do not output 4 or 5 levels.
+Prefer 3 levels only when there is a real middle step. If the next expansion would already be the full sentence, stop at 2 levels.
+Never repeat the same English sentence on two levels.
 
 Each level builds on the previous, adding the next chunk of meaning:
 - level 1: core sentence (subject + verb + essential complement, simplest grammatically complete form)
-- level 2: add the main missing element(s) so the sentence is clearly closer to the full version
-- level 3: the full original sentence
+- optional level 2: add the main missing element(s) so the sentence is clearly closer to the full version, but still shorter than the full sentence
+- last level: the full original sentence
 
 Each level needs:
 - "level": number 1-N

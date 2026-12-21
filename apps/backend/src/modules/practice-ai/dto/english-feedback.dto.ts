@@ -329,3 +329,24 @@ export class GenerateWarmupPipelineDto {
   @IsIn(['zh_to_en', 'en_to_zh', 'pattern_drill'])
   expandFocus?: 'zh_to_en' | 'en_to_zh' | 'pattern_drill';
 }
+
+export class BindWarmupMaterialRefsDto {
+  @IsString()
+  @IsOptional()
+  topicTitle?: string;
+
+  @IsString()
+  @IsOptional()
+  difficulty?: string;
+
+  @IsArray()
+  pipeline: Array<Record<string, unknown>>;
+
+  @IsObject()
+  @IsOptional()
+  materials?: {
+    vocabs?: Array<{ id?: string; word?: string; meaning?: string }>;
+    chunks?: Array<{ id?: string; text?: string; meaning?: string }>;
+    patterns?: Array<{ id?: string; pattern?: string; meaning?: string }>;
+  };
+}

@@ -69,6 +69,22 @@ const preferredKinds = (item: WarmupItemLike): WarmupMaterialKind[] => {
   return ['vocab', 'chunk', 'pattern'];
 };
 
+const findExactPoolMaterial = (
+  kind: WarmupMaterialKind,
+  text: string,
+  pool: WarmupMaterialPool,
+): WarmupMaterialRef | null => {
+  const needle = normalizeMaterialText(text);
+  if (!needle) return null;
+  const entries = kind === 'vocab'
+    ? (pool.vocabs ?? []).flatMap((item) => (item.id && item.word ? [{ id: item.id, lemma: item.word }] : []))
+    : kind === 'chunk'
+      ? (pool.chunks ?? []).flatMap((item) => (item.id && item.text ? [{ id: item.id, lemma: item.text }] : []))
+      : (pool.patterns ?? []).flatMap((item) => (item.id && item.pattern ? [{ id: item.id, lemma: item.pattern }] : []));
+  const exact = entries.find((entry) => normalizeMaterialText(entry.lemma) === needle);
+  return exact ? { kind, id: exact.id, lemma: exact.lemma } : null;
+};
+
 const findPoolMaterial = (
   kind: WarmupMaterialKind,
   text: string,
@@ -139,3 +155,47 @@ export const attachWarmupMaterialRefs = (pipeline: unknown, pool: WarmupMaterial
     item && typeof item === 'object' ? attachWarmupMaterialRef(item as WarmupItemLike, pool) : item
   ))
 );
+
+/** 有 materialRef 时按 id 认覆盖；老题没有绑定则只做目标原文精确匹配。 */
+export const resolveWarmupCoverageRef = (
+  item: Record<string, unknown>,
+  pool: WarmupMaterialPool,
+): WarmupMaterialRef | null => {
+  const typed = item as WarmupItemLike;
+  const existing = readExistingRef(typed);
+  if (existing) {
+    const liveLemma = poolEntryText(existing.kind, pool, existing.id);
+    return liveLemma ? { kind: existing.kind, id: existing.id, lemma: liveLemma } : null;
+  }
+  const target = declaredTarget(typed);
+  if (!target) return null;
+  for (const kind of preferredKinds(typed)) {
+    const hit = findExactPoolMaterial(kind, target, pool);
+    if (hit) return hit;
+  }
+  return null;
+};
+
+export const warmupItemCoversPoolMaterial = (
+  item: Record<string, unknown>,
+  material: { kind: WarmupMaterialKind; id?: string; text: string },
+  pool?: WarmupMaterialPool,
+): boolean => {
+  const text = String(material.text ?? '').trim();
+  if (!text && !material.id) return false;
+  if (pool) {
+    const resolved = resolveWarmupCoverageRef(item, pool);
+    if (!resolved || resolved.kind !== material.kind) return false;
+    if (material.id) return resolved.id === material.id;
+    return normalizeMaterialText(resolved.lemma) === normalizeMaterialText(text);
+  }
+  const existing = readExistingRef(item as WarmupItemLike);
+  if (existing) {
+    if (existing.kind !== material.kind) return false;
+    if (material.id) return existing.id === material.id;
+    return normalizeMaterialText(existing.lemma || declaredTarget(item as WarmupItemLike)) === normalizeMaterialText(text);
+  }
+  const declared = declaredTarget(item as WarmupItemLike);
+  if (!declared || normalizeMaterialText(declared) !== normalizeMaterialText(text)) return false;
+  return preferredKinds(item as WarmupItemLike).includes(material.kind);
+};

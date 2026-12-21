@@ -491,7 +491,7 @@ Hard novelty rules:
         zh: fullSentenceZh,
       }) as { levels?: Array<Record<string, unknown>> };
       const levels = Array.isArray(decomposed?.levels) ? decomposed.levels : [];
-      if (levels.length !== 3) {
+      if (levels.length < 2 || levels.length > 3) {
         lastError = '拆解层级没有落在同一句上';
         continue;
       }

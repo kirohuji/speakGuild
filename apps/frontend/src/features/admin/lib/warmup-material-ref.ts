@@ -85,25 +85,50 @@ const findPoolMaterial = (
   return lemmaHit ? { kind, id: lemmaHit.id, lemma: lemmaHit.lemma } : null
 }
 
+export const hasWarmupMaterialRef = (item: WarmupItemLike) => Boolean(item.materialRef?.id && item.materialRef.kind)
+
+const findExactPoolMaterial = (
+  kind: WarmupMaterialKind,
+  text: string,
+  pool: WarmupMaterialPool,
+): WarmupMaterialRef | null => {
+  const needle = normalizeMaterialText(text)
+  if (!needle) return null
+  const entries = kind === 'vocab'
+    ? (pool.vocabs ?? []).map((item) => ({ id: item.id, lemma: item.word }))
+    : kind === 'chunk'
+      ? (pool.chunks ?? []).map((item) => ({ id: item.id, lemma: item.text }))
+      : (pool.patterns ?? []).map((item) => ({ id: item.id, lemma: item.pattern }))
+  const exact = entries.find((entry) => normalizeMaterialText(entry.lemma) === needle)
+  return exact ? { kind, id: exact.id, lemma: exact.lemma } : null
+}
+
+/** 老题没有 materialRef 时，只看题目目标是否还在当前材料池。 */
+export const resolveLegacyWarmupPoolHit = (
+  item: WarmupItemLike,
+  pool: WarmupMaterialPool,
+): WarmupMaterialRef | null => {
+  const target = warmupDeclaredTarget(item)
+  if (!target) return null
+  for (const kind of preferredKinds(item)) {
+    const hit = findExactPoolMaterial(kind, target, pool)
+    if (hit) return hit
+  }
+  return null
+}
+
 export const resolveWarmupMaterialRef = (
   item: WarmupItemLike,
   pool: WarmupMaterialPool,
 ): WarmupMaterialRef | null => {
-  if (item.materialRef?.id && item.materialRef.kind) {
+  if (hasWarmupMaterialRef(item) && item.materialRef) {
     const liveLemma = poolEntryText(item.materialRef.kind, pool, item.materialRef.id)
     if (liveLemma) {
       return { kind: item.materialRef.kind, id: item.materialRef.id, lemma: liveLemma }
     }
     return null
   }
-
-  const target = warmupDeclaredTarget(item)
-  if (!target) return null
-  for (const kind of preferredKinds(item)) {
-    const hit = findPoolMaterial(kind, target, pool)
-    if (hit) return hit
-  }
-  return null
+  return resolveLegacyWarmupPoolHit(item, pool)
 }
 
 export const warmupMaterialRefInPool = (
@@ -127,24 +152,27 @@ export const attachWarmupMaterialRef = <T extends WarmupItemLike>(
   item: T,
   pool: WarmupMaterialPool,
 ): T => {
-  const declared = warmupDeclaredTarget(item)
-  if (item.materialRef?.id && item.materialRef.kind) {
-    const liveLemma = poolEntryText(item.materialRef.kind, pool, item.materialRef.id)
-    const storedLemma = item.materialRef.lemma
-    const targetStillMatches = !declared
-      || normalizeMaterialText(declared) === normalizeMaterialText(liveLemma ?? storedLemma)
-      || lemmaPhraseMatch(declared, liveLemma ?? storedLemma)
-    if (liveLemma && targetStillMatches) {
-      return withDeclaredLemma(item, { kind: item.materialRef.kind, id: item.materialRef.id, lemma: liveLemma })
-    }
-    if (!liveLemma && targetStillMatches) return item
-  }
+  if (!hasWarmupMaterialRef(item) || !item.materialRef) return item
 
-  const resolved = resolveWarmupMaterialRef({ ...item, materialRef: undefined }, pool)
-  if (!resolved) {
-    const { materialRef: _removed, ...rest } = item
-    return rest as T
+  const declared = warmupDeclaredTarget(item)
+  const liveLemma = poolEntryText(item.materialRef.kind, pool, item.materialRef.id)
+  const storedLemma = item.materialRef.lemma
+  const targetStillMatches = !declared
+    || normalizeMaterialText(declared) === normalizeMaterialText(liveLemma ?? storedLemma)
+    || lemmaPhraseMatch(declared, liveLemma ?? storedLemma)
+  if (liveLemma && targetStillMatches) {
+    return {
+      ...item,
+      materialRef: { kind: item.materialRef.kind, id: item.materialRef.id, lemma: liveLemma },
+      ...(item.type === 'sentence_decomposition' ? { sourceKind: item.materialRef.kind } : {}),
+    }
   }
+  if (!liveLemma && targetStillMatches) return item
+
+  const resolved = findPoolMaterial(item.materialRef.kind, declared, pool)
+    ?? preferredKinds(item).map((kind) => findPoolMaterial(kind, declared, pool)).find(Boolean)
+    ?? null
+  if (!resolved) return item
   return withDeclaredLemma(item, resolved)
 }
 
@@ -152,6 +180,30 @@ export const attachWarmupMaterialRefs = <T extends WarmupItemLike>(
   pipeline: T[],
   pool: WarmupMaterialPool,
 ) => pipeline.map((item) => attachWarmupMaterialRef(item, pool))
+
+/** 仅给新生成题补绑定；老题保持原样。 */
+export const attachGeneratedWarmupMaterialRef = <T extends WarmupItemLike>(
+  item: T,
+  pool: WarmupMaterialPool,
+): T => {
+  if (hasWarmupMaterialRef(item)) return attachWarmupMaterialRef(item, pool)
+  const target = warmupDeclaredTarget(item)
+  if (!target) return item
+  for (const kind of preferredKinds(item)) {
+    const hit = findPoolMaterial(kind, target, pool)
+    if (hit) return withDeclaredLemma(item, hit)
+  }
+  return item
+}
+
+export const bindWarmupMaterialRef = <T extends WarmupItemLike>(
+  item: T,
+  ref: WarmupMaterialRef,
+): T => ({
+  ...item,
+  materialRef: ref,
+  ...(item.type === 'sentence_decomposition' ? { sourceKind: ref.kind } : {}),
+})
 
 export const warmupMaterialKindLabel = (kind?: WarmupMaterialKind) => (
   kind === 'vocab' ? '单词库' : kind === 'chunk' ? '句块库' : kind === 'pattern' ? '句型库' : '材料库'

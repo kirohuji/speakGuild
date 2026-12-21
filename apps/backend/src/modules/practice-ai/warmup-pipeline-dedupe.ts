@@ -1,4 +1,5 @@
-import { englishTextUsesPhrase, englishTextUsesTarget, englishWordsMatch } from './english-material-match';
+import { englishWordsMatch } from './english-material-match';
+import { warmupItemCoversPoolMaterial, type WarmupMaterialPool } from './warmup-material-ref';
 
 export type WarmupExerciseRecord = {
   english: string;
@@ -201,55 +202,33 @@ export function filterGeneratedWarmupPipeline(
   return { pipeline, droppedGroups, droppedItems };
 }
 
-export function warmupGroupEnglishText(item: Record<string, unknown>): string {
-  if (item.type === 'sentence_decomposition') {
-    const levels = Array.isArray(item.levels) ? item.levels : [];
-    return [item.fullSentence, ...levels.map((level) => asRecord(level).en)].filter(Boolean).join(' ');
-  }
-  const direction = item.direction === 'en_to_zh' ? 'en_to_zh' : 'zh_to_en';
-  const rows = item.type === 'vocab_sentence_building'
-    ? (Array.isArray(item.patterns) ? item.patterns : []).flatMap((pattern) => {
-        const group = asRecord(pattern);
-        return Array.isArray(group.items) ? group.items : [];
-      })
-    : (Array.isArray(item.items) ? item.items : []);
-  return rows.map((row) => {
-    const entry = asRecord(row);
-    return String(direction === 'en_to_zh' ? entry.en ?? '' : entry.answer ?? '');
-  }).join(' ');
-}
-
 export function warmupPipelineCoversMaterial(
   pipeline: unknown,
   material: string,
   kind: 'vocab' | 'chunk' | 'pattern',
+  options?: { id?: string; pool?: WarmupMaterialPool },
 ): boolean {
   const target = String(material ?? '').trim();
-  if (!target) return false;
-  return (Array.isArray(pipeline) ? pipeline : []).some((raw) => {
-    const item = asRecord(raw);
-    const declaredTarget = warmupGroupTarget(item);
-    if (declaredTarget && warmupTargetsMatch(declaredTarget, target)) return true;
-    const english = warmupGroupEnglishText(item);
-    return kind === 'vocab' && !target.includes(' ')
-      ? englishTextUsesTarget(english, target)
-      : englishTextUsesPhrase(english, target) || englishTextUsesTarget(english, target);
-  });
+  if (!target && !options?.id) return false;
+  return (Array.isArray(pipeline) ? pipeline : []).some((raw) => (
+    warmupItemCoversPoolMaterial(asRecord(raw), { kind, id: options?.id, text: target }, options?.pool)
+  ));
 }
 
 export function filterGeneratedWarmupToMissingCoverage(
   generated: unknown,
   missing: {
-    vocabs?: Array<{ word?: string }>;
-    chunks?: Array<{ text?: string }>;
-    patterns?: Array<{ pattern?: string }>;
+    vocabs?: Array<{ id?: string; word?: string }>;
+    chunks?: Array<{ id?: string; text?: string }>;
+    patterns?: Array<{ id?: string; pattern?: string }>;
   },
+  pool?: WarmupMaterialPool,
 ): { pipeline: Record<string, unknown>[]; droppedGroups: number } {
   const missingMaterials = [
-    ...(missing.vocabs ?? []).map((item) => ({ kind: 'vocab' as const, text: String(item.word ?? '').trim() })),
-    ...(missing.chunks ?? []).map((item) => ({ kind: 'chunk' as const, text: String(item.text ?? '').trim() })),
-    ...(missing.patterns ?? []).map((item) => ({ kind: 'pattern' as const, text: String(item.pattern ?? '').trim() })),
-  ].filter((item) => item.text);
+    ...(missing.vocabs ?? []).map((item) => ({ kind: 'vocab' as const, id: item.id, text: String(item.word ?? '').trim() })),
+    ...(missing.chunks ?? []).map((item) => ({ kind: 'chunk' as const, id: item.id, text: String(item.text ?? '').trim() })),
+    ...(missing.patterns ?? []).map((item) => ({ kind: 'pattern' as const, id: item.id, text: String(item.pattern ?? '').trim() })),
+  ].filter((item) => item.text || item.id);
   if (!missingMaterials.length) {
     return { pipeline: (Array.isArray(generated) ? generated : []).map((item) => asRecord(item)), droppedGroups: 0 };
   }
@@ -258,10 +237,8 @@ export function filterGeneratedWarmupToMissingCoverage(
   let droppedGroups = 0;
   for (const raw of Array.isArray(generated) ? generated : []) {
     const item = asRecord(raw);
-    const declaredTarget = warmupGroupTarget(item);
     const coversMissing = missingMaterials.some((material) => (
-      warmupPipelineCoversMaterial([item], material.text, material.kind)
-      || (declaredTarget && warmupTargetsMatch(declaredTarget, material.text))
+      warmupItemCoversPoolMaterial(item, material, pool)
     ));
     if (!coversMissing) {
       droppedGroups += 1;

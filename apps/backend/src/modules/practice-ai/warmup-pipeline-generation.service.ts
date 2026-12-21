@@ -10,16 +10,11 @@ import {
 import {
   buildWarmupGenerationContext,
   splitWarmupConstraintClaims,
-  warmupMissingMaterials,
   warmupUncoveredMaterials,
   type WarmupGenerationContext,
   type WarmupGenerationDto,
   type WarmupMaterialClaim,
 } from './warmup-pipeline-context';
-import {
-  filterGeneratedWarmupPipeline,
-  filterGeneratedWarmupToMissingCoverage,
-} from './warmup-pipeline-dedupe';
 import { warmupBatchLacksDiversity } from './warmup-pipeline-diversity';
 import { attachWarmupMaterialRefs } from './warmup-material-ref';
 
@@ -297,21 +292,10 @@ export class WarmupPipelineGenerationService {
     generated: unknown[],
     alreadyAccepted: unknown[] = [],
   ) {
-    const existing = [...context.previousPipeline, ...alreadyAccepted];
-    const deduped = filterGeneratedWarmupPipeline(generated, existing, {
-      allowRepeatedTargets: context.exampleVariation || context.practiceExpand,
-    });
-    const missing = warmupMissingMaterials(context);
-    const hasMissing = missing.vocabs.length + missing.chunks.length + missing.patterns.length > 0;
-    const useful = context.exampleVariation || context.practiceExpand || !hasMissing
-      ? { pipeline: deduped.pipeline, droppedGroups: 0 }
-      : filterGeneratedWarmupToMissingCoverage(deduped.pipeline, missing);
-    if (deduped.droppedGroups || deduped.droppedItems || useful.droppedGroups) {
-      this.logger.log(
-        `[warmup-generate] 去掉重复题组 ${deduped.droppedGroups}、重复题目 ${deduped.droppedItems}、未覆盖缺口题组 ${useful.droppedGroups}，保留 ${useful.pipeline.length} 组`,
-      );
-    }
-    return useful.pipeline;
+    const pipeline = (Array.isArray(generated) ? generated : [])
+      .filter((item) => item && typeof item === 'object') as Array<Record<string, unknown>>;
+    this.logger.log(`[warmup-generate] 本轮先保留 ${pipeline.length} 组，重复题交给前台审核`);
+    return pipeline;
   }
 
   private async requestPipeline(

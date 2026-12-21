@@ -270,7 +270,7 @@ export function VocabSentenceBuildingForm({ value, onChange, onDelete, vocabs = 
   }
 
   return (
-    <div className="flex flex-col gap-2.5">
+    <div className="flex min-w-0 flex-col gap-2.5">
       <div className="flex flex-wrap items-end gap-2">
         <div className="flex min-w-[10rem] flex-1 flex-col gap-1">
           <Label className="text-[11px]">核心词汇</Label>
@@ -346,7 +346,7 @@ export function VocabSentenceBuildingForm({ value, onChange, onDelete, vocabs = 
           </div>
         )}
 
-        <div className="overflow-x-auto pb-1">
+        <div className="warmup-scroll min-w-0 overflow-x-auto pb-1">
           <div className="flex min-w-max gap-2">
             {local.patterns.flatMap((pattern, pIdx) =>
               pattern.items.map((item, iIdx) => {

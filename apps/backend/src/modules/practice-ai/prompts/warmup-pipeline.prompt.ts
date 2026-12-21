@@ -18,8 +18,8 @@ Group types:
 1. chunk_substitution — type, title, chunk, chunkMeaning, direction("zh_to_en"|"en_to_zh"), kind("word"|"chunk"), materialId, materialKind("vocab"|"chunk"), lemma, items[]
 2. vocab_sentence_building — type, title, vocabWord, vocabMeaning, direction("zh_to_en"), materialId, materialKind("vocab"), lemma, patterns[{chunk, items[]}]
 3. pattern_drill — type, title, pattern, patternMeaning, direction("zh_to_en"|"en_to_zh"), materialId, materialKind("pattern"), lemma, items[]
-4. sentence_decomposition — type, title, sourceText, sourceKind("vocab"|"chunk"|"pattern"), materialId, materialKind, lemma, fullSentence, fullSentenceZh, levels[exactly 3]
-   Levels: {level, label, en, zh, highlight, hint}. All levels decompose the SAME fullSentence. Last level is the full sentence.
+4. sentence_decomposition — type, title, sourceText, sourceKind("vocab"|"chunk"|"pattern"), materialId, materialKind, lemma, fullSentence, fullSentenceZh, levels[2 or 3]
+   Levels: {level, label, en, zh, highlight, hint}. All levels decompose the SAME fullSentence. Last level is the full sentence. Each later level must add new words. Never repeat the same English sentence on two levels. If a middle step would already be the full sentence, output only 2 levels.
 
 Item fields:
 - zh_to_en: {zh, answer, hint} where zh is the direct Chinese translation of the English answer
@@ -34,7 +34,7 @@ Hard generation rules:
 - Do not create a new group whose target is already covered, unless this is example-variation mode and the new sentences are genuinely different.
 - Every returned group must practise at least one still-missing material.
 - Combine compatible missing materials in one natural sentence when possible. Do not leave a missing material uncovered just to keep the batch small.
-- Each group needs at least 2 items. Prefer 2-3 items. Decomposition uses exactly 3 levels.
+- Each group needs at least 2 items. Prefer 2-3 items. Decomposition uses 2 or 3 progressive levels. Prefer 3 only when each step is a different, longer sentence. If level 2 would duplicate the full sentence, use 2 levels.
 - If the topic title names a grammar focus such as past tense or past participle, every English sentence must actually use that grammar.
 - Irregular past and participle forms still count as the target verb. If the target is bind, answers such as bound are required and valid. Do not avoid the past form just to repeat the base verb.
 - Use the exact item fields: zh_to_en items are {zh, answer, hint}; en_to_zh items are {en, answer, hint}. Do not rename these keys.
@@ -64,8 +64,8 @@ Group types:
 1. chunk_substitution — type, title, chunk, chunkMeaning, direction("zh_to_en"|"en_to_zh"), kind("word"|"chunk"), materialId, materialKind("vocab"|"chunk"), lemma, items[]
 2. vocab_sentence_building — type, title, vocabWord, vocabMeaning, direction("zh_to_en"), materialId, materialKind("vocab"), lemma, patterns[{chunk, items[]}]
 3. pattern_drill — type, title, pattern, patternMeaning, direction("zh_to_en"|"en_to_zh"), materialId, materialKind("pattern"), lemma, items[]
-4. sentence_decomposition — type, title, sourceText, sourceKind("vocab"|"chunk"|"pattern"), materialId, materialKind, lemma, fullSentence, fullSentenceZh, levels[exactly 3]
-   Levels: {level, label, en, zh, highlight, hint}. All levels decompose the SAME fullSentence. Last level is the full sentence.
+4. sentence_decomposition — type, title, sourceText, sourceKind("vocab"|"chunk"|"pattern"), materialId, materialKind, lemma, fullSentence, fullSentenceZh, levels[2 or 3]
+   Levels: {level, label, en, zh, highlight, hint}. All levels decompose the SAME fullSentence. Last level is the full sentence. Each later level must add new words. Never repeat the same English sentence on two levels. If a middle step would already be the full sentence, output only 2 levels.
 
 Item fields:
 - zh_to_en: {zh, answer, hint} where zh is the direct Chinese translation of the English answer
@@ -82,7 +82,7 @@ Hard expansion rules:
 - Prefer types and directions that the existing set underuses. If the current set is mostly vocab_sentence_building or zh_to_en, add chunk_substitution, pattern_drill, en_to_zh, and sentence_decomposition where the material supports them.
 - Change the surrounding pattern: different objects, places, times, polarity, questions vs statements, and short replies. Do not keep the same "I + verb + yesterday" template.
 - Do not copy existing sentences or chunk-model example sentences.
-- Each group needs at least 2 items. Prefer 2-3 items. Decomposition uses exactly 3 levels.
+- Each group needs at least 2 items. Prefer 2-3 items. Decomposition uses 2 or 3 progressive levels. Prefer 3 only when each step is a different, longer sentence. If level 2 would duplicate the full sentence, use 2 levels.
 - If the topic title names a grammar focus such as past tense or past participle, every English sentence must actually use that grammar.
 - Irregular past and participle forms still count as the target verb. If the target is bind, answers such as bound are required and valid.
 - Use the exact item fields: zh_to_en items are {zh, answer, hint}; en_to_zh items are {en, answer, hint}. Do not rename these keys.
@@ -160,8 +160,16 @@ export function buildWarmupPipelineUserPrompt(
               ? `Priority: the set is short of English-to-Chinese checks. Current en_to_zh chunk items: ${context.structure.enToZhItems}. Generate ONLY chunk_substitution groups with direction en_to_zh until that gap is filled. Each group needs at least 2 items.`
               : context.expandFocus === 'pattern_drill'
                 ? `Priority: the set is short of pattern drills. Current pattern items: ${context.structure.patternItems}. Generate ONLY pattern_drill groups until that gap is filled. Each group needs at least 2 items.`
-                : 'Coverage is already done. Expand practice with different exercise types, directions, collocations, and sentence frames.',
-          'Reuse the covered topic materials. Do not invent materials outside the current topic pool.',
+                : (context.missingVocabs.length + context.missingChunks.length + context.missingPatterns.length
+                  ? 'Some topic materials are still missing. Cover those missing materials first, then add extra practice.'
+                  : 'Coverage is already done. Expand practice with different exercise types, directions, collocations, and sentence frames.'),
+          context.missingVocabs.length + context.missingChunks.length + context.missingPatterns.length
+            ? `Still missing: ${[
+                ...context.missingVocabs.map((item) => poolMaterialLine('vocab', item.id, item.word)),
+                ...context.missingChunks.map((item) => poolMaterialLine('chunk', item.id, item.text)),
+                ...context.missingPatterns.map((item) => poolMaterialLine('pattern', item.id, item.pattern)),
+              ].filter(Boolean).join(' | ')}`
+            : 'Reuse the covered topic materials. Do not invent materials outside the current topic pool.',
           `All current vocabs: ${context.vocabs.map((item) => poolMaterialLine('vocab', item.id, item.word)).filter(Boolean).join(', ') || '(none)'}`,
           `All current chunks: ${context.chunks.map((item) => poolMaterialLine('chunk', item.id, item.text)).filter(Boolean).join(' | ') || '(none)'}`,
           `All current patterns: ${context.patterns.map((item) => poolMaterialLine('pattern', item.id, item.pattern)).filter(Boolean).join(' | ') || '(none)'}`,

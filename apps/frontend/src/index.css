@@ -345,6 +345,23 @@
       background: hsl(var(--border));
       border-radius: 999px;
     }
+
+    .warmup-scroll {
+      scrollbar-width: thin;
+      scrollbar-color: hsl(var(--border)) transparent;
+      -ms-overflow-style: auto;
+    }
+
+    .warmup-scroll::-webkit-scrollbar {
+      display: block;
+      width: 8px;
+      height: 8px;
+    }
+
+    .warmup-scroll::-webkit-scrollbar-thumb {
+      background: hsl(var(--border));
+      border-radius: 999px;
+    }
   }
 
   /* iOS 弹簧过渡 */

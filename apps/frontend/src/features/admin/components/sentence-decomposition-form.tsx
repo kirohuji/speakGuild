@@ -206,7 +206,7 @@ export function SentenceDecompositionForm({ value, onChange, onDelete, chunks = 
   }
 
   return (
-    <div className="flex flex-col gap-2.5">
+    <div className="flex min-w-0 flex-col gap-2.5">
       <div className="flex items-center justify-end">
         <WarmupItemPreview
           type="sentence_decomposition"
@@ -305,7 +305,7 @@ export function SentenceDecompositionForm({ value, onChange, onDelete, chunks = 
         {local.levels.length === 0 && (
           <p className="py-3 text-center text-xs text-muted-foreground">输入长句后可拆解</p>
         )}
-        <div className="overflow-x-auto pb-1">
+        <div className="warmup-scroll min-w-0 overflow-x-auto pb-1">
           <div className="flex min-w-max gap-2">
             {local.levels.map((level, idx) => (
               <div key={idx} className="flex w-[22rem] shrink-0 flex-col gap-1.5 rounded-md border border-border/60 bg-muted/15 p-2.5">

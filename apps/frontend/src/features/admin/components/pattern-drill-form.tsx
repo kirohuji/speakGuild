@@ -256,7 +256,7 @@ export function PatternDrillForm({ value, onChange, onDelete, patterns = [], gen
   }
 
   return (
-    <div className="flex flex-col gap-2.5">
+    <div className="flex min-w-0 flex-col gap-2.5">
       <div className="flex flex-wrap items-end gap-2">
         <div className="flex flex-col gap-1">
           <Label className="text-[11px]">方向</Label>
@@ -303,7 +303,7 @@ export function PatternDrillForm({ value, onChange, onDelete, patterns = [], gen
             <Button size="sm" variant="outline" className="h-6 px-2 text-[11px]" onClick={addItem}><Plus className="size-3" />添加</Button>
           </div>
         </div>
-        <div className="overflow-x-auto pb-1">
+        <div className="warmup-scroll min-w-0 overflow-x-auto pb-1">
           <div className="flex min-w-max gap-2">
             {local.items.map((item, idx) => (
               <div key={idx} className="w-[20rem] shrink-0 rounded-md border border-border/60 bg-muted/15 p-2.5">

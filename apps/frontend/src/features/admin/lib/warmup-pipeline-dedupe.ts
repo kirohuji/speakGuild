@@ -1,5 +1,4 @@
-import { englishTextUsesPhrase, englishWordsMatch } from '@/features/admin/lib/english-material-match'
-import { countInflectedWordMatches } from '@/features/admin/lib/english-material-match'
+import { englishWordsMatch } from '@/features/admin/lib/english-material-match'
 
 type WarmupExerciseRecord = {
   english: string
@@ -118,6 +117,27 @@ const keepFreshRows = (
   return kept
 }
 
+export function inspectWarmupGroupDuplicates(
+  item: Record<string, unknown>,
+  existing: unknown,
+): string[] {
+  const reasons: string[] = []
+  const target = warmupGroupTarget(item)
+  const existingItems = (Array.isArray(existing) ? existing : []).map((entry) => asRecord(entry))
+  if (target && existingItems.some((entry) => warmupTargetsMatch(warmupGroupTarget(entry), target))) {
+    reasons.push(`目标「${target}」已经有题组`)
+  }
+  const existingRecords = collectWarmupExerciseRecords(existing)
+  const duplicateSentences = collectWarmupExerciseRecords([item])
+    .filter((record) => existingRecords.some((existingRecord) => warmupExercisesAreNearDuplicates(record, existingRecord)))
+    .map((record) => record.english || record.chinese)
+    .filter(Boolean)
+  if (duplicateSentences.length) {
+    reasons.push(`有 ${duplicateSentences.length} 句和现有题目重复或过于相似`)
+  }
+  return reasons
+}
+
 export function filterGeneratedWarmupPipeline<T extends Record<string, unknown>>(
   generated: T[],
   existing: unknown,
@@ -170,48 +190,48 @@ export function filterGeneratedWarmupPipeline<T extends Record<string, unknown>>
   return pipeline
 }
 
-const warmupGroupEnglishText = (item: Record<string, unknown>) => {
-  if (item.type === 'sentence_decomposition') {
-    const levels = Array.isArray(item.levels) ? item.levels : []
-    return [item.fullSentence, ...levels.map((level) => asRecord(level).en)].filter(Boolean).join(' ')
-  }
-  const direction = item.direction === 'en_to_zh' ? 'en_to_zh' : 'zh_to_en'
-  const rows = item.type === 'vocab_sentence_building'
-    ? (Array.isArray(item.patterns) ? item.patterns : []).flatMap((pattern) => {
-        const group = asRecord(pattern)
-        return Array.isArray(group.items) ? group.items : []
-      })
-    : (Array.isArray(item.items) ? item.items : [])
-  return rows.map((row) => {
-    const entry = asRecord(row)
-    return String(direction === 'en_to_zh' ? entry.en ?? '' : entry.answer ?? '')
-  }).join(' ')
-}
+const normalizeCoverageText = (value: unknown) => String(value ?? '')
+  .toLowerCase()
+  .replace(/[’‘]/g, "'")
+  .replace(/\s+/g, ' ')
+  .trim()
 
-const groupCoversMaterial = (item: Record<string, unknown>, material: string, kind: 'vocab' | 'chunk' | 'pattern') => {
-  const target = material.trim()
-  if (!target) return false
-  const declaredTarget = String(item.chunk ?? item.pattern ?? item.vocabWord ?? item.sourceText ?? '').trim()
-  if (declaredTarget && declaredTarget.toLowerCase() === target.toLowerCase()) return true
-  const english = warmupGroupEnglishText(item)
-  return kind === 'vocab' && !target.includes(' ')
-    ? countInflectedWordMatches(english, target) > 0
-    : englishTextUsesPhrase(english, target)
+const groupCoversMaterial = (
+  item: Record<string, unknown>,
+  material: { kind: 'vocab' | 'chunk' | 'pattern'; id?: string; text: string },
+) => {
+  const ref = asRecord(item.materialRef)
+  const refKind = ref.kind === 'vocab' || ref.kind === 'chunk' || ref.kind === 'pattern' ? ref.kind : undefined
+  const refId = String(ref.id ?? '').trim()
+  if (refKind && refId) {
+    if (material.id) return refKind === material.kind && refId === material.id
+    return refKind === material.kind && normalizeCoverageText(ref.lemma) === normalizeCoverageText(material.text)
+  }
+  const materialId = String(item.materialId ?? '').trim()
+  const materialKind = item.materialKind === 'vocab' || item.materialKind === 'chunk' || item.materialKind === 'pattern'
+    ? item.materialKind
+    : undefined
+  if (materialKind && materialId) {
+    if (material.id) return materialKind === material.kind && materialId === material.id
+    return materialKind === material.kind && normalizeCoverageText(item.lemma ?? warmupGroupTarget(item)) === normalizeCoverageText(material.text)
+  }
+  const declaredTarget = warmupGroupTarget(item)
+  return Boolean(declaredTarget) && normalizeCoverageText(declaredTarget) === normalizeCoverageText(material.text)
 }
 
 export function filterGeneratedWarmupToMissingCoverage<T extends Record<string, unknown>>(
   generated: T[],
   missing: {
-    vocabs?: Array<{ word?: string }>
-    chunks?: Array<{ text?: string }>
-    patterns?: Array<{ pattern?: string }>
+    vocabs?: Array<{ id?: string; word?: string }>
+    chunks?: Array<{ id?: string; text?: string }>
+    patterns?: Array<{ id?: string; pattern?: string }>
   },
 ): T[] {
   const missingMaterials = [
-    ...(missing.vocabs ?? []).map((item) => ({ kind: 'vocab' as const, text: String(item.word ?? '').trim() })),
-    ...(missing.chunks ?? []).map((item) => ({ kind: 'chunk' as const, text: String(item.text ?? '').trim() })),
-    ...(missing.patterns ?? []).map((item) => ({ kind: 'pattern' as const, text: String(item.pattern ?? '').trim() })),
-  ].filter((item) => item.text)
+    ...(missing.vocabs ?? []).map((item) => ({ kind: 'vocab' as const, id: item.id, text: String(item.word ?? '').trim() })),
+    ...(missing.chunks ?? []).map((item) => ({ kind: 'chunk' as const, id: item.id, text: String(item.text ?? '').trim() })),
+    ...(missing.patterns ?? []).map((item) => ({ kind: 'pattern' as const, id: item.id, text: String(item.pattern ?? '').trim() })),
+  ].filter((item) => item.text || item.id)
   if (!missingMaterials.length) return generated
-  return generated.filter((item) => missingMaterials.some((material) => groupCoversMaterial(item, material.text, material.kind)))
+  return generated.filter((item) => missingMaterials.some((material) => groupCoversMaterial(item, material)))
 }

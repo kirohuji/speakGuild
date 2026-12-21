@@ -129,8 +129,13 @@ export function buildWarmupGenerationContext(input: {
   reviewClaimIds: Set<string>;
 }): WarmupGenerationContext {
   const previousPipeline = Array.isArray(input.dto.previousPipeline) ? input.dto.previousPipeline : [];
+  const pool = {
+    vocabs: input.dto.materials?.vocabs,
+    chunks: input.dto.materials?.chunks,
+    patterns: input.dto.materials?.patterns,
+  };
   const vocabs = (input.dto.materials?.vocabs ?? []).map((item) => {
-    const covered = warmupPipelineCoversMaterial(previousPipeline, item.word ?? '', 'vocab');
+    const covered = warmupPipelineCoversMaterial(previousPipeline, item.word ?? '', 'vocab', { id: item.id, pool });
     const review = input.reviewClaimIds.has(item.id ?? '');
     return {
       ...item,
@@ -140,11 +145,11 @@ export function buildWarmupGenerationContext(input: {
   });
   const chunks = (input.dto.materials?.chunks ?? []).map((item) => ({
     ...item,
-    count: warmupPipelineCoversMaterial(previousPipeline, item.text ?? '', 'chunk') ? 1 : 0,
+    count: warmupPipelineCoversMaterial(previousPipeline, item.text ?? '', 'chunk', { id: item.id, pool }) ? 1 : 0,
   }));
   const patterns = (input.dto.materials?.patterns ?? []).map((item) => ({
     ...item,
-    count: warmupPipelineCoversMaterial(previousPipeline, item.pattern ?? '', 'pattern') ? 1 : 0,
+    count: warmupPipelineCoversMaterial(previousPipeline, item.pattern ?? '', 'pattern', { id: item.id, pool }) ? 1 : 0,
   }));
   const exampleSentences = (input.dto.exampleSentences ?? []).map((item) => String(item).trim()).filter(Boolean).slice(0, 12);
 
@@ -179,9 +184,9 @@ export function buildWarmupGenerationContext(input: {
 
 export function warmupMissingMaterials(context: WarmupGenerationContext) {
   return {
-    vocabs: context.missingVocabs.map((item) => ({ word: item.word })),
-    chunks: context.missingChunks.map((item) => ({ text: item.text })),
-    patterns: context.missingPatterns.map((item) => ({ pattern: item.pattern })),
+    vocabs: context.missingVocabs.map((item) => ({ id: item.id, word: item.word })),
+    chunks: context.missingChunks.map((item) => ({ id: item.id, text: item.text })),
+    patterns: context.missingPatterns.map((item) => ({ id: item.id, pattern: item.pattern })),
   };
 }
 
@@ -190,9 +195,10 @@ export function warmupUncoveredMaterials(
   generated: unknown,
 ) {
   const pipeline = [...context.previousPipeline, ...(Array.isArray(generated) ? generated : [])];
+  const pool = { vocabs: context.vocabs, chunks: context.chunks, patterns: context.patterns };
   return [
-    ...context.missingVocabs.map((item) => ({ kind: 'vocab' as const, text: String(item.word ?? '') })),
-    ...context.missingChunks.map((item) => ({ kind: 'chunk' as const, text: String(item.text ?? '') })),
-    ...context.missingPatterns.map((item) => ({ kind: 'pattern' as const, text: String(item.pattern ?? '') })),
-  ].filter((item) => item.text && !warmupPipelineCoversMaterial(pipeline, item.text, item.kind));
+    ...context.missingVocabs.map((item) => ({ kind: 'vocab' as const, id: item.id, text: String(item.word ?? '') })),
+    ...context.missingChunks.map((item) => ({ kind: 'chunk' as const, id: item.id, text: String(item.text ?? '') })),
+    ...context.missingPatterns.map((item) => ({ kind: 'pattern' as const, id: item.id, text: String(item.pattern ?? '') })),
+  ].filter((item) => item.text && !warmupPipelineCoversMaterial(pipeline, item.text, item.kind, { id: item.id, pool }));
 }

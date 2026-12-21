@@ -8,6 +8,7 @@ import {
   ChevronUp,
   CheckCircle2,
   FileText,
+  Link2,
   Info,
   Layers,
   ListChecks,
@@ -32,10 +33,13 @@ import { cn } from '@/lib/cn'
 import { toast } from 'sonner'
 import { synthesizeAdminAudio } from '@/lib/admin-tts-helpers'
 import { getSceneMaterialContext, type SceneMaterialContext } from '@/features/admin/api-content-admin'
-import { filterGeneratedWarmupPipeline, filterGeneratedWarmupToMissingCoverage } from '@/features/admin/lib/warmup-pipeline-dedupe'
+import { inspectWarmupGroupDuplicates } from '@/features/admin/lib/warmup-pipeline-dedupe'
 import {
+  attachGeneratedWarmupMaterialRef,
   attachWarmupMaterialRef,
   attachWarmupMaterialRefs,
+  bindWarmupMaterialRef,
+  hasWarmupMaterialRef,
   resolveWarmupMaterialRef,
   warmupDeclaredTarget,
   warmupMaterialKindLabel,
@@ -150,6 +154,19 @@ const itemTypeOptions: Array<{
 
 const WARMUP_BATCH_AI_TIMEOUT_MS = 300_000
 type ValidationTone = 'ok' | 'warn' | 'error'
+
+const warmupPoolPracticeTargets = (poolSize: number) => {
+  if (poolSize <= 0) {
+    return { minSteps: 3, maxSteps: 6, minQuestions: 6, recMinQuestions: 8, maxQuestions: 18 }
+  }
+  return {
+    minSteps: 3,
+    maxSteps: Math.max(6, poolSize + 4),
+    minQuestions: Math.max(6, poolSize * 2),
+    recMinQuestions: Math.max(8, poolSize * 2),
+    maxQuestions: Math.max(18, poolSize * 4),
+  }
+}
 
 type ValidationFilter = 'all' | 'coverage' | 'zh_chunk' | 'en_chunk' | 'pattern' | 'single' | 'surplus'
 
@@ -561,6 +578,7 @@ export function WarmupPipelineTab({
   const [aiHintingAll, setAiHintingAll] = useState(false)
   const [aiAudioAll, setAiAudioAll] = useState(false)
   const [compacting, setCompacting] = useState(false)
+  const [bindingMaterialRefs, setBindingMaterialRefs] = useState(false)
   // AI may return several groups in one response, but only one is put into the
   // editable form at a time. This makes the author explicitly approve each
   // group before seeing the next one.
@@ -619,7 +637,7 @@ export function WarmupPipelineTab({
 
   const updateItem = (idx: number, item: WarmupPipelineItem) => {
     const next = [...local.pipeline]
-    next[idx] = attachWarmupMaterialRef(item, materialPool)
+    next[idx] = hasWarmupMaterialRef(item) ? attachWarmupMaterialRef(item, materialPool) : item
     commit({ pipeline: next })
   }
 
@@ -981,7 +999,7 @@ export function WarmupPipelineTab({
           const chunk = String(item.chunk ?? '').trim()
           const items = normalizeTranslationItems(item.items, direction)
           if (!chunk || !items.length) return null
-          return attachWarmupMaterialRef({
+          return attachGeneratedWarmupMaterialRef({
             id: genId(),
             type: 'chunk_substitution',
             title: String(item.title ?? `${chunk} ${kind === 'word' ? '单词替换' : '句块替换'}`).trim(),
@@ -1004,7 +1022,7 @@ export function WarmupPipelineTab({
             }))
             .filter((pattern) => pattern.chunk && pattern.items.length)
           if (!vocabWord || !nextPatterns.length) return null
-          return attachWarmupMaterialRef({
+          return attachGeneratedWarmupMaterialRef({
             id: genId(),
             type: 'vocab_sentence_building',
             title: String(item.title ?? `${vocabWord} 一词多句`).trim(),
@@ -1021,7 +1039,7 @@ export function WarmupPipelineTab({
           const pattern = String(item.pattern ?? '').trim()
           const items = normalizeTranslationItems(item.items, direction)
           if (!pattern || !items.length) return null
-          return attachWarmupMaterialRef({
+          return attachGeneratedWarmupMaterialRef({
             id: genId(),
             type: 'pattern_drill',
             title: String(item.title ?? `${pattern} 句型操练`).trim(),
@@ -1048,7 +1066,7 @@ export function WarmupPipelineTab({
             .filter((level) => level.en && level.zh)
             .map((level, index) => ({ ...level, level: index + 1 }))
           if (!fullSentence || !levels.length) return null
-          return attachWarmupMaterialRef({
+          return attachGeneratedWarmupMaterialRef({
             id: genId(),
             type: 'sentence_decomposition',
             title: String(item.title ?? `${fullSentence.slice(0, 20)}${fullSentence.length > 20 ? '...' : ''} 句子拆解`).trim(),
@@ -1118,25 +1136,12 @@ export function WarmupPipelineTab({
       const generatedItems = (Array.isArray(res?.pipeline) ? res.pipeline : [])
         .map(normalizeGeneratedItem)
         .filter((item): item is WarmupPipelineItem => Boolean(item))
-      const uniqueItems = filterGeneratedWarmupPipeline(
-        generatedItems as unknown as Array<Record<string, unknown>>,
-        pipelineSnapshot,
-        { allowRepeatedTargets: isExampleVariation || isPracticeExpand },
-      )
-      const focusedItems = expandFocus
-        ? uniqueItems.filter((item) => {
+      const usefulItems = (expandFocus
+        ? generatedItems.filter((item) => {
             if (expandFocus === 'pattern_drill') return item.type === 'pattern_drill'
             return item.type === 'chunk_substitution' && item.direction === expandFocus
           })
-        : uniqueItems
-      const usefulItems = (isExampleVariation || isPracticeExpand
-        ? focusedItems
-        : filterGeneratedWarmupToMissingCoverage(uniqueItems, {
-            vocabs: missingVocabs,
-            chunks: missingChunks,
-            patterns: missingPatterns,
-          })
-      ) as unknown as WarmupPipelineItem[]
+        : generatedItems)
 
       if (!usefulItems.length) {
         if (!isExampleVariation && !isPracticeExpand && !missingCount) {
@@ -1144,9 +1149,7 @@ export function WarmupPipelineTab({
           return
         }
         toast.error(generatedItems.length
-          ? (isPracticeExpand
-            ? '这次扩展题组和现有题目重复，请再试一次'
-            : '这次生成的题组和现有题目重复，或没有覆盖剩余材料，请再试一次')
+          ? '这次没有生成符合当前扩展方向的题组，请再试一次'
           : 'AI 没有生成可用题目，请稍后重试')
         return
       }
@@ -1154,11 +1157,19 @@ export function WarmupPipelineTab({
       // Do not append the whole result: render the first group in the editor
       // and keep the rest behind an explicit review gate.
       const [firstItem, ...pendingItems] = usefulItems
+      const duplicateCount = usefulItems.filter((item, index) => (
+        inspectWarmupGroupDuplicates(
+          item as unknown as Record<string, unknown>,
+          [...pipelineSnapshot, ...usefulItems.filter((_, other) => other !== index)],
+        ).length > 0
+      )).length
       commit({ pipeline: [...pipelineSnapshot, firstItem] })
       setSelectedItemId(firstItem.id)
       setReviewingItemId(firstItem.id)
       setReviewQueue(pendingItems)
-      toast.success(`已生成第 1/${usefulItems.length} 个题组，请在右侧检查并修改后确认`)
+      toast.success(duplicateCount
+        ? `已生成第 1/${usefulItems.length} 个题组，其中 ${duplicateCount} 组可能重复，请检查后确认或跳过`
+        : `已生成第 1/${usefulItems.length} 个题组，请在右侧检查并修改后确认`)
     } catch (err: any) {
       toast.error(err?.message || '全部 AI 生成失败')
     } finally {
@@ -1202,7 +1213,13 @@ export function WarmupPipelineTab({
     setSelectedItemId(nextItem.id)
     setReviewingItemId(nextItem.id)
     setReviewQueue(remainingItems)
-    toast.success(`已进入下一题组（剩余 ${remainingItems.length} 个待审核）`)
+    const nextDuplicate = inspectWarmupGroupDuplicates(
+      nextItem as unknown as Record<string, unknown>,
+      [...nextPipeline.filter((item) => item.id !== nextItem.id), ...remainingItems],
+    ).length > 0
+    toast.success(nextDuplicate
+      ? `已进入下一题组（剩余 ${remainingItems.length} 个待审核），这组可能重复，请检查后确认或跳过`
+      : `已进入下一题组（剩余 ${remainingItems.length} 个待审核）`)
   }
 
   /** 保留当前已回显的题组，主动结束本轮 AI 自动补全并丢弃未审核队列。 */
@@ -1287,6 +1304,73 @@ export function WarmupPipelineTab({
       toast.error(err?.message || '批量生成英文音频失败')
     } finally {
       setAiAudioAll(false)
+    }
+  }
+
+  const itemNeedsMaterialRefBind = (item: WarmupPipelineItem) => (
+    !hasWarmupMaterialRef(item) || !item.materialRef || !warmupMaterialRefInPool(item.materialRef, materialPool)
+  )
+
+  const bindMaterialRefs = async (itemIds?: string[]) => {
+    const selected = local.pipeline.filter((item) => !itemIds || itemIds.includes(item.id))
+    const targets = itemIds ? selected : selected.filter(itemNeedsMaterialRefBind)
+    if (!selected.length) {
+      toast.error(itemIds ? '请先选择要检查的题组' : '请先生成或添加练习题')
+      return
+    }
+    if (!targets.length) {
+      toast.success('当前题组都已绑定材料库')
+      return
+    }
+    if (!vocabs.length && !chunks.length && !patterns.length) {
+      toast.error('当前话题还没有可绑定的材料池')
+      return
+    }
+    setBindingMaterialRefs(true)
+    try {
+      const { post } = await import('@/lib/request')
+      const result: {
+        bindings?: Array<{
+          itemId: string
+          materialRef?: WarmupMaterialRef | null
+          reason?: string
+        }>
+      } = await post('/practice-ai/bind-warmup-material-refs', {
+        topicTitle,
+        difficulty,
+        pipeline: targets,
+        materials: {
+          vocabs: vocabs.map((vocab) => ({ id: vocab.id, word: vocab.word, meaning: vocab.meaning })),
+          chunks: chunks.map((chunk) => ({ id: chunk.id, text: chunk.text, meaning: chunk.meaning })),
+          patterns: patterns.map((pattern) => ({ id: pattern.id, pattern: pattern.pattern, meaning: pattern.meaning })),
+        },
+      }, { timeout: WARMUP_BATCH_AI_TIMEOUT_MS })
+      const bindings = Array.isArray(result?.bindings) ? result.bindings : []
+      const bindingMap = new Map(bindings.map((binding) => [binding.itemId, binding]))
+      let boundCount = 0
+      const failedReasons: string[] = []
+      const nextPipeline = local.pipeline.map((item) => {
+        const binding = bindingMap.get(item.id)
+        if (!binding) return item
+        if (binding.materialRef?.id && binding.materialRef.kind) {
+          boundCount += 1
+          return bindWarmupMaterialRef(item, binding.materialRef)
+        }
+        failedReasons.push(`${item.title || typeLabel(item)}：${binding.reason || '没有对应到当前材料池'}`)
+        return item
+      })
+      commit({ pipeline: nextPipeline })
+      if (boundCount && !failedReasons.length) {
+        toast.success(itemIds ? '已为当前题组补上材料库绑定' : `已为 ${boundCount} 个题组补上材料库绑定`)
+      } else if (boundCount) {
+        toast.warning(`已绑定 ${boundCount} 组，还有 ${failedReasons.length} 组未对上：${failedReasons[0]}`)
+      } else {
+        toast.error(failedReasons[0] || '没有题组能绑定到当前材料池')
+      }
+    } catch (err: any) {
+      toast.error(err?.message || '材料库绑定检查失败')
+    } finally {
+      setBindingMaterialRefs(false)
     }
   }
 
@@ -1395,6 +1479,10 @@ export function WarmupPipelineTab({
     .filter((item): item is SentenceDecompositionItem => item.type === 'sentence_decomposition')
     .reduce((sum, item) => sum + item.levels.length, 0)
   const totalPracticeItems = local.pipeline.reduce((sum, item) => sum + getPracticeItemCount(item), 0)
+  const practiceCountByType = local.pipeline.reduce((counts, item) => {
+    counts[item.type] = (counts[item.type] ?? 0) + getPracticeItemCount(item)
+    return counts
+  }, {} as Record<WarmupPipelineItem['type'], number>)
   const totalHintableItems = local.pipeline.reduce((sum, item) => {
     if (item.type === 'sentence_decomposition') return sum + item.levels.length
     if (item.type === 'vocab_sentence_building') {
@@ -1423,11 +1511,11 @@ export function WarmupPipelineTab({
   const getItemUnlinkedReason = (item: WarmupPipelineItem) => {
     if (!itemUnlinkedToPool(item)) return null
     const target = warmupDeclaredTarget(item)
-    if (item.materialRef?.id && !warmupMaterialRefInPool(item.materialRef, materialPool)) {
+    if (hasWarmupMaterialRef(item) && item.materialRef && !warmupMaterialRefInPool(item.materialRef, materialPool)) {
       return `${warmupMaterialKindLabel(item.materialRef.kind)}「${item.materialRef.lemma || target || item.materialRef.id}」已不在当前话题材料池`
     }
-    if (!target) return '这组题还没有绑定单词库、句块库或句型库中的材料'
-    return `目标「${target}」没有对应到当前话题的单词库、句块库或句型库`
+    if (!target) return '这组题还没有填写对应的材料池目标'
+    return `目标「${target}」不在当前话题材料池`
   }
   const surplusGroupIds = (() => {
     const seenTargets = new Set<string>()
@@ -1452,37 +1540,46 @@ export function WarmupPipelineTab({
   })()
   const surplusGroupCount = surplusGroupIds.size
   const unlinkedGroupCount = local.pipeline.filter(itemUnlinkedToPool).length
+  const linkedPipeline = local.pipeline.filter((item) => !itemUnlinkedToPool(item))
+  const linkedStepCount = totalMaterialCount ? linkedPipeline.length : local.pipeline.length
+  const linkedPracticeItems = totalMaterialCount
+    ? linkedPipeline.reduce((sum, item) => sum + getPracticeItemCount(item), 0)
+    : totalPracticeItems
+  const practiceTargets = warmupPoolPracticeTargets(totalMaterialCount)
+  const poolScaleHint = totalMaterialCount
+    ? `材料池 ${totalMaterialCount} 项`
+    : '当前还没有材料池'
 
   const validationItems: ValidationItem[] = [
     local.enabled
       ? { id: 'enabled', label: '启用状态', detail: '会进入学习端热身流程。', tone: 'ok' }
       : { id: 'enabled', label: '启用状态', detail: '当前停用，学习端不会展示。', tone: 'warn' },
-    local.pipeline.length >= 3
+    linkedStepCount >= practiceTargets.minSteps
       ? {
           id: 'steps',
           label: '步骤数量',
-          detail: local.pipeline.length <= 5
-            ? '符合推荐 3-5 步。'
+          detail: linkedStepCount <= practiceTargets.maxSteps
+            ? `${poolScaleHint}，已关联 ${linkedStepCount} 步，符合推荐 ${practiceTargets.minSteps}-${practiceTargets.maxSteps} 步。`
             : surplusGroupCount
-              ? `${local.pipeline.length} 步，超出推荐 3-5 步，可核对 ${surplusGroupCount} 组多余题组。`
-              : `${local.pipeline.length} 步，超出推荐上限；当前各组都在覆盖不同材料。`,
-          tone: local.pipeline.length <= 5 ? 'ok' : 'warn',
-          filter: local.pipeline.length <= 5 ? 'all' : 'surplus',
+              ? `${poolScaleHint}，已关联 ${linkedStepCount} 步，超出推荐 ${practiceTargets.minSteps}-${practiceTargets.maxSteps} 步，可核对 ${surplusGroupCount} 组多余题组。`
+              : `${poolScaleHint}，已关联 ${linkedStepCount} 步，超出推荐上限；当前各组都在覆盖不同材料。`,
+          tone: linkedStepCount <= practiceTargets.maxSteps ? 'ok' : 'warn',
+          filter: linkedStepCount <= practiceTargets.maxSteps ? 'all' : 'surplus',
         }
-      : { id: 'steps', label: '步骤数量', detail: '至少需要 3 个练习步骤。', tone: 'error', filter: 'all' },
-    totalPracticeItems >= 6
+      : { id: 'steps', label: '步骤数量', detail: `${poolScaleHint}，至少需要 ${practiceTargets.minSteps} 个已关联练习步骤。`, tone: 'error', filter: 'all' },
+    linkedPracticeItems >= practiceTargets.minQuestions
       ? {
           id: 'questions',
           label: '题目总量',
-          detail: totalPracticeItems <= 15
-            ? '符合推荐 8-15 题附近。'
+          detail: linkedPracticeItems <= practiceTargets.maxQuestions
+            ? `${poolScaleHint}，已关联 ${linkedPracticeItems} 题，符合推荐 ${practiceTargets.recMinQuestions}-${practiceTargets.maxQuestions} 题。`
             : surplusGroupCount
-              ? `${totalPracticeItems} 题，超出推荐 8-15 题，可核对 ${surplusGroupCount} 组多余题组。`
-              : `${totalPracticeItems} 题，题量较大；当前各组都在覆盖不同材料。`,
-          tone: totalPracticeItems >= 8 && totalPracticeItems <= 15 ? 'ok' : 'warn',
-          filter: totalPracticeItems <= 15 ? 'all' : 'surplus',
+              ? `${poolScaleHint}，已关联 ${linkedPracticeItems} 题，超出推荐 ${practiceTargets.recMinQuestions}-${practiceTargets.maxQuestions} 题，可核对 ${surplusGroupCount} 组多余题组。`
+              : `${poolScaleHint}，已关联 ${linkedPracticeItems} 题，题量较大；当前各组都在覆盖不同材料。`,
+          tone: linkedPracticeItems >= practiceTargets.recMinQuestions && linkedPracticeItems <= practiceTargets.maxQuestions ? 'ok' : 'warn',
+          filter: linkedPracticeItems <= practiceTargets.maxQuestions ? 'all' : 'surplus',
         }
-      : { id: 'questions', label: '题目总量', detail: '最低需要 6 个输出条目。', tone: 'error', filter: 'all' },
+      : { id: 'questions', label: '题目总量', detail: `${poolScaleHint}，最低需要 ${practiceTargets.minQuestions} 个已关联输出条目。`, tone: 'error', filter: 'all' },
     totalMaterialCount === 0
       ? { id: 'coverage', label: '材料覆盖', detail: '当前话题还没有绑定单词、句块或句型。', tone: 'warn', filter: 'coverage' }
       : coverageComplete
@@ -1514,6 +1611,15 @@ export function WarmupPipelineTab({
   const selectedItem = selectedIndex >= 0 ? local.pipeline[selectedIndex] : null
   const activeQualityReview = qualityReviews[qualityReviewIndex]
   const qualityOriginal = activeQualityReview ? local.pipeline.find((item) => item.id === activeQualityReview.itemId) : null
+  const reviewingItem = reviewingItemId
+    ? local.pipeline.find((item) => item.id === reviewingItemId) ?? null
+    : null
+  const reviewingDuplicateReasons = reviewingItem
+    ? inspectWarmupGroupDuplicates(
+        reviewingItem as unknown as Record<string, unknown>,
+        [...local.pipeline.filter((item) => item.id !== reviewingItemId), ...reviewQueue],
+      )
+    : []
   const itemMatchesMaterial = (itemId: string, filter: typeof materialFilter) => {
     if (!filter) return true
     const stats = getItemMaterialStats(itemId)
@@ -1754,7 +1860,9 @@ export function WarmupPipelineTab({
               </p>
             ) : liveRef ? (
               <p className="rounded-md border border-border/60 bg-muted/20 px-2 py-1.5 text-[10px] leading-snug text-muted-foreground">
-                已绑定{warmupMaterialKindLabel(liveRef.kind)}原形「{liveRef.lemma}」
+                {hasWarmupMaterialRef(item)
+                  ? `已绑定${warmupMaterialKindLabel(liveRef.kind)}原形「${liveRef.lemma}」`
+                  : `老题按目标「${liveRef.lemma}」对应到当前材料池`}
               </p>
             ) : null}
             {[
@@ -1793,8 +1901,20 @@ export function WarmupPipelineTab({
           <Button
             type="button"
             size="sm"
+            variant="outline"
             className="h-7 gap-1 px-2 text-xs"
-            disabled={aiGeneratingMissing || aiHintingAll || aiAudioAll || qualityChecking || Boolean(reviewingItemId) || !missingMaterialCount}
+            disabled={bindingMaterialRefs || aiGeneratingMissing || aiHintingAll || aiAudioAll || qualityChecking || Boolean(reviewingItemId) || local.pipeline.length === 0}
+            title="用 AI 检查老题并补上材料库绑定"
+            onClick={() => void bindMaterialRefs()}
+          >
+            {bindingMaterialRefs ? <Loader2 className="size-3.5 animate-spin" /> : <Link2 className="size-3.5" />}
+            检查绑定
+          </Button>
+          <Button
+            type="button"
+            size="sm"
+            className="h-7 gap-1 px-2 text-xs"
+            disabled={bindingMaterialRefs || aiGeneratingMissing || aiHintingAll || aiAudioAll || qualityChecking || Boolean(reviewingItemId) || !missingMaterialCount}
             onClick={() => void generateMissingPracticeItems(false)}
           >
             {aiGeneratingMissing ? <Loader2 className="size-3.5 animate-spin" /> : <Sparkles className="size-3.5" />}
@@ -1805,7 +1925,7 @@ export function WarmupPipelineTab({
             size="sm"
             variant="outline"
             className="h-7 gap-1 px-2 text-xs"
-            disabled={aiGeneratingMissing || aiHintingAll || aiAudioAll || qualityChecking || Boolean(reviewingItemId) || totalPracticeItems === 0}
+            disabled={bindingMaterialRefs || aiGeneratingMissing || aiHintingAll || aiAudioAll || qualityChecking || Boolean(reviewingItemId) || totalPracticeItems === 0}
             title="在现有合格题目基础上，补不同题型、方向和句型搭配"
             onClick={() => void generateMissingPracticeItems(false, undefined, true)}
           >
@@ -1819,7 +1939,7 @@ export function WarmupPipelineTab({
                 size="sm"
                 variant="outline"
                 className="h-7 gap-1 px-2 text-xs"
-                disabled={aiGeneratingMissing || aiHintingAll || aiAudioAll || qualityChecking || Boolean(reviewingItemId)}
+                disabled={bindingMaterialRefs || aiGeneratingMissing || aiHintingAll || aiAudioAll || qualityChecking || Boolean(reviewingItemId)}
               >
                 <Sparkles className="size-3.5 text-primary" />例句
               </Button>
@@ -1839,7 +1959,7 @@ export function WarmupPipelineTab({
             size="sm"
             variant="outline"
             className="h-7 gap-1 px-2 text-xs"
-            disabled={qualityChecking || aiGeneratingMissing || aiHintingAll || aiAudioAll || totalPracticeItems === 0 || Boolean(reviewingItemId)}
+            disabled={bindingMaterialRefs || qualityChecking || aiGeneratingMissing || aiHintingAll || aiAudioAll || totalPracticeItems === 0 || Boolean(reviewingItemId)}
             onClick={qualityReviews.length ? () => setQualityDialogOpen(true) : validatePipelineQuality}
           >
             {qualityChecking ? <Loader2 className="size-3.5 animate-spin" /> : <CheckCircle2 className="size-3.5" />}
@@ -1852,13 +1972,13 @@ export function WarmupPipelineTab({
               </Button>
             </PopoverTrigger>
             <PopoverContent align="end" className="w-52 space-y-1.5 p-2">
-              <Button type="button" variant="ghost" className="h-8 w-full justify-start gap-2 text-xs" disabled={aiGeneratingMissing || aiHintingAll || aiAudioAll || totalHintableItems === 0} onClick={generateAllHints}>
+              <Button type="button" variant="ghost" className="h-8 w-full justify-start gap-2 text-xs" disabled={bindingMaterialRefs || aiGeneratingMissing || aiHintingAll || aiAudioAll || totalHintableItems === 0} onClick={generateAllHints}>
                 {aiHintingAll ? <Loader2 className="size-3.5 animate-spin" /> : <Sparkles className="size-3.5" />} 生成全部提示
               </Button>
-              <Button type="button" variant="ghost" className="h-8 w-full justify-start gap-2 text-xs" disabled={compacting || aiGeneratingMissing || aiHintingAll || aiAudioAll || totalPracticeItems === 0} onClick={() => compactDuplicates(true)}>
+              <Button type="button" variant="ghost" className="h-8 w-full justify-start gap-2 text-xs" disabled={bindingMaterialRefs || compacting || aiGeneratingMissing || aiHintingAll || aiAudioAll || totalPracticeItems === 0} onClick={() => compactDuplicates(true)}>
                 {compacting ? <Loader2 className="size-3.5 animate-spin" /> : <Scissors className="size-3.5" />} 去重压缩
               </Button>
-              <Button type="button" variant="ghost" className="h-8 w-full justify-start gap-2 text-xs" disabled={aiGeneratingMissing || aiHintingAll || aiAudioAll} onClick={generateAllEnglishAudio}>
+              <Button type="button" variant="ghost" className="h-8 w-full justify-start gap-2 text-xs" disabled={bindingMaterialRefs || aiGeneratingMissing || aiHintingAll || aiAudioAll} onClick={generateAllEnglishAudio}>
                 {aiAudioAll ? <Loader2 className="size-3.5 animate-spin" /> : <Volume2 className="size-3.5" />} 生成英文音频
               </Button>
             </PopoverContent>
@@ -1908,7 +2028,9 @@ export function WarmupPipelineTab({
       {reviewingItemId && (
         <div className="flex shrink-0 flex-wrap items-center justify-between gap-2 rounded-md bg-amber-50/70 px-2 py-1.5 dark:bg-amber-950/20">
           <p className="min-w-0 text-[11px] text-amber-950 dark:text-amber-100">
-            检查当前题组后确认，才会展示下一题。
+            {reviewingDuplicateReasons.length
+              ? `这组题可能重复：${reviewingDuplicateReasons.join('；')}。请检查后确认保留，或点跳过。`
+              : '检查当前题组后确认，才会展示下一题。'}
           </p>
           <div className="flex shrink-0 items-center gap-1">
             <Button
@@ -1966,12 +2088,12 @@ export function WarmupPipelineTab({
           {listView === 'groups' ? (
             <div className="flex flex-wrap gap-1">
               {([
-                ['all', '全部'],
-                ['chunk_substitution', '替换'],
-                ['vocab_sentence_building', '一词'],
-                ['sentence_decomposition', '拆解'],
-                ['pattern_drill', '句型'],
-              ] as const).map(([value, label]) => (
+                ['all', '全部', totalPracticeItems],
+                ['chunk_substitution', '替换', practiceCountByType.chunk_substitution ?? 0],
+                ['vocab_sentence_building', '一词', practiceCountByType.vocab_sentence_building ?? 0],
+                ['sentence_decomposition', '拆解', practiceCountByType.sentence_decomposition ?? 0],
+                ['pattern_drill', '句型', practiceCountByType.pattern_drill ?? 0],
+              ] as const).map(([value, label, count]) => (
                 <button
                   key={value}
                   type="button"
@@ -1984,7 +2106,7 @@ export function WarmupPipelineTab({
                     setIssueFilter(null)
                   }}
                 >
-                  {label}
+                  {label} {count}*
                 </button>
               ))}
               <button
@@ -2227,7 +2349,7 @@ export function WarmupPipelineTab({
               <PopoverContent className="w-[26rem] p-2" align="start" side="bottom">
                 <p className="text-xs font-semibold">推荐编排</p>
                 <p className="mt-1 text-[11px] leading-relaxed text-muted-foreground">
-                  至少 3 步，推荐 3-5 步；先中译英，再英译中，最后用句型操练、一词多句或句子拆解收束。
+                  至少 3 步；推荐步数按材料池规模估算，大约每项材料 1 组，并可再留几组扩展，每组大约 2-4 题。先中译英，再英译中，最后用句型操练、一词多句或句子拆解收束。
                 </p>
                 <div className="mt-2 grid grid-cols-2 gap-1.5">
                   {itemTypeOptions.map(({ type, label, description, icon: Icon }) => (
@@ -2294,8 +2416,8 @@ export function WarmupPipelineTab({
                     ['英译中', `${enChunkItems}`],
                     ['句型', `${patternItems}`],
                     ['拓展', `${vocabPatternGroups + decompositionLevels}`],
-                    ['步骤', `${local.pipeline.length}`],
-                    ['总题量', `${totalPracticeItems}`],
+                    ['步骤', totalMaterialCount ? `${linkedStepCount}/${local.pipeline.length}` : `${local.pipeline.length}`],
+                    ['总题量', totalMaterialCount ? `${linkedPracticeItems}/${totalPracticeItems}` : `${totalPracticeItems}`],
                   ].map(([label, value]) => (
                     <div key={label} className="rounded-md bg-muted/30 px-2 py-1">
                       <p className="text-[10px] text-muted-foreground">{label}</p>
@@ -2349,13 +2471,27 @@ export function WarmupPipelineTab({
             {selectedItem ? selectedItem.title || '未命名练习' : '选择或添加练习组'}
           </p>
           {selectedItem && (
-            <span className="shrink-0 text-[10px] text-muted-foreground">
-              {typeLabel(selectedItem)} · {itemCountLabel(selectedItem)} · 第 {selectedIndex + 1} 步
-            </span>
+            <div className="flex shrink-0 items-center gap-2">
+              <span className="text-[10px] text-muted-foreground">
+                {typeLabel(selectedItem)} · {itemCountLabel(selectedItem)} · 第 {selectedIndex + 1} 步
+              </span>
+              <Button
+                type="button"
+                size="sm"
+                variant="outline"
+                className="h-6 gap-1 px-2 text-[11px]"
+                disabled={bindingMaterialRefs || aiGeneratingMissing || aiHintingAll || aiAudioAll || qualityChecking || Boolean(reviewingItemId)}
+                title="用 AI 检查当前题组并补上材料库绑定"
+                onClick={() => void bindMaterialRefs([selectedItem.id])}
+              >
+                {bindingMaterialRefs ? <Loader2 className="size-3 animate-spin" /> : <Link2 className="size-3" />}
+                检查
+              </Button>
+            </div>
           )}
         </div>
 
-        <div className="min-h-0 flex-1 overflow-y-auto px-3 py-2.5">
+        <div className="warmup-scroll min-h-0 min-w-0 flex-1 overflow-auto px-3 py-2.5">
           {selectedItem ? (
             renderItemForm(selectedItem, selectedIndex)
           ) : (
