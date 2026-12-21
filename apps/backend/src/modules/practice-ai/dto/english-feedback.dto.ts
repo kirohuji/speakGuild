@@ -323,4 +323,9 @@ export class GenerateWarmupPipelineDto {
   @IsOptional()
   @Min(1)
   requestedGroupCount?: number;
+
+  /** 扩展时优先补齐的结构缺口。 */
+  @IsOptional()
+  @IsIn(['zh_to_en', 'en_to_zh', 'pattern_drill'])
+  expandFocus?: 'zh_to_en' | 'en_to_zh' | 'pattern_drill';
 }

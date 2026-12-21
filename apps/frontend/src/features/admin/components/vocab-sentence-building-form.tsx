@@ -269,57 +269,47 @@ export function VocabSentenceBuildingForm({ value, onChange, onDelete, vocabs = 
   }
 
   return (
-    <div className="space-y-3">
-      <div className="grid gap-3 sm:grid-cols-3">
-        <div className="space-y-1.5">
-          <Label className="text-xs">练习名称</Label>
-          <div className="h-8 flex items-center text-xs text-muted-foreground bg-muted/50 rounded-md px-3 truncate">
-            {local.title || '输入核心词汇后自动生成'}
-          </div>
+    <div className="flex flex-col gap-2.5">
+      <div className="flex flex-wrap items-end gap-2">
+        <div className="flex min-w-[10rem] flex-1 flex-col gap-1">
+          <Label className="text-[11px]">核心词汇</Label>
+          <Input className="h-7 text-xs" value={local.vocabWord} onChange={e => commit({ vocabWord: e.target.value })} placeholder="e.g. check in" />
         </div>
-        <div className="space-y-1.5">
-          <Label className="text-xs">核心词汇</Label>
-          <div className="flex gap-2">
-            <Input className="h-8 text-xs" value={local.vocabWord} onChange={e => commit({ vocabWord: e.target.value })} placeholder="e.g. check in" />
-          </div>
-          {vocabs.length > 0 && (
-            <div className="mt-1 flex flex-wrap gap-1">
-              {vocabs.slice(0, 10).map(v => (
-                <Badge key={v.id} variant="outline" className={cn('cursor-pointer text-[10px]', local.vocabWord === v.word && 'border-primary')}
-                  onClick={() => commit({ vocabWord: v.word, vocabMeaning: v.meaning })}>{v.word}</Badge>
-              ))}
-            </div>
-          )}
-        </div>
-        <div className="space-y-1.5">
-          <Label className="text-xs">含义</Label>
-          <Input className="h-8 text-xs" value={local.vocabMeaning ?? ''} onChange={e => commit({ vocabMeaning: e.target.value })} placeholder="中文含义" />
+        <div className="flex min-w-[8rem] flex-1 flex-col gap-1">
+          <Label className="text-[11px]">含义</Label>
+          <Input className="h-7 text-xs" value={local.vocabMeaning ?? ''} onChange={e => commit({ vocabMeaning: e.target.value })} placeholder="中文含义" />
         </div>
       </div>
+      {vocabs.length > 0 && (
+        <div className="flex flex-wrap gap-1">
+          {vocabs.slice(0, 10).map(v => (
+            <Badge key={v.id} variant="secondary" className={cn('cursor-pointer text-[10px]', local.vocabWord === v.word && 'bg-primary text-primary-foreground')}
+              onClick={() => commit({ vocabWord: v.word, vocabMeaning: v.meaning })}>{v.word}</Badge>
+          ))}
+        </div>
+      )}
 
-      {/* Patterns */}
-      <div className="space-y-2">
-        <div className="flex items-center justify-between">
-          <Label className="text-xs">句型搭配 ({local.patterns.length})</Label>
-          <div className="flex gap-2">
-            <Button size="sm" variant="outline" className="h-7 text-[11px] gap-1" onClick={aiGenerate} disabled={aiBusy !== null}>
+      <div className="flex flex-col gap-1.5">
+        <div className="flex items-center justify-between gap-2">
+          <Label className="text-[11px]">句型 {local.patterns.length}</Label>
+          <div className="flex gap-1">
+            <Button size="sm" variant="outline" className="h-6 gap-1 px-2 text-[11px]" onClick={aiGenerate} disabled={aiBusy !== null}>
               {aiBusy === 'generate' ? <Loader2 className="size-3 animate-spin" /> : <Zap className="size-3" />}
-              {aiBusy === 'generate' ? '生成中' : 'AI 生成'}
+              {aiBusy === 'generate' ? '生成中' : '生成'}
             </Button>
-            <Button size="sm" variant="outline" className="h-7 text-[11px] gap-1" onClick={() => aiGenerateHints()} disabled={aiBusy !== null}>
+            <Button size="sm" variant="outline" className="h-6 gap-1 px-2 text-[11px]" onClick={() => aiGenerateHints()} disabled={aiBusy !== null}>
               {aiBusy === 'hints' ? <Loader2 className="size-3 animate-spin" /> : <Zap className="size-3" />}
-              {aiBusy === 'hints' ? '提示中' : 'AI 提示'}
+              {aiBusy === 'hints' ? '提示中' : '提示'}
             </Button>
-            <Button size="sm" variant="outline" className="h-7 text-[11px]" onClick={addPattern}><Plus className="size-3" />添加句型</Button>
+            <Button size="sm" variant="outline" className="h-6 px-2 text-[11px]" onClick={addPattern}><Plus className="size-3" />句型</Button>
           </div>
         </div>
 
-        {/* 句型编辑行（紧凑） */}
         {local.patterns.length > 0 && (
-          <div className="flex flex-wrap gap-2">
+          <div className="flex flex-wrap gap-1">
             {local.patterns.map((pattern, pIdx) => (
-              <div key={pIdx} className="flex items-center gap-1 rounded border border-border/40 bg-background/50 px-2 py-1">
-                <span className="text-[10px] text-muted-foreground shrink-0">句型{pIdx + 1}</span>
+              <div key={pIdx} className="flex items-center gap-1 rounded-md border border-border/60 bg-background px-1.5 py-0.5">
+                <span className="shrink-0 text-[10px] text-muted-foreground">{pIdx + 1}</span>
                 <Input
                   className="h-6 w-28 text-xs"
                   value={pattern.chunk}
@@ -342,9 +332,8 @@ export function VocabSentenceBuildingForm({ value, onChange, onDelete, vocabs = 
         {chunks.length > 0 && (
           <div className="flex flex-wrap gap-1">
             {chunks.slice(0, 8).map(c => (
-              <Badge key={c.id} variant="outline" className={cn('cursor-pointer text-[10px] truncate max-w-[180px]', local.patterns.some(p => p.chunk === c.text) && 'border-primary')}
+              <Badge key={c.id} variant="secondary" className={cn('max-w-[180px] cursor-pointer truncate text-[10px]', local.patterns.some(p => p.chunk === c.text) && 'bg-primary text-primary-foreground')}
                 onClick={() => {
-                  // 找到第一个空的 pattern 填充，否则添加新 pattern
                   const emptyIdx = local.patterns.findIndex(p => !p.chunk.trim())
                   if (emptyIdx >= 0) {
                     updatePattern(emptyIdx, { chunk: c.text })
@@ -356,24 +345,23 @@ export function VocabSentenceBuildingForm({ value, onChange, onDelete, vocabs = 
           </div>
         )}
 
-        {/* 题目卡片列表 — 扁平化，所有 pattern 的 item 统一左右排列 */}
-        <div className="overflow-x-auto pb-2">
+        <div className="overflow-x-auto pb-1">
           <div className="flex min-w-max gap-2">
             {local.patterns.flatMap((pattern, pIdx) =>
               pattern.items.map((item, iIdx) => {
                 const globalIdx = local.patterns.slice(0, pIdx).reduce((sum, p) => sum + p.items.length, 0) + iIdx
                 return (
-                  <div key={`${pIdx}-${iIdx}`} className="w-[21rem] shrink-0 rounded-md border border-border/60 bg-muted/10 p-2">
-                    <div className="mb-1.5 flex items-center justify-between gap-2">
-                      <div className="flex items-center gap-1.5 min-w-0">
-                        <Badge variant="outline" className="text-[10px] shrink-0">题 {globalIdx + 1}</Badge>
-                        <Badge variant="secondary" className="text-[10px] truncate max-w-[120px] shrink-0">{pattern.chunk || `句型${pIdx + 1}`}</Badge>
+                  <div key={`${pIdx}-${iIdx}`} className="w-[20rem] shrink-0 rounded-md border border-border/60 bg-muted/15 p-2.5">
+                    <div className="mb-1 flex items-center justify-between gap-2">
+                      <div className="flex min-w-0 items-center gap-1.5">
+                        <span className="shrink-0 text-[10px] text-muted-foreground">题 {globalIdx + 1}</span>
+                        <span className="max-w-[120px] truncate text-[10px] text-muted-foreground">{pattern.chunk || `句型${pIdx + 1}`}</span>
                       </div>
-                      <Button variant="ghost" size="icon-sm" className="text-destructive size-6 shrink-0" onClick={() => removePatternItem(pIdx, iIdx)}>
+                      <Button variant="ghost" size="icon-sm" className="size-5 shrink-0 text-destructive" onClick={() => removePatternItem(pIdx, iIdx)}>
                         <Trash2 className="size-3" />
                       </Button>
                     </div>
-                    <div className="space-y-1.5">
+                    <div className="flex flex-col gap-1">
                       <Input className="h-7 text-xs" value={getPromptText(item)} onChange={e => updatePromptText(pIdx, iIdx, e.target.value)} placeholder={local.direction === 'en_to_zh' ? '英文原文...' : '中文提示...'} />
                       <div className="flex gap-1">
                         <Input className="h-7 text-xs flex-1" value={getAnswerText(item)} onChange={e => updateAnswerText(pIdx, iIdx, e.target.value)} placeholder={local.direction === 'en_to_zh' ? '中文答案...' : '英文答案...'} />
@@ -437,15 +425,12 @@ export function VocabSentenceBuildingForm({ value, onChange, onDelete, vocabs = 
               })
             )}
             {/* 添加按钮卡片 */}
-            <div className="w-[21rem] shrink-0 rounded-md border border-dashed border-border bg-muted/5 p-2 flex flex-col items-center justify-center gap-2 min-h-[180px]">
-              <span className="text-[10px] text-muted-foreground">添加题目到</span>
-              <div className="flex flex-wrap gap-1.5 justify-center">
-                {local.patterns.map((pattern, pIdx) => (
-                  <Button key={pIdx} size="sm" variant="outline" className="h-7 text-[11px]" onClick={() => addPatternItem(pIdx)}>
-                    <Plus className="size-3" /> {pattern.chunk || `句型${pIdx + 1}`}
-                  </Button>
-                ))}
-              </div>
+            <div className="flex min-h-[8rem] w-[12rem] shrink-0 flex-col items-center justify-center gap-1.5 rounded-md border border-dashed border-border/70 bg-muted/10 p-2.5">
+              {local.patterns.map((pattern, pIdx) => (
+                <Button key={pIdx} size="sm" variant="ghost" className="h-6 px-2 text-[11px]" onClick={() => addPatternItem(pIdx)}>
+                  <Plus className="size-3" /> {pattern.chunk || `句型${pIdx + 1}`}
+                </Button>
+              ))}
             </div>
           </div>
         </div>

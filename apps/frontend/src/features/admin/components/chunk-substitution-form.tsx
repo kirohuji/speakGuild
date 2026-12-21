@@ -296,91 +296,79 @@ export function ChunkSubstitutionForm({ value, onChange, onDelete, vocabs = [], 
   }
 
   return (
-    <div className="space-y-3">
-      <div className="grid gap-3 sm:grid-cols-3">
-        <div className="space-y-1.5 sm:col-span-1">
-          <Label className="text-xs">类型</Label>
-          <div className="flex gap-2">
-            <Button size="sm" variant={local.kind === 'word' ? 'default' : 'outline'} className="h-8 text-xs" onClick={() => commit({ kind: 'word' })}>单词</Button>
-            <Button size="sm" variant={local.kind !== 'word' ? 'default' : 'outline'} className="h-8 text-xs" onClick={() => commit({ kind: 'chunk' })}>句块</Button>
+    <div className="flex flex-col gap-2.5">
+      <div className="flex flex-wrap items-end gap-2">
+        <div className="flex flex-col gap-1">
+          <Label className="text-[11px]">类型</Label>
+          <div className="flex gap-1">
+            <Button size="sm" variant={local.kind === 'word' ? 'default' : 'outline'} className="h-6 px-2 text-[11px]" onClick={() => commit({ kind: 'word' })}>单词</Button>
+            <Button size="sm" variant={local.kind !== 'word' ? 'default' : 'outline'} className="h-6 px-2 text-[11px]" onClick={() => commit({ kind: 'chunk' })}>句块</Button>
           </div>
         </div>
-        <div className="space-y-1.5 sm:col-span-1">
-          <Label className="text-xs">方向</Label>
-          <div className="flex gap-2">
-            <Button size="sm" variant={local.direction !== 'en_to_zh' ? 'default' : 'outline'} className="h-8 text-xs" onClick={() => commit({ direction: 'zh_to_en' })}>中→英</Button>
-            <Button size="sm" variant={local.direction === 'en_to_zh' ? 'default' : 'outline'} className="h-8 text-xs" onClick={() => commit({ direction: 'en_to_zh' })}>英→中</Button>
+        <div className="flex flex-col gap-1">
+          <Label className="text-[11px]">方向</Label>
+          <div className="flex gap-1">
+            <Button size="sm" variant={local.direction !== 'en_to_zh' ? 'default' : 'outline'} className="h-6 px-2 text-[11px]" onClick={() => commit({ direction: 'zh_to_en' })}>中→英</Button>
+            <Button size="sm" variant={local.direction === 'en_to_zh' ? 'default' : 'outline'} className="h-6 px-2 text-[11px]" onClick={() => commit({ direction: 'en_to_zh' })}>英→中</Button>
           </div>
         </div>
-        <div className="space-y-1.5 sm:col-span-1">
-          <Label className="text-xs">练习名称</Label>
-          <div className="h-8 flex items-center text-xs text-muted-foreground bg-muted/50 rounded-md px-3 truncate">
-            {local.title || '输入核心词/句块后自动生成'}
-          </div>
+        <div className="flex min-w-[10rem] flex-1 flex-col gap-1">
+          <Label className="text-[11px]">核心{local.kind === 'word' ? '单词' : '句块'}</Label>
+          <Input className="h-7 text-xs" value={local.chunk} onChange={e => commit({ chunk: e.target.value })}
+            placeholder={local.kind === 'word' ? 'e.g. carefully' : 'e.g. I\'d like to...'} />
+        </div>
+        <div className="flex min-w-[8rem] flex-1 flex-col gap-1">
+          <Label className="text-[11px]">含义</Label>
+          <Input className="h-7 text-xs" value={local.chunkMeaning ?? ''} onChange={e => commit({ chunkMeaning: e.target.value })} placeholder="中文含义" />
         </div>
       </div>
-
-      <div className="grid gap-3 sm:grid-cols-2">
-        <div className="space-y-1.5">
-          <Label className="text-xs">核心{local.kind === 'word' ? '单词' : '句块'}</Label>
-          <div className="flex gap-2">
-            <Input className="h-8 text-xs" value={local.chunk} onChange={e => commit({ chunk: e.target.value })}
-              placeholder={local.kind === 'word' ? 'e.g. carefully' : 'e.g. I\'d like to...'} />
-          </div>
-          {local.kind === 'word' && vocabs.length > 0 && (
-            <div className="mt-1 flex flex-wrap gap-1">
-              {vocabs.slice(0, 8).map(v => (
-                <Badge key={v.id} variant="outline" className={cn('cursor-pointer text-[10px]', local.chunk === v.word && 'border-primary')}
-                  onClick={() => commit({ chunk: v.word, chunkMeaning: v.meaning })}>{v.word}</Badge>
-              ))}
-            </div>
-          )}
-          {local.kind !== 'word' && chunks.length > 0 && (
-            <div className="mt-1 flex flex-wrap gap-1">
-              {chunks.slice(0, 8).map(c => (
-                <Badge key={c.id} variant="outline" className={cn('cursor-pointer text-[10px] truncate max-w-[180px]', local.chunk === c.text && 'border-primary')}
-                  onClick={() => commit({ chunk: c.text, chunkMeaning: c.meaning })}>{c.text}</Badge>
-              ))}
-            </div>
-          )}
+      {local.kind === 'word' && vocabs.length > 0 && (
+        <div className="flex flex-wrap gap-1">
+          {vocabs.slice(0, 8).map(v => (
+            <Badge key={v.id} variant="secondary" className={cn('cursor-pointer text-[10px]', local.chunk === v.word && 'bg-primary text-primary-foreground')}
+              onClick={() => commit({ chunk: v.word, chunkMeaning: v.meaning })}>{v.word}</Badge>
+          ))}
         </div>
-        <div className="space-y-1.5">
-          <Label className="text-xs">含义</Label>
-          <Input className="h-8 text-xs" value={local.chunkMeaning ?? ''} onChange={e => commit({ chunkMeaning: e.target.value })} placeholder="中文含义" />
+      )}
+      {local.kind !== 'word' && chunks.length > 0 && (
+        <div className="flex flex-wrap gap-1">
+          {chunks.slice(0, 8).map(c => (
+            <Badge key={c.id} variant="secondary" className={cn('max-w-[180px] cursor-pointer truncate text-[10px]', local.chunk === c.text && 'bg-primary text-primary-foreground')}
+              onClick={() => commit({ chunk: c.text, chunkMeaning: c.meaning })}>{c.text}</Badge>
+          ))}
         </div>
-      </div>
+      )}
 
-      {/* 题目列表 */}
-      <div className="space-y-2">
-        <div className="flex items-center justify-between">
-          <Label className="text-xs">练习题目 ({local.items.length})</Label>
-          <div className="flex gap-2">
-            <Button size="sm" variant="outline" className="h-7 text-[11px] gap-1" onClick={aiGenerate} disabled={aiBusy !== null}>
+      <div className="flex flex-col gap-1.5">
+        <div className="flex items-center justify-between gap-2">
+          <Label className="text-[11px]">题目 {local.items.length}</Label>
+          <div className="flex gap-1">
+            <Button size="sm" variant="outline" className="h-6 gap-1 px-2 text-[11px]" onClick={aiGenerate} disabled={aiBusy !== null}>
               {aiBusy === 'generate' ? <Loader2 className="size-3 animate-spin" /> : <Zap className="size-3" />}
-              {aiBusy === 'generate' ? '生成中' : 'AI 生成'}
+              {aiBusy === 'generate' ? '生成中' : '生成'}
             </Button>
-            <Button size="sm" variant="outline" className="h-7 text-[11px] gap-1" onClick={() => aiGenerateHints()} disabled={aiBusy !== null}>
+            <Button size="sm" variant="outline" className="h-6 gap-1 px-2 text-[11px]" onClick={() => aiGenerateHints()} disabled={aiBusy !== null}>
               {aiBusy === 'hints' ? <Loader2 className="size-3 animate-spin" /> : <Zap className="size-3" />}
-              {aiBusy === 'hints' ? '提示中' : 'AI 提示'}
+              {aiBusy === 'hints' ? '提示中' : '提示'}
             </Button>
-            <Button size="sm" variant="outline" className="h-7 text-[11px] gap-1" onClick={aiPolish} disabled={!local.items.length || aiBusy !== null}>
+            <Button size="sm" variant="outline" className="h-6 gap-1 px-2 text-[11px]" onClick={aiPolish} disabled={!local.items.length || aiBusy !== null}>
               {aiBusy === 'polish' ? <Loader2 className="size-3 animate-spin" /> : <Sparkles className="size-3" />}
-              {aiBusy === 'polish' ? '润色中' : 'AI 润色'}
+              {aiBusy === 'polish' ? '润色中' : '润色'}
             </Button>
-            <Button size="sm" variant="outline" className="h-7 text-[11px]" onClick={addItem}><Plus className="size-3" />添加</Button>
+            <Button size="sm" variant="outline" className="h-6 px-2 text-[11px]" onClick={addItem}><Plus className="size-3" />添加</Button>
           </div>
         </div>
-        <div className="overflow-x-auto pb-2">
+        <div className="overflow-x-auto pb-1">
           <div className="flex min-w-max gap-2">
             {local.items.map((item, idx) => (
-              <div key={idx} className="w-[21rem] shrink-0 rounded-md border border-border/60 bg-muted/10 p-2">
-                <div className="mb-1.5 flex items-center justify-between gap-2">
-                  <Badge variant="outline" className="text-[10px]">题 {idx + 1}</Badge>
-                  <Button variant="ghost" size="icon-sm" className="text-destructive size-6" onClick={() => removeItem(idx)}>
+              <div key={idx} className="w-[20rem] shrink-0 rounded-md border border-border/60 bg-muted/15 p-2.5">
+                <div className="mb-1 flex items-center justify-between gap-2">
+                  <span className="text-[10px] text-muted-foreground">题 {idx + 1}</span>
+                  <Button variant="ghost" size="icon-sm" className="size-5 text-destructive" onClick={() => removeItem(idx)}>
                     <Trash2 className="size-3" />
                   </Button>
                 </div>
-                <div className="space-y-1.5">
+                <div className="flex flex-col gap-1">
                   <div className="flex gap-1">
                     <Input className="h-7 text-xs flex-1" value={getPromptText(item)} onChange={e => updatePromptText(idx, e.target.value)}
                       placeholder={local.direction === 'en_to_zh' ? '英文原文...' : '中文提示...'} />

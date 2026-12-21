@@ -316,6 +316,35 @@
       width: 0;
       height: 0;
     }
+
+    .teaching-scroll,
+    .teaching-scroll .w-md-editor-content,
+    .teaching-scroll .w-md-editor-area,
+    .teaching-scroll .w-md-editor-text,
+    .teaching-scroll .w-md-editor-preview {
+      scrollbar-width: thin;
+      scrollbar-color: hsl(var(--border)) transparent;
+      -ms-overflow-style: auto;
+    }
+
+    .teaching-scroll::-webkit-scrollbar,
+    .teaching-scroll .w-md-editor-content::-webkit-scrollbar,
+    .teaching-scroll .w-md-editor-area::-webkit-scrollbar,
+    .teaching-scroll .w-md-editor-text::-webkit-scrollbar,
+    .teaching-scroll .w-md-editor-preview::-webkit-scrollbar {
+      display: block;
+      width: 8px;
+      height: 8px;
+    }
+
+    .teaching-scroll::-webkit-scrollbar-thumb,
+    .teaching-scroll .w-md-editor-content::-webkit-scrollbar-thumb,
+    .teaching-scroll .w-md-editor-area::-webkit-scrollbar-thumb,
+    .teaching-scroll .w-md-editor-text::-webkit-scrollbar-thumb,
+    .teaching-scroll .w-md-editor-preview::-webkit-scrollbar-thumb {
+      background: hsl(var(--border));
+      border-radius: 999px;
+    }
   }
 
   /* iOS 弹簧过渡 */

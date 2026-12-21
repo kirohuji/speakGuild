@@ -58,6 +58,7 @@ export type WarmupGenerationDto = {
   generationMode?: 'coverage' | 'example_variation' | 'practice_expand';
   exampleSentences?: string[];
   requestedGroupCount?: number;
+  expandFocus?: 'zh_to_en' | 'en_to_zh' | 'pattern_drill';
 };
 
 export type WarmupMaterialClaim = {
@@ -70,6 +71,7 @@ export type WarmupGenerationContext = {
   difficulty: string;
   exampleVariation: boolean;
   practiceExpand: boolean;
+  expandFocus?: 'zh_to_en' | 'en_to_zh' | 'pattern_drill';
   exampleSentences: string[];
   requestedGroupCount: number;
   previousPipeline: Array<Record<string, unknown>>;
@@ -151,6 +153,7 @@ export function buildWarmupGenerationContext(input: {
     difficulty: input.difficulty,
     exampleVariation: input.dto.generationMode === 'example_variation',
     practiceExpand: input.dto.generationMode === 'practice_expand',
+    expandFocus: input.dto.generationMode === 'practice_expand' ? input.dto.expandFocus : undefined,
     exampleSentences,
     requestedGroupCount: Math.max(1, input.dto.requestedGroupCount ?? (input.dto.generationMode === 'practice_expand' ? 4 : 1)),
     previousPipeline,

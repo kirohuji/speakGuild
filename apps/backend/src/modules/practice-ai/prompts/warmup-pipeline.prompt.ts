@@ -149,7 +149,13 @@ export function buildWarmupPipelineUserPrompt(
       ? [
           '## Practice expansion',
           `Generate about ${context.requestedGroupCount} NEW groups on top of the accepted exercises.`,
-          'Coverage is already done. Expand practice with different exercise types, directions, collocations, and sentence frames.',
+          context.expandFocus === 'zh_to_en'
+            ? `Priority: the set is short of Chinese-to-English chunk substitution. Current zh_to_en chunk items: ${context.structure.zhToEnItems}. Generate ONLY chunk_substitution groups with direction zh_to_en until that gap is filled. Each group needs at least 2 items.`
+            : context.expandFocus === 'en_to_zh'
+              ? `Priority: the set is short of English-to-Chinese checks. Current en_to_zh chunk items: ${context.structure.enToZhItems}. Generate ONLY chunk_substitution groups with direction en_to_zh until that gap is filled. Each group needs at least 2 items.`
+              : context.expandFocus === 'pattern_drill'
+                ? `Priority: the set is short of pattern drills. Current pattern items: ${context.structure.patternItems}. Generate ONLY pattern_drill groups until that gap is filled. Each group needs at least 2 items.`
+                : 'Coverage is already done. Expand practice with different exercise types, directions, collocations, and sentence frames.',
           'Reuse the covered topic materials. Do not invent materials outside the current topic pool.',
           `All current vocabs: ${context.vocabs.map((item) => item.word).filter(Boolean).join(', ') || '(none)'}`,
           `All current chunks: ${context.chunks.map((item) => item.text).filter(Boolean).join(' | ') || '(none)'}`,

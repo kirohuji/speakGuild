@@ -205,15 +205,8 @@ export function SentenceDecompositionForm({ value, onChange, onDelete, chunks = 
   }
 
   return (
-    <div className="space-y-3">
-      {/* Auto-generated title */}
-      <div className="flex items-end justify-between gap-2">
-        <div className="min-w-0 flex-1 space-y-1.5">
-          <Label className="text-xs">练习名称</Label>
-          <div className="h-8 flex items-center text-xs text-muted-foreground bg-muted/50 rounded-md px-3 truncate">
-            {local.title || '输入完整长句后自动生成'}
-          </div>
-        </div>
+    <div className="flex flex-col gap-2.5">
+      <div className="flex items-center justify-end">
         <WarmupItemPreview
           type="sentence_decomposition"
           displayText={local.fullSentence}
@@ -224,16 +217,15 @@ export function SentenceDecompositionForm({ value, onChange, onDelete, chunks = 
         />
       </div>
 
-      {/* Source chunk — select from available chunks/patterns, or type manually */}
-      <div className="space-y-1.5">
-        <Label className="text-xs">源句块（可选）</Label>
+      <div className="flex flex-col gap-1">
+        <Label className="text-[11px]">源句块</Label>
         {(chunks.length > 0 || patterns.length > 0) && (
           <div className="flex flex-wrap gap-1">
             {chunks.slice(0, 6).map(c => (
               <Badge
                 key={c.id}
-                variant="outline"
-                className={cn('cursor-pointer text-[10px] truncate max-w-[180px]', sourceChunk === c.text && 'border-primary')}
+                variant="secondary"
+                className={cn('max-w-[180px] cursor-pointer truncate text-[10px]', sourceChunk === c.text && 'bg-primary text-primary-foreground')}
                 onClick={() => setSourceChunk(c.text)}
               >
                 {c.text}
@@ -242,8 +234,8 @@ export function SentenceDecompositionForm({ value, onChange, onDelete, chunks = 
             {patterns.slice(0, 4).map(p => (
               <Badge
                 key={p.id}
-                variant="outline"
-                className={cn('cursor-pointer text-[10px] font-mono truncate max-w-[180px]', sourceChunk === p.pattern && 'border-primary')}
+                variant="secondary"
+                className={cn('max-w-[180px] cursor-pointer truncate font-mono text-[10px]', sourceChunk === p.pattern && 'bg-primary text-primary-foreground')}
                 onClick={() => setSourceChunk(p.pattern)}
               >
                 {p.pattern}
@@ -251,9 +243,9 @@ export function SentenceDecompositionForm({ value, onChange, onDelete, chunks = 
             ))}
           </div>
         )}
-        <div className="flex gap-2">
+        <div className="flex gap-1">
           <Input
-            className="h-8 flex-1 text-xs font-mono"
+            className="h-7 flex-1 font-mono text-xs"
             value={sourceChunk}
             onChange={(e) => setSourceChunk(e.target.value)}
             placeholder="e.g. I'd like to order..."
@@ -261,118 +253,95 @@ export function SentenceDecompositionForm({ value, onChange, onDelete, chunks = 
           <Button
             size="sm"
             variant="outline"
-            className="h-8 text-[11px] gap-1 shrink-0"
+            className="h-7 shrink-0 gap-1 px-2 text-[11px]"
             onClick={aiGenerateLongSentence}
             disabled={generatingLong || !sourceChunk.trim()}
           >
             {generatingLong ? <Loader2 className="size-3 animate-spin" /> : <Zap className="size-3" />}
-            {generatingLong ? '生成中...' : 'AI 生成长句'}
+            {generatingLong ? '生成中' : '生成长句'}
           </Button>
         </div>
-        <p className="text-[10px] text-muted-foreground">选择上方句块或手动输入，AI 将扩展为适合拆解的完整长句。</p>
       </div>
 
-      {/* Full sentence display + edit */}
-      <div className="space-y-2 rounded border border-border/40 bg-background/50 p-3">
-        <div className="flex items-center gap-2">
-          <Badge variant="secondary" className="text-[10px] shrink-0">完整长句</Badge>
-          <span className="text-[10px] text-muted-foreground">用于拆解的目标句子</span>
+      <div className="grid gap-2 sm:grid-cols-2">
+        <div className="flex flex-col gap-1">
+          <Label className="text-[11px]">英文长句</Label>
+          <Input
+            className="h-7 font-mono text-xs"
+            value={local.fullSentence}
+            onChange={(e) => commit({ fullSentence: e.target.value })}
+            placeholder="e.g. She speaks English very well at the hotel every morning."
+          />
         </div>
-        <div className="grid gap-2 sm:grid-cols-2">
-          <div className="space-y-1">
-            <Label className="text-[10px] text-muted-foreground">英文</Label>
-            <Input
-              className="h-8 text-xs font-mono"
-              value={local.fullSentence}
-              onChange={(e) => commit({ fullSentence: e.target.value })}
-              placeholder="e.g. She speaks English very well at the hotel every morning."
-            />
-          </div>
-          <div className="space-y-1">
-            <Label className="text-[10px] text-muted-foreground">中文</Label>
-            <Input
-              className="h-8 text-xs"
-              value={local.fullSentenceZh}
-              onChange={(e) => commit({ fullSentenceZh: e.target.value })}
-              placeholder="她每天早上在酒店英语说得很好。"
-            />
-          </div>
+        <div className="flex flex-col gap-1">
+          <Label className="text-[11px]">中文</Label>
+          <Input
+            className="h-7 text-xs"
+            value={local.fullSentenceZh}
+            onChange={(e) => commit({ fullSentenceZh: e.target.value })}
+            placeholder="她每天早上在酒店英语说得很好。"
+          />
         </div>
       </div>
 
-      {/* Levels */}
-      <div className="space-y-3">
-        <div className="flex items-center justify-between">
-          <Label className="text-xs">拆解层级 ({local.levels.length})</Label>
-          <div className="flex gap-2">
-            <Button size="sm" variant="outline" className="h-7 text-[11px] gap-1" onClick={aiGenerate} disabled={decomposing || generatingLong || hinting}>
+      <div className="flex flex-col gap-1.5">
+        <div className="flex items-center justify-between gap-2">
+          <Label className="text-[11px]">层级 {local.levels.length}</Label>
+          <div className="flex gap-1">
+            <Button size="sm" variant="outline" className="h-6 gap-1 px-2 text-[11px]" onClick={aiGenerate} disabled={decomposing || generatingLong || hinting}>
               {decomposing ? <Loader2 className="size-3 animate-spin" /> : <Zap className="size-3" />}
-              {decomposing ? '拆解中' : 'AI 拆解'}
+              {decomposing ? '拆解中' : '拆解'}
             </Button>
-            <Button size="sm" variant="outline" className="h-7 text-[11px] gap-1" onClick={aiGenerateHints} disabled={hinting || decomposing || generatingLong || !local.levels.length}>
+            <Button size="sm" variant="outline" className="h-6 gap-1 px-2 text-[11px]" onClick={aiGenerateHints} disabled={hinting || decomposing || generatingLong || !local.levels.length}>
               {hinting ? <Loader2 className="size-3 animate-spin" /> : <Zap className="size-3" />}
-              {hinting ? '提示中' : 'AI 提示'}
+              {hinting ? '提示中' : '提示'}
             </Button>
-            <Button size="sm" variant="outline" className="h-7 text-[11px]" onClick={addLevel}>
-              <Plus className="size-3" />添加层级
+            <Button size="sm" variant="outline" className="h-6 px-2 text-[11px]" onClick={addLevel}>
+              <Plus className="size-3" />层级
             </Button>
           </div>
         </div>
         {local.levels.length === 0 && (
-          <p className="text-xs text-muted-foreground text-center py-4">
-            输入完整长句后，点击「AI 拆解」自动生成渐进式层级。
-          </p>
+          <p className="py-3 text-center text-xs text-muted-foreground">输入长句后可拆解</p>
         )}
-        <div className="overflow-x-auto pb-2">
+        <div className="overflow-x-auto pb-1">
           <div className="flex min-w-max gap-2">
             {local.levels.map((level, idx) => (
-              <div key={idx} className="w-[24rem] shrink-0 space-y-2 rounded border border-border/40 bg-background/50 p-3">
-                <div className="flex items-center gap-2">
-                  <Badge variant="outline" className="text-[10px]">L{level.level}</Badge>
-                  <Input className="h-7 flex-1 text-xs" value={level.label}
-                    onChange={e => updateLevel(idx, { label: e.target.value })} placeholder="e.g. 核心句 / 加地点 / 加原因" />
-                  <Button variant="ghost" size="icon-sm" className="text-destructive h-7 w-7" onClick={() => removeLevel(idx)}><Trash2 className="size-3" /></Button>
+              <div key={idx} className="flex w-[22rem] shrink-0 flex-col gap-1.5 rounded-md border border-border/60 bg-muted/15 p-2.5">
+                <div className="flex items-center gap-1">
+                  <span className="shrink-0 text-[10px] text-muted-foreground">L{level.level}</span>
+                  <Input className="h-6 flex-1 text-xs" value={level.label}
+                    onChange={e => updateLevel(idx, { label: e.target.value })} placeholder="核心句 / 加地点" />
+                  <Button variant="ghost" size="icon-sm" className="size-5 text-destructive" onClick={() => removeLevel(idx)}><Trash2 className="size-3" /></Button>
                 </div>
-                <div className="space-y-1">
-                  <Label className="text-[10px] text-muted-foreground">英文</Label>
-                  <div className="flex gap-1">
-                    <Input className="h-7 text-xs flex-1" value={level.en}
-                      onChange={e => updateLevel(idx, { en: e.target.value })} placeholder="She speaks well." />
-                    {(level.audioUrl || level.audioAssetId) && (
-                      <Button size="icon-sm" variant="ghost" className="size-7 shrink-0" title="试听层级音频"
-                        onClick={() => playAudioUrl(level.audioUrl, level.audioAssetId)}>
-                        <Play className="size-3" />
-                      </Button>
-                    )}
-                    {(level.audioUrl || level.audioAssetId) && (
-                      <Button size="icon-sm" variant="ghost" className="size-7 shrink-0 text-destructive" title="移除层级音频"
-                        onClick={() => removeLevelAudio(idx)}>
-                        <Trash2 className="size-3" />
-                      </Button>
-                    )}
-                    <Button size="icon-sm" variant="ghost" className="size-7 shrink-0" title="生成层级 TTS"
-                      disabled={!level.en?.trim() || ttsGenerating === `level-${idx}`}
-                      onClick={() => generateLevelAudio(idx)}>
-                      {ttsGenerating === `level-${idx}` ? <Loader2 className="size-3 animate-spin" /> : <Volume2 className="size-3" />}
+                <div className="flex gap-1">
+                  <Input className="h-7 flex-1 text-xs" value={level.en}
+                    onChange={e => updateLevel(idx, { en: e.target.value })} placeholder="英文" />
+                  {(level.audioUrl || level.audioAssetId) && (
+                    <Button size="icon-sm" variant="ghost" className="size-6 shrink-0" title="试听层级音频"
+                      onClick={() => playAudioUrl(level.audioUrl, level.audioAssetId)}>
+                      <Play className="size-3" />
                     </Button>
-                  </div>
+                  )}
+                  {(level.audioUrl || level.audioAssetId) && (
+                    <Button size="icon-sm" variant="ghost" className="size-6 shrink-0 text-destructive" title="移除层级音频"
+                      onClick={() => removeLevelAudio(idx)}>
+                      <Trash2 className="size-3" />
+                    </Button>
+                  )}
+                  <Button size="icon-sm" variant="ghost" className="size-6 shrink-0" title="生成层级 TTS"
+                    disabled={!level.en?.trim() || ttsGenerating === `level-${idx}`}
+                    onClick={() => generateLevelAudio(idx)}>
+                    {ttsGenerating === `level-${idx}` ? <Loader2 className="size-3 animate-spin" /> : <Volume2 className="size-3" />}
+                  </Button>
                 </div>
-                <div className="space-y-1">
-                  <Label className="text-[10px] text-muted-foreground">中文</Label>
-                  <Input className="h-7 text-xs" value={level.zh}
-                    onChange={e => updateLevel(idx, { zh: e.target.value })} placeholder="她说得好。" />
-                </div>
-                <div className="grid gap-2 sm:grid-cols-2">
-                  <div className="space-y-1">
-                    <Label className="text-[10px] text-muted-foreground">高亮文本</Label>
-                    <Input className="h-7 text-xs" value={level.highlight ?? ''}
-                      onChange={e => updateLevel(idx, { highlight: e.target.value })} placeholder="e.g. at the hotel" />
-                  </div>
-                  <div className="space-y-1">
-                    <Label className="text-[10px] text-muted-foreground">提示文字</Label>
-                    <Input className="h-7 text-xs" value={level.hint ?? ''}
-                      onChange={e => updateLevel(idx, { hint: e.target.value })} placeholder="yesterday; at home" />
-                  </div>
+                <Input className="h-7 text-xs" value={level.zh}
+                  onChange={e => updateLevel(idx, { zh: e.target.value })} placeholder="中文" />
+                <div className="grid grid-cols-2 gap-1">
+                  <Input className="h-6 text-xs" value={level.highlight ?? ''}
+                    onChange={e => updateLevel(idx, { highlight: e.target.value })} placeholder="高亮" />
+                  <Input className="h-6 text-xs" value={level.hint ?? ''}
+                    onChange={e => updateLevel(idx, { hint: e.target.value })} placeholder="提示" />
                 </div>
               </div>
             ))}

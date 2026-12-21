@@ -66,6 +66,56 @@ function packageTypeLabel(type?: Scene['packageType']) {
   return '日常应用'
 }
 
+function countPipelineByType(pipeline: WarmupPipelineData['pipeline'] = []) {
+  return pipeline.reduce((counts, item) => {
+    if (item.type === 'chunk_substitution') counts.chunk += item.items.length
+    else if (item.type === 'vocab_sentence_building') counts.vocab += item.patterns.reduce((sum, pattern) => sum + pattern.items.length, 0)
+    else if (item.type === 'sentence_decomposition') counts.decomp += item.levels.length
+    else counts.pattern += item.items.length
+    return counts
+  }, { chunk: 0, vocab: 0, decomp: 0, pattern: 0 })
+}
+
+function topicMaterialStats(topic: TrainingTopic) {
+  const vocabs = (topic.topicVocabs ?? []).map((item) => ({
+    id: item.vocab.id,
+    word: item.vocab.word,
+    meaning: item.vocab.meaning,
+  }))
+  const chunks = (topic.activeChunks ?? []).map((item) => ({
+    id: item.chunk.id,
+    text: item.chunk.text,
+    meaning: item.chunk.meaning,
+  }))
+  const patterns = (topic.topicPatterns ?? []).map((item) => ({
+    id: item.pattern.id,
+    pattern: item.pattern.pattern,
+    meaning: item.pattern.meaning,
+  }))
+  const pipeline = (topic.metadata?.outputTraining?.pipeline ?? []) as WarmupPipelineData['pipeline']
+  const usage = buildWarmupMaterialUsage(
+    { version: 1, enabled: true, pipeline },
+    vocabs,
+    chunks,
+    patterns,
+  )
+  const used = usage.usedRefs.vocabIds.length + usage.usedRefs.chunkIds.length + usage.usedRefs.patternIds.length
+  const total = vocabs.length + chunks.length + patterns.length
+  return {
+    vocabCount: vocabs.length,
+    chunkCount: chunks.length,
+    patternCount: patterns.length,
+    types: countPipelineByType(pipeline),
+    used,
+    total,
+    groups: [
+      { label: '单词', items: usage.totals.vocabs, used: usage.usedRefs.vocabIds.length, getText: (item: { word: string }) => item.word },
+      { label: '句块', items: usage.totals.chunks, used: usage.usedRefs.chunkIds.length, getText: (item: { text: string }) => item.text },
+      { label: '句型', items: usage.totals.patterns, used: usage.usedRefs.patternIds.length, getText: (item: { pattern: string }) => item.pattern },
+    ],
+  }
+}
+
 function kindLabel(kind: TopicClaimConflict['kind']) {
   if (kind === 'vocab') return '单词'
   if (kind === 'chunk') return '句块'
@@ -884,6 +934,22 @@ function TrainingTopicDialog({
     setLastInitKey(editKey)
   }, [open, editKey, sceneId, packageType, contentMode, lastInitKey, initialTab])
 
+  // 列表先打开弹窗，教学文档等大字段后到时只补空位，不覆盖用户已经改过的内容。
+  useEffect(() => {
+    if (!open || !edit?.id) return
+    setForm((current: any) => {
+      if (!current?.id || current.id !== edit.id) return current
+      const patch: Record<string, unknown> = {}
+      if (!(current.teachingMarkdown ?? '').trim() && edit.teachingMarkdown) patch.teachingMarkdown = edit.teachingMarkdown
+      if (!(current.description ?? '').trim() && edit.description) patch.description = edit.description
+      if (current.contentConfig == null && edit.contentConfig != null) patch.contentConfig = edit.contentConfig
+      if (!current.mediaAssetId && edit.mediaAssetId) patch.mediaAssetId = edit.mediaAssetId
+      if (current.transcript == null && edit.transcript != null) patch.transcript = edit.transcript
+      if (!Object.keys(patch).length) return current
+      return { ...current, ...patch }
+    })
+  }, [open, edit])
+
   useEffect(() => {
     if (!topicPickerOpen) return
     let cancelled = false
@@ -1434,10 +1500,12 @@ function TrainingTopicDialog({
       <DialogContent className={cn(
         'flex flex-col gap-0 overflow-hidden p-0',
         activeTab === 'teaching'
-          ? 'max-h-[97vh] w-[calc(100vw-0.5rem)] sm:max-w-[100rem]'
-          : 'max-h-[94vh] w-[calc(100vw-2rem)] sm:max-w-[88rem]',
+          ? 'h-[97vh] max-h-[97vh] w-[calc(100vw-0.5rem)] sm:max-w-[100rem]'
+          : activeTab === 'warmup'
+            ? 'h-[86vh] max-h-[86vh] w-[calc(100vw-4rem)] sm:max-w-[76rem]'
+            : 'max-h-[94vh] w-[calc(100vw-2rem)] sm:max-w-[88rem]',
       )}>
-        <DialogHeader className={cn('shrink-0 border-b px-5', activeTab === 'teaching' ? 'py-2.5' : 'py-4')}>
+        <DialogHeader className={cn('shrink-0 border-b px-5', activeTab === 'teaching' || activeTab === 'warmup' ? 'py-2.5' : 'py-4')}>
           <DialogTitle className="sr-only">{edit ? '编辑话题' : '新增话题'}</DialogTitle>
           <div className="flex flex-wrap items-start justify-between gap-3 pr-8">
             <div className="min-w-0 flex-1">
@@ -1548,7 +1616,7 @@ function TrainingTopicDialog({
                   </div>
                 )}
               </div>
-              <DialogDescription className="mt-1 text-xs text-muted-foreground">
+              <DialogDescription className={cn('mt-1 text-xs text-muted-foreground', activeTab === 'warmup' && 'sr-only')}>
                 {contentMode === 'writing' ? '设计完整写作题面、作答边界和评分标准，并实时检查考生视图。' : '组织练习提示、句型 Chunk，并为话题绑定可交互 Ink 故事。'}
               </DialogDescription>
             </div>
@@ -1559,7 +1627,7 @@ function TrainingTopicDialog({
           </div>
         </DialogHeader>
         <Tabs value={activeTab} onValueChange={(v) => { setActiveTab(v); onTabChange?.(v); if (v === 'ink') loadStoriesIfNeeded() }} className="flex min-h-0 flex-1 flex-col">
-          <div className={cn('shrink-0 border-b bg-muted/20 px-5', activeTab === 'teaching' ? 'py-1.5' : 'py-2.5')}>
+          <div className={cn('shrink-0 border-b bg-muted/20 px-5', activeTab === 'teaching' || activeTab === 'warmup' ? 'py-1.5' : 'py-2.5')}>
             <TabsList className="h-9 w-full justify-start overflow-x-auto bg-background/80">
               <TabsTrigger value="basic" className="gap-1.5">
                 <FileText className="size-3.5" />基础信息
@@ -1582,7 +1650,14 @@ function TrainingTopicDialog({
             </TabsList>
           </div>
 
-          <div className={cn('min-h-0 flex-1 overflow-y-auto', activeTab === 'teaching' ? 'px-1.5 pb-5 pt-1.5' : 'px-5 py-4')}>
+          <div className={cn(
+            'min-h-0 flex-1',
+            activeTab === 'warmup'
+              ? 'flex flex-col overflow-hidden px-4 py-3'
+              : activeTab === 'teaching'
+                ? 'flex min-h-0 flex-col overflow-hidden px-1.5 py-1.5'
+                : 'overflow-y-auto px-5 py-4',
+          )}>
             <TabsContent value="basic" className="mt-0 space-y-4">
               <div className="grid gap-3 lg:grid-cols-[1fr_0.8fr]">
                 <div className="space-y-1">
@@ -1792,7 +1867,7 @@ function TrainingTopicDialog({
               </TabsContent>
             )}
 
-            <TabsContent value="teaching" className="mt-0">
+            <TabsContent value="teaching" className="mt-0 h-full min-h-0 flex-1 flex-col data-[state=active]:flex data-[state=inactive]:hidden">
               <TopicTeachingWorkspace
                 sceneId={sceneId}
                 currentTopicId={form.id ?? edit?.id}
@@ -2111,7 +2186,7 @@ function TrainingTopicDialog({
               </div>
             </TabsContent>
 
-            <TabsContent value="warmup" className="mt-0">
+            <TabsContent value="warmup" className="mt-0 h-full min-h-0 flex-1 flex-col data-[state=active]:flex data-[state=inactive]:hidden">
               <WarmupPipelineTab
                 value={form.metadata?.outputTraining ?? { version: 1, enabled: true, pipeline: [] }}
                 onChange={(v) => setForm({ ...form, metadata: { ...(form.metadata ?? {}), outputTraining: v } })}
@@ -2126,13 +2201,20 @@ function TrainingTopicDialog({
             </TabsContent>
           </div>
         </Tabs>
-        <div className={cn('flex flex-wrap items-center justify-between gap-3 border-t px-5', activeTab === 'teaching' ? 'py-2' : 'py-3')}>
-          <p className="text-xs text-muted-foreground">
-            标题和英文提示为必填；Ink 可稍后绑定。
-          </p>
+        <div className={cn(
+          'flex flex-wrap items-center gap-3 border-t px-5',
+          activeTab === 'warmup' ? 'justify-end py-2' : 'justify-between',
+          activeTab === 'teaching' && 'py-2',
+          activeTab !== 'teaching' && activeTab !== 'warmup' && 'py-3',
+        )}>
+          {activeTab !== 'warmup' && (
+            <p className="text-xs text-muted-foreground">
+              标题和英文提示为必填；Ink 可稍后绑定。
+            </p>
+          )}
           <div className="flex justify-end gap-2">
-            <Button variant="outline" onClick={onClose}>取消</Button>
-            <Button onClick={handleSave} disabled={saving || !form.title?.trim() || !form.promptEn?.trim()}>
+            <Button variant="outline" size={activeTab === 'warmup' ? 'sm' : 'default'} onClick={onClose}>取消</Button>
+            <Button size={activeTab === 'warmup' ? 'sm' : 'default'} onClick={handleSave} disabled={saving || !form.title?.trim() || !form.promptEn?.trim()}>
               {saving ? '保存中...' : '保存'}
             </Button>
           </div>
@@ -2263,6 +2345,7 @@ function SceneDetailView({ sceneId, onBack, chunks }: { sceneId: string; onBack:
   const [openingTopicId, setOpeningTopicId] = useState<string | null>(null)
   const [topicInitialTab, setTopicInitialTab] = useState<TopicEditorTab>('basic')
   const openedDeepLinkRef = useRef<string | null>(null)
+  const requestedTopicIdRef = useRef<string | null>(null)
   const [storyDialog, setStoryDialog] = useState(false)
   const [editStoryEpisode, setEditStoryEpisode] = useState<StoryEpisode | null>(null)
   const [topicPage, setTopicPage] = useState(1)
@@ -2340,7 +2423,7 @@ function SceneDetailView({ sceneId, onBack, chunks }: { sceneId: string; onBack:
       return [...prev, saved].sort((a, b) => (a.sortOrder ?? 0) - (b.sortOrder ?? 0))
     })
     if (!topics.some((topic) => topic.id === saved.id)) setTopicTotal((total) => total + 1)
-    setEditTopic(saved)
+    setEditTopic((current) => (!current || current.id === saved.id) ? saved : current)
   }
 
   /** 批量生成：为该场景所有话题补齐教学文档 + 知识点训练（后台任务） */
@@ -2381,31 +2464,54 @@ function SceneDetailView({ sceneId, onBack, chunks }: { sceneId: string; onBack:
   const closeTopicEditor = () => {
     setTopicDialog(false)
     openedDeepLinkRef.current = null
+    requestedTopicIdRef.current = null
     syncTopicLink()
   }
 
+  const hydrateTopicDetail = async (topicId: string) => {
+    try {
+      const fullTopic = await getTrainingTopic(topicId)
+      if (!fullTopic) throw new Error('话题不存在')
+      if (requestedTopicIdRef.current !== topicId) return fullTopic
+      setEditTopic(fullTopic)
+      return fullTopic
+    } catch (error: any) {
+      toast.error(error?.message || '话题详情加载失败')
+      return null
+    }
+  }
+
   const openTopicEditor = async (topic: TrainingTopic | null, initialTab: TopicEditorTab = 'basic') => {
-    // 话题详情优先打开；句式首屏在后台预取，搜索时再按需请求其余数据。
-    void ensureMaterialsLoaded(false)
+    if (initialTab === 'training') void ensureMaterialsLoaded(false)
     if (!topic) {
+      requestedTopicIdRef.current = null
       setEditTopic(null)
       setTopicInitialTab(initialTab)
       syncTopicLink()
       setTopicDialog(true)
       return
     }
+    requestedTopicIdRef.current = topic.id
     setTopicInitialTab(initialTab)
     syncTopicLink(topic.id, initialTab)
-    setOpeningTopicId(topic.id)
-    try {
-      const fullTopic = await getTrainingTopic(topic.id)
-      if (!fullTopic) throw new Error('话题不存在')
-      setEditTopic(fullTopic)
+    const listed = topic.title ? topic : topics.find((item) => item.id === topic.id)
+    const summaryReady = Boolean(listed?.title)
+    if (summaryReady && listed) {
+      setEditTopic(listed)
       setTopicDialog(true)
-    } catch (error: any) {
-      toast.error(error?.message || '话题详情加载失败')
+      if (initialTab === 'warmup') return
+    } else {
+      setOpeningTopicId(topic.id)
+    }
+    try {
+      const fullTopic = await hydrateTopicDetail(topic.id)
+      if (requestedTopicIdRef.current !== topic.id) return
+      if (fullTopic) {
+        setEditTopic(fullTopic)
+        setTopicDialog(true)
+      }
     } finally {
-      setOpeningTopicId(null)
+      if (requestedTopicIdRef.current === topic.id) setOpeningTopicId(null)
     }
   }
 
@@ -2489,23 +2595,22 @@ function SceneDetailView({ sceneId, onBack, chunks }: { sceneId: string; onBack:
               </div>
             ) : (
               <div className="overflow-x-auto">
-                <table className="w-full">
+                <table className="w-full table-fixed">
                   <thead>
                     <tr className="border-b border-border bg-muted/40">
-                      <th className="px-3 py-1.5 text-left text-xs font-medium text-muted-foreground">话题</th>
-                      <th className="hidden px-3 py-1.5 text-left text-xs font-medium text-muted-foreground md:table-cell">关联内容</th>
-                      <th className="px-3 py-1.5 text-right text-xs font-medium text-muted-foreground">题目</th>
-                      <th className="w-10 px-2 py-1.5 text-right text-xs font-medium text-muted-foreground"><span className="sr-only">操作</span></th>
+                      <th className="w-[38%] px-3 py-1.5 text-left align-middle text-xs font-medium text-muted-foreground">话题</th>
+                      <th className="hidden px-3 py-1.5 text-center align-middle text-xs font-medium text-muted-foreground md:table-cell">统计</th>
+                      <th className="w-48 px-3 py-1.5 text-center align-middle text-xs font-medium text-muted-foreground">操作</th>
                     </tr>
                   </thead>
                   <tbody className="divide-y divide-border">
                     {topicItems.map((t) => (
                       <tr key={t.id} className="cursor-pointer transition-colors hover:bg-muted/30"
                         onClick={() => openTopicEditor(t)}>
-                        <td className="px-3 py-1.5">
+                        <td className="w-[38%] px-3 py-1.5 align-middle">
                           <div className="min-w-0">
                             <div className="flex min-w-0 items-center gap-1.5">
-                              <span className="truncate text-sm font-medium" title={t.title}>{t.title}</span>
+                              <span className="min-w-0 truncate text-sm font-medium" title={t.title}>{t.title}</span>
                               {t.type && t.type !== 'daily' && (
                                 <Badge variant="outline" className="h-5 px-1.5 text-[10px]">
                                   {t.type === 'ielts' ? (scene.contentMode === 'listening' ? '雅思听力' : '雅思')
@@ -2515,38 +2620,117 @@ function SceneDetailView({ sceneId, onBack, chunks }: { sceneId: string; onBack:
                                 </Badge>
                               )}
                               <Badge variant="outline" className="h-5 px-1.5 text-[10px]">{t.difficulty}</Badge>
+                              <Badge variant="secondary" className="h-5 px-1.5 text-[10px] tabular-nums">{t.exerciseCount ?? 0} 题</Badge>
                               {openingTopicId === t.id && <Loader2 className="size-3.5 animate-spin text-muted-foreground" />}
                             </div>
                             {t.promptEn && (
-                              <p className="max-w-xl truncate text-[11px] text-muted-foreground">{t.promptEn}</p>
+                              <p className="truncate text-[11px] text-muted-foreground">{t.promptEn}</p>
                             )}
                           </div>
                         </td>
-                        <td className="hidden px-3 py-1.5 md:table-cell">
-                          <div className="flex max-w-xs flex-wrap gap-1">
-                            {(t.topicPatterns ?? []).slice(0, 2).map((tp: any) => (
-                              <Badge key={tp.id} variant="outline" className="font-mono text-[10px]">{tp.pattern.pattern}</Badge>
-                            ))}
-                            {(t.activeChunks ?? []).slice(0, 2).map((ac: any) => (
-                              <Badge key={ac.id} variant="outline" className="text-[10px]">{ac.chunk.text}</Badge>
-                            ))}
-                            {(t.topicVocabs ?? []).slice(0, 2).map((tv: any) => (
-                              <Badge key={tv.id} variant="secondary" className="text-[10px]">{tv.vocab.word}</Badge>
-                            ))}
-                            {((t.topicPatterns?.length ?? 0) + (t.activeChunks?.length ?? 0) + (t.topicVocabs?.length ?? 0)) > 6 && (
-                              <Badge variant="secondary" className="text-[10px]">+{(t.topicPatterns?.length ?? 0) + (t.activeChunks?.length ?? 0) + (t.topicVocabs?.length ?? 0) - 6}</Badge>
+                        <td className="hidden px-3 py-1.5 text-center align-middle md:table-cell">
+                          {(() => {
+                            const stats = topicMaterialStats(t)
+                            const coverageComplete = stats.total > 0 && stats.used === stats.total
+                            return (
+                              <Popover>
+                                <PopoverTrigger asChild>
+                                  <button
+                                    type="button"
+                                    className="mx-auto inline-flex max-w-full flex-col items-center gap-1 rounded-xl bg-muted/35 px-2 py-1.5 transition-colors hover:bg-muted/55"
+                                    onClick={(event) => event.stopPropagation()}
+                                  >
+                                    <span className="flex flex-wrap items-center justify-center gap-1">
+                                      <Badge variant="outline" className="h-5 px-1.5 text-[10px] tabular-nums">词 {stats.vocabCount}</Badge>
+                                      <Badge variant="outline" className="h-5 px-1.5 text-[10px] tabular-nums">块 {stats.chunkCount}</Badge>
+                                      <Badge variant="outline" className="h-5 px-1.5 text-[10px] tabular-nums">型 {stats.patternCount}</Badge>
+                                    </span>
+                                    <span className="flex flex-wrap items-center justify-center gap-x-2 gap-y-0.5 text-[10px] tabular-nums text-muted-foreground">
+                                      <span>替换 {stats.types.chunk}</span>
+                                      <span>一词 {stats.types.vocab}</span>
+                                      <span>拆解 {stats.types.decomp}</span>
+                                      <span>句型 {stats.types.pattern}</span>
+                                      <span className={coverageComplete ? 'text-foreground' : undefined}>
+                                        覆盖 {stats.used}/{stats.total}
+                                      </span>
+                                    </span>
+                                  </button>
+                                </PopoverTrigger>
+                                <PopoverContent className="w-[28rem] p-3" align="center" onClick={(event) => event.stopPropagation()}>
+                                  <div className="mb-2 flex items-center justify-between gap-2">
+                                    <p className="text-xs font-semibold">材料池</p>
+                                    <span className="text-[10px] tabular-nums text-muted-foreground">已用 {stats.used}/{stats.total}</span>
+                                  </div>
+                                  <div className="flex max-h-80 flex-col gap-3 overflow-y-auto">
+                                    {stats.groups.map((group) => (
+                                      <div key={group.label} className="flex flex-col gap-1.5">
+                                        <div className="flex items-center justify-between gap-2">
+                                          <p className="text-[11px] font-medium">{group.label}</p>
+                                          <span className="text-[10px] tabular-nums text-muted-foreground">{group.used}/{group.items.length}</span>
+                                        </div>
+                                        <div className="flex flex-wrap gap-1">
+                                          {group.items.length ? group.items.map((item) => {
+                                            const used = item.count > 0
+                                            return (
+                                              <Badge
+                                                key={item.id}
+                                                variant={used ? 'default' : 'outline'}
+                                                className={cn('max-w-full gap-1 truncate px-1.5 text-[10px]', !used && 'text-muted-foreground')}
+                                              >
+                                                <span className="truncate">{group.getText(item)}</span>
+                                                <span className="tabular-nums">x{item.count}</span>
+                                              </Badge>
+                                            )
+                                          }) : (
+                                            <span className="text-[10px] text-muted-foreground">暂无</span>
+                                          )}
+                                        </div>
+                                      </div>
+                                    ))}
+                                  </div>
+                                </PopoverContent>
+                              </Popover>
+                            )
+                          })()}
+                        </td>
+                        <td className="w-48 px-3 py-1.5 text-center align-middle">
+                          <div className="flex items-center justify-center gap-1">
+                            <Button
+                              size="sm"
+                              variant="ghost"
+                              className="h-6 gap-1 px-1.5 text-[11px]"
+                              aria-label={`打开 ${t.title} 的教学文档`}
+                              title="教学文档"
+                              onClick={(e) => {
+                                e.stopPropagation()
+                                void openTopicEditor(t, 'teaching')
+                              }}
+                            >
+                              <BookOpen data-icon="inline-start" />
+                              文档
+                            </Button>
+                            {scene.contentMode === 'practice' && (
+                              <Button
+                                size="sm"
+                                variant="ghost"
+                                className="h-6 gap-1 px-1.5 text-[11px]"
+                                aria-label={`打开 ${t.title} 的知识点练习`}
+                                title="知识点练习"
+                                onClick={(e) => {
+                                  e.stopPropagation()
+                                  void openTopicEditor(t, 'warmup')
+                                }}
+                              >
+                                <Dumbbell data-icon="inline-start" />
+                                练习
+                              </Button>
                             )}
+                            <Button size="icon-xs" variant="ghost" className="text-destructive"
+                              aria-label={`删除话题 ${t.title}`}
+                              onClick={async (e) => { e.stopPropagation(); await deleteTrainingTopic(t.id); void refreshSceneStats(); loadTopics() }}>
+                              <Trash2 />
+                            </Button>
                           </div>
-                        </td>
-                        <td className="px-3 py-1.5 text-right text-xs tabular-nums text-muted-foreground">
-                          {t.exerciseCount ?? 0}
-                        </td>
-                        <td className="px-2 py-1.5 text-right">
-                          <Button size="icon-xs" variant="ghost" className="text-destructive"
-                            aria-label={`删除话题 ${t.title}`}
-                            onClick={async (e) => { e.stopPropagation(); await deleteTrainingTopic(t.id); void refreshSceneStats(); loadTopics() }}>
-                            <Trash2 />
-                          </Button>
                         </td>
                       </tr>
                     ))}
@@ -2644,7 +2828,13 @@ function SceneDetailView({ sceneId, onBack, chunks }: { sceneId: string; onBack:
       <TrainingTopicDialog open={topicDialog} onClose={closeTopicEditor}
         edit={editTopic} sceneId={sceneId} packageType={scene.packageType} contentMode={scene.contentMode} chunks={chunks} patterns={patterns}
         initialTab={topicInitialTab}
-        onTabChange={(tab) => { if (editTopic?.id) syncTopicLink(editTopic.id, tab) }}
+        onTabChange={(tab) => {
+          if (editTopic?.id) syncTopicLink(editTopic.id, tab)
+          if (tab === 'training') void ensureMaterialsLoaded(false)
+          if (tab !== 'warmup' && editTopic?.id && editTopic.teachingMarkdown === undefined) {
+            void hydrateTopicDetail(editTopic.id)
+          }
+        }}
         onOpenTopic={(topicId, tab) => void openTopicEditor({ id: topicId } as TrainingTopic, tab)}
         onCreateTopic={(tab) => void openTopicEditor(null, tab)}
         onSaved={handleTopicSaved} />

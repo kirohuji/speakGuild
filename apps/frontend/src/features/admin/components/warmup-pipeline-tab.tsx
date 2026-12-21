@@ -13,7 +13,6 @@ import {
   ListChecks,
   Loader2,
   Plus,
-  Power,
   Scissors,
   Sparkles,
   Trash2,
@@ -143,10 +142,14 @@ const itemTypeOptions: Array<{
 const WARMUP_BATCH_AI_TIMEOUT_MS = 300_000
 type ValidationTone = 'ok' | 'warn' | 'error'
 
+type ValidationFilter = 'all' | 'coverage' | 'zh_chunk' | 'en_chunk' | 'pattern' | 'single'
+
 interface ValidationItem {
+  id: string
   label: string
   detail: string
   tone: ValidationTone
+  filter?: ValidationFilter
 }
 
 function newChunkSubstitution(): ChunkSubstitutionItem {
@@ -626,6 +629,12 @@ export function WarmupPipelineTab({
 }: Props) {
   const [local, setLocal] = useState<WarmupPipelineData>(value)
   const [selectedItemId, setSelectedItemId] = useState<string | null>(value.pipeline[0]?.id ?? null)
+  const [listView, setListView] = useState<'groups' | 'materials'>('groups')
+  const [typeFilter, setTypeFilter] = useState<'all' | WarmupPipelineItem['type']>('all')
+  const [materialScope, setMaterialScope] = useState<'all' | 'missing'>('all')
+  const [materialFilter, setMaterialFilter] = useState<{ kind: 'vocab' | 'chunk' | 'pattern'; id: string; label: string } | null>(null)
+  const [issueFilter, setIssueFilter] = useState<ValidationFilter | null>(null)
+  const [validationOpen, setValidationOpen] = useState(false)
   const [aiGeneratingMissing, setAiGeneratingMissing] = useState(false)
   const [exampleGeneratorOpen, setExampleGeneratorOpen] = useState(false)
   const [exampleSentences, setExampleSentences] = useState('')
@@ -725,6 +734,9 @@ export function WarmupPipelineTab({
     else item = newPatternDrill()
     commit({ pipeline: [...local.pipeline, item] })
     setSelectedItemId(item.id)
+    setListView('groups')
+    setTypeFilter('all')
+    setMaterialFilter(null)
   }
 
   const moveItem = (idx: number, dir: -1 | 1) => {
@@ -930,6 +942,7 @@ export function WarmupPipelineTab({
     continuing = false,
     exampleInput?: { sentences: string[]; groupCount: number },
     expandExisting = false,
+    expandFocus?: 'zh_to_en' | 'en_to_zh' | 'pattern_drill',
   ) => {
     const isExampleVariation = Boolean(exampleInput?.sentences.length)
     const isPracticeExpand = expandExisting && !isExampleVariation
@@ -1116,7 +1129,8 @@ export function WarmupPipelineTab({
         } : {}),
         ...(isPracticeExpand ? {
           generationMode: 'practice_expand',
-          requestedGroupCount: 4,
+          requestedGroupCount: expandFocus ? 2 : 4,
+          ...(expandFocus ? { expandFocus } : {}),
         } : {}),
         materials: {
           vocabs: scopedVocabs,
@@ -1163,8 +1177,14 @@ export function WarmupPipelineTab({
         pipelineSnapshot,
         { allowRepeatedTargets: isExampleVariation || isPracticeExpand },
       )
+      const focusedItems = expandFocus
+        ? uniqueItems.filter((item) => {
+            if (expandFocus === 'pattern_drill') return item.type === 'pattern_drill'
+            return item.type === 'chunk_substitution' && item.direction === expandFocus
+          })
+        : uniqueItems
       const usefulItems = (isExampleVariation || isPracticeExpand
-        ? uniqueItems
+        ? focusedItems
         : filterGeneratedWarmupToMissingCoverage(uniqueItems, {
             vocabs: missingVocabs,
             chunks: missingChunks,
@@ -1455,10 +1475,11 @@ export function WarmupPipelineTab({
 
   const validationItems: ValidationItem[] = [
     local.enabled
-      ? { label: '启用状态', detail: '会进入学习端热身流程。', tone: 'ok' }
-      : { label: '启用状态', detail: '当前停用，学习端不会展示。', tone: 'warn' },
+      ? { id: 'enabled', label: '启用状态', detail: '会进入学习端热身流程。', tone: 'ok' }
+      : { id: 'enabled', label: '启用状态', detail: '当前停用，学习端不会展示。', tone: 'warn' },
     local.pipeline.length >= 3
       ? {
+          id: 'steps',
           label: '步骤数量',
           detail: local.pipeline.length <= 5
             ? '符合推荐 3-5 步。'
@@ -1466,10 +1487,12 @@ export function WarmupPipelineTab({
               ? `${local.pipeline.length} 步，已覆盖材料池，可作为完整练习组。`
               : '超过推荐上限，建议先确认材料覆盖是否必要。',
           tone: local.pipeline.length <= 5 || coverageComplete ? 'ok' : 'warn',
+          filter: 'all',
         }
-      : { label: '步骤数量', detail: '至少需要 3 个练习步骤。', tone: 'error' },
+      : { id: 'steps', label: '步骤数量', detail: '至少需要 3 个练习步骤。', tone: 'error', filter: 'all' },
     totalPracticeItems >= 6
       ? {
+          id: 'questions',
           label: '题目总量',
           detail: totalPracticeItems <= 15
             ? '符合推荐 8-15 题附近。'
@@ -1477,25 +1500,26 @@ export function WarmupPipelineTab({
               ? `${totalPracticeItems} 题，已覆盖当前材料池。`
               : '题量较大，建议拆分或精简。',
           tone: (totalPracticeItems >= 8 && totalPracticeItems <= 15) || coverageComplete ? 'ok' : 'warn',
+          filter: 'all',
         }
-      : { label: '题目总量', detail: '最低需要 6 个输出条目。', tone: 'error' },
+      : { id: 'questions', label: '题目总量', detail: '最低需要 6 个输出条目。', tone: 'error', filter: 'all' },
     totalMaterialCount === 0
-      ? { label: '材料覆盖', detail: '当前话题还没有绑定单词、句块或句型。', tone: 'warn' }
+      ? { id: 'coverage', label: '材料覆盖', detail: '当前话题还没有绑定单词、句块或句型。', tone: 'warn', filter: 'coverage' }
       : coverageComplete
-        ? { label: '材料覆盖', detail: `${usedMaterialCount}/${totalMaterialCount} 已覆盖。`, tone: 'ok' }
-        : { label: '材料覆盖', detail: `${usedMaterialCount}/${totalMaterialCount} 已覆盖，还有 ${missingMaterialCount} 个材料未覆盖。`, tone: 'warn' },
+        ? { id: 'coverage', label: '材料覆盖', detail: `${usedMaterialCount}/${totalMaterialCount} 已覆盖。`, tone: 'ok', filter: 'coverage' }
+        : { id: 'coverage', label: '材料覆盖', detail: `${usedMaterialCount}/${totalMaterialCount} 已覆盖，还有 ${missingMaterialCount} 个材料未覆盖。`, tone: 'warn', filter: 'coverage' },
     zhChunkItems >= 3
-      ? { label: '中译英替换', detail: `${zhChunkItems} 题，满足核心输出要求。`, tone: 'ok' }
-      : { label: '中译英替换', detail: '建议至少 3 题，作为第一步输出激活。', tone: 'error' },
+      ? { id: 'zh_chunk', label: '中译英替换', detail: `${zhChunkItems} 题，满足核心输出要求。`, tone: 'ok', filter: 'zh_chunk' }
+      : { id: 'zh_chunk', label: '中译英替换', detail: '建议至少 3 题，作为第一步输出激活。', tone: 'error', filter: 'zh_chunk' },
     enChunkItems >= 2
-      ? { label: '英译中检查', detail: `${enChunkItems} 题，满足理解检查要求。`, tone: 'ok' }
-      : { label: '英译中检查', detail: '建议至少 2 题，用来确认能听懂/读懂。', tone: 'warn' },
+      ? { id: 'en_chunk', label: '英译中检查', detail: `${enChunkItems} 题，满足理解检查要求。`, tone: 'ok', filter: 'en_chunk' }
+      : { id: 'en_chunk', label: '英译中检查', detail: '建议至少 2 题，用来确认能听懂/读懂。', tone: 'warn', filter: 'en_chunk' },
     patternItems >= 2
-      ? { label: '句型操练', detail: `${patternItems} 题，满足结构输出要求。`, tone: 'ok' }
-      : { label: '句型操练', detail: '建议至少 2 题，补齐语法框架训练。', tone: 'warn' },
+      ? { id: 'pattern', label: '句型操练', detail: `${patternItems} 题，满足结构输出要求。`, tone: 'ok', filter: 'pattern' }
+      : { id: 'pattern', label: '句型操练', detail: '建议至少 2 题，补齐语法框架训练。', tone: 'warn', filter: 'pattern' },
     singleItemSections === 0
-      ? { label: '单题 section', detail: '没有单条目练习组。', tone: 'ok' }
-      : { label: '单题 section', detail: `${singleItemSections} 组只有 1 个条目，建议扩到 2+。`, tone: 'error' },
+      ? { id: 'single', label: '单题 section', detail: '没有单条目练习组。', tone: 'ok', filter: 'single' }
+      : { id: 'single', label: '单题 section', detail: `${singleItemSections} 组只有 1 个条目，建议扩到 2+。`, tone: 'error', filter: 'single' },
   ]
 
   const validationTone = validationItems.some((item) => item.tone === 'error')
@@ -1511,6 +1535,91 @@ export function WarmupPipelineTab({
   const activeQualityReview = qualityReviews[qualityReviewIndex]
   const qualityOriginal = activeQualityReview ? local.pipeline.find((item) => item.id === activeQualityReview.itemId) : null
   const getItemMaterialStats = (itemId: string) => materialUsageStats.itemStats.find((stat) => stat.id === itemId)
+  const itemMatchesMaterial = (itemId: string, filter: typeof materialFilter) => {
+    if (!filter) return true
+    const stats = getItemMaterialStats(itemId)
+    if (!stats) return false
+    if (filter.kind === 'vocab') return stats.vocabs.some((entry) => entry.id === filter.id)
+    if (filter.kind === 'chunk') return stats.chunks.some((entry) => entry.id === filter.id)
+    return stats.patterns.some((entry) => entry.id === filter.id)
+  }
+  const materialGroupCount = (kind: 'vocab' | 'chunk' | 'pattern', id: string) => (
+    materialUsageStats.itemStats.filter((stat) => (
+      kind === 'vocab' ? stat.vocabs.some((entry) => entry.id === id)
+        : kind === 'chunk' ? stat.chunks.some((entry) => entry.id === id)
+          : stat.patterns.some((entry) => entry.id === id)
+    )).length
+  )
+  const itemMatchesIssue = (item: WarmupPipelineItem) => {
+    if (!issueFilter || issueFilter === 'all') return true
+    if (issueFilter === 'zh_chunk') return item.type === 'chunk_substitution' && item.direction === 'zh_to_en'
+    if (issueFilter === 'en_chunk') return item.type === 'chunk_substitution' && item.direction === 'en_to_zh'
+    if (issueFilter === 'pattern') return item.type === 'pattern_drill'
+    if (issueFilter === 'single') return getPracticeItemCount(item) === 1
+    const stats = getItemMaterialStats(item.id)
+    const matched = (stats?.vocabs.length ?? 0) + (stats?.chunks.length ?? 0) + (stats?.patterns.length ?? 0)
+    return matched === 0
+  }
+  const issueFilterLabel = issueFilter === 'coverage' ? '材料覆盖'
+    : issueFilter === 'zh_chunk' ? '中译英替换'
+      : issueFilter === 'en_chunk' ? '英译中检查'
+        : issueFilter === 'pattern' ? '句型操练'
+          : issueFilter === 'single' ? '单题 section'
+            : issueFilter === 'all' ? '全部题组'
+              : null
+  const applyIssueFilter = (item: ValidationItem) => {
+    if (item.tone === 'ok' || !item.filter) return
+    setValidationOpen(false)
+    setMaterialFilter(null)
+    if (item.filter === 'coverage') {
+      const unmatchedCount = local.pipeline.filter((pipelineItem) => {
+        const stats = getItemMaterialStats(pipelineItem.id)
+        return ((stats?.vocabs.length ?? 0) + (stats?.chunks.length ?? 0) + (stats?.patterns.length ?? 0)) === 0
+      }).length
+      if (!unmatchedCount) {
+        setIssueFilter(null)
+        setListView('materials')
+        setMaterialScope(missingMaterialCount ? 'missing' : 'all')
+        if (missingMaterialCount) void generateMissingPracticeItems(false)
+        return
+      }
+    }
+    setListView('groups')
+    setIssueFilter(item.filter)
+    if (item.filter === 'zh_chunk' || item.filter === 'en_chunk') setTypeFilter('chunk_substitution')
+    else if (item.filter === 'pattern') setTypeFilter('pattern_drill')
+    else setTypeFilter('all')
+    if (aiGeneratingMissing || reviewingItemId) return
+    if (item.filter === 'coverage') {
+      void generateMissingPracticeItems(false)
+      return
+    }
+    if (item.filter === 'single') return
+    const expandFocus = item.filter === 'zh_chunk' ? 'zh_to_en'
+      : item.filter === 'en_chunk' ? 'en_to_zh'
+        : item.filter === 'pattern' ? 'pattern_drill'
+          : undefined
+    if (!local.pipeline.length) void generateMissingPracticeItems(false)
+    else void generateMissingPracticeItems(false, undefined, true, expandFocus)
+  }
+  const filteredPipeline = local.pipeline
+    .map((item, idx) => ({ item, idx }))
+    .filter(({ item }) => typeFilter === 'all' || item.type === typeFilter)
+    .filter(({ item }) => itemMatchesMaterial(item.id, materialFilter))
+    .filter(({ item }) => itemMatchesIssue(item))
+  const selectedMaterialCount = materialFilter
+    ? (materialFilter.kind === 'vocab'
+      ? materialUsageStats.totals.vocabs.find((entry) => entry.id === materialFilter.id)?.count
+      : materialFilter.kind === 'chunk'
+        ? materialUsageStats.totals.chunks.find((entry) => entry.id === materialFilter.id)?.count
+        : materialUsageStats.totals.patterns.find((entry) => entry.id === materialFilter.id)?.count) ?? 0
+    : 0
+
+  useEffect(() => {
+    if (!filteredPipeline.length) return
+    if (selectedItemId && filteredPipeline.some(({ item }) => item.id === selectedItemId)) return
+    setSelectedItemId(filteredPipeline[0].item.id)
+  }, [filteredPipeline, selectedItemId])
 
   const renderItemForm = (item: WarmupPipelineItem, idx: number) => {
     const common = { key: item.id, onDelete: () => deleteItem(idx) }
@@ -1564,7 +1673,7 @@ export function WarmupPipelineTab({
   const renderMaterialPoolPopover = () => (
     <Popover>
       <PopoverTrigger asChild>
-        <Button type="button" variant="outline" size="sm" className="h-9 gap-1.5">
+        <Button type="button" variant="outline" size="sm" className="h-7 gap-1 px-2 text-xs">
           <ListChecks className="size-3.5" />
           材料池
         </Button>
@@ -1596,14 +1705,23 @@ export function WarmupPipelineTab({
                 {group.items.length ? group.items.map((item: any) => {
                   const used = item.count > 0
                   return (
-                    <Badge
+                    <button
                       key={item.id}
-                      variant={used ? 'default' : 'outline'}
-                      className={cn('max-w-full gap-1 truncate px-1.5 text-[10px]', !used && 'text-muted-foreground')}
+                      type="button"
+                      onClick={() => {
+                        const kind = group.label === '单词' ? 'vocab' : group.label === '句块' ? 'chunk' : 'pattern'
+                        setMaterialFilter({ kind, id: item.id, label: group.getText(item) })
+                        setListView('groups')
+                      }}
                     >
-                      <span className="truncate">{group.getText(item)}</span>
-                      <span className="tabular-nums">x{item.count}</span>
-                    </Badge>
+                      <Badge
+                        variant={used ? 'default' : 'outline'}
+                        className={cn('max-w-full cursor-pointer gap-1 truncate px-1.5 text-[10px]', !used && 'text-muted-foreground')}
+                      >
+                        <span className="truncate">{group.getText(item)}</span>
+                        <span className="tabular-nums">x{item.count}</span>
+                      </Badge>
+                    </button>
                   )
                 }) : (
                   <span className="text-[10px] text-muted-foreground">暂无</span>
@@ -1631,7 +1749,7 @@ export function WarmupPipelineTab({
           <button
             type="button"
             className="mt-1 flex max-w-full items-center gap-1 text-[10px] text-muted-foreground hover:text-foreground"
-            onClick={(event) => event.stopPropagation()}
+            onClick={() => setSelectedItemId(item.id)}
           >
             <BarChart3 className="size-3 shrink-0" />
             <span className="truncate">{summary.length ? summary.join(' / ') : '未匹配材料'}</span>
@@ -1666,39 +1784,34 @@ export function WarmupPipelineTab({
   }
 
   return (
-    <div className="mt-0 space-y-2">
-      <div className="flex flex-wrap items-center justify-between gap-3 rounded-xl border border-border/70 bg-gradient-to-r from-background via-background to-muted/30 px-3.5 py-3 shadow-sm">
-        <div className="min-w-0">
-          <div className="flex flex-wrap items-center gap-2">
-            <p className="truncate text-sm font-semibold">{topicTitle?.trim() || '未命名话题'}</p>
-          </div>
-          <p className="mt-0.5 text-xs text-muted-foreground">
-            总计 {totalPracticeItems} 题 · {local.pipeline.length} 组 · 材料覆盖 {usedMaterialCount}/{totalMaterialCount || 0}
-          </p>
-        </div>
-        <div className="flex flex-wrap items-center gap-2">
+    <div className="flex h-full min-h-0 flex-col gap-2">
+      <div className="flex shrink-0 flex-wrap items-center justify-between gap-2 rounded-lg border border-border/70 bg-muted/20 px-3 py-2">
+        <p className="text-[11px] text-muted-foreground">
+          {totalPracticeItems} 题 · {local.pipeline.length} 组 · 覆盖 {usedMaterialCount}/{totalMaterialCount || 0}
+        </p>
+        <div className="flex flex-wrap items-center gap-1">
           {renderMaterialPoolPopover()}
           <Button
             type="button"
             size="sm"
-            className="h-9 gap-1.5 shadow-sm"
+            className="h-7 gap-1 px-2 text-xs"
             disabled={aiGeneratingMissing || aiHintingAll || aiAudioAll || qualityChecking || Boolean(reviewingItemId) || !missingMaterialCount}
             onClick={() => void generateMissingPracticeItems(false)}
           >
             {aiGeneratingMissing ? <Loader2 className="size-3.5 animate-spin" /> : <Sparkles className="size-3.5" />}
-            {reviewingItemId ? `审核中 · 余 ${reviewQueue.length}` : `AI 逐条生成${missingMaterialCount ? ` ${missingMaterialCount}` : ''}`}
+            {reviewingItemId ? `审核中 · 余 ${reviewQueue.length}` : `AI 生成${missingMaterialCount ? ` ${missingMaterialCount}` : ''}`}
           </Button>
           <Button
             type="button"
             size="sm"
             variant="outline"
-            className="h-9 gap-1.5"
+            className="h-7 gap-1 px-2 text-xs"
             disabled={aiGeneratingMissing || aiHintingAll || aiAudioAll || qualityChecking || Boolean(reviewingItemId) || totalPracticeItems === 0}
             title="在现有合格题目基础上，补不同题型、方向和句型搭配"
             onClick={() => void generateMissingPracticeItems(false, undefined, true)}
           >
             {aiGeneratingMissing ? <Loader2 className="size-3.5 animate-spin" /> : <Layers className="size-3.5" />}
-            扩展练习
+            扩展
           </Button>
           <Popover open={exampleGeneratorOpen} onOpenChange={setExampleGeneratorOpen}>
             <PopoverTrigger asChild>
@@ -1706,37 +1819,37 @@ export function WarmupPipelineTab({
                 type="button"
                 size="sm"
                 variant="outline"
-                className="h-9 gap-1.5"
+                className="h-7 gap-1 px-2 text-xs"
                 disabled={aiGeneratingMissing || aiHintingAll || aiAudioAll || qualityChecking || Boolean(reviewingItemId)}
               >
-                <Sparkles className="size-3.5 text-primary" />例句扩展
+                <Sparkles className="size-3.5 text-primary" />例句
               </Button>
             </PopoverTrigger>
-            <PopoverContent align="end" className="w-[min(32rem,calc(100vw-2rem))] space-y-3 p-4">
-              <div className="flex items-start gap-2">
-                <span className="mt-0.5 grid size-7 shrink-0 place-items-center rounded-lg bg-primary text-primary-foreground"><Sparkles className="size-3.5" /></span>
-                <div><p className="text-sm font-semibold">例句扩展</p><p className="mt-0.5 text-xs leading-5 text-muted-foreground">以你提供的例句为主，保留有价值的句型和表达意图，换词汇、人物与真实场景生成新题；会按教学价值搭配中译英/英译中与不同题型。提示只点非目标支撑信息。会继续参考当前绑定材料，但不读取教学文档。</p></div>
+            <PopoverContent align="end" className="flex w-[min(32rem,calc(100vw-2rem))] flex-col gap-2 p-3">
+              <p className="text-sm font-semibold">例句扩展</p>
+              <Textarea value={exampleSentences} onChange={(event) => setExampleSentences(event.target.value)} className="min-h-24 resize-y" maxLength={6000} placeholder={'每行一条例句'} />
+              <div className="flex items-center justify-between gap-3">
+                <Label className="text-xs">题组数</Label>
+                <Input type="number" min={1} value={exampleGroupCount} onChange={(event) => setExampleGroupCount(Math.max(1, Number(event.target.value) || 1))} className="h-7 w-16 text-center text-xs" />
               </div>
-              <Textarea value={exampleSentences} onChange={(event) => setExampleSentences(event.target.value)} className="min-h-32 resize-y" maxLength={6000} placeholder={'每行一条例句，例如：\nI need to reschedule our meeting because something came up.\nCould you let me know if Friday afternoon works for you?'} />
-              <div className="flex items-center justify-between gap-3"><div><Label className="text-xs">生成题组数</Label><p className="mt-0.5 text-[10px] text-muted-foreground">至少 1 组，无固定上限；AI 按例句选择题型，必要时组合不同练法。</p></div><Input type="number" min={1} value={exampleGroupCount} onChange={(event) => setExampleGroupCount(Math.max(1, Number(event.target.value) || 1))} className="h-8 w-20 text-center text-xs" /></div>
-              <Button type="button" onClick={() => void generateFromExamples()} disabled={!exampleSentences.trim()} size="sm" className="w-full"><Sparkles className="mr-1.5 size-3.5" />生成变式练习</Button>
+              <Button type="button" onClick={() => void generateFromExamples()} disabled={!exampleSentences.trim()} size="sm" className="h-7 w-full text-xs">生成</Button>
             </PopoverContent>
           </Popover>
           <Button
             type="button"
             size="sm"
             variant="outline"
-            className="h-9 gap-1.5 border-emerald-300 bg-emerald-50/70 text-emerald-800 hover:bg-emerald-100 dark:border-emerald-900 dark:bg-emerald-950/30 dark:text-emerald-300"
+            className="h-7 gap-1 px-2 text-xs"
             disabled={qualityChecking || aiGeneratingMissing || aiHintingAll || aiAudioAll || totalPracticeItems === 0 || Boolean(reviewingItemId)}
             onClick={qualityReviews.length ? () => setQualityDialogOpen(true) : validatePipelineQuality}
           >
             {qualityChecking ? <Loader2 className="size-3.5 animate-spin" /> : <CheckCircle2 className="size-3.5" />}
-            {qualityReviews.length ? `继续校验 · ${qualityReviewIndex + 1}/${qualityReviews.length}` : '质量校验'}
+            {qualityReviews.length ? `校验 ${qualityReviewIndex + 1}/${qualityReviews.length}` : '校验'}
           </Button>
           <Popover>
             <PopoverTrigger asChild>
-              <Button type="button" size="sm" variant="ghost" className="h-9 gap-1 text-muted-foreground">
-                更多工具 <ChevronDown className="size-3.5" />
+              <Button type="button" size="sm" variant="ghost" className="h-7 gap-1 px-2 text-xs text-muted-foreground">
+                更多 <ChevronDown className="size-3.5" />
               </Button>
             </PopoverTrigger>
             <PopoverContent align="end" className="w-52 space-y-1.5 p-2">
@@ -1794,106 +1907,258 @@ export function WarmupPipelineTab({
       </Dialog>
 
       {reviewingItemId && (
-        <div className="flex flex-wrap items-center justify-between gap-3 rounded-lg border border-amber-300/80 bg-amber-50/70 px-3 py-2.5 text-sm dark:border-amber-800 dark:bg-amber-950/20">
-          <div className="flex min-w-0 items-center gap-2">
-            <CheckCircle2 className="size-4 shrink-0 text-amber-700 dark:text-amber-400" />
-            <p className="text-xs leading-5 text-amber-950 dark:text-amber-100">
-              当前题组已回显到编辑区。请检查题干、答案和提示；修改会保留在本话题中，确认后才展示下一题。
-            </p>
-          </div>
-          <div className="flex shrink-0 items-center gap-1.5">
+        <div className="flex shrink-0 flex-wrap items-center justify-between gap-2 rounded-md bg-amber-50/70 px-2 py-1.5 dark:bg-amber-950/20">
+          <p className="min-w-0 text-[11px] text-amber-950 dark:text-amber-100">
+            检查当前题组后确认，才会展示下一题。
+          </p>
+          <div className="flex shrink-0 items-center gap-1">
             <Button
               type="button"
               size="sm"
-              variant="outline"
-              className="h-8 gap-1 border-amber-300/80 bg-background/70 text-xs text-muted-foreground hover:text-foreground dark:border-amber-800"
+              variant="ghost"
+              className="h-6 gap-1 px-2 text-[11px] text-muted-foreground"
               title="保留当前题组，结束本次 AI 自动补全并丢弃后续未审核题组"
               onClick={endGenerationSession}
             >
-              <X className="size-3.5" />
-              结束本次生成
+              <X className="size-3" />
+              结束
             </Button>
-            <Button type="button" size="sm" variant="ghost" className="h-8 text-xs" onClick={() => advanceReviewedItem(true)}>
-              跳过此题组
+            <Button type="button" size="sm" variant="ghost" className="h-6 px-2 text-[11px]" onClick={() => advanceReviewedItem(true)}>
+              跳过
             </Button>
-            <Button type="button" size="sm" className="h-8 gap-1.5 text-xs" onClick={() => advanceReviewedItem()}>
-              <CheckCircle2 className="size-3.5" />
-              确认，下一题
+            <Button type="button" size="sm" className="h-6 gap-1 px-2 text-[11px]" onClick={() => advanceReviewedItem()}>
+              <CheckCircle2 className="size-3" />
+              确认
             </Button>
           </div>
         </div>
       )}
 
-      <div className="grid h-[min(660px,calc(92vh-15rem))] min-h-[520px] gap-3 xl:grid-cols-[19rem_minmax(0,1fr)]">
-      <aside className="flex min-h-0 flex-col rounded-lg border border-border/70 bg-background">
-        <div className="border-b border-border/70 px-3 py-2.5">
-          <div className="flex items-center justify-between gap-3">
-            <div className="min-w-0">
-              <div className="flex flex-wrap items-center gap-2">
-                <Label className="text-sm font-semibold">知识点练习</Label>
-                <Badge variant={local.enabled ? 'default' : 'secondary'} className="gap-1 text-[10px]">
-                  <Power className="size-3" />
-                  {local.enabled ? '启用' : '停用'}
-                </Badge>
-              </div>
-            </div>
-            <Switch checked={local.enabled} onCheckedChange={(enabled) => commit({ enabled })} />
+      <div className="grid min-h-0 flex-1 grid-cols-[18.5rem_minmax(0,1fr)] gap-2">
+      <aside className="flex min-h-0 flex-col rounded-lg border border-border/70 bg-muted/15">
+        <div className="flex items-center justify-between gap-2 border-b border-border/60 px-2.5 py-2">
+          <span className="text-[11px] text-muted-foreground">{local.enabled ? '已启用' : '已停用'}</span>
+          <Switch checked={local.enabled} onCheckedChange={(enabled) => commit({ enabled })} />
+        </div>
+
+        <div className="flex shrink-0 flex-col gap-1.5 border-b border-border/60 px-2 py-2">
+          <div className="grid grid-cols-2 gap-1">
+            <button
+              type="button"
+              className={cn(
+                'h-6 rounded-md border text-[11px] font-medium',
+                listView === 'groups' ? 'border-primary/40 bg-primary/5 text-foreground' : 'border-border/60 bg-background text-muted-foreground',
+              )}
+              onClick={() => setListView('groups')}
+            >
+              题组
+            </button>
+            <button
+              type="button"
+              className={cn(
+                'h-6 rounded-md border text-[11px] font-medium',
+                listView === 'materials' ? 'border-primary/40 bg-primary/5 text-foreground' : 'border-border/60 bg-background text-muted-foreground',
+              )}
+              onClick={() => setListView('materials')}
+            >
+              材料 {usedMaterialCount}/{totalMaterialCount || 0}
+            </button>
           </div>
+          {listView === 'groups' ? (
+            <div className="flex flex-wrap gap-1">
+              {([
+                ['all', '全部'],
+                ['chunk_substitution', '替换'],
+                ['vocab_sentence_building', '一词'],
+                ['sentence_decomposition', '拆解'],
+                ['pattern_drill', '句型'],
+              ] as const).map(([value, label]) => (
+                <button
+                  key={value}
+                  type="button"
+                  className={cn(
+                    'h-5 rounded-md border px-1.5 text-[10px]',
+                    typeFilter === value ? 'border-primary/40 bg-primary/5 text-foreground' : 'border-border/60 bg-background text-muted-foreground',
+                  )}
+                  onClick={() => {
+                    setTypeFilter(value)
+                    setIssueFilter(null)
+                  }}
+                >
+                  {label}
+                </button>
+              ))}
+            </div>
+          ) : (
+            <div className="flex flex-wrap gap-1">
+              {([
+                ['all', '全部'],
+                ['missing', `未覆盖 ${missingMaterialCount}`],
+              ] as const).map(([value, label]) => (
+                <button
+                  key={value}
+                  type="button"
+                  className={cn(
+                    'h-5 rounded-md border px-1.5 text-[10px]',
+                    materialScope === value ? 'border-primary/40 bg-primary/5 text-foreground' : 'border-border/60 bg-background text-muted-foreground',
+                  )}
+                  onClick={() => setMaterialScope(value)}
+                >
+                  {label}
+                </button>
+              ))}
+            </div>
+          )}
+          {materialFilter && listView === 'groups' && (
+            <button
+              type="button"
+              className="flex h-6 items-center justify-between gap-1 rounded-md border border-primary/40 bg-primary/5 px-1.5 text-left text-[10px]"
+              onClick={() => setMaterialFilter(null)}
+            >
+              <span className="truncate">{materialFilter.label}</span>
+              <span className="shrink-0 text-muted-foreground">清除</span>
+            </button>
+          )}
+          {issueFilter && listView === 'groups' && issueFilterLabel && (
+            <button
+              type="button"
+              className="flex h-6 items-center justify-between gap-1 rounded-md border border-primary/40 bg-primary/5 px-1.5 text-left text-[10px]"
+              onClick={() => setIssueFilter(null)}
+            >
+              <span className="truncate">{issueFilterLabel}</span>
+              <span className="shrink-0 text-muted-foreground">清除</span>
+            </button>
+          )}
         </div>
 
         <div className="min-h-0 flex-1 overflow-y-auto p-2">
-          {local.pipeline.length === 0 ? (
-            <div className="rounded-md border border-dashed border-border bg-muted/10 px-4 py-8 text-center">
-              <p className="text-sm font-medium text-foreground">还没有题目</p>
-              <p className="mt-1 text-xs text-muted-foreground">从下方添加一种题型。</p>
+          {listView === 'materials' ? (
+            <div className="flex flex-col gap-2">
+              {materialGroups.map((group) => {
+                const kind = group.label === '单词' ? 'vocab' : group.label === '句块' ? 'chunk' : 'pattern'
+                const items = group.items.filter((item: any) => materialScope === 'all' || item.count === 0)
+                return (
+                  <div key={group.label} className="flex flex-col gap-1">
+                    <div className="flex items-center justify-between gap-2 px-0.5">
+                      <p className="text-[10px] font-medium text-muted-foreground">{group.label}</p>
+                      <span className="text-[10px] tabular-nums text-muted-foreground">{group.usedIds.length}/{group.items.length}</span>
+                    </div>
+                    {items.length ? items.map((item: any) => {
+                      const used = item.count > 0
+                      const groups = materialGroupCount(kind, item.id)
+                      const active = materialFilter?.kind === kind && materialFilter.id === item.id
+                      return (
+                        <button
+                          key={item.id}
+                          type="button"
+                          className={cn(
+                            'flex items-center justify-between gap-2 rounded-md border px-1.5 py-1 text-left',
+                            active ? 'border-primary/40 bg-primary/5' : 'border-border/60 bg-background hover:bg-muted/30',
+                            !used && 'border-warning/40 bg-warning/5',
+                          )}
+                          onClick={() => {
+                            setMaterialFilter({ kind, id: item.id, label: group.getText(item) })
+                            setListView('groups')
+                          }}
+                        >
+                          <span className="min-w-0 truncate text-[11px]">{group.getText(item)}</span>
+                          <span className="shrink-0 text-[10px] tabular-nums text-muted-foreground">
+                            {used ? `${groups}组 · x${item.count}` : '未覆盖'}
+                          </span>
+                        </button>
+                      )
+                    }) : (
+                      <p className="px-1 py-1 text-[10px] text-muted-foreground">{materialScope === 'missing' ? '已全部覆盖' : '暂无'}</p>
+                    )}
+                  </div>
+                )
+              })}
+            </div>
+          ) : local.pipeline.length === 0 ? (
+            <p className="px-2 py-6 text-center text-xs text-muted-foreground">还没有题目</p>
+          ) : filteredPipeline.length === 0 ? (
+            <div className="flex flex-col items-center gap-2 px-2 py-6 text-center">
+              <p className="text-xs text-muted-foreground">
+                {materialFilter
+                  ? selectedMaterialCount === 0
+                    ? `「${materialFilter.label}」还没有题目`
+                    : '当前筛选下没有题组'
+                  : issueFilterLabel
+                    ? `「${issueFilterLabel}」下没有题组`
+                    : '当前筛选下没有题组'}
+              </p>
+              {((materialFilter && selectedMaterialCount === 0) || issueFilter === 'zh_chunk' || issueFilter === 'en_chunk' || issueFilter === 'pattern' || issueFilter === 'coverage') && (
+                <Button
+                  type="button"
+                  size="sm"
+                  className="h-6 px-2 text-[11px]"
+                  disabled={aiGeneratingMissing || Boolean(reviewingItemId)}
+                  onClick={() => {
+                    if (issueFilter === 'zh_chunk') void generateMissingPracticeItems(false, undefined, true, 'zh_to_en')
+                    else if (issueFilter === 'en_chunk') void generateMissingPracticeItems(false, undefined, true, 'en_to_zh')
+                    else if (issueFilter === 'pattern') void generateMissingPracticeItems(false, undefined, true, 'pattern_drill')
+                    else void generateMissingPracticeItems(false)
+                  }}
+                >
+                  {aiGeneratingMissing ? <Loader2 className="size-3 animate-spin" /> : issueFilter && issueFilter !== 'coverage' ? <Layers className="size-3" /> : <Sparkles className="size-3" />}
+                  {issueFilter && issueFilter !== 'coverage' ? '扩展补齐' : 'AI 生成'}
+                </Button>
+              )}
             </div>
           ) : (
-            <div className="space-y-1">
-              {local.pipeline.map((item, idx) => {
+            <div className="flex flex-col gap-1.5">
+              {filteredPipeline.map(({ item, idx }) => {
                 const active = item.id === selectedItemId
                 return (
                   <div
                     key={item.id}
+                    role="button"
+                    tabIndex={0}
                     className={cn(
-                      'group rounded-md border bg-muted/10 transition-colors',
-                      active ? 'border-primary/50 bg-primary/5' : 'border-border/70 hover:bg-muted/20',
+                      'group cursor-pointer rounded-md border px-1.5 py-1 transition-colors',
+                      active ? 'border-primary/40 bg-primary/5' : 'border-border/60 bg-background hover:bg-muted/30',
                     )}
+                    onClick={() => setSelectedItemId(item.id)}
+                    onKeyDown={(event) => {
+                      if (event.key === 'Enter' || event.key === ' ') {
+                        event.preventDefault()
+                        setSelectedItemId(item.id)
+                      }
+                    }}
                   >
-                    <button
-                      type="button"
-                      className="flex w-full items-center gap-2 px-2 py-1.5 text-left"
-                      onClick={() => setSelectedItemId(item.id)}
-                    >
-                      <span className={cn(
-                        'flex size-5 shrink-0 items-center justify-center rounded-full text-[10px] font-semibold tabular-nums',
-                        active ? 'bg-primary text-primary-foreground' : 'bg-background text-muted-foreground',
-                      )}>
-                        {idx + 1}
-                      </span>
-                      <span className="min-w-0 flex-1">
-                        <span className="flex items-center gap-1">
-                          <span className="truncate text-xs font-medium">{item.title || typeLabel(item)}</span>
-                          <Badge variant="outline" className="shrink-0 px-1.5 text-[10px]">{itemCountLabel(item)}</Badge>
+                    <div className="flex items-center gap-1">
+                      <div className="flex min-w-0 flex-1 items-center gap-1.5 py-1 text-left">
+                        <span className={cn(
+                          'flex size-4 shrink-0 items-center justify-center rounded-full text-[10px] font-semibold tabular-nums',
+                          active ? 'bg-primary text-primary-foreground' : 'bg-muted text-muted-foreground',
+                        )}>
+                          {idx + 1}
                         </span>
-                        <span className="mt-0.5 block truncate text-[10px] text-muted-foreground">
-                          {typeLabel(item)}
-                          {'direction' in item ? ` · ${item.direction === 'en_to_zh' ? '英→中' : '中→英'}` : ''}
+                        <span className="min-w-0 flex-1">
+                          <span className="flex items-center gap-1">
+                            <span className="truncate text-xs font-medium">{item.title || typeLabel(item)}</span>
+                            <span className="shrink-0 text-[10px] text-muted-foreground">{itemCountLabel(item)}</span>
+                          </span>
+                          <span className="block truncate text-[10px] text-muted-foreground">
+                            {typeLabel(item)}
+                            {'direction' in item ? ` · ${item.direction === 'en_to_zh' ? '英→中' : '中→英'}` : ''}
+                          </span>
                         </span>
-                      </span>
-                    </button>
-                    <div className="border-t border-border/50 px-2 py-1">
-                      {renderItemMaterialPopover(item)}
+                      </div>
+                      <div className="flex shrink-0 items-center" onClick={(event) => event.stopPropagation()}>
+                        <Button variant="ghost" size="icon-sm" className="size-5" disabled={idx === 0} onClick={() => moveItem(idx, -1)}>
+                          <ChevronUp className="size-3" />
+                        </Button>
+                        <Button variant="ghost" size="icon-sm" className="size-5" disabled={idx === local.pipeline.length - 1} onClick={() => moveItem(idx, 1)}>
+                          <ChevronDown className="size-3" />
+                        </Button>
+                        <Button variant="ghost" size="icon-sm" className="size-5 text-destructive" onClick={() => deleteItem(idx)}>
+                          <Trash2 className="size-3" />
+                        </Button>
+                      </div>
                     </div>
-                    <div className="flex items-center justify-end gap-0.5 border-t border-border/50 px-1.5 py-0.5">
-                      <Button variant="ghost" size="icon-sm" className="size-5" disabled={idx === 0} onClick={() => moveItem(idx, -1)}>
-                        <ChevronUp className="size-3.5" />
-                      </Button>
-                      <Button variant="ghost" size="icon-sm" className="size-5" disabled={idx === local.pipeline.length - 1} onClick={() => moveItem(idx, 1)}>
-                        <ChevronDown className="size-3.5" />
-                      </Button>
-                      <Button variant="ghost" size="icon-sm" className="size-5 text-destructive" onClick={() => deleteItem(idx)}>
-                        <Trash2 className="size-3" />
-                      </Button>
+                    <div className="pl-6">
+                      {renderItemMaterialPopover(item)}
                     </div>
                   </div>
                 )
@@ -1902,9 +2167,8 @@ export function WarmupPipelineTab({
           )}
         </div>
 
-        <div className="shrink-0 border-t border-border/70 px-2 py-2">
-          <div className="mb-1.5 flex items-center justify-between">
-            <p className="text-[10px] font-semibold uppercase tracking-wide text-muted-foreground">添加题型</p>
+        <div className="shrink-0 border-t border-border/60 px-2 py-2">
+          <div className="mb-1 flex items-center justify-end">
             <Popover>
               <PopoverTrigger asChild>
                 <Button variant="ghost" size="icon-sm" className="size-5 text-muted-foreground">
@@ -1912,18 +2176,13 @@ export function WarmupPipelineTab({
                 </Button>
               </PopoverTrigger>
               <PopoverContent className="w-[26rem] p-2" align="start" side="bottom">
-                <div className="rounded-md border border-primary/20 bg-primary/5 p-2.5">
-                  <div className="flex items-center gap-1.5">
-                    <CheckCircle2 className="size-3.5 text-primary" />
-                    <p className="text-xs font-semibold">推荐编排</p>
-                  </div>
-                  <p className="mt-1 text-[11px] leading-relaxed text-muted-foreground">
-                    至少 3 步，推荐 3-5 步；先中译英激活，再英译中检查，最后用句型操练、一词多句或句子拆解收束。
-                  </p>
-                </div>
+                <p className="text-xs font-semibold">推荐编排</p>
+                <p className="mt-1 text-[11px] leading-relaxed text-muted-foreground">
+                  至少 3 步，推荐 3-5 步；先中译英，再英译中，最后用句型操练、一词多句或句子拆解收束。
+                </p>
                 <div className="mt-2 grid grid-cols-2 gap-1.5">
                   {itemTypeOptions.map(({ type, label, description, icon: Icon }) => (
-                    <div key={type} className="rounded-md border border-border/60 bg-muted/10 p-2">
+                    <div key={type} className="rounded-md bg-muted/20 p-2">
                       <div className="flex items-center gap-1.5">
                         <Icon className="size-3.5 text-muted-foreground" />
                         <p className="text-xs font-semibold">{label}</p>
@@ -1935,12 +2194,12 @@ export function WarmupPipelineTab({
               </PopoverContent>
             </Popover>
           </div>
-          <div className="grid grid-cols-2 gap-1.5">
+          <div className="grid grid-cols-2 gap-1">
             {itemTypeOptions.map(({ type, label, icon: Icon }) => (
               <button
                 key={type}
                 type="button"
-                className="group flex h-7 items-center gap-1.5 rounded-md border border-border/70 bg-muted/10 px-2 text-left text-[11px] font-medium transition-colors hover:border-primary/40 hover:bg-primary/5"
+                className="group flex h-6 items-center gap-1 rounded-md border border-border/60 bg-background px-1.5 text-left text-[11px] font-medium transition-colors hover:border-primary/40 hover:bg-primary/5"
                 onClick={() => addItem(type)}
               >
                 <Icon className="size-3 text-muted-foreground transition-colors group-hover:text-primary" />
@@ -1951,26 +2210,13 @@ export function WarmupPipelineTab({
           </div>
         </div>
 
-        <div className="shrink-0 border-t border-border/70 px-2 py-2">
-          <div className="grid grid-cols-3 gap-1.5">
-            {[
-              ['步骤', `${local.pipeline.length}`],
-              ['总题量', `${totalPracticeItems}`],
-              ['校验', validationIssueCount ? `${validationIssueCount} 项` : 'OK'],
-            ].map(([label, value]) => (
-              <div key={label} className="rounded-md border border-border/60 bg-muted/10 px-2 py-1">
-                <p className="text-[10px] text-muted-foreground">{label}</p>
-                <p className="mt-0.5 text-xs font-semibold tabular-nums">{value}</p>
-              </div>
-            ))}
-          </div>
-
-          <Popover>
+        <div className="shrink-0 border-t border-border/60 px-2 py-2">
+          <Popover open={validationOpen} onOpenChange={setValidationOpen}>
             <PopoverTrigger asChild>
               <button
                 type="button"
                 className={cn(
-                  'mt-1.5 flex w-full items-center justify-between rounded-md border px-2 py-1.5 text-left transition-colors hover:bg-muted/20',
+                  'flex w-full items-center justify-between rounded-md border px-2 py-1.5 text-left transition-colors hover:bg-muted/20',
                   validationTone === 'ok' && 'border-success/40 bg-success/5',
                   validationTone === 'warn' && 'border-warning/40 bg-warning/5',
                   validationTone === 'error' && 'border-destructive/40 bg-destructive/5',
@@ -1982,13 +2228,17 @@ export function WarmupPipelineTab({
                   ) : (
                     <AlertTriangle className={cn('size-3.5 shrink-0', validationTone === 'warn' ? 'text-warning' : 'text-destructive')} />
                   )}
-                  <span className="truncate text-xs font-medium">{validationLabel}</span>
+                  <span className="truncate text-[11px] font-medium">{validationLabel}</span>
+                  <span className="shrink-0 text-[10px] tabular-nums text-muted-foreground">
+                    {local.pipeline.length} 步 · {totalPracticeItems} 题
+                    {validationIssueCount ? ` · ${validationIssueCount} 项` : ''}
+                  </span>
                 </span>
                 <ChevronDown className="size-3.5 shrink-0 text-muted-foreground" />
               </button>
             </PopoverTrigger>
             <PopoverContent className="w-80 p-2" align="start" side="right">
-              <div className="space-y-1.5">
+              <div className="flex flex-col gap-1.5">
                 <div className="grid grid-cols-3 gap-1.5">
                   {[
                     ['中译英', `${zhChunkItems}`],
@@ -2005,47 +2255,63 @@ export function WarmupPipelineTab({
                   ))}
                 </div>
                 <Separator />
-                {validationItems.map((item) => (
-                  <div key={item.label} className="flex gap-2 rounded-md bg-muted/20 px-2 py-1.5">
-                    {item.tone === 'ok' ? (
-                      <CheckCircle2 className="mt-0.5 size-3 shrink-0 text-success" />
-                    ) : (
-                      <AlertTriangle className={cn('mt-0.5 size-3 shrink-0', item.tone === 'warn' ? 'text-warning' : 'text-destructive')} />
-                    )}
-                    <div className="min-w-0">
-                      <p className="text-[10px] font-medium leading-none">{item.label}</p>
-                      <p className="mt-0.5 text-[10px] leading-snug text-muted-foreground">{item.detail}</p>
-                    </div>
-                  </div>
-                ))}
+                {validationItems.map((item) => {
+                  const clickable = item.tone !== 'ok' && Boolean(item.filter)
+                  const content = (
+                    <>
+                      {item.tone === 'ok' ? (
+                        <CheckCircle2 className="mt-0.5 size-3 shrink-0 text-success" />
+                      ) : (
+                        <AlertTriangle className={cn('mt-0.5 size-3 shrink-0', item.tone === 'warn' ? 'text-warning' : 'text-destructive')} />
+                      )}
+                      <div className="min-w-0">
+                        <p className="text-[10px] font-medium leading-none">{item.label}</p>
+                        <p className="mt-0.5 text-[10px] leading-snug text-muted-foreground">{item.detail}</p>
+                      </div>
+                    </>
+                  )
+                  if (!clickable) {
+                    return (
+                      <div key={item.id} className="flex gap-2 rounded-md bg-muted/20 px-2 py-1.5">
+                        {content}
+                      </div>
+                    )
+                  }
+                  return (
+                    <button
+                      key={item.id}
+                      type="button"
+                      className="flex w-full gap-2 rounded-md bg-muted/20 px-2 py-1.5 text-left transition-colors hover:bg-muted/40"
+                      onClick={() => applyIssueFilter(item)}
+                    >
+                      {content}
+                    </button>
+                  )
+                })}
               </div>
             </PopoverContent>
           </Popover>
         </div>
       </aside>
 
-      <section className="min-h-0 min-w-0">
-        <div className="flex h-full min-h-0 flex-col rounded-lg border border-border/70 bg-background">
-          <div className="flex flex-wrap items-center justify-between gap-3 border-b border-border/70 px-4 py-3">
-            <div className="min-w-0">
-              <p className="text-sm font-semibold">{selectedItem ? selectedItem.title || '未命名练习' : '知识点练习'}</p>
-              <p className="mt-0.5 text-xs text-muted-foreground">
-                {selectedItem ? `${typeLabel(selectedItem)} · ${itemCountLabel(selectedItem)}` : '添加或选择一个练习组后在这里编辑。'}
-              </p>
-            </div>
-            {selectedItem && <Badge variant="outline" className="text-[10px]">第 {selectedIndex + 1} 步</Badge>}
-          </div>
+      <section className="flex min-h-0 min-w-0 flex-col rounded-lg border border-border/70 bg-background">
+        <div className="flex shrink-0 items-center justify-between gap-2 border-b border-border/60 px-3 py-2">
+          <p className="truncate text-xs font-semibold">
+            {selectedItem ? selectedItem.title || '未命名练习' : '选择或添加练习组'}
+          </p>
+          {selectedItem && (
+            <span className="shrink-0 text-[10px] text-muted-foreground">
+              {typeLabel(selectedItem)} · {itemCountLabel(selectedItem)} · 第 {selectedIndex + 1} 步
+            </span>
+          )}
+        </div>
 
-          <div className="min-h-0 flex-1 overflow-y-auto p-4">
-            {selectedItem ? (
-              renderItemForm(selectedItem, selectedIndex)
-            ) : (
-              <div className="rounded-lg border border-dashed border-border bg-muted/10 px-6 py-14 text-center">
-                <p className="text-sm font-medium">暂无选中的练习组</p>
-                <p className="mt-1 text-xs text-muted-foreground">从左侧添加题型开始配置。</p>
-              </div>
-            )}
-          </div>
+        <div className="min-h-0 flex-1 overflow-y-auto px-3 py-2.5">
+          {selectedItem ? (
+            renderItemForm(selectedItem, selectedIndex)
+          ) : (
+            <p className="px-2 py-10 text-center text-xs text-muted-foreground">从左侧添加题型</p>
+          )}
         </div>
       </section>
       </div>

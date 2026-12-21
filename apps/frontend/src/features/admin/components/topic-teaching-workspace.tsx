@@ -97,7 +97,7 @@ function MaterialShelf({ title, count, query, onQueryChange, items, onToggle, on
           )}
         </div>
       </div>
-      <div className="min-h-0 flex-1 overflow-x-hidden overflow-y-auto overscroll-contain px-1.5 pb-1.5">
+      <div className="teaching-scroll min-h-0 flex-1 overflow-x-hidden overflow-y-auto overscroll-contain px-1.5 pb-1.5">
         <div className="flex flex-col gap-0.5">
           {items.map((item) => (
             <button
@@ -231,12 +231,19 @@ export function TopicTeachingWorkspace({
   useEffect(() => {
     const viewport = editorViewportRef.current
     if (!viewport) return
-    const updateHeight = () => setEditorHeight(Math.max(280, Math.floor(viewport.clientHeight - 32)))
+    const updateHeight = () => {
+      const next = Math.floor(viewport.clientHeight - (mode === 'compare' ? 56 : 0))
+      if (next > 0) setEditorHeight(Math.max(240, next))
+    }
     updateHeight()
+    const frame = window.requestAnimationFrame(updateHeight)
     const observer = new ResizeObserver(updateHeight)
     observer.observe(viewport)
-    return () => observer.disconnect()
-  }, [])
+    return () => {
+      window.cancelAnimationFrame(frame)
+      observer.disconnect()
+    }
+  }, [mode])
 
   useEffect(() => {
     const query = materialQueries.pattern.trim()
@@ -440,7 +447,7 @@ export function TopicTeachingWorkspace({
 
   return (
     <div className={cn(
-      'grid h-[calc(97vh-10.5rem)] min-h-[32rem] overflow-hidden rounded-xl border border-border/70 bg-background',
+      'grid h-full min-h-0 overflow-hidden rounded-xl border border-border/70 bg-background',
       sidebarOpen && materialsOpen
         ? 'lg:grid-cols-[12rem_minmax(0,1fr)_minmax(0,22rem)]'
         : sidebarOpen
@@ -449,8 +456,8 @@ export function TopicTeachingWorkspace({
             ? 'lg:grid-cols-[minmax(0,1fr)_minmax(0,22rem)]'
             : 'lg:grid-cols-1',
     )}>
-      <aside className={cn('min-h-0 flex-col border-b border-border/70 bg-muted/20 lg:border-b-0 lg:border-r', sidebarOpen ? 'flex' : 'hidden')}>
-        <div className="border-b border-border/70 px-2 py-2">
+      <aside className={cn('min-h-0 overflow-hidden flex-col border-b border-border/70 bg-muted/20 lg:border-b-0 lg:border-r', sidebarOpen ? 'flex' : 'hidden')}>
+        <div className="shrink-0 border-b border-border/70 px-2 py-2">
           <div className="flex items-center justify-between gap-1.5">
             <div>
               <p className="text-xs font-semibold">教学文档库</p>
@@ -499,7 +506,7 @@ export function TopicTeachingWorkspace({
           )}
         </div>
 
-        <div className="flex min-h-0 flex-1 flex-col gap-1 overflow-y-auto overscroll-contain p-1.5">
+        <div className="teaching-scroll flex min-h-0 flex-1 flex-col gap-1 overflow-y-auto overscroll-contain p-1.5">
           {loading && (
             <div className="flex items-center justify-center gap-2 py-10 text-xs text-muted-foreground">
               <Loader2 className="size-3.5 animate-spin" />加载文档列表…
@@ -563,8 +570,8 @@ export function TopicTeachingWorkspace({
         </div>
       </aside>
 
-      <section className="flex min-h-0 min-w-0 flex-col">
-        <div className="border-b border-border/70 bg-gradient-to-r from-primary/[0.07] via-background to-background px-3 py-2">
+      <section className="flex min-h-0 min-w-0 flex-col overflow-hidden">
+        <div className="shrink-0 border-b border-border/70 bg-gradient-to-r from-primary/[0.07] via-background to-background px-3 py-2">
           <div className="flex flex-wrap items-center justify-between gap-2">
             <div className="min-w-0">
               <div className="flex items-center gap-2">
@@ -611,36 +618,40 @@ export function TopicTeachingWorkspace({
           </div>
         </div>
 
-        <div ref={editorViewportRef} className="min-h-0 flex-1 overflow-y-auto overscroll-contain px-2 pb-6 pt-2">
-          {mode === 'compare' && compareDocuments.length === 2 ? (
-            <div ref={compareViewportRef} className="grid gap-2 lg:grid-cols-2">
+        {mode === 'compare' && compareDocuments.length === 2 ? (
+          <div ref={editorViewportRef} className="teaching-scroll min-h-0 flex-1 overflow-y-auto overscroll-contain px-2 pb-2 pt-2">
+            <div ref={compareViewportRef} className="grid h-full min-h-0 gap-2 lg:grid-cols-2">
               {compareDocuments.map((document, index) => (
-                <div key={document.id} className="min-w-0 overflow-hidden rounded-lg border border-border/70 bg-background">
-                  <div className="flex items-center justify-between gap-2 border-b border-border/70 bg-muted/25 px-2.5 py-1.5">
+                <div key={document.id} className="flex min-h-0 min-w-0 flex-col overflow-hidden rounded-lg border border-border/70 bg-background">
+                  <div className="flex shrink-0 items-center justify-between gap-2 border-b border-border/70 bg-muted/25 px-2.5 py-1.5">
                     <div className="min-w-0">
                       <p className="truncate text-xs font-semibold">{index + 1}. {document.title}</p>
                       <p className="mt-0.5 text-[10px] text-muted-foreground">{document.difficulty} · {document.teachingMarkdown?.length ?? 0} 字符</p>
                     </div>
                     <GitCompareArrows className="size-3.5 shrink-0 text-muted-foreground" />
                   </div>
-                  <div className="p-1.5">
+                  <div className="teaching-scroll min-h-0 flex-1 overflow-y-auto p-1.5">
                     <TeachingDialogueProvider markdown={document.teachingMarkdown} config={resolveTeachingDialogueConfig(document.teachingMarkdown ?? '', document.contentConfig, characters)}>
-                      <MarkdownEditor value={document.teachingMarkdown ?? ''} height={640} preview="preview" minimal />
+                      <MarkdownEditor value={document.teachingMarkdown ?? ''} height={editorHeight} preview="preview" minimal />
                     </TeachingDialogueProvider>
                   </div>
                 </div>
               ))}
             </div>
-          ) : (
-            <>
-              {onContentConfigChange && (
+          </div>
+        ) : (
+          <div className="teaching-scroll flex min-h-0 flex-1 flex-col overflow-y-auto overscroll-contain px-2 pb-6 pt-2">
+            {onContentConfigChange && (
+              <div className="shrink-0">
                 <TeachingDialogueConfigPanel
                   topicId={currentTopicId}
                   markdown={value}
                   contentConfig={contentConfig}
                   onContentConfigChange={onContentConfigChange}
                 />
-              )}
+              </div>
+            )}
+            <div ref={editorViewportRef} className="teaching-scroll min-h-0 flex-1 overflow-y-auto">
               <TeachingDialogueProvider markdown={value} config={currentDialogueConfig}>
                 <MarkdownEditor
                   value={value}
@@ -652,9 +663,9 @@ export function TopicTeachingWorkspace({
                   placeholder="从教学目标开始，依次写明核心概念、表达结构、示例、易错点和练习迁移……"
                 />
               </TeachingDialogueProvider>
-            </>
-          )}
-        </div>
+            </div>
+          </div>
+        )}
       </section>
 
       <aside className={cn('min-h-0 min-w-0 flex-col overflow-hidden border-t border-border/70 bg-muted/10 lg:border-l lg:border-t-0', materialsOpen ? 'flex' : 'hidden')}>

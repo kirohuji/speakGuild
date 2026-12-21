@@ -773,10 +773,14 @@ export class ContentAdminController {
       },
       ...(pagination ?? {}),
     };
-    const decorateSummary = (rows: Array<{ metadata?: unknown }>) => rows.map(({ metadata, ...item }) => ({
-      ...item,
-      ...topicExerciseStats(metadata),
-    }));
+    const decorateSummary = (rows: Array<{ metadata?: unknown }>) => rows.map(({ metadata, ...item }) => {
+      const outputTraining = (metadata as { outputTraining?: unknown } | null)?.outputTraining
+      return {
+        ...item,
+        metadata: outputTraining ? { outputTraining } : undefined,
+        ...topicExerciseStats(metadata),
+      }
+    });
     if (!hasPagination) return decorateSummary(await this.prisma.trainingTopic.findMany(query));
     const [items, total] = await Promise.all([
       this.prisma.trainingTopic.findMany(query),
@@ -854,10 +858,28 @@ export class ContentAdminController {
       where: { id },
       include: {
         scene: { select: { id: true, title: true } },
-        topicPatterns: { include: { pattern: true }, orderBy: { sortOrder: 'asc' } },
-        topicVocabs: { include: { vocab: true }, orderBy: { sortOrder: 'asc' } },
+        topicPatterns: {
+          select: {
+            id: true,
+            sortOrder: true,
+            pattern: { select: { id: true, pattern: true, meaning: true, slots: true, difficulty: true } },
+          },
+          orderBy: { sortOrder: 'asc' },
+        },
+        topicVocabs: {
+          select: {
+            id: true,
+            sortOrder: true,
+            vocab: { select: { id: true, word: true, meaning: true, phoneticUs: true, phoneticUk: true } },
+          },
+          orderBy: { sortOrder: 'asc' },
+        },
         activeChunks: {
-          include: { chunk: { include: { examples: { orderBy: { sortOrder: 'asc' } } } } },
+          select: {
+            id: true,
+            sortOrder: true,
+            chunk: { select: { id: true, text: true, meaning: true } },
+          },
           orderBy: { sortOrder: 'asc' },
         },
       },

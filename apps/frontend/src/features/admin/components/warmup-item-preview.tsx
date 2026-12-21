@@ -84,11 +84,11 @@ export function WarmupItemPreview({
       <Button
         size="sm"
         variant="outline"
-        className="h-7 gap-1 text-[11px]"
+        className="h-6 gap-1 px-2 text-[11px]"
         onClick={() => setOpen(true)}
       >
         <Eye className="size-3" />
-        手机端预览
+        预览
       </Button>
 
       {/* Preview Dialog */}
