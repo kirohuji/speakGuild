@@ -1,7 +1,6 @@
 import { useEffect, useMemo, useState } from 'react'
 import {
   BookOpen,
-  CheckCircle2,
   ChevronDown,
   ChevronLeft,
   ChevronRight,
@@ -23,7 +22,7 @@ import { cn } from '@/lib/cn'
 
 type WritingConfig = Record<string, any>
 type DialogueTurn = { aText: string; hint: string }
-type TranslationSegment = { id: string; source: string; hint?: string }
+type TranslationSegment = { id: string; source: string; hint?: string; reference?: string; referenceExplanation?: string }
 
 type Props = {
   value: WritingConfig
@@ -31,18 +30,26 @@ type Props = {
   isDialogue: boolean
   isTranslation: boolean
   turns: DialogueTurn[]
+  onClose?: () => void
 }
 
-export function WritingLearnerPhonePreview({ value, context, isDialogue, isTranslation, turns }: Props) {
+export function WritingLearnerPhonePreview({ value, context, isDialogue, isTranslation, turns, onClose }: Props) {
   const [normalPhase, setNormalPhase] = useState<'task' | 'write'>('task')
   return (
-    <aside className="sticky top-4 min-w-0">
-      <div className="mb-3 flex items-center justify-between px-1">
-        <div className="flex items-center gap-2"><Eye className="size-4 text-primary" /><p className="text-sm font-semibold">考生视图</p></div>
-        <Badge variant="secondary" className="text-[10px]">本地交互预览</Badge>
+    <aside className="flex h-full min-h-0 min-w-0 flex-col">
+      <div className="mb-1.5 flex shrink-0 items-center justify-between px-0.5">
+        <div className="flex items-center gap-1.5"><Eye className="size-3.5 text-primary" /><p className="text-xs font-semibold">考生视图</p></div>
+        <div className="flex items-center gap-1">
+          <Badge variant="secondary" className="h-5 px-1.5 text-[10px]">本地交互预览</Badge>
+          {onClose && (
+            <button type="button" onClick={onClose} className="flex size-6 items-center justify-center rounded-md text-muted-foreground hover:bg-muted hover:text-foreground" aria-label="收起考生视图">
+              <X className="size-3.5" />
+            </button>
+          )}
+        </div>
       </div>
-      <div className="mx-auto w-full max-w-[390px] rounded-[2.7rem] bg-zinc-950 p-2 shadow-[0_18px_45px_-20px_rgba(0,0,0,0.65)] ring-1 ring-black/20 dark:ring-white/15">
-        <div className="relative h-[min(46rem,calc(100vh-9rem))] min-h-[34rem] overflow-hidden rounded-[2.15rem] bg-[#fffefb] dark:bg-background">
+      <div className="mx-auto flex min-h-0 w-full max-w-[360px] flex-1 flex-col rounded-[2.2rem] bg-zinc-950 p-1.5 shadow-[0_18px_45px_-20px_rgba(0,0,0,0.65)] ring-1 ring-black/20 dark:ring-white/15">
+        <div className="relative min-h-0 flex-1 overflow-hidden rounded-[1.85rem] bg-[#fffefb] dark:bg-background">
           <div className="absolute left-1/2 top-2 z-10 h-6 w-24 -translate-x-1/2 rounded-full bg-zinc-950" aria-hidden="true" />
           {isTranslation ? (
             <TranslationMobilePreview value={value} context={context} />
@@ -73,7 +80,7 @@ export function WritingLearnerPhonePreview({ value, context, isDialogue, isTrans
           )}
         </div>
       </div>
-      <p className="mt-3 text-center text-[11px] text-muted-foreground">iPhone 视口 · 输入仅在此预览中保留，不会保存或调用 AI</p>
+      <p className="mt-1.5 shrink-0 text-center text-[10px] text-muted-foreground">iPhone 视口 · 输入仅在此预览中保留，不会保存或调用 AI</p>
     </aside>
   )
 }
@@ -85,24 +92,27 @@ function WritingMobilePreview({ value, context, onClose }: Pick<Props, 'value' |
   const wordCount = text.trim() ? text.trim().split(/\s+/).length : 0
   return (
     <div className="relative flex h-full flex-col pt-10">
-      <header className="shrink-0 border-b border-border/60 bg-gradient-to-br from-primary/5 to-background px-5 pb-4 pt-4">
-        <div className="flex items-start gap-3">
-          <span className="mt-0.5 flex size-9 shrink-0 items-center justify-center rounded-xl bg-primary/10 text-primary"><FilePenLine className="size-[18px]" /></span>
+      <header className="shrink-0 px-4 pb-2.5 pt-3">
+        <div className="flex items-center gap-3">
+          <span className="flex size-8 shrink-0 items-center justify-center rounded-lg bg-primary/10 text-primary"><FilePenLine className="size-4" /></span>
           <div className="min-w-0 flex-1">
-            <div className="mb-1.5 flex items-center gap-2"><Badge variant="secondary">写作练习</Badge><span className="truncate text-xs text-muted-foreground">{context?.difficulty ?? '—'}</span></div>
-            <h1 className="break-words text-xl font-bold leading-tight text-foreground">{context?.title || '未命名写作题'}</h1>
-            <p className="mt-1.5 truncate text-sm text-muted-foreground">写作练习</p>
+            <div className="flex items-center gap-2"><Badge variant="secondary" className="h-5 px-1.5 text-[10px]">写作练习</Badge><span className="truncate text-[11px] text-muted-foreground">{context?.difficulty ?? '—'}</span></div>
+            <h1 className="truncate text-base font-bold leading-snug text-foreground">{context?.title || '未命名写作题'}</h1>
+            <p className="truncate text-[11px] text-muted-foreground">写作练习</p>
           </div>
           <div className="flex shrink-0 items-center gap-1"><Button type="button" variant="ghost" size="icon" className="size-8" onClick={() => setTaskOpen(true)} aria-label="写作题目"><FilePenLine className="size-4" /></Button><Button type="button" variant="ghost" size="icon" className="size-8" aria-label="指南"><BookOpen className="size-4" /></Button><button type="button" onClick={onClose} className="flex size-8 shrink-0 items-center justify-center rounded-full bg-background/60 text-muted-foreground transition-colors hover:bg-background hover:text-foreground" aria-label="返回题目"><X className="size-4" /></button></div>
         </div>
       </header>
-      <div className="min-h-0 flex-1 overflow-y-auto overscroll-contain">
-        <div className="mx-auto flex min-h-full w-full max-w-3xl flex-col px-5 pb-8 pt-5">
-          <div className="flex min-h-[55dvh] flex-1 flex-col pt-5">
+      <div className="flex min-h-0 flex-1 flex-col overflow-hidden">
+        <div className="mx-auto flex min-h-0 w-full max-w-3xl flex-1 flex-col px-5 pb-4 pt-5">
+          {(value.referenceExplanation || value.referenceAnswer) && (
+            <button type="button" className="mt-1 w-fit shrink-0 text-xs font-medium text-primary">查看范文与写法</button>
+          )}
+          <div className="flex min-h-0 flex-1 flex-col pt-3">
             <textarea
               value={text}
               onChange={(event) => { setText(event.target.value); setSaved(false) }}
-              className="m-0 min-h-[52dvh] w-full flex-1 resize-none appearance-none rounded-none border-0 bg-transparent p-0 text-[17px] leading-8 text-foreground shadow-none outline-none ring-0 placeholder:text-muted-foreground/45 focus:border-0 focus:outline-none focus:ring-0"
+              className="m-0 min-h-0 w-full flex-1 resize-none appearance-none rounded-none border-0 bg-transparent p-0 text-[17px] leading-8 text-foreground shadow-none outline-none ring-0 placeholder:text-muted-foreground/45 focus:border-0 focus:outline-none focus:ring-0"
               placeholder="开始写作…"
               autoCapitalize="sentences"
               autoCorrect="on"
@@ -112,7 +122,7 @@ function WritingMobilePreview({ value, context, onClose }: Pick<Props, 'value' |
           </div>
         </div>
       </div>
-      <footer className="shrink-0 rounded-b-[2.15rem] border-t border-border/60 bg-background/95 px-4 py-3 backdrop-blur-xl">
+      <footer className="shrink-0 bg-muted/10 px-4 py-3 backdrop-blur-xl">
         <div className="mx-auto flex max-w-3xl items-center gap-3">
           <div className="min-w-0 flex-1">
             <p className="truncate text-xs text-muted-foreground">{({ message: '消息', journal: '日记', email: '邮件', paragraph: '短段落', essay: '议论文', dialogue: '对话', translation: '中英互译' } as Record<string, string>)[value.genre ?? ''] || value.genre || '自由写作'}</p>
@@ -137,15 +147,19 @@ function TranslationMobilePreview({ value, context }: Pick<Props, 'value' | 'con
         id: String(segment.id || `s${index + 1}`),
         source: String(segment.source ?? ''),
         hint: String(segment.hint ?? ''),
+        reference: String(segment.reference ?? ''),
+        referenceExplanation: String(segment.referenceExplanation ?? ''),
       }))
     }
     const source = String(value.sourceText ?? '').trim()
-    return source ? [{ id: 's1', source, hint: '' }] : []
+    return source ? [{ id: 's1', source, hint: '', reference: '', referenceExplanation: '' }] : []
   }, [value.segments, value.sourceText])
 
   const [answers, setAnswers] = useState<Record<string, string>>({})
   const [activeIndex, setActiveIndex] = useState(0)
   const [hintOpen, setHintOpen] = useState(false)
+  const [supportOpen, setSupportOpen] = useState(false)
+  const [showReference, setShowReference] = useState(false)
   const [listOpen, setListOpen] = useState(false)
   const [submitted, setSubmitted] = useState(false)
 
@@ -162,6 +176,8 @@ function TranslationMobilePreview({ value, context }: Pick<Props, 'value' | 'con
   const selectSegment = (index: number) => {
     setActiveIndex(index)
     setHintOpen(false)
+    setSupportOpen(false)
+    setShowReference(false)
     setListOpen(false)
   }
 
@@ -169,13 +185,15 @@ function TranslationMobilePreview({ value, context }: Pick<Props, 'value' | 'con
     setAnswers({})
     setActiveIndex(0)
     setHintOpen(false)
+    setSupportOpen(false)
+    setShowReference(false)
     setListOpen(false)
     setSubmitted(false)
   }
 
   return (
     <div className="relative flex h-full flex-col pt-10">
-      <header className="shrink-0 border-b border-border/60 bg-gradient-to-br from-primary/5 to-background px-4 pb-2.5 pt-3">
+      <header className="shrink-0 px-4 pb-2.5 pt-3">
         <div className="flex items-center gap-3">
           <span className="flex size-8 shrink-0 items-center justify-center rounded-lg bg-primary/10 text-primary"><Languages className="size-4" /></span>
           <div className="min-w-0 flex-1">
@@ -193,7 +211,7 @@ function TranslationMobilePreview({ value, context }: Pick<Props, 'value' | 'con
         </div>
       </header>
 
-      <main className="grid min-h-0 flex-1 grid-rows-[minmax(0,1fr)_minmax(20rem,55%)]">
+      <main className="grid min-h-0 flex-1 grid-rows-[minmax(0,1fr)_minmax(16rem,55%)]">
         <section className="min-h-0 overflow-y-auto overscroll-contain" aria-label={sourceLanguage}>
           <article className="mx-auto flex min-h-full w-full flex-col justify-center px-5 py-6">
             <p className="mb-3 text-[11px] font-semibold uppercase tracking-[0.16em] text-primary">{sourceLanguage}</p>
@@ -201,15 +219,15 @@ function TranslationMobilePreview({ value, context }: Pick<Props, 'value' | 'con
           </article>
         </section>
 
-        <section className="flex min-h-0 flex-col border-t border-border/70 bg-background shadow-[0_-8px_20px_rgba(0,0,0,0.04)]" aria-label={answerLanguage}>
-          <div className="flex shrink-0 items-center gap-2 border-b border-border/50 px-3 py-2">
-            <Button variant="outline" size="sm" className="h-8 px-2.5" disabled={activeIndex === 0 || segments.length === 0} onClick={() => selectSegment(activeIndex - 1)}>
+        <section className="flex min-h-0 flex-col bg-muted/10" aria-label={answerLanguage}>
+          <div className="flex shrink-0 items-center gap-2 px-3 py-2">
+            <Button variant="ghost" size="sm" className="h-8 border-0 bg-primary/10 px-2.5 text-primary shadow-none hover:bg-primary/16 hover:text-primary" disabled={activeIndex === 0 || segments.length === 0} onClick={() => selectSegment(activeIndex - 1)}>
               <ChevronLeft className="size-4" />上一{unitLabel}
             </Button>
             <span className="min-w-0 flex-1 truncate text-center text-xs tabular-nums text-muted-foreground">{answeredCount}/{segments.length} 已完成</span>
             <div className="flex shrink-0 items-center gap-1.5">
               {activeIndex < segments.length - 1 ? (
-                <Button variant="outline" size="sm" className="h-8 px-2.5" onClick={() => selectSegment(activeIndex + 1)}>
+                <Button variant="ghost" size="sm" className="h-8 border-0 bg-primary/10 px-2.5 text-primary shadow-none hover:bg-primary/16 hover:text-primary" onClick={() => selectSegment(activeIndex + 1)}>
                   下一{unitLabel}<ChevronRight className="size-4" />
                 </Button>
               ) : (
@@ -222,9 +240,11 @@ function TranslationMobilePreview({ value, context }: Pick<Props, 'value' | 'con
                   <Sparkles className="size-4" />提交
                 </Button>
               )}
-              <Button variant="ghost" size="icon" className="size-8" onClick={() => setListOpen(true)} title={scope === 'article' ? '段落列表' : '句子列表'}>
-                <ListMusic className="size-4" />
-              </Button>
+              {segments.length > 1 && (
+                <Button variant="ghost" size="icon" className="size-8" onClick={() => setListOpen(true)} title={scope === 'article' ? '段落列表' : '句子列表'}>
+                  <ListMusic className="size-4" />
+                </Button>
+              )}
             </div>
           </div>
           <div className="min-h-0 flex-1 overflow-y-auto overscroll-contain">
@@ -257,12 +277,59 @@ function TranslationMobilePreview({ value, context }: Pick<Props, 'value' | 'con
       </main>
 
       {hintOpen && active?.hint && (
-        <div className="absolute inset-0 z-20 flex flex-col bg-background pt-10">
-          <div className="flex items-center justify-between border-b border-border/60 px-5 py-3">
-            <p className="text-base font-semibold">提示</p>
-            <button type="button" onClick={() => setHintOpen(false)} className="flex size-8 items-center justify-center rounded-full bg-muted text-muted-foreground" aria-label="关闭提示"><X className="size-4" /></button>
+        <div className="absolute inset-0 z-20">
+          <button type="button" className="absolute inset-0 bg-black/40" aria-label="关闭提示" onClick={() => setHintOpen(false)} />
+          <div className="absolute inset-x-0 bottom-0 flex max-h-[82%] flex-col rounded-t-[28px] bg-background">
+            <div className="mx-auto mt-2 h-1 w-10 rounded-full bg-muted-foreground/25" />
+            <div className="px-5 pb-2 pt-4">
+              <p className="text-lg font-semibold">提示</p>
+            </div>
+            <div className="min-h-0 overflow-y-auto px-5 pb-6">
+              <MarkdownRenderer content={active.hint} className="text-sm leading-7 text-muted-foreground prose-headings:mt-4 prose-headings:mb-2 prose-p:my-2 prose-ul:my-2 prose-li:my-1" />
+              {(active.referenceExplanation || active.reference) && (
+                <button
+                  type="button"
+                  className="mt-3 text-sm font-medium text-primary"
+                  onClick={() => { setHintOpen(false); setSupportOpen(true); setShowReference(false) }}
+                >
+                  还是卡住了？看范文
+                </button>
+              )}
+            </div>
           </div>
-          <div className="min-h-0 flex-1 overflow-y-auto px-5 py-5 text-sm leading-7 text-muted-foreground">{active.hint}</div>
+        </div>
+      )}
+
+      {supportOpen && active && (
+        <div className="absolute inset-0 z-20">
+          <button type="button" className="absolute inset-0 bg-black/40" aria-label="关闭范文" onClick={() => { setSupportOpen(false); setShowReference(false) }} />
+          <div className="absolute inset-x-0 bottom-0 flex max-h-[82%] flex-col rounded-t-[28px] bg-background">
+            <div className="mx-auto mt-2 h-1 w-10 rounded-full bg-muted-foreground/25" />
+            <div className="px-5 pb-2 pt-3">
+              <p className="text-base font-semibold">{showReference ? '参考译文' : '写法与范文'}</p>
+            </div>
+            <div className="min-h-0 overflow-y-auto px-5 pb-6">
+              {!showReference ? (
+                <>
+                  {active.referenceExplanation
+                    ? <MarkdownRenderer content={active.referenceExplanation} className="text-sm leading-6 prose-headings:mt-4 prose-headings:mb-2 prose-p:my-2 prose-ul:my-2 prose-li:my-1" />
+                    : <p className="py-5 text-sm text-muted-foreground">暂无写法说明</p>}
+                  {active.reference && (
+                    <div className="mt-5">
+                      <Button variant="secondary" className="w-full border-0 shadow-none" onClick={() => setShowReference(true)}>
+                        {(answers[active.id] ?? '').trim() ? '试过之后再看参考译文' : '仍要查看参考译文'}
+                      </Button>
+                    </div>
+                  )}
+                </>
+              ) : (
+                <>
+                  <button type="button" onClick={() => setShowReference(false)} className="mb-3 text-xs font-medium text-primary">返回写法说明</button>
+                  <MarkdownRenderer content={active.reference} className="text-[15px] leading-7 prose-p:my-3 prose-headings:my-3" />
+                </>
+              )}
+            </div>
+          </div>
         </div>
       )}
 
@@ -274,23 +341,42 @@ function TranslationMobilePreview({ value, context }: Pick<Props, 'value' | 'con
               <ChevronDown className="size-5" />
             </button>
           </div>
-          <div className="min-h-0 flex-1 overflow-y-auto px-4 pb-8">
+          <div className="min-h-0 flex-1 overflow-y-auto px-4 pb-8 pt-2">
             <div className="space-y-1">
-              {segments.map((segment, index) => (
-                <button
-                  key={segment.id}
-                  type="button"
-                  onClick={() => selectSegment(index)}
-                  className={cn(
-                    'flex w-full items-center gap-3 rounded-xl px-3 py-3 text-left transition-colors',
-                    activeIndex === index ? 'bg-primary/10 text-primary' : 'text-foreground hover:bg-muted',
-                  )}
-                >
-                  <span className={cn('flex size-7 shrink-0 items-center justify-center rounded-full text-xs font-semibold', activeIndex === index ? 'bg-primary text-primary-foreground' : 'bg-muted text-muted-foreground')}>{index + 1}</span>
-                  <p className="line-clamp-2 min-w-0 flex-1 text-sm leading-5">{segment.source || '（原文）'}</p>
-                  {(answers[segment.id] ?? '').trim() ? <CheckCircle2 className="size-4 shrink-0 text-emerald-600" /> : null}
-                </button>
-              ))}
+              {segments.map((segment, index) => {
+                const isCurrent = activeIndex === index
+                const isDone = Boolean((answers[segment.id] ?? '').trim())
+                const statusLabel = isCurrent ? '当前' : isDone ? '已完成' : '待完成'
+                return (
+                  <button
+                    key={segment.id}
+                    type="button"
+                    onClick={() => selectSegment(index)}
+                    className={cn(
+                      'grid w-full min-w-0 grid-cols-[1.25rem_minmax(0,1fr)_auto] items-center gap-2.5 overflow-hidden rounded-lg px-2.5 py-2 text-left text-sm transition-colors',
+                      isCurrent ? 'bg-primary/10 text-primary' : 'text-foreground hover:bg-muted',
+                    )}
+                  >
+                    <span className={cn(
+                      'flex size-5 shrink-0 items-center justify-center rounded-full text-[10px] font-medium',
+                      isCurrent ? 'bg-primary/15 text-primary' : 'bg-muted text-muted-foreground',
+                    )}>
+                      {index + 1}
+                    </span>
+                    <span className="line-clamp-2 min-w-0 overflow-hidden break-all leading-5">{segment.source || '（原文）'}</span>
+                    <span className={cn(
+                      'max-w-[4.5rem] shrink-0 truncate rounded-full px-2 py-0.5 text-[10px] font-medium',
+                      isCurrent
+                        ? 'bg-primary/15 text-primary'
+                        : isDone
+                          ? 'bg-emerald-500/10 text-emerald-700 dark:text-emerald-300'
+                          : 'bg-muted text-muted-foreground',
+                    )}>
+                      {statusLabel}
+                    </span>
+                  </button>
+                )
+              })}
               {segments.length === 0 && <p className="px-3 py-8 text-center text-sm text-muted-foreground">还没有原文段落</p>}
             </div>
           </div>
@@ -314,13 +400,13 @@ function DialogueMobilePreview({ value, context, turns }: Pick<Props, 'value' | 
 
   return (
     <div className="flex h-full flex-col pt-10">
-      <header className="shrink-0 border-b border-border/60 bg-gradient-to-br from-primary/5 to-background px-5 pb-4 pt-4">
-        <div className="flex items-start gap-3">
-          <span className="mt-0.5 flex size-9 shrink-0 items-center justify-center rounded-xl bg-primary/10 text-primary"><MessageCircle className="size-[18px]" /></span>
+      <header className="shrink-0 px-4 pb-2.5 pt-3">
+        <div className="flex items-center gap-3">
+          <span className="flex size-8 shrink-0 items-center justify-center rounded-lg bg-primary/10 text-primary"><MessageCircle className="size-4" /></span>
           <div className="min-w-0 flex-1">
-            <div className="mb-1.5 flex items-center gap-2"><Badge variant="secondary">对话写作</Badge><span className="truncate text-xs text-muted-foreground">{context?.difficulty ?? '—'}</span></div>
-            <h1 className="break-words text-xl font-bold leading-tight text-foreground">{context?.title || '未命名写作题'}</h1>
-            <p className="mt-1.5 truncate text-sm text-muted-foreground">写作练习</p>
+            <div className="flex items-center gap-2"><Badge variant="secondary" className="h-5 px-1.5 text-[10px]">对话写作</Badge><span className="truncate text-[11px] text-muted-foreground">{context?.difficulty ?? '—'}</span></div>
+            <h1 className="truncate text-base font-bold leading-snug text-foreground">{context?.title || '未命名写作题'}</h1>
+            <p className="truncate text-[11px] text-muted-foreground">写作练习</p>
           </div>
           <div className="flex items-center gap-1">
             <Button type="button" variant="ghost" size="icon" className="size-8" title="教学指引"><BookOpen className="size-4" /></Button>
@@ -338,18 +424,18 @@ function DialogueMobilePreview({ value, context, turns }: Pick<Props, 'value' | 
                 <div className="max-w-[85%] rounded-2xl rounded-tl-md bg-muted/50 px-4 py-3 text-[15px] leading-relaxed">{currentTurn.aText || 'A 的台词会显示在这里'}</div>
               </div>
               <div className="ml-9 mt-2">
-                {showHint ? (
-                  <div className="rounded-xl border border-amber-200/60 bg-amber-50/60 p-3 dark:border-amber-800/30 dark:bg-amber-950/20">
-                    <div className="flex items-center justify-between gap-2">
-                      <p className="text-xs font-medium text-amber-700 dark:text-amber-400">💡 写作提示</p>
-                      <button type="button" onClick={() => setShowHint(false)} className="text-xs text-amber-500 hover:text-amber-700">收起</button>
-                    </div>
-                    <p className="mt-1.5 text-sm leading-relaxed text-amber-800 dark:text-amber-300">{currentTurn.hint || '提示会显示在这里'}</p>
-                  </div>
-                ) : (
-                  <button type="button" onClick={() => setShowHint(true)} className="flex items-center gap-1.5 rounded-full border border-amber-200/60 bg-amber-50/60 px-3 py-1.5 text-xs text-amber-700 transition-colors hover:bg-amber-100/60 dark:border-amber-800/30 dark:bg-amber-950/20 dark:text-amber-400">
-                    <Sparkles className="size-3" />查看提示
+                {!showHint ? (
+                  <button type="button" onClick={() => setShowHint(true)} className="rounded-full bg-muted px-3 py-1.5 text-xs text-muted-foreground transition-colors hover:bg-muted/70 hover:text-foreground">
+                    查看提示
                   </button>
+                ) : (
+                  <div className="rounded-xl bg-muted/60 p-3">
+                    <div className="flex items-center justify-between gap-2">
+                      <p className="text-xs font-medium text-foreground">写作提示</p>
+                      <button type="button" onClick={() => setShowHint(false)} className="text-xs text-muted-foreground hover:text-foreground">收起</button>
+                    </div>
+                    <MarkdownRenderer content={currentTurn.hint || '提示会显示在这里'} className="mt-1.5 text-sm leading-relaxed text-muted-foreground prose-p:my-1.5 prose-ul:my-1.5 prose-li:my-0.5" />
+                  </div>
                 )}
               </div>
               <div className="ml-9 mt-4">
@@ -372,7 +458,7 @@ function DialogueMobilePreview({ value, context, turns }: Pick<Props, 'value' | 
             </div>
           )}
           {turns.length > 1 && (
-            <div className="mt-4 border-t border-border/50 pt-4">
+            <div className="mt-4 bg-muted/20 py-4">
               <div className="flex items-center justify-center gap-2">
                 {turns.map((_, index) => {
                   const answered = responses[index]?.trim()
@@ -399,8 +485,20 @@ function DialogueMobilePreview({ value, context, turns }: Pick<Props, 'value' | 
           {submitted && <p className="mt-4 rounded-lg bg-emerald-500/10 px-3 py-2 text-center text-xs text-emerald-700 dark:text-emerald-400">预览已提交；真实学习端将在这里显示 AI 反馈。</p>}
         </div>
       </div>
-      <footer className="shrink-0 rounded-b-[2.15rem] border-t border-border/60 bg-background/95 px-4 py-3 backdrop-blur-xl">
-        <Button size="lg" disabled={!allAnswered} onClick={() => setSubmitted(true)} className="w-full gap-1.5 rounded-full"><Sparkles className="size-4" />提交反馈</Button>
+      <footer className="shrink-0 bg-muted/10 px-4 py-3 backdrop-blur-xl">
+        <div className="mx-auto flex max-w-2xl items-center gap-3">
+          {turns.length > 1 && (
+            <Button type="button" size="lg" variant="ghost" onClick={() => selectTurn(currentIndex - 1)} disabled={currentIndex === 0} className="shrink-0 gap-1.5 rounded-full border-0 bg-primary/10 px-4 text-primary shadow-none hover:bg-primary/16 hover:text-primary">
+              <ChevronLeft className="size-4" />上一轮
+            </Button>
+          )}
+          <Button size="lg" disabled={!allAnswered} onClick={() => setSubmitted(true)} className="min-w-0 flex-1 gap-1.5 rounded-full"><Sparkles className="size-4" />提交反馈</Button>
+          {turns.length > 1 && (
+            <Button type="button" size="lg" variant="ghost" onClick={() => selectTurn(currentIndex + 1)} disabled={currentIndex === turns.length - 1} className="shrink-0 gap-1.5 rounded-full border-0 bg-primary/10 px-4 text-primary shadow-none hover:bg-primary/16 hover:text-primary">
+              下一轮<ChevronRight className="size-4" />
+            </Button>
+          )}
+        </div>
       </footer>
     </div>
   )

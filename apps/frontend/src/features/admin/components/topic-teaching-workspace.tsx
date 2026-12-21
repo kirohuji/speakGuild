@@ -22,7 +22,7 @@ import {
   type TopicTeachingDocument,
 } from '@/features/admin/api-content-admin'
 
-type WorkspaceMode = 'edit' | 'preview' | 'compare'
+type WorkspaceMode = 'edit' | 'live' | 'preview' | 'compare'
 type MaterialKind = 'pattern' | 'chunk' | 'vocab'
 
 interface TopicTeachingWorkspaceProps {
@@ -185,7 +185,7 @@ export function TopicTeachingWorkspace({
   const [loading, setLoading] = useState(true)
   const { searchParams, updateQuery } = useAdminQueryPatch()
   const search = readQueryText(searchParams.get('teachQ'))
-  const [mode, setMode] = useState<WorkspaceMode>('edit')
+  const [mode, setMode] = useState<WorkspaceMode>('live')
   const [compareMode, setCompareMode] = useState(false)
   const [compareIds, setCompareIds] = useState<string[]>([])
   const [exportMode, setExportMode] = useState(false)
@@ -382,7 +382,7 @@ export function TopicTeachingWorkspace({
   const exitCompare = () => {
     setCompareMode(false)
     setCompareIds([])
-    setMode('edit')
+    setMode('live')
     setSidebarOpen(true)
   }
 
@@ -403,7 +403,7 @@ export function TopicTeachingWorkspace({
   const enterExport = () => {
     setCompareMode(false)
     setCompareIds([])
-    setMode('edit')
+    setMode('live')
     setExportMode(true)
     setExportIds([])
   }
@@ -612,6 +612,7 @@ export function TopicTeachingWorkspace({
                   </Button>
                   <div className="flex rounded-md border border-border/70 bg-background p-0.5">
                     <Button type="button" size="sm" variant={mode === 'edit' ? 'secondary' : 'ghost'} className="h-7 px-3 text-xs" onClick={() => setMode('edit')}>编辑</Button>
+                    <Button type="button" size="sm" variant={mode === 'live' ? 'secondary' : 'ghost'} className="h-7 px-3 text-xs" onClick={() => setMode('live')}>双视图</Button>
                     <Button type="button" size="sm" variant={mode === 'preview' ? 'secondary' : 'ghost'} className="h-7 px-3 text-xs" onClick={() => setMode('preview')}>预览</Button>
                   </div>
                 </>
@@ -659,7 +660,7 @@ export function TopicTeachingWorkspace({
                   value={value}
                   onChange={onChange}
                   height={editorHeight}
-                  preview={mode === 'preview' ? 'preview' : 'edit'}
+                  preview={mode === 'preview' ? 'preview' : mode === 'live' ? 'live' : 'edit'}
                   // 长文档逐字重做语法高亮会阻塞输入；预览模式仍保留完整 Markdown 渲染。
                   highlightEnable={false}
                   placeholder="从教学目标开始，依次写明核心概念、表达结构、示例、易错点和练习迁移……"

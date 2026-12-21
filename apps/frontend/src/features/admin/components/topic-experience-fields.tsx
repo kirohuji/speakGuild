@@ -1,7 +1,9 @@
-import { useMemo, useState, useRef, useEffect } from 'react'
-import { BookOpen, CaseUpper, ClipboardCheck, Download, Eye, FilePenLine, FileText, Headphones, Languages, Loader2, Minus, Plus, Scissors, Sparkles, Target, Trash2, Upload, Play, Pause, Clock, Music, FileAudio, GripVertical, Volume2, Split, ChevronDown, X, Timer, History } from 'lucide-react'
+import { useMemo, useState, useRef, useEffect, type ReactNode } from 'react'
+import { createPortal } from 'react-dom'
+import { BookOpen, CaseUpper, ClipboardCheck, Download, Eye, FilePenLine, FileText, Headphones, Languages, Lightbulb, Loader2, Minus, Plus, Scissors, Sparkles, Target, Trash2, Upload, Play, Pause, Clock, Music, FileAudio, GripVertical, Volume2, Split, ChevronDown, ChevronLeft, ChevronRight, X, Timer, History } from 'lucide-react'
 import { toast } from 'sonner'
 import { MarkdownEditor } from '@/components/common/markdown-editor'
+import { MarkdownRenderer } from '@/components/common/markdown-renderer'
 import { Badge } from '@/components/ui/badge'
 import { Button } from '@/components/ui/button'
 import { Dialog, DialogContent, DialogTitle } from '@/components/ui/dialog'
@@ -61,6 +63,8 @@ type Props = {
   /** 体验题（对话／写作／阅读／翻译／听力）生成教学文档后写回话题 teachingMarkdown */
   onApplyTeachingMarkdown?: (markdown: string) => void
   onChange: (next: { contentConfig?: Record<string, any>; mediaAssetId?: string | null; transcript?: TrainingTopic['transcript'] }) => void
+  headerControlsEl?: HTMLElement | null
+  expectHeaderSlot?: boolean
 }
 
 const lines = (value: string) => value.split('\n').map((item) => item.trim()).filter(Boolean)
@@ -162,7 +166,7 @@ function downloadTextFile(content: string, filename: string, mimeType: string) {
   URL.revokeObjectURL(url)
 }
 
-export function TopicExperienceFields({ mode, value, mediaAssetId, transcript, sceneId, topicId, topicType, draftContext, onApplyDraft, onApplyTeachingMarkdown, onChange }: Props) {
+export function TopicExperienceFields({ mode, value, mediaAssetId, transcript, sceneId, topicId, topicType, draftContext, onApplyDraft, onApplyTeachingMarkdown, onChange, headerControlsEl, expectHeaderSlot }: Props) {
   if (mode === 'writing') {
     return (
       <WritingFields
@@ -172,6 +176,8 @@ export function TopicExperienceFields({ mode, value, mediaAssetId, transcript, s
         onApplyDraft={onApplyDraft}
         onApplyTeachingMarkdown={onApplyTeachingMarkdown}
         onChange={(writing) => onChange({ contentConfig: { ...value, writing } })}
+        headerControlsEl={headerControlsEl}
+        expectHeaderSlot={expectHeaderSlot}
       />
     )
   }
@@ -210,6 +216,8 @@ function WritingFields({
   onApplyDraft,
   onApplyTeachingMarkdown,
   onChange,
+  headerControlsEl,
+  expectHeaderSlot,
 }: {
   value: Record<string, any>
   sceneId: string
@@ -217,6 +225,8 @@ function WritingFields({
   onApplyDraft?: (draft: AiTopicDraft) => void
   onApplyTeachingMarkdown?: (markdown: string) => void
   onChange: (value: Record<string, any>) => void
+  headerControlsEl?: HTMLElement | null
+  expectHeaderSlot?: boolean
 }) {
   const [instruction, setInstruction] = useState('')
   const [generating, setGenerating] = useState(false)
@@ -227,6 +237,7 @@ function WritingFields({
   const [generatingTeachingDoc, setGeneratingTeachingDoc] = useState(false)
   const [configOpen, setConfigOpen] = useState(false)
   const [dialogueVoiceConfigOpen, setDialogueVoiceConfigOpen] = useState(false)
+  const [previewOpen, setPreviewOpen] = useState(false)
   const isDialogue = value.genre === 'dialogue'
   const isTranslation = value.genre === 'translation'
   const isMessage = value.genre === 'message'
@@ -235,6 +246,75 @@ function WritingFields({
   const isFormal = value.genre === 'essay' || value.genre === 'email'
   const defaultMinWords = isDialogue ? 40 : isMessage ? 30 : isParagraph ? 80 : isEssay ? 150 : 80
   const defaultMaxWords = isDialogue ? 120 : isMessage ? 80 : isParagraph ? 120 : isEssay ? 220 : 180
+
+  const applyWritingGenre = (nextGenre: string) => {
+    const reset: Record<string, any> = { genre: nextGenre }
+    if (nextGenre === 'translation') {
+      reset.questionMarkdown = undefined
+      reset.candidateRole = undefined
+      reset.audience = undefined
+      reset.purpose = undefined
+      reset.requirements = undefined
+      reset.rubric = undefined
+      reset.turns = undefined
+      reset.situation = undefined
+      reset.direction = 'zh_to_en'
+      reset.scope = 'sentence'
+      reset.sourceTitle = ''
+      reset.sourceText = ''
+      reset.segments = [{ id: 's1', source: '', reference: '', hint: '', referenceExplanation: '' }]
+      reset.minWords = 0
+      reset.maxWords = 300
+    } else if (nextGenre === 'dialogue') {
+      reset.questionMarkdown = undefined
+      reset.candidateRole = undefined
+      reset.audience = undefined
+      reset.purpose = undefined
+      reset.requirements = undefined
+      reset.rubric = undefined
+      reset.minWords = 40
+      reset.maxWords = 120
+    } else if (nextGenre === 'message') {
+      reset.turns = undefined
+      reset.direction = undefined
+      reset.scope = undefined
+      reset.sourceTitle = undefined
+      reset.sourceText = undefined
+      reset.segments = undefined
+      reset.minWords = 30
+      reset.maxWords = 80
+    } else if (nextGenre === 'email') {
+      reset.turns = undefined
+      reset.direction = undefined
+      reset.scope = undefined
+      reset.sourceTitle = undefined
+      reset.sourceText = undefined
+      reset.segments = undefined
+      reset.minWords = 80
+      reset.maxWords = 180
+    } else if (value.genre === 'dialogue' || value.genre === 'translation') {
+      reset.turns = undefined
+      reset.situation = undefined
+      reset.direction = undefined
+      reset.scope = undefined
+      reset.sourceTitle = undefined
+      reset.sourceText = undefined
+      reset.segments = undefined
+      reset.questionMarkdown = ''
+      reset.minWords = 80
+      reset.maxWords = 180
+    } else if (nextGenre === 'paragraph') {
+      reset.minWords = 80
+      reset.maxWords = 120
+    } else if (nextGenre === 'essay') {
+      reset.minWords = 150
+      reset.maxWords = 220
+    } else if (nextGenre === 'journal') {
+      reset.minWords = 80
+      reset.maxWords = 180
+    }
+    onChange({ ...value, ...reset })
+  }
 
   const generateDraft = async () => {
     if (generating) return
@@ -474,146 +554,87 @@ function WritingFields({
     }
   }
 
+  const headerControls = (
+    <>
+      <Button
+        type="button"
+        size="sm"
+        variant={previewOpen ? 'secondary' : 'outline'}
+        className="h-8 gap-1.5"
+        onClick={() => setPreviewOpen((open) => !open)}
+        aria-pressed={previewOpen}
+      >
+        <Eye className="size-3.5" />
+        考生视图
+      </Button>
+      <div className="w-[8.5rem]">
+        <Select value={value.genre ?? 'paragraph'} onChange={(event) => applyWritingGenre(event.target.value)} className="h-8 text-xs" aria-label="文体">
+          <option value="message">消息</option>
+          <option value="journal">日记</option>
+          <option value="email">邮件 / 书信</option>
+          <option value="paragraph">短段落（基础）</option>
+          <option value="essay">议论文 / 观点文</option>
+          <option value="dialogue">对话</option>
+          <option value="translation">中英互译</option>
+        </Select>
+      </div>
+      {!isTranslation && (
+        <div className="flex items-center gap-1">
+          <Input type="number" min={20} value={value.minWords ?? defaultMinWords} onChange={(event) => onChange({ ...value, minWords: Number(event.target.value) })} className="h-8 w-14 px-1.5 text-xs" aria-label="最少词数" />
+          <span className="text-[11px] text-muted-foreground">–</span>
+          <Input type="number" min={20} value={value.maxWords ?? defaultMaxWords} onChange={(event) => onChange({ ...value, maxWords: Number(event.target.value) })} className="h-8 w-14 px-1.5 text-xs" aria-label="最多词数" />
+          <span className="text-[11px] text-muted-foreground">词</span>
+        </div>
+      )}
+    </>
+  )
+  const writingAssistant = (
+    <Popover>
+      <PopoverTrigger asChild>
+        <Button type="button" size="sm" variant="outline" className="h-8 gap-1.5" title="描述题目要求，由 AI 生成完整题目"><Sparkles className="size-3.5 text-primary" />AI 命题助手</Button>
+      </PopoverTrigger>
+      <PopoverContent align="end" className="w-[min(40rem,calc(100vw-2rem))] space-y-3 p-4">
+        <p className="text-sm font-semibold">AI 命题助手</p>
+        <Textarea value={instruction} onChange={(event) => setInstruction(event.target.value)} className="min-h-52 resize-y border-0 bg-muted/35 shadow-none focus-visible:ring-0" maxLength={2000} placeholder={isTranslation ? '单句例：B1，中译英单句。主题：第一次租房。只要一句，如“这是我第一次租房。”\n篇章例：B1，中译英篇章。以租客视角写一则短留言，分 4 段：自我介绍、问水电、问押金、问入住时间。不要把房东回答塞进同一段。' : isDialogue ? '例如：两个学生在食堂讨论周末计划，A 邀请 B 去爬山，B 有事但想改天。' : isMessage ? '例如：B1，消息。约好周末看电影但周六有事，给同学发短消息改期，给两个新时间，像微信聊天，不要写成邮件。词数 40–70。' : isParagraph ? '例如：B1，短段落。介绍你最常去的一家咖啡店：先写中心句，再补位置、氛围和你喜欢它的一个原因。只写一段，80–120 词。' : isEssay ? '例如：B2，议论文。有人认为学生应多做兼职，你是否同意？写多段短文：明确立场、给出两个理由并各举一例。150–220 词。' : '例如：B1 学生收到学校社团延期通知，需要给组织者写一封邮件，说明影响、提出两个问题并建议新的时间。'} />
+        <Button type="button" onClick={generateDraft} disabled={generating} size="sm" className="w-full">{generating ? <Loader2 className="mr-1.5 size-3.5 animate-spin" /> : <Sparkles className="mr-1.5 size-3.5" />}{generating ? '正在命题' : '生成完整题目'}</Button>
+      </PopoverContent>
+    </Popover>
+  )
+
   return (
-    <div className="grid items-start gap-6 lg:grid-cols-[minmax(0,1fr)_25rem]">
-      <div className="min-w-0 space-y-5">
-      {/* 顶部题型配置：高频字段集中在一处，AI 生成按需展开。 */}
-      <Collapsible open={configOpen} onOpenChange={setConfigOpen} className="rounded-xl border border-border/70 bg-muted/[0.16]">
-        <div className="flex items-center justify-between gap-3 p-3.5">
+    <div className="relative h-full min-h-0 overflow-hidden">
+      {headerControlsEl ? createPortal(<div className="flex flex-wrap items-center justify-end gap-1.5">{headerControls}</div>, headerControlsEl) : null}
+      <div className={cn(
+        'h-full min-h-0 min-w-0 transition-[padding] duration-300 ease-out',
+        previewOpen && 'pr-[calc(19rem+0.75rem)]',
+        isTranslation ? 'flex min-h-0 flex-col' : 'space-y-3 overflow-y-auto',
+      )}>
+      {!headerControlsEl && !expectHeaderSlot && (
+        <div className="flex flex-wrap items-center justify-end gap-1.5 rounded-xl border border-border/70 bg-muted/[0.16] px-3 py-2">{headerControls}</div>
+      )}
+      {isTranslation ? null : (
+      <Collapsible open={configOpen} onOpenChange={setConfigOpen} className="rounded-lg border border-border/70 bg-muted/[0.12]">
+        <div className="flex flex-wrap items-center gap-2 px-3 py-2">
           <CollapsibleTrigger asChild>
-            <button type="button" className="flex min-w-0 flex-1 items-center gap-2 text-left">
+            <button type="button" className="flex min-w-0 items-center gap-2 text-left">
               <span className="grid size-7 shrink-0 place-items-center rounded-lg bg-primary/10 text-primary"><FilePenLine className="size-3.5" /></span>
-              <div className="min-w-0"><p className="text-sm font-semibold">文体与规格</p><p className="truncate text-[11px] text-muted-foreground">{configOpen ? '配置题型、情境和写作要点' : '已收起，专心编辑对话轮次'}</p></div>
-              <ChevronDown className={cn('ml-auto size-4 shrink-0 text-muted-foreground transition-transform', configOpen && 'rotate-180')} />
+              <div className="min-w-0">
+                <p className="text-sm font-semibold">情境与要点</p>
+                <p className="truncate text-[11px] text-muted-foreground">{configOpen ? '收起情境和写作要点' : '展开情境和写作要点'}</p>
+              </div>
+              <ChevronDown className={cn('size-4 shrink-0 text-muted-foreground transition-transform', configOpen && 'rotate-180')} />
             </button>
           </CollapsibleTrigger>
-          <Popover>
-            <PopoverTrigger asChild>
-              <Button type="button" size="sm" variant="outline" className="h-8 gap-1.5"><Sparkles className="size-3.5 text-primary" />AI 命题助手</Button>
-            </PopoverTrigger>
-            <PopoverContent align="end" className="w-[min(28rem,calc(100vw-2rem))] space-y-3 p-4">
-              <div className="flex items-start gap-2"><span className="mt-0.5 grid size-7 shrink-0 place-items-center rounded-lg bg-primary text-primary-foreground"><Sparkles className="size-3.5" /></span><div><p className="text-sm font-semibold">AI 命题助手</p><p className="mt-0.5 text-xs leading-5 text-muted-foreground">{isTranslation ? '先选好单句/篇章。单句只要一句短句；篇章要生成一篇可连贯阅读的短文并拆成 3–6 段。' : isDialogue ? '描述对话场景和角色关系，AI 生成对话轮次和提示。' : isMessage ? '描述收件人、沟通目的和必须写清的信息；生成短消息题，不要写成邮件。' : isParagraph ? '描述一个具体主题，生成单段短文题（中心句 + 细节），不要做成多段议论文。' : isEssay ? '描述观点议题，生成多段议论文题（立场、理由、例子）；正式雅思题请用话题类型「雅思写作」。' : '描述考试场景和能力目标，AI 会生成完整题干与评分要点；生成后仍需人工审题。'}</p></div></div>
-              <Textarea value={instruction} onChange={(event) => setInstruction(event.target.value)} className="min-h-28 resize-y" maxLength={2000} placeholder={isTranslation ? '单句例：B1，中译英单句。主题：第一次租房。只要一句，如“这是我第一次租房。”\n篇章例：B1，中译英篇章。以租客视角写一则短留言，分 4 段：自我介绍、问水电、问押金、问入住时间。不要把房东回答塞进同一段。' : isDialogue ? '例如：两个学生在食堂讨论周末计划，A 邀请 B 去爬山，B 有事但想改天。' : isMessage ? '例如：B1，消息。约好周末看电影但周六有事，给同学发短消息改期，给两个新时间，像微信聊天，不要写成邮件。词数 40–70。' : isParagraph ? '例如：B1，短段落。介绍你最常去的一家咖啡店：先写中心句，再补位置、氛围和你喜欢它的一个原因。只写一段，80–120 词。' : isEssay ? '例如：B2，议论文。有人认为学生应多做兼职，你是否同意？写多段短文：明确立场、给出两个理由并各举一例。150–220 词。' : '例如：B1 学生收到学校社团延期通知，需要给组织者写一封邮件，说明影响、提出两个问题并建议新的时间。'} />
-              <Button type="button" onClick={generateDraft} disabled={generating} size="sm" className="w-full">{generating ? <Loader2 className="mr-1.5 size-3.5 animate-spin" /> : <Sparkles className="mr-1.5 size-3.5" />}{generating ? '正在命题' : '生成完整题目'}</Button>
-            </PopoverContent>
-          </Popover>
+          <div className="ml-auto">{writingAssistant}</div>
         </div>
-        <CollapsibleContent className="border-t border-border/60 px-4 pb-4 pt-3">
-        <div className="grid gap-3 md:grid-cols-3">
-          <div className="flex flex-col gap-1">
-            <Label>文体</Label>
-            <Select
-              value={value.genre ?? 'paragraph'}
-              onChange={(event) => {
-                const nextGenre = event.target.value
-                // 切换文体时清空不兼容字段
-                const reset: Record<string, any> = { genre: nextGenre }
-                if (nextGenre === 'translation') {
-                  reset.questionMarkdown = undefined
-                  reset.candidateRole = undefined
-                  reset.audience = undefined
-                  reset.purpose = undefined
-                  reset.requirements = undefined
-                  reset.rubric = undefined
-                  reset.turns = undefined
-                  reset.situation = undefined
-                  reset.direction = 'zh_to_en'
-                  reset.scope = 'sentence'
-                  reset.sourceTitle = ''
-                  reset.sourceText = ''
-                  reset.segments = [{ id: 's1', source: '', reference: '', hint: '', referenceExplanation: '' }]
-                  reset.minWords = 0
-                  reset.maxWords = 300
-                } else if (nextGenre === 'dialogue') {
-                  reset.questionMarkdown = undefined
-                  reset.candidateRole = undefined
-                  reset.audience = undefined
-                  reset.purpose = undefined
-                  reset.requirements = undefined
-                  reset.rubric = undefined
-                  reset.minWords = 40
-                  reset.maxWords = 120
-                } else if (nextGenre === 'message') {
-                  reset.turns = undefined
-                  reset.direction = undefined
-                  reset.scope = undefined
-                  reset.sourceTitle = undefined
-                  reset.sourceText = undefined
-                  reset.segments = undefined
-                  reset.minWords = 30
-                  reset.maxWords = 80
-                } else if (nextGenre === 'email') {
-                  reset.turns = undefined
-                  reset.direction = undefined
-                  reset.scope = undefined
-                  reset.sourceTitle = undefined
-                  reset.sourceText = undefined
-                  reset.segments = undefined
-                  reset.minWords = 80
-                  reset.maxWords = 180
-                } else if (value.genre === 'dialogue' || value.genre === 'translation') {
-                  reset.turns = undefined
-                  reset.situation = undefined
-                  reset.direction = undefined
-                  reset.scope = undefined
-                  reset.sourceTitle = undefined
-                  reset.sourceText = undefined
-                  reset.segments = undefined
-                  reset.questionMarkdown = ''
-                  reset.minWords = 80
-                  reset.maxWords = 180
-                } else if (nextGenre === 'paragraph') {
-                  reset.minWords = 80
-                  reset.maxWords = 120
-                } else if (nextGenre === 'essay') {
-                  reset.minWords = 150
-                  reset.maxWords = 220
-                } else if (nextGenre === 'journal') {
-                  reset.minWords = 80
-                  reset.maxWords = 180
-                }
-                onChange({ ...value, ...reset })
-              }}
-            >
-              <option value="message">消息</option>
-              <option value="journal">日记</option>
-              <option value="email">邮件 / 书信</option>
-              <option value="paragraph">短段落（基础）</option>
-              <option value="essay">议论文 / 观点文</option>
-              <option value="dialogue">对话</option>
-              <option value="translation">中英互译</option>
-            </Select>
-            <p className="mt-1 text-[11px] leading-relaxed text-muted-foreground">
-              {value.genre === 'translation' && '中英互译，支持单句或篇章；学习者在原文下方填写目标语言译文，AI 会逐段反馈。'}
-              {value.genre === 'dialogue' && 'A↔B 对话，学习者填写 B 的台词。像 VN 练习一样，每轮给出中文提示引导回答方向。'}
-              {value.genre === 'message' && '简短社交消息，如短信、微信聊天。直接、口语化，通常 30-80 词。'}
-              {value.genre === 'journal' && '个人日记或周记，第一人称记录经历、感受和反思。语气自由。'}
-              {value.genre === 'email' && '邮件或书信，有明确收件人和沟通目的，注意称呼和结尾礼仪。'}
-              {value.genre === 'paragraph' && '只写一段：中心句 + 支撑细节。练基础结构，通常 80–120 词。正式雅思 Task 不要用这个。'}
-              {value.genre === 'essay' && '多段观点文：立场、理由、例子。课程议论文用这个；正式雅思写作请把话题类型改成「雅思写作」。'}
-            </p>
+        <CollapsibleContent className="border-t border-border/60 px-3 pb-3 pt-2.5">
+          <div className="grid gap-2.5 md:grid-cols-2">
+            <div className="space-y-1"><Label className="text-xs">情境描述</Label><Textarea value={value.situation ?? value.purpose ?? ''} onChange={(event) => onChange({ ...value, situation: event.target.value })} placeholder={isDialogue ? '例如：你和朋友 A 在咖啡店闲聊，A 问你周末有什么安排' : isMessage ? '例如：你约了同学周末看电影，但周六临时有事，需要发一条微信改期' : '例如：你是学生，收到社团活动延期通知，需要给组织者写邮件说明影响并建议新时间'} className="min-h-[4.5rem] resize-y text-sm" /></div>
+            <div className="space-y-1"><Label className="text-xs">写作要点（选填）</Label><Textarea value={requirements.join('\n')} onChange={(event) => onChange({ ...value, requirements: lines(event.target.value) })} placeholder={isDialogue ? '用自然的日常口语，不要太正式\n必要时给出具体信息（时间、地点等）' : isMessage ? '开门见山说明来意\n写清时间或原因\n提出明确下一步\n不要写成邮件称呼落款' : '说明相关背景\n完成明确的沟通动作\n覆盖指定细节'} className="min-h-[4.5rem] resize-y text-sm" /></div>
           </div>
-          {isTranslation ? (
-            <div className="col-span-2 flex flex-col justify-end rounded-lg border border-dashed border-border bg-muted/20 px-3 py-2.5 text-xs leading-5 text-muted-foreground">
-              翻译题按原文分段作答，不设总词数门槛；篇章题通过完成全部段落后提交。
-            </div>
-          ) : <>
-            <div className="flex flex-col gap-1">
-              <Label>最少词数</Label>
-              <Input type="number" min={20} value={value.minWords ?? defaultMinWords} onChange={(event) => onChange({ ...value, minWords: Number(event.target.value) })} />
-            </div>
-            <div className="flex flex-col gap-1">
-              <Label>最多词数</Label>
-              <Input type="number" min={20} value={value.maxWords ?? defaultMaxWords} onChange={(event) => onChange({ ...value, maxWords: Number(event.target.value) })} />
-            </div>
-          </>}
-        </div>
-        {!isTranslation && <div className="mt-3 grid gap-3 md:grid-cols-2">
-          <div className="space-y-1"><Label>情境描述</Label><Textarea value={value.situation ?? value.purpose ?? ''} onChange={(event) => onChange({ ...value, situation: event.target.value })} placeholder={isDialogue ? '例如：你和朋友 A 在咖啡店闲聊，A 问你周末有什么安排' : isMessage ? '例如：你约了同学周末看电影，但周六临时有事，需要发一条微信改期' : '例如：你是学生，收到社团活动延期通知，需要给组织者写邮件说明影响并建议新时间'} className="min-h-[5.5rem] resize-y" /></div>
-          <div className="space-y-1"><Label>写作要点（选填）</Label><Textarea value={requirements.join('\n')} onChange={(event) => onChange({ ...value, requirements: lines(event.target.value) })} placeholder={isDialogue ? '用自然的日常口语，不要太正式\n必要时给出具体信息（时间、地点等）' : isMessage ? '开门见山说明来意\n写清时间或原因\n提出明确下一步\n不要写成邮件称呼落款' : '说明相关背景\n完成明确的沟通动作\n覆盖指定细节'} className="min-h-[5.5rem] resize-y" /></div>
-        </div>}
         </CollapsibleContent>
       </Collapsible>
+      )}
 
       {/* ====== 对话模式专属 UI ====== */}
       {isTranslation ? (
@@ -623,6 +644,7 @@ function WritingFields({
           context={context}
           onApplyTeachingMarkdown={onApplyTeachingMarkdown}
           onChange={onChange}
+          assistant={writingAssistant}
         />
       ) : isDialogue ? (
         <>
@@ -843,18 +865,292 @@ function WritingFields({
 
       </div>
 
-      <WritingLearnerPhonePreview
-        value={value}
-        context={context}
-        isDialogue={isDialogue}
-        isTranslation={isTranslation}
-        turns={turns}
-      />
+      <div
+        className={cn(
+          'absolute inset-y-0 right-0 z-10 w-[19rem] bg-background transition-transform duration-300 ease-out',
+          previewOpen ? 'translate-x-0' : 'pointer-events-none translate-x-full',
+        )}
+      >
+        <WritingLearnerPhonePreview
+          value={value}
+          context={context}
+          isDialogue={isDialogue}
+          isTranslation={isTranslation}
+          turns={turns}
+          onClose={() => setPreviewOpen(false)}
+        />
+      </div>
+      {!previewOpen && (
+        <button
+          type="button"
+          onClick={() => setPreviewOpen(true)}
+          className="absolute right-0 top-1/2 z-20 flex -translate-y-1/2 flex-col items-center gap-1 rounded-l-md border border-r-0 border-border/70 bg-background px-1.5 py-3 text-[11px] font-medium text-muted-foreground shadow-sm hover:bg-muted/40 hover:text-foreground"
+          aria-label="展开考生视图"
+        >
+          <Eye className="size-3.5 text-primary" />
+          <span className="[writing-mode:vertical-rl]">考生视图</span>
+        </button>
+      )}
     </div>
   )
 }
 
 type TranslationSegment = { id: string; source: string; reference: string; hint?: string; referenceExplanation?: string }
+type TranslationTextView = 'zh' | 'en' | 'bilingual'
+
+function splitAlignedSentences(text: string): string[] {
+  const normalized = text.replace(/\r\n/g, '\n').trim()
+  if (!normalized) return []
+  const sentences: string[] = []
+  for (const block of normalized.split(/\n+/).map((item) => item.trim()).filter(Boolean)) {
+    const parts = block.match(/[^。！？!?；;]+[。！？!?；;]+["'”’」』)]*|[^。！？!?；;]+$/g)
+    if (parts?.length) sentences.push(...parts.map((item) => item.trim()).filter(Boolean))
+    else sentences.push(block)
+  }
+  return sentences
+}
+
+function joinAlignedSentences(parts: string[]): string {
+  return parts.map((item) => item.trim()).filter(Boolean).join('\n')
+}
+
+function LivePreviewMarkdownEditor({
+  value,
+  onChange,
+  placeholder,
+}: {
+  value: string
+  onChange: (value: string) => void
+  placeholder?: string
+}) {
+  const lines = value.length ? value.split('\n') : ['']
+  const [activeLine, setActiveLine] = useState<number | null>(value.trim() ? null : 0)
+  const inputRef = useRef<HTMLTextAreaElement>(null)
+  const pendingCaret = useRef<number | null>(null)
+
+  useEffect(() => {
+    if (activeLine == null) return
+    const el = inputRef.current
+    if (!el) return
+    el.style.height = '0px'
+    el.style.height = `${Math.max(el.scrollHeight, 24)}px`
+    el.focus()
+    const caret = pendingCaret.current
+    if (caret != null) {
+      el.setSelectionRange(caret, caret)
+      pendingCaret.current = null
+    }
+  }, [activeLine, value])
+
+  const commitLines = (nextLines: string[], nextActive: number | null, caret?: number) => {
+    pendingCaret.current = caret ?? null
+    setActiveLine(nextActive)
+    onChange(nextLines.join('\n'))
+  }
+
+  return (
+    <div
+      className="min-h-0 flex-1 overflow-y-auto"
+      onClick={() => {
+        if (activeLine == null) {
+          pendingCaret.current = (lines[lines.length - 1] ?? '').length
+          setActiveLine(Math.max(lines.length - 1, 0))
+        }
+      }}
+    >
+      {!value.trim() && activeLine == null && (
+        <p className="whitespace-pre-wrap text-sm leading-6 text-muted-foreground/45">{placeholder}</p>
+      )}
+      {lines.map((line, index) => {
+        if (activeLine === index) {
+          return (
+            <textarea
+              key={`edit-${index}`}
+              ref={inputRef}
+              value={line}
+              rows={1}
+              placeholder={index === 0 && !value.trim() ? placeholder : undefined}
+              className="block w-full resize-none overflow-hidden border-0 bg-transparent p-0 text-sm leading-6 text-foreground shadow-none outline-none ring-0 placeholder:text-muted-foreground/40"
+              onChange={(event) => {
+                const next = [...lines]
+                next[index] = event.target.value.replace(/\n/g, '')
+                commitLines(next, index)
+              }}
+              onKeyDown={(event) => {
+                const el = event.currentTarget
+                if (event.key === 'Enter') {
+                  event.preventDefault()
+                  const start = el.selectionStart ?? line.length
+                  const next = [...lines]
+                  next[index] = line.slice(0, start)
+                  next.splice(index + 1, 0, line.slice(start))
+                  commitLines(next, index + 1, 0)
+                  return
+                }
+                if (event.key === 'Backspace' && (el.selectionStart ?? 0) === 0 && (el.selectionEnd ?? 0) === 0 && index > 0) {
+                  event.preventDefault()
+                  const prev = lines[index - 1] ?? ''
+                  const next = [...lines]
+                  next[index - 1] = `${prev}${line}`
+                  next.splice(index, 1)
+                  commitLines(next, index - 1, prev.length)
+                  return
+                }
+                if (event.key === 'ArrowUp' && (el.selectionStart ?? 0) === 0 && index > 0) {
+                  event.preventDefault()
+                  pendingCaret.current = Math.min(el.selectionStart ?? 0, (lines[index - 1] ?? '').length)
+                  setActiveLine(index - 1)
+                  return
+                }
+                if (event.key === 'ArrowDown' && (el.selectionStart ?? 0) === line.length && index < lines.length - 1) {
+                  event.preventDefault()
+                  pendingCaret.current = Math.min(el.selectionStart ?? 0, (lines[index + 1] ?? '').length)
+                  setActiveLine(index + 1)
+                }
+              }}
+              onBlur={(event) => {
+                if (event.currentTarget.parentElement?.contains(event.relatedTarget as Node | null)) return
+                setActiveLine(null)
+              }}
+            />
+          )
+        }
+        return (
+          <button
+            key={`view-${index}`}
+            type="button"
+            className="block w-full cursor-text text-left"
+            onClick={(event) => {
+              event.stopPropagation()
+              pendingCaret.current = line.length
+              setActiveLine(index)
+            }}
+          >
+            {line.trim()
+              ? <MarkdownRenderer content={line} className="text-sm leading-6 prose-headings:my-0 prose-p:my-0 prose-ul:my-0 prose-ol:my-0 prose-li:my-0" />
+              : <span className="block h-6" />}
+          </button>
+        )
+      })}
+    </div>
+  )
+}
+
+function AutoGrowLine({
+  value,
+  onChange,
+  placeholder,
+  className,
+}: {
+  value: string
+  onChange: (value: string) => void
+  placeholder?: string
+  className?: string
+}) {
+  const ref = useRef<HTMLTextAreaElement>(null)
+  useEffect(() => {
+    const el = ref.current
+    if (!el) return
+    el.style.height = '0px'
+    el.style.height = `${el.scrollHeight}px`
+  }, [value])
+  return (
+    <textarea
+      ref={ref}
+      value={value}
+      rows={1}
+      onChange={(event) => onChange(event.target.value)}
+      placeholder={placeholder}
+      className={cn(
+        'block w-full resize-none overflow-hidden border-0 bg-transparent p-0 text-sm leading-6 shadow-none outline-none ring-0 placeholder:text-muted-foreground/40 focus:ring-0',
+        className,
+      )}
+    />
+  )
+}
+
+function TranslationTextEditor({
+  direction,
+  view,
+  source,
+  reference,
+  sourceLabel,
+  referenceLabel,
+  onChangeSource,
+  onChangeReference,
+}: {
+  direction: 'zh_to_en' | 'en_to_zh'
+  view: TranslationTextView
+  source: string
+  reference: string
+  sourceLabel: string
+  referenceLabel: string
+  onChangeSource: (value: string) => void
+  onChangeReference: (value: string) => void
+}) {
+  const chinese = direction === 'zh_to_en' ? source : reference
+  const english = direction === 'zh_to_en' ? reference : source
+  const setChinese = (next: string) => (direction === 'zh_to_en' ? onChangeSource(next) : onChangeReference(next))
+  const setEnglish = (next: string) => (direction === 'zh_to_en' ? onChangeReference(next) : onChangeSource(next))
+  const chineseLabel = direction === 'zh_to_en' ? sourceLabel : `${referenceLabel}（仅后台 / AI）`
+  const englishLabel = direction === 'zh_to_en' ? `${referenceLabel}（仅后台 / AI）` : sourceLabel
+  const zhSentences = splitAlignedSentences(chinese)
+  const enSentences = splitAlignedSentences(english)
+  const pairCount = Math.max(zhSentences.length, enSentences.length, 1)
+  const pairs = Array.from({ length: pairCount }, (_, index) => ({
+    zh: zhSentences[index] ?? '',
+    en: enSentences[index] ?? '',
+  }))
+
+  const updatePair = (index: number, patch: { zh?: string; en?: string }) => {
+    const next = pairs.map((pair, pairIndex) => pairIndex === index ? { ...pair, ...patch } : pair)
+    if (patch.zh !== undefined) setChinese(joinAlignedSentences(next.map((pair) => pair.zh)))
+    if (patch.en !== undefined) setEnglish(joinAlignedSentences(next.map((pair) => pair.en)))
+  }
+
+  if (view === 'zh' || view === 'en') {
+    const isZh = view === 'zh'
+    return (
+      <div className="flex min-h-0 flex-1 flex-col px-3 pb-2.5">
+        <p className="mb-1.5 shrink-0 text-[11px] text-muted-foreground">{isZh ? chineseLabel : englishLabel}</p>
+        <textarea
+          value={isZh ? chinese : english}
+          onChange={(event) => (isZh ? setChinese(event.target.value) : setEnglish(event.target.value))}
+          className="min-h-0 flex-1 resize-none border-0 bg-transparent p-0 text-sm leading-7 text-foreground outline-none placeholder:text-muted-foreground/40 focus:ring-0"
+          placeholder={isZh ? '输入中文' : 'Enter English'}
+        />
+      </div>
+    )
+  }
+
+  return (
+    <div className="min-h-0 flex-1 overflow-y-auto px-3 pb-3">
+      <div className="mb-2 flex items-center gap-3 text-[11px] text-muted-foreground">
+        <span>{chineseLabel}</span>
+        <span className="text-border">/</span>
+        <span>{englishLabel}</span>
+      </div>
+      <div className="space-y-3">
+        {pairs.map((pair, index) => (
+          <div key={index} className="min-w-0">
+            <AutoGrowLine
+              value={pair.zh}
+              onChange={(zh) => updatePair(index, { zh })}
+              placeholder="中文"
+              className="text-foreground"
+            />
+            <AutoGrowLine
+              value={pair.en}
+              onChange={(en) => updatePair(index, { en })}
+              placeholder="English"
+              className="mt-0.5 text-muted-foreground"
+            />
+          </div>
+        ))}
+      </div>
+    </div>
+  )
+}
 
 function DialogueSpeakerVoiceConfig({
   speaker,
@@ -880,20 +1176,31 @@ function TranslationFields({
   context,
   onApplyTeachingMarkdown,
   onChange,
+  assistant,
 }: {
   value: Record<string, any>
   sceneId: string
   context?: Props['draftContext']
   onApplyTeachingMarkdown?: (markdown: string) => void
   onChange: (value: Record<string, any>) => void
+  assistant?: ReactNode
 }) {
   const [generatingSupport, setGeneratingSupport] = useState(false)
   const [generatingTeachingDoc, setGeneratingTeachingDoc] = useState(false)
+  const [activeIndex, setActiveIndex] = useState(0)
+  const [hintOpen, setHintOpen] = useState(false)
+  const [textView, setTextView] = useState<'zh' | 'en' | 'bilingual'>('bilingual')
   const scope = value.scope === 'article' ? 'article' : 'sentence'
   const direction = value.direction === 'en_to_zh' ? 'en_to_zh' : 'zh_to_en'
   const segments: TranslationSegment[] = Array.isArray(value.segments) && value.segments.length
     ? value.segments
     : [{ id: 's1', source: '', reference: '', hint: '', referenceExplanation: '' }]
+  useEffect(() => {
+    setActiveIndex((current) => Math.min(current, Math.max(segments.length - 1, 0)))
+  }, [segments.length])
+  useEffect(() => {
+    setHintOpen(false)
+  }, [activeIndex])
   const updateSegment = (index: number, patch: Partial<TranslationSegment>) => {
     const next = segments.map((segment, itemIndex) => itemIndex === index ? { ...segment, ...patch } : segment)
     onChange({ ...value, segments: next, sourceText: next.map((segment) => segment.source).filter(Boolean).join('\n\n') })
@@ -970,92 +1277,215 @@ function TranslationFields({
     }
   }
 
-  return (
-    <div className="space-y-6">
-      <section className="space-y-3">
-        <SectionHeading icon={Languages} step="02" title="翻译方式" description="学习者阅读上层原文，并在下层横线式输入区写出目标语言译文。参考译文与见解只供后台和 AI 评估，不会在作答前显示。" />
-        <div className="grid gap-3 md:grid-cols-3">
-          <div className="space-y-1"><Label>翻译方向</Label><Select value={direction} onChange={(event) => onChange({ ...value, direction: event.target.value })}><option value="zh_to_en">中文 → 英文</option><option value="en_to_zh">英文 → 中文</option></Select></div>
-          <div className="space-y-1"><Label>练习范围</Label><Select value={scope} onChange={(event) => setScope(event.target.value as 'sentence' | 'article')}><option value="sentence">单个句子（一句短句）</option><option value="article">一篇短文（3–6 段）</option></Select><p className="text-[11px] leading-relaxed text-muted-foreground">{scope === 'sentence' ? '只生成一句，不要堆多个问题或对话。' : '生成一篇单一视角的连贯短文，再拆段；不要把问答糊成一大段。'}</p></div>
-          <div className="space-y-1"><Label>来源标题（选填）</Label><Input value={value.sourceTitle ?? ''} onChange={(event) => onChange({ ...value, sourceTitle: event.target.value })} placeholder="如：租房沟通" /></div>
-        </div>
-      </section>
+  const safeIndex = Math.min(activeIndex, Math.max(segments.length - 1, 0))
+  const activeSegment = segments[safeIndex]
+  const unitLabel = scope === 'article' ? '段' : '句'
+  const removeSegment = (index: number) => {
+    const next = segments.filter((_, itemIndex) => itemIndex !== index)
+    const fallback = next.length ? next : [{ id: 's1', source: '', reference: '', hint: '', referenceExplanation: '' }]
+    onChange({ ...value, segments: fallback, sourceText: fallback.map((item) => item.source).filter(Boolean).join('\n\n') })
+    setActiveIndex((current) => Math.min(current, fallback.length - 1))
+  }
 
-      <section className="space-y-3">
-        <div className="flex flex-wrap items-start justify-between gap-3">
-          <SectionHeading icon={FilePenLine} step="03" title={scope === 'article' ? '原文、参考译文与见解' : '原文、参考译文与见解'} description={scope === 'article' ? '每一项对应一段原文和下划线输入区。提示给学习者策略；见解给后台审阅与 AI 评估。' : '单句题只有一项。提示可给关键词或语法策略；见解用「结构 / 可借鉴表达 / 为什么这样写」。'} />
-          <div className="flex shrink-0 flex-wrap gap-2">
+  return (
+    <div className="flex min-h-0 flex-1 flex-col gap-2">
+      <div className="flex shrink-0 items-center gap-2">
+        <Label className="shrink-0 text-xs text-muted-foreground">来源标题</Label>
+        <Input value={value.sourceTitle ?? ''} onChange={(event) => onChange({ ...value, sourceTitle: event.target.value })} placeholder="选填，如：租房沟通" className="h-8 min-w-0 flex-1 text-sm" />
+      </div>
+      <div className="flex shrink-0 flex-wrap items-center gap-1.5">
+        <div className="w-[7.5rem]">
+          <Select value={direction} onChange={(event) => onChange({ ...value, direction: event.target.value })} className="h-8 text-xs" aria-label="翻译方向">
+            <option value="zh_to_en">中文 → 英文</option>
+            <option value="en_to_zh">英文 → 中文</option>
+          </Select>
+        </div>
+        <div className="w-[7.25rem]">
+          <Select value={scope} onChange={(event) => { setScope(event.target.value as 'sentence' | 'article'); setActiveIndex(0) }} className="h-8 text-xs" aria-label="练习范围">
+            <option value="sentence">单个句子</option>
+            <option value="article">一篇短文</option>
+          </Select>
+        </div>
+        <div className="ml-auto flex flex-wrap items-center gap-1.5">
+          {assistant}
+          <span title="根据当前原文生成教学文档，生成后到「教学文档」Tab 查看" className="inline-flex">
             <Button
               type="button"
               size="sm"
               variant="outline"
-              className="gap-1.5"
+              className="h-8 gap-1.5"
               disabled={generatingTeachingDoc || generatingSupport || segments.some((segment) => !segment.source.trim())}
               onClick={generateTranslationTeachingDocument}
             >
               {generatingTeachingDoc ? <Loader2 className="size-3.5 animate-spin" /> : <BookOpen className="size-3.5 text-primary" />}
               {generatingTeachingDoc ? '正在生成' : '教学文档'}
             </Button>
-            <Button type="button" size="sm" variant="outline" className="gap-1.5" disabled={generatingSupport || generatingTeachingDoc || !segments.some((segment) => segment.source.trim())} onClick={generateTranslationSupport}>
+          </span>
+          <span title="按已填写的原文，补全空着的参考译文、提示和见解；已有内容不会覆盖" className="inline-flex">
+            <Button type="button" size="sm" variant="outline" className="h-8 gap-1.5" disabled={generatingSupport || generatingTeachingDoc || !segments.some((segment) => segment.source.trim())} onClick={generateTranslationSupport}>
               {generatingSupport ? <Loader2 className="size-3.5 animate-spin" /> : <Sparkles className="size-3.5 text-primary" />}
-              {generatingSupport ? '正在补全' : 'AI 补全译文与见解'}
+              {generatingSupport ? '正在补全' : 'AI 补全'}
             </Button>
+          </span>
+        </div>
+      </div>
+
+      <div className="grid min-h-0 flex-1 grid-cols-[10.5rem_minmax(0,1fr)]">
+        <aside className="flex min-h-0 flex-col border-0 bg-muted/[0.12]">
+          <div className="flex h-8 shrink-0 items-center justify-between gap-1 px-2">
+            <p className="truncate text-[11px] text-muted-foreground">{scope === 'article' ? '段落' : '句子'} {segments.length}</p>
             {scope === 'article' && (
-              <Button type="button" size="sm" variant="outline" onClick={() => onChange({ ...value, segments: [...segments, emptySegment()] })}>
-                <Plus className="mr-1 size-3.5" />添加段落
+              <Button
+                type="button"
+                size="icon"
+                variant="ghost"
+                className="size-6 rounded-none"
+                title="添加段落"
+                onClick={() => {
+                  onChange({ ...value, segments: [...segments, emptySegment()] })
+                  setActiveIndex(segments.length)
+                }}
+              >
+                <Plus className="size-3" />
               </Button>
             )}
           </div>
-        </div>
-        <div className="space-y-3">
-          {segments.map((segment, index) => (
-            <div key={`${segment.id}-${index}`} className="rounded-xl border border-border/70 bg-muted/20 p-4">
-              <div className="mb-3 flex items-center gap-2">
-                <Badge variant="secondary">{scope === 'article' ? `第 ${index + 1} 段` : '翻译句'}</Badge>
-                {scope === 'article' && (
-                  <Button
-                    type="button"
-                    size="icon"
-                    variant="ghost"
-                    className="ml-auto size-8 text-muted-foreground hover:text-destructive"
-                    onClick={() => {
-                      const next = segments.filter((_, itemIndex) => itemIndex !== index)
-                      const fallback = next.length ? next : [{ id: 's1', source: '', reference: '', hint: '', referenceExplanation: '' }]
-                      onChange({ ...value, segments: fallback, sourceText: next.map((item) => item.source).filter(Boolean).join('\n\n') })
-                    }}
-                  >
-                    <Trash2 className="size-3.5" />
-                  </Button>
+          <div className="flex min-h-0 flex-1 flex-col overflow-y-auto">
+            {segments.map((segment, index) => {
+              const current = index === safeIndex
+              const hasSource = Boolean(segment.source.trim())
+              const hasExplanation = Boolean(segment.referenceExplanation?.trim())
+              const statusLabel = hasExplanation ? '有见解' : hasSource ? '待写见解' : '未填写'
+              return (
+                <button
+                  key={`${segment.id}-${index}`}
+                  type="button"
+                  aria-pressed={current}
+                  onClick={() => setActiveIndex(index)}
+                  className={cn(
+                    'w-full border-x-0 border-t-0 px-2 py-1.5 text-left outline-none transition-colors',
+                    current ? 'border-b-0 bg-primary/[0.08]' : 'border-b border-border/50 hover:bg-muted/40',
+                  )}
+                >
+                  <div className="flex items-center gap-1.5">
+                    <span className={cn('w-4 shrink-0 text-[11px] tabular-nums', current ? 'font-semibold text-primary' : 'text-muted-foreground')}>
+                      {String(index + 1).padStart(2, '0')}
+                    </span>
+                    <span
+                      title={statusLabel}
+                      className={cn(
+                        'ml-auto size-1.5 shrink-0 rounded-full',
+                        hasExplanation ? 'bg-emerald-500' : hasSource ? 'bg-amber-400' : 'bg-muted-foreground/30',
+                      )}
+                    />
+                  </div>
+                  <p className={cn('mt-0.5 line-clamp-2 pl-5 text-[11px] leading-4', current ? 'text-foreground' : 'text-muted-foreground')}>
+                    {segment.source.trim() || '未填写原文'}
+                  </p>
+                </button>
+              )
+            })}
+          </div>
+        </aside>
+
+        <section className="flex min-h-0 min-w-0 flex-col border-0 bg-background">
+          <div className="flex h-8 shrink-0 items-center justify-between gap-2 px-3">
+            <div className="flex min-w-0 items-center gap-2">
+              <span className="text-[11px] tabular-nums text-muted-foreground">{String(safeIndex + 1).padStart(2, '0')}</span>
+              <p className="truncate text-xs font-medium">
+                {scope === 'article' ? '原文与译文' : '本句'}
+              </p>
+              <span
+                className={cn(
+                  'size-1.5 shrink-0 rounded-full',
+                  activeSegment?.referenceExplanation?.trim() ? 'bg-emerald-500' : activeSegment?.source.trim() ? 'bg-amber-400' : 'bg-muted-foreground/30',
                 )}
-              </div>
-              <div className="grid gap-3 md:grid-cols-2">
-                <div className="space-y-1.5">
-                  <Label>{sourceLabel}</Label>
-                  <Textarea value={segment.source} onChange={(event) => updateSegment(index, { source: event.target.value })} className="min-h-24" placeholder={direction === 'zh_to_en' ? '请输入学习者需要翻译的中文原文' : 'Enter the English source text learners need to translate'} />
+                title={activeSegment?.referenceExplanation?.trim() ? '有见解' : activeSegment?.source.trim() ? '待写见解' : '未填写'}
+              />
+            </div>
+            <div className="flex shrink-0 items-center gap-1">
+              <Button type="button" size="sm" variant="ghost" className="h-6 gap-1 px-2 text-[11px]" disabled={safeIndex === 0} onClick={() => setActiveIndex(safeIndex - 1)}>
+                <ChevronLeft className="size-3.5" />上一{unitLabel}
+              </Button>
+              <span className="min-w-10 text-center text-[10px] tabular-nums text-muted-foreground">{safeIndex + 1}/{segments.length}</span>
+              <Button type="button" size="sm" variant="ghost" className="h-6 gap-1 px-2 text-[11px]" disabled={safeIndex >= segments.length - 1} onClick={() => setActiveIndex(safeIndex + 1)}>
+                下一{unitLabel}<ChevronRight className="size-3.5" />
+              </Button>
+              {scope === 'article' && (
+                <Button type="button" size="icon" variant="ghost" className="size-6 text-muted-foreground hover:text-destructive" onClick={() => removeSegment(safeIndex)}>
+                  <Trash2 className="size-3.5" />
+                </Button>
+              )}
+            </div>
+          </div>
+          {activeSegment && (
+            <div className="grid min-h-0 flex-1 grid-cols-[minmax(0,0.92fr)_minmax(0,1.08fr)] gap-0">
+              <div className="flex min-h-0 flex-col border-0">
+                <div className="flex shrink-0 items-center justify-between gap-2 px-3 py-2">
+                  <div className="flex rounded-md border border-border/70 bg-background p-0.5">
+                    {([
+                      ['zh', '纯中文'],
+                      ['en', '纯英文'],
+                      ['bilingual', '双语'],
+                    ] as const).map(([mode, label]) => (
+                      <Button
+                        key={mode}
+                        type="button"
+                        size="sm"
+                        variant={textView === mode ? 'secondary' : 'ghost'}
+                        className="h-6 px-2 text-[11px]"
+                        onClick={() => setTextView(mode)}
+                      >
+                        {label}
+                      </Button>
+                    ))}
+                  </div>
+                  <Popover open={hintOpen} onOpenChange={setHintOpen}>
+                    <PopoverTrigger asChild>
+                      <Button type="button" size="sm" variant="ghost" className={cn('h-6 gap-1 px-1.5 text-[11px]', activeSegment.hint?.trim() ? 'text-primary' : 'text-muted-foreground')}>
+                        <Lightbulb className="size-3" />
+                        提示
+                        {activeSegment.hint?.trim() ? <span className="size-1.5 rounded-full bg-primary" /> : null}
+                      </Button>
+                    </PopoverTrigger>
+                    <PopoverContent align="end" className="w-[min(22rem,calc(100vw-2rem))] space-y-2 p-3">
+                      <div>
+                        <p className="text-xs font-semibold">给考生的提示</p>
+                        <p className="mt-0.5 text-[11px] leading-4 text-muted-foreground">选填。考生点提示时看到，支持 Markdown。</p>
+                      </div>
+                      <Textarea
+                        value={activeSegment.hint ?? ''}
+                        onChange={(event) => updateSegment(safeIndex, { hint: event.target.value })}
+                        className="min-h-24 resize-y text-sm"
+                        placeholder="例如：先找主语和谓语；注意过去完成时"
+                      />
+                    </PopoverContent>
+                  </Popover>
                 </div>
-                <div className="space-y-1.5">
-                  <Label>{referenceLabel} <span className="text-muted-foreground">（仅后台 / AI）</span></Label>
-                  <Textarea value={segment.reference} onChange={(event) => updateSegment(index, { reference: event.target.value })} className="min-h-24" placeholder={direction === 'zh_to_en' ? '输入自然的英文参考译文' : '输入自然的中文参考译文'} />
-                </div>
+                <TranslationTextEditor
+                  direction={direction}
+                  view={textView}
+                  source={activeSegment.source}
+                  reference={activeSegment.reference}
+                  sourceLabel={sourceLabel}
+                  referenceLabel={referenceLabel}
+                  onChangeSource={(source) => updateSegment(safeIndex, { source })}
+                  onChangeReference={(reference) => updateSegment(safeIndex, { reference })}
+                />
               </div>
-              <div className="mt-3 space-y-1.5">
-                <Label>学习者提示（选填）</Label>
-                <Input value={segment.hint ?? ''} onChange={(event) => updateSegment(index, { hint: event.target.value })} placeholder="例如：先找主语和谓语；注意过去完成时，不要直接给出完整译文。" />
-              </div>
-              <div className="mt-3 space-y-1.5 rounded-lg border border-emerald-200/70 bg-emerald-50/30 p-3 dark:border-emerald-900/50 dark:bg-emerald-950/10">
-                <MarkdownEditor
-                  label="见解（Markdown）"
-                  value={segment.referenceExplanation ?? ''}
-                  onChange={(referenceExplanation) => updateSegment(index, { referenceExplanation })}
-                  height={200}
-                  preview="live"
-                  placeholder={'### 结构\n\n- 先译主干\n- 再补原因或细节\n\n### 可借鉴表达\n\n- **I would like to …**：礼貌表达意愿\n- **because …**：连接原因\n\n### 为什么这样写\n\n意思完整，语序自然，符合目标语言习惯。'}
+              <div className="flex min-h-0 flex-col border-0 bg-muted/[0.08] px-3 py-2.5">
+                <Label className="mb-1.5 shrink-0 text-xs">见解</Label>
+                <LivePreviewMarkdownEditor
+                  key={activeSegment.id}
+                  value={activeSegment.referenceExplanation ?? ''}
+                  onChange={(referenceExplanation) => updateSegment(safeIndex, { referenceExplanation })}
+                  placeholder={'### 结构\n- 先译主干\n- 再补原因或细节\n\n### 可借鉴表达\n- **I would like to …**：礼貌表达意愿'}
                 />
               </div>
             </div>
-          ))}
-        </div>
-      </section>
+          )}
+        </section>
+      </div>
     </div>
   )
 }
@@ -1181,29 +1611,19 @@ function ReadingFields({
             <PopoverTrigger asChild>
               <Button type="button" size="sm" variant="outline" className="h-8 gap-1.5"><Sparkles className="size-3.5 text-primary" />AI 命题助手</Button>
             </PopoverTrigger>
-            <PopoverContent align="end" className="w-[min(32rem,calc(100vw-2rem))] space-y-3 p-4">
-              <div className="flex items-start gap-3">
-                <span className="mt-0.5 grid size-7 shrink-0 place-items-center rounded-lg bg-primary text-primary-foreground"><Sparkles className="size-3.5" /></span>
-                <div className="min-w-0 flex-1">
-                  <div className="flex items-center justify-between gap-3">
-                    <p className="text-sm font-semibold">AI 命题助手</p>
-                    <label className="flex shrink-0 items-center gap-2 text-[11px] text-muted-foreground">
-                      <span className={cn(!isFormatMode && 'font-medium text-foreground')}>生成</span>
-                      <Switch checked={isFormatMode} onCheckedChange={(checked) => setAssistantMode(checked ? 'format' : 'generate')} aria-label="切换生成或排版导入" />
-                      <span className={cn(isFormatMode && 'font-medium text-foreground')}>排版导入</span>
-                    </label>
-                  </div>
-                  <p className="mt-0.5 text-xs leading-5 text-muted-foreground">
-                    {isFormatMode
-                      ? '粘贴已有原文、练习题和答案详解；AI 只负责清理断行、拆段排版，并把答案详解填入「原文证据」，不另编新题。'
-                      : '描述主题、难度和题型组合，AI 会生成英文短文 + 理解题（含原文证据）。生成后仍需人工审题。'}
-                  </p>
-                </div>
+            <PopoverContent align="end" className="w-[min(40rem,calc(100vw-2rem))] space-y-3 p-4">
+              <div className="flex items-center justify-between gap-3">
+                <p className="text-sm font-semibold">AI 命题助手</p>
+                <label className="flex shrink-0 items-center gap-2 text-[11px] text-muted-foreground">
+                  <span className={cn(!isFormatMode && 'font-medium text-foreground')}>生成</span>
+                  <Switch checked={isFormatMode} onCheckedChange={(checked) => setAssistantMode(checked ? 'format' : 'generate')} aria-label="切换生成或排版导入" />
+                  <span className={cn(isFormatMode && 'font-medium text-foreground')}>排版导入</span>
+                </label>
               </div>
               <Textarea
                 value={isFormatMode ? formatMaterial : generateInstruction}
                 onChange={(event) => (isFormatMode ? setFormatMaterial(event.target.value) : setGenerateInstruction(event.target.value))}
-                className={cn('resize-y', isFormatMode ? 'min-h-56' : 'min-h-28')}
+                className={cn('resize-y border-0 bg-muted/35 shadow-none focus-visible:ring-0', isFormatMode ? 'min-h-64' : 'min-h-52')}
                 maxLength={isFormatMode ? 20000 : 2000}
                 placeholder={isFormatMode
                   ? '粘贴完整内容，例如：英文原文段落 + Choose correct answers… 选择题 + 答案详解。断行、全角空格、[page] 标记都可以直接贴进来；详解会写入「原文证据」。'
