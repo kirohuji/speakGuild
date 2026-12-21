@@ -1,6 +1,6 @@
 import { useMemo, useState, useRef, useEffect, type ReactNode } from 'react'
 import { createPortal } from 'react-dom'
-import { BookOpen, CaseUpper, ClipboardCheck, Download, Eye, FilePenLine, FileText, Headphones, Languages, Lightbulb, Loader2, Minus, Plus, Scissors, Sparkles, Target, Trash2, Upload, Play, Pause, Clock, Music, FileAudio, GripVertical, Volume2, Split, ChevronDown, ChevronLeft, ChevronRight, X, Timer, History } from 'lucide-react'
+import { BookOpen, CaseUpper, ClipboardCheck, Download, Eye, FilePenLine, FileText, Headphones, Languages, Lightbulb, Loader2, Minus, Plus, Scissors, Sparkles, Trash2, Upload, Play, Pause, Clock, Music, FileAudio, GripVertical, Volume2, Split, ChevronLeft, ChevronRight, X, Timer, History } from 'lucide-react'
 import { toast } from 'sonner'
 import { MarkdownEditor } from '@/components/common/markdown-editor'
 import { MarkdownRenderer } from '@/components/common/markdown-renderer'
@@ -9,7 +9,6 @@ import { Button } from '@/components/ui/button'
 import { Dialog, DialogContent, DialogTitle } from '@/components/ui/dialog'
 import { Input } from '@/components/ui/input'
 import { Label } from '@/components/ui/label'
-import { Collapsible, CollapsibleContent, CollapsibleTrigger } from '@/components/ui/collapsible'
 import { Popover, PopoverContent, PopoverTrigger } from '@/components/ui/popover'
 import { Select } from '@/components/ui/select'
 import { Switch } from '@/components/ui/switch'
@@ -34,6 +33,7 @@ import {
 import { uploadFileToCosAndComplete } from '@/features/file-assets/api'
 import { adminTasksApi } from '../api-admin-tasks'
 import { listAiProviders, type AiProviderItem } from '../api-ai-models'
+import { joinAlignedSentences, splitAlignedSentences } from '../lib/translation-align'
 import { FileUploadField } from './file-upload-field'
 import { ReadingLearnerPhonePreview } from './reading-learner-phone-preview'
 import { WritingLearnerPhonePreview } from './writing-learner-phone-preview'
@@ -235,7 +235,6 @@ function WritingFields({
   const [generatingDialogueAudio, setGeneratingDialogueAudio] = useState(false)
   const [polishingDialogue, setPolishingDialogue] = useState(false)
   const [generatingTeachingDoc, setGeneratingTeachingDoc] = useState(false)
-  const [configOpen, setConfigOpen] = useState(false)
   const [dialogueVoiceConfigOpen, setDialogueVoiceConfigOpen] = useState(false)
   const [previewOpen, setPreviewOpen] = useState(false)
   const isDialogue = value.genre === 'dialogue'
@@ -264,7 +263,7 @@ function WritingFields({
       reset.sourceText = ''
       reset.segments = [{ id: 's1', source: '', reference: '', hint: '', referenceExplanation: '' }]
       reset.minWords = 0
-      reset.maxWords = 300
+      reset.maxWords = 500
     } else if (nextGenre === 'dialogue') {
       reset.questionMarkdown = undefined
       reset.candidateRole = undefined
@@ -595,7 +594,7 @@ function WritingFields({
       </PopoverTrigger>
       <PopoverContent align="end" className="w-[min(40rem,calc(100vw-2rem))] space-y-3 p-4">
         <p className="text-sm font-semibold">AI 命题助手</p>
-        <Textarea value={instruction} onChange={(event) => setInstruction(event.target.value)} className="min-h-52 resize-y border-0 bg-muted/35 shadow-none focus-visible:ring-0" maxLength={2000} placeholder={isTranslation ? '单句例：B1，中译英单句。主题：第一次租房。只要一句，如“这是我第一次租房。”\n篇章例：B1，中译英篇章。以租客视角写一则短留言，分 4 段：自我介绍、问水电、问押金、问入住时间。不要把房东回答塞进同一段。' : isDialogue ? '例如：两个学生在食堂讨论周末计划，A 邀请 B 去爬山，B 有事但想改天。' : isMessage ? '例如：B1，消息。约好周末看电影但周六有事，给同学发短消息改期，给两个新时间，像微信聊天，不要写成邮件。词数 40–70。' : isParagraph ? '例如：B1，短段落。介绍你最常去的一家咖啡店：先写中心句，再补位置、氛围和你喜欢它的一个原因。只写一段，80–120 词。' : isEssay ? '例如：B2，议论文。有人认为学生应多做兼职，你是否同意？写多段短文：明确立场、给出两个理由并各举一例。150–220 词。' : '例如：B1 学生收到学校社团延期通知，需要给组织者写一封邮件，说明影响、提出两个问题并建议新的时间。'} />
+        <Textarea value={instruction} onChange={(event) => setInstruction(event.target.value)} className="min-h-52 resize-y border-0 bg-muted/35 shadow-none focus-visible:ring-0" maxLength={2000} placeholder={isTranslation ? '单句例：B1，中译英单句。主题：第一次租房。只要一句，如“这是我第一次租房。”\n篇章例：B1，中译英篇章。写一篇 8 段日常日记：按一天顺序推进，每段 1–3 句，最后一段收束当天感受。不要把多件事塞进同一段。' : isDialogue ? '例如：两个学生在食堂讨论周末计划，A 邀请 B 去爬山，B 有事但想改天。' : isMessage ? '例如：B1，消息。约好周末看电影但周六有事，给同学发短消息改期，给两个新时间，像微信聊天，不要写成邮件。词数 40–70。' : isParagraph ? '例如：B1，短段落。介绍你最常去的一家咖啡店：先写中心句，再补位置、氛围和你喜欢它的一个原因。只写一段，80–120 词。' : isEssay ? '例如：B2，议论文。有人认为学生应多做兼职，你是否同意？写多段短文：明确立场、给出两个理由并各举一例。150–220 词。' : '例如：B1 学生收到学校社团延期通知，需要给组织者写一封邮件，说明影响、提出两个问题并建议新的时间。'} />
         <Button type="button" onClick={generateDraft} disabled={generating} size="sm" className="w-full">{generating ? <Loader2 className="mr-1.5 size-3.5 animate-spin" /> : <Sparkles className="mr-1.5 size-3.5" />}{generating ? '正在命题' : '生成完整题目'}</Button>
       </PopoverContent>
     </Popover>
@@ -605,35 +604,11 @@ function WritingFields({
     <div className="relative h-full min-h-0 overflow-hidden">
       {headerControlsEl ? createPortal(<div className="flex flex-wrap items-center justify-end gap-1.5">{headerControls}</div>, headerControlsEl) : null}
       <div className={cn(
-        'h-full min-h-0 min-w-0 transition-[padding] duration-300 ease-out',
+        'flex h-full min-h-0 min-w-0 flex-col transition-[padding] duration-300 ease-out',
         previewOpen && 'pr-[calc(19rem+0.75rem)]',
-        isTranslation ? 'flex min-h-0 flex-col' : 'space-y-3 overflow-y-auto',
       )}>
       {!headerControlsEl && !expectHeaderSlot && (
         <div className="flex flex-wrap items-center justify-end gap-1.5 rounded-xl border border-border/70 bg-muted/[0.16] px-3 py-2">{headerControls}</div>
-      )}
-      {isTranslation ? null : (
-      <Collapsible open={configOpen} onOpenChange={setConfigOpen} className="rounded-lg border border-border/70 bg-muted/[0.12]">
-        <div className="flex flex-wrap items-center gap-2 px-3 py-2">
-          <CollapsibleTrigger asChild>
-            <button type="button" className="flex min-w-0 items-center gap-2 text-left">
-              <span className="grid size-7 shrink-0 place-items-center rounded-lg bg-primary/10 text-primary"><FilePenLine className="size-3.5" /></span>
-              <div className="min-w-0">
-                <p className="text-sm font-semibold">情境与要点</p>
-                <p className="truncate text-[11px] text-muted-foreground">{configOpen ? '收起情境和写作要点' : '展开情境和写作要点'}</p>
-              </div>
-              <ChevronDown className={cn('size-4 shrink-0 text-muted-foreground transition-transform', configOpen && 'rotate-180')} />
-            </button>
-          </CollapsibleTrigger>
-          <div className="ml-auto">{writingAssistant}</div>
-        </div>
-        <CollapsibleContent className="border-t border-border/60 px-3 pb-3 pt-2.5">
-          <div className="grid gap-2.5 md:grid-cols-2">
-            <div className="space-y-1"><Label className="text-xs">情境描述</Label><Textarea value={value.situation ?? value.purpose ?? ''} onChange={(event) => onChange({ ...value, situation: event.target.value })} placeholder={isDialogue ? '例如：你和朋友 A 在咖啡店闲聊，A 问你周末有什么安排' : isMessage ? '例如：你约了同学周末看电影，但周六临时有事，需要发一条微信改期' : '例如：你是学生，收到社团活动延期通知，需要给组织者写邮件说明影响并建议新时间'} className="min-h-[4.5rem] resize-y text-sm" /></div>
-            <div className="space-y-1"><Label className="text-xs">写作要点（选填）</Label><Textarea value={requirements.join('\n')} onChange={(event) => onChange({ ...value, requirements: lines(event.target.value) })} placeholder={isDialogue ? '用自然的日常口语，不要太正式\n必要时给出具体信息（时间、地点等）' : isMessage ? '开门见山说明来意\n写清时间或原因\n提出明确下一步\n不要写成邮件称呼落款' : '说明相关背景\n完成明确的沟通动作\n覆盖指定细节'} className="min-h-[4.5rem] resize-y text-sm" /></div>
-          </div>
-        </CollapsibleContent>
-      </Collapsible>
       )}
 
       {/* ====== 对话模式专属 UI ====== */}
@@ -647,220 +622,36 @@ function WritingFields({
           assistant={writingAssistant}
         />
       ) : isDialogue ? (
-        <>
-          {/* 对话轮次 */}
-          <section className="flex flex-col gap-3">
-            <div className="flex items-start justify-between gap-3">
-              <SectionHeading icon={Target} step="02" title="对话轮次" description="每轮 A 先说一句话，学习者根据中文提示用英语填写 B 的回应；参考答案与见解仅供 AI 评估和后台审阅。" />
-              <div className="mt-1 flex shrink-0 flex-wrap justify-end gap-2">
-                <Button type="button" size="sm" variant="outline" onClick={exportDialogueMarkdown}>
-                  <Download data-icon="inline-start" />导出 Markdown
-                </Button>
-                <Button
-                  type="button"
-                  size="sm"
-                  variant="outline"
-                  className="gap-1.5"
-                  disabled={polishingDialogue || generatingTeachingDoc || !turns.length}
-                  onClick={polishDialogueMarkdown}
-                >
-                  {polishingDialogue ? <Loader2 className="size-3.5 animate-spin" /> : <Sparkles className="size-3.5 text-primary" />}
-                  {polishingDialogue ? '正在润色' : '润色对话'}
-                </Button>
-                <Button
-                  type="button"
-                  size="sm"
-                  variant="outline"
-                  className="gap-1.5"
-                  disabled={generatingTeachingDoc || polishingDialogue || !turns.length}
-                  onClick={generateDialogueTeachingDocument}
-                >
-                  {generatingTeachingDoc ? <Loader2 className="size-3.5 animate-spin" /> : <BookOpen className="size-3.5 text-primary" />}
-                  {generatingTeachingDoc ? '正在生成' : '教学文档'}
-                </Button>
-                <Button type="button" size="sm" variant="outline" className="gap-1.5" onClick={() => setDialogueVoiceConfigOpen((open) => !open)}>
-                  <Volume2 className="size-3.5 text-primary" />配置 A / B 声音
-                </Button>
-                <Button type="button" size="sm" variant="outline" className="gap-1.5" disabled={generatingDialogueAudio || !turns.length} onClick={generateMissingDialogueAudio}>
-                  {generatingDialogueAudio ? <Loader2 className="size-3.5 animate-spin" /> : <Volume2 className="size-3.5 text-primary" />}
-                  {generatingDialogueAudio ? '正在生成音频' : '一键生成缺失音频'}
-                </Button>
-                <Button type="button" size="sm" variant="outline" className="gap-1.5" disabled={generatingReferences || !turns.length} onClick={generateDialogueReferences}>
-                  {generatingReferences ? <Loader2 className="size-3.5 animate-spin" /> : <Sparkles className="size-3.5 text-primary" />}
-                  {generatingReferences ? '正在补全' : 'AI 补全答案与见解'}
-                </Button>
-              </div>
-            </div>
-            {dialogueVoiceConfigOpen && <div className="grid gap-3 rounded-xl border border-primary/20 bg-primary/[0.03] p-3 md:grid-cols-2"><DialogueSpeakerVoiceConfig speaker="A" config={dialogueAudio.a} onChange={(a) => onChange({ ...value, dialogueAudio: { ...dialogueAudio, a } })} /><DialogueSpeakerVoiceConfig speaker="B" config={dialogueAudio.b} onChange={(b) => onChange({ ...value, dialogueAudio: { ...dialogueAudio, b } })} /></div>}
-            <div className="flex flex-col gap-3">
-              {turns.map((turn, index) => (
-                <div key={index} className="flex items-start gap-3 rounded-lg border border-border/70 bg-muted/20 p-3">
-                  <span className="mt-2 grid size-6 shrink-0 place-items-center rounded-full bg-primary/10 text-xs font-semibold text-primary">{index + 1}</span>
-                  <div className="min-w-0 flex-1 space-y-2">
-                    <div className="flex items-center gap-2">
-                      <Badge variant="secondary" className="shrink-0 text-[10px]">A 说</Badge>
-                      <Input
-                        className="h-8 text-sm"
-                        value={turn.aText}
-                        onChange={(event) => {
-                          const next = [...turns]
-                          next[index] = { ...next[index], aText: event.target.value }
-                          onChange({ ...value, turns: next })
-                        }}
-                        placeholder="A 的台词（英文）"
-                      />
-                    </div>
-                    <VnLineAudioGenerator
-                      text={turn.aText}
-                      audioUrl={turn.aAudioUrl}
-                      speaker="A"
-                      characterTtsProvider={dialogueAudio.a?.provider}
-                      characterTtsModel={dialogueAudio.a?.model}
-                      characterTtsVoice={dialogueAudio.a?.voiceId}
-                      characterTtsParams={dialogueAudio.a?.params}
-                      storyKey={`writing:${sceneId}`}
-                      sceneName="dialogue"
-                      lineIndex={index * 2}
-                      onChange={(aAudioUrl) => {
-                        const next = [...turns]
-                        next[index] = { ...next[index], aAudioUrl }
-                        onChange({ ...value, turns: next })
-                      }}
-                      onTtsConfigChange={(a) => onChange({ ...value, dialogueAudio: { ...dialogueAudio, a } })}
-                      hideConfig
-                      customGenerate={dialogueAudio.a?.source === 'entts' ? (text) => generateEnttsLine(text, 'a', index * 2) : undefined}
-                    />
-                    <div className="flex items-start gap-2">
-                      <Badge variant="outline" className="mt-1.5 shrink-0 border-sky-200 text-[10px] text-sky-700 dark:border-sky-800 dark:text-sky-400">见解</Badge>
-                      <Textarea
-                        className="min-h-16 text-sm"
-                        value={turn.referenceExplanation ?? ''}
-                        onChange={(event) => {
-                          const next = [...turns]
-                          next[index] = { ...next[index], referenceExplanation: event.target.value }
-                          onChange({ ...value, turns: next })
-                        }}
-                        placeholder="解释这句答案用了什么句型、句块或词汇，以及为什么适合当前语境（仅 AI 评估和后台可见）"
-                      />
-                    </div>
-                    <div className="flex items-center gap-2">
-                      <Badge variant="outline" className="shrink-0 text-[10px]">B 提示</Badge>
-                      <Input
-                        className="h-8 text-sm"
-                        value={turn.hint}
-                        onChange={(event) => {
-                          const next = [...turns]
-                          next[index] = { ...next[index], hint: event.target.value }
-                          onChange({ ...value, turns: next })
-                        }}
-                        placeholder="中文提示，告诉学习者 B 应该回复什么"
-                      />
-                    </div>
-                    <VnLineAudioGenerator
-                      text={turn.referenceAnswer ?? ''}
-                      audioUrl={turn.referenceAudioUrl}
-                      speaker="B · 参考回复"
-                      characterTtsProvider={dialogueAudio.b?.provider}
-                      characterTtsModel={dialogueAudio.b?.model}
-                      characterTtsVoice={dialogueAudio.b?.voiceId}
-                      characterTtsParams={dialogueAudio.b?.params}
-                      storyKey={`writing:${sceneId}`}
-                      sceneName="dialogue"
-                      lineIndex={index * 2 + 1}
-                      onChange={(referenceAudioUrl) => {
-                        const next = [...turns]
-                        next[index] = { ...next[index], referenceAudioUrl }
-                        onChange({ ...value, turns: next })
-                      }}
-                      onTtsConfigChange={(b) => onChange({ ...value, dialogueAudio: { ...dialogueAudio, b } })}
-                      hideConfig
-                      customGenerate={dialogueAudio.b?.source === 'entts' ? (text) => generateEnttsLine(text, 'b', index * 2 + 1) : undefined}
-                    />
-                    <div className="flex items-center gap-2">
-                      <Badge variant="outline" className="shrink-0 border-emerald-200 text-[10px] text-emerald-700 dark:border-emerald-800 dark:text-emerald-400">参考答案</Badge>
-                      <Input
-                        className="h-8 text-sm"
-                        value={turn.referenceAnswer ?? ''}
-                        onChange={(event) => {
-                          const next = [...turns]
-                          next[index] = { ...next[index], referenceAnswer: event.target.value }
-                          onChange({ ...value, turns: next })
-                        }}
-                        placeholder="B 的自然英文参考回复（仅 AI 评估可见）"
-                      />
-                    </div>
-                  </div>
-                  <Button
-                    size="icon"
-                    variant="ghost"
-                    className="mt-1 size-7 shrink-0 text-muted-foreground hover:text-destructive"
-                    onClick={() => {
-                      const next = turns.filter((_, i) => i !== index)
-                      onChange({ ...value, turns: next })
-                    }}
-                  >
-                    <Trash2 className="size-3.5" />
-                  </Button>
-                </div>
-              ))}
-              <Button
-                variant="outline"
-                size="sm"
-                className="gap-1.5"
-                onClick={() => onChange({ ...value, turns: [...turns, { aText: '', hint: '', referenceAnswer: '', referenceExplanation: '' }] })}
-              >
-                <Plus className="size-3.5" />添加一轮对话
-              </Button>
-            </div>
-          </section>
-
-        </>
+        <DialogueWritingFields
+          value={value}
+          sceneId={sceneId}
+          onChange={onChange}
+          assistant={writingAssistant}
+          dialogueVoiceConfigOpen={dialogueVoiceConfigOpen}
+          onToggleVoiceConfig={() => setDialogueVoiceConfigOpen((open) => !open)}
+          generatingReferences={generatingReferences}
+          generatingDialogueAudio={generatingDialogueAudio}
+          polishingDialogue={polishingDialogue}
+          generatingTeachingDoc={generatingTeachingDoc}
+          onExportMarkdown={exportDialogueMarkdown}
+          onPolish={polishDialogueMarkdown}
+          onGenerateTeachingDoc={generateDialogueTeachingDocument}
+          onGenerateAudio={generateMissingDialogueAudio}
+          onGenerateReferences={generateDialogueReferences}
+          generateEnttsLine={generateEnttsLine}
+        />
       ) : (
-        <>
-          {/* ====== 非对话模式：题目 + 情境 + 要点 + 评分 ====== */}
-          {/* 题目 */}
-          <section className="flex flex-col gap-3">
-            <div className="flex items-start justify-between gap-3">
-              <SectionHeading icon={FilePenLine} step="02" title="题目" description="这是考生真正作答的题目正文；支持 Markdown、表格与图片。" />
-              <Button
-                type="button"
-                size="sm"
-                variant="outline"
-                className="mt-1 shrink-0 gap-1.5"
-                disabled={generatingTeachingDoc || generatingSupport || String(value.questionMarkdown ?? '').trim().length < 40}
-                onClick={generateWritingTeachingDocument}
-              >
-                {generatingTeachingDoc ? <Loader2 className="size-3.5 animate-spin" /> : <BookOpen className="size-3.5 text-primary" />}
-                {generatingTeachingDoc ? '正在生成' : '教学文档'}
-              </Button>
-            </div>
-            <MarkdownEditor
-              label="题目正文"
-              value={value.questionMarkdown ?? ''}
-              onChange={(questionMarkdown) => onChange({ ...value, questionMarkdown })}
-              height={360}
-              preview="live"
-              placeholder={'## Writing Task\n\n请阅读材料并完成写作。\n\n**要求：**\n\n- 明确表达观点\n- 使用材料中的信息支持回答'}
-            />
-          </section>
-
-          <section className="flex flex-col gap-3 rounded-xl border border-emerald-200/70 bg-emerald-50/30 p-4 dark:border-emerald-900/50 dark:bg-emerald-950/10">
-            <div className="flex flex-wrap items-start justify-between gap-3"><div><p className="text-sm font-semibold">参考答案与见解</p><p className="mt-1 text-xs leading-5 text-muted-foreground">仅供后台审阅与 AI 评估；参考答案和见解都不会出现在考生题目中。</p></div><Button type="button" size="sm" variant="outline" className="gap-1.5" disabled={generatingSupport || !String(value.questionMarkdown ?? '').trim()} onClick={generateWritingSupport}>{generatingSupport ? <Loader2 className="size-3.5 animate-spin" /> : <Sparkles className="size-3.5 text-primary" />}{generatingSupport ? '正在补全' : 'AI 补全答案与见解'}</Button></div>
-            <div className="grid gap-3"><MarkdownEditor label="英文参考答案（Markdown）" value={value.referenceAnswer ?? ''} onChange={(referenceAnswer) => onChange({ ...value, referenceAnswer })} height={260} preview="live" placeholder={isMessage ? 'Hey Alex, sorry I can\'t make the movie this weekend — something came up on Saturday.\nCan we do next Sunday afternoon, or next weekend? Tell me what works for you!' : '## Reference Answer\n\nWrite a complete, natural English response here.'} /><MarkdownEditor label="见解（Markdown）" value={value.referenceExplanation ?? ''} onChange={(referenceExplanation) => onChange({ ...value, referenceExplanation })} height={260} preview="live" placeholder={isMessage ? '### 结构\n\n- 先道歉并说明改期\n- 再给两个可选时间\n- 最后请对方回复\n\n### 可借鉴表达\n\n- **something came up**：自然说明有事\n- **Can we do …?**：提出改期\n\n### 为什么这样写\n\n短、直接、像微信，没有邮件称呼和落款。' : '### 结构\n\n- 开头点明经历\n- 按时间顺序推进\n- 结尾收束感受或愿望\n\n### 可借鉴表达\n\n- **took off / landed**：描述飞行过程\n- **I was nervous, but …**：写出感受变化\n\n### 为什么这样写\n\n时间线清楚，细节支撑感受，结尾有认识。'} /></div>
-          </section>
-
-          {/* 评分标准（仅正式文体显示） */}
-          {isFormal && (
-            <section className="flex flex-col gap-3">
-              <SectionHeading icon={ClipboardCheck} step="03" title="评分标准" description="用于 AI 反馈参考，不展示给考生。" />
-              <Textarea
-                value={(value.rubric ?? ['任务完成', '结构与衔接', '词汇与表达', '语法准确性', '语域与得体性']).join('\n')}
-                onChange={(event) => onChange({ ...value, rubric: lines(event.target.value) })}
-                className="min-h-20"
-              />
-            </section>
-          )}
-        </>
+        <ProseWritingFields
+          value={value}
+          onChange={onChange}
+          assistant={writingAssistant}
+          isMessage={isMessage}
+          isFormal={isFormal}
+          generatingSupport={generatingSupport}
+          generatingTeachingDoc={generatingTeachingDoc}
+          onGenerateSupport={generateWritingSupport}
+          onGenerateTeachingDoc={generateWritingTeachingDocument}
+        />
       )}
 
       </div>
@@ -897,22 +688,6 @@ function WritingFields({
 
 type TranslationSegment = { id: string; source: string; reference: string; hint?: string; referenceExplanation?: string }
 type TranslationTextView = 'zh' | 'en' | 'bilingual'
-
-function splitAlignedSentences(text: string): string[] {
-  const normalized = text.replace(/\r\n/g, '\n').trim()
-  if (!normalized) return []
-  const sentences: string[] = []
-  for (const block of normalized.split(/\n+/).map((item) => item.trim()).filter(Boolean)) {
-    const parts = block.match(/[^。！？!?；;]+[。！？!?；;]+["'”’」』)]*|[^。！？!?；;]+$/g)
-    if (parts?.length) sentences.push(...parts.map((item) => item.trim()).filter(Boolean))
-    else sentences.push(block)
-  }
-  return sentences
-}
-
-function joinAlignedSentences(parts: string[]): string {
-  return parts.map((item) => item.trim()).filter(Boolean).join('\n')
-}
 
 function LivePreviewMarkdownEditor({
   value,
@@ -1094,8 +869,8 @@ function TranslationTextEditor({
   const setEnglish = (next: string) => (direction === 'zh_to_en' ? onChangeReference(next) : onChangeSource(next))
   const chineseLabel = direction === 'zh_to_en' ? sourceLabel : `${referenceLabel}（仅后台 / AI）`
   const englishLabel = direction === 'zh_to_en' ? `${referenceLabel}（仅后台 / AI）` : sourceLabel
-  const zhSentences = splitAlignedSentences(chinese)
-  const enSentences = splitAlignedSentences(english)
+  const zhSentences = splitAlignedSentences(chinese, 'zh')
+  const enSentences = splitAlignedSentences(english, 'en')
   const pairCount = Math.max(zhSentences.length, enSentences.length, 1)
   const pairs = Array.from({ length: pairCount }, (_, index) => ({
     zh: zhSentences[index] ?? '',
@@ -1166,6 +941,526 @@ function DialogueSpeakerVoiceConfig({
     <div className="min-w-0">
       <div className="mb-2 flex items-center justify-between gap-2"><p className="text-xs font-semibold text-foreground">{speaker} 的声音（所有 {speaker} 台词一致）</p><Select value={source} onChange={(event) => onChange({ ...config, source: event.target.value })} className="h-8 w-32 text-xs"><option value="model">模型 TTS</option><option value="entts">免费 ENTTS</option></Select></div>
       {source === 'entts' ? <div className="grid grid-cols-2 gap-2 rounded-md border border-border bg-background p-3"><label className="space-y-1"><span className="text-[11px] text-muted-foreground">口音</span><Select value={config?.enttsAccent === 'uk' ? 'uk' : 'us'} onChange={(event) => onChange({ ...config, source: 'entts', enttsAccent: event.target.value })} className="h-8 text-xs"><option value="us">美式英语</option><option value="uk">英式英语</option></Select></label><label className="space-y-1"><span className="text-[11px] text-muted-foreground">性别</span><Select value={config?.enttsGender === 'male' ? 'male' : 'female'} onChange={(event) => onChange({ ...config, source: 'entts', enttsGender: event.target.value })} className="h-8 text-xs"><option value="female">女声</option><option value="male">男声</option></Select></label><p className="col-span-2 text-[11px] leading-4 text-muted-foreground">复用词典例句的 ENTTS 免费音频生成；一键生成会为该角色的所有缺失台词使用此口音和性别。</p></div> : <VnLineAudioGenerator text="voice configuration" speaker={speaker} configOnly characterTtsProvider={config?.provider} characterTtsModel={config?.model} characterTtsVoice={config?.voiceId} characterTtsParams={config?.params} onChange={() => undefined} onTtsConfigChange={(next) => onChange({ ...config, ...next, source: 'model' })} />}
+    </div>
+  )
+}
+
+type DialogueWritingView = 'a' | 'b' | 'split'
+
+function DialogueWritingFields({
+  value,
+  sceneId,
+  onChange,
+  assistant,
+  dialogueVoiceConfigOpen,
+  onToggleVoiceConfig,
+  generatingReferences,
+  generatingDialogueAudio,
+  polishingDialogue,
+  generatingTeachingDoc,
+  onExportMarkdown,
+  onPolish,
+  onGenerateTeachingDoc,
+  onGenerateAudio,
+  onGenerateReferences,
+  generateEnttsLine,
+}: {
+  value: Record<string, any>
+  sceneId: string
+  onChange: (value: Record<string, any>) => void
+  assistant?: ReactNode
+  dialogueVoiceConfigOpen: boolean
+  onToggleVoiceConfig: () => void
+  generatingReferences: boolean
+  generatingDialogueAudio: boolean
+  polishingDialogue: boolean
+  generatingTeachingDoc: boolean
+  onExportMarkdown: () => void
+  onPolish: () => void
+  onGenerateTeachingDoc: () => void
+  onGenerateAudio: () => void
+  onGenerateReferences: () => void
+  generateEnttsLine: (text: string, speaker: 'a' | 'b', lineIndex: number) => Promise<string>
+}) {
+  const [activeIndex, setActiveIndex] = useState(0)
+  const [textView, setTextView] = useState<DialogueWritingView>('split')
+  const [requirementsOpen, setRequirementsOpen] = useState(false)
+  const turns: DialogueTurn[] = value.turns ?? []
+  const dialogueAudio = value.dialogueAudio ?? {}
+  const requirements: string[] = value.requirements ?? []
+  useEffect(() => {
+    setActiveIndex((current) => Math.min(current, Math.max(turns.length - 1, 0)))
+  }, [turns.length])
+  const safeIndex = Math.min(activeIndex, Math.max(turns.length - 1, 0))
+  const activeTurn = turns[safeIndex]
+  const updateTurn = (index: number, patch: Partial<DialogueTurn>) => {
+    onChange({ ...value, turns: turns.map((turn, itemIndex) => itemIndex === index ? { ...turn, ...patch } : turn) })
+  }
+  const addTurn = () => {
+    onChange({ ...value, turns: [...turns, { aText: '', hint: '', referenceAnswer: '', referenceExplanation: '' }] })
+    setActiveIndex(turns.length)
+  }
+  const removeTurn = (index: number) => {
+    const next = turns.filter((_, itemIndex) => itemIndex !== index)
+    onChange({ ...value, turns: next })
+    setActiveIndex((current) => Math.min(current, Math.max(next.length - 1, 0)))
+  }
+  const busy = polishingDialogue || generatingTeachingDoc || generatingReferences || generatingDialogueAudio
+
+  return (
+    <div className="flex min-h-0 flex-1 flex-col gap-2">
+      <div className="flex shrink-0 items-start gap-2">
+        <Label className="mt-2 shrink-0 text-xs text-muted-foreground">情境</Label>
+        <Textarea
+          value={value.situation ?? value.purpose ?? ''}
+          onChange={(event) => onChange({ ...value, situation: event.target.value })}
+          placeholder="例如：你和朋友 A 在咖啡店闲聊，A 问你周末有什么安排"
+          className="min-h-[4.5rem] min-w-0 flex-1 resize-y text-sm"
+        />
+      </div>
+      <div className="flex shrink-0 flex-wrap items-center gap-1.5">
+        <Popover open={requirementsOpen} onOpenChange={setRequirementsOpen}>
+          <PopoverTrigger asChild>
+            <Button type="button" size="sm" variant="outline" className={cn('h-8 gap-1.5 text-xs', requirements.length ? 'text-primary' : 'text-muted-foreground')}>
+              <Lightbulb className="size-3.5" />
+              写作要点
+              {requirements.length ? <span className="size-1.5 rounded-full bg-primary" /> : null}
+            </Button>
+          </PopoverTrigger>
+          <PopoverContent align="start" className="w-[min(40rem,calc(100vw-2rem))] space-y-3 p-4">
+            <div>
+              <p className="text-sm font-semibold">写作要点（选填）</p>
+              <p className="mt-0.5 text-xs leading-5 text-muted-foreground">给考生的可观察要求，每行一条。</p>
+            </div>
+            <Textarea
+              value={requirements.join('\n')}
+              onChange={(event) => onChange({ ...value, requirements: lines(event.target.value) })}
+              className="min-h-52 resize-y text-sm"
+              placeholder={'用自然的日常口语，不要太正式\n必要时给出具体信息（时间、地点等）'}
+            />
+          </PopoverContent>
+        </Popover>
+        <div className="ml-auto flex flex-wrap items-center gap-1.5">
+          {assistant}
+          <Button type="button" size="sm" variant="outline" className="h-8 gap-1.5" onClick={onExportMarkdown}>
+            <Download className="size-3.5" />导出
+          </Button>
+          <Button type="button" size="sm" variant="outline" className="h-8 gap-1.5" disabled={busy || !turns.length} onClick={onPolish}>
+            {polishingDialogue ? <Loader2 className="size-3.5 animate-spin" /> : <Sparkles className="size-3.5 text-primary" />}
+            {polishingDialogue ? '正在润色' : '润色'}
+          </Button>
+          <Button type="button" size="sm" variant="outline" className="h-8 gap-1.5" disabled={busy || !turns.length} onClick={onGenerateTeachingDoc}>
+            {generatingTeachingDoc ? <Loader2 className="size-3.5 animate-spin" /> : <BookOpen className="size-3.5 text-primary" />}
+            {generatingTeachingDoc ? '正在生成' : '教学文档'}
+          </Button>
+          <Button type="button" size="sm" variant="outline" className="h-8 gap-1.5" onClick={onToggleVoiceConfig}>
+            <Volume2 className="size-3.5 text-primary" />声音
+          </Button>
+          <Button type="button" size="sm" variant="outline" className="h-8 gap-1.5" disabled={generatingDialogueAudio || !turns.length} onClick={onGenerateAudio}>
+            {generatingDialogueAudio ? <Loader2 className="size-3.5 animate-spin" /> : <Volume2 className="size-3.5 text-primary" />}
+            {generatingDialogueAudio ? '正在生成' : '补全音频'}
+          </Button>
+          <Button type="button" size="sm" variant="outline" className="h-8 gap-1.5" disabled={generatingReferences || !turns.length} onClick={onGenerateReferences}>
+            {generatingReferences ? <Loader2 className="size-3.5 animate-spin" /> : <Sparkles className="size-3.5 text-primary" />}
+            {generatingReferences ? '正在补全' : 'AI 补全'}
+          </Button>
+        </div>
+      </div>
+      {dialogueVoiceConfigOpen && (
+        <div className="grid shrink-0 gap-3 bg-muted/[0.12] p-3 md:grid-cols-2">
+          <DialogueSpeakerVoiceConfig speaker="A" config={dialogueAudio.a} onChange={(a) => onChange({ ...value, dialogueAudio: { ...dialogueAudio, a } })} />
+          <DialogueSpeakerVoiceConfig speaker="B" config={dialogueAudio.b} onChange={(b) => onChange({ ...value, dialogueAudio: { ...dialogueAudio, b } })} />
+        </div>
+      )}
+
+      <div className="grid min-h-0 flex-1 grid-cols-[10.5rem_minmax(0,1fr)]">
+        <aside className="flex min-h-0 flex-col border-0 bg-muted/[0.12]">
+          <div className="flex h-8 shrink-0 items-center justify-between gap-1 px-2">
+            <p className="truncate text-[11px] text-muted-foreground">轮次 {turns.length}</p>
+            <Button type="button" size="icon" variant="ghost" className="size-6 rounded-none" title="添加一轮对话" onClick={addTurn}>
+              <Plus className="size-3" />
+            </Button>
+          </div>
+          <div className="flex min-h-0 flex-1 flex-col overflow-y-auto">
+            {turns.length ? turns.map((turn, index) => {
+              const current = index === safeIndex
+              const hasLine = Boolean(turn.aText.trim())
+              const hasExplanation = Boolean(turn.referenceExplanation?.trim())
+              const statusLabel = hasExplanation ? '有见解' : hasLine ? '待写见解' : '未填写'
+              return (
+                <button
+                  key={`turn-${index}`}
+                  type="button"
+                  aria-pressed={current}
+                  onClick={() => setActiveIndex(index)}
+                  className={cn(
+                    'w-full border-x-0 border-t-0 px-2 py-1.5 text-left outline-none transition-colors',
+                    current ? 'border-b-0 bg-primary/[0.08]' : 'border-b border-border/50 hover:bg-muted/40',
+                  )}
+                >
+                  <div className="flex items-center gap-1.5">
+                    <span className={cn('w-4 shrink-0 text-[11px] tabular-nums', current ? 'font-semibold text-primary' : 'text-muted-foreground')}>
+                      {String(index + 1).padStart(2, '0')}
+                    </span>
+                    <span
+                      title={statusLabel}
+                      className={cn(
+                        'ml-auto size-1.5 shrink-0 rounded-full',
+                        hasExplanation ? 'bg-emerald-500' : hasLine ? 'bg-amber-400' : 'bg-muted-foreground/30',
+                      )}
+                    />
+                  </div>
+                  <p className={cn('mt-0.5 line-clamp-2 pl-5 text-[11px] leading-4', current ? 'text-foreground' : 'text-muted-foreground')}>
+                    {turn.aText.trim() || '未填写 A 台词'}
+                  </p>
+                </button>
+              )
+            }) : (
+              <p className="px-2 py-3 text-[11px] leading-4 text-muted-foreground">还没有对话轮次</p>
+            )}
+          </div>
+        </aside>
+
+        <section className="flex min-h-0 min-w-0 flex-col border-0 bg-background">
+          <div className="flex h-8 shrink-0 items-center justify-between gap-2 px-3">
+            <div className="flex min-w-0 items-center gap-2">
+              <span className="text-[11px] tabular-nums text-muted-foreground">{turns.length ? String(safeIndex + 1).padStart(2, '0') : '—'}</span>
+              <p className="truncate text-xs font-medium">本轮对话</p>
+              <span
+                className={cn(
+                  'size-1.5 shrink-0 rounded-full',
+                  activeTurn?.referenceExplanation?.trim() ? 'bg-emerald-500' : activeTurn?.aText.trim() ? 'bg-amber-400' : 'bg-muted-foreground/30',
+                )}
+                title={activeTurn?.referenceExplanation?.trim() ? '有见解' : activeTurn?.aText.trim() ? '待写见解' : '未填写'}
+              />
+            </div>
+            <div className="flex shrink-0 items-center gap-1">
+              <Button type="button" size="sm" variant="ghost" className="h-6 gap-1 px-2 text-[11px]" disabled={safeIndex === 0 || !turns.length} onClick={() => setActiveIndex(safeIndex - 1)}>
+                <ChevronLeft className="size-3.5" />上一轮
+              </Button>
+              <span className="min-w-10 text-center text-[10px] tabular-nums text-muted-foreground">{turns.length ? `${safeIndex + 1}/${turns.length}` : '0/0'}</span>
+              <Button type="button" size="sm" variant="ghost" className="h-6 gap-1 px-2 text-[11px]" disabled={!turns.length || safeIndex >= turns.length - 1} onClick={() => setActiveIndex(safeIndex + 1)}>
+                下一轮<ChevronRight className="size-3.5" />
+              </Button>
+              <Button type="button" size="icon" variant="ghost" className="size-6 text-muted-foreground hover:text-destructive" disabled={!turns.length} onClick={() => removeTurn(safeIndex)}>
+                <Trash2 className="size-3.5" />
+              </Button>
+            </div>
+          </div>
+          {activeTurn ? (
+            <div className="grid min-h-0 flex-1 grid-cols-[minmax(0,0.92fr)_minmax(0,1.08fr)] gap-0">
+              <div className="flex min-h-0 flex-col border-0">
+                <div className="flex shrink-0 items-center justify-between gap-2 px-3 py-2">
+                  <div className="flex rounded-md border border-border/70 bg-background p-0.5">
+                    {([
+                      ['a', 'A 说'],
+                      ['b', 'B 回应'],
+                      ['split', '对照'],
+                    ] as const).map(([mode, label]) => (
+                      <Button
+                        key={mode}
+                        type="button"
+                        size="sm"
+                        variant={textView === mode ? 'secondary' : 'ghost'}
+                        className="h-6 px-2 text-[11px]"
+                        onClick={() => setTextView(mode)}
+                      >
+                        {label}
+                      </Button>
+                    ))}
+                  </div>
+                </div>
+                <div className="flex min-h-0 flex-1 flex-col gap-3 overflow-y-auto px-3 pb-2.5">
+                  {(textView === 'a' || textView === 'split') && (
+                    <div className="flex flex-col gap-2">
+                      <p className="text-[11px] text-muted-foreground">A 说（考生可见）</p>
+                      <Textarea
+                        value={activeTurn.aText}
+                        onChange={(event) => updateTurn(safeIndex, { aText: event.target.value })}
+                        className="min-h-20 resize-y text-sm"
+                        placeholder="A 的台词（英文）"
+                      />
+                      <VnLineAudioGenerator
+                        text={activeTurn.aText}
+                        audioUrl={activeTurn.aAudioUrl}
+                        speaker="A"
+                        characterTtsProvider={dialogueAudio.a?.provider}
+                        characterTtsModel={dialogueAudio.a?.model}
+                        characterTtsVoice={dialogueAudio.a?.voiceId}
+                        characterTtsParams={dialogueAudio.a?.params}
+                        storyKey={`writing:${sceneId}`}
+                        sceneName="dialogue"
+                        lineIndex={safeIndex * 2}
+                        onChange={(aAudioUrl) => updateTurn(safeIndex, { aAudioUrl })}
+                        onTtsConfigChange={(a) => onChange({ ...value, dialogueAudio: { ...dialogueAudio, a } })}
+                        hideConfig
+                        customGenerate={dialogueAudio.a?.source === 'entts' ? (text) => generateEnttsLine(text, 'a', safeIndex * 2) : undefined}
+                      />
+                    </div>
+                  )}
+                  {(textView === 'b' || textView === 'split') && (
+                    <div className="flex flex-col gap-2">
+                      <p className="text-[11px] text-muted-foreground">B 提示（考生可见）</p>
+                      <Textarea
+                        value={activeTurn.hint}
+                        onChange={(event) => updateTurn(safeIndex, { hint: event.target.value })}
+                        className="min-h-16 resize-y text-sm"
+                        placeholder="中文提示，告诉学习者 B 应该回复什么"
+                      />
+                      <p className="text-[11px] text-muted-foreground">B 参考答案（仅后台 / AI）</p>
+                      <Textarea
+                        value={activeTurn.referenceAnswer ?? ''}
+                        onChange={(event) => updateTurn(safeIndex, { referenceAnswer: event.target.value })}
+                        className="min-h-20 resize-y text-sm"
+                        placeholder="B 的自然英文参考回复（仅 AI 评估可见）"
+                      />
+                      <VnLineAudioGenerator
+                        text={activeTurn.referenceAnswer ?? ''}
+                        audioUrl={activeTurn.referenceAudioUrl}
+                        speaker="B · 参考回复"
+                        characterTtsProvider={dialogueAudio.b?.provider}
+                        characterTtsModel={dialogueAudio.b?.model}
+                        characterTtsVoice={dialogueAudio.b?.voiceId}
+                        characterTtsParams={dialogueAudio.b?.params}
+                        storyKey={`writing:${sceneId}`}
+                        sceneName="dialogue"
+                        lineIndex={safeIndex * 2 + 1}
+                        onChange={(referenceAudioUrl) => updateTurn(safeIndex, { referenceAudioUrl })}
+                        onTtsConfigChange={(b) => onChange({ ...value, dialogueAudio: { ...dialogueAudio, b } })}
+                        hideConfig
+                        customGenerate={dialogueAudio.b?.source === 'entts' ? (text) => generateEnttsLine(text, 'b', safeIndex * 2 + 1) : undefined}
+                      />
+                    </div>
+                  )}
+                </div>
+              </div>
+              <div className="flex min-h-0 flex-col border-0 bg-muted/[0.08] px-3 py-2.5">
+                <Label className="mb-1.5 shrink-0 text-xs">见解</Label>
+                <LivePreviewMarkdownEditor
+                  key={`dialogue-explanation-${safeIndex}`}
+                  value={activeTurn.referenceExplanation ?? ''}
+                  onChange={(referenceExplanation) => updateTurn(safeIndex, { referenceExplanation })}
+                  placeholder={'### 结构\n- 先回应对方\n- 再补具体信息\n\n### 可借鉴表达\n- **I was wondering if …**：礼貌提出请求'}
+                />
+              </div>
+            </div>
+          ) : (
+            <div className="flex min-h-0 flex-1 items-center justify-center px-4 text-sm text-muted-foreground">
+              先在左侧添加一轮对话
+            </div>
+          )}
+        </section>
+      </div>
+    </div>
+  )
+}
+
+type ProseWritingView = 'task' | 'answer' | 'split'
+
+function ProseWritingFields({
+  value,
+  onChange,
+  assistant,
+  isMessage,
+  isFormal,
+  generatingSupport,
+  generatingTeachingDoc,
+  onGenerateSupport,
+  onGenerateTeachingDoc,
+}: {
+  value: Record<string, any>
+  onChange: (value: Record<string, any>) => void
+  assistant?: ReactNode
+  isMessage: boolean
+  isFormal: boolean
+  generatingSupport: boolean
+  generatingTeachingDoc: boolean
+  onGenerateSupport: () => void
+  onGenerateTeachingDoc: () => void
+}) {
+  const [textView, setTextView] = useState<ProseWritingView>('split')
+  const [requirementsOpen, setRequirementsOpen] = useState(false)
+  const [rubricOpen, setRubricOpen] = useState(false)
+  const requirements: string[] = value.requirements ?? []
+  const questionMarkdown = String(value.questionMarkdown ?? '')
+  const referenceAnswer = String(value.referenceAnswer ?? '')
+  const referenceExplanation = String(value.referenceExplanation ?? '')
+  const hasQuestion = Boolean(questionMarkdown.trim())
+  const hasAnswer = Boolean(referenceAnswer.trim())
+  const hasExplanation = Boolean(referenceExplanation.trim())
+  const statusLabel = hasExplanation ? '有见解' : hasQuestion || hasAnswer ? '待写见解' : '未填写'
+  const situationPlaceholder = isMessage
+    ? '例如：你约了同学周末看电影，但周六临时有事，需要发一条微信改期'
+    : '例如：按时间顺序写一次周末经历，先交代背景，再写关键事件和结果'
+  const requirementsPlaceholder = isMessage
+    ? '开门见山说明来意\n写清时间或原因\n提出明确下一步\n不要写成邮件称呼落款'
+    : '说明相关背景\n完成明确的沟通动作\n覆盖指定细节'
+  const answerPlaceholder = isMessage
+    ? 'Hey Alex, sorry I can\'t make the movie this weekend — something came up on Saturday.\nCan we do next Sunday afternoon, or next weekend? Tell me what works for you!'
+    : 'Write a complete, natural English response here.'
+  const explanationPlaceholder = isMessage
+    ? '### 结构\n\n- 先道歉并说明改期\n- 再给两个可选时间\n- 最后请对方回复\n\n### 可借鉴表达\n\n- **something came up**：自然说明有事\n- **Can we do …?**：提出改期\n\n### 为什么这样写\n\n短、直接、像微信，没有邮件称呼和落款。'
+    : '### 结构\n\n- 开头点明经历\n- 按时间顺序推进\n- 结尾收束感受或愿望\n\n### 可借鉴表达\n\n- **took off / landed**：描述飞行过程\n- **I was nervous, but …**：写出感受变化\n\n### 为什么这样写\n\n时间线清楚，细节支撑感受，结尾有认识。'
+
+  return (
+    <div className="flex min-h-0 flex-1 flex-col gap-2">
+      <div className="flex shrink-0 items-start gap-2">
+        <Label className="mt-2 shrink-0 text-xs text-muted-foreground">情境</Label>
+        <Textarea
+          value={value.situation ?? value.purpose ?? ''}
+          onChange={(event) => onChange({ ...value, situation: event.target.value })}
+          placeholder={situationPlaceholder}
+          className="min-h-[4.5rem] min-w-0 flex-1 resize-y text-sm"
+        />
+      </div>
+      <div className="flex shrink-0 flex-wrap items-center gap-1.5">
+        <Popover open={requirementsOpen} onOpenChange={setRequirementsOpen}>
+          <PopoverTrigger asChild>
+            <Button type="button" size="sm" variant="outline" className={cn('h-8 gap-1.5 text-xs', requirements.length ? 'text-primary' : 'text-muted-foreground')}>
+              <Lightbulb className="size-3.5" />
+              写作要点
+              {requirements.length ? <span className="size-1.5 rounded-full bg-primary" /> : null}
+            </Button>
+          </PopoverTrigger>
+          <PopoverContent align="start" className="w-[min(40rem,calc(100vw-2rem))] space-y-3 p-4">
+            <div>
+              <p className="text-sm font-semibold">写作要点（选填）</p>
+              <p className="mt-0.5 text-xs leading-5 text-muted-foreground">给考生的可观察要求，每行一条。</p>
+            </div>
+            <Textarea
+              value={requirements.join('\n')}
+              onChange={(event) => onChange({ ...value, requirements: lines(event.target.value) })}
+              className="min-h-52 resize-y text-sm"
+              placeholder={requirementsPlaceholder}
+            />
+          </PopoverContent>
+        </Popover>
+        {isFormal && (
+          <Popover open={rubricOpen} onOpenChange={setRubricOpen}>
+            <PopoverTrigger asChild>
+              <Button type="button" size="sm" variant="outline" className="h-8 gap-1.5 text-xs">
+                <ClipboardCheck className="size-3.5" />
+                评分标准
+              </Button>
+            </PopoverTrigger>
+            <PopoverContent align="start" className="w-[min(40rem,calc(100vw-2rem))] space-y-3 p-4">
+              <div>
+                <p className="text-sm font-semibold">评分标准</p>
+                <p className="mt-0.5 text-xs leading-5 text-muted-foreground">用于 AI 反馈参考，不展示给考生。每行一条。</p>
+              </div>
+              <Textarea
+                value={(value.rubric ?? ['任务完成', '结构与衔接', '词汇与表达', '语法准确性', '语域与得体性']).join('\n')}
+                onChange={(event) => onChange({ ...value, rubric: lines(event.target.value) })}
+                className="min-h-52 resize-y text-sm"
+              />
+            </PopoverContent>
+          </Popover>
+        )}
+        <div className="ml-auto flex flex-wrap items-center gap-1.5">
+          {assistant}
+          <span title="根据当前题目生成教学文档，生成后到「教学文档」Tab 查看" className="inline-flex">
+            <Button
+              type="button"
+              size="sm"
+              variant="outline"
+              className="h-8 gap-1.5"
+              disabled={generatingTeachingDoc || generatingSupport || questionMarkdown.trim().length < 40}
+              onClick={onGenerateTeachingDoc}
+            >
+              {generatingTeachingDoc ? <Loader2 className="size-3.5 animate-spin" /> : <BookOpen className="size-3.5 text-primary" />}
+              {generatingTeachingDoc ? '正在生成' : '教学文档'}
+            </Button>
+          </span>
+          <span title="按已填写的题目，补全空着的参考答案、见解与写作支架；已有内容不会覆盖" className="inline-flex">
+            <Button type="button" size="sm" variant="outline" className="h-8 gap-1.5" disabled={generatingSupport || generatingTeachingDoc || !questionMarkdown.trim()} onClick={onGenerateSupport}>
+              {generatingSupport ? <Loader2 className="size-3.5 animate-spin" /> : <Sparkles className="size-3.5 text-primary" />}
+              {generatingSupport ? '正在补全' : 'AI 补全'}
+            </Button>
+          </span>
+        </div>
+      </div>
+
+      <div className="grid min-h-0 flex-1 grid-cols-[minmax(0,0.92fr)_minmax(0,1.08fr)]">
+        <section className="flex min-h-0 min-w-0 flex-col bg-background">
+          <div className="flex h-8 shrink-0 items-center justify-between gap-2 px-3">
+            <div className="flex min-w-0 items-center gap-2">
+              <p className="truncate text-xs font-medium">题目与参考答案</p>
+              <span
+                className={cn(
+                  'size-1.5 shrink-0 rounded-full',
+                  hasExplanation ? 'bg-emerald-500' : hasQuestion || hasAnswer ? 'bg-amber-400' : 'bg-muted-foreground/30',
+                )}
+                title={statusLabel}
+              />
+            </div>
+            <div className="flex rounded-md border border-border/70 bg-background p-0.5">
+              {([
+                ['task', '题目'],
+                ['answer', '参考答案'],
+                ['split', '对照'],
+              ] as const).map(([mode, label]) => (
+                <Button
+                  key={mode}
+                  type="button"
+                  size="sm"
+                  variant={textView === mode ? 'secondary' : 'ghost'}
+                  className="h-6 px-2 text-[11px]"
+                  onClick={() => setTextView(mode)}
+                >
+                  {label}
+                </Button>
+              ))}
+            </div>
+          </div>
+          {textView === 'task' ? (
+            <div className="flex min-h-0 flex-1 flex-col px-3 pb-2.5">
+              <p className="mb-1.5 shrink-0 text-[11px] text-muted-foreground">题目正文（考生可见）</p>
+              <LivePreviewMarkdownEditor
+                value={questionMarkdown}
+                onChange={(next) => onChange({ ...value, questionMarkdown: next })}
+                placeholder={'### 情境\n\n请阅读材料并完成写作。\n\n### 写作任务\n\n明确表达观点，并使用材料中的信息支持回答。'}
+              />
+            </div>
+          ) : textView === 'answer' ? (
+            <div className="flex min-h-0 flex-1 flex-col px-3 pb-2.5">
+              <p className="mb-1.5 shrink-0 text-[11px] text-muted-foreground">英文参考答案（仅后台 / AI）</p>
+              <LivePreviewMarkdownEditor
+                value={referenceAnswer}
+                onChange={(next) => onChange({ ...value, referenceAnswer: next })}
+                placeholder={answerPlaceholder}
+              />
+            </div>
+          ) : (
+            <div className="grid min-h-0 flex-1 grid-rows-2">
+              <div className="flex min-h-0 flex-col px-3 pb-2">
+                <p className="mb-1.5 shrink-0 text-[11px] text-muted-foreground">题目正文（考生可见）</p>
+                <LivePreviewMarkdownEditor
+                  value={questionMarkdown}
+                  onChange={(next) => onChange({ ...value, questionMarkdown: next })}
+                  placeholder={'### 情境\n\n请阅读材料并完成写作。\n\n### 写作任务\n\n明确表达观点，并使用材料中的信息支持回答。'}
+                />
+              </div>
+              <div className="flex min-h-0 flex-col bg-muted/[0.08] px-3 py-2">
+                <p className="mb-1.5 shrink-0 text-[11px] text-muted-foreground">英文参考答案（仅后台 / AI）</p>
+                <LivePreviewMarkdownEditor
+                  value={referenceAnswer}
+                  onChange={(next) => onChange({ ...value, referenceAnswer: next })}
+                  placeholder={answerPlaceholder}
+                />
+              </div>
+            </div>
+          )}
+        </section>
+
+        <section className="flex min-h-0 min-w-0 flex-col bg-muted/[0.08] px-3 py-2.5">
+          <Label className="mb-1.5 shrink-0 text-xs">见解</Label>
+          <LivePreviewMarkdownEditor
+            value={referenceExplanation}
+            onChange={(referenceExplanationNext) => onChange({ ...value, referenceExplanation: referenceExplanationNext })}
+            placeholder={explanationPlaceholder}
+          />
+        </section>
+      </div>
     </div>
   )
 }
