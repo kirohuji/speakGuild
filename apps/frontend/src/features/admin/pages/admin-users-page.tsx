@@ -12,7 +12,7 @@ import {
   GitBranch, TestTube2, Wifi, Clock3, RefreshCw, ArrowUp, ArrowDown, ArrowLeftRight, Terminal,
   Flame, CheckSquare, Layers, ChevronDown, ChevronRight, RotateCcw,
 } from 'lucide-react';
-import { Card, CardContent, CardHeader, CardTitle } from '@/components/ui/card';
+import { Card, CardContent } from '@/components/ui/card';
 import { Button } from '@/components/ui/button';
 import { Badge } from '@/components/ui/badge';
 import { Input } from '@/components/ui/input';
@@ -54,22 +54,14 @@ import {
 
 const ONLINE_PREVIEW_LIMIT = 100;
 
-function onlineUserToAdminUser(user: AdminOnlineUser): AdminUser {
-  return {
-    id: user.id,
-    email: user.email,
-    name: user.name,
-    username: null,
-    image: user.image,
-    role: (user.role as AdminUser['role']) || 'user',
-    emailVerified: false,
-    phoneNumber: null,
-    phoneNumberVerified: false,
-    createdAt: '',
-    updatedAt: '',
-    online: true,
-  };
-}
+const readUserRoleFilter = (value: string | null): '' | AdminUser['role'] =>
+  value === 'user' || value === 'creator' || value === 'admin' ? value : '';
+
+const readMembershipFilter = (value: string | null): '' | 'free' | 'active' | 'expired' | 'cancelled' =>
+  value === 'free' || value === 'active' || value === 'expired' || value === 'cancelled' ? value : '';
+
+const readVerifiedFilter = (value: string | null): '' | 'true' | 'false' =>
+  value === 'true' || value === 'false' ? value : '';
 
 function AdminUserAvatar({
   name,
@@ -637,6 +629,9 @@ export function AdminUsersPage() {
   const page = readQueryInt(searchParams.get('page'), 1);
   const pageSize = readQueryInt(searchParams.get('pageSize'), 10);
   const keyword = readQueryText(searchParams.get('q'));
+  const roleFilter = readUserRoleFilter(searchParams.get('role'));
+  const membershipFilter = readMembershipFilter(searchParams.get('membership'));
+  const verifiedFilter = readVerifiedFilter(searchParams.get('verified'));
   const [data, setData] = useState<AdminUsersResult | null>(null);
   const [isLoading, setIsLoading] = useState(true);
   const [searchInput, setSearchInput] = useState(keyword);
@@ -676,14 +671,21 @@ export function AdminUsersPage() {
   const fetchUsers = useCallback(async () => {
     setIsLoading(true);
     try {
-      const result = await listUsers({ page, pageSize, keyword: keyword || undefined });
+      const result = await listUsers({
+        page,
+        pageSize,
+        keyword: keyword || undefined,
+        role: roleFilter || undefined,
+        membership: membershipFilter || undefined,
+        verified: verifiedFilter || undefined,
+      });
       setData(result);
     } catch {
       setData(null);
     } finally {
       setIsLoading(false);
     }
-  }, [page, pageSize, keyword]);
+  }, [page, pageSize, keyword, roleFilter, membershipFilter, verifiedFilter]);
 
   const fetchOnlineSnapshot = useCallback(async () => {
     if (snapshotInFlight.current) return snapshotInFlight.current;
@@ -794,90 +796,120 @@ export function AdminUsersPage() {
     if (e.key === 'Enter') handleSearch();
   };
 
+  const clearFilters = () => {
+    setSearchInput('');
+    updateQuery({ q: null, role: null, membership: null, verified: null, page: 1 }, { pageSize: '10' });
+  };
+
+  const hasFilters = Boolean(keyword || roleFilter || membershipFilter || verifiedFilter);
+
   const totalPages = data ? Math.ceil(data.total / pageSize) : 0;
 
   return (
-    <div className="space-y-6">
-      {/* 页面标题 */}
-      <div>
-        <h1 className="text-2xl font-bold tracking-tight">用户管理</h1>
-        <p className="text-sm text-muted-foreground">管理系统中的所有用户账号</p>
-      </div>
-
-      {/* 统计卡片 */}
-      <div className="grid grid-cols-2 gap-4">
-        <Card className="shadow-none">
-          <CardContent className="p-4">
-            <div className="flex items-center gap-3">
-              <div className="flex h-10 w-10 items-center justify-center rounded-xl bg-blue-500/10">
-                <Users className="h-5 w-5 text-blue-500" />
-              </div>
-              <div>
-                <p className="text-2xl font-bold">{data?.total ?? '--'}</p>
-                <p className="text-xs text-muted-foreground">用户总数</p>
-              </div>
-            </div>
-          </CardContent>
-        </Card>
-        <Card className="shadow-none">
-          <CardContent className="p-4">
-            <div className="flex items-center gap-3">
-              <div className="flex h-10 w-10 items-center justify-center rounded-xl bg-emerald-500/10">
-                <Wifi className="h-5 w-5 text-emerald-500" />
-              </div>
-              <div>
-                <p className="text-2xl font-bold">{onlineLoading && onlineCount === 0 ? '--' : onlineCount}</p>
-                <p className="text-xs text-muted-foreground">在线人数</p>
-              </div>
-            </div>
-          </CardContent>
-        </Card>
-      </div>
-
-      <Card className="shadow-none">
-        <CardHeader className="py-3">
-          <div className="flex items-center justify-between gap-3">
-            <CardTitle className="text-sm font-medium">当前在线</CardTitle>
-            <Badge variant="outline" className="text-[10px]">
-              {onlineCount > onlinePreview.length
-                ? `显示 ${onlinePreview.length} / 共 ${onlineCount}`
-                : `${onlineCount} 人`}
-            </Badge>
+    <div className="space-y-4">
+      <Card className="overflow-hidden shadow-none">
+        <div className="flex flex-col gap-2 px-4 py-2.5 sm:flex-row sm:items-center sm:justify-between">
+          <div>
+            <h1 className="text-xl font-bold tracking-tight">用户管理</h1>
+            <p className="mt-0.5 text-xs text-muted-foreground">账号、会员与学习记录</p>
           </div>
-        </CardHeader>
-        <CardContent className="pt-0 pb-3">
-          {onlineLoading && onlinePreview.length === 0 ? (
-            <div className="flex flex-wrap gap-1.5">
-              {[1, 2, 3, 4, 5, 6].map((i) => <Skeleton key={i} className="h-7 w-20 rounded-full" />)}
+          <div className="flex items-center gap-4">
+            <div className="flex items-center gap-1.5">
+              <Users className="h-4 w-4 text-blue-500" />
+              <span className="text-sm font-semibold tabular-nums">{data?.total ?? '--'}</span>
+              <span className="text-xs text-muted-foreground">当前结果</span>
             </div>
-          ) : onlinePreview.length === 0 ? (
-            <p className="text-xs text-muted-foreground">暂无在线用户</p>
-          ) : (
-            <div className="flex max-h-28 flex-wrap gap-1.5 overflow-y-auto">
-              {onlinePreview.map((user) => (
-                <button
-                  key={user.id}
-                  type="button"
-                  title={user.email}
-                  onClick={() => openInspectUser(onlineUserToAdminUser(user))}
-                  className="inline-flex max-w-[140px] items-center gap-1.5 rounded-full border bg-background px-1.5 py-1 text-left transition-colors hover:bg-muted/50"
-                >
-                  <AdminUserAvatar
-                    name={user.name}
-                    email={user.email}
-                    image={user.image}
-                    online
-                    className="h-5 w-5"
-                    fallbackClassName="bg-emerald-500/15 text-[9px] text-emerald-700"
-                  />
-                  <span className="min-w-0 truncate text-[11px] font-medium leading-none">
-                    {user.name || user.email.split('@')[0] || '未命名'}
+            <div className="h-4 w-px bg-border" />
+            <div className="flex items-center gap-1.5">
+              <Wifi className="h-4 w-4 text-emerald-500" />
+              <span className="text-sm font-semibold tabular-nums">{onlineLoading && onlineCount === 0 ? '--' : onlineCount}</span>
+              <span className="text-xs text-muted-foreground">在线</span>
+            </div>
+            {onlinePreview.length > 0 && (
+              <div className="flex items-center -space-x-1.5 pl-1">
+                {onlinePreview.slice(0, 8).map((user) => (
+                  <button
+                    key={user.id}
+                    type="button"
+                    title={`${user.name || user.email} · 点击查看详情`}
+                    aria-label={`查看 ${user.name || user.email} 的详情`}
+                    onClick={() => updateQuery({ userId: user.id }, { pageSize: '10' })}
+                    className="rounded-full transition-transform hover:z-10 hover:-translate-y-0.5 focus-visible:z-10 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring"
+                  >
+                    <AdminUserAvatar
+                      name={user.name}
+                      email={user.email}
+                      image={user.image}
+                      online
+                      className="h-6 w-6 border-2 border-background"
+                      fallbackClassName="bg-emerald-500/15 text-[8px] text-emerald-700"
+                    />
+                  </button>
+                ))}
+                {onlineCount > 8 && (
+                  <span className="relative flex h-6 min-w-6 items-center justify-center rounded-full border-2 border-background bg-muted px-1 text-[9px] font-medium text-muted-foreground">
+                    +{onlineCount - 8}
                   </span>
-                </button>
-              ))}
-            </div>
+                )}
+              </div>
+            )}
+          </div>
+        </div>
+
+        <div className="flex flex-wrap items-center gap-2 border-t bg-muted/10 p-2.5">
+          <div className="relative min-w-[240px] flex-1 lg:max-w-sm">
+            <Search className="absolute left-3 top-1/2 h-4 w-4 -translate-y-1/2 text-muted-foreground" />
+            <Input
+              aria-label="搜索用户"
+              placeholder="搜索邮箱、姓名或用户名"
+              value={searchInput}
+              onChange={(e) => setSearchInput(e.target.value)}
+              onKeyDown={handleKeyDown}
+              className="h-9 bg-background pl-9"
+            />
+          </div>
+          <Button onClick={handleSearch} size="sm" className="h-9">搜索</Button>
+          <Select
+            aria-label="筛选角色"
+            className="h-9 w-[132px] bg-background"
+            value={roleFilter}
+            onChange={(e) => updateQuery({ role: e.target.value, page: 1 }, { pageSize: '10' })}
+          >
+            <option value="">全部角色</option>
+            <option value="user">普通用户</option>
+            <option value="creator">创作者</option>
+            <option value="admin">管理员</option>
+          </Select>
+          <Select
+            aria-label="筛选会员状态"
+            className="h-9 w-[140px] bg-background"
+            value={membershipFilter}
+            onChange={(e) => updateQuery({ membership: e.target.value, page: 1 }, { pageSize: '10' })}
+          >
+            <option value="">全部会员</option>
+            <option value="free">免费用户</option>
+            <option value="active">生效中</option>
+            <option value="expired">已过期</option>
+            <option value="cancelled">已取消</option>
+          </Select>
+          <Select
+            aria-label="筛选邮箱验证状态"
+            className="h-9 w-[140px] bg-background"
+            value={verifiedFilter}
+            onChange={(e) => updateQuery({ verified: e.target.value, page: 1 }, { pageSize: '10' })}
+          >
+            <option value="">全部验证状态</option>
+            <option value="true">邮箱已验证</option>
+            <option value="false">邮箱未验证</option>
+          </Select>
+          {hasFilters && (
+            <Button variant="ghost" size="sm" className="h-9 text-muted-foreground" onClick={clearFilters}>
+              <RotateCcw className="mr-1.5 h-3.5 w-3.5" />
+              重置
+            </Button>
           )}
-        </CardContent>
+        </div>
+
       </Card>
 
       {inspectUser && (
@@ -890,40 +922,8 @@ export function AdminUsersPage() {
         />
       )}
 
-      {/* 搜索栏 */}
-      <div className="flex items-center gap-3">
-        <div className="relative flex-1 max-w-sm">
-          <Search className="absolute left-3 top-1/2 h-4 w-4 -translate-y-1/2 text-muted-foreground" />
-          <Input
-            placeholder="搜索邮箱、姓名或用户名..."
-            value={searchInput}
-            onChange={(e) => setSearchInput(e.target.value)}
-            onKeyDown={handleKeyDown}
-            className="pl-9"
-          />
-        </div>
-        <Button onClick={handleSearch} size="sm">
-          搜索
-        </Button>
-        {keyword && (
-          <Button
-            variant="ghost"
-            size="sm"
-            onClick={() => {
-              setSearchInput('');
-              updateQuery({ q: null, page: 1 }, { pageSize: '10' });
-            }}
-          >
-            清除
-          </Button>
-        )}
-      </div>
-
       {/* 用户表格 */}
       <Card>
-        <CardHeader className="pb-3">
-          <CardTitle className="text-base">用户列表</CardTitle>
-        </CardHeader>
         <CardContent className="p-0">
           {isLoading ? (
             <div className="space-y-2 p-4">
@@ -949,17 +949,17 @@ export function AdminUsersPage() {
                     <th className="px-4 py-3 text-left text-xs font-semibold text-muted-foreground uppercase tracking-wider">
                       用户
                     </th>
-                    <th className="hidden px-4 py-3 text-left text-xs font-semibold text-muted-foreground uppercase tracking-wider sm:table-cell">
-                      角色
-                    </th>
                     <th className="hidden px-4 py-3 text-left text-xs font-semibold text-muted-foreground uppercase tracking-wider md:table-cell">
-                      验证状态
+                      账号状态
                     </th>
                     <th className="hidden px-4 py-3 text-left text-xs font-semibold text-muted-foreground uppercase tracking-wider lg:table-cell">
-                      登录设备
+                      学习记录
+                    </th>
+                    <th className="hidden px-4 py-3 text-left text-xs font-semibold text-muted-foreground uppercase tracking-wider xl:table-cell">
+                      会员状态
                     </th>
                     <th className="hidden px-4 py-3 text-left text-xs font-semibold text-muted-foreground uppercase tracking-wider lg:table-cell">
-                      注册时间
+                      最近活跃
                     </th>
                     <th className="px-4 py-3 text-center text-xs font-semibold text-muted-foreground uppercase tracking-wider w-[60px]">
                       内测
@@ -1273,7 +1273,7 @@ function UserRow({
         className="transition-colors hover:bg-muted/30 cursor-pointer"
         onClick={() => { void openDetail(); }}
       >
-        <td className="px-4 py-3">
+        <td className="min-w-[230px] px-4 py-3.5">
           <div className="flex items-center gap-3 min-w-0">
             <AdminUserAvatar
               name={user.name}
@@ -1294,66 +1294,96 @@ function UserRow({
                 )}
               </p>
               <p className="text-xs text-muted-foreground truncate">{user.email}</p>
-              {(user.mobileOtaTester?.lastBundleVersion || user.mobileOtaTester?.lastNativeVersion) && (
-                <p className="text-[10px] text-muted-foreground/60 truncate">
-                  {user.mobileOtaTester?.lastNativeVersion && `原生 v${user.mobileOtaTester.lastNativeVersion}`}
-                  {user.mobileOtaTester?.lastNativeVersion && user.mobileOtaTester?.lastBundleVersion && ' · '}
-                  {user.mobileOtaTester?.lastBundleVersion && `OTA v${user.mobileOtaTester.lastBundleVersion}`}
-                </p>
-              )}
-              {user.online && (
-                <span className="mt-0.5 inline-flex items-center gap-1 text-[11px] text-emerald-600">
-                  在线
-                </span>
-              )}
+              <p className="mt-0.5 truncate text-[11px] text-muted-foreground/70">
+                {user.username ? `@${user.username}` : `注册于 ${new Date(user.createdAt).toLocaleDateString('zh-CN')}`}
+                {user.online && <span className="ml-2 font-medium text-emerald-600">在线</span>}
+              </p>
             </div>
           </div>
         </td>
-        <td className="hidden px-4 py-3 sm:table-cell">
-          <Badge
-            variant={user.role === 'admin' ? 'default' : 'secondary'}
-            className={cn(
-              'text-xs',
-              user.role === 'admin' && 'bg-amber-500/15 text-amber-700 hover:bg-amber-500/15'
-            )}
-          >
-            {user.role === 'admin' ? '管理员' : user.role === 'creator' ? '创作者' : '用户'}
-          </Badge>
-        </td>
-        <td className="hidden px-4 py-3 md:table-cell">
-          <div className="flex items-center gap-2">
-            {user.emailVerified ? (
-              <CheckCircle2 className="h-4 w-4 text-emerald-500" />
-            ) : (
-              <XCircle className="h-4 w-4 text-muted-foreground/40" />
-            )}
-            <span className="text-xs text-muted-foreground">
-              {user.emailVerified ? '已验证' : '未验证'}
-            </span>
+        <td className="hidden min-w-[130px] px-4 py-3.5 md:table-cell">
+          <div className="space-y-1.5">
+            <Badge
+              variant={user.role === 'admin' ? 'default' : 'secondary'}
+              className={cn(
+                'text-[11px]',
+                user.role === 'admin' && 'bg-amber-500/15 text-amber-700 hover:bg-amber-500/15'
+              )}
+            >
+              {user.role === 'admin' ? '管理员' : user.role === 'creator' ? '创作者' : '普通用户'}
+            </Badge>
+            <div className={cn('flex items-center gap-1.5 text-[11px]', user.emailVerified ? 'text-emerald-600' : 'text-muted-foreground')}>
+              {user.emailVerified ? <CheckCircle2 className="h-3.5 w-3.5" /> : <XCircle className="h-3.5 w-3.5" />}
+              邮箱{user.emailVerified ? '已验证' : '未验证'}
+            </div>
           </div>
         </td>
-        <td className="hidden px-4 py-3 lg:table-cell">
-          <div className="max-w-[180px]">
-            <p className="truncate text-sm text-foreground">
-              {summarizeUserAgent(user.recentSession?.userAgent)}
-            </p>
-            <p className="truncate text-xs text-muted-foreground">
-              {user.activeSessionCount ? `${user.activeSessionCount} 个会话` : '暂无会话'}
-              {user.recentSession?.ipAddress ? ` · ${user.recentSession.ipAddress}` : ''}
-            </p>
+        <td className="hidden min-w-[190px] px-4 py-3.5 lg:table-cell">
+          <div className="flex items-center gap-5">
+            <div>
+              <p className="text-sm font-semibold tabular-nums">{user.practiceSessionCount ?? 0}</p>
+              <p className="mt-0.5 text-[11px] text-muted-foreground">练习</p>
+            </div>
+            <div className="h-7 w-px bg-border" />
+            <div>
+              <p className="text-sm font-semibold tabular-nums">{user.storyRecordCount ?? 0}</p>
+              <p className="mt-0.5 text-[11px] text-muted-foreground">剧情记录</p>
+            </div>
           </div>
         </td>
-        <td className="hidden px-4 py-3 text-sm text-muted-foreground lg:table-cell">
-          {new Date(user.createdAt).toLocaleDateString('zh-CN')}
+        <td className="hidden min-w-[160px] px-4 py-3.5 xl:table-cell">
+          {user.membership ? (
+            <div className="space-y-1">
+              <div className="flex items-center gap-1.5">
+                <span className="text-sm font-medium">{user.membership.plan?.name || '会员'}</span>
+                <Badge
+                  variant="outline"
+                  className={cn(
+                    'h-5 px-1.5 text-[10px]',
+                    user.membership.status === 'active'
+                      ? 'border-amber-300 bg-amber-500/10 text-amber-700'
+                      : 'text-muted-foreground',
+                  )}
+                >
+                  {user.membership.status === 'active' ? '生效中' : user.membership.status === 'expired' ? '已过期' : '已取消'}
+                </Badge>
+              </div>
+              <p className="text-[11px] text-muted-foreground">
+                {user.membership.expiredAt ? `${new Date(user.membership.expiredAt).toLocaleDateString('zh-CN')} 到期` : '长期有效'}
+              </p>
+            </div>
+          ) : (
+            <div>
+              <p className="text-sm text-foreground">免费用户</p>
+              <p className="mt-1 text-[11px] text-muted-foreground">暂无订阅</p>
+            </div>
+          )}
         </td>
-        <td className="px-4 py-3 text-center" onClick={(e) => e.stopPropagation()}>
+        <td className="hidden min-w-[190px] px-4 py-3.5 lg:table-cell">
+          <div className="max-w-[210px] space-y-1">
+            <p className="truncate text-sm text-foreground">{summarizeUserAgent(user.recentSession?.userAgent)}</p>
+            <p className="truncate text-[11px] text-muted-foreground">
+              {user.recentSession
+                ? `${new Date(user.recentSession.updatedAt).toLocaleString('zh-CN', { month: 'numeric', day: 'numeric', hour: '2-digit', minute: '2-digit' })} · ${user.activeSessionCount ?? 0} 个会话`
+                : '暂无登录记录'}
+            </p>
+            {(user.mobileOtaTester?.lastNativeVersion || user.mobileOtaTester?.lastBundleVersion) && (
+              <p className="truncate text-[10px] text-muted-foreground/70">
+                {user.mobileOtaTester.lastNativeVersion && `原生 v${user.mobileOtaTester.lastNativeVersion}`}
+                {user.mobileOtaTester.lastNativeVersion && user.mobileOtaTester.lastBundleVersion && ' · '}
+                {user.mobileOtaTester.lastBundleVersion && `资源 v${user.mobileOtaTester.lastBundleVersion}`}
+              </p>
+            )}
+          </div>
+        </td>
+        <td className="px-4 py-3.5 text-center" onClick={(e) => e.stopPropagation()}>
           <OtaToggle
             userId={user.id}
             enabled={user.mobileOtaTester?.enabled ?? false}
             onToggled={onRoleUpdated}
           />
         </td>
-        <td className="px-4 py-3 text-right">
+        <td className="whitespace-nowrap px-4 py-3.5 text-right">
           <MembershipEditor userId={user.id} name={user.name || user.email} onSaved={() => { setDetail(null); onRoleUpdated() }} />
           <Button
             variant="ghost"
@@ -1372,9 +1402,9 @@ function UserRow({
 
       {/* 用户详情弹窗 */}
       <Dialog open={detailOpen} onOpenChange={setDetailOpen}>
-        <DialogContent className="h-[88vh] w-[calc(100vw-32px)] max-w-[1180px] overflow-hidden p-0">
+        <DialogContent className="h-[92vh] w-[calc(100vw-24px)] max-w-[1240px] overflow-hidden p-0 sm:h-[88vh] sm:w-[calc(100vw-32px)]">
           {detailLoading ? (
-            <div className="grid h-full grid-cols-[320px_minmax(0,1fr)]">
+            <div className="grid h-full grid-cols-1 md:grid-cols-[288px_minmax(0,1fr)]">
               <div className="border-r p-5">
                 <Skeleton className="h-20 w-full" />
                 <Skeleton className="mt-5 h-40 w-full" />
@@ -1386,23 +1416,23 @@ function UserRow({
               </div>
             </div>
           ) : detail ? (
-            <div className="grid h-full min-h-0 grid-cols-[320px_minmax(0,1fr)]">
-              <aside className="flex min-h-0 flex-col border-r bg-muted/20">
+            <div className="grid h-full min-h-0 grid-cols-1 md:grid-cols-[288px_minmax(0,1fr)]">
+              <aside className="hidden min-h-0 flex-col border-r bg-muted/20 md:flex">
                 <div className="border-b px-5 py-4">
                   <DialogTitle className="text-base">用户详情</DialogTitle>
                   <DialogDescription className="mt-1 text-xs">账号状态、学习进度、设备、同步与用量</DialogDescription>
                 </div>
 
-                <div className="min-h-0 flex-1 space-y-5 overflow-y-auto px-5 py-5">
-                  <div className="flex items-start gap-4">
+                <div className="min-h-0 flex-1 space-y-4 overflow-y-auto px-4 py-4">
+                  <div className="flex items-start gap-3 rounded-xl border bg-background p-3.5">
                     <AdminUserAvatar
                       name={detail.name}
                       email={detail.email}
                       image={detail.image}
                       online={detail.presence?.online}
-                      className="h-16 w-16 rounded-2xl"
+                      className="h-12 w-12 rounded-xl"
                       fallbackClassName={cn(
-                        'rounded-2xl text-2xl font-bold',
+                        'rounded-xl text-lg font-bold',
                         detail.role === 'admin'
                           ? 'bg-amber-500/15 text-amber-600'
                           : 'bg-primary/10 text-primary',
@@ -1410,7 +1440,7 @@ function UserRow({
                     />
                     <div className="min-w-0 flex-1">
                       <div className="flex items-center gap-2">
-                        <p className="truncate text-lg font-semibold">{detail.name || '未命名'}</p>
+                        <p className="truncate text-base font-semibold">{detail.name || '未命名'}</p>
                         <Badge
                           variant={detail.role === 'admin' ? 'default' : 'secondary'}
                           className={cn('shrink-0 text-xs', detail.role === 'admin' && 'bg-amber-500/15 text-amber-700 hover:bg-amber-500/15')}
@@ -1440,26 +1470,8 @@ function UserRow({
                     </div>
                   </div>
 
-                  <div className="grid grid-cols-3 gap-2">
-                    <div className="rounded-lg bg-background px-3 py-2">
-                      <p className="text-[11px] text-muted-foreground">输出等级</p>
-                      <p className="mt-1 text-xl font-bold text-primary">{detail.outputLevel || 'L1'}</p>
-                    </div>
-                    <div className="rounded-lg bg-background px-3 py-2">
-                      <p className="text-[11px] text-muted-foreground">用户等级</p>
-                      <p className="mt-1 text-xl font-bold text-violet-500">Lv.{detail.userLevel ?? 1}</p>
-                    </div>
-                    <div className="rounded-lg bg-background px-3 py-2">
-                      <p className="text-[11px] text-muted-foreground">经验</p>
-                      <p className="mt-1 text-xl font-bold text-amber-500">{fmtShort(detail.totalXp ?? 0)}</p>
-                    </div>
-                    <div className="rounded-lg bg-background px-3 py-2">
-                      <p className="text-[11px] text-muted-foreground">积分</p>
-                      <p className="mt-1 text-xl font-bold text-emerald-500">{fmtShort(detail.points ?? 0)}</p>
-                    </div>
-                  </div>
-
-                  <div className="space-y-2 rounded-lg bg-background px-3 py-3 text-xs">
+                  <div className="space-y-2.5 rounded-xl border bg-background px-3.5 py-3.5 text-xs">
+                    <p className="pb-1 text-[11px] font-medium uppercase tracking-wider text-muted-foreground">账号信息</p>
                     <div className="flex items-center gap-2">
                       <Mail className="h-3.5 w-3.5 text-muted-foreground" />
                       <span className="min-w-0 flex-1 truncate">{detail.email}</span>
@@ -1473,14 +1485,14 @@ function UserRow({
                         <span className="min-w-0 flex-1 truncate">{detail.phoneNumber}</span>
                       </div>
                     )}
-                    <div className="flex items-center gap-2 text-muted-foreground">
+                    <div className="flex items-center gap-2 border-t pt-2.5 text-muted-foreground">
                       <Calendar className="h-3.5 w-3.5" />
                       <span>{fmtDateTime(detail.createdAt)} 注册</span>
                     </div>
                   </div>
 
                   {detail.membership ? (
-                    <div className="space-y-2 rounded-lg border border-amber-500/30 bg-amber-500/10 px-3 py-3">
+                    <div className="space-y-2 rounded-xl border border-amber-500/30 bg-amber-500/10 px-3.5 py-3.5">
                       <div className="flex items-center justify-between gap-2">
                         <p className="text-sm font-medium text-amber-700">{detail.membership.plan?.name || '会员'}</p>
                         <Badge variant="outline" className="text-[10px]">
@@ -1496,28 +1508,37 @@ function UserRow({
                         <p className="text-xs text-amber-700">到期后改{billingCycleLabel(detail.membership.pendingProductId)}</p>
                       )}
                       {(detail.membershipPurchases ?? []).length > 0 && (
-                        <div className="space-y-1 border-t border-amber-500/20 pt-2">
-                          {(detail.membershipPurchases ?? []).map((purchase) => (
-                            <p key={purchase.id} className="text-[11px] text-muted-foreground">
-                              {billingCycleLabel(null, purchase.kind)} · 购买 {fmtDateTime(purchase.purchasedAt)}
-                            </p>
-                          ))}
-                        </div>
+                        <details className="group border-t border-amber-500/20 pt-2 [&>summary::-webkit-details-marker]:hidden">
+                          <summary className="flex cursor-pointer list-none items-center justify-between text-[11px] font-medium text-amber-800/80">
+                            <span>购买流水 · {(detail.membershipPurchases ?? []).length} 条</span>
+                            <ChevronDown className="h-3.5 w-3.5 transition-transform group-open:rotate-180" />
+                          </summary>
+                          <div className="mt-2 space-y-2">
+                            {(detail.membershipPurchases ?? []).map((purchase) => (
+                              <div key={purchase.id} className="rounded-md bg-background/70 px-2.5 py-2 text-[11px]">
+                                <p className="font-medium text-foreground">{billingCycleLabel(null, purchase.kind)}</p>
+                                <p className="mt-0.5 text-muted-foreground">购买于 {fmtDateTime(purchase.purchasedAt)}</p>
+                              </div>
+                            ))}
+                          </div>
+                        </details>
                       )}
                     </div>
                   ) : (
-                    <div className="rounded-lg bg-background px-3 py-3">
+                    <div className="rounded-xl border bg-background px-3.5 py-3.5">
                       <p className="text-sm font-medium">免费用户</p>
                       <p className="mt-1 text-xs text-muted-foreground">暂无会员订阅</p>
                     </div>
                   )}
 
                   {detail.learningGoals && detail.learningGoals.length > 0 && (
-                    <div>
-                      <p className="mb-2 text-xs font-medium text-muted-foreground">学习目标</p>
+                    <div className="rounded-xl border bg-background px-3.5 py-3.5">
+                      <p className="mb-2.5 text-[11px] font-medium uppercase tracking-wider text-muted-foreground">学习目标</p>
                       <div className="flex flex-wrap gap-1.5">
                         {detail.learningGoals.map((goal) => (
-                          <Badge key={goal} variant="secondary" className="text-[11px]">{learningGoalLabels[goal] ?? goal}</Badge>
+                          <Badge key={goal} variant="secondary" className="font-normal text-[11px]">
+                            {learningGoalLabels[goal] ?? goal}
+                          </Badge>
                         ))}
                       </div>
                     </div>
@@ -1526,13 +1547,13 @@ function UserRow({
 
                 <div className="border-t p-4">
                   <p className="mb-2 text-xs font-medium text-muted-foreground">角色管理</p>
-                  <div className="grid grid-cols-2 gap-2">
+                  <div className="grid grid-cols-3 gap-1.5">
                     <Button
                       variant={detail.role === 'user' ? 'default' : 'outline'}
                       size="sm"
                       onClick={() => { setNewRole('user'); setRoleConfirmOpen(true); }}
                     >
-                      普通用户
+                      普通
                     </Button>
                     <Button
                       variant={detail.role === 'creator' ? 'default' : 'outline'}
@@ -1546,7 +1567,6 @@ function UserRow({
                       size="sm"
                       onClick={() => { setNewRole('admin'); setRoleConfirmOpen(true); }}
                     >
-                      <Shield className="mr-1.5 h-3.5 w-3.5" />
                       管理员
                     </Button>
                   </div>
@@ -1555,8 +1575,8 @@ function UserRow({
 
               <section className="flex min-h-0 flex-col">
                 <Tabs value={detailTab} onValueChange={handleDetailTabChange} className="flex min-h-0 flex-1 flex-col">
-                  <div className="border-b py-3 pl-5 pr-14">
-                    <TabsList className="grid w-full max-w-5xl grid-cols-3 sm:grid-cols-7">
+                  <div className="overflow-x-auto border-b px-4 py-3 pr-14">
+                    <TabsList className="w-max min-w-full justify-start">
                       <TabsTrigger value="learning">学习追踪</TabsTrigger>
                       <TabsTrigger value="notebooks">学习本</TabsTrigger>
                       <TabsTrigger value="practice">练习记录</TabsTrigger>
@@ -1632,16 +1652,10 @@ function UserRow({
                       </div>
                       )}
                       <UserLearningTabs overview={learningOverview} loading={learningOverviewLoading} />
-                      {detail.outputLevelDetail && (
-                        <div className="rounded-lg border bg-muted/20 px-3 py-2 text-xs text-muted-foreground">
-                          <span>输出等级来源：{detail.outputLevelDetail.source === 'self_assessment' ? '用户自评' : String(detail.outputLevelDetail.source || '未知')}</span>
-                          <span className="ml-4">更新时间：{fmtDateTime(String(detail.outputLevelDetail.assessedAt || ''))}</span>
-                        </div>
-                      )}
                     </TabsContent>
 
                     <TabsContent value="access" className="m-0 space-y-4">
-                      <div className="grid grid-cols-[minmax(0,1fr)_280px] gap-4">
+                      <div className="grid grid-cols-1 gap-4 xl:grid-cols-[minmax(0,1fr)_280px]">
                         <div className="rounded-lg border">
                           <div className="flex items-center justify-between border-b px-4 py-3">
                             <p className="flex items-center gap-2 text-sm font-medium">

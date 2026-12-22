@@ -9,6 +9,7 @@ import { PayService } from '../pay/pay.service';
 import { PaginationDto } from '../../common/dto/pagination.dto';
 import { UpdateUserRoleDto } from './dto/update-user-role.dto';
 import { UpdateUserOtaTestDto } from './dto/update-user-ota-test.dto';
+import { ListUsersDto } from './dto/list-users.dto';
 import {
   ListUserLearningNotebookItemsDto,
   ListUserLearningNotebooksDto,
@@ -38,7 +39,7 @@ export class AdminController {
   // ─── 用户管理 ──────────────────────────────────────────────
 
   @Get('users')
-  async listUsers(@Req() req: Request, @Query() pagination: PaginationDto) {
+  async listUsers(@Req() req: Request, @Query() pagination: ListUsersDto) {
     await this.requireAdmin(req);
     return this.adminService.listUsers(pagination);
   }

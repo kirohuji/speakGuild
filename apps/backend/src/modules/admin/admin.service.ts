@@ -17,6 +17,7 @@ import { NotificationGateway } from '../notification/notification.gateway';
 import { RevenueCatService } from '../pay/revenuecat/revenuecat.service';
 import { FileAssetsService } from '../file-assets/file-assets.service';
 import { OperationLogService } from '../operation-log/operation-log.service';
+import { ListUsersDto } from './dto/list-users.dto';
 
 @Injectable()
 export class AdminService {
@@ -31,8 +32,8 @@ export class AdminService {
 
   // ─── 用户管理 ──────────────────────────────────────────────
 
-  async listUsers(pagination: PaginationDto) {
-    const { page = 1, pageSize = 20, keyword } = pagination;
+  async listUsers(pagination: ListUsersDto) {
+    const { page = 1, pageSize = 20, keyword, role, membership, verified } = pagination;
     const skip = (page - 1) * pageSize;
 
     const where: Record<string, unknown> = {};
@@ -43,6 +44,10 @@ export class AdminService {
         { username: keyword ? { contains: keyword, mode: 'insensitive' } : undefined },
       ].filter(Boolean);
     }
+    if (role) where.role = role;
+    if (verified) where.emailVerified = verified === 'true';
+    if (membership === 'free') where.membership = null;
+    else if (membership) where.membership = { is: { status: membership } };
 
     const [list, total] = await this.prisma.$transaction([
       this.prisma.user.findMany({
@@ -79,6 +84,8 @@ export class AdminService {
           _count: {
             select: {
               sessions: true,
+              practiceSessions: true,
+              storyRecords: true,
             },
           },
         },
@@ -98,6 +105,8 @@ export class AdminService {
         image: avatarMap.get(user.id) ?? user.image,
         online: onlineUserIds.has(user.id),
         activeSessionCount: user._count.sessions,
+        practiceSessionCount: user._count.practiceSessions,
+        storyRecordCount: user._count.storyRecords,
         recentSession: user.sessions[0] ?? null,
         sessions: undefined,
         _count: undefined,

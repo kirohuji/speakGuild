@@ -3,7 +3,7 @@ import { createPortal } from 'react-dom'
 import { useCallback, useEffect, useMemo, useRef, useState } from 'react'
 import { useTranslation } from 'react-i18next'
 import { useNavigate, useParams, useSearchParams } from 'react-router-dom'
-import { AlertTriangle, ArrowLeft, BadgeCheck, BarChart3, BookOpen, BookText, BookmarkPlus, CheckCircle2, ChevronDown, ChevronLeft, ChevronRight, FilePenLine, Info, Languages, Lightbulb, ListMusic, Loader2, MessageCircle, MessageSquareText, PenLine, RotateCcw, Save, Search, Sparkles, TextQuote, Volume2, X } from 'lucide-react'
+import { AlertTriangle, ArrowLeft, BadgeCheck, BarChart3, BookOpen, BookText, BookmarkPlus, ChevronDown, ChevronLeft, ChevronRight, ClipboardPenLine, FilePenLine, Info, Languages, Lightbulb, ListMusic, Loader2, MessageCircle, MessageSquareText, PenLine, RotateCcw, Save, Search, Sparkles, TextQuote, Volume2, X } from 'lucide-react'
 import { toast } from 'sonner'
 import { Badge } from '@/components/ui/badge'
 import { Button } from '@/components/ui/button'
@@ -253,7 +253,6 @@ function WritingPreparePage({
   const asideSlot = useDesktopAsideSlot()
   const config = topic.contentConfig?.writing ?? {}
   const requirements: string[] = config.requirements ?? []
-  const durationMinutes = Math.max(1, Math.round(topic.suggestedDurationSec / 60))
   const hasDraft = Boolean(String(topic.latestSubmission?.response?.text ?? '').trim())
   const visibleVocabularies = topic.vocabularies ?? []
   const visibleChunks = topic.activeChunks ?? []
@@ -441,9 +440,6 @@ function WritingPreparePage({
           promptZh={topic.promptZh}
           requirements={requirements}
           genre={config.genre}
-          minWords={config.minWords}
-          maxWords={config.maxWords}
-          durationMinutes={durationMinutes}
           hasDraft={hasDraft}
           onStart={onStart}
         />
@@ -915,7 +911,7 @@ function WritingEditor({
           <DrawerHeader className="px-5 pb-2 pt-5"><DrawerTitle>{t('learning.writingTaskTitle')}</DrawerTitle></DrawerHeader>
           <div className="min-h-0 overflow-y-auto overscroll-contain px-5 pb-[calc(1.5rem+env(safe-area-inset-bottom,0px))]">
             <MarkdownRenderer content={editorPrompt} className="text-[15px] leading-7 prose-headings:mb-3 prose-headings:mt-5 prose-headings:text-foreground prose-p:my-3 prose-p:leading-7 prose-li:my-1 prose-img:my-4 prose-img:w-full prose-img:object-contain" />
-            {requirements.length > 0 && <section className="mt-6 border-t border-border/60 pt-5"><h2 className="text-base font-semibold text-foreground">{t('learning.writingRequirements')}</h2><div className="mt-3 space-y-2">{requirements.map((item, index) => <div key={item} className="flex items-center gap-3 rounded-lg bg-muted/30 p-3"><span className="flex size-9 shrink-0 items-center justify-center rounded-md bg-emerald-500/10 text-emerald-600 dark:text-emerald-400"><CheckCircle2 className="size-4" /></span><div className="min-w-0 flex-1"><p className="text-[11px] text-muted-foreground">{t('learning.requirementNumber', { number: index + 1 })}</p><p className="mt-0.5 text-sm font-medium leading-5 text-foreground">{item}</p></div></div>)}</div></section>}
+            {requirements.length > 0 && <section className="mt-6 border-t border-border/60 pt-5"><h3 className="text-lg font-semibold leading-7 text-foreground">{t('learning.writingRequirements')}</h3><div className="mt-3 space-y-2">{requirements.map((item, index) => <div key={item} className="flex items-center gap-3 rounded-lg bg-muted/30 p-3"><span className="flex size-9 shrink-0 items-center justify-center rounded-md bg-emerald-500/10 text-emerald-600 dark:text-emerald-400"><ClipboardPenLine className="size-4" /></span><div className="min-w-0 flex-1"><p className="text-[11px] text-muted-foreground">{t('learning.requirementNumber', { number: index + 1 })}</p><p className="mt-0.5 text-[15px] leading-7 text-foreground/85">{item}</p></div></div>)}</div></section>}
           </div>
         </DrawerContent>
       </Drawer>
@@ -1903,6 +1899,136 @@ function WritingReviewControls({
   )
 }
 
+type WritingCorrection = { type?: string; original?: string; correction?: string; explanation?: string }
+type WritingSegmentFeedback = { segmentId?: string; label?: string; score?: number; comment?: string; suggestion?: string; acceptableExpression?: string }
+
+function compactFeedbackText(value?: string | null) {
+  return String(value ?? '').replace(/\s+/g, '').toLowerCase()
+}
+
+function correctionMatchesSegment(correction: WritingCorrection, segment: WritingSegmentFeedback) {
+  const original = compactFeedbackText(correction.original)
+  if (original.length < 4) return false
+  return [segment.comment, segment.suggestion, segment.acceptableExpression].some((text) => compactFeedbackText(text).includes(original))
+}
+
+type CorrectionDiffOp = { type: 'equal' | 'delete' | 'insert'; text: string }
+
+function tokenizeCorrectionText(text: string) {
+  return text.match(/\s+|[A-Za-z0-9]+(?:'[A-Za-z]+)?|[\u3400-\u9fff]|[^\s]/g) ?? [text]
+}
+
+function diffCorrectionTokens(original: string, correction: string): CorrectionDiffOp[] {
+  const source = tokenizeCorrectionText(original)
+  const target = tokenizeCorrectionText(correction)
+  const rows = source.length
+  const cols = target.length
+  const dp = Array.from({ length: rows + 1 }, () => Array<number>(cols + 1).fill(0))
+
+  for (let i = rows - 1; i >= 0; i -= 1) {
+    for (let j = cols - 1; j >= 0; j -= 1) {
+      dp[i][j] = source[i] === target[j] ? dp[i + 1][j + 1] + 1 : Math.max(dp[i + 1][j], dp[i][j + 1])
+    }
+  }
+
+  const ops: CorrectionDiffOp[] = []
+  const push = (type: CorrectionDiffOp['type'], text: string) => {
+    const last = ops[ops.length - 1]
+    if (last?.type === type) last.text += text
+    else ops.push({ type, text })
+  }
+
+  let i = 0
+  let j = 0
+  while (i < rows && j < cols) {
+    if (source[i] === target[j]) {
+      push('equal', source[i])
+      i += 1
+      j += 1
+    } else if (dp[i + 1][j] >= dp[i][j + 1]) {
+      push('delete', source[i])
+      i += 1
+    } else {
+      push('insert', target[j])
+      j += 1
+    }
+  }
+  while (i < rows) {
+    push('delete', source[i])
+    i += 1
+  }
+  while (j < cols) {
+    push('insert', target[j])
+    j += 1
+  }
+  return ops
+}
+
+function isCorrectionPunctuation(text: string) {
+  return /^[\s.,!?;:'"“”‘’、，。！？；：…—-]+$/.test(text)
+}
+
+function isWholeCorrectionRewrite(original: string, _correction: string, ops: CorrectionDiffOp[]) {
+  const originalChars = compactFeedbackText(original).length
+  if (originalChars === 0) return true
+  const keptChars = ops
+    .filter((op) => op.type === 'equal')
+    .reduce((sum, op) => sum + compactFeedbackText(op.text).length, 0)
+  return keptChars / originalChars < 0.4
+}
+
+function WritingCorrectionDiff({ original, correction }: { original: string; correction: string }) {
+  if (original === correction) {
+    return <p className="text-sm leading-6 text-foreground">{correction}</p>
+  }
+
+  const ops = diffCorrectionTokens(original, correction)
+  if (isWholeCorrectionRewrite(original, correction, ops)) {
+    return (
+      <p className="text-sm leading-6">
+        <span className="text-destructive line-through">{original}</span>
+        <span className="text-muted-foreground"> → </span>
+        <span className="text-[15px] font-bold text-success">{correction}</span>
+      </p>
+    )
+  }
+
+  return (
+    <p className="whitespace-pre-wrap break-words text-sm leading-6 text-foreground">
+      {ops.map((op, index) => {
+        if (op.type === 'delete') {
+          return <span key={`${op.type}-${index}`} className="text-destructive line-through">{op.text}</span>
+        }
+        if (op.type === 'insert') {
+          return (
+            <span
+              key={`${op.type}-${index}`}
+              className={cn('font-bold text-success', isCorrectionPunctuation(op.text) ? 'text-base' : 'text-[15px]')}
+            >
+              {op.text}
+            </span>
+          )
+        }
+        return <span key={`${op.type}-${index}`}>{op.text}</span>
+      })}
+    </p>
+  )
+}
+
+function WritingCorrectionRows({ items }: { items: WritingCorrection[] }) {
+  return (
+    <div className="flex flex-col divide-y divide-border/50">
+      {items.map((item, index) => (
+        <div key={`${item.original}-${index}`} className="py-2 first:pt-0 last:pb-0">
+          {item.type ? <p className="text-[10px] text-muted-foreground">{item.type}</p> : null}
+          <WritingCorrectionDiff original={item.original ?? ''} correction={item.correction ?? ''} />
+          {item.explanation ? <p className="mt-0.5 text-xs leading-5 text-muted-foreground">{item.explanation}</p> : null}
+        </div>
+      ))}
+    </div>
+  )
+}
+
 function WritingAnalysisPanel({
   analysis,
   error,
@@ -1956,11 +2082,20 @@ function WritingAnalysisPanel({
   }
 
   const score = analysis.overallScore ?? 0
-  const strengths = (analysis.strengths ?? []) as string[]
-  const improvements = (analysis.improvements ?? []) as string[]
   const dimensions = (analysis.dimensions ?? []) as Array<{ key?: string; label?: string; score?: number; comment?: string }>
-  const corrections = (analysis.corrections ?? []) as Array<{ type?: string; original?: string; correction?: string; explanation?: string }>
-  const segmentFeedback = (analysis.segmentFeedback ?? []) as Array<{ segmentId?: string; label?: string; score?: number; comment?: string; suggestion?: string; acceptableExpression?: string }>
+  const corrections = ((analysis.corrections ?? []) as WritingCorrection[]).filter((item) => item.original && item.correction)
+  const segmentFeedback = (analysis.segmentFeedback ?? []) as WritingSegmentFeedback[]
+  const matchedCorrectionIndexes = new Set<number>()
+  const segmentCorrections = segmentFeedback.map((segment) => {
+    const nested: WritingCorrection[] = []
+    corrections.forEach((correction, index) => {
+      if (matchedCorrectionIndexes.has(index) || !correctionMatchesSegment(correction, segment)) return
+      matchedCorrectionIndexes.add(index)
+      nested.push(correction)
+    })
+    return nested
+  })
+  const leftoverCorrections = corrections.filter((_, index) => !matchedCorrectionIndexes.has(index))
   const scoreTone = score >= 80 ? 'text-emerald-600 dark:text-emerald-400' : score >= 60 ? 'text-amber-600 dark:text-amber-400' : 'text-rose-600 dark:text-rose-400'
 
   const scoreSummary = (
@@ -1981,12 +2116,6 @@ function WritingAnalysisPanel({
           ? <p className={cn('whitespace-pre-wrap break-words text-foreground', isMobile ? 'text-sm leading-6' : 'text-[15px] leading-7')}>{analysis.summary}</p>
           : <p className="text-sm text-muted-foreground">{t('learning.writingReviewDone')}</p>}
       </div>
-      {analysis.nextStepSuggestion && !isMobile && (
-        <div className="rounded-lg bg-primary/[0.06] p-3">
-          <h3 className="mb-1 text-sm font-semibold text-primary">{t('learning.nextStepSuggestion')}</h3>
-          <p className="text-sm leading-6 text-muted-foreground">{analysis.nextStepSuggestion}</p>
-        </div>
-      )}
       {onNext && !isMobile && (
         <Button type="button" onClick={onNext} className="w-full gap-1.5 rounded-full">
           {t('learning.nextQuestion')}
@@ -1999,14 +2128,15 @@ function WritingAnalysisPanel({
   const detailSections = (
     <div className={cn('flex flex-col', isMobile ? 'gap-3' : 'gap-4')}>
       {dimensions.length > 0 && (
-        <section className={cn('rounded-xl bg-muted/20', isMobile ? 'p-4' : 'p-5')}>
-          <h3 className="mb-3 flex items-center gap-2 text-sm font-semibold"><BarChart3 className="size-4 text-primary" />{t('learning.writingDimensions')}</h3>
-          <div className={cn('grid gap-3', isMobile ? 'grid-cols-1 sm:grid-cols-2' : 'grid-cols-1')}>
+        <section className={cn('rounded-xl bg-muted/20', isMobile ? 'p-3' : 'p-4')}>
+          <h3 className="mb-2 flex items-center gap-2 text-sm font-semibold"><BarChart3 className="size-4 text-primary" />{t('learning.writingDimensions')}</h3>
+          <div className="flex flex-col gap-2.5">
             {dimensions.map((item, index) => (
-              <div key={item.key ?? index} className="flex flex-col gap-2 rounded-lg bg-background/50 p-3">
-                <div className="flex items-center justify-between gap-3"><span className="text-xs font-semibold text-foreground">{item.label || t('learning.dimensionNumber', { number: index + 1 })}</span><span className="text-sm font-bold tabular-nums text-primary">{item.score ?? 0}</span></div>
-                <Progress value={item.score ?? 0} className="h-1.5" />
-                {item.comment && <p className="text-xs leading-5 text-muted-foreground">{item.comment}</p>}
+              <div key={item.key ?? index} className="grid min-w-0 grid-cols-[4.5rem_minmax(0,1fr)_1.75rem] items-center gap-x-2 gap-y-0.5">
+                <span className="truncate text-xs font-medium leading-none text-foreground">{item.label || t('learning.dimensionNumber', { number: index + 1 })}</span>
+                <Progress value={item.score ?? 0} className="h-1" />
+                <span className="text-right text-xs font-semibold leading-none tabular-nums text-primary">{item.score ?? 0}</span>
+                {item.comment ? <p className="col-start-2 col-span-2 text-xs leading-5 text-muted-foreground">{item.comment}</p> : null}
               </div>
             ))}
           </div>
@@ -2014,71 +2144,36 @@ function WritingAnalysisPanel({
       )}
 
       {segmentFeedback.length > 0 && (
-        <section className={cn('rounded-xl bg-muted/20', isMobile ? 'p-4' : 'p-5')}>
-          <h3 className="mb-3 flex items-center gap-2 text-sm font-semibold"><Sparkles className="size-4 text-primary" />{t('learning.segmentFeedback')}</h3>
-          <div className="flex flex-col gap-3">
-            {segmentFeedback.map((item, index) => (
-              <div key={item.segmentId ?? index} className="rounded-lg bg-background/50 p-3">
-                <div className="flex items-center gap-2">
-                  <span className="text-xs font-semibold">{item.label || t('learning.segmentNumber', { number: index + 1 })}</span>
-                  {typeof item.score === 'number' && <span className="ml-auto text-xs font-semibold text-primary">{t('learning.scorePoints', { score: item.score })}</span>}
+        <section className={cn('rounded-xl bg-muted/20', isMobile ? 'p-3' : 'p-4')}>
+          <h3 className="mb-2 flex items-center gap-2 text-sm font-semibold"><Sparkles className="size-4 text-primary" />{t('learning.segmentFeedback')}</h3>
+          <div className="flex flex-col divide-y divide-border/50">
+            {segmentFeedback.map((item, index) => {
+              const nested = segmentCorrections[index] ?? []
+              return (
+                <div key={item.segmentId ?? index} className="py-2.5 first:pt-0 last:pb-0">
+                  <div className="flex items-center gap-2">
+                    <span className="text-xs font-semibold">{item.label || t('learning.segmentNumber', { number: index + 1 })}</span>
+                    {typeof item.score === 'number' ? <span className="ml-auto text-xs font-semibold tabular-nums text-primary">{t('learning.scorePoints', { score: item.score })}</span> : null}
+                  </div>
+                  {item.comment ? <p className="mt-1 whitespace-pre-wrap break-words text-sm leading-6 text-muted-foreground">{item.comment}</p> : null}
+                  {nested.length > 0 ? <div className="mt-2"><WritingCorrectionRows items={nested} /></div> : null}
+                  {nested.length === 0 && item.acceptableExpression ? <p className="mt-1 whitespace-pre-wrap break-words text-xs leading-5 text-primary">{t('learning.referencePrefix', { text: item.acceptableExpression })}</p> : null}
                 </div>
-                {item.comment && <p className="mt-2 whitespace-pre-wrap break-words text-sm leading-6 text-muted-foreground">{item.comment}</p>}
-                {item.suggestion && <p className="mt-2 whitespace-pre-wrap break-words text-xs leading-5 text-amber-700 dark:text-amber-400">{t('learning.suggestionPrefix', { text: item.suggestion })}</p>}
-                {item.acceptableExpression && <p className="mt-1 whitespace-pre-wrap break-words text-xs leading-5 text-primary">{t('learning.referencePrefix', { text: item.acceptableExpression })}</p>}
-              </div>
-            ))}
+              )
+            })}
           </div>
-        </section>
-      )}
-
-      {corrections.length > 0 && (
-        <section className={cn('rounded-xl bg-muted/20', isMobile ? 'p-4' : 'p-5')}>
-          <h3 className="mb-3 flex items-center gap-2 text-sm font-semibold"><PenLine className="size-4 text-primary" />{t('learning.writingCorrections')}</h3>
-          <div className="flex flex-col gap-3">
-            {corrections.map((item, index) => (
-              <div key={`${item.original}-${index}`} className="rounded-lg bg-background/50 p-3">
-                {item.type && <Badge variant="secondary" className="mb-2 border-0 text-[10px] shadow-none">{item.type}</Badge>}
-                <p className="text-sm leading-6 text-destructive line-through">{item.original}</p>
-                <p className="mt-1 text-sm font-medium leading-6 text-foreground">→ {item.correction}</p>
-                {item.explanation && <p className="mt-1 text-xs leading-5 text-muted-foreground">{item.explanation}</p>}
-              </div>
-            ))}
-          </div>
-        </section>
-      )}
-
-      {(strengths.length > 0 || improvements.length > 0) && (
-        <section className={cn('rounded-xl bg-muted/20', isMobile ? 'p-4' : 'p-5')}>
-          {strengths.length > 0 && (
-            <div className={cn(improvements.length > 0 && 'mb-4')}>
-              <h3 className="mb-2 text-sm font-semibold text-emerald-700 dark:text-emerald-400">{t('learning.strengthsTitle')}</h3>
-              <ul className="flex flex-col gap-2">
-                {strengths.map((item) => (
-                  <li key={item} className="flex gap-2 whitespace-pre-wrap break-words text-sm leading-6 text-muted-foreground">
-                    <CheckCircle2 className="mt-1 size-3.5 shrink-0 text-emerald-600" />{item}
-                  </li>
-                ))}
-              </ul>
+          {leftoverCorrections.length > 0 ? (
+            <div className="mt-3 border-t border-border/50 pt-3">
+              <WritingCorrectionRows items={leftoverCorrections} />
             </div>
-          )}
-          {improvements.length > 0 && (
-            <div>
-              <h3 className="mb-2 text-sm font-semibold text-amber-700 dark:text-amber-400">{t('learning.improvementsTitle')}</h3>
-              <ul className="flex flex-col gap-2">
-                {improvements.map((item) => (
-                  <li key={item} className="whitespace-pre-wrap break-words text-sm leading-6 text-muted-foreground">→ {item}</li>
-                ))}
-              </ul>
-            </div>
-          )}
+          ) : null}
         </section>
       )}
 
-      {analysis.nextStepSuggestion && isMobile && (
-        <section className="rounded-xl bg-primary/[0.06] p-4">
-          <h3 className="mb-1 text-sm font-semibold text-primary">{t('learning.nextStepSuggestion')}</h3>
-          <p className="text-sm leading-6 text-muted-foreground">{analysis.nextStepSuggestion}</p>
+      {segmentFeedback.length === 0 && corrections.length > 0 && (
+        <section className={cn('rounded-xl bg-muted/20', isMobile ? 'p-3' : 'p-4')}>
+          <h3 className="mb-2 flex items-center gap-2 text-sm font-semibold"><PenLine className="size-4 text-primary" />{t('learning.writingCorrections')}</h3>
+          <WritingCorrectionRows items={corrections} />
         </section>
       )}
     </div>

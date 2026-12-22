@@ -82,9 +82,9 @@ import {
 
 function FieldText({ primary, secondary }: { primary: string; secondary?: string | null }) {
   return (
-    <div className="flex min-w-0 flex-col gap-0.5">
-      <span className="truncate text-sm font-medium text-foreground">{primary}</span>
-      {secondary ? <span className="truncate text-xs text-muted-foreground">{secondary}</span> : null}
+    <div className="flex min-w-0 flex-col leading-tight">
+      <span className="truncate text-xs font-medium text-foreground">{primary}</span>
+      {secondary ? <span className="truncate text-[11px] text-muted-foreground">{secondary}</span> : null}
     </div>
   );
 }
@@ -129,15 +129,15 @@ function DetailRow({ label, value, copyValue }: { label: string; value: string; 
 function UserCell({ item }: { item: OperationLogItem }) {
   const src = userAvatarSrc(item);
   return (
-    <div className="flex min-w-0 items-center gap-2">
-      <Avatar className="size-8">
+    <div className="flex min-w-0 items-center gap-1.5">
+      <Avatar className="size-6">
         {src ? <AvatarImage src={src} alt={userLabel(item)} /> : null}
-        <AvatarFallback className="text-xs">{userInitials(item)}</AvatarFallback>
+        <AvatarFallback className="text-[10px]">{userInitials(item)}</AvatarFallback>
       </Avatar>
-      <div className="flex min-w-0 flex-col">
-        <span className="truncate font-medium">{userLabel(item)}</span>
+      <div className="flex min-w-0 flex-col leading-tight">
+        <span className="truncate text-xs font-medium">{userLabel(item)}</span>
         {item.user?.email ? (
-          <span className="truncate text-xs text-muted-foreground">{item.user.email}</span>
+          <span className="truncate text-[11px] text-muted-foreground">{item.user.email}</span>
         ) : null}
       </div>
     </div>
@@ -196,16 +196,16 @@ function SourceCell({ item }: { item: OperationLogItem }) {
 function TimeCell({ item }: { item: CollapsedOperationLogItem }) {
   if (item.count > 1) {
     return (
-      <div className="flex flex-col gap-0.5 tabular-nums">
-        <span className="text-sm text-muted-foreground">{formatClock(item.lastAt)}</span>
-        <span className="text-xs text-muted-foreground">
+      <div className="flex flex-col leading-tight tabular-nums">
+        <span className="text-xs text-muted-foreground">{formatClock(item.lastAt)}</span>
+        <span className="text-[11px] text-muted-foreground">
           ×{item.count} · 至 {formatClock(item.firstAt)}
         </span>
       </div>
     );
   }
   return (
-    <span className="tabular-nums text-sm text-muted-foreground">{formatClock(item.lastAt)}</span>
+    <span className="tabular-nums text-xs text-muted-foreground">{formatClock(item.lastAt)}</span>
   );
 }
 
@@ -346,25 +346,35 @@ export function AdminOperationLogsPage() {
   };
 
   const totalPages = data ? Math.max(1, Math.ceil(data.total / pageSize)) : 1;
+  const hasFilters = Boolean(keyword || filterUserId || action || dateRange?.from);
+
+  const clearFilters = () => {
+    setSearchInput('');
+    setFilterUserName('');
+    setFilterUserInput('');
+    setFilterUserResults([]);
+    updateQuery({ q: null, userId: null, userName: null, action: null, from: null, to: null, page: 1 }, { pageSize: '20' });
+  };
 
   return (
     <TooltipProvider delayDuration={200}>
-      <div className="flex flex-col gap-6">
-        <div>
-          <h1 className="text-2xl font-bold tracking-tight">操作日志</h1>
-          <p className="text-sm text-muted-foreground">按列查看谁在什么时间，对哪个对象做了什么</p>
+      <div className="flex flex-col gap-3">
+        <div className="flex flex-wrap items-end justify-between gap-2">
+          <div>
+            <h1 className="text-xl font-bold tracking-tight">操作日志</h1>
+            <p className="mt-0.5 text-xs text-muted-foreground">查看用户与管理员的关键操作记录</p>
+          </div>
+          <span className="text-xs text-muted-foreground">{data ? `共 ${data.total} 条` : '—'}</span>
         </div>
 
         <Card className="shadow-none">
-          <CardHeader className="py-4">
-            <CardTitle className="text-sm font-medium">筛选</CardTitle>
-          </CardHeader>
-          <CardContent className="pt-0">
-            <div className="flex flex-wrap items-end gap-3">
-              <div className="flex min-w-[220px] flex-1 flex-col gap-1.5">
-                <label className="text-xs text-muted-foreground">用户关键词</label>
+          <CardContent className="p-3">
+            <div className="flex flex-wrap items-center gap-2">
+              <div className="min-w-[240px] flex-1">
+                <label className="sr-only">用户关键词</label>
                 <div className="flex gap-2">
                   <Input
+                    className="h-9"
                     value={searchInput}
                     placeholder="邮箱 / 昵称 / 用户名"
                     onChange={(e) => setSearchInput(e.target.value)}
@@ -372,15 +382,15 @@ export function AdminOperationLogsPage() {
                       if (e.key === 'Enter') handleSearch();
                     }}
                   />
-                  <Button variant="outline" onClick={handleSearch}>
+                  <Button className="h-9" variant="outline" onClick={handleSearch}>
                     <Search data-icon="inline-start" />
                     搜索
                   </Button>
                 </div>
               </div>
 
-              <div className="flex w-56 flex-col gap-1.5">
-                <label className="text-xs text-muted-foreground">指定用户</label>
+              <div className="w-52">
+                <label className="sr-only">指定用户</label>
                 {filterUserId ? (
                   <div className="flex h-9 items-center gap-2 rounded-md border border-input px-3 text-sm">
                     <Users className="size-3.5 shrink-0 text-muted-foreground" />
@@ -453,9 +463,10 @@ export function AdminOperationLogsPage() {
                 )}
               </div>
 
-              <div className="flex w-52 flex-col gap-1.5">
-                <label className="text-xs text-muted-foreground">动作</label>
+              <div className="w-48">
+                <label className="sr-only">动作</label>
                 <Select
+                  className="h-9"
                   value={action}
                   onChange={(e) => {
                     updateQuery({ action: e.target.value, page: 1 }, { pageSize: '20' });
@@ -474,12 +485,12 @@ export function AdminOperationLogsPage() {
                 </Select>
               </div>
 
-              <div className="flex w-64 flex-col gap-1.5">
-                <label className="text-xs text-muted-foreground">日期区间</label>
+              <div className="w-60">
+                <label className="sr-only">日期区间</label>
                 <div className="flex gap-2">
                   <Popover open={datePopoverOpen} onOpenChange={setDatePopoverOpen}>
                     <PopoverTrigger asChild>
-                      <Button type="button" variant="outline" className="min-w-0 flex-1 justify-start">
+                      <Button type="button" variant="outline" className="h-9 min-w-0 flex-1 justify-start">
                         <CalendarDays data-icon="inline-start" />
                         <span className="truncate">{formatRangeLabel(dateRange)}</span>
                       </Button>
@@ -508,12 +519,18 @@ export function AdminOperationLogsPage() {
                   ) : null}
                 </div>
               </div>
+              {hasFilters && (
+                <Button type="button" variant="ghost" size="sm" className="h-9 text-muted-foreground" onClick={clearFilters}>
+                  <X data-icon="inline-start" />
+                  清除筛选
+                </Button>
+              )}
             </div>
           </CardContent>
         </Card>
 
         <Card className="shadow-none">
-          <CardHeader className="py-4">
+          <CardHeader className="py-3">
             <div className="flex items-center justify-between gap-3">
               <CardTitle className="flex items-center gap-2 text-sm font-medium">
                 <ScrollText className="h-4 w-4 text-muted-foreground" />
@@ -530,7 +547,7 @@ export function AdminOperationLogsPage() {
             {loading ? (
               <div className="flex flex-col gap-2">
                 {[1, 2, 3, 4, 5].map((i) => (
-                  <Skeleton key={i} className="h-14 w-full" />
+                  <Skeleton key={i} className="h-8 w-full" />
                 ))}
               </div>
             ) : !data || data.list.length === 0 ? (
@@ -541,12 +558,12 @@ export function AdminOperationLogsPage() {
                   <Table>
                     <TableHeader>
                       <TableRow>
-                        <TableHead className="w-[108px]">时间</TableHead>
-                        <TableHead className="w-[180px]">用户</TableHead>
-                        <TableHead className="w-[160px]">做了什么</TableHead>
-                        <TableHead className="w-[140px]">对象</TableHead>
-                        <TableHead>详情</TableHead>
-                        <TableHead className="w-[160px]">来源</TableHead>
+                        <TableHead className="h-8 w-[108px] text-xs">时间</TableHead>
+                        <TableHead className="h-8 w-[180px] text-xs">用户</TableHead>
+                        <TableHead className="h-8 w-[160px] text-xs">做了什么</TableHead>
+                        <TableHead className="h-8 w-[140px] text-xs">对象</TableHead>
+                        <TableHead className="h-8 text-xs">详情</TableHead>
+                        <TableHead className="h-8 w-[160px] text-xs">来源</TableHead>
                       </TableRow>
                     </TableHeader>
                     <TableBody>
@@ -563,10 +580,10 @@ export function AdminOperationLogsPage() {
                   </Table>
                 </div>
 
-                <div className="flex flex-col gap-4 md:hidden">
+                <div className="flex flex-col gap-2 md:hidden">
                   {grouped.map((group) => (
-                    <section key={group.key} className="flex flex-col gap-2">
-                      <p className="text-xs font-medium text-muted-foreground">
+                    <section key={group.key} className="flex flex-col gap-1">
+                      <p className="text-[11px] font-medium text-muted-foreground">
                         {group.label} · {group.items.length} 组
                       </p>
                       {group.items.map((item) => {
@@ -576,29 +593,22 @@ export function AdminOperationLogsPage() {
                             key={`${item.id}-${item.count}-${item.firstAt}`}
                             type="button"
                             onClick={() => setSelected(item)}
-                            className="grid grid-cols-2 gap-x-3 gap-y-2 rounded-xl border border-border/70 px-3 py-3 text-left"
+                            className="grid grid-cols-2 gap-x-2 gap-y-1 rounded-lg border border-border/70 px-2.5 py-1.5 text-left"
                           >
                             <div>
-                              <p className="text-[11px] text-muted-foreground">时间</p>
                               <TimeCell item={item} />
                             </div>
                             <div className="min-w-0">
-                              <p className="text-[11px] text-muted-foreground">用户</p>
-                              <div className="mt-1">
-                                <UserCell item={item} />
-                              </div>
+                              <UserCell item={item} />
                             </div>
                             <div className="min-w-0">
-                              <p className="text-[11px] text-muted-foreground">做了什么</p>
                               <ActionCell item={item} />
                             </div>
                             <div className="min-w-0">
-                              <p className="text-[11px] text-muted-foreground">对象</p>
                               <TargetCell item={item} />
                             </div>
                             {chips.length > 0 ? (
                               <div className="col-span-2 min-w-0">
-                                <p className="text-[11px] text-muted-foreground">详情</p>
                                 <MetaCell item={item} />
                               </div>
                             ) : null}
@@ -708,7 +718,7 @@ function FragmentGroup({
   return (
     <>
       <TableRow className="hover:bg-transparent">
-        <TableCell colSpan={6} className="bg-muted/40 py-2 text-xs font-medium text-muted-foreground">
+        <TableCell colSpan={6} className="bg-muted/40 py-1 text-[11px] font-medium text-muted-foreground">
           {label} · {count} 组
         </TableCell>
       </TableRow>
@@ -718,22 +728,22 @@ function FragmentGroup({
           className="cursor-pointer"
           onClick={() => onOpen(item)}
         >
-          <TableCell className="align-middle">
+          <TableCell className="py-1 align-middle">
             <TimeCell item={item} />
           </TableCell>
-          <TableCell className="align-middle">
+          <TableCell className="py-1 align-middle">
             <UserCell item={item} />
           </TableCell>
-          <TableCell className="align-middle">
+          <TableCell className="py-1 align-middle">
             <ActionCell item={item} />
           </TableCell>
-          <TableCell className="align-middle">
+          <TableCell className="py-1 align-middle">
             <TargetCell item={item} />
           </TableCell>
-          <TableCell className="align-middle">
+          <TableCell className="py-1 align-middle">
             <MetaCell item={item} />
           </TableCell>
-          <TableCell className="align-middle">
+          <TableCell className="py-1 align-middle">
             <SourceCell item={item} />
           </TableCell>
         </TableRow>

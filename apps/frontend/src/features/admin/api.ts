@@ -14,6 +14,8 @@ export interface AdminUser {
   updatedAt: string;
   online?: boolean;
   activeSessionCount?: number;
+  practiceSessionCount?: number;
+  storyRecordCount?: number;
   recentSession?: {
     updatedAt: string;
     ipAddress: string | null;
@@ -363,6 +365,9 @@ export async function listUsers(params: {
   page?: number;
   pageSize?: number;
   keyword?: string;
+  role?: 'user' | 'creator' | 'admin';
+  membership?: 'free' | 'active' | 'expired' | 'cancelled';
+  verified?: 'true' | 'false';
 }) {
   return get<AdminUsersResult>('/admin/users', params);
 }

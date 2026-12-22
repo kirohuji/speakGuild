@@ -3,7 +3,7 @@ import {
   ArrowLeft,
   BookOpen,
   BookText,
-  CheckCircle2,
+  ClipboardPenLine,
   ChevronDown,
   ChevronLeft,
   ChevronRight,
@@ -179,7 +179,6 @@ function WritingPreparePreview({
   const chunks = knowledgeItems(context?.chunkItems, context?.chunks)
   const patterns = knowledgeItems(context?.patternItems, context?.sentencePatterns)
   const supportCount = vocabularies.length + chunks.length + patterns.length
-  const durationMinutes = Math.max(1, Math.round((context?.suggestedDurationSec ?? 900) / 60))
   const defaultTab = vocabularies.length > 0 ? 'vocab' : chunks.length > 0 ? 'chunk' : 'pattern'
   const description = context?.description?.trim()
   const hasTeaching = Boolean(context?.teachingMarkdown?.trim())
@@ -252,9 +251,6 @@ function WritingPreparePreview({
             promptZh={context?.promptZh}
             requirements={requirements}
             genre={value.genre}
-            minWords={value.minWords}
-            maxWords={value.maxWords}
-            durationMinutes={durationMinutes}
             hasDraft={hasDraft}
             onStart={onStart}
           />
@@ -453,14 +449,14 @@ function WritingMobilePreview({
           <MarkdownRenderer content={withoutWritingRequirements(value.questionMarkdown)} className="text-[15px] leading-7 prose-headings:mb-3 prose-headings:mt-5 prose-headings:text-foreground prose-p:my-3 prose-p:leading-7 prose-li:my-1 prose-img:my-4 prose-img:w-full prose-img:object-contain" />
           {requirements.length > 0 && (
             <section className="mt-6 border-t border-border/60 pt-5">
-              <h2 className="text-base font-semibold text-foreground">写作要求</h2>
+              <h3 className="text-lg font-semibold leading-7 text-foreground">写作要求</h3>
               <div className="mt-3 space-y-2">
                 {requirements.map((item, index) => (
                   <div key={`${item}-${index}`} className="flex items-center gap-3 rounded-lg bg-muted/30 p-3">
-                    <span className="flex size-9 shrink-0 items-center justify-center rounded-md bg-emerald-500/10 text-emerald-600 dark:text-emerald-400"><CheckCircle2 className="size-4" /></span>
+                    <span className="flex size-9 shrink-0 items-center justify-center rounded-md bg-emerald-500/10 text-emerald-600 dark:text-emerald-400"><ClipboardPenLine className="size-4" /></span>
                     <div className="min-w-0 flex-1">
                       <p className="text-[11px] text-muted-foreground">要求 {index + 1}</p>
-                      <p className="mt-0.5 text-sm font-medium leading-5 text-foreground">{item}</p>
+                      <p className="mt-0.5 text-[15px] leading-7 text-foreground/85">{item}</p>
                     </div>
                   </div>
                 ))}

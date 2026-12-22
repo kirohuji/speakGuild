@@ -16,7 +16,20 @@
     "noImplicitAny": false,
     "strictBindCallApply": false,
     "forceConsistentCasingInFileNames": false,
-    "noFallthroughCasesInSwitch": false
+    "noFallthroughCasesInSwitch": false,
+    "typeRoots": ["./node_modules/@types"],
+    "types": ["node", "express", "multer", "pg", "ws"]
   },
-  "exclude": ["dist", "prisma", "scripts"]
+  "include": ["src"],
+  "exclude": ["node_modules", "dist", "prisma", "scripts"],
+  "watchOptions": {
+    "excludeDirectories": [
+      "../frontend",
+      "../company",
+      "../../node_modules",
+      "../../packages",
+      "./node_modules",
+      "./dist"
+    ]
+  }
 }

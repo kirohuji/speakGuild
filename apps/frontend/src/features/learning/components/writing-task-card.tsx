@@ -1,4 +1,4 @@
-import { CheckCircle2, ChevronRight, FilePenLine } from 'lucide-react'
+import { ChevronRight, ClipboardPenLine, FilePenLine } from 'lucide-react'
 import { useTranslation } from 'react-i18next'
 import { MarkdownRenderer } from '@/components/common/markdown-renderer'
 import { Button } from '@/components/ui/button'
@@ -9,9 +9,6 @@ type Props = {
   promptZh?: string | null
   requirements?: string[]
   genre?: string | null
-  minWords?: number | null
-  maxWords?: number | null
-  durationMinutes?: number | null
   hasDraft?: boolean
   onStart?: () => void
 }
@@ -55,9 +52,6 @@ export function WritingTaskCard({
   promptZh,
   requirements = [],
   genre,
-  minWords,
-  maxWords,
-  durationMinutes,
   hasDraft = false,
   onStart,
 }: Props) {
@@ -69,15 +63,9 @@ export function WritingTaskCard({
 
   return (
     <section className="rounded-lg bg-accent/[0.06] p-4" aria-label={t('learning.writingTaskTitle')}>
-      <div className="mb-3 flex items-start justify-between gap-3">
-        <div className="flex items-center gap-2">
-          <FilePenLine className="size-4 shrink-0 text-accent" />
-          <p className="text-sm font-semibold text-foreground">{t('learning.writingTaskTitle')}</p>
-        </div>
-        <span className="text-right text-xs leading-5 text-muted-foreground">
-          {durationMinutes ? `${t('learning.minutesWithCount', { count: durationMinutes })} · ` : ''}{({ message: '消息', journal: '日记', email: '邮件', paragraph: '短段落', essay: '议论文', dialogue: '对话', translation: '中英互译' } as Record<string, string>)[genre ?? ''] || genre || t('learning.freeWriting')}
-          {minWords ? ` · ${t('learning.wordRange', { min: minWords, max: maxWords ?? '∞' })}` : ''}
-        </span>
+      <div className="mb-3 flex items-center gap-2">
+        <FilePenLine className="size-4 shrink-0 text-accent" />
+        <p className="text-sm font-semibold text-foreground">{t('learning.writingTaskTitle')}</p>
       </div>
 
       {question ? (
@@ -100,17 +88,17 @@ export function WritingTaskCard({
 
       {requirements.length > 0 && (
         <section className="mt-5 border-t border-border/50 pt-4">
-          <h2 className="text-base font-semibold text-foreground">{t('learning.writingRequirements')}</h2>
+          <h3 className="text-lg font-semibold leading-7 text-foreground">{t('learning.writingRequirements')}</h3>
           <p className="mt-0.5 text-xs text-muted-foreground">{t('learning.requirementsHint')}</p>
           <div className="mt-3 space-y-2">
             {requirements.map((item, index) => (
               <div key={item} className="flex items-center gap-3 rounded-lg bg-muted/30 p-3">
                 <span className="flex size-9 shrink-0 items-center justify-center rounded-md bg-emerald-500/10 text-emerald-600 dark:text-emerald-400">
-                  <CheckCircle2 className="size-4" />
+                  <ClipboardPenLine className="size-4" />
                 </span>
                 <div className="min-w-0 flex-1">
                   <p className="text-[11px] text-muted-foreground">{t('learning.requirementNumber', { number: index + 1 })}</p>
-                  <p className="mt-0.5 text-sm font-medium leading-5 text-foreground">{item}</p>
+                  <p className="mt-0.5 text-[15px] leading-7 text-foreground/85">{item}</p>
                 </div>
               </div>
             ))}
