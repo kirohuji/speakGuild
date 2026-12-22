@@ -17,6 +17,7 @@ import {
   AssignPackageGroupDto,
   AttachEpubDto,
   DialogueMarkdownAiDto,
+  GenerateDialogueTeachingDocumentDto,
   GenerateDialogueReferencesDto,
   GenerateWritingTeachingDocumentDto,
   GenerateReadingTeachingDocumentDto,
@@ -158,7 +159,7 @@ export class AdminContentExperienceController {
   async generateDialogueTeachingDocument(
     @Req() req: Request,
     @Param('sceneId') sceneId: string,
-    @Body() dto: DialogueMarkdownAiDto,
+    @Body() dto: GenerateDialogueTeachingDocumentDto,
   ) {
     await this.requireAdmin(req);
     return this.experiences.generateDialogueTeachingDocument(sceneId, dto);

@@ -21,7 +21,9 @@ import { ListeningPaperPdfPreview } from '@/features/learning/components/listeni
 import { synthesizeAsset, synthesizeEnttsAsset, type TtsProviderKey } from '@/lib/tts-api'
 import { usePreferencesStore } from '@/stores/preferences.store'
 import { type Scene, type TrainingTopic } from '../api-content-admin'
-import { contentExperienceAdminApi, type AiTopicDraft } from '../api-content-experiences'
+import { contentExperienceAdminApi, type AiTopicDraft, type TeachingDocumentGeneratePayload } from '../api-content-experiences'
+import { TeachingDocumentGeneratePopover, type TeachingDocumentGenerateOptions } from './teaching-document-generate-popover'
+import { ExperienceAiInstructionPopover, type ExperienceAiInstructionOptions, type ExperienceAiSupportField } from './experience-ai-instruction-popover'
 import {
   enqueueListeningPipelineFromText,
   enqueueListeningPipelineFromExistingAudio,
@@ -35,6 +37,7 @@ import { adminTasksApi } from '../api-admin-tasks'
 import { listAiProviders, type AiProviderItem } from '../api-ai-models'
 import { joinAlignedSentences, splitAlignedSentences } from '../lib/translation-align'
 import { FileUploadField } from './file-upload-field'
+import { withoutWritingRequirements } from '@/features/learning/components/writing-task-card'
 import { ReadingLearnerPhonePreview } from './reading-learner-phone-preview'
 import { WritingLearnerPhonePreview } from './writing-learner-phone-preview'
 import { VnLineAudioGenerator } from './vn-line-audio-generator'
@@ -55,9 +58,14 @@ type Props = {
     promptZh?: string
     difficulty?: string
     suggestedDurationSec?: number
+    unitTitle?: string
+    teachingMarkdown?: string
     vocabulary?: string[]
     chunks?: string[]
     sentencePatterns?: string[]
+    vocabularyItems?: Array<{ title: string; meaning?: string | null; description?: string | null }>
+    chunkItems?: Array<{ title: string; meaning?: string | null; description?: string | null }>
+    patternItems?: Array<{ title: string; meaning?: string | null; description?: string | null }>
   }
   onApplyDraft?: (draft: AiTopicDraft) => void
   /** 体验题（对话／写作／阅读／翻译／听力）生成教学文档后写回话题 teachingMarkdown */
@@ -68,6 +76,23 @@ type Props = {
 }
 
 const lines = (value: string) => value.split('\n').map((item) => item.trim()).filter(Boolean)
+
+const toTeachingDocumentPayload = (options: TeachingDocumentGenerateOptions): TeachingDocumentGeneratePayload => ({
+  length: options.length,
+  instruction: options.instruction || undefined,
+  sections: options.sections,
+})
+
+const toExperienceAiInstructionPayload = (options: ExperienceAiInstructionOptions) => ({
+  instruction: options.instruction || undefined,
+  fields: options.fields,
+})
+
+const supportField = (id: string, label: string, missing: boolean): ExperienceAiSupportField => ({
+  id,
+  label,
+  defaultChecked: missing,
+})
 
 type DialogueTurn = {
   aText: string
@@ -259,7 +284,7 @@ function WritingFields({
       reset.situation = undefined
       reset.direction = 'zh_to_en'
       reset.scope = 'sentence'
-      reset.sourceTitle = ''
+      reset.sourceTitle = context?.title?.trim() || ''
       reset.sourceText = ''
       reset.segments = [{ id: 's1', source: '', reference: '', hint: '', referenceExplanation: '' }]
       reset.minWords = 0
@@ -394,7 +419,7 @@ function WritingFields({
     }
   }
 
-  const generateDialogueReferences = async () => {
+  const generateDialogueReferences = async (options: ExperienceAiInstructionOptions) => {
     if (generatingReferences || !turns.length) return
     if (turns.some((turn) => !turn.aText.trim())) { toast.error('请先填写每轮 A 的台词'); return }
     setGeneratingReferences(true)
@@ -406,9 +431,18 @@ function WritingFields({
         vocabulary: context?.vocabulary,
         chunks: context?.chunks,
         sentencePatterns: context?.sentencePatterns,
+        ...toExperienceAiInstructionPayload(options),
       })
-      onChange({ ...value, turns: turns.map((turn, index) => ({ ...turn, referenceAnswer: turn.referenceAnswer || result.turns[index]?.referenceAnswer || '', referenceExplanation: turn.referenceExplanation || result.turns[index]?.referenceExplanation || '' })) })
-      toast.success('已补全缺失的参考答案与见解')
+      onChange({
+        ...value,
+        turns: turns.map((turn, index) => ({
+          ...turn,
+          hint: options.fields.includes('hint') ? (result.turns[index]?.hint || turn.hint) : turn.hint,
+          referenceAnswer: options.fields.includes('referenceAnswer') ? (result.turns[index]?.referenceAnswer || turn.referenceAnswer) : turn.referenceAnswer,
+          referenceExplanation: options.fields.includes('explanation') ? (result.turns[index]?.referenceExplanation || turn.referenceExplanation) : turn.referenceExplanation,
+        })),
+      })
+      toast.success('已按勾选项补全对话资料')
     } catch (error: any) {
       toast.error(error?.message || 'AI 补全参考答案失败')
     } finally {
@@ -416,7 +450,7 @@ function WritingFields({
     }
   }
 
-  const generateWritingSupport = async () => {
+  const generateWritingSupport = async (options: ExperienceAiInstructionOptions) => {
     if (generatingSupport || !String(value.questionMarkdown ?? '').trim()) return
     setGeneratingSupport(true)
     try {
@@ -429,15 +463,16 @@ function WritingFields({
         vocabulary: context?.vocabulary,
         chunks: context?.chunks,
         sentencePatterns: context?.sentencePatterns,
+        ...toExperienceAiInstructionPayload(options),
       })
       onChange({
         ...value,
-        situation: value.situation || result.situation,
-        requirements: requirements.length ? requirements : result.requirements,
-        referenceAnswer: value.referenceAnswer || result.referenceAnswer,
-        referenceExplanation: value.referenceExplanation || result.referenceExplanation,
+        situation: options.fields.includes('situation') ? (result.situation || value.situation) : value.situation,
+        requirements: options.fields.includes('requirements') ? (result.requirements.length ? result.requirements : requirements) : requirements,
+        referenceAnswer: options.fields.includes('referenceAnswer') ? (result.referenceAnswer || value.referenceAnswer) : value.referenceAnswer,
+        referenceExplanation: options.fields.includes('explanation') ? (result.referenceExplanation || value.referenceExplanation) : value.referenceExplanation,
       })
-      toast.success('已补全缺失的参考答案、见解与写作支架')
+      toast.success('已按勾选项补全写作资料')
     } catch (error: any) {
       toast.error(error?.message || 'AI 补全写作资料失败')
     } finally {
@@ -497,7 +532,7 @@ function WritingFields({
     }
   }
 
-  const generateDialogueTeachingDocument = async () => {
+  const generateDialogueTeachingDocument = async (options: TeachingDocumentGenerateOptions) => {
     if (generatingTeachingDoc || polishingDialogue || !turns.length) return
     if (turns.some((turn) => !turn.aText.trim())) {
       toast.error('请先填写每轮 A 的台词')
@@ -507,6 +542,7 @@ function WritingFields({
     try {
       const result = await contentExperienceAdminApi.generateDialogueTeachingDocument(sceneId, {
         markdown: currentDialogueMarkdown(),
+        ...toTeachingDocumentPayload(options),
       })
       onApplyTeachingMarkdown?.(result.markdown)
       toast.success('教学文档已生成，请到「教学文档」Tab 查看后保存')
@@ -517,7 +553,7 @@ function WritingFields({
     }
   }
 
-  const generateWritingTeachingDocument = async () => {
+  const generateWritingTeachingDocument = async (options: TeachingDocumentGenerateOptions) => {
     const questionMarkdown = String(value.questionMarkdown ?? '').trim()
     if (generatingTeachingDoc || generatingSupport) return
     if (questionMarkdown.length < 40) {
@@ -543,6 +579,7 @@ function WritingFields({
         rubric: value.rubric,
         referenceAnswer: value.referenceAnswer,
         referenceExplanation: value.referenceExplanation,
+        ...toTeachingDocumentPayload(options),
       })
       onApplyTeachingMarkdown?.(result.markdown)
       toast.success('教学文档已生成，请到「教学文档」Tab 查看后保存')
@@ -977,14 +1014,15 @@ function DialogueWritingFields({
   generatingTeachingDoc: boolean
   onExportMarkdown: () => void
   onPolish: () => void
-  onGenerateTeachingDoc: () => void
+  onGenerateTeachingDoc: (options: TeachingDocumentGenerateOptions) => void
   onGenerateAudio: () => void
-  onGenerateReferences: () => void
+  onGenerateReferences: (options: ExperienceAiInstructionOptions) => void
   generateEnttsLine: (text: string, speaker: 'a' | 'b', lineIndex: number) => Promise<string>
 }) {
   const [activeIndex, setActiveIndex] = useState(0)
   const [textView, setTextView] = useState<DialogueWritingView>('split')
   const [requirementsOpen, setRequirementsOpen] = useState(false)
+  const [explanationEpoch, setExplanationEpoch] = useState(0)
   const turns: DialogueTurn[] = value.turns ?? []
   const dialogueAudio = value.dialogueAudio ?? {}
   const requirements: string[] = value.requirements ?? []
@@ -1049,10 +1087,12 @@ function DialogueWritingFields({
             {polishingDialogue ? <Loader2 className="size-3.5 animate-spin" /> : <Sparkles className="size-3.5 text-primary" />}
             {polishingDialogue ? '正在润色' : '润色'}
           </Button>
-          <Button type="button" size="sm" variant="outline" className="h-8 gap-1.5" disabled={busy || !turns.length} onClick={onGenerateTeachingDoc}>
-            {generatingTeachingDoc ? <Loader2 className="size-3.5 animate-spin" /> : <BookOpen className="size-3.5 text-primary" />}
-            {generatingTeachingDoc ? '正在生成' : '教学文档'}
-          </Button>
+          <TeachingDocumentGeneratePopover
+            kind="dialogue"
+            disabled={busy || !turns.length}
+            generating={generatingTeachingDoc}
+            onGenerate={onGenerateTeachingDoc}
+          />
           <Button type="button" size="sm" variant="outline" className="h-8 gap-1.5" onClick={onToggleVoiceConfig}>
             <Volume2 className="size-3.5 text-primary" />声音
           </Button>
@@ -1060,10 +1100,19 @@ function DialogueWritingFields({
             {generatingDialogueAudio ? <Loader2 className="size-3.5 animate-spin" /> : <Volume2 className="size-3.5 text-primary" />}
             {generatingDialogueAudio ? '正在生成' : '补全音频'}
           </Button>
-          <Button type="button" size="sm" variant="outline" className="h-8 gap-1.5" disabled={generatingReferences || !turns.length} onClick={onGenerateReferences}>
-            {generatingReferences ? <Loader2 className="size-3.5 animate-spin" /> : <Sparkles className="size-3.5 text-primary" />}
-            {generatingReferences ? '正在补全' : 'AI 补全'}
-          </Button>
+          <ExperienceAiInstructionPopover
+            disabled={generatingReferences || !turns.length}
+            generating={generatingReferences}
+            description="勾选要生成的内容。已有内容的项默认不勾选。提示会参考见解里的可借鉴表达，且不会写出 B 的原句。"
+            placeholder="例如：B 的回复更口语；提示根据可借鉴表达来写；见解重点讲礼貌请求。"
+            buttonTitle="按勾选项补全对话提示、参考答案与见解"
+            fields={[
+              supportField('hint', '提示', turns.some((turn) => !turn.hint.trim())),
+              supportField('referenceAnswer', '参考答案', turns.some((turn) => !turn.referenceAnswer?.trim())),
+              supportField('explanation', '见解', turns.some((turn) => !turn.referenceExplanation?.trim())),
+            ]}
+            onGenerate={onGenerateReferences}
+          />
         </div>
       </div>
       {dialogueVoiceConfigOpen && (
@@ -1235,9 +1284,24 @@ function DialogueWritingFields({
                 </div>
               </div>
               <div className="flex min-h-0 flex-col border-0 bg-muted/[0.08] px-3 py-2.5">
-                <Label className="mb-1.5 shrink-0 text-xs">见解</Label>
+                <div className="mb-1.5 flex shrink-0 items-center justify-between gap-2">
+                  <Label className="text-xs">见解</Label>
+                  <Button
+                    type="button"
+                    size="sm"
+                    variant="ghost"
+                    className="h-6 px-1.5 text-[11px] text-muted-foreground"
+                    disabled={!turns.some((turn) => turn.referenceExplanation?.trim())}
+                    onClick={() => {
+                      onChange({ ...value, turns: turns.map((turn) => ({ ...turn, referenceExplanation: '' })) })
+                      setExplanationEpoch((current) => current + 1)
+                    }}
+                  >
+                    全部清空
+                  </Button>
+                </div>
                 <LivePreviewMarkdownEditor
-                  key={`dialogue-explanation-${safeIndex}`}
+                  key={`dialogue-explanation-${safeIndex}-${explanationEpoch}`}
                   value={activeTurn.referenceExplanation ?? ''}
                   onChange={(referenceExplanation) => updateTurn(safeIndex, { referenceExplanation })}
                   placeholder={'### 结构\n- 先回应对方\n- 再补具体信息\n\n### 可借鉴表达\n- **I was wondering if …**：礼貌提出请求'}
@@ -1275,14 +1339,15 @@ function ProseWritingFields({
   isFormal: boolean
   generatingSupport: boolean
   generatingTeachingDoc: boolean
-  onGenerateSupport: () => void
-  onGenerateTeachingDoc: () => void
+  onGenerateSupport: (options: ExperienceAiInstructionOptions) => void
+  onGenerateTeachingDoc: (options: TeachingDocumentGenerateOptions) => void
 }) {
   const [textView, setTextView] = useState<ProseWritingView>('split')
   const [requirementsOpen, setRequirementsOpen] = useState(false)
   const [rubricOpen, setRubricOpen] = useState(false)
+  const [explanationEpoch, setExplanationEpoch] = useState(0)
   const requirements: string[] = value.requirements ?? []
-  const questionMarkdown = String(value.questionMarkdown ?? '')
+  const questionMarkdown = withoutWritingRequirements(String(value.questionMarkdown ?? ''))
   const referenceAnswer = String(value.referenceAnswer ?? '')
   const referenceExplanation = String(value.referenceExplanation ?? '')
   const hasQuestion = Boolean(questionMarkdown.trim())
@@ -1358,25 +1423,27 @@ function ProseWritingFields({
         )}
         <div className="ml-auto flex flex-wrap items-center gap-1.5">
           {assistant}
-          <span title="根据当前题目生成教学文档，生成后到「教学文档」Tab 查看" className="inline-flex">
-            <Button
-              type="button"
-              size="sm"
-              variant="outline"
-              className="h-8 gap-1.5"
-              disabled={generatingTeachingDoc || generatingSupport || questionMarkdown.trim().length < 40}
-              onClick={onGenerateTeachingDoc}
-            >
-              {generatingTeachingDoc ? <Loader2 className="size-3.5 animate-spin" /> : <BookOpen className="size-3.5 text-primary" />}
-              {generatingTeachingDoc ? '正在生成' : '教学文档'}
-            </Button>
-          </span>
-          <span title="按已填写的题目，补全空着的参考答案、见解与写作支架；已有内容不会覆盖" className="inline-flex">
-            <Button type="button" size="sm" variant="outline" className="h-8 gap-1.5" disabled={generatingSupport || generatingTeachingDoc || !questionMarkdown.trim()} onClick={onGenerateSupport}>
-              {generatingSupport ? <Loader2 className="size-3.5 animate-spin" /> : <Sparkles className="size-3.5 text-primary" />}
-              {generatingSupport ? '正在补全' : 'AI 补全'}
-            </Button>
-          </span>
+          <TeachingDocumentGeneratePopover
+            kind="writing"
+            disabled={generatingTeachingDoc || generatingSupport || questionMarkdown.trim().length < 40}
+            generating={generatingTeachingDoc}
+            title="根据当前题目生成教学文档，生成后到「教学文档」Tab 查看"
+            onGenerate={onGenerateTeachingDoc}
+          />
+          <ExperienceAiInstructionPopover
+            disabled={generatingSupport || generatingTeachingDoc || !questionMarkdown.trim()}
+            generating={generatingSupport}
+            description="勾选要生成的内容。已有内容的项默认不勾选。可补充这次想强调的文体、语气或讲解重点。"
+            placeholder="例如：参考答案更短；见解重点讲开头回应和改期表达。"
+            buttonTitle="按勾选项补全参考答案、见解与写作支架"
+            fields={[
+              supportField('referenceAnswer', '参考答案', !referenceAnswer.trim()),
+              supportField('explanation', '见解', !referenceExplanation.trim()),
+              supportField('situation', '情境', !String(value.situation ?? '').trim()),
+              supportField('requirements', '写作要求', !requirements.length),
+            ]}
+            onGenerate={onGenerateSupport}
+          />
         </div>
       </div>
 
@@ -1417,7 +1484,7 @@ function ProseWritingFields({
               <p className="mb-1.5 shrink-0 text-[11px] text-muted-foreground">题目正文（考生可见）</p>
               <LivePreviewMarkdownEditor
                 value={questionMarkdown}
-                onChange={(next) => onChange({ ...value, questionMarkdown: next })}
+                onChange={(next) => onChange({ ...value, questionMarkdown: withoutWritingRequirements(next) })}
                 placeholder={'### 情境\n\n请阅读材料并完成写作。\n\n### 写作任务\n\n明确表达观点，并使用材料中的信息支持回答。'}
               />
             </div>
@@ -1436,7 +1503,7 @@ function ProseWritingFields({
                 <p className="mb-1.5 shrink-0 text-[11px] text-muted-foreground">题目正文（考生可见）</p>
                 <LivePreviewMarkdownEditor
                   value={questionMarkdown}
-                  onChange={(next) => onChange({ ...value, questionMarkdown: next })}
+                  onChange={(next) => onChange({ ...value, questionMarkdown: withoutWritingRequirements(next) })}
                   placeholder={'### 情境\n\n请阅读材料并完成写作。\n\n### 写作任务\n\n明确表达观点，并使用材料中的信息支持回答。'}
                 />
               </div>
@@ -1453,8 +1520,24 @@ function ProseWritingFields({
         </section>
 
         <section className="flex min-h-0 min-w-0 flex-col bg-muted/[0.08] px-3 py-2.5">
-          <Label className="mb-1.5 shrink-0 text-xs">见解</Label>
+          <div className="mb-1.5 flex shrink-0 items-center justify-between gap-2">
+            <Label className="text-xs">见解</Label>
+            <Button
+              type="button"
+              size="sm"
+              variant="ghost"
+              className="h-6 px-1.5 text-[11px] text-muted-foreground"
+              disabled={!referenceExplanation.trim()}
+              onClick={() => {
+                onChange({ ...value, referenceExplanation: '' })
+                setExplanationEpoch((current) => current + 1)
+              }}
+            >
+              全部清空
+            </Button>
+          </div>
           <LivePreviewMarkdownEditor
+            key={`writing-explanation-${explanationEpoch}`}
             value={referenceExplanation}
             onChange={(referenceExplanationNext) => onChange({ ...value, referenceExplanation: referenceExplanationNext })}
             placeholder={explanationPlaceholder}
@@ -1484,6 +1567,7 @@ function TranslationFields({
   const [generatingTeachingDoc, setGeneratingTeachingDoc] = useState(false)
   const [activeIndex, setActiveIndex] = useState(0)
   const [hintOpen, setHintOpen] = useState(false)
+  const [explanationEpoch, setExplanationEpoch] = useState(0)
   const [textView, setTextView] = useState<'zh' | 'en' | 'bilingual'>('bilingual')
   const scope = value.scope === 'article' ? 'article' : 'sentence'
   const direction = value.direction === 'en_to_zh' ? 'en_to_zh' : 'zh_to_en'
@@ -1507,8 +1591,10 @@ function TranslationFields({
   const sourceLabel = direction === 'zh_to_en' ? '中文原文' : '英文原文'
   const referenceLabel = direction === 'zh_to_en' ? '英文参考译文' : '中文参考译文'
   const emptySegment = (): TranslationSegment => ({ id: `s${Date.now()}`, source: '', reference: '', hint: '', referenceExplanation: '' })
+  const defaultSourceTitle = String(context?.title ?? '').trim()
+  const sourceTitle = String(value.sourceTitle ?? '').trim() || defaultSourceTitle
 
-  const generateTranslationSupport = async () => {
+  const generateTranslationSupport = async (options: ExperienceAiInstructionOptions) => {
     if (generatingSupport || generatingTeachingDoc) return
     if (segments.some((segment) => !segment.source.trim())) {
       toast.error('请先填写每段原文')
@@ -1519,24 +1605,25 @@ function TranslationFields({
       const result = await contentExperienceAdminApi.generateTranslationSupport(sceneId, {
         direction,
         scope,
-        sourceTitle: value.sourceTitle,
+        sourceTitle,
         segments,
         difficulty: context?.difficulty,
         vocabulary: context?.vocabulary,
         chunks: context?.chunks,
         sentencePatterns: context?.sentencePatterns,
+        ...toExperienceAiInstructionPayload(options),
       })
       onChange({
         ...value,
         segments: segments.map((segment, index) => ({
           ...segment,
-          reference: segment.reference || result.segments[index]?.reference || '',
-          hint: segment.hint || result.segments[index]?.hint || '',
-          referenceExplanation: segment.referenceExplanation || result.segments[index]?.referenceExplanation || '',
+          reference: options.fields.includes('reference') ? (result.segments[index]?.reference || segment.reference) : segment.reference,
+          hint: options.fields.includes('hint') ? (result.segments[index]?.hint || segment.hint) : segment.hint,
+          referenceExplanation: options.fields.includes('explanation') ? (result.segments[index]?.referenceExplanation || segment.referenceExplanation) : segment.referenceExplanation,
         })),
         sourceText: segments.map((segment) => segment.source).filter(Boolean).join('\n\n'),
       })
-      toast.success('已补全缺失的参考译文、提示与见解')
+      toast.success('已按勾选项补全翻译资料')
     } catch (error: any) {
       toast.error(error?.message || 'AI 补全翻译资料失败')
     } finally {
@@ -1544,7 +1631,7 @@ function TranslationFields({
     }
   }
 
-  const generateTranslationTeachingDocument = async () => {
+  const generateTranslationTeachingDocument = async (options: TeachingDocumentGenerateOptions) => {
     if (generatingTeachingDoc || generatingSupport) return
     if (segments.some((segment) => !segment.source.trim())) {
       toast.error('请先填写每段原文后再生成教学文档')
@@ -1560,8 +1647,9 @@ function TranslationFields({
         difficulty: context?.difficulty,
         promptEn: context?.promptEn,
         promptZh: context?.promptZh,
-        sourceTitle: value.sourceTitle,
+        sourceTitle,
         segments,
+        ...toTeachingDocumentPayload(options),
       })
       onApplyTeachingMarkdown?.(result.markdown)
       toast.success('教学文档已生成，请到「教学文档」Tab 查看后保存')
@@ -1586,7 +1674,7 @@ function TranslationFields({
     <div className="flex min-h-0 flex-1 flex-col gap-2">
       <div className="flex shrink-0 items-center gap-2">
         <Label className="shrink-0 text-xs text-muted-foreground">来源标题</Label>
-        <Input value={value.sourceTitle ?? ''} onChange={(event) => onChange({ ...value, sourceTitle: event.target.value })} placeholder="选填，如：租房沟通" className="h-8 min-w-0 flex-1 text-sm" />
+        <Input value={sourceTitle} onChange={(event) => onChange({ ...value, sourceTitle: event.target.value })} placeholder={defaultSourceTitle || '与标题相同'} className="h-8 min-w-0 flex-1 text-sm" />
       </div>
       <div className="flex shrink-0 flex-wrap items-center gap-1.5">
         <div className="w-[7.5rem]">
@@ -1603,25 +1691,31 @@ function TranslationFields({
         </div>
         <div className="ml-auto flex flex-wrap items-center gap-1.5">
           {assistant}
-          <span title="根据当前原文生成教学文档，生成后到「教学文档」Tab 查看" className="inline-flex">
-            <Button
-              type="button"
-              size="sm"
-              variant="outline"
-              className="h-8 gap-1.5"
-              disabled={generatingTeachingDoc || generatingSupport || segments.some((segment) => !segment.source.trim())}
-              onClick={generateTranslationTeachingDocument}
-            >
-              {generatingTeachingDoc ? <Loader2 className="size-3.5 animate-spin" /> : <BookOpen className="size-3.5 text-primary" />}
-              {generatingTeachingDoc ? '正在生成' : '教学文档'}
-            </Button>
-          </span>
-          <span title="按已填写的原文，补全空着的参考译文、提示和见解；已有内容不会覆盖" className="inline-flex">
-            <Button type="button" size="sm" variant="outline" className="h-8 gap-1.5" disabled={generatingSupport || generatingTeachingDoc || !segments.some((segment) => segment.source.trim())} onClick={generateTranslationSupport}>
-              {generatingSupport ? <Loader2 className="size-3.5 animate-spin" /> : <Sparkles className="size-3.5 text-primary" />}
-              {generatingSupport ? '正在补全' : 'AI 补全'}
-            </Button>
-          </span>
+          <TeachingDocumentGeneratePopover
+            kind="translation"
+            disabled={generatingTeachingDoc || generatingSupport || segments.some((segment) => !segment.source.trim())}
+            generating={generatingTeachingDoc}
+            defaultLength={scope === 'sentence' ? 'brief' : 'standard'}
+            title="根据当前原文生成教学文档，生成后到「教学文档」Tab 查看"
+            onGenerate={generateTranslationTeachingDocument}
+          />
+          <ExperienceAiInstructionPopover
+            disabled={generatingSupport || generatingTeachingDoc || !segments.some((segment) => segment.source.trim())}
+            generating={generatingSupport}
+            description={direction === 'en_to_zh'
+              ? '勾选要生成的内容。已有内容的项默认不勾选。提示只给 1–2 个关键中文词语。见解由 AI 根据本段原文和译文撰写，并保留英文。'
+              : '勾选要生成的内容。已有内容的项默认不勾选。提示只给 1–2 个关键英语表达。见解由 AI 根据本段原文和译文撰写，并保留英文。'}
+            placeholder={direction === 'en_to_zh'
+              ? '例如：参考译文更口语；提示写成 赶到车站; 末班车。'
+              : '例如：参考译文更口语；提示写成 although; as planned。'}
+            buttonTitle="按勾选项补全参考译文、提示和见解"
+            fields={[
+              supportField('reference', '参考译文', segments.some((segment) => segment.source.trim() && !segment.reference.trim())),
+              supportField('hint', '提示', segments.some((segment) => segment.source.trim() && !segment.hint?.trim())),
+              supportField('explanation', '见解', segments.some((segment) => segment.source.trim() && !segment.referenceExplanation?.trim())),
+            ]}
+            onGenerate={generateTranslationSupport}
+          />
         </div>
       </div>
 
@@ -1752,7 +1846,7 @@ function TranslationFields({
                         value={activeSegment.hint ?? ''}
                         onChange={(event) => updateSegment(safeIndex, { hint: event.target.value })}
                         className="min-h-24 resize-y text-sm"
-                        placeholder="例如：先找主语和谓语；注意过去完成时"
+                        placeholder={direction === 'en_to_zh' ? '例如：赶到车站; 末班车' : '例如：although; as planned'}
                       />
                     </PopoverContent>
                   </Popover>
@@ -1769,12 +1863,30 @@ function TranslationFields({
                 />
               </div>
               <div className="flex min-h-0 flex-col border-0 bg-muted/[0.08] px-3 py-2.5">
-                <Label className="mb-1.5 shrink-0 text-xs">见解</Label>
+                <div className="mb-1.5 flex shrink-0 items-center justify-between gap-2">
+                  <Label className="text-xs">见解</Label>
+                  <Button
+                    type="button"
+                    size="sm"
+                    variant="ghost"
+                    className="h-6 px-1.5 text-[11px] text-muted-foreground"
+                    disabled={!segments.some((segment) => segment.referenceExplanation?.trim())}
+                    onClick={() => {
+                      onChange({
+                        ...value,
+                        segments: segments.map((segment) => ({ ...segment, referenceExplanation: '' })),
+                      })
+                      setExplanationEpoch((current) => current + 1)
+                    }}
+                  >
+                    全部清空
+                  </Button>
+                </div>
                 <LivePreviewMarkdownEditor
-                  key={activeSegment.id}
+                  key={`${activeSegment.id}-${explanationEpoch}`}
                   value={activeSegment.referenceExplanation ?? ''}
                   onChange={(referenceExplanation) => updateSegment(safeIndex, { referenceExplanation })}
-                  placeholder={'### 结构\n- 先译主干\n- 再补原因或细节\n\n### 可借鉴表达\n- **I would like to …**：礼貌表达意愿'}
+                  placeholder={'### 结构\n\n### 可借鉴表达'}
                 />
               </div>
             </div>
@@ -1858,7 +1970,7 @@ function ReadingFields({
     }
   }
 
-  const generateReadingTeachingDocument = async () => {
+  const generateReadingTeachingDocument = async (options: TeachingDocumentGenerateOptions) => {
     const passageMarkdown = String(value.questionMarkdown ?? '').trim()
     if (generatingTeachingDoc || generating) return
     if (passageMarkdown.length < 80) {
@@ -1881,6 +1993,7 @@ function ReadingFields({
           answer: question.answer,
           evidence: question.evidence,
         })),
+        ...toTeachingDocumentPayload(options),
       })
       onApplyTeachingMarkdown?.(result.markdown)
       toast.success('教学文档已生成，请到「教学文档」Tab 查看后保存')
@@ -1937,17 +2050,13 @@ function ReadingFields({
             <div className="min-w-0 flex-1">
               <SectionHeading icon={BookOpen} step="01" title="阅读材料" description="学习者作答页上半屏阅读的英文正文；支持 Markdown、图片、表格和引用。" />
             </div>
-            <Button
-              type="button"
-              size="sm"
-              variant="outline"
-              className="mt-1 shrink-0 gap-1.5"
+            <TeachingDocumentGeneratePopover
+              kind="reading"
               disabled={generatingTeachingDoc || generating || !String(value.questionMarkdown ?? '').trim()}
-              onClick={generateReadingTeachingDocument}
-            >
-              {generatingTeachingDoc ? <Loader2 className="size-3.5 animate-spin" /> : <BookOpen className="size-3.5 text-primary" />}
-              {generatingTeachingDoc ? '正在生成' : '教学文档'}
-            </Button>
+              generating={generatingTeachingDoc}
+              buttonClassName="mt-1 shrink-0"
+              onGenerate={generateReadingTeachingDocument}
+            />
           </div>
           <MarkdownEditor
             label="材料正文"
@@ -2564,7 +2673,7 @@ function ListeningFields({
     toast.success(`已导出 ${lines.length} 句原文`)
   }
 
-  const generateListeningTeachingDocument = async () => {
+  const generateListeningTeachingDocument = async (options: TeachingDocumentGenerateOptions) => {
     if (generatingTeachingDoc) return
     const sentences = (transcript as any[])
       .map((seg) => ({
@@ -2589,6 +2698,7 @@ function ListeningFields({
         promptZh: context?.promptZh,
         articleText: sourceText || undefined,
         sentences,
+        ...toTeachingDocumentPayload(options),
       })
       onApplyTeachingMarkdown?.(result.markdown)
       if (result.description || result.promptEn || result.promptZh) {
@@ -3336,18 +3446,14 @@ function ListeningFields({
                 <Download className="size-3.5" />
                 导出 TXT
               </Button>
-              <Button
-                type="button"
-                size="sm"
-                variant="outline"
-                className="h-7 gap-1.5 text-xs"
-                title="根据字幕生成教学文档，并回填话题说明 / 中英文提示"
+              <TeachingDocumentGeneratePopover
+                kind="listening"
                 disabled={generatingTeachingDoc || translatingAll || !((transcript as any[])?.length > 0 || String(articleText || value.articleText || '').trim())}
-                onClick={() => void generateListeningTeachingDocument()}
-              >
-                {generatingTeachingDoc ? <Loader2 className="size-3.5 animate-spin" /> : <BookOpen className="size-3.5 text-primary" />}
-                {generatingTeachingDoc ? '正在生成' : '教学文档'}
-              </Button>
+                generating={generatingTeachingDoc}
+                buttonClassName="h-7 text-xs"
+                title="根据字幕生成教学文档，并回填话题说明 / 中英文提示"
+                onGenerate={generateListeningTeachingDocument}
+              />
               <Button
                 type="button"
                 size="sm"

@@ -1,11 +1,28 @@
+import {
+  buildTeachingDocumentControlBlock,
+  hasTeachingDocumentSection,
+  resolveTeachingDocumentLength,
+  resolveTeachingDocumentSections,
+  type TeachingDocumentGenerateOptions,
+} from './teaching-document-options';
+
 /**
  * 对话写作题「教学文档」生成提示词。
  * 输入为已润色的对话 Markdown，输出独立完整的教学文档 Markdown。
  */
-export function buildDialogueTeachingPrompt(sourceMarkdown: string): string {
+export function buildDialogueTeachingPrompt(
+  sourceMarkdown: string,
+  options: TeachingDocumentGenerateOptions = {},
+): string {
+  const length = resolveTeachingDocumentLength(options.length);
+  const sections = resolveTeachingDocumentSections('dialogue', options.sections);
+  const includeChapters = hasTeachingDocumentSection(sections, 'chapters');
+  const includeCases = hasTeachingDocumentSection(sections, 'cases');
+  const includeSummary = hasTeachingDocumentSection(sections, 'summary');
+  const includeInsights = hasTeachingDocumentSection(sections, 'insights');
   return `# 角色与任务
 
-你是一名资深英语语言教学专家与学习内容编辑，擅长英语语法、词汇搭配、日常口语、语用学和以情境为基础的表达教学。
+你是一名资深英语语言教学专家与学习内容编辑，擅长词汇搭配、日常口语、语用学和以情境为基础的表达教学。
 
 我会提供一份已经完成润色的英语情境对话 Markdown 文档。
 
@@ -17,18 +34,18 @@ export function buildDialogueTeachingPrompt(sourceMarkdown: string): string {
 
 ## 一、教学文档的核心定位
 
-这是一份**英语知识与实际用法的教学资料**。
+这是一份**英语知识与实际用法的教学资料**。文风简洁、专业。
 
 重点包括：
 
 - 英语表达的核心意义。
-- 常见句型的语法结构。
-- 动词的词性、语义和搭配。
+- 常见说法在对话里怎么用。
+- 动词的语义和搭配。
 - 介词、短语动词与固定表达。
 - 相近词汇、句型之间的区别。
 - 同一表达在不同语境下的含义变化。
 - 口语中的自然说法与礼貌程度。
-- 英文句子如何表达时间、条件、原因、变化和判断。
+- 英文句子如何组织时间、条件、原因、变化和判断。
 - 常见易错点及其形成原因。
 - 具有迁移价值的中英文例句。
 
@@ -37,6 +54,23 @@ export function buildDialogueTeachingPrompt(sourceMarkdown: string): string {
 不要编写训练计划、练习流程、学习任务、打卡安排或背诵建议。
 
 不要把原始对话逐轮重复一遍。
+
+${buildTeachingDocumentControlBlock({
+    kind: 'dialogue',
+    length,
+    instruction: options.instruction,
+    sections,
+    lengthHint: {
+      brief: '按精简写：大约 4–6 个知识章节。综合 Case 可压缩为 3–4 个最有迁移价值的场景。',
+      standard: '按适中写：大约 6–10 个知识章节。简单对话少写，复杂对话再增加。',
+      full: '按完整写：简单日常交流大约 8–10 个知识章节；中等复杂度 10–12 个；说法和表达区别较多时 12–14 个。',
+    }[length],
+  })}
+
+${includeChapters ? '需要生成知识章节。' : '不要生成知识章节，直接进入已勾选的后续部分。'}
+${includeCases ? '需要生成综合 Case。' : '不要生成综合 Case。'}
+${includeSummary ? '需要生成核心表达总结。' : '不要生成核心表达总结。'}
+${includeInsights ? '如有实际补充价值，可以生成「重要使用见解」。' : '不要生成「重要使用见解」。'}
 
 ## 二、先分析对话，再设计知识体系
 
@@ -47,7 +81,7 @@ export function buildDialogueTeachingPrompt(sourceMarkdown: string): string {
 1. 该场景最核心的交流主题。
 2. 其中涉及的主要表达意图。
 3. 需要重点讲解的词汇、动词和句型。
-4. 反复出现但值得统一解释的语法结构。
+4. 反复出现、值得统一讲清的说法和搭配。
 5. 可以扩展到其他类似场景的高频表达。
 6. 容易混淆或误用的表达。
 7. 适合用于综合对话案例的不同情境。
@@ -99,7 +133,7 @@ export function buildDialogueTeachingPrompt(sourceMarkdown: string): string {
 
 1. 简明的知识引入。
 2. 一张或多张实用表达表格。
-3. 必要的语法、词汇或用法区别。
+3. 必要的说法、词汇或用法区别。
 4. 多条自然的中英文例句。
 5. 对当前话题有实际价值的补充见解。
 
@@ -108,7 +142,7 @@ export function buildDialogueTeachingPrompt(sourceMarkdown: string): string {
 例如：
 
 - 词汇章节重点解释词义和搭配。
-- 语法章节重点解释结构、使用条件与区别。
+- 说法章节重点讲什么场合用、怎么搭配、和相近说法有何差别。
 - 口语章节重点解释交流意图与语气。
 - 综合章节重点展示多个表达如何在对话中配合使用。
 
@@ -139,7 +173,6 @@ export function buildDialogueTeachingPrompt(sourceMarkdown: string): string {
 解释该表达：
 
 - 核心含义。
-- 语法结构。
 - 常见使用语境。
 - 适用条件。
 - 与相近表达的区别。
@@ -171,64 +204,48 @@ export function buildDialogueTeachingPrompt(sourceMarkdown: string): string {
 
 避免为一个简单知识点拆分出多个内容高度重复的表格。
 
-## 五、语法知识必须准确、深入且具体
+## 五、说法用法必须准确、具体
 
-讲解语法时，不能仅给出公式和中文含义。
+讲解某个说法时，重点是核心意思、什么场合用、语气如何、和相近说法有什么差别。说法讲清后，语法可用一两句归纳，帮助记住规律。不要先抛时态名称或公式再围着术语讲。不要写「脑子里先想」这类说明。
 
 需要结合实际句子解释：
 
-- 为什么使用这种结构。
-- 动作或状态与时间的关系。
-- 该结构体现怎样的说话人态度。
-- 和相近结构相比有什么区别。
+- 这句话在推进什么信息。
+- 该说法体现怎样的说话人态度。
+- 和相近说法相比有什么区别。
 - 什么时候可以替换，什么时候替换会改变含义。
 
 例如：
 
 ### Try doing 与 try to do
 
-**try + V-ing** 强调把某项行为作为一种方法进行尝试。
-
 **Try restarting your phone.**
 
-试着重启手机看看。
-
-**try to + 动词原形** 强调努力完成某项动作。
+试着重启手机看看。这里把重启当作一种排查方法。
 
 **I tried to restart my phone, but it wouldn't respond.**
 
-我试着重启手机，但它没有反应。
+我试着重启手机，但它没有反应。这里强调尝试做成，但没有成功。
 
 还应解释：
 
-- 两种结构都符合英语语法。
 - 两者在实际语境中可能存在意义重叠。
 - 当重点是排查方法时，try doing 通常更贴切。
-- 当重点是操作是否成功时，try to do 通常更贴切。
+- 当重点是事情做成没有时，try to do 通常更贴切。
 
-不要为了制造区别而夸大语法规则。
-
-### 需要重点关注的语法领域
+### 需要重点关注的说法与思维
 
 根据具体内容选择：
 
-- 一般现在时、一般过去时。
-- 现在完成时、现在完成进行时。
-- 过去进行时及过去计划。
-- will、would、can、could、might、should。
-- 动词不定式和动名词。
-- 系动词与感官动词。
-- 动词及物性与宾语结构。
-- get、make、let、have 等动词的特殊用法。
-- 介词与介词短语。
-- 时间从句与条件句。
-- 间接疑问句。
-- 比较级与程度副词。
-- 被动语态。
-- 常用省略结构。
-- 代词指代和替代形式。
+- 正在发生、已经发生、接下来要发生的事，英语分别怎么排。
+- will、would、can、could、might、should 各自在表达什么态度。
+- get、make、let、have 这类动词在安排事情时怎么想。
+- 介词与固定搭配。
+- 先交代时间或条件，再给结果。
+- 比较、程度和说话人的判断。
+- 口语里的省略和指代。
 
-只解释与当前场景有实际关系的知识。
+只解释与当前场景有实际关系的知识。把说法讲到学习者能自己调用；若需要点出时态或结构，放在例句和用法之后，当作归纳。
 
 ## 六、词汇与搭配应当具有迁移价值
 
@@ -265,7 +282,7 @@ export function buildDialogueTeachingPrompt(sourceMarkdown: string): string {
 
 **get something repaired**
 
-表示安排别人完成修理，体现使役或安排某件事情发生的结构。
+表示安排别人完成修理。
 
 **I need to get my phone repaired.**
 
@@ -311,7 +328,7 @@ export function buildDialogueTeachingPrompt(sourceMarkdown: string): string {
 
 ## 八、综合 Case 的设计
 
-教学文档必须包含 **6 个综合 Case**。
+${includeCases ? '教学文档需要包含综合 Case。完整档可写 6 个；精简档可写 3–4 个。' : '本次不要生成综合 Case，下面的 Case 示例全部跳过。'}
 
 每个 Case 应有明确、不同的场景重点。
 
@@ -330,7 +347,7 @@ export function buildDialogueTeachingPrompt(sourceMarkdown: string): string {
 
 **使用见解**
 
-解释这个 Case 中最值得学习的两个至三个表达、语法或语境特点。
+解释这个 Case 中最值得学习的两个至三个表达或语境特点。
 
 ### Case 的要求
 
@@ -349,14 +366,14 @@ export function buildDialogueTeachingPrompt(sourceMarkdown: string): string {
 
 ## 九、核心表达总结
 
-教学文档接近结尾时，必须提供一张核心表达总结表。
+${includeSummary ? '教学文档接近结尾时，提供一张核心表达总结表。' : '本次不要生成核心表达总结表，下面的总结表示例全部跳过。'}
 
 格式：
 
 | 表达意图 | 核心表达 | 示例 |
 |---|---|---|
 | 描述身体不适 | I've got ... | **I've got a sore throat.** |
-| 表示持续症状 | have been + V-ing | **I've been coughing.** |
+| 表示持续症状 | I've been ... | **I've been coughing.** |
 | 询问频率 | How often ...? | **How often should I take it?** |
 | 表示不确定 | I'm not sure whether ... | **I'm not sure whether it's safe.** |
 | 询问建议 | What if ...? | **What if it doesn't get better?** |
@@ -375,7 +392,7 @@ export function buildDialogueTeachingPrompt(sourceMarkdown: string): string {
 
 ## 十、重要使用见解
 
-如果该话题涉及多个重要的语言区别，可以在核心表达总结之后增加一个简短的章节：
+${includeInsights ? `如果该话题涉及多个重要的语言区别，可以在核心表达总结之后增加一个简短的章节：
 
 ## 重要使用见解
 
@@ -383,19 +400,13 @@ export function buildDialogueTeachingPrompt(sourceMarkdown: string): string {
 
 只在有实际补充价值时添加这个章节。
 
-如果前文已经讲清楚，不要再次重复同样内容。
+如果前文已经讲清楚，不要再次重复同样内容。` : '本次不要生成「重要使用见解」。'}
 
 ## 十一、篇幅与教学深度
 
-根据原始对话的知识密度确定全文长度。
+按本次篇幅档位和已勾选章节控制全文长度。未勾选的部分不要补写。
 
-参考范围：
-
-- 简单的日常交流：8–10 个知识章节。
-- 中等复杂度的话题：10–12 个知识章节。
-- 涉及较多语法、专业词汇和表达区别的话题：12–14 个知识章节。
-
-六个综合 Case 和核心表达总结作为独立章节。
+${includeCases || includeSummary ? '已勾选的综合 Case 或核心表达总结作为独立章节。' : '未勾选的综合 Case 和核心表达总结不要补写。'}
 
 这些数量用于控制结构，不要求机械凑齐。
 
@@ -467,7 +478,7 @@ export function buildDialogueTeachingPrompt(sourceMarkdown: string): string {
 
 ## 十四、最终质量检查
 
-正式输出之前，请完整检查结构、语法、教学、内容质量与排版。
+正式输出之前，请完整检查结构、英语是否自然、说明是否简洁专业、内容质量与排版。
 
 ## 十五、最终输出要求
 

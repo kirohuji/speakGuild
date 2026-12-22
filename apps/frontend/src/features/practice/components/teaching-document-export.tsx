@@ -1,4 +1,4 @@
-import { useMemo, type ReactNode } from 'react'
+import { useEffect, useMemo, useState, type ReactNode } from 'react'
 import {
   Document,
   Font,
@@ -12,6 +12,11 @@ import {
 import { Buffer } from 'buffer'
 import { isNarrationParagraph, parseDialogueFromCells, splitDialogueBilingual, stripNarrationLabel, type DialogueCellTurn } from '@/lib/dialogue-markdown'
 import { assignSpeakerThemes, speakerAvatarSrc } from '@/lib/dialogue-speaker'
+import { teachingDialogueAvatarUrl, type TeachingDialogueConfig } from '@/lib/teaching-dialogue'
+import { resolveFileAssetUrl } from '@/lib/file-asset-reference'
+import { isCachedPlaybackUrl } from '@/lib/offline/asset-cache.service'
+import { resolvePackDisplayUrl } from '@/lib/offline/installed-pack-media'
+import { readLocalUrlBlob } from '@/lib/offline/read-local-file-blob'
 
 export const TEACHING_DOCUMENT_A4 = {
   widthPx: Math.round((210 * 96) / 25.4),
@@ -25,6 +30,7 @@ type TeachingBlock = {
   level?: 1 | 2 | 3 | 4 | 5 | 6
   headers?: string[]
   rows?: string[][]
+  speakers?: string[]
 }
 
 export type TeachingDocumentPageData = TeachingBlock[]
@@ -177,13 +183,35 @@ function tableRowHeight(row: string[], columnCount: number) {
   return lines * 18.75 + 13
 }
 
+function dialogueSpeakerOrder(turns: DialogueCellTurn[]) {
+  const speakers: string[] = []
+  for (const turn of turns) {
+    if (turn.kind !== 'speech' || !turn.speaker || speakers.includes(turn.speaker)) continue
+    speakers.push(turn.speaker)
+  }
+  return speakers
+}
+
 function dialogueTurns(block: TeachingBlock) {
-  return block.kind === 'table' ? parseDialogueFromCells(block.headers, block.rows) : null
+  const turns = block.kind === 'table' ? parseDialogueFromCells(block.headers, block.rows) : null
+  if (!turns || !block.speakers?.length) return turns
+  return turns.map((turn) => turn.kind !== 'speech' ? turn : {
+    ...turn,
+    side: block.speakers!.indexOf(turn.speaker) % 2 === 1 ? 'right' as const : 'left' as const,
+  })
 }
 
 function dialogueTurnHeight(turn: DialogueCellTurn) {
-  const units = Math.max(10, (CONTENT_WIDTH * 0.78) / 12.5)
-  return wrappedLines(turn.content, units) * 16.2 + 22
+  if (turn.kind === 'narration') {
+    const units = Math.max(10, (CONTENT_WIDTH * 0.92) / 13)
+    return wrappedLines(turn.content, units) * 20.2 + 28
+  }
+  const bilingual = splitDialogueBilingual(turn.content)
+  const bubbleWidth = CONTENT_WIDTH * 0.82 - 22
+  const englishLines = wrappedLines(bilingual.english || turn.content, Math.max(8, bubbleWidth / 12.5))
+  const chineseLines = bilingual.chinese ? wrappedLines(bilingual.chinese, Math.max(8, bubbleWidth / 12)) : 0
+  const copyHeight = 12 + 14 + englishLines * 19.4 + (chineseLines ? 3 + chineseLines * 18.6 : 0)
+  return Math.max(22, copyHeight) + 8
 }
 
 function estimatedLines(block: TeachingBlock) {
@@ -229,6 +257,7 @@ export function buildTeachingDocumentPages(markdown: string): TeachingDocumentPa
   for (const block of blocks) {
     const dialogue = dialogueTurns(block)
     if (dialogue) {
+      const speakers = dialogueSpeakerOrder(dialogue)
       let turnIndex = 0
       let part = 0
       while (turnIndex < dialogue.length) {
@@ -252,6 +281,7 @@ export function buildTeachingDocumentPages(markdown: string): TeachingDocumentPa
           text: '',
           headers: block.headers,
           rows: chunkRows,
+          speakers,
         })
         used += chunkHeight + 8
         part += 1
@@ -376,7 +406,94 @@ function InlineMarkdown({ text }: { text: string }) {
   return <>{pdfInlineNodes(text, 'inline')}</>
 }
 
-function PdfDialogue({ turns }: { turns: DialogueCellTurn[] }) {
+function fallbackDialogueAvatarSrc(speaker: string) {
+  const src = speakerAvatarSrc(speaker)
+  return typeof window === 'undefined' ? src : new URL(src, window.location.href).href
+}
+
+async function resolveDialogueAvatarSrc(speaker: string, config?: TeachingDialogueConfig | null) {
+  const fallback = speakerAvatarSrc(speaker)
+  const bound = teachingDialogueAvatarUrl(config, speaker)
+  if (!bound) return fallback
+  try {
+    const resolved = await resolvePackDisplayUrl(bound)
+    return resolved || resolveFileAssetUrl(bound) || bound || fallback
+  } catch {
+    return resolveFileAssetUrl(bound) || bound || fallback
+  }
+}
+
+function blobToDataUrl(blob: Blob) {
+  return new Promise<string>((resolve, reject) => {
+    const reader = new FileReader()
+    reader.onload = () => resolve(String(reader.result || ''))
+    reader.onerror = () => reject(reader.error ?? new Error('avatar'))
+    reader.readAsDataURL(blob)
+  })
+}
+
+async function resolvePdfDialogueAvatarSrc(speaker: string, config?: TeachingDialogueConfig | null) {
+  const display = await resolveDialogueAvatarSrc(speaker, config)
+  const href = /^(https?:|data:|blob:|capacitor:|file:|manyu-local:)/i.test(display)
+    ? display
+    : new URL(display, window.location.href).href
+  if (href.startsWith('data:')) return href
+  try {
+    const blob = isCachedPlaybackUrl(href) || href.startsWith('blob:') || href.includes('/_capacitor_file_')
+      ? await readLocalUrlBlob(href, 'image/png')
+      : await fetch(href, { credentials: 'include' }).then((response) => {
+        if (!response.ok) throw new Error('avatar')
+        return response.blob()
+      })
+    return (await blobToDataUrl(blob)) || href
+  } catch {
+    return href.startsWith('http') || href.startsWith('data:') ? href : fallbackDialogueAvatarSrc(speaker)
+  }
+}
+
+async function resolvePdfDialogueAvatars(pages: TeachingBlock[][], config?: TeachingDialogueConfig | null) {
+  const speakers = new Set<string>()
+  for (const blocks of pages) {
+    for (const block of blocks) {
+      const turns = dialogueTurns(block)
+      if (!turns) continue
+      for (const turn of turns) {
+        if (turn.kind === 'speech' && turn.speaker) speakers.add(turn.speaker)
+      }
+    }
+  }
+  const avatars: Record<string, string> = {}
+  await Promise.all([...speakers].map(async (speaker) => {
+    avatars[speaker] = await resolvePdfDialogueAvatarSrc(speaker, config)
+  }))
+  return avatars
+}
+
+function PreviewDialogueAvatar({ speaker, config }: { speaker: string; config?: TeachingDialogueConfig | null }) {
+  const fallback = speakerAvatarSrc(speaker)
+  const bound = teachingDialogueAvatarUrl(config, speaker)
+  const [src, setSrc] = useState(() => (bound ? (resolveFileAssetUrl(bound) || bound) : fallback))
+
+  useEffect(() => {
+    if (!bound) {
+      setSrc(fallback)
+      return
+    }
+    let cancelled = false
+    void resolvePackDisplayUrl(bound).then((resolved) => {
+      if (!cancelled) setSrc(resolved || resolveFileAssetUrl(bound) || bound || fallback)
+    }).catch(() => {
+      if (!cancelled) setSrc(resolveFileAssetUrl(bound) || bound || fallback)
+    })
+    return () => {
+      cancelled = true
+    }
+  }, [bound, fallback])
+
+  return <img className="dialogue-avatar" src={src || fallback} alt="" />
+}
+
+function PdfDialogue({ turns, avatars }: { turns: DialogueCellTurn[]; avatars?: Record<string, string> }) {
   const themes = assignSpeakerThemes(turns.filter((turn) => turn.kind === 'speech').map((turn) => turn.speaker))
   return <View style={styles.dialogue}>
     {turns.map((turn, index) => {
@@ -389,7 +506,7 @@ function PdfDialogue({ turns }: { turns: DialogueCellTurn[] }) {
       const theme = themes.get(turn.speaker)
       return <View key={index} wrap={false} style={[styles.dialogueTurn, { flexDirection: right ? 'row-reverse' : 'row', alignItems: 'flex-start', alignSelf: right ? 'flex-end' : 'flex-start' }]}>
         <Image
-          src={typeof window === 'undefined' ? speakerAvatarSrc(turn.speaker) : new URL(speakerAvatarSrc(turn.speaker), window.location.href).href}
+          src={avatars?.[turn.speaker] || fallbackDialogueAvatarSrc(turn.speaker)}
           style={styles.dialogueAvatar}
         />
         <View style={{ maxWidth: '78%', alignItems: right ? 'flex-end' : 'flex-start' }}>
@@ -404,9 +521,9 @@ function PdfDialogue({ turns }: { turns: DialogueCellTurn[] }) {
   </View>
 }
 
-function PdfTable({ block }: { block: TeachingBlock }) {
-  const dialogue = parseDialogueFromCells(block.headers, block.rows)
-  if (dialogue) return <PdfDialogue turns={dialogue} />
+function PdfTable({ block, avatars }: { block: TeachingBlock; avatars?: Record<string, string> }) {
+  const dialogue = dialogueTurns(block)
+  if (dialogue) return <PdfDialogue turns={dialogue} avatars={avatars} />
   const headers = block.headers ?? []
   const rows = block.rows ?? []
   const columnCount = Math.max(headers.length, ...rows.map((row) => row.length), 1)
@@ -422,20 +539,20 @@ function PdfTable({ block }: { block: TeachingBlock }) {
   </View>
 }
 
-function PdfBlock({ block, isFirst = false }: { block: TeachingBlock; isFirst?: boolean }) {
+function PdfBlock({ block, isFirst = false, avatars }: { block: TeachingBlock; isFirst?: boolean; avatars?: Record<string, string> }) {
   if (block.kind === 'heading') {
     const level = block.level ?? 2
     const headingStyle = level === 1 ? styles.h1 : level === 2 ? styles.h2 : level === 3 ? styles.h3 : level === 4 ? styles.h4 : level === 5 ? styles.h5 : styles.h6
     return <Text style={isFirst ? [headingStyle, { paddingTop: 6 }] : headingStyle}><InlineMarkdown text={block.text} /></Text>
   }
   if (block.kind === 'rule') return <View style={styles.rule} />
-  if (block.kind === 'table') return <PdfTable block={block} />
+  if (block.kind === 'table') return <PdfTable block={block} avatars={avatars} />
   if (block.kind === 'code') return <Text style={styles.code}>{block.text}</Text>
   if (block.kind === 'paragraph' && isNarrationParagraph(block.text)) return <Text style={styles.narrationParagraph}>{stripNarrationLabel(block.text)}</Text>
   return <Text style={styles[block.kind]}><InlineMarkdown text={block.text} /></Text>
 }
 
-function TeachingPdfDocument({ pages, title, date, logoUrl }: { pages: TeachingBlock[][]; title: string; date: string; logoUrl: string }) {
+function TeachingPdfDocument({ pages, title, date, logoUrl, avatars }: { pages: TeachingBlock[][]; title: string; date: string; logoUrl: string; avatars?: Record<string, string> }) {
   return <Document title={title} author={BRAND_NAME} subject="教学文档">
     {pages.map((blocks, pageIndex) => <Page key={pageIndex} size="A4" style={styles.page} wrap={false}>
       <Text style={styles.watermark}>{BRAND_NAME}</Text>
@@ -444,7 +561,7 @@ function TeachingPdfDocument({ pages, title, date, logoUrl }: { pages: TeachingB
         <Text style={styles.brand}>{BRAND_NAME}</Text>
         <Text style={styles.headerTitle}>{title}</Text>
       </View>
-      {blocks.map((block, index) => <PdfBlock key={block.id} block={block} isFirst={index === 0} />)}
+      {blocks.map((block, index) => <PdfBlock key={block.id} block={block} isFirst={index === 0} avatars={avatars} />)}
       <View style={styles.footer}>
         <Text>{date} · 教学资料</Text>
         <Text>{pageIndex + 1} / {pages.length}</Text>
@@ -453,12 +570,13 @@ function TeachingPdfDocument({ pages, title, date, logoUrl }: { pages: TeachingB
   </Document>
 }
 
-export async function buildTeachingDocumentPdfBlob(input: { markdown: string; title: string; date: string }) {
+export async function buildTeachingDocumentPdfBlob(input: { markdown: string; title: string; date: string; teachingDialogue?: TeachingDialogueConfig | null }) {
   ensurePdfBrowserGlobals()
   registerFont()
   const pages = buildTeachingDocumentPages(input.markdown)
   const logoUrl = new URL('/logo.png', window.location.href).href
-  return pdf(<TeachingPdfDocument pages={pages} title={input.title} date={input.date} logoUrl={logoUrl} />).toBlob()
+  const avatars = await resolvePdfDialogueAvatars(pages, input.teachingDialogue)
+  return pdf(<TeachingPdfDocument pages={pages} title={input.title} date={input.date} logoUrl={logoUrl} avatars={avatars} />).toBlob()
 }
 
 const PREVIEW_CSS = `
@@ -492,7 +610,7 @@ function PreviewInlineMarkdown({ text }: { text: string }) {
   return <>{previewInlineNodes(text, 'preview')}</>
 }
 
-function PreviewBlock({ block }: { block: TeachingBlock }) {
+function PreviewBlock({ block, teachingDialogue }: { block: TeachingBlock; teachingDialogue?: TeachingDialogueConfig | null }) {
   if (block.kind === 'heading') {
     const Tag = `h${block.level ?? 2}` as 'h1' | 'h2' | 'h3' | 'h4' | 'h5' | 'h6'
     return <Tag><PreviewInlineMarkdown text={block.text} /></Tag>
@@ -502,13 +620,13 @@ function PreviewBlock({ block }: { block: TeachingBlock }) {
   if (block.kind === 'rule') return <div className="rule" aria-hidden />
   if (block.kind === 'paragraph' && isNarrationParagraph(block.text)) return <p className="narration">{stripNarrationLabel(block.text)}</p>
   if (block.kind === 'table') {
-    const dialogue = parseDialogueFromCells(block.headers, block.rows)
+    const dialogue = dialogueTurns(block)
     if (dialogue) {
       const themes = assignSpeakerThemes(dialogue.filter((turn) => turn.kind === 'speech').map((turn) => turn.speaker))
       return <div className="dialogue">{dialogue.map((turn, index) => {
         const theme = themes.get(turn.speaker)
         const bilingual = splitDialogueBilingual(turn.content)
-        return <div key={index} className={`dialogue-turn ${turn.side}`} style={theme ? { ['--dialogue-bubble' as string]: theme.pdfBubble, ['--dialogue-name' as string]: theme.pdfName } : undefined}>{turn.kind === 'speech' && <img className="dialogue-avatar" src={speakerAvatarSrc(turn.speaker)} alt="" />}<div className="dialogue-copy">{turn.kind === 'speech' && <div className="dialogue-speaker">{turn.speaker}</div>}<div className="dialogue-bubble">{turn.kind === 'narration' ? <PreviewInlineMarkdown text={turn.content} /> : <><div className="dialogue-en"><PreviewInlineMarkdown text={bilingual.english} /></div>{bilingual.chinese ? <div className="dialogue-zh"><PreviewInlineMarkdown text={bilingual.chinese} /></div> : null}</>}</div></div></div>
+        return <div key={index} className={`dialogue-turn ${turn.side}`} style={theme ? { ['--dialogue-bubble' as string]: theme.pdfBubble, ['--dialogue-name' as string]: theme.pdfName } : undefined}>{turn.kind === 'speech' && <PreviewDialogueAvatar speaker={turn.speaker} config={teachingDialogue} />}<div className="dialogue-copy">{turn.kind === 'speech' && <div className="dialogue-speaker">{turn.speaker}</div>}<div className="dialogue-bubble">{turn.kind === 'narration' ? <PreviewInlineMarkdown text={turn.content} /> : <><div className="dialogue-en"><PreviewInlineMarkdown text={bilingual.english} /></div>{bilingual.chinese ? <div className="dialogue-zh"><PreviewInlineMarkdown text={bilingual.chinese} /></div> : null}</>}</div></div></div>
       })}</div>
     }
     return <table><thead><tr>{(block.headers ?? []).map((header, index) => <th key={index}>{previewInlineNodes(header, `h-${index}`)}</th>)}</tr></thead><tbody>{(block.rows ?? []).map((row, rowIndex) => <tr key={rowIndex}>{row.map((cell, columnIndex) => <td key={columnIndex}>{previewInlineNodes(cell, `${rowIndex}-${columnIndex}`)}</td>)}</tr>)}</tbody></table>
@@ -516,7 +634,7 @@ function PreviewBlock({ block }: { block: TeachingBlock }) {
   return <p className={block.kind}><PreviewInlineMarkdown text={block.text} /></p>
 }
 
-export function TeachingDocumentPage({ blocks, title, date, pageNumber }: { blocks: TeachingDocumentPageData; title: string; date: string; pageNumber: string }) {
+export function TeachingDocumentPage({ blocks, title, date, pageNumber, teachingDialogue }: { blocks: TeachingDocumentPageData; title: string; date: string; pageNumber: string; teachingDialogue?: TeachingDialogueConfig | null }) {
   return <article className="teaching-paper">
     <style>{PREVIEW_CSS}</style>
     <div className="teaching-paper-watermark" aria-hidden>{BRAND_NAME}</div>
@@ -525,7 +643,7 @@ export function TeachingDocumentPage({ blocks, title, date, pageNumber }: { bloc
       <span className="teaching-paper-brand">{BRAND_NAME}</span>
       <span className="teaching-paper-head-title">{title}</span>
     </header>
-    <div className="teaching-paper-body">{blocks.map((block) => <PreviewBlock key={block.id} block={block} />)}</div>
+    <div className="teaching-paper-body">{blocks.map((block) => <PreviewBlock key={block.id} block={block} teachingDialogue={teachingDialogue} />)}</div>
     <footer className="teaching-paper-footer"><span>{date} · 教学资料</span><span>{pageNumber}</span></footer>
   </article>
 }

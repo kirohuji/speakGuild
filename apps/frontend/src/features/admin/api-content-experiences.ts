@@ -3,6 +3,21 @@ import type { Chunk, Scene, SentencePatternFull, Vocabulary } from './api-conten
 
 export type ContentMode = Scene['contentMode']
 
+export type TeachingDocumentLength = 'brief' | 'standard' | 'full'
+
+export type TeachingDocumentKind = 'dialogue' | 'writing' | 'translation' | 'reading' | 'listening'
+
+export type TeachingDocumentGeneratePayload = {
+  length?: TeachingDocumentLength
+  instruction?: string
+  sections?: string[]
+}
+
+export type ExperienceAiInstructionPayload = {
+  instruction?: string
+  fields?: string[]
+}
+
 export interface PackageGroup {
   id: string
   slug: string
@@ -109,8 +124,8 @@ export const contentExperienceAdminApi = {
     post<AiWritingTopicDraft>(`/admin/content-experiences/scenes/${sceneId}/writing-topics/ai-draft`, data),
   generateReadingTopic: (sceneId: string, data: Record<string, unknown>) =>
     post<AiReadingTopicDraft>(`/admin/content-experiences/scenes/${sceneId}/reading-topics/ai-draft`, data),
-  generateDialogueReferences: (sceneId: string, data: Record<string, unknown>) =>
-    post<{ turns: Array<{ referenceAnswer: string; referenceExplanation: string }> }>(`/admin/content-experiences/scenes/${sceneId}/dialogue-references/ai-draft`, data),
+  generateDialogueReferences: (sceneId: string, data: Record<string, unknown> & ExperienceAiInstructionPayload) =>
+    post<{ turns: Array<{ hint: string; referenceAnswer: string; referenceExplanation: string }> }>(`/admin/content-experiences/scenes/${sceneId}/dialogue-references/ai-draft`, data),
   polishDialogueMarkdown: (sceneId: string, data: { markdown: string }) =>
     post<{
       markdown: string
@@ -121,7 +136,7 @@ export const contentExperienceAdminApi = {
       promptZh: string
       turns: Array<{ aText: string; hint: string; referenceAnswer: string; referenceExplanation: string }>
     }>(`/admin/content-experiences/scenes/${sceneId}/dialogue/polish`, data, { timeout: 300_000 }),
-  generateDialogueTeachingDocument: (sceneId: string, data: { markdown: string }) =>
+  generateDialogueTeachingDocument: (sceneId: string, data: { markdown: string } & TeachingDocumentGeneratePayload) =>
     post<{ markdown: string }>(`/admin/content-experiences/scenes/${sceneId}/dialogue/teaching-document`, data, { timeout: 300_000 }),
   generateWritingTeachingDocument: (sceneId: string, data: Record<string, unknown>) =>
     post<{ markdown: string }>(`/admin/content-experiences/scenes/${sceneId}/writing/teaching-document`, data, { timeout: 360_000 }),
@@ -132,7 +147,7 @@ export const contentExperienceAdminApi = {
     cefr?: string
     wordCount?: number
     questions?: Array<{ type?: string; prompt?: string; options?: string[]; answer?: string; evidence?: string }>
-  }) =>
+  } & TeachingDocumentGeneratePayload) =>
     post<{ markdown: string }>(`/admin/content-experiences/scenes/${sceneId}/reading/teaching-document`, data, { timeout: 360_000 }),
   generateListeningTeachingDocument: (sceneId: string, data: {
     title?: string
@@ -142,7 +157,7 @@ export const contentExperienceAdminApi = {
     promptZh?: string
     articleText?: string
     sentences: Array<{ text?: string; translation?: string; startMs?: number; endMs?: number }>
-  }) =>
+  } & TeachingDocumentGeneratePayload) =>
     post<{ markdown: string; description?: string; promptEn?: string; promptZh?: string }>(
       `/admin/content-experiences/scenes/${sceneId}/listening/teaching-document`,
       data,
@@ -158,10 +173,10 @@ export const contentExperienceAdminApi = {
     promptZh?: string
     sourceTitle?: string
     segments: Array<{ id?: string; source?: string; reference?: string; hint?: string; referenceExplanation?: string }>
-  }) =>
+  } & TeachingDocumentGeneratePayload) =>
     post<{ markdown: string }>(`/admin/content-experiences/scenes/${sceneId}/translation/teaching-document`, data, { timeout: 360_000 }),
-  generateWritingSupport: (sceneId: string, data: Record<string, unknown>) =>
+  generateWritingSupport: (sceneId: string, data: Record<string, unknown> & ExperienceAiInstructionPayload) =>
     post<{ referenceAnswer: string; referenceExplanation: string; situation: string; requirements: string[] }>(`/admin/content-experiences/scenes/${sceneId}/writing-support/ai-draft`, data),
-  generateTranslationSupport: (sceneId: string, data: Record<string, unknown>) =>
-    post<{ segments: Array<{ reference: string; hint: string; referenceExplanation: string }> }>(`/admin/content-experiences/scenes/${sceneId}/translation-support/ai-draft`, data),
+  generateTranslationSupport: (sceneId: string, data: Record<string, unknown> & ExperienceAiInstructionPayload) =>
+    post<{ segments: Array<{ reference: string; hint: string; referenceExplanation: string }> }>(`/admin/content-experiences/scenes/${sceneId}/translation-support/ai-draft`, data, { timeout: 360_000 }),
 }

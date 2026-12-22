@@ -493,7 +493,7 @@ export function PracticeVnDrawer({ teachingMarkdown, loading = false, onOpen, hi
     try {
       // Let the loading state paint before react-pdf starts its CPU-heavy layout work.
       await new Promise<void>((resolve) => requestAnimationFrame(() => requestAnimationFrame(() => resolve())))
-      const blob = await buildTeachingDocumentPdfBlob({ markdown: teachingMarkdown, title: printTitle, date: printDate })
+      const blob = await buildTeachingDocumentPdfBlob({ markdown: teachingMarkdown, title: printTitle, date: printDate, teachingDialogue })
       const safeTitle = printTitle.replace(/[\\/:*?"<>|]/g, '-').trim() || t('practiceVn.teaching')
       const filename = `${safeTitle}-${printDate}.pdf`
       if (hasAppFilesystem()) {
@@ -516,7 +516,7 @@ export function PracticeVnDrawer({ teachingMarkdown, loading = false, onOpen, hi
     } finally {
       setExporting(false)
     }
-  }, [exporting, printDate, printTitle, requireMembership, t, teachingMarkdown])
+  }, [exporting, printDate, printTitle, requireMembership, t, teachingDialogue, teachingMarkdown])
 
   const teachingBody = (
     <>
@@ -589,7 +589,7 @@ export function PracticeVnDrawer({ teachingMarkdown, loading = false, onOpen, hi
             <div className="mx-auto flex w-full max-w-[720px] flex-col gap-4">
               <p className="text-center text-xs text-muted-foreground">{t('practiceVn.tapToZoom')}</p>
               {printPages.map((blocks, pageIndex) => <div key={pageIndex} className="relative mx-auto w-fit">
-                <TeachingDocumentPreviewFrame scale={previewScale}><TeachingDocumentPage blocks={blocks} title={printTitle} date={printDate} pageNumber={`${pageIndex + 1} / ${printPages.length}`} /></TeachingDocumentPreviewFrame>
+                <TeachingDocumentPreviewFrame scale={previewScale}><TeachingDocumentPage blocks={blocks} title={printTitle} date={printDate} pageNumber={`${pageIndex + 1} / ${printPages.length}`} teachingDialogue={teachingDialogue} /></TeachingDocumentPreviewFrame>
                 <button type="button" className="absolute inset-0 rounded-xl" onClick={() => setZoomPreviewPage(pageIndex)} aria-label={t('practiceVn.tapToZoom')} />
               </div>)}
             </div>
@@ -605,7 +605,7 @@ export function PracticeVnDrawer({ teachingMarkdown, loading = false, onOpen, hi
             <Button type="button" variant="ghost" size="icon" className="size-10 rounded-full" aria-label={t('common.close')} onClick={() => setZoomPreviewPage(null)}><X /></Button>
           </div>
           <div className="scrollbar-hide min-h-0 flex-1 overflow-auto bg-muted/30 px-3 pb-5 sm:px-6">
-            <div className="mx-auto w-fit"><TeachingDocumentPreviewFrame scale={zoomScale}><TeachingDocumentPage blocks={printPages[zoomPreviewPage]!} title={printTitle} date={printDate} pageNumber={`${zoomPreviewPage + 1} / ${printPages.length}`} /></TeachingDocumentPreviewFrame></div>
+            <div className="mx-auto w-fit"><TeachingDocumentPreviewFrame scale={zoomScale}><TeachingDocumentPage blocks={printPages[zoomPreviewPage]!} title={printTitle} date={printDate} pageNumber={`${zoomPreviewPage + 1} / ${printPages.length}`} teachingDialogue={teachingDialogue} /></TeachingDocumentPreviewFrame></div>
           </div>
         </div>}
       </DialogContent>

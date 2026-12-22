@@ -310,17 +310,55 @@ export class GenerateDialogueReferencesDto {
   @IsString({ each: true })
   @MaxLength(300, { each: true })
   sentencePatterns?: string[];
+
+  @IsOptional()
+  @IsString()
+  @MaxLength(2000)
+  instruction?: string;
+
+  @IsOptional()
+  @IsArray()
+  @ArrayMaxSize(8)
+  @IsString({ each: true })
+  @MaxLength(40, { each: true })
+  fields?: string[];
 }
 
-/** 对话 Markdown 润色 / 教学文档生成共用入参（与 admin 导出格式一致） */
+/** 对话 Markdown 润色入参（与 admin 导出格式一致） */
 export class DialogueMarkdownAiDto {
   @IsString()
   @MaxLength(120000)
   markdown: string;
 }
 
+/** 教学文档生成的篇幅与补充要求。 */
+export class TeachingDocumentGenerateOptionsDto {
+  @IsOptional()
+  @IsIn(['brief', 'standard', 'full'])
+  length?: 'brief' | 'standard' | 'full';
+
+  @IsOptional()
+  @IsString()
+  @MaxLength(2000)
+  instruction?: string;
+
+  @IsOptional()
+  @IsArray()
+  @ArrayMaxSize(8)
+  @IsString({ each: true })
+  @MaxLength(40, { each: true })
+  sections?: string[];
+}
+
+/** 对话教学文档生成入参 */
+export class GenerateDialogueTeachingDocumentDto extends TeachingDocumentGenerateOptionsDto {
+  @IsString()
+  @MaxLength(120000)
+  markdown: string;
+}
+
 /** 普通写作题：根据题面及写作支架生成教学文档。 */
-export class GenerateWritingTeachingDocumentDto {
+export class GenerateWritingTeachingDocumentDto extends TeachingDocumentGenerateOptionsDto {
   @IsString()
   @MaxLength(12000)
   questionMarkdown: string;
@@ -387,7 +425,7 @@ export class ReadingTeachingQuestionDto {
 }
 
 /** 阅读题：根据材料正文与理解题生成教学文档 */
-export class GenerateReadingTeachingDocumentDto {
+export class GenerateReadingTeachingDocumentDto extends TeachingDocumentGenerateOptionsDto {
   @IsString()
   @MaxLength(40000)
   passageMarkdown: string;
@@ -444,7 +482,7 @@ export class ListeningTeachingSentenceDto {
 }
 
 /** 听力题：根据字幕生成教学文档，并回填基础话题字段 */
-export class GenerateListeningTeachingDocumentDto {
+export class GenerateListeningTeachingDocumentDto extends TeachingDocumentGenerateOptionsDto {
   @IsOptional()
   @IsString()
   @MaxLength(200)
@@ -523,6 +561,18 @@ export class GenerateWritingSupportDto {
   @ArrayMaxSize(20)
   @IsString({ each: true })
   sentencePatterns?: string[];
+
+  @IsOptional()
+  @IsString()
+  @MaxLength(2000)
+  instruction?: string;
+
+  @IsOptional()
+  @IsArray()
+  @ArrayMaxSize(8)
+  @IsString({ each: true })
+  @MaxLength(40, { each: true })
+  fields?: string[];
 }
 
 export class GenerateTranslationSupportDto {
@@ -567,10 +617,22 @@ export class GenerateTranslationSupportDto {
   @IsString({ each: true })
   @MaxLength(300, { each: true })
   sentencePatterns?: string[];
+
+  @IsOptional()
+  @IsString()
+  @MaxLength(2000)
+  instruction?: string;
+
+  @IsOptional()
+  @IsArray()
+  @ArrayMaxSize(8)
+  @IsString({ each: true })
+  @MaxLength(40, { each: true })
+  fields?: string[];
 }
 
 /** 翻译题：根据原文与参考译文生成教学文档 */
-export class GenerateTranslationTeachingDocumentDto {
+export class GenerateTranslationTeachingDocumentDto extends TeachingDocumentGenerateOptionsDto {
   @IsIn(['zh_to_en', 'en_to_zh'])
   direction: 'zh_to_en' | 'en_to_zh';
 

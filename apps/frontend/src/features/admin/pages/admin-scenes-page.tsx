@@ -56,6 +56,7 @@ import { TopicTeachingWorkspace } from '../components/topic-teaching-workspace'
 import { packageDataAdminApi } from '../api-package-data'
 import { ContentExperiencePanel } from '../components/content-experience-panel'
 import { TopicExperienceFields } from '../components/topic-experience-fields'
+import { withoutWritingRequirements } from '@/features/learning/components/writing-task-card'
 import { LearningPackageQualityDialog } from '../components/learning-package-quality-dialog'
 import { PackageImportDialog } from '../components/package-import-dialog'
 import { contentExperienceAdminApi, type PackageGroup } from '../api-content-experiences'
@@ -921,7 +922,8 @@ function TrainingTopicDialog({
     if (lastInitKey === editKey) return // already initialized for this topic, skip
 
     if (edit) {
-      const nextForm = {
+      const writing = edit.contentConfig?.writing
+      const originalForm = {
         ...edit,
         chunkIds: edit.activeChunks?.map((ac: any) => ac.chunk.id) ?? [],
         vocabIds: edit.topicVocabs?.map((tv: any) => tv.vocab.id) ?? [],
@@ -931,8 +933,20 @@ function TrainingTopicDialog({
           outputTraining: edit.metadata?.outputTraining ?? { version: 1, enabled: true, pipeline: [] },
         },
       }
+      const nextForm = {
+        ...originalForm,
+        contentConfig: writing?.questionMarkdown
+          ? {
+              ...edit.contentConfig,
+              writing: {
+                ...writing,
+                questionMarkdown: withoutWritingRequirements(String(writing.questionMarkdown)),
+              },
+            }
+          : edit.contentConfig,
+      }
       setForm(nextForm)
-      savedFormSnapshotRef.current = serializeTrainingTopicForm(nextForm)
+      savedFormSnapshotRef.current = serializeTrainingTopicForm(originalForm)
     }
     else {
       const nextForm = {
@@ -978,7 +992,18 @@ function TrainingTopicDialog({
       const patch: Record<string, unknown> = {}
       if (!(current.teachingMarkdown ?? '').trim() && edit.teachingMarkdown) patch.teachingMarkdown = edit.teachingMarkdown
       if (!(current.description ?? '').trim() && edit.description) patch.description = edit.description
-      if (current.contentConfig == null && edit.contentConfig != null) patch.contentConfig = edit.contentConfig
+      if (current.contentConfig == null && edit.contentConfig != null) {
+        const writing = edit.contentConfig?.writing
+        patch.contentConfig = writing?.questionMarkdown
+          ? {
+              ...edit.contentConfig,
+              writing: {
+                ...writing,
+                questionMarkdown: withoutWritingRequirements(String(writing.questionMarkdown)),
+              },
+            }
+          : edit.contentConfig
+      }
       if (!current.mediaAssetId && edit.mediaAssetId) patch.mediaAssetId = edit.mediaAssetId
       if (current.transcript == null && edit.transcript != null) patch.transcript = edit.transcript
       if (!Object.keys(patch).length) return current
@@ -1917,14 +1942,31 @@ function TrainingTopicDialog({
                     promptZh: form.promptZh,
                     difficulty: form.difficulty,
                     suggestedDurationSec: form.suggestedDurationSec,
+                    unitTitle: usageSceneTitle,
+                    teachingMarkdown: form.teachingMarkdown,
                     vocabulary: boundVocabs.map((item) => item.word),
                     chunks: boundChunks.map((item) => item.text),
                     sentencePatterns: boundPatterns.map((item) => item.pattern),
+                    vocabularyItems: boundVocabs.map((item) => ({ title: item.word, meaning: item.meaning, description: item.description })),
+                    chunkItems: boundChunks.map((item) => ({ title: item.text, meaning: item.meaning, description: item.description })),
+                    patternItems: boundPatterns.map((item) => ({ title: item.pattern, meaning: item.meaning, description: item.description })),
                   }}
                   onApplyDraft={(draft) => setForm((current: any) => ({
                     ...current,
                     ...draft,
-                    contentConfig: { ...(current.contentConfig ?? {}), ...(draft.contentConfig ?? {}) },
+                    contentConfig: {
+                      ...(current.contentConfig ?? {}),
+                      ...(draft.contentConfig ?? {}),
+                      writing: draft.contentConfig?.writing
+                        ? {
+                            ...((current.contentConfig ?? {}).writing ?? {}),
+                            ...draft.contentConfig.writing,
+                            ...(draft.contentConfig.writing.questionMarkdown != null
+                              ? { questionMarkdown: withoutWritingRequirements(String(draft.contentConfig.writing.questionMarkdown)) }
+                              : {}),
+                          }
+                        : (draft.contentConfig?.writing ?? (current.contentConfig ?? {}).writing),
+                    },
                   }))}
                   onApplyTeachingMarkdown={(teachingMarkdown) => setForm((current: any) => ({ ...current, teachingMarkdown }))}
                   onChange={(next) => setForm((current: any) => ({ ...current, ...next }))}

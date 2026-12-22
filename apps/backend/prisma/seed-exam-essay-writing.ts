@@ -59,15 +59,7 @@ function buildQuestionMarkdown(topic: TopicDef): string {
 
 请根据下列英文题目写作（目标约 **200–280 词**；雅思建议 250 词以上）：
 
-> ${topic.motherPromptEn}
-
-### 写作要求
-
-1. ${topic.requirements[0]}
-2. ${topic.requirements[1]}
-3. ${topic.requirements[2]}
-4. ${topic.requirements[3] ?? '结尾总结立场，不要引入全新论点。'}
-5. 使用正式书面语；可用连接手段推进段落，但避免空模板堆砌。`
+> ${topic.motherPromptEn}`
 }
 
 const TOPICS: TopicDef[] = [
