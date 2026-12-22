@@ -77,6 +77,23 @@ export type LearningPackInstallProgressHandler = (
   detail?: LearningPackInstallProgress,
 ) => void
 
+function orderParsedTopicDetails(topicDetails: any[], topicIds?: string[]) {
+  if (topicIds?.length) {
+    const byId = new Map(topicDetails.map((detail) => [detail?.topic?.id, detail]))
+    const ordered = topicIds.map((topicId) => byId.get(topicId)).filter(Boolean)
+    const seen = new Set(topicIds)
+    return [...ordered, ...topicDetails.filter((detail) => detail?.topic?.id && !seen.has(detail.topic.id))]
+  }
+  return [...topicDetails].sort((left, right) => {
+    const leftOrder = left?.topic?.sortOrder
+    const rightOrder = right?.topic?.sortOrder
+    if (typeof leftOrder === 'number' && typeof rightOrder === 'number' && leftOrder !== rightOrder) {
+      return leftOrder - rightOrder
+    }
+    return 0
+  })
+}
+
 function throwIfAborted(signal?: AbortSignal) {
   if (signal?.aborted) throw new DOMException('Learning pack download cancelled', 'AbortError')
 }
@@ -1095,6 +1112,7 @@ export const learningPackService = {
     checksums: Record<string, string>,
     signal?: AbortSignal,
     onTopicProgress?: (done: number, total: number, path: string) => void,
+    topicIds?: string[],
   ): Promise<{ unitDetail: any; topicDetails: any[] }> {
     // ④ 场景数据
     const sceneEntry = entries.get('content/scene.json')
@@ -1116,7 +1134,7 @@ export const learningPackService = {
       topicDetails.push(await readVerifiedJsonEntry(entry, path, checksums))
       onTopicProgress?.(index + 1, topicPaths.length, path)
     }
-    return { unitDetail, topicDetails }
+    return { unitDetail, topicDetails: orderParsedTopicDetails(topicDetails, topicIds) }
   },
 
   async installUnitFromZip(
@@ -1211,8 +1229,8 @@ export const learningPackService = {
         })
       }
       const { unitDetail, topicDetails } = await (perf
-        ? perf.measure('parse_pack_content', () => this.parsePackContent(entries, checksums, signal, onTopicProgress))
-        : this.parsePackContent(entries, checksums, signal, onTopicProgress))
+        ? perf.measure('parse_pack_content', () => this.parsePackContent(entries, checksums, signal, onTopicProgress, manifest.topics))
+        : this.parsePackContent(entries, checksums, signal, onTopicProgress, manifest.topics))
       const contentUrlsByFileAssetId = collectContentAssetUrls([unitDetail, ...topicDetails])
       logger.info(`✅ ④⑤ scene + ${topicDetails.length} 个话题读取完成`)
       perf?.mergeExtras({ topicDetails: topicDetails.length })

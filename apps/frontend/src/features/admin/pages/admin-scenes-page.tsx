@@ -775,7 +775,8 @@ function TrainingTopicDialog({
   const [form, setForm] = useState<any>({})
   const [saving, setSaving] = useState(false)
   const [activeTab, setActiveTab] = useState('basic')
-  const [writingHeaderControlsEl, setWritingHeaderControlsEl] = useState<HTMLDivElement | null>(null)
+  const [experienceHeaderControlsEl, setExperienceHeaderControlsEl] = useState<HTMLDivElement | null>(null)
+  const experienceUsesWritingLayout = contentMode === 'writing' || contentMode === 'reading'
   const { searchParams, updateQuery } = useAdminQueryPatch()
   const [topicPickerOpen, setTopicPickerOpen] = useState(false)
   const [topicPickerSearch, setTopicPickerSearch] = useState('')
@@ -1584,11 +1585,11 @@ function TrainingTopicDialog({
           ? 'h-[97vh] max-h-[97vh] w-[calc(100vw-0.5rem)] sm:max-w-[100rem]'
           : activeTab === 'warmup'
             ? 'h-[86vh] max-h-[86vh] w-[calc(100vw-4rem)] sm:max-w-[76rem]'
-            : activeTab === 'experience' && contentMode === 'writing'
+            : activeTab === 'experience' && experienceUsesWritingLayout
               ? 'h-[94vh] max-h-[94vh] w-[calc(100vw-2rem)] sm:max-w-[88rem]'
               : 'max-h-[94vh] w-[calc(100vw-2rem)] sm:max-w-[88rem]',
       )}>
-        <DialogHeader className={cn('shrink-0 border-b px-5', activeTab === 'teaching' || activeTab === 'warmup' || (activeTab === 'experience' && contentMode === 'writing') ? 'py-2.5' : 'py-4')}>
+        <DialogHeader className={cn('shrink-0 border-b px-5', activeTab === 'teaching' || activeTab === 'warmup' || (activeTab === 'experience' && experienceUsesWritingLayout) ? 'py-2.5' : 'py-4')}>
           <DialogTitle className="sr-only">{edit ? '编辑话题' : '新增话题'}</DialogTitle>
           <div className="flex flex-wrap items-start justify-between gap-3 pr-8">
             <div className="min-w-0 flex-1">
@@ -1699,13 +1700,13 @@ function TrainingTopicDialog({
                   </div>
                 )}
               </div>
-              <DialogDescription className={cn('mt-1 text-xs text-muted-foreground', (activeTab === 'warmup' || (activeTab === 'experience' && contentMode === 'writing')) && 'sr-only')}>
-                {contentMode === 'writing' ? '设计完整写作题面、作答边界和评分标准，并实时检查考生视图。' : '组织练习提示、句型 Chunk，并为话题绑定可交互 Ink 故事。'}
+              <DialogDescription className={cn('mt-1 text-xs text-muted-foreground', (activeTab === 'warmup' || (activeTab === 'experience' && experienceUsesWritingLayout)) && 'sr-only')}>
+                {contentMode === 'writing' ? '设计完整写作题面、作答边界和评分标准，并实时检查考生视图。' : contentMode === 'reading' ? '编辑阅读材料与理解题，并实时检查考生视图。' : '组织练习提示、句型 Chunk，并为话题绑定可交互 Ink 故事。'}
               </DialogDescription>
             </div>
             <div className="flex flex-wrap items-center justify-end gap-1.5">
-              {contentMode === 'writing' && activeTab === 'experience' && (
-                <div ref={setWritingHeaderControlsEl} className="flex flex-wrap items-center justify-end gap-1.5" />
+              {experienceUsesWritingLayout && activeTab === 'experience' && (
+                <div ref={setExperienceHeaderControlsEl} className="flex flex-wrap items-center justify-end gap-1.5" />
               )}
               <Badge variant="outline" className="text-xs">{form.difficulty ?? 'L2'}</Badge>
               {displayStory && <Badge variant="outline" className="gap-1 text-xs"><Link2 className="size-3" />已绑定 Ink</Badge>}
@@ -1713,7 +1714,7 @@ function TrainingTopicDialog({
           </div>
         </DialogHeader>
         <Tabs value={activeTab} onValueChange={(v) => { setActiveTab(v); onTabChange?.(v) }} className="flex min-h-0 flex-1 flex-col">
-          <div className={cn('shrink-0 border-b bg-muted/20 px-5', activeTab === 'teaching' || activeTab === 'warmup' || (activeTab === 'experience' && contentMode === 'writing') ? 'py-1.5' : 'py-2.5')}>
+          <div className={cn('shrink-0 border-b bg-muted/20 px-5', activeTab === 'teaching' || activeTab === 'warmup' || (activeTab === 'experience' && experienceUsesWritingLayout) ? 'py-1.5' : 'py-2.5')}>
             <TabsList className="h-9 w-full justify-start overflow-x-auto bg-background/80">
               <TabsTrigger value="basic" className="gap-1.5">
                 <FileText className="size-3.5" />基础信息
@@ -1742,7 +1743,7 @@ function TrainingTopicDialog({
               ? 'flex flex-col overflow-hidden px-4 py-3'
               : activeTab === 'teaching'
                 ? 'flex min-h-0 flex-col overflow-hidden px-1.5 py-1.5'
-                : activeTab === 'experience' && contentMode === 'writing'
+                : activeTab === 'experience' && experienceUsesWritingLayout
                   ? 'flex min-h-0 flex-col overflow-hidden px-3 py-2'
                   : activeTab === 'experience'
                     ? 'overflow-y-auto px-4 py-3'
@@ -1926,7 +1927,7 @@ function TrainingTopicDialog({
             </TabsContent>
 
             {['writing', 'reading', 'listening'].includes(contentMode) && (
-              <TabsContent value="experience" className={cn('mt-0', contentMode === 'writing' && 'h-full min-h-0 flex-1 flex-col data-[state=active]:flex data-[state=inactive]:hidden')}>
+              <TabsContent value="experience" className={cn('mt-0', experienceUsesWritingLayout && 'h-full min-h-0 flex-1 flex-col data-[state=active]:flex data-[state=inactive]:hidden')}>
                 <TopicExperienceFields
                   mode={contentMode as 'writing' | 'reading' | 'listening'}
                   sceneId={sceneId}
@@ -1951,27 +1952,30 @@ function TrainingTopicDialog({
                     chunkItems: boundChunks.map((item) => ({ title: item.text, meaning: item.meaning, description: item.description })),
                     patternItems: boundPatterns.map((item) => ({ title: item.pattern, meaning: item.meaning, description: item.description })),
                   }}
-                  onApplyDraft={(draft) => setForm((current: any) => ({
-                    ...current,
-                    ...draft,
-                    contentConfig: {
-                      ...(current.contentConfig ?? {}),
-                      ...(draft.contentConfig ?? {}),
-                      writing: draft.contentConfig?.writing
-                        ? {
-                            ...((current.contentConfig ?? {}).writing ?? {}),
-                            ...draft.contentConfig.writing,
-                            ...(draft.contentConfig.writing.questionMarkdown != null
-                              ? { questionMarkdown: withoutWritingRequirements(String(draft.contentConfig.writing.questionMarkdown)) }
-                              : {}),
-                          }
-                        : (draft.contentConfig?.writing ?? (current.contentConfig ?? {}).writing),
-                    },
-                  }))}
+                  onApplyDraft={(draft) => setForm((current: any) => {
+                    const writingDraft = draft.contentConfig && 'writing' in draft.contentConfig ? draft.contentConfig.writing : undefined
+                    return {
+                      ...current,
+                      ...draft,
+                      contentConfig: {
+                        ...(current.contentConfig ?? {}),
+                        ...(draft.contentConfig ?? {}),
+                        writing: writingDraft
+                          ? {
+                              ...((current.contentConfig ?? {}).writing ?? {}),
+                              ...writingDraft,
+                              ...(writingDraft.questionMarkdown != null
+                                ? { questionMarkdown: withoutWritingRequirements(String(writingDraft.questionMarkdown)) }
+                                : {}),
+                            }
+                          : (writingDraft ?? (current.contentConfig ?? {}).writing),
+                      },
+                    }
+                  })}
                   onApplyTeachingMarkdown={(teachingMarkdown) => setForm((current: any) => ({ ...current, teachingMarkdown }))}
                   onChange={(next) => setForm((current: any) => ({ ...current, ...next }))}
-                  headerControlsEl={contentMode === 'writing' ? writingHeaderControlsEl : undefined}
-                  expectHeaderSlot={contentMode === 'writing'}
+                  headerControlsEl={experienceUsesWritingLayout ? experienceHeaderControlsEl : undefined}
+                  expectHeaderSlot={experienceUsesWritingLayout}
                 />
               </TabsContent>
             )}

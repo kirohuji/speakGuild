@@ -1,34 +1,50 @@
 import { showRequestError } from '@/lib/request-feedback'
-import { useEffect, useMemo, useRef, useState } from 'react'
+import { createPortal } from 'react-dom'
+import { useCallback, useEffect, useMemo, useRef, useState } from 'react'
 import { useTranslation } from 'react-i18next'
 import { useNavigate, useParams, useSearchParams } from 'react-router-dom'
-import { ArrowLeft, BookOpen, BookText, CheckCircle2, ChevronDown, ChevronLeft, ChevronRight, ClipboardCheck, FileText, Loader2, MessageSquareText, RotateCcw, Sparkles, TextQuote, X } from 'lucide-react'
+import { ArrowLeft, BookOpen, CheckCircle2, ChevronDown, ChevronLeft, ChevronRight, ClipboardCheck, FileText, Info, Loader2, RotateCcw, Sparkles, X } from 'lucide-react'
 import { toast } from 'sonner'
 import { MarkdownRenderer } from '@/components/common/markdown-renderer'
 import { MobilePageLoading } from '@/components/common/mobile-page-loading'
 import { Badge } from '@/components/ui/badge'
 import { Button } from '@/components/ui/button'
-import { Card, CardContent } from '@/components/ui/card'
-import { Tabs, TabsContent, TabsList, TabsTrigger } from '@/components/ui/tabs'
+import { Dialog, DialogContent, DialogDescription, DialogTitle } from '@/components/ui/dialog'
 import { Textarea } from '@/components/ui/textarea'
 import { Switch } from '@/components/ui/switch'
 import { PracticeVnDrawer } from '@/features/practice/components/practice-vn-drawer'
 import { useTopicDocument } from '../hooks/use-topic-document'
 import { cn } from '@/lib/cn'
+import { useIsMobile } from '@/hooks/use-mobile'
+import { DesktopLearningShell, useDesktopAsideSlot } from '@/layout/desktop-learning-shell'
 import { useLayoutStore } from '@/stores/layout.store'
 import { useLearningStore } from '@/stores/learning.store'
 import { useEffectivePracticeTimer } from '@/hooks/use-effective-practice-timer'
-import { WordMeaningInline } from '../components/word-meaning-lines'
+import { ExpressionPrepSection } from '../components/expression-prep-section'
 import { cacheReadingSession, clearReadingDraft, finalizeCachedReadingSession, getCachedReadingSession, getReadingDraft, saveReadingDraft } from '@/lib/offline/reading-draft.repository'
 import { learningApi, type TrainingTopicItem } from '../api/learning-api'
 
 type ReadingPhase = 'prepare' | 'answer'
+type ReadingView = 'answer' | 'analysis'
 
 export function ReadingSessionPage() {
+  const isMobile = useIsMobile()
+  if (!isMobile) {
+    return (
+      <DesktopLearningShell section="learning" asideMode="slot">
+        <ReadingSessionPageContent />
+      </DesktopLearningShell>
+    )
+  }
+  return <ReadingSessionPageContent />
+}
+
+function ReadingSessionPageContent() {
   const { t } = useTranslation()
+  const isMobile = useIsMobile()
   const navigate = useNavigate()
   const { topicId } = useParams<{ topicId: string }>()
-  const [searchParams] = useSearchParams()
+  const [searchParams, setSearchParams] = useSearchParams()
   const unitId = searchParams.get('unitId')
   // 不依赖浏览器历史栈：持久化恢复/冷启动进入时没有上一页
   const backToPack = () => navigate(unitId ? `/learning/units/${unitId}` : '/learning', { replace: true })
@@ -36,7 +52,8 @@ export function ReadingSessionPage() {
   const loading = useLearningStore((state) => state.unitDetailLoading)
   const fetchUnitDetail = useLearningStore((state) => state.fetchUnitDetail)
   const setImmersiveMode = useLayoutStore((state) => state.setImmersiveMode)
-  const [phase, setPhase] = useState<ReadingPhase>('prepare')
+  const [phase, setPhase] = useState<ReadingPhase>(() => searchParams.get('mode') === 'answer' ? 'answer' : 'prepare')
+  const [answerView, setAnswerView] = useState<ReadingView>('answer')
   const [guideOpen, setGuideOpen] = useState(false)
 
   useEffect(() => {
@@ -45,9 +62,37 @@ export function ReadingSessionPage() {
   }, [fetchUnitDetail, unit?.id, unitId])
 
   useEffect(() => {
+    if (searchParams.get('mode') === 'answer') setPhase('answer')
+  }, [topicId, searchParams])
+
+  useEffect(() => {
+    setAnswerView('answer')
+  }, [topicId])
+
+  useEffect(() => {
     setImmersiveMode(phase === 'answer')
     return () => setImmersiveMode(false)
   }, [phase, setImmersiveMode])
+
+  const enterAnswer = useCallback(() => {
+    setAnswerView('answer')
+    setPhase('answer')
+    setSearchParams((current) => {
+      const next = new URLSearchParams(current)
+      next.set('mode', 'answer')
+      return next
+    }, { replace: true })
+  }, [setSearchParams])
+
+  const exitAnswer = useCallback(() => {
+    setAnswerView('answer')
+    setPhase('prepare')
+    setSearchParams((current) => {
+      const next = new URLSearchParams(current)
+      next.delete('mode')
+      return next
+    }, { replace: true })
+  }, [setSearchParams])
 
   const baseTopic = useMemo(() => unit?.trainingTopics.find((item) => item.id === topicId) ?? null, [topicId, unit?.trainingTopics])
   const topic = useTopicDocument(baseTopic)
@@ -64,18 +109,59 @@ export function ReadingSessionPage() {
     return <div className="flex min-h-[70dvh] flex-col items-center justify-center gap-4 px-8 text-center"><BookOpen className="size-10 text-muted-foreground/35" /><div><p className="font-medium">{t('learning.readingNotFound')}</p><p className="mt-1 text-sm text-muted-foreground">{t('learning.backToPackHint')}</p></div><Button variant="secondary" className="border-0 shadow-none" onClick={backToPack}>{t('learning.backToPack')}</Button></div>
   }
 
+  const openGuide = () => setGuideOpen(true)
+  const prepare = (
+    <ReadingPreparePage topic={topic} unitTitle={unit.title} onBack={backToPack} onOpenGuide={openGuide} onStart={enterAnswer} />
+  )
+  const answerProps = {
+    topic,
+    unitTitle: unit.title,
+    onClose: exitAnswer,
+    onOpenGuide: openGuide,
+    onViewModeChange: setAnswerView,
+  }
+  const guide = (
+    <PracticeVnDrawer open={guideOpen} onOpenChange={setGuideOpen} hideToggles unitId={unitId} topicId={topic.id} teachingMarkdown={topic.teachingMarkdown?.trim() || topic.description?.trim() || ''} />
+  )
+
+  // 移动端 / iPad：保持原全屏层，不走桌面壳与 Dialog
+  if (isMobile) {
+    return (
+      <>
+        {phase === 'prepare' ? prepare : <ReadingAnswerPage key={topic.id} {...answerProps} />}
+        {guide}
+      </>
+    )
+  }
+
+  const analysisOpen = answerView === 'analysis'
+
   return (
     <>
-      {phase === 'prepare'
-        ? <ReadingPreparePage topic={topic} unitTitle={unit.title} onBack={backToPack} onOpenGuide={() => setGuideOpen(true)} onStart={() => setPhase('answer')} />
-        : <ReadingAnswerPage topic={topic} unitTitle={unit.title} onClose={() => setPhase('prepare')} onOpenGuide={() => setGuideOpen(true)} />}
-      <PracticeVnDrawer open={guideOpen} onOpenChange={setGuideOpen} hideToggles unitId={unitId} topicId={topic.id} teachingMarkdown={topic.teachingMarkdown?.trim() || topic.description?.trim() || ''} />
+      {prepare}
+      <Dialog open={phase === 'answer'} onOpenChange={(open) => { if (!open) exitAnswer() }}>
+        <DialogContent
+          className={cn(
+            'app-surface drawer-surface left-0 top-0 !z-[10000] flex h-[100dvh] w-screen max-w-none translate-x-0 translate-y-0 flex-col gap-0 overflow-hidden rounded-none p-0 md:left-[50%] md:top-[50%] md:translate-x-[-50%] md:translate-y-[-50%] md:rounded-2xl [&>button]:hidden',
+            analysisOpen
+              ? 'md:h-[min(84vh,780px)] md:max-w-4xl'
+              : 'md:h-[min(88vh,820px)] md:max-w-5xl',
+          )}
+        >
+          <DialogTitle className="sr-only">{topic.title}</DialogTitle>
+          <DialogDescription className="sr-only">{t('learning.readingPractice')}</DialogDescription>
+          {phase === 'answer' ? <ReadingAnswerPage key={topic.id} {...answerProps} embedded /> : null}
+        </DialogContent>
+      </Dialog>
+      {guide}
     </>
   )
 }
 
 function ReadingPreparePage({ topic, unitTitle, onBack, onOpenGuide, onStart }: { topic: TrainingTopicItem; unitTitle: string; onBack: () => void; onOpenGuide: () => void; onStart: () => void }) {
   const { t } = useTranslation()
+  const isMobile = useIsMobile()
+  const asideSlot = useDesktopAsideSlot()
   const config = topic.contentConfig?.reading ?? {}
   const questions: any[] = config.questions ?? []
   const supportCount = (topic.vocabularies?.length ?? 0) + (topic.activeChunks?.length ?? 0) + (topic.sentencePatterns?.length ?? 0)
@@ -84,37 +170,47 @@ function ReadingPreparePage({ topic, unitTitle, onBack, onOpenGuide, onStart }: 
   const visibleChunks = topic.activeChunks ?? []
   const visiblePatterns = topic.sentencePatterns ?? []
 
+  const prepRail = (
+    <section className={cn(!isMobile && 'flex h-full min-h-0 flex-col')}>
+      <div className={cn('mb-3 flex items-end justify-between gap-3 px-1', !isMobile && 'shrink-0')}>
+        <div>
+          <h2 className="text-base font-semibold text-foreground">{t('learning.readingPrep')}</h2>
+          <p className="mt-0.5 text-xs text-muted-foreground">{t('learning.readingPrepHint')}</p>
+        </div>
+        <Badge variant="secondary" className="rounded-full border-0 text-[11px] shadow-none">{t('learning.supportCount', { count: supportCount })}</Badge>
+      </div>
+      <div className={cn(!isMobile && 'min-h-0 flex-1 overflow-y-auto overscroll-contain scrollbar-hide')}>
+        <ExpressionPrepSection
+          vocabularies={visibleVocabularies}
+          chunks={visibleChunks}
+          patterns={visiblePatterns}
+          sceneName={unitTitle}
+          defaultTab={visibleVocabularies.length > 0 ? 'vocab' : visibleChunks.length > 0 ? 'chunk' : 'pattern'}
+          collapsible={false}
+        />
+      </div>
+    </section>
+  )
+  const desktopPrepPortal = !isMobile && asideSlot
+    ? createPortal(
+      <div className="flex h-full min-h-0 flex-col px-4 py-4">{prepRail}</div>,
+      asideSlot,
+    )
+    : null
+
   return (
-    <div className="mx-auto max-w-2xl px-4 pb-24 pt-3 md:pt-4">
-      <ReadingHeader topic={topic} unitTitle={unitTitle} onBack={onBack} />
-      <main className="space-y-5">
+    <div className={cn(isMobile ? 'mx-auto max-w-2xl px-4 pb-24 pt-3 md:pt-4' : 'flex h-full min-h-0 flex-col')}>
+      <ReadingHeader topic={topic} unitTitle={unitTitle} onBack={onBack} className={!isMobile ? 'shrink-0' : undefined} />
+      <div className={cn('space-y-5', !isMobile && 'min-h-0 flex-1 overflow-y-auto overscroll-contain scrollbar-hide')}>
         {(topic.description?.trim() || topic.teachingMarkdown?.trim()) && (
           <section className="rounded-lg bg-muted/30 p-4">
-            <div className="mb-2 flex items-center gap-2"><BookOpen className="size-4 text-primary" /><p className="text-sm font-semibold text-foreground">{t('learning.readingGuide')}</p></div>
-            {topic.description?.trim() && <MarkdownRenderer content={topic.description} className="text-muted-foreground prose-p:my-1" />}
+            <div className="mb-3 flex items-center gap-2"><Info className="size-4 text-primary" /><p className="text-sm font-semibold text-foreground">{t('learning.readingGuide')}</p></div>
+            {topic.description?.trim() && <MarkdownRenderer content={topic.description} className="text-muted-foreground prose-p:my-0 prose-ul:my-1 prose-ol:my-1" />}
             <Button variant="outline-primary" className="mt-4 min-h-11 w-full shadow-none" onClick={onOpenGuide}><BookOpen className="size-4" />{t('practiceVn.teaching')}</Button>
           </section>
         )}
 
-        <section>
-          <div className="mb-3 flex items-end justify-between gap-3 px-1"><div><h2 className="text-base font-semibold">{t('learning.readingPrep')}</h2><p className="mt-0.5 text-xs text-muted-foreground">{t('learning.readingPrepHint')}</p></div><Badge variant="secondary" className="rounded-full border-0 text-[11px] shadow-none">{t('learning.supportCount', { count: supportCount })}</Badge></div>
-          <Tabs defaultValue={visibleVocabularies.length > 0 ? 'vocab' : visibleChunks.length > 0 ? 'chunk' : 'pattern'} className="w-full" data-mobile-route-swipe>
-            <TabsList className="grid h-10 w-full grid-cols-3 rounded-lg bg-muted/70 p-1">
-              <TabsTrigger value="vocab" className="rounded-md text-xs">
-                {t('learning.vocab')} {visibleVocabularies.length}
-              </TabsTrigger>
-              <TabsTrigger value="chunk" className="rounded-md text-xs">
-                {t('learning.coreChunks')} {visibleChunks.length}
-              </TabsTrigger>
-              <TabsTrigger value="pattern" className="rounded-md text-xs">
-                {t('learning.patterns')} {visiblePatterns.length}
-              </TabsTrigger>
-            </TabsList>
-            <TabsContent value="vocab" className="mt-3" data-mobile-gesture-allow><ReadingKnowledgeList icon={<BookText className="size-4" />} items={visibleVocabularies.map((item) => ({ title: item.word, subtitle: item.meaning }))} tone="cyan" emptyText={t('learning.noTopicVocab')} /></TabsContent>
-            <TabsContent value="chunk" className="mt-3" data-mobile-gesture-allow><ReadingKnowledgeList icon={<MessageSquareText className="size-4" />} items={visibleChunks.map((item) => ({ title: item.text, subtitle: item.meaning }))} tone="emerald" emptyText={t('learning.noTopicChunks')} /></TabsContent>
-            <TabsContent value="pattern" className="mt-3" data-mobile-gesture-allow><ReadingKnowledgeList icon={<TextQuote className="size-4" />} items={visiblePatterns.map((item) => ({ title: item.pattern, subtitle: item.meaning }))} tone="violet" emptyText={t('learning.noTopicPatterns')} /></TabsContent>
-          </Tabs>
-        </section>
+        {isMobile ? prepRail : desktopPrepPortal}
 
         <section className="rounded-lg bg-accent/[0.06] p-4">
           <div className="mb-3 flex items-center justify-between gap-3">
@@ -131,20 +227,14 @@ function ReadingPreparePage({ topic, unitTitle, onBack, onOpenGuide, onStart }: 
           {!(topic.promptEn?.trim() || topic.promptZh?.trim()) && <p className="text-sm leading-6 text-muted-foreground">{t('learning.readingIntro')}</p>}
           <Button size="lg" className="mt-4 w-full bg-accent text-accent-foreground hover:bg-accent/85" onClick={onStart}>{t('learning.startPractice')}<ChevronRight className="size-4" /></Button>
         </section>
-      </main>
+      </div>
     </div>
   )
 }
 
-function ReadingKnowledgeList({ icon, items, tone, emptyText }: { icon: React.ReactNode; items: Array<{ title: string; subtitle?: string | null }>; tone: 'cyan' | 'emerald' | 'violet'; emptyText: string }) {
-  const toneClass = { cyan: 'bg-cyan-500/10 text-cyan-600 dark:text-cyan-400', emerald: 'bg-emerald-500/10 text-emerald-600 dark:text-emerald-400', violet: 'bg-violet-500/10 text-violet-600 dark:text-violet-400' }[tone]
-  if (items.length === 0) return <p className="rounded-lg bg-muted/25 py-8 text-center text-sm text-muted-foreground">{emptyText}</p>
-  return <div className="flex flex-col gap-2">{items.map((item) => <Card key={item.title} className="border-0 bg-muted/30 shadow-none ring-0 dark:ring-0"><CardContent className="flex items-center gap-3 p-3"><span className={cn('flex size-9 shrink-0 items-center justify-center rounded-md', toneClass)}>{icon}</span><div className="min-w-0 flex-1"><p className="truncate text-sm font-semibold text-foreground">{item.title}</p><WordMeaningInline meaning={item.subtitle} /></div></CardContent></Card>)}</div>
-}
-
-function ReadingHeader({ topic, unitTitle, onBack }: { topic: TrainingTopicItem; unitTitle: string; onBack: () => void }) {
+function ReadingHeader({ topic, unitTitle, onBack, className }: { topic: TrainingTopicItem; unitTitle: string; onBack: () => void; className?: string }) {
   const { t } = useTranslation()
-  return <header className="mb-4 flex min-h-10 items-center gap-3"><button type="button" onClick={onBack} className="flex size-10 shrink-0 items-center justify-center rounded-full bg-muted" aria-label={t('learning.backToPack')}><ArrowLeft className="size-4" /></button><div className="min-w-0 flex-1"><p className="truncate text-xs text-muted-foreground">{unitTitle}</p><h1 className="truncate text-lg font-semibold tracking-tight">{topic.title}</h1></div><Badge variant="secondary">{topic.difficulty}</Badge></header>
+  return <header className={cn('mb-4 flex min-h-10 items-center gap-3', className)}><button type="button" onClick={onBack} className="flex size-10 shrink-0 items-center justify-center rounded-full bg-muted" aria-label={t('learning.backToPack')}><ArrowLeft className="size-4" /></button><div className="min-w-0 flex-1"><p className="truncate text-xs text-muted-foreground">{unitTitle}</p><h1 className="truncate text-lg font-semibold tracking-tight">{topic.title}</h1></div><Badge variant="secondary">{topic.difficulty}</Badge></header>
 }
 
 export type ReadingReviewSnapshot = {
@@ -166,12 +256,14 @@ export function ReadingSessionReview({
   review: ReadingReviewSnapshot
   onClose: () => void
 }) {
+  const isMobile = useIsMobile()
   return (
     <ReadingAnswerPage
       topic={topic}
       unitTitle={unitTitle}
       onClose={onClose}
       review={{ ...review, hideRetry: review.hideRetry ?? true }}
+      embedded={!isMobile}
     />
   )
 }
@@ -181,13 +273,18 @@ function ReadingAnswerPage({
   unitTitle,
   onClose,
   onOpenGuide,
+  onViewModeChange,
   review,
+  embedded = false,
 }: {
   topic: TrainingTopicItem
   unitTitle: string
   onClose: () => void
   onOpenGuide?: () => void
+  onViewModeChange?: (view: ReadingView) => void
   review?: ReadingReviewSnapshot
+  /** 桌面 Dialog 内嵌：填满容器，不用 fixed 全屏壳 */
+  embedded?: boolean
 }) {
   const { t } = useTranslation()
   const isReview = Boolean(review)
@@ -200,7 +297,7 @@ function ReadingAnswerPage({
   const [saving, setSaving] = useState(false)
   const [currentQuestion, setCurrentQuestion] = useState(0)
   const [questionsCollapsed, setQuestionsCollapsed] = useState(false)
-  const [view, setView] = useState<'answer' | 'analysis'>(isReview ? 'analysis' : 'answer')
+  const [view, setView] = useState<ReadingView>(isReview ? 'analysis' : 'answer')
   const answersRef = useRef(answers)
   const sessionIdRef = useRef<string | null>(null)
   const draftTimerRef = useRef<ReturnType<typeof setTimeout> | null>(null)
@@ -210,9 +307,11 @@ function ReadingAnswerPage({
   const question = questions[currentQuestion]
   const hasCompletedAttempt = Boolean(analysisResult || analysisError) || isReview
   const hideRetry = Boolean(review?.hideRetry)
+  const splitLayout = embedded
 
   useEffect(() => { answersRef.current = answers }, [answers])
   useEffect(() => { sessionIdRef.current = sessionId }, [sessionId])
+  useEffect(() => { onViewModeChange?.(view) }, [onViewModeChange, view])
 
   const flushDraft = (nextAnswers = answersRef.current) => {
     if (isReview) return Promise.resolve()
@@ -312,9 +411,14 @@ function ReadingAnswerPage({
   }
 
   return (
-    <div className="app-surface drawer-surface fixed inset-0 z-[10000] flex h-[100dvh] w-full max-w-[100vw] flex-col overflow-hidden pt-safe text-foreground">
+    <div
+      className={cn(
+        'app-surface drawer-surface flex flex-col overflow-hidden text-foreground',
+        embedded ? 'h-full min-h-0 w-full' : 'fixed inset-0 z-[10000] h-[100dvh] w-full max-w-[100vw] pt-safe',
+      )}
+    >
       <header className="shrink-0 px-4 pb-2.5 pt-3 sm:px-6 sm:pt-4">
-        <div className="mx-auto flex w-full max-w-3xl min-w-0 items-center gap-3">
+        <div className={cn('mx-auto flex w-full min-w-0 items-center gap-3', embedded ? 'max-w-none' : 'max-w-3xl')}>
           <span className="flex size-8 shrink-0 items-center justify-center rounded-lg bg-primary/10 text-primary"><BookOpen className="size-4" /></span>
           <div className="min-w-0 flex-1"><div className="flex items-center gap-2"><Badge variant="secondary" className="h-5 px-1.5 text-[10px]">{t('learning.readingPractice')}</Badge><span className="truncate text-[11px] text-muted-foreground">{topic.difficulty}</span></div><h1 className="truncate text-base font-bold leading-snug">{topic.title}</h1><p className="truncate text-[11px] text-muted-foreground">{unitTitle}</p></div>
           {hasCompletedAttempt && (
@@ -340,16 +444,21 @@ function ReadingAnswerPage({
         </div>
       </header>
       {view === 'analysis' && hasCompletedAttempt ? (
-        <ReadingAnalysisPanel analysis={analysisResult} error={analysisError} onClose={onClose} />
+        <ReadingAnalysisPanel analysis={analysisResult} error={analysisError} onClose={onClose} embedded={embedded} />
       ) : (
         <main className={cn(
-          'grid min-h-0 min-w-0 flex-1 transition-[grid-template-rows] duration-300 ease-out',
-          questionsCollapsed
-            ? 'grid-rows-[minmax(0,1fr)_3rem]'
-            : 'grid-rows-[minmax(0,1fr)_minmax(15rem,40dvh)]',
+          'min-h-0 min-w-0 flex-1',
+          splitLayout
+            ? 'grid grid-cols-[minmax(0,1.15fr)_minmax(18rem,0.85fr)]'
+            : cn(
+              'grid transition-[grid-template-rows] duration-300 ease-out',
+              questionsCollapsed
+                ? 'grid-rows-[minmax(0,1fr)_3rem]'
+                : 'grid-rows-[minmax(0,1fr)_minmax(15rem,40dvh)]',
+            ),
         )}>
-          <section className="min-h-0 min-w-0 overflow-y-auto overflow-x-hidden overscroll-contain" aria-label={t('learning.readingArticle')}>
-            <article className="mx-auto w-full max-w-3xl min-w-0 px-4 pb-6 pt-4 sm:px-6">
+          <section className={cn('min-h-0 min-w-0 overflow-y-auto overflow-x-hidden overscroll-contain', splitLayout && 'border-r border-border/50')} aria-label={t('learning.readingArticle')}>
+            <article className={cn('mx-auto w-full min-w-0 pb-6 pt-4', splitLayout ? 'max-w-none px-6' : 'max-w-3xl px-4 sm:px-6')}>
               <div className="mb-3 flex min-w-0 items-center justify-between gap-3">
                 <p className="min-w-0 truncate text-[11px] font-semibold uppercase tracking-[0.16em] text-primary">{t('learning.readingPassage')}</p>
               </div>
@@ -361,7 +470,7 @@ function ReadingAnswerPage({
           </section>
 
           <section className="flex min-h-0 min-w-0 flex-col overflow-hidden bg-muted/10" aria-label={t('learning.readingQuestions')}>
-            <div className="mx-auto flex w-full max-w-3xl min-w-0 shrink-0 items-center gap-2 px-4 py-2">
+            <div className={cn('mx-auto flex w-full min-w-0 shrink-0 items-center gap-2 py-2', splitLayout ? 'max-w-none px-4' : 'max-w-3xl px-4')}>
               <div className="flex min-w-0 flex-1 items-center gap-1.5 overflow-x-auto">
                 {questions.map((_: any, index: number) => (
                   <button
@@ -415,23 +524,25 @@ function ReadingAnswerPage({
                     {t('learning.submitEvaluation')}
                   </Button>
                 ) : null}
-                <Button
-                  variant="ghost"
-                  size="icon-sm"
-                  onClick={() => setQuestionsCollapsed((collapsed) => !collapsed)}
-                  aria-label={t(questionsCollapsed ? 'learning.expandQuestions' : 'learning.collapseQuestions')}
-                  title={t(questionsCollapsed ? 'learning.expandQuestions' : 'learning.collapseQuestions')}
-                  className="border-0 bg-muted/70 text-muted-foreground shadow-none hover:bg-muted hover:text-foreground"
-                >
-                  <ChevronDown className={cn('size-4 transition-transform duration-300', questionsCollapsed && 'rotate-180')} />
-                </Button>
+                {!splitLayout && (
+                  <Button
+                    variant="ghost"
+                    size="icon-sm"
+                    onClick={() => setQuestionsCollapsed((collapsed) => !collapsed)}
+                    aria-label={t(questionsCollapsed ? 'learning.expandQuestions' : 'learning.collapseQuestions')}
+                    title={t(questionsCollapsed ? 'learning.expandQuestions' : 'learning.collapseQuestions')}
+                    className="border-0 bg-muted/70 text-muted-foreground shadow-none hover:bg-muted hover:text-foreground"
+                  >
+                    <ChevronDown className={cn('size-4 transition-transform duration-300', questionsCollapsed && 'rotate-180')} />
+                  </Button>
+                )}
               </div>
             </div>
             <div className={cn(
               'min-h-0 min-w-0 flex-1 overflow-y-auto overflow-x-hidden overscroll-contain transition-opacity duration-200',
-              questionsCollapsed && 'pointer-events-none opacity-0',
+              !splitLayout && questionsCollapsed && 'pointer-events-none opacity-0',
             )}>
-              <div className="mx-auto w-full max-w-3xl min-w-0 px-4 py-3 pb-[calc(1.5rem+env(safe-area-inset-bottom,0px))]">
+              <div className={cn('mx-auto w-full min-w-0 py-3', splitLayout ? 'max-w-none px-4 pb-6' : 'max-w-3xl px-4 pb-[calc(1.5rem+env(safe-area-inset-bottom,0px))]')}>
                 {question
                   ? (
                     <ReadingQuestion
@@ -480,8 +591,8 @@ function ReadingQuestion({ index, question, value, onChange, readOnly = false }:
               disabled={readOnly}
               onClick={() => onChange(option.value)}
               className={cn(
-                'flex min-h-12 w-full min-w-0 items-center gap-3 rounded-lg px-3 py-2.5 text-left text-sm transition-colors',
-                value === option.value ? 'bg-primary/10 text-foreground' : 'bg-background text-foreground',
+                'flex min-h-12 w-full min-w-0 items-center gap-3 rounded-lg border-0 px-3 py-2.5 text-left text-sm shadow-none transition-colors',
+                value === option.value ? 'bg-primary/10 text-foreground' : 'bg-muted/55 text-foreground hover:bg-muted/75',
               )}
             >
               <span className={cn(
@@ -500,7 +611,7 @@ function ReadingQuestion({ index, question, value, onChange, readOnly = false }:
           value={value}
           onChange={(event) => onChange(event.target.value)}
           readOnly={readOnly}
-          className="min-h-28 resize-y border-0 bg-background shadow-none focus-visible:ring-0"
+          className="min-h-28 resize-y border-0 bg-muted/55 shadow-none focus-visible:ring-0"
           placeholder={t('learning.readingAnswerPlaceholder')}
         />
       )}
@@ -508,7 +619,7 @@ function ReadingQuestion({ index, question, value, onChange, readOnly = false }:
   )
 }
 
-function ReadingAnalysisPanel({ analysis, error, onClose }: { analysis: Record<string, any> | null; error?: string | null; onClose: () => void }) {
+function ReadingAnalysisPanel({ analysis, error, onClose, embedded = false }: { analysis: Record<string, any> | null; error?: string | null; onClose: () => void; embedded?: boolean }) {
   const { t } = useTranslation()
   if (!analysis) {
     return (
@@ -529,7 +640,7 @@ function ReadingAnalysisPanel({ analysis, error, onClose }: { analysis: Record<s
 
   return (
     <main className="min-h-0 flex-1 overflow-y-auto overscroll-contain">
-      <div className="mx-auto flex max-w-2xl flex-col gap-3 px-4 py-5 pb-[calc(2rem+env(safe-area-inset-bottom,0px))]">
+      <div className={cn('mx-auto flex flex-col gap-3 px-4 py-5', embedded ? 'max-w-none px-6 pb-6' : 'max-w-2xl pb-[calc(2rem+env(safe-area-inset-bottom,0px))]')}>
         <section className="flex items-center gap-4 rounded-xl bg-muted/20 p-5">
           <div className={cn('flex size-[72px] shrink-0 flex-col items-center justify-center rounded-xl bg-background/50', score >= 80 ? 'text-green-600' : score >= 60 ? 'text-amber-600' : 'text-destructive')}>
             <span className="text-3xl font-bold leading-none">{score}</span>

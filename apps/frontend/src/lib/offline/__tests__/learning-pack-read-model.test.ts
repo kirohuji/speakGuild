@@ -97,4 +97,20 @@ describe('buildPackReadModel', () => {
       vocabularies: [],
     })
   })
+
+  it('keeps each topic card sortOrder from pack content instead of zip index', () => {
+    const model = buildPackReadModel(
+      { id: 'read-1', title: '阅读', contentMode: 'reading' },
+      [
+        { topic: { id: 'topic-b', title: '后一篇', sortOrder: 2 } },
+        { topic: { id: 'topic-a', title: '前一篇', sortOrder: 1 } },
+      ],
+    )
+
+    const cards = model.rows.filter((row) => row.rowKind === 'card')
+    expect(cards.map((card) => ({ topicId: card.topicId, sortOrder: card.sortOrder }))).toEqual([
+      { topicId: 'topic-b', sortOrder: 2 },
+      { topicId: 'topic-a', sortOrder: 1 },
+    ])
+  })
 })

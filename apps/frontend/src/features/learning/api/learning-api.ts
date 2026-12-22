@@ -134,6 +134,7 @@ export interface TrainingTopicItem {
   id: string
   type?: 'daily' | 'ielts' | 'cet4' | 'cet6'
   activityType?: TopicActivityType
+  sortOrder?: number
   title: string
   description?: string | null
   teachingMarkdown?: string | null

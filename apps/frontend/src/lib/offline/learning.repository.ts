@@ -124,15 +124,40 @@ export function buildAggregatedUnitContent(unitDetail: any, topicDetails: TopicD
   }
 }
 
+function orderTrainingTopics(topics: any[], topicIds: string[]) {
+  if (!topicIds.length) {
+    return [...topics].sort((left, right) => {
+      const leftOrder = left?.sortOrder
+      const rightOrder = right?.sortOrder
+      if (typeof leftOrder === 'number' && typeof rightOrder === 'number' && leftOrder !== rightOrder) {
+        return leftOrder - rightOrder
+      }
+      return 0
+    })
+  }
+  const byId = new Map(topics.map((topic) => [topic?.id, topic]))
+  const ordered = topicIds.map((topicId) => byId.get(topicId)).filter(Boolean)
+  const seen = new Set(topicIds)
+  return [...ordered, ...topics.filter((topic) => topic?.id && !seen.has(topic.id))]
+}
+
 /** Aggregate vocabs/chunks/patterns/trainingTopics from stored topic details into a unitDetail */
 async function aggregateUnitContent(unitDetail: any): Promise<any> {
-  if (unitDetail?.__offlineAggregatedView) return unitDetail
+  // Prefer manifest.topics so the learner list follows admin sortOrder even
+  // when a legacy unit row still carries zip-ordered trainingTopics.
+  const pack = await localDb.get<{ manifest?: { topics?: string[] } }>('downloaded_packs', unitDetail.id)
+  const manifestTopicIds: string[] = pack?.manifest?.topics ?? []
 
-  // Get topic IDs from the pack manifest (or fall back to trainingTopics if still present)
-  let topicIds: string[] = (unitDetail.trainingTopics ?? []).map((t: any) => t.id)
+  if (unitDetail?.__offlineAggregatedView) {
+    return {
+      ...unitDetail,
+      trainingTopics: orderTrainingTopics(unitDetail.trainingTopics ?? [], manifestTopicIds),
+    }
+  }
+
+  let topicIds: string[] = manifestTopicIds
   if (topicIds.length === 0) {
-    const pack = await localDb.get<{ manifest?: { topics?: string[] } }>('downloaded_packs', unitDetail.id)
-    topicIds = pack?.manifest?.topics ?? []
+    topicIds = (unitDetail.trainingTopics ?? []).map((t: any) => t.id)
   }
 
   const topicDetails = (await Promise.all(topicIds.map(async (topicId) => {

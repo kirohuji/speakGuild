@@ -82,7 +82,7 @@ export function buildPackReadModel(unitDetail: any, topicDetails: any[]): PackRe
   const practiceIndex = buildPracticeIndexRows(unitId, topics.map((source, index) => ({
     id: source.topic.id,
     metadata: source.topic.metadata,
-    sortOrder: index,
+    sortOrder: typeof source.topic.sortOrder === 'number' ? source.topic.sortOrder : index,
     title: source.topic.title ?? '',
     difficulty: source.topic.difficulty ?? '',
     suggestedDurationSec: source.topic.suggestedDurationSec ?? 0,
@@ -111,7 +111,7 @@ export function buildPackReadModel(unitDetail: any, topicDetails: any[]): PackRe
       unitId,
       topicId,
       rowKind: 'card' satisfies RowKind,
-      sortOrder: index,
+      sortOrder: typeof topic.sortOrder === 'number' ? topic.sortOrder : index,
       title: topic.title ?? '',
       description: topic.description ?? null,
       promptEn: topic.promptEn ?? '',
@@ -320,6 +320,7 @@ function cardToTopic(card: any): TrainingTopicItem & { hasTeachingDocument?: boo
     promptZh: card.promptZh ?? '',
     difficulty: card.difficulty ?? '',
     suggestedDurationSec: card.suggestedDurationSec ?? 0,
+    sortOrder: typeof card.sortOrder === 'number' ? card.sortOrder : undefined,
     activityType: card.activityType ?? undefined,
     mediaUrl: card.mediaUrl ?? null,
     mediaAssetId: card.mediaAssetId ?? null,
@@ -379,10 +380,22 @@ export async function readUnitSummary(unitId: string) {
   return summary
 }
 
+async function orderTopicCards(unitId: string, cards: any[]) {
+  const pack = await localDb.get<{ manifest?: { topics?: string[] } }>('downloaded_packs', unitId)
+  const topicIds = pack?.manifest?.topics ?? []
+  if (topicIds.length === 0) {
+    return [...cards].sort((a, b) => (a.sortOrder ?? 0) - (b.sortOrder ?? 0))
+  }
+  const byId = new Map(cards.map((card) => [card.topicId, card]))
+  const ordered = topicIds.map((topicId) => byId.get(topicId)).filter(Boolean)
+  const seen = new Set(topicIds)
+  return [...ordered, ...cards.filter((card) => !seen.has(card.topicId))]
+}
+
 export async function readUnitShell(unitId: string) {
   const summary = await readUnitSummary(unitId)
   if (!summary) return null
-  const cards = await listKind(unitId, 'card')
+  const cards = await orderTopicCards(unitId, await listKind(unitId, 'card'))
   return summaryToShell(summary, cards)
 }
 
@@ -586,7 +599,7 @@ async function migratePackProjection(unitId: string): Promise<boolean> {
   if (await readUnitSummary(unitId)) return true
   const legacyUnit = await localDb.get<any>('downloaded_unit_details', unitId)
   const storedTopics = (await legacyTopicRows(unitId)).map((row) => row.detail)
-  const legacyTopics = storedTopics.length > 0
+  const unorderedLegacyTopics = storedTopics.length > 0
     ? storedTopics
     : (legacyUnit?.trainingTopics ?? []).map((topic: any) => ({
       topic,
@@ -595,6 +608,25 @@ async function migratePackProjection(unitId: string): Promise<boolean> {
       sentencePatterns: topic.sentencePatterns,
       teachingMarkdown: topic.teachingMarkdown,
     }))
+  const pack = await localDb.get<{ manifest?: { topics?: string[] } }>('downloaded_packs', unitId)
+  const topicIds = pack?.manifest?.topics ?? []
+  const byId = new Map(unorderedLegacyTopics.map((detail: any) => [detail?.topic?.id ?? detail?.id, detail]))
+  const legacyTopics = topicIds.length > 0
+    ? [
+      ...topicIds.map((topicId) => byId.get(topicId)).filter(Boolean),
+      ...unorderedLegacyTopics.filter((detail: any) => {
+        const topicId = detail?.topic?.id ?? detail?.id
+        return topicId && !topicIds.includes(topicId)
+      }),
+    ]
+    : [...unorderedLegacyTopics].sort((left: any, right: any) => {
+      const leftOrder = left?.topic?.sortOrder ?? left?.sortOrder
+      const rightOrder = right?.topic?.sortOrder ?? right?.sortOrder
+      if (typeof leftOrder === 'number' && typeof rightOrder === 'number' && leftOrder !== rightOrder) {
+        return leftOrder - rightOrder
+      }
+      return 0
+    })
 
   if (!legacyUnit && legacyTopics.length === 0) return false
 

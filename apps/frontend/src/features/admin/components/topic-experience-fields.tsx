@@ -1,8 +1,7 @@
 import { useMemo, useState, useRef, useEffect, type ReactNode } from 'react'
 import { createPortal } from 'react-dom'
-import { BookOpen, CaseUpper, ClipboardCheck, Download, Eye, FilePenLine, FileText, Headphones, Languages, Lightbulb, Loader2, Minus, Plus, Scissors, Sparkles, Trash2, Upload, Play, Pause, Clock, Music, FileAudio, GripVertical, Volume2, Split, ChevronLeft, ChevronRight, X, Timer, History } from 'lucide-react'
+import { CaseUpper, ClipboardCheck, Download, Eye, FilePenLine, FileText, Headphones, Languages, Lightbulb, Loader2, Minus, Plus, Scissors, Sparkles, Trash2, Upload, Play, Pause, Clock, Music, FileAudio, GripVertical, Volume2, Split, ChevronLeft, ChevronRight, X, Timer, History } from 'lucide-react'
 import { toast } from 'sonner'
-import { MarkdownEditor } from '@/components/common/markdown-editor'
 import { MarkdownRenderer } from '@/components/common/markdown-renderer'
 import { Badge } from '@/components/ui/badge'
 import { Button } from '@/components/ui/button'
@@ -215,6 +214,8 @@ export function TopicExperienceFields({ mode, value, mediaAssetId, transcript, s
         onApplyDraft={onApplyDraft}
         onApplyTeachingMarkdown={onApplyTeachingMarkdown}
         onChange={(reading) => onChange({ contentConfig: { ...value, reading } })}
+        headerControlsEl={headerControlsEl}
+        expectHeaderSlot={expectHeaderSlot}
       />
     )
   }
@@ -735,116 +736,60 @@ function LivePreviewMarkdownEditor({
   onChange: (value: string) => void
   placeholder?: string
 }) {
-  const lines = value.length ? value.split('\n') : ['']
-  const [activeLine, setActiveLine] = useState<number | null>(value.trim() ? null : 0)
+  const [editing, setEditing] = useState(() => !value.trim())
   const inputRef = useRef<HTMLTextAreaElement>(null)
-  const pendingCaret = useRef<number | null>(null)
 
   useEffect(() => {
-    if (activeLine == null) return
+    if (!editing) return
     const el = inputRef.current
     if (!el) return
     el.style.height = '0px'
-    el.style.height = `${Math.max(el.scrollHeight, 24)}px`
+    el.style.height = `${Math.max(el.scrollHeight, 120)}px`
     el.focus()
-    const caret = pendingCaret.current
-    if (caret != null) {
-      el.setSelectionRange(caret, caret)
-      pendingCaret.current = null
-    }
-  }, [activeLine, value])
+  }, [editing, value])
 
-  const commitLines = (nextLines: string[], nextActive: number | null, caret?: number) => {
-    pendingCaret.current = caret ?? null
-    setActiveLine(nextActive)
-    onChange(nextLines.join('\n'))
+  const beginEdit = () => setEditing(true)
+
+  if (!editing) {
+    return (
+      <div
+        className="min-h-0 flex-1 cursor-text overflow-y-auto"
+        tabIndex={0}
+        onClick={beginEdit}
+        onKeyDown={(event) => {
+          if (event.key === 'Enter' || event.key === 'Backspace' || event.key === 'Delete' || event.key.length === 1) {
+            event.preventDefault()
+            beginEdit()
+          }
+        }}
+      >
+        {value.trim() ? (
+          <MarkdownRenderer
+            content={value}
+            className="text-sm leading-6 prose-headings:my-2 prose-p:my-1 prose-ul:my-1 prose-ol:my-1 prose-li:my-0.5"
+          />
+        ) : (
+          <p className="whitespace-pre-wrap text-sm leading-6 text-muted-foreground/45">{placeholder}</p>
+        )}
+      </div>
+    )
   }
 
   return (
-    <div
-      className="min-h-0 flex-1 overflow-y-auto"
-      onClick={() => {
-        if (activeLine == null) {
-          pendingCaret.current = (lines[lines.length - 1] ?? '').length
-          setActiveLine(Math.max(lines.length - 1, 0))
+    <textarea
+      ref={inputRef}
+      value={value}
+      placeholder={placeholder}
+      className="min-h-0 w-full flex-1 resize-none overflow-y-auto border-0 bg-transparent p-0 text-sm leading-6 text-foreground shadow-none outline-none ring-0 placeholder:text-muted-foreground/40"
+      onChange={(event) => onChange(event.target.value)}
+      onBlur={() => setEditing(false)}
+      onKeyDown={(event) => {
+        if (event.key === 'Escape') {
+          event.preventDefault()
+          setEditing(false)
         }
       }}
-    >
-      {!value.trim() && activeLine == null && (
-        <p className="whitespace-pre-wrap text-sm leading-6 text-muted-foreground/45">{placeholder}</p>
-      )}
-      {lines.map((line, index) => {
-        if (activeLine === index) {
-          return (
-            <textarea
-              key={`edit-${index}`}
-              ref={inputRef}
-              value={line}
-              rows={1}
-              placeholder={index === 0 && !value.trim() ? placeholder : undefined}
-              className="block w-full resize-none overflow-hidden border-0 bg-transparent p-0 text-sm leading-6 text-foreground shadow-none outline-none ring-0 placeholder:text-muted-foreground/40"
-              onChange={(event) => {
-                const next = [...lines]
-                next[index] = event.target.value.replace(/\n/g, '')
-                commitLines(next, index)
-              }}
-              onKeyDown={(event) => {
-                const el = event.currentTarget
-                if (event.key === 'Enter') {
-                  event.preventDefault()
-                  const start = el.selectionStart ?? line.length
-                  const next = [...lines]
-                  next[index] = line.slice(0, start)
-                  next.splice(index + 1, 0, line.slice(start))
-                  commitLines(next, index + 1, 0)
-                  return
-                }
-                if (event.key === 'Backspace' && (el.selectionStart ?? 0) === 0 && (el.selectionEnd ?? 0) === 0 && index > 0) {
-                  event.preventDefault()
-                  const prev = lines[index - 1] ?? ''
-                  const next = [...lines]
-                  next[index - 1] = `${prev}${line}`
-                  next.splice(index, 1)
-                  commitLines(next, index - 1, prev.length)
-                  return
-                }
-                if (event.key === 'ArrowUp' && (el.selectionStart ?? 0) === 0 && index > 0) {
-                  event.preventDefault()
-                  pendingCaret.current = Math.min(el.selectionStart ?? 0, (lines[index - 1] ?? '').length)
-                  setActiveLine(index - 1)
-                  return
-                }
-                if (event.key === 'ArrowDown' && (el.selectionStart ?? 0) === line.length && index < lines.length - 1) {
-                  event.preventDefault()
-                  pendingCaret.current = Math.min(el.selectionStart ?? 0, (lines[index + 1] ?? '').length)
-                  setActiveLine(index + 1)
-                }
-              }}
-              onBlur={(event) => {
-                if (event.currentTarget.parentElement?.contains(event.relatedTarget as Node | null)) return
-                setActiveLine(null)
-              }}
-            />
-          )
-        }
-        return (
-          <button
-            key={`view-${index}`}
-            type="button"
-            className="block w-full cursor-text text-left"
-            onClick={(event) => {
-              event.stopPropagation()
-              pendingCaret.current = line.length
-              setActiveLine(index)
-            }}
-          >
-            {line.trim()
-              ? <MarkdownRenderer content={line} className="text-sm leading-6 prose-headings:my-0 prose-p:my-0 prose-ul:my-0 prose-ol:my-0 prose-li:my-0" />
-              : <span className="block h-6" />}
-          </button>
-        )
-      })}
-    </div>
+    />
   )
 }
 
@@ -1358,13 +1303,13 @@ function ProseWritingFields({
     ? '例如：你约了同学周末看电影，但周六临时有事，需要发一条微信改期'
     : '例如：按时间顺序写一次周末经历，先交代背景，再写关键事件和结果'
   const requirementsPlaceholder = isMessage
-    ? '开门见山说明来意\n写清时间或原因\n提出明确下一步\n不要写成邮件称呼落款'
+    ? '开门见山说明来意\n写清时间或原因\n提出明确下一步'
     : '说明相关背景\n完成明确的沟通动作\n覆盖指定细节'
   const answerPlaceholder = isMessage
     ? 'Hey Alex, sorry I can\'t make the movie this weekend — something came up on Saturday.\nCan we do next Sunday afternoon, or next weekend? Tell me what works for you!'
     : 'Write a complete, natural English response here.'
   const explanationPlaceholder = isMessage
-    ? '### 结构\n\n- 先道歉并说明改期\n- 再给两个可选时间\n- 最后请对方回复\n\n### 可借鉴表达\n\n- **something came up**：自然说明有事\n- **Can we do …?**：提出改期\n\n### 为什么这样写\n\n短、直接、像微信，没有邮件称呼和落款。'
+    ? '### 结构\n\n- 先道歉并说明改期\n- 再给两个可选时间\n- 最后请对方回复\n\n### 可借鉴表达\n\n- **something came up**：自然说明有事\n- **Can we do …?**：提出改期'
     : '### 结构\n\n- 开头点明经历\n- 按时间顺序推进\n- 结尾收束感受或愿望\n\n### 可借鉴表达\n\n- **took off / landed**：描述飞行过程\n- **I was nervous, but …**：写出感受变化\n\n### 为什么这样写\n\n时间线清楚，细节支撑感受，结尾有认识。'
 
   return (
@@ -1897,15 +1842,6 @@ function TranslationFields({
   )
 }
 
-function SectionHeading({ icon: Icon, step, title, description }: { icon: typeof FilePenLine; step: string; title: string; description: string }) {
-  return (
-    <div className="flex items-start gap-3 border-b border-border/60 pb-3">
-      <span className="grid size-9 shrink-0 place-items-center rounded-lg bg-primary/10 text-primary"><Icon className="size-4" /></span>
-      <div className="min-w-0 flex-1"><div className="flex items-center gap-2"><Badge variant="outline" className="h-5 px-1.5 text-[10px]">{step}</Badge><h3 className="text-sm font-semibold">{title}</h3></div><p className="mt-1 text-xs leading-5 text-muted-foreground">{description}</p></div>
-    </div>
-  )
-}
-
 function ReadingFields({
   value,
   sceneId,
@@ -1913,6 +1849,8 @@ function ReadingFields({
   onApplyDraft,
   onApplyTeachingMarkdown,
   onChange,
+  headerControlsEl,
+  expectHeaderSlot,
 }: {
   value: Record<string, any>
   sceneId: string
@@ -1920,15 +1858,33 @@ function ReadingFields({
   onApplyDraft?: (draft: AiTopicDraft) => void
   onApplyTeachingMarkdown?: (markdown: string) => void
   onChange: (value: Record<string, any>) => void
+  headerControlsEl?: HTMLElement | null
+  expectHeaderSlot?: boolean
 }) {
   const [assistantMode, setAssistantMode] = useState<'generate' | 'format'>('generate')
   const [generateInstruction, setGenerateInstruction] = useState('')
   const [formatMaterial, setFormatMaterial] = useState('')
   const [generating, setGenerating] = useState(false)
   const [generatingTeachingDoc, setGeneratingTeachingDoc] = useState(false)
+  const [previewOpen, setPreviewOpen] = useState(false)
+  const [activeIndex, setActiveIndex] = useState(0)
   const isFormatMode = assistantMode === 'format'
   const questions: any[] = value.questions ?? []
+  useEffect(() => {
+    setActiveIndex((current) => Math.min(current, Math.max(questions.length - 1, 0)))
+  }, [questions.length])
+  const safeIndex = Math.min(activeIndex, Math.max(questions.length - 1, 0))
+  const activeQuestion = questions[safeIndex]
   const updateQuestion = (index: number, patch: Record<string, any>) => onChange({ ...value, questions: questions.map((question, itemIndex) => itemIndex === index ? { ...question, ...patch } : question) })
+  const addQuestion = () => {
+    onChange({ ...value, questions: [...questions, { type: 'choice', prompt: '', options: ['', ''], answer: '', evidence: '' }] })
+    setActiveIndex(questions.length)
+  }
+  const removeQuestion = (index: number) => {
+    const next = questions.filter((_, itemIndex) => itemIndex !== index)
+    onChange({ ...value, questions: next })
+    setActiveIndex((current) => Math.min(current, Math.max(next.length - 1, 0)))
+  }
   const addOption = (index: number) => {
     const options = questions[index]?.options ?? []
     updateQuestion(index, { options: [...options, ''] })
@@ -2004,127 +1960,235 @@ function ReadingFields({
     }
   }
 
-  return (
-    <div className="grid items-start gap-6 xl:grid-cols-[minmax(0,1fr)_25rem]">
-      <div className="min-w-0 space-y-7">
-        <div className="flex flex-wrap items-start justify-between gap-3 rounded-xl border border-border/70 bg-muted/[0.16] p-3.5">
-          <div className="flex min-w-0 items-start gap-2">
-            <span className="mt-0.5 grid size-7 shrink-0 place-items-center rounded-lg bg-primary/10 text-primary"><BookOpen className="size-3.5" /></span>
-            <div className="min-w-0">
-              <p className="text-sm font-semibold">阅读体验配置</p>
-              <p className="mt-0.5 text-[11px] leading-5 text-muted-foreground">编辑英文阅读材料与理解题；右侧考生视图对齐移动端准备页与作答页。</p>
-            </div>
-          </div>
-          <Popover>
-            <PopoverTrigger asChild>
-              <Button type="button" size="sm" variant="outline" className="h-8 gap-1.5"><Sparkles className="size-3.5 text-primary" />AI 命题助手</Button>
-            </PopoverTrigger>
-            <PopoverContent align="end" className="w-[min(40rem,calc(100vw-2rem))] space-y-3 p-4">
-              <div className="flex items-center justify-between gap-3">
-                <p className="text-sm font-semibold">AI 命题助手</p>
-                <label className="flex shrink-0 items-center gap-2 text-[11px] text-muted-foreground">
-                  <span className={cn(!isFormatMode && 'font-medium text-foreground')}>生成</span>
-                  <Switch checked={isFormatMode} onCheckedChange={(checked) => setAssistantMode(checked ? 'format' : 'generate')} aria-label="切换生成或排版导入" />
-                  <span className={cn(isFormatMode && 'font-medium text-foreground')}>排版导入</span>
-                </label>
-              </div>
-              <Textarea
-                value={isFormatMode ? formatMaterial : generateInstruction}
-                onChange={(event) => (isFormatMode ? setFormatMaterial(event.target.value) : setGenerateInstruction(event.target.value))}
-                className={cn('resize-y border-0 bg-muted/35 shadow-none focus-visible:ring-0', isFormatMode ? 'min-h-64' : 'min-h-52')}
-                maxLength={isFormatMode ? 20000 : 2000}
-                placeholder={isFormatMode
-                  ? '粘贴完整内容，例如：英文原文段落 + Choose correct answers… 选择题 + 答案详解。断行、全角空格、[page] 标记都可以直接贴进来；详解会写入「原文证据」。'
-                  : '例如：B1，约 140 词。主题：第一次坐火车晚点，主角如何调整入住时间。生成 4 道理解题，含选择、判断和一道简答。'}
-              />
-              <Button type="button" onClick={generateDraft} disabled={generating} size="sm" className="w-full">
-                {generating ? <Loader2 className="mr-1.5 size-3.5 animate-spin" /> : <Sparkles className="mr-1.5 size-3.5" />}
-                {generating ? (isFormatMode ? '正在排版' : '正在命题') : (isFormatMode ? '排版并填入' : '生成完整题目')}
-              </Button>
-            </PopoverContent>
-          </Popover>
-        </div>
+  const headerControls = (
+    <>
+      <Button
+        type="button"
+        size="sm"
+        variant={previewOpen ? 'secondary' : 'outline'}
+        className="h-8 gap-1.5"
+        onClick={() => setPreviewOpen((open) => !open)}
+        aria-pressed={previewOpen}
+      >
+        <Eye className="size-3.5" />
+        考生视图
+      </Button>
+      <Input value={value.source ?? ''} onChange={(event) => onChange({ ...value, source: event.target.value })} className="h-8 w-36 text-xs" placeholder="文章来源" aria-label="文章来源" />
+      <Input type="number" min={1} value={value.wordCount ?? ''} onChange={(event) => onChange({ ...value, wordCount: Number(event.target.value) })} className="h-8 w-20 px-1.5 text-xs" placeholder="词数" aria-label="预计词数" />
+      <Input value={value.cefr ?? ''} onChange={(event) => onChange({ ...value, cefr: event.target.value })} className="h-8 w-20 px-1.5 text-xs" placeholder="B1" aria-label="阅读等级" />
+    </>
+  )
 
-        <section className="space-y-4">
-          <div className="flex items-start justify-between gap-3">
-            <div className="min-w-0 flex-1">
-              <SectionHeading icon={BookOpen} step="01" title="阅读材料" description="学习者作答页上半屏阅读的英文正文；支持 Markdown、图片、表格和引用。" />
-            </div>
+  const readingAssistant = (
+    <Popover>
+      <PopoverTrigger asChild>
+        <Button type="button" size="sm" variant="outline" className="h-8 gap-1.5"><Sparkles className="size-3.5 text-primary" />AI 命题助手</Button>
+      </PopoverTrigger>
+      <PopoverContent align="end" className="w-[min(40rem,calc(100vw-2rem))] space-y-3 p-4">
+        <div className="flex items-center justify-between gap-3">
+          <p className="text-sm font-semibold">AI 命题助手</p>
+          <label className="flex shrink-0 items-center gap-2 text-[11px] text-muted-foreground">
+            <span className={cn(!isFormatMode && 'font-medium text-foreground')}>生成</span>
+            <Switch checked={isFormatMode} onCheckedChange={(checked) => setAssistantMode(checked ? 'format' : 'generate')} aria-label="切换生成或排版导入" />
+            <span className={cn(isFormatMode && 'font-medium text-foreground')}>排版导入</span>
+          </label>
+        </div>
+        <Textarea
+          value={isFormatMode ? formatMaterial : generateInstruction}
+          onChange={(event) => (isFormatMode ? setFormatMaterial(event.target.value) : setGenerateInstruction(event.target.value))}
+          className={cn('resize-y border-0 bg-muted/35 shadow-none focus-visible:ring-0', isFormatMode ? 'min-h-64' : 'min-h-52')}
+          maxLength={isFormatMode ? 20000 : 2000}
+          placeholder={isFormatMode
+            ? '粘贴完整内容，例如：英文原文段落 + Choose correct answers… 选择题 + 答案详解。断行、全角空格、[page] 标记都可以直接贴进来；详解会写入「原文证据」。'
+            : '例如：B1，约 140 词。主题：第一次坐火车晚点，主角如何调整入住时间。生成 4 道理解题，含选择、判断和一道简答。'}
+        />
+        <Button type="button" onClick={generateDraft} disabled={generating} size="sm" className="w-full">
+          {generating ? <Loader2 className="mr-1.5 size-3.5 animate-spin" /> : <Sparkles className="mr-1.5 size-3.5" />}
+          {generating ? (isFormatMode ? '正在排版' : '正在命题') : (isFormatMode ? '排版并填入' : '生成完整题目')}
+        </Button>
+      </PopoverContent>
+    </Popover>
+  )
+
+  return (
+    <div className="relative h-full min-h-0 overflow-hidden">
+      {headerControlsEl ? createPortal(<div className="flex flex-wrap items-center justify-end gap-1.5">{headerControls}</div>, headerControlsEl) : null}
+      <div className={cn(
+        'flex h-full min-h-0 min-w-0 flex-col transition-[padding] duration-300 ease-out',
+        previewOpen && 'pr-[calc(19rem+0.75rem)]',
+      )}>
+        {!headerControlsEl && !expectHeaderSlot && (
+          <div className="mb-2 flex flex-wrap items-center justify-end gap-1.5 rounded-xl border border-border/70 bg-muted/[0.16] px-3 py-2">{headerControls}</div>
+        )}
+
+        <div className="flex min-h-0 flex-1 flex-col gap-2">
+          <div className="flex shrink-0 flex-wrap items-center gap-1.5">
+            <p className="mr-auto text-xs font-medium text-muted-foreground">材料与理解题</p>
+            {readingAssistant}
             <TeachingDocumentGeneratePopover
               kind="reading"
               disabled={generatingTeachingDoc || generating || !String(value.questionMarkdown ?? '').trim()}
               generating={generatingTeachingDoc}
-              buttonClassName="mt-1 shrink-0"
+              title="根据当前材料生成教学文档，生成后到「教学文档」Tab 查看"
               onGenerate={generateReadingTeachingDocument}
             />
           </div>
-          <MarkdownEditor
-            label="材料正文"
-            value={value.questionMarkdown ?? ''}
-            onChange={(questionMarkdown) => onChange({ ...value, questionMarkdown })}
-            height={440}
-            preview="live"
-            placeholder={'## A Rainy Delay\n\nMaya arrived at the station twenty minutes early, but a storm delayed her train...'}
-          />
-          <div className="grid gap-4 md:grid-cols-3">
-            <div><Label>文章来源</Label><Input value={value.source ?? ''} onChange={(event) => onChange({ ...value, source: event.target.value })} /></div>
-            <div><Label>预计词数</Label><Input type="number" min={1} value={value.wordCount ?? ''} onChange={(event) => onChange({ ...value, wordCount: Number(event.target.value) })} /></div>
-            <div><Label>阅读等级</Label><Input value={value.cefr ?? ''} onChange={(event) => onChange({ ...value, cefr: event.target.value })} placeholder="A2 / B1" /></div>
-          </div>
-        </section>
 
-        <section className="space-y-4">
-          <div className="flex items-center justify-between gap-3">
-            <SectionHeading icon={ClipboardCheck} step="02" title="理解题" description="配置学习者读完材料后需要完成的题目与判定答案。" />
-            <Button size="sm" variant="outline" className="shrink-0" onClick={() => onChange({ ...value, questions: [...questions, { type: 'choice', prompt: '', options: ['', ''], answer: '', evidence: '' }] })}><Plus className="mr-1 size-3.5" />添加题目</Button>
-          </div>
-          <div className="space-y-4">
-            {questions.map((question, index) => (
-              <div key={index} className="rounded-xl border border-border/70 bg-muted/20 p-4">
-                <div className="mb-4 flex items-center gap-2">
-                  <Badge>第 {index + 1} 题</Badge>
-                  <Select className="w-36" value={question.type ?? 'choice'} onChange={(event) => updateQuestion(index, { type: event.target.value, options: event.target.value === 'choice' ? (question.options?.length ? question.options : ['', '']) : [] })}>
-                    <option value="choice">单项选择</option>
-                    <option value="boolean">判断题</option>
-                    <option value="short">简答题</option>
-                    <option value="open">开放回答</option>
-                  </Select>
-                  <Button size="icon" variant="ghost" className="ml-auto size-8 text-destructive" onClick={() => onChange({ ...value, questions: questions.filter((_, itemIndex) => itemIndex !== index) })}><Trash2 className="size-3.5" /></Button>
+          <div className="grid min-h-0 flex-1 grid-cols-[10.5rem_minmax(0,1fr)]">
+            <aside className="flex min-h-0 flex-col border-0 bg-muted/[0.12]">
+              <div className="flex h-8 shrink-0 items-center justify-between gap-1 px-2">
+                <p className="truncate text-[11px] text-muted-foreground">题目 {questions.length}</p>
+                <Button type="button" size="icon" variant="ghost" className="size-6 rounded-none" title="添加题目" onClick={addQuestion}>
+                  <Plus className="size-3" />
+                </Button>
+              </div>
+              <div className="flex min-h-0 flex-1 flex-col overflow-y-auto">
+                {questions.length ? questions.map((question, index) => {
+                  const current = index === safeIndex
+                  const hasPrompt = Boolean(String(question.prompt ?? '').trim())
+                  const hasAnswer = Boolean(String(question.answer ?? '').trim())
+                  const statusLabel = hasPrompt && hasAnswer ? '已填写' : hasPrompt ? '待补答案' : '未填写'
+                  return (
+                    <button
+                      key={`question-${index}`}
+                      type="button"
+                      aria-pressed={current}
+                      onClick={() => setActiveIndex(index)}
+                      className={cn(
+                        'w-full border-x-0 border-t-0 px-2 py-1.5 text-left outline-none transition-colors',
+                        current ? 'border-b-0 bg-primary/[0.08]' : 'border-b border-border/50 hover:bg-muted/40',
+                      )}
+                    >
+                      <div className="flex items-center gap-1.5">
+                        <span className={cn('w-4 shrink-0 text-[11px] tabular-nums', current ? 'font-semibold text-primary' : 'text-muted-foreground')}>
+                          {String(index + 1).padStart(2, '0')}
+                        </span>
+                        <span
+                          title={statusLabel}
+                          className={cn(
+                            'ml-auto size-1.5 shrink-0 rounded-full',
+                            hasPrompt && hasAnswer ? 'bg-emerald-500' : hasPrompt ? 'bg-amber-400' : 'bg-muted-foreground/30',
+                          )}
+                        />
+                      </div>
+                      <p className={cn('mt-0.5 line-clamp-2 pl-5 text-[11px] leading-4', current ? 'text-foreground' : 'text-muted-foreground')}>
+                        {String(question.prompt ?? '').trim() || '未填写题干'}
+                      </p>
+                    </button>
+                  )
+                }) : (
+                  <p className="px-2 py-3 text-[11px] leading-4 text-muted-foreground">还没有理解题</p>
+                )}
+              </div>
+            </aside>
+
+            <section className="flex min-h-0 min-w-0 flex-col border-0 bg-background">
+              <div className="flex h-8 shrink-0 items-center justify-between gap-2 px-3">
+                <div className="flex min-w-0 items-center gap-2">
+                  <span className="text-[11px] tabular-nums text-muted-foreground">{questions.length ? String(safeIndex + 1).padStart(2, '0') : '—'}</span>
+                  <p className="truncate text-xs font-medium">本题</p>
                 </div>
-                <div className="space-y-4">
-                  <div className="space-y-1.5"><Label>题干</Label><Input value={question.prompt ?? ''} onChange={(event) => updateQuestion(index, { prompt: event.target.value })} placeholder="根据文章，作者为什么……？" /></div>
-                  {question.type === 'choice' && (
-                    <div className="space-y-2">
-                      <div className="flex items-center justify-between"><Label>选项与正确答案</Label><Button type="button" size="sm" variant="ghost" onClick={() => addOption(index)}><Plus className="mr-1 size-3.5" />添加选项</Button></div>
-                      {(question.options ?? []).map((option: string, optionIndex: number) => (
-                        <div key={optionIndex} className="flex items-center gap-2">
-                          <button
-                            type="button"
-                            onClick={() => updateQuestion(index, { answer: option })}
-                            className={cn('flex size-9 shrink-0 items-center justify-center rounded-full border text-xs font-semibold', question.answer === option && option ? 'border-primary bg-primary text-primary-foreground' : 'border-border bg-background text-muted-foreground')}
-                            aria-label={`将选项 ${optionIndex + 1} 设为正确答案`}
-                          >{String.fromCharCode(65 + optionIndex)}</button>
-                          <Input className="flex-1" value={option} onChange={(event) => updateOption(index, optionIndex, event.target.value)} placeholder={`选项 ${String.fromCharCode(65 + optionIndex)}`} />
-                          <Button type="button" size="icon" variant="ghost" className="size-9 text-muted-foreground" onClick={() => updateQuestion(index, { options: question.options.filter((_: string, itemIndex: number) => itemIndex !== optionIndex), answer: question.answer === option ? '' : question.answer })}><Trash2 className="size-3.5" /></Button>
-                        </div>
-                      ))}
-                      <p className="text-xs text-muted-foreground">点击左侧字母设置正确答案。</p>
-                    </div>
-                  )}
-                  {question.type === 'boolean' && (
-                    <div className="space-y-1.5"><Label>正确答案</Label><div className="grid grid-cols-2 gap-2">{['正确', '错误'].map((option) => <Button key={option} type="button" variant={question.answer === option ? 'default' : 'outline'} onClick={() => updateQuestion(index, { answer: option })}>{option}</Button>)}</div></div>
-                  )}
-                  {['short', 'open'].includes(question.type) && <div className="space-y-1.5"><Label>参考答案</Label><Textarea value={question.answer ?? ''} onChange={(event) => updateQuestion(index, { answer: event.target.value })} placeholder="用于反馈和判定，不会在作答前展示" /></div>}
-                  <div className="space-y-1.5"><Label>原文证据</Label><Textarea value={question.evidence ?? ''} onChange={(event) => updateQuestion(index, { evidence: event.target.value })} className="min-h-20" placeholder="支持正确答案的原文片段；排版导入时会填入答案详解" /></div>
+                <div className="flex shrink-0 items-center gap-1">
+                  <Button type="button" size="sm" variant="ghost" className="h-6 gap-1 px-2 text-[11px]" disabled={safeIndex === 0 || !questions.length} onClick={() => setActiveIndex(safeIndex - 1)}>
+                    <ChevronLeft className="size-3.5" />上一题
+                  </Button>
+                  <span className="min-w-10 text-center text-[10px] tabular-nums text-muted-foreground">{questions.length ? `${safeIndex + 1}/${questions.length}` : '0/0'}</span>
+                  <Button type="button" size="sm" variant="ghost" className="h-6 gap-1 px-2 text-[11px]" disabled={!questions.length || safeIndex >= questions.length - 1} onClick={() => setActiveIndex(safeIndex + 1)}>
+                    下一题<ChevronRight className="size-3.5" />
+                  </Button>
+                  <Button type="button" size="icon" variant="ghost" className="size-6 text-muted-foreground hover:text-destructive" disabled={!questions.length} onClick={() => removeQuestion(safeIndex)}>
+                    <Trash2 className="size-3.5" />
+                  </Button>
                 </div>
               </div>
-            ))}
-            {questions.length === 0 && <div className="rounded-xl border border-dashed border-border px-4 py-10 text-center text-sm text-muted-foreground">还没有理解题</div>}
+              <div className="grid min-h-0 flex-1 grid-cols-[minmax(0,1.08fr)_minmax(0,0.92fr)]">
+                <div className="flex min-h-0 flex-col px-3 py-2.5">
+                  {activeQuestion ? (
+                    <>
+                      <div className="min-h-0 shrink space-y-3 overflow-y-auto">
+                        <div className="flex items-center gap-2">
+                          <Select className="h-8 w-32 text-xs" value={activeQuestion.type ?? 'choice'} onChange={(event) => updateQuestion(safeIndex, { type: event.target.value, options: event.target.value === 'choice' ? (activeQuestion.options?.length ? activeQuestion.options : ['', '']) : [] })}>
+                            <option value="choice">单项选择</option>
+                            <option value="boolean">判断题</option>
+                            <option value="short">简答题</option>
+                            <option value="open">开放回答</option>
+                          </Select>
+                        </div>
+                        <Input value={activeQuestion.prompt ?? ''} onChange={(event) => updateQuestion(safeIndex, { prompt: event.target.value })} placeholder="根据文章，作者为什么……？" className="h-8 text-sm" />
+                        {activeQuestion.type === 'choice' && (
+                          <div className="space-y-2">
+                            <div className="flex items-center justify-between">
+                              <p className="text-[11px] text-muted-foreground">点击字母设置正确答案</p>
+                              <Button type="button" size="sm" variant="ghost" className="h-7 px-2 text-xs" onClick={() => addOption(safeIndex)}><Plus className="mr-1 size-3.5" />选项</Button>
+                            </div>
+                            {(activeQuestion.options ?? []).map((option: string, optionIndex: number) => (
+                              <div key={optionIndex} className="flex items-center gap-2">
+                                <button
+                                  type="button"
+                                  onClick={() => updateQuestion(safeIndex, { answer: option })}
+                                  className={cn('flex size-8 shrink-0 items-center justify-center rounded-full text-xs font-semibold', activeQuestion.answer === option && option ? 'bg-primary text-primary-foreground' : 'bg-muted text-muted-foreground')}
+                                  aria-label={`将选项 ${optionIndex + 1} 设为正确答案`}
+                                >{String.fromCharCode(65 + optionIndex)}</button>
+                                <Input className="h-8 flex-1 text-sm" value={option} onChange={(event) => updateOption(safeIndex, optionIndex, event.target.value)} placeholder={`选项 ${String.fromCharCode(65 + optionIndex)}`} />
+                                <Button type="button" size="icon" variant="ghost" className="size-8 text-muted-foreground" onClick={() => updateQuestion(safeIndex, { options: activeQuestion.options.filter((_: string, itemIndex: number) => itemIndex !== optionIndex), answer: activeQuestion.answer === option ? '' : activeQuestion.answer })}><Trash2 className="size-3.5" /></Button>
+                              </div>
+                            ))}
+                          </div>
+                        )}
+                        {activeQuestion.type === 'boolean' && (
+                          <div className="grid grid-cols-2 gap-2">{['正确', '错误'].map((option) => <Button key={option} type="button" size="sm" variant={activeQuestion.answer === option ? 'default' : 'outline'} onClick={() => updateQuestion(safeIndex, { answer: option })}>{option}</Button>)}</div>
+                        )}
+                        {['short', 'open'].includes(activeQuestion.type) && <Textarea value={activeQuestion.answer ?? ''} onChange={(event) => updateQuestion(safeIndex, { answer: event.target.value })} className="min-h-20 text-sm" placeholder="参考答案，用于反馈和判定" />}
+                      </div>
+                      <div className="mt-3 flex min-h-[12rem] flex-1 flex-col border-t border-border/50 pt-2.5">
+                        <Label className="mb-1.5 shrink-0 text-xs">见解</Label>
+                        <LivePreviewMarkdownEditor
+                          key={`reading-evidence-${safeIndex}`}
+                          value={activeQuestion.evidence ?? ''}
+                          onChange={(evidence) => updateQuestion(safeIndex, { evidence })}
+                          placeholder={'原文证据 / 答案详解\n\n支持 Markdown'}
+                        />
+                      </div>
+                    </>
+                  ) : (
+                    <p className="py-10 text-center text-xs text-muted-foreground">从左侧添加或选择一道理解题</p>
+                  )}
+                </div>
+                <div className="flex min-h-0 min-w-0 flex-col bg-muted/[0.08] px-3 py-2.5">
+                  <div className="mb-1.5 flex h-6 shrink-0 items-center">
+                    <p className="truncate text-xs font-medium">阅读材料</p>
+                  </div>
+                  <LivePreviewMarkdownEditor
+                    value={value.questionMarkdown ?? ''}
+                    onChange={(questionMarkdown) => onChange({ ...value, questionMarkdown })}
+                    placeholder={'## A Rainy Delay\n\nMaya arrived at the station twenty minutes early, but a storm delayed her train...'}
+                  />
+                </div>
+              </div>
+            </section>
           </div>
-        </section>
+        </div>
       </div>
 
-      <ReadingLearnerPhonePreview value={value} context={context} />
+      <div
+        className={cn(
+          'absolute inset-y-0 right-0 z-10 w-[19rem] bg-background transition-transform duration-300 ease-out',
+          previewOpen ? 'translate-x-0' : 'pointer-events-none translate-x-full',
+        )}
+      >
+        <ReadingLearnerPhonePreview value={value} context={context} onClose={() => setPreviewOpen(false)} />
+      </div>
+      {!previewOpen && (
+        <button
+          type="button"
+          onClick={() => setPreviewOpen(true)}
+          className="absolute right-0 top-1/2 z-20 flex -translate-y-1/2 flex-col items-center gap-1 rounded-l-md border border-r-0 border-border/70 bg-background px-1.5 py-3 text-[11px] font-medium text-muted-foreground shadow-sm hover:bg-muted/40 hover:text-foreground"
+          aria-label="展开考生视图"
+        >
+          <Eye className="size-3.5 text-primary" />
+          <span className="[writing-mode:vertical-rl]">考生视图</span>
+        </button>
+      )}
     </div>
   )
 }

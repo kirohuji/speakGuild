@@ -1815,6 +1815,7 @@ export class LearningService {
         id: t.id,
         type: t.type,
         activityType: t.activityType,
+        sortOrder: t.sortOrder,
         title: t.title,
         description: t.description,
         teachingMarkdown: t.teachingMarkdown,
@@ -2274,6 +2275,7 @@ export class LearningService {
         topic: {
           id: topic.id,
           title: topic.title,
+          sortOrder: topic.sortOrder,
           promptEn: topic.promptEn,
           promptZh: topic.promptZh,
           difficulty: topic.difficulty,
