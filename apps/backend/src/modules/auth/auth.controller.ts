@@ -118,6 +118,12 @@ export class AuthController {
 
   // ─── 修改密码（已登录） ─────────────────────────────────────
 
+  @Get('change-password/requirements')
+  async getChangePasswordRequirements(@Req() req: Request) {
+    const session = await requireAuthSession(req);
+    return this.passwordService.getChangePasswordRequirements(session.user.id);
+  }
+
   @Post('change-password')
   async changePassword(@Req() req: Request, @Body() dto: ChangePasswordDto) {
     const session = await requireAuthSession(req);

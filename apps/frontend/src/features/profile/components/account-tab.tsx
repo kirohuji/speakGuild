@@ -34,6 +34,7 @@ import {
   confirmEmailChange,
   mapEmailChangeError,
 } from '@/features/auth/api'
+import { usePasswordStatus } from '@/features/auth/use-password-status'
 import { useCountdown } from '@/hooks/use-countdown'
 
 function WechatIcon({ className }: { className?: string }) {
@@ -89,6 +90,7 @@ export function AccountTab({ desktop = false }: { desktop?: boolean }) {
   const [confirmPassword, setConfirmPassword] = useState('')
   const [passwordLoading, setPasswordLoading] = useState(false)
   const [passwordError, setPasswordError] = useState('')
+  const hasPassword = usePasswordStatus(passwordDialogOpen)
   // 修改邮箱
   const [emailDialogOpen, setEmailDialogOpen] = useState(false)
   const [newEmail, setNewEmail] = useState('')
@@ -206,16 +208,17 @@ export function AccountTab({ desktop = false }: { desktop?: boolean }) {
   }
 
   const handleChangePassword = async () => {
-    if (!currentPassword) { setPasswordError(t('profile.auth.currentPasswordPlaceholder')); return }
+    if (hasPassword === null) return
+    if (hasPassword && !currentPassword) { setPasswordError(t('profile.auth.currentPasswordPlaceholder')); return }
     if (newPassword.length < 8) { setPasswordError(t('profile.auth.newPasswordPlaceholder')); return }
     if (newPassword !== confirmPassword) { setPasswordError(t('auth.passwordMismatch')); return }
 
     setPasswordLoading(true)
     setPasswordError('')
     try {
-      await changePassword(currentPassword, newPassword)
+      await changePassword(hasPassword ? currentPassword : undefined, newPassword)
       setPasswordDialogOpen(false)
-      toast.success(t('auth.passwordChanged', { defaultValue: '密码修改成功' }))
+      toast.success(hasPassword ? t('auth.passwordChanged', { defaultValue: '密码修改成功' }) : t('auth.passwordSet'))
     } catch (error: any) {
       setPasswordError(error?.response?.data?.message || error?.message || t('account.changeFailed'))
     } finally {
@@ -791,45 +794,58 @@ export function AccountTab({ desktop = false }: { desktop?: boolean }) {
       <Dialog open={passwordDialogOpen} onOpenChange={setPasswordDialogOpen}>
         <DialogContent className="sm:max-w-sm">
           <DialogHeader>
-            <DialogTitle>{t('profile.auth.changePassword')}</DialogTitle>
-            <DialogDescription>{t('profile.auth.changePasswordDesc')}</DialogDescription>
+            <DialogTitle>{hasPassword === false ? t('profile.auth.setPassword') : t('profile.auth.changePassword')}</DialogTitle>
+            <DialogDescription>
+              {hasPassword === false ? t('profile.auth.setPasswordDesc') : t('profile.auth.changePasswordDesc')}
+            </DialogDescription>
           </DialogHeader>
           <div className="space-y-3">
-            <div className="space-y-1.5">
-              <Label className="text-xs text-muted-foreground">{t('profile.auth.currentPassword')}</Label>
-              <Input
-                value={currentPassword}
-                onChange={(e) => setCurrentPassword(e.target.value)}
-                type="password"
-                placeholder={t('profile.auth.currentPasswordPlaceholder')}
-                autoComplete="current-password"
-              />
-            </div>
-            <div className="space-y-1.5">
-              <Label className="text-xs text-muted-foreground">{t('profile.auth.newPassword')}</Label>
-              <Input
-                value={newPassword}
-                onChange={(e) => setNewPassword(e.target.value)}
-                type="password"
-                placeholder={t('profile.auth.newPasswordPlaceholder')}
-                autoComplete="new-password"
-              />
-            </div>
-            <div className="space-y-1.5">
-              <Label className="text-xs text-muted-foreground">{t('profile.auth.confirmPassword')}</Label>
-              <Input
-                value={confirmPassword}
-                onChange={(e) => setConfirmPassword(e.target.value)}
-                type="password"
-                placeholder={t('profile.auth.confirmPasswordPlaceholder')}
-                autoComplete="new-password"
-              />
-            </div>
+            {hasPassword === null ? (
+              <div className="flex items-center gap-2 rounded-lg bg-muted/40 px-3 py-2.5 text-sm text-muted-foreground">
+                <Loader2 className="size-4 animate-spin" />
+                {t('common.loading')}
+              </div>
+            ) : (
+              <>
+                {hasPassword && (
+                  <div className="space-y-1.5">
+                    <Label className="text-xs text-muted-foreground">{t('profile.auth.currentPassword')}</Label>
+                    <Input
+                      value={currentPassword}
+                      onChange={(e) => setCurrentPassword(e.target.value)}
+                      type="password"
+                      placeholder={t('profile.auth.currentPasswordPlaceholder')}
+                      autoComplete="current-password"
+                    />
+                  </div>
+                )}
+                <div className="space-y-1.5">
+                  <Label className="text-xs text-muted-foreground">{t('profile.auth.newPassword')}</Label>
+                  <Input
+                    value={newPassword}
+                    onChange={(e) => setNewPassword(e.target.value)}
+                    type="password"
+                    placeholder={t('profile.auth.newPasswordPlaceholder')}
+                    autoComplete="new-password"
+                  />
+                </div>
+                <div className="space-y-1.5">
+                  <Label className="text-xs text-muted-foreground">{t('profile.auth.confirmPassword')}</Label>
+                  <Input
+                    value={confirmPassword}
+                    onChange={(e) => setConfirmPassword(e.target.value)}
+                    type="password"
+                    placeholder={t('profile.auth.confirmPasswordPlaceholder')}
+                    autoComplete="new-password"
+                  />
+                </div>
+              </>
+            )}
             {passwordError && <p className="text-sm text-destructive">{passwordError}</p>}
           </div>
           <DialogFooter>
             <Button variant="outline" onClick={() => setPasswordDialogOpen(false)}>{t('common.cancel')}</Button>
-            <Button onClick={handleChangePassword} disabled={passwordLoading}>
+            <Button onClick={handleChangePassword} disabled={passwordLoading || hasPassword === null}>
               {passwordLoading && <Loader2 className="mr-2 size-4 animate-spin" />}
               {t('common.confirm')}
             </Button>

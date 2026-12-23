@@ -20,9 +20,9 @@ export class ResetPasswordDto {
 }
 
 export class ChangePasswordDto {
+  @IsOptional()
   @IsString()
-  @MinLength(1, { message: '请输入当前密码' })
-  currentPassword!: string;
+  currentPassword?: string;
 
   @IsString()
   @MinLength(8, { message: '新密码至少需要8位字符' })

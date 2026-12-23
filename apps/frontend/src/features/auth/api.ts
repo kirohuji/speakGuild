@@ -231,7 +231,15 @@ export async function claimPromoTrial(): Promise<{ granted: boolean; days?: numb
 
 // ─── 修改密码 ──────────────────────────────────────────────────
 
-export async function changePassword(currentPassword: string, newPassword: string) {
+export interface ChangePasswordRequirements {
+  hasPassword: boolean
+}
+
+export async function getChangePasswordRequirements(): Promise<ChangePasswordRequirements> {
+  return get('/auth/change-password/requirements')
+}
+
+export async function changePassword(currentPassword: string | undefined, newPassword: string) {
   return post('/auth/change-password', { currentPassword, newPassword })
 }
 

@@ -1,9 +1,11 @@
 import { Injectable, BadRequestException, Logger, NotFoundException } from '@nestjs/common';
 import { Cron } from '@nestjs/schedule';
-import { hashPassword } from 'better-auth/crypto';
+import { hashPassword, verifyPassword } from 'better-auth/crypto';
 import * as bcrypt from 'bcryptjs';
+import { randomUUID } from 'node:crypto';
 import { PrismaService } from '../../common/prisma/prisma.service';
 import { OperationLogService } from '../operation-log/operation-log.service';
+import { userHasCredentialPassword } from './password-status';
 
 @Injectable()
 export class PasswordService {
@@ -119,54 +121,90 @@ export class PasswordService {
     return { message: '密码重置成功' };
   }
 
+  async getChangePasswordRequirements(userId: string) {
+    return {
+      hasPassword: await userHasCredentialPassword(this.prisma, userId),
+    };
+  }
+
   /**
-   * 修改密码（已登录用户）
+   * 修改或首次设置密码（已登录用户）。
+   * 第三方登录且尚未设置密码时，只需提交新密码。
    */
-  async changePassword(userId: string, currentPassword: string, newPassword: string) {
+  async changePassword(userId: string, currentPassword: string | undefined, newPassword: string) {
     if (!newPassword || newPassword.length < 8) {
       throw new BadRequestException('密码至少需要 8 位字符');
     }
 
-    // 查找用户的 credential account
     const account = await this.prisma.account.findFirst({
       where: {
         userId,
         providerId: 'credential',
       },
     });
+    const hashedPassword = await hashPassword(newPassword);
 
-    if (!account) {
-      throw new BadRequestException('该账号使用第三方登录，无法修改密码');
+    if (account?.password) {
+      if (!currentPassword) {
+        throw new BadRequestException('请输入当前密码');
+      }
+
+      const isValid = await this.passwordMatches(currentPassword, account.password);
+      if (!isValid) {
+        throw new BadRequestException('当前密码错误');
+      }
+
+      const isSamePassword = await this.passwordMatches(newPassword, account.password);
+      if (isSamePassword) {
+        throw new BadRequestException('新密码不能与旧密码相同');
+      }
+
+      await this.prisma.account.update({
+        where: { id: account.id },
+        data: { password: hashedPassword },
+      });
+
+      this.operationLog.record({
+        userId,
+        action: 'auth.password_change',
+        summary: '修改密码',
+      });
+
+      return { message: '密码修改成功' };
     }
 
-    // 验证当前密码
-    const isValid = await bcrypt.compare(currentPassword, account.password || '');
-    if (!isValid) {
-      throw new BadRequestException('当前密码错误');
+    if (account) {
+      await this.prisma.account.update({
+        where: { id: account.id },
+        data: { password: hashedPassword },
+      });
+    } else {
+      await this.prisma.account.create({
+        data: {
+          id: randomUUID(),
+          accountId: userId,
+          providerId: 'credential',
+          userId,
+          password: hashedPassword,
+        },
+      });
     }
-
-    // 新密码不能与旧密码相同
-    const isSamePassword = await bcrypt.compare(newPassword, account.password || '');
-    if (isSamePassword) {
-      throw new BadRequestException('新密码不能与旧密码相同');
-    }
-
-    // 哈希并更新新密码
-    const salt = await bcrypt.genSalt(10);
-    const hashedPassword = await bcrypt.hash(newPassword, salt);
-
-    await this.prisma.account.update({
-      where: { id: account.id },
-      data: { password: hashedPassword },
-    });
 
     this.operationLog.record({
       userId,
       action: 'auth.password_change',
-      summary: '修改密码',
+      summary: '设置密码',
     });
 
-    return { message: '密码修改成功' };
+    return { message: '密码设置成功' };
+  }
+
+  private async passwordMatches(password: string, hash: string) {
+    try {
+      return await verifyPassword({ hash, password });
+    } catch {
+      return false;
+    }
   }
 
   /**

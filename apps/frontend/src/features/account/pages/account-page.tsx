@@ -28,6 +28,7 @@ import {
   confirmEmailChange,
   mapEmailChangeError,
 } from '@/features/auth/api'
+import { usePasswordStatus } from '@/features/auth/use-password-status'
 import { useCountdown } from '@/hooks/use-countdown'
 import { isIOS } from '@/lib/native'
 
@@ -204,6 +205,8 @@ function ChangePasswordDrawer({
   const [loading, setLoading] = useState(false)
   const [message, setMessage] = useState('')
   const [success, setSuccess] = useState(false)
+  const [didSetPassword, setDidSetPassword] = useState(false)
+  const hasPassword = usePasswordStatus(open)
 
   useEffect(() => {
     if (open) {
@@ -212,21 +215,24 @@ function ChangePasswordDrawer({
       setConfirmPassword('')
       setMessage('')
       setSuccess(false)
+      setDidSetPassword(false)
     }
   }, [open])
 
   const handleChange = async () => {
-    if (!currentPassword) { setMessage(t('auth.enterCurrentPassword')); return }
+    if (hasPassword === null) return
+    if (hasPassword && !currentPassword) { setMessage(t('auth.enterCurrentPassword')); return }
     if (newPassword.length < 8) { setMessage(t('auth.passwordMinLengthHint')); return }
     if (newPassword !== confirmPassword) { setMessage(t('auth.passwordMismatch')); return }
-    if (currentPassword === newPassword) { setMessage(t('auth.samePassword')); return }
+    if (hasPassword && currentPassword === newPassword) { setMessage(t('auth.samePassword')); return }
 
     setLoading(true)
     setMessage('')
     try {
-      await changePassword(currentPassword, newPassword)
+      await changePassword(hasPassword ? currentPassword : undefined, newPassword)
+      setDidSetPassword(!hasPassword)
       setSuccess(true)
-      setMessage(t('auth.passwordChanged'))
+      setMessage(hasPassword ? t('auth.passwordChanged') : t('auth.passwordSet'))
       setTimeout(() => {
         onOpenChange(false)
         onDone?.()
@@ -246,7 +252,7 @@ function ChangePasswordDrawer({
             <div className="mb-4 flex h-14 w-14 items-center justify-center rounded-full bg-green-100 dark:bg-green-900/30">
               <CheckCircle2 className="h-7 w-7 text-green-600 dark:text-green-400" />
             </div>
-            <p className="text-lg font-semibold">{t('auth.passwordChanged')}</p>
+            <p className="text-lg font-semibold">{didSetPassword ? t('auth.passwordSet') : t('auth.passwordChanged')}</p>
             <p className="mt-1 text-sm text-muted-foreground">{t('account.useNewPassword')}</p>
           </div>
         </DrawerContent>
@@ -258,39 +264,52 @@ function ChangePasswordDrawer({
     <Drawer open={open} onOpenChange={onOpenChange}>
       <DrawerContent className="rounded-t-3xl">
         <DrawerHeader>
-          <DrawerTitle className="text-base">{t('profile.auth.changePassword')}</DrawerTitle>
+          <DrawerTitle className="text-base">
+            {hasPassword === false ? t('profile.auth.setPassword') : t('profile.auth.changePassword')}
+          </DrawerTitle>
         </DrawerHeader>
         <div className="px-4 space-y-3 pb-4">
-          <div className="space-y-1.5">
-            <Label className="text-xs text-muted-foreground">{t('profile.auth.currentPassword')}</Label>
-            <Input
-              value={currentPassword}
-              onChange={(e) => setCurrentPassword(e.target.value)}
-              type="password"
-              placeholder={t('profile.auth.currentPasswordPlaceholder')}
-              autoComplete="current-password"
-            />
-          </div>
-          <div className="space-y-1.5">
-            <Label className="text-xs text-muted-foreground">{t('profile.auth.newPassword')}</Label>
-            <Input
-              value={newPassword}
-              onChange={(e) => setNewPassword(e.target.value)}
-              type="password"
-              placeholder={t('profile.auth.newPasswordPlaceholder')}
-              autoComplete="new-password"
-            />
-          </div>
-          <div className="space-y-1.5">
-            <Label className="text-xs text-muted-foreground">{t('profile.auth.confirmPassword')}</Label>
-            <Input
-              value={confirmPassword}
-              onChange={(e) => setConfirmPassword(e.target.value)}
-              type="password"
-              placeholder={t('profile.auth.confirmPasswordPlaceholder')}
-              autoComplete="new-password"
-            />
-          </div>
+          {hasPassword === null ? (
+            <div className="flex items-center gap-2 rounded-lg bg-muted/40 px-3 py-2.5 text-sm text-muted-foreground">
+              <Loader2 className="h-4 w-4 animate-spin" />
+              {t('common.loading')}
+            </div>
+          ) : (
+            <>
+              {hasPassword && (
+                <div className="space-y-1.5">
+                  <Label className="text-xs text-muted-foreground">{t('profile.auth.currentPassword')}</Label>
+                  <Input
+                    value={currentPassword}
+                    onChange={(e) => setCurrentPassword(e.target.value)}
+                    type="password"
+                    placeholder={t('profile.auth.currentPasswordPlaceholder')}
+                    autoComplete="current-password"
+                  />
+                </div>
+              )}
+              <div className="space-y-1.5">
+                <Label className="text-xs text-muted-foreground">{t('profile.auth.newPassword')}</Label>
+                <Input
+                  value={newPassword}
+                  onChange={(e) => setNewPassword(e.target.value)}
+                  type="password"
+                  placeholder={t('profile.auth.newPasswordPlaceholder')}
+                  autoComplete="new-password"
+                />
+              </div>
+              <div className="space-y-1.5">
+                <Label className="text-xs text-muted-foreground">{t('profile.auth.confirmPassword')}</Label>
+                <Input
+                  value={confirmPassword}
+                  onChange={(e) => setConfirmPassword(e.target.value)}
+                  type="password"
+                  placeholder={t('profile.auth.confirmPasswordPlaceholder')}
+                  autoComplete="new-password"
+                />
+              </div>
+            </>
+          )}
           {message && (
             <p className={cn(
               'text-sm text-center rounded-lg px-3 py-2',
@@ -301,7 +320,7 @@ function ChangePasswordDrawer({
           )}
         </div>
         <DrawerFooter>
-          <Button onClick={handleChange} disabled={loading}>
+          <Button onClick={handleChange} disabled={loading || hasPassword === null}>
             {loading ? <Loader2 className="mr-2 h-4 w-4 animate-spin" /> : null}
             {t('common.confirm')}
           </Button>
