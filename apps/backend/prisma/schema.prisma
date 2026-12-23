@@ -1432,8 +1432,11 @@ model PracticeWarmupRecord {
   // Records are a projection which can be enriched by another device after
   // creation.  Pulling by createdAt made those updates permanently invisible.
   updatedAt   DateTime @default(now()) @updatedAt
-  clientRunId String?  @unique
+  // Guided clientRunId is deterministic per topic/day and is not globally unique.
+  // Isolate by user so one learner cannot overwrite another learner's record.
+  clientRunId String?
 
+  @@unique([userId, clientRunId])
   @@index([userId, topicId])
   @@index([userId, packId])
   @@index([userId, createdAt])

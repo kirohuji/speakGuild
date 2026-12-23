@@ -484,17 +484,22 @@ export class DailyPracticeService {
       try {
         return await (this.prisma as any).$transaction(async (tx: any) => {
           const previous = await tx.practiceWarmupRecord.findUnique({
-            where: { clientRunId }, select: { id: true, items: true, score: true, feedback: true },
+            where: { userId_clientRunId: { userId, clientRunId } },
+            select: { id: true, userId: true, items: true, score: true, feedback: true },
           });
+          // Compound unique already scopes the row; refuse any accidental cross-user hit.
+          if (previous && previous.userId !== userId) {
+            throw new BadRequestException('练习记录归属不匹配');
+          }
           const data = {
-            userId, clientRunId, topicId: input.topicId, packId: input.packId ?? null,
+            clientRunId, topicId: input.topicId, packId: input.packId ?? null,
             score: Math.max(previous?.score ?? 0, input.score ?? 0) || null,
             feedback: input.feedback || previous?.feedback || null,
             items: mergeWarmupItems(previous?.items, input.items),
           };
           const record = await (previous
             ? tx.practiceWarmupRecord.update({ where: { id: previous.id }, data })
-            : tx.practiceWarmupRecord.create({ data }));
+            : tx.practiceWarmupRecord.create({ data: { userId, ...data } }));
           await this.files.syncPersistentAssetReferences(tx, userId, 'practice_warmup_record', record.id, data.items);
           return record;
         }, { isolationLevel: 'Serializable' });

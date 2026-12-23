@@ -45,6 +45,7 @@ function createCompletePrisma({
     practicedAt: new Date('2026-12-19T10:00:00.000Z'),
   }];
   const warmupRecords = new Map<string, any>();
+  const warmupKey = (userId: string, clientRunId: string) => `${userId}:${clientRunId}`;
   const calls = {
     runCreated: 0,
     progressUpserted: 0,
@@ -53,6 +54,7 @@ function createCompletePrisma({
     sceneCreated: 0,
     lastProgress: null as any,
     lastWarmup: null as any,
+    warmupRecords,
   };
   const prisma: any = {
     calls,
@@ -72,17 +74,21 @@ function createCompletePrisma({
         },
       },
       practiceWarmupRecord: {
-        findUnique: async ({ where }: any) => warmupRecords.get(where.clientRunId) ?? null,
+        findUnique: async ({ where }: any) => {
+          const compound = where.userId_clientRunId;
+          if (!compound?.userId || !compound?.clientRunId) return null;
+          return warmupRecords.get(warmupKey(compound.userId, compound.clientRunId)) ?? null;
+        },
         create: async ({ data }: any) => {
-          const record = { id: 'warmup-1', ...data };
-          warmupRecords.set(data.clientRunId, record);
+          const record = { id: `warmup-${warmupRecords.size + 1}`, ...data };
+          warmupRecords.set(warmupKey(data.userId, data.clientRunId), record);
           calls.lastWarmup = record;
           return record;
         },
-        update: async ({ data }: any) => {
-          const previous = [...warmupRecords.values()][0];
-          const record = { ...previous, ...data };
-          warmupRecords.set(record.clientRunId, record);
+        update: async ({ where, data }: any) => {
+          const previous = [...warmupRecords.values()].find((record) => record.id === where.id);
+          const record = { ...previous, ...data, userId: previous.userId };
+          warmupRecords.set(warmupKey(record.userId, record.clientRunId), record);
           calls.lastWarmup = record;
           return record;
         },
@@ -261,5 +267,63 @@ describe('DailyPracticeService rebuildItemProgress', () => {
     assert.equal(prisma.calls.lastWarmup.items[0].passed, true);
     assert.equal(prisma.calls.lastWarmup.items[0].draft, false);
     assert.equal(prisma.calls.lastWarmup.items[0].userAnswer, completed.userAnswer);
+  });
+
+  it('does not let another user steal a warmup record that shares the same guided clientRunId', async () => {
+    const prisma = createCompletePrisma({ enrolled: true });
+    const files = {
+      normalizePersistentAssetUrls: async (body: unknown) => body,
+      syncPersistentAssetReferences: async () => undefined,
+    };
+    const service = createService(prisma, files);
+    const guidedRunId = 'guided:topic-1:2026-12-23';
+    const yannerItem = {
+      stepId: 'item-1',
+      userAnswer: 'Nice to meet you, John.',
+      passed: true,
+      draft: false,
+      practiceCount: 1,
+      score: 'strong',
+    };
+    const dadaItem = {
+      stepId: 'item-2',
+      userAnswer: 'Good morning.',
+      passed: true,
+      draft: false,
+      practiceCount: 1,
+      score: 'ok',
+    };
+
+    await service.complete('yanner', completeSnapshot('pack-a', {
+      run: {
+        clientRunId: guidedRunId,
+        date: '2026-12-23',
+        scope: 'single',
+        packIds: ['pack-a'],
+        scheduledItemIds: ['item-1'],
+        completedItemIds: ['item-1'],
+      },
+      warmupRecord: { topicId: 'topic-1', items: [yannerItem], packId: 'pack-a' },
+    }));
+    await service.complete('dada', completeSnapshot('pack-a', {
+      run: {
+        clientRunId: guidedRunId,
+        date: '2026-12-23',
+        scope: 'single',
+        packIds: ['pack-a'],
+        scheduledItemIds: ['item-2'],
+        completedItemIds: ['item-2'],
+      },
+      warmupRecord: { topicId: 'topic-1', items: [dadaItem], packId: 'pack-a' },
+    }));
+
+    const yannerRecord = prisma.calls.warmupRecords.get(`yanner:${guidedRunId}`);
+    const dadaRecord = prisma.calls.warmupRecords.get(`dada:${guidedRunId}`);
+    assert.equal(prisma.calls.warmupRecords.size, 2);
+    assert.equal(yannerRecord.userId, 'yanner');
+    assert.equal(dadaRecord.userId, 'dada');
+    assert.deepEqual(yannerRecord.items.map((item: any) => item.stepId), ['item-1']);
+    assert.deepEqual(dadaRecord.items.map((item: any) => item.stepId), ['item-2']);
+    assert.equal(yannerRecord.items[0].userAnswer, yannerItem.userAnswer);
   });
 });
