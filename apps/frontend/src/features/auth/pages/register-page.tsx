@@ -1,4 +1,4 @@
-import { useEffect, useState } from 'react'
+import { useEffect, useRef, useState } from 'react'
 import { useTranslation } from 'react-i18next'
 import { Link, useLocation, useNavigate } from 'react-router-dom'
 import { Gift, Loader2 } from 'lucide-react'
@@ -11,14 +11,17 @@ import {
   authLabelClassName,
 } from '@/features/auth/components/auth-page-shell'
 import { claimPromoTrial, signUpWithEmailPassword } from '@/features/auth/api'
+import { mapRegisterError } from '@/features/auth/register-error'
 import { applyReferral } from '@/features/referral/api'
 import { INVITE_FEATURE_ENABLED } from '@/features/referral/invite-feature'
 import { cn } from '@/lib/cn'
+import { useAuth } from '@/providers/auth-provider'
 
 export function RegisterPage() {
   const { t } = useTranslation()
   const navigate = useNavigate()
   const location = useLocation()
+  const { refreshSession } = useAuth()
   const initialReferralCode = new URLSearchParams(location.search).get('ref')?.trim().toUpperCase() || ''
   const [name, setName] = useState('')
   const [email, setEmail] = useState('')
@@ -30,13 +33,25 @@ export function RegisterPage() {
   const [message, setMessage] = useState('')
   const [success, setSuccess] = useState(false)
   const [registered, setRegistered] = useState(false)
+  const actionRunningRef = useRef(false)
   const referralCode = INVITE_FEATURE_ENABLED ? referralInput.trim().toUpperCase() : ''
 
   useEffect(() => {
     if (!registered) return
-    const timer = window.setTimeout(() => navigate('/profile'), 3000)
+    const timer = window.setTimeout(() => {
+      void (async () => {
+        const nextSession = await refreshSession({ allowCacheFallback: false })
+        if (!nextSession?.user?.id) {
+          setRegistered(false)
+          setSuccess(false)
+          setMessage(t('auth.registerFailedRetry'))
+          return
+        }
+        navigate('/profile')
+      })()
+    }, 3000)
     return () => window.clearTimeout(timer)
-  }, [registered, navigate])
+  }, [registered, navigate, refreshSession, t])
 
   const validate = () => {
     if (!name.trim()) { setSuccess(false); setMessage(t('auth.enterName')); return false }
@@ -47,11 +62,12 @@ export function RegisterPage() {
   }
 
   const onRegister = async () => {
-    if (!validate()) return
+    if (!validate() || actionRunningRef.current) return
+    actionRunningRef.current = true
     try {
       setLoading(true)
       setMessage('')
-      await signUpWithEmailPassword(email, password, name.trim())
+      await signUpWithEmailPassword(email.trim(), password, name.trim())
       await claimPromoTrial().catch(() => null)
       if (INVITE_FEATURE_ENABLED && referralCode) {
         await applyReferral(referralCode).catch(() => null)
@@ -60,8 +76,10 @@ export function RegisterPage() {
       setRegistered(true)
     } catch (error: any) {
       setSuccess(false)
-      setMessage(error?.response?.data?.message || error?.message || t('auth.registerFailed'))
+      setRegistered(false)
+      setMessage(mapRegisterError(error, t))
     } finally {
+      actionRunningRef.current = false
       setLoading(false)
     }
   }

@@ -3,19 +3,38 @@ import { del, get, post } from '@/lib/request'
 import { isIOS, requestNativeAppleSignIn, requestNativeWechatAuthCode, isCapacitorMobile } from '@/lib/native'
 
 export async function signInWithEmailPassword(email: string, password: string) {
-  return authClient.signIn.email({ email, password })
+  return throwIfAuthError(await authClient.signIn.email({ email, password }), '登录失败')
 }
 
 export async function signUpWithEmailPassword(email: string, password: string, name: string) {
-  return authClient.signUp.email({ email, password, name })
-}
-
-function throwIfAuthError(result: { error?: { message?: string } | null }, fallback: string) {
-  if (result?.error) {
-    throw new Error(result.error.message || fallback)
+  const result = throwIfAuthError(
+    await authClient.signUp.email({ email, password, name }),
+    '注册失败',
+  )
+  const token = result?.data?.token || result?.token
+  if (token) setBearerToken(token)
+  const userId = result?.data?.user?.id || result?.user?.id
+  if (!userId) {
+    const error = new Error('注册失败') as Error & { code?: string }
+    error.code = 'SIGN_UP_SESSION_MISSING'
+    throw error
   }
   return result
 }
+
+type AuthClientError = { message?: string; code?: string } | null | undefined
+
+function throwIfAuthError<T extends { error?: AuthClientError }>(result: T, fallback: string) {
+  if (result?.error) {
+    const error = new Error(result.error.message || fallback) as Error & { code?: string; data?: AuthClientError }
+    error.code = result.error.code
+    error.data = result.error
+    throw error
+  }
+  return result
+}
+
+export { mapRegisterError } from './register-error'
 
 export async function sendEmailOtp(email: string) {
   const result = await authClient.emailOtp.sendVerificationOtp({

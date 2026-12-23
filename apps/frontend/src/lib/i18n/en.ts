@@ -1412,6 +1412,7 @@ const en = {
       otpTooManyAttempts: 'Too many attempts, please request a new code',
       userNotFound: 'Account not found',
       emailNotRegistered: 'This email is not registered',
+      emailAlreadyRegistered: 'This email is already registered. Please log in.',
       rateLimit: 'Too many requests, please try again later',
       networkError: 'Network error, please check your connection',
       invalidEmail: 'Invalid email format',

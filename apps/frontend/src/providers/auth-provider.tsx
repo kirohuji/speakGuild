@@ -469,12 +469,20 @@ export function AuthProvider({ children }: { children: ReactNode }) {
   const signUp = async (email: string, password: string, name: string) => {
     setIsLoading(true)
     try {
-      await authClient.signUp.email({ email, password, name })
-      await refreshSession({ allowCacheFallback: false })
+      const result = await authClient.signUp.email({ email, password, name })
+      if (result?.error) {
+        const error = new Error(result.error.message || t('auth.registerFailedRetry')) as Error & { code?: string; data?: unknown }
+        error.code = result.error.code
+        error.data = result.error
+        throw error
+      }
+      const nextSession = await refreshSession({ allowCacheFallback: false })
+      if (!nextSession?.user?.id) {
+        throw new Error(t('auth.registerFailedRetry'))
+      }
     } catch (err: any) {
-      const msg = err?.data?.message || err?.message || t('auth.registerFailedRetry')
       setIsLoading(false)
-      throw new Error(msg)
+      throw err
     }
   }
 

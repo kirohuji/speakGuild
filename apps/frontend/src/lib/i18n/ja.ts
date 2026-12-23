@@ -1412,6 +1412,7 @@ const ja = {
       otpTooManyAttempts: '試行回数が多すぎます。認証コードを再取得してください',
       userNotFound: 'アカウントが見つかりません',
       emailNotRegistered: 'このメールアドレスは登録されていません',
+      emailAlreadyRegistered: 'このメールアドレスは既に登録されています。ログインしてください。',
       rateLimit: 'リクエストが多すぎます。後でもう一度お試しください',
       networkError: 'ネットワークエラー、接続を確認してください',
       invalidEmail: 'メールアドレスの形式が正しくありません',

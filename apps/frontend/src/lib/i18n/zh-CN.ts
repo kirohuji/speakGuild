@@ -1412,6 +1412,7 @@ const zhCN = {
       otpTooManyAttempts: '尝试次数过多，请重新获取验证码',
       userNotFound: '账号不存在',
       emailNotRegistered: '该邮箱尚未注册',
+      emailAlreadyRegistered: '该邮箱已注册，请直接登录',
       rateLimit: '请求过于频繁，请稍后再试',
       networkError: '网络异常，请检查网络后重试',
       invalidEmail: '邮箱格式不正确',
