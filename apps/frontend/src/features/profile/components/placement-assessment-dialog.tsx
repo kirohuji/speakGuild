@@ -354,7 +354,7 @@ export function AssessmentAnswerInput({
   return (
     <div className={cn(
       'w-full min-w-0',
-      !hideTextarea && 'relative rounded-xl bg-background/70 p-1.5 ring-1 ring-border/45',
+      !hideTextarea && 'relative rounded-xl bg-muted/45 p-1.5',
       disabled && !readOnly && 'opacity-75',
     )}>
       <audio ref={audioRef} src={playbackUrl ?? undefined} preload="auto" className="hidden" />
@@ -642,7 +642,7 @@ export function LearningAssessmentDialog({
         onPointerDownOutside={(e) => e.preventDefault()}
         onEscapeKeyDown={(e) => e.preventDefault()}
         className={cn(
-          'flex h-[min(640px,calc(var(--keyboard-available-height)-2rem))] w-[calc(100vw-2rem)] max-w-md flex-col overflow-hidden rounded-lg border border-border/70 bg-background p-0 shadow-lg',
+          'flex h-[min(640px,calc(var(--keyboard-available-height)-2rem))] w-[calc(100vw-2rem)] max-w-md flex-col overflow-hidden rounded-2xl border-0 bg-background p-0 shadow-none',
           required && '[&>button:last-child]:hidden',
         )}
       >
@@ -651,7 +651,7 @@ export function LearningAssessmentDialog({
           <DialogDescription>{t('profile.placement.description')}</DialogDescription>
         </DialogHeader>
 
-        <div className="shrink-0 border-b border-border/50 px-4 pb-3 pt-4">
+        <div className="shrink-0 px-4 pb-3 pt-4">
           <div className="mb-3 flex items-center justify-between gap-3">
             <button
               type="button"
@@ -732,8 +732,8 @@ export function LearningAssessmentDialog({
                       type="button"
                       onClick={() => toggleGoal(goal.value)}
                       className={cn(
-                        'relative min-h-[86px] rounded-lg border border-transparent bg-muted/30 p-2.5 text-left transition-colors active:bg-muted/60',
-                        active && 'border-primary/30 bg-primary/[0.07]',
+                        'relative min-h-[86px] rounded-lg bg-muted/30 p-2.5 text-left transition-colors active:bg-muted/60',
+                        active && 'bg-primary/[0.07]',
                       )}
                     >
                       <div className={cn('mb-1.5 flex size-7 items-center justify-center rounded-md', goal.tint)}>
@@ -765,7 +765,7 @@ export function LearningAssessmentDialog({
                 <h2 className="mt-2 text-base font-semibold tracking-tight">{t(`profile.placement.prompts.${currentPrompt.id}.title`, { defaultValue: currentPrompt.title })}</h2>
                 <div className="mt-2 rounded-lg bg-muted/30 p-3">
                   <p className="text-sm leading-6 text-foreground">{t(`profile.placement.prompts.${currentPrompt.id}.prompt`, { defaultValue: currentPrompt.prompt })}</p>
-                  <p className="mt-2 border-t border-border/50 pt-2 text-xs leading-5 text-muted-foreground">{t(`profile.placement.prompts.${currentPrompt.id}.promptZh`, { defaultValue: currentPrompt.promptZh })}</p>
+                  <p className="mt-2 text-xs leading-5 text-muted-foreground">{t(`profile.placement.prompts.${currentPrompt.id}.promptZh`, { defaultValue: currentPrompt.promptZh })}</p>
                 </div>
                 <p className="mt-2 text-xs leading-5 text-muted-foreground">
                   {t(`profile.placement.prompts.${currentPrompt.id}.helper`, { defaultValue: currentPrompt.helper })}
@@ -862,7 +862,7 @@ export function LearningAssessmentDialog({
         </div>
 
         <DialogFooter className={cn(
-          'shrink-0 border-t border-border/50 p-4',
+          'shrink-0 p-4',
           step === 0 && canSkipPlacement && 'flex-row gap-2 sm:justify-normal sm:space-x-0',
         )}>
           <Button
@@ -885,10 +885,10 @@ export function LearningAssessmentDialog({
           {step === 0 && canSkipPlacement && (
             <Button
               type="button"
-              variant="outline"
+              variant="secondary"
               onClick={handleAdminSkip}
               disabled={saving}
-              className="h-11 flex-1 rounded-full text-sm font-semibold"
+              className="h-11 flex-1 rounded-full border-0 text-sm font-semibold shadow-none"
             >
               {t('profile.placement.skipForAdmin')}
             </Button>
@@ -913,7 +913,7 @@ export function LearningAssessmentDialog({
                 <Button onClick={handleConfirmExit} variant="destructive" className="h-11 w-full rounded-full text-sm font-semibold">
                   {t('profile.placement.exitConfirm', { defaultValue: '确认退出' })}
                 </Button>
-                <Button onClick={handleCancelExit} variant="outline" className="h-11 w-full rounded-full text-sm font-semibold">
+                <Button onClick={handleCancelExit} variant="secondary" className="h-11 w-full rounded-full border-0 text-sm font-semibold shadow-none">
                   {t('profile.placement.exitCancel', { defaultValue: '继续测评' })}
                 </Button>
               </div>
