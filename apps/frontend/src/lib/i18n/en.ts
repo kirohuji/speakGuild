@@ -1407,6 +1407,7 @@ const en = {
       getOtp: 'Get',
       loginFailed: 'Login failed, please try again',
       invalidCredentials: 'Account does not exist or the password is incorrect',
+      socialLoginPasswordNotSet: 'This email was registered through Apple or another third-party login. No password has been set.',
       invalidOtp: 'Invalid or expired verification code',
       otpExpired: 'Verification code expired, please request a new one',
       otpTooManyAttempts: 'Too many attempts, please request a new code',

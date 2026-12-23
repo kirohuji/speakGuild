@@ -1,10 +1,16 @@
 import { betterAuth } from 'better-auth';
 import { prismaAdapter } from '@better-auth/prisma-adapter';
+import { APIError, createAuthMiddleware } from 'better-auth/api';
 import { bearer, emailOTP, phoneNumber } from 'better-auth/plugins';
 import { importPKCS8, SignJWT } from 'jose';
 import { PrismaService } from '../../common/prisma/prisma.service';
 import { TencentSmsService } from './sms/tencent-sms.service';
 import { sendVerificationEmail } from './email/smtp-mailer';
+import {
+  SOCIAL_ACCOUNT_PASSWORD_NOT_SET,
+  SOCIAL_ACCOUNT_PASSWORD_NOT_SET_MESSAGE,
+  emailBelongsToSocialAccountWithoutPassword,
+} from './social-password-login';
 
 const prisma = new PrismaService();
 const smsService = new TencentSmsService();
@@ -58,6 +64,27 @@ export const auth: any = betterAuth({
   }),
   advanced: {
     disableCSRFCheck: true, // 原生 App 无 Origin 头，关闭 CSRF 校验（移动端无浏览器 CSRF 威胁）
+  },
+  hooks: {
+    before: createAuthMiddleware(async (ctx) => {
+      if (ctx.path !== '/sign-in/email') return;
+
+      const body = (ctx.body || {}) as { email?: unknown; password?: unknown };
+      const email = String(body.email || '');
+      const password = String(body.password || '');
+      const socialWithoutPassword = await emailBelongsToSocialAccountWithoutPassword(prisma, email);
+      if (!socialWithoutPassword) return;
+
+      // Keep response time close to a normal password check.
+      if (password) {
+        await ctx.context.password.hash(password);
+      }
+
+      throw new APIError('UNAUTHORIZED', {
+        code: SOCIAL_ACCOUNT_PASSWORD_NOT_SET,
+        message: SOCIAL_ACCOUNT_PASSWORD_NOT_SET_MESSAGE,
+      });
+    }),
   },
   databaseHooks: {
     user: {

@@ -1407,6 +1407,7 @@ const ja = {
       getOtp: '取得',
       loginFailed: 'ログイン失敗、後でもう一度お試しください',
       invalidCredentials: 'アカウントが存在しないか、パスワードが間違っています',
+      socialLoginPasswordNotSet: 'このメールアドレスは Apple などの外部ログインで登録されており、パスワードが設定されていません。',
       invalidOtp: '認証コードが間違っているか期限切れです',
       otpExpired: '認証コードの有効期限が切れました。再取得してください',
       otpTooManyAttempts: '試行回数が多すぎます。認証コードを再取得してください',

@@ -16,6 +16,7 @@ import {
   signInWithApple,
   verifyPhoneOtp,
 } from '@/features/auth/api'
+import { mapLoginError } from '@/features/auth/login-error'
 import { applyReferral } from '@/features/referral/api'
 import { INVITE_FEATURE_ENABLED } from '@/features/referral/invite-feature'
 import { cn } from '@/lib/cn'
@@ -33,34 +34,6 @@ function toMainlandNationalNumber(raw: string) {
   if (digits.startsWith('0086')) return digits.slice(4)
   if (digits.startsWith('86') && digits.length > 11) return digits.slice(2)
   return digits
-}
-
-function getLoginErrorMessage(error: any, t: (key: string) => string): string {
-  const code = String(error?.code || error?.data?.code || error?.response?.data?.code || '').toUpperCase()
-  const rawMessage =
-    error?.data?.message ||
-    error?.response?.data?.message ||
-    error?.message ||
-    ''
-
-  const message = String(rawMessage).toLowerCase()
-
-  if (
-    code === 'INVALID_EMAIL_OR_PASSWORD' ||
-    code === 'USER_NOT_FOUND' ||
-    message.includes('invalid email') ||
-    message.includes('password') ||
-    message.includes('user not found')
-  ) {
-    return t('auth.invalidCredentials')
-  }
-  if (!message) return t('auth.loginFailed')
-  if (message.includes('otp') || message.includes('verification code')) return t('auth.invalidOtp')
-  if (message.includes('too many requests') || message.includes('rate limit')) return t('auth.rateLimit')
-  if (message.includes('network') || message.includes('failed to fetch')) return t('auth.networkError')
-  if (message.includes('email')) return t('auth.invalidEmail')
-
-  return rawMessage || t('auth.loginFailed')
 }
 
 export function LoginPage() {
@@ -123,7 +96,7 @@ export function LoginPage() {
       setMessage(successMessage)
       if (onSuccess) await onSuccess()
     } catch (error: any) {
-      setMessage(getLoginErrorMessage(error, t))
+      setMessage(mapLoginError(error, t))
     } finally {
       actionRunningRef.current = false
       setLoading(false)

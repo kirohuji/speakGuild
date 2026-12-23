@@ -7,6 +7,7 @@ import { useLearningStatisticsStore } from '@/stores/learning-statistics.store'
 import { createContext, useContext, useEffect, useRef, useState, type ReactNode } from 'react'
 import { useTranslation } from 'react-i18next'
 import { authClient, clearBearerToken } from '@/features/auth/client'
+import { isSocialAccountPasswordNotSet } from '@/features/auth/login-error'
 import { revokeOtherSessions } from '@/features/auth/api'
 import { useConfigStore } from '@/stores/config.store'
 import { useFeatureFlagsStore } from '@/stores/feature-flags.store'
@@ -256,7 +257,11 @@ async function prepareOfflineDataForUser(userId: string) {
 function credentialErrorMessage(
   error: { code?: string; message?: string; data?: { code?: string; message?: string } } | null | undefined,
   fallback: string,
+  socialPasswordNotSet: string,
 ) {
+  if (isSocialAccountPasswordNotSet(error)) {
+    return socialPasswordNotSet
+  }
   const code = String(error?.code || error?.data?.code || '').toUpperCase()
   const message = String(error?.message || error?.data?.message || '')
   const lower = message.toLowerCase()
@@ -270,6 +275,12 @@ function credentialErrorMessage(
     return fallback
   }
   return ''
+}
+
+function attachLoginErrorCode(message: string, source: { code?: string; data?: { code?: string } } | null | undefined) {
+  const error = new Error(message) as Error & { code?: string }
+  error.code = source?.code || source?.data?.code
+  return error
 }
 
 function normalizeSessionResponse(raw: unknown): SessionPayload {
@@ -450,9 +461,10 @@ export function AuthProvider({ children }: { children: ReactNode }) {
     try {
       const result = await authClient.signIn.email({ email, password })
       const invalidCredentials = t('auth.invalidCredentials')
-      const rejected = credentialErrorMessage(result?.error, invalidCredentials)
+      const socialPasswordNotSet = t('auth.socialLoginPasswordNotSet')
+      const rejected = credentialErrorMessage(result?.error, invalidCredentials, socialPasswordNotSet)
       if (result?.error) {
-        throw new Error(rejected || result.error.message || invalidCredentials)
+        throw attachLoginErrorCode(rejected || result.error.message || invalidCredentials, result.error)
       }
       const nextSession = await refreshSession({ revokeOtherSessions: true, allowCacheFallback: false })
       if (!nextSession?.user?.id) {
@@ -460,9 +472,10 @@ export function AuthProvider({ children }: { children: ReactNode }) {
       }
     } catch (err: any) {
       const invalidCredentials = t('auth.invalidCredentials')
-      const msg = credentialErrorMessage(err, invalidCredentials) || err?.message || t('auth.loginFailed')
+      const socialPasswordNotSet = t('auth.socialLoginPasswordNotSet')
+      const msg = credentialErrorMessage(err, invalidCredentials, socialPasswordNotSet) || err?.message || t('auth.loginFailed')
       setIsLoading(false)
-      throw new Error(msg)
+      throw attachLoginErrorCode(msg, err)
     }
   }
 

@@ -1407,6 +1407,7 @@ const zhCN = {
       getOtp: '获取',
       loginFailed: '登录失败，请稍后重试',
       invalidCredentials: '用户不存在或密码错误',
+      socialLoginPasswordNotSet: '该邮箱已通过 Apple 等第三方登录注册，尚未设置密码。',
       invalidOtp: '验证码错误或已过期',
       otpExpired: '验证码已过期，请重新获取',
       otpTooManyAttempts: '尝试次数过多，请重新获取验证码',
