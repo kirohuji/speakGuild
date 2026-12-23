@@ -285,6 +285,7 @@ function ChangePasswordDrawer({
                     type="password"
                     placeholder={t('profile.auth.currentPasswordPlaceholder')}
                     autoComplete="current-password"
+                    className="border-0 bg-muted/45 shadow-none"
                   />
                 </div>
               )}
@@ -296,6 +297,7 @@ function ChangePasswordDrawer({
                   type="password"
                   placeholder={t('profile.auth.newPasswordPlaceholder')}
                   autoComplete="new-password"
+                  className="border-0 bg-muted/45 shadow-none"
                 />
               </div>
               <div className="space-y-1.5">
@@ -306,6 +308,7 @@ function ChangePasswordDrawer({
                   type="password"
                   placeholder={t('profile.auth.confirmPasswordPlaceholder')}
                   autoComplete="new-password"
+                  className="border-0 bg-muted/45 shadow-none"
                 />
               </div>
             </>
@@ -319,12 +322,12 @@ function ChangePasswordDrawer({
             </p>
           )}
         </div>
-        <DrawerFooter>
-          <Button onClick={handleChange} disabled={loading || hasPassword === null}>
+        <DrawerFooter className="flex-row gap-3 bg-transparent">
+          <Button variant="secondary" className="flex-1 border-0 shadow-none" onClick={() => onOpenChange(false)}>{t('common.cancel')}</Button>
+          <Button className="flex-1" onClick={handleChange} disabled={loading || hasPassword === null}>
             {loading ? <Loader2 className="mr-2 h-4 w-4 animate-spin" /> : null}
             {t('common.confirm')}
           </Button>
-          <Button variant="outline" onClick={() => onOpenChange(false)}>{t('common.cancel')}</Button>
         </DrawerFooter>
       </DrawerContent>
     </Drawer>
@@ -457,6 +460,7 @@ function ChangeEmailDrawer({
               type="email"
               placeholder={t('profile.newEmailPlaceholder')}
               autoComplete="email"
+              className="border-0 bg-muted/45 shadow-none"
             />
           </div>
           <div className="space-y-1.5">
@@ -469,10 +473,11 @@ function ChangeEmailDrawer({
                 placeholder={t('auth.otpPlaceholder')}
                 autoComplete="one-time-code"
                 maxLength={6}
+                className="border-0 bg-muted/45 shadow-none"
               />
               <Button
-                variant="outline"
-                className="h-11 shrink-0"
+                variant="secondary"
+                className="h-10 shrink-0 border-0 bg-muted/45 shadow-none hover:bg-muted/60"
                 disabled={loading || countdown > 0 || !normalizedNewEmail}
                 onClick={handleSendOtp}
               >
@@ -491,12 +496,12 @@ function ChangeEmailDrawer({
             </p>
           )}
         </div>
-        <DrawerFooter>
-          <Button onClick={handleConfirm} disabled={loading || !otpSent || otp.length !== 6}>
+        <DrawerFooter className="flex-row gap-3 bg-transparent">
+          <Button variant="secondary" className="flex-1 border-0 shadow-none" onClick={() => onOpenChange(false)}>{t('common.cancel')}</Button>
+          <Button className="flex-1" onClick={handleConfirm} disabled={loading || !otpSent || otp.length !== 6}>
             {loading ? <Loader2 className="mr-2 h-4 w-4 animate-spin" /> : null}
             {t('common.confirm')}
           </Button>
-          <Button variant="outline" onClick={() => onOpenChange(false)}>{t('common.cancel')}</Button>
         </DrawerFooter>
       </DrawerContent>
     </Drawer>

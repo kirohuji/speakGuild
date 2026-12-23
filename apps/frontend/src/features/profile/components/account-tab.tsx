@@ -645,12 +645,15 @@ export function AccountTab({ desktop = false }: { desktop?: boolean }) {
       </Dialog>
 
       <Dialog open={emailDialogOpen} onOpenChange={setEmailDialogOpen}>
-        <DialogContent className="sm:max-w-sm">
+        <DialogContent
+          className="w-[calc(100%-2rem)] max-w-sm rounded-2xl border-0 p-5 shadow-none sm:p-6"
+          onOpenAutoFocus={(event) => event.preventDefault()}
+        >
           <DialogHeader>
             <DialogTitle>{t('profile.changeEmail')}</DialogTitle>
             <DialogDescription>{t('profile.changeEmailDesc')}</DialogDescription>
           </DialogHeader>
-          <div className="space-y-3">
+          <div className="space-y-3 py-2">
             <div className="space-y-1.5">
               <Label className="text-xs text-muted-foreground">{t('profile.newEmail')}</Label>
               <Input
@@ -663,6 +666,7 @@ export function AccountTab({ desktop = false }: { desktop?: boolean }) {
                 type="email"
                 placeholder={t('profile.newEmailPlaceholder')}
                 autoComplete="email"
+                className="border-0 bg-muted/45 shadow-none"
               />
             </div>
             <div className="space-y-1.5">
@@ -675,10 +679,11 @@ export function AccountTab({ desktop = false }: { desktop?: boolean }) {
                   placeholder={t('auth.otpPlaceholder')}
                   autoComplete="one-time-code"
                   maxLength={6}
+                  className="border-0 bg-muted/45 shadow-none"
                 />
                 <Button
-                  variant="outline"
-                  className="h-11 shrink-0"
+                  variant="secondary"
+                  className="h-10 shrink-0 border-0 bg-muted/45 shadow-none hover:bg-muted/60"
                   disabled={emailLoading || emailCountdown > 0 || !normalizedNewEmail}
                   onClick={handleSendEmailChangeOtp}
                 >
@@ -688,11 +693,12 @@ export function AccountTab({ desktop = false }: { desktop?: boolean }) {
             </div>
             {emailError && <p className="text-sm text-destructive">{emailError}</p>}
           </div>
-          <DialogFooter>
-            <Button variant="outline" onClick={() => setEmailDialogOpen(false)} disabled={emailLoading}>
+          <DialogFooter className="flex-row justify-between gap-3 sm:justify-between sm:space-x-0">
+            <Button variant="secondary" className="min-w-0 flex-1 border-0 shadow-none" onClick={() => setEmailDialogOpen(false)} disabled={emailLoading}>
               {t('common.cancel')}
             </Button>
             <Button
+              className="min-w-0 flex-1"
               onClick={handleConfirmEmailChange}
               disabled={emailLoading || !emailOtpSent || emailOtp.length !== 6}
             >
@@ -792,14 +798,17 @@ export function AccountTab({ desktop = false }: { desktop?: boolean }) {
       </Dialog>
 
       <Dialog open={passwordDialogOpen} onOpenChange={setPasswordDialogOpen}>
-        <DialogContent className="sm:max-w-sm">
+        <DialogContent
+          className="w-[calc(100%-2rem)] max-w-sm rounded-2xl border-0 p-5 shadow-none sm:p-6"
+          onOpenAutoFocus={(event) => event.preventDefault()}
+        >
           <DialogHeader>
             <DialogTitle>{hasPassword === false ? t('profile.auth.setPassword') : t('profile.auth.changePassword')}</DialogTitle>
             <DialogDescription>
               {hasPassword === false ? t('profile.auth.setPasswordDesc') : t('profile.auth.changePasswordDesc')}
             </DialogDescription>
           </DialogHeader>
-          <div className="space-y-3">
+          <div className="space-y-3 py-2">
             {hasPassword === null ? (
               <div className="flex items-center gap-2 rounded-lg bg-muted/40 px-3 py-2.5 text-sm text-muted-foreground">
                 <Loader2 className="size-4 animate-spin" />
@@ -816,6 +825,7 @@ export function AccountTab({ desktop = false }: { desktop?: boolean }) {
                       type="password"
                       placeholder={t('profile.auth.currentPasswordPlaceholder')}
                       autoComplete="current-password"
+                      className="border-0 bg-muted/45 shadow-none"
                     />
                   </div>
                 )}
@@ -827,6 +837,7 @@ export function AccountTab({ desktop = false }: { desktop?: boolean }) {
                     type="password"
                     placeholder={t('profile.auth.newPasswordPlaceholder')}
                     autoComplete="new-password"
+                    className="border-0 bg-muted/45 shadow-none"
                   />
                 </div>
                 <div className="space-y-1.5">
@@ -837,15 +848,16 @@ export function AccountTab({ desktop = false }: { desktop?: boolean }) {
                     type="password"
                     placeholder={t('profile.auth.confirmPasswordPlaceholder')}
                     autoComplete="new-password"
+                    className="border-0 bg-muted/45 shadow-none"
                   />
                 </div>
               </>
             )}
             {passwordError && <p className="text-sm text-destructive">{passwordError}</p>}
           </div>
-          <DialogFooter>
-            <Button variant="outline" onClick={() => setPasswordDialogOpen(false)}>{t('common.cancel')}</Button>
-            <Button onClick={handleChangePassword} disabled={passwordLoading || hasPassword === null}>
+          <DialogFooter className="flex-row justify-between gap-3 sm:justify-between sm:space-x-0">
+            <Button variant="secondary" className="min-w-0 flex-1 border-0 shadow-none" onClick={() => setPasswordDialogOpen(false)}>{t('common.cancel')}</Button>
+            <Button className="min-w-0 flex-1" onClick={handleChangePassword} disabled={passwordLoading || hasPassword === null}>
               {passwordLoading && <Loader2 className="mr-2 size-4 animate-spin" />}
               {t('common.confirm')}
             </Button>
