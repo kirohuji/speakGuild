@@ -3,17 +3,28 @@ import { Prisma } from '@prisma/client';
 import { PrismaService } from '../../../common/prisma/prisma.service';
 import { alignDescriptionLayout, descriptionHasCanonicalLayout } from '../../admin/description-layout';
 import {
+  alignDefinitionEn,
+  alignDifficulty,
+  alignExamples,
+  alignTextMeaning,
+  alignVocabularyMeaning,
+  buildPronunciationNormalizePatch,
+} from './library-field-normalize';
+import {
   buildPronunciationPatch,
   definitionNeedsWork,
   descriptionNeedsWork,
+  dictionaryNeedsWork,
   difficultyNeedsWork,
   examplesNeedWork,
   meaningNeedsWork,
+  pronunciationNeedsWork,
 } from './library-field-rules';
 import { AdminTasksService } from '../admin-tasks.service';
 import { AdminContentAiService } from '../../admin/admin-content-ai.service';
 import {
   AI_ENRICH_CONCURRENCY,
+  ContentPrepareService,
   createUsageStats,
   runConcurrent,
   usageCallback,
@@ -26,7 +37,7 @@ import {
   type VocabularyLibraryFilter,
 } from './library-list-scope';
 
-export const VOCABULARY_BATCH_FIELDS = ['meaning', 'description', 'examples', 'definition', 'pronunciation', 'difficulty'] as const;
+export const VOCABULARY_BATCH_FIELDS = ['meaning', 'description', 'examples', 'definition', 'pronunciation', 'difficulty', 'dictionary'] as const;
 export const TEXT_BATCH_FIELDS = ['meaning', 'description', 'examples'] as const;
 export type LibraryBatchField = typeof VOCABULARY_BATCH_FIELDS[number];
 export type LibraryBatchMode = 'fill' | 'regenerate' | 'normalize';
@@ -39,6 +50,7 @@ export const LIBRARY_FIELD_LABEL: Record<LibraryBatchField, string> = {
   definition: '英文释义',
   pronunciation: '音标与发音',
   difficulty: '难度',
+  dictionary: '词典',
 };
 
 const hasChinese = (value?: string | null) => /[\u3400-\u9fff]/.test(value ?? '');
@@ -66,6 +78,7 @@ export class LibraryFieldBatchService {
     private readonly prisma: PrismaService,
     private readonly adminTasksService: AdminTasksService,
     private readonly adminContentAiService: AdminContentAiService,
+    private readonly contentPrepareService: ContentPrepareService,
   ) {}
 
   async run(taskId: string) {
@@ -196,7 +209,12 @@ export class LibraryFieldBatchService {
         definitionEn: true, phoneticUs: true, phoneticUk: true, audioUsUrl: true, audioUkUrl: true, difficulty: true,
       },
     });
-    const dictionary = fields.has('pronunciation') ? await this.dictionaryByWord(rows.map((row) => row.word)) : new Map();
+    const dictionary = fields.has('pronunciation')
+      ? await this.dictionaryByWord(rows.map((row) => row.word))
+      : new Map();
+    const dictionaryWords = fields.has('dictionary')
+      ? await this.dictionaryWordSet(rows.map((row) => row.word))
+      : new Set<string>();
     return rows.map((row) => {
       const needs: Partial<Record<LibraryBatchField, boolean>> = {};
       if (fields.has('meaning')) needs.meaning = meaningNeedsWork(row.meaning, mode, 'vocabulary');
@@ -204,8 +222,9 @@ export class LibraryFieldBatchService {
       if (fields.has('examples')) needs.examples = examplesNeedWork(row.examples, mode);
       if (fields.has('definition')) needs.definition = definitionNeedsWork(row.definitionEn, mode);
       if (fields.has('difficulty')) needs.difficulty = difficultyNeedsWork(row.difficulty, mode);
+      if (fields.has('dictionary')) needs.dictionary = dictionaryNeedsWork(dictionaryWords.has(row.word.trim().toLowerCase()), mode);
       if (fields.has('pronunciation')) {
-        needs.pronunciation = Object.keys(buildPronunciationPatch(row, dictionary.get(row.word.trim().toLowerCase()), mode)).length > 0;
+        needs.pronunciation = pronunciationNeedsWork(row, dictionary.get(row.word.trim().toLowerCase()), mode);
       }
       return { id: row.id, ...this.noteFields(needs) };
     });
@@ -214,7 +233,7 @@ export class LibraryFieldBatchService {
   private async classifyChunks(ids: string[], mode: LibraryBatchMode, fields: Set<LibraryBatchField>) {
     const rows = await this.prisma.chunk.findMany({
       where: { id: { in: ids } },
-      select: { id: true, meaning: true, description: true, examples: { select: { zh: true } } },
+      select: { id: true, meaning: true, description: true, examples: { select: { en: true, zh: true, level: true } } },
     });
     return rows.map((row) => ({ id: row.id, ...this.noteFields(this.textFieldNeeds(row.meaning, row.description, row.examples, mode, fields)) }));
   }
@@ -260,45 +279,105 @@ export class LibraryFieldBatchService {
         definitionEn: true, phoneticUs: true, phoneticUk: true, audioUsUrl: true, audioUkUrl: true, difficulty: true,
       },
     });
-    const dictionary = fields.has('pronunciation') ? await this.dictionaryByWord(rows.map((row) => row.word)) : new Map();
+    const dictionary = fields.has('pronunciation')
+      ? await this.dictionaryByWord(rows.map((row) => row.word))
+      : new Map();
+    const dictionaryWords = fields.has('dictionary')
+      ? await this.dictionaryWordSet(rows.map((row) => row.word))
+      : new Set<string>();
     let updated = 0;
     let skipped = 0;
     let failed = 0;
     await runConcurrent(rows, AI_ENRICH_CONCURRENCY, async (row) => {
       if (await this.adminTasksService.isCanceled(taskId)) return;
       try {
-        const data: Prisma.VocabularyUpdateInput = {};
+        let current = row;
+        let pronunciations = dictionary.get(row.word.trim().toLowerCase());
         const selected = (field: LibraryBatchField, needs: boolean) => fields.has(field) && (applyAll || needs);
-        if (mode === 'normalize' && selected('description', descriptionNeedsWork(row.description, mode, 'vocabulary'))) {
-          const next = alignDescriptionLayout(row.description ?? '');
-          if (next && next !== row.description?.trim()) data.description = next;
+        const inDictionary = dictionaryWords.has(row.word.trim().toLowerCase());
+        const touchDictionary = selected('dictionary', dictionaryNeedsWork(inDictionary, mode));
+        let dictionaryBound = false;
+        if (touchDictionary) {
+          const bound = await this.contentPrepareService.prepareVocabularyDictionary(row.id, usage, {
+            fillOnly: mode !== 'regenerate',
+            refresh: mode === 'regenerate',
+          });
+          if (bound === 'missing') throw new Error('词典流水线未能生成该词');
+          if (bound === 'updated') {
+            dictionaryBound = true;
+            const refreshed = await this.prisma.vocabulary.findUnique({
+              where: { id: row.id },
+              select: {
+                id: true, word: true, meaning: true, description: true, examples: true,
+                definitionEn: true, phoneticUs: true, phoneticUk: true, audioUsUrl: true, audioUkUrl: true, difficulty: true,
+              },
+            });
+            if (refreshed) current = refreshed;
+            if (fields.has('pronunciation')) {
+              pronunciations = (await this.dictionaryByWord([current.word])).get(current.word.trim().toLowerCase());
+            }
+          }
         }
-        if (mode !== 'normalize' && fields.has('pronunciation')) {
-          Object.assign(data, buildPronunciationPatch(row, dictionary.get(row.word.trim().toLowerCase()), mode));
+        const data: Prisma.VocabularyUpdateInput = {};
+        if (mode === 'normalize') {
+          if (selected('meaning', meaningNeedsWork(current.meaning, mode, 'vocabulary'))) {
+            const next = alignVocabularyMeaning(current.meaning);
+            if (next && next !== current.meaning?.trim()) data.meaning = next;
+          }
+          if (selected('description', descriptionNeedsWork(current.description, mode, 'vocabulary'))) {
+            const next = alignDescriptionLayout(current.description ?? '');
+            if (next && next !== current.description?.trim()) data.description = next;
+          }
+          if (selected('examples', examplesNeedWork(current.examples, mode)) && examplesNeedWork(current.examples, 'normalize')) {
+            data.examples = alignExamples(current.examples) as Prisma.InputJsonValue;
+          }
+          if (selected('definition', definitionNeedsWork(current.definitionEn, mode))) {
+            const next = alignDefinitionEn(current.definitionEn);
+            if (next && next !== current.definitionEn?.trim()) data.definitionEn = next;
+          }
+          if (selected('pronunciation', pronunciationNeedsWork(current, pronunciations, mode))) {
+            Object.assign(data, buildPronunciationNormalizePatch(current));
+            Object.assign(data, buildPronunciationPatch(current, pronunciations, 'fill'));
+          }
+          if (selected('difficulty', difficultyNeedsWork(current.difficulty, mode))) {
+            const next = alignDifficulty(current.difficulty);
+            if (next && next !== current.difficulty?.trim()) data.difficulty = next;
+          }
+          if (!Object.keys(data).length) {
+            if (dictionaryBound) updated++;
+            else skipped++;
+            return;
+          }
+          await this.prisma.vocabulary.update({ where: { id: current.id }, data });
+          updated++;
+          return;
         }
-        const touchMeaning = selected('meaning', meaningNeedsWork(row.meaning, mode, 'vocabulary'));
-        const touchDescription = mode !== 'normalize' && selected('description', descriptionNeedsWork(row.description, mode, 'vocabulary'));
-        const touchExamples = selected('examples', examplesNeedWork(row.examples, mode));
-        const touchDefinition = selected('definition', definitionNeedsWork(row.definitionEn, mode));
-        const touchDifficulty = selected('difficulty', difficultyNeedsWork(row.difficulty, mode));
-        const definitionText = row.definitionEn?.trim() ?? '';
+        if (fields.has('pronunciation')) {
+          Object.assign(data, buildPronunciationPatch(current, pronunciations, mode));
+        }
+        const touchMeaning = selected('meaning', meaningNeedsWork(current.meaning, mode, 'vocabulary'));
+        const touchDescription = selected('description', descriptionNeedsWork(current.description, mode, 'vocabulary'));
+        const touchExamples = selected('examples', examplesNeedWork(current.examples, mode));
+        const touchDefinition = selected('definition', definitionNeedsWork(current.definitionEn, mode));
+        const touchDifficulty = selected('difficulty', difficultyNeedsWork(current.difficulty, mode));
+        const definitionText = current.definitionEn?.trim() ?? '';
         const fillEmptyDefinition = touchDefinition && mode === 'fill' && !definitionText;
         if (touchMeaning || touchDescription || touchExamples || (touchDefinition && mode === 'regenerate') || fillEmptyDefinition || touchDifficulty) {
-          const definitions = (row.definitionEn ?? '').split('; ').map((item) => item.trim()).filter(Boolean);
+          const definitions = (current.definitionEn ?? '').split('; ').map((item) => item.trim()).filter(Boolean);
           const fieldOnly = mode === 'regenerate' && !touchMeaning && !touchDefinition && !touchDifficulty;
           const focused = fieldOnly ? await this.adminContentAiService.regenerateLearningFields({
-            kind: 'word', text: row.word, meaning: row.meaning, definitions, description: row.description, examples: row.examples,
+            kind: 'word', text: current.word, meaning: current.meaning, definitions, description: current.description, examples: current.examples,
             fields: [...(touchDescription ? ['description' as const] : []), ...(touchExamples ? ['examples' as const] : [])],
           }, usageCallback(usage)) : null;
           const generated = focused ? { meaning: '', description: focused.description ?? '', generatedExamples: focused.examples ?? [], learnerDefinitions: [], difficulty: '' } : await this.adminContentAiService.enrichVocabulary({
-            word: row.word,
+            word: current.word,
             definitions,
-            examples: this.exampleEns(row.examples),
-            phoneticUs: row.phoneticUs || '(preserve)',
-            phoneticUk: row.phoneticUk || '(preserve)',
+            examples: this.exampleEns(current.examples),
+            phoneticUs: current.phoneticUs || '(preserve)',
+            phoneticUk: current.phoneticUk || '(preserve)',
             meaningExists: !touchMeaning,
             descriptionExists: !touchDescription,
-            descriptionDraft: mode === 'fill' && touchDescription ? row.description ?? '' : '',
+            descriptionDraft: mode === 'fill' && touchDescription ? current.description ?? '' : '',
             difficultyExists: !touchDifficulty,
             forceLearnerRewrite: mode === 'regenerate' && (touchMeaning || touchDescription || touchDefinition || touchExamples),
           }, usageCallback(usage));
@@ -310,20 +389,21 @@ export class LibraryFieldBatchService {
         }
         if (touchDefinition && mode === 'fill' && definitionText) {
           const review = await this.adminContentAiService.reviewVocabularyDefinitionAndDifficulty({
-            word: row.word,
-            definitions: (row.definitionEn ?? '').split('; ').map((item) => item.trim()).filter(Boolean),
-            meaning: row.meaning ?? '',
+            word: current.word,
+            definitions: (current.definitionEn ?? '').split('; ').map((item) => item.trim()).filter(Boolean),
+            meaning: current.meaning ?? '',
             translateMissingDefinitions: true,
           }, usageCallback(usage));
-          const bilingual = this.bilingualDefinitions(row.definitionEn ?? '', review.definitionTranslations);
+          const bilingual = this.bilingualDefinitions(current.definitionEn ?? '', review.definitionTranslations);
           if (bilingual && hasChinese(bilingual)) data.definitionEn = bilingual;
           if (touchDifficulty && review.difficulty) data.difficulty = review.difficulty;
         }
         if (!Object.keys(data).length) {
-          skipped++;
+          if (dictionaryBound) updated++;
+          else skipped++;
           return;
         }
-        await this.prisma.vocabulary.update({ where: { id: row.id }, data });
+        await this.prisma.vocabulary.update({ where: { id: current.id }, data });
         updated++;
       } catch (error: any) {
         failed++;
@@ -397,12 +477,53 @@ export class LibraryFieldBatchService {
         let replaceExamples: Array<{ en: string; zh: string; level: string }> | null = null;
         let patchedExamples: ExampleRow[] | null = null;
         const selected = (field: LibraryBatchField, needs: boolean) => fields.has(field) && (applyAll || needs);
-        if (mode === 'normalize' && selected('description', descriptionNeedsWork(row.description, mode, 'text'))) {
-          const next = alignDescriptionLayout(row.description ?? '');
-          if (next && next !== row.description?.trim()) data.description = next;
+        if (mode === 'normalize') {
+          if (selected('meaning', meaningNeedsWork(row.meaning, mode, 'text'))) {
+            const next = alignTextMeaning(row.meaning);
+            if (next && next !== row.meaning?.trim()) data.meaning = next;
+          }
+          if (selected('description', descriptionNeedsWork(row.description, mode, 'text'))) {
+            const next = alignDescriptionLayout(row.description ?? '');
+            if (next && next !== row.description?.trim()) data.description = next;
+          }
+          if (selected('examples', examplesNeedWork(row.examples, mode))) {
+            patchedExamples = alignExamples<ExampleRow>(row.examples);
+          }
+          const examplesChanged = !!patchedExamples?.some((example, index) => (
+            example.en !== row.examples[index]?.en
+            || example.zh !== row.examples[index]?.zh
+            || example.level !== row.examples[index]?.level
+          ));
+          if (!data.meaning && !data.description && !examplesChanged) {
+            skipped++;
+            return;
+          }
+          if (kind === 'chunk') {
+            if (data.meaning || data.description) await this.prisma.chunk.update({ where: { id: row.id }, data });
+            if (examplesChanged && patchedExamples) {
+              await Promise.all(patchedExamples.map((example) => (
+                example.id
+                  ? this.prisma.chunkExample.update({
+                    where: { id: example.id },
+                    data: { en: example.en ?? '', zh: example.zh ?? '', level: example.level || 'intermediate' },
+                  })
+                  : Promise.resolve()
+              )));
+            }
+          } else {
+            await this.prisma.sentencePattern.update({
+              where: { id: row.id },
+              data: {
+                ...data,
+                ...(examplesChanged && patchedExamples ? { examples: patchedExamples as Prisma.InputJsonValue } : {}),
+              },
+            });
+          }
+          updated++;
+          return;
         }
         const touchMeaning = selected('meaning', meaningNeedsWork(row.meaning, mode, 'text'));
-        const touchDescription = mode !== 'normalize' && selected('description', descriptionNeedsWork(row.description, mode, 'text'));
+        const touchDescription = selected('description', descriptionNeedsWork(row.description, mode, 'text'));
         const touchExamples = selected('examples', examplesNeedWork(row.examples, mode));
         if (touchMeaning || touchDescription || touchExamples) {
           const generated = mode === 'regenerate' && !touchMeaning
@@ -492,5 +613,16 @@ export class LibraryFieldBatchService {
       })
       : [];
     return new Map(entries.map((entry) => [entry.word.toLowerCase(), entry.pronunciations]));
+  }
+
+  private async dictionaryWordSet(words: string[]) {
+    const keys = [...new Set(words.map((word) => word.trim().toLowerCase()).filter(Boolean))];
+    const entries = keys.length
+      ? await this.prisma.dictionaryEntry.findMany({
+        where: { word: { in: keys } },
+        select: { word: true },
+      })
+      : [];
+    return new Set(entries.map((entry) => entry.word.toLowerCase()));
   }
 }

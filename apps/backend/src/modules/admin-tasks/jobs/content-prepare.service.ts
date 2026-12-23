@@ -383,10 +383,17 @@ export class ContentPrepareService {
   async prepareVocabularyDictionary(
     vocabId: string,
     usageStats?: AiUsageStats,
+    options?: { fillOnly?: boolean; refresh?: boolean },
   ): Promise<'updated' | 'skipped' | 'missing'> {
     const vocab = await this.prisma.vocabulary.findUnique({ where: { id: vocabId } });
     const word = vocab?.word?.trim();
     if (!word) return 'skipped';
+    if (options?.refresh) {
+      await this.dictionaryService.runFullPipeline(
+        word.toLowerCase(),
+        usageStats ? usageCallback(usageStats) : undefined,
+      );
+    }
     // 1) 统一数据源：dictionary_entry（缓存 miss 则跑完整流水线生成）
     const entry = await this.getDictionaryEntryData(word, usageStats);
     if (!entry) return 'missing'; // 词典未收录该词
@@ -435,19 +442,29 @@ export class ContentPrepareService {
     // 例句：词典例句仅在已有例句为空时写入，避免重跑任务时覆盖 AI 阶段生成的例句
     const existingExamples = Array.isArray(vocab.examples) ? (vocab.examples as any[]) : [];
     const examplesForStore = existingExamples.length > 0 ? existingExamples : examples;
+    const fillOnly = Boolean(options?.fillOnly);
+    const keepFilled = (current: string | null | undefined, next: string) =>
+      fillOnly ? ((current ?? '').trim() || next || '') : (next || current || '');
+    const meaningFromDict = this.buildMeaningFromClusters(clusters);
+    const vocabMeaning = vocab.meaning ?? '';
+    const meaningEmpty = !this.hasChinese(vocabMeaning) || /^待补充[\s.。…]*$/.test(vocabMeaning.trim());
     await this.prisma.vocabulary.update({
       where: { id: vocabId },
       data: {
-        phoneticUs: phoneticUs || (vocab.phoneticUs ?? ''),
-        phoneticUk: phoneticUk || (vocab.phoneticUk ?? ''),
-        audioUsUrl: audioUsUrl || (vocab.audioUsUrl ?? ''),
-        audioUkUrl: audioUkUrl || (vocab.audioUkUrl ?? ''),
-        partOfSpeech: partOfSpeech || (vocab.partOfSpeech ?? ''),
-        definitionEn: definitionEn || vocab.definitionEn || '',
-        synonyms: entrySynonyms.length ? entrySynonyms : (vocab.synonyms ?? []),
+        phoneticUs: keepFilled(vocab.phoneticUs, phoneticUs),
+        phoneticUk: keepFilled(vocab.phoneticUk, phoneticUk),
+        audioUsUrl: keepFilled(vocab.audioUsUrl, audioUsUrl),
+        audioUkUrl: keepFilled(vocab.audioUkUrl, audioUkUrl),
+        partOfSpeech: keepFilled(vocab.partOfSpeech, partOfSpeech),
+        definitionEn: keepFilled(vocab.definitionEn, definitionEn),
+        synonyms: fillOnly && Array.isArray(vocab.synonyms) && vocab.synonyms.length
+          ? vocab.synonyms
+          : (entrySynonyms.length ? entrySynonyms : (vocab.synonyms ?? [])),
         examples: examplesForStore as Prisma.InputJsonValue,
         // 中文释义：词典翻译按词性分组拼接优先，AI 兜底在阶段二
-        meaning: this.buildMeaningFromClusters(clusters) || vocab.meaning || '',
+        meaning: fillOnly
+          ? (meaningEmpty ? (meaningFromDict || vocabMeaning) : vocabMeaning)
+          : (meaningFromDict || vocabMeaning),
       },
     });
     return 'updated';

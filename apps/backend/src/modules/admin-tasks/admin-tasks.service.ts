@@ -950,7 +950,7 @@ export class AdminTasksService implements OnModuleInit {
     targetIds?: string[];
   }) {
     const allowed = input.kind === 'vocabulary'
-      ? ['meaning', 'description', 'examples', 'definition', 'pronunciation', 'difficulty']
+      ? ['meaning', 'description', 'examples', 'definition', 'pronunciation', 'difficulty', 'dictionary']
       : ['meaning', 'description', 'examples'];
     const fields = [...new Set(input.fields.filter((field) => allowed.includes(field)))] as Array<keyof typeof LIBRARY_FIELD_LABEL>;
     if (!fields.length) throw new BadRequestException('请至少选择一个字段');

@@ -27,6 +27,9 @@ export class DictionaryController {
     @Query('search') search?: string,
     @Query('page') page?: string,
     @Query('pageSize') pageSize?: string,
+    @Query('sceneId') sceneId?: string,
+    @Query('topicId') topicId?: string,
+    @Query('corpus') corpus?: string,
   ) {
     const session = await requireAuthSession(req);
     if (session.user.role !== 'admin') {
@@ -36,6 +39,9 @@ export class DictionaryController {
       search,
       page: page ? parseInt(page, 10) : 1,
       pageSize: pageSize ? parseInt(pageSize, 10) : 20,
+      sceneId,
+      topicId,
+      corpus: corpus === 'in' || corpus === 'missing' ? corpus : undefined,
     });
     return { code: 200, message: 'success', data: result };
   }

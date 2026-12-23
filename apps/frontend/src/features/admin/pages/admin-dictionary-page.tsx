@@ -1,5 +1,5 @@
 import { useState, useEffect, useCallback } from 'react';
-import { readQueryInt, readQueryText, useAdminQueryPatch } from '@/features/admin/lib/admin-query';
+import { readQueryInt, readQueryText } from '@/features/admin/lib/admin-query';
 import {
   Search, Plus, Trash2, Eye, Sparkles, Loader2,
   ExternalLink, ShieldCheck, ShieldX, ChevronDown, ClipboardCheck,
@@ -14,6 +14,7 @@ import {
 import { Textarea } from '@/components/ui/textarea';
 import { Separator } from '@/components/ui/separator';
 import { Skeleton } from '@/components/ui/skeleton';
+import { Select } from '@/components/ui/select';
 import { cn } from '@/lib/cn';
 import {
   listDictionary, batchEnrichDictionary, deleteDictionaryEntry,
@@ -21,6 +22,8 @@ import {
 } from '@/features/admin/api-dictionary';
 import { AdminPagination } from '@/features/admin/components/admin-pagination';
 import { DictionaryPronunciationAuditDialog } from '@/features/admin/components/dictionary-pronunciation-audit-dialog';
+import { LibraryScopeBar } from '@/features/admin/components/library-scope-bar';
+import { useLibraryScope } from '@/features/admin/hooks/use-library-scope';
 
 const POS_COLORS: Record<string, string> = {
   noun: 'bg-blue-100 text-blue-700', verb: 'bg-green-100 text-green-700',
@@ -34,10 +37,14 @@ const POS_COLORS: Record<string, string> = {
 const PAGE_SIZE_OPTIONS = [10, 20, 50];
 
 export function AdminDictionaryPage() {
-  const { searchParams, updateQuery } = useAdminQueryPatch();
+  const scope = useLibraryScope();
+  const { searchParams, updateQuery } = scope;
   const search = readQueryText(searchParams.get('q'));
   const page = readQueryInt(searchParams.get('page'), 1);
   const pageSize = readQueryInt(searchParams.get('pageSize'), 20);
+  const corpus = searchParams.get('vocab') === 'in' || searchParams.get('vocab') === 'missing'
+    ? searchParams.get('vocab') as 'in' | 'missing'
+    : '';
   const [data, setData] = useState<{ items: DictionaryEntry[]; total: number; page: number; pageSize: number; totalPages: number } | null>(null);
   const [loading, setLoading] = useState(true);
   const [pronunciationAuditOpen, setPronunciationAuditOpen] = useState(false);
@@ -57,14 +64,21 @@ export function AdminDictionaryPage() {
   const load = useCallback(async () => {
     setLoading(true);
     try {
-      const result = await listDictionary({ search, page, pageSize });
+      const result = await listDictionary({
+        search,
+        page,
+        pageSize,
+        sceneId: scope.sceneId ?? undefined,
+        topicId: scope.topicId ?? undefined,
+        corpus: corpus || undefined,
+      });
       setData(result);
     } catch {
       toast.error('加载词典列表失败');
     } finally {
       setLoading(false);
     }
-  }, [search, page, pageSize]);
+  }, [search, page, pageSize, scope.sceneId, scope.topicId, corpus]);
 
   useEffect(() => { load(); }, [load]);
 
@@ -125,8 +139,27 @@ export function AdminDictionaryPage() {
         </div>
       </div>
 
+      <LibraryScopeBar
+        packageType={scope.packageType}
+        onPackageTypeChange={scope.onPackageTypeChange}
+        categories={scope.categories}
+        categoryId={scope.categoryId}
+        onCategoryChange={scope.onCategoryChange}
+        groups={scope.groupOptions}
+        groupId={scope.groupId}
+        onGroupChange={scope.onGroupChange}
+        scenes={scope.visibleScenes}
+        sceneId={scope.sceneId}
+        onSceneChange={scope.onSceneChange}
+        topics={scope.topics}
+        topicsLoading={scope.topicsLoading}
+        topicId={scope.topicId}
+        onTopicChange={scope.onTopicChange}
+        onClear={scope.clearScope}
+      />
+
       {/* Search */}
-      <div className="flex items-center justify-between gap-4">
+      <div className="flex flex-wrap items-center gap-3">
         <div className="relative w-80">
           <Search className="absolute left-3 top-1/2 -translate-y-1/2 size-4 text-muted-foreground" />
           <Input
@@ -136,6 +169,16 @@ export function AdminDictionaryPage() {
             onChange={(e) => updateQuery({ q: e.target.value, page: 1 }, { pageSize: '20' })}
           />
         </div>
+        <Select
+          className="w-40"
+          aria-label="语料库"
+          value={corpus || 'all'}
+          onChange={(e) => updateQuery({ vocab: e.target.value === 'all' ? null : e.target.value, page: 1 }, { pageSize: '20' })}
+        >
+          <option value="all">全部语料库</option>
+          <option value="in">语料库有</option>
+          <option value="missing">语料库无</option>
+        </Select>
       </div>
 
       <Separator />
@@ -155,6 +198,7 @@ export function AdminDictionaryPage() {
                 <th className="px-4 py-3 text-left font-medium">释义</th>
                 <th className="px-4 py-3 text-center font-medium">簇数</th>
                 <th className="px-4 py-3 text-center font-medium">义项</th>
+                <th className="px-4 py-3 text-center font-medium">语料库</th>
                 <th className="px-4 py-3 text-center font-medium">AI审核</th>
                 <th className="px-4 py-3 text-right font-medium">操作</th>
               </tr>
@@ -180,6 +224,11 @@ export function AdminDictionaryPage() {
                     <td className="px-4 py-3 text-center tabular-nums">{clusters.length}</td>
                     <td className="px-4 py-3 text-center tabular-nums">{entry.senses?.length ?? 0}</td>
                     <td className="px-4 py-3 text-center">
+                      {entry.inVocabulary
+                        ? <span className="text-xs text-muted-foreground">有</span>
+                        : <span className="text-xs text-destructive">无</span>}
+                    </td>
+                    <td className="px-4 py-3 text-center">
                       {entry.aiReviewed ? (
                         <ShieldCheck className="inline size-4 text-emerald-500" />
                       ) : (
@@ -201,8 +250,8 @@ export function AdminDictionaryPage() {
               })}
               {data?.items.length === 0 && (
                 <tr>
-                  <td colSpan={7} className="px-4 py-8 text-center text-muted-foreground">
-                    暂无词条，点击"新增单词"开始添加
+                  <td colSpan={8} className="px-4 py-8 text-center text-muted-foreground">
+                    {scope.sceneId || corpus ? '当前筛选没有词典条目' : '暂无词条，点击"新增单词"开始添加'}
                   </td>
                 </tr>
               )}

@@ -215,6 +215,7 @@ const SCREEN_FIELD_LABEL: Record<ScreenField, string> = {
   definition: '英文释义',
   pronunciation: '音标与发音',
   difficulty: '难度',
+  dictionary: '词典',
 };
 
 function screenModeOf(mode: VocabularyLibraryFilter['screenMode']): ScreenMode {
@@ -248,6 +249,27 @@ async function pronunciationByWord(prisma: PrismaService, words: string[]) {
     }));
   }
   return new Map(entries.map((entry) => [entry.word.toLowerCase(), entry.pronunciations]));
+}
+
+async function dictionaryWords(prisma: PrismaService, words: string[]) {
+  const keys = [...new Set(words.map((word) => word.trim().toLowerCase()).filter(Boolean))];
+  const found = new Set<string>();
+  for (let index = 0; index < keys.length; index += 500) {
+    const entries = await prisma.dictionaryEntry.findMany({
+      where: { word: { in: keys.slice(index, index + 500) } },
+      select: { word: true },
+    });
+    for (const entry of entries) found.add(entry.word.toLowerCase());
+  }
+  return found;
+}
+
+async function withDictionaryFlag<T extends { word: string }>(prisma: PrismaService, items: T[]) {
+  const found = await dictionaryWords(prisma, items.map((item) => item.word));
+  return items.map((item) => ({
+    ...item,
+    inDictionary: found.has(item.word.trim().toLowerCase()),
+  }));
 }
 
 function matchesMemoryQuality(
@@ -317,9 +339,18 @@ export async function listVocabularyIds(
     const pronunciations = screen?.fields.includes('pronunciation')
       ? await pronunciationByWord(prisma, rows.map((row) => row.word))
       : new Map<string, unknown>();
+    const dictionarySet = screen?.fields.includes('dictionary')
+      ? await dictionaryWords(prisma, rows.map((row) => row.word))
+      : null;
     for (const row of rows) {
       if (!matchesMemoryQuality(row, filter.qualityIssue)) continue;
-      if (screen && !vocabularyMatchesScreen(row, screen.mode, screen.fields, pronunciations.get(row.word.trim().toLowerCase()))) continue;
+      if (screen && !vocabularyMatchesScreen(
+        row,
+        screen.mode,
+        screen.fields,
+        pronunciations.get(row.word.trim().toLowerCase()),
+        dictionarySet?.has(row.word.trim().toLowerCase()) ?? false,
+      )) continue;
       ids.push(row.id);
     }
     cursor = rows.at(-1)?.id;
@@ -345,7 +376,7 @@ export async function listChunkIds(prisma: PrismaService, raw?: Partial<TextLibr
   do {
     const rows = await prisma.chunk.findMany({
       where,
-      select: { id: true, meaning: true, description: true, examples: { select: { zh: true } } },
+      select: { id: true, meaning: true, description: true, examples: { select: { en: true, zh: true, level: true } } },
       orderBy: { id: 'asc' },
       take: 500,
       ...(cursor ? { cursor: { id: cursor }, skip: 1 } : {}),
@@ -498,9 +529,18 @@ export async function queryVocabularyPage(
     const pronunciations = screen?.fields.includes('pronunciation')
       ? await pronunciationByWord(prisma, candidates.map((row) => row.word))
       : new Map<string, unknown>();
+    const dictionarySet = screen?.fields.includes('dictionary')
+      ? await dictionaryWords(prisma, candidates.map((row) => row.word))
+      : null;
     const matchedIds = candidates
       .filter((row) => matchesMemoryQuality(row, filter.qualityIssue))
-      .filter((row) => !screen || vocabularyMatchesScreen(row, screen.mode, screen.fields, pronunciations.get(row.word.trim().toLowerCase())))
+      .filter((row) => !screen || vocabularyMatchesScreen(
+        row,
+        screen.mode,
+        screen.fields,
+        pronunciations.get(row.word.trim().toLowerCase()),
+        dictionarySet?.has(row.word.trim().toLowerCase()) ?? false,
+      ))
       .map((row) => row.id);
     const total = matchedIds.length;
     const pageIds = matchedIds.slice((page - 1) * pageSize, page * pageSize);
@@ -509,7 +549,7 @@ export async function queryVocabularyPage(
       : [];
     const byId = new Map(unordered.map((item) => [item.id, item]));
     const items = pageIds.map((id) => byId.get(id)!).filter(Boolean);
-    return { items, total, page, pageSize, totalPages: Math.ceil(total / pageSize) };
+    return { items: await withDictionaryFlag(prisma, items), total, page, pageSize, totalPages: Math.ceil(total / pageSize) };
   }
   const [items, total] = await Promise.all([
     prisma.vocabulary.findMany({
@@ -520,7 +560,7 @@ export async function queryVocabularyPage(
     }),
     prisma.vocabulary.count({ where }),
   ]);
-  return { items, total, page, pageSize, totalPages: Math.ceil(total / pageSize) };
+  return { items: await withDictionaryFlag(prisma, items), total, page, pageSize, totalPages: Math.ceil(total / pageSize) };
 }
 
 export async function queryChunkPage(

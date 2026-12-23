@@ -92,14 +92,20 @@ export class DictionaryService {
     const key = word.toLowerCase().trim();
     this.logger.log(`Starting pipeline for "${key}"`);
 
-    // ── Stage 0: Fetch ──
-    const raw = await this.pipeline.fetchRawEntry(key);
+    // ── Stage 0: Fetch；404 才走 AI 生成，网络失败直接抛出以免误判未收录 ──
+    let raw = await this.pipeline.fetchRawEntry(key);
+    let generatedByAi = false;
     if (!raw) {
-      this.logger.warn(`Word "${key}" not found in FreeDictionaryAPI`);
+      this.logger.warn(`Word "${key}" not found in FreeDictionaryAPI, generating with AI`);
+      raw = await this.pipeline.generateRawEntryWithAi(key, onUsage);
+      generatedByAi = Boolean(raw);
+    }
+    if (!raw) {
+      this.logger.warn(`Word "${key}" could not be built from FreeDictionaryAPI or AI`);
       return null;
     }
 
-    const sourceUrl = raw.source?.url ?? '';
+    const sourceUrl = generatedByAi ? '' : (raw.source?.url ?? '');
 
     // ── Extract entry-level meta ──
     const { entrySynonyms, wordForms } = this.pipeline.extractEntryMeta(raw);
@@ -108,12 +114,32 @@ export class DictionaryService {
     const buckets = this.pipeline.ruleFilter(raw);
 
     // ── Stage 2: Pronunciation（只落 IPA；外链音频一律不入库）──
-    const pronunciations = this.pipeline
+    let pronunciations = this.pipeline
       .normalizePronunciations(raw)
       .map((item) => stripUnmanagedPronunciationAudio(item));
+    if (generatedByAi) {
+      pronunciations = pronunciations.map((item) => ({
+        ...item,
+        source: 'AI generated',
+        needsReview: true,
+      }));
+      const missingTypes = (['uk', 'us'] as const).filter((type) => !pronunciations.some((item) => item.type === type && item.ipa));
+      if (missingTypes.length) {
+        try {
+          const generatedPronunciations = await this.pipeline.fetchPronunciationsFromProvider(key, 'ai_verify');
+          for (const item of generatedPronunciations) {
+            if (missingTypes.includes(item.type) && item.ipa && !pronunciations.some((existing) => existing.type === item.type)) {
+              pronunciations.push(stripUnmanagedPronunciationAudio(item));
+            }
+          }
+        } catch (err: any) {
+          this.logger.warn(`AI pronunciation fallback failed for "${key}": ${err.message}`);
+        }
+      }
+    }
 
     // ── Stage 3: Example Cleaning ──
-    this.pipeline.cleanExamples(buckets);
+    this.pipeline.cleanExamples(buckets, generatedByAi ? 'ai_generated' : 'wiktionary');
 
     // ── Stage 4: Embedding ──
     const embeddingMap = await this.clustering.generateEmbeddings(buckets);
@@ -171,7 +197,7 @@ export class DictionaryService {
         entrySynonyms: entrySynonyms as any,
         wordForms: wordForms as any,
         rawEntry: raw as any,
-        pipelineVersion: '1.0',
+        pipelineVersion: generatedByAi ? 'ai-1.0' : '1.0',
         aiReviewed: true,
         aiReviewMeta: reviewResult.meta as any,
       },
@@ -183,7 +209,7 @@ export class DictionaryService {
         entrySynonyms: entrySynonyms as any,
         wordForms: wordForms as any,
         rawEntry: raw as any,
-        pipelineVersion: '1.0',
+        pipelineVersion: generatedByAi ? 'ai-1.0' : '1.0',
         aiReviewed: true,
         aiReviewMeta: reviewResult.meta as any,
         updatedAt: new Date(),
@@ -204,12 +230,32 @@ export class DictionaryService {
   // Admin: List dictionary entries with pagination
   // ════════════════════════════════════════════════════════════
 
-  async list(params?: { search?: string; page?: number; pageSize?: number }) {
-    const { search, page = 1, pageSize = 20 } = params ?? {};
-    const where: any = {};
+  async list(params?: {
+    search?: string;
+    page?: number;
+    pageSize?: number;
+    sceneId?: string;
+    topicId?: string;
+    corpus?: 'in' | 'missing';
+  }) {
+    const { search, page = 1, pageSize = 20, sceneId, topicId, corpus } = params ?? {};
+    const andFilters: Array<Record<string, unknown>> = [];
     if (search) {
-      where.word = { contains: search.toLowerCase().trim(), mode: 'insensitive' };
+      andFilters.push({ word: { contains: search.toLowerCase().trim(), mode: 'insensitive' } });
     }
+    const scopedToPackage = Boolean(sceneId?.trim() || topicId?.trim());
+    if (scopedToPackage || corpus) {
+      const vocabularyWords = await this.vocabularyWordSet({
+        sceneId: sceneId?.trim() || undefined,
+        topicId: topicId?.trim() || undefined,
+      });
+      if (scopedToPackage || corpus === 'in') {
+        andFilters.push({ word: { in: vocabularyWords.length ? vocabularyWords : ['__none__'] } });
+      } else if (corpus === 'missing') {
+        andFilters.push({ word: { notIn: vocabularyWords } });
+      }
+    }
+    const where = andFilters.length ? { AND: andFilters } : {};
     const [items, total] = await Promise.all([
       this.prisma.dictionaryEntry.findMany({
         where,
@@ -225,7 +271,36 @@ export class DictionaryService {
       }),
       this.prisma.dictionaryEntry.count({ where }),
     ]);
-    return { items, total, page, pageSize, totalPages: Math.ceil(total / pageSize) };
+    const inVocabulary = scopedToPackage
+      ? new Set(items.map((item) => item.word.trim().toLowerCase()))
+      : new Set(await this.vocabularyWordSet());
+    return {
+      items: items.map((item) => ({
+        ...item,
+        inVocabulary: inVocabulary.has(item.word.trim().toLowerCase()),
+      })),
+      total,
+      page,
+      pageSize,
+      totalPages: Math.ceil(total / pageSize),
+    };
+  }
+
+  private async vocabularyWordSet(params?: { sceneId?: string; topicId?: string }) {
+    const rows = await this.prisma.vocabulary.findMany({
+      where: params?.topicId || params?.sceneId
+        ? {
+          topicVocabs: {
+            some: {
+              ...(params.topicId ? { topicId: params.topicId } : {}),
+              ...(params.sceneId ? { topic: { sceneId: params.sceneId } } : {}),
+            },
+          },
+        }
+        : undefined,
+      select: { word: true },
+    });
+    return [...new Set(rows.map((row) => row.word.trim().toLowerCase()).filter(Boolean))];
   }
 
   async pronunciationAudit(params?: { search?: string; page?: number; filter?: PronunciationAuditFilter }) {

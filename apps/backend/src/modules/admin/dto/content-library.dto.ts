@@ -89,8 +89,8 @@ export class LibraryVocabularyScopeDto {
   @IsOptional() @IsString() @MaxLength(64) sceneId?: string;
   @IsOptional() @IsString() @MaxLength(64) topicId?: string;
   @IsOptional() @IsIn(['fill', 'regenerate', 'normalize']) screenMode?: 'fill' | 'regenerate' | 'normalize';
-  @IsOptional() @IsArray() @IsIn(['meaning', 'description', 'examples', 'definition', 'pronunciation', 'difficulty'], { each: true })
-  screenFields?: Array<'meaning' | 'description' | 'examples' | 'definition' | 'pronunciation' | 'difficulty'>;
+  @IsOptional() @IsArray() @IsIn(['meaning', 'description', 'examples', 'definition', 'pronunciation', 'difficulty', 'dictionary'], { each: true })
+  screenFields?: Array<'meaning' | 'description' | 'examples' | 'definition' | 'pronunciation' | 'difficulty' | 'dictionary'>;
 }
 
 /** 句块 / 句式批量任务使用的筛选，与各自列表接口同一套条件。 */
@@ -106,8 +106,8 @@ export class LibraryTextScopeDto {
 
 export class LibraryVocabularyFieldBatchDto extends LibraryVocabularyScopeDto {
   @IsIn(['fill', 'regenerate', 'normalize']) mode!: 'fill' | 'regenerate' | 'normalize';
-  @IsArray() @ArrayMinSize(1) @IsIn(['meaning', 'description', 'examples', 'definition', 'pronunciation', 'difficulty'], { each: true })
-  fields!: Array<'meaning' | 'description' | 'examples' | 'definition' | 'pronunciation' | 'difficulty'>;
+  @IsArray() @ArrayMinSize(1) @IsIn(['meaning', 'description', 'examples', 'definition', 'pronunciation', 'difficulty', 'dictionary'], { each: true })
+  fields!: Array<'meaning' | 'description' | 'examples' | 'definition' | 'pronunciation' | 'difficulty' | 'dictionary'>;
 }
 
 export class LibraryTextFieldBatchDto extends LibraryTextScopeDto {

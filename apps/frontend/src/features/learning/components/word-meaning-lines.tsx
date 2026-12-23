@@ -43,21 +43,67 @@ export function WordMeaningInline({ meaning, className }: { meaning?: string | n
 export function WordMeaningLines({
   meaning,
   align = 'start',
+  compact = false,
+  maxLines,
+  className,
 }: {
   meaning?: string | null
   align?: 'start' | 'center'
+  compact?: boolean
+  maxLines?: 3
+  className?: string
 }) {
   const { t } = useTranslation()
   const text = meaning?.trim() ?? ''
   const groups = parseWordMeaningGroups(text)
   const centered = align === 'center'
+  const clampClass = maxLines === 3 ? 'line-clamp-3' : undefined
   if (!text) return null
+
+  if (maxLines) {
+    if (!groups) {
+      return (
+        <p className={cn(
+          clampClass,
+          'whitespace-normal break-words font-normal text-muted-foreground',
+          compact ? 'text-xs leading-4' : 'text-sm leading-5',
+          className,
+        )}>
+          {text}
+        </p>
+      )
+    }
+
+    return (
+      <div className={cn(
+        clampClass,
+        'whitespace-normal break-words',
+        compact ? 'text-xs leading-4' : 'text-sm leading-5',
+        className,
+      )}>
+        {groups.map((group, index) => (
+          <span key={group.posKey} className={cn(index > 0 && 'ml-1.5')}>
+            <span className={cn(
+              'mr-1 inline-flex translate-y-px items-center rounded px-1 py-0.5 font-bold leading-none',
+              compact ? 'text-[10px]' : 'text-xs',
+              POS_COLORS[group.posKey] ?? POS_COLORS.phr,
+            )}>
+              {t(`insight.pos.${group.posKey}`, { defaultValue: group.fallback })}
+            </span>
+            <span className="font-normal text-muted-foreground">{group.glosses.join('；')}</span>
+          </span>
+        ))}
+      </div>
+    )
+  }
+
   if (!groups) {
     return (
       <p className={cn(
         'leading-relaxed text-muted-foreground',
         centered ? 'mt-5 text-base font-normal' : 'mt-1.5 text-sm',
         centered && 'text-center',
+        className,
       )}>
         {text}
       </p>
@@ -65,7 +111,7 @@ export function WordMeaningLines({
   }
 
   return (
-    <div className={cn(centered ? 'mt-5 space-y-2' : 'mt-1.5 space-y-1.5', centered && 'mx-auto max-w-md')}>
+    <div className={cn(centered ? 'mt-5 space-y-2' : 'mt-1.5 space-y-1.5', centered && 'mx-auto max-w-md', className)}>
       {groups.map((group) => (
         <div key={group.posKey} className={cn('flex items-start gap-2', centered && 'justify-center')}>
           <span className={cn('mt-0.5 shrink-0 rounded px-1.5 py-0.5 text-xs font-bold', POS_COLORS[group.posKey] ?? POS_COLORS.phr)}>

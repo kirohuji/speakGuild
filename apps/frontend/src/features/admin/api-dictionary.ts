@@ -69,6 +69,7 @@ export interface DictionaryEntry {
   pipelineVersion?: string;
   createdAt?: string;
   updatedAt?: string;
+  inVocabulary?: boolean;
 }
 
 export interface DictionarySearchResult {
@@ -173,6 +174,9 @@ export async function listDictionary(params?: {
   search?: string;
   page?: number;
   pageSize?: number;
+  sceneId?: string;
+  topicId?: string;
+  corpus?: 'in' | 'missing';
 }): Promise<PaginatedResult<DictionaryEntry>> {
   return get('/dictionary/list', params);
 }

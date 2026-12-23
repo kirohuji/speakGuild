@@ -130,29 +130,158 @@ export class DictionaryPipelineService {
 
   async fetchRawEntry(word: string): Promise<FreeDictApiResponse | null> {
     const key = word.toLowerCase().trim();
-    try {
-      const url = `${FREEDICT_BASE}/en/${encodeURIComponent(key)}?translations=true`;
-      this.logger.debug(`Fetching: ${url}`);
-      const res = await fetch(url);
-      if (res.status === 404) return null;
-      if (res.status === 429) {
-        const retryAfter = res.headers.get('retry-after');
-        const waitMs = retryAfter ? parseInt(retryAfter, 10) * 1000 : 5000;
-        this.logger.warn(`Rate limited, waiting ${waitMs}ms`);
-        await delay(waitMs);
-        const retryRes = await fetch(url);
-        if (!retryRes.ok) return null;
-        return (await retryRes.json()) as FreeDictApiResponse;
+    const url = `${FREEDICT_BASE}/en/${encodeURIComponent(key)}?translations=true`;
+    let lastError = 'fetch failed';
+    for (let attempt = 1; attempt <= 3; attempt++) {
+      try {
+        this.logger.debug(`Fetching: ${url} (attempt ${attempt})`);
+        const res = await fetch(url, { signal: AbortSignal.timeout(15000) });
+        if (res.status === 404) return null;
+        if (res.status === 429 || res.status >= 500) {
+          const retryAfter = Number.parseInt(res.headers.get('retry-after') ?? '', 10);
+          const waitMs = Number.isFinite(retryAfter) && retryAfter > 0 ? retryAfter * 1000 : 800 * attempt;
+          lastError = `FreeDictionaryAPI returned ${res.status}`;
+          this.logger.warn(`${lastError} for "${key}", retry ${attempt}/3`);
+          if (attempt < 3) await delay(waitMs);
+          continue;
+        }
+        if (!res.ok) {
+          this.logger.warn(`FreeDictionaryAPI returned ${res.status} for "${key}"`);
+          return null;
+        }
+        return (await res.json()) as FreeDictApiResponse;
+      } catch (err: any) {
+        lastError = err?.name === 'TimeoutError' || err?.name === 'AbortError'
+          ? 'request timeout'
+          : (err?.message ?? 'fetch failed');
+        this.logger.warn(`Fetch error for "${key}" (attempt ${attempt}/3): ${lastError}`);
+        if (attempt < 3) await delay(800 * attempt);
       }
-      if (!res.ok) {
-        this.logger.warn(`FreeDictionaryAPI returned ${res.status} for "${key}"`);
-        return null;
-      }
-      return (await res.json()) as FreeDictApiResponse;
-    } catch (err: any) {
-      this.logger.error(`Fetch error for "${key}": ${err.message}`);
-      return null;
     }
+    this.logger.error(`Fetch error for "${key}": ${lastError}`);
+    throw new Error(`词典请求失败：${key}（${lastError}）`);
+  }
+
+  /** 公开词典未收录时，生成一份可进入现有清洗/聚类流水线的原料。 */
+  async generateRawEntryWithAi(
+    word: string,
+    onUsage?: (usage: LlmUsage) => void,
+  ): Promise<FreeDictApiResponse | null> {
+    const key = word.toLowerCase().trim();
+    if (!key) return null;
+    const model = await this.getLlmModel();
+    const prompt = `You are writing a learner English dictionary entry.
+
+Headword: ${JSON.stringify(key)}
+
+Return ONLY JSON (no markdown):
+{
+  "entries": [
+    {
+      "partOfSpeech": "verb",
+      "ipaUk": "/.../",
+      "ipaUs": "/.../",
+      "forms": [{ "word": "past-form", "tags": ["past"] }],
+      "synonyms": ["..."],
+      "senses": [
+        {
+          "definition": "short English learner definition",
+          "examples": ["A natural sentence using the headword.", "Another sentence."],
+          "synonyms": ["..."]
+        }
+      ]
+    }
+  ]
+}
+
+Rules:
+1. Cover the common learner meanings only. Use 1-4 senses in total.
+2. partOfSpeech must be one of: noun, verb, adjective, adverb, pronoun, preposition, conjunction, interjection, determiner, article, phrase.
+3. Definitions must be English. Examples must be natural sentences that actually use the headword.
+4. IPA must be learner-friendly broad IPA wrapped in /.../. Use UK/RP for ipaUk and US/General American for ipaUs.
+5. If this is not a teachable English word or phrase, return {"entries":[]}.`;
+
+    for (let attempt = 1; attempt <= 2; attempt++) {
+      try {
+        const generation = await generateText({
+          model,
+          prompt,
+          temperature: 0,
+          maxOutputTokens: 1800,
+        });
+        if (generation.usage) {
+          onUsage?.({
+            promptTokens: generation.usage.inputTokens ?? 0,
+            completionTokens: generation.usage.outputTokens ?? 0,
+            totalTokens: generation.usage.totalTokens ?? 0,
+          });
+        }
+        const withoutFences = generation.text.replace(/```(?:json)?\s*/gi, '').trim();
+        const objectStart = withoutFences.indexOf('{');
+        const objectEnd = withoutFences.lastIndexOf('}');
+        const cleaned = objectStart >= 0 && objectEnd >= objectStart
+          ? withoutFences.slice(objectStart, objectEnd + 1)
+          : withoutFences;
+        const parsed = JSON.parse(cleaned) as {
+          entries?: Array<{
+            partOfSpeech?: string;
+            ipaUk?: string;
+            ipaUs?: string;
+            forms?: Array<{ word?: string; tags?: string[] }>;
+            synonyms?: string[];
+            senses?: Array<{ definition?: string; examples?: string[]; synonyms?: string[] }>;
+          }>;
+        };
+        const entries = (parsed.entries ?? []).flatMap((entry) => {
+          const partOfSpeech = String(entry.partOfSpeech ?? '').trim();
+          const senses = (entry.senses ?? []).flatMap((sense) => {
+            const definition = String(sense.definition ?? '').trim();
+            if (!definition) return [];
+            return [{
+              definition,
+              tags: [],
+              examples: (sense.examples ?? []).map((item) => String(item).trim()).filter(Boolean).slice(0, 3),
+              quotes: [],
+              synonyms: (sense.synonyms ?? []).map((item) => String(item).trim()).filter(Boolean),
+              antonyms: [],
+              translations: [],
+              subsenses: [],
+            }];
+          });
+          if (!partOfSpeech || !senses.length) return [];
+          const pronunciations = [
+            entry.ipaUk?.trim() ? { type: 'ipa', text: entry.ipaUk.trim(), tags: ['Received Pronunciation'] } : null,
+            entry.ipaUs?.trim() ? { type: 'ipa', text: entry.ipaUs.trim(), tags: ['General American'] } : null,
+          ].filter((item): item is { type: string; text: string; tags: string[] } => Boolean(item));
+          return [{
+            language: { code: 'en', name: 'English' },
+            partOfSpeech,
+            pronunciations,
+            forms: (entry.forms ?? []).flatMap((form) => {
+              const formWord = String(form.word ?? '').trim();
+              return formWord ? [{ word: formWord, tags: Array.isArray(form.tags) ? form.tags.map(String) : [] }] : [];
+            }),
+            senses,
+            synonyms: (entry.synonyms ?? []).map((item) => String(item).trim()).filter(Boolean),
+            antonyms: [],
+          }];
+        });
+        if (!entries.length) {
+          this.logger.warn(`AI dictionary generation returned no senses for "${key}"`);
+          return null;
+        }
+        this.logger.log(`AI generated dictionary raw entry for "${key}": ${entries.length} POS entries`);
+        return {
+          word: key,
+          entries,
+          source: { url: '', license: { name: 'AI generated', url: '' } },
+        };
+      } catch (err: any) {
+        this.logger.warn(`AI dictionary generation failed for "${key}" (attempt ${attempt}/2): ${err.message}`);
+        if (attempt === 2) return null;
+      }
+    }
+    return null;
   }
 
   // ════════════════════════════════════════════════════════════
@@ -798,7 +927,7 @@ Rules:
   // Stage 3: Example Cleaning
   // ════════════════════════════════════════════════════════════
 
-  cleanExamples(buckets: SenseBuckets): void {
+  cleanExamples(buckets: SenseBuckets, source: CleanedExample['source'] = 'wiktionary'): void {
     const pre1950Regex = /\b(1[5-9]\d{2})\b/;
     const authorLineRegex = /^[A-Z][a-z]+,\s+[A-Z]/;
 
@@ -837,7 +966,7 @@ Rules:
           cleaned.push({
             en: ex.trim(),
             zh: '',
-            source: 'wiktionary',
+            source,
             relevance,
           });
         }

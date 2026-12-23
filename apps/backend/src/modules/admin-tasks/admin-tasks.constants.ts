@@ -22,6 +22,7 @@ export const LIBRARY_FIELD_LABEL = {
   definition: '英文释义',
   pronunciation: '音标与发音',
   difficulty: '难度',
+  dictionary: '词典',
 } as const;
 export const CONTENT_PREPARE_JOB = 'learning-package-content-prepare';
 export const WARMUP_PIPELINE_GENERATE_JOB = 'warmup-pipeline-generate';

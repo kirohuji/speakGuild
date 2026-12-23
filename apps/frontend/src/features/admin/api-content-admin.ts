@@ -914,6 +914,7 @@ export interface VocabularyFull {
   tags?: string[];
   examples?: any; description?: string | null;
   difficulty: string; sortOrder: number;
+  inDictionary?: boolean;
 }
 
 export interface ChunkFull {

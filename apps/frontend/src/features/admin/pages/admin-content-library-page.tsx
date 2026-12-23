@@ -3,8 +3,8 @@ import { useSearchParams } from 'react-router-dom'
 import { readQueryInt, readQueryText } from '@/features/admin/lib/admin-query'
 import {
   Search, Plus, Trash2, Edit3, BookOpen, Sparkles, Loader2,
-  Type, Code2, ChevronLeft, ChevronRight, Play, Pause, Upload, Globe, Volume2,
-  AlertTriangle, X, RefreshCw, ChevronDown, SlidersHorizontal, Database,
+  Type, Code2, ChevronLeft, ChevronRight, Play, Pause, Upload, Volume2,
+  AlertTriangle, X, RefreshCw, ChevronDown, Database,
 } from 'lucide-react'
 import { Button } from '@/components/ui/button'
 import { Input } from '@/components/ui/input'
@@ -24,6 +24,7 @@ import { Tooltip, TooltipContent, TooltipProvider, TooltipTrigger } from '@/comp
 import { toast } from 'sonner'
 import { AdminPagination } from '../components/admin-pagination'
 import * as api from '../api-content-admin'
+import { adminTasksApi } from '../api-admin-tasks'
 import { listAiProviders, type AiProviderItem } from '../api-ai-models'
 import { DictionaryPreview } from '../components/dictionary-preview'
 import { LibraryScopeBar, type LibraryPackageTypeFilter } from '../components/library-scope-bar'
@@ -33,6 +34,7 @@ import { contentExperienceAdminApi, type PackageGroup } from '../api-content-exp
 import { getDictionaryEntry } from '../api-dictionary'
 import type { DictionaryEntry } from '../api-dictionary'
 import { synthesizeAsset } from '@/lib/tts-api'
+import { WordMeaningLines } from '@/features/learning/components/word-meaning-lines'
 
 const DIFFICULTIES = ['L1', 'L2', 'L3', 'L4', 'L5']
 const DIFFICULTY_COLORS: Record<string, string> = {
@@ -52,6 +54,22 @@ function readPronunciationStatus(value: string | null): LibraryPronunciationStat
 function batchModeText(mode: LibraryBatchMode, usage: 'badge' | 'task') {
   if (usage === 'badge') return mode === 'fill' ? '缺失' : mode === 'normalize' ? '不规范' : '可重新生成'
   return mode === 'fill' ? '补全' : mode === 'normalize' ? '检查规范' : '重新生成'
+}
+
+async function reloadAfterLibraryTask(taskId: string, load: () => void | Promise<void>) {
+  for (let attempt = 0; attempt < 90; attempt++) {
+    try {
+      const task = await adminTasksApi.get(taskId)
+      if (task.status === 'completed' || task.status === 'failed' || task.status === 'canceled') {
+        await load()
+        return
+      }
+    } catch {
+      return
+    }
+    await new Promise((resolve) => setTimeout(resolve, 1000))
+  }
+  await load()
 }
 
 async function getActiveTtsProvider() {
@@ -532,7 +550,7 @@ export function AdminContentLibraryPage() {
   }
 
   return (
-    <div className="flex flex-col gap-4">
+    <div className="flex flex-col gap-3">
       <h1 className="text-xl font-bold tracking-tight">内容语料库</h1>
 
       <LibraryScopeBar
@@ -572,7 +590,7 @@ export function AdminContentLibraryPage() {
           <TabsTrigger value="patterns"><Code2 className="mr-1.5 size-4" />句式 Pattern</TabsTrigger>
         </TabsList>
 
-        <TabsContent value="vocabularies" className="mt-4 flex flex-col gap-4">
+        <TabsContent value="vocabularies" className="mt-3 flex flex-col gap-3">
           <VocabularyTab scope={scope} />
         </TabsContent>
         <TabsContent value="chunks" className="mt-4 flex flex-col gap-4">
@@ -627,13 +645,15 @@ function VocabularyTab({ scope }: { scope: LibraryScope }) {
     catch { setData(null) }
     finally { setLoading(false) }
   }, [search, matchType, difficulty, tag, pronunciationStatus, screen, scope.sceneId, scope.topicId, page, pageSize])
+  const loadRef = useRef(load)
+  loadRef.current = load
 
   useScopedLibraryLoad(scope, page, setPage, load)
   useEffect(() => { void loadTags() }, [loadTags])
 
   const totalPages = data?.totalPages ?? 1
   const screenFieldLabel: Record<LibraryBatchField, string> = {
-    meaning: '中文释义', description: '讲解', examples: '例句', definition: '英文释义', pronunciation: '音标与发音', difficulty: '难度',
+    meaning: '中文释义', description: '讲解', examples: '例句', definition: '英文释义', pronunciation: '音标与发音', difficulty: '难度', dictionary: '词典',
   }
   const screenLabel = screen
     ? `${batchModeText(screen.mode, 'badge')}：${screen.fields.map((field) => screenFieldLabel[field]).join('、')}`
@@ -656,8 +676,6 @@ function VocabularyTab({ scope }: { scope: LibraryScope }) {
   const taskToast = (message: string) => toast.success(message, {
     action: { label: '查看任务', onClick: openTasks },
   })
-
-  const [screenOpen, setScreenOpen] = useState(false)
 
   const syncOxfordTags = async () => {
     try {
@@ -685,8 +703,11 @@ function VocabularyTab({ scope }: { scope: LibraryScope }) {
 
   const submitVocabularyBatch = async (mode: LibraryBatchMode, fields: LibraryBatchField[]) => {
     try {
-      await api.enqueueLibraryFieldBatch('vocabulary', { ...vocabularyScope, mode, fields })
+      const { taskId } = await api.enqueueLibraryFieldBatch('vocabulary', { ...vocabularyScope, mode, fields })
+      setScreen({ mode, fields })
+      setPage(1)
       taskToast(`已创建词汇${batchModeText(mode, 'task')}任务（${filteredCount} 条）`)
+      void reloadAfterLibraryTask(taskId, () => loadRef.current())
     } catch (err: any) { toast.error(err?.message || '创建批量任务失败') }
   }
 
@@ -708,11 +729,11 @@ function VocabularyTab({ scope }: { scope: LibraryScope }) {
 
   return (
     <>
-      <div className="flex flex-col gap-3">
-        <div className="flex flex-wrap items-center gap-3">
-          <div className="relative min-w-[220px] flex-1 sm:max-w-xs">
+      <div className="flex flex-col gap-2">
+        <div className="flex flex-wrap items-center gap-2">
+          <div className="relative min-w-[200px] flex-1 sm:max-w-xs">
             <Search className="absolute left-3 top-1/2 -translate-y-1/2 size-4 text-muted-foreground" />
-            <Input className="pl-9" placeholder="搜索词汇..." value={search}
+            <Input className="h-8 pl-9" placeholder="搜索词汇..." value={search}
               onChange={(e) => updateList({ q: e.target.value, page: 1 })} />
           </div>
           <ToggleGroup type="single" size="sm" variant="outline" value={matchType}
@@ -720,11 +741,11 @@ function VocabularyTab({ scope }: { scope: LibraryScope }) {
             <ToggleGroupItem value="fuzzy" title="包含关键字即命中">模糊</ToggleGroupItem>
             <ToggleGroupItem value="exact" title="单词或释义完全一致才命中">精确</ToggleGroupItem>
           </ToggleGroup>
-          <Select value={difficulty} onChange={(e) => updateList({ difficulty: e.target.value, page: 1 })} className="w-28">
+          <Select value={difficulty} onChange={(e) => updateList({ difficulty: e.target.value, page: 1 })} className="h-8 w-28">
             <option value="">全部等级</option>
             {DIFFICULTIES.map(d => <option key={d} value={d}>{d}</option>)}
           </Select>
-          <Select value={tag} onChange={(e) => updateList({ tag: e.target.value, page: 1 })} className="w-44">
+          <Select value={tag} onChange={(e) => updateList({ tag: e.target.value, page: 1 })} className="h-8 w-44">
             <option value="">全部标签</option>
             <option value="oxford-5k">oxford-5k</option>
             {availableTags
@@ -733,7 +754,7 @@ function VocabularyTab({ scope }: { scope: LibraryScope }) {
                 <option key={item.tag} value={item.tag}>{item.tag}（{item.count}）</option>
               ))}
           </Select>
-          <Select value={pronunciationStatus} onChange={(e) => updateList({ pronunciation: e.target.value, page: 1 })} className="w-40">
+          <Select value={pronunciationStatus} onChange={(e) => updateList({ pronunciation: e.target.value, page: 1 })} className="h-8 w-40">
             <option value="">全部发音状态</option>
             <option value="incomplete">音标或发音缺失</option>
             <option value="missing-phonetic">缺音标（美/英任一）</option>
@@ -749,14 +770,9 @@ function VocabularyTab({ scope }: { scope: LibraryScope }) {
             </Badge>
           )}
         </div>
-        <div className="flex flex-wrap justify-end gap-2">
+        <div className="flex flex-wrap justify-end gap-1.5">
           <TooltipProvider delayDuration={250}>
-            <ActionTooltip title="筛查问题" description="和批量处理同一套字段、同一套规则。只过滤列表，不创建任务。">
-              <Button size="sm" variant="outline" onClick={() => setScreenOpen(true)}>
-                <SlidersHorizontal data-icon="inline-start" />筛查问题
-              </Button>
-            </ActionTooltip>
-            <ActionTooltip title="批量处理" description="勾选中文释义、讲解、例句、英文释义、音标与发音、难度，再选择补全缺失或重新生成。只改勾选的字段，并处理当前筛选的全部命中记录。">
+            <ActionTooltip title="批量处理" description="勾选字段并选择补全缺失、重新生成或检查规范。可以先筛查列表，确认后再执行。只改勾选的字段。">
               <Button size="sm" variant="outline" onClick={() => setBatchOpen(true)}>
                 <Sparkles data-icon="inline-start" />批量处理
               </Button>
@@ -795,39 +811,52 @@ function VocabularyTab({ scope }: { scope: LibraryScope }) {
       </div>
 
       <Card>
-        <CardHeader className="pb-2"><CardTitle className="text-base">词汇列表 {data && <span className="ml-2 text-sm font-normal text-muted-foreground">共 {data.total} 个</span>}</CardTitle></CardHeader>
+        <CardHeader className="px-3 py-2"><CardTitle className="text-sm">词汇列表 {data && <span className="ml-2 text-xs font-normal text-muted-foreground">共 {data.total} 个</span>}</CardTitle></CardHeader>
         <CardContent className="p-0">
-          {loading ? <div className="space-y-2 p-4">{Array.from({ length: 5 }).map((_, i) => <Skeleton key={i} className="h-12 w-full" />)}</div>
+          {loading ? <div className="space-y-1 p-3">{Array.from({ length: 5 }).map((_, i) => <Skeleton key={i} className="h-8 w-full" />)}</div>
           : !data || data.items.length === 0 ? <div className="flex flex-col items-center py-12 text-muted-foreground"><BookOpen className="mb-3 size-10 text-muted-foreground/40" /><p>{emptyLibraryText('词汇', scope)}</p></div>
           : <div className="overflow-x-auto">
             <table className="w-full text-sm">
               <thead><tr className="border-b border-border/60 text-left text-muted-foreground">
-                <th className="pb-2.5 px-4 font-medium">单词</th>
-                <th className="pb-2.5 px-4 font-medium">释义</th>
-                <th className="pb-2.5 px-4 font-medium hidden md:table-cell">音标</th>
-                <th className="pb-2.5 px-4 font-medium hidden lg:table-cell">等级</th>
-                <th className="pb-2.5 px-4 text-right font-medium">操作</th>
+                <th className="w-px whitespace-nowrap px-3 py-1 font-medium">单词</th>
+                <th className="w-px px-3 py-1 font-medium">释义</th>
+                <th className="w-px whitespace-nowrap px-3 py-1 font-medium">词典</th>
+                <th className="w-px whitespace-nowrap px-3 py-1 text-right font-medium">操作</th>
               </tr></thead>
               <tbody>
                 {data.items.map(v => (
                   <tr key={v.id} className="border-b border-border/40 last:border-0 hover:bg-muted/30">
-                    <td className="py-2.5 px-4 font-english font-medium">{v.word}</td>
-                    <td className="py-2.5 px-4 text-muted-foreground truncate max-w-[200px]">{v.meaning}</td>
-                    <td className="hidden px-4 py-2.5 font-ipa text-xs text-muted-foreground md:table-cell">{v.phoneticUs || '-'}</td>
-                    <td className="py-2.5 px-4 hidden lg:table-cell">
-                      <Badge className={DIFFICULTY_COLORS[v.difficulty] ?? 'bg-muted text-muted-foreground'}>{v.difficulty}</Badge>
+                    <td className="w-px whitespace-nowrap px-3 py-1 align-middle">
+                      <div className="flex w-max max-w-[14rem] flex-col">
+                        <div className="flex items-center gap-1.5">
+                          <span className="font-english text-[13px] font-medium leading-4">{v.word}</span>
+                          <Badge className={`h-4 px-1 text-[10px] leading-none ${DIFFICULTY_COLORS[v.difficulty] ?? 'bg-muted text-muted-foreground'}`}>{v.difficulty}</Badge>
+                        </div>
+                        <div className="font-ipa text-[11px] leading-3.5 text-muted-foreground">
+                          <div><span className="mr-1 font-sans text-[10px] text-muted-foreground/70">美式</span>{v.phoneticUs || '-'}</div>
+                          <div><span className="mr-1 font-sans text-[10px] text-muted-foreground/70">英式</span>{v.phoneticUk || '-'}</div>
+                        </div>
+                      </div>
                     </td>
-                    <td className="py-2.5 px-4 text-right">
-                      <div className="flex justify-end gap-1">
-                        <Button size="icon" variant="ghost" className="size-8" title="AI 富化"
-                          onClick={async () => { await api.enrichVocabulary(v.id); toast.success('富化完成'); load() }}>
-                          <Sparkles className="size-3.5" />
-                        </Button>
-                        <Button size="icon" variant="ghost" className="size-8"
+                    <td className="w-px px-3 py-1 align-middle">
+                      <div className="w-[16rem] max-w-[16rem] whitespace-normal">
+                        {v.meaning?.trim()
+                          ? <WordMeaningLines meaning={v.meaning} compact maxLines={3} />
+                          : <span className="text-muted-foreground">-</span>}
+                      </div>
+                    </td>
+                    <td className="w-px whitespace-nowrap px-3 py-1 align-middle">
+                      {v.inDictionary
+                        ? <span className="text-[11px] text-muted-foreground">有</span>
+                        : <span className="text-[11px] text-destructive">无</span>}
+                    </td>
+                    <td className="w-px whitespace-nowrap px-2 py-1 text-right align-middle">
+                      <div className="flex justify-end">
+                        <Button size="icon" variant="ghost" className="size-6"
                           onClick={() => { setEditing(v); setDialogOpen(true) }}>
                           <Edit3 className="size-3.5" />
                         </Button>
-                        <Button size="icon" variant="ghost" className="size-8 text-destructive"
+                        <Button size="icon" variant="ghost" className="size-6 text-destructive"
                           onClick={async () => { if (confirm(`删除 "${v.word}"？`)) { await api.deleteLibraryVocabulary(v.id); load() } }}>
                           <Trash2 className="size-3.5" />
                         </Button>
@@ -838,7 +867,7 @@ function VocabularyTab({ scope }: { scope: LibraryScope }) {
               </tbody>
             </table>
           </div>}
-          <AdminPagination total={data?.total ?? 0} page={Math.min(page, totalPages)} pageSize={pageSize}
+          <AdminPagination className="gap-2 px-3 py-1.5" total={data?.total ?? 0} page={Math.min(page, totalPages)} pageSize={pageSize}
             onPageChange={setPage} onPageSizeChange={(s) => updateList({ pageSize: s, page: 1 })} />
         </CardContent>
       </Card>
@@ -847,21 +876,12 @@ function VocabularyTab({ scope }: { scope: LibraryScope }) {
         open={batchOpen}
         onOpenChange={setBatchOpen}
         title="批量处理词汇"
-        fields={['meaning', 'description', 'examples', 'definition', 'pronunciation', 'difficulty']}
+        fields={['meaning', 'description', 'examples', 'definition', 'pronunciation', 'difficulty', 'dictionary']}
         fillHints={{ description: '只要不是「核心含义 / 用法提示 / 易错点 / 常见搭配」这套标准格式，就重新生成。' }}
         matchedCount={filteredCount}
         screenedSelection={screen}
+        onScreen={(mode, fields) => { setScreen({ mode, fields }); setPage(1) }}
         onSubmit={submitVocabularyBatch}
-      />
-      <LibraryFieldBatchDialog
-        open={screenOpen}
-        onOpenChange={setScreenOpen}
-        title="筛查词汇问题"
-        purpose="screen"
-        fields={['meaning', 'description', 'examples', 'definition', 'pronunciation', 'difficulty']}
-        fillHints={{ description: '为空，或没有写全「核心含义 / 用法提示 / 易错点 / 常见搭配」的讲解。' }}
-        matchedCount={filteredCount}
-        onSubmit={async (mode, fields) => { setScreen({ mode, fields }); setPage(1) }}
       />
       <VocabularyDialog open={dialogOpen} onClose={() => setDialogOpen(false)}
         edit={editing} items={data?.items ?? []} onSaved={load} />
@@ -892,6 +912,8 @@ function ChunkTab({ scope }: { scope: LibraryScope }) {
     catch { setData(null) }
     finally { setLoading(false) }
   }, [search, difficulty, scope.sceneId, scope.topicId, screen, page, pageSize])
+  const loadRef = useRef(load)
+  loadRef.current = load
 
   useScopedLibraryLoad(scope, page, setPage, load)
 
@@ -906,13 +928,15 @@ function ChunkTab({ scope }: { scope: LibraryScope }) {
   }
   const filteredCount = data?.total ?? 0
   const [batchOpen, setBatchOpen] = useState(false)
-  const [screenOpen, setScreenOpen] = useState(false)
   const submitBatch = async (mode: LibraryBatchMode, fields: LibraryBatchField[]) => {
     try {
-      await api.enqueueLibraryFieldBatch('chunk', { ...textScope, mode, fields })
+      const { taskId } = await api.enqueueLibraryFieldBatch('chunk', { ...textScope, mode, fields })
+      setScreen({ mode, fields })
+      setPage(1)
       toast.success(`已创建句块${batchModeText(mode, 'task')}任务（${filteredCount} 条）`, {
         action: { label: '查看任务', onClick: () => window.location.hash = '#/admin/tasks' },
       })
+      void reloadAfterLibraryTask(taskId, () => loadRef.current())
     } catch (err: any) { toast.error(err?.message || '创建批量任务失败') }
   }
 
@@ -941,12 +965,7 @@ function ChunkTab({ scope }: { scope: LibraryScope }) {
         </div>
         <div className="flex flex-wrap justify-end gap-2">
           <TooltipProvider delayDuration={250}>
-            <ActionTooltip title="筛查问题" description="和批量处理同一套字段、同一套规则。只过滤列表，不创建任务。">
-              <Button size="sm" variant="outline" onClick={() => setScreenOpen(true)}>
-                <SlidersHorizontal data-icon="inline-start" />筛查问题
-              </Button>
-            </ActionTooltip>
-            <ActionTooltip title="批量处理" description="勾选中文释义、讲解、例句，再选择补全缺失或重新生成。讲解的重新生成只对齐已有排版。处理当前筛选的全部句块。">
+            <ActionTooltip title="批量处理" description="勾选字段并选择补全缺失、重新生成或检查规范。可以先筛查列表，确认后再执行。检查规范只做本地整理，不调用 AI。">
               <Button size="sm" variant="outline" onClick={() => setBatchOpen(true)}>
                 <Sparkles data-icon="inline-start" />批量处理
               </Button>
@@ -1012,16 +1031,8 @@ function ChunkTab({ scope }: { scope: LibraryScope }) {
         fields={['meaning', 'description', 'examples']}
         matchedCount={filteredCount}
         screenedSelection={screen}
+        onScreen={(mode, fields) => { setScreen({ mode, fields }); setPage(1) }}
         onSubmit={submitBatch}
-      />
-      <LibraryFieldBatchDialog
-        open={screenOpen}
-        onOpenChange={setScreenOpen}
-        title="筛查句块问题"
-        purpose="screen"
-        fields={['meaning', 'description', 'examples']}
-        matchedCount={filteredCount}
-        onSubmit={async (mode, fields) => { setScreen({ mode, fields }); setPage(1) }}
       />
       <ChunkDialog open={dialogOpen} onClose={() => setDialogOpen(false)} edit={editing} onSaved={load} />
     </>
@@ -1053,6 +1064,8 @@ function PatternTab({ scope }: { scope: LibraryScope }) {
     catch { setData(null) }
     finally { setLoading(false) }
   }, [search, difficulty, scope.sceneId, scope.topicId, screen, page, pageSize])
+  const loadRef = useRef(load)
+  loadRef.current = load
 
   useScopedLibraryLoad(scope, page, setPage, load)
 
@@ -1067,13 +1080,15 @@ function PatternTab({ scope }: { scope: LibraryScope }) {
   }
   const filteredCount = data?.total ?? 0
   const [batchOpen, setBatchOpen] = useState(false)
-  const [screenOpen, setScreenOpen] = useState(false)
   const submitBatch = async (mode: LibraryBatchMode, fields: LibraryBatchField[]) => {
     try {
-      await api.enqueueLibraryFieldBatch('pattern', { ...textScope, mode, fields })
+      const { taskId } = await api.enqueueLibraryFieldBatch('pattern', { ...textScope, mode, fields })
+      setScreen({ mode, fields })
+      setPage(1)
       toast.success(`已创建句式${batchModeText(mode, 'task')}任务（${filteredCount} 条）`, {
         action: { label: '查看任务', onClick: () => window.location.hash = '#/admin/tasks' },
       })
+      void reloadAfterLibraryTask(taskId, () => loadRef.current())
     } catch (err: any) { toast.error(err?.message || '创建批量任务失败') }
   }
 
@@ -1117,12 +1132,7 @@ function PatternTab({ scope }: { scope: LibraryScope }) {
         </div>
         <div className="flex flex-wrap justify-end gap-2">
           <TooltipProvider delayDuration={250}>
-            <ActionTooltip title="筛查问题" description="和批量处理同一套字段、同一套规则。只过滤列表，不创建任务。">
-              <Button size="sm" variant="outline" onClick={() => setScreenOpen(true)}>
-                <SlidersHorizontal data-icon="inline-start" />筛查问题
-              </Button>
-            </ActionTooltip>
-            <ActionTooltip title="批量处理" description="勾选中文释义、讲解、例句，再选择补全缺失或重新生成。讲解的重新生成只对齐已有排版。处理当前筛选的全部句式。">
+            <ActionTooltip title="批量处理" description="勾选字段并选择补全缺失、重新生成或检查规范。可以先筛查列表，确认后再执行。检查规范只做本地整理，不调用 AI。">
               <Button size="sm" variant="outline" onClick={() => setBatchOpen(true)}>
                 <Sparkles data-icon="inline-start" />批量处理
               </Button>
@@ -1188,16 +1198,8 @@ function PatternTab({ scope }: { scope: LibraryScope }) {
         fields={['meaning', 'description', 'examples']}
         matchedCount={filteredCount}
         screenedSelection={screen}
+        onScreen={(mode, fields) => { setScreen({ mode, fields }); setPage(1) }}
         onSubmit={submitBatch}
-      />
-      <LibraryFieldBatchDialog
-        open={screenOpen}
-        onOpenChange={setScreenOpen}
-        title="筛查句式问题"
-        purpose="screen"
-        fields={['meaning', 'description', 'examples']}
-        matchedCount={filteredCount}
-        onSubmit={async (mode, fields) => { setScreen({ mode, fields }); setPage(1) }}
       />
       <PatternDialog open={dialogOpen} onClose={() => setDialogOpen(false)} edit={editing} onSaved={load} />
       <Dialog open={Boolean(deleteTarget)} onOpenChange={(open) => { if (!open && !deleting) setDeleteTarget(null) }}>
@@ -1231,7 +1233,6 @@ export function VocabularyDialog({ open, onClose, edit, items, onSaved }: {
 }) {
   const [form, setForm] = useState<any>({})
   const [saving, setSaving] = useState(false)
-  const [enriching, setEnriching] = useState(false)
   const [dictLoading, setDictLoading] = useState(false)
   const [pronunciationSyncing, setPronunciationSyncing] = useState(false)
   const pronunciationSyncRequest = useRef(0)
@@ -1424,12 +1425,8 @@ export function VocabularyDialog({ open, onClose, edit, items, onSaved }: {
     }
   }
 
-  // 统一富化：词典条目（dictionary_entry，缓存 miss 时后台自动跑流水线生成）+ AI 补全
-  const handleDictionaryLookup = async ({
-    source = '词典+AI',
-    includeDescription = true,
-    descriptionDraft = '',
-  }: { source?: string; includeDescription?: boolean; descriptionDraft?: string } = {}) => {
+  // 重生成学习版：词典作证据，AI 写出学习版释义、例句和讲解
+  const handleRegenerateLearner = async () => {
     if (!form.word?.trim()) return
     setDictLoading(true)
     try {
@@ -1460,7 +1457,7 @@ export function VocabularyDialog({ open, onClose, edit, items, onSaved }: {
       )
       const examples = dictExamples.slice(0, 5)
 
-      // AI 补全：中文释义 / 讲解 / 难度 / 例句缺口
+      // AI 写出学习版：中文释义 / 讲解 / 难度 / 例句
       let aiResult: any = null
       try {
         const { aiEnrichVocabulary } = await import('../api-content-admin')
@@ -1470,7 +1467,7 @@ export function VocabularyDialog({ open, onClose, edit, items, onSaved }: {
           examples: examples.map((e: any) => ({ en: e.en })),
           phoneticUs: us?.ipa,
           phoneticUk: uk?.ipa,
-          descriptionDraft: descriptionDraft || undefined,
+          descriptionDraft: form.description?.trim() || undefined,
         })
       } catch { /* AI 失败不影响词典字段 */ }
 
@@ -1484,58 +1481,13 @@ export function VocabularyDialog({ open, onClose, edit, items, onSaved }: {
         partOfSpeech: aiResult?.learnerDefinitions?.[0]?.split(':')[0]?.trim() || pos,
         examples: aiResult?.generatedExamples?.length ? aiResult.generatedExamples : examples,
       }
-      if (includeDescription && aiResult?.description) diffFields.description = aiResult.description
+      if (aiResult?.description) diffFields.description = aiResult.description
       diffFields.meaning = aiResult?.meaning || deriveMeaning(defs.join('; '))
       if (aiResult?.difficulty) diffFields.difficulty = aiResult.difficulty
 
-      showDiff(source, diffFields)
+      showDiff('重生成学习版预览', diffFields)
     } catch { toast.error('词典查询失败') }
     finally { setDictLoading(false) }
-  }
-
-  // AI 补全：中文释义 / 讲解 / 难度（基于已有词典字段）
-  const handleAiEnrich = async () => {
-    if (!form.word?.trim()) return
-    setEnriching(true)
-    try {
-      const { aiEnrichVocabulary } = await import('../api-content-admin')
-
-      // Parse current definitions from the semicolon-separated string
-      const defs = (form.definitionEn ?? '').split('; ').filter(Boolean)
-      const exs: { en: string }[] = (form.examples ?? []).map((e: any) => ({ en: e.en }))
-
-      if (!defs.length && !exs.length) { toast.info('请先查词典获取英文释义'); return }
-
-      const result = await aiEnrichVocabulary({
-        word: form.word.trim(),
-        definitions: defs,
-        examples: exs,
-        phoneticUs: form.phoneticUs || undefined,
-        phoneticUk: form.phoneticUk || undefined,
-      })
-
-      // Merge definition translations back (format: "POS: def  [zh]")
-      const defsWithZh = defs.map((d, i) => {
-        const zh = result.definitionTranslations[i] ?? ''
-        return zh ? `${d}  [${zh}]` : d
-      }).join('; ')
-
-      // AI 生成的新例句（替换现有例句）
-      const newExamples = result.generatedExamples?.length
-        ? result.generatedExamples
-        : (form.examples ?? [])
-
-      const diffFields: Record<string, any> = {
-        definitionEn: result.learnerDefinitions?.length ? result.learnerDefinitions.join('; ') : defsWithZh,
-        description: result.description,
-        examples: newExamples,
-        meaning: result.meaning || deriveMeaning(defsWithZh),
-      }
-      if (result.difficulty) diffFields.difficulty = result.difficulty
-
-      showDiff('AI 补全', diffFields)
-    } catch { toast.error('AI 补全失败') }
-    finally { setEnriching(false) }
   }
 
   // Audio playback
@@ -1625,7 +1577,7 @@ export function VocabularyDialog({ open, onClose, edit, items, onSaved }: {
       <DialogContent className="max-w-6xl max-h-[90vh] overflow-y-auto">
         <DialogHeader>
           <DialogTitle>{edit ? `编辑词汇 (${currentIdx + 1}/${items.length})` : '新增词汇'}</DialogTitle>
-          <DialogDescription>统一词典数据流：词典条目（音标/释义/例句）+ AI 补全（中文释义/讲解/难度）</DialogDescription>
+          <DialogDescription>重生成学习版会先取词典证据，再由 AI 写出学习版释义、例句和讲解。确认差异后保存。</DialogDescription>
         </DialogHeader>
         <div className="space-y-4">
           {/* Word + Meaning */}
@@ -1644,7 +1596,7 @@ export function VocabularyDialog({ open, onClose, edit, items, onSaved }: {
           <div className="flex flex-wrap items-center justify-between gap-2">
             <p className="text-sm text-muted-foreground">从词典同步当前单词的英美音标与音频，保存后生效。</p>
             <Button type="button" size="sm" variant="outline" onClick={handlePronunciationSync}
-              disabled={!form.word?.trim() || pronunciationSyncing || dictLoading || enriching || !!ttsGenerating || saving}
+              disabled={!form.word?.trim() || pronunciationSyncing || dictLoading || !!ttsGenerating || saving}
               aria-busy={pronunciationSyncing}>
               {pronunciationSyncing ? <Loader2 data-icon="inline-start" className="animate-spin" /> : <Volume2 data-icon="inline-start" />}
               {pronunciationSyncing ? '同步中…' : '同步词典音标与发音'}
@@ -1973,28 +1925,12 @@ export function VocabularyDialog({ open, onClose, edit, items, onSaved }: {
                 onClick={() => navigate(1)}>
                 <ChevronRight className="size-4" />
               </Button>
-              {/* 富化按钮：词典+AI 一键，AI 补全 */}
-              <Button variant="outline" size="sm" onClick={() => handleDictionaryLookup()}
-                disabled={dictLoading || pronunciationSyncing || !form.word?.trim()}>
-                {dictLoading ? <Loader2 className="mr-1 size-3.5 animate-spin" /> : <Globe className="mr-1 size-3.5" />}
-                {dictLoading ? '处理中...' : '词典+AI 富化'}
-              </Button>
-              <Button variant="outline" size="sm"
-                disabled={enriching || pronunciationSyncing || !form.word?.trim() || !form.definitionEn?.trim()}
-                onClick={handleAiEnrich}>
-                {enriching ? <Loader2 className="mr-1 size-3.5 animate-spin" /> : <Sparkles className="mr-1 size-3.5" />}
-                AI 补全
-              </Button>
               <Button variant="outline" size="sm"
                 title="重新生成学习版释义、例句和讲解。确认差异后才会写入。"
                 disabled={dictLoading || pronunciationSyncing || !form.word?.trim()}
-                onClick={() => handleDictionaryLookup({
-                  source: '重生成学习版预览',
-                  includeDescription: true,
-                  descriptionDraft: form.description ?? '',
-                })}>
+                onClick={() => void handleRegenerateLearner()}>
                 {dictLoading ? <Loader2 className="mr-1 size-3.5 animate-spin" /> : <RefreshCw className="mr-1 size-3.5" />}
-                重生成学习版
+                {dictLoading ? '处理中...' : '重生成学习版'}
               </Button>
             </div>
             {/* Right: cancel + save */}

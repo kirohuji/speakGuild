@@ -88,7 +88,7 @@ it.each(['word', 'chunk', 'pattern'])('routes backend field regeneration for %s 
   const regenerate = vi.fn(async () => ({ description }))
   const ai = { regenerateLearningFields: regenerate, enrichVocabulary: vi.fn(), enrichChunk: vi.fn(), enrichPattern: vi.fn() }
   const service = new LibraryFieldBatchService({ vocabulary: delegate, chunk: delegate, sentencePattern: delegate } as any,
-    { isCanceled: async () => false } as any, ai as any)
+    { isCanceled: async () => false } as any, ai as any, { prepareVocabularyDictionary: vi.fn() } as any)
   const errors: any[] = []
   const method = kind === 'word' ? 'processVocabularies' : kind === 'chunk' ? 'processChunks' : 'processPatterns'
   const result = await service[method]('task', ['id'], 'regenerate', new Set(['description']), {}, errors, true)

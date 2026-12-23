@@ -1,7 +1,14 @@
 import { alignDescriptionLayout, descriptionHasCanonicalLayout, descriptionHasLayoutDefect } from '../../admin/description-layout';
 import { vocabularyMeaningMissingPosPrefix } from '../../admin/vocabulary-meaning.util';
+import {
+  definitionNeedsNormalize,
+  difficultyNeedsNormalize,
+  examplesNeedNormalize,
+  meaningNeedsNormalize,
+  pronunciationNeedsNormalize,
+} from './library-field-normalize';
 
-export const VOCABULARY_SCREEN_FIELDS = ['meaning', 'description', 'examples', 'definition', 'pronunciation', 'difficulty'] as const;
+export const VOCABULARY_SCREEN_FIELDS = ['meaning', 'description', 'examples', 'definition', 'pronunciation', 'difficulty', 'dictionary'] as const;
 export const TEXT_SCREEN_FIELDS = ['meaning', 'description', 'examples'] as const;
 export type ScreenField = typeof VOCABULARY_SCREEN_FIELDS[number];
 export type ScreenMode = 'fill' | 'regenerate' | 'normalize';
@@ -24,7 +31,7 @@ export function parseScreenFields(value: unknown, allowed: readonly ScreenField[
 }
 
 export function meaningNeedsWork(meaning: string | null | undefined, mode: ScreenMode, kind: 'vocabulary' | 'text'): boolean {
-  if (mode === 'normalize') return false;
+  if (mode === 'normalize') return meaningNeedsNormalize(meaning, kind);
   const text = meaning ?? '';
   const placeholder = isPlaceholderMeaning(text);
   if (kind === 'text') {
@@ -53,23 +60,28 @@ export function descriptionNeedsWork(description: string | null | undefined, mod
 }
 
 export function examplesNeedWork(value: unknown, mode: ScreenMode): boolean {
-  if (mode === 'normalize') return false;
+  if (mode === 'normalize') return examplesNeedNormalize(value);
   const examples = Array.isArray(value) ? value as ExampleLike[] : [];
   const missing = examples.length === 0 || examples.some((example) => !example?.zh?.trim());
   return mode === 'fill' ? missing : examples.length > 0;
 }
 
 export function definitionNeedsWork(definitionEn: string | null | undefined, mode: ScreenMode): boolean {
-  if (mode === 'normalize') return false;
+  if (mode === 'normalize') return definitionNeedsNormalize(definitionEn);
   const text = definitionEn?.trim() ?? '';
   if (mode === 'fill') return !text || !hasChinese(text);
   return Boolean(text);
 }
 
 export function difficultyNeedsWork(difficulty: string | null | undefined, mode: ScreenMode): boolean {
-  if (mode === 'normalize') return false;
+  if (mode === 'normalize') return difficultyNeedsNormalize(difficulty);
   const valid = DIFFICULTIES.has(difficulty ?? '');
   return mode === 'fill' ? !valid : valid;
+}
+
+/** 补全缺失和检查规范找词典里还没有的词；重新生成找已经有词典条目的词。 */
+export function dictionaryNeedsWork(inDictionary: boolean, mode: ScreenMode): boolean {
+  return mode === 'regenerate' ? inDictionary : !inDictionary;
 }
 
 export function pronunciationNeedsWork(
@@ -77,7 +89,7 @@ export function pronunciationNeedsWork(
   pronunciations: unknown,
   mode: ScreenMode,
 ): boolean {
-  if (mode === 'normalize') return false;
+  if (mode === 'normalize') return pronunciationNeedsNormalize(row);
   return Object.keys(buildPronunciationPatch(row, pronunciations, mode)).length > 0;
 }
 
@@ -123,6 +135,7 @@ export function vocabularyMatchesScreen(
   mode: ScreenMode,
   fields: ScreenField[],
   pronunciations?: unknown,
+  inDictionary = false,
 ): boolean {
   return fields.some((field) => {
     if (field === 'meaning') return meaningNeedsWork(row.meaning, mode, 'vocabulary');
@@ -130,6 +143,7 @@ export function vocabularyMatchesScreen(
     if (field === 'examples') return examplesNeedWork(row.examples, mode);
     if (field === 'definition') return definitionNeedsWork(row.definitionEn, mode);
     if (field === 'difficulty') return difficultyNeedsWork(row.difficulty, mode);
+    if (field === 'dictionary') return dictionaryNeedsWork(inDictionary, mode);
     return pronunciationNeedsWork(row, pronunciations, mode);
   });
 }
