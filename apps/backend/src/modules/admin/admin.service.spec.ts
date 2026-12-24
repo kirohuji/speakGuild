@@ -42,6 +42,16 @@ function createPracticePrisma(records: any[], runs: any[] = []) {
     userDailyPracticeRun: {
       findMany: async () => runs,
     },
+    topicSession: {
+      count: async () => 0,
+      findMany: async () => [],
+      findFirst: async () => null,
+    },
+    practiceSession: {
+      count: async () => 0,
+      findMany: async () => [],
+      findFirst: async () => null,
+    },
   };
 }
 
@@ -142,6 +152,69 @@ describe('AdminService.getUserPracticeRecords', () => {
     const prisma = { user: { findUnique: async () => null } };
     await assert.rejects(
       () => createService(prisma).getUserPracticeRecords('missing', {}),
+      NotFoundException,
+    );
+  });
+
+  it('lists writing topic sessions separately from warmup records', async () => {
+    const prisma = createPracticePrisma([
+      {
+        id: 'topic-1',
+        userId: 'u1',
+        topicId: 't1',
+        packId: 'p1',
+        score: 80,
+        feedback: null,
+        clientRunId: 'guided:t1:2026-12-19',
+        createdAt: new Date('2026-12-19T03:00:00.000Z'),
+        updatedAt: new Date('2026-12-19T03:00:00.000Z'),
+        items: [{ zh: '我想喝水', answer: 'I want some water.', userAnswer: 'I want some water.', passed: true }],
+      },
+    ]);
+    prisma.topicSession.findMany = async (args: any = {}) => {
+      if (args.where?.topic?.activityType && args.where.topic.activityType !== 'writing') return [];
+      return [{
+        id: 'ws1',
+        userId: 'u1',
+        topicId: 'tw1',
+        sceneId: 'p1',
+        status: 'analyzed',
+        startedAt: new Date('2026-12-20T01:00:00.000Z'),
+        updatedAt: new Date('2026-12-20T02:00:00.000Z'),
+        analysisResult: { overallScore: 86, summary: '表达清楚' },
+        analysisError: null,
+        topic: { id: 'tw1', title: '写一封邮件', activityType: 'writing', sceneId: 'p1', scene: { id: 'p1', title: '日常口语' } },
+        submissions: [{ response: { text: 'Dear teacher, I will be late.' } }],
+      }];
+    };
+    prisma.topicSession.count = async (args: any = {}) => args.where?.topic?.activityType === 'writing' ? 1 : 0;
+
+    const writing = await createService(prisma).getUserPracticeRecords('u1', { page: 1, pageSize: 20, source: 'writing' });
+    assert.equal(writing.total, 1);
+    assert.equal(writing.list[0].id, 'ws1');
+    assert.equal(writing.list[0].source, 'writing');
+    assert.equal(writing.list[0].preview, 'Dear teacher, I will be late.');
+    assert.equal(writing.summary.writingCount, 1);
+    assert.equal(writing.summary.topicCount, 1);
+  });
+});
+
+describe('AdminService.getUserTopicSession', () => {
+  it('returns only the requested user session', async () => {
+    const prisma = {
+      topicSession: {
+        findFirst: async ({ where }: any) => {
+          if (where.id === 'ws1' && where.userId === 'u1') {
+            return { id: 'ws1', userId: 'u1', topicId: 'tw1' };
+          }
+          return null;
+        },
+      },
+    };
+    const session = await createService(prisma as any).getUserTopicSession('u1', 'ws1');
+    assert.equal(session.id, 'ws1');
+    await assert.rejects(
+      () => createService(prisma as any).getUserTopicSession('u2', 'ws1'),
       NotFoundException,
     );
   });

@@ -27,6 +27,6 @@ export class ListUserPracticeRecordsDto {
   keyword?: string;
 
   @IsOptional()
-  @IsIn(['today', 'topic'])
-  source?: 'today' | 'topic';
+  @IsIn(['today', 'topic', 'writing', 'reading', 'dialogue'])
+  source?: 'today' | 'topic' | 'writing' | 'reading' | 'dialogue';
 }

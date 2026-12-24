@@ -471,7 +471,7 @@ export interface AdminPracticeRecordSync {
   syncStatus: 'synced' | 'incomplete' | 'empty'
 }
 
-export type AdminPracticeRecordSource = 'today' | 'topic'
+export type AdminPracticeRecordSource = 'today' | 'topic' | 'writing' | 'reading' | 'dialogue'
 
 export interface AdminPracticeRecord {
   id: string
@@ -489,6 +489,8 @@ export interface AdminPracticeRecord {
   runSubmissionStatus: string | null
   runDate: string | null
   runMode: string | null
+  status?: string | null
+  preview?: string | null
   sync: AdminPracticeRecordSync
 }
 
@@ -517,6 +519,9 @@ export interface AdminPracticeRecordListResult {
     incompleteCount: number
     todayCount: number
     topicCount: number
+    writingCount?: number
+    readingCount?: number
+    dialogueCount?: number
   }
   list: AdminPracticeRecord[]
   total: number
@@ -529,6 +534,75 @@ export async function getUserPracticeRecords(
   params: { page?: number; pageSize?: number; packId?: string; topicId?: string; keyword?: string; source?: AdminPracticeRecordSource },
 ) {
   return get<AdminPracticeRecordListResult>(`/admin/users/${id}/practice-records`, params)
+}
+
+export interface AdminTopicSessionDetail {
+  id: string
+  topicId: string
+  sceneId: string
+  status: string
+  startedAt: string
+  completedAt: string | null
+  analyzedAt: string | null
+  analysisResult: Record<string, any> | null
+  analysisError: string | null
+  topic: {
+    id: string
+    type?: 'daily' | 'ielts' | 'cet4' | 'cet6'
+    title: string
+    description?: string | null
+    activityType: string
+    sceneId: string
+    promptEn?: string
+    promptZh?: string
+    difficulty?: string
+    suggestedDurationSec?: number
+    teachingMarkdown?: string | null
+    metadata?: any
+    contentConfig?: Record<string, any> | null
+    scene?: { id: string; title: string } | null
+  }
+  submissions: Array<{
+    id: string
+    revision: number
+    response: Record<string, unknown>
+  }>
+}
+
+export interface AdminPracticeSessionDetail {
+  id: string
+  topicId: string
+  sceneId: string
+  status: string
+  turnCount: number
+  startedAt: string
+  completedAt: string | null
+  analyzedAt: string | null
+  analysisResult: Record<string, any> | null
+  analysisError: string | null
+  topicSnapshot?: { title?: string } | null
+  sceneSnapshot?: { title?: string } | null
+  topic?: {
+    id: string
+    title: string
+    sceneId: string
+    scene?: { id: string; title: string } | null
+  } | null
+  turns: Array<{
+    id: string
+    round: number
+    npcText: string
+    userText: string
+    judgement?: Record<string, any> | null
+  }>
+}
+
+export async function getUserTopicSession(userId: string, sessionId: string) {
+  return get<AdminTopicSessionDetail>(`/admin/users/${userId}/topic-sessions/${sessionId}`)
+}
+
+export async function getUserPracticeSession(userId: string, sessionId: string) {
+  return get<AdminPracticeSessionDetail>(`/admin/users/${userId}/practice-sessions/${sessionId}`)
 }
 
 export async function getUserLearningNotebooks(

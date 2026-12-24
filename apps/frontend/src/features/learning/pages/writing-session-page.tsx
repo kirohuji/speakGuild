@@ -1757,30 +1757,22 @@ function DialogueEditor({
         </div>
       </div>}
 
-      {/* Footer — 键盘打开时直接不渲染，避免与 CSS 抢优先级 */}
-      {!(session.readOnly && hideRetry) && !keyboardComposing && (
+      {/* Footer — 仅练习作答时显示；已完成回看用顶部重试图标。键盘打开时不渲染。 */}
+      {!session.readOnly && !keyboardComposing && (
       <footer className="shrink-0 bg-muted/10 px-4 py-3 backdrop-blur-xl pb-safe" data-writing-footer>
         <div className="mx-auto flex max-w-2xl items-center gap-3">
-          {session.readOnly ? (
-            <Button size="lg" onClick={() => void session.startNewAttempt().then(() => { setResponses({}); setCurrentIndex(0); setView('editor') })} className="w-full gap-1.5 rounded-full">
-              <RotateCcw className="size-4" />{t('learning.retryPractice')}
+          {turns.length > 1 && (
+            <Button type="button" size="lg" variant="ghost" onClick={() => goToTurn(currentIndex - 1)} disabled={saving || currentIndex === 0} className="shrink-0 gap-1.5 rounded-full border-0 bg-primary/10 px-4 text-primary shadow-none hover:bg-primary/16 hover:text-primary">
+              <ChevronLeft className="size-4" />{t('learning.previousTurn', { defaultValue: '上一轮' })}
             </Button>
-          ) : (
-            <>
-              {turns.length > 1 && (
-                <Button type="button" size="lg" variant="ghost" onClick={() => goToTurn(currentIndex - 1)} disabled={saving || currentIndex === 0} className="shrink-0 gap-1.5 rounded-full border-0 bg-primary/10 px-4 text-primary shadow-none hover:bg-primary/16 hover:text-primary">
-                  <ChevronLeft className="size-4" />{t('learning.previousTurn', { defaultValue: '上一轮' })}
-                </Button>
-              )}
-              <Button size="lg" onClick={() => save(true)} disabled={saving || !allAnswered || !session.sessionId} className="min-w-0 flex-1 gap-1.5 rounded-full">
-                {saving ? <Loader2 className="size-4 animate-spin" /> : <BadgeCheck className="size-4" />}{t('learning.submitFeedback')}
-              </Button>
-              {turns.length > 1 && (
-                <Button type="button" size="lg" variant="ghost" onClick={() => goToTurn(currentIndex + 1)} disabled={saving || currentIndex === turns.length - 1} className="shrink-0 gap-1.5 rounded-full border-0 bg-primary/10 px-4 text-primary shadow-none hover:bg-primary/16 hover:text-primary">
-                  {t('learning.nextTurn', { defaultValue: '下一轮' })}<ChevronRight className="size-4" />
-                </Button>
-              )}
-            </>
+          )}
+          <Button size="lg" onClick={() => save(true)} disabled={saving || !allAnswered || !session.sessionId} className="min-w-0 flex-1 gap-1.5 rounded-full">
+            {saving ? <Loader2 className="size-4 animate-spin" /> : <BadgeCheck className="size-4" />}{t('learning.submitFeedback')}
+          </Button>
+          {turns.length > 1 && (
+            <Button type="button" size="lg" variant="ghost" onClick={() => goToTurn(currentIndex + 1)} disabled={saving || currentIndex === turns.length - 1} className="shrink-0 gap-1.5 rounded-full border-0 bg-primary/10 px-4 text-primary shadow-none hover:bg-primary/16 hover:text-primary">
+              {t('learning.nextTurn', { defaultValue: '下一轮' })}<ChevronRight className="size-4" />
+            </Button>
           )}
         </div>
       </footer>

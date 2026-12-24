@@ -698,6 +698,10 @@ export class AdminService {
     const user = await this.prisma.user.findUnique({ where: { id: userId }, select: { id: true } });
     if (!user) throw new NotFoundException('用户不存在');
 
+    if (query.source === 'writing' || query.source === 'reading' || query.source === 'dialogue') {
+      return this.listUserActivityPracticeRecords(userId, query, query.source);
+    }
+
     const page = query.page ?? 1;
     const pageSize = Math.min(query.pageSize ?? 20, 100);
     const records = await (this.prisma as any).practiceWarmupRecord.findMany({
@@ -891,6 +895,7 @@ export class AdminService {
       todayCount: sourceCounts.todayCount,
       topicCount: sourceCounts.topicCount,
     });
+    const activityCounts = await this.countUserActivityPracticeRecords(userId);
 
     return {
       groups: [...groupsMap.values()].map((group) => ({
@@ -900,7 +905,7 @@ export class AdminService {
         incompleteCount: group.incompleteCount,
         topics: [...group.topics.values()],
       })),
-      summary,
+      summary: { ...summary, ...activityCounts },
       list: pageRecords.map((record) => {
         const row = pageRowMap.get(record.id);
         return {
@@ -922,6 +927,242 @@ export class AdminService {
           sync: record.sync,
         };
       }),
+      total: filtered.length,
+      page,
+      pageSize,
+    };
+  }
+
+  async getUserTopicSession(userId: string, sessionId: string) {
+    const session = await this.prisma.topicSession.findFirst({
+      where: { id: sessionId, userId },
+      include: {
+        topic: {
+          select: {
+            id: true,
+            type: true,
+            title: true,
+            description: true,
+            activityType: true,
+            sceneId: true,
+            promptEn: true,
+            promptZh: true,
+            difficulty: true,
+            suggestedDurationSec: true,
+            teachingMarkdown: true,
+            metadata: true,
+            contentConfig: true,
+            scene: { select: { id: true, title: true } },
+          },
+        },
+        submissions: { orderBy: { revision: 'desc' }, take: 1 },
+      },
+    });
+    if (!session) throw new NotFoundException('练习记录不存在');
+    return session;
+  }
+
+  async getUserPracticeSession(userId: string, sessionId: string) {
+    const session = await this.prisma.practiceSession.findFirst({
+      where: { id: sessionId, userId },
+      include: {
+        topic: { select: { id: true, title: true, sceneId: true, scene: { select: { id: true, title: true } } } },
+        turns: { orderBy: { round: 'asc' } },
+      },
+    });
+    if (!session) throw new NotFoundException('练习记录不存在');
+    return session;
+  }
+
+  private async countUserActivityPracticeRecords(userId: string) {
+    const [writingCount, readingCount, dialogueCount] = await Promise.all([
+      this.prisma.topicSession.count({ where: { userId, topic: { activityType: 'writing' } } }),
+      this.prisma.topicSession.count({ where: { userId, topic: { activityType: 'reading' } } }),
+      this.prisma.practiceSession.count({ where: { userId } }),
+    ]);
+    return { writingCount, readingCount, dialogueCount };
+  }
+
+  private async summarizeWarmupPracticeSources(userId: string) {
+    const records = await (this.prisma as any).practiceWarmupRecord.findMany({
+      where: { userId },
+      select: { clientRunId: true },
+    });
+    const clientRunIds = [...new Set(records.map((record: any) => record.clientRunId).filter(Boolean))] as string[];
+    const runs = clientRunIds.length
+      ? await (this.prisma as any).userDailyPracticeRun.findMany({
+          where: { userId, clientRunId: { in: clientRunIds } },
+          select: { clientRunId: true, stats: true },
+        })
+      : [];
+    const runMap = new Map<string, Record<string, unknown> | null>(
+      (runs as Array<{ clientRunId: string; stats: Record<string, unknown> | null }>).map((run) => [run.clientRunId, run.stats ?? null]),
+    );
+    return records.reduce((acc: { todayCount: number; topicCount: number }, record: { clientRunId: string | null }) => {
+      const source = classifyPracticeRecordSource(record.clientRunId, record.clientRunId ? runMap.get(record.clientRunId) ?? null : null);
+      if (source === 'today') acc.todayCount += 1;
+      else acc.topicCount += 1;
+      return acc;
+    }, { todayCount: 0, topicCount: 0 });
+  }
+
+  private previewText(value: unknown): string {
+    if (value == null) return '';
+    if (typeof value === 'string') return value.trim();
+    if (typeof value === 'number' || typeof value === 'boolean') return String(value);
+    if (Array.isArray(value)) {
+      for (const item of value) {
+        const text = this.previewText(item);
+        if (text) return text;
+      }
+      return '';
+    }
+    if (typeof value === 'object') {
+      const record = value as Record<string, unknown>;
+      return this.previewText(record.text ?? record.userResponse ?? record.answer ?? record.response ?? record.content ?? record.value ?? record.aText);
+    }
+    return '';
+  }
+
+  private previewTopicResponse(activityType: string, response: Record<string, unknown> | null | undefined) {
+    if (!response) return '';
+    if (activityType === 'reading') {
+      const readingPreview = this.previewText(response.answers);
+      if (readingPreview) return readingPreview;
+    }
+    return this.previewText(response.text)
+      || this.previewText(response.turns)
+      || this.previewText(response.answers)
+      || '';
+  }
+
+  private async listUserActivityPracticeRecords(
+    userId: string,
+    query: ListUserPracticeRecordsDto,
+    source: 'writing' | 'reading' | 'dialogue',
+  ) {
+    const page = query.page ?? 1;
+    const pageSize = Math.min(query.pageSize ?? 20, 100);
+    const keyword = query.keyword?.trim().toLowerCase();
+    const [warmupCounts, activityCounts] = await Promise.all([
+      this.summarizeWarmupPracticeSources(userId),
+      this.countUserActivityPracticeRecords(userId),
+    ]);
+
+    const rawRecords = source === 'dialogue'
+      ? await this.prisma.practiceSession.findMany({
+          where: { userId },
+          orderBy: [{ updatedAt: 'desc' }, { startedAt: 'desc' }],
+          include: {
+            topic: { select: { id: true, title: true, sceneId: true, scene: { select: { id: true, title: true } } } },
+          },
+        })
+      : await this.prisma.topicSession.findMany({
+          where: { userId, topic: { activityType: source } },
+          orderBy: [{ updatedAt: 'desc' }, { startedAt: 'desc' }],
+          include: {
+            topic: { select: { id: true, title: true, activityType: true, sceneId: true, scene: { select: { id: true, title: true } } } },
+            submissions: { orderBy: { revision: 'desc' }, take: 1, select: { response: true } },
+          },
+        });
+
+    const enriched = rawRecords.map((session: any) => {
+      const analysis = session.analysisResult as Record<string, unknown> | null;
+      const packId = session.sceneId || session.topic?.sceneId || session.topic?.scene?.id || null;
+      const packTitle = session.sceneSnapshot?.title || session.topic?.scene?.title || '未归属学习包';
+      const topicTitle = session.topicSnapshot?.title || session.topic?.title || '未命名话题';
+      const preview = source === 'dialogue'
+        ? String(session.analysisResult?.summary ?? session.analysisError ?? `${session.turnCount ?? 0} 轮对话`)
+        : this.previewTopicResponse(source, session.submissions?.[0]?.response as Record<string, unknown> | undefined)
+          || this.previewText(analysis?.summary)
+          || this.previewText(session.analysisError);
+      const packKey = packId || `title:${packTitle}`;
+      const matchesPack = !query.packId || packKey === query.packId || packId === query.packId;
+      const matchesTopic = !query.topicId || session.topicId === query.topicId;
+      const haystack = keyword
+        ? [packTitle, topicTitle, preview, session.status, analysis?.summary].filter(Boolean).join(' ').toLowerCase()
+        : '';
+      return {
+        id: session.id,
+        topicId: session.topicId,
+        topicTitle,
+        packId,
+        packTitle,
+        score: typeof analysis?.overallScore === 'number' ? analysis.overallScore : null,
+        feedback: typeof analysis?.summary === 'string' ? analysis.summary : session.analysisError ?? null,
+        items: [],
+        clientRunId: null,
+        createdAt: session.startedAt ?? session.createdAt,
+        updatedAt: session.updatedAt ?? session.analyzedAt ?? session.completedAt ?? session.startedAt,
+        source,
+        status: session.status,
+        preview,
+        runSubmissionStatus: session.status,
+        runDate: null,
+        runMode: null,
+        sync: {
+          itemCount: source === 'dialogue' ? (session.turnCount ?? 0) : 1,
+          recordingCount: 0,
+          syncedRecordingCount: 0,
+          localRecordingCount: 0,
+          missingRecordingCount: 0,
+          syncStatus: 'synced' as const,
+        },
+        matchesContext: matchesPack && matchesTopic && (!keyword || haystack.includes(keyword)),
+      };
+    });
+
+    const filtered = enriched.filter((record) => record.matchesContext);
+    const groupsMap = new Map<string, {
+      packId: string | null;
+      packTitle: string;
+      recordCount: number;
+      incompleteCount: number;
+      topics: Map<string, { topicId: string; topicTitle: string; recordCount: number; incompleteCount: number }>;
+    }>();
+    for (const record of enriched) {
+      const packKey = record.packId || `title:${record.packTitle}`;
+      const group = groupsMap.get(packKey) ?? {
+        packId: record.packId,
+        packTitle: record.packTitle,
+        recordCount: 0,
+        incompleteCount: 0,
+        topics: new Map(),
+      };
+      group.recordCount += 1;
+      const topic = group.topics.get(record.topicId) ?? {
+        topicId: record.topicId,
+        topicTitle: record.topicTitle,
+        recordCount: 0,
+        incompleteCount: 0,
+      };
+      topic.recordCount += 1;
+      group.topics.set(record.topicId, topic);
+      groupsMap.set(packKey, group);
+    }
+
+    const pageRecords = filtered.slice((page - 1) * pageSize, page * pageSize);
+    return {
+      groups: [...groupsMap.values()].map((group) => ({
+        packId: group.packId,
+        packTitle: group.packTitle,
+        recordCount: group.recordCount,
+        incompleteCount: group.incompleteCount,
+        topics: [...group.topics.values()],
+      })),
+      summary: {
+        recordCount: filtered.length,
+        itemCount: filtered.reduce((sum, record) => sum + record.sync.itemCount, 0),
+        recordingCount: 0,
+        syncedRecordingCount: 0,
+        localRecordingCount: 0,
+        missingRecordingCount: 0,
+        incompleteCount: 0,
+        todayCount: warmupCounts.todayCount,
+        topicCount: warmupCounts.topicCount,
+        ...activityCounts,
+      },
+      list: pageRecords.map(({ matchesContext, ...record }) => record),
       total: filtered.length,
       page,
       pageSize,

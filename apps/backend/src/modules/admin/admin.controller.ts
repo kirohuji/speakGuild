@@ -88,6 +88,26 @@ export class AdminController {
     return this.adminService.getUserPracticeRecords(id, query);
   }
 
+  @Get('users/:id/topic-sessions/:sessionId')
+  async getUserTopicSession(
+    @Req() req: Request,
+    @Param('id') id: string,
+    @Param('sessionId') sessionId: string,
+  ) {
+    await this.requireAdmin(req);
+    return this.adminService.getUserTopicSession(id, sessionId);
+  }
+
+  @Get('users/:id/practice-sessions/:sessionId')
+  async getUserPracticeSession(
+    @Req() req: Request,
+    @Param('id') id: string,
+    @Param('sessionId') sessionId: string,
+  ) {
+    await this.requireAdmin(req);
+    return this.adminService.getUserPracticeSession(id, sessionId);
+  }
+
   @Get('users/:id/learning-notebooks')
   async getUserLearningNotebooks(
     @Req() req: Request,
