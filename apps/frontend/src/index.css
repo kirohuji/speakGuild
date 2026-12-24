@@ -429,7 +429,7 @@
     padding-top: env(safe-area-inset-top, 0px);
   }
 
-  body[data-keyboard-open='true'][data-keyboard-context='overlay'] [data-keyboard-overlay='center'] {
+  body[data-keyboard-open='true'][data-keyboard-context='overlay'] [data-keyboard-overlay='center']:where(:not([data-native-ime-dialog])) {
     max-height: calc(100dvh - var(--keyboard-height) - env(safe-area-inset-top, 0px) - 1rem) !important;
     transform: translate(-50%, -50%) translateY(var(--keyboard-offset)) !important;
     transition: max-height 220ms ease, transform 220ms ease;
@@ -437,7 +437,7 @@
     overscroll-behavior: contain;
   }
 
-  body[data-keyboard-open='true'][data-keyboard-context='overlay'] [data-keyboard-overlay='assessment'] {
+  body[data-keyboard-open='true'][data-keyboard-context='overlay'] [data-keyboard-overlay='assessment']:where(:not([data-native-ime-dialog])) {
     max-height: calc(var(--keyboard-available-height) - env(safe-area-inset-top, 0px) - 1rem) !important;
     transform: translate(-50%, -50%) translateY(var(--keyboard-offset)) !important;
     transition: height 220ms ease, max-height 220ms ease, transform 220ms ease;
@@ -469,8 +469,7 @@
     overflow: hidden !important;
   }
 
-  html[data-platform='android'] body[data-keyboard-open='true'][data-keyboard-context='overlay'] [data-keyboard-overlay='center']:not([data-keyboard-focused='true']),
-  html[data-platform='android'] body[data-keyboard-open='true'][data-keyboard-context='overlay'] [data-keyboard-overlay='assessment']:not([data-keyboard-focused='true']) {
+  html[data-platform='android'] body[data-keyboard-open='true'][data-keyboard-context='overlay'] [data-keyboard-overlay='center']:not([data-keyboard-focused='true']):where(:not([data-native-ime-dialog])) {
     transform: translate(-50%, -50%) !important;
   }
 
@@ -479,14 +478,19 @@
     max-height: calc(100dvh - env(safe-area-inset-top, 0px) - 0.5rem) !important;
   }
 
-  html[data-platform='android'] body[data-keyboard-open='true'][data-keyboard-context='overlay'] [data-keyboard-overlay='center'][data-keyboard-focused='true'] {
+  html[data-platform='android'] body[data-keyboard-open='true'][data-keyboard-context='overlay'] [data-keyboard-overlay='center'][data-keyboard-focused='true']:where(:not([data-native-ime-dialog])) {
     max-height: calc(100dvh - env(safe-area-inset-top, 0px) - 1rem) !important;
     transform: translate(-50%, -50%) !important;
   }
 
-  html[data-platform='android'] body[data-keyboard-open='true'][data-keyboard-context='overlay'] [data-keyboard-overlay='assessment'][data-keyboard-focused='true'] {
-    max-height: calc(100dvh - env(safe-area-inset-top, 0px) - 1rem) !important;
-    transform: translate(-50%, -50%) !important;
+  /* SystemBars already resizes the Android WebView for these dialogs. */
+  [data-native-ime-dialog] {
+    transition-property: none;
+  }
+
+  /* Keep the drawer mounted so its content and scroll position survive the dialog. */
+  body:has([data-native-ime-dialog][data-state='open']) [data-profile-drawer] {
+    visibility: hidden;
   }
 
   /* 全屏写作：键盘打开时壳不平移；取消 inset bottom，避免与 height 缩壳互斥。 */

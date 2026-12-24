@@ -461,6 +461,7 @@ export function LearningAssessmentDialog({
   const { t } = useTranslation()
   const { session } = useAuth()
   const patchCachedProfile = useUserStore((s) => s.patchProfile)
+  const android = isAndroid()
   const [step, setStep] = useState(0)
   const [selectedGoals, setSelectedGoals] = useState<string[]>(() => normalizeLearningGoals(profile?.learningGoals))
   const [answers, setAnswers] = useState<Record<string, string>>({})
@@ -640,10 +641,11 @@ export function LearningAssessmentDialog({
     <Dialog open={open} onOpenChange={handleDialogOpenChange}>
       <DialogContent
         data-keyboard-overlay="assessment"
+        data-native-ime-dialog={android ? '' : undefined}
         onPointerDownOutside={(e) => e.preventDefault()}
         onEscapeKeyDown={(e) => e.preventDefault()}
         className={cn(
-          isAndroid()
+          android
             ? 'flex h-[min(640px,calc(100dvh-2rem))] w-[calc(100vw-2rem)] max-w-md flex-col overflow-hidden rounded-2xl border-0 bg-background p-0 shadow-none'
             : 'flex h-[min(640px,calc(var(--keyboard-available-height)-2rem))] w-[calc(100vw-2rem)] max-w-md flex-col overflow-hidden rounded-2xl border-0 bg-background p-0 shadow-none',
           required && '[&>button:last-child]:hidden',
@@ -661,7 +663,8 @@ export function LearningAssessmentDialog({
               onClick={handleBack}
               disabled={step === 0 || saving}
               className={cn(
-                'flex size-8 items-center justify-center rounded-full transition-colors',
+                'flex size-8 items-center justify-center rounded-full',
+                !android && 'transition-colors',
                 step === 0 ? 'text-muted-foreground/30' : 'bg-muted/60 text-foreground active:bg-muted',
               )}
             >
@@ -678,7 +681,8 @@ export function LearningAssessmentDialog({
               <div
                 key={index}
                 className={cn(
-                  'h-1.5 flex-1 rounded-full transition-colors',
+                  'h-1.5 flex-1 rounded-full',
+                  !android && 'transition-colors',
                   index <= step ? 'bg-primary' : 'bg-muted',
                 )}
               />

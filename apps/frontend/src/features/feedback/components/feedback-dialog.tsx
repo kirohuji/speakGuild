@@ -8,6 +8,7 @@ import { Textarea } from '@/components/ui/textarea'
 import { FeedbackTypePicker } from '@/features/feedback/components/feedback-type-picker'
 import { submitAnonymousFeedback, submitFeedback } from '@/features/feedback/api'
 import { useAuth } from '@/providers/auth-provider'
+import { isAndroid } from '@/lib/native/platform'
 
 interface FeedbackDialogProps {
   open: boolean
@@ -142,6 +143,7 @@ export function FeedbackDialog({ open, onOpenChange }: FeedbackDialogProps) {
   return (
     <Dialog open={open} onOpenChange={(v) => !v && handleClose()}>
       <DialogContent
+        data-native-ime-dialog={isAndroid() ? '' : undefined}
         className="max-h-[calc(100dvh-2rem-env(safe-area-inset-top,0px)-env(safe-area-inset-bottom,0px))] w-[calc(100%-2rem)] max-w-md overflow-y-auto rounded-2xl border-0 p-5 shadow-none sm:p-6"
         onOpenAutoFocus={(event) => event.preventDefault()}
       >

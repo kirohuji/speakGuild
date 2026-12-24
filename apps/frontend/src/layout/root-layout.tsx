@@ -251,7 +251,7 @@ export function RootLayout() {
       {!isAuthPage && <ListeningPracticeSessionHost />}
       {!isAuthPage && <WordSearchDrawer />}
       <Drawer open={profileDrawerOpen} onOpenChange={setProfileDrawerOpen}>
-        <DrawerContent className="flex h-[88svh] flex-col rounded-t-[28px] bg-background app-surface">
+        <DrawerContent data-profile-drawer className="flex h-[88svh] flex-col rounded-t-[28px] bg-background app-surface">
           <DrawerHeader className="shrink-0 px-4 pb-1 pt-2 text-left">
             <DrawerTitle className="sr-only">{t('nav.profile')}</DrawerTitle>
           </DrawerHeader>
