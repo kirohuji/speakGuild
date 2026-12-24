@@ -14,6 +14,7 @@ uploads/
 ssl/
 hope-front-main
 ios/
+android/
 !packages/learning-audio/ios/
 !packages/learning-audio/ios/**
 packages/learning-audio/.build/
@@ -32,6 +33,9 @@ apps/frontend/ios/App/ManYuDing.xcodeproj/*
 !apps/frontend/ios/App/ManYuDing.xcodeproj/project.pbxproj
 kaikki.org-dictionary-English.jsonl
 android/
+!apps/frontend/android/*
+!apps/frontend/android/app/
+!apps/frontend/android/app/*
 etl/
 .venv/
 test-results
