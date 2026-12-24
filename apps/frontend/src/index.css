@@ -460,6 +460,23 @@
     overscroll-behavior: contain;
   }
 
+  /* Android SystemBars 已把 WebView 垫到键盘上方；Drawer / Dialog 不再叠加 iOS 位移。
+     --keyboard-height 仍保留，供练习页 practice 缩高使用。 */
+  html[data-platform='android'] body[data-keyboard-open='true'][data-keyboard-context='overlay'] [data-keyboard-overlay='bottom'] {
+    bottom: 0 !important;
+    max-height: calc(100dvh - env(safe-area-inset-top, 0px) - 0.5rem) !important;
+  }
+
+  html[data-platform='android'] body[data-keyboard-open='true'][data-keyboard-context='overlay'] [data-keyboard-overlay='center'] {
+    max-height: calc(100dvh - env(safe-area-inset-top, 0px) - 1rem) !important;
+    transform: translate(-50%, -50%) !important;
+  }
+
+  html[data-platform='android'] body[data-keyboard-open='true'][data-keyboard-context='overlay'] [data-keyboard-overlay='assessment'] {
+    max-height: calc(100dvh - env(safe-area-inset-top, 0px) - 1rem) !important;
+    transform: translate(-50%, -50%) !important;
+  }
+
   /* 全屏写作：键盘打开时壳不平移；取消 inset bottom，避免与 height 缩壳互斥。 */
   body[data-keyboard-open='true'][data-keyboard-context='overlay'] [data-keyboard-overlay='writing'] {
     left: 0 !important;

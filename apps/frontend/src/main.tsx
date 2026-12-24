@@ -5,6 +5,9 @@ import './index.css'
 import './lib/i18n'
 import { initRemoteLogger } from './lib/remote-logger'
 import { installMonitoring } from './lib/monitoring'
+import { getPlatform } from './lib/native/platform'
+
+document.documentElement.dataset.platform = getPlatform()
 
 initRemoteLogger()
 installMonitoring()
