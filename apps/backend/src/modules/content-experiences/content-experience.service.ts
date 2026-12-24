@@ -151,7 +151,7 @@ function buildTranslationScopeRules(requestedSegmentCount?: number) {
     ? `The author requested EXACTLY ${requestedSegmentCount} segments. Return exactly ${requestedSegmentCount} segments, no more and no fewer.`
     : `Return 4–8 segments (allowed 2–8). Eight segments is a valid full diary or short-article length.`;
   return `Translation scope rules (strict):
-- scope=sentence: return EXACTLY one segment. source must be ONE short sentence only — Chinese about 8–28 characters or English about 6–18 words. It must contain at most one sentence-final punctuation (。！？ or .!?). Do NOT pack multiple questions, lists, or a whole conversation into one sentence. Good: “这是我第一次租房。” / “I want to confirm the deposit.” Bad: a long line that asks utilities + deposit + move-in and then reports the landlord’s reply.
+- scope=sentence: return EXACTLY one segment. source must be ONE sentence only — Chinese about 16–64 characters or English about 12–40 words. It must contain at most one sentence-final punctuation (。！？ or .!?). Do NOT pack multiple questions, lists, or a whole conversation into one sentence. Good: “这是我第一次租房。” / “I want to confirm the deposit.” Bad: a long line that asks utilities + deposit + move-in and then reports the landlord’s reply.
 - scope=article: ${countRule} Together they must read as ONE continuous text from ONE clear perspective (e.g. a tenant’s short message, a diary note, or a brief narrative). Each segment is ONE paragraph of 1–3 sentences (never more than ${ARTICLE_TRANSLATION_MAX_SENTENCES}), independently translatable. Distribute sentences evenly across the requested segments. Do NOT dump leftover sentences into the last segment. If a wrap-up needs more than 3 sentences, keep it at most ${ARTICLE_TRANSLATION_MAX_SENTENCES} and move earlier events into previous segments. Each Chinese segment may be up to ${ARTICLE_TRANSLATION_MAX_ZH_UNITS} characters; each English segment may be up to ${ARTICLE_TRANSLATION_MAX_EN_UNITS} words. Concatenate segments into sourceText in order so the full passage feels natural. Reported speech inside a diary is fine, such as “我问他周末有没有空，他说可以。” Do NOT invent a fake chat transcript labeled as an article, and do not format a segment as speaker-labelled dialogue like “我：… / 同学：…”.
 - Within each segment, source and reference must keep the same sentence count and the same sentence order. Translate sentence by sentence so bilingual review can pair Chinese line N with English line N.
 - Never mix zh and en inside the same source field. Hints must not reveal the full reference.`;
@@ -582,7 +582,7 @@ function assertTranslationSegmentShape(
     const sentences = countSourceSentences(source, sourceIsChinese);
     const units = countSourceUnits(source, sourceIsChinese);
     if (sentences > 1) throw new Error('单句翻译的原文不能包含多个句子；请改成一句短句，或改用篇章并分段');
-    if (sourceIsChinese ? units > 32 : units > 20) {
+    if (sourceIsChinese ? units > 64 : units > 40) {
       throw new Error('单句翻译原文过长；请缩短为一句，或改用篇章模式拆成多段');
     }
     return;
