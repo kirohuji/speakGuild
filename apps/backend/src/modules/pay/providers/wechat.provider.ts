@@ -1,16 +1,30 @@
 import { Injectable, Logger } from '@nestjs/common';
+import { createSign, randomBytes } from 'crypto';
 import { v4 as uuid } from 'uuid';
 import type {
   PaymentProvider,
   CreatePaymentParams,
   PaymentResult,
   CallbackVerification,
+  WechatAppPayParams,
 } from './payment-provider.interface';
+
+function toPemPrivateKey(key: string): string {
+  const trimmed = key.trim();
+  if (trimmed.startsWith('-----BEGIN')) return trimmed;
+  const body = trimmed.match(/.{1,64}/g)?.join('\n') || trimmed;
+  return `-----BEGIN PRIVATE KEY-----\n${body}\n-----END PRIVATE KEY-----`;
+}
 
 @Injectable()
 export class WechatProvider implements PaymentProvider {
   private readonly logger = new Logger(WechatProvider.name);
   private readonly client: any = null;
+  private readonly appId = process.env.WECHAT_PAY_APP_ID || '';
+  private readonly mchId = process.env.WECHAT_PAY_MCH_ID || '';
+  private readonly privateKeyPem = process.env.WECHAT_PAY_PRIVATE_KEY
+    ? toPemPrivateKey(process.env.WECHAT_PAY_PRIVATE_KEY)
+    : '';
 
   constructor() {
     const appId = process.env.WECHAT_PAY_APP_ID;
@@ -44,6 +58,10 @@ export class WechatProvider implements PaymentProvider {
     }
 
     try {
+      if (params.clientScene === 'android') {
+        return this.createAppPayment(params);
+      }
+
       const result = await (this.client as any).transactions_native({
         description: params.subject,
         out_trade_no: params.orderNo,
@@ -66,6 +84,46 @@ export class WechatProvider implements PaymentProvider {
       this.logger.error('微信支付创建支付失败', error);
       return { success: false };
     }
+  }
+
+  private async createAppPayment(params: CreatePaymentParams): Promise<PaymentResult> {
+    const result = await (this.client as any).transactions_app({
+      description: params.subject,
+      out_trade_no: params.orderNo,
+      notify_url: params.notifyUrl,
+      amount: {
+        total: params.amount,
+        currency: 'CNY',
+      },
+    });
+
+    const prepayId = result.data?.prepay_id;
+    if (result.status !== 200 || !prepayId) {
+      this.logger.error(`微信 APP 支付下单失败: ${JSON.stringify(result.data || result)}`);
+      return { success: false };
+    }
+
+    return {
+      success: true,
+      appPay: this.buildAppPayParams(prepayId),
+    };
+  }
+
+  private buildAppPayParams(prepayId: string): WechatAppPayParams {
+    const nonceStr = randomBytes(16).toString('hex');
+    const timeStamp = Math.floor(Date.now() / 1000).toString();
+    const packageValue = 'Sign=WXPay';
+    const message = `${this.appId}\n${timeStamp}\n${nonceStr}\n${prepayId}\n`;
+    const sign = createSign('RSA-SHA256').update(message).sign(this.privateKeyPem, 'base64');
+
+    return {
+      partnerId: this.mchId,
+      prepayId,
+      nonceStr,
+      timeStamp,
+      package: packageValue,
+      sign,
+    };
   }
 
   async verifyCallback(params: Record<string, any>): Promise<CallbackVerification> {
@@ -120,6 +178,19 @@ export class WechatProvider implements PaymentProvider {
 
   private async createMockPayment(params: CreatePaymentParams): Promise<PaymentResult> {
     this.logger.log(`[Mock 微信支付] 创建支付: ${params.orderNo}, ¥${(params.amount / 100).toFixed(2)}`);
+    if (params.clientScene === 'android') {
+      return {
+        success: true,
+        appPay: {
+          partnerId: 'mock_mch',
+          prepayId: `mock_prepay_${params.orderNo}`,
+          nonceStr: 'mock_nonce',
+          timeStamp: Math.floor(Date.now() / 1000).toString(),
+          package: 'Sign=WXPay',
+          sign: 'mock_sign',
+        },
+      };
+    }
     return {
       success: true,
       qrCode: `wechat://mock-pay?orderNo=${params.orderNo}&amount=${(params.amount / 100).toFixed(2)}`,

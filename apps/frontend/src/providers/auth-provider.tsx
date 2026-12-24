@@ -15,7 +15,7 @@ import { useNotificationStore } from '@/features/notification/store'
 import { useUserStore } from '@/stores/user.store'
 import { offlineStorageService, offlineSyncService, scriptRepository } from '@/lib/offline'
 import { cancelLearningReminders, refreshLearningBadgeFromTodayRun, registerLearningReminderActions, rescheduleLearningReminder } from '@/lib/native/learning-reminder'
-import { revenueCat, isCapacitorMobile } from '@/lib/native'
+import { revenueCat, isIOS } from '@/lib/native'
 import { useOfflineSyncStore } from '@/stores/offline-sync.store'
 import { useSearchStore } from '@/stores/search.store'
 import { flushPracticeActivityRecords, usePracticeActivityStore } from '@/stores/practice-activity.store'
@@ -432,7 +432,7 @@ export function AuthProvider({ children }: { children: ReactNode }) {
   }, [session?.user?.id])
 
   useEffect(() => {
-    if (!isCapacitorMobile()) return
+    if (!isIOS()) return
 
     if (session?.user?.id) {
       void revenueCat.identify(session.user.id).catch((error) => {
@@ -524,7 +524,7 @@ export function AuthProvider({ children }: { children: ReactNode }) {
     await authClient.signOut().catch((error) => {
       console.warn('[auth] signOut request failed, clearing local session anyway:', error)
     })
-    if (isCapacitorMobile()) {
+    if (isIOS()) {
       await revenueCat.reset().catch((error) => {
         console.warn('[RevenueCat] logout reset failed:', error)
       })

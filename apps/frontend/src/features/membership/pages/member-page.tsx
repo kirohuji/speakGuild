@@ -17,6 +17,7 @@ import {
   getMembershipPurchases,
   syncRevenueCatMembership,
   createOrder,
+  getOrderStatus,
   mockPayConfirm,
   type MemberPlan,
   type CurrentMembership,
@@ -32,7 +33,7 @@ import {
 } from '@/features/membership/member-catalog-cache'
 // import { pointsApi } from '@/features/points/api' // 积分抵扣（暂时停用），恢复时取消注释
 import { cn } from '@/lib/cn'
-import { revenueCat, REVENUECAT_PRODUCT_IDS, REVENUECAT_UNLIMITED_ENTITLEMENT_ID, isCapacitorMobile } from '@/lib/native'
+import { revenueCat, REVENUECAT_PRODUCT_IDS, REVENUECAT_UNLIMITED_ENTITLEMENT_ID, isAndroid, isIOS, requestNativeWechatPay } from '@/lib/native'
 import { useRevenueCat } from '@/hooks/use-revenuecat'
 import { useUserStore } from '@/stores/user.store'
 import { useAuth } from '@/providers/auth-provider'
@@ -69,17 +70,18 @@ export function MemberPage({ compact = false }: { compact?: boolean } = {}) {
   const purchaseInFlightRef = useRef(false)
   const revenueCatState = useRevenueCat()
 
-  const isNativeApp = isCapacitorMobile()
-  const isRevenueCatUnlimited = isNativeApp && revenueCatState.hasUnlimited
+  const isIosIap = isIOS()
+  const isAndroidApp = isAndroid()
+  const isRevenueCatUnlimited = isIosIap && revenueCatState.hasUnlimited
   const isAdmin = current?.level === 'admin'
   // Backend remains the authority for protected features. Before its first
   // response, retain the SDK state only to avoid a misleading initial flash.
   const hasActiveMembership = !!current?.isActive || (!current && isRevenueCatUnlimited)
   const selectedProductId = billingCycle === 'yearly' ? REVENUECAT_PRODUCT_IDS.yearly : REVENUECAT_PRODUCT_IDS.monthly
   const expiryDate = current?.expiredAt ? new Date(current.expiredAt).toLocaleDateString() : ''
-  /** Web/Electron must not open alipay/wechat while App Store auto-renew is still on. */
+  /** Web/Electron/Android must not open alipay/wechat while App Store auto-renew is still on. */
   const isAppleAutoRenewing = !!(
-    !isNativeApp &&
+    !isIosIap &&
     current?.isActive &&
     current.rcProductId &&
     current.autoRenew === true
@@ -192,7 +194,7 @@ export function MemberPage({ compact = false }: { compact?: boolean } = {}) {
   }, [setCachedMembership])
 
   const handleUpgrade = useCallback(async (plan: MemberPlan) => {
-    if (isNativeApp) {
+    if (isIosIap) {
       if (purchaseInFlightRef.current) return
       if (!session?.user.id) {
         toast.error(t('auth.loginPrompt'))
@@ -236,7 +238,7 @@ export function MemberPage({ compact = false }: { compact?: boolean } = {}) {
     setPayResult(null)
     setPayError(null)
     setPayOpen(true)
-  }, [billingCycle, current?.autoRenew, current?.isActive, current?.rcProductId, isNativeApp, session?.user.id, setCachedMembership, t])
+  }, [billingCycle, current?.autoRenew, current?.isActive, current?.rcProductId, isIosIap, session?.user.id, setCachedMembership, t])
 
   useEffect(() => {
     const onMembershipUpdated = () => { void refreshMembership().catch(() => null) }
@@ -286,6 +288,20 @@ export function MemberPage({ compact = false }: { compact?: boolean } = {}) {
     }
   }, [current?.isActive, revenueCatState, session?.user.id, setCachedMembership, t])
 
+  const waitForPaidOrder = useCallback(async (orderNo: string, attempts = 20) => {
+    for (let attempt = 0; attempt < attempts; attempt += 1) {
+      const status = await getOrderStatus(orderNo)
+      if (status.status === 'paid') {
+        setPayOpen(false)
+        await refreshMembership(true)
+        toast.success(t('member.purchaseUpdated'))
+        return true
+      }
+      await new Promise((resolve) => setTimeout(resolve, 1500))
+    }
+    return false
+  }, [refreshMembership, t])
+
   const handlePay = useCallback(async (method: 'alipay' | 'wechat') => {
     if (!payPlan) return
     setPayLoading(true)
@@ -296,20 +312,49 @@ export function MemberPage({ compact = false }: { compact?: boolean } = {}) {
         planId: payPlan.planId,
         paymentMethod: method,
         billingCycle,
+        clientScene: isAndroidApp ? 'android' : 'web',
         // usePoints: usePoints ? pointsBalance : 0, // 积分抵扣（暂时停用）
-      } as any)
+      })
       setPayResult(result)
+
+      if (isAndroidApp) {
+        if (method === 'alipay' && result.payUrl) {
+          window.location.assign(result.payUrl)
+          void waitForPaidOrder(result.orderNo)
+        }
+        if (method === 'wechat' && result.appPay) {
+          try {
+            await requestNativeWechatPay(result.appPay)
+          } catch (err: any) {
+            if (err?.message) setPayError(err.message)
+          }
+          const paid = await waitForPaidOrder(result.orderNo, 8)
+          if (!paid) setPayError((current) => current || t('member.payPending'))
+        }
+        return
+      }
 
       // 支付宝 PC 支付：在新窗口打开
       if (result.payUrl && method === 'alipay') {
         window.open(result.payUrl, '_blank')
       }
     } catch (err: any) {
-      setPayError(err?.response?.data?.message || t('member.createOrderFailed'))
+      setPayError(err?.response?.data?.message || err?.message || t('member.createOrderFailed'))
     } finally {
       setPayLoading(false)
     }
-  }, [payPlan, billingCycle])
+  }, [billingCycle, isAndroidApp, payPlan, t, waitForPaidOrder])
+
+  useEffect(() => {
+    if (!isAndroidApp || !payOpen || !payResult?.orderNo) return
+    const onResume = () => { void waitForPaidOrder(payResult.orderNo, 6) }
+    window.addEventListener('focus', onResume)
+    document.addEventListener('visibilitychange', onResume)
+    return () => {
+      window.removeEventListener('focus', onResume)
+      document.removeEventListener('visibilitychange', onResume)
+    }
+  }, [isAndroidApp, payOpen, payResult?.orderNo, waitForPaidOrder])
 
   const handleMockConfirm = useCallback(async () => {
     if (!payResult?.orderNo) return
@@ -523,7 +568,7 @@ export function MemberPage({ compact = false }: { compact?: boolean } = {}) {
         </Card>
       )}
 
-      {isNativeApp && !isAdmin && (
+      {isIosIap && !isAdmin && (
         compact ? (
           <div className="grid grid-cols-2 gap-2">
             <Button
@@ -929,6 +974,28 @@ export function MemberPage({ compact = false }: { compact?: boolean } = {}) {
               )}
             </div>
 
+            {/* 安卓微信支付：唤起微信后轮询到账 */}
+            {payResult?.appPay && (
+              <div className="flex flex-col items-center gap-4 rounded-xl bg-muted/30 p-5">
+                <p className="text-center text-sm text-muted-foreground">
+                  {t('member.wechatAppPayHint')}
+                </p>
+                <p className="text-xs text-muted-foreground/60">
+                  {t('member.orderNo')}{payResult.orderNo}
+                </p>
+                <Button
+                  variant="outline"
+                  size="sm"
+                  onClick={handleMockConfirm}
+                  disabled={payLoading}
+                  className="w-full border-0 shadow-none"
+                >
+                  {payLoading && <Loader2 className="mr-2 size-4 animate-spin" />}
+                  {t('member.mockSuccess')}
+                </Button>
+              </div>
+            )}
+
             {/* 支付结果 - QR 码 */}
             {payResult?.qrCode && (
               <div className="flex flex-col items-center gap-4 rounded-xl bg-muted/30 p-5">
@@ -965,7 +1032,11 @@ export function MemberPage({ compact = false }: { compact?: boolean } = {}) {
                     variant="outline"
                     size="sm"
                     className="flex-1 border-0 shadow-none"
-                    onClick={() => window.open(payResult.payUrl, '_blank')}
+                    onClick={() => {
+                      if (!payResult.payUrl) return
+                      if (isAndroidApp) window.location.assign(payResult.payUrl)
+                      else window.open(payResult.payUrl, '_blank')
+                    }}
                   >
                     <ExternalLink className="mr-2 size-4" />
                     {t('member.reopen')}
@@ -1009,7 +1080,7 @@ export function MemberPage({ compact = false }: { compact?: boolean } = {}) {
                     )}
                     <span className="min-w-0 flex-1">
                       <span className="block text-sm font-medium">{t('member.alipay')}</span>
-                      <span className="mt-0.5 block text-[11px] text-muted-foreground">{t('member.webPay')}</span>
+                      <span className="mt-0.5 block text-[11px] text-muted-foreground">{isAndroidApp ? t('member.mobilePay') : t('member.webPay')}</span>
                     </span>
                     <ChevronLeft className="size-4 rotate-180 text-muted-foreground/50" />
                   </button>
@@ -1027,7 +1098,7 @@ export function MemberPage({ compact = false }: { compact?: boolean } = {}) {
                     )}
                     <span className="min-w-0 flex-1">
                       <span className="block text-sm font-medium">{t('member.wechatPay')}</span>
-                      <span className="mt-0.5 block text-[11px] text-muted-foreground">{t('member.scanPay')}</span>
+                      <span className="mt-0.5 block text-[11px] text-muted-foreground">{isAndroidApp ? t('member.appPay') : t('member.scanPay')}</span>
                     </span>
                     <ChevronLeft className="size-4 rotate-180 text-muted-foreground/50" />
                   </button>

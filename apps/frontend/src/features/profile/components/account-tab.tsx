@@ -23,7 +23,7 @@ import { MembershipPurchaseDrawer } from '@/features/membership/components/membe
 import { FeedbackDialog } from '@/features/feedback/components/feedback-dialog'
 import { UserAvatar } from '@/components/common/user-avatar'
 import { useAccountBindingActions } from '@/features/account/use-account-binding-actions'
-import { isIOS } from '@/lib/native'
+import { isCapacitorMobile, isIOS } from '@/lib/native'
 import {
   changePassword,
   sendEmailOtp,
@@ -117,7 +117,7 @@ export function AccountTab({ desktop = false }: { desktop?: boolean }) {
   }, [hydrated, loading])
 
   useEffect(() => {
-    if (desktop || !isIOS()) return
+    if (desktop || !isCapacitorMobile()) return
     const handleFocus = () => {
       void refreshLinkedAccounts()
     }
@@ -156,7 +156,7 @@ export function AccountTab({ desktop = false }: { desktop?: boolean }) {
   const appleBound = linkedAccounts.some((a) => a.providerId === 'apple')
   const wechatAccount = linkedAccounts.find((a) => a.providerId === 'wechat')
   const appleAccount = linkedAccounts.find((a) => a.providerId === 'apple')
-  const showNativeSocialBinding = !desktop && isIOS()
+  const showNativeSocialBinding = !desktop && isCapacitorMobile()
 
   const nickname = profile?.name || sessionUser?.name || t('profile.notBound')
   const phoneNumber = profile?.phoneNumber || sessionUser?.phoneNumber || null
@@ -484,6 +484,7 @@ export function AccountTab({ desktop = false }: { desktop?: boolean }) {
                   </Button>
                 )}
               </div>
+              {isIOS() && (
               <div className="flex items-center justify-between px-4 py-3">
                 <div className="flex items-center gap-3">
                   <div className="flex size-8 shrink-0 items-center justify-center rounded-lg bg-foreground/10">
@@ -507,6 +508,7 @@ export function AccountTab({ desktop = false }: { desktop?: boolean }) {
                   </Button>
                 )}
               </div>
+              )}
             </>
           )}
         </div>

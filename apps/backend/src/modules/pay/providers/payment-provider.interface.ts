@@ -1,3 +1,14 @@
+export type PaymentClientScene = 'web' | 'android';
+
+export interface WechatAppPayParams {
+  partnerId: string;
+  prepayId: string;
+  nonceStr: string;
+  timeStamp: string;
+  package: string;
+  sign: string;
+}
+
 export interface CreatePaymentParams {
   orderNo: string;
   amount: number;       // 分
@@ -5,12 +16,14 @@ export interface CreatePaymentParams {
   body?: string;
   notifyUrl: string;
   returnUrl?: string;
+  clientScene?: PaymentClientScene;
 }
 
 export interface PaymentResult {
   success: boolean;
   payUrl?: string;       // 支付宝跳转 URL
   qrCode?: string;       // 微信 code_url
+  appPay?: WechatAppPayParams;
   paymentRef?: string;
 }
 

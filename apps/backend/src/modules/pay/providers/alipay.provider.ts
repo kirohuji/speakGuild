@@ -56,20 +56,25 @@ export class AlipayProvider implements PaymentProvider {
     }
 
     try {
+      const isAndroid = params.clientScene === 'android';
       const bizContent = {
         out_trade_no: params.orderNo,
-        product_code: 'FAST_INSTANT_TRADE_PAY',
+        product_code: isAndroid ? 'QUICK_WAP_WAY' : 'FAST_INSTANT_TRADE_PAY',
         total_amount: (params.amount / 100).toFixed(2),
         subject: params.subject,
         body: params.body || params.subject,
       };
 
       // v4: pageExecute GET 模式返回支付链接 URL
-      const payUrl = (this.client as any).pageExecute('alipay.trade.page.pay', 'GET', {
-        bizContent,
-        notifyUrl: params.notifyUrl,
-        returnUrl: params.returnUrl,
-      }) as string;
+      const payUrl = (this.client as any).pageExecute(
+        isAndroid ? 'alipay.trade.wap.pay' : 'alipay.trade.page.pay',
+        'GET',
+        {
+          bizContent,
+          notifyUrl: params.notifyUrl,
+          returnUrl: params.returnUrl,
+        },
+      ) as string;
 
       this.logger.log(`[支付宝] 支付链接已生成: ${params.orderNo}`);
 

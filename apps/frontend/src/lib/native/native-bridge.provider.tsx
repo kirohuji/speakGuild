@@ -15,7 +15,7 @@
 
 import React, { createContext, useContext, useEffect, useRef } from 'react';
 import type { NativeCapabilities } from './types';
-import { isCapacitorMobile, isElectron } from './platform';
+import { isCapacitorMobile, isElectron, isIOS } from './platform';
 
 // 静态导入所有服务实例（编译时确定，无异步开销）
 import { splashScreen }   from './splash-screen';
@@ -81,9 +81,11 @@ export function NativeBridgeProvider({ children }: { children: React.ReactNode }
 
     if (mobile) {
       void capabilities.statusBar.setStyle({ style: Style.Dark }).catch(() => {});
-      void capabilities.revenueCat.configure().catch((err) => {
-        console.warn('[NativeBridge] RevenueCat configure failed:', err);
-      });
+      if (isIOS()) {
+        void capabilities.revenueCat.configure().catch((err) => {
+          console.warn('[NativeBridge] RevenueCat configure failed:', err);
+        });
+      }
     }
 
     console.log(`[NativeBridge] initialized (${electron ? 'electron' : 'native'})`);
@@ -145,7 +147,7 @@ export function NativeBridgeProvider({ children }: { children: React.ReactNode }
           // necessarily trigger the SDK listener while the app is backgrounded.
           // Keep this independent from OTA's resume throttle (and dev:host's
           // early return), otherwise the membership badge can stay stale.
-          if (now - lastRevenueCatRefreshRef.current >= REVENUECAT_RESUME_THROTTLE_MS) {
+          if (isIOS() && now - lastRevenueCatRefreshRef.current >= REVENUECAT_RESUME_THROTTLE_MS) {
             lastRevenueCatRefreshRef.current = now;
             void (async () => {
               const before = JSON.stringify(capabilities.revenueCat.getState().customerInfo?.entitlements.active ?? {});

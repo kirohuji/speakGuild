@@ -6,6 +6,15 @@ let pendingAuthCode: Promise<string> | null = null
 
 const WECHAT_AUTH_TIMEOUT_MS = 90_000
 
+export interface NativeWechatPayParams {
+  partnerId: string
+  prepayId: string
+  nonceStr: string
+  timeStamp: string
+  package: string
+  sign: string
+}
+
 function createState() {
   return crypto.randomUUID()
 }
@@ -20,21 +29,9 @@ function withTimeout<T>(promise: Promise<T>, timeoutMs: number, message: string)
   })
 }
 
-export async function requestNativeWechatAuthCode() {
-  if (pendingAuthCode) {
-    return pendingAuthCode
-  }
-
-  pendingAuthCode = requestNativeWechatAuthCodeOnce().finally(() => {
-    pendingAuthCode = null
-  })
-
-  return pendingAuthCode
-}
-
-async function requestNativeWechatAuthCodeOnce() {
+async function ensureWechatReady() {
   if (!isCapacitorMobile()) {
-    throw new Error('Native WeChat login is only available inside the mobile app')
+    throw new Error('Native WeChat is only available inside the mobile app')
   }
 
   const appId = import.meta.env.VITE_WECHAT_APP_ID
@@ -53,6 +50,22 @@ async function requestNativeWechatAuthCodeOnce() {
   if (!installed) {
     throw new Error('WeChat is not installed on this device')
   }
+}
+
+export async function requestNativeWechatAuthCode() {
+  if (pendingAuthCode) {
+    return pendingAuthCode
+  }
+
+  pendingAuthCode = requestNativeWechatAuthCodeOnce().finally(() => {
+    pendingAuthCode = null
+  })
+
+  return pendingAuthCode
+}
+
+async function requestNativeWechatAuthCodeOnce() {
+  await ensureWechatReady()
 
   const state = createState()
   const response = await withTimeout(
@@ -69,4 +82,9 @@ async function requestNativeWechatAuthCodeOnce() {
   }
 
   return response.code
+}
+
+export async function requestNativeWechatPay(params: NativeWechatPayParams) {
+  await ensureWechatReady()
+  await CapacitorWechat.sendPaymentRequest(params)
 }

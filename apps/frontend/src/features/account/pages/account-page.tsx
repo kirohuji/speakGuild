@@ -30,7 +30,7 @@ import {
 } from '@/features/auth/api'
 import { usePasswordStatus } from '@/features/auth/use-password-status'
 import { useCountdown } from '@/hooks/use-countdown'
-import { isIOS } from '@/lib/native'
+import { isCapacitorMobile, isIOS } from '@/lib/native'
 
 // ─── 第三方登录图标（与登录页一致）────────────────────────────────────────
 
@@ -859,8 +859,8 @@ export function AccountPage() {
         )}
       </IosSection>
 
-      {/* 微信 / Apple 绑定仅 iOS 原生 */}
-      {isIOS() && (
+      {/* 微信绑定：iOS / Android 原生；Apple 绑定仅 iOS */}
+      {isCapacitorMobile() && (
       <IosSection header={t('profile.accountBinding')}>
         {isLoading ? (
           <>
@@ -881,6 +881,7 @@ export function AccountPage() {
               iconBg="bg-[#07C160]"
               label={t('profile.wechat')}
               subtitle={wechatBound ? t('account.bound') : t('profile.wechatBind')}
+              last={!isIOS()}
               right={
                 wechatBound ? (
                   <button
@@ -919,6 +920,7 @@ export function AccountPage() {
               }
             />
             {/* Apple */}
+            {isIOS() && (
             <IosRow
               icon={AppleIcon}
               iconBg="bg-black dark:bg-white"
@@ -962,6 +964,7 @@ export function AccountPage() {
                 )
               }
             />
+            )}
           </>
         )}
       </IosSection>

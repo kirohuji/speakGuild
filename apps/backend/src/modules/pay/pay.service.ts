@@ -137,6 +137,7 @@ export class PayService {
           body: `EngJourney 会员 - ${plan.name}`,
       notifyUrl,
       returnUrl,
+      clientScene: dto.clientScene === 'android' ? 'android' : 'web',
     });
 
     if (!result.success) {
@@ -172,6 +173,7 @@ export class PayService {
       paymentMethod: order.paymentMethod,
       payUrl: result.payUrl,
       qrCode: result.qrCode,
+      appPay: result.appPay,
       status: order.status,
     };
   }

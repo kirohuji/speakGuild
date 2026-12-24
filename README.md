@@ -184,6 +184,15 @@ pnpm --filter @manyu/frontend cap:sync:ios
 pnpm --filter @manyu/frontend cap:open:ios
 ```
 
+Android 工程同步：
+
+```bash
+pnpm --filter @manyu/frontend cap:sync:android
+pnpm --filter @manyu/frontend cap:open:android
+```
+
+OTA zip 仍用 `cap:zip`；发布时按 iOS / Android 分别建后台记录。
+
 ## 业务文档
 
 完整索引见 [docs/README.md](docs/README.md)。

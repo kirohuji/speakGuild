@@ -196,11 +196,17 @@ describe('UpdaterService reload & pending bundle cleanup', () => {
     const mobileBody = JSON.parse(mocks.fetch.mock.calls[0][1].body)
     expect(mobileBody.isBuiltin).toBe(false)
     expect(mobileBody.currentBundleVersion).toBe('1.0.3')
+    expect(mobileBody.platform).toBe('ios')
+
+    mocks.platform = 'android'
+    await updater.checkUpdate()
+    const androidBody = JSON.parse(mocks.fetch.mock.calls[1][1].body)
+    expect(androidBody.platform).toBe('android')
 
     mocks.platform = 'electron'
     mocks.liveGetCurrentBundle.mockResolvedValue({ bundleId: null })
     await updater.checkUpdate()
-    const electronBody = JSON.parse(mocks.fetch.mock.calls[1][1].body)
+    const electronBody = JSON.parse(mocks.fetch.mock.calls[2][1].body)
     expect(electronBody.isBuiltin).toBe(true)
     expect(electronBody.currentBundleVersion).toBe('1.0.0')
   })

@@ -76,6 +76,26 @@
 ## 5. 运维注意
 
 - 后台发布 OTA 版本后，客户端下次 `checkUpdate` 才会拉取。
+- **按平台分开发布**：`ios` 与 `android` 的唯一键是 `version + platform + channel`。即使前端 zip 内容相同，也要分别创建两条记录，不要共用一条 iOS 包给安卓。
+- 后台列表默认筛选「全部平台」，发布时必须显式选择平台。
 - 普通更新依赖 `next()`：用户可能在「已下载、待重启」状态；闪屏／冷启感见 iOS 排查文档。
 - 强制更新会立刻 `set()`，当前 JS 上下文销毁。
 - 不要在文档或运营文案中把 OTA 说成「学习包更新」。
+
+### 打包
+
+iOS / Android 共用同一份前端 zip（与现有 `cap:zip` 相同）：
+
+```bash
+pnpm --filter @manyu/frontend cap:zip
+pnpm --filter @manyu/frontend shasum
+```
+
+然后在后台分别为 `ios`、`android` 创建安装包，并关联同一个 zip / checksum。安卓原生壳同步：
+
+```bash
+pnpm --filter @manyu/frontend cap:sync:android
+pnpm --filter @manyu/frontend cap:open:android
+```
+
+旧客户端检查接口缺省 `platform=ios` 仅用于兼容；现行安卓客户端会上报 `android`。

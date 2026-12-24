@@ -12,6 +12,7 @@ import { ThemePresetProvider } from '@/providers/theme-preset-provider'
 import { AuthRouteGate } from '@/providers/auth-route-guard'
 import { OnboardingProvider } from '@/providers/onboarding-provider'
 import { MobileGestureProvider } from '@/providers/mobile-gesture-provider'
+import { AndroidBackButtonHandler } from '@/providers/android-back-button'
 import { RootLayout } from '@/layout/root-layout'
 import { ErrorBoundary } from '@/components/common/error-boundary'
 import { CellularDownloadConfirmDialog } from '@/components/common/cellular-download-confirm-dialog'
@@ -122,6 +123,7 @@ export default function App() {
           <AuthProvider>
             <ThemePresetProvider>
             <HashRouter>
+            <AndroidBackButtonHandler />
             <LearningAudioSessionBridge />
             <BgmRouteSuppressor />
             <MediaPlaybackLifecycle />

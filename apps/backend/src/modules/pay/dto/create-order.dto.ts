@@ -12,6 +12,11 @@ export class CreateOrderDto {
 
   @IsOptional()
   usePoints?: number;
+
+  /** web: 电脑网页/扫码；android: 手机支付宝 WAP + 微信 APP 支付 */
+  @IsOptional()
+  @IsIn(['web', 'android'])
+  clientScene?: 'web' | 'android';
 }
 
 export class PaymentCallbackDto {
@@ -23,7 +28,15 @@ export interface OrderResult {
   orderNo: string;
   amount: number;
   paymentMethod: string;
-  payUrl?: string;       // 支付宝 PC 支付跳转 URL
+  payUrl?: string;       // 支付宝支付跳转 URL
   qrCode?: string;       // 微信扫码支付 code_url
+  appPay?: {
+    partnerId: string;
+    prepayId: string;
+    nonceStr: string;
+    timeStamp: string;
+    package: string;
+    sign: string;
+  };
   status: string;
 }

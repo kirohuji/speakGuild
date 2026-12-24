@@ -363,8 +363,8 @@ export function LoginPage() {
         </div>
         )}
 
-        {/* 微信 / Apple 登录仅 iOS 原生 App */}
-        {isCapacitorMobile() && isIOS() && (
+        {/* 微信登录：iOS / Android 原生 App；Apple 登录仅 iOS */}
+        {isCapacitorMobile() && (
           <>
             <p className="text-center text-xs text-muted-foreground">{t('auth.otherLogin')}</p>
 
@@ -393,6 +393,7 @@ export function LoginPage() {
                 {t('auth.wechatLogin')}
               </Button>
 
+              {isIOS() && (
               <Button
                 variant="secondary"
                 size="primary-lg"
@@ -416,6 +417,7 @@ export function LoginPage() {
                 </svg>
                 {t('auth.appleLogin')}
               </Button>
+              )}
             </div>
           </>
         )}

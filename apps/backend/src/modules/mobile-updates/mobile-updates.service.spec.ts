@@ -236,4 +236,19 @@ describe('MobileUpdatesService.checkUpdate rollbackToBuiltin', () => {
     });
     assert.deepEqual(prodRes, { message: 'No update available', rollbackToBuiltin: true });
   });
+
+  it('does not serve an ios bundle to an android client even when versions match', async () => {
+    const { service } = createService([
+      makeBundle({ id: 'b-ios', version: '1.0.4', platform: 'ios', enabled: true }),
+    ]);
+
+    const res = await service.checkUpdate({
+      platform: 'android',
+      nativeVersion: '1.0.2',
+      currentBundleVersion: '1.0.3',
+      isBuiltin: false,
+    });
+
+    assert.deepEqual(res, { message: 'No update available', rollbackToBuiltin: true });
+  });
 });

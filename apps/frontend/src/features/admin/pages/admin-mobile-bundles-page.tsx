@@ -103,7 +103,7 @@ function BundleFormDialog({
 }) {
   const isEdit = !!bundle;
   const [version, setVersion] = useState('');
-  const [platform, setPlatform] = useState('ios');
+  const [platform, setPlatform] = useState('');
   const [channel, setChannel] = useState('production');
   const [notifyPolicy, setNotifyPolicy] = useState('auto');
   const [allowMajorUpgrade, setAllowMajorUpgrade] = useState(false);
@@ -132,7 +132,7 @@ function BundleFormDialog({
       setReleaseNotes(bundle.releaseNotes || '');
     } else {
       setVersion('');
-      setPlatform('ios');
+      setPlatform('');
       setChannel('production');
       setNotifyPolicy('auto');
       setAllowMajorUpgrade(false);
@@ -223,10 +223,14 @@ function BundleFormDialog({
                       value={platform}
                       onChange={(e) => setPlatform(e.target.value)}
                     >
+                      <option value="">请选择平台</option>
                       <option value="ios">iOS</option>
                       <option value="android">Android</option>
                       <option value="electron">Electron / 桌面</option>
                     </select>
+                    <p className="text-xs text-muted-foreground">
+                      iOS 与 Android 即使 zip 相同也要分别创建记录
+                    </p>
                   </div>
                   <div className="flex flex-col gap-1.5">
                     <Label htmlFor="bundle-channel">渠道</Label>
@@ -453,7 +457,7 @@ export function AdminMobileBundlesPage() {
       <div className="flex flex-col gap-4 sm:flex-row sm:items-center sm:justify-between">
         <div>
           <h1 className="text-xl font-bold tracking-tight">OTA 安装包管理</h1>
-          <p className="text-sm text-muted-foreground">管理 iOS/Android 热更新安装包，支持灰度和快速下架</p>
+          <p className="text-sm text-muted-foreground">按平台分别管理 iOS / Android 热更新包；同一 zip 也要各建一条记录</p>
         </div>
         <Button
           onClick={() => {
