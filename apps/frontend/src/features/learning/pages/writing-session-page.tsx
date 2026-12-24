@@ -16,6 +16,7 @@ import { MobilePageLoading } from '@/components/common/mobile-page-loading'
 import { MarkdownRenderer } from '@/components/common/markdown-renderer'
 import { MarkdownContent } from '@/features/system/components/markdown-content'
 import { cn } from '@/lib/cn'
+import { isAndroid, isIOS } from '@/lib/native'
 import { extractCoreUsage } from '@/lib/markdown-utils'
 import { useIsMobile } from '@/hooks/use-mobile'
 import { DesktopLearningShell, useDesktopAsideSlot } from '@/layout/desktop-learning-shell'
@@ -1173,7 +1174,7 @@ function TranslationEditor({
             </article>
           </section>
 
-          <section className="flex min-h-0 flex-col bg-muted/10" aria-label={answerLanguage}>
+          <section className={cn('flex min-h-0 flex-col bg-muted/10', !embedded && (isIOS() || isAndroid()) && 'pb-safe')} aria-label={answerLanguage}>
             <div data-writing-translation-nav className="mx-auto flex w-full max-w-3xl shrink-0 items-center gap-2 px-4 py-2">
               <Button variant="ghost" size="sm" className="h-8 border-0 bg-primary/10 px-2.5 text-primary shadow-none hover:bg-primary/16 hover:text-primary" disabled={activeIndex === 0} onClick={() => selectSegment(activeIndex - 1)}><ChevronLeft className="size-4" />{scope === 'article' ? t('learning.prevParagraph') : t('learning.prevSentence')}</Button>
               <span className="min-w-0 flex-1 truncate text-center text-xs tabular-nums text-muted-foreground">{t('learning.completedCount', { count: answeredCount, total: segments.length })}</span>
@@ -1337,7 +1338,7 @@ function TranslationEditor({
         if (isMobile) {
           return (
             <Drawer open={listOpen} onOpenChange={setListOpen}>
-              <DrawerContent showHandle={false} className="flex h-[100dvh] flex-col rounded-none pt-safe !z-[10001]" overlayClassName="!z-[10001]">
+              <DrawerContent showHandle={false} className={cn('flex h-[100dvh] flex-col rounded-none pt-safe !z-[10001]', (isIOS() || isAndroid()) && 'pb-safe')} overlayClassName="!z-[10001]">
                 <div className="flex shrink-0 items-center justify-between px-5 pb-2 pt-1">
                   <DrawerTitle className="text-lg">{listTitle}</DrawerTitle>
                   <button

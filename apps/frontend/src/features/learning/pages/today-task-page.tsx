@@ -22,7 +22,7 @@ import { Separator } from '@/components/ui/separator'
 import { Switch } from '@/components/ui/switch'
 import { cn } from '@/lib/cn'
 import { useBgmSuppress } from '@/lib/bgm-suppress'
-import { isIOS } from '@/lib/native'
+import { isAndroid, isIOS } from '@/lib/native'
 import { ChunkOutputDrillCard } from '@/features/practice/components/chunk-output-drill-card'
 import { VocabOutputCard } from '@/features/practice/components/vocab-output-card'
 import { PatternDrillCard } from '@/features/practice/components/pattern-drill-card'
@@ -2151,7 +2151,7 @@ export function TodayTaskPage() {
               </div>
             </div>
 
-            <div data-keyboard-practice-footer className={cn('flex shrink-0 items-center justify-between gap-3 border-t border-border/60 bg-muted/10 px-4 py-3', isIOS() && 'pb-safe')}>
+            <div data-keyboard-practice-footer className={cn('flex shrink-0 items-center justify-between gap-3 border-t border-border/60 bg-muted/10 px-4 py-3', (isIOS() || isAndroid()) && 'pb-safe')}>
               <Button variant="ghost" size="sm" onClick={gotoPrev} disabled={!hasPrev} className="gap-1 border-0 bg-primary/10 text-primary shadow-none hover:bg-primary/16 hover:text-primary">
                 <ChevronLeft className="size-4" /> {t('todayTask.prevQuestion')}
               </Button>

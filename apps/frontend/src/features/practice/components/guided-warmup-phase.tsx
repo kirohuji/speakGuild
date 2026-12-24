@@ -16,7 +16,7 @@ import {
   usePracticeDesktopHotkeys,
 } from '../lib/use-practice-desktop-hotkeys'
 import { preloadWarmupLocalJudge, type WarmupReferencePreloadInput } from '@/lib/local-ai/warmup-local-judge'
-import { isIOS } from '@/lib/native'
+import { isAndroid, isIOS } from '@/lib/native'
 import { practiceRepository } from '@/lib/offline'
 import { createWarmupPracticeItemId, dailyPracticeRepository, type DailyPracticeCandidate } from '@/lib/offline/daily-practice.repository'
 import { useAuth } from '@/providers/auth-provider'
@@ -1008,7 +1008,7 @@ function getSimplePromptReference(prompt: SimplePromptItem, direction: 'zh_to_en
       </div>
 
       {/* Bottom nav — fixed at bottom like LearningInsightDialog */}
-      <div data-keyboard-practice-footer className={cn('flex shrink-0 items-center justify-between gap-3 border-t border-border/60 bg-muted/10 px-4 py-3', isIOS() && 'pb-safe')}>
+      <div data-keyboard-practice-footer className={cn('flex shrink-0 items-center justify-between gap-3 border-t border-border/60 bg-muted/10 px-4 py-3', (isIOS() || isAndroid()) && 'pb-safe')}>
         <Button variant="ghost" size="sm" onClick={gotoPrev} disabled={!hasPrev} className="gap-1 border-0 bg-primary/10 text-primary shadow-none hover:bg-primary/16 hover:text-primary">
           <ChevronLeft className="size-4" /> {t('insight.prev')}
         </Button>
@@ -1036,7 +1036,7 @@ function getSimplePromptReference(prompt: SimplePromptItem, direction: 'zh_to_en
       {/* 题目列表：移动 Drawer / 桌面 Dialog */}
       {(() => {
         const playlistInner = (
-          <ScrollArea className={cn('min-h-0 min-w-0 max-w-full flex-1 overflow-x-hidden px-4 pb-8 pt-2', isMobile && isIOS() && 'pb-safe')}>
+          <ScrollArea className={cn('min-h-0 min-w-0 max-w-full flex-1 overflow-x-hidden px-4 pb-8 pt-2', isMobile && (isIOS() || isAndroid()) && 'pb-safe')}>
             <div className="w-full max-w-full min-w-0 space-y-1 overflow-hidden">
               {flatSteps.map((step, i) => {
                 const isDone = doneIds.has(step.id)

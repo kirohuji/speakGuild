@@ -32,7 +32,7 @@ import { motion, useReducedMotion } from 'motion/react'
 import { cn } from '@/lib/cn'
 import { useBgmSuppress } from '@/lib/bgm-suppress'
 import { useCachedAudio } from '@/hooks/use-cached-audio'
-import { isIOS, isCapacitorMobile } from '@/lib/native'
+import { isAndroid, isIOS, isCapacitorMobile } from '@/lib/native'
 import { WordMeaningInline, WordMeaningLines } from '@/features/learning/components/word-meaning-lines'
 import { MarkdownContent } from '@/features/system/components/markdown-content'
 import { immersiveLog } from './immersive-audio.transport'
@@ -568,7 +568,7 @@ export function ImmersivePlayerDialog({
               </div>
             </div>
 
-            <div className={cn('grid shrink-0 grid-cols-[3.5rem_1fr_3.5rem] items-center gap-3 border-t border-border/60 bg-muted/10 px-5 py-4', isIOS() && 'pb-safe')}>
+            <div className={cn('grid shrink-0 grid-cols-[3.5rem_1fr_3.5rem] items-center gap-3 border-t border-border/60 bg-muted/10 px-5 py-4', (isIOS() || isAndroid()) && 'pb-safe')}>
               <Button
                 variant="ghost"
                 size="icon"
@@ -647,7 +647,7 @@ function ImmersiveSettingsDrawer({
         showHandle={false}
         className={cn(
           'mt-10 flex h-auto max-h-none flex-col overflow-visible rounded-t-2xl !z-[10001]',
-          isIOS() && 'pb-safe',
+          (isIOS() || isAndroid()) && 'pb-safe',
         )}
         overlayClassName="!z-[10001]"
       >
@@ -779,7 +779,7 @@ function ImmersiveQueueDrawer({
 
   return (
     <Drawer open={open} onOpenChange={onOpenChange}>
-      <DrawerContent showHandle={false} className={cn('h-[100dvh] w-full max-w-full overflow-hidden overscroll-contain rounded-none pt-safe !z-[10001]', isIOS() && 'pb-safe')} overlayClassName="!z-[10001]">
+      <DrawerContent showHandle={false} className={cn('h-[100dvh] w-full max-w-full overflow-hidden overscroll-contain rounded-none pt-safe !z-[10001]', (isIOS() || isAndroid()) && 'pb-safe')} overlayClassName="!z-[10001]">
         <div className="flex min-w-0 items-center justify-between gap-3 px-5 pb-2 pt-1">
           <DrawerTitle className="min-w-0 truncate text-lg">{t('immersivePlayer.queueTitle')}</DrawerTitle>
           <button type="button" onClick={() => onOpenChange(false)} aria-label={t('immersivePlayer.close')} className="flex size-8 shrink-0 items-center justify-center rounded-full bg-muted text-muted-foreground">

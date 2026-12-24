@@ -714,7 +714,7 @@ export function AccountTab({ desktop = false }: { desktop?: boolean }) {
       {/* 手机号绑定弹窗 */}
       <Dialog open={phoneBindOpen} onOpenChange={(v) => { setPhoneBindOpen(v); if (!v) { setBindPhone(''); setBindOtp(''); setBindError(''); setBindOtpSent(false); resetBindCountdown() } }}>
         <DialogContent
-          className="w-[calc(100%-2rem)] max-w-sm rounded-2xl p-5 sm:p-6"
+          className="w-[calc(100%-2rem)] max-w-sm rounded-2xl border-0 p-5 shadow-none sm:p-6"
           onOpenAutoFocus={(event) => event.preventDefault()}
         >
           <DialogHeader>
@@ -722,53 +722,60 @@ export function AccountTab({ desktop = false }: { desktop?: boolean }) {
             <DialogDescription>{t('profile.bindPhoneDesc')}</DialogDescription>
           </DialogHeader>
           <div className="space-y-3 py-2">
-            <div className="grid grid-cols-[minmax(0,1fr)_auto] gap-2">
+            <div className="space-y-1.5">
+              <Label className="text-xs text-muted-foreground">{t('profile.phone')}</Label>
               <Input
                 value={bindPhone}
                 onChange={(e) => { setBindPhone(e.target.value.replace(/\s+/g, '')); setBindOtpSent(false); resetBindCountdown() }}
-                placeholder="+8613800000000"
-                className="min-w-0"
+                placeholder={t('profile.phonePlaceholder')}
                 autoComplete="tel"
                 inputMode="tel"
+                className="border-0 bg-muted/45 shadow-none"
               />
-              <Button
-                variant="outline"
-                className="h-11 shrink-0"
-                disabled={bindLoading || bindCountdown > 0 || !normalizedBindPhone}
-                onClick={async () => {
-                  if (!normalizedBindPhone) return
-                  setBindLoading(true)
-                  setBindError('')
-                  try {
-                    await sendBindPhoneOtp(normalizedBindPhone)
-                    setBindOtpSent(true)
-                    startBindCountdown()
-                  } catch (e: any) {
-                    setBindError(e?.message || t('auth.loginFailed'))
-                  } finally {
-                    setBindLoading(false)
-                  }
-                }}
-              >
-                {bindCountdown > 0 ? `${bindCountdown}s` : bindOtpSent ? t('common.sent') : t('auth.getOtp')}
-              </Button>
             </div>
-            <Input
-              value={bindOtp}
-              onChange={(e) => setBindOtp(e.target.value.replace(/\D/g, '').slice(0, 6))}
-              inputMode="numeric"
-              placeholder={t('auth.otpPlaceholder')}
-              autoComplete="one-time-code"
-              maxLength={6}
-            />
+            <div className="space-y-1.5">
+              <Label className="text-xs text-muted-foreground">{t('auth.verificationCode')}</Label>
+              <div className="grid grid-cols-[minmax(0,1fr)_auto] gap-2">
+                <Input
+                  value={bindOtp}
+                  onChange={(e) => setBindOtp(e.target.value.replace(/\D/g, '').slice(0, 6))}
+                  inputMode="numeric"
+                  placeholder={t('auth.otpPlaceholder')}
+                  autoComplete="one-time-code"
+                  maxLength={6}
+                  className="border-0 bg-muted/45 shadow-none"
+                />
+                <Button
+                  variant="secondary"
+                  className="h-10 shrink-0 border-0 bg-muted/45 shadow-none hover:bg-muted/60"
+                  disabled={bindLoading || bindCountdown > 0 || !normalizedBindPhone}
+                  onClick={async () => {
+                    if (!normalizedBindPhone) return
+                    setBindLoading(true)
+                    setBindError('')
+                    try {
+                      await sendBindPhoneOtp(normalizedBindPhone)
+                      setBindOtpSent(true)
+                      startBindCountdown()
+                    } catch (e: any) {
+                      setBindError(e?.message || t('auth.loginFailed'))
+                    } finally {
+                      setBindLoading(false)
+                    }
+                  }}
+                >
+                  {bindCountdown > 0 ? `${bindCountdown}s` : bindOtpSent ? t('common.sent') : t('auth.getOtp')}
+                </Button>
+              </div>
+            </div>
             {bindError && <p className="text-sm text-destructive">{bindError}</p>}
           </div>
-          <DialogFooter className="flex-row justify-end gap-2 space-x-0">
-            <Button variant="outline" className="flex-1 sm:flex-none" onClick={() => setPhoneBindOpen(false)} disabled={bindLoading}>
+          <DialogFooter className="flex-row justify-between gap-3 sm:justify-between sm:space-x-0">
+            <Button variant="secondary" className="min-w-0 flex-1 border-0 shadow-none" onClick={() => setPhoneBindOpen(false)} disabled={bindLoading}>
               {t('common.cancel')}
             </Button>
             <Button
-              className="flex-1 sm:flex-none"
+              className="min-w-0 flex-1"
               onClick={async () => {
                 if (!normalizedBindPhone || bindOtp.length !== 6) return
                 setBindLoading(true)

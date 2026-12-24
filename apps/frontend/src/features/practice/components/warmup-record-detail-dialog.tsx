@@ -10,7 +10,7 @@ import { PatternDrillCard } from '@/features/practice/components/pattern-drill-c
 import { SentenceDecompositionCard } from '@/features/practice/components/sentence-decomposition-card'
 import { VocabOutputCard } from '@/features/practice/components/vocab-output-card'
 import { cn } from '@/lib/cn'
-import { isIOS } from '@/lib/native'
+import { isAndroid, isIOS } from '@/lib/native'
 import { toWarmupReviewData } from '@/stores/warmup-session.store'
 
 export interface WarmupReviewItem {
@@ -199,7 +199,7 @@ export function WarmupRecordDetailDialog({
             </div>
           </div>
 
-          <div className={cn('flex shrink-0 items-center justify-between gap-3 border-t border-border/60 bg-muted/10 px-4 py-3', isIOS() && 'pb-safe')}>
+          <div className={cn('flex shrink-0 items-center justify-between gap-3 border-t border-border/60 bg-muted/10 px-4 py-3', (isIOS() || isAndroid()) && 'pb-safe')}>
             <Button variant="ghost" size="sm" onClick={gotoPrev} disabled={!hasPrev} className="gap-1 border-0 bg-primary/10 text-primary shadow-none hover:bg-primary/16 hover:text-primary">
               <ChevronLeft className="size-4" />
               <span className="ml-1">{t('todayTask.prevQuestion')}</span>

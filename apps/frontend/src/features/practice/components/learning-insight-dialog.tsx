@@ -31,7 +31,7 @@ import { ManagedDictionaryView } from '@/components/common/managed-dictionary-vi
 import { cn } from '@/lib/cn'
 import { useBgmSuppress } from '@/lib/bgm-suppress'
 import { MarkdownContent } from '@/features/system/components/markdown-content'
-import { isIOS } from '@/lib/native'
+import { isAndroid, isIOS } from '@/lib/native'
 import { enrichWord, type WordEnrichmentResult } from '@/lib/practice-ai-api'
 import { ensureExampleAudio, ensurePhraseAudio, lookupManagedDictionary } from '@/lib/dictionary-lookup'
 import { learningContentRepository } from '@/lib/offline'
@@ -601,7 +601,7 @@ export function LearningInsightDialog({
               {current.kind === 'chunk' && <ChunkInsightView item={current} hideSave={hideSaveActions} practiceUnitId={practiceUnitId} />}
               {current.kind === 'pattern' && <PatternInsightView item={current} hideSave={hideSaveActions} practiceUnitId={practiceUnitId} />}
             </div>
-            <div className={cn('flex shrink-0 items-center justify-between gap-3 bg-muted/10 px-3 py-2.5', !useRail && isIOS() && 'pb-safe')}>
+            <div className={cn('flex shrink-0 items-center justify-between gap-3 bg-muted/10 px-3 py-2.5', !useRail && (isIOS() || isAndroid()) && 'pb-safe')}>
               <Button variant="ghost" size="sm" onClick={gotoPrev} disabled={!hasPrev} className="gap-1 border-0 bg-primary/10 text-primary shadow-none hover:bg-primary/16 hover:text-primary">
                 <ChevronLeft className="size-4" /> {t('insight.prev')}
               </Button>
@@ -657,7 +657,7 @@ export function LearningInsightDialog({
 
       {isMobile ? (
         <Drawer open={playlistOpen} onOpenChange={setPlaylistOpen}>
-          <DrawerContent showHandle={false} className={cn('h-[100dvh] w-full max-w-full overflow-hidden overscroll-contain rounded-none pt-safe !z-[10001]', isIOS() && 'pb-safe')} overlayClassName="!z-[10001]">
+          <DrawerContent showHandle={false} className={cn('h-[100dvh] w-full max-w-full overflow-hidden overscroll-contain rounded-none pt-safe !z-[10001]', (isIOS() || isAndroid()) && 'pb-safe')} overlayClassName="!z-[10001]">
             <div className="flex min-w-0 items-center justify-between gap-3 px-5 pb-2 pt-1">
               <DrawerTitle className="min-w-0 truncate text-lg">{t('insight.playlist')}</DrawerTitle>
               <button
