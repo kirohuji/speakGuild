@@ -461,18 +461,30 @@
   }
 
   /* Android SystemBars 已把 WebView 垫到键盘上方；Drawer / Dialog 不再叠加 iOS 位移。
-     --keyboard-height 仍保留，供练习页 practice 缩高使用。 */
-  html[data-platform='android'] body[data-keyboard-open='true'][data-keyboard-context='overlay'] [data-keyboard-overlay='bottom'] {
+     --keyboard-height 仍保留，供练习页 practice 缩高使用。
+     只处理当前焦点所在 overlay，避免底层设置 Drawer 被一起改布局。 */
+  html[data-platform='android'] body[data-keyboard-open='true'][data-keyboard-context='overlay'] [data-keyboard-overlay='bottom']:not([data-keyboard-focused='true']) {
+    bottom: 0 !important;
+    max-height: none !important;
+    overflow: hidden !important;
+  }
+
+  html[data-platform='android'] body[data-keyboard-open='true'][data-keyboard-context='overlay'] [data-keyboard-overlay='center']:not([data-keyboard-focused='true']),
+  html[data-platform='android'] body[data-keyboard-open='true'][data-keyboard-context='overlay'] [data-keyboard-overlay='assessment']:not([data-keyboard-focused='true']) {
+    transform: translate(-50%, -50%) !important;
+  }
+
+  html[data-platform='android'] body[data-keyboard-open='true'][data-keyboard-context='overlay'] [data-keyboard-overlay='bottom'][data-keyboard-focused='true'] {
     bottom: 0 !important;
     max-height: calc(100dvh - env(safe-area-inset-top, 0px) - 0.5rem) !important;
   }
 
-  html[data-platform='android'] body[data-keyboard-open='true'][data-keyboard-context='overlay'] [data-keyboard-overlay='center'] {
+  html[data-platform='android'] body[data-keyboard-open='true'][data-keyboard-context='overlay'] [data-keyboard-overlay='center'][data-keyboard-focused='true'] {
     max-height: calc(100dvh - env(safe-area-inset-top, 0px) - 1rem) !important;
     transform: translate(-50%, -50%) !important;
   }
 
-  html[data-platform='android'] body[data-keyboard-open='true'][data-keyboard-context='overlay'] [data-keyboard-overlay='assessment'] {
+  html[data-platform='android'] body[data-keyboard-open='true'][data-keyboard-context='overlay'] [data-keyboard-overlay='assessment'][data-keyboard-focused='true'] {
     max-height: calc(100dvh - env(safe-area-inset-top, 0px) - 1rem) !important;
     transform: translate(-50%, -50%) !important;
   }

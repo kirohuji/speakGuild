@@ -15,6 +15,7 @@ import {
   Dialog, DialogContent, DialogHeader, DialogTitle, DialogDescription, DialogFooter,
 } from '@/components/ui/dialog'
 import { cn } from '@/lib/cn'
+import { isAndroid } from '@/lib/native/platform'
 import {
   runPlacementAssessment,
   type UserProfile,
@@ -642,7 +643,9 @@ export function LearningAssessmentDialog({
         onPointerDownOutside={(e) => e.preventDefault()}
         onEscapeKeyDown={(e) => e.preventDefault()}
         className={cn(
-          'flex h-[min(640px,calc(var(--keyboard-available-height)-2rem))] w-[calc(100vw-2rem)] max-w-md flex-col overflow-hidden rounded-2xl border-0 bg-background p-0 shadow-none',
+          isAndroid()
+            ? 'flex h-[min(640px,calc(100dvh-2rem))] w-[calc(100vw-2rem)] max-w-md flex-col overflow-hidden rounded-2xl border-0 bg-background p-0 shadow-none'
+            : 'flex h-[min(640px,calc(var(--keyboard-available-height)-2rem))] w-[calc(100vw-2rem)] max-w-md flex-col overflow-hidden rounded-2xl border-0 bg-background p-0 shadow-none',
           required && '[&>button:last-child]:hidden',
         )}
       >

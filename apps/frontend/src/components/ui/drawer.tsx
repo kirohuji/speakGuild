@@ -2,6 +2,7 @@ import * as React from "react"
 import { Drawer as DrawerPrimitive } from "vaul"
 
 import { cn } from "@/lib/cn"
+import { isAndroid } from "@/lib/native/platform"
 
 const NESTED_DIALOG_EVENT = "manyu:record-detail-overlay"
 
@@ -48,6 +49,7 @@ const Drawer = ({
   return (
     <DrawerPrimitive.Root
       shouldScaleBackground={shouldScaleBackground}
+      repositionInputs={!isAndroid()}
       {...props}
       dismissible={dismissible && !nestedHeld}
       onOpenChange={(open) => {

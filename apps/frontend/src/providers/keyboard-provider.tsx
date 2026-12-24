@@ -60,9 +60,25 @@ function useNativeKeyboardController(setState: (next: KeyboardState) => void) {
       return 'page';
     };
 
+    const clearFocusedOverlayMarks = () => {
+      document.querySelectorAll('[data-keyboard-focused]').forEach((node) => {
+        node.removeAttribute('data-keyboard-focused');
+      });
+    };
+
+    const markFocusedOverlay = () => {
+      clearFocusedOverlayMarks();
+      const activeElement = document.activeElement;
+      const overlay = activeElement instanceof Element
+        ? activeElement.closest('[data-keyboard-overlay]')
+        : null;
+      overlay?.setAttribute('data-keyboard-focused', 'true');
+    };
+
     const syncKeyboardContext = () => {
       if (document.body.dataset.keyboardOpen !== 'true') return;
       document.body.dataset.keyboardContext = getKeyboardContext();
+      markFocusedOverlay();
     };
 
     const findScrollParent = (element: HTMLElement) => {
@@ -120,6 +136,7 @@ function useNativeKeyboardController(setState: (next: KeyboardState) => void) {
     };
 
     const handleFocusIn = () => {
+      markFocusedOverlay();
       syncKeyboardContext();
       scheduleFocusedInputScroll();
     };
@@ -138,6 +155,7 @@ function useNativeKeyboardController(setState: (next: KeyboardState) => void) {
       document.documentElement.style.setProperty('--keyboard-available-height', `${Math.round(availableHeight)}px`);
       document.body.dataset.keyboardOpen = 'true';
       document.body.dataset.keyboardContext = getKeyboardContext();
+      markFocusedOverlay();
       setState({ open: true, height: keyboardHeight, availableHeight });
       scheduleFocusedInputScroll();
     };
@@ -150,6 +168,7 @@ function useNativeKeyboardController(setState: (next: KeyboardState) => void) {
       document.documentElement.style.setProperty('--keyboard-available-height', '100dvh');
       delete document.body.dataset.keyboardOpen;
       delete document.body.dataset.keyboardContext;
+      clearFocusedOverlayMarks();
       setState({
         open: false,
         height: 0,
