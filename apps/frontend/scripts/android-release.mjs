@@ -1,27 +1,47 @@
 /**
- * 打 Android 正式包：读取 apps/frontend/.env 中的签名变量，关闭热更新后同步并 assembleRelease。
+ * 打 Android 正式包：
+ * - 只读取 ANDROID_* 签名变量，避免把 .env 里的本地 VITE_ 地址注入生产构建
+ * - 前端生产地址以 apps/frontend/.env.production 为准
  */
 import { spawnSync } from 'node:child_process'
-import { copyFileSync, existsSync, mkdirSync, readFileSync } from 'node:fs'
+import { copyFileSync, existsSync, mkdirSync, readdirSync, readFileSync } from 'node:fs'
 import { dirname, join } from 'node:path'
 import { fileURLToPath } from 'node:url'
 
 const frontendRoot = join(dirname(fileURLToPath(import.meta.url)), '..')
 const envFile = join(frontendRoot, '.env')
+const productionEnvFile = join(frontendRoot, '.env.production')
 const androidDir = join(frontendRoot, 'android')
+const PRODUCTION_API_ORIGIN = 'https://manyuding.yingyudatech.com'
 
-function loadEnvFile(path) {
-  if (!existsSync(path)) return
+function parseEnvFile(path) {
+  if (!existsSync(path)) return {}
+  const parsed = {}
   const text = readFileSync(path, 'utf8')
   for (const line of text.split(/\r?\n/)) {
     const trimmed = line.trim()
     if (!trimmed || trimmed.startsWith('#')) continue
     const idx = trimmed.indexOf('=')
     if (idx <= 0) continue
-    const key = trimmed.slice(0, idx).trim()
-    const value = trimmed.slice(idx + 1).trim()
+    parsed[trimmed.slice(0, idx).trim()] = trimmed.slice(idx + 1).trim()
+  }
+  return parsed
+}
+
+function loadAndroidEnv(path) {
+  const parsed = parseEnvFile(path)
+  for (const [key, value] of Object.entries(parsed)) {
+    if (!key.startsWith('ANDROID_')) continue
     if (!(key in process.env) || !process.env[key]) {
       process.env[key] = value
+    }
+  }
+}
+
+function stripViteEnv() {
+  for (const key of Object.keys(process.env)) {
+    if (key.startsWith('VITE_')) {
+      delete process.env[key]
     }
   }
 }
@@ -38,7 +58,34 @@ function run(command, args, cwd) {
   }
 }
 
-loadEnvFile(envFile)
+function assertProductionBundle() {
+  const assetsDir = join(frontendRoot, 'dist', 'assets')
+  if (!existsSync(assetsDir)) {
+    console.error('[android-release] dist/assets not found after build')
+    process.exit(1)
+  }
+
+  let productionHits = 0
+  let localhostApiHits = 0
+  for (const name of readdirSync(assetsDir)) {
+    if (!name.endsWith('.js')) continue
+    const text = readFileSync(join(assetsDir, name), 'utf8')
+    productionHits += text.split(PRODUCTION_API_ORIGIN).length - 1
+    localhostApiHits += text.split('http://localhost:3001/api').length - 1
+  }
+
+  if (productionHits === 0) {
+    console.error(`[android-release] production API origin missing: ${PRODUCTION_API_ORIGIN}`)
+    process.exit(1)
+  }
+  if (localhostApiHits > 0) {
+    console.error('[android-release] production bundle still contains http://localhost:3001/api')
+    process.exit(1)
+  }
+}
+
+loadAndroidEnv(envFile)
+loadAndroidEnv(productionEnvFile)
 
 const required = [
   'ANDROID_KEYSTORE_PATH',
@@ -48,7 +95,7 @@ const required = [
 ]
 const missing = required.filter((key) => !process.env[key])
 if (missing.length) {
-  console.error(`[android-release] missing ${missing.join(', ')} in apps/frontend/.env`)
+  console.error(`[android-release] missing ${missing.join(', ')} in apps/frontend/.env or .env.production`)
   process.exit(1)
 }
 if (!existsSync(process.env.ANDROID_KEYSTORE_PATH)) {
@@ -56,7 +103,14 @@ if (!existsSync(process.env.ANDROID_KEYSTORE_PATH)) {
   process.exit(1)
 }
 
+const productionEnv = parseEnvFile(productionEnvFile)
+if (productionEnv.VITE_API_BASE_URL !== `${PRODUCTION_API_ORIGIN}/api/v1/manyu`) {
+  console.error('[android-release] .env.production VITE_API_BASE_URL is not the production HTTPS API')
+  process.exit(1)
+}
+
 delete process.env.CAP_LIVE_RELOAD_URL
+stripViteEnv()
 
 const javaHome = (process.env.ANDROID_JAVA_HOME || process.env.JAVA_HOME || '').trim()
 if (!javaHome || !existsSync(join(javaHome, 'bin', process.platform === 'win32' ? 'java.exe' : 'java'))) {
@@ -74,8 +128,10 @@ console.log('[android-release] applicationId=', process.env.ANDROID_APPLICATION_
 console.log('[android-release] alias=', process.env.ANDROID_KEY_ALIAS)
 console.log('[android-release] keystore=', process.env.ANDROID_KEYSTORE_PATH)
 console.log('[android-release] java=', process.env.JAVA_HOME)
+console.log('[android-release] api=', productionEnv.VITE_API_BASE_URL)
 
 run(process.platform === 'win32' ? 'pnpm.cmd' : 'pnpm', ['build'], frontendRoot)
+assertProductionBundle()
 run(process.platform === 'win32' ? 'pnpm.cmd' : 'pnpm', ['exec', 'cap', 'sync', 'android'], frontendRoot)
 run(process.platform === 'win32' ? 'gradlew.bat' : './gradlew', ['assembleRelease'], androidDir)
 

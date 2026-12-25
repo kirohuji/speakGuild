@@ -1,9 +1,11 @@
 apply plugin: 'com.android.application'
 
 def frontendEnv = new Properties()
-def frontendEnvFile = rootProject.file("../.env")
-if (frontendEnvFile.exists()) {
-    frontendEnvFile.withInputStream { frontendEnv.load(it) }
+["../.env", "../.env.production"].each { relativePath ->
+    def frontendEnvFile = rootProject.file(relativePath)
+    if (frontendEnvFile.exists()) {
+        frontendEnvFile.withInputStream { frontendEnv.load(it) }
+    }
 }
 
 def envOrProp = { String key ->
@@ -24,7 +26,7 @@ def hasReleaseSigning = releaseStoreFile != null && releaseStoreFile.exists() &&
 
 gradle.taskGraph.whenReady { graph ->
     if (graph.hasTask(":app:assembleRelease") && !hasReleaseSigning) {
-        throw new GradleException("Release signing is not configured. Set ANDROID_KEYSTORE_PATH / ANDROID_KEY_ALIAS / passwords in apps/frontend/.env")
+        throw new GradleException("Release signing is not configured. Set ANDROID_KEYSTORE_PATH / ANDROID_KEY_ALIAS / passwords in apps/frontend/.env or .env.production")
     }
 }
 
