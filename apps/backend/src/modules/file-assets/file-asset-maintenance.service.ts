@@ -5,6 +5,7 @@ import { FileAssetsService } from './file-assets.service';
 
 const DIRECT_REFERENCE_FIELDS = [
   'mobileBundles',
+  'appReleases',
   'learningPackages',
   'deltaPackages',
   'scriptRecordAudioAssets',
@@ -42,6 +43,7 @@ export class FileAssetMaintenanceService {
           select: {
             references: true,
             mobileBundles: true,
+            appReleases: true,
             learningPackages: true,
             deltaPackages: true,
             scriptRecordAudioAssets: true,
@@ -134,6 +136,7 @@ export class FileAssetMaintenanceService {
             select: {
               references: true,
               mobileBundles: true,
+              appReleases: true,
               learningPackages: true,
               deltaPackages: true,
               scriptRecordAudioAssets: true,

@@ -49,6 +49,7 @@ export class AppReleasesService {
 
   async create(dto: CreateAppReleaseDto) {
     await this.assertReleaseAsset(dto.assetId, dto.platform);
+    await this.fileAssets.prepareServerDownloadByAssetId(dto.assetId);
     await this.assertAndroidVersionCode(dto.platform, dto.versionCode);
 
     return this.prisma.$transaction(async (tx) => {
@@ -74,13 +75,20 @@ export class AppReleasesService {
 
   async update(id: string, dto: UpdateAppReleaseDto) {
     const current = await this.getOrThrow(id);
-    if (dto.assetId) await this.assertReleaseAsset(dto.assetId, current.platform as AppReleasePlatform);
+    if (dto.assetId) {
+      await this.assertReleaseAsset(dto.assetId, current.platform as AppReleasePlatform);
+      await this.fileAssets.prepareServerDownloadByAssetId(dto.assetId);
+    }
     if (dto.versionCode !== undefined && dto.versionCode !== current.versionCode) {
       await this.assertAndroidVersionCode(
         current.platform as AppReleasePlatform,
         dto.versionCode,
         id,
       );
+    }
+
+    if (dto.enabled === true) {
+      await this.fileAssets.prepareServerDownloadByAssetId(dto.assetId || current.assetId);
     }
 
     return this.prisma.$transaction(async (tx) => {
@@ -134,14 +142,14 @@ export class AppReleasesService {
     };
   }
 
-  async getDownload(platformValue: string) {
+  async openDownload(platformValue: string) {
     const platform = this.assertPlatform(platformValue);
     const release = await this.prisma.appRelease.findFirst({
       where: { platform, enabled: true },
       select: { assetId: true },
     });
     if (!release) throw new NotFoundException('该平台暂无可下载的安装包');
-    return this.fileAssets.getPrivateDownloadUrlByAssetId(release.assetId);
+    return this.fileAssets.openAttachmentDownloadByAssetId(release.assetId);
   }
 
   private async getOrThrow(id: string) {

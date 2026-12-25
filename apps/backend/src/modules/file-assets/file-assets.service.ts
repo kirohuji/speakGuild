@@ -1,5 +1,6 @@
 import { createReadStream } from 'node:fs';
 import { stat } from 'node:fs/promises';
+import type { Readable } from 'node:stream';
 import {
   BadRequestException,
   Injectable,
@@ -48,11 +49,23 @@ export class FileAssetsService {
     return `https://${this.bucket}.cos.${this.region}.myqcloud.com`;
   }
 
+  /** Optional COS custom origin host, e.g. `dl.example.com`. Required by COS to fetch APK/IPA on the public internet. */
+  private get customDomainHost() {
+    const raw = process.env.COS_CUSTOM_DOMAIN?.trim() || '';
+    if (!raw) return '';
+    try {
+      const parsed = new URL(raw.includes('://') ? raw : `https://${raw}`);
+      return parsed.host;
+    } catch {
+      return raw.replace(/^https?:\/\//i, '').replace(/\/.*$/, '');
+    }
+  }
+
   private get privateUrlExpiresSeconds() {
     return Number(process.env.COS_PRIVATE_URL_EXPIRES_SECONDS ?? 3600);
   }
 
-  private get cosClient() {
+  private createCosClient(domain?: string) {
     const secretId = process.env.COS_SECRET_ID?.trim();
     const secretKey = process.env.COS_SECRET_KEY?.trim();
     if (!secretId || !secretKey || !this.bucket || !this.region) {
@@ -63,7 +76,16 @@ export class FileAssetsService {
     return new COS({
       SecretId: secretId,
       SecretKey: secretKey,
+      ...(domain ? { Domain: domain, Protocol: 'https:' } : {}),
     });
+  }
+
+  private get cosClient() {
+    return this.createCosClient();
+  }
+
+  private get downloadCosClient() {
+    return this.customDomainHost ? this.createCosClient(this.customDomainHost) : this.cosClient;
   }
 
   /** The only internal file identifier allowed in persisted business data. */
@@ -365,14 +387,34 @@ export class FileAssetsService {
     if (!asset) {
       throw new NotFoundException('文件不存在');
     }
-    const asciiFallback = this.sanitizeFilename(asset.filename || 'download');
-    const disposition = `attachment; filename="${asciiFallback}"; filename*=UTF-8''${encodeURIComponent(asset.filename || asciiFallback)}`;
     const url = await this.getSignedDownloadUrl(
       asset.cosKey,
       this.privateUrlExpiresSeconds,
-      disposition,
+      this.buildAttachmentDisposition(asset.filename),
     );
     return { ...asset, url, expiresInSeconds: this.privateUrlExpiresSeconds };
+  }
+
+  /**
+   * Prepare a COS object the backend can legally GET.
+   * Default COS domains reject public APK/IPA downloads, including SDK GetObject.
+   */
+  async prepareServerDownloadByAssetId(assetId: string) {
+    const asset = await this.ensureAssetExists(assetId);
+    await this.resolveServerDownloadKey(asset);
+    return asset;
+  }
+
+  async openAttachmentDownloadByAssetId(assetId: string) {
+    const asset = await this.ensureAssetExists(assetId);
+    const key = await this.resolveServerDownloadKey(asset);
+    return {
+      stream: this.createObjectReadStream(key),
+      filename: asset.filename,
+      size: asset.size,
+      mimeType: this.attachmentContentType(asset),
+      contentDisposition: this.buildAttachmentDisposition(asset.filename),
+    };
   }
 
   /**
@@ -954,6 +996,19 @@ export class FileAssetsService {
         },
       );
     });
+    const aliasKey = this.downloadAliasKey(key);
+    if (aliasKey !== key) {
+      await new Promise<void>((resolve) => {
+        this.cosClient.deleteObject(
+          {
+            Bucket: bucket,
+            Region: region,
+            Key: aliasKey,
+          },
+          () => resolve(),
+        );
+      });
+    }
   }
 
   private async deleteOrQueueOrphan(key: string, sha256: string) {
@@ -1001,6 +1056,93 @@ export class FileAssetsService {
         },
       );
     });
+  }
+
+  private buildAttachmentDisposition(filename: string) {
+    const asciiFallback = this.sanitizeFilename(filename || 'download');
+    return `attachment; filename="${asciiFallback}"; filename*=UTF-8''${encodeURIComponent(filename || asciiFallback)}`;
+  }
+
+  private attachmentContentType(asset: Pick<FileAsset, 'filename' | 'mimeType'>) {
+    const extension = extname(asset.filename || '').toLowerCase();
+    if (extension === '.apk') return 'application/vnd.android.package-archive';
+    if (extension === '.exe') return 'application/octet-stream';
+    if (extension === '.dmg') return 'application/x-apple-diskimage';
+    return asset.mimeType || 'application/octet-stream';
+  }
+
+  private isDefaultDomainRestrictedAsset(asset: Pick<FileAsset, 'cosKey' | 'filename' | 'mimeType'>) {
+    const extensions = [extname(asset.cosKey).toLowerCase(), extname(asset.filename || '').toLowerCase()];
+    return (
+      extensions.includes('.apk') ||
+      extensions.includes('.ipa') ||
+      asset.mimeType === 'application/vnd.android.package-archive'
+    );
+  }
+
+  private downloadAliasKey(cosKey: string) {
+    return `${cosKey}.download`;
+  }
+
+  private encodeCosKey(key: string) {
+    return key.split('/').map(encodeURIComponent).join('/');
+  }
+
+  private async resolveServerDownloadKey(asset: FileAsset) {
+    if (this.customDomainHost || !this.isDefaultDomainRestrictedAsset(asset)) {
+      return asset.cosKey;
+    }
+    await this.ensureRestrictedDownloadAlias(asset);
+    return this.downloadAliasKey(asset.cosKey);
+  }
+
+  private async ensureRestrictedDownloadAlias(asset: FileAsset) {
+    const aliasKey = this.downloadAliasKey(asset.cosKey);
+    try {
+      await this.headObjectOrThrow(aliasKey);
+      return;
+    } catch {
+      // Alias is created lazily on first publish/download.
+    }
+
+    await new Promise<void>((resolve, reject) => {
+      this.cosClient.putObjectCopy(
+        {
+          Bucket: this.bucket,
+          Region: this.region,
+          Key: aliasKey,
+          CopySource: `${this.bucket}.cos.${this.region}.myqcloud.com/${this.encodeCosKey(asset.cosKey)}`,
+          MetadataDirective: 'Replaced',
+          ContentType: 'application/octet-stream',
+        },
+        (err) => {
+          if (err) return reject(err);
+          resolve();
+        },
+      );
+    }).catch((error) => {
+      const message = error instanceof Error ? error.message : String(error);
+      this.logger.error(`failed to prepare apk download alias key=${aliasKey} err=${message}`);
+      throw new InternalServerErrorException('安装包下载准备失败');
+    });
+  }
+
+  private createObjectReadStream(key: string): Readable {
+    const stream = this.downloadCosClient.getObjectStream(
+      {
+        Bucket: this.bucket,
+        Region: this.region,
+        Key: key,
+      },
+      (err) => {
+        if (err) {
+          this.logger.warn(
+            `COS download stream failed key=${key} err=${err instanceof Error ? err.message : String(err)}`,
+          );
+        }
+      },
+    );
+    return stream as Readable;
   }
 
   private async ensureAssetExists(assetId: string) {
