@@ -87,6 +87,6 @@ if (!existsSync(apkSrc)) {
 
 const outDir = join(frontendRoot, 'release')
 mkdirSync(outDir, { recursive: true })
-const apkDst = join(outDir, 'manyuding-release.apk')
+const apkDst = join(outDir, '漫语町.apk')
 copyFileSync(apkSrc, apkDst)
 console.log('[android-release] apk=', apkDst)

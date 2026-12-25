@@ -129,6 +129,9 @@ final class LearningPlaybackSession {
     private boolean pruning;
     private byte[] nowPlayingArtworkBytes;
     private boolean artworkLoaded;
+    private String lastPublishedNowPlayingTitle;
+    private String lastPublishedNowPlayingArtist;
+    private boolean publishingNowPlaying;
 
     private static final class Run {
         final String id;
@@ -508,6 +511,23 @@ final class LearningPlaybackSession {
         return "漫语町";
     }
 
+    MediaMetadata nowPlayingMediaMetadata() {
+        String title = nowPlayingTitle();
+        String artist = nowPlayingArtist();
+        MediaMetadata.Builder builder = new MediaMetadata.Builder()
+            .setTitle(title == null || title.isEmpty() ? "漫语町" : title)
+            .setArtist(artist == null || artist.isEmpty() ? "漫语町" : artist)
+            .setAlbumTitle("漫语町");
+        long durationMs = nowPlayingDurationMs();
+        // Media3 1.8 rejects C.TIME_UNSET here; omit duration until it is known.
+        if (durationMs > 0) builder.setDurationMs(durationMs);
+        byte[] artwork = nowPlayingArtwork();
+        if (artwork != null && artwork.length > 0) {
+            builder.setArtworkData(artwork, MediaMetadata.PICTURE_TYPE_FRONT_COVER);
+        }
+        return builder.build();
+    }
+
     byte[] nowPlayingArtwork() {
         if (artworkLoaded) return nowPlayingArtworkBytes;
         artworkLoaded = true;
@@ -882,9 +902,10 @@ final class LearningPlaybackSession {
     }
 
     private MediaItem mediaItem(File file, LearningAudioModels.LearningEntry entry, PreparedLearningItem prepared) {
+        String meaning = entry.meaning == null ? "" : entry.meaning.trim();
         MediaMetadata.Builder metadata = new MediaMetadata.Builder()
             .setTitle(entry.title)
-            .setArtist(entry.meaning == null || entry.meaning.trim().isEmpty() ? "漫语町" : entry.meaning)
+            .setArtist(meaning.isEmpty() ? "漫语町" : meaning)
             .setAlbumTitle("漫语町");
         byte[] artwork = nowPlayingArtwork();
         if (artwork != null) metadata.setArtworkData(artwork, MediaMetadata.PICTURE_TYPE_FRONT_COVER);
@@ -892,6 +913,35 @@ final class LearningPlaybackSession {
             .setUri(android.net.Uri.fromFile(file))
             .setMediaMetadata(metadata.build())
             .build();
+    }
+
+    private void publishNowPlaying() {
+        if (publishingNowPlaying || pruning || player.getMediaItemCount() <= 0) return;
+        int index = player.getCurrentMediaItemIndex();
+        if (index < 0 || index >= player.getMediaItemCount()) return;
+        String title = nowPlayingTitle();
+        String artist = nowPlayingArtist();
+        title = title == null || title.isEmpty() ? "漫语町" : title;
+        artist = artist == null || artist.isEmpty() ? "漫语町" : artist;
+        MediaItem current = player.getMediaItemAt(index);
+        if (title.equals(lastPublishedNowPlayingTitle)
+            && artist.equals(lastPublishedNowPlayingArtist)
+            && current.mediaMetadata != null
+            && title.equals(String.valueOf(current.mediaMetadata.title))
+            && artist.equals(String.valueOf(current.mediaMetadata.artist))) {
+            return;
+        }
+        publishingNowPlaying = true;
+        try {
+            player.replaceMediaItem(
+                index,
+                current.buildUpon().setMediaMetadata(nowPlayingMediaMetadata()).build()
+            );
+            lastPublishedNowPlayingTitle = title;
+            lastPublishedNowPlayingArtist = artist;
+        } finally {
+            publishingNowPlaying = false;
+        }
     }
 
     private void schedulePrefetch() {
@@ -937,6 +987,7 @@ final class LearningPlaybackSession {
         pruneCompletedRuns();
         scheduleFill();
         emit();
+        publishNowPlaying();
     }
 
     private void pruneCompletedRuns() {
@@ -1262,6 +1313,8 @@ final class LearningPlaybackSession {
         sessionId = null;
         loadRequestId = null;
         lastRun = null;
+        lastPublishedNowPlayingTitle = null;
+        lastPublishedNowPlayingArtist = null;
         lastPositionMs = 0;
         seeking = false;
         restorePositionMs = null;
@@ -1300,6 +1353,7 @@ final class LearningPlaybackSession {
         if (SystemClock.elapsedRealtime() - lastCheckpointElapsed >= 5000) saveBookmark();
         if (listener != null) listener.onSnapshot(snapshot());
         applyPlaybackRate();
+        publishNowPlaying();
     }
 
     private void startTicker() {

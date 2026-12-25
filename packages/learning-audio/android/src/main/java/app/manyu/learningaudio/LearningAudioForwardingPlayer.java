@@ -90,20 +90,7 @@ final class LearningAudioForwardingPlayer extends ForwardingPlayer {
 
     @Override
     public MediaMetadata getMediaMetadata() {
-        String title = session.nowPlayingTitle();
-        String artist = session.nowPlayingArtist();
-        MediaMetadata.Builder builder = new MediaMetadata.Builder()
-            .setTitle(title == null || title.isEmpty() ? "漫语町" : title)
-            .setArtist(artist == null || artist.isEmpty() ? "漫语町" : artist)
-            .setAlbumTitle("漫语町");
-        long durationMs = session.nowPlayingDurationMs();
-        // Media3 1.8 rejects C.TIME_UNSET here; omit duration until it is known.
-        if (durationMs > 0) builder.setDurationMs(durationMs);
-        byte[] artwork = session.nowPlayingArtwork();
-        if (artwork != null && artwork.length > 0) {
-            builder.setArtworkData(artwork, MediaMetadata.PICTURE_TYPE_FRONT_COVER);
-        }
-        return builder.build();
+        return session.nowPlayingMediaMetadata();
     }
 
     @Override
