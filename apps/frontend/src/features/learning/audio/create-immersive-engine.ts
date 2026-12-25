@@ -1,4 +1,4 @@
-import { isIOS } from '@/lib/native'
+import { isCapacitorMobile } from '@/lib/native'
 import { ListeningQueueEngine, type ListeningQueueEngineOptions } from '../components/immersive-player/listening-queue.engine'
 import { immersivePlaybackService } from '../components/immersive-player/immersive-playback.service'
 import type { ImmersivePlaybackVisualState } from '../components/immersive-player/immersive-audio.transport'
@@ -17,7 +17,7 @@ export type ImmersivePlaybackEngine = Pick<ListeningQueueEngine,
 }
 
 export function createImmersivePlaybackEngine(options: ListeningQueueEngineOptions): ImmersivePlaybackEngine {
-  if (isIOS()) return new NativeImmersiveEngine(options)
+  if (isCapacitorMobile()) return new NativeImmersiveEngine(options)
   return Object.assign(new ListeningQueueEngine(options), {
     backend: 'legacy' as const,
     subscribeVisualState: immersivePlaybackService.subscribeVisualState,

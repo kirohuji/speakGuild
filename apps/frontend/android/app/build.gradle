@@ -1,5 +1,33 @@
 apply plugin: 'com.android.application'
 
+def frontendEnv = new Properties()
+def frontendEnvFile = rootProject.file("../.env")
+if (frontendEnvFile.exists()) {
+    frontendEnvFile.withInputStream { frontendEnv.load(it) }
+}
+
+def envOrProp = { String key ->
+    def fromSys = System.getenv(key)
+    if (fromSys != null && !fromSys.trim().isEmpty()) {
+        return fromSys.trim()
+    }
+    def fromFile = frontendEnv.getProperty(key)
+    return fromFile != null ? fromFile.trim() : ""
+}
+
+def releaseStorePath = envOrProp("ANDROID_KEYSTORE_PATH")
+def releaseStorePassword = envOrProp("ANDROID_KEYSTORE_PASSWORD")
+def releaseKeyAlias = envOrProp("ANDROID_KEY_ALIAS")
+def releaseKeyPassword = envOrProp("ANDROID_KEY_PASSWORD")
+def releaseStoreFile = releaseStorePath ? file(releaseStorePath) : null
+def hasReleaseSigning = releaseStoreFile != null && releaseStoreFile.exists() && releaseStorePassword && releaseKeyAlias && releaseKeyPassword
+
+gradle.taskGraph.whenReady { graph ->
+    if (graph.hasTask(":app:assembleRelease") && !hasReleaseSigning) {
+        throw new GradleException("Release signing is not configured. Set ANDROID_KEYSTORE_PATH / ANDROID_KEY_ALIAS / passwords in apps/frontend/.env")
+    }
+}
+
 android {
     namespace = "lourd.manyu.app"
     compileSdk = rootProject.ext.compileSdkVersion
@@ -16,10 +44,23 @@ android {
             ignoreAssetsPattern = '!.svn:!.git:!.ds_store:!*.scc:.*:!CVS:!thumbs.db:!picasa.ini:!*~'
         }
     }
+    signingConfigs {
+        release {
+            if (hasReleaseSigning) {
+                storeFile releaseStoreFile
+                storePassword releaseStorePassword
+                keyAlias releaseKeyAlias
+                keyPassword releaseKeyPassword
+            }
+        }
+    }
     buildTypes {
         release {
             minifyEnabled false
             proguardFiles getDefaultProguardFile('proguard-android.txt'), 'proguard-rules.pro'
+            if (hasReleaseSigning) {
+                signingConfig signingConfigs.release
+            }
         }
     }
 }

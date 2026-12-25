@@ -48,12 +48,13 @@ export const learningAudioClient = {
     if (connected) return
     if (connecting) return connecting
     connecting = (async () => {
-      if (Capacitor.getPlatform() !== 'ios' || !Capacitor.isPluginAvailable('ManyuLearningAudio')) {
-        throw new PlaybackFailure('PLUGIN_UNAVAILABLE', '当前版本暂不支持练听力，请更新 iOS App 后重试', 'connect')
+      const platform = Capacitor.getPlatform()
+      if ((platform !== 'ios' && platform !== 'android') || !Capacitor.isPluginAvailable('ManyuLearningAudio')) {
+        throw new PlaybackFailure('PLUGIN_UNAVAILABLE', '当前版本暂不支持练听力，请更新 App 后重试', 'connect')
       }
       const capabilities = await LearningAudio.getCapabilities().catch(error => { throw PlaybackFailure.from(error, 'connect.capabilities') })
       if (!capabilities.supported || capabilities.protocolVersion !== 2) {
-        throw new PlaybackFailure('PLUGIN_VERSION_MISMATCH', '请更新 iOS App，以使用新版练听力播放器', 'connect', {
+        throw new PlaybackFailure('PLUGIN_VERSION_MISMATCH', '请更新 App，以使用新版练听力播放器', 'connect', {
           nativeBuild: capabilities.nativeBuild, protocolVersion: capabilities.protocolVersion,
         })
       }

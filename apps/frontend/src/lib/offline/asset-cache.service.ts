@@ -72,8 +72,7 @@ function isLoadableLocalUrl(url: string) {
   return url.startsWith('capacitor://')
     || url.startsWith('manyu-local:') // Electron Capacitor FS plugin
     || url.startsWith('file:')
-    || url.startsWith('http://localhost/_capacitor_file_')
-    || url.startsWith('https://localhost/_capacitor_file_')
+    || url.includes('/_capacitor_file_/')
 }
 
 // ── Pure-JS SHA-256 — works everywhere, no crypto.subtle needed ──

@@ -23,7 +23,8 @@ export function LearningAudioSessionBridge() {
   const stoppedSession = useRef<string | null>(null)
   useBgmSuppress('native-learning-audio-session', !!snapshot?.sessionId)
   useEffect(() => {
-    if (Capacitor.getPlatform() === 'ios' && Capacitor.isPluginAvailable('ManyuLearningAudio')) {
+    const platform = Capacitor.getPlatform()
+    if ((platform === 'ios' || platform === 'android') && Capacitor.isPluginAvailable('ManyuLearningAudio')) {
       void learningAudioClient.connect().catch(error => console.warn('[learning-audio] connect failed', error))
     }
   }, [])

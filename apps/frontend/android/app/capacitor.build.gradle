@@ -34,6 +34,7 @@ dependencies {
     implementation project(':capgo-capacitor-speech-recognition')
     implementation project(':capgo-capacitor-updater')
     implementation project(':capgo-capacitor-wechat')
+    implementation project(':manyu-learning-audio')
     implementation project(':revenuecat-purchases-capacitor')
     implementation project(':revenuecat-purchases-capacitor-ui')
     implementation project(':sentry-capacitor')

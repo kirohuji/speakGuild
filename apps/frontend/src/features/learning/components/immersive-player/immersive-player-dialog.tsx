@@ -168,7 +168,7 @@ export function ImmersivePlayerDialog({
   const [visualPlayback, setVisualPlayback] = useState<ImmersivePlaybackVisualState>({ state: 'idle', media: null })
   const { play: playExampleAudio, activeUrl: legacyPlayingExampleUrl, stop: stopLegacyExampleAudio } = useCachedAudio()
   const [nativePlayingExampleUrl, setNativePlayingExampleUrl] = useState<string | null>(null)
-  const playingExampleUrl = isIOS() ? nativePlayingExampleUrl : legacyPlayingExampleUrl
+  const playingExampleUrl = isCapacitorMobile() ? nativePlayingExampleUrl : legacyPlayingExampleUrl
   const statusRef = useRef<ImmersivePlayerStatus>('idle')
   const visualPlaybackRef = useRef<ImmersivePlaybackVisualState>({ state: 'idle', media: null })
   const resumeQueueAfterExampleRef = useRef(false)

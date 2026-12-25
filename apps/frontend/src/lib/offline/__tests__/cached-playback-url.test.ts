@@ -29,6 +29,7 @@ describe('isCachedPlaybackUrl', () => {
     expect(isCachedPlaybackUrl('capacitor://localhost/_capacitor_file_/Data/offline-assets/a.mp3')).toBe(true)
     expect(isCachedPlaybackUrl('http://localhost/_capacitor_file_/Data/offline-assets/a.mp3')).toBe(true)
     expect(isCachedPlaybackUrl('https://localhost/_capacitor_file_/Data/offline-assets/a.mp3')).toBe(true)
+    expect(isCachedPlaybackUrl('http://10.0.2.2:5173/_capacitor_file_/data/user/0/lourd.manyu.app/files/offline-assets/a.mp3')).toBe(true)
   })
 
   it('accepts Electron manyu-local filesystem URLs', () => {

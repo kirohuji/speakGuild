@@ -77,6 +77,9 @@ project(':capgo-capacitor-updater').projectDir = new File('../../../node_modules
 include ':capgo-capacitor-wechat'
 project(':capgo-capacitor-wechat').projectDir = new File('../../../node_modules/.pnpm/@capgo+capacitor-wechat@8.0_0029eee3b0f9e65dbd78559b7944e977/node_modules/@capgo/capacitor-wechat/android')
 
+include ':manyu-learning-audio'
+project(':manyu-learning-audio').projectDir = new File('../../../packages/learning-audio/android')
+
 include ':revenuecat-purchases-capacitor'
 project(':revenuecat-purchases-capacitor').projectDir = new File('../../../node_modules/.pnpm/@revenuecat+purchases-capacitor@13.1.5_@capacitor+core@8.3.1/node_modules/@revenuecat/purchases-capacitor/android')
 

@@ -17,6 +17,7 @@
     "cap:open:ios": "pnpm exec cap open ios",
     "cap:sync:android": "pnpm build && pnpm exec cap sync android",
     "cap:open:android": "pnpm exec cap open android",
+    "android:release": "node ./scripts/android-release.mjs",
     "cap:sync:electron": "pnpm build && pnpm exec cap sync @capawesome/capacitor-electron",
     "cap:run:electron": "pnpm exec cap run @capawesome/capacitor-electron",
     "electron:pack": "pnpm exec cap sync @capawesome/capacitor-electron && pnpm --dir electron run pack",

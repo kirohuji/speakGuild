@@ -16,7 +16,7 @@ import { MarkdownRenderer } from '@/components/common/markdown-renderer'
 import { Slider } from '@/components/ui/slider'
 import { cn } from '@/lib/cn'
 import { releaseMediaElement } from '@/lib/media-playback-lifecycle'
-import { isIOS, hasAppFilesystem } from '@/lib/native'
+import { isCapacitorMobile, hasAppFilesystem } from '@/lib/native'
 import { startBestNativeVoiceInput, type NativeVoiceInputSession } from '@/lib/native/vn-voice-input'
 import { assetCacheService, isCachedPlaybackUrl, OFFLINE_RESOURCE_MISSING } from '@/lib/offline/asset-cache.service'
 import { readLocalUrlBlob } from '@/lib/offline/read-local-file-blob'
@@ -758,7 +758,7 @@ function ListeningPlayerPage({
   const lastResumeSavedAtRef = useRef(0)
   const segments = topic.transcript ?? []
   const totalDurationMs = segments.length > 0 ? segments[segments.length - 1].endMs : 0
-  const useNativeAudio = isIOS() && Boolean(topic.mediaAssetId)
+  const useNativeAudio = isCapacitorMobile() && Boolean(topic.mediaAssetId)
   const paperPdfAssetId = typeof topic.contentConfig?.listening?.paperPdfAssetId === 'string'
     ? topic.contentConfig.listening.paperPdfAssetId.trim()
     : ''

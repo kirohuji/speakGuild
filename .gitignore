@@ -5,6 +5,9 @@ dist/
 !.env.example
 *.log
 *.p8
+*.jks
+*.keystore
+apps/frontend/release/
 .DS_Store
 .cache/
 coverage/
@@ -33,6 +36,12 @@ apps/frontend/ios/App/ManYuDing.xcodeproj/*
 !apps/frontend/ios/App/ManYuDing.xcodeproj/project.pbxproj
 kaikki.org-dictionary-English.jsonl
 android/
+!packages/learning-audio/android/
+!packages/learning-audio/android/**
+packages/learning-audio/android/.gradle/
+packages/learning-audio/android/build/
+packages/learning-audio/android/.cxx/
+packages/learning-audio/android/.idea/
 !apps/frontend/android/
 !apps/frontend/android/**
 apps/frontend/android/.gradle/
