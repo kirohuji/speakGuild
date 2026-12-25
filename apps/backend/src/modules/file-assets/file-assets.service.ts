@@ -271,7 +271,7 @@ export class FileAssetsService {
 
     const safeName = this.sanitizeFilename(dto.filename);
     const key = this.buildObjectKey(dto.group, safeName);
-    const expiresIn = 900;
+    const expiresIn = 3600;
     const expirationUnix = Math.floor(Date.now() / 1000) + expiresIn;
     const authorization = this.cosClient.getAuth({
       Method: 'PUT',

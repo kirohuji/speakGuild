@@ -1,8 +1,15 @@
 import { useEffect, useState, useRef } from 'react'
 import { Upload, X, ImageIcon, Music, FileText, Loader2 } from 'lucide-react'
+import { toast } from 'sonner'
 import { Button } from '@/components/ui/button'
+import { Progress } from '@/components/ui/progress'
 import { cn } from '@/lib/cn'
-import { createFileAssetReference, resolveFileAssetUrl, uploadFileToCosAndComplete } from '@/features/file-assets/api'
+import {
+  createFileAssetReference,
+  resolveFileAssetUrl,
+  uploadFileToCosAndComplete,
+  type FileUploadProgress,
+} from '@/features/file-assets/api'
 import type { FileAssetGroup } from '@/features/file-assets/api'
 
 interface FileUploadFieldProps {
@@ -53,6 +60,31 @@ function inferFileType(
   return 'other'
 }
 
+function formatBytes(bytes: number) {
+  if (bytes >= 1024 * 1024) return `${(bytes / 1024 / 1024).toFixed(1)} MB`
+  if (bytes >= 1024) return `${Math.ceil(bytes / 1024)} KB`
+  return `${bytes} B`
+}
+
+function progressLabel(progress: FileUploadProgress | null) {
+  if (!progress) return '准备上传'
+  const percent = progress.total > 0 ? Math.min(100, Math.round((progress.loaded / progress.total) * 100)) : 0
+  if (progress.phase === 'hashing') return `正在校验文件 ${percent}%`
+  if (progress.phase === 'uploading') {
+    return `正在上传 ${formatBytes(progress.loaded)} / ${formatBytes(progress.total)} · ${percent}%`
+  }
+  return '正在确认上传'
+}
+
+function progressValue(progress: FileUploadProgress | null) {
+  if (!progress) return 0
+  if (progress.phase === 'completing') return 100
+  if (progress.total <= 0) return 0
+  const ratio = Math.min(1, progress.loaded / progress.total)
+  if (progress.phase === 'hashing') return Math.round(ratio * 20)
+  return 20 + Math.round(ratio * 75)
+}
+
 /**
  * 通用文件上传字段
  * 支持：粘贴 URL / 点击上传到 COS
@@ -71,6 +103,7 @@ export function FileUploadField({
   className,
 }: FileUploadFieldProps) {
   const [uploading, setUploading] = useState(false)
+  const [progress, setProgress] = useState<FileUploadProgress | null>(null)
   const [previewUrl, setPreviewUrl] = useState(value || '')
   const [fileType, setFileType] = useState<'image' | 'audio' | 'other'>('other')
   const fileInputRef = useRef<HTMLInputElement>(null)
@@ -82,21 +115,28 @@ export function FileUploadField({
 
   const handleUpload = async (file: File) => {
     setUploading(true)
+    setProgress({ phase: 'hashing', loaded: 0, total: file.size })
     try {
       // 根据 MIME 类型判断
       if (file.type.startsWith('image/')) setFileType('image')
       else if (file.type.startsWith('audio/')) setFileType('audio')
       else setFileType('other')
 
-      const asset = await uploadFileToCosAndComplete({ file, group })
+      const asset = await uploadFileToCosAndComplete({
+        file,
+        group,
+        onProgress: setProgress,
+      })
       const assetRef = createFileAssetReference(asset.id)
       setPreviewUrl(resolveFileAssetUrl(assetRef))
       onUploaded?.(assetRef, asset.id)
       onChange?.(assetRef)
     } catch (err) {
-      console.warn('Upload failed:', err)
+      const message = err instanceof Error ? err.message : '上传失败'
+      toast.error(message)
     } finally {
       setUploading(false)
+      setProgress(null)
     }
   }
 
@@ -131,7 +171,7 @@ export function FileUploadField({
   })();
 
   return (
-    <div className={cn('space-y-2', className)}>
+    <div className={cn('flex flex-col gap-2', className)}>
       <div className="flex items-start gap-3">
         {/* Preview area */}
         <div
@@ -188,38 +228,46 @@ export function FileUploadField({
         </div>
 
         {/* Upload button + URL input */}
-        <div className="min-w-0 flex-1 space-y-2 overflow-hidden">
-          {!disabled && (
-            <div className="flex gap-2">
-              <Button
-                type="button"
-                variant="outline"
-                size="sm"
-                className="h-8 gap-1.5 text-xs"
-                onClick={() => fileInputRef.current?.click()}
-                disabled={uploading}
-              >
-                {uploading ? (
-                  <Loader2 className="size-3.5 animate-spin" />
-                ) : (
-                  <Upload className="size-3.5" />
-                )}
-                {uploading ? '上传中...' : uploadLabel}
-              </Button>
-              <input
-                ref={fileInputRef}
-                type="file"
-                accept={accept}
-                onChange={handleFileSelect}
-                className="hidden"
-              />
-            </div>
-          )}
-          {previewUrl && fileType !== 'image' && (
-            <p className="text-[11px] text-muted-foreground truncate max-w-[260px]">
-              {previewUrl}
-            </p>
-          )}
+        <div className="min-w-0 flex-1 overflow-hidden">
+          <div className="flex flex-col gap-2">
+            {!disabled && (
+              <div className="flex gap-2">
+                <Button
+                  type="button"
+                  variant="outline"
+                  size="sm"
+                  className="h-8 gap-1.5 text-xs"
+                  onClick={() => fileInputRef.current?.click()}
+                  disabled={uploading}
+                >
+                  {uploading ? (
+                    <Loader2 className="size-3.5 animate-spin" />
+                  ) : (
+                    <Upload className="size-3.5" />
+                  )}
+                  {uploading ? '上传中...' : uploadLabel}
+                </Button>
+                <input
+                  ref={fileInputRef}
+                  type="file"
+                  accept={accept}
+                  onChange={handleFileSelect}
+                  className="hidden"
+                />
+              </div>
+            )}
+            {uploading && (
+              <div className="flex flex-col gap-1.5">
+                <Progress value={progressValue(progress)} />
+                <p className="text-[11px] text-muted-foreground">{progressLabel(progress)}</p>
+              </div>
+            )}
+            {previewUrl && fileType !== 'image' && (
+              <p className="max-w-[260px] truncate text-[11px] text-muted-foreground">
+                {previewUrl}
+              </p>
+            )}
+          </div>
         </div>
       </div>
     </div>

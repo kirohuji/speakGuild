@@ -1,7 +1,7 @@
 import { hasAppFilesystem } from '@/lib/native/platform'
 import { get, post } from '@/lib/request'
-import { Capacitor, CapacitorHttp } from '@capacitor/core'
-import { digestSync } from '@/lib/offline/asset-cache.service'
+import { CapacitorHttp } from '@capacitor/core'
+import { digestBuffer } from '@/lib/offline/sha256-worker.service'
 import {
   createFileAssetReference,
   getFileAssetContentUrl,
@@ -34,6 +34,16 @@ interface CompleteUploadResult {
   asset: CompletedAsset
 }
 
+export type FileUploadPhase = 'hashing' | 'uploading' | 'completing'
+
+export interface FileUploadProgress {
+  phase: FileUploadPhase
+  loaded: number
+  total: number
+}
+
+export type FileUploadProgressHandler = (progress: FileUploadProgress) => void
+
 async function blobToBase64(blob: Blob) {
   const buffer = new Uint8Array(await blob.arrayBuffer())
   let binary = ''
@@ -44,12 +54,47 @@ async function blobToBase64(blob: Blob) {
   return btoa(binary)
 }
 
-async function uploadToCos(policy: CosPolicy, file: File) {
+function hexFromDigest(buffer: ArrayBuffer) {
+  return Array.from(new Uint8Array(buffer), (byte) => byte.toString(16).padStart(2, '0')).join('')
+}
+
+async function readFileBuffer(file: File, onProgress?: FileUploadProgressHandler) {
+  if (!file.stream) {
+    const buffer = await file.arrayBuffer()
+    onProgress?.({ phase: 'hashing', loaded: file.size, total: file.size })
+    return buffer
+  }
+
+  const reader = file.stream().getReader()
+  const bytes = new Uint8Array(file.size)
+  let offset = 0
+  while (true) {
+    const { done, value } = await reader.read()
+    if (done) break
+    bytes.set(value, offset)
+    offset += value.byteLength
+    onProgress?.({ phase: 'hashing', loaded: offset, total: file.size })
+  }
+  return offset === bytes.byteLength ? bytes.buffer : bytes.buffer.slice(0, offset)
+}
+
+async function sha256(file: File, onProgress?: FileUploadProgressHandler): Promise<string> {
+  onProgress?.({ phase: 'hashing', loaded: 0, total: file.size })
+  const buffer = await readFileBuffer(file, onProgress)
+  if (globalThis.crypto?.subtle) {
+    return hexFromDigest(await crypto.subtle.digest('SHA-256', buffer))
+  }
+  // Capacitor live mode does not consistently expose crypto.subtle.
+  return digestBuffer(buffer)
+}
+
+async function uploadToCos(policy: CosPolicy, file: File, onProgress?: FileUploadProgressHandler) {
   if (!policy.uploadUrl) throw new Error('上传签名缺少必要信息')
   if (hasAppFilesystem()) {
     // Do not send COS PUTs through the WebView: its CORS preflight can be
     // rejected even though the signed upload itself is valid. CapacitorHttp
     // uses NSURLSession/OkHttp and accepts base64 file data in native mode.
+    onProgress?.({ phase: 'uploading', loaded: 0, total: file.size })
     const response = await CapacitorHttp.put({
       url: policy.uploadUrl,
       headers: policy.headers,
@@ -60,32 +105,43 @@ async function uploadToCos(policy: CosPolicy, file: File) {
     if (response.status < 200 || response.status >= 300) {
       throw new Error(`原生上传失败 (${response.status})`)
     }
+    onProgress?.({ phase: 'uploading', loaded: file.size, total: file.size })
     return
   }
 
-  const uploadResponse = await fetch(policy.uploadUrl, {
-    method: policy.method || 'PUT',
-    headers: policy.headers,
-    body: file,
+  await new Promise<void>((resolve, reject) => {
+    const xhr = new XMLHttpRequest()
+    xhr.open(policy.method || 'PUT', policy.uploadUrl!)
+    Object.entries(policy.headers || {}).forEach(([key, value]) => {
+      xhr.setRequestHeader(key, value)
+    })
+    xhr.upload.onprogress = (event) => {
+      onProgress?.({
+        phase: 'uploading',
+        loaded: event.loaded,
+        total: event.lengthComputable ? event.total : file.size,
+      })
+    }
+    xhr.onload = () => {
+      if (xhr.status >= 200 && xhr.status < 300) resolve()
+      else reject(new Error(`上传失败 (${xhr.status})`))
+    }
+    xhr.onerror = () => reject(new Error('上传失败，请检查网络后重试'))
+    xhr.send(file)
   })
-  if (!uploadResponse.ok) throw new Error(`上传失败 (${uploadResponse.status})`)
-}
-
-async function sha256(file: File): Promise<string> {
-  // Capacitor live mode does not consistently expose crypto.subtle. Reuse
-  // the same pure-JS SHA-256 implementation as offline pack verification.
-  return digestSync(await file.arrayBuffer())
 }
 
 /** 前端直传 COS + 后端回调确认（一站式） */
 export async function uploadFileToCosAndComplete({
   file,
   group = 'library',
+  onProgress,
 }: {
   file: File
   group?: FileAssetGroup
+  onProgress?: FileUploadProgressHandler
 }): Promise<CompletedAsset> {
-  const fileSha256 = await sha256(file)
+  const fileSha256 = await sha256(file, onProgress)
   const policy = await post<CosPolicy>('/file-assets/cos-policy', {
     group,
     filename: file.name,
@@ -93,11 +149,16 @@ export async function uploadFileToCosAndComplete({
     sha256: fileSha256,
   })
 
-  if (policy.exists && policy.asset) return policy.asset
+  if (policy.exists && policy.asset) {
+    onProgress?.({ phase: 'completing', loaded: file.size, total: file.size })
+    return policy.asset
+  }
   if (!policy.key || !policy.uploadUrl) throw new Error('上传签名缺少必要信息')
 
-  await uploadToCos(policy, file)
+  onProgress?.({ phase: 'uploading', loaded: 0, total: file.size })
+  await uploadToCos(policy, file, onProgress)
 
+  onProgress?.({ phase: 'completing', loaded: file.size, total: file.size })
   const result = await post<CompleteUploadResult>('/file-assets/complete', {
     group,
     key: policy.key,
