@@ -1,6 +1,5 @@
 package app.manyu.learningaudio;
 
-import androidx.media3.common.C;
 import androidx.media3.common.ForwardingPlayer;
 import androidx.media3.common.MediaMetadata;
 import androidx.media3.common.Player;
@@ -92,11 +91,19 @@ final class LearningAudioForwardingPlayer extends ForwardingPlayer {
     @Override
     public MediaMetadata getMediaMetadata() {
         String title = session.nowPlayingTitle();
-        return new MediaMetadata.Builder()
+        String artist = session.nowPlayingArtist();
+        MediaMetadata.Builder builder = new MediaMetadata.Builder()
             .setTitle(title == null || title.isEmpty() ? "漫语町" : title)
-            .setArtist("漫语町")
-            .setDurationMs(session.nowPlayingDurationMs() > 0 ? session.nowPlayingDurationMs() : C.TIME_UNSET)
-            .build();
+            .setArtist(artist == null || artist.isEmpty() ? "漫语町" : artist)
+            .setAlbumTitle("漫语町");
+        long durationMs = session.nowPlayingDurationMs();
+        // Media3 1.8 rejects C.TIME_UNSET here; omit duration until it is known.
+        if (durationMs > 0) builder.setDurationMs(durationMs);
+        byte[] artwork = session.nowPlayingArtwork();
+        if (artwork != null && artwork.length > 0) {
+            builder.setArtworkData(artwork, MediaMetadata.PICTURE_TYPE_FRONT_COVER);
+        }
+        return builder.build();
     }
 
     @Override

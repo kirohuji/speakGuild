@@ -24,6 +24,9 @@ public class LearningAudioPlaybackService extends MediaSessionService {
     @Override
     public void onCreate() {
         super.onCreate();
+        // Promote immediately so startForegroundService cannot time out, then let
+        // Media3 replace this placeholder with the MediaStyle notification.
+        promoteToForeground();
         setMediaNotificationProvider(new DefaultMediaNotificationProvider(this));
         attachSession();
         noisyReceiver = new android.content.BroadcastReceiver() {
@@ -43,7 +46,6 @@ public class LearningAudioPlaybackService extends MediaSessionService {
     @Override
     public int onStartCommand(Intent intent, int flags, int startId) {
         attachSession();
-        promoteToForeground();
         return super.onStartCommand(intent, flags, startId);
     }
 

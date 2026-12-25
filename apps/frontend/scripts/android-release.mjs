@@ -58,14 +58,22 @@ if (!existsSync(process.env.ANDROID_KEYSTORE_PATH)) {
 
 delete process.env.CAP_LIVE_RELOAD_URL
 
-process.env.JAVA_HOME ??= 'C:\\Program Files\\Android\\Android Studio\\jbr'
+const javaHome = (process.env.ANDROID_JAVA_HOME || process.env.JAVA_HOME || '').trim()
+if (!javaHome || !existsSync(join(javaHome, 'bin', process.platform === 'win32' ? 'java.exe' : 'java'))) {
+  console.error('[android-release] JDK 21 not found. Set ANDROID_JAVA_HOME in apps/frontend/.env')
+  process.exit(1)
+}
+process.env.JAVA_HOME = javaHome
 process.env.ANDROID_HOME ??= process.env.ANDROID_SDK_ROOT || 'D:\\android-sdk'
 process.env.ANDROID_SDK_ROOT ??= process.env.ANDROID_HOME
-process.env.Path = `${process.env.JAVA_HOME}\\bin;${process.env.Path || process.env.PATH || ''}`
+const nextPath = `${process.env.JAVA_HOME}\\bin;${process.env.Path || process.env.PATH || ''}`
+process.env.Path = nextPath
+process.env.PATH = nextPath
 
 console.log('[android-release] applicationId=', process.env.ANDROID_APPLICATION_ID || 'lourd.manyu.app')
 console.log('[android-release] alias=', process.env.ANDROID_KEY_ALIAS)
 console.log('[android-release] keystore=', process.env.ANDROID_KEYSTORE_PATH)
+console.log('[android-release] java=', process.env.JAVA_HOME)
 
 run(process.platform === 'win32' ? 'pnpm.cmd' : 'pnpm', ['build'], frontendRoot)
 run(process.platform === 'win32' ? 'pnpm.cmd' : 'pnpm', ['exec', 'cap', 'sync', 'android'], frontendRoot)

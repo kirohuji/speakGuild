@@ -3,6 +3,11 @@ package app.manyu.learningaudio;
 import android.app.PendingIntent;
 import android.content.Context;
 import android.content.Intent;
+import android.graphics.Bitmap;
+import android.graphics.BitmapFactory;
+import android.graphics.Canvas;
+import android.graphics.drawable.BitmapDrawable;
+import android.graphics.drawable.Drawable;
 import android.media.AudioAttributes;
 import android.media.AudioFocusRequest;
 import android.media.AudioManager;
@@ -25,7 +30,9 @@ import androidx.media3.session.MediaSession;
 import org.json.JSONArray;
 import org.json.JSONObject;
 
+import java.io.ByteArrayOutputStream;
 import java.io.File;
+import java.io.InputStream;
 import java.nio.charset.StandardCharsets;
 import java.util.ArrayList;
 import java.util.HashMap;
@@ -120,6 +127,8 @@ final class LearningPlaybackSession {
     };
     private boolean tickerRunning;
     private boolean pruning;
+    private byte[] nowPlayingArtworkBytes;
+    private boolean artworkLoaded;
 
     private static final class Run {
         final String id;
@@ -481,6 +490,78 @@ final class LearningPlaybackSession {
         return manifest == null ? "漫语町" : manifest.title;
     }
 
+    String nowPlayingArtist() {
+        LearningAudioModels.LearningEntry entry = lastRun == null ? null : lastRun.prepared.entry;
+        if (manifest != null && manifest.isContinuous()) {
+            LearningAudioModels.PlaybackCue cue = continuousCue(positionMs());
+            if (cue != null && cue.translation != null && !cue.translation.trim().isEmpty()) {
+                return cue.translation.trim();
+            }
+            return manifest.title;
+        }
+        String example = entry != null && entry.exampleText != null ? entry.exampleText.trim() : "";
+        String phase = currentNowPlayingPhase();
+        if ((previewAssetId != null || "example".equals(phase)) && !example.isEmpty()) return example;
+        String meaning = entry != null && entry.meaning != null ? entry.meaning.trim() : "";
+        if (!meaning.isEmpty()) return meaning;
+        if (manifest != null && manifest.title != null && !manifest.title.trim().isEmpty()) return manifest.title;
+        return "漫语町";
+    }
+
+    byte[] nowPlayingArtwork() {
+        if (artworkLoaded) return nowPlayingArtworkBytes;
+        artworkLoaded = true;
+        Bitmap bitmap = loadBrandLogoBitmap();
+        if (bitmap == null) return null;
+        ByteArrayOutputStream output = new ByteArrayOutputStream();
+        bitmap.compress(Bitmap.CompressFormat.JPEG, 90, output);
+        nowPlayingArtworkBytes = output.toByteArray();
+        return nowPlayingArtworkBytes;
+    }
+
+    private String currentNowPlayingPhase() {
+        if (previewAssetId != null) return "example";
+        if (lastRun == null) return null;
+        return lastRun.prepared.phase(positionMs());
+    }
+
+    private Bitmap loadBrandLogoBitmap() {
+        Bitmap decoded = BitmapFactory.decodeResource(context.getResources(), R.drawable.manyu_now_playing_logo);
+        if (decoded != null) return scaleArtwork(decoded);
+        String[] assetPaths = { "public/logo.png", "logo.png" };
+        for (String path : assetPaths) {
+            try (InputStream input = context.getAssets().open(path)) {
+                Bitmap asset = BitmapFactory.decodeStream(input);
+                if (asset != null) return scaleArtwork(asset);
+            } catch (Exception ignored) {
+            }
+        }
+        try {
+            Drawable icon = context.getPackageManager().getApplicationIcon(context.getPackageName());
+            if (icon instanceof BitmapDrawable && ((BitmapDrawable) icon).getBitmap() != null) {
+                return scaleArtwork(((BitmapDrawable) icon).getBitmap());
+            }
+            int width = Math.max(1, icon.getIntrinsicWidth());
+            int height = Math.max(1, icon.getIntrinsicHeight());
+            Bitmap bitmap = Bitmap.createBitmap(width, height, Bitmap.Config.ARGB_8888);
+            Canvas canvas = new Canvas(bitmap);
+            icon.setBounds(0, 0, canvas.getWidth(), canvas.getHeight());
+            icon.draw(canvas);
+            return scaleArtwork(bitmap);
+        } catch (Exception ignored) {
+            return null;
+        }
+    }
+
+    private static Bitmap scaleArtwork(Bitmap source) {
+        int width = source.getWidth();
+        int height = source.getHeight();
+        int longest = Math.max(width, height);
+        if (longest <= 512) return source;
+        float scale = 512f / longest;
+        return Bitmap.createScaledBitmap(source, Math.max(1, Math.round(width * scale)), Math.max(1, Math.round(height * scale)), true);
+    }
+
     void onAudioFocusLost(boolean permanent) {
         interrupted = true;
         player.pause();
@@ -801,9 +882,15 @@ final class LearningPlaybackSession {
     }
 
     private MediaItem mediaItem(File file, LearningAudioModels.LearningEntry entry, PreparedLearningItem prepared) {
+        MediaMetadata.Builder metadata = new MediaMetadata.Builder()
+            .setTitle(entry.title)
+            .setArtist(entry.meaning == null || entry.meaning.trim().isEmpty() ? "漫语町" : entry.meaning)
+            .setAlbumTitle("漫语町");
+        byte[] artwork = nowPlayingArtwork();
+        if (artwork != null) metadata.setArtworkData(artwork, MediaMetadata.PICTURE_TYPE_FRONT_COVER);
         return new MediaItem.Builder()
             .setUri(android.net.Uri.fromFile(file))
-            .setMediaMetadata(new MediaMetadata.Builder().setTitle(entry.title).setArtist("漫语町").build())
+            .setMediaMetadata(metadata.build())
             .build();
     }
 
