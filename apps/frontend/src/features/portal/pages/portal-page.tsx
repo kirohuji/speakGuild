@@ -19,6 +19,7 @@ import {
   Gem,
   Globe,
   Monitor,
+  Smartphone,
   MicVocal,
   Route,
   Speech,
@@ -46,10 +47,13 @@ import {
   detectDesktopOs,
   detectRecommendedPlatform,
   getAppStoreUrl,
-  getDesktopDownloadUrls,
+  resolveReleaseDownloadUrl,
+  type AppReleasePlatform,
+  type PortalAppRelease,
   type DesktopOsHint,
   type PortalPlatformHint,
 } from '@/features/portal/download-links'
+import { getLatestAppReleases } from '@/features/portal/api'
 
 function RecommendedMark({ label }: { label: string }) {
   return (
@@ -65,6 +69,7 @@ function GetPlatformCard({
   desc,
   recommended,
   recommendedLabel,
+  version,
   children,
 }: {
   icon: LucideIcon
@@ -72,6 +77,7 @@ function GetPlatformCard({
   desc: string
   recommended?: boolean
   recommendedLabel: string
+  version?: string
   children: ReactNode
 }) {
   return (
@@ -92,6 +98,11 @@ function GetPlatformCard({
 
       <h3 className="mt-3 text-sm font-bold text-foreground">{title}</h3>
       <p className="mt-1 text-xs leading-relaxed text-muted-foreground">{desc}</p>
+      {version && (
+        <p className="mt-2 text-[11px] font-semibold tabular-nums text-primary/80">
+          {version}
+        </p>
+      )}
 
       <div className="mt-auto flex flex-col gap-2 pt-3">{children}</div>
     </div>
@@ -127,8 +138,21 @@ export function PortalPage() {
   const heroOpacity = useTransform(scrollYProgress, [0, 0.9], [1, reduce ? 1 : 0.45])
 
   const recommended = useMemo(() => detectRecommendedPlatform(), [])
-  const desktop = useMemo(() => getDesktopDownloadUrls(), [])
+  const [releases, setReleases] = useState<Partial<Record<AppReleasePlatform, PortalAppRelease>>>({})
   const [desktopOs, setDesktopOs] = useState<DesktopOsHint>(() => detectDesktopOs())
+
+  useEffect(() => {
+    let cancelled = false
+    getLatestAppReleases()
+      .then(({ items }) => {
+        if (cancelled) return
+        setReleases(Object.fromEntries(items.map((item) => [item.platform, item])))
+      })
+      .catch(() => {
+        if (!cancelled) setReleases({})
+      })
+    return () => { cancelled = true }
+  }, [])
 
   const whatWeHave = [
     { icon: CalendarRange, title: t('portal.whatWeHave1Title'), desc: t('portal.whatWeHave1Desc') },
@@ -183,6 +207,9 @@ export function PortalPage() {
     }
     window.open(url, '_blank', 'noopener,noreferrer')
   }
+
+  const releaseUrl = (platform: AppReleasePlatform) =>
+    resolveReleaseDownloadUrl(releases[platform]?.downloadUrl || '')
 
   const isRecommended = (hint: PortalPlatformHint) => recommended === hint
 
@@ -327,7 +354,7 @@ export function PortalPage() {
             <p className="mx-auto mt-4 max-w-xl text-muted-foreground">{t('portal.getDesc')}</p>
           </Reveal>
 
-          <div className="grid grid-cols-1 items-stretch gap-4 lg:grid-cols-3 lg:gap-5">
+          <div className="grid grid-cols-1 items-stretch gap-4 sm:grid-cols-2 xl:grid-cols-4 lg:gap-5">
             <Reveal y={18} className="h-full">
               <GetPlatformCard
                 icon={Apple}
@@ -344,6 +371,21 @@ export function PortalPage() {
 
             <Reveal delay={0.05} y={18} className="h-full">
               <GetPlatformCard
+                icon={Smartphone}
+                title={t('portal.getAndroidTitle')}
+                desc={t('portal.getAndroidDesc')}
+                version={releases.android ? t('portal.currentVersion', { version: releases.android.version }) : undefined}
+                recommended={isRecommended('android')}
+                recommendedLabel={t('portal.recommended')}
+              >
+                <Button className="w-full" size="sm" onClick={() => openDownload(releaseUrl('android'))}>
+                  {t('portal.downloadAndroid')}
+                </Button>
+              </GetPlatformCard>
+            </Reveal>
+
+            <Reveal delay={0.1} y={18} className="h-full">
+              <GetPlatformCard
                 icon={Globe}
                 title={t('portal.getWebTitle')}
                 desc={t('portal.getWebDesc')}
@@ -356,13 +398,16 @@ export function PortalPage() {
               </GetPlatformCard>
             </Reveal>
 
-            <Reveal delay={0.1} y={18} className="h-full">
+            <Reveal delay={0.15} y={18} className="h-full">
               <GetPlatformCard
                 icon={Monitor}
                 title={t('portal.getDesktopTitle')}
                 desc={t('portal.getDesktopDesc')}
                 recommended={isRecommended('windows') || isRecommended('mac')}
                 recommendedLabel={t('portal.recommended')}
+                version={desktopOs === 'windows'
+                  ? releases.windows && t('portal.currentVersion', { version: releases.windows.version })
+                  : (releases.mac_arm64 || releases.mac_x64) && t('portal.currentVersion', { version: (releases.mac_arm64 || releases.mac_x64)!.version })}
               >
                 <ToggleGroup
                   type="single"
@@ -399,7 +444,7 @@ export function PortalPage() {
                         className="absolute inset-x-0 top-0"
                         style={{ transformPerspective: 900 }}
                       >
-                        <Button className="w-full" size="sm" onClick={() => openDownload(desktop.windows)}>
+                        <Button className="w-full" size="sm" onClick={() => openDownload(releaseUrl('windows'))}>
                           {t('portal.downloadWindows')}
                         </Button>
                       </motion.div>
@@ -414,14 +459,14 @@ export function PortalPage() {
                         style={{ transformPerspective: 900 }}
                         title={t('portal.macChipHint')}
                       >
-                        <Button className="flex-1" size="sm" onClick={() => openDownload(desktop.macArm64)}>
+                        <Button className="flex-1" size="sm" onClick={() => openDownload(releaseUrl('mac_arm64'))}>
                           {t('portal.downloadMacArm')}
                         </Button>
                         <Button
                           className="flex-1"
                           size="sm"
                           variant="secondary"
-                          onClick={() => openDownload(desktop.macX64)}
+                          onClick={() => openDownload(releaseUrl('mac_x64'))}
                         >
                           {t('portal.downloadMacIntel')}
                         </Button>

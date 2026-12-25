@@ -25,15 +25,29 @@ export function getWebAppUrl(): string {
   return ''
 }
 
-export function getDesktopDownloadUrls() {
-  return {
-    windows: trimEnv(import.meta.env.VITE_DESKTOP_DOWNLOAD_WINDOWS),
-    macArm64: trimEnv(import.meta.env.VITE_DESKTOP_DOWNLOAD_MAC_ARM64),
-    macX64: trimEnv(import.meta.env.VITE_DESKTOP_DOWNLOAD_MAC_X64),
-  }
+export type AppReleasePlatform = 'android' | 'windows' | 'mac_arm64' | 'mac_x64'
+
+export interface PortalAppRelease {
+  platform: AppReleasePlatform
+  version: string
+  versionCode: number | null
+  releaseNotes: string | null
+  filename: string
+  size: number
+  downloadUrl: string
 }
 
-export type PortalPlatformHint = 'apple' | 'windows' | 'mac' | 'web'
+export function resolveReleaseDownloadUrl(downloadUrl: string): string {
+  if (!downloadUrl) return ''
+  if (/^https?:\/\//i.test(downloadUrl)) return downloadUrl
+  const apiBase = trimEnv(import.meta.env.VITE_API_BASE_URL)
+  if (/^https?:\/\//i.test(apiBase)) {
+    return new URL(downloadUrl, new URL(apiBase).origin).toString()
+  }
+  return downloadUrl
+}
+
+export type PortalPlatformHint = 'apple' | 'android' | 'windows' | 'mac' | 'web'
 export type DesktopOsHint = 'windows' | 'mac'
 
 function isIpadOsDesktopUa(): boolean {
@@ -61,6 +75,7 @@ export function detectRecommendedPlatform(): PortalPlatformHint {
   if (typeof navigator === 'undefined') return 'web'
   const ua = navigator.userAgent || ''
   if (/iPhone|iPad|iPod/i.test(ua) || isIpadOsDesktopUa()) return 'apple'
+  if (/Android/i.test(ua)) return 'android'
   if (/Windows|Win64|Win32|WOW64/i.test(ua)) return 'windows'
   if (/Macintosh|Mac OS X/i.test(ua)) return 'mac'
   return 'web'

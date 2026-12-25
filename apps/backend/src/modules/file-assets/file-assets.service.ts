@@ -296,7 +296,9 @@ export class FileAssetsService {
           group: dto.group,
           size: dto.size,
           mimeType: dto.mimeType || 'application/octet-stream',
-          filename: this.sanitizeFilename(dto.filename),
+          // Keep the user-facing filename for Content-Disposition. COS keys
+          // are sanitized separately when the upload policy is created.
+          filename: this.normalizeOriginalFilename(dto.filename),
         },
         update: {},
       });
@@ -355,6 +357,21 @@ export class FileAssetsService {
       throw new NotFoundException('文件不存在');
     }
     const url = await this.getSignedDownloadUrl(asset.cosKey);
+    return { ...asset, url, expiresInSeconds: this.privateUrlExpiresSeconds };
+  }
+
+  async getPrivateDownloadUrlByAssetId(assetId: string) {
+    const asset = await this.prisma.fileAsset.findUnique({ where: { id: assetId } });
+    if (!asset) {
+      throw new NotFoundException('文件不存在');
+    }
+    const asciiFallback = this.sanitizeFilename(asset.filename || 'download');
+    const disposition = `attachment; filename="${asciiFallback}"; filename*=UTF-8''${encodeURIComponent(asset.filename || asciiFallback)}`;
+    const url = await this.getSignedDownloadUrl(
+      asset.cosKey,
+      this.privateUrlExpiresSeconds,
+      disposition,
+    );
     return { ...asset, url, expiresInSeconds: this.privateUrlExpiresSeconds };
   }
 
@@ -967,7 +984,7 @@ export class FileAssetsService {
     }
   }
 
-  private async getSignedDownloadUrl(key: string, expires?: number) {
+  private async getSignedDownloadUrl(key: string, expires?: number, contentDisposition?: string) {
     return new Promise<string>((resolve, reject) => {
       this.cosClient.getObjectUrl(
         {
@@ -976,6 +993,7 @@ export class FileAssetsService {
           Key: key,
           Sign: true,
           Expires: expires ?? this.privateUrlExpiresSeconds,
+          ...(contentDisposition ? { ResponseContentDisposition: contentDisposition } : {}),
         },
         (err, data) => {
           if (err) return reject(err);
@@ -1025,6 +1043,11 @@ export class FileAssetsService {
     const safeName = name.replace(/[^a-zA-Z0-9_-]/g, '_').slice(0, 80);
     const safeExt = ext.replace(/[^a-zA-Z0-9.]/g, '').slice(0, 10);
     return `${safeName}${safeExt}`;
+  }
+
+  private normalizeOriginalFilename(filename: string) {
+    const base = basename(filename || 'file').replace(/[\u0000-\u001f\u007f]/g, '').trim();
+    return (base || 'file').slice(0, 255);
   }
 
 }

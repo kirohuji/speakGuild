@@ -40,6 +40,7 @@ import { ContentExperienceModule } from './modules/content-experiences/content-e
 import { NqtrModule } from './modules/nqtr/nqtr.module';
 import { ClientLogModule } from './modules/client-log/client-log.module';
 import { PronunciationEvalModule } from './modules/pronunciation-eval/pronunciation-eval.module';
+import { AppReleasesModule } from './modules/app-releases/app-releases.module';
 
 @Module({
   imports: [
@@ -86,6 +87,7 @@ import { PronunciationEvalModule } from './modules/pronunciation-eval/pronunciat
     NqtrModule,
     ClientLogModule,
     PronunciationEvalModule,
+    AppReleasesModule,
   ],
   providers: [
     {

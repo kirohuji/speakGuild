@@ -99,6 +99,7 @@ export function AdminSidebar({ onClose, collapsed = false, onToggleCollapse }: A
       { key: 'themes', label: t('admin.themeManagement', { defaultValue: '主题管理' }), icon: Palette, path: '/admin/themes' },
       { key: 'analytics', label: t('admin.analytics', { defaultValue: '数据统计' }), icon: BarChart3, path: '/admin/analytics' },
       { key: 'mobile-bundles', label: t('admin.otaBundles', { defaultValue: 'OTA 安装包' }), icon: Smartphone, path: '/admin/mobile-bundles' },
+      { key: 'app-releases', label: '门户安装包', icon: Download, path: '/admin/app-releases' },
       { key: 'settings', label: t('admin.settings', { defaultValue: '系统设置' }), icon: Settings, path: '/admin/settings' },
       { key: 'offline-models', label: '离线模型管理', icon: Download, path: '/admin/offline-models' },
       { key: 'ai-models', label: '大模型管理', icon: Brain, path: '/admin/ai-models' },

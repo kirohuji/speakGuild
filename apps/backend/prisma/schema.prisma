@@ -89,14 +89,14 @@ model AdminTaskLog {
 }
 
 model User {
-  notebookSyncReceipts NotebookSyncReceipt[]
-  learningStatHours LearningStatisticsHour[]
+  notebookSyncReceipts      NotebookSyncReceipt[]
+  learningStatHours         LearningStatisticsHour[]
   learningStatQuestionTimes LearningStatisticsQuestionTime[]
-  learningStatDays LearningStatisticsDay[]
-  learningStatQuestions LearningStatisticsQuestion[]
-  learningStatDayQuestions LearningStatisticsDayQuestion[]
-  learningStatSources LearningStatisticsSource[]
-  learningStatTotal LearningStatisticsTotal?
+  learningStatDays          LearningStatisticsDay[]
+  learningStatQuestions     LearningStatisticsQuestion[]
+  learningStatDayQuestions  LearningStatisticsDayQuestion[]
+  learningStatSources       LearningStatisticsSource[]
+  learningStatTotal         LearningStatisticsTotal?
 
   id                      String                 @id
   name                    String
@@ -303,9 +303,9 @@ model ThemePreset {
   isDefault   Boolean @default(false) // 是否默认主题
 
   // 背景主类型（兼容旧字段，取启用类型中优先级最高者）: gradient | image | video | animation
-  bgType String @default("gradient")
+  bgType        String @default("gradient")
   // 启用的背景类型多选（JSON: string[]），优先级 video > image > animation > gradient
-  bgTypes Json?
+  bgTypes       Json?
   // Light/Dark 分层背景资源（JSON: { gradient?, image?, video? }）
   lightBgAssets Json?
   darkBgAssets  Json?
@@ -454,28 +454,28 @@ enum MembershipStatus {
 }
 
 model UserMembership {
-  id           String           @id @default(cuid())
-  user         User             @relation(fields: [userId], references: [id], onDelete: Cascade)
-  userId       String           @unique
-  plan         MembershipPlan   @relation(fields: [planId], references: [id])
-  planId       String
-  status       MembershipStatus @default(active)
-  order        Order?           @relation(fields: [orderId], references: [id])
-  orderId      String?          @unique
-  rcCustomerId String? /// RevenueCat 用户 ID（跨端同步）
-  rcProductId String? /// 当前产生权益的商店商品 ID
-  pendingProductId String? /// 已排期、将在当前周期结束后生效的商品 ID
+  id                    String           @id @default(cuid())
+  user                  User             @relation(fields: [userId], references: [id], onDelete: Cascade)
+  userId                String           @unique
+  plan                  MembershipPlan   @relation(fields: [planId], references: [id])
+  planId                String
+  status                MembershipStatus @default(active)
+  order                 Order?           @relation(fields: [orderId], references: [id])
+  orderId               String?          @unique
+  rcCustomerId          String? /// RevenueCat 用户 ID（跨端同步）
+  rcProductId           String? /// 当前产生权益的商店商品 ID
+  pendingProductId      String? /// 已排期、将在当前周期结束后生效的商品 ID
   /// RevenueCat 事件的发生时间。只允许更晚的事件覆盖当前订阅快照，避免 webhook 乱序回退权益。
-  lastEventAt  DateTime?
+  lastEventAt           DateTime?
   /// Apple/商店原始交易标识，用于审计与排查同一订阅链路。
   originalTransactionId String?
-  startedAt    DateTime         @default(now())
-  expiredAt    DateTime
-  autoRenew    Boolean          @default(false)
-  cancelledAt  DateTime?
-  billingIssueAt DateTime?
-  createdAt    DateTime         @default(now())
-  updatedAt    DateTime         @updatedAt
+  startedAt             DateTime         @default(now())
+  expiredAt             DateTime
+  autoRenew             Boolean          @default(false)
+  cancelledAt           DateTime?
+  billingIssueAt        DateTime?
+  createdAt             DateTime         @default(now())
+  updatedAt             DateTime         @updatedAt
 
   @@index([status, expiredAt])
   @@index([rcCustomerId])
@@ -484,14 +484,14 @@ model UserMembership {
 
 /// 绑定到本地用户的会员购买。RevenueCat 订阅 ID 用来去重，避免同步重复写入。
 model MembershipPurchase {
-  id               String   @id @default(cuid())
-  user             User     @relation(fields: [userId], references: [id], onDelete: Cascade)
+  id               String    @id @default(cuid())
+  user             User      @relation(fields: [userId], references: [id], onDelete: Cascade)
   userId           String
-  rcSubscriptionId String   @unique
+  rcSubscriptionId String    @unique
   kind             String
   purchasedAt      DateTime
   expiresAt        DateTime?
-  createdAt        DateTime @default(now())
+  createdAt        DateTime  @default(now())
 
   @@index([userId, purchasedAt])
   @@map("membership_purchase")
@@ -499,12 +499,12 @@ model MembershipPurchase {
 
 /// RevenueCat webhook 投递记录。eventId 是 RevenueCat 重试时保持不变的幂等键。
 model RevenueCatWebhookEvent {
-  eventId    String   @id
-  userId     String
-  eventType  String
-  eventAt    DateTime
-  payload    Json?
-  createdAt  DateTime @default(now())
+  eventId   String   @id
+  userId    String
+  eventType String
+  eventAt   DateTime
+  payload   Json?
+  createdAt DateTime @default(now())
 
   @@index([userId, eventAt])
   @@map("revenuecat_webhook_event")
@@ -519,6 +519,7 @@ enum FileAssetGroup {
   tts
   notification
   mobile_bundle
+  app_release
   learning_pack
   learning_pack_delta
   user_recording
@@ -539,6 +540,7 @@ model FileAsset {
   createdAt               DateTime               @default(now())
   references              FileReference[]
   mobileBundles           MobileBundle[]
+  appReleases             AppRelease[]
   learningPackages        LearningPackage[]
   deltaPackages           DeltaPackage[]
   scriptRecordAudioAssets ScriptPracticeRecord[] @relation("ScriptRecordAudio")
@@ -1883,13 +1885,12 @@ model LearningNotebook {
   updatedAt DateTime               @updatedAt
   deletedAt DateTime?
   items     LearningNotebookItem[]
+  version   Int                    @default(0)
 
   @@index([userId, sortOrder])
   @@index([userId, kind])
   @@index([userId, deletedAt])
   @@map("learning_notebook")
-  version Int @default(0)
-
 }
 
 model LearningNotebookItem {
@@ -1908,6 +1909,7 @@ model LearningNotebookItem {
   createdAt        DateTime         @default(now())
   updatedAt        DateTime         @updatedAt
   deletedAt        DateTime?
+  version          Int              @default(0)
 
   @@unique([notebookId, expressionItemId])
   @@index([notebookId, masteryStatus])
@@ -1915,8 +1917,6 @@ model LearningNotebookItem {
   @@index([updatedAt])
   @@index([deletedAt])
   @@map("learning_notebook_item")
-  version Int @default(0)
-
 }
 
 // ──── 用户场景熟练度 ────
@@ -2025,7 +2025,7 @@ model GameMap {
   height              Int            @default(1080)
   editorData          Json?
   locations           GameLocation[]
-  nqtrScenes          Scene[]                @relation("NqtrPackageMap")
+  nqtrScenes          Scene[]        @relation("NqtrPackageMap")
   requiredOutputLevel String         @default("L1")
   requiredChapterId   String?
   disabled            Boolean        @default(false)
@@ -2040,41 +2040,41 @@ model GameMap {
 // ──── NQTR Navigation: Map → Location → Room（Pixi-VN 三级层级）────
 
 model GameLocation {
-  id                  String              @id @default(cuid())
-  map                 GameMap             @relation(fields: [mapId], references: [id])
+  id                  String                @id @default(cuid())
+  map                 GameMap               @relation(fields: [mapId], references: [id])
   mapId               String
   name                String
   displayName         String
   description         String?
-  posX                Float               @default(0)
-  posY                Float               @default(0)
+  posX                Float                 @default(0)
+  posY                Float                 @default(0)
   icon                String?
-  iconWidth           Int                 @default(26)
-  iconHeight          Int                 @default(26)
+  iconWidth           Int                   @default(26)
+  iconHeight          Int                   @default(26)
   backgroundUrl       String?
   bgmUrl              String?
   ambientUrl          String?
-  locationType        String              @default("building")
+  locationType        String                @default("building")
   sceneId             String?
-  scene               Scene?              @relation(fields: [sceneId], references: [id])
+  scene               Scene?                @relation(fields: [sceneId], references: [id])
   rooms               GameRoom[]
   explorationRecords  ExplorationRecord[]
   nqtrChapters        NqtrChapterLocation[]
-  requiredOutputLevel String              @default("L1")
-  requiredSceneIds    String[]            @default([])
+  requiredOutputLevel String                @default("L1")
+  requiredSceneIds    String[]              @default([])
   requiredFlags       Json?
-  disabled            Boolean             @default(false)
-  hidden              Boolean             @default(false)
-  isPreview           Boolean             @default(false)
-  sortOrder           Int                 @default(0)
-  createdAt           DateTime            @default(now())
+  disabled            Boolean               @default(false)
+  hidden              Boolean               @default(false)
+  isPreview           Boolean               @default(false)
+  sortOrder           Int                   @default(0)
+  createdAt           DateTime              @default(now())
 
   @@map("game_location")
 }
 
 model GameRoom {
-  id                  String              @id @default(cuid())
-  location            GameLocation        @relation(fields: [locationId], references: [id])
+  id                  String                 @id @default(cuid())
+  location            GameLocation           @relation(fields: [locationId], references: [id])
   locationId          String
   name                String
   displayName         String
@@ -2083,20 +2083,20 @@ model GameRoom {
   bgmUrl              String?
   ambientUrl          String?
   icon                String?
-  roomType            String              @default("vn_scene")
-  isEntrance          Boolean             @default(false)
-  disabled            Boolean             @default(false)
-  hidden              Boolean             @default(false)
+  roomType            String                 @default("vn_scene")
+  isEntrance          Boolean                @default(false)
+  disabled            Boolean                @default(false)
+  hidden              Boolean                @default(false)
   roomActivities      GameRoomActivity[]
   commitments         GameCommitment[]
   stageActions        GameQuestStageAction[]
   explorationRecords  ExplorationRecord[]
   inkScriptId         String?
-  requiredOutputLevel String              @default("L1")
+  requiredOutputLevel String                 @default("L1")
   requiredFlags       Json?
-  isPreview           Boolean             @default(false)
-  sortOrder           Int                 @default(0)
-  createdAt           DateTime            @default(now())
+  isPreview           Boolean                @default(false)
+  sortOrder           Int                    @default(0)
+  createdAt           DateTime               @default(now())
 
   @@map("game_room")
 }
@@ -2163,33 +2163,33 @@ model ContentReviewRequest {
 }
 
 model GameSave {
-  id                String   @id @default(cuid())
-  user              User     @relation(fields: [userId], references: [id], onDelete: Cascade)
+  id                String       @id @default(cuid())
+  user              User         @relation(fields: [userId], references: [id], onDelete: Cascade)
   userId            String
   inkState          Json?
   currentMapId      String?
   currentLocationId String?
   currentRoomId     String?
-  visitedRoomIds    String[] @default([])
+  visitedRoomIds    String[]     @default([])
   /// 整局都带着的标记。键是作者起的名字，值只能是布尔、数字或字符串。换章不丢。
   flags             Json?
   /// 游戏内第几天，从 1 开始。与现实游玩时长 playTimeSeconds 无关。
-  gameDay           Int      @default(1)
+  gameDay           Int          @default(1)
   /// 与时段、行为耗时同一单位的当前时间。18.30 表示 18:30。
-  gameTime         Float    @default(8)
+  gameTime          Float        @default(8)
   /// { [questKey]: { stageKey, status, startedOnDay } }
   questProgress     Json?
   /// 本章运行时才有的进度：已启用的日程、临时挂上的行为、已经执行过的阶段动作。
   runtime           Json?
-  scene             Scene?   @relation(fields: [sceneId], references: [id], onDelete: Cascade)
+  scene             Scene?       @relation(fields: [sceneId], references: [id], onDelete: Cascade)
   sceneId           String?
   chapter           NqtrChapter? @relation(fields: [chapterId], references: [id], onDelete: SetNull)
   chapterId         String?
-  saveName          String   @default("自动存档")
-  playTimeSeconds   Int      @default(0)
-  slot              Int      @default(1)
-  updatedAt         DateTime @updatedAt
-  createdAt         DateTime @default(now())
+  saveName          String       @default("自动存档")
+  playTimeSeconds   Int          @default(0)
+  slot              Int          @default(1)
+  updatedAt         DateTime     @updatedAt
+  createdAt         DateTime     @default(now())
 
   @@unique([userId, sceneId, slot])
   @@index([userId, updatedAt(sort: Desc)])
@@ -2198,36 +2198,36 @@ model GameSave {
 
 /// 全局玩家行为。同一行为可挂到多间房，执行时跳到 inkScriptId。
 model GameActivity {
-  id           String                 @id @default(cuid())
-  key          String                 @unique
-  title        String
+  id                 String                 @id @default(cuid())
+  key                String                 @unique
+  title              String
   /// 执行后推进的时间，与 timeSlots.startTime 同一单位。0.30 表示 30 分钟。
-  minutes      Float                  @default(0)
-  startMinute  Int?
-  endMinute    Int?
-  trigger      String                 @default("click")
-  inkScriptId  String?
-  iconUrl      String?
+  minutes            Float                  @default(0)
+  startMinute        Int?
+  endMinute          Int?
+  trigger            String                 @default("click")
+  inkScriptId        String?
+  iconUrl            String?
   /// dateScheduling：从第几天起出现，到第几天消失。空表示不限制。
   availableFromDate  Int?
   availableUntilDate Int?
   /// timeSlot.from / timeSlot.to，与游戏时钟同一单位。from 大于 to 表示跨过一天结束。
-  timeFrom     Float?
-  timeTo       Float?
-  quest        GameQuest?             @relation("ActivityQuest", fields: [questId], references: [id], onDelete: SetNull)
-  questId      String?
+  timeFrom           Float?
+  timeTo             Float?
+  quest              GameQuest?             @relation("ActivityQuest", fields: [questId], references: [id], onDelete: SetNull)
+  questId            String?
   /// start：执行后领取任务。continue：执行后完成当前阶段。
-  questAction  String?
-  hiddenFlag   String?
-  disabledFlag String?
-  scene        Scene                  @relation(fields: [sceneId], references: [id], onDelete: Cascade)
-  sceneId      String
-  chapter      NqtrChapter?           @relation(fields: [chapterId], references: [id], onDelete: SetNull)
-  chapterId    String?
-  roomLinks    GameRoomActivity[]
-  stageActions GameQuestStageAction[]
-  createdAt    DateTime               @default(now())
-  updatedAt    DateTime               @updatedAt
+  questAction        String?
+  hiddenFlag         String?
+  disabledFlag       String?
+  scene              Scene                  @relation(fields: [sceneId], references: [id], onDelete: Cascade)
+  sceneId            String
+  chapter            NqtrChapter?           @relation(fields: [chapterId], references: [id], onDelete: SetNull)
+  chapterId          String?
+  roomLinks          GameRoomActivity[]
+  stageActions       GameQuestStageAction[]
+  createdAt          DateTime               @default(now())
+  updatedAt          DateTime               @updatedAt
 
   @@index([sceneId])
   @@index([chapterId])
@@ -2285,20 +2285,20 @@ model GameCommitment {
 
 /// 全局任务，不从属于某张地图。阶段开始时再把行为或日程挂到房间。
 model GameQuest {
-  id        String           @id @default(cuid())
-  key       String           @unique
-  title     String
-  summary   String?          @db.Text
-  imageUrl  String?
-  scene     Scene            @relation(fields: [sceneId], references: [id], onDelete: Cascade)
-  sceneId   String
-  chapter   NqtrChapter?     @relation(fields: [chapterId], references: [id], onDelete: SetNull)
-  chapterId String?
-  stages    GameQuestStage[]
-  activities GameActivity[]  @relation("ActivityQuest")
+  id          String           @id @default(cuid())
+  key         String           @unique
+  title       String
+  summary     String?          @db.Text
+  imageUrl    String?
+  scene       Scene            @relation(fields: [sceneId], references: [id], onDelete: Cascade)
+  sceneId     String
+  chapter     NqtrChapter?     @relation(fields: [chapterId], references: [id], onDelete: SetNull)
+  chapterId   String?
+  stages      GameQuestStage[]
+  activities  GameActivity[]   @relation("ActivityQuest")
   commitments GameCommitment[] @relation("CommitmentQuest")
-  createdAt DateTime         @default(now())
-  updatedAt DateTime         @updatedAt
+  createdAt   DateTime         @default(now())
+  updatedAt   DateTime         @updatedAt
 
   @@index([sceneId])
   @@index([chapterId])
@@ -2307,37 +2307,37 @@ model GameQuest {
 
 /// 互动剧情包里的一章。地图和素材仍属于剧情包，本章只选用人物、地点，并拥有自己的日程、行为、任务。
 model NqtrChapter {
-  id                String                       @id @default(cuid())
-  scene             Scene                        @relation(fields: [sceneId], references: [id], onDelete: Cascade)
-  sceneId           String
-  sortOrder         Int                          @default(0)
-  title             String
-  summary           String?                      @db.Text
+  id               String                       @id @default(cuid())
+  scene            Scene                        @relation(fields: [sceneId], references: [id], onDelete: Cascade)
+  sceneId          String
+  sortOrder        Int                          @default(0)
+  title            String
+  summary          String?                      @db.Text
   /// 本章教学文档，学员进入章节前可阅读。
-  teachingMarkdown  String?                      @db.Text
-  characters        NqtrChapterCharacter[]
-  locations         NqtrChapterLocation[]
-  vocabularies      NqtrChapterVocabulary[]
-  chunks            NqtrChapterChunk[]
-  sentencePatterns  NqtrChapterSentencePattern[]
-  activities        GameActivity[]
-  commitments       GameCommitment[]
-  quests            GameQuest[]
-  saves             GameSave[]
-  createdAt         DateTime                     @default(now())
-  updatedAt         DateTime                     @updatedAt
+  teachingMarkdown String?                      @db.Text
+  characters       NqtrChapterCharacter[]
+  locations        NqtrChapterLocation[]
+  vocabularies     NqtrChapterVocabulary[]
+  chunks           NqtrChapterChunk[]
+  sentencePatterns NqtrChapterSentencePattern[]
+  activities       GameActivity[]
+  commitments      GameCommitment[]
+  quests           GameQuest[]
+  saves            GameSave[]
+  createdAt        DateTime                     @default(now())
+  updatedAt        DateTime                     @updatedAt
 
   @@index([sceneId, sortOrder])
   @@map("nqtr_chapter")
 }
 
 model NqtrChapterVocabulary {
-  id        String      @id @default(cuid())
-  chapter   NqtrChapter @relation(fields: [chapterId], references: [id], onDelete: Cascade)
-  chapterId String
-  vocabulary Vocabulary @relation(fields: [vocabId], references: [id])
-  vocabId   String
-  sortOrder Int         @default(0)
+  id         String      @id @default(cuid())
+  chapter    NqtrChapter @relation(fields: [chapterId], references: [id], onDelete: Cascade)
+  chapterId  String
+  vocabulary Vocabulary  @relation(fields: [vocabId], references: [id])
+  vocabId    String
+  sortOrder  Int         @default(0)
 
   @@unique([chapterId, vocabId])
   @@map("nqtr_chapter_vocab")
@@ -2495,15 +2495,15 @@ model UserAchievementV2 {
 // ── 积分系统 ──
 
 model UserCheckIn {
-  id        String   @id @default(cuid())
-  userId    String
-  user      User     @relation(fields: [userId], references: [id], onDelete: Cascade)
-  date      DateTime @db.Date
-  points    Int      @default(10)
-  streak    Int      @default(1)
-  isMakeup Boolean @default(false)
-  makeupCost Int @default(0)
-  createdAt DateTime @default(now())
+  id         String   @id @default(cuid())
+  userId     String
+  user       User     @relation(fields: [userId], references: [id], onDelete: Cascade)
+  date       DateTime @db.Date
+  points     Int      @default(10)
+  streak     Int      @default(1)
+  isMakeup   Boolean  @default(false)
+  makeupCost Int      @default(0)
+  createdAt  DateTime @default(now())
 
   @@unique([userId, date])
   @@index([userId])
@@ -2570,6 +2570,26 @@ model MobileBundle {
   @@map("mobile_bundle")
 }
 
+/// Native installers exposed by the public portal. This is intentionally
+/// separate from MobileBundle, which only represents web-resource OTA zips.
+model AppRelease {
+  id           String    @id @default(cuid())
+  platform     String // android | windows | mac_arm64 | mac_x64
+  version      String // native semver, e.g. Android versionName / Electron version
+  versionCode  Int? // Android only; must increase for every published APK
+  assetId      String
+  asset        FileAsset @relation(fields: [assetId], references: [id], onDelete: Restrict)
+  enabled      Boolean   @default(false)
+  releaseNotes String?   @db.Text
+  createdAt    DateTime  @default(now())
+  updatedAt    DateTime  @updatedAt
+
+  @@unique([platform, version])
+  @@index([platform, enabled])
+  @@index([assetId])
+  @@map("app_release")
+}
+
 // ──── 词典条目（FreeDictionaryAPI 清洗后数据）────
 
 model MobileOtaTester {
@@ -2623,72 +2643,84 @@ model DictionaryEntry {
 }
 
 model LearningStatisticsDay {
-  userId String @map("user_id")
-  user User @relation(fields: [userId], references: [id], onDelete: Cascade)
-  date DateTime @db.Date
-  questionCount Int @default(0) @map("question_count")
-  activeSeconds Int @default(0) @map("active_seconds")
+  userId        String   @map("user_id")
+  user          User     @relation(fields: [userId], references: [id], onDelete: Cascade)
+  date          DateTime @db.Date
+  questionCount Int      @default(0) @map("question_count")
+  activeSeconds Int      @default(0) @map("active_seconds")
+
   @@id([userId, date])
   @@map("learning_stat_days")
 }
+
 model LearningStatisticsQuestion {
-  userId String @map("user_id")
-  user User @relation(fields: [userId], references: [id], onDelete: Cascade)
+  userId     String @map("user_id")
+  user       User   @relation(fields: [userId], references: [id], onDelete: Cascade)
   questionId String @map("question_id")
+
   @@id([userId, questionId])
   @@map("learning_stat_questions")
 }
+
 model LearningStatisticsDayQuestion {
-  userId String @map("user_id")
-  user User @relation(fields: [userId], references: [id], onDelete: Cascade)
-  date DateTime @db.Date
-  questionId String @map("question_id")
+  userId     String   @map("user_id")
+  user       User     @relation(fields: [userId], references: [id], onDelete: Cascade)
+  date       DateTime @db.Date
+  questionId String   @map("question_id")
+
   @@id([userId, date, questionId])
   @@map("learning_stat_day_questions")
 }
+
 model LearningStatisticsSource {
-  userId String @map("user_id")
-  user User @relation(fields: [userId], references: [id], onDelete: Cascade)
-  date DateTime @db.Date
-  sourceId String @map("source_id")
-  seconds Int
+  userId   String   @map("user_id")
+  user     User     @relation(fields: [userId], references: [id], onDelete: Cascade)
+  date     DateTime @db.Date
+  sourceId String   @map("source_id")
+  seconds  Int
+
   @@id([userId, date, sourceId])
   @@map("learning_stat_sources")
 }
+
 model LearningStatisticsTotal {
-  userId String @id @map("user_id")
-  user User @relation(fields: [userId], references: [id], onDelete: Cascade)
-  activeDays Int @default(0) @map("active_days")
-  uniqueQuestions Int @default(0) @map("unique_questions")
-  questionDays Int @default(0) @map("question_days")
-  activeSeconds Int @default(0) @map("active_seconds")
+  userId          String @id @map("user_id")
+  user            User   @relation(fields: [userId], references: [id], onDelete: Cascade)
+  activeDays      Int    @default(0) @map("active_days")
+  uniqueQuestions Int    @default(0) @map("unique_questions")
+  questionDays    Int    @default(0) @map("question_days")
+  activeSeconds   Int    @default(0) @map("active_seconds")
+
   @@map("learning_stat_totals")
 }
 
 model LearningStatisticsHour {
- userId String @map("user_id")
- user User @relation(fields:[userId],references:[id],onDelete:Cascade)
- date DateTime @db.Date
- hour Int
- questionCount Int @default(0) @map("question_count")
- activeSeconds Int @default(0) @map("active_seconds")
- @@id([userId,date,hour])
- @@map("learning_stat_hours")
+  userId        String   @map("user_id")
+  user          User     @relation(fields: [userId], references: [id], onDelete: Cascade)
+  date          DateTime @db.Date
+  hour          Int
+  questionCount Int      @default(0) @map("question_count")
+  activeSeconds Int      @default(0) @map("active_seconds")
+
+  @@id([userId, date, hour])
+  @@map("learning_stat_hours")
 }
+
 model LearningStatisticsQuestionTime {
- userId String @map("user_id")
- user User @relation(fields:[userId],references:[id],onDelete:Cascade)
- date DateTime @db.Date
- questionId String @map("question_id")
- firstAt DateTime @db.Timestamptz @map("first_at")
- hour Int?
- @@id([userId,date,questionId])
- @@map("learning_stat_question_times")
+  userId     String   @map("user_id")
+  user       User     @relation(fields: [userId], references: [id], onDelete: Cascade)
+  date       DateTime @db.Date
+  questionId String   @map("question_id")
+  firstAt    DateTime @map("first_at") @db.Timestamptz
+  hour       Int?
+
+  @@id([userId, date, questionId])
+  @@map("learning_stat_question_times")
 }
 
 // Durable acknowledgements for immutable offline notebook operations.
 model NotebookSyncReceipt {
-  user User @relation(fields: [userId], references: [id], onDelete: Cascade)
+  user             User     @relation(fields: [userId], references: [id], onDelete: Cascade)
   userId           String
   clientMutationId String
   result           Json
@@ -2700,36 +2732,36 @@ model NotebookSyncReceipt {
 
 /// Server-side audit of user offline sync requests (push / pull / snapshot).
 model UserSyncEvent {
-  id           String   @id @default(cuid())
-  userId       String
-  user         User     @relation(fields: [userId], references: [id], onDelete: Cascade)
-  direction    String
-  status       String   @default("ok")
-  itemCount    Int      @default(0)
-  syncedCount  Int?
-  failedCount  Int?
-  skippedCount Int?
-  changedCount Int?
-  deletedCount Int?
-  bytesIn      Int?
-  bytesOut     Int?
-  durationMs   Int?
-  complete     Boolean?
-  types        String[] @default([])
-  ipAddress    String?
-  userAgent    String?
-  platform     String?
-  deviceId     String?
-  deviceModel  String?
-  deviceName   String?
-  manufacturer String?
+  id              String   @id @default(cuid())
+  userId          String
+  user            User     @relation(fields: [userId], references: [id], onDelete: Cascade)
+  direction       String
+  status          String   @default("ok")
+  itemCount       Int      @default(0)
+  syncedCount     Int?
+  failedCount     Int?
+  skippedCount    Int?
+  changedCount    Int?
+  deletedCount    Int?
+  bytesIn         Int?
+  bytesOut        Int?
+  durationMs      Int?
+  complete        Boolean?
+  types           String[] @default([])
+  ipAddress       String?
+  userAgent       String?
+  platform        String?
+  deviceId        String?
+  deviceModel     String?
+  deviceName      String?
+  manufacturer    String?
   operatingSystem String?
-  osVersion    String?
-  nativeBuild  String?
-  nativeVersion String?
-  bundleVersion String?
-  meta         Json?
-  createdAt    DateTime @default(now())
+  osVersion       String?
+  nativeBuild     String?
+  nativeVersion   String?
+  bundleVersion   String?
+  meta            Json?
+  createdAt       DateTime @default(now())
 
   @@index([userId, createdAt(sort: Desc)])
   @@index([direction, createdAt(sort: Desc)])
@@ -2737,28 +2769,28 @@ model UserSyncEvent {
 }
 
 model OfflineModelVersion {
-  id                String   @id @default(cuid())
-  variantId         String
-  version           String
-  modelId           String
-  purpose           String
-  dtype             String
-  sourceRevision    String   @default("main")
-  sourceCommit      String?
-  status            String   @default("queued")
-  isPublished       Boolean  @default(false)
-  publishedAt       DateTime?
-  files             Json     @default("[]")
-  totalBytes        Int      @default(0)
-  bundleAssetId     String?
-  importAssetId     String?
-  taskId            String?
-  deviceValidation  String   @default("unverified")
-  validationNote    String?
-  errorMessage      String?
-  createdById       String
-  createdAt         DateTime @default(now())
-  updatedAt         DateTime @updatedAt
+  id               String    @id @default(cuid())
+  variantId        String
+  version          String
+  modelId          String
+  purpose          String
+  dtype            String
+  sourceRevision   String    @default("main")
+  sourceCommit     String?
+  status           String    @default("queued")
+  isPublished      Boolean   @default(false)
+  publishedAt      DateTime?
+  files            Json      @default("[]")
+  totalBytes       Int       @default(0)
+  bundleAssetId    String?
+  importAssetId    String?
+  taskId           String?
+  deviceValidation String    @default("unverified")
+  validationNote   String?
+  errorMessage     String?
+  createdById      String
+  createdAt        DateTime  @default(now())
+  updatedAt        DateTime  @updatedAt
 
   @@unique([variantId, version])
   @@index([variantId, isPublished])

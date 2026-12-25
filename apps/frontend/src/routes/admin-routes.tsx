@@ -35,6 +35,7 @@ import { AdminAiModelsPage } from '@/features/admin/pages/admin-ai-models-page'
 import { AdminTasksPage } from '@/features/admin/pages/admin-tasks-page'
 import { AdminFileAssetsPage } from '@/features/admin/pages/admin-file-assets-page'
 import { AdminOperationLogsPage } from '@/features/admin/pages/admin-operation-logs-page'
+import { AdminAppReleasesPage } from '@/features/admin/pages/admin-app-releases-page'
 
 /** 后台所有路由 — 自包含 Routes，整体懒加载 */
 export default function AdminRoutes() {
@@ -69,6 +70,7 @@ export default function AdminRoutes() {
         <Route path="themes" element={<AdminThemesPage />} />
         <Route path="daily-sentences" element={<AdminDailySentencesPage />} />
         <Route path="mobile-bundles" element={<AdminMobileBundlesPage />} />
+        <Route path="app-releases" element={<AdminAppReleasesPage />} />
         <Route path="learning-packs" element={<AdminLearningPacksPage />} />
         <Route path="script-packs" element={<AdminLearningPacksPage mode="script" />} />
         <Route path="content-library" element={<AdminContentLibraryPage />} />
