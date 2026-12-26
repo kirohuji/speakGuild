@@ -3,6 +3,7 @@ import { useTranslation } from 'react-i18next'
 import { Outlet, useLocation, useNavigationType } from 'react-router-dom'
 import { Bell, Loader2, WifiOff, Wrench } from 'lucide-react'
 import { Header } from './header'
+import { AdminHomeLink } from './admin-home-link'
 import { Footer } from './footer'
 import { BottomNav } from './bottom-nav'
 import { AppUpdateDialog } from '@/components/common/app-update-dialog'
@@ -23,6 +24,7 @@ import { useAppUpdateStore } from '@/stores/app-update.store'
 import { cn } from '@/lib/cn'
 import { useIsMobile } from '@/hooks/use-mobile'
 import { isDevHost } from '@/lib/dev-host'
+import { isWeb } from '@/lib/native/platform'
 import { useOnlineStatus } from '@/hooks/use-online-status'
 import { ImmersiveSessionHost } from '@/features/learning/components/immersive-player/immersive-session-host'
 import { ListeningPracticeSessionHost } from '@/features/learning/audio/listening-practice-session-host'
@@ -339,6 +341,9 @@ function MobileTopBar({
           <span className="absolute right-0.5 top-0.5 size-2 rounded-full bg-destructive ring-2 ring-background" />
         )}
       </button>
+      {isWeb() && user?.role === 'admin' && pathname === '/' && (
+        <AdminHomeLink className="size-10" />
+      )}
       <button
         type="button"
         onClick={onProfileOpen}

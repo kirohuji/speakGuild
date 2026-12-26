@@ -27,9 +27,10 @@ import { desktopLearningHref } from '@/features/home/desktop-learning-section'
 import { NotificationBell } from '@/features/notification/components/notification-bell'
 import { AppearanceContent } from '@/features/profile/components/appearance-drawer'
 import i18n from '@/lib/i18n'
-import { isElectron } from '@/lib/native/platform'
+import { isElectron, isWeb } from '@/lib/native/platform'
 import { showRequestError } from '@/lib/request-feedback'
 import { usePreferencesStore } from '@/stores/preferences.store'
+import { AdminHomeLink } from './admin-home-link'
 
 const AccountTab = lazy(() =>
   import('@/features/profile/components/account-tab').then((m) => ({ default: m.AccountTab })),
@@ -205,6 +206,10 @@ export function Header() {
               <HeaderIconButton label={t('settings.downloading2')} onClick={openUpdateDialog} className="text-primary">
                 <Loader2 className="h-4 w-4 animate-spin" />
               </HeaderIconButton>
+            )}
+
+            {isWeb() && isAdmin && location.pathname === '/' && (
+              <AdminHomeLink className="size-8" />
             )}
 
             {user && (

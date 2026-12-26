@@ -53,18 +53,13 @@ test.describe('首页 - 未登录流程', () => {
     expect(currentUrl).toMatch(/auth\/login/)
   })
 
-  test('登录页表单渲染完整', async ({ page }) => {
+  test('登录页默认展示手机验证码登录', async ({ page }) => {
     await page.goto('/#/auth/login')
     await waitForPageReady(page)
 
-    // 邮箱输入框
-    await expect(page.getByPlaceholder('请输入邮箱')).toBeVisible({ timeout: 5000 })
-
-    // 密码输入框 (placeholder = "请输入密码")
-    await expect(page.getByPlaceholder('请输入密码')).toBeVisible({ timeout: 5000 })
-
-    // 登录按钮（精确匹配，避免匹配到"手机验证码登录"）
-    await expect(page.getByRole('button', { name: '登录', exact: true })).toBeVisible({ timeout: 5000 })
+    await expect(page.getByPlaceholder('请输入手机号')).toBeVisible({ timeout: 5000 })
+    await expect(page.getByRole('button', { name: '获取验证码' })).toBeVisible({ timeout: 5000 })
+    await expect(page.getByRole('button', { name: '密码登录' })).toBeVisible({ timeout: 5000 })
   })
 
   test('从登录页可切换到注册页', async ({ page }) => {
@@ -79,15 +74,13 @@ test.describe('首页 - 未登录流程', () => {
     }
   })
 
-  test('密码登录 ↔ 手机验证码登录 模式切换', async ({ page }) => {
+  test('手机验证码登录可切换到密码登录', async ({ page }) => {
     await page.goto('/#/auth/login')
     await waitForPageReady(page)
 
-    const switchBtn = page.getByText(/手机验证码|验证码登录/i).first()
-    if (await switchBtn.isVisible({ timeout: 3000 }).catch(() => false)) {
-      await tap(switchBtn)
-      await page.waitForTimeout(500)
-    }
+    await tap(page.getByRole('button', { name: '密码登录' }))
+    await expect(page.getByPlaceholder('请输入邮箱')).toBeVisible()
+    await expect(page.getByPlaceholder('请输入密码')).toBeVisible()
   })
 
   test('忘记密码页可访问', async ({ page }) => {

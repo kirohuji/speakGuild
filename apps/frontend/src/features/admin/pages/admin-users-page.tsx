@@ -813,7 +813,7 @@ export function AdminUsersPage() {
             <h1 className="text-xl font-bold tracking-tight">用户管理</h1>
             <p className="mt-0.5 text-xs text-muted-foreground">账号、会员与学习记录</p>
           </div>
-          <div className="flex items-center gap-4">
+          <div className="flex flex-wrap items-center gap-x-4 gap-y-2">
             <div className="flex items-center gap-1.5">
               <Users className="h-4 w-4 text-blue-500" />
               <span className="text-sm font-semibold tabular-nums">{data?.total ?? '--'}</span>
@@ -856,7 +856,7 @@ export function AdminUsersPage() {
           </div>
         </div>
 
-        <div className="flex flex-wrap items-center gap-2 border-t bg-muted/10 p-2.5">
+        <div className="admin-filters flex flex-wrap items-center gap-2 border-t bg-muted/10 p-2.5">
           <div className="relative min-w-[240px] flex-1 lg:max-w-sm">
             <Search className="absolute left-3 top-1/2 h-4 w-4 -translate-y-1/2 text-muted-foreground" />
             <Input
@@ -2033,7 +2033,7 @@ function UserRow({
                             <StatDot icon={BarChart3} label="汇总分析" value={aiUsage.totals.summary} accent="blue" />
                             <StatDot icon={Target} label="Tokens" value={aiUsage.totals.tokens} accent="amber" />
                           </div>
-                          <div className="overflow-hidden rounded-lg border">
+                          <div className="overflow-x-auto rounded-lg border">
                             <table className="w-full text-xs">
                               <thead>
                                 <tr className="bg-muted/40">

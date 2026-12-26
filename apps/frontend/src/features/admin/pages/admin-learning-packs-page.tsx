@@ -498,7 +498,7 @@ export function AdminLearningPacksPage({ mode = 'learning' }: AdminLearningPacks
       </div>
 
       {/* Filters */}
-      <div className="flex flex-wrap items-end gap-3">
+      <div className="admin-filters flex flex-wrap items-end gap-3">
         <div className="flex min-w-[140px] flex-col gap-1">
           <Select
             value={packageTypeFilter}

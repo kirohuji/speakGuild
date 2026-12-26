@@ -741,6 +741,10 @@
 }
 
 /* 管理后台视觉基线：沿用“大模型管理”的紧凑、主题化信息密度。 */
+.admin-main {
+  container: admin-main / inline-size;
+}
+
 .admin-workspace h1 {
   font-size: 1.25rem;
   line-height: 1.75rem;
@@ -813,6 +817,76 @@
 @media (hover: hover) {
   .admin-workspace tbody tr:hover {
     background: hsl(var(--muted) / 0.22);
+  }
+}
+
+@container admin-main (max-width: 640px) {
+  .admin-workspace :is(header, .justify-between):has(> h1, > div > h1, > div > div > h1, > div > div > div > h1) {
+    flex-wrap: wrap;
+    align-items: flex-start;
+    gap: 0.5rem;
+  }
+
+  .admin-workspace h1 {
+    overflow-wrap: anywhere;
+  }
+
+  .admin-workspace .admin-filters {
+    min-width: 0;
+    max-width: 100%;
+    flex-wrap: wrap;
+    gap: 0.5rem;
+  }
+
+  .admin-workspace .admin-filters > * {
+    max-width: 100%;
+  }
+
+  .admin-workspace .admin-filters > :is(input, select, div:has(input, select)) {
+    min-width: 0;
+    flex: 1 1 9rem;
+  }
+
+  .admin-workspace .admin-filters > :is(input, div:has(input)) {
+    flex-basis: 13rem;
+  }
+
+  .admin-workspace .admin-filters :is(input, select) {
+    width: 100%;
+    min-width: 0;
+    min-height: 2.5rem;
+  }
+
+  .admin-workspace [role='tablist'] {
+    max-width: 100%;
+    overflow-x: auto;
+  }
+
+  .admin-workspace [role='tablist'].inline-flex:not(.flex-wrap) {
+    justify-content: flex-start;
+  }
+
+  .admin-workspace [role='tab'] {
+    flex-shrink: 0;
+  }
+
+  .admin-workspace :has(> table) {
+    min-width: 0;
+    max-width: 100%;
+    overflow-x: auto;
+  }
+
+  .admin-workspace th,
+  .admin-workspace td {
+    padding-inline: 0.625rem;
+  }
+
+  .admin-workspace th {
+    white-space: nowrap;
+  }
+
+  .admin-workspace td {
+    padding-block: 0.5rem;
   }
 }
 

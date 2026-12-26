@@ -829,7 +829,7 @@ export function AdminTasksPage() {
           <h1 className="text-2xl font-bold">任务中心</h1>
           <p className="text-sm text-muted-foreground">跟踪内容准备、AI 富化与视频渲染任务，支持查看日志、取消与重试。</p>
         </div>
-        <div className="flex items-center gap-2">
+        <div className="admin-filters flex items-center gap-2">
           <Select value={type} onChange={(event) => { updateQuery({ type: event.target.value, page: 1 }, { status: 'active', type: 'all' }); }}>
             <option value="all">全部任务类型</option>
             <option value="scene-topic-batch-generate">学习包批量生成（教学文档+知识点训练）</option>

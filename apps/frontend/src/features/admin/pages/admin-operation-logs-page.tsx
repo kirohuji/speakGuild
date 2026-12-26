@@ -369,7 +369,7 @@ export function AdminOperationLogsPage() {
 
         <Card className="shadow-none">
           <CardContent className="p-3">
-            <div className="flex flex-wrap items-center gap-2">
+            <div className="admin-filters flex flex-wrap items-center gap-2">
               <div className="min-w-[240px] flex-1">
                 <label className="sr-only">用户关键词</label>
                 <div className="flex gap-2">

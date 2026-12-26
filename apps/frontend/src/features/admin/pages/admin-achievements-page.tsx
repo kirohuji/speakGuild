@@ -75,7 +75,7 @@ export function AdminAchievementsPage() {
         <AchievementCreateButton onCreated={load} />
       </div>
 
-      <div className="flex gap-3">
+      <div className="admin-filters flex gap-3">
         <div className="relative max-w-sm flex-1">
           <Search className="absolute left-3 top-1/2 -translate-y-1/2 size-4 text-muted-foreground" />
           <Input className="pl-9" placeholder="搜索成就..." value={search} onChange={(e) => updateQuery({ q: e.target.value, page: 1 }, { pageSize: '10' })} />

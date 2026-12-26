@@ -730,7 +730,7 @@ function VocabularyTab({ scope }: { scope: LibraryScope }) {
   return (
     <>
       <div className="flex flex-col gap-2">
-        <div className="flex flex-wrap items-center gap-2">
+        <div className="admin-filters flex flex-wrap items-center gap-2">
           <div className="relative min-w-[200px] flex-1 sm:max-w-xs">
             <Search className="absolute left-3 top-1/2 -translate-y-1/2 size-4 text-muted-foreground" />
             <Input className="h-8 pl-9" placeholder="搜索词汇..." value={search}
@@ -943,7 +943,7 @@ function ChunkTab({ scope }: { scope: LibraryScope }) {
   return (
     <>
       <div className="flex flex-col gap-3">
-        <div className="flex flex-wrap items-center gap-3">
+        <div className="admin-filters flex flex-wrap items-center gap-3">
           <div className="relative min-w-[220px] flex-1 sm:max-w-xs">
             <Search className="absolute left-3 top-1/2 -translate-y-1/2 size-4 text-muted-foreground" />
             <Input className="pl-9" placeholder="搜索句块..." value={search}
@@ -1110,7 +1110,7 @@ function PatternTab({ scope }: { scope: LibraryScope }) {
   return (
     <>
       <div className="flex flex-col gap-3">
-        <div className="flex flex-wrap items-center gap-3">
+        <div className="admin-filters flex flex-wrap items-center gap-3">
           <div className="relative min-w-[220px] flex-1 sm:max-w-xs">
             <Search className="absolute left-3 top-1/2 -translate-y-1/2 size-4 text-muted-foreground" />
             <Input className="pl-9" placeholder="搜索句式..." value={search}

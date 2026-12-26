@@ -161,7 +161,7 @@ export function AdminNarrativePage() {
 
       {!selectedPackage ? (
         <div className="space-y-4">
-          <div className="flex flex-wrap items-center gap-3">
+          <div className="admin-filters flex flex-wrap items-center gap-3">
             <div className="relative w-full sm:w-[280px]"><Search className="absolute left-3 top-1/2 size-4 -translate-y-1/2 text-muted-foreground" /><Input value={search} onChange={(event) => updateQuery({ q: event.target.value }, { category: 'all', access: 'all' })} placeholder="搜索剧情包..." className="pl-9" /></div>
             <Select value={categoryFilter} onChange={(event) => updateQuery({ category: event.target.value }, { category: 'all', access: 'all' })} className="w-[150px]"><SelectItem value="all">全部分类</SelectItem>{categories.map((item) => <SelectItem key={item.id} value={item.id}>{item.name}</SelectItem>)}</Select>
             <Select value={accessFilter} onChange={(event) => updateQuery({ access: event.target.value }, { category: 'all', access: 'all' })} className="w-[130px]"><SelectItem value="all">全部权限</SelectItem><SelectItem value="free">免费体验</SelectItem><SelectItem value="member">会员内容</SelectItem></Select>

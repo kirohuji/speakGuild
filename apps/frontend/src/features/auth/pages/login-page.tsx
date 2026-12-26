@@ -41,7 +41,7 @@ export function LoginPage() {
   const navigate = useNavigate()
   const location = useLocation()
   const { signIn, refreshSession } = useAuth()
-  const [mode, setMode] = useState<LoginMode>('password')
+  const [mode, setMode] = useState<LoginMode>('phone-otp')
   const [email, setEmail] = useState('')
   const [password, setPassword] = useState('')
   const [showPassword, setShowPassword] = useState(false)

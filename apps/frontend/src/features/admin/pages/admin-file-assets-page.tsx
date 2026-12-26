@@ -227,8 +227,8 @@ export function AdminFileAssetsPage() {
       </div>
 
       {/* Search + Filter + View Toggle */}
-      <div className="flex items-center justify-between gap-4">
-        <div className="flex items-center gap-3">
+      <div className="flex flex-wrap items-center justify-between gap-4">
+        <div className="admin-filters flex items-center gap-3">
           <div className="relative w-80">
             <Search className="absolute left-3 top-1/2 -translate-y-1/2 size-4 text-muted-foreground" />
             <Input
@@ -588,7 +588,7 @@ export function AdminFileAssetsPage() {
                       <h4 className="mb-2 text-sm font-medium">
                         引用记录 ({detailAsset.references.length})
                       </h4>
-                      <div className="max-h-40 overflow-y-auto rounded-md border">
+                      <div className="max-h-40 overflow-auto rounded-md border">
                         <table className="w-full text-xs">
                           <thead className="sticky top-0 bg-muted/30">
                             <tr>

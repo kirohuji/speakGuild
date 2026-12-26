@@ -49,13 +49,13 @@ export function AdminLayout() {
   }
 
   return (
-    <div className="flex h-screen flex-col bg-background">
-      <header className="flex h-12 flex-shrink-0 items-center gap-3 border-b border-border/50 bg-card px-4 pt-[env(safe-area-inset-top,0px)]">
+    <div className="flex h-screen h-dvh flex-col bg-background">
+      <header className="flex min-h-[calc(3rem+env(safe-area-inset-top,0px))] shrink-0 items-center gap-2 border-b border-border/50 bg-card px-3 pt-[env(safe-area-inset-top,0px)] sm:gap-3 sm:px-4">
         {isMobile && (
           <Button
             variant="ghost"
             size="icon"
-            className="h-8 w-8"
+            className="size-10 shrink-0"
             onClick={() => setSidebarOpen(true)}
             aria-label="打开管理菜单"
           >
@@ -63,18 +63,18 @@ export function AdminLayout() {
           </Button>
         )}
         <div className="flex items-center gap-2">
-          <div className="flex h-7 w-7 items-center justify-center rounded-md bg-primary">
+          <div className="hidden size-7 shrink-0 items-center justify-center rounded-md bg-primary min-[360px]:flex">
             <LayoutDashboard className="h-3.5 w-3.5 text-primary-foreground" />
           </div>
           <span className="text-sm font-semibold tracking-tight">{role === 'creator' ? '创作管理' : '管理后台'}</span>
         </div>
         <div className="flex-1" />
-        <Link to="/">
-          <Button variant="ghost" size="sm" className="h-8 gap-1.5 text-xs text-muted-foreground hover:text-foreground">
-            <ArrowLeft className="h-3.5 w-3.5" />
+        <Button asChild variant="ghost" size="sm" className="h-10 shrink-0 gap-1.5 text-xs text-muted-foreground hover:text-foreground">
+          <Link to="/">
+            <ArrowLeft aria-hidden="true" className="h-3.5 w-3.5" />
             返回前台
-          </Button>
-        </Link>
+          </Link>
+        </Button>
       </header>
 
       <div className="flex flex-1 overflow-hidden">
@@ -88,8 +88,8 @@ export function AdminLayout() {
             <AdminSidebar collapsed={collapsed} onToggleCollapse={toggleCollapsed} />
           </aside>
         )}
-        <main className="flex-1 overflow-y-auto" id="admin-main-content">
-          <div className="admin-workspace p-4 lg:p-6">
+        <main className="admin-main min-w-0 flex-1 overflow-auto" id="admin-main-content">
+          <div className="admin-workspace px-3 pt-3 pb-[max(0.75rem,env(safe-area-inset-bottom,0px))] sm:px-4 sm:pt-4 lg:px-6 lg:pt-6">
             <Outlet />
           </div>
         </main>
@@ -97,7 +97,7 @@ export function AdminLayout() {
 
       {isMobile && (
         <Sheet open={sidebarOpen} onOpenChange={setSidebarOpen}>
-          <SheetContent side="left" className="w-[280px] p-0">
+          <SheetContent side="left" className="w-[min(280px,calc(100vw-2rem))] p-0 pt-[env(safe-area-inset-top,0px)] pb-[env(safe-area-inset-bottom,0px)]">
             <SheetTitle className="sr-only">管理后台导航</SheetTitle>
             <AdminSidebar onClose={() => setSidebarOpen(false)} />
           </SheetContent>

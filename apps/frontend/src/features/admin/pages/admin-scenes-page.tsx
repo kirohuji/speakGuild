@@ -3141,7 +3141,7 @@ export function AdminScenesPage() {
         <p className="mt-1 text-sm text-muted-foreground">统一管理基础学习、日常应用、专项提升和考试备考内容；剧情包在独立入口管理</p>
       </header>
 
-      <div className="flex flex-wrap items-end gap-3">
+      <div className="admin-filters flex flex-wrap items-end gap-3">
         <div className="flex min-w-[140px] flex-col gap-1">
           <Select
             id="package-type-filter"

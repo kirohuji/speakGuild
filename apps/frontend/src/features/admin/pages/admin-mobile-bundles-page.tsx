@@ -472,7 +472,7 @@ export function AdminMobileBundlesPage() {
 
       {/* Filters */}
       <Card>
-        <CardContent className="flex flex-wrap items-center gap-3 py-3">
+        <CardContent className="admin-filters flex flex-wrap items-center gap-3 py-3">
           <select
             className="flex h-9 rounded-md border border-input bg-transparent px-3 py-1 text-sm"
             value={platformFilter}

@@ -335,7 +335,7 @@ export function AdminFeedbacksPage() {
         </TabsList>
 
         <TabsContent value="feedbacks" className="mt-4 flex flex-col gap-4">
-          <div className="flex gap-2">
+          <div className="admin-filters flex gap-2">
             <Select value={filter} onChange={(e) => updateQuery({ status: e.target.value, page: 1 }, { pageSize: '20' })} className="w-40">
               <SelectItem value="">全部</SelectItem>
               <SelectItem value="pending">待处理</SelectItem>
@@ -481,7 +481,7 @@ export function AdminFeedbacksPage() {
         </TabsContent>
 
         <TabsContent value="issues" className="mt-4 flex flex-col gap-4">
-          <div className="flex flex-wrap gap-2">
+          <div className="admin-filters flex flex-wrap gap-2">
             <Select value={issueFilter} onChange={(e) => updateQuery({ issueStatus: e.target.value, issuePage: 1 }, { issuePageSize: '20' })} className="w-36">
               <SelectItem value="">全部状态</SelectItem>
               <SelectItem value="pending">待核实</SelectItem>
