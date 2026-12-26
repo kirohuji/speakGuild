@@ -304,6 +304,9 @@ export function MemberPage({ compact = false }: { compact?: boolean } = {}) {
 
   const handlePay = useCallback(async (method: 'alipay' | 'wechat') => {
     if (!payPlan) return
+    const alipayWindow = !isAndroidApp && method === 'alipay'
+      ? window.open('about:blank', '_blank')
+      : null
     setPayLoading(true)
     setPayError(null)
 
@@ -336,9 +339,13 @@ export function MemberPage({ compact = false }: { compact?: boolean } = {}) {
 
       // 支付宝 PC 支付：在新窗口打开
       if (result.payUrl && method === 'alipay') {
-        window.open(result.payUrl, '_blank')
+        if (alipayWindow) alipayWindow.location.href = result.payUrl
+        else window.location.assign(result.payUrl)
+      } else {
+        alipayWindow?.close()
       }
     } catch (err: any) {
+      alipayWindow?.close()
       setPayError(err?.response?.data?.message || err?.message || t('member.createOrderFailed'))
     } finally {
       setPayLoading(false)

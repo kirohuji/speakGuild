@@ -126,7 +126,7 @@ export class PayService {
     }
 
     const baseUrl = process.env.BACKEND_URL || `http://localhost:${process.env.PORT || 3001}`;
-    const notifyUrl = `${baseUrl}/api/pay/callback/${dto.paymentMethod}`;
+    const notifyUrl = `${baseUrl.replace(/\/+$/, '')}/api/v1/manyu/pay/callback/${dto.paymentMethod}`;
     const returnUrl = `${process.env.FRONTEND_URL || 'http://localhost:5173'}/#/member?orderNo=${orderNo}`;
 
     const provider = this.getProvider(dto.paymentMethod);
@@ -221,6 +221,13 @@ export class PayService {
 
     if (!order) {
       this.logger.error(`订单未找到: ${verification.orderNo}`);
+      return { success: false };
+    }
+
+    if (order.paymentMethod !== method || verification.amount !== order.amount) {
+      this.logger.error(
+        `支付回调订单校验失败: orderNo=${order.orderNo}, method=${method}, amount=${verification.amount}`,
+      );
       return { success: false };
     }
 

@@ -7,6 +7,7 @@ dist/
 *.p8
 *.jks
 *.keystore
+alipay/
 apps/frontend/release/
 .DS_Store
 .cache/

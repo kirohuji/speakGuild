@@ -46,12 +46,17 @@ export class AlipayProvider implements PaymentProvider {
         this.logger.error('支付宝 SDK 初始化失败', e);
       }
     } else {
-      this.logger.warn('支付宝配置不完整，将使用模拟模式');
+      this.logger.warn(
+        process.env.NODE_ENV === 'production'
+          ? '支付宝配置不完整，生产环境已禁用支付宝支付'
+          : '支付宝配置不完整，将使用模拟模式',
+      );
     }
   }
 
   async createPayment(params: CreatePaymentParams): Promise<PaymentResult> {
     if (!this.client) {
+      if (process.env.NODE_ENV === 'production') return { success: false };
       return this.createMockPayment(params);
     }
 
@@ -87,12 +92,19 @@ export class AlipayProvider implements PaymentProvider {
 
   async verifyCallback(params: Record<string, any>): Promise<CallbackVerification> {
     if (!this.client) {
+      if (process.env.NODE_ENV === 'production') {
+        return { success: false, orderNo: '', paymentRef: '', amount: 0, rawData: params };
+      }
       return this.verifyMockCallback(params);
     }
 
     try {
       const signVerified = this.client.checkNotifySign(params);
       if (!signVerified) {
+        return { success: false, orderNo: '', paymentRef: '', amount: 0, rawData: params };
+      }
+
+      if (params.app_id !== process.env.ALIPAY_APP_ID) {
         return { success: false, orderNo: '', paymentRef: '', amount: 0, rawData: params };
       }
 
