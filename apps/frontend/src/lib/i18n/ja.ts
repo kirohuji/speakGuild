@@ -534,6 +534,8 @@ const ja = {
       alipayCancelled: 'Alipay の支払いをキャンセルしました。',
       appPay: 'WeChatアプリ決済',
       wechatAppPayHint: 'WeChatで支払いを完了してください。戻ると自動で確認します',
+      wechatNotInstalled: 'WeChatをインストールしてから微信支付をご利用ください',
+      wechatPayFailed: 'WeChat決済を完了できませんでした。しばらくしてから再試行してください',
       payPending: 'まだ入金を確認できていません。支払い後しばらくお待ちください',
       checkPayment: '支払い状況を確認',
       mockConfirmFailed: '模擬支払い確認に失敗しました',

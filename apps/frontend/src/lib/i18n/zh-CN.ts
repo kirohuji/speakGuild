@@ -534,6 +534,8 @@ const zhCN = {
       alipayCancelled: '已取消支付宝支付',
       appPay: '微信 App 支付',
       wechatAppPayHint: '请在微信中完成支付，返回后将自动确认到账',
+      wechatNotInstalled: '请先安装微信后再使用微信支付',
+      wechatPayFailed: '未能完成微信支付，请稍后重试',
       payPending: '尚未确认到账，请完成支付后稍候刷新',
       checkPayment: '查询支付结果',
       mockConfirmFailed: '模拟支付确认失败',

@@ -534,6 +534,8 @@ const en = {
       alipayCancelled: 'Alipay payment cancelled.',
       appPay: 'WeChat in-app pay',
       wechatAppPayHint: 'Finish payment in WeChat. We will confirm it after you return.',
+      wechatNotInstalled: 'Install WeChat before paying with WeChat Pay.',
+      wechatPayFailed: 'WeChat Pay could not be completed. Try again later.',
       payPending: 'Payment is not confirmed yet. Finish paying, then wait a moment.',
       checkPayment: 'Check payment status',
       mockConfirmFailed: 'Mock payment confirmation failed',

@@ -30,7 +30,9 @@ function withTimeout<T>(promise: Promise<T>, timeoutMs: number, message: string)
   })
 }
 
-async function ensureWechatReady() {
+export const WECHAT_NOT_INSTALLED = 'WECHAT_NOT_INSTALLED'
+
+async function ensureWechatInitialized() {
   if (!isCapacitorMobile()) {
     throw new Error('Native WeChat is only available inside the mobile app')
   }
@@ -46,11 +48,21 @@ async function ensureWechatReady() {
     await CapacitorWechat.initialize({ appId, universalLink })
     initialized = true
   }
+}
+
+async function ensureWechatReady() {
+  await ensureWechatInitialized()
 
   const { installed } = await CapacitorWechat.isInstalled()
   if (!installed) {
-    throw new Error('WeChat is not installed on this device')
+    throw new Error(WECHAT_NOT_INSTALLED)
   }
+}
+
+export async function isNativeWechatInstalled() {
+  await ensureWechatInitialized()
+  const { installed } = await CapacitorWechat.isInstalled()
+  return installed
 }
 
 export async function requestNativeWechatAuthCode() {

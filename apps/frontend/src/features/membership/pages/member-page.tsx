@@ -33,7 +33,7 @@ import {
 } from '@/features/membership/member-catalog-cache'
 // import { pointsApi } from '@/features/points/api' // 积分抵扣（暂时停用），恢复时取消注释
 import { cn } from '@/lib/cn'
-import { revenueCat, REVENUECAT_PRODUCT_IDS, REVENUECAT_UNLIMITED_ENTITLEMENT_ID, isAndroid, isIOS, requestNativeWechatPay } from '@/lib/native'
+import { revenueCat, REVENUECAT_PRODUCT_IDS, REVENUECAT_UNLIMITED_ENTITLEMENT_ID, isAndroid, isIOS, requestNativeWechatPay, isNativeWechatInstalled, WECHAT_NOT_INSTALLED } from '@/lib/native'
 import { Alipay } from '@/lib/native/alipay'
 import { App } from '@capacitor/app'
 import { Capacitor } from '@capacitor/core'
@@ -49,6 +49,13 @@ const planIcons: Record<string, React.ComponentType<{ className?: string }>> = {
 }
 
 const FALLBACK_BENEFIT_COUNT = 7
+
+function isMockPayResult(result: OrderResult | null) {
+  if (!result) return false
+  if (result.qrCode?.startsWith('wechat://mock-pay?')) return true
+  if (result.payUrl?.startsWith('/api/pay/mock-alipay?')) return true
+  return result.appPay?.partnerId === 'mock_mch' || Boolean(result.appPay?.prepayId?.startsWith('mock_prepay_'))
+}
 
 export function MemberPage({ compact = false }: { compact?: boolean } = {}) {
   const { t } = useTranslation()
@@ -368,6 +375,17 @@ export function MemberPage({ compact = false }: { compact?: boolean } = {}) {
         setPayError(t('member.alipayAppFailed'))
         return
       }
+      if (isAndroidApp && method === 'wechat' && result.appPay && !isMockPayResult(result)) {
+        try {
+          if (!await isNativeWechatInstalled()) {
+            setPayError(t('member.wechatNotInstalled'))
+            return
+          }
+        } catch {
+          setPayError(t('member.wechatPayFailed'))
+          return
+        }
+      }
       setPayResult(result)
 
       if (isAndroidApp) {
@@ -394,10 +412,12 @@ export function MemberPage({ compact = false }: { compact?: boolean } = {}) {
           }
         }
         if (method === 'wechat' && result.appPay) {
+          if (isMockPayResult(result)) return
           try {
             await requestNativeWechatPay(result.appPay)
           } catch (err: any) {
-            if (err?.message) setPayError(err.message)
+            setPayError(err?.message === WECHAT_NOT_INSTALLED ? t('member.wechatNotInstalled') : t('member.wechatPayFailed'))
+            return
           }
           const paid = await waitForPaidOrder(result.orderNo, 8)
           if (!paid) setPayError((current) => current || t('member.payPending'))
@@ -1075,16 +1095,18 @@ export function MemberPage({ compact = false }: { compact?: boolean } = {}) {
                 <p className="text-xs text-muted-foreground/60">
                   {t('member.orderNo')}{payResult.orderNo}
                 </p>
-                <Button
-                  variant="outline"
-                  size="sm"
-                  onClick={handleMockConfirm}
-                  disabled={payLoading}
-                  className="w-full border-0 shadow-none"
-                >
-                  {payLoading && <Loader2 className="mr-2 size-4 animate-spin" />}
-                  {t('member.mockSuccess')}
-                </Button>
+                {isMockPayResult(payResult) && (
+                  <Button
+                    variant="outline"
+                    size="sm"
+                    onClick={handleMockConfirm}
+                    disabled={payLoading}
+                    className="w-full border-0 shadow-none"
+                  >
+                    {payLoading && <Loader2 className="mr-2 size-4 animate-spin" />}
+                    {t('member.mockSuccess')}
+                  </Button>
+                )}
               </div>
             )}
 
@@ -1140,16 +1162,18 @@ export function MemberPage({ compact = false }: { compact?: boolean } = {}) {
                     <ExternalLink className="mr-2 size-4" />
                     {t('member.reopen')}
                   </Button>
-                  <Button
-                    variant="outline"
-                    size="sm"
-                    className="flex-1 border-0 shadow-none"
-                    onClick={handleMockConfirm}
-                    disabled={payLoading}
-                  >
-                    {payLoading && <Loader2 className="mr-2 size-4 animate-spin" />}
-                    {t('member.mockConfirm')}
-                  </Button>
+                  {isMockPayResult(payResult) && (
+                    <Button
+                      variant="outline"
+                      size="sm"
+                      className="flex-1 border-0 shadow-none"
+                      onClick={handleMockConfirm}
+                      disabled={payLoading}
+                    >
+                      {payLoading && <Loader2 className="mr-2 size-4 animate-spin" />}
+                      {t('member.mockConfirm')}
+                    </Button>
+                  )}
                 </div>
               </div>
             )}

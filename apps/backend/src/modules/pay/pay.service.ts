@@ -8,6 +8,12 @@ import { OperationLogService } from '../operation-log/operation-log.service';
 import type { PaymentProvider, CallbackVerification } from './providers/payment-provider.interface';
 import type { CreateOrderDto, OrderResult } from './dto/create-order.dto';
 
+/** FRONTEND_URL 可能是 CORS 用的逗号列表，支付回跳只取第一个站点。 */
+function frontendReturnOrigin(): string {
+  const raw = (process.env.FRONTEND_URL || '').split(',')[0]?.trim();
+  return (raw || 'http://localhost:5173').replace(/\/+$/, '');
+}
+
 @Injectable()
 export class PayService {
   private readonly logger = new Logger(PayService.name);
@@ -127,7 +133,7 @@ export class PayService {
 
     const baseUrl = process.env.BACKEND_URL || `http://localhost:${process.env.PORT || 3001}`;
     const notifyUrl = `${baseUrl.replace(/\/+$/, '')}/api/v1/manyu/pay/callback/${dto.paymentMethod}`;
-    const returnUrl = `${process.env.FRONTEND_URL || 'http://localhost:5173'}/#/member?orderNo=${orderNo}`;
+    const returnUrl = `${frontendReturnOrigin()}/#/member?orderNo=${orderNo}`;
 
     const provider = this.getProvider(dto.paymentMethod);
     const result = await provider.createPayment({
@@ -380,7 +386,7 @@ export class PayService {
 
     const baseUrl = process.env.BACKEND_URL || `http://localhost:${process.env.PORT || 3001}`;
     const notifyUrl = `${baseUrl}/api/v1/manyu/pay/callback/alipay`;
-    const returnUrl = `${process.env.FRONTEND_URL || 'http://localhost:5173'}/#/member`;
+    const returnUrl = `${frontendReturnOrigin()}/#/member`;
 
     const result = await this.alipayProvider.createPayment({
       orderNo,
