@@ -4,6 +4,7 @@ import { useTranslation } from 'react-i18next'
 import { Separator } from '@/components/ui/separator'
 import { cn } from '@/lib/cn'
 import { isWeb } from '@/lib/native/platform'
+import { AppFilingNotice } from './app-filing-notice'
 
 /**
  * 官网类页面（Portal / Marketing / Support / 隐私政策 / 服务条款）共用的顶部导航。
@@ -94,6 +95,7 @@ export function LandingFooter({ extraLinks }: { extraLinks?: ReactNode }) {
         <p className="text-center text-[11px] text-muted-foreground/50">
           {t('support.copyright', { year: new Date().getFullYear() })}
         </p>
+        {isWeb() && <AppFilingNotice />}
       </div>
     </footer>
   )

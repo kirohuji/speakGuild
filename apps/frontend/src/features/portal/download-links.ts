@@ -47,7 +47,7 @@ export function resolveReleaseDownloadUrl(downloadUrl: string): string {
   return downloadUrl
 }
 
-export type PortalPlatformHint = 'apple' | 'android' | 'windows' | 'mac' | 'web'
+export type PortalPlatformHint = 'android' | 'windows' | 'mac' | 'web'
 export type DesktopOsHint = 'windows' | 'mac'
 
 function isIpadOsDesktopUa(): boolean {
@@ -74,7 +74,8 @@ export function detectDesktopOs(): DesktopOsHint {
 export function detectRecommendedPlatform(): PortalPlatformHint {
   if (typeof navigator === 'undefined') return 'web'
   const ua = navigator.userAgent || ''
-  if (/iPhone|iPad|iPod/i.test(ua) || isIpadOsDesktopUa()) return 'apple'
+  // App Store 上架前，iPhone 和 iPad 默认推荐网页版。
+  if (/iPhone|iPad|iPod/i.test(ua) || isIpadOsDesktopUa()) return 'web'
   if (/Android/i.test(ua)) return 'android'
   if (/Windows|Win64|Win32|WOW64/i.test(ua)) return 'windows'
   if (/Macintosh|Mac OS X/i.test(ua)) return 'mac'

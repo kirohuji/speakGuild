@@ -19,6 +19,7 @@ import {
 import { mapLoginError } from '@/features/auth/login-error'
 import { applyReferral } from '@/features/referral/api'
 import { INVITE_FEATURE_ENABLED } from '@/features/referral/invite-feature'
+import { AppFilingNotice } from '@/features/system/components/app-filing-notice'
 import { cn } from '@/lib/cn'
 import { useAuth } from '@/providers/auth-provider'
 import { useCountdown } from '@/hooks/use-countdown'
@@ -114,6 +115,7 @@ export function LoginPage() {
 
   return (
     <AuthPageShell
+      pageBottom={<AppFilingNotice numberOnly />}
       footer={(
         <>
           {t('auth.loginAgreement')}
@@ -307,7 +309,7 @@ export function LoginPage() {
                 )
               }
             >
-              {loading ? <Loader2 className="h-4 w-4 animate-spin" /> : t('auth.verifyAndLogin')}
+              {loading ? <Loader2 className="h-4 w-4 animate-spin" /> : t('auth.verifyAndLoginOrRegister')}
             </Button>
 
             {message && (
@@ -423,7 +425,7 @@ export function LoginPage() {
         )}
 
         <p className="text-center text-xs text-muted-foreground">
-          {t('auth.noAccount')}
+          {t('auth.needPasswordLogin')}
           <Link to={registerPath} className="ml-1 font-semibold text-primary hover:underline">
             {t('auth.goRegister')}
           </Link>

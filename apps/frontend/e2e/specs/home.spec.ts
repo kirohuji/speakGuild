@@ -59,6 +59,9 @@ test.describe('首页 - 未登录流程', () => {
 
     await expect(page.getByPlaceholder('请输入手机号')).toBeVisible({ timeout: 5000 })
     await expect(page.getByRole('button', { name: '获取验证码' })).toBeVisible({ timeout: 5000 })
+    await expect(page.getByRole('button', { name: '验证并登录/注册' })).toBeVisible()
+    await expect(page.getByText('需要密码登录？')).toBeVisible()
+    await expect(page.getByRole('link', { name: '去注册' })).toBeVisible()
     await expect(page.getByRole('button', { name: '密码登录' })).toBeVisible({ timeout: 5000 })
   })
 

@@ -11,6 +11,7 @@ export function IosRow({
   value,
   last = false,
   onTap,
+  externalHref,
   right,
   spotlight,
 }: {
@@ -21,13 +22,14 @@ export function IosRow({
   value?: string
   last?: boolean
   onTap?: () => void
+  externalHref?: string
   right?: React.ReactNode
   spotlight?: string
 }) {
   const inner = (
     <div className={cn(
       'flex min-h-[52px] items-center gap-3 px-4 py-3 transition-colors',
-      onTap && 'active:bg-muted/60',
+      (onTap || externalHref) && 'active:bg-muted/60',
       !last && 'border-b border-border/50'
     )}>
       {Icon && iconBg && (
@@ -42,11 +44,19 @@ export function IosRow({
       {right ?? (
         <div className="flex items-center gap-1 text-muted-foreground">
           {value && <span className="text-sm">{value}</span>}
-          {onTap && <ChevronRight className="h-4 w-4 flex-shrink-0" />}
+          {(onTap || externalHref) && <ChevronRight aria-hidden="true" className="h-4 w-4 flex-shrink-0" />}
         </div>
       )}
     </div>
   )
+
+  if (externalHref) {
+    return (
+      <a href={externalHref} target="_blank" rel="noopener noreferrer" className="block w-full text-left">
+        {inner}
+      </a>
+    )
+  }
 
   return onTap ? (
     <button

@@ -17,6 +17,7 @@ import { useAppUpdateStore } from '@/stores/app-update.store'
 import { IosRow, IosSection } from '@/features/profile/components/ios-components'
 import { AlarmTimePicker } from '@/features/profile/components/alarm-time-picker'
 import { SystemDocumentDrawer } from '@/features/system/components/system-document-drawer'
+import { APP_FILING_LOOKUP_URL, APP_FILING_NUMBER } from '@/features/system/app-filing'
 import { openAppSettings, requestInAppReview, isCapacitorMobile, isElectron } from '@/lib/native'
 import { updater } from '@/lib/native'
 import { scheduleLearningReminderTestNotification } from '@/lib/native/learning-reminder'
@@ -452,14 +453,19 @@ export function MobileSettingsView({
 
       {/* 法律与隐私 — 移动端使用 Drawer 全屏查看 */}
       <IosSection header={t('profile.legalPrivacy')}>
-        {legalDocList.map((doc, idx) => (
+        {legalDocList.map((doc) => (
           <IosRow
             key={doc.key}
             label={doc.label}
-            last={idx === legalDocList.length - 1}
             onTap={() => openLegalDoc(doc.key, doc.label)}
           />
         ))}
+        <IosRow
+          label={t('profile.filingNumber')}
+          value={APP_FILING_NUMBER}
+          externalHref={APP_FILING_LOOKUP_URL}
+          last
+        />
       </IosSection>
 
       {desktop ? (

@@ -31,6 +31,7 @@ import {
 import { toast } from 'sonner'
 import { Button } from '@/components/ui/button'
 import { Card, CardContent } from '@/components/ui/card'
+import { Tabs, TabsContent, TabsList, TabsTrigger } from '@/components/ui/tabs'
 import { ToggleGroup, ToggleGroupItem } from '@/components/ui/toggle-group'
 import { useAuth } from '@/providers/auth-provider'
 import { FeedbackDialog } from '@/features/feedback/components/feedback-dialog'
@@ -213,6 +214,143 @@ export function PortalPage() {
 
   const isRecommended = (hint: PortalPlatformHint) => recommended === hint
 
+  const downloadCards = [
+    {
+      value: 'apple',
+      label: t('portal.getAppleTitle'),
+      content: (
+        <GetPlatformCard
+          icon={Apple}
+          title={t('portal.getAppleTitle')}
+          desc={t('portal.getAppleDesc')}
+          recommendedLabel={t('portal.recommended')}
+        >
+          <Button className="w-full" size="sm" onClick={openApple}>
+            {t('portal.downloadAppStore')}
+          </Button>
+        </GetPlatformCard>
+      ),
+    },
+    {
+      value: 'android',
+      label: t('portal.getAndroidTitle'),
+      content: (
+        <GetPlatformCard
+          icon={Smartphone}
+          title={t('portal.getAndroidTitle')}
+          desc={t('portal.getAndroidDesc')}
+          version={releases.android ? t('portal.currentVersion', { version: releases.android.version }) : undefined}
+          recommended={isRecommended('android')}
+          recommendedLabel={t('portal.recommended')}
+        >
+          <Button className="w-full" size="sm" onClick={() => openDownload(releaseUrl('android'))}>
+            {t('portal.downloadAndroid')}
+          </Button>
+        </GetPlatformCard>
+      ),
+    },
+    {
+      value: 'web',
+      label: t('portal.getWebTitle'),
+      content: (
+        <GetPlatformCard
+          icon={Globe}
+          title={t('portal.getWebTitle')}
+          desc={t('portal.getWebDesc')}
+          recommended={isRecommended('web')}
+          recommendedLabel={t('portal.recommended')}
+        >
+          <Button className="w-full" size="sm" onClick={goWebApp}>
+            {t('portal.openWeb')}
+          </Button>
+        </GetPlatformCard>
+      ),
+    },
+    {
+      value: 'desktop',
+      label: t('portal.getDesktopTitle'),
+      content: (
+        <GetPlatformCard
+          icon={Monitor}
+          title={t('portal.getDesktopTitle')}
+          desc={t('portal.getDesktopDesc')}
+          recommended={isRecommended('windows') || isRecommended('mac')}
+          recommendedLabel={t('portal.recommended')}
+          version={desktopOs === 'windows'
+            ? releases.windows && t('portal.currentVersion', { version: releases.windows.version })
+            : (releases.mac_arm64 || releases.mac_x64) && t('portal.currentVersion', { version: (releases.mac_arm64 || releases.mac_x64)!.version })}
+        >
+          <ToggleGroup
+            type="single"
+            value={desktopOs}
+            onValueChange={(value) => {
+              if (value === 'windows' || value === 'mac') setDesktopOs(value)
+            }}
+            size="sm"
+            className="grid w-full grid-cols-2 gap-2"
+          >
+            <ToggleGroupItem
+              value="windows"
+              className="rounded-md border-0 bg-background/50 text-muted-foreground shadow-none hover:bg-background hover:text-foreground data-[state=on]:bg-primary data-[state=on]:text-primary-foreground data-[state=on]:hover:bg-primary data-[state=on]:hover:text-primary-foreground"
+            >
+              {t('portal.platformWindows')}
+            </ToggleGroupItem>
+            <ToggleGroupItem
+              value="mac"
+              className="rounded-md border-0 bg-background/50 text-muted-foreground shadow-none hover:bg-background hover:text-foreground data-[state=on]:bg-primary data-[state=on]:text-primary-foreground data-[state=on]:hover:bg-primary data-[state=on]:hover:text-primary-foreground"
+            >
+              {t('portal.platformMac')}
+            </ToggleGroupItem>
+          </ToggleGroup>
+
+          <div className="relative min-h-9">
+            <AnimatePresence mode="wait" initial={false}>
+              {desktopOs === 'windows' ? (
+                <motion.div
+                  key="windows"
+                  initial={reduce ? false : { opacity: 0, rotateY: -20 }}
+                  animate={{ opacity: 1, rotateY: 0 }}
+                  exit={reduce ? undefined : { opacity: 0, rotateY: 20 }}
+                  transition={{ duration: 0.28, ease: landingEase }}
+                  className="absolute inset-x-0 top-0"
+                  style={{ transformPerspective: 900 }}
+                >
+                  <Button className="w-full" size="sm" onClick={() => openDownload(releaseUrl('windows'))}>
+                    {t('portal.downloadWindows')}
+                  </Button>
+                </motion.div>
+              ) : (
+                <motion.div
+                  key="mac"
+                  initial={reduce ? false : { opacity: 0, rotateY: 20 }}
+                  animate={{ opacity: 1, rotateY: 0 }}
+                  exit={reduce ? undefined : { opacity: 0, rotateY: -20 }}
+                  transition={{ duration: 0.28, ease: landingEase }}
+                  className="absolute inset-x-0 top-0 flex gap-2"
+                  style={{ transformPerspective: 900 }}
+                  title={t('portal.macChipHint')}
+                >
+                  <Button className="flex-1" size="sm" onClick={() => openDownload(releaseUrl('mac_arm64'))}>
+                    {t('portal.downloadMacArm')}
+                  </Button>
+                  <Button
+                    className="flex-1"
+                    size="sm"
+                    variant="secondary"
+                    onClick={() => openDownload(releaseUrl('mac_x64'))}
+                  >
+                    {t('portal.downloadMacIntel')}
+                  </Button>
+                </motion.div>
+              )}
+            </AnimatePresence>
+          </div>
+        </GetPlatformCard>
+      ),
+    },
+  ]
+  const recommendedTab = recommended === 'windows' || recommended === 'mac' ? 'desktop' : recommended
+
   return (
     <div className="relative min-h-screen overflow-x-hidden bg-background">
       <LandingHeader />
@@ -343,8 +481,8 @@ export function PortalPage() {
         className="scroll-mt-20 px-4 pb-20 sm:px-6 sm:pb-28 lg:px-8 lg:pb-36"
       >
         <div className="mx-auto max-w-6xl">
-          <Reveal className="mb-10 text-center lg:mb-14">
-            <h2 className="text-3xl font-extrabold tracking-tight text-foreground sm:text-4xl lg:text-5xl">
+          <Reveal className="mb-6 text-center sm:mb-10 lg:mb-14">
+            <h2 id="get-title" className="text-3xl font-extrabold tracking-tight text-foreground sm:text-4xl lg:text-5xl">
               {t('portal.getTitle1')}
               <span className="bg-gradient-to-r from-primary to-accent bg-clip-text text-transparent">
                 {' '}
@@ -354,128 +492,27 @@ export function PortalPage() {
             <p className="mx-auto mt-4 max-w-xl text-muted-foreground">{t('portal.getDesc')}</p>
           </Reveal>
 
-          <div className="grid grid-cols-1 items-stretch gap-4 sm:grid-cols-2 xl:grid-cols-4 lg:gap-5">
-            <Reveal y={18} className="h-full">
-              <GetPlatformCard
-                icon={Apple}
-                title={t('portal.getAppleTitle')}
-                desc={t('portal.getAppleDesc')}
-                recommended={isRecommended('apple')}
-                recommendedLabel={t('portal.recommended')}
-              >
-                <Button className="w-full" size="sm" onClick={openApple}>
-                  {t('portal.downloadAppStore')}
-                </Button>
-              </GetPlatformCard>
-            </Reveal>
+          <Tabs defaultValue={recommendedTab} className="sm:hidden">
+            <TabsList aria-labelledby="get-title" className="grid h-11 w-full grid-cols-4 gap-0.5">
+              {downloadCards.map(({ value, label }) => (
+                <TabsTrigger key={value} value={value} className="h-full min-w-0 px-1 text-xs">
+                  {label}
+                </TabsTrigger>
+              ))}
+            </TabsList>
+            {downloadCards.map(({ value, content }) => (
+              <TabsContent key={value} value={value}>
+                {content}
+              </TabsContent>
+            ))}
+          </Tabs>
 
-            <Reveal delay={0.05} y={18} className="h-full">
-              <GetPlatformCard
-                icon={Smartphone}
-                title={t('portal.getAndroidTitle')}
-                desc={t('portal.getAndroidDesc')}
-                version={releases.android ? t('portal.currentVersion', { version: releases.android.version }) : undefined}
-                recommended={isRecommended('android')}
-                recommendedLabel={t('portal.recommended')}
-              >
-                <Button className="w-full" size="sm" onClick={() => openDownload(releaseUrl('android'))}>
-                  {t('portal.downloadAndroid')}
-                </Button>
-              </GetPlatformCard>
-            </Reveal>
-
-            <Reveal delay={0.1} y={18} className="h-full">
-              <GetPlatformCard
-                icon={Globe}
-                title={t('portal.getWebTitle')}
-                desc={t('portal.getWebDesc')}
-                recommended={isRecommended('web')}
-                recommendedLabel={t('portal.recommended')}
-              >
-                <Button className="w-full" size="sm" onClick={goWebApp}>
-                  {t('portal.openWeb')}
-                </Button>
-              </GetPlatformCard>
-            </Reveal>
-
-            <Reveal delay={0.15} y={18} className="h-full">
-              <GetPlatformCard
-                icon={Monitor}
-                title={t('portal.getDesktopTitle')}
-                desc={t('portal.getDesktopDesc')}
-                recommended={isRecommended('windows') || isRecommended('mac')}
-                recommendedLabel={t('portal.recommended')}
-                version={desktopOs === 'windows'
-                  ? releases.windows && t('portal.currentVersion', { version: releases.windows.version })
-                  : (releases.mac_arm64 || releases.mac_x64) && t('portal.currentVersion', { version: (releases.mac_arm64 || releases.mac_x64)!.version })}
-              >
-                <ToggleGroup
-                  type="single"
-                  value={desktopOs}
-                  onValueChange={(value) => {
-                    if (value === 'windows' || value === 'mac') setDesktopOs(value)
-                  }}
-                  size="sm"
-                  className="grid w-full grid-cols-2 gap-2"
-                >
-                  <ToggleGroupItem
-                    value="windows"
-                    className="rounded-md border-0 bg-background/50 text-muted-foreground shadow-none hover:bg-background hover:text-foreground data-[state=on]:bg-primary data-[state=on]:text-primary-foreground data-[state=on]:hover:bg-primary data-[state=on]:hover:text-primary-foreground"
-                  >
-                    {t('portal.platformWindows')}
-                  </ToggleGroupItem>
-                  <ToggleGroupItem
-                    value="mac"
-                    className="rounded-md border-0 bg-background/50 text-muted-foreground shadow-none hover:bg-background hover:text-foreground data-[state=on]:bg-primary data-[state=on]:text-primary-foreground data-[state=on]:hover:bg-primary data-[state=on]:hover:text-primary-foreground"
-                  >
-                    {t('portal.platformMac')}
-                  </ToggleGroupItem>
-                </ToggleGroup>
-
-                <div className="relative min-h-9">
-                  <AnimatePresence mode="wait" initial={false}>
-                    {desktopOs === 'windows' ? (
-                      <motion.div
-                        key="windows"
-                        initial={reduce ? false : { opacity: 0, rotateY: -20 }}
-                        animate={{ opacity: 1, rotateY: 0 }}
-                        exit={reduce ? undefined : { opacity: 0, rotateY: 20 }}
-                        transition={{ duration: 0.28, ease: landingEase }}
-                        className="absolute inset-x-0 top-0"
-                        style={{ transformPerspective: 900 }}
-                      >
-                        <Button className="w-full" size="sm" onClick={() => openDownload(releaseUrl('windows'))}>
-                          {t('portal.downloadWindows')}
-                        </Button>
-                      </motion.div>
-                    ) : (
-                      <motion.div
-                        key="mac"
-                        initial={reduce ? false : { opacity: 0, rotateY: 20 }}
-                        animate={{ opacity: 1, rotateY: 0 }}
-                        exit={reduce ? undefined : { opacity: 0, rotateY: -20 }}
-                        transition={{ duration: 0.28, ease: landingEase }}
-                        className="absolute inset-x-0 top-0 flex gap-2"
-                        style={{ transformPerspective: 900 }}
-                        title={t('portal.macChipHint')}
-                      >
-                        <Button className="flex-1" size="sm" onClick={() => openDownload(releaseUrl('mac_arm64'))}>
-                          {t('portal.downloadMacArm')}
-                        </Button>
-                        <Button
-                          className="flex-1"
-                          size="sm"
-                          variant="secondary"
-                          onClick={() => openDownload(releaseUrl('mac_x64'))}
-                        >
-                          {t('portal.downloadMacIntel')}
-                        </Button>
-                      </motion.div>
-                    )}
-                  </AnimatePresence>
-                </div>
-              </GetPlatformCard>
-            </Reveal>
+          <div className="hidden items-stretch gap-4 sm:grid sm:grid-cols-2 lg:gap-5 xl:grid-cols-4">
+            {downloadCards.map(({ value, content }, index) => (
+              <Reveal key={value} delay={index * 0.05} y={18} className="h-full">
+                {content}
+              </Reveal>
+            ))}
           </div>
         </div>
       </section>
