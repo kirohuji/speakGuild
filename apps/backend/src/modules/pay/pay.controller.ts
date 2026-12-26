@@ -8,6 +8,7 @@ import {
   Req,
   Res,
   BadRequestException,
+  type RawBodyRequest,
 } from '@nestjs/common';
 import type { Request, Response } from 'express';
 import { PayService } from './pay.service';
@@ -52,10 +53,11 @@ export class PayController {
 
   /** 微信支付异步回调 */
   @Post('callback/wechat')
-  async wechatCallback(@Req() req: Request, @Res() res: Response) {
+  async wechatCallback(@Req() req: RawBodyRequest<Request>, @Res() res: Response) {
     const result = await this.payService.handleCallback('wechat', {
       body: req.body,
       headers: req.headers,
+      rawBody: req.rawBody?.toString('utf8'),
     });
 
     if (result.success) {

@@ -1,4 +1,4 @@
-import { IsString, IsIn, IsOptional } from 'class-validator';
+import { IsString, IsIn, IsOptional, IsBoolean } from 'class-validator';
 
 export class CreateOrderDto {
   @IsString()
@@ -17,6 +17,10 @@ export class CreateOrderDto {
   @IsOptional()
   @IsIn(['web', 'android'])
   clientScene?: 'web' | 'android';
+
+  @IsOptional()
+  @IsBoolean()
+  alipayAppPay?: boolean;
 }
 
 export class PaymentCallbackDto {
@@ -29,8 +33,10 @@ export interface OrderResult {
   amount: number;
   paymentMethod: string;
   payUrl?: string;       // 支付宝支付跳转 URL
+  alipayOrderInfo?: string;
   qrCode?: string;       // 微信扫码支付 code_url
   appPay?: {
+    appId?: string;
     partnerId: string;
     prepayId: string;
     nonceStr: string;

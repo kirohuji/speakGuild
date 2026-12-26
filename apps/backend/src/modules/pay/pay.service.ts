@@ -138,6 +138,7 @@ export class PayService {
       notifyUrl,
       returnUrl,
       clientScene: dto.clientScene === 'android' ? 'android' : 'web',
+      alipayAppPay: dto.alipayAppPay,
     });
 
     if (!result.success) {
@@ -172,6 +173,7 @@ export class PayService {
       amount: finalAmount,
       paymentMethod: order.paymentMethod,
       payUrl: result.payUrl,
+      alipayOrderInfo: result.alipayOrderInfo,
       qrCode: result.qrCode,
       appPay: result.appPay,
       status: order.status,

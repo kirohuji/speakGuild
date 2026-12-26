@@ -7,6 +7,7 @@ let pendingAuthCode: Promise<string> | null = null
 const WECHAT_AUTH_TIMEOUT_MS = 90_000
 
 export interface NativeWechatPayParams {
+  appId?: string
   partnerId: string
   prepayId: string
   nonceStr: string
@@ -84,7 +85,10 @@ async function requestNativeWechatAuthCodeOnce() {
   return response.code
 }
 
-export async function requestNativeWechatPay(params: NativeWechatPayParams) {
+export async function requestNativeWechatPay({ appId, ...params }: NativeWechatPayParams) {
+  if (appId && appId !== import.meta.env.VITE_WECHAT_APP_ID) {
+    throw new Error('WeChat payment App ID does not match the installed app')
+  }
   await ensureWechatReady()
   await CapacitorWechat.sendPaymentRequest(params)
 }

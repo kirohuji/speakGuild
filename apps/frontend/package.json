@@ -110,6 +110,7 @@
     "pdfjs-dist": "^6.5.438",
     "pixi.js": "^8.18.1",
     "pronunciada": "^1.4.0",
+    "qrcode.react": "^4.2.0",
     "react": "^19.1.0",
     "react-activity-calendar": "^3.2.0",
     "react-colorful": "^5.7.0",

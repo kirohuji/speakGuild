@@ -1,6 +1,7 @@
 export type PaymentClientScene = 'web' | 'android';
 
 export interface WechatAppPayParams {
+  appId?: string;
   partnerId: string;
   prepayId: string;
   nonceStr: string;
@@ -17,11 +18,13 @@ export interface CreatePaymentParams {
   notifyUrl: string;
   returnUrl?: string;
   clientScene?: PaymentClientScene;
+  alipayAppPay?: boolean;
 }
 
 export interface PaymentResult {
   success: boolean;
   payUrl?: string;       // 支付宝跳转 URL
+  alipayOrderInfo?: string;
   qrCode?: string;       // 微信 code_url
   appPay?: WechatAppPayParams;
   paymentRef?: string;

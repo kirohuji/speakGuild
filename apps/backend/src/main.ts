@@ -1,6 +1,6 @@
 import { NestFactory } from '@nestjs/core';
-import { ValidationPipe } from '@nestjs/common';
-import { json, urlencoded } from 'express';
+import { ValidationPipe, type RawBodyRequest } from '@nestjs/common';
+import { json, urlencoded, type Request } from 'express';
 import helmet from 'helmet';
 import { toNodeHandler } from 'better-auth/node';
 import { AppModule } from './app.module';
@@ -73,6 +73,12 @@ async function bootstrap() {
   });
   expressApp.all('/api/auth/*', toNodeHandler(auth));
 
+  expressApp.use('/api/v1/manyu/pay/callback/wechat', json({
+    limit: '10mb',
+    verify(req, _res, body) {
+      (req as RawBodyRequest<Request>).rawBody = body;
+    },
+  }));
   expressApp.use(json({ limit: '10mb' }));
   expressApp.use(urlencoded({ extended: true, limit: '10mb' }));
 

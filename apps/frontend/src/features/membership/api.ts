@@ -39,6 +39,7 @@ export interface MemberBenefit {
 }
 
 export interface WechatAppPayParams {
+  appId?: string
   partnerId: string
   prepayId: string
   nonceStr: string
@@ -52,6 +53,7 @@ export interface OrderResult {
   amount: number
   paymentMethod: 'alipay' | 'wechat'
   payUrl?: string
+  alipayOrderInfo?: string
   qrCode?: string
   appPay?: WechatAppPayParams
   status: string
@@ -94,6 +96,7 @@ export const createOrder = (params: {
   billingCycle: 'monthly' | 'yearly'
   usePoints?: number
   clientScene?: 'web' | 'android'
+  alipayAppPay?: boolean
 }): Promise<OrderResult> => post('/pay/orders', params)
 
 /** 查询订单状态 */

@@ -34,6 +34,10 @@ import {
 // import { pointsApi } from '@/features/points/api' // 积分抵扣（暂时停用），恢复时取消注释
 import { cn } from '@/lib/cn'
 import { revenueCat, REVENUECAT_PRODUCT_IDS, REVENUECAT_UNLIMITED_ENTITLEMENT_ID, isAndroid, isIOS, requestNativeWechatPay } from '@/lib/native'
+import { Alipay } from '@/lib/native/alipay'
+import { App } from '@capacitor/app'
+import { Capacitor } from '@capacitor/core'
+import { QRCodeSVG } from 'qrcode.react'
 import { useRevenueCat } from '@/hooks/use-revenuecat'
 import { useUserStore } from '@/stores/user.store'
 import { useAuth } from '@/providers/auth-provider'
@@ -288,19 +292,48 @@ export function MemberPage({ compact = false }: { compact?: boolean } = {}) {
     }
   }, [current?.isActive, revenueCatState, session?.user.id, setCachedMembership, t])
 
-  const waitForPaidOrder = useCallback(async (orderNo: string, attempts = 20) => {
-    for (let attempt = 0; attempt < attempts; attempt += 1) {
+  const waitForPaidOrder = useCallback(async (orderNo: string, attempts = 20, signal?: AbortSignal) => {
+    for (let attempt = 0; attempt < attempts && !signal?.aborted; attempt += 1) {
       const status = await getOrderStatus(orderNo)
+      if (signal?.aborted) return false
       if (status.status === 'paid') {
         setPayOpen(false)
         await refreshMembership(true)
         toast.success(t('member.purchaseUpdated'))
         return true
       }
-      await new Promise((resolve) => setTimeout(resolve, 1500))
+      if (attempt + 1 < attempts) await new Promise((resolve) => setTimeout(resolve, 1500))
     }
     return false
   }, [refreshMembership, t])
+
+  useEffect(() => {
+    if (!payOpen || !payResult?.qrCode || payResult.qrCode.startsWith('wechat://mock-pay?')) return
+    const controller = new AbortController()
+    void waitForPaidOrder(payResult.orderNo, 60, controller.signal).catch(() => undefined)
+    return () => controller.abort()
+  }, [payOpen, payResult, waitForPaidOrder])
+
+  const checkWechatPayment = useCallback(async (orderNo: string) => {
+    setPayLoading(true)
+    setPayError(null)
+    try {
+      if (!await waitForPaidOrder(orderNo, 1)) setPayError(t('member.payPending'))
+    } catch {
+      setPayError(t('member.payPending'))
+    } finally {
+      setPayLoading(false)
+    }
+  }, [t, waitForPaidOrder])
+
+  const openAlipayWebCheckout = useCallback(async (url: string) => {
+    if (url.startsWith('/api/pay/mock-alipay?')) return
+    try {
+      await Alipay.openWebCheckout({ url })
+    } catch {
+      setPayError(t('member.alipayWebFailed'))
+    }
+  }, [t])
 
   const handlePay = useCallback(async (method: 'alipay' | 'wechat') => {
     if (!payPlan) return
@@ -311,19 +344,54 @@ export function MemberPage({ compact = false }: { compact?: boolean } = {}) {
     setPayError(null)
 
     try {
+      let alipayAppPay: boolean | undefined
+      if (isAndroidApp && method === 'alipay') {
+        if (!Capacitor.isPluginAvailable('Alipay')) {
+          setPayError(t('member.alipayUpdateApp'))
+          return
+        }
+        alipayAppPay = (await Alipay.isInstalled()).installed
+      }
       const result = await createOrder({
         planId: payPlan.planId,
         paymentMethod: method,
         billingCycle,
         clientScene: isAndroidApp ? 'android' : 'web',
+        alipayAppPay,
         // usePoints: usePoints ? pointsBalance : 0, // 积分抵扣（暂时停用）
       })
+      if (isAndroidApp && method === 'alipay' && result.status === 'paid') {
+        await waitForPaidOrder(result.orderNo, 1)
+        return
+      }
+      if (alipayAppPay && !result.alipayOrderInfo) {
+        setPayError(t('member.alipayAppFailed'))
+        return
+      }
       setPayResult(result)
 
       if (isAndroidApp) {
-        if (method === 'alipay' && result.payUrl) {
-          window.location.assign(result.payUrl)
-          void waitForPaidOrder(result.orderNo)
+        if (method === 'alipay') {
+          if (result.alipayOrderInfo) {
+            let resultStatus: string | undefined
+            try {
+              ({ resultStatus } = await Alipay.pay({ orderInfo: result.alipayOrderInfo }))
+            } catch {
+              setPayError(t('member.alipayAppFailed'))
+              return
+            }
+            if (resultStatus === '6001') {
+              setPayError(t('member.alipayCancelled'))
+              return
+            }
+            const pending = resultStatus === '9000' || resultStatus === '8000' || resultStatus === '6004'
+            const paid = await waitForPaidOrder(result.orderNo, pending ? 20 : 1)
+            if (!paid) {
+              setPayError(t(pending ? 'member.payPending' : 'member.alipayAppFailed'))
+            }
+          } else if (result.payUrl) {
+            await openAlipayWebCheckout(result.payUrl)
+          }
         }
         if (method === 'wechat' && result.appPay) {
           try {
@@ -350,18 +418,35 @@ export function MemberPage({ compact = false }: { compact?: boolean } = {}) {
     } finally {
       setPayLoading(false)
     }
-  }, [billingCycle, isAndroidApp, payPlan, t, waitForPaidOrder])
+  }, [billingCycle, isAndroidApp, openAlipayWebCheckout, payPlan, t, waitForPaidOrder])
 
   useEffect(() => {
-    if (!isAndroidApp || !payOpen || !payResult?.orderNo) return
-    const onResume = () => { void waitForPaidOrder(payResult.orderNo, 6) }
+    if (!isAndroidApp || !payOpen || !payResult?.orderNo || payResult.alipayOrderInfo) return
+    let checking = false
+    const onResume = () => {
+      if (checking) return
+      checking = true
+      void waitForPaidOrder(payResult.orderNo, 6)
+        .catch(() => setPayError(t('member.payPending')))
+        .finally(() => { checking = false })
+    }
+    if (payResult.paymentMethod === 'alipay') {
+      let subscribed = true
+      const listener = App.addListener('appStateChange', ({ isActive }) => {
+        if (subscribed && isActive) onResume()
+      }).catch(() => undefined)
+      return () => {
+        subscribed = false
+        void listener.then((handle) => handle?.remove())
+      }
+    }
     window.addEventListener('focus', onResume)
     document.addEventListener('visibilitychange', onResume)
     return () => {
       window.removeEventListener('focus', onResume)
       document.removeEventListener('visibilitychange', onResume)
     }
-  }, [isAndroidApp, payOpen, payResult?.orderNo, waitForPaidOrder])
+  }, [isAndroidApp, payOpen, payResult, t, waitForPaidOrder])
 
   const handleMockConfirm = useCallback(async () => {
     if (!payResult?.orderNo) return
@@ -1006,7 +1091,11 @@ export function MemberPage({ compact = false }: { compact?: boolean } = {}) {
             {/* 支付结果 - QR 码 */}
             {payResult?.qrCode && (
               <div className="flex flex-col items-center gap-4 rounded-xl bg-muted/30 p-5">
-                <QrCode className="size-24 text-muted-foreground" />
+                {payResult.qrCode.startsWith('wechat://mock-pay?') ? (
+                  <QrCode className="size-24 text-muted-foreground" />
+                ) : (
+                  <QRCodeSVG value={payResult.qrCode} size={192} marginSize={4} title={t('member.scanToPay')} />
+                )}
                 <p className="text-center text-sm text-muted-foreground">
                   {t('member.scanToPay')}
                 </p>
@@ -1016,12 +1105,15 @@ export function MemberPage({ compact = false }: { compact?: boolean } = {}) {
                 <Button
                   variant="outline"
                   size="sm"
-                  onClick={handleMockConfirm}
+                  onClick={() => {
+                    if (payResult.qrCode?.startsWith('wechat://mock-pay?')) void handleMockConfirm()
+                    else void checkWechatPayment(payResult.orderNo)
+                  }}
                   disabled={payLoading}
                   className="w-full border-0 shadow-none"
                 >
                   {payLoading && <Loader2 className="mr-2 size-4 animate-spin" />}
-                  {t('member.mockSuccess')}
+                  {t(payResult.qrCode.startsWith('wechat://mock-pay?') ? 'member.mockSuccess' : 'member.checkPayment')}
                 </Button>
               </div>
             )}
@@ -1041,7 +1133,7 @@ export function MemberPage({ compact = false }: { compact?: boolean } = {}) {
                     className="flex-1 border-0 shadow-none"
                     onClick={() => {
                       if (!payResult.payUrl) return
-                      if (isAndroidApp) window.location.assign(payResult.payUrl)
+                      if (isAndroidApp) void openAlipayWebCheckout(payResult.payUrl)
                       else window.open(payResult.payUrl, '_blank')
                     }}
                   >

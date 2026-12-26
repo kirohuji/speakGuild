@@ -16,9 +16,10 @@ function toPem(key: string, label: 'PRIVATE KEY' | 'PUBLIC KEY'): string {
   return `-----BEGIN ${label}-----\n${body}\n-----END ${label}-----`;
 }
 
-/** 去掉老版本的 /gateway.do 后缀，v4 用 endpoint 不带路径 */
-function cleanEndpoint(raw: string): string {
-  return raw.replace(/\/gateway\.do\/?$/, '');
+function paymentGateway(raw: string): string {
+  const gateway = new URL(raw);
+  if (gateway.pathname === '/') gateway.pathname = '/gateway.do';
+  return gateway.toString();
 }
 
 @Injectable()
@@ -37,7 +38,7 @@ export class AlipayProvider implements PaymentProvider {
           appId,
           privateKey: toPem(privateKey, 'PRIVATE KEY'),
           alipayPublicKey: toPem(alipayPublicKey, 'PUBLIC KEY'),
-          gateway: cleanEndpoint(process.env.ALIPAY_GATEWAY || 'https://openapi.alipay.com/gateway.do'),
+          gateway: paymentGateway(process.env.ALIPAY_GATEWAY || 'https://openapi.alipay.com/gateway.do'),
           signType: (process.env.ALIPAY_SIGN_TYPE as 'RSA2' | 'RSA') || 'RSA2',
           keyType: (process.env.ALIPAY_KEY_TYPE as 'PKCS1' | 'PKCS8') || 'PKCS8',
         });
@@ -55,31 +56,42 @@ export class AlipayProvider implements PaymentProvider {
   }
 
   async createPayment(params: CreatePaymentParams): Promise<PaymentResult> {
+    const isAndroid = params.clientScene === 'android';
+    const useAppPay = isAndroid && params.alipayAppPay === true;
     if (!this.client) {
-      if (process.env.NODE_ENV === 'production') return { success: false };
+      if (useAppPay || process.env.NODE_ENV === 'production') return { success: false };
       return this.createMockPayment(params);
     }
 
     try {
-      const isAndroid = params.clientScene === 'android';
       const bizContent = {
         out_trade_no: params.orderNo,
-        product_code: isAndroid ? 'QUICK_WAP_WAY' : 'FAST_INSTANT_TRADE_PAY',
         total_amount: (params.amount / 100).toFixed(2),
         subject: params.subject,
         body: params.body || params.subject,
       };
 
+      if (useAppPay) {
+        const alipayOrderInfo = this.client.sdkExecute('alipay.trade.app.pay', {
+          bizContent: { ...bizContent, product_code: 'QUICK_MSECURITY_PAY' },
+          notifyUrl: params.notifyUrl,
+        });
+        return { success: true, alipayOrderInfo };
+      }
+
       // v4: pageExecute GET 模式返回支付链接 URL
-      const payUrl = (this.client as any).pageExecute(
+      const payUrl = this.client.pageExecute(
         isAndroid ? 'alipay.trade.wap.pay' : 'alipay.trade.page.pay',
         'GET',
         {
-          bizContent,
+          bizContent: {
+            ...bizContent,
+            product_code: isAndroid ? 'QUICK_WAP_WAY' : 'FAST_INSTANT_TRADE_PAY',
+          },
           notifyUrl: params.notifyUrl,
-          returnUrl: params.returnUrl,
+          ...(params.returnUrl ? { returnUrl: params.returnUrl } : {}),
         },
-      ) as string;
+      );
 
       this.logger.log(`[支付宝] 支付链接已生成: ${params.orderNo}`);
 

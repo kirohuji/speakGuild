@@ -79,6 +79,7 @@ dependencies {
     implementation "androidx.coordinatorlayout:coordinatorlayout:$androidxCoordinatorLayoutVersion"
     implementation "androidx.core:core-splashscreen:$coreSplashScreenVersion"
     implementation project(':capacitor-android')
+    implementation "com.alipay.sdk:alipaysdk-android:15.8.42"
     // 插件把微信 SDK 标成 implementation，app 编译 WXEntryActivity 时看不到 IWXAPIEventHandler
     implementation "com.tencent.mm.opensdk:wechat-sdk-android-without-mta:6.8.0"
     testImplementation "junit:junit:$junitVersion"
