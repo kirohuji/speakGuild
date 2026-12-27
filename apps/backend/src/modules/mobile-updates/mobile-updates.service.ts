@@ -1,4 +1,4 @@
-import { Injectable } from '@nestjs/common';
+import { Injectable, Logger, NotFoundException } from '@nestjs/common';
 import { PrismaService } from '../../common/prisma/prisma.service';
 import { FileAssetsService } from '../file-assets/file-assets.service';
 import type { CreateMobileBundleDto, UpdateMobileBundleDto } from './dto/mobile-bundle.dto';
@@ -12,6 +12,8 @@ type BundleLike = {
 
 @Injectable()
 export class MobileUpdatesService {
+  private readonly logger = new Logger(MobileUpdatesService.name);
+
   constructor(
     private readonly prisma: PrismaService,
     private readonly fileAssets: FileAssetsService,
@@ -49,6 +51,16 @@ export class MobileUpdatesService {
 
     // 记录用户最近一次检查时的版本信息（所有用户都记录，方便管理端查看）
     if (userId) {
+      let lastReportedBundleId: string | null = null;
+      if (isBuiltin === false && currentBundleVersion) {
+        const matches = await this.prisma.mobileBundle.findMany({
+          where: { platform, version: currentBundleVersion },
+          select: { id: true },
+          take: 2,
+        }).catch(() => []);
+        // The reported version does not identify the channel of the running bundle.
+        if (matches.length === 1) lastReportedBundleId = matches[0].id;
+      }
       await this.prisma.mobileOtaTester.upsert({
         where: { userId },
         create: {
@@ -65,6 +77,7 @@ export class MobileUpdatesService {
           lastNativeBuild: params.nativeBuild || null,
           lastBundleVersion: currentBundleVersion || null,
           lastNativeVersion: params.nativeVersion || null,
+          lastReportedBundleId,
           lastCheckAt: new Date(),
         },
         update: {
@@ -78,6 +91,7 @@ export class MobileUpdatesService {
           lastNativeBuild: params.nativeBuild || null,
           lastBundleVersion: currentBundleVersion || null,
           lastNativeVersion: params.nativeVersion || null,
+          lastReportedBundleId,
           lastCheckAt: new Date(),
         },
       }).catch(() => { /* 静默失败，不影响 check 主流程 */ })
@@ -189,6 +203,10 @@ export class MobileUpdatesService {
     }
 
     const { url } = await this.fileAssets.getPrivateUrlByAssetId(candidate.assetId);
+    await this.prisma.$executeRaw`
+      UPDATE "mobile_bundle" SET "offerCount" = "offerCount" + 1
+      WHERE "id" = ${candidate.id}
+    `.catch(() => this.logger.warn('Failed to record mobile bundle offer'));
 
     return {
       version: candidate.version,
@@ -233,6 +251,22 @@ export class MobileUpdatesService {
       where: { id },
       include: { asset: { select: { id: true, filename: true, cosKey: true, size: true, mimeType: true } } },
     });
+  }
+
+  async stats(id: string) {
+    const bundle = await this.prisma.mobileBundle.findUnique({
+      where: { id },
+      select: { offerCount: true },
+    });
+    if (!bundle) throw new NotFoundException('热更新包不存在');
+
+    const recentUsers = await this.prisma.mobileOtaTester.count({
+      where: {
+        lastReportedBundleId: id,
+        lastCheckAt: { gte: new Date(Date.now() - 7 * 24 * 60 * 60 * 1000) },
+      },
+    });
+    return { offerCount: bundle.offerCount, recentUsers };
   }
 
   async createBundle(dto: CreateMobileBundleDto) {

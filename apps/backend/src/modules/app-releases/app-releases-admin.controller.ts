@@ -25,6 +25,12 @@ export class AppReleasesAdminController {
     return this.releases.create(dto);
   }
 
+  @Get(':id/stats')
+  async stats(@Req() req: Request, @Param('id') id: string) {
+    await requireAdmin(req);
+    return this.releases.stats(id);
+  }
+
   @Patch(':id')
   async update(@Req() req: Request, @Param('id') id: string, @Body() dto: UpdateAppReleaseDto) {
     await requireAdmin(req);

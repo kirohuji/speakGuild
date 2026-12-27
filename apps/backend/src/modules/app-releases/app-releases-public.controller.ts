@@ -1,5 +1,5 @@
-import { Controller, Get, Param, Res } from '@nestjs/common';
-import type { Response } from 'express';
+import { Controller, Get, Param, Req, Res } from '@nestjs/common';
+import type { Request, Response } from 'express';
 import { pipeline } from 'node:stream/promises';
 import { AppReleasesService } from './app-releases.service';
 
@@ -13,8 +13,9 @@ export class AppReleasesPublicController {
   }
 
   @Get(':platform/download')
-  async download(@Param('platform') platform: string, @Res() response: Response) {
-    const file = await this.releases.openDownload(platform);
+  async download(@Param('platform') platform: string, @Req() request: Request, @Res() response: Response) {
+    const track = request.method === 'GET';
+    const file = await this.releases.openDownload(platform, track);
     response.status(200);
     response.setHeader('Cache-Control', 'no-store, max-age=0');
     response.setHeader('Pragma', 'no-cache');
@@ -30,6 +31,8 @@ export class AppReleasesPublicController {
         return;
       }
       response.destroy(error instanceof Error ? error : undefined);
+      return;
     }
+    if (track) await this.releases.recordCompletedDownload(file.releaseId);
   }
 }

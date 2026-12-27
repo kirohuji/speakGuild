@@ -9,6 +9,7 @@ import { Input } from '@/components/ui/input'
 import { Label } from '@/components/ui/label'
 import { Switch } from '@/components/ui/switch'
 import { FileUploadField } from '@/features/admin/components/file-upload-field'
+import { ReleaseStatisticsDialog } from '@/features/admin/components/release-statistics-dialog'
 import { del, get, patch, post } from '@/lib/request'
 
 type Platform = 'android' | 'windows' | 'mac_arm64' | 'mac_x64'
@@ -260,6 +261,11 @@ export function AdminAppReleasesPage() {
                       <td className="px-4 py-3 text-xs text-muted-foreground">{new Date(release.createdAt).toLocaleString('zh-CN')}</td>
                       <td className="px-4 py-3"><div className="flex justify-end gap-1">
                         <Button variant="ghost" size="icon" title={release.enabled ? '下架' : '设为当前'} onClick={() => void toggle(release)}>{release.enabled ? <PowerOff className="size-4 text-amber-500" /> : <Power className="size-4 text-emerald-500" />}</Button>
+                        <ReleaseStatisticsDialog
+                          kind="app-releases"
+                          id={release.id}
+                          label={`${platforms.find(({ value }) => value === release.platform)?.label ?? release.platform} v${release.version}`}
+                        />
                         <Button variant="ghost" size="icon" title="编辑" onClick={() => { setEditing(release); setDialogOpen(true) }}><Pencil className="size-4" /></Button>
                         <Button variant="ghost" size="icon" title="删除记录" onClick={() => void remove(release)}><Trash2 className="size-4 text-destructive" /></Button>
                       </div></td>

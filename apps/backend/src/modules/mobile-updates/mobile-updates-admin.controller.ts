@@ -50,6 +50,12 @@ export class MobileUpdatesAdminController {
     return this.mobileUpdatesService.getBundle(id);
   }
 
+  @Get(':id/stats')
+  async stats(@Req() req: Request, @Param('id') id: string) {
+    await this.requireAdmin(req);
+    return this.mobileUpdatesService.stats(id);
+  }
+
   @Post()
   async create(@Req() req: Request, @Body() dto: CreateMobileBundleDto) {
     await this.requireAdmin(req);

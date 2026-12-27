@@ -23,6 +23,7 @@ import { AdminPagination } from '@/features/admin/components/admin-pagination';
 import { readQueryInt, readQueryText, useAdminQueryPatch } from '@/features/admin/lib/admin-query';
 import { get, post, patch, del } from '@/lib/request';
 import { FileUploadField } from '@/features/admin/components/file-upload-field';
+import { ReleaseStatisticsDialog } from '@/features/admin/components/release-statistics-dialog';
 
 // ─── Types ──────────────────────────────────────────────────
 
@@ -600,6 +601,11 @@ export function AdminMobileBundlesPage() {
                         </td>
                         <td className="py-3 pr-3">
                           <div className="flex items-center gap-1">
+                            <ReleaseStatisticsDialog
+                              kind="mobile-bundles"
+                              id={bundle.id}
+                              label={`${platformLabel(bundle.platform)} v${bundle.version} · ${bundle.channel}`}
+                            />
                             <Button
                               variant="ghost"
                               size="icon"

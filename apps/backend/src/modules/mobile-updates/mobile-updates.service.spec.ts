@@ -37,10 +37,15 @@ function makeBundle(overrides: Partial<BundleRow> = {}): BundleRow {
 
 function createService(bundles: BundleRow[], tester: any = null) {
   let findUniqueCalls = 0;
+  let lastReportedBundleId: string | null | undefined;
   const prisma = {
+    $executeRaw: async () => 1,
     mobileOtaTester: {
       findUnique: async () => tester,
-      upsert: async () => ({}),
+      upsert: async ({ update }: { update: { lastReportedBundleId: string | null } }) => {
+        lastReportedBundleId = update.lastReportedBundleId;
+        return {};
+      },
     },
     userLoginLog: {
       findFirst: async () => null,
@@ -51,8 +56,9 @@ function createService(bundles: BundleRow[], tester: any = null) {
         bundles.filter(
           (b) =>
             b.platform === where.platform &&
-            b.channel === where.channel &&
-            b.enabled === where.enabled,
+            (where.channel === undefined || b.channel === where.channel) &&
+            (where.enabled === undefined || b.enabled === where.enabled) &&
+            (where.version === undefined || b.version === where.version),
         ),
       findUnique: async ({ where }: any) => {
         findUniqueCalls += 1;
@@ -76,8 +82,33 @@ function createService(bundles: BundleRow[], tester: any = null) {
   return {
     service: new MobileUpdatesService(prisma as any, fileAssets as any),
     getFindUniqueCalls: () => findUniqueCalls,
+    getLastReportedBundleId: () => lastReportedBundleId,
   };
 }
+
+describe('MobileUpdatesService running bundle statistics', () => {
+  it('attributes a non-builtin report only when it identifies a single package', async () => {
+    const params = {
+      userId: 'user-1',
+      platform: 'electron',
+      currentBundleVersion: '1.0.3',
+      isBuiltin: false,
+    };
+    const unique = createService([makeBundle()]);
+    await unique.service.checkUpdate(params);
+    assert.equal(unique.getLastReportedBundleId(), 'b-1');
+
+    await unique.service.checkUpdate({ ...params, isBuiltin: true });
+    assert.equal(unique.getLastReportedBundleId(), null);
+
+    const ambiguous = createService([
+      makeBundle(),
+      makeBundle({ id: 'b-2', channel: 'staging' }),
+    ]);
+    await ambiguous.service.checkUpdate(params);
+    assert.equal(ambiguous.getLastReportedBundleId(), null);
+  });
+});
 
 describe('MobileUpdatesService.checkUpdate rollbackToBuiltin', () => {
   it('never rolls back when client reports isBuiltin=true', async () => {

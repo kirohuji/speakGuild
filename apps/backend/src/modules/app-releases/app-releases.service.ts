@@ -1,6 +1,7 @@
 import {
   BadRequestException,
   Injectable,
+  Logger,
   NotFoundException,
 } from '@nestjs/common';
 import { FileAssetGroup, Prisma } from '@prisma/client';
@@ -23,6 +24,8 @@ const assetSelect = {
 
 @Injectable()
 export class AppReleasesService {
+  private readonly logger = new Logger(AppReleasesService.name);
+
   constructor(
     private readonly prisma: PrismaService,
     private readonly fileAssets: FileAssetsService,
@@ -142,14 +145,33 @@ export class AppReleasesService {
     };
   }
 
-  async openDownload(platformValue: string) {
+  async stats(id: string) {
+    const { downloadRequests, completedDownloads } = await this.getOrThrow(id);
+    return { downloadRequests, completedDownloads };
+  }
+
+  async openDownload(platformValue: string, track: boolean) {
     const platform = this.assertPlatform(platformValue);
     const release = await this.prisma.appRelease.findFirst({
       where: { platform, enabled: true },
-      select: { assetId: true },
+      select: { id: true, assetId: true },
     });
     if (!release) throw new NotFoundException('该平台暂无可下载的安装包');
-    return this.fileAssets.openAttachmentDownloadByAssetId(release.assetId);
+    if (track) {
+      await this.prisma.$executeRaw`
+        UPDATE "app_release" SET "downloadRequests" = "downloadRequests" + 1
+        WHERE "id" = ${release.id}
+      `.catch(() => this.logger.warn('Failed to record app release download request'));
+    }
+    const file = await this.fileAssets.openAttachmentDownloadByAssetId(release.assetId);
+    return { ...file, releaseId: release.id };
+  }
+
+  async recordCompletedDownload(id: string) {
+    await this.prisma.$executeRaw`
+      UPDATE "app_release" SET "completedDownloads" = "completedDownloads" + 1
+      WHERE "id" = ${id}
+    `.catch(() => this.logger.warn('Failed to record completed app release download'));
   }
 
   private async getOrThrow(id: string) {

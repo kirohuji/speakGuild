@@ -2559,6 +2559,7 @@ model MobileBundle {
   rolloutPercent    Int       @default(100) // 灰度比例 0-100
   enabled           Boolean   @default(true) // 是否启用（可快速下架）
   isMandatory       Boolean   @default(false) // 是否强制更新（忽略灰度，下载后立即提示重启）
+  offerCount        Int       @default(0)
   releaseNotes      String?   @db.Text // 更新日志
   createdAt         DateTime  @default(now())
   updatedAt         DateTime  @updatedAt
@@ -2573,16 +2574,18 @@ model MobileBundle {
 /// Native installers exposed by the public portal. This is intentionally
 /// separate from MobileBundle, which only represents web-resource OTA zips.
 model AppRelease {
-  id           String    @id @default(cuid())
-  platform     String // android | windows | mac_arm64 | mac_x64
-  version      String // native semver, e.g. Android versionName / Electron version
-  versionCode  Int? // Android only; must increase for every published APK
-  assetId      String
-  asset        FileAsset @relation(fields: [assetId], references: [id], onDelete: Restrict)
-  enabled      Boolean   @default(false)
-  releaseNotes String?   @db.Text
-  createdAt    DateTime  @default(now())
-  updatedAt    DateTime  @updatedAt
+  id                 String    @id @default(cuid())
+  platform           String // android | windows | mac_arm64 | mac_x64
+  version            String // native semver, e.g. Android versionName / Electron version
+  versionCode        Int? // Android only; must increase for every published APK
+  assetId            String
+  asset              FileAsset @relation(fields: [assetId], references: [id], onDelete: Restrict)
+  enabled            Boolean   @default(false)
+  downloadRequests   Int       @default(0)
+  completedDownloads Int       @default(0)
+  releaseNotes       String?   @db.Text
+  createdAt          DateTime  @default(now())
+  updatedAt          DateTime  @updatedAt
 
   @@unique([platform, version])
   @@index([platform, enabled])
@@ -2612,12 +2615,14 @@ model MobileOtaTester {
   lastNativeBuild     String?
   lastBundleVersion   String?
   lastNativeVersion   String?
+  lastReportedBundleId String?
   lastCheckAt         DateTime?
   createdAt           DateTime  @default(now())
   updatedAt           DateTime  @updatedAt
 
   @@index([enabled, channel])
   @@index([targetReleaseLine])
+  @@index([lastReportedBundleId, lastCheckAt])
   @@map("mobile_ota_tester")
 }
 
