@@ -13,7 +13,7 @@ function fixture() {
     deleteMany: vi.fn(async () => {}), createMany: vi.fn(async () => {}), findMany: vi.fn(async () => [{ id: 'new-example', en: 'New', zh: '新' }]),
   } }
   tx.$transaction = async work => work(tx)
-  const generated = { description, generatedExamples: [{ en: 'New', zh: '新' }], examples: [{ en: 'New', zh: '新' }] }
+  const generated = { meaning: '测试内容', description, generatedExamples: [{ en: 'New', zh: '新' }], examples: [{ en: 'New', zh: '新' }] }
   const ai = { regenerateLearningFields: vi.fn(async () => generated) }
   return { service: new InsightContentService(tx, ai as any, { syncPersistentAssetReferences: vi.fn(async () => {}) } as any), delegate, tx, generated, ai }
 }
@@ -22,6 +22,14 @@ it.each(['word', 'chunk', 'pattern'])('persists only the explanation field for %
   const result = await service.regenerate(kind, 'target', 'description', 'admin')
   expect(result.patch).toEqual({ description })
   expect(delegate.updateMany.mock.calls[0][0].data).toEqual({ description })
+  expect(tx.chunkExample.deleteMany).not.toHaveBeenCalled()
+})
+it.each(['word', 'chunk', 'pattern'])('persists only the Chinese meaning for %s', async kind => {
+  const { service, delegate, tx, ai, generated: { meaning } } = fixture()
+  const result = await service.regenerate(kind, 'target', 'meaning', 'admin')
+  expect(ai.regenerateLearningFields).toHaveBeenCalledWith(expect.objectContaining({ fields: ['meaning'] }))
+  expect(result.patch).toEqual({ meaning })
+  expect(delegate.updateMany).toHaveBeenCalledWith(expect.objectContaining({ where: expect.objectContaining({ id: 'target' }), data: { meaning } }))
   expect(tx.chunkExample.deleteMany).not.toHaveBeenCalled()
 })
 it.each(['word', 'chunk', 'pattern'])('replaces only examples for %s', async kind => {

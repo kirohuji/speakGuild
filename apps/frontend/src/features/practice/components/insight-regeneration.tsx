@@ -11,12 +11,15 @@ import { showRequestError } from '@/lib/request-feedback'
 import { cacheInsightContentPatch, readInsightContentPatch, resolveInsightContentId, type InsightContentKind, type InsightContentPatch } from '@/lib/offline/insight-content'
 import { LEARNING_LIBRARY_CHANGED_EVENT } from '@/lib/offline/learning-content.repository'
 
-export function useInsightRegeneration<T extends { kind: InsightContentKind; id: string }>(original: T) {
+export type InsightRegenerationPatch = InsightContentPatch & { meaning?: string }
+
+export function useInsightRegeneration<T extends { kind: InsightContentKind; id: string }>(original: T, serverPreview = false) {
   const { session } = useAuth()
   const isAdmin = session?.user?.role === 'admin'
   const [edit, setEdit] = useState<{ identity: string; id: string; patch: InsightContentPatch } | null>(null)
   const identity = `${original.kind}:${original.id}`
   useEffect(() => {
+    if (serverPreview) return
     // 管理员 regenerate 与用户内容纠错都会写入本地 patch；两侧都要能读到最新讲解/例句。
     let canceled = false
     const refresh = () => { void (async () => {
@@ -28,9 +31,9 @@ export function useInsightRegeneration<T extends { kind: InsightContentKind; id:
     refresh()
     window.addEventListener(LEARNING_LIBRARY_CHANGED_EVENT, refresh)
     return () => { canceled = true; window.removeEventListener(LEARNING_LIBRARY_CHANGED_EVENT, refresh) }
-  }, [identity, original])
+  }, [identity, original, serverPreview])
   return {
-    item: edit?.identity === identity ? { ...original, id: edit.id, ...edit.patch } as T : original,
+    item: !serverPreview && edit?.identity === identity ? { ...original, id: edit.id, ...edit.patch } as T : original,
     isAdmin,
     onUpdated: (patch: InsightContentPatch) => setEdit(previous => ({
       identity,
@@ -40,16 +43,16 @@ export function useInsightRegeneration<T extends { kind: InsightContentKind; id:
   }
 }
 
-export function InsightRegenerateButton({ item, field, onUpdated }: {
-  item: { kind: InsightContentKind; id: string }; field: string; onUpdated: (patch: InsightContentPatch) => void
+export function InsightRegenerateButton({ item, field, onUpdated, serverPreview = false }: {
+  item: { kind: InsightContentKind; id: string }; field: string; onUpdated: (patch: InsightRegenerationPatch) => void; serverPreview?: boolean
 }) {
   const { session } = useAuth()
-  if (session?.user?.role !== 'admin' || !['description', 'examples'].includes(field)) return null
-  return <AdminInsightRegenerateButton item={item} field={field} onUpdated={onUpdated} owner={session.user.id} />
+  if (session?.user?.role !== 'admin' || !(['description', 'examples'].includes(field) || (serverPreview && field === 'meaning'))) return null
+  return <AdminInsightRegenerateButton item={item} field={field} onUpdated={onUpdated} owner={session.user.id} serverPreview={serverPreview} />
 }
 
-function AdminInsightRegenerateButton({ item, field, onUpdated, owner }: {
-  item: { kind: InsightContentKind; id: string }; field: string; onUpdated: (patch: InsightContentPatch) => void; owner: string
+function AdminInsightRegenerateButton({ item, field, onUpdated, owner, serverPreview }: {
+  item: { kind: InsightContentKind; id: string }; field: string; onUpdated: (patch: InsightRegenerationPatch) => void; owner: string; serverPreview: boolean
 }) {
   const online = useOnlineStatus()
   const [busy, setBusy] = useState(false)
@@ -59,7 +62,7 @@ function AdminInsightRegenerateButton({ item, field, onUpdated, owner }: {
   current.current = identity
   const mounted = useRef(true)
   useEffect(() => { mounted.current = true; return () => { mounted.current = false } }, [])
-  const label = field === 'description' ? '重新生成讲解' : '重新生成例句'
+  const label = field === 'meaning' ? '重新生成中文释义' : field === 'description' ? '重新生成讲解' : '重新生成例句'
   const regenerate = async () => {
     if (!online || working.current) return
     working.current = true; setBusy(true)
@@ -68,15 +71,20 @@ function AdminInsightRegenerateButton({ item, field, onUpdated, owner }: {
       const textHint = (item as { word?: string; text?: string; pattern?: string }).word
         ?? (item as { text?: string }).text
         ?? (item as { pattern?: string }).pattern
-      const contentId = await resolveInsightContentId(item.kind, item.id, textHint)
+      const contentId = serverPreview ? item.id : await resolveInsightContentId(item.kind, item.id, textHint)
       const pathId = contentId.replace(/^(word|chunk|pattern):/, '').replace(/^lookup:/i, '')
-      const result = await post<{ kind: InsightContentKind; id: string; patch: InsightContentPatch; updatedAt: string }>(
+      const result = await post<{ kind: InsightContentKind; id: string; patch: InsightRegenerationPatch; updatedAt: string }>(
         `/admin/insight-content/${item.kind}/${encodeURIComponent(pathId)}/regenerate`, { field }, { timeout: 180_000 })
       saved = true
       if (getCurrentSessionSnapshot()?.user?.id !== owner) return
-      await cacheInsightContentPatch(result.kind, result.id, result.patch)
-      if (mounted.current && current.current === identity) onUpdated(result.patch)
-      toast.success(field === 'description' ? i18n.t('insight.descriptionUpdated') : i18n.t('insight.examplesUpdated'))
+      if (serverPreview) {
+        onUpdated(result.patch)
+      } else {
+        await cacheInsightContentPatch(result.kind, result.id, result.patch)
+        if (mounted.current && current.current === identity) onUpdated(result.patch)
+      }
+      toast.success(field === 'meaning' ? '中文释义已更新'
+        : i18n.t(field === 'description' ? 'insight.descriptionUpdated' : 'insight.examplesUpdated'))
     } catch (error) {
       if (saved) toast.error(i18n.t('insight.regenerateCacheFailed'))
       else showRequestError(error, i18n.t('insight.regenerateFailed'))

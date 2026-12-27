@@ -4473,6 +4473,14 @@ ${contextBlock}
     }
   }
 
+  @Get('library/vocabularies/:id/dictionary')
+  async previewLibraryDictionary(@Req() req: Request, @Param('id') id: string) {
+    await this.requireManager(req);
+    const vocabulary = await this.prisma.vocabulary.findUnique({ where: { id }, select: { word: true } });
+    if (!vocabulary) throw new NotFoundException('词汇不存在');
+    return this.prisma.dictionaryEntry.findUnique({ where: { word: vocabulary.word.trim().toLowerCase() } });
+  }
+
   /** 触发单词富化：FreeDictionary 词典字段 + AI 讲解/描述与例句 */
   @Post('library/vocabularies/:id/enrich')
   async enrichVocabulary(@Req() req: Request, @Param('id') id: string) {

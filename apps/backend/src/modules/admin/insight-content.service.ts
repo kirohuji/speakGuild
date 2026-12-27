@@ -8,8 +8,8 @@ export class InsightContentService {
   constructor(private readonly prisma: PrismaService, private readonly ai: AdminContentAiService, private readonly assets: FileAssetsService) {}
 
   async regenerate(kind: string, id: string, field: string, userId: string) {
-    if (!['word', 'chunk', 'pattern'].includes(kind) || !['description', 'examples'].includes(field)) {
-      throw new BadRequestException('仅支持重新生成单词、句块、句型的讲解或例句');
+    if (!['word', 'chunk', 'pattern'].includes(kind) || !['meaning', 'description', 'examples'].includes(field)) {
+      throw new BadRequestException('仅支持重新生成单词、句块、句型的中文释义、讲解或例句');
     }
     const model = kind === 'word' ? this.prisma.vocabulary : kind === 'chunk' ? this.prisma.chunk : this.prisma.sentencePattern;
     let row: any = await (model as any).findUnique({ where: { id }, ...(kind === 'chunk' ? { include: { examples: true } } : {}) });
@@ -38,13 +38,15 @@ export class InsightContentService {
     if (!row) throw new NotFoundException('对应的内容不存在，请刷新后重试');
     // Prefer canonical DB id for the rest of the write path.
     id = String(row.id);
+    const selectedField = field as 'meaning' | 'description' | 'examples';
     const generated = await this.ai.regenerateLearningFields({
       kind: kind as 'word' | 'chunk' | 'pattern', text: row.word ?? row.text ?? row.pattern,
       meaning: row.meaning, description: row.description, examples: row.examples,
       definitions: (row.definitionEn ?? '').split('; ').filter(Boolean),
-      fields: [field as 'description' | 'examples'],
+      fields: [selectedField],
     });
-    let value: any = generated[field];
+    let value: any = generated[selectedField];
+    if (!value) throw new BadRequestException('生成内容为空，原内容未修改');
     return this.prisma.$transaction(async tx => {
       const delegate = kind === 'word' ? tx.vocabulary : kind === 'chunk' ? tx.chunk : tx.sentencePattern;
       const result = await (delegate as any).updateMany({ where: { id, updatedAt: row.updatedAt },

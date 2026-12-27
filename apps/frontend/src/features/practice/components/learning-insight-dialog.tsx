@@ -46,7 +46,7 @@ import { type TopicDetail } from '../api/english-practice-api'
 import { SaveToNotebookDrawer } from '@/features/expression/components/save-to-notebook-drawer'
 import { WordMeaningInline, WordMeaningLines } from '@/features/learning/components/word-meaning-lines'
 import { InsightPracticeButton } from './insight-practice-button'
-import { InsightRegenerateButton, useInsightRegeneration } from './insight-regeneration'
+import { InsightRegenerateButton, useInsightRegeneration, type InsightRegenerationPatch } from './insight-regeneration'
 import { ContentIssueDialog } from '@/features/feedback/components/content-issue-dialog'
 import {
   getMyContentIssueReportKeys,
@@ -289,6 +289,11 @@ function RichText({ text }: { text: string }) {
   )
 }
 
+type ServerPreview = {
+  dictionary: DictionaryEntry | null | 'loading' | 'error'
+  onUpdated: (patch: InsightRegenerationPatch) => void
+}
+
 interface LearningInsightDialogProps {
   practiceUnitId?: string
   items: LearningInsightItem[]
@@ -311,6 +316,8 @@ interface LearningInsightDialogProps {
   mode?: string
   /** modal=弹层；rail=桌面右栏内嵌（关闭时由外层回退学习统计） */
   presentation?: 'modal' | 'rail'
+  /** Preview the stored fields using the same renderer as the learner. */
+  serverPreview?: ServerPreview
 }
 
 export function LearningInsightDialog({
@@ -326,9 +333,11 @@ export function LearningInsightDialog({
   hideSaveActions = false,
   mode,
   presentation = 'modal',
+  serverPreview,
 }: LearningInsightDialogProps) {
   const { t } = useTranslation()
   const { session } = useAuth()
+  const isServerPreview = Boolean(serverPreview)
   useBgmSuppress('learning-insight-dialog', open)
   const current = items[index] ?? null
   const playlistTotal = Math.max(total ?? items.length, items.length)
@@ -351,7 +360,7 @@ export function LearningInsightDialog({
 
   useEffect(() => {
     const userId = session?.user?.id
-    if (!open || !userId) {
+    if (!open || !userId || isServerPreview) {
       if (!userId) setReportedIssueKeys(new Set())
       return
     }
@@ -361,7 +370,7 @@ export function LearningInsightDialog({
         setReportedIssueKeys(mergeReportedContentIssueKeys(userId, res.keys || []))
       })
       .catch(() => undefined)
-  }, [open, session?.user?.id])
+  }, [open, session?.user?.id, isServerPreview])
 
   const currentReportKey = useMemo(() => {
     if (!current) return ''
@@ -372,7 +381,7 @@ export function LearningInsightDialog({
     })
   }, [current])
 
-  const currentIssueReported = Boolean(currentReportKey && reportedIssueKeys.has(currentReportKey))
+  const currentIssueReported = !serverPreview && Boolean(currentReportKey && reportedIssueKeys.has(currentReportKey))
 
   const practiceHost = useMemo(() => ({
     openPractice: (node: ReactNode) => setPracticeView(node),
@@ -581,9 +590,10 @@ export function LearningInsightDialog({
               item={current}
               surface={hideSaveActions ? 'library' : 'pack'}
               onClose={() => onOpenChange(false)}
-              onReport={currentIssueReported ? undefined : () => setContentIssueOpen(true)}
+              onReport={serverPreview || currentIssueReported ? undefined : () => setContentIssueOpen(true)}
               reported={currentIssueReported}
               compact={useRail}
+              meaningAction={serverPreview && <InsightRegenerateButton item={current} field="meaning" onUpdated={serverPreview.onUpdated} serverPreview />}
             />
             {currentIssueReported && (
               <div className="mx-4 mb-2 flex items-center gap-2 rounded-lg bg-muted/50 px-3 py-2 text-xs text-muted-foreground">
@@ -597,9 +607,9 @@ export function LearningInsightDialog({
                 currentIssueReported && 'pointer-events-none select-none opacity-80',
               )}
             >
-              {current.kind === 'word' && <WordInsight item={current} hideSave={hideSaveActions} practiceUnitId={practiceUnitId} />}
-              {current.kind === 'chunk' && <ChunkInsightView item={current} hideSave={hideSaveActions} practiceUnitId={practiceUnitId} />}
-              {current.kind === 'pattern' && <PatternInsightView item={current} hideSave={hideSaveActions} practiceUnitId={practiceUnitId} />}
+              {current.kind === 'word' && <WordInsight item={current} hideSave={hideSaveActions} practiceUnitId={practiceUnitId} serverPreview={serverPreview} />}
+              {current.kind === 'chunk' && <ChunkInsightView item={current} hideSave={hideSaveActions} practiceUnitId={practiceUnitId} serverPreview={serverPreview} />}
+              {current.kind === 'pattern' && <PatternInsightView item={current} hideSave={hideSaveActions} practiceUnitId={practiceUnitId} serverPreview={serverPreview} />}
             </div>
             <div className={cn('flex shrink-0 items-center justify-between gap-3 bg-muted/10 px-3 py-2.5', !useRail && (isIOS() || isAndroid()) && 'pb-safe')}>
               <Button variant="ghost" size="sm" onClick={gotoPrev} disabled={!hasPrev} className="gap-1 border-0 bg-primary/10 text-primary shadow-none hover:bg-primary/16 hover:text-primary">
@@ -703,6 +713,7 @@ function InsightHeader({
   onReport,
   reported = false,
   compact = false,
+  meaningAction,
 }: {
   item: LearningInsightItem
   surface: 'pack' | 'library'
@@ -710,6 +721,7 @@ function InsightHeader({
   onReport?: () => void
   reported?: boolean
   compact?: boolean
+  meaningAction?: ReactNode
 }) {
   const { t } = useTranslation()
   const Icon = item.kind === 'word' ? BookText : item.kind === 'chunk' ? MessageSquareText : TextQuote
@@ -754,7 +766,9 @@ function InsightHeader({
         <div className="min-w-0 flex-1">
           <Badge variant="secondary" className="mb-1.5">{label}</Badge>
           <h2 className={cn('break-words font-english font-bold leading-tight text-foreground', compact ? 'text-lg' : 'text-xl')}>{title}</h2>
-          <WordMeaningLines meaning={subtitle} />
+          {meaningAction && !subtitle?.trim()
+            ? <p className="text-sm text-muted-foreground">暂无中文释义</p>
+            : <WordMeaningLines meaning={subtitle} />}
           {/* 音标：切换按钮在左，音标在右 */}
           {isWord && (item.phoneticUs || item.phoneticUk) && (
             <div className="mt-2 flex items-center gap-1.5">
@@ -792,6 +806,7 @@ function InsightHeader({
           )}
         </div>
         <div className="flex shrink-0 items-center gap-1">
+          {meaningAction}
           {(onReport || reported) && (
             <button
               type="button"
@@ -811,6 +826,7 @@ function InsightHeader({
           <button
             type="button"
             onClick={onClose}
+            aria-label={t('common.close', { defaultValue: '关闭' })}
             className="flex size-8 items-center justify-center rounded-full bg-background/60 text-muted-foreground transition-colors hover:bg-background hover:text-foreground"
           >
             <X className="size-4" />
@@ -821,8 +837,11 @@ function InsightHeader({
   )
 }
 
-function WordInsight({ item: original, hideSave = false, practiceUnitId }: { item: VocabularyInsight; hideSave?: boolean; practiceUnitId?: string }) {
-  const { item, onUpdated } = useInsightRegeneration(original)
+type InsightViewOptions = { hideSave?: boolean; practiceUnitId?: string; serverPreview?: ServerPreview }
+
+function WordInsight({ item: original, hideSave = false, practiceUnitId, serverPreview }: InsightViewOptions & { item: VocabularyInsight }) {
+  const isServerPreview = Boolean(serverPreview)
+  const { item, onUpdated } = useInsightRegeneration(original, isServerPreview)
   const { t } = useTranslation()
   const isOnline = useOnlineStatus()
   const [dictData, setDictData] = useState<DictionaryEntry | null | 'loading'>(null)
@@ -893,14 +912,14 @@ function WordInsight({ item: original, hideSave = false, practiceUnitId }: { ite
 
   useEffect(() => {
     const attemptKey = `dictionary:${item.word}`
-    if (!dictionaryRequested || hasAttempted(attemptKey) || dictData === 'loading' || dictData) return
+    if (isServerPreview || !dictionaryRequested || hasAttempted(attemptKey) || dictData === 'loading' || dictData) return
     setDictData('loading')
     runOnce(attemptKey, () => lookupManagedDictionary(item.word))
       .then((result) => {
         if (result !== undefined) setDictData(result)
       })
       .catch(() => setDictData(null))
-  }, [dictionaryRequested, dictData, hasAttempted, item.word, runOnce])
+  }, [dictionaryRequested, dictData, hasAttempted, item.word, runOnce, isServerPreview])
 
   useEffect(() => {
     const needsFallback = !textOrEmpty(item.meaning)
@@ -908,7 +927,7 @@ function WordInsight({ item: original, hideSave = false, practiceUnitId }: { ite
       || (!textOrEmpty(item.phoneticUs) && !textOrEmpty(item.phoneticUk))
       || normalizeVocabExamples(item.examples).length === 0
     const attemptKey = `enrich:${item.word}`
-    if (!needsFallback || hasAttempted(attemptKey) || enrichData) return
+    if (isServerPreview || !needsFallback || hasAttempted(attemptKey) || enrichData) return
     setEnrichData('loading')
     const summary = [item.meaning, item.definitionEn].filter(Boolean).join(' | ')
     runOnce(attemptKey, () => enrichWord(item.word, summary))
@@ -916,14 +935,17 @@ function WordInsight({ item: original, hideSave = false, practiceUnitId }: { ite
         if (result !== undefined) setEnrichData(result)
       })
       .catch(() => setEnrichData(null))
-  }, [enrichData, hasAttempted, item.definitionEn, item.description, item.examples, item.meaning, item.word, runOnce])
+  }, [enrichData, hasAttempted, item.definitionEn, item.description, item.examples, item.meaning, item.word, runOnce, isServerPreview])
 
   const enriched = enrichData !== 'loading' ? enrichData : null
   const localExamples = normalizeVocabExamples(item.examples)
   const fallbackExamples = !localExamples.length && enriched?.examples?.length ? enriched.examples : []
   const examples = localExamples.length ? localExamples : fallbackExamples
   const descriptionText = textOrEmpty(item.description)
-  const dictEntry = dictData !== 'loading' ? dictData : null
+  const dictionary = serverPreview ? serverPreview.dictionary : dictData
+  const dictEntry = typeof dictionary === 'object' ? dictionary : null
+  const dictionaryStatus = dictionary === 'loading' ? '检查中…'
+    : dictionary === 'error' ? '检查失败' : dictEntry ? '已生成' : '未生成'
 
   const saveWord = async () => {
     setSaveDrawerOpen(true)
@@ -976,7 +998,10 @@ function WordInsight({ item: original, hideSave = false, practiceUnitId }: { ite
         <TabsList>
           <TabsTrigger value="description">{t('insight.explanation')}</TabsTrigger>
           <TabsTrigger value="examples">{t('insight.examples')}</TabsTrigger>
-          <TabsTrigger value="dictionary">{t('insight.dictionary')}</TabsTrigger>
+          <TabsTrigger value="dictionary">
+            {t('insight.dictionary')}
+            {serverPreview && <span className="ml-1 text-xs">· {dictionaryStatus}</span>}
+          </TabsTrigger>
         </TabsList>
         </div>
         {!hideSave && (
@@ -985,7 +1010,7 @@ function WordInsight({ item: original, hideSave = false, practiceUnitId }: { ite
           </Button>
         )}
         <InsightPracticeButton item={item} unitId={practiceUnitId} />
-        <InsightRegenerateButton item={item} field={activeTab} onUpdated={onUpdated} />
+        <InsightRegenerateButton item={item} field={activeTab} onUpdated={serverPreview?.onUpdated ?? onUpdated} serverPreview={isServerPreview} />
       </div>
       <div
         ref={tabTapRef}
@@ -1014,7 +1039,9 @@ function WordInsight({ item: original, hideSave = false, practiceUnitId }: { ite
         <TabsContent value="dictionary" className="absolute inset-0 mt-0 overflow-hidden px-5 md:px-6 data-[state=inactive]:hidden">
           <ScrollArea className="h-full">
             <div className="space-y-4 py-4 pr-3">
-              {dictData === 'loading' ? (
+              {dictionary === 'error' ? (
+                <p className="text-sm text-muted-foreground" role="status">词典检查失败</p>
+              ) : dictionary === 'loading' ? (
                 <div className="space-y-2">
                   {[1, 2, 3].map((i) => <Skeleton key={i} className="h-24 w-full" />)}
                 </div>
@@ -1122,8 +1149,8 @@ function PhoneticPill({
   )
 }
 
-function ChunkInsightView({ item: original, hideSave = false, practiceUnitId }: { item: ChunkInsight; hideSave?: boolean; practiceUnitId?: string }) {
-  const { item, onUpdated } = useInsightRegeneration(original)
+function ChunkInsightView({ item: original, hideSave = false, practiceUnitId, serverPreview }: InsightViewOptions & { item: ChunkInsight }) {
+  const { item, onUpdated } = useInsightRegeneration(original, Boolean(serverPreview))
   const { t } = useTranslation()
   const isOnline = useOnlineStatus()
   const [saving, setSaving] = useState(false)
@@ -1224,7 +1251,7 @@ function ChunkInsightView({ item: original, hideSave = false, practiceUnitId }: 
           </Button>
         )}
         <InsightPracticeButton item={item} unitId={practiceUnitId} />
-        <InsightRegenerateButton item={item} field={activeTab} onUpdated={onUpdated} />
+        <InsightRegenerateButton item={item} field={activeTab} onUpdated={serverPreview?.onUpdated ?? onUpdated} serverPreview={Boolean(serverPreview)} />
       </div>
       <div
         ref={tabTapRef}
@@ -1281,8 +1308,8 @@ function ChunkInsightView({ item: original, hideSave = false, practiceUnitId }: 
   )
 }
 
-function PatternInsightView({ item: original, hideSave = false, practiceUnitId }: { item: PatternInsight; hideSave?: boolean; practiceUnitId?: string }) {
-  const { item, onUpdated } = useInsightRegeneration(original)
+function PatternInsightView({ item: original, hideSave = false, practiceUnitId, serverPreview }: InsightViewOptions & { item: PatternInsight }) {
+  const { item, onUpdated } = useInsightRegeneration(original, Boolean(serverPreview))
   const { t } = useTranslation()
   const isOnline = useOnlineStatus()
   const [saving, setSaving] = useState(false)
@@ -1384,7 +1411,7 @@ function PatternInsightView({ item: original, hideSave = false, practiceUnitId }
           </Button>
         )}
         <InsightPracticeButton item={item} unitId={practiceUnitId} />
-        <InsightRegenerateButton item={item} field={activeTab} onUpdated={onUpdated} />
+        <InsightRegenerateButton item={item} field={activeTab} onUpdated={serverPreview?.onUpdated ?? onUpdated} serverPreview={Boolean(serverPreview)} />
       </div>
       <div
         ref={tabTapRef}

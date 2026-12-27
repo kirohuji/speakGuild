@@ -66,6 +66,15 @@ it('performs at most one corrective retry for invalid quality and preserves fail
   await expect(bad.service.regenerateLearningFields({ kind: 'pattern', text: '__ works', fields: ['examples'] })).rejects.toThrow('原内容未修改')
   expect(bad.generate).toHaveBeenCalledTimes(2)
 })
+it('checks the Chinese word gloss format before returning a meaning-only result', async () => {
+  const { service, generate } = fixture([
+    { meaning: '考试' },
+    { ...valid(), meaning: 'n. 考试；测试 / v. 检验' },
+  ])
+  await expect(service.regenerateLearningFields({ kind: 'word', text: 'test', fields: ['meaning'] }))
+    .resolves.toEqual({ meaning: 'n. 考试；测试 / v. 检验' })
+  expect(generate).toHaveBeenCalledTimes(2)
+})
 it('uses the same standards and quality normalization for full word, chunk and pattern generation', async () => {
   for (const method of ['enrichVocabulary', 'enrichChunk', 'enrichPattern']) {
     const { service, prompt } = fixture()

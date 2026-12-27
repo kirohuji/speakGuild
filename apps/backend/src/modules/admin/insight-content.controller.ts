@@ -5,7 +5,7 @@ import { requireAuthSession } from '../auth/session.util';
 import { InsightContentService } from './insight-content.service';
 
 export class RegenerateInsightDto {
-  @IsIn(['description', 'examples']) field!: 'description' | 'examples';
+  @IsIn(['meaning', 'description', 'examples']) field!: 'meaning' | 'description' | 'examples';
 }
 
 @Controller('admin/insight-content')

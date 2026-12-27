@@ -35,6 +35,7 @@ import { getDictionaryEntry } from '../api-dictionary'
 import type { DictionaryEntry } from '../api-dictionary'
 import { synthesizeAsset } from '@/lib/tts-api'
 import { WordMeaningLines } from '@/features/learning/components/word-meaning-lines'
+import { LibraryContentPreviewButton } from '../components/library-content-preview-dialog'
 
 const DIFFICULTIES = ['L1', 'L2', 'L3', 'L4', 'L5']
 const DIFFICULTY_COLORS: Record<string, string> = {
@@ -852,6 +853,8 @@ function VocabularyTab({ scope }: { scope: LibraryScope }) {
                     </td>
                     <td className="w-px whitespace-nowrap px-2 py-1 text-right align-middle">
                       <div className="flex justify-end">
+                        <LibraryContentPreviewButton item={{ ...v, kind: 'word' }}
+                          getPlaylist={() => data.items.map(item => ({ ...item, kind: 'word' }))} onUpdated={load} />
                         <Button size="icon" variant="ghost" className="size-6"
                           onClick={() => { setEditing(v); setDialogOpen(true) }}>
                           <Edit3 className="size-3.5" />
@@ -1004,6 +1007,8 @@ function ChunkTab({ scope }: { scope: LibraryScope }) {
                     </td>
                     <td className="py-2.5 px-4 text-right">
                       <div className="flex justify-end gap-1">
+                        <LibraryContentPreviewButton item={{ ...c, kind: 'chunk' }}
+                          getPlaylist={() => data.items.map(item => ({ ...item, kind: 'chunk' }))} onUpdated={load} />
                         <Button size="icon" variant="ghost" className="size-8"
                           onClick={() => { setEditing(c); setDialogOpen(true) }}>
                           <Edit3 className="size-3.5" />
@@ -1171,6 +1176,8 @@ function PatternTab({ scope }: { scope: LibraryScope }) {
                     </td>
                     <td className="py-2.5 px-4 text-right">
                       <div className="flex justify-end gap-1">
+                        <LibraryContentPreviewButton item={{ ...p, kind: 'pattern' }}
+                          getPlaylist={() => data.items.map(item => ({ ...item, kind: 'pattern' }))} onUpdated={load} />
                         <Button size="icon" variant="ghost" className="size-8"
                           onClick={() => { setEditing(p); setDialogOpen(true) }}>
                           <Edit3 className="size-3.5" />
