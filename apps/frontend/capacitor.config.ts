@@ -88,7 +88,7 @@ const config: CapacitorConfig = {
 
     CapacitorWechat: {
       appId: 'wxe24299591d2a12ec',
-      universalLink: 'https://hope.lourd.top/wechat/',
+      universalLink: 'https://manyuding.yingyudatech.com/wechat/',
     },
 
     SocialLogin: {
