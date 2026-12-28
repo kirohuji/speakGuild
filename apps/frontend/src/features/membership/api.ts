@@ -97,6 +97,7 @@ export const createOrder = (params: {
   usePoints?: number
   clientScene?: 'web' | 'android'
   alipayAppPay?: boolean
+  returnPath?: string
 }): Promise<OrderResult> => post('/pay/orders', params)
 
 /** 查询订单状态 */

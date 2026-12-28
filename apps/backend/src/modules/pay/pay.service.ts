@@ -8,10 +8,31 @@ import { OperationLogService } from '../operation-log/operation-log.service';
 import type { PaymentProvider, CallbackVerification } from './providers/payment-provider.interface';
 import type { CreateOrderDto, OrderResult } from './dto/create-order.dto';
 
+const ALIPAY_RETURN_URL_MAX_LENGTH = 256;
+
 /** FRONTEND_URL 可能是 CORS 用的逗号列表，支付回跳只取第一个站点。 */
 function frontendReturnOrigin(): string {
   const raw = (process.env.FRONTEND_URL || '').split(',')[0]?.trim();
   return (raw || 'http://localhost:5173').replace(/\/+$/, '');
+}
+
+function alipayReturnUrl(returnPath: string | undefined, orderNo: string): string {
+  const origin = frontendReturnOrigin();
+  const fallback = `${origin}/#/member?orderNo=${orderNo}`;
+  if (!returnPath || !/^\/(?!\/)/.test(returnPath) || /[\\\s\u0000-\u001f\u007f]/.test(returnPath)) {
+    return fallback;
+  }
+
+  const route = new URL(returnPath, 'https://local.invalid');
+  if (route.pathname.startsWith('//')) return fallback;
+  route.searchParams.set('alipayOrderNo', orderNo);
+  const fullUrl = `${origin}/#${route.pathname}${route.search}`;
+  if (fullUrl.length <= ALIPAY_RETURN_URL_MAX_LENGTH) return fullUrl;
+
+  const routeOnly = `${origin}/#${route.pathname}?alipayOrderNo=${orderNo}`;
+  return routeOnly.length <= ALIPAY_RETURN_URL_MAX_LENGTH
+    ? routeOnly
+    : `${origin}/#/?alipayOrderNo=${orderNo}`;
 }
 
 @Injectable()
@@ -133,7 +154,7 @@ export class PayService {
 
     const baseUrl = process.env.BACKEND_URL || `http://localhost:${process.env.PORT || 3001}`;
     const notifyUrl = `${baseUrl.replace(/\/+$/, '')}/api/v1/manyu/pay/callback/${dto.paymentMethod}`;
-    const returnUrl = `${frontendReturnOrigin()}/#/member?orderNo=${orderNo}`;
+    const returnUrl = alipayReturnUrl(dto.returnPath, orderNo);
 
     const provider = this.getProvider(dto.paymentMethod);
     const result = await provider.createPayment({

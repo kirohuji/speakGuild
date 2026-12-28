@@ -3,7 +3,7 @@ import React, { useEffect, useState, useCallback, useRef } from 'react'
 import { useTranslation } from 'react-i18next'
 import { toast } from 'sonner'
 import { Check, X, Crown, Star, Zap, Shield, ChevronLeft, Sparkles, Loader2, QrCode, ExternalLink, Monitor, /* Gift */ RefreshCw, Settings } from 'lucide-react'
-import { useNavigate } from 'react-router-dom'
+import { useLocation, useNavigate } from 'react-router-dom'
 import { Button } from '@/components/ui/button'
 import { Badge } from '@/components/ui/badge'
 import { Card, CardContent, CardHeader, CardTitle } from '@/components/ui/card'
@@ -24,6 +24,7 @@ import {
   type MemberBenefit,
   type MembershipPurchase,
   type OrderResult,
+  type OrderStatus,
 } from '@/features/membership/api'
 import {
   readMemberCatalogCache,
@@ -57,9 +58,22 @@ function isMockPayResult(result: OrderResult | null) {
   return result.appPay?.partnerId === 'mock_mch' || Boolean(result.appPay?.prepayId?.startsWith('mock_prepay_'))
 }
 
-export function MemberPage({ compact = false }: { compact?: boolean } = {}) {
+async function pollOrderStatus(orderNo: string, attempts: number, signal?: AbortSignal) {
+  let latest: OrderStatus | undefined
+  for (let attempt = 0; attempt < attempts && !signal?.aborted; attempt += 1) {
+    latest = await getOrderStatus(orderNo)
+    if (latest.status !== 'pending') break
+    if (attempt + 1 < attempts && !signal?.aborted) {
+      await new Promise((resolve) => setTimeout(resolve, 1500))
+    }
+  }
+  return signal?.aborted ? undefined : latest
+}
+
+export function MemberPage({ compact = false, returnOrderNo }: { compact?: boolean; returnOrderNo?: string } = {}) {
   const { t } = useTranslation()
   const navigate = useNavigate()
+  const { pathname, search } = useLocation()
   const setCachedMembership = useUserStore((s) => s.setMembership)
   const cachedMembership = useUserStore((s) => s.membership)
   const [plans, setPlans] = useState<MemberPlan[]>(() => readMemberCatalogCache()?.plans ?? [])
@@ -115,6 +129,8 @@ export function MemberPage({ compact = false }: { compact?: boolean } = {}) {
   const [payResult, setPayResult] = useState<OrderResult | null>(null)
   const [payLoading, setPayLoading] = useState(false)
   const [payError, setPayError] = useState<string | null>(null)
+  const [returnStatus, setReturnStatus] = useState<string | null>(null)
+  const [returnCheck, setReturnCheck] = useState(0)
   // ── 积分抵扣（暂时停用）──
   // const [pointsBalance, setPointsBalance] = useState(0)
   // const [usePoints, setUsePoints] = useState(false)
@@ -300,26 +316,50 @@ export function MemberPage({ compact = false }: { compact?: boolean } = {}) {
   }, [current?.isActive, revenueCatState, session?.user.id, setCachedMembership, t])
 
   const waitForPaidOrder = useCallback(async (orderNo: string, attempts = 20, signal?: AbortSignal) => {
-    for (let attempt = 0; attempt < attempts && !signal?.aborted; attempt += 1) {
-      const status = await getOrderStatus(orderNo)
-      if (signal?.aborted) return false
-      if (status.status === 'paid') {
-        setPayOpen(false)
-        await refreshMembership(true)
-        toast.success(t('member.purchaseUpdated'))
-        return true
-      }
-      if (attempt + 1 < attempts) await new Promise((resolve) => setTimeout(resolve, 1500))
-    }
-    return false
+    const status = await pollOrderStatus(orderNo, attempts, signal)
+    if (status?.status !== 'paid') return false
+    setPayOpen(false)
+    await refreshMembership(true)
+    toast.success(t('member.purchaseUpdated'))
+    return true
   }, [refreshMembership, t])
 
   useEffect(() => {
-    if (!payOpen || !payResult?.qrCode || payResult.qrCode.startsWith('wechat://mock-pay?')) return
+    if (!returnOrderNo) return
     const controller = new AbortController()
-    void waitForPaidOrder(payResult.orderNo, 60, controller.signal).catch(() => undefined)
+    setReturnStatus(null)
+    void pollOrderStatus(returnOrderNo, 12, controller.signal)
+      .then((order) => {
+        if (!order || controller.signal.aborted) return
+        const status = order.paymentMethod === 'alipay' ? order.status : 'error'
+        setReturnStatus(status)
+        if (status === 'paid') void refreshMembership().catch(() => undefined)
+      })
+      .catch(() => {
+        if (!controller.signal.aborted) setReturnStatus('error')
+      })
     return () => controller.abort()
-  }, [payOpen, payResult, waitForPaidOrder])
+  }, [returnOrderNo, returnCheck, refreshMembership])
+
+  useEffect(() => {
+    if (!payOpen || !payResult || isMockPayResult(payResult)) return
+    if (!payResult.qrCode && (isAndroidApp || !payResult.payUrl || payResult.paymentMethod !== 'alipay')) return
+    const controller = new AbortController()
+    let checking = false
+    const check = () => {
+      if (checking) return
+      checking = true
+      void waitForPaidOrder(payResult.orderNo, 60, controller.signal)
+        .catch(() => undefined)
+        .finally(() => { checking = false })
+    }
+    check()
+    if (payResult.payUrl) window.addEventListener('focus', check)
+    return () => {
+      controller.abort()
+      window.removeEventListener('focus', check)
+    }
+  }, [isAndroidApp, payOpen, payResult, waitForPaidOrder])
 
   const checkWechatPayment = useCallback(async (orderNo: string) => {
     setPayLoading(true)
@@ -359,12 +399,21 @@ export function MemberPage({ compact = false }: { compact?: boolean } = {}) {
         }
         alipayAppPay = (await Alipay.isInstalled()).installed
       }
+      let returnPath: string | undefined
+      if (method === 'alipay' && !alipayAppPay) {
+        const params = new URLSearchParams(search)
+        params.delete('alipayOrderNo')
+        const query = params.toString()
+        const path = query ? `${pathname}?${query}` : pathname
+        returnPath = path.length <= 1024 ? path : '/'
+      }
       const result = await createOrder({
         planId: payPlan.planId,
         paymentMethod: method,
         billingCycle,
         clientScene: isAndroidApp ? 'android' : 'web',
         alipayAppPay,
+        returnPath,
         // usePoints: usePoints ? pointsBalance : 0, // 积分抵扣（暂时停用）
       })
       if (isAndroidApp && method === 'alipay' && result.status === 'paid') {
@@ -438,7 +487,7 @@ export function MemberPage({ compact = false }: { compact?: boolean } = {}) {
     } finally {
       setPayLoading(false)
     }
-  }, [billingCycle, isAndroidApp, openAlipayWebCheckout, payPlan, t, waitForPaidOrder])
+  }, [billingCycle, isAndroidApp, openAlipayWebCheckout, pathname, payPlan, search, t, waitForPaidOrder])
 
   useEffect(() => {
     if (!isAndroidApp || !payOpen || !payResult?.orderNo || payResult.alipayOrderInfo) return
@@ -567,6 +616,24 @@ export function MemberPage({ compact = false }: { compact?: boolean } = {}) {
       'mx-auto max-w-2xl space-y-3 lg:max-w-none',
       compact ? 'px-0 pb-4 space-y-2.5' : 'px-4 pb-24 lg:px-0 lg:pb-0 lg:space-y-5',
     )}>
+      {returnOrderNo && (
+        <div className="space-y-2 rounded-xl bg-muted/40 p-3 text-sm">
+          <p role="status">
+            {t(returnStatus === null ? 'member.checkingPayment'
+              : returnStatus === 'paid' ? 'member.purchaseUpdated'
+              : returnStatus === 'cancelled' ? 'member.alipayCancelled'
+              : returnStatus === 'refunded' ? 'member.paymentRefunded'
+              : returnStatus === 'pending' ? 'member.payPending'
+              : 'member.paymentCheckFailed')}
+          </p>
+          <p className="break-all text-xs text-muted-foreground">{t('member.orderNo')}{returnOrderNo}</p>
+          {(returnStatus === 'pending' || returnStatus === 'error') && (
+            <Button size="sm" variant="outline" onClick={() => setReturnCheck((attempt) => attempt + 1)}>
+              {t('member.checkPayment')}
+            </Button>
+          )}
+        </div>
+      )}
       {/* 手机端返回栏 */}
       {!compact && <div className="relative flex items-center justify-center lg:hidden">
         <button

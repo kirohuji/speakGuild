@@ -14,6 +14,7 @@ import { OnboardingProvider } from '@/providers/onboarding-provider'
 import { MobileGestureProvider } from '@/providers/mobile-gesture-provider'
 import { AndroidBackButtonHandler } from '@/providers/android-back-button'
 import { RootLayout } from '@/layout/root-layout'
+import { AlipayReturn } from '@/features/membership/components/alipay-return'
 import { ErrorBoundary } from '@/components/common/error-boundary'
 import { CellularDownloadConfirmDialog } from '@/components/common/cellular-download-confirm-dialog'
 import { BgmRouteSuppressor } from '@/components/common/bgm-route-suppressor'
@@ -132,6 +133,7 @@ export default function App() {
             <AuthRouteGate>
               <Suspense fallback={<PageLoader />}>
               <ErrorBoundary>
+              <AlipayReturn />
               <Routes>
               {/* ── Web 独有：后台管理 — Capacitor 端不注册 ── */}
               {isWeb() && <Route path="/admin/*" element={<AdminRoutes />} />}

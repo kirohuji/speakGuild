@@ -84,6 +84,10 @@ export function AuthRouteGate({ children }: { children: ReactElement }) {
   // This avoids full-page flicker on login failures.
   if (isAuthPage) {
     if (!isLoading && isAuthenticated) {
+      const from = (location.state as { from?: string } | null)?.from
+      if (from && /^\/(?![\\/])/.test(from) && new URLSearchParams(from.split('?')[1]).has('alipayOrderNo')) {
+        return <Navigate to={from} replace />
+      }
       return <Navigate to="/" replace />
     }
     return children
@@ -92,7 +96,10 @@ export function AuthRouteGate({ children }: { children: ReactElement }) {
   if (isLoading) return isCapacitorMobile() ? null : <GuardLoading />
 
   if (!isAuthenticated && !isPublicPage) {
-    return <Navigate to="/auth/login" replace state={{ from: location.pathname }} />
+    const from = new URLSearchParams(location.search).has('alipayOrderNo')
+      ? location.pathname + location.search
+      : location.pathname
+    return <Navigate to="/auth/login" replace state={{ from }} />
   }
 
   return children

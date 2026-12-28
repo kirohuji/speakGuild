@@ -1,4 +1,4 @@
-import { IsString, IsIn, IsOptional, IsBoolean } from 'class-validator';
+import { IsString, IsIn, IsOptional, IsBoolean, MaxLength } from 'class-validator';
 
 export class CreateOrderDto {
   @IsString()
@@ -21,6 +21,11 @@ export class CreateOrderDto {
   @IsOptional()
   @IsBoolean()
   alipayAppPay?: boolean;
+
+  @IsOptional()
+  @IsString()
+  @MaxLength(1024)
+  returnPath?: string;
 }
 
 export class PaymentCallbackDto {

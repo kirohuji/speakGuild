@@ -15,9 +15,11 @@ function hasActiveMembership(role: string | undefined, membership: { level?: str
 export function MembershipPurchaseDrawer({
   open,
   onOpenChange,
+  returnOrderNo,
 }: {
   open: boolean
   onOpenChange: (open: boolean) => void
+  returnOrderNo?: string
 }) {
   const { t } = useTranslation()
   const isMobile = useIsMobile()
@@ -31,7 +33,7 @@ export function MembershipPurchaseDrawer({
 
   const body = contentReady ? (
     <div className={cn(!open && 'hidden')} aria-hidden={!open}>
-      <MemberPage compact />
+      <MemberPage compact returnOrderNo={returnOrderNo} />
     </div>
   ) : null
 
