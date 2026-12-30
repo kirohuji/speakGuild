@@ -38,8 +38,8 @@ let package = Package(
         .package(name: "CapgoCapacitorUpdater", path: "../../../../../node_modules/.pnpm/@capgo+capacitor-updater@8.47.5_@capacitor+core@8.7.2/node_modules/@capgo/capacitor-updater"),
         .package(name: "CapgoCapacitorWechat", path: "../../../../../node_modules/.pnpm/@capgo+capacitor-wechat@8.0.32_patch_hash=643906a9ef3a7af4556b2c68af41c9bb36f8f69637556_afd4e5797479bb2f43c91d62893e4c45/node_modules/@capgo/capacitor-wechat"),
         .package(name: "ManyuLearningAudio", path: "../../../../../packages/learning-audio"),
-        .package(name: "RevenuecatPurchasesCapacitor", path: "../../../../../node_modules/.pnpm/@revenuecat+purchases-capacitor@13.1.5_@capacitor+core@8.7.2/node_modules/@revenuecat/purchases-capacitor"),
-        .package(name: "RevenuecatPurchasesCapacitorUi", path: "../../../../../node_modules/.pnpm/@revenuecat+purchases-capacitor-ui@13.1.5_@capacitor+core@8.7.2/node_modules/@revenuecat/purchases-capacitor-ui"),
+        .package(name: "RevenuecatPurchasesCapacitor", path: "../../../../../node_modules/.pnpm/@revenuecat+purchases-capacitor@13.8.0_@capacitor+core@8.7.2/node_modules/@revenuecat/purchases-capacitor"),
+        .package(name: "RevenuecatPurchasesCapacitorUi", path: "../../../../../node_modules/.pnpm/@revenuecat+purchases-capacitor-ui@13.8.0_@capacitor+core@8.7.2_@revenuecat+purchases-c_9a00b4ada421bd907755998da05617ba/node_modules/@revenuecat/purchases-capacitor-ui"),
         .package(name: "SentryCapacitor", path: "../../../../../node_modules/.pnpm/@sentry+capacitor@4.1.0_patch_hash=4a8b45b18318253635b9e4e431269e94b2e0985504b7bab7e250_7feed7741b9e497bd4a2b5331a4f070d/node_modules/@sentry/capacitor"),
         .package(name: "CapacitorBlobWriter", path: "../../../../../node_modules/.pnpm/capacitor-blob-writer@1.1.20_@capacitor+core@8.7.2_@capacitor+filesystem@8.1.2_@capacitor+core@8.7.2_/node_modules/capacitor-blob-writer"),
         .package(name: "CapacitorNativeSettings", path: "../../../../../node_modules/.pnpm/capacitor-native-settings@8.2.0_@capacitor+core@8.7.2/node_modules/capacitor-native-settings")
