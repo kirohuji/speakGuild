@@ -1,0 +1,13 @@
+diff --git a/Package.swift b/Package.swift
+index 97b9e7dfe93401ca451ebec981f3e93e654c7750..d77ddaa0f4c98544c7a23d05621dc9eb20a429a4 100644
+--- a/Package.swift
++++ b/Package.swift
+@@ -10,7 +10,7 @@ let package = Package(
+             targets: ["CapacitorSQLitePlugin"])
+     ],
+     dependencies: [
+-        .package(url: "https://github.com/ionic-team/capacitor-swift-pm.git", branch: "8.0.0"),
++        .package(url: "https://github.com/ionic-team/capacitor-swift-pm.git", from: "8.0.0"),
+         .package(url: "https://github.com/sqlcipher/SQLCipher.swift.git", from: "4.14.0"),
+         .package(url: "https://github.com/weichsel/ZIPFoundation.git", from: "0.9.0")
+     ],

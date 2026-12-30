@@ -184,6 +184,8 @@ pnpm --filter @manyu/frontend cap:sync:ios
 pnpm --filter @manyu/frontend cap:open:ios
 ```
 
+iOS 正式包通过 Xcode Cloud 构建，见 [iOS Xcode Cloud 构建](docs/iOS-Xcode-Cloud构建.md)。
+
 Android 工程同步：
 
 ```bash

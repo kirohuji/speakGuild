@@ -26,15 +26,6 @@ packages/learning-audio/Core/.build/
 packages/learning-audio/.swiftpm/
 packages/learning-audio/Core/.swiftpm/
 !apps/frontend/ios/
-apps/frontend/ios/*
-!apps/frontend/ios/App/
-apps/frontend/ios/App/*
-!apps/frontend/ios/App/App/
-apps/frontend/ios/App/App/*
-!apps/frontend/ios/App/App/PrivacyInfo.xcprivacy
-!apps/frontend/ios/App/ManYuDing.xcodeproj/
-apps/frontend/ios/App/ManYuDing.xcodeproj/*
-!apps/frontend/ios/App/ManYuDing.xcodeproj/project.pbxproj
 kaikki.org-dictionary-English.jsonl
 android/
 !packages/learning-audio/android/
